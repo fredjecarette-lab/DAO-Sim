@@ -1,6 +1,7 @@
 import React from "react";
 import { X, Moon, Sparkles, Heart, Crown } from "lucide-react";
 import { PivotalSceneData } from "../data/companionIllustrations";
+import { DaoImg } from "./DaoImg";
 
 interface PivotalSceneModalProps {
   scene: PivotalSceneData | null;
@@ -20,13 +21,12 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
       aria-modal="true"
       aria-labelledby="pivotal-scene-title"
     >
-      <div className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#b69a68] bg-[#faf5ea] shadow-2xl">
+      <div className="anim-scroll-unroll relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#b69a68] bg-[#faf5ea] shadow-2xl">
         {/* Top Illustrated Scenic Stage */}
         <div className="relative h-72 w-full overflow-hidden bg-[#1e1813] sm:h-96">
-          <img
+          <DaoImg
             src={scene.backdropUrl}
             alt={scene.title}
-            referrerPolicy="no-referrer"
             className="h-full w-full object-cover opacity-85"
             style={{
               filter: scene.isFadeToBlack
@@ -42,10 +42,9 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
           <div className="absolute inset-0 flex items-end justify-center gap-4 px-6 pb-4 sm:gap-8">
             {scene.protagonistPortrait && (
               <div className="relative h-52 w-36 overflow-hidden rounded-t-xl border-2 border-[#d4b475] bg-[#1e1813] shadow-2xl sm:h-68 sm:w-48">
-                <img
+                <DaoImg
                   src={scene.protagonistPortrait}
                   alt={scene.protagonistName ?? "Protagonist"}
-                  referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
                   style={
                     scene.protagonistFilter
@@ -61,10 +60,9 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
 
             {scene.companionPortrait && (
               <div className="relative h-56 w-40 overflow-hidden rounded-t-xl border-2 border-[#e0b86c] bg-[#1e1813] shadow-2xl sm:h-72 sm:w-52">
-                <img
+                <DaoImg
                   src={scene.companionPortrait}
                   alt={scene.companionName ?? "Companion"}
-                  referrerPolicy="no-referrer"
                   className="h-full w-full object-cover object-top"
                   style={
                     scene.companionFilter
@@ -144,7 +142,7 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[42px] rounded-lg bg-[#221d18] px-5 py-2 text-xs font-semibold text-[#faf5ea] transition-colors hover:bg-[#383028]"
+              className="btn-amber-sheen min-h-[42px] rounded-lg border border-[#a46a10] bg-[#221d18] px-5 py-2 text-xs font-semibold text-[#faf5ea] transition-colors hover:bg-[#383028]"
             >
               Continue Chronicle
             </button>

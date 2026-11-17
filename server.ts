@@ -523,6 +523,13 @@ Do not use emojis.`,
     }
   });
 
+  app.use(
+    "/src/assets",
+    express.static(path.resolve(__dirname, "src/assets"), {
+      maxAge: "1h",
+    })
+  );
+
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },

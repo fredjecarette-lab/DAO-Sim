@@ -1,6 +1,7 @@
 import {
   AlignmentInfo,
   BuildingDef,
+  ChatMessage,
   Companion,
   CostumeDef,
   CropDef,
@@ -11,6 +12,7 @@ import {
   GameState,
   OriginDef,
   PillDef,
+  ProtagonistPoseId,
   Realm,
   RealmTarget,
   RomanceStage,
@@ -126,12 +128,39 @@ export const TRAITS: { id: string; name: string; desc: string }[] = [
   },
 ];
 
+export const PROTAGONIST_POSES: {
+  id: ProtagonistPoseId;
+  name: string;
+  desc: string;
+}[] = [
+  {
+    id: "sovereign",
+    name: "Sovereign Poise",
+    desc: "Calm courtly composure overlooking Cloudpeak.",
+  },
+  {
+    id: "blade",
+    name: "Sword Stance",
+    desc: "Drawn spirit-blade poised to cleave the heavens.",
+  },
+  {
+    id: "ascend",
+    name: "Dao Ascension",
+    desc: "Robes swept amid swirling golden spirit Qi.",
+  },
+];
+
 export const COSTUMES: CostumeDef[] = [
   {
     id: "novice_jade",
     name: "Cloudpeak Jade Vestments",
     subtitle: "Starter Disciple Attire",
-    portraitUrl: "/src/assets/images/hero_immortal_jade_1794842362030.jpg",
+    portraitUrl: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
+    posePortraits: {
+      sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
+      blade: "/src/assets/images/hero_jade_blade_1794906357124.jpg",
+      ascend: "/src/assets/images/hero_jade_ascend_1794906358730.jpg",
+    },
     accentColor: "#1b7a58",
     unlockHint: "Unlocked from the beginning",
     bonusLabel: "Balanced starter robes",
@@ -144,7 +173,12 @@ export const COSTUMES: CostumeDef[] = [
     id: "crimson_marshal",
     name: "Crimson War-Marshal Scale",
     subtitle: "Battlefield Vanguard Mantle",
-    portraitUrl: "/src/assets/images/hero_costume_marshal_1794844500576.jpg",
+    portraitUrl: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
+    posePortraits: {
+      sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
+      blade: "/src/assets/images/hero_marshal_blade_1794906359908.jpg",
+      ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.jpg",
+    },
     accentColor: "#9e2433",
     unlockHint: "Reach Qi Condensation I or 140 Party Power",
     bonusLabel: "+60 Power · +15% Meditate Qi",
@@ -157,8 +191,12 @@ export const COSTUMES: CostumeDef[] = [
     id: "snow_immortal",
     name: "Snow-Jade Immortal Robes",
     subtitle: "Orthodox Saint Vestments",
-    portraitUrl: "/src/assets/images/hero_immortal_jade_1794842362030.jpg",
-    portraitFilter: "brightness(1.06) saturate(0.45) hue-rotate(140deg) contrast(1.04)",
+    portraitUrl: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
+    posePortraits: {
+      sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
+      blade: "/src/assets/images/hero_snow_blade_1794906359933.jpg",
+      ascend: "/src/assets/images/hero_snow_ascend_1794906359422.jpg",
+    },
     accentColor: "#2d7888",
     unlockHint: "Reach 25 Immortal or 35 Righteous Renown",
     bonusLabel: "+18% Passive Qi · +6% Breakthrough",
@@ -171,7 +209,12 @@ export const COSTUMES: CostumeDef[] = [
     id: "obsidian_villain",
     name: "Fated Sovereign Obsidian Cloak",
     subtitle: "Gilded Antagonist Mantle",
-    portraitUrl: "/src/assets/images/hero_costume_obsidian_1794844501004.jpg",
+    portraitUrl: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
+    posePortraits: {
+      sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
+      blade: "/src/assets/images/hero_obsidian_blade_1794906368230.jpg",
+      ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.jpg",
+    },
     accentColor: "#593b8b",
     unlockHint: "Reach 25 Heavenly Demon, 25 Influence, or conquer 1 Realm",
     bonusLabel: "+95 Power · +20% Passive Qi · +15% Meditate",
@@ -184,8 +227,12 @@ export const COSTUMES: CostumeDef[] = [
     id: "nine_heavens_monarch",
     name: "Nine-Heavens Imperial Silk",
     subtitle: "Supreme Sect Ruler Regalia",
-    portraitUrl: "/src/assets/images/hero_costume_obsidian_1794844501004.jpg",
-    portraitFilter: "sepia(0.24) saturate(1.35) contrast(1.06) brightness(1.04)",
+    portraitUrl: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
+    posePortraits: {
+      sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
+      blade: "/src/assets/images/hero_monarch_blade_1794906364520.jpg",
+      ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.jpg",
+    },
     accentColor: "#a46a10",
     unlockHint: "Reach Foundation Establishment or recruit 2 Realm Rulers",
     bonusLabel: "+180 Power · +30% Passive Qi · +8% Breakthrough",
@@ -195,6 +242,16 @@ export const COSTUMES: CostumeDef[] = [
     breakBonus: 8,
   },
 ];
+
+export function getProtagonistPortraitUrl(
+  costumeId: string,
+  poseId?: ProtagonistPoseId | string
+): string {
+  const costume = COSTUMES.find((c) => c.id === costumeId) ?? COSTUMES[0];
+  const validPose: ProtagonistPoseId =
+    poseId === "blade" || poseId === "ascend" ? poseId : "sovereign";
+  return costume.posePortraits?.[validPose] ?? costume.portraitUrl;
+}
 
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
@@ -299,6 +356,62 @@ export const TECHNIQUES: TechniqueDef[] = [
     tapMult: 1.8,
     powerBonus: 280,
     breakBonus: 12,
+  },
+  {
+    id: "qingyun_cloud_step",
+    name: "Qingyun Mist-Step Art",
+    path: "neutral",
+    element: "Wood",
+    desc: "Border-town footwork & breath cycle that speeds meridian recovery and sharpens evasion.",
+    unlockRealm: 0,
+    unlockTowerLevel: 0,
+    cityExclusive: "qingyun_market",
+    qiPerSecMult: 1.32,
+    tapMult: 1.35,
+    powerBonus: 95,
+    breakBonus: 6,
+  },
+  {
+    id: "golden_abacus_sutra",
+    name: "Golden Abacus Star-Sutra",
+    path: "villain",
+    element: "Metal",
+    desc: "Merchant-lord inner art forged at Jade Harbor; turns calculated precision into lethal crits.",
+    unlockRealm: 1,
+    unlockTowerLevel: 0,
+    cityExclusive: "jade_harbor",
+    qiPerSecMult: 1.55,
+    tapMult: 1.45,
+    powerBonus: 175,
+    breakBonus: 7,
+  },
+  {
+    id: "vermilion_cauldron_sutra",
+    name: "Vermilion Furnace Heart Sutra",
+    path: "right",
+    element: "Fire",
+    desc: "Taught in Cinnabar Pill Valley; refines ambient Qi like a roaring alchemy tripod.",
+    unlockRealm: 2,
+    unlockTowerLevel: 0,
+    cityExclusive: "cinnabar_valley",
+    qiPerSecMult: 1.85,
+    tapMult: 1.65,
+    powerBonus: 245,
+    breakBonus: 11,
+  },
+  {
+    id: "astral_void_mirror",
+    name: "Astral Void-Mirror Canon",
+    path: "demon",
+    element: "Water",
+    desc: "Secret Starfall Citadel scripture reflecting enemy strikes into stolen vitality.",
+    unlockRealm: 4,
+    unlockTowerLevel: 0,
+    cityExclusive: "starfall_citadel",
+    qiPerSecMult: 2.25,
+    tapMult: 1.9,
+    powerBonus: 360,
+    breakBonus: 13,
   },
 ];
 
@@ -1461,6 +1574,7 @@ export function defaultState(): GameState {
       originId: "fallen_noble",
       traitId: "velvet_schemer",
       equippedCostumeId: "novice_jade",
+      poseId: "sovereign",
       unlockedCostumes: ["novice_jade"],
       customized: false,
     },
@@ -1479,6 +1593,12 @@ export function defaultState(): GameState {
     jobs: [],
     injuryUntil: 0,
     aiChatStatQuota: {},
+    currentLocationId: "sect",
+    activeTravel: null,
+    unlockedRecipes: [],
+    completedSideQuests: [],
+    activeCampaign: null,
+    realmOutposts: {},
     lastTickAt: Date.now(),
   };
 }
@@ -1556,6 +1676,12 @@ export function getTechniqueMasteryThreshold(level: number): number {
   return level <= 1 ? 0 : 240 * (level - 1) * (level - 1);
 }
 
+export const MAX_CHAT_HISTORY = 100;
+
+export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
+  return list.length > MAX_CHAT_HISTORY ? list.slice(-MAX_CHAT_HISTORY) : list;
+}
+
 export function normalizeState(parsed: Partial<GameState>): GameState {
   const base = defaultState();
   const baseCompanions = createInitialCompanions();
@@ -1594,10 +1720,14 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     return merged;
   });
 
-  const mergedChat: Record<string, GameState["chatHistory"][string]> = {
+  const rawChat: Record<string, ChatMessage[]> = {
     ...base.chatHistory,
     ...(parsed.chatHistory ?? {}),
   };
+  const mergedChat: Record<string, ChatMessage[]> = {};
+  for (const [cid, list] of Object.entries(rawChat)) {
+    mergedChat[cid] = Array.isArray(list) ? trimChatHistory(list) : [];
+  }
 
   return {
     ...base,
@@ -1652,6 +1782,11 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     protagonist: {
       ...base.protagonist,
       ...(parsed.protagonist ?? {}),
+      poseId:
+        parsed.protagonist?.poseId === "blade" ||
+        parsed.protagonist?.poseId === "ascend"
+          ? parsed.protagonist.poseId
+          : "sovereign",
       unlockedCostumes: Array.isArray(parsed.protagonist?.unlockedCostumes)
         ? parsed.protagonist.unlockedCostumes
         : base.protagonist.unlockedCostumes,
@@ -1691,6 +1826,31 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
+    currentLocationId:
+      typeof parsed.currentLocationId === "string" && parsed.currentLocationId
+        ? parsed.currentLocationId
+        : "sect",
+    activeTravel:
+      parsed.activeTravel &&
+      typeof parsed.activeTravel === "object" &&
+      typeof parsed.activeTravel.targetId === "string" &&
+      typeof parsed.activeTravel.endsAt === "number"
+        ? parsed.activeTravel
+        : null,
+    unlockedRecipes: Array.isArray(parsed.unlockedRecipes) ? parsed.unlockedRecipes : [],
+    completedSideQuests: Array.isArray(parsed.completedSideQuests)
+      ? parsed.completedSideQuests
+      : [],
+    activeCampaign:
+      parsed.activeCampaign &&
+      typeof parsed.activeCampaign === "object" &&
+      typeof parsed.activeCampaign.realmId === "string"
+        ? parsed.activeCampaign
+        : null,
+    realmOutposts:
+      parsed.realmOutposts && typeof parsed.realmOutposts === "object" && !Array.isArray(parsed.realmOutposts)
+        ? parsed.realmOutposts
+        : {},
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
   };
 }

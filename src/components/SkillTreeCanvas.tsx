@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Crown, Lock, Maximize2, Minus, Plus, Sparkles, X } from "lucide-react";
+import { Check, Crown, Lock, Maximize2, Minimize2, Minus, Plus, Scan, Sparkles, X } from "lucide-react";
 import { DaoSkillDef } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 /**
  * Visual Dao skill tree: connected nodes on a pannable / pinch-zoomable canvas.
@@ -23,8 +24,8 @@ const NODE_ART: Partial<Record<string, string>> = {};
 
 const BRANCH_ORDER: BranchKey[] = ["qi", "guile", "martial", "craft"];
 const NODE = 60;
-const COL_W = 100;
-const ROW_H = 122;
+const COL_W = 114;
+const ROW_H = 138;
 const BRANCH_GAP = 36;
 const TOP = 54;
 const PAD = 20;
@@ -96,7 +97,7 @@ function layoutTree(skills: DaoSkillDef[]) {
     nodes,
     branches,
     width: cursorX - BRANCH_GAP + PAD,
-    height: TOP + maxDepth * ROW_H + NODE + 52 + PAD,
+    height: TOP + maxDepth * ROW_H + NODE + 62 + PAD,
   };
 }
 
@@ -145,6 +146,8 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
   const viewRef = useRef(view);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [animate, setAnimate] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [justLearnedId, setJustLearnedId] = useState<string | null>(null);
 
   const clampView = useCallback(
     (v: View): View => {
@@ -203,6 +206,31 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
     focusBranch(firstOpen, false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Re-clamp view when toggling fullscreen so the canvas fills cleanly.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setView(viewRef.current, false);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isFullscreen, setView]);
+
+  // Allow Escape to leave fullscreen skill tree.
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isFullscreen]);
+
+  // Clear rank-up burst animation after 700ms.
+  useEffect(() => {
+    if (!justLearnedId) return;
+    const t = window.setTimeout(() => setJustLearnedId(null), 700);
+    return () => window.clearTimeout(t);
+  }, [justLearnedId]);
 
   const zoomAt = useCallback(
     (factor: number, cx?: number, cy?: number) => {
@@ -321,12 +349,28 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
     }
   };
 
+  const handleUpgrade = (skillId: string) => {
+    setJustLearnedId(skillId);
+    onUpgradeSkill(skillId);
+  };
+
   const selected = selectedId ? nodeById.get(selectedId)?.skill : undefined;
 
   return (
-    <div className="space-y-2">
-      {/* Branch jump chips + zoom controls */}
-      <div className="flex items-center gap-1.5">
+    <div
+      className={
+        isFullscreen
+          ? "fixed inset-0 z-50 flex flex-col gap-2 bg-[#efe7d6] p-3"
+          : "space-y-2"
+      }
+      style={
+        isFullscreen
+          ? { paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }
+          : undefined
+      }
+    >
+      {/* Branch jump chips + zoom & fullscreen controls */}
+      <div className="flex shrink-0 items-center gap-1.5">
         <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {BRANCH_ORDER.map((b) => (
             <button
@@ -341,28 +385,47 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
           ))}
         </div>
         <div className="flex shrink-0 gap-1">
-          <button type="button" aria-label="Zoom out" onClick={() => zoomAt(1 / 1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
+          <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(1 / 1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
             <Minus className="h-4 w-4" />
           </button>
-          <button type="button" aria-label="Zoom in" onClick={() => zoomAt(1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
+          <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
             <Plus className="h-4 w-4" />
           </button>
-          <button type="button" aria-label="Show whole tree" onClick={fitAll} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
-            <Maximize2 className="h-3.5 w-3.5" />
+          <button type="button" aria-label="Fit whole tree" title="Fit whole tree" onClick={fitAll} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
+            <Scan className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={isFullscreen ? "Exit fullscreen" : "Expand skill tree"}
+            title={isFullscreen ? "Exit fullscreen" : "Fullscreen view"}
+            onClick={() => setIsFullscreen((v) => !v)}
+            className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#a46a10] bg-[#fffaf0] text-[#a46a10]"
+          >
+            {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>
 
-      {/* Legend */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-[#5c5243]">
-        <LegendDot state="locked" /> <LegendDot state="available" /> <LegendDot state="learned" /> <LegendDot state="maxed" />
-        <span className="ml-auto text-[10px] italic">Drag to move · pinch to zoom</span>
+      {/* Legend + Insight hint */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-[#5c5243]">
+        <LegendDot state="locked" /> <LegendDot state="available" canAfford={insightPoints > 0} /> <LegendDot state="learned" /> <LegendDot state="maxed" />
+        <span
+          className={`ml-auto font-mono text-[10.5px] font-semibold tabular-nums ${
+            insightPoints > 0 ? "text-[#1b7a58]" : "text-[#9e2433]"
+          }`}
+        >
+          {insightPoints > 0
+            ? `${insightPoints} Insight ready`
+            : "0 Insight · refine above or copy slips"}
+        </span>
       </div>
 
       {/* Canvas */}
       <div
         ref={containerRef}
-        className="relative h-[430px] select-none overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#f4ecdb]"
+        className={`relative select-none overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#f4ecdb] ${
+          isFullscreen ? "min-h-0 flex-1" : "h-[52dvh] min-h-[380px] max-h-[580px]"
+        }`}
         style={{
           touchAction: "none",
           backgroundImage: "radial-gradient(circle, rgba(164,106,16,0.13) 1px, transparent 1px)",
@@ -415,9 +478,9 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
               const met = (skills[n.skill.requires.skillId] ?? 0) >= n.skill.requires.rank;
               const color = BRANCH_META[n.skill.branch].color;
               const x1 = parent.x;
-              const y1 = parent.y + NODE / 2 + 18;
+              const y1 = parent.y + NODE / 2 + 36;
               const x2 = n.x;
-              const y2 = n.y - NODE / 2 - 2;
+              const y2 = n.y - NODE / 2 - 4;
               const midY = (y1 + y2) / 2;
               return (
                 <g key={`${parent.skill.id}-${n.skill.id}`}>
@@ -444,6 +507,8 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
             const state = getSkillNodeState(n.skill, skills);
             const rank = skills[n.skill.id] ?? 0;
             const isSel = selectedId === n.skill.id;
+            const canAfford = insightPoints >= 1;
+            const bursting = justLearnedId === n.skill.id;
             return (
               <button
                 key={n.skill.id}
@@ -459,10 +524,12 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                   rank={rank}
                   maxRank={n.skill.maxRank}
                   selected={isSel}
+                  canAfford={canAfford}
+                  bursting={bursting}
                   art={NODE_ART[n.skill.id]}
                 />
                 <span
-                  className={`mt-1.5 line-clamp-2 px-1 text-center text-[10.5px] font-semibold leading-tight ${
+                  className={`mt-2 px-1 text-center text-[10px] font-semibold leading-tight ${
                     state === "locked" ? "text-[#8a7d68]" : "text-[#221d18]"
                   }`}
                 >
@@ -481,7 +548,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
             allSkills={allSkills}
             insightPoints={insightPoints}
             onClose={() => setSelectedId(null)}
-            onUpgrade={() => onUpgradeSkill(selected.id)}
+            onUpgrade={() => handleUpgrade(selected.id)}
           />
         )}
       </div>
@@ -489,9 +556,16 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
   );
 };
 
-const LegendDot: React.FC<{ state: SkillNodeState }> = ({ state }) => (
+const LegendDot: React.FC<{ state: SkillNodeState; canAfford?: boolean }> = ({ state, canAfford = true }) => (
   <span className="flex items-center gap-1">
-    <SkillNodeBadge state={state} color="#1b7a58" rank={state === "maxed" ? 5 : state === "learned" ? 2 : 0} maxRank={5} mini />
+    <SkillNodeBadge
+      state={state}
+      color="#1b7a58"
+      rank={state === "maxed" ? 5 : state === "learned" ? 2 : 0}
+      maxRank={5}
+      canAfford={canAfford}
+      mini
+    />
     {STATE_LABEL[state]}
   </span>
 );
@@ -503,22 +577,36 @@ interface SkillNodeBadgeProps {
   maxRank: number;
   selected?: boolean;
   mini?: boolean;
+  canAfford?: boolean;
+  bursting?: boolean;
   art?: string;
 }
 
 /** Placeholder node art: a coloured disc with a state icon. Swap `art` for a real image later. */
-const SkillNodeBadge: React.FC<SkillNodeBadgeProps> = ({ state, color, rank, maxRank, selected, mini, art }) => {
+const SkillNodeBadge: React.FC<SkillNodeBadgeProps> = ({
+  state,
+  color,
+  rank,
+  maxRank,
+  selected,
+  mini,
+  canAfford = true,
+  bursting = false,
+  art,
+}) => {
   const size = mini ? 14 : NODE;
   const icon = mini ? 8 : 22;
   const styles: Record<SkillNodeState, React.CSSProperties> = {
     locked: { background: "#e2d9c6", border: `${mini ? 1.5 : 2.5}px dashed #a89878`, color: "#8a7d68" },
-    available: { background: "#fffaf0", border: `${mini ? 2 : 3}px solid ${color}`, color, boxShadow: mini ? undefined : `0 0 0 4px ${color}22` },
+    available: canAfford
+      ? { background: "#fffaf0", border: `${mini ? 2 : 3}px solid ${color}`, color, boxShadow: mini ? undefined : `0 0 0 4px ${color}28` }
+      : { background: "#f5eedf", border: `${mini ? 2 : 2.5}px solid ${color}88`, color: `${color}aa` },
     learned: { background: color, border: `${mini ? 2 : 3}px solid ${color}`, color: "#fff" },
     maxed: { background: color, border: `${mini ? 2 : 3.5}px solid #e8b954`, color: "#ffe9b0", boxShadow: mini ? undefined : "0 0 0 3px #e8b95455, 0 2px 8px rgba(164,106,16,0.35)" },
   };
   return (
     <span
-      className="relative flex shrink-0 items-center justify-center rounded-full"
+      className={`relative flex shrink-0 items-center justify-center rounded-full ${bursting ? "anim-skill-learn" : ""}`}
       style={{
         width: size,
         height: size,
@@ -528,7 +616,7 @@ const SkillNodeBadge: React.FC<SkillNodeBadgeProps> = ({ state, color, rank, max
       }}
     >
       {art && !mini ? (
-        <img src={art} alt="" className="h-full w-full rounded-full object-cover" />
+        <DaoImg src={art} alt="" className="h-full w-full rounded-full object-cover" />
       ) : state === "locked" ? (
         <Lock style={{ width: icon, height: icon }} />
       ) : state === "available" ? (
@@ -575,7 +663,7 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
 
   return (
     <div
-      className="absolute inset-x-2 bottom-2 z-10 rounded-xl border bg-[#fffaf0]/95 p-2.5 shadow-lg backdrop-blur-sm"
+      className="anim-panel-enter absolute inset-x-2 bottom-2 z-10 rounded-xl border bg-[#fffaf0]/95 p-2.5 shadow-lg backdrop-blur-sm"
       style={{ borderColor: color }}
       onPointerDown={(e) => e.stopPropagation()}
     >
@@ -599,7 +687,10 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
         <dd className="font-mono font-medium text-[#1b7a58]">{skill.effectPerRank}</dd>
         <dt className="font-semibold text-[#5c5243]">Cost</dt>
         <dd className="text-[#221d18]">
-          1 Insight / rank <span className="text-[#5c5243]">(have {insightPoints})</span>
+          1 Insight / rank{" "}
+          <span className={insightPoints > 0 ? "text-[#1b7a58]" : "font-medium text-[#9e2433]"}>
+            (you have {insightPoints} Insight)
+          </span>
         </dd>
         <dt className="font-semibold text-[#5c5243]">Needs</dt>
         <dd className={reqMet ? "text-[#145c42]" : "font-medium text-[#9e2433]"}>
@@ -619,7 +710,17 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
         type="button"
         disabled={!canUpgrade}
         onClick={onUpgrade}
-        className="mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed"
+        className={`mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed ${
+          canUpgrade
+            ? skill.branch === "qi"
+              ? "btn-jade-sheen"
+              : skill.branch === "guile"
+              ? "btn-fate-mystic"
+              : skill.branch === "craft"
+              ? "btn-cinnabar-sheen"
+              : "btn-amber-sheen"
+            : ""
+        }`}
         style={
           state === "maxed"
             ? { borderColor: "#9ecdb9", background: "#e4f2eb", color: "#145c42" }
@@ -637,7 +738,7 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
             <Lock className="h-3.5 w-3.5" /> Locked
           </>
         ) : insightPoints < 1 ? (
-          "Need 1 Insight"
+          "Need 1 Insight (0 available)"
         ) : (
           <>
             <Sparkles className="h-3.5 w-3.5" /> {rank === 0 ? "Learn" : "Upgrade"} (1 Insight)

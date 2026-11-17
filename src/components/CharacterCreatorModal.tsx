@@ -1,7 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { X, Check, Lock, Sparkles, UserCheck } from "lucide-react";
-import { COSTUMES, ORIGINS, TRAITS, isCostumeEligible } from "../data/gameData";
-import { GameState } from "../types/game";
+import {
+  COSTUMES,
+  ORIGINS,
+  PROTAGONIST_POSES,
+  TRAITS,
+  getProtagonistPortraitUrl,
+  isCostumeEligible,
+} from "../data/gameData";
+import { GameState, ProtagonistPoseId } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 interface CharacterCreatorModalProps {
   isOpen: boolean;
@@ -9,6 +17,7 @@ interface CharacterCreatorModalProps {
   onClose: () => void;
   onSaveProfile: (name: string, originId: string, traitId: string) => void;
   onEquipCostume: (costumeId: string) => void;
+  onSelectPose: (poseId: ProtagonistPoseId) => void;
 }
 
 export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
@@ -17,6 +26,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
   onClose,
   onSaveProfile,
   onEquipCostume,
+  onSelectPose,
 }) => {
   const [tab, setTab] = useState<"identity" | "wardrobe">("identity");
   const [nameDraft, setNameDraft] = useState(game.protagonist.name);
@@ -42,6 +52,13 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
   const equippedCostume =
     COSTUMES.find((c) => c.id === game.protagonist.equippedCostumeId) ??
     COSTUMES[0];
+  const activePose: ProtagonistPoseId =
+    game.protagonist.poseId === "blade" || game.protagonist.poseId === "ascend"
+      ? game.protagonist.poseId
+      : "sovereign";
+  const activePoseMeta =
+    PROTAGONIST_POSES.find((p) => p.id === activePose) ?? PROTAGONIST_POSES[0];
+  const livePortraitUrl = getProtagonistPortraitUrl(equippedCostume.id, activePose);
   const selectedOrigin =
     ORIGINS.find((o) => o.id === originDraft) ?? ORIGINS[0];
 
@@ -92,27 +109,21 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
 
         {/* Body */}
         <div className="dao-scroll grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 md:grid-cols-12">
-          {/* Left Portrait Preview */}
+          {/* Left Portrait Preview & Pose Selector */}
           <div className="space-y-3 md:col-span-5">
             <div
               className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border-2 bg-[#efe6d2]"
               style={{ borderColor: equippedCostume.accentColor ?? "#c9b99c" }}
             >
-              <img
-                src={equippedCostume.portraitUrl}
-                alt={equippedCostume.name}
-                referrerPolicy="no-referrer"
-                style={
-                  equippedCostume.portraitFilter
-                    ? { filter: equippedCostume.portraitFilter }
-                    : undefined
-                }
+              <DaoImg
+                src={livePortraitUrl}
+                alt={`${equippedCostume.name} — ${activePoseMeta.name}`}
                 className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-transparent to-transparent" />
               <div className="absolute bottom-3 left-3.5 right-3.5">
                 <p className="text-xs font-semibold text-[#f4d898]">
-                  {equippedCostume.name}
+                  {equippedCostume.name} · {activePoseMeta.name}
                 </p>
                 <h4
                   className="text-lg font-semibold text-[#faf5ea]"
@@ -121,6 +132,46 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                   {nameDraft.trim() || game.protagonist.name}
                 </h4>
                 <p className="text-xs text-[#e8d5b0]">{selectedOrigin.name}</p>
+              </div>
+            </div>
+
+            {/* Stance / Pose Picker */}
+            <div className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-2.5">
+              <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                <span className="font-semibold text-[#221d18]">Portrait Stance</span>
+                <span className="text-[#5c5243]">{activePoseMeta.name}</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {PROTAGONIST_POSES.map((pose) => {
+                  const selected = activePose === pose.id;
+                  const thumbUrl = getProtagonistPortraitUrl(equippedCostume.id, pose.id);
+                  return (
+                    <button
+                      key={pose.id}
+                      type="button"
+                      onClick={() => onSelectPose(pose.id)}
+                      title={pose.desc}
+                      className={`flex flex-col items-center gap-1 rounded-lg border p-1.5 text-center transition-colors ${
+                        selected
+                          ? "border-[#a46a10] bg-[#faf5ea] shadow-sm"
+                          : "border-[#d5c7ad] bg-[#e9dfca]/60 hover:border-[#a46a10]"
+                      }`}
+                    >
+                      <DaoImg
+                        src={thumbUrl}
+                        alt={pose.name}
+                        className="h-12 w-9 rounded border border-[#c9b99c] object-cover object-top"
+                      />
+                      <span
+                        className={`text-[10.5px] font-semibold leading-tight ${
+                          selected ? "text-[#a46a10]" : "text-[#5c5243]"
+                        }`}
+                      >
+                        {pose.name}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -294,15 +345,9 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <img
-                          src={costume.portraitUrl}
+                        <DaoImg
+                          src={getProtagonistPortraitUrl(costume.id, activePose)}
                           alt={costume.name}
-                          referrerPolicy="no-referrer"
-                          style={
-                            costume.portraitFilter
-                              ? { filter: costume.portraitFilter }
-                              : undefined
-                          }
                           className="h-16 w-12 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                         />
                         <div className="min-w-0">

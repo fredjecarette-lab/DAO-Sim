@@ -63,7 +63,6 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   const [outcome, setOutcome] = useState<BreakthroughOutcome | null>(null);
   const [perf, setPerf] = useState<BreakthroughPerformance | null>(null);
 
-  // Live while choosing; frozen once the attempt starts so the result screen doesn't shift.
   const [frozen, setFrozen] = useState<BreakthroughCheck | null>(null);
   const check = frozen ?? checkBreakthrough(game);
   const fromRealm = REALMS[check.targetRealmIndex - 1] ?? REALMS[0];
@@ -102,20 +101,42 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Breakthrough"
-      className="fixed inset-0 z-[75] flex flex-col bg-gradient-to-b from-[#0d0b14] via-[#1a1426] to-[#0d0b14] text-[#faf5ea]"
-      style={{ paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      className="dao-lacquer-backdrop fixed inset-0 z-[75] flex flex-col text-[#faf5ea]"
+      style={{
+        paddingTop: "env(safe-area-inset-top, 0px)",
+        paddingBottom: "env(safe-area-inset-bottom, 0px)",
+      }}
     >
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto px-4 py-4">
+      {/* Subtle Celestial Tribulation Array Watermark */}
+      <svg
+        viewBox="0 0 400 400"
+        aria-hidden="true"
+        className="anim-bagua-spin pointer-events-none fixed left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-[0.065]"
+      >
+        <circle cx="200" cy="200" r="180" fill="none" stroke="#e8b954" strokeWidth="1.2" strokeDasharray="8 6" />
+        <polygon points="200,28 368,295 32,295" fill="none" stroke="#e8b954" strokeWidth="1.2" />
+        <polygon points="200,372 368,105 32,105" fill="none" stroke="#7ee3bc" strokeWidth="1" />
+      </svg>
+
+      <div className="dao-scroll-dark anim-scroll-unroll relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#b9a6ff]">
-            Realm Breakthrough
-          </p>
+          <div className="flex items-center gap-2">
+            <span
+              className="rounded border border-[#d8ad4c]/60 bg-[#a46a10]/35 px-2 py-0.5 text-[11px] font-bold tracking-widest text-[#f4d17a]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              破境
+            </span>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#e8b954]">
+              Realm Breakthrough
+            </p>
+          </div>
           {(stage === "requirements" || stage === "result") && (
             <button
               type="button"
               aria-label="Close breakthrough"
               onClick={onClose}
-              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-[#cbbda2] hover:bg-white/5"
+              className="flex min-h-[42px] min-w-[42px] items-center justify-center rounded-lg border border-[#d8ad4c]/25 bg-[#1b1429]/80 text-[#e8d5b0] hover:border-[#e8b954]/60 hover:text-[#faf5ea]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -123,10 +144,12 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         </div>
 
         {stage === "requirements" && (
-          <div className="flex flex-1 flex-col gap-4">
-            <div className="text-center">
-              <p className="text-sm text-[#cbbda2]">{fromRealm.name}</p>
-              <ArrowRight className="mx-auto my-1 h-4 w-4 rotate-90 text-[#e8b954]" />
+          <div className="anim-panel-enter mt-2 flex flex-1 flex-col gap-4">
+            <div className="dao-lacquer-card relative rounded-2xl px-4 py-4 text-center">
+              <span aria-hidden="true" className="pointer-events-none absolute left-2 top-2 h-3 w-3 border-l-2 border-t-2 border-[#e8b954]/50" />
+              <span aria-hidden="true" className="pointer-events-none absolute right-2 top-2 h-3 w-3 border-r-2 border-t-2 border-[#e8b954]/50" />
+              <p className="text-xs font-medium text-[#cbbda2]">{fromRealm.name}</p>
+              <ArrowRight className="mx-auto my-1.5 h-4 w-4 rotate-90 text-[#e8b954]" />
               <h2
                 className="text-2xl font-semibold text-[#e8b954]"
                 style={{ fontFamily: "var(--font-display)" }}
@@ -135,17 +158,20 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               </h2>
             </div>
 
-            <section className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-[#cbbda2]">
-                Requirements
+            <section className="dao-lacquer-card rounded-xl p-4">
+              <h3
+                className="text-xs font-semibold uppercase tracking-wider text-[#e8b954]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Ascension Offerings
               </h3>
-              <ul className="mt-2 space-y-2 text-sm">
+              <ul className="mt-2.5 space-y-2 text-sm">
                 <li className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     {check.qiReady ? (
                       <CheckCircle2 className="h-4 w-4 text-[#7ee3bc]" />
                     ) : (
-                      <XCircle className="h-4 w-4 text-[#f0a3ad]" />
+                      <XCircle className="h-4 w-4 text-[#f3a8b2]" />
                     )}
                     Cultivation (Qi full)
                   </span>
@@ -159,7 +185,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                       {it.ok ? (
                         <CheckCircle2 className="h-4 w-4 text-[#7ee3bc]" />
                       ) : (
-                        <XCircle className="h-4 w-4 text-[#f0a3ad]" />
+                        <XCircle className="h-4 w-4 text-[#f3a8b2]" />
                       )}
                       {it.kind === "gear" ? it.name : `${it.name} ×${it.need}`}
                     </span>
@@ -185,7 +211,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onGoTo(missing.source)}
-                    className="mt-3 w-full rounded-lg border border-[#b9a6ff]/50 bg-[#b9a6ff]/10 px-3 py-2 text-xs font-semibold text-[#d9ceff]"
+                    className="btn-fate-mystic mt-3 w-full rounded-lg border border-[#d8ad4c]/45 bg-[#2a1f42] px-3 py-2 text-xs font-semibold text-[#f3e5c3]"
                   >
                     Missing {missing.kind === "gear" ? "artifact" : missing.name}: {where[missing.source]} →
                   </button>
@@ -198,7 +224,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               )}
             </section>
 
-            <section className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm">
+            <section className="dao-lacquer-card rounded-xl p-4 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-[#cbbda2]">Base success chance</span>
                 <span className="font-mono text-lg font-semibold tabular-nums text-[#e8b954]">
@@ -214,7 +240,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               </p>
             </section>
 
-            <div className="mt-auto space-y-2">
+            <div className="mt-auto space-y-2 pb-1">
               <button
                 type="button"
                 disabled={!check.ready}
@@ -222,7 +248,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   setFrozen(checkBreakthrough(game));
                   setStage("buildup");
                 }}
-                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#e8b954] bg-[#a46a10] px-4 py-3 text-base font-semibold text-[#fffaf0] disabled:cursor-not-allowed disabled:opacity-40"
+                className={`flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-[#e8b954] bg-[#a46a10] px-4 py-3 text-base font-semibold text-[#fffaf0] disabled:cursor-not-allowed disabled:opacity-40 ${
+                  check.ready ? "btn-breakthrough-ascend" : ""
+                }`}
               >
                 <Zap className="h-5 w-5" />
                 Begin Breakthrough
@@ -234,7 +262,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     setFrozen(checkBreakthrough(game));
                     resolve({ blocked: 0, missed: 0, skipped: true });
                   }}
-                  className="w-full py-2 text-xs text-[#cbbda2] underline-offset-2 hover:underline"
+                  className="w-full py-2 text-xs text-[#cbbda2] underline-offset-2 hover:text-[#faf5ea] hover:underline"
                 >
                   Let fate decide (skip the challenge, {BREAKTHROUGH_TUNING.skipPenalty}% chance)
                 </button>
@@ -245,16 +273,80 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
 
         {stage === "buildup" && (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 text-center">
-            <div className="relative h-40 w-40">
-              <div className="absolute inset-0 animate-spin rounded-full border-4 border-dashed border-[#e8b954]/60 [animation-duration:3s]" />
-              <div className="absolute inset-6 animate-spin rounded-full border-4 border-dotted border-[#b9a6ff]/70 [animation-direction:reverse] [animation-duration:2s]" />
-              <div className="absolute inset-0 flex items-center justify-center text-5xl">🧘</div>
+            <div className="relative flex h-44 w-44 items-center justify-center">
+              {/* Outer spinning Bagua Qi Ring */}
+              <svg
+                viewBox="0 0 160 160"
+                className="anim-wheel absolute inset-0 h-full w-full"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="72"
+                  fill="none"
+                  stroke="#e8b954"
+                  strokeWidth="2"
+                  strokeDasharray="10 6"
+                  opacity="0.75"
+                />
+                <circle
+                  cx="80"
+                  cy="80"
+                  r="56"
+                  fill="none"
+                  stroke="#7ee3bc"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                  opacity="0.8"
+                />
+              </svg>
+              {/* Serene SVG Daoist Cultivator & Lotus Formation (replaces emoji) */}
+              <svg
+                viewBox="0 0 96 96"
+                className="anim-lotus-pulse relative z-10 h-24 w-24 drop-shadow-[0_0_16px_rgba(232,185,84,0.45)]"
+                aria-hidden="true"
+              >
+                {/* Lotus Throne */}
+                <path
+                  d="M22 72 Q34 62 48 66 Q62 62 74 72 Q60 80 48 78 Q36 80 22 72 Z"
+                  fill="#1b7a58"
+                  stroke="#7ee3bc"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M30 70 Q40 58 48 62 Q56 58 66 70"
+                  fill="#299c72"
+                  stroke="#e8b954"
+                  strokeWidth="1.2"
+                />
+                {/* Cultivator Silhouette in Lotus Pose */}
+                <circle cx="48" cy="30" r="8" fill="#faf5ea" stroke="#e8b954" strokeWidth="1.5" />
+                <path
+                  d="M44 21 Q48 16 52 21"
+                  fill="none"
+                  stroke="#e8b954"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M34 56 C36 42, 41 39, 48 39 C55 39, 60 42, 62 56 L66 64 C56 68, 40 68, 30 64 Z"
+                  fill="#2a1f42"
+                  stroke="#e8b954"
+                  strokeWidth="1.6"
+                />
+                {/* Dantian Qi Core */}
+                <circle cx="48" cy="53" r="4" fill="#e8b954" />
+                <circle cx="48" cy="53" r="7.5" fill="none" stroke="#7ee3bc" strokeWidth="1.2" opacity="0.8" />
+              </svg>
             </div>
-            {BUILDUP_LINES.slice(0, buildLine + 1).map((line) => (
-              <p key={line} className="text-sm text-[#e8d5b0]">
-                {line}
-              </p>
-            ))}
+            <div className="space-y-1.5">
+              {BUILDUP_LINES.slice(0, buildLine + 1).map((line) => (
+                <p key={line} className="anim-panel-enter text-sm text-[#e8d5b0]">
+                  {line}
+                </p>
+              ))}
+            </div>
           </div>
         )}
 
@@ -282,24 +374,24 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         )}
 
         {stage === "result" && outcome && (
-          <div className="flex flex-1 flex-col gap-4">
+          <div className="anim-panel-enter flex flex-1 flex-col gap-4">
             {outcome.success ? (
               <>
-                <div className="pt-4 text-center">
-                  <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#7ee3bc]">
+                <div className="pt-3 text-center">
+                  <span className="inline-block rounded border border-[#36a67d]/50 bg-[#11241d] px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#7ee3bc]">
                     Breakthrough Success
-                  </p>
+                  </span>
                   <h2
-                    className="mt-2 text-3xl font-semibold text-[#e8b954]"
+                    className="mt-2.5 text-3xl font-semibold text-[#e8b954]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {gains.realm.name}
                   </h2>
                   <p className="mt-1 text-sm text-[#d9ceff]">{gains.realm.titlePrefix}</p>
                 </div>
-                <section className="rounded-xl border border-white/10 bg-white/5 p-4">
+                <section className="dao-lacquer-card rounded-xl p-4">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-[#cbbda2]">
-                    Stats increased
+                    Meridian Ascension
                   </h3>
                   <ul className="mt-2 space-y-1.5 text-sm">
                     {gains.stats.map((st) => (
@@ -314,7 +406,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     ))}
                   </ul>
                 </section>
-                <section className="rounded-xl border border-[#e8b954]/40 bg-[#e8b954]/10 p-4">
+                <section className="rounded-xl border border-[#e8b954]/45 bg-[#e8b954]/10 p-4">
                   <h3 className="text-xs font-semibold uppercase tracking-wide text-[#e8b954]">
                     Newly unlocked
                   </h3>
@@ -327,12 +419,12 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               </>
             ) : (
               <>
-                <div className="pt-4 text-center">
-                  <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#f0a3ad]">
+                <div className="pt-3 text-center">
+                  <span className="inline-block rounded border border-[#c23b4a]/55 bg-[#2a131b] px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-[#f3a8b2]">
                     Breakthrough Failed
-                  </p>
+                  </span>
                   <h2
-                    className="mt-2 text-2xl font-semibold text-[#faf5ea]"
+                    className="mt-2.5 text-2xl font-semibold text-[#faf5ea]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     Qi Backlash
@@ -341,8 +433,8 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     You remain at {REALMS[outcome.fromRealmIndex]?.name}. Recover and try again.
                   </p>
                 </div>
-                <section className="rounded-xl border border-[#f0a3ad]/40 bg-[#9e2433]/15 p-4 text-sm">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#f0a3ad]">
+                <section className="rounded-xl border border-[#c23b4a]/45 bg-[#2a131b]/80 p-4 text-sm">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#f3a8b2]">
                     Setback
                   </h3>
                   <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -355,7 +447,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 </section>
               </>
             )}
-            <section className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-[#cbbda2]">
+            <section className="dao-lacquer-inset rounded-xl p-3 text-xs text-[#cbbda2]">
               {perf?.skipped
                 ? `You let fate decide. Final chance: ${outcome.chance}%.`
                 : `Bolts withstood: ${perf?.blocked ?? 0}/${(perf?.blocked ?? 0) + (perf?.missed ?? 0)}. Final chance: ${outcome.chance}%.`}
@@ -363,7 +455,11 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="mt-auto min-h-[52px] w-full rounded-xl border border-[#e8b954] bg-[#a46a10] px-4 py-3 text-base font-semibold text-[#fffaf0]"
+              className={`mt-auto min-h-[52px] w-full rounded-xl border px-4 py-3 text-base font-semibold ${
+                outcome.success
+                  ? "btn-cosmic-gold"
+                  : "btn-cinnabar-sheen border-[#c23b4a] bg-[#9e2433] text-[#fff5f7]"
+              }`}
             >
               Continue
             </button>

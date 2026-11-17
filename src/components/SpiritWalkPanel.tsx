@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Compass, Footprints, Pause, Play, Sparkles } from "lucide-react";
-import { Companion, CostumeDef, SpiritWalkEncounter } from "../types/game";
+import { getProtagonistPortraitUrl } from "../data/gameData";
+import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 interface SpiritWalkPanelProps {
   walkSteps: number;
   protagonistName: string;
   protagonistCostume: CostumeDef;
+  protagonistPoseId?: ProtagonistPoseId;
   partyCompanions: Companion[];
   allCompanions: Companion[];
   activeEncounter: SpiritWalkEncounter | null;
@@ -19,6 +22,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   walkSteps,
   protagonistName,
   protagonistCostume,
+  protagonistPoseId,
   partyCompanions,
   allCompanions,
   activeEncounter,
@@ -53,7 +57,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
       <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
         {/* Animated Ink-Wash Moving Mountain Ridge Viewport */}
         <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f3ead8] via-[#e7dcc5] to-[#d6c6a6] sm:h-64">
-          {/* Subtle Sun / Moon Halo */}
+          {/* Subtle Sun / Moon Halo + Drifting Cloud Wisps */}
           <div
             className="pointer-events-none absolute right-10 top-6 h-16 w-16 rounded-full opacity-75"
             style={{
@@ -61,6 +65,15 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                 "radial-gradient(circle, rgba(232,185,84,0.65) 0%, rgba(232,185,84,0.12) 60%, transparent 75%)",
             }}
           />
+          <svg
+            viewBox="0 0 400 80"
+            preserveAspectRatio="none"
+            className="anim-mist pointer-events-none absolute inset-x-0 top-4 h-20 w-full opacity-45"
+            aria-hidden="true"
+          >
+            <ellipse cx="95" cy="30" rx="58" ry="10" fill="#faf5ea" />
+            <ellipse cx="265" cy="22" rx="72" ry="12" fill="#faf5ea" />
+          </svg>
 
           {/* Far Mountain Silhouette Layer */}
           <svg
@@ -168,10 +181,9 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           >
             {partyCompanions.slice(0, 2).map((comp) => (
               <div key={comp.id} className="flex flex-col items-center">
-                <img
+                <DaoImg
                   src={comp.portraitUrl}
                   alt={comp.name}
-                  referrerPolicy="no-referrer"
                   className="h-10 w-10 rounded-full border-2 border-[#e4dac4] object-cover object-top shadow-md"
                 />
                 <span className="mt-0.5 rounded bg-[#1f1a15]/80 px-1.5 py-0.5 text-[9px] font-semibold text-[#faf5ea]">
@@ -182,16 +194,10 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
 
             <div className="flex flex-col items-center">
               <div className="relative">
-                <img
-                  src={protagonistCostume.portraitUrl}
+                <DaoImg
+                  src={getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId)}
                   alt={protagonistName}
-                  referrerPolicy="no-referrer"
                   className="h-14 w-14 rounded-full border-2 border-[#e8b954] object-cover object-top shadow-lg"
-                  style={
-                    protagonistCostume.portraitFilter
-                      ? { filter: protagonistCostume.portraitFilter }
-                      : undefined
-                  }
                 />
                 <span
                   aria-hidden="true"
@@ -219,8 +225,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               onClick={() => setAutoStroll((prev) => !prev)}
               className={`flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 autoStroll
-                  ? "border-[#593b8b] bg-[#593b8b] text-white hover:bg-[#472e70]"
-                  : "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18] hover:border-[#a46a10]"
+                  ? "btn-fate-mystic border-[#593b8b] bg-[#593b8b] text-white hover:bg-[#472e70]"
+                  : "btn-amber-sheen border-[#c9b99c] bg-[#f1e9d7] text-[#221d18] hover:border-[#a46a10]"
               }`}
             >
               {autoStroll ? (
@@ -240,7 +246,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               type="button"
               disabled={Boolean(activeEncounter)}
               onClick={onStride}
-              className="flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-jade-sheen flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>Stride Forward</span>
@@ -251,13 +257,12 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
 
       {/* Active Ridge Encounter Card */}
       {activeEncounter && (
-        <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="anim-panel-enter rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
             {encounterSpeaker && (
-              <img
+              <DaoImg
                 src={encounterSpeaker.portraitUrl}
                 alt={encounterSpeaker.name}
-                referrerPolicy="no-referrer"
                 className="h-16 w-16 shrink-0 rounded-xl border border-[#c9b99c] object-cover object-top"
               />
             )}

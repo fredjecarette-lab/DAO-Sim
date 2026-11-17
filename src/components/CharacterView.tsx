@@ -1,5 +1,5 @@
 import React from "react";
-import { Sparkles, Award, ArrowUpRight, Lock, Map as MapIcon } from "lucide-react";
+import { Sparkles, Award, ArrowUpRight, Lock, Map as MapIcon, RefreshCw } from "lucide-react";
 import {
   REALMS,
   TECHNIQUES,
@@ -15,6 +15,7 @@ import {
   getInsightRefineCost,
 } from "../data/skillsAndQuests";
 import { REALM_UNLOCK_ROADMAP } from "../data/storyQuests";
+import { CITIES } from "../data/worldData";
 import { SkillTreeCanvas } from "./SkillTreeCanvas";
 
 /** Placeholder element styling for technique cards (glyph + colours). */
@@ -47,8 +48,12 @@ interface CharacterViewProps {
   boughtInsight: number;
   skills: Record<string, number>;
   activeTechniqueId: string;
+  unlockedTechniques?: string[];
   techniqueMastery: Record<string, number>;
   scriptureTowerLevel: number;
+  samsaraCount?: number;
+  daoMarks?: number;
+  onOpenSamsara?: () => void;
   onSelectTechnique: (techId: string) => void;
   onTemperMeridian: () => void;
   onUpgradeSkill: (skillId: string) => void;
@@ -66,8 +71,12 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
   boughtInsight,
   skills,
   activeTechniqueId,
+  unlockedTechniques = [],
   techniqueMastery,
   scriptureTowerLevel,
+  samsaraCount = 0,
+  daoMarks = 0,
+  onOpenSamsara,
   onSelectTechnique,
   onTemperMeridian,
   onUpgradeSkill,
@@ -85,6 +94,8 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
     { id: "techniques", label: "Techniques" },
     { id: "unlocks", label: "Unlocks" },
   ];
+
+  const unlockedKeystones = DAO_KEYSTONES.filter((ks) => totalSkillRanks >= ks.reqRanks).length;
 
   return (
     <div className="space-y-4">
@@ -106,13 +117,13 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
       </div>
 
       {subView === "profile" && (
-        <div className="space-y-4">
+        <div className="anim-panel-enter space-y-4">
           {profilePanel}
           {nextUnlock && (
             <button
               type="button"
               onClick={() => onChangeSubView("unlocks")}
-              className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2.5 text-left text-xs"
+              className="btn-amber-sheen flex w-full items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2.5 text-left text-xs hover:border-[#a46a10]"
             >
               <span className="flex items-center gap-2 text-[#5c5243]">
                 <MapIcon className="h-3.5 w-3.5 text-[#a46a10]" />
@@ -121,11 +132,38 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
               <span className="font-semibold text-[#a46a10]">View →</span>
             </button>
           )}
+          {onOpenSamsara && (
+            <button
+              type="button"
+              onClick={onOpenSamsara}
+              className="btn-cosmic-samsara flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-xs"
+            >
+              <span className="flex items-center gap-2.5 text-[#e6dcf8]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/55 bg-[#120d1d]">
+                  <RefreshCw className="anim-wheel h-3.5 w-3.5 text-[#e8b954]" />
+                </span>
+                <span>
+                  <span className="mr-1.5 rounded border border-[#c23b4a]/80 bg-[#9e2433]/85 px-1.5 py-px text-[10px] font-bold text-[#fff5f7]">
+                    輪迴
+                  </span>
+                  Samsara Wheel · <strong className="text-[#faf5ea]">Cycle {samsaraCount + 1}</strong>
+                  {daoMarks > 0 && (
+                    <span className="ml-1.5 font-mono text-[11px] font-semibold text-[#e8b954]">
+                      ({daoMarks} Dao Marks)
+                    </span>
+                  )}
+                </span>
+              </span>
+              <span className="font-semibold text-[#e8b954]">
+                {realmIndex >= 7 ? "Reincarnate →" : "Preview →"}
+              </span>
+            </button>
+          )}
         </div>
       )}
 
       {subView === "skills" && (
-        <div className="space-y-4">
+        <div className="anim-panel-enter space-y-4">
           <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -144,7 +182,10 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                   <span className="font-mono font-semibold tabular-nums text-[#221d18]">
                     {totalSkillRanks} / {maxSkillRanks}
                   </span>{" "}
-                  Ranks
+                  Ranks · Keystones:{" "}
+                  <span className="font-mono font-semibold tabular-nums text-[#a46a10]">
+                    {unlockedKeystones}/{DAO_KEYSTONES.length}
+                  </span>
                 </p>
                 <p className="mt-1 text-[11px] text-[#5c5243]">
                   <strong className="text-[#1b7a58]">Why upgrade:</strong> Each rank permanently boosts Qi speed, combat damage, pill potency, or crafting yields.
@@ -155,7 +196,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                 type="button"
                 disabled={stones < insightRefineCost}
                 onClick={onRefineInsight}
-                className="flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-[#fffaf0] transition-colors hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
+                className="btn-amber-sheen flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-[#fffaf0] transition-colors hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Refine +1 Insight ({insightRefineCost.toLocaleString()} Stones)</span>
@@ -227,7 +268,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
       )}
 
       {subView === "techniques" && (
-        <div className="space-y-4">
+        <div className="anim-panel-enter space-y-4">
           <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -253,7 +294,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                 type="button"
                 disabled={stones < meridianCost}
                 onClick={onTemperMeridian}
-                className="flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                className="btn-jade-sheen flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 <span>Temper ({meridianCost} Stones)</span>
@@ -277,7 +318,12 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {TECHNIQUES.map((tech) => {
                 const isActive = tech.id === activeTechniqueId;
+                const cityName = tech.cityExclusive
+                  ? CITIES.find((c) => c.id === tech.cityExclusive)?.name ?? "City Hall"
+                  : null;
+                const cityLearned = !tech.cityExclusive || unlockedTechniques.includes(tech.id);
                 const unlocked =
+                  cityLearned &&
                   realmIndex >= tech.unlockRealm &&
                   scriptureTowerLevel >= tech.unlockTowerLevel;
                 const el = ELEMENT_STYLE[tech.element ?? "Earth"];
@@ -405,7 +451,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                           isActive
                             ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
                             : unlocked
-                            ? "border-[#c9b99c] bg-[#faf5ea] text-[#221d18] hover:border-[#a46a10]"
+                            ? "btn-jade-sheen border-[#c9b99c] bg-[#faf5ea] text-[#221d18] hover:border-[#a46a10]"
                             : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-80"
                         }`}
                       >
@@ -413,6 +459,8 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                           ? "Cultivating now"
                           : unlocked
                           ? "Cultivate this"
+                          : !cityLearned && cityName
+                          ? `Learn in ${cityName}`
                           : realmIndex < tech.unlockRealm
                           ? `Requires ${REALMS[tech.unlockRealm]?.name ?? `Realm ${tech.unlockRealm + 1}`} · Tower Lv.${tech.unlockTowerLevel}`
                           : `Requires Tower Lv.${tech.unlockTowerLevel}`}
@@ -427,7 +475,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
       )}
 
       {subView === "unlocks" && (
-        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="anim-panel-enter rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
           <h3
             className="text-sm font-semibold text-[#221d18]"
             style={{ fontFamily: "var(--font-display)" }}

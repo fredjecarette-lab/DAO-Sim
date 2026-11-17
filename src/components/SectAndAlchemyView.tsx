@@ -10,7 +10,9 @@ import {
 import {
   BuildingHeader,
   BuildingUpgradesPanel,
+  InnerPavilionPanel,
   LibraryPanel,
+  ShadowHallPanel,
   SoilUpgradesSection,
   TrainingGroundsPanel,
 } from "./SectBuildingPanels";
@@ -26,7 +28,11 @@ import {
   SectStyleId,
   StewardStationId,
 } from "../types/game";
-import { InteractiveSectMap, BUILDING_ART } from "./InteractiveSectMap";
+import {
+  InteractiveSectMap,
+  BUILDING_ART,
+  BuildingVectorIcon,
+} from "./InteractiveSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard } from "./JobProgressCard";
 import { JobStation, TimedJob } from "../data/timedActions";
@@ -36,6 +42,7 @@ import {
   GatherPanel,
   ScrollsPanel,
 } from "./CraftingAndGatheringView";
+import { DaoImg } from "./DaoImg";
 
 /** Sect screens: "city" is the map; every other value is a building's own screen. */
 export type SectSubView =
@@ -106,6 +113,8 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   martial_arena: [{ id: "train", label: "Train" }],
   spirit_vein: [{ id: "gather", label: "Gather" }],
   grand_gate: [{ id: "gate", label: "Gate" }],
+  jade_pavilion: [{ id: "sanctuary", label: "Sanctuary" }],
+  shadow_hall: [{ id: "network", label: "Network" }],
 };
 
 interface SectAndAlchemyViewProps {
@@ -152,8 +161,11 @@ interface SectAndAlchemyViewProps {
   onSalvageGear: (uid: string) => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
-  onTriggerSamsara: (heirloomUid?: string) => void;
+  onOpenSamsara: () => void;
   onAdvanceCompanionBondQuest: (companionId: string) => void;
+  onOpenPavilion?: () => void;
+  onOpenExpeditions?: (view: "raids" | "fame") => void;
+  onSeekRumor?: () => void;
 }
 
 function renderElixirEmblem(tone: "jade" | "gold" | "demon" | "violet") {
@@ -245,7 +257,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
   return (
-    <div className="space-y-3">
+    <div className="anim-panel-enter space-y-3">
       <div className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2 text-xs text-[#5c5243]">
         <strong className="text-[#a46a10]">Sect Map:</strong> Tap a building to enter it. Each building has its own activity and an Upgrades tab.
       </div>
@@ -270,7 +282,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
         <div className="mt-1 divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
           {BUILDINGS.map((b) => {
             const lvl = buildings[b.id] ?? 0;
-            const art = BUILDING_ART[b.id] ?? BUILDING_ART.spirit_vein;
+            const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
             const station = stationOf[b.id];
             const working = station ? busyStations.has(station as JobStation) : false;
             const status =
@@ -292,13 +304,11 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                 onClick={() => onOpenBuilding(b.id)}
                 className="flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left hover:bg-[#f4ecdb]"
               >
-                <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#e7dcc4]">
-                  <img
-                    src={art.src}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    style={{ objectPosition: art.objectPos ?? "center", filter: lvl === 0 ? "grayscale(70%)" : undefined }}
-                    className="h-full w-full object-cover"
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c9b99c] bg-[#efe7d6]">
+                  <BuildingVectorIcon
+                    buildingId={b.id}
+                    dimmed={!usable}
+                    className="h-8 w-8"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -378,8 +388,11 @@ const BuildingScreen: React.FC<
   onSalvageGear,
   onScribeScroll,
   onUseUtilityScroll,
-  onTriggerSamsara,
+  onOpenSamsara,
   onAdvanceCompanionBondQuest,
+  onOpenPavilion,
+  onOpenExpeditions,
+  onSeekRumor,
   buildingId,
   initialTab,
   onBack,
@@ -398,7 +411,7 @@ const BuildingScreen: React.FC<
   const openUpgrades = () => setTab("upgrades");
 
   return (
-    <div className="space-y-3">
+    <div className="anim-panel-enter space-y-3">
       <BuildingHeader
         buildingId={buildingId}
         level={level}
@@ -493,10 +506,9 @@ const BuildingScreen: React.FC<
                     className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#9ecdb9] bg-[#faf5ea] px-3 py-2"
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <img
+                      <DaoImg
                         src={cm.portraitUrl}
                         alt={cm.companionName}
-                        referrerPolicy="no-referrer"
                         className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                       />
                       <div className="min-w-0">
@@ -510,7 +522,7 @@ const BuildingScreen: React.FC<
                       type="button"
                       disabled={!cm.canComplete}
                       onClick={() => onAdvanceCompanionBondQuest(cm.companionId)}
-                      className="min-h-[34px] shrink-0 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                      className={`min-h-[34px] shrink-0 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45 ${cm.canComplete ? "btn-jade-sheen" : ""}`}
                     >
                       {cm.canComplete ? "Deliver Elixir" : "Pending"}
                     </button>
@@ -547,12 +559,12 @@ const BuildingScreen: React.FC<
 
                 const toneButton =
                   pill.tone === "jade"
-                    ? "border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
+                    ? "btn-jade-sheen border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
                     : pill.tone === "gold"
-                    ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
+                    ? "btn-amber-sheen border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
                     : pill.tone === "violet"
-                    ? "border-[#593b8b] bg-[#593b8b] text-[#faf7ff] hover:bg-[#472e70]"
-                    : "border-[#9e2433] bg-[#9e2433] text-[#fff5f7] hover:bg-[#801c28]";
+                    ? "btn-fate-mystic border-[#593b8b] text-[#faf7ff]"
+                    : "btn-cinnabar-sheen border-[#9e2433] bg-[#9e2433] text-[#fff5f7] hover:bg-[#801c28]";
 
                 return (
                   <div
@@ -589,7 +601,7 @@ const BuildingScreen: React.FC<
                         type="button"
                         disabled={!canBrew}
                         onClick={() => onBrewPill(pill.key)}
-                        className="min-h-[42px] whitespace-nowrap rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-4 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:bg-[#e7dcc4] disabled:cursor-not-allowed disabled:opacity-45"
+                        className={`min-h-[42px] whitespace-nowrap rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-4 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:bg-[#e7dcc4] disabled:cursor-not-allowed disabled:opacity-45 ${canBrew ? "btn-amber-sheen" : ""}`}
                       >
                         Brew
                       </button>
@@ -598,7 +610,7 @@ const BuildingScreen: React.FC<
                           type="button"
                           disabled={owned <= 0}
                           onClick={() => onConsumePill(pill.key)}
-                          className={`min-h-[42px] whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${toneButton}`}
+                          className={`min-h-[42px] whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${owned > 0 ? toneButton : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654]"}`}
                         >
                           Consume
                         </button>
@@ -648,6 +660,7 @@ const BuildingScreen: React.FC<
             companions={companions}
             protagonistName={game.protagonist.name}
             stewardActive={Boolean(game.stewards.workshop)}
+            unlockedRecipes={game.unlockedRecipes}
             commissions={forgeCommissions}
             onFulfillCommission={onAdvanceCompanionBondQuest}
             onUpgradeForgeHouse={openUpgrades}
@@ -695,7 +708,7 @@ const BuildingScreen: React.FC<
       )}
 
       {buildingId === "scripture_tower" && tab === "codex" && (
-        <CompendiumAndSamsaraPanel game={game} onTriggerSamsara={onTriggerSamsara} />
+        <CompendiumAndSamsaraPanel game={game} onOpenSamsara={onOpenSamsara} />
       )}
 
       {buildingId === "martial_arena" && tab === "train" && (
@@ -720,13 +733,30 @@ const BuildingScreen: React.FC<
             type="button"
             disabled={arrivedVisitorsCount === 0}
             onClick={onVisitGate}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45"
+            className={`mt-3 flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45 ${arrivedVisitorsCount > 0 ? "btn-cinnabar-sheen" : ""}`}
           >
             {arrivedVisitorsCount > 0
               ? `Greet ${arrivedVisitorsCount} visitor${arrivedVisitorsCount > 1 ? "s" : ""}`
               : "No visitors waiting"}
           </button>
         </section>
+      )}
+
+      {buildingId === "jade_pavilion" && tab === "sanctuary" && (
+        <InnerPavilionPanel
+          game={game}
+          onOpenUpgrades={openUpgrades}
+          onOpenPavilion={onOpenPavilion}
+        />
+      )}
+
+      {buildingId === "shadow_hall" && tab === "network" && (
+        <ShadowHallPanel
+          game={game}
+          onOpenUpgrades={openUpgrades}
+          onOpenExpeditions={onOpenExpeditions}
+          onSeekRumor={onSeekRumor}
+        />
       )}
     </div>
   );

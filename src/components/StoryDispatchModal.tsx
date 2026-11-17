@@ -1,6 +1,7 @@
 import React from "react";
 import { ScrollText, X } from "lucide-react";
 import { Companion, StoryDispatchEvent } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 interface StoryDispatchModalProps {
   dispatch: StoryDispatchEvent | null;
@@ -28,14 +29,13 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
       aria-modal="true"
       aria-label={dispatch.title}
     >
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#c9b99c] bg-[#faf5ea] shadow-xl">
+      <div className="anim-scroll-unroll w-full max-w-lg overflow-hidden rounded-2xl border border-[#c9b99c] bg-[#faf5ea] shadow-xl">
         <div className="flex items-start justify-between gap-3 border-b border-[#e4dac4] bg-[#f1e9d7] px-5 py-3.5">
           <div className="flex min-w-0 items-center gap-3">
             {speaker ? (
-              <img
+              <DaoImg
                 src={speaker.portraitUrl}
                 alt={speaker.name}
-                referrerPolicy="no-referrer"
                 className="h-12 w-12 shrink-0 rounded-xl border border-[#a46a10] object-cover object-top"
               />
             ) : (
@@ -83,7 +83,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => onResolve(dispatch.id, idx)}
-                  className="min-h-[44px] w-full rounded-xl border border-[#d5c7ad] bg-[#f4ede0] px-4 py-2.5 text-left text-xs transition-colors hover:border-[#a46a10] hover:bg-[#faf5ea]"
+                  className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#d5c7ad] bg-[#f4ede0] px-4 py-2.5 text-left text-xs transition-colors hover:border-[#a46a10] hover:bg-[#faf5ea]"
                 >
                   <span className={`font-semibold ${toneClass}`}>{ch.tag}</span>
                 </button>

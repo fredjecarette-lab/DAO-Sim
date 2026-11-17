@@ -1,6 +1,9 @@
 import React from "react";
 import { Shirt, Hammer } from "lucide-react";
-import { AlignmentInfo, CostumeDef, OriginDef, Realm } from "../types/game";
+import { getProtagonistPortraitUrl } from "../data/gameData";
+import { AlignmentInfo, CostumeDef, OriginDef, ProtagonistPoseId, Realm } from "../types/game";
+import { useAnimatedNumber } from "./RewardFlyOverlay";
+import { DaoImg } from "./DaoImg";
 
 interface StatusPanelProps {
   realm: Realm;
@@ -19,6 +22,7 @@ interface StatusPanelProps {
   protagonistName: string;
   origin: OriginDef;
   costume: CostumeDef;
+  poseId?: ProtagonistPoseId;
   insightPoints?: number;
   activeDomainsCount?: number;
   equippedGearSummary?: string;
@@ -45,6 +49,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
   protagonistName,
   origin,
   costume,
+  poseId,
   insightPoints = 0,
   activeDomainsCount = 0,
   equippedGearSummary,
@@ -53,6 +58,9 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
   onOpenCreator,
   onOpenForge,
 }) => {
+  const portraitUrl = getProtagonistPortraitUrl(costume.id, poseId);
+  const displayQi = useAnimatedNumber(Math.floor(qi), 420);
+  const displayStones = useAnimatedNumber(Math.floor(stones), 460);
   const qiPct = Math.min(100, (qi / realm.maxQi) * 100);
   const maxMorality = Math.max(50, righteous + demon);
   const rightPct = Math.min(100, (righteous / maxMorality) * 100);
@@ -75,18 +83,20 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             type="button"
             onClick={onOpenCreator}
             title="Customize Protagonist & Wardrobe"
-            className="h-10 w-8 shrink-0 overflow-hidden rounded-lg border-2 bg-[#f1e9d7]"
+            className="relative block h-10 w-8 shrink-0 overflow-hidden rounded-lg border-2 bg-[#f1e9d7]"
             style={{ borderColor: costume.accentColor || "#a46a10" }}
           >
-            <img
-              src={costume.portraitUrl}
+            <DaoImg
+              src={portraitUrl}
               alt={protagonistName}
-              referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top"
-              style={
-                costume.portraitFilter
-                  ? { filter: costume.portraitFilter }
-                  : undefined
+              fallback={
+                <span
+                  className="flex h-full w-full items-center justify-center bg-[#26211c] text-[11px] font-bold text-[#e8b954]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {protagonistName.slice(0, 1)}
+                </span>
               }
             />
           </button>
@@ -98,7 +108,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
                 · {alignment.label}
               </span>
             </div>
-            <div className="mt-1 flex items-center gap-2">
+            <div data-reward-target="qi" className="mt-1 flex items-center gap-2 rounded-md px-0.5">
               <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#dfd5be] sm:w-36">
                 <div
                   className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
@@ -106,7 +116,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
                 />
               </div>
               <span className="font-mono text-[10px] tabular-nums text-[#5c5243]">
-                {Math.floor(qi).toLocaleString()}/{realm.maxQi.toLocaleString()} Qi (+
+                {displayQi.toLocaleString()}/{realm.maxQi.toLocaleString()} Qi (+
                 {qiPerSec.toFixed(1)}/s)
               </span>
             </div>
@@ -120,7 +130,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               {playerPower.toLocaleString()}
             </span>
           </div>
-          <div>
+          <div data-reward-target="insight" className="rounded-md px-1 py-0.5">
             <span className="text-[#5c5243]">Insight </span>
             <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
               {insightPoints}
@@ -139,18 +149,20 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             type="button"
             onClick={onOpenCreator}
             title="Customize Protagonist & Wardrobe"
-            className="group relative h-16 w-12 shrink-0 overflow-hidden rounded-xl border-2 bg-[#f1e9d7] transition-transform hover:scale-[1.03]"
+            className="group relative block h-16 w-12 shrink-0 overflow-hidden rounded-xl border-2 bg-[#f1e9d7] transition-transform hover:scale-[1.03]"
             style={{ borderColor: costume.accentColor || "#a46a10" }}
           >
-            <img
-              src={costume.portraitUrl}
+            <DaoImg
+              src={portraitUrl}
               alt={protagonistName}
-              referrerPolicy="no-referrer"
               className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
-              style={
-                costume.portraitFilter
-                  ? { filter: costume.portraitFilter }
-                  : undefined
+              fallback={
+                <span
+                  className="flex h-full w-full items-center justify-center bg-[#26211c] text-base font-bold text-[#e8b954]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {protagonistName.slice(0, 1)}
+                </span>
               }
             />
           </button>
@@ -185,7 +197,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
           <div>
             <p className="text-[11px] text-[#5c5243]">Spirit Stones</p>
             <p className="font-mono text-base font-semibold tabular-nums text-[#a46a10]">
-              {Math.floor(stones).toLocaleString()}
+              {displayStones.toLocaleString()}
               {stonesPerSec > 0 && (
                 <span className="ml-1 text-[11px] font-normal text-[#1b7a58]">
                   +{stonesPerSec.toFixed(1)}/s
@@ -217,7 +229,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
       </div>
 
       {/* Spirit Qi Meter */}
-      <div className="mt-3.5">
+      <div data-reward-target="qi" className="mt-3.5 rounded-lg">
         <div className="mb-1 flex items-center justify-between text-xs">
           <span className="text-[#5c5243]">
             Spirit Qi{" "}
@@ -226,7 +238,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             </span>
           </span>
           <span className="font-mono font-medium tabular-nums text-[#221d18]">
-            {Math.floor(qi).toLocaleString()} / {realm.maxQi.toLocaleString()}
+            {displayQi.toLocaleString()} / {realm.maxQi.toLocaleString()}
           </span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full border border-[#d5c7ad] bg-[#dfd5be]">
@@ -274,7 +286,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
         <span>
           Path: <span className={`font-semibold ${alignmentColor}`}>{alignment.label}</span>
         </span>
-        <span className="text-[11px] text-[#5c5243]">
+        <span data-reward-target="insight" className="rounded px-1 text-[11px] text-[#5c5243]">
           Insight:{" "}
           <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
             {insightPoints}

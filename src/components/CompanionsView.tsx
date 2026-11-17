@@ -7,8 +7,6 @@ import {
   Sparkles,
   Heart,
   Moon,
-  ChevronDown,
-  ChevronUp,
   ChevronLeft,
   ChevronRight,
   Check,
@@ -56,6 +54,8 @@ import {
   SectPulseEvent,
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
+import { COMPANION_ART_SETS } from "../data/companionIllustrations";
+import { DaoImg } from "./DaoImg";
 
 export type CompSubTab = "roster" | "pavilion" | "pulse";
 export type RosterFilter = "visitors" | "active" | "upcoming" | "domains";
@@ -177,8 +177,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const [realmFilter, setRealmFilter] = useState<string>("all");
   const [genderFilter, setGenderFilter] = useState<"all" | "female" | "male">("all");
   const [showFilters, setShowFilters] = useState(false);
-  const [expandedLore, setExpandedLore] = useState<Record<string, boolean>>({});
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [poseToggleIdx, setPoseToggleIdx] = useState<Record<string, number>>({});
   const [now, setNow] = useState(() => Date.now());
 
   const livingEvents: SectPulseEvent[] = gameState.livingEvents;
@@ -597,13 +596,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               {(openCompanion ? [openCompanion] : filteredCompanions).map((c) => {
                 const isActiveChat = activeChatId === c.id;
                 const isOpen = openCompanion?.id === c.id;
-                const imgFailed = failedImages[c.id];
                 const corruptionPct = ((c.corruption + 100) / 200) * 100;
                 const mentorReady = canMentor || c.awe >= 40;
                 const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);
                 const rStatus = realmStatus[c.homeRealmId];
                 const domainOpen = rStatus === "allied" || rStatus === "dominated";
-                const loreOpen = Boolean(expandedLore[c.id]);
 
                 const arrivalInfo = getCompanionArrivalInfo(
                   c,
@@ -709,30 +706,47 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         onClick={isOpen ? undefined : () => setOpenId(c.id)}
                       >
                         <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#f1e9d7]">
-                          {!imgFailed ? (
-                            <img
-                              src={c.portraitUrl}
-                              alt={c.name}
-                              referrerPolicy="no-referrer"
-                              onError={() =>
-                                setFailedImages((prev) => ({
-                                  ...prev,
-                                  [c.id]: true,
-                                }))
-                              }
-                              className="h-full w-full object-cover object-top"
-                            />
-                          ) : (
-                            <div
-                              className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#faf5ea]"
-                              style={{
-                                backgroundColor: c.bg,
-                                fontFamily: "var(--font-display)",
-                              }}
-                            >
-                              {c.name.slice(0, 2)}
-                            </div>
-                          )}
+                          {(() => {
+                            const artList = COMPANION_ART_SETS[c.id] ?? [c.portraitUrl];
+                            const idx = (poseToggleIdx[c.id] ?? 0) % artList.length;
+                            const activePortrait = artList[idx] ?? c.portraitUrl;
+                            return (
+                              <>
+                                <DaoImg
+                                  src={activePortrait}
+                                  alt={c.name}
+                                  className="h-full w-full object-cover object-top"
+                                  fallback={
+                                    <div
+                                      className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#faf5ea]"
+                                      style={{
+                                        backgroundColor: c.bg,
+                                        fontFamily: "var(--font-display)",
+                                      }}
+                                    >
+                                      {c.name.slice(0, 2)}
+                                    </div>
+                                  }
+                                />
+                                {isOpen && artList.length > 1 && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setPoseToggleIdx((prev) => ({
+                                        ...prev,
+                                        [c.id]: (prev[c.id] ?? 0) + 1,
+                                      }));
+                                    }}
+                                    title="Flip companion look / pose"
+                                    className="absolute bottom-1 right-1 rounded bg-black/65 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#f4d898] backdrop-blur-sm hover:bg-black/85"
+                                  >
+                                    {idx + 1}/{artList.length}
+                                  </button>
+                                )}
+                              </>
+                            );
+                          })()}
                         </div>
 
                         <div className="min-w-0 flex-1">
@@ -850,27 +864,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
                       {/* Background, Likes & Secrets (History tab) */}
                       {isOpen && pageTab === "history" && (
-                      <div className="px-4">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpandedLore((prev) => ({
-                              ...prev,
-                              [c.id]: !prev[c.id],
-                            }))
-                          }
-                          className="mb-2.5 flex w-full items-center justify-between rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-1.5 text-[11px] font-semibold text-[#4a4033] hover:border-[#b39c74] hover:text-[#221d18]"
-                        >
-                          <span>Background, Likes &amp; Secrets</span>
-                          {loreOpen ? (
-                            <ChevronUp className="h-3.5 w-3.5" />
-                          ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
-                          )}
-                        </button>
-
-                        {loreOpen && (
-                          <div className="mb-3 space-y-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-[11px] leading-relaxed text-[#383028]">
+                        <div className="px-4 pb-3">
+                          <h4 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#5c5243]">
+                            Background, Likes &amp; Secrets
+                          </h4>
+                          <div className="space-y-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-[11px] leading-relaxed text-[#383028]">
                             {c.backstory && (
                               <p>
                                 <span className="font-semibold text-[#a46a10]">
@@ -928,8 +926,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               </p>
                             )}
                           </div>
-                        )}
-                      </div>
+                        </div>
                       )}
 
                       {/* QUESTS TAB */}
@@ -1561,16 +1558,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                   className="flex items-start gap-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3"
                 >
                   <div className="flex shrink-0 -space-x-2">
-                    <img
+                    <DaoImg
                       src={pair.a.portraitUrl}
                       alt={pair.a.name}
-                      referrerPolicy="no-referrer"
                       className="h-9 w-9 rounded-full border-2 border-[#faf5ea] object-cover object-top"
                     />
-                    <img
+                    <DaoImg
                       src={pair.b.portraitUrl}
                       alt={pair.b.name}
-                      referrerPolicy="no-referrer"
                       className="h-9 w-9 rounded-full border-2 border-[#faf5ea] object-cover object-top"
                     />
                   </div>

@@ -55,32 +55,8 @@ export const SCENE_BACKDROPS = {
   dragon: "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg",
 } as const;
 
-// Alternate portrait pairings so key companions swap distinct illustrated portraits across moods
-const ALT_PORTRAITS: Record<string, Partial<Record<CharacterIllustrationMood, string>>> = {
-  shenlian: {
-    pavilion: "/src/assets/images/portrait_shen_lian_1794841688556.jpg",
-    candlelight: "/src/assets/images/portrait_shen_lian_1794841688556.jpg",
-  },
-  ruoxi: {
-    arena: "/src/assets/images/portrait_bai_ruoxi_1794841689504.jpg",
-    candlelight: "/src/assets/images/portrait_bai_ruoxi_1794841689504.jpg",
-  },
-  qingcheng: {
-    pavilion: "/src/assets/images/portrait_gu_qingcheng_1794841690972.jpg",
-  },
-  xinglan: {
-    pavilion: "/src/assets/images/companion_qingcheng_gufeng_1794842364919.jpg",
-  },
-  waner: {
-    candlelight: "/src/assets/images/portrait_ye_waner_1794841688090.jpg",
-  },
-  chiyue: {
-    pavilion: "/src/assets/images/companion_waner_gufeng_1794842362941.jpg",
-  },
-  duguxue: {
-    arena: "/src/assets/images/char_duguxue_bloodsword_1794843154412.jpg",
-  },
-};
+// Alternate portrait overrides (cleared so only cohesive gufeng art is shown)
+const ALT_PORTRAITS: Record<string, Partial<Record<CharacterIllustrationMood, string>>> = {};
 
 export function getDefaultMoodForCompanion(c: Companion): CharacterIllustrationMood {
   if (c.affection >= 65) return "candlelight";
@@ -158,15 +134,95 @@ export function getCharacterIllustrationSet(c: Companion): IllustrationVariant[]
 }
 
 /**
- * Extra illustrations per companion for the chat screen. Empty for now — when real
- * art exists, list image URLs here (e.g. `shenlian: ["/src/assets/images/a.jpg", ...]`)
- * and the chat screen will rotate through them each time the companion is opened.
+ * Multi-pose & alternate-outfit illustrations per companion for dialogue and profile previews.
+ * Index 0 is the companion's primary portrait; subsequent entries are alternate poses/outfits.
  */
-export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {};
+export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
+  linyue: [
+    "/src/assets/images/char_linyue_base_1794906396551.jpg",
+    "/src/assets/images/char_linyue_alt1_1794906626971.jpg",
+  ],
+  waner: [
+    "/src/assets/images/char_waner_base_1794906402409.jpg",
+    "/src/assets/images/char_waner_alt1_1794906627171.jpg",
+  ],
+  qingxue: [
+    "/src/assets/images/char_qingxue_base_1794906492930.jpg",
+    "/src/assets/images/char_qingxue_alt1_1794906631592.jpg",
+  ],
+  shenlian: [
+    "/src/assets/images/char_shenlian_base_1794906494588.jpg",
+    "/src/assets/images/char_shenlian_alt1_1794906628206.jpg",
+  ],
+  ruoxi: [
+    "/src/assets/images/char_ruoxi_base_1794906494014.jpg",
+    "/src/assets/images/char_ruoxi_alt1_1794906630066.jpg",
+  ],
+  qingcheng: [
+    "/src/assets/images/char_qingcheng_base_1794906496558.jpg",
+    "/src/assets/images/char_qingcheng_alt1_1794906632189.jpg",
+  ],
+  sutang: [
+    "/src/assets/images/char_sutang_base_1794906497247.jpg",
+    "/src/assets/images/char_sutang_alt1_1794906632438.jpg",
+  ],
+  yunxi: [
+    "/src/assets/images/char_yunxi_base_1794906499492.jpg",
+    "/src/assets/images/char_yunxi_alt1_1794906634168.jpg",
+  ],
+  chilian: [
+    "/src/assets/images/char_chilian_base_1794906497864.jpg",
+    "/src/assets/images/char_chilian_alt1_1794906634554.jpg",
+  ],
+  huaqing: [
+    "/src/assets/images/char_huaqing_base_1794906406923.jpg",
+    "/src/assets/images/char_huaqing_alt1_1794906637152.jpg",
+  ],
+  xinglan: [
+    "/src/assets/images/char_xinglan_base_1794906495925.jpg",
+    "/src/assets/images/char_xinglan_alt1_1794906637550.jpg",
+  ],
+  chiyue: [
+    "/src/assets/images/char_chiyue_base_1794906499887.jpg",
+    "/src/assets/images/char_chiyue_alt1_1794906638184.jpg",
+  ],
+  mingyue: [
+    "/src/assets/images/char_mingyue_pipa_1794843147043.jpg",
+    "/src/assets/images/char_mingyue_alt1_1794906638935.jpg",
+  ],
+  huaqian: [
+    "/src/assets/images/char_huaqian_assassin_1794843149017.jpg",
+    "/src/assets/images/char_huaqian_alt1_1794906642234.jpg",
+  ],
+  zhaolinyu: [
+    "/src/assets/images/char_zhaolinyu_heiress_1794843147891.jpg",
+    "/src/assets/images/char_zhaolinyu_alt1_1794906881039.jpg",
+  ],
+  liuqing: [
+    "/src/assets/images/char_liuqing_courtesan_1794843149745.jpg",
+    "/src/assets/images/char_liuqing_alt1_1794906881562.jpg",
+  ],
+  fengzhi: [
+    "/src/assets/images/char_fengzhi_princess_1794843150016.jpg",
+    "/src/assets/images/char_fengzhi_alt1_1794906883078.jpg",
+  ],
+  yaoling: [
+    "/src/assets/images/char_yaoling_herbfairy_1794843152426.jpg",
+    "/src/assets/images/char_yaoling_alt1_1794906882943.jpg",
+  ],
+  xuanji: [
+    "/src/assets/images/char_xuanji_base_1794906520133.jpg",
+    "/src/assets/images/char_xuanji_alt1_1794906885662.jpg",
+  ],
+};
+
+export function getCompanionPoseCount(companionId: string): number {
+  return COMPANION_ART_SETS[companionId]?.length ?? 1;
+}
 
 /**
  * Picks the chat-screen illustration for the Nth time a companion is opened, rotating
- * through their scene variants (and through COMPANION_ART_SETS portraits when provided).
+ * through their scene variants (and through COMPANION_ART_SETS poses/outfits when provided).
  */
 export function getRotatingIllustration(c: Companion, openCount: number): IllustrationVariant {
   const variants = getCharacterIllustrationSet(c);

@@ -23,6 +23,7 @@ import {
   GatheringOccasion,
   GatheringSession,
 } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 interface PavilionGatheringPanelProps {
   availableCompanions: Companion[];
@@ -153,10 +154,9 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
         <>
           <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
             <div className="relative h-36 w-full sm:h-40">
-              <img
+              <DaoImg
                 src="/src/assets/images/pavilion_lantern_hall_1794843101470.jpg"
                 alt="Crimson-Jade Inner Pavilion lit by warm golden lanterns"
-                referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
@@ -196,10 +196,9 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                           : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
                       }`}
                     >
-                      <img
+                      <DaoImg
                         src={c.portraitUrl}
                         alt={c.name}
-                        referrerPolicy="no-referrer"
                         className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                       />
                       <div className="min-w-0">
@@ -313,11 +312,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   const g = compMap.get(id);
                   if (!g) return null;
                   return (
-                    <img
+                    <DaoImg
                       key={id}
                       src={g.portraitUrl}
                       alt={g.name}
-                      referrerPolicy="no-referrer"
                       className="h-10 w-10 rounded-full border-2 border-[#faf5ea] object-cover object-top"
                     />
                   );
@@ -417,10 +415,9 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       className="flex items-start gap-2.5 rounded-xl border border-[#dcd0b6] bg-[#f5efe2] p-3"
                     >
                       {guest && (
-                        <img
+                        <DaoImg
                           src={guest.portraitUrl}
                           alt={beat.speakerName}
-                          referrerPolicy="no-referrer"
                           className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                         />
                       )}

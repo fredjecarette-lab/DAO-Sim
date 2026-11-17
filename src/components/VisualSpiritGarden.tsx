@@ -1,17 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
-import {
-  Droplets,
-  Sparkles,
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-} from "lucide-react";
+import React, { useEffect, useId, useState } from "react";
+import { Droplets, Sparkles } from "lucide-react";
 import { CROPS } from "../data/gameData";
 import { CropKey, PlotState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
-
-const GARDEN_PANORAMA = "/src/assets/images/spirit_herb_garden_1794843101433.jpg";
 
 interface VisualSpiritGardenProps {
   /** "plots" = the garden field, "seeds" = the seed merchant. */
@@ -32,58 +24,124 @@ interface VisualSpiritGardenProps {
 
 const CROP_KEYS: CropKey[] = ["grass", "lotus", "orchid"];
 
-// Coordinates aligned over the stepped stone terraces & spirit pools of the illustrated garden
-const PLOT_COORDS = [
-  { xPct: 16, yPct: 31 },
-  { xPct: 37, yPct: 39 },
-  { xPct: 76, yPct: 24 },
-  { xPct: 14, yPct: 58 },
-  { xPct: 68, yPct: 37 },
-  { xPct: 60, yPct: 51 },
-  { xPct: 18, yPct: 80 },
-  { xPct: 40, yPct: 75 },
-  { xPct: 84, yPct: 72 },
+const TERRACE_TIERS = [
+  { label: "Upper Cloud Terrace", indices: [0, 1, 2] },
+  { label: "Middle Jade Terrace", indices: [3, 4, 5] },
+  { label: "Lower Spring Terrace", indices: [6, 7, 8] },
 ];
 
 /**
- * Placeholder growth-stage art: Seed (mound) → Sprout (two leaves) → Growing (small plant) → Mature (full bloom).
- * Swap these shapes for illustrations later.
+ * Botanical growth-stage art embedded directly inside each garden planter bed:
+ * Empty soil → Seed mound → Twin-leaf Sprout → Growing stem → Mature radiant bloom.
  */
-function StageEmblem({ crop, stage }: { crop: CropKey | null; stage: GrowthStage }) {
-  if (!crop || stage === "Empty") return <HerbBotanicalEmblem crop={null} />;
+function StageEmblem({
+  crop,
+  stage,
+  previewCrop,
+}: {
+  crop: CropKey | null;
+  stage: GrowthStage;
+  previewCrop?: CropKey;
+}) {
+  if (!crop || stage === "Empty") {
+    return (
+      <div className="relative flex flex-col items-center justify-center">
+        <svg viewBox="0 0 56 48" className="h-11 w-12 sm:h-12 sm:w-14" aria-hidden="true">
+          {/* Tilled garden soil rows */}
+          <ellipse cx="28" cy="34" rx="22" ry="7" fill="#634c33" opacity="0.7" />
+          <path
+            d="M11 33 Q28 28 45 33"
+            fill="none"
+            stroke="#463421"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M15 37 Q28 33 41 37"
+            fill="none"
+            stroke="#463421"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          {/* Subtle planting cue */}
+          <circle cx="28" cy="21" r="7" fill="rgba(250, 245, 234, 0.22)" stroke="#dfd2b8" strokeWidth="1.2" strokeDasharray="2.5 2" />
+          <path
+            d="M28 17 L28 25 M24 21 L32 21"
+            stroke="#f5ecd9"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+        {previewCrop && (
+          <span className="sr-only">Plant {CROPS[previewCrop].name}</span>
+        )}
+      </div>
+    );
+  }
+
   if (stage === "Seed") {
+    const seedColor =
+      crop === "lotus" ? "#7be3be" : crop === "orchid" ? "#e57382" : "#d8b46e";
     return (
-      <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
-        <ellipse cx="24" cy="32" rx="13" ry="5" fill="#7c6649" />
-        <ellipse cx="24" cy="29" rx="4" ry="3" fill="#c8a46a" stroke="#6d593e" strokeWidth="1" />
+      <svg viewBox="0 0 56 48" className="h-11 w-12 sm:h-12 sm:w-14" aria-hidden="true">
+        <ellipse cx="28" cy="36" rx="20" ry="6.5" fill="#5b452d" />
+        <ellipse cx="28" cy="33" rx="12" ry="4.5" fill="#73583b" />
+        <ellipse cx="28" cy="29" rx="5" ry="3.8" fill={seedColor} stroke="#3b2b19" strokeWidth="1.2" />
+        <circle cx="26.5" cy="27.8" r="1.1" fill="#fffaf0" opacity="0.75" />
       </svg>
     );
   }
+
   if (stage === "Sprout") {
+    const leafA = crop === "orchid" ? "#d66879" : "#4ad19e";
+    const leafB = crop === "orchid" ? "#ee8a98" : "#70e6ba";
+    const stemColor = crop === "orchid" ? "#5c2530" : "#1d6b4c";
     return (
-      <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
-        <ellipse cx="24" cy="34" rx="13" ry="4.5" fill="#7c6649" />
-        <path d="M24 33 L24 22" stroke="#2e7d5b" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M24 24 C19 23 16 19 16 16 C20 16 23 19 24 24 Z" fill="#4ad19e" stroke="#145c42" strokeWidth="0.9" />
-        <path d="M24 22 C29 21 32 17 32 14 C28 14 25 17 24 22 Z" fill="#62dfb0" stroke="#145c42" strokeWidth="0.9" />
+      <svg viewBox="0 0 56 48" className="anim-sway h-11 w-12 sm:h-12 sm:w-14" aria-hidden="true">
+        <ellipse cx="28" cy="38" rx="19" ry="5.5" fill="#5b452d" />
+        <path d="M28 36 L28 22" stroke={stemColor} strokeWidth="2.4" strokeLinecap="round" />
+        <path
+          d="M28 25 C21 24 17 19 17 15 C22 15 26 19 28 25 Z"
+          fill={leafA}
+          stroke="#143d2b"
+          strokeWidth="1.1"
+        />
+        <path
+          d="M28 23 C35 22 39 17 39 13 C34 13 30 17 28 23 Z"
+          fill={leafB}
+          stroke="#143d2b"
+          strokeWidth="1.1"
+        />
       </svg>
     );
   }
-  return <HerbBotanicalEmblem crop={crop} progress={stage === "Growing" ? 0.45 : 1} ready={stage === "Mature"} />;
+
+  return (
+    <HerbBotanicalEmblem
+      crop={crop}
+      progress={stage === "Growing" ? 0.55 : 1}
+      ready={stage === "Mature"}
+      sizeClass="h-11 w-12 sm:h-12 sm:w-14"
+    />
+  );
 }
 
 function HerbBotanicalEmblem({
   crop,
   progress = 1,
   ready = true,
+  sizeClass = "h-9 w-9",
 }: {
   crop: CropKey | null;
   progress?: number;
   ready?: boolean;
+  sizeClass?: string;
 }) {
+  const uid = useId().replace(/:/g, "");
+
   if (!crop) {
     return (
-      <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
+      <svg viewBox="0 0 48 48" className={sizeClass} aria-hidden="true">
         <ellipse cx="24" cy="31" rx="14" ry="5" fill="#7c6649" opacity="0.55" />
         <path
           d="M14 31 Q24 26 34 31"
@@ -93,44 +151,37 @@ function HerbBotanicalEmblem({
           strokeLinecap="round"
         />
         <circle cx="24" cy="22" r="2.2" fill="#8b7352" />
-        <path
-          d="M24 22 L24 14 M21 17 L24 14 L27 17"
-          fill="none"
-          stroke="#6d593e"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
       </svg>
     );
   }
 
-  const scale = ready ? 1.06 : 0.72 + progress * 0.28;
+  const scale = ready ? 1.06 : 0.78 + progress * 0.22;
 
   if (crop === "grass") {
+    const gradId = `grassLeaf-${uid}`;
     return (
       <svg
         viewBox="0 0 48 48"
-        className="anim-sway h-9 w-9"
+        className={`anim-sway ${sizeClass}`}
         style={{ transform: `scale(${scale})` }}
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="grassLeafA" x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id={gradId} x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stopColor="#145c42" />
             <stop offset="100%" stopColor="#4ad19e" />
           </linearGradient>
         </defs>
-        <ellipse cx="24" cy="39" rx="11" ry="3.2" fill="#2e4f3f" opacity="0.28" />
+        <ellipse cx="24" cy="39" rx="13" ry="3.6" fill="#2b2116" opacity="0.32" />
         <path
           d="M24 38 C18 28 11 21 8 15 C14 18 20 26 24 38 Z"
-          fill="url(#grassLeafA)"
+          fill={`url(#${gradId})`}
           stroke="#10422f"
           strokeWidth="1"
         />
         <path
           d="M24 38 C30 28 37 21 40 15 C34 18 28 26 24 38 Z"
-          fill="url(#grassLeafA)"
+          fill={`url(#${gradId})`}
           stroke="#10422f"
           strokeWidth="1"
         />
@@ -140,22 +191,23 @@ function HerbBotanicalEmblem({
           stroke="#10422f"
           strokeWidth="1"
         />
-        <circle cx="24" cy="9" r="2.2" fill="#fff2ba" />
-        <circle cx="12" cy="18" r="1.4" fill="#ffe699" />
+        <circle cx="24" cy="9" r="2.3" fill="#fff2ba" />
+        <circle cx="12" cy="18" r="1.5" fill="#ffe699" />
       </svg>
     );
   }
 
   if (crop === "lotus") {
+    const gradId = `lotusPetal-${uid}`;
     return (
       <svg
         viewBox="0 0 48 48"
-        className="anim-sway h-9 w-9"
+        className={`anim-sway ${sizeClass}`}
         style={{ transform: `scale(${scale})` }}
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="lotusPetal" x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id={gradId} x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stopColor="#1b7a58" />
             <stop offset="65%" stopColor="#5edbb1" />
             <stop offset="100%" stopColor="#e5fff4" />
@@ -164,13 +216,13 @@ function HerbBotanicalEmblem({
         <ellipse cx="24" cy="36" rx="16" ry="5" fill="#1e6e53" stroke="#10422f" strokeWidth="1" />
         <path
           d="M24 34 C12 31 8 20 12 13 C17 17 21 25 24 34 Z"
-          fill="url(#lotusPetal)"
+          fill={`url(#${gradId})`}
           stroke="#134e39"
           strokeWidth="1"
         />
         <path
           d="M24 34 C36 31 40 20 36 13 C31 17 27 25 24 34 Z"
-          fill="url(#lotusPetal)"
+          fill={`url(#${gradId})`}
           stroke="#134e39"
           strokeWidth="1"
         />
@@ -185,15 +237,16 @@ function HerbBotanicalEmblem({
     );
   }
 
+  const gradId = `orchidPetal-${uid}`;
   return (
     <svg
       viewBox="0 0 48 48"
-      className="anim-sway h-9 w-9"
+      className={`anim-sway ${sizeClass}`}
       style={{ transform: `scale(${scale})` }}
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="orchidPetal" x1="0" y1="1" x2="0" y2="0">
+        <linearGradient id={gradId} x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#7a1624" />
           <stop offset="70%" stopColor="#cf364b" />
           <stop offset="100%" stopColor="#ff9ca6" />
@@ -208,13 +261,13 @@ function HerbBotanicalEmblem({
       />
       <path
         d="M24 25 C12 24 9 16 13 11 C18 14 22 19 24 25 Z"
-        fill="url(#orchidPetal)"
+        fill={`url(#${gradId})`}
         stroke="#59101a"
         strokeWidth="1"
       />
       <path
         d="M24 25 C36 24 39 16 35 11 C30 14 26 19 24 25 Z"
-        fill="url(#orchidPetal)"
+        fill={`url(#${gradId})`}
         stroke="#59101a"
         strokeWidth="1"
       />
@@ -245,17 +298,6 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onBuySeed,
 }) => {
   const [now, setNow] = useState(() => Date.now());
-  const [zoom, setZoom] = useState(1.0);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [bgError, setBgError] = useState(false);
-  const dragRef = useRef({
-    active: false,
-    moved: false,
-    startX: 0,
-    startY: 0,
-    origX: 0,
-    origY: 0,
-  });
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -267,370 +309,311 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
     (p) => p.crop && now < p.endTime && !p.watered
   ).length;
 
-  const clampPan = (nx: number, ny: number) => ({
-    x: Math.max(-200, Math.min(200, nx)),
-    y: Math.max(-110, Math.min(110, ny)),
-  });
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
-    dragRef.current = {
-      active: true,
-      moved: false,
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: pan.x,
-      origY: pan.y,
-    };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
-    const dx = e.clientX - dragRef.current.startX;
-    const dy = e.clientY - dragRef.current.startY;
-    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragRef.current.moved = true;
-    setPan(clampPan(dragRef.current.origX + dx, dragRef.current.origY + dy));
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragRef.current.active = false;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // Ignore
-    }
-  };
-
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    setZoom((z) =>
-      Math.max(1.0, Math.min(1.85, Number((z + (e.deltaY < 0 ? 0.12 : -0.12)).toFixed(2))))
-    );
-  };
-
   return (
     <div className="space-y-4">
-      {/* Garden Controls & Seed Pouch */}
+      {/* Garden Controls & Stepped Terrace Map */}
       {section === "plots" && (
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3
-              className="text-base font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Mystic Herb Terraces (Lv.{herbTerraceLevel})
-            </h3>
-            <p className="text-[11px] text-[#5c5243]">
-              Herbs feed pills in the Alchemy Hall, breakthroughs, Library studies and building upgrades.
-            </p>
-            <p className="text-xs text-[#5c5243]">
-              Grow Speed {Math.round(100 / growTimeMult)}% · Herbs: Grass{" "}
-              <span className="font-mono font-semibold tabular-nums">{herbs.grass}</span> · Lotus{" "}
-              <span className="font-mono font-semibold tabular-nums">{herbs.lotus}</span> · Orchid{" "}
-              <span className="font-mono font-semibold tabular-nums">{herbs.orchid}</span>
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              disabled={unwateredCount === 0}
-              onClick={onWaterAll}
-              className="flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Droplets className="h-3.5 w-3.5" />
-              <span>Tend Garden ({unwateredCount})</span>
-            </button>
-
-            <button
-              type="button"
-              disabled={readyCount === 0}
-              onClick={onHarvestAll}
-              className="flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Harvest Ready ({readyCount})</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Seed Pouch */}
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {CROP_KEYS.map((key) => {
-            const crop = CROPS[key];
-            const active = selectedSeed === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => onSelectSeed(key)}
-                className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors ${
-                  active
-                    ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]"
-                    : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
-                }`}
+        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3
+                className="text-base font-semibold text-[#221d18]"
+                style={{ fontFamily: "var(--font-display)" }}
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c9b99c] bg-[#faf5ea]">
-                  <HerbBotanicalEmblem crop={key} />
-                </div>
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold">{crop.name}</div>
-                  <div className="mt-0.5 font-mono text-[11px] tabular-nums">
-                    Seeds: {seeds[key]}
-                  </div>
-                </div>
+                Mystic Herb Terraces (Lv.{herbTerraceLevel})
+              </h3>
+              <p className="text-[11px] text-[#5c5243]">
+                Herbs feed pills in the Alchemy Hall, breakthroughs, Library studies and building upgrades.
+              </p>
+              <p className="text-xs text-[#5c5243]">
+                Grow Speed {Math.round(100 / growTimeMult)}% · Herbs: Grass{" "}
+                <span className="font-mono font-semibold tabular-nums">{herbs.grass}</span> · Lotus{" "}
+                <span className="font-mono font-semibold tabular-nums">{herbs.lotus}</span> · Orchid{" "}
+                <span className="font-mono font-semibold tabular-nums">{herbs.orchid}</span>
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                disabled={unwateredCount === 0}
+                onClick={onWaterAll}
+                className="flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Droplets className="h-3.5 w-3.5" />
+                <span>Tend Garden ({unwateredCount})</span>
               </button>
-            );
-          })}
-        </div>
 
-        {/* Pan/Zoom Fully Illustrated Garden Terrace Canvas */}
-        <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onWheel={handleWheel}
-          className="relative mt-3 h-[370px] w-full cursor-grab select-none overflow-hidden rounded-xl border border-[#c9b99c] bg-[#dfd4bc] shadow-sm active:cursor-grabbing sm:h-[420px]"
-        >
-          <div className="absolute right-2.5 top-2.5 z-30 flex items-center gap-1 rounded-lg border border-[#cbbda2] bg-[#faf5ea]/95 p-1 shadow-sm">
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.max(1.0, Number((z - 0.15).toFixed(2))))}
-              aria-label="Zoom out garden"
-              className="flex h-7 w-7 items-center justify-center rounded text-[#221d18] hover:bg-[#ebe1cb]"
-            >
-              <ZoomOut className="h-3.5 w-3.5" />
-            </button>
-            <span className="w-10 text-center font-mono text-[11px] tabular-nums text-[#5c5243]">
-              {Math.round(zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              onClick={() => setZoom((z) => Math.min(1.85, Number((z + 0.15).toFixed(2))))}
-              aria-label="Zoom in garden"
-              className="flex h-7 w-7 items-center justify-center rounded text-[#221d18] hover:bg-[#ebe1cb]"
-            >
-              <ZoomIn className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setZoom(1.0);
-                setPan({ x: 0, y: 0 });
-              }}
-              aria-label="Reset garden view"
-              className="flex h-7 w-7 items-center justify-center rounded text-[#221d18] hover:bg-[#ebe1cb]"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
+              <button
+                type="button"
+                disabled={readyCount === 0}
+                onClick={onHarvestAll}
+                className="flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Harvest Ready ({readyCount})</span>
+              </button>
+            </div>
           </div>
 
-          <div className="pointer-events-none absolute bottom-2.5 left-3 z-30 rounded-md border border-[#cbbda2] bg-[#faf5ea]/92 px-2.5 py-1 text-[11px] font-medium text-[#4a4033] shadow-sm">
-            Tap a plot to plant, tend or harvest
-          </div>
-
-          <div
-            className="relative h-full w-full origin-center transition-transform duration-100 ease-out"
-            style={{
-              transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
-            }}
-          >
-            {!bgError ? (
-              <img
-                src={GARDEN_PANORAMA}
-                alt="Hand-painted terraced spirit herb garden with glowing jade lotuses, bamboo water channels, and waterfalls"
-                referrerPolicy="no-referrer"
-                draggable={false}
-                onError={() => setBgError(true)}
-                className="pointer-events-none h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#e7dec9] via-[#d2cbb0] to-[#b9c4ab] text-xs text-[#5c5243]">
-                Spirit Herb Terraces
-              </div>
-            )}
-
-            {/* Soft Morning Mountain Mist */}
-            <div className="anim-mist pointer-events-none absolute inset-x-0 top-[15%] h-14 bg-gradient-to-r from-transparent via-[#fffcf0]/30 to-transparent blur-md" />
-
-            {/* 9 Interactive Terraced Garden Plots */}
-            {plots.map((plot, index) => {
-              const pos = PLOT_COORDS[index] ?? { xPct: 50, yPct: 50 };
-              const crop = plot.crop ? CROPS[plot.crop] : null;
-              const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
-              const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
-              const remSec = Math.ceil(remMs / 1000);
-              const ready = Boolean(plot.crop && remSec <= 0);
-              const progress = plot.crop
-                ? ready
-                  ? 1
-                  : Math.min(0.98, Math.max(0.08, (totalMs - remMs) / totalMs))
-                : 0;
-              const ringCircumference = 2 * Math.PI * 24;
-              const ringOffset = ringCircumference * (1 - progress);
-              const stage = getGrowthStage(plot, now, totalMs);
-              const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
-
+          {/* Seed Pouch */}
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {CROP_KEYS.map((key) => {
+              const crop = CROPS[key];
+              const active = selectedSeed === key;
               return (
                 <button
-                  key={index}
+                  key={key}
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (!dragRef.current.moved) onTapPlot(index);
-                  }}
-                  style={{
-                    left: `${pos.xPct}%`,
-                    top: `${pos.yPct}%`,
-                  }}
-                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-transform duration-150 hover:scale-105 focus:outline-none"
+                  onClick={() => onSelectSeed(key)}
+                  className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors ${
+                    active
+                      ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42] ring-1 ring-[#1b7a58]/30"
+                      : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
+                  }`}
                 >
-                  {/* Terraced Stone Botanical Medallion + Circular Growth Ring */}
-                  <div
-                    className={`relative flex h-13 w-13 items-center justify-center rounded-full border-2 shadow-lg transition-all sm:h-14 sm:w-14 ${
-                      ready
-                        ? "border-[#f0ba4d] bg-[#fdf3d7] ring-2 ring-[#a46a10]"
-                        : plot.crop
-                        ? plot.watered
-                          ? "border-[#54b891] bg-[#f4f7ef]"
-                          : "border-[#c9b99c] bg-[#f7f0df]"
-                        : "border-dashed border-[#c9b99c] bg-[#faf5ea]/90 group-hover:border-[#1b7a58]"
-                    }`}
-                  >
-                    {plot.crop && (
-                      <svg
-                        viewBox="0 0 54 54"
-                        className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
-                        aria-hidden="true"
-                      >
-                        <circle
-                          cx="27"
-                          cy="27"
-                          r="24"
-                          fill="none"
-                          stroke="#dfd5be"
-                          strokeWidth="2.5"
-                        />
-                        <circle
-                          cx="27"
-                          cy="27"
-                          r="24"
-                          fill="none"
-                          stroke={ready ? "#a46a10" : "#1b7a58"}
-                          strokeWidth="2.8"
-                          strokeLinecap="round"
-                          strokeDasharray={ringCircumference}
-                          strokeDashoffset={ringOffset}
-                        />
-                      </svg>
-                    )}
-
-                    <StageEmblem crop={plot.crop} stage={stage} />
-
-                    {grade && (
-                      <span
-                        title={`Expected quality: ${grade.grade}`}
-                        className="absolute -bottom-0.5 -left-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#faf5ea] text-[9px] font-bold text-white shadow"
-                        style={{ background: grade.color }}
-                      >
-                        {grade.short}
-                      </span>
-                    )}
-
-                    {plot.crop && plot.watered && !ready && (
-                      <span
-                        title="Watered"
-                        className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#faf5ea] bg-[#1b7a58] text-white shadow"
-                      >
-                        <Droplets className="h-2.5 w-2.5" />
-                      </span>
-                    )}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c9b99c] bg-[#faf5ea]">
+                    <HerbBotanicalEmblem crop={key} />
                   </div>
-
-                  {/* Parchment Status Plaque */}
-                  <div
-                    className={`mt-1 whitespace-nowrap rounded border px-2 py-0.5 text-[10px] font-bold leading-tight shadow-sm ${
-                      ready
-                        ? "border-[#7c4d08] bg-[#a46a10] text-[#fffaf0]"
-                        : plot.crop
-                        ? "border-[#8b7857] bg-[#faf5ea]/95 text-[#221d18]"
-                        : "border-[#b5a383] bg-[#faf5ea]/92 text-[#5c5243]"
-                    }`}
-                  >
-                    {!plot.crop
-                      ? `Plant ${CROPS[selectedSeed].name.split(" ").pop()}`
-                      : ready
-                      ? "Harvest!"
-                      : `${stage} · ${formatDuration(remSec * 1000)}${plot.watered ? " ✓" : ""}`}
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-semibold">{crop.name}</div>
+                    <div className="mt-0.5 font-mono text-[11px] tabular-nums">
+                      Seeds: {seeds[key]}
+                    </div>
                   </div>
                 </button>
               );
             })}
           </div>
-        </div>
-        <PlotStatusList
-          plots={plots}
-          now={now}
-          growTimeMult={growTimeMult}
-          herbTerraceLevel={herbTerraceLevel}
-        />
-      </section>
+
+          {/* Unified Terraced Garden Map — 3 Stone Tiers with 9 Dedicated Planter Beds */}
+          <div className="mt-3 overflow-hidden rounded-xl border border-[#b8aa8d] bg-gradient-to-b from-[#d8e3cf] via-[#cfd9c1] to-[#c2ceaf] shadow-sm">
+            {/* Scenic Springhead & Bamboo Aqueduct Banner */}
+            <div className="relative h-14 w-full overflow-hidden border-b border-[#8fa687]/60 bg-gradient-to-b from-[#dce7da] to-[#c6d6be] sm:h-16">
+              <svg
+                viewBox="0 0 800 90"
+                preserveAspectRatio="xMidYMid slice"
+                className="pointer-events-none h-full w-full"
+                aria-hidden="true"
+              >
+                {/* Distant misty hills */}
+                <path d="M0 70 Q140 15 290 55 Q460 12 640 50 Q740 25 800 45 L800 90 L0 90 Z" fill="#89a38c" opacity="0.45" />
+                <path d="M0 80 Q210 35 410 68 Q620 28 800 66 L800 90 L0 90 Z" fill="#68886e" opacity="0.38" />
+                {/* Mountain Spring Cascade */}
+                <path d="M385 18 Q400 45 395 88 L412 88 Q418 45 405 18 Z" fill="#77c3b5" opacity="0.85" />
+                <path d="M394 22 L398 84" stroke="#e9fff9" strokeWidth="2.5" strokeDasharray="6 6" opacity="0.8" />
+                {/* Bamboo Water Distribution Trough */}
+                <rect x="60" y="74" width="680" height="8" rx="4" fill="#6d8c54" stroke="#3c522c" strokeWidth="1.5" />
+                <line x1="210" y1="74" x2="210" y2="82" stroke="#3c522c" strokeWidth="1.6" />
+                <line x1="400" y1="74" x2="400" y2="82" stroke="#3c522c" strokeWidth="1.6" />
+                <line x1="590" y1="74" x2="590" y2="82" stroke="#3c522c" strokeWidth="1.6" />
+              </svg>
+              <div className="pointer-events-none absolute inset-x-3 bottom-1.5 flex items-center justify-between text-[10.5px] font-semibold text-[#244132]">
+                <span>Bamboo Spring Irrigation</span>
+                <span>Tap any plot bed to plant, tend, or harvest</span>
+              </div>
+            </div>
+
+            {/* 3 Stepped Garden Terraces */}
+            <div className="space-y-2.5 p-2.5 sm:space-y-3 sm:p-3.5">
+              {TERRACE_TIERS.map((tier, tierIdx) => (
+                <div
+                  key={tier.label}
+                  className="rounded-xl border border-[#9ba68a] bg-[#dfe5cf]/80 p-2 shadow-inner sm:p-2.5"
+                >
+                  {/* Terrace Header + Bamboo Irrigation Stream */}
+                  <div className="mb-2 flex items-center justify-between gap-2 px-1">
+                    <span className="text-[10.5px] font-semibold text-[#314736]">
+                      {tier.label}
+                    </span>
+                    <div className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-[#78b7a5]/70 via-[#9ad8c6]/80 to-[#78b7a5]/70" />
+                    <span className="font-mono text-[10px] text-[#465e4c]">
+                      Tier {tierIdx + 1}
+                    </span>
+                  </div>
+
+                  {/* 3 Framed Planter Soil Beds */}
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                    {tier.indices.map((index) => {
+                      const plot = plots[index];
+                      if (!plot) return null;
+                      const crop = plot.crop ? CROPS[plot.crop] : null;
+                      const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
+                      const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
+                      const remSec = Math.ceil(remMs / 1000);
+                      const ready = Boolean(plot.crop && remSec <= 0);
+                      const progressPct = plot.crop
+                        ? ready
+                          ? 100
+                          : Math.min(98, Math.max(6, Math.round(((totalMs - remMs) / totalMs) * 100)))
+                        : 0;
+                      const stage = getGrowthStage(plot, now, totalMs);
+                      const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
+                      const soilLv = plot.level ?? 0;
+
+                      // Visual soil color deepens & gains jade luster with soil upgrades
+                      const soilBg =
+                        soilLv >= 3
+                          ? "from-[#4e5f4b] to-[#3c4a39]"
+                          : soilLv >= 1
+                          ? "from-[#6b593d] to-[#56452e]"
+                          : "from-[#82694a] to-[#6d563b]";
+
+                      return (
+                        <button
+                          key={index}
+                          type="button"
+                          onClick={() => onTapPlot(index)}
+                          style={{ touchAction: "manipulation" }}
+                          className={`group relative flex min-h-[118px] cursor-pointer flex-col justify-between overflow-hidden rounded-xl border-2 bg-gradient-to-b p-1.5 text-left transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b7a58] active:scale-[0.98] sm:min-h-[132px] sm:p-2 ${soilBg} ${
+                            ready
+                              ? "border-[#f0ba4d] ring-2 ring-[#a46a10]/70"
+                              : plot.crop
+                              ? plot.watered
+                                ? "border-[#5eb591]"
+                                : "border-[#b59c72]"
+                              : "border-dashed border-[#bfa982] hover:border-[#faf5ea]"
+                          }`}
+                        >
+                          {/* Top Row: Plot index/soil & Care/Grade Indicators */}
+                          <div className="flex w-full items-center justify-between gap-1 text-[9.5px] font-semibold">
+                            <span className="font-mono text-[#efe4cf]/90">
+                              #{index + 1}
+                              {soilLv > 0 ? ` · S${soilLv}` : ""}
+                            </span>
+                            <div className="flex items-center gap-1">
+                              {plot.crop && !ready && (
+                                <span
+                                  title={plot.watered ? "Tended" : "Tap to tend"}
+                                  className={`flex h-4 w-4 items-center justify-center rounded-full ${
+                                    plot.watered
+                                      ? "bg-[#1b7a58] text-[#e7fff5]"
+                                      : "bg-[#d98c2b] text-[#fffaf0]"
+                                  }`}
+                                >
+                                  <Droplets className="h-2.5 w-2.5" />
+                                </span>
+                              )}
+                              {grade && (
+                                <span
+                                  title={`Expected quality: ${grade.grade}`}
+                                  className="flex h-4 min-w-[16px] items-center justify-center rounded px-1 text-[9px] font-bold text-white shadow-sm"
+                                  style={{ background: grade.color }}
+                                >
+                                  {grade.short}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Center: Herb Growth-Stage Illustration inside the Planter Bed */}
+                          <div className="my-0.5 flex flex-1 items-center justify-center">
+                            <StageEmblem
+                              crop={plot.crop}
+                              stage={stage}
+                              previewCrop={selectedSeed}
+                            />
+                          </div>
+
+                          {/* Bottom: Progress Strip + Action / Stage Plaque */}
+                          <div className="w-full space-y-1">
+                            {plot.crop && (
+                              <div className="h-1 w-full overflow-hidden rounded-full bg-[#2e2318]/45">
+                                <div
+                                  className={`h-full rounded-full transition-all duration-300 ${
+                                    ready ? "bg-[#f5ca5c]" : "bg-[#5ad2a1]"
+                                  }`}
+                                  style={{ width: `${progressPct}%` }}
+                                />
+                              </div>
+                            )}
+                            <div
+                              className={`w-full truncate rounded-md px-1.5 py-0.5 text-center text-[10px] font-bold leading-tight shadow-sm ${
+                                ready
+                                  ? "bg-[#a46a10] text-[#fffaf0]"
+                                  : plot.crop
+                                  ? "bg-[#faf5ea]/95 text-[#221d18]"
+                                  : "bg-[#faf5ea]/88 text-[#4b4135]"
+                              }`}
+                            >
+                              {!plot.crop
+                                ? `+ ${CROPS[selectedSeed].name.split(" ").pop()}`
+                                : ready
+                                ? "Harvest!"
+                                : `${stage} · ${formatDuration(remSec * 1000)}`}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <PlotStatusList
+            plots={plots}
+            now={now}
+            growTimeMult={growTimeMult}
+            herbTerraceLevel={herbTerraceLevel}
+          />
+        </section>
       )}
 
       {/* Seed Merchant */}
       {section === "seeds" && (
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-        <h3
-          className="text-base font-semibold text-[#221d18]"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Pavilion Seed Merchant
-        </h3>
-        <div className="mt-2 divide-y divide-[#e4dac4]">
-          {CROP_KEYS.map((key) => {
-            const crop = CROPS[key];
-            const affordable = stones >= crop.cost;
-            return (
-              <div
-                key={key}
-                className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d5c7ad] bg-[#f1e9d7]">
-                    <HerbBotanicalEmblem crop={key} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-[#221d18]">
-                      {crop.name}
-                      <span className="ml-2 text-xs font-normal text-[#5c5243]">
-                        · {Math.round((crop.time * growTimeMult) / 1000)}s · {crop.affinity}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[#5c5243]">{crop.desc}</p>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  disabled={!affordable}
-                  onClick={() => onBuySeed(key)}
-                  className="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <h3
+            className="text-base font-semibold text-[#221d18]"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Pavilion Seed Merchant
+          </h3>
+          <div className="mt-2 divide-y divide-[#e4dac4]">
+            {CROP_KEYS.map((key) => {
+              const crop = CROPS[key];
+              const affordable = stones >= crop.cost;
+              return (
+                <div
+                  key={key}
+                  className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
                 >
-                  Buy ({crop.cost})
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d5c7ad] bg-[#f1e9d7]">
+                      <HerbBotanicalEmblem crop={key} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-[#221d18]">
+                        {crop.name}
+                        <span className="ml-2 text-xs font-normal text-[#5c5243]">
+                          · {Math.round((crop.time * growTimeMult) / 1000)}s · {crop.affinity}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#5c5243]">{crop.desc}</p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={!affordable}
+                    onClick={() => onBuySeed(key)}
+                    className="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    Buy ({crop.cost})
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
       )}
     </div>
   );
 };
 
-const GRADE_HELP = "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
+const GRADE_HELP =
+  "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
 
 /** Readable list of every plot: crop, growth stage, time left, expected quality and care. */
 function PlotStatusList({
@@ -648,7 +631,9 @@ function PlotStatusList({
     <div className="mt-3 rounded-xl border border-[#dcd0b6] bg-[#f4ede0] p-2.5">
       <div className="flex items-baseline justify-between gap-2 px-1">
         <span className="text-xs font-semibold text-[#221d18]">Plots</span>
-        <span className="text-[10px] text-[#5c5243]">Seed → Sprout → Growing → Mature</span>
+        <span className="text-[10px] text-[#5c5243]">
+          Seed → Sprout → Growing → Mature
+        </span>
       </div>
       <ul className="mt-1.5 grid grid-cols-1 gap-1">
         {plots.map((plot, i) => {
@@ -662,7 +647,9 @@ function PlotStatusList({
               key={i}
               className="flex items-center gap-2 rounded-lg bg-[#faf5ea] px-2 py-1.5 text-[11px]"
             >
-              <span className="w-9 shrink-0 font-semibold text-[#5c5243]">#{i + 1}</span>
+              <span className="w-9 shrink-0 font-semibold text-[#5c5243]">
+                #{i + 1}
+              </span>
               <span className="min-w-0 flex-1 truncate text-[#221d18]">
                 {crop ? (
                   <>
@@ -674,9 +661,17 @@ function PlotStatusList({
                 )}
               </span>
               <span className="shrink-0 text-[10px] text-[#5c5243]">
-                {plot.crop ? (plot.watered ? "Tended" : stage === "Mature" ? "" : "Needs care") : ""}
+                {plot.crop
+                  ? plot.watered
+                    ? "Tended"
+                    : stage === "Mature"
+                    ? ""
+                    : "Needs care"
+                  : ""}
               </span>
-              <span className="shrink-0 font-mono text-[10px] text-[#8f826d]">Soil {plot.level ?? 0}</span>
+              <span className="shrink-0 font-mono text-[10px] text-[#8f826d]">
+                Soil {plot.level ?? 0}
+              </span>
               {grade ? (
                 <span
                   className="w-16 shrink-0 rounded px-1 py-0.5 text-center text-[10px] font-bold text-white"

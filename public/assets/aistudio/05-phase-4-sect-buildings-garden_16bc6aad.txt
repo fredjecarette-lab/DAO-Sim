@@ -1,0 +1,26 @@
+PHASE 4: Sect, buildings, garden and crafting loop
+
+Goal: Turn the sect into a place you explore, and connect farming and crafting to progression. Use farming and base-building in Melvor Idle and similar games as reference.
+
+Part A: Sect map and buildings
+1. Create a sect overview map with tappable buildings: Alchemy Hall, Forge, Library, Training Grounds, Garden (add more if they fit).
+2. Tapping a building opens its own screen where that activity happens (brewing in Alchemy Hall, crafting in Forge, learning in Library, training in Training Grounds).
+3. Buildings can be upgraded using materials and time. Upgrades unlock better recipes, faster production and new options.
+
+Part B: Garden
+1. Garden plots with seeds, visible growth stages and timers.
+2. Crop quality is affected by care (the gardening minigame from Phase 2) and plot upgrades.
+3. Spirit herbs are used in alchemy and cultivation.
+
+Part C: Progression loop
+Make sure everything connects:
+- Garden produces ingredients
+- Buildings turn ingredients into pills, gear and items
+- Those items are required for breakthroughs, combat and expeditions
+Nothing should exist in isolation. If an item has no use, give it one or remove it.
+
+Done when:
+- The sect is a map with enterable buildings
+- Each building has its own activity screen and upgrades
+- The garden has plots, growth stages and quality
+- Crafted items are needed for breakthroughs and other progression

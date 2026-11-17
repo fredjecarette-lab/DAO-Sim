@@ -14,8 +14,12 @@ import {
   Play,
   FastForward,
   RotateCcw,
+  Wind,
 } from "lucide-react";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
+import { CombatArenaStage } from "./CombatArenaStage";
+import { WorldTravelView } from "./WorldTravelView";
+import { CampaignPrepCard, CampaignStageRunner } from "./CampaignRunnerPanel";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
 import { RESOURCES, SECRET_GROVES } from "../data/craftingData";
 import { formatDuration } from "../data/timedActions";
@@ -24,6 +28,8 @@ import {
   CombatState,
   Companion,
   FameState,
+  GameState,
+  MerchantStockItem,
   ScrollKey,
   PillKey,
   ResourceKey,
@@ -31,11 +37,12 @@ import {
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
 import { CostChips } from "./SectBuildingPanels";
+import { DaoImg } from "./DaoImg";
 
 const EXPEDITION_DRAGON_IMAGE =
   "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg";
 
-export type ExpSubView = "raids" | "groves" | "training" | "fame";
+export type ExpSubView = "world" | "raids" | "groves" | "training" | "fame";
 
 interface ExpeditionsViewProps {
   subView?: ExpSubView;
@@ -43,7 +50,13 @@ interface ExpeditionsViewProps {
   protagonistName?: string;
   protagonistPortrait?: string;
   protagonistFilter?: string;
+  protagonistCostumeId?: string;
   protagonistWeaponName?: string;
+  activeTechniqueName?: string;
+  activeTechniqueElement?: string;
+  activeTechniqueMasteryLevel?: number;
+  critChancePct?: number;
+  lifestealPct?: number;
   companions: Companion[];
   partyIds: string[];
   maxPartySize?: number;
@@ -77,10 +90,10 @@ interface ExpeditionsViewProps {
     objectiveLabel: string;
   } | null;
   onTogglePartyMember: (companionId: string) => void;
-  onStartCombat: (targetId: string) => void;
+  onStartCombat?: (targetId: string) => void;
   onStartGroveCombat: (groveId: string) => void;
   onCombatAction: (
-    action: "strike" | "palm" | "guard" | "combo" | "retreat"
+    action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => void;
   onUseCombatItem: (
     item: "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill"
@@ -95,15 +108,30 @@ interface ExpeditionsViewProps {
   onClaimMission: (missionIndex: number) => void;
   onVisitDomain: (companionId: string) => void;
   onReapDomainBenefit: (realmId: string) => void;
+  gameState: GameState;
+  onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
+  onBuyMerchantItem: (item: MerchantStockItem) => void;
+  onBuyCityRecipe: (cityId: string) => void;
+  onLearnCityTechnique: (cityId: string) => void;
+  onCompleteSideQuest: (questId: string) => void;
+  onToggleRealmOutpost: (realmId: string) => void;
+  onStartCampaign: (realmId: string) => void;
+  onResolveCampaignChoice: (choiceIndex: number) => void;
+  onLaunchCampaignBoss: () => void;
+  onAbandonCampaign: () => void;
 }
 
 export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   subView: controlledSubView,
   onChangeSubView,
   protagonistName = "You",
-  protagonistPortrait,
-  protagonistFilter,
+  protagonistCostumeId = "novice_jade",
   protagonistWeaponName = "Bare Spirit Blade",
+  activeTechniqueName = "Primordial Breath Scripture",
+  activeTechniqueElement = "Earth",
+  activeTechniqueMasteryLevel = 1,
+  critChancePct = 10,
+  lifestealPct = 0,
   companions,
   partyIds,
   maxPartySize = 2,
@@ -127,7 +155,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   pills,
   storyCombatHint,
   onTogglePartyMember,
-  onStartCombat,
   onStartGroveCombat,
   onCombatAction,
   onUseCombatItem,
@@ -141,6 +168,17 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onClaimMission,
   onVisitDomain,
   onReapDomainBenefit,
+  gameState,
+  onStartTravel,
+  onBuyMerchantItem,
+  onBuyCityRecipe,
+  onLearnCityTechnique,
+  onCompleteSideQuest,
+  onToggleRealmOutpost,
+  onStartCampaign,
+  onResolveCampaignChoice,
+  onLaunchCampaignBoss,
+  onAbandonCampaign,
 }) => {
   const [internalSubView, setInternalSubView] = useState<ExpSubView>("raids");
   const subView = controlledSubView ?? internalSubView;
@@ -149,7 +187,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     onChangeSubView?.(view);
   };
   const [now, setNow] = useState(() => Date.now());
-  const [dragonImgError, setDragonImgError] = useState(false);
+  const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -189,10 +227,14 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+      <div className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
         {(
           [
-            { id: "raids", label: "Realms" },
+            {
+              id: "world",
+              label: gameState.activeTravel ? "World · ↗" : "World",
+            },
+            { id: "raids", label: "Campaigns" },
             { id: "groves", label: "Groves" },
             {
               id: "training",
@@ -205,7 +247,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setSubView(tab.id)}
-            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-semibold transition-colors ${
+            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1 py-1.5 text-[11px] font-semibold transition-colors sm:px-1.5 sm:text-xs ${
               subView === tab.id
                 ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
                 : "text-[#5c5243] hover:text-[#221d18]"
@@ -215,6 +257,21 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           </button>
         ))}
       </div>
+
+      {subView === "world" && (
+        <WorldTravelView
+          game={gameState}
+          now={now}
+          grandGateLevel={grandGateLevel}
+          onStartTravel={onStartTravel}
+          onBuyMerchantItem={onBuyMerchantItem}
+          onBuyCityRecipe={onBuyCityRecipe}
+          onLearnCityTechnique={onLearnCityTechnique}
+          onCompleteSideQuest={onCompleteSideQuest}
+          onToggleRealmOutpost={onToggleRealmOutpost}
+          onVisitDomain={onVisitDomain}
+        />
+      )}
 
       {(subView === "raids" || subView === "groves") && (
         <>
@@ -286,10 +343,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                             : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
                         }`}
                       >
-                        <img
+                        <DaoImg
                           src={c.portraitUrl}
                           alt={c.name}
-                          referrerPolicy="no-referrer"
                           className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                         />
                         <div className="min-w-0">
@@ -319,16 +375,13 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
           {/* Live Animated Martial Duel Arena */}
           {activeCombat && (activeTarget || activeGrove) && (() => {
-            const stamp = activeCombat.roundStamp ?? activeCombat.turn;
             const spirit = activeCombat.heroSpirit ?? 25;
             const palmCd = activeCombat.palmCd ?? 0;
             const guardCd = activeCombat.guardCd ?? 0;
-            const heroAttacked =
-              activeCombat.turn > 1 &&
-              activeCombat.activeActorId !== "enemy" &&
-              (activeCombat.lastHitDmg ?? 0) > 0;
-            const enemyStruck = (activeCombat.lastHitDmg ?? 0) > 0;
-            const heroHit = (activeCombat.lastEnemyDmg ?? 0) > 0;
+            const dodgeCd = activeCombat.dodgeCd ?? 0;
+            const isIdleAuto = activeCombat.autoBattle !== false;
+            const enemyAtk = activeTarget?.enemyAtk ?? activeGrove?.enemyAtk ?? 12;
+            const enemyKind: "guardian" | "beast" = activeTarget ? "guardian" : "beast";
 
             return (
               <section className="rounded-xl border-2 border-[#deb1b7] bg-[#faf5ea] p-4 shadow-md">
@@ -356,25 +409,25 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           type="button"
                           onClick={onToggleAutoBattle}
                           className={`flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                            activeCombat.autoBattle !== false
+                            isIdleAuto
                               ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]"
-                              : "border-[#c9b99c] bg-[#f1e9d7] text-[#5c5243]"
+                              : "border-[#a46a10] bg-[#f9efdc] text-[#8a570b]"
                           }`}
                         >
-                          {activeCombat.autoBattle !== false ? (
+                          {isIdleAuto ? (
                             <>
-                              <Pause className="h-3 w-3" />
-                              <span>Auto: ON</span>
+                              <Play className="h-3 w-3" />
+                              <span>Mode: Idle Auto</span>
                             </>
                           ) : (
                             <>
-                              <Play className="h-3 w-3" />
-                              <span>Auto: Paused</span>
+                              <Pause className="h-3 w-3" />
+                              <span>Mode: Active Manual</span>
                             </>
                           )}
                         </button>
                       )}
-                      {onToggleCombatSpeed && (
+                      {onToggleCombatSpeed && isIdleAuto && (
                         <button
                           type="button"
                           onClick={onToggleCombatSpeed}
@@ -401,206 +454,31 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   )}
                 </div>
 
-                {/* Animated Duel Stage */}
-                <div className="relative mt-3 overflow-hidden rounded-xl border border-[#dcd0b6] bg-gradient-to-r from-[#ece5d5] via-[#faf5ea] to-[#f5e1e4] p-3.5">
-                  <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12">
-                    {/* Left: Protagonist Fighter + Companions */}
-                    <div className="space-y-2 sm:col-span-5">
-                      <div
-                        key={`hero-${stamp}`}
-                        className={`relative flex items-center gap-2.5 rounded-xl border-2 px-3 py-2 shadow-sm ${
-                          heroAttacked
-                            ? "anim-lunge-right border-[#1b7a58] bg-[#e4f2eb]"
-                            : heroHit
-                            ? "anim-hit-shake border-[#9e2433] bg-[#fae9ec]"
-                            : "border-[#a46a10] bg-[#faf5ea]"
-                        }`}
-                      >
-                        {protagonistPortrait && (
-                          <img
-                            src={protagonistPortrait}
-                            alt={protagonistName}
-                            referrerPolicy="no-referrer"
-                            className="h-12 w-12 shrink-0 rounded-lg border border-[#a46a10] object-cover object-top"
-                            style={protagonistFilter ? { filter: protagonistFilter } : undefined}
-                          />
-                        )}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate text-xs font-bold text-[#221d18]">
-                              {protagonistName}
-                            </span>
-                            <span className="font-mono text-[10px] font-semibold text-[#593b8b]">
-                              Spirit {spirit}/100
-                            </span>
-                          </div>
-                          <div className="truncate text-[10px] font-medium text-[#1b7a58]">
-                            {protagonistWeaponName}
-                          </div>
-                          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#d7d0c2]">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#a46a10] transition-all duration-200"
-                              style={{ width: `${spirit}%` }}
-                            />
-                          </div>
-                        </div>
+                {activeCombat.outcome === "ongoing" && (
+                  <p className="mt-1.5 text-[11px] text-[#5c5243]">
+                    {isIdleAuto
+                      ? "Idle Auto plays in the background even across tabs. Tap any skill or Dodge below anytime for +15% Active Focus."
+                      : "Active Manual: Watch for enemy Heavy Strike telegraphs—tap Dodge to evade (+20 Spirit & +35% Counter) or strike for +15% Focus DMG."}
+                  </p>
+                )}
 
-                        {(activeCombat.lastHealAmt ?? 0) > 0 && (
-                          <span
-                            key={`heal-${stamp}`}
-                            className="anim-float-num pointer-events-none absolute -top-2 right-3 font-mono text-xs font-bold text-[#145c42] drop-shadow"
-                          >
-                            +{activeCombat.lastHealAmt} HP
-                          </span>
-                        )}
-                        {heroHit && (
-                          <span
-                            key={`edmg-${stamp}`}
-                            className="anim-float-num pointer-events-none absolute -top-2 left-3 font-mono text-xs font-bold text-[#9e2433] drop-shadow"
-                          >
-                            -{activeCombat.lastEnemyDmg}
-                          </span>
-                        )}
-                      </div>
-
-                      {partyMembers.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {partyMembers.map((m) => {
-                            const isActing = activeCombat.activeActorId === m.id;
-                            return (
-                              <div
-                                key={`${m.id}-${isActing ? stamp : "idle"}`}
-                                className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 ${
-                                  isActing
-                                    ? "anim-lunge-right border-[#a46a10] bg-[#f9efdc]"
-                                    : "border-[#c9b99c] bg-[#faf5ea]"
-                                }`}
-                              >
-                                <img
-                                  src={m.portraitUrl}
-                                  alt={m.name}
-                                  referrerPolicy="no-referrer"
-                                  className="h-7 w-7 rounded object-cover object-top"
-                                />
-                                <div className="min-w-0">
-                                  <div className="truncate text-[10px] font-semibold text-[#221d18]">
-                                    {m.name}
-                                  </div>
-                                  <div className="truncate text-[9px] text-[#593b8b]">
-                                    {m.combatRole}
-                                  </div>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Center: Animated Slash Crescent */}
-                    <div className="flex flex-col items-center justify-center sm:col-span-2">
-                      {activeCombat.turn > 1 && activeCombat.outcome === "ongoing" ? (
-                        <div
-                          key={`slash-${stamp}`}
-                          className="anim-slash-arc flex h-14 w-14 items-center justify-center"
-                          aria-hidden="true"
-                        >
-                          <svg viewBox="0 0 64 64" className="h-14 w-14">
-                            <path
-                              d="M12 50 C 24 18, 42 14, 54 12 C 44 26, 30 36, 16 54 Z"
-                              fill={activeCombat.wasCrit ? "#a46a10" : "#1b7a58"}
-                              opacity="0.9"
-                            />
-                            <path
-                              d="M18 48 C 28 24, 40 20, 50 18"
-                              stroke="#faf5ea"
-                              strokeWidth="2.5"
-                              fill="none"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                        </div>
-                      ) : (
-                        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c9b99c] bg-[#faf5ea] text-xs font-bold text-[#a46a10]">
-                          VS
-                        </div>
-                      )}
-                      {activeCombat.shielded && (
-                        <span className="mt-1 flex items-center gap-0.5 text-[10px] font-semibold text-[#1b7a58]">
-                          <Shield className="h-3 w-3" />
-                          <span>Ward</span>
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Right: Enemy / Beast / Guardian Card */}
-                    <div className="sm:col-span-5">
-                      <div
-                        key={`enemy-${stamp}`}
-                        className={`relative flex items-center justify-end gap-3 rounded-xl border-2 px-3 py-2.5 text-right shadow-sm ${
-                          enemyStruck
-                            ? "anim-hit-shake border-[#9e2433] bg-[#fae9ec]"
-                            : activeCombat.activeActorId === "enemy"
-                            ? "anim-lunge-left border-[#9e2433] bg-[#fae9ec]"
-                            : "border-[#deb1b7] bg-[#fff5f6]"
-                        }`}
-                      >
-                        {enemyStruck && (
-                          <span
-                            key={`hdmg-${stamp}`}
-                            className={`anim-float-num pointer-events-none absolute -top-3 left-3 font-mono font-bold drop-shadow ${
-                              activeCombat.wasCrit
-                                ? "text-sm text-[#a46a10]"
-                                : "text-xs text-[#9e2433]"
-                            }`}
-                          >
-                            {activeCombat.wasCrit ? "CRIT! " : ""}-{activeCombat.lastHitDmg}
-                          </span>
-                        )}
-
-                        <div className="min-w-0 flex-1">
-                          <div className="truncate text-xs font-bold text-[#851c29]">
-                            {combatEnemyName}
-                          </div>
-                          <div className="mt-0.5 font-mono text-[10px] tabular-nums text-[#5c5243]">
-                            {activeTarget
-                              ? `Guardian · ATK ${activeTarget.enemyAtk}`
-                              : activeGrove
-                              ? `Spirit Beast · ATK ${activeGrove.enemyAtk}`
-                              : ""}
-                          </div>
-                        </div>
-
-                        <div
-                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#deb1b7] bg-[#fae9ec]"
-                          aria-hidden="true"
-                        >
-                          <svg viewBox="0 0 36 36" className="h-7 w-7">
-                            <polygon
-                              points="18,4 31,13 26,30 10,30 5,13"
-                              fill="#9e2433"
-                              opacity="0.18"
-                              stroke="#9e2433"
-                              strokeWidth="1.8"
-                            />
-                            <path
-                              d="M12 15 L16 18 L12 21 M24 15 L20 18 L24 21"
-                              stroke="#851c29"
-                              strokeWidth="2"
-                              fill="none"
-                              strokeLinecap="round"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {activeCombat.lastSkillText && (
-                    <p className="mt-2.5 border-t border-[#e4dac4] pt-2 text-center text-xs font-semibold text-[#a46a10]">
-                      {activeCombat.lastSkillText}
-                    </p>
-                  )}
+                {/* Animated Miniature Sprite Arena Stage */}
+                <div className="mt-3">
+                  <CombatArenaStage
+                    combat={activeCombat}
+                    protagonistName={protagonistName}
+                    costumeId={protagonistCostumeId}
+                    weaponName={protagonistWeaponName}
+                    enemyName={combatEnemyName}
+                    enemyKind={enemyKind}
+                    enemyAtk={enemyAtk}
+                    partyMembers={partyMembers}
+                    techName={activeTechniqueName}
+                    techElement={activeTechniqueElement}
+                    techMasteryLevel={activeTechniqueMasteryLevel}
+                    critChancePct={critChancePct}
+                    lifestealPct={lifestealPct}
+                  />
                 </div>
 
                 {/* Dual Health Bars */}
@@ -666,24 +544,45 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
                 {activeCombat.outcome === "ongoing" && (
                   <div className="mt-3 space-y-2">
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                       <button
                         type="button"
                         onClick={() => onCombatAction("strike")}
-                        className="flex min-h-[42px] flex-col items-center justify-center rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
+                        className="btn-jade-sheen flex min-h-[44px] flex-col items-center justify-center rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
                       >
                         <span className="flex items-center gap-1">
                           <Swords className="h-3.5 w-3.5" />
                           <span>Qi Slash</span>
                         </span>
-                        <span className="text-[10px] font-normal opacity-90">+25 Spirit</span>
+                        <span className="text-[10px] font-normal opacity-90">
+                          +25 Spirit · +15% Focus
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={dodgeCd > 0}
+                        onClick={() => onCombatAction("dodge")}
+                        className={`flex min-h-[44px] flex-col items-center justify-center rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                          activeCombat.enemyTelegraph && dodgeCd <= 0
+                            ? "btn-dodge-alert border-[#245a8a] bg-[#245a8a] text-white hover:bg-[#1c476e]"
+                            : "border-[#245a8a] bg-[#245a8a] text-white hover:bg-[#1c476e]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-1">
+                          <Wind className="h-3.5 w-3.5" />
+                          <span>Dodge</span>
+                        </span>
+                        <span className="text-[10px] font-normal opacity-90">
+                          {dodgeCd > 0 ? `CD ${dodgeCd}` : "Evade + Counter +35%"}
+                        </span>
                       </button>
 
                       <button
                         type="button"
                         disabled={spirit < 50 || palmCd > 0}
                         onClick={() => onCombatAction("palm")}
-                        className="flex min-h-[42px] flex-col items-center justify-center rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="btn-amber-sheen flex min-h-[44px] flex-col items-center justify-center rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         <span className="flex items-center gap-1">
                           <Sparkles className="h-3.5 w-3.5" />
@@ -698,7 +597,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         type="button"
                         disabled={spirit < 40 || guardCd > 0}
                         onClick={() => onCombatAction("guard")}
-                        className="flex min-h-[42px] flex-col items-center justify-center rounded-lg border border-[#593b8b] bg-[#593b8b] px-2.5 py-1.5 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
+                        className="btn-fate-mystic flex min-h-[44px] flex-col items-center justify-center rounded-lg border border-[#593b8b] bg-[#593b8b] px-2.5 py-1.5 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
                       >
                         <span className="flex items-center gap-1">
                           <Shield className="h-3.5 w-3.5" />
@@ -713,7 +612,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         type="button"
                         disabled={!activeCombat.comboReady || partyMembers.length === 0}
                         onClick={() => onCombatAction("combo")}
-                        className="flex min-h-[42px] flex-col items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
+                        className={`flex min-h-[44px] flex-col items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45 ${
+                          activeCombat.comboReady && partyMembers.length > 0
+                            ? "btn-martial-surge"
+                            : ""
+                        }`}
                       >
                         <span>Squad Combo</span>
                         <span className="text-[10px] font-normal opacity-90">
@@ -728,7 +631,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onCombatAction("retreat")}
-                        className="col-span-2 min-h-[42px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4] sm:col-span-1"
+                        className="min-h-[44px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
                       >
                         Withdraw
                       </button>
@@ -788,7 +691,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       onClick={onResolveGroveVictory}
-                      className="min-h-[42px] shrink-0 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3.5 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
+                      className="btn-amber-sheen min-h-[42px] shrink-0 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3.5 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
                     >
                       Claim &amp; Exit
                     </button>
@@ -796,7 +699,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onHuntGroveAgain(activeGrove.id)}
-                        className="flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146]"
+                        className="btn-jade-sheen flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         <span>Claim &amp; Hunt Again</span>
@@ -819,7 +722,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onResolveVictory("help")}
-                      className="rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] p-3 text-left transition-colors hover:bg-[#d7ebdf]"
+                      className="btn-jade-sheen rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] p-3 text-left transition-colors hover:bg-[#d7ebdf]"
                     >
                       <div className="text-xs font-semibold text-[#145c42]">
                         [Help &amp; Support] {activeTarget.outcomes.help.title}
@@ -835,7 +738,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onResolveVictory("takeover")}
-                      className="rounded-lg border border-[#c8b5e3] bg-[#efe9f7] p-3 text-left transition-colors hover:bg-[#e5dbf3]"
+                      className="btn-fate-mystic rounded-lg border border-[#c8b5e3] bg-[#efe9f7] p-3 text-left transition-colors hover:bg-[#e5dbf3]"
                     >
                       <div className="text-xs font-semibold text-[#492f75]">
                         [Take Over &amp; Persuade] {activeTarget.outcomes.takeover.title}
@@ -851,7 +754,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onResolveVictory("destroy")}
-                      className="rounded-lg border border-[#deb1b7] bg-[#fae9ec] p-3 text-left transition-colors hover:bg-[#f5dce1]"
+                      className="btn-cinnabar-sheen rounded-lg border border-[#deb1b7] bg-[#fae9ec] p-3 text-left transition-colors hover:bg-[#f5dce1]"
                     >
                       <div className="text-xs font-semibold text-[#851c29]">
                         [Destroy for Resources] {activeTarget.outcomes.destroy.title}
@@ -885,27 +788,59 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             );
           })()}
 
-          {subView === "raids" && !activeCombat && (
+          {subView === "raids" && !activeCombat && gameState.activeCampaign && (() => {
+            const campTarget = REALM_TARGETS.find(
+              (t) => t.id === gameState.activeCampaign?.realmId
+            );
+            if (!campTarget) return null;
+            return (
+              <CampaignStageRunner
+                game={gameState}
+                campaign={gameState.activeCampaign}
+                target={campTarget}
+                playerPower={playerPower}
+                onResolveChoice={onResolveCampaignChoice}
+                onLaunchBossDuel={onLaunchCampaignBoss}
+                onAbandonCampaign={onAbandonCampaign}
+              />
+            );
+          })()}
+
+          {subView === "raids" && !activeCombat && !gameState.activeCampaign && prepTargetId && (() => {
+            const prepTarget = REALM_TARGETS.find((t) => t.id === prepTargetId);
+            if (!prepTarget) return null;
+            return (
+              <CampaignPrepCard
+                game={gameState}
+                target={prepTarget}
+                playerPower={playerPower}
+                onCancel={() => setPrepTargetId(null)}
+                onEmbark={(realmId) => {
+                  setPrepTargetId(null);
+                  onStartCampaign(realmId);
+                }}
+              />
+            );
+          })()}
+
+          {subView === "raids" && !activeCombat && !gameState.activeCampaign && (
             <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
               <div className="relative h-32 w-full sm:h-40">
-                {!dragonImgError ? (
-                  <img
-                    src={EXPEDITION_DRAGON_IMAGE}
-                    alt="Ink-wash Nine Provinces dragon frontier"
-                    referrerPolicy="no-referrer"
-                    onError={() => setDragonImgError(true)}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#e7dcc4] to-[#cfc0a3] text-xs text-[#5c5243]">
-                    Nine Provinces Expedition Map
-                  </div>
-                )}
+                <DaoImg
+                  src={EXPEDITION_DRAGON_IMAGE}
+                  alt="Ink-wash Nine Provinces dragon frontier"
+                  className="h-full w-full object-cover"
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#e7dcc4] to-[#cfc0a3] text-xs text-[#5c5243]">
+                      Nine Provinces Expedition Map
+                    </div>
+                  }
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
                 <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
                   <div>
                     <p className="text-xs text-[#e8d5b0]">
-                      Ten Sovereigns · Three Verdicts per Realm
+                      Multi-Stage Realm Campaigns · Preparation &amp; Verdicts
                     </p>
                     <h3
                       className="text-lg font-semibold text-[#faf5ea]"
@@ -927,7 +862,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           )}
 
           {/* Realm Invasion Targets: open realms as full cards, locked ones folded away */}
-          {subView === "raids" && (
+          {subView === "raids" && !gameState.activeCampaign && (
           <section className="space-y-3">
             {REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel).map((target) => {
               const unlocked = grandGateLevel >= target.minGateLevel;
@@ -960,10 +895,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div className="flex min-w-0 gap-3">
                       {rulerComp && (
-                        <img
+                        <DaoImg
                           src={rulerComp.portraitUrl}
                           alt={target.rulerName}
-                          referrerPolicy="no-referrer"
                           className="h-14 w-14 shrink-0 rounded-xl border border-[#c9b99c] object-cover object-top"
                         />
                       )}
@@ -1014,13 +948,13 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       disabled={disabled}
-                      onClick={() => onStartCombat(target.id)}
-                      className="min-h-[44px] shrink-0 whitespace-nowrap rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-xs font-semibold text-[#fff5f7] transition-colors hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
+                      onClick={() => setPrepTargetId(target.id)}
+                      className="btn-cinnabar-sheen min-h-[44px] shrink-0 whitespace-nowrap rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-xs font-semibold text-[#fff5f7] transition-colors hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {unlocked
                         ? conquered
-                          ? "Enter Realm Again"
-                          : "Enter Realm"
+                          ? "Plan Return Campaign"
+                          : "Plan Campaign"
                         : `Requires Gate Lv.${target.minGateLevel}`}
                     </button>
                   </div>
@@ -1043,7 +977,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onVisitDomain(rulerComp.id)}
-                          className="flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-3 py-1.5 text-xs font-semibold text-[#492f75] hover:bg-[#e5dbf3]"
+                          className="btn-fate-mystic flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-3 py-1.5 text-xs font-semibold text-[#492f75] hover:bg-[#e5dbf3]"
                         >
                           <MessageSquare className="h-3.5 w-3.5" />
                           <span>
@@ -1056,7 +990,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           type="button"
                           disabled={cooldownSec > 0}
                           onClick={() => onReapDomainBenefit(target.id)}
-                          className="flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50"
+                          className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50 ${
+                            cooldownSec <= 0 ? "btn-jade-sheen" : ""
+                          }`}
                         >
                           <Sparkles className="h-3.5 w-3.5" />
                           <span>
@@ -1166,7 +1102,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       type="button"
                       disabled={disabled}
                       onClick={() => onStartGroveCombat(grove.id)}
-                      className="mt-3 min-h-[38px] w-full rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="btn-jade-sheen mt-3 min-h-[38px] w-full rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {unlocked
                         ? "Hunt Secret Grove"
@@ -1182,7 +1118,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       )}
 
       {subView === "training" && (
-        <div className="space-y-4">
+        <div className="anim-panel-enter space-y-4">
           {activeMissions.length > 0 && (
             <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
               <h3
@@ -1235,7 +1171,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onClaimMission(idx)}
-                          className="flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
+                          className="btn-amber-sheen flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Collect Spoils</span>
@@ -1323,7 +1259,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       type="button"
                       disabled={!canDispatch}
                       onClick={() => onStartMission(mission.id)}
-                      className="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="btn-jade-sheen min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {playerPower < mission.minPower
                         ? `Need ${mission.minPower} Power`
@@ -1342,7 +1278,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       )}
 
       {subView === "fame" && (
-        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="anim-panel-enter rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
           <div className="flex items-center gap-2">
             <Crown className="h-4 w-4 text-[#a46a10]" />
             <h3

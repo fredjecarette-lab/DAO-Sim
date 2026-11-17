@@ -33,6 +33,7 @@ import {
   getIdleSkillProgress,
 } from "../data/craftingData";
 import { ActiveBondCommission } from "../data/storyQuests";
+import { CITIES } from "../data/worldData";
 import {
   ActiveIdleTask,
   Companion,
@@ -45,6 +46,7 @@ import {
   ScrollKey,
   StewardStationId,
 } from "../types/game";
+import { DaoImg } from "./DaoImg";
 
 interface GatherPanelProps {
   skillXp: Record<IdleSkillId, number>;
@@ -410,6 +412,7 @@ interface ForgePanelProps {
   companions: Companion[];
   protagonistName: string;
   stewardActive: boolean;
+  unlockedRecipes?: string[];
   commissions?: ActiveBondCommission[];
   onFulfillCommission?: (companionId: string) => void;
   onUpgradeForgeHouse: () => void;
@@ -432,6 +435,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   companions,
   protagonistName,
   stewardActive,
+  unlockedRecipes = [],
   commissions = [],
   onFulfillCommission,
   onForgeItem,
@@ -527,10 +531,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-2"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <img
+                  <DaoImg
                     src={cm.portraitUrl}
                     alt={cm.companionName}
-                    referrerPolicy="no-referrer"
                     className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                   />
                   <div className="min-w-0">
@@ -668,19 +671,25 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
 
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {filteredRecipes.map((recipe) => {
+            const blueprintCity = recipe.cityExclusive
+              ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
+              : null;
+            const blueprintUnlocked =
+              !recipe.cityExclusive || unlockedRecipes.includes(recipe.id);
             const houseOk = forgeBuildingLevel >= recipe.minForgeLevel;
             const skillOk = forgingProg.level >= recipe.reqSkillLevel;
             const matsOk = Object.entries(recipe.materials).every(
               ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
             );
             const stonesOk = stones >= recipe.costStones;
-            const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
+            const canCraft =
+              blueprintUnlocked && houseOk && skillOk && matsOk && stonesOk && !busy;
 
             return (
               <div
                 key={recipe.id}
                 className={`flex flex-col justify-between rounded-xl border p-3.5 ${
-                  houseOk && skillOk
+                  blueprintUnlocked && houseOk && skillOk
                     ? "border-[#dcd0b6] bg-[#f1e9d7]"
                     : "border-[#e2d6be] bg-[#ede4d1] opacity-75"
                 }`}
@@ -734,12 +743,14 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                   type="button"
                   disabled={!canCraft}
                   onClick={() => onForgeItem(recipe.id)}
-                  className="mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="btn-amber-sheen mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <Hammer className="h-3.5 w-3.5" />
                   <span>
                     {busy
                       ? "Forge busy"
+                      : !blueprintUnlocked && blueprintCity
+                      ? `Sold in ${blueprintCity}`
                       : !houseOk
                       ? `Needs Forge Hall Lv.${recipe.minForgeLevel}`
                       : !skillOk
@@ -823,7 +834,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                           ? onEquipProtagonist(item.slot, item.uid)
                           : onEquipCompanion(equipTarget, item.slot, item.uid)
                       }
-                      className="flex-1 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#156146]"
+                      className="btn-jade-sheen flex-1 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#156146]"
                     >
                       Equip
                     </button>
@@ -944,10 +955,9 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#c8b5e3] bg-[#faf5ea] px-3 py-2"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <img
+                  <DaoImg
                     src={cm.portraitUrl}
                     alt={cm.companionName}
-                    referrerPolicy="no-referrer"
                     className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
                   />
                   <div className="min-w-0">
@@ -1060,7 +1070,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                     type="button"
                     disabled={!canCraft}
                     onClick={() => onScribeScroll(recipe.key)}
-                    className="flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#462c70] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-fate-mystic flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#462c70] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>
@@ -1089,7 +1099,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                             : undefined
                         )
                       }
-                      className="min-h-[38px] rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="btn-jade-sheen min-h-[38px] rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Use
                     </button>
@@ -1106,19 +1116,13 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
 
 interface CompendiumPanelProps {
   game: GameState;
-  onTriggerSamsara: (heirloomUid?: string) => void;
+  onOpenSamsara: () => void;
 }
 
 export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
   game,
-  onTriggerSamsara,
+  onOpenSamsara,
 }) => {
-  const [heirloomUid, setHeirloomUid] = useState<string>(
-    () => game.inventoryGear[0]?.uid ?? ""
-  );
-  const [showSamsara, setShowSamsara] = useState<boolean>(
-    () => game.realmIndex >= 6 || game.samsaraCount > 0
-  );
   const milestone = getCompendiumMilestones(game.discoveredIds.length);
   const canSamsara = game.realmIndex >= 7; // Soul Transformation or above
 
@@ -1172,11 +1176,16 @@ export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
         </div>
       </section>
 
-      {/* Samsara Reincarnation Prestige (tucked for early-game clarity) */}
-      <section className="rounded-xl border border-[#b69a68] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <RefreshCw className="h-5 w-5 text-[#9e2433]" />
+      {/* Samsara Reincarnation Screen Trigger */}
+      <section className="relative overflow-hidden rounded-xl border border-[#b69a68] bg-[#faf5ea] p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#c23b4a] bg-[#9e2433] text-xs font-bold text-[#fff5f7]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              輪迴
+            </span>
             <div>
               <h3
                 className="text-sm font-semibold text-[#9e2433]"
@@ -1187,61 +1196,24 @@ export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
               <p className="text-xs text-[#5c5243]">
                 Cycle {game.samsaraCount + 1} · Permanent Dao Marks:{" "}
                 <strong className="font-mono text-[#a46a10]">{game.daoMarks}</strong>
-                {!showSamsara && " · Unlocks at Soul Transformation (Realm 8)"}
+                {canSamsara
+                  ? ` · Ready to claim +${Math.max(1, game.realmIndex - 6)} Marks`
+                  : " · Unlocks at Soul Transformation (Realm 8)"}
               </p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() => setShowSamsara((prev) => !prev)}
-            className="rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10]"
+            onClick={onOpenSamsara}
+            className={`btn-cosmic-samsara flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold ${
+              canSamsara ? "shadow-md" : "opacity-95"
+            }`}
           >
-            {showSamsara ? "Hide Details" : "Preview Endgame Prestige"}
+            <RefreshCw className="anim-wheel h-3.5 w-3.5 text-[#e8b954]" />
+            <span>{canSamsara ? "Enter Samsara Screen" : "Preview Samsara Cycle"}</span>
           </button>
         </div>
-
-        {showSamsara && (
-          <div className="mt-3 border-t border-[#e4dac4] pt-3">
-            <p className="text-xs leading-relaxed text-[#5c5243]">
-              Upon reaching <strong className="text-[#221d18]">Soul Transformation (Realm 8)</strong> or beyond, you may turn the Samsara Wheel—restarting your realm &amp; sect courtyard while permanently keeping your <strong className="text-[#a46a10]">Dao Marks (+20% Qi, +15% Power per mark), Skill XP, Compendium, &amp; 1 Heirloom Artifact</strong>.
-            </p>
-
-            {game.inventoryGear.length > 0 && (
-              <div className="mt-3">
-                <label className="mb-1 block text-xs font-semibold text-[#221d18]">
-                  Select 1 Heirloom Artifact to Carry Over:
-                </label>
-                <select
-                  value={heirloomUid}
-                  onChange={(e) => setHeirloomUid(e.target.value)}
-                  className="min-h-[38px] w-full rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 text-xs text-[#221d18]"
-                >
-                  {game.inventoryGear.map((g) => (
-                    <option key={g.uid} value={g.uid}>
-                      {g.name} ({g.rarity}
-                      {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            <button
-              type="button"
-              disabled={!canSamsara}
-              onClick={() => onTriggerSamsara(heirloomUid || undefined)}
-              className="mt-3 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-xs font-semibold text-white hover:bg-[#7d1b27] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <RefreshCw className="h-4 w-4" />
-              <span>
-                {canSamsara
-                  ? `Enter Samsara Cycle ${game.samsaraCount + 2} (+${Math.max(1, game.realmIndex - 6)} Dao Marks)`
-                  : "Unlocks at Soul Transformation (Realm 8)"}
-              </span>
-            </button>
-          </div>
-        )}
       </section>
     </div>
   );

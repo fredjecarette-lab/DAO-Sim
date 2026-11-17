@@ -89,7 +89,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "dispatch",
       label: `${pendingDispatchCount} Story Event${pendingDispatchCount > 1 ? "s" : ""}`,
       sublabel: "Open dispatch",
-      tone: "border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
+      tone: "btn-fate-mystic border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
       icon: ScrollText,
       onClick: () =>
         onOpenLatestDispatch
@@ -103,7 +103,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "story_ready",
       label: "Story Stage Complete",
       sublabel: currentBeat.title,
-      tone: "border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
+      tone: "btn-amber-sheen border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
       icon: BookOpen,
       onClick: () => onJump("cultivate", "quests"),
     });
@@ -114,7 +114,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "breakthrough",
       label: "Breakthrough Ready",
       sublabel: "Ascend realm",
-      tone: "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]",
+      tone: "btn-breakthrough-ascend border-[#a46a10] bg-[#a46a10] text-[#fffaf0]",
       icon: Zap,
       onClick: () => {
         onJump("cultivate", "abode");
@@ -128,7 +128,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "visitors",
       label: `${arrivedVisitorsCount} Gate Visitor${arrivedVisitorsCount > 1 ? "s" : ""}`,
       sublabel: "Recruit questline",
-      tone: "border-[#9e2433] bg-[#fae9ec] text-[#851c29]",
+      tone: "btn-cinnabar-sheen border-[#9e2433] bg-[#fae9ec] text-[#851c29]",
       icon: Users,
       onClick: () => onJump("companions", "visitors"),
     });
@@ -139,7 +139,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "herbs",
       label: `${readyHerbsCount} Herb${readyHerbsCount > 1 ? "s" : ""} Ready`,
       sublabel: "Harvest garden",
-      tone: "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]",
+      tone: "btn-jade-sheen border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]",
       icon: Sprout,
       onClick: () => onJump("sect", "farm"),
     });
@@ -150,7 +150,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "mandates",
       label: `${claimableMandates} Mandate${claimableMandates > 1 ? "s" : ""} Done`,
       sublabel: "Claim reward",
-      tone: "border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
+      tone: "btn-amber-sheen border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
       icon: CheckCircle2,
       onClick: () => onJump("cultivate", "quests"),
     });
@@ -161,7 +161,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "domains",
       label: `${readyDomains} Domain Gift${readyDomains > 1 ? "s" : ""}`,
       sublabel: "Reap tribute",
-      tone: "border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
+      tone: "btn-fate-mystic border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
       icon: Crown,
       onClick: () => onJump("expeditions", "raids"),
     });

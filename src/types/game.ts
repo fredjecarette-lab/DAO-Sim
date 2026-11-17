@@ -59,6 +59,8 @@ export interface TechniqueDef {
   desc: string;
   unlockRealm: number;
   unlockTowerLevel: number;
+  /** If set, this technique is taught exclusively at the given city ID. */
+  cityExclusive?: string;
   qiPerSecMult: number;
   tapMult: number;
   powerBonus: number;
@@ -419,6 +421,11 @@ export interface CombatState {
   heroSpirit?: number;
   palmCd?: number;
   guardCd?: number;
+  dodgeCd?: number;
+  counterReady?: boolean;
+  enemyTelegraph?: boolean;
+  lastPlayerDodged?: boolean;
+  lastActionKind?: "strike" | "palm" | "guard" | "dodge" | "combo" | "item";
   battleLog: string[];
   outcome: "ongoing" | "victory" | "defeat";
   postResolved: boolean;
@@ -489,11 +496,14 @@ export interface OriginDef {
   qiMult: number;
 }
 
+export type ProtagonistPoseId = "sovereign" | "blade" | "ascend";
+
 export interface CostumeDef {
   id: string;
   name: string;
   subtitle: string;
   portraitUrl: string;
+  posePortraits?: Record<ProtagonistPoseId, string>;
   portraitFilter?: string;
   accentColor?: string;
   unlockHint: string;
@@ -509,6 +519,7 @@ export interface ProtagonistProfile {
   originId: string;
   traitId: string;
   equippedCostumeId: string;
+  poseId?: ProtagonistPoseId;
   unlockedCostumes: string[];
   customized: boolean;
 }
@@ -657,6 +668,8 @@ export interface ForgeRecipeDef {
   tier: 1 | 2 | 3 | 4 | 5;
   minForgeLevel: number;
   reqSkillLevel: number;
+  /** If set, blueprint must first be learned/bought in this city ID. */
+  cityExclusive?: string;
   xp: number;
   costStones: number;
   materials: Partial<Record<ResourceKey, number>>;
@@ -883,6 +896,13 @@ export interface GameState {
   injuryUntil?: number;
   /** AI free chat: stat-changing messages used per companion today (resets each calendar day). */
   aiChatStatQuota: Record<string, { date: string; count: number }>;
+  /** Phase 6: World travel, cities, campaigns & realm outposts */
+  currentLocationId: string;
+  activeTravel: TravelState | null;
+  unlockedRecipes: string[];
+  completedSideQuests: string[];
+  activeCampaign: CampaignState | null;
+  realmOutposts: Record<string, RealmOutpostProgress>;
   lastTickAt: number;
 }
 
@@ -890,5 +910,133 @@ export interface AlignmentInfo {
   label: string;
   type: AlignmentType;
 }
+
+export interface TravelState {
+  targetId: string;
+  kind: "sect" | "city" | "realm";
+  startedAt: number;
+  endsAt: number;
+}
+
+export interface MerchantStockItem {
+  id: string;
+  kind: "resource" | "herb" | "seed" | "pill" | "scroll";
+  itemKey: string;
+  name: string;
+  qty: number;
+  costStones: number;
+  desc: string;
+}
+
+export interface WorldSideQuestDef {
+  id: string;
+  npcName: string;
+  title: string;
+  prompt: string;
+  reqStones?: number;
+  reqResources?: Partial<Record<ResourceKey, number>>;
+  reqHerbs?: Partial<Record<CropKey, number>>;
+  reqPills?: Partial<Record<PillKey, number>>;
+  rewardStones?: number;
+  rewardInsight?: number;
+  rewardRenown?: number;
+  rewardInfluence?: number;
+  rewardResources?: Partial<Record<ResourceKey, number>>;
+  rewardPills?: Partial<Record<PillKey, number>>;
+  completionLine: string;
+}
+
+export interface WorldNpcDef {
+  id: string;
+  name: string;
+  title: string;
+  greeting: string;
+  lore: string;
+  rumor: string;
+  rumorRealmId?: string;
+  quest?: WorldSideQuestDef;
+}
+
+export interface CityDef {
+  id: string;
+  name: string;
+  subtitle: string;
+  travelSec: number;
+  minGateLevel: number;
+  minRealmIndex?: number;
+  accentColor: string;
+  desc: string;
+  exclusiveRecipeId: string;
+  exclusiveRecipeCost: number;
+  exclusiveTechniqueId: string;
+  exclusiveTechniqueCost: number;
+  merchantName: string;
+  merchantGreeting: string;
+  merchantStock: MerchantStockItem[];
+  npcs: WorldNpcDef[];
+}
+
+export interface CampaignPrepSpec {
+  minGearTier: number;
+  minTechMastery: number;
+  minPills: number;
+  minScrolls: number;
+}
+
+export interface CampaignChoiceOutcome {
+  label: string;
+  hint: string;
+  tone: "tactical" | "martial" | "mystic" | "risky";
+  reqPill?: PillKey;
+  reqScroll?: ScrollKey;
+  reqPowerRatio?: number;
+  hpDeltaPct?: number;
+  bossAtkWeakenPct?: number;
+  bossHpDamagePct?: number;
+  heroAtkBuffPct?: number;
+  bonusStones?: number;
+  fame?: number;
+  dread?: number;
+  resultText: string;
+}
+
+export interface CampaignStageDef {
+  stageNum: 1 | 2;
+  title: string;
+  subtitle: string;
+  narrative: string;
+  choices: CampaignChoiceOutcome[];
+}
+
+export interface CampaignState {
+  realmId: string;
+  stageIndex: number; // 0 = Stage 1, 1 = Stage 2, 2 = Stage 3 (Boss duel)
+  preparedScore: number; // 0..4 checks passed
+  unpreparedPenalty: boolean;
+  heroHpPct: number; // 35..120 carried into boss duel
+  heroAtkBuffPct: number; // 0..30 bonus power into boss duel
+  bossWeakenPct: number; // 0..35 boss atk & hp reduction
+  bonusStones: number;
+  stageLog: string[];
+}
+
+export interface RealmOutpostProgress {
+  active: boolean;
+  progressMs: number;
+  totalCycles: number;
+}
+
+export interface RealmOutpostDef {
+  realmId: string;
+  travelSec: number;
+  outpostName: string;
+  gatherCycleSec: number;
+  primaryDrop: { key: ResourceKey; qty: number };
+  secondaryDrop?: { kind: "resource" | "herb"; key: string; qty: number; chance: number };
+  merchantName: string;
+  merchantStock: MerchantStockItem[];
+  npcs: WorldNpcDef[];
+}
+
 
 

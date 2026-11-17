@@ -7,6 +7,7 @@ import {
   Lock,
   MessageSquare,
   Moon,
+  RefreshCw,
   Send,
   Sparkles,
   Trash2,
@@ -27,7 +28,13 @@ import {
   getCompanionMilestones,
   getGuidedDialogueTopics,
 } from "../data/gameData";
-import { getRotatingIllustration } from "../data/companionIllustrations";
+import { DaoImg } from "./DaoImg";
+import {
+  CharacterIllustrationMood,
+  getCharacterIllustrationSet,
+  getCompanionPoseCount,
+  getRotatingIllustration,
+} from "../data/companionIllustrations";
 
 export type CompanionChatMode = "scripted" | "ai";
 
@@ -42,6 +49,7 @@ interface FullscreenDialogueModalProps {
   gameState: GameState;
   alignment: AlignmentInfo;
   messages: ChatMessage[];
+  followUps: AiFollowUpChoice[];
   isSendingChat: boolean;
   chatError: string | null;
   /** How many times this companion's chat was opened before — picks the rotating illustration. */
@@ -54,11 +62,12 @@ interface FullscreenDialogueModalProps {
   onClose: () => void;
   onOpenProfile: (companionId: string) => void;
   onSelectDialogueOption: (companionId: string, option: DialogueOption) => Promise<void> | void;
-  /** Free-typed AI message. Resolves ok=false on failure so the typed text is kept. */
+  /** Free-typed AI message. Resolves true if accepted; false keeps the typed draft. */
   onSendFreeMessage: (
     companionId: string,
-    text: string
-  ) => Promise<{ ok: boolean; followUps?: AiFollowUpChoice[] }>;
+    text: string,
+    tone: DialogueTone
+  ) => Promise<boolean>;
   onTriggerMilestone: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleAiFreshProse: () => void;
   onClearChat: (companionId: string) => void;
@@ -77,6 +86,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   gameState,
   alignment,
   messages,
+  followUps,
   isSendingChat,
   chatError,
   artIndex,
@@ -92,15 +102,31 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   onToggleAiFreshProse,
   onClearChat,
 }) => {
-  // Lock the illustration choice for this visit (the counter advances after opening).
-  const [art] = useState(() => getRotatingIllustration(companion, artIndex));
+  // Starts at the visit's rotating illustration; player can flip poses/scenes anytime.
+  const [artStep, setArtStep] = useState(0);
+  const [sceneMoodOverride, setSceneMoodOverride] = useState<CharacterIllustrationMood | null>(null);
+  const baseArt = getRotatingIllustration(companion, artIndex + artStep);
+  const moodVariant = sceneMoodOverride
+    ? getCharacterIllustrationSet(companion).find((v) => v.mood === sceneMoodOverride)
+    : undefined;
+  const art = moodVariant
+    ? { ...moodVariant, portraitUrl: baseArt.portraitUrl }
+    : baseArt;
+  const poseCount = getCompanionPoseCount(companion.id);
+  const currentPoseNum = ((artIndex + artStep) % poseCount) + 1;
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
   const [selectedTopicId, setSelectedTopicId] = useState("");
+  const [selectedTone, setSelectedTone] = useState<DialogueTone>("charm");
   const [showThoughts, setShowThoughts] = useState(true);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [draft, setDraft] = useState("");
-  const [followUps, setFollowUps] = useState<AiFollowUpChoice[]>([]);
   const feedRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setPortraitFailed(false);
+    setBackdropFailed(false);
+  }, [art.portraitUrl, art.backdropUrl]);
 
   useEffect(() => {
     const el = feedRef.current;
@@ -132,16 +158,32 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         (!m.reqAlignment || m.reqAlignment.includes(alignment.type))
     ) ?? null;
 
-  const sendFree = async (text: string) => {
+  const availableTones: DialogueTone[] =
+    companion.gender === "female"
+      ? ["charm", "noble", "villain", "intimate"]
+      : ["charm", "noble", "villain"];
+
+  const sendFree = async (text: string, toneOverride?: DialogueTone) => {
     const trimmed = text.trim();
     if (!trimmed || isSendingChat) return;
+    const toneToUse = toneOverride ?? selectedTone;
+    if (toneToUse === "intimate" && companion.gender === "female") {
+      setSceneMoodOverride("candlelight");
+    }
     setDraft("");
-    const res = await onSendFreeMessage(companion.id, trimmed);
-    if (res.ok) {
-      setFollowUps(res.followUps ?? []);
-    } else {
+    const ok = await onSendFreeMessage(companion.id, trimmed, toneToUse);
+    if (!ok) {
       setDraft(trimmed); // keep what the player typed so they can retry
     }
+  };
+
+  const handleSelectScripted = (opt: DialogueOption) => {
+    if (opt.tone === "intimate" || opt.isFadeToBlack) {
+      setSceneMoodOverride("candlelight");
+    } else if (opt.tone === "villain") {
+      setSceneMoodOverride("arena");
+    }
+    void onSelectDialogueOption(companion.id, opt);
   };
 
   const fadeMask = "linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%)";
@@ -157,20 +199,18 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         {/* ===== Illustration (top), fading out toward the bottom ===== */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[66dvh]" aria-hidden="true">
           {!backdropFailed && (
-            <img
+            <DaoImg
               src={art.backdropUrl}
               alt=""
-              referrerPolicy="no-referrer"
               onError={() => setBackdropFailed(true)}
               className="absolute inset-0 h-full w-full object-cover opacity-40"
               style={{ WebkitMaskImage: fadeMask, maskImage: fadeMask }}
             />
           )}
           {!portraitFailed ? (
-            <img
+            <DaoImg
               src={art.portraitUrl}
               alt=""
-              referrerPolicy="no-referrer"
               onError={() => setPortraitFailed(true)}
               className={`absolute inset-0 h-full w-full ${art.imageClassName}`}
               style={{
@@ -219,9 +259,24 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             <p className="truncate text-[11px] text-[#e8d2a6] drop-shadow">
               {companion.title} · {companion.formalRank ?? companion.romanceStage}
             </p>
-            <p className="truncate text-[10.5px] italic text-[#cbbda2] drop-shadow">{art.sceneName}</p>
+            <p className="truncate text-[10.5px] italic text-[#cbbda2] drop-shadow">
+              {art.sceneName}
+              {poseCount > 1 ? ` · Look ${currentPoseNum}/${poseCount}` : ""}
+            </p>
           </div>
           <div className="flex shrink-0 gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSceneMoodOverride(null);
+                setArtStep((n) => n + 1);
+              }}
+              aria-label={poseCount > 1 ? "Switch companion pose and scene" : "Switch scene mood"}
+              title={poseCount > 1 ? "Switch pose & scene" : "Switch scene mood"}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-[#faf5ea] backdrop-blur-sm transition-colors hover:bg-black/60"
+            >
+              <RefreshCw className="h-4 w-4" />
+            </button>
             <button
               type="button"
               onClick={() => setShowThoughts((v) => !v)}
@@ -301,7 +356,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             </button>
           )}
 
-          {/* Scripted / AI toggle */}
+          {/* Scripted / AI toggle + inline clear confirmation */}
           <div className="flex items-center gap-2">
             <div className="grid flex-1 grid-cols-2 gap-1 rounded-lg bg-[#2b231b] p-1" role="tablist" aria-label="Conversation mode">
               {(
@@ -315,7 +370,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   type="button"
                   role="tab"
                   aria-selected={chatMode === id}
-                  onClick={() => onChangeChatMode(id)}
+                  onClick={() => {
+                    setConfirmClear(false);
+                    onChangeChatMode(id);
+                  }}
                   className={`flex min-h-[34px] items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors ${
                     chatMode === id ? "bg-[#e8b954] text-[#1c1610]" : "text-[#cbbda2]"
                   }`}
@@ -325,21 +383,37 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 </button>
               ))}
             </div>
-            {messages.length > 0 && (
+            {messages.length > 0 && !confirmClear && (
               <button
                 type="button"
-                onClick={() => {
-                  if (window.confirm(`Clear your chat history with ${companion.name}?`)) {
-                    onClearChat(companion.id);
-                    setFollowUps([]);
-                  }
-                }}
+                onClick={() => setConfirmClear(true)}
                 aria-label="Clear chat history"
                 title="Clear chat history"
-                className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg bg-[#2b231b] text-[#cbbda2]"
+                className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg bg-[#2b231b] text-[#cbbda2] hover:text-[#faf5ea]"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
+            )}
+            {messages.length > 0 && confirmClear && (
+              <div className="flex shrink-0 items-center gap-1 rounded-lg border border-[#deb1b7]/40 bg-[#2b1a1c] p-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmClear(false);
+                    onClearChat(companion.id);
+                  }}
+                  className="min-h-[32px] rounded bg-[#9e2433] px-2.5 text-[11px] font-semibold text-white"
+                >
+                  Clear Chat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(false)}
+                  className="min-h-[32px] rounded px-2 text-[11px] font-medium text-[#cbbda2]"
+                >
+                  Cancel
+                </button>
+              </div>
             )}
           </div>
 
@@ -384,7 +458,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         key={opt.id ?? i}
                         type="button"
                         disabled={isSendingChat || !check.met}
-                        onClick={() => void onSelectDialogueOption(companion.id, opt)}
+                        onClick={() => handleSelectScripted(opt)}
                         className="flex min-h-[44px] flex-col justify-center gap-0.5 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-1.5 text-left transition-colors hover:border-[#a46a10] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <span className="flex items-center gap-2">
@@ -414,7 +488,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       key={i}
                       type="button"
                       disabled={isSendingChat}
-                      onClick={() => void sendFree(f.prompt)}
+                      onClick={() => {
+                        setSelectedTone(f.tone);
+                        void sendFree(f.prompt, f.tone);
+                      }}
                       title={f.prompt}
                       className="min-h-[30px] shrink-0 rounded-full border border-[#4a3d30] px-3 text-[11px] font-semibold text-[#e8decb] disabled:opacity-50"
                     >
@@ -423,6 +500,29 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   ))}
                 </div>
               )}
+              <div className="flex items-center gap-1.5 overflow-x-auto">
+                <span className="text-[10px] font-medium text-[#8f826d]">Tone:</span>
+                {availableTones.map((tone) => {
+                  const active = selectedTone === tone;
+                  return (
+                    <button
+                      key={tone}
+                      type="button"
+                      onClick={() => {
+                        setSelectedTone(tone);
+                        if (tone === "intimate") setSceneMoodOverride("candlelight");
+                      }}
+                      className={`min-h-[26px] shrink-0 rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors ${
+                        active
+                          ? "border-[#e8b954] bg-[#e8b954]/20 text-[#f4d58d]"
+                          : "border-[#3d3228] text-[#cbbda2]"
+                      }`}
+                    >
+                      {TONE_STYLE[tone].label}
+                    </button>
+                  );
+                })}
+              </div>
               <form
                 className="flex items-end gap-2"
                 onSubmit={(e) => {

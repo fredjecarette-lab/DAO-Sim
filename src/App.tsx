@@ -35,11 +35,13 @@ import {
   getCompanionArrivalInfo,
   getCompanionRecruitSteps,
   getFlagDisplayName,
+  getProtagonistPortraitUrl,
   getPublicFameTitle,
   isCostumeEligible,
   loadState,
   normalizeState,
   saveState,
+  trimChatHistory,
 } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import {
@@ -73,17 +75,30 @@ import {
 } from "./data/craftingData";
 import { generateSpiritWalkEncounter } from "./data/spiritWalkData";
 import {
+  CITIES,
+  MAX_ACTIVE_OUTPOSTS,
+  REALM_OUTPOSTS,
+  SECT_HOME_TRAVEL_SEC,
+  evaluateCampaignPrep,
+  getCampaignStages,
+  getLocationDisplayName,
+} from "./data/worldData";
+import {
   ChatMessage,
+  CombatState,
   Companion,
   CropKey,
   DailyQuest,
   DialogueOption,
+  DialogueTone,
   EquipSlot,
   GameState,
   GatheringOccasion,
   IdleSkillId,
+  MerchantStockItem,
   MilestoneSceneDef,
   PillKey,
+  ProtagonistPoseId,
   QuestActionType,
   ResourceKey,
   ScrollKey,
@@ -110,6 +125,13 @@ import {
 } from "./components/CompanionsView";
 import { ChroniclePanel } from "./components/ChroniclePanel";
 import { SettingsModal } from "./components/SettingsModal";
+import { SamsaraModal } from "./components/SamsaraModal";
+import {
+  RewardBurstKind,
+  RewardFlyOverlay,
+  emitRewardBurst,
+  useAnimatedNumber,
+} from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
 import {
   AiFollowUpChoice,
@@ -373,6 +395,61 @@ function stepGatheringAndStewards(
     }
   }
 
+  // Phase 6: Completed Realm Outpost Idle Gathering (progresses online & offline)
+  let nextOutposts = prev.realmOutposts ?? {};
+  const activeOutpostEntries = Object.entries(nextOutposts).filter(
+    ([rid, p]) => p?.active && Boolean(REALM_OUTPOSTS[rid])
+  );
+  if (activeOutpostEntries.length > 0) {
+    nextOutposts = { ...nextOutposts };
+    for (const [realmId, prog] of activeOutpostEntries) {
+      const outpost = REALM_OUTPOSTS[realmId];
+      if (!outpost) continue;
+      const isDestroyed = prev.realmStatus?.[realmId] === "destroyed";
+      const cycleMs = Math.round(
+        outpost.gatherCycleSec * 1000 * (isDestroyed ? 1.8 : 1)
+      );
+      const totalMs = (prog.progressMs ?? 0) + elapsedMs;
+      const completedCycles = Math.min(300, Math.floor(totalMs / cycleMs));
+      const remMs = totalMs % cycleMs;
+
+      if (completedCycles > 0) {
+        if (nextResources === prev.resources) nextResources = { ...nextResources };
+        const pKey = outpost.primaryDrop.key;
+        nextResources[pKey] =
+          (nextResources[pKey] ?? 0) + outpost.primaryDrop.qty * completedCycles;
+        const foundKeys = [`res:${pKey}`];
+
+        if (outpost.secondaryDrop) {
+          let secEarned = 0;
+          for (let i = 0; i < completedCycles; i += 1) {
+            if (Math.random() < outpost.secondaryDrop.chance) {
+              secEarned += outpost.secondaryDrop.qty;
+            }
+          }
+          if (secEarned > 0) {
+            if (outpost.secondaryDrop.kind === "herb") {
+              if (nextHerbs === prev.herbs) nextHerbs = { ...nextHerbs };
+              const hKey = outpost.secondaryDrop.key as CropKey;
+              nextHerbs[hKey] = (nextHerbs[hKey] ?? 0) + secEarned;
+            } else {
+              const rKey = outpost.secondaryDrop.key as ResourceKey;
+              nextResources[rKey] = (nextResources[rKey] ?? 0) + secEarned;
+              foundKeys.push(`res:${rKey}`);
+            }
+          }
+        }
+        nextDiscovered = addDiscoveries(nextDiscovered, foundKeys);
+      }
+
+      nextOutposts[realmId] = {
+        active: true,
+        progressMs: remMs,
+        totalCycles: (prog.totalCycles ?? 0) + completedCycles,
+      };
+    }
+  }
+
   return {
     ...prev,
     stones: nextStones,
@@ -385,7 +462,20 @@ function stepGatheringAndStewards(
     herbs: nextHerbs,
     dailyQuests: nextDailyQuests,
     counters: nextCounters,
+    realmOutposts: nextOutposts,
     log: nextLog,
+  };
+}
+
+function stepTravel(prev: GameState, now: number): GameState {
+  if (!prev.activeTravel || prev.activeTravel.endsAt > now) return prev;
+  const destId = prev.activeTravel.targetId;
+  const destName = getLocationDisplayName(destId);
+  return {
+    ...prev,
+    currentLocationId: destId,
+    activeTravel: null,
+    log: appendLog(prev.log, prev.day, `Arrived at ${destName}.`),
   };
 }
 
@@ -547,6 +637,11 @@ function completeFinishedJobs(prev: GameState, now: number): GameState {
   return next;
 }
 
+function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {
+  if (amount <= 0) return;
+  window.setTimeout(() => emitRewardBurst(kind, amount), delayMs);
+}
+
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
@@ -573,6 +668,7 @@ export default function App() {
   const [expSubView, setExpSubView] = useState<ExpSubView>("raids");
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [samsaraOpen, setSamsaraOpen] = useState(false);
   const [creatorOpen, setCreatorOpen] = useState<boolean>(
     () => !game.protagonist.customized
   );
@@ -584,10 +680,19 @@ export default function App() {
     elapsedText: string;
     qiGained: number;
     stonesGained: number;
+    combatSummary?: string;
   } | null>(null);
 
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [companionPageId, setCompanionPageId] = useState<string | null>(null);
+  const [aiFollowUps, setAiFollowUps] = useState<Record<string, AiFollowUpChoice[]>>({});
+
+  // Reset open companion page when switching away from the Companions tab so returning lands on the roster.
+  useEffect(() => {
+    if (currentTab !== "companions") {
+      setCompanionPageId(null);
+    }
+  }, [currentTab]);
 
   // Each time a companion's chat opens, advance their illustration rotation.
   useEffect(() => {
@@ -610,11 +715,15 @@ export default function App() {
   const [activeDispatch, setActiveDispatch] = useState<StoryDispatchEvent | null>(null);
   const [storyFlash, setStoryFlash] = useState<StoryFlashNotice | null>(null);
 
-  // Calculate offline idle gains once on initial mount
+  // Calculate offline idle gains (plus background idle combat) once on initial mount
   useEffect(() => {
     const now = Date.now();
     const elapsedSec = Math.floor((now - game.lastTickAt) / 1000);
-    if (elapsedSec >= 20) {
+    const hasIdleCombat =
+      game.activeCombat?.outcome === "ongoing" &&
+      game.activeCombat.autoBattle !== false;
+
+    if (elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2)) {
       const cappedSec = Math.min(elapsedSec, 8 * 3600);
       const rates = calculateEconomyRates(game);
       const realm = REALMS[game.realmIndex] ?? REALMS[0];
@@ -622,38 +731,70 @@ export default function App() {
       const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
       const qiGained = Math.min(realm.maxQi - game.qi, rawQi);
 
-      if (qiGained > 0 || rawStones > 0) {
-        const mins = Math.floor(cappedSec / 60);
-        const elapsedText =
-          mins >= 60
-            ? `${Math.floor(mins / 60)}h ${mins % 60}m`
-            : mins > 0
-            ? `${mins}m`
-            : `${cappedSec}s`;
+      const mins = Math.floor(cappedSec / 60);
+      const elapsedText =
+        mins >= 60
+          ? `${Math.floor(mins / 60)}h ${mins % 60}m`
+          : mins > 0
+          ? `${mins}m`
+          : `${cappedSec}s`;
 
+      let combatSummary: string | undefined;
+      if (hasIdleCombat && game.activeCombat) {
+        const stepSec = (game.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
+        const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
+        if (maxRounds > 0) {
+          let sim: GameState = game;
+          let roundsDone = 0;
+          for (let i = 0; i < maxRounds; i += 1) {
+            if (!sim.activeCombat || sim.activeCombat.outcome !== "ongoing") break;
+            sim = runCombatRound(sim, undefined, true);
+            roundsDone += 1;
+          }
+          if (roundsDone > 0) {
+            combatSummary =
+              sim.activeCombat?.outcome === "victory"
+                ? `Idle battle won in ${roundsDone} background rounds!`
+                : sim.activeCombat?.outcome === "defeat"
+                ? `Idle battle ended in defeat after ${roundsDone} background rounds.`
+                : `Idle battle advanced +${roundsDone} rounds.`;
+          }
+        }
+      }
+
+      if (qiGained > 0 || rawStones > 0 || combatSummary) {
         setOfflineGainNotice({
           elapsedText,
           qiGained: Math.max(0, qiGained),
           stonesGained: rawStones,
+          combatSummary,
         });
-
-        setGame((prev) => {
-          const r = REALMS[prev.realmIndex] ?? REALMS[0];
-          const updated = {
-            ...prev,
-            qi: Math.min(r.maxQi, prev.qi + Math.max(0, qiGained)),
-            stones: prev.stones + rawStones,
-            techniqueMastery: addTechniqueMastery(prev, cappedSec),
-            lastTickAt: now,
-          };
-          return stepGatheringAndStewards(updated, cappedSec * 1000, false);
-        });
-      } else if (game.activeTask) {
-        setGame((prev) => stepGatheringAndStewards(prev, cappedSec * 1000, false));
       }
+
+      setGame((prev) => {
+        const r = REALMS[prev.realmIndex] ?? REALMS[0];
+        let next: GameState = {
+          ...prev,
+          qi: Math.min(r.maxQi, prev.qi + Math.max(0, qiGained)),
+          stones: prev.stones + rawStones,
+          techniqueMastery: addTechniqueMastery(prev, cappedSec),
+          lastTickAt: now,
+        };
+        next = stepGatheringAndStewards(next, cappedSec * 1000, false);
+        if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
+          const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
+          const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
+          for (let i = 0; i < maxRounds; i += 1) {
+            if (!next.activeCombat || next.activeCombat.outcome !== "ongoing") break;
+            next = runCombatRound(next, undefined, true);
+          }
+        }
+        return stepTravel(completeFinishedJobs(next, now), now);
+      });
+    } else {
+      // Timed actions that finished while the app was closed
+      setGame((prev) => stepTravel(completeFinishedJobs(prev, now), now));
     }
-    // Timed actions that finished while the app was closed
-    setGame((prev) => completeFinishedJobs(prev, Date.now()));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -663,6 +804,7 @@ export default function App() {
     const id = window.setInterval(() => {
       secCount += 1;
       const runSteward = secCount % 10 === 0;
+      const tickNow = Date.now();
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
         const r = REALMS[prev.realmIndex] ?? REALMS[0];
@@ -673,11 +815,14 @@ export default function App() {
           qi: nextQi,
           stones: nextStones,
           techniqueMastery: addTechniqueMastery(prev, 1),
-          lastTickAt: Date.now(),
+          lastTickAt: tickNow,
         };
-        return completeFinishedJobs(
-          stepGatheringAndStewards(baseTick, 1000, runSteward),
-          Date.now()
+        return stepTravel(
+          completeFinishedJobs(
+            stepGatheringAndStewards(baseTick, 1000, runSteward),
+            tickNow
+          ),
+          tickNow
         );
       });
     }, 1000);
@@ -736,6 +881,11 @@ export default function App() {
   );
   const publicTitle = useMemo(() => getPublicFameTitle(game), [game]);
   const economy = useMemo(() => calculateEconomyRates(game), [game]);
+  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460);
+  const protagonistPortraitUrl = getProtagonistPortraitUrl(
+    economy.costume.id,
+    game.protagonist.poseId
+  );
 
   // Organic Auto-Blossom for non-choice Main Story Stages (no dry tab-hunting required)
   useEffect(() => {
@@ -746,6 +896,8 @@ export default function App() {
     if (!evaluateStoryObjective(bt, game, economy.playerPower).met) return;
 
     sound.breakthrough();
+    queueRewardBurst("stones", bt.rewardStones, 0);
+    queueRewardBurst("insight", bt.rewardInsight, 110);
     setStoryFlash({
       title: bt.title,
       chapterTitle: ch.title,
@@ -848,9 +1000,13 @@ export default function App() {
     } else if (tab === "expeditions" && subTab) {
       setExpSubView(subTab as ExpSubView);
     } else if (tab === "companions") {
-      setCompSubTab("roster");
-      if (subTab === "visitors" || subTab === "active" || subTab === "upcoming" || subTab === "domains") {
-        setCompRosterFilter(subTab);
+      if (subTab === "pavilion" || subTab === "pulse") {
+        setCompSubTab(subTab);
+      } else {
+        setCompSubTab("roster");
+        if (subTab === "visitors" || subTab === "active" || subTab === "upcoming" || subTab === "domains") {
+          setCompRosterFilter(subTab);
+        }
       }
     }
   };
@@ -901,6 +1057,8 @@ export default function App() {
       const qiGain = Math.round((isCrit ? rates.tapQi * 3 : rates.tapQi) * focusMult);
       const foundStones = Math.random() < 0.25 ? 2 : 0;
       const nextMeditates = (prev.counters?.meditates ?? 0) + 1;
+      queueRewardBurst("qi", qiGain, 0);
+      queueRewardBurst("stones", foundStones, 100);
 
       let nextPending = prev.pendingDispatches ?? [];
       let storyNote = "";
@@ -952,6 +1110,8 @@ export default function App() {
       const nextSteps = (prev.spiritWalkSteps ?? 0) + 1;
       const strideQi = Math.max(4, Math.round(rates.tapQi * 0.55));
       const foundStone = Math.random() < 0.35 ? 3 : 0;
+      queueRewardBurst("qi", strideQi, 0);
+      queueRewardBurst("stones", foundStone, 100);
 
       // Trigger a ridge encounter roughly every 3–4 strides
       const shouldEncounter = nextSteps % 3 === 0 || Math.random() < 0.28;
@@ -1018,6 +1178,13 @@ export default function App() {
           })
         : prev.companions;
 
+      const herbSum = ch.herbs
+        ? Object.values(ch.herbs).reduce((sum, n) => sum + (n ?? 0), 0)
+        : 0;
+      queueRewardBurst("stones", ch.stones ?? 0, 0);
+      queueRewardBurst("qi", ch.qi ?? 0, 90);
+      queueRewardBurst("herbs", herbSum, 170);
+
       return {
         ...prev,
         qi: Math.min(r.maxQi, prev.qi + (ch.qi ?? 0)),
@@ -1079,6 +1246,7 @@ export default function App() {
 
     if (succeeded) {
       sound.breakthrough();
+      queueRewardBurst("insight", 2, 120);
       const nextRealmIdx = game.realmIndex + 1;
       const nextRealm = REALMS[nextRealmIdx];
       setGame((prev) => {
@@ -1183,6 +1351,7 @@ export default function App() {
       const cost = getInsightRefineCost(prev.boughtInsight);
       if (prev.stones < cost) return prev;
       sound.harvest();
+      queueRewardBurst("insight", 1, 0);
       return {
         ...prev,
         stones: prev.stones - cost,
@@ -1200,19 +1369,24 @@ export default function App() {
   const handleSelectTechnique = (techId: string) => {
     const tech = TECHNIQUES.find((t) => t.id === techId);
     if (!tech) return;
-    sound.harvest();
-    setGame((prev) => ({
-      ...prev,
-      activeTechniqueId: techId,
-      unlockedTechniques: prev.unlockedTechniques.includes(techId)
-        ? prev.unlockedTechniques
-        : [...prev.unlockedTechniques, techId],
-      log: appendLog(
-        prev.log,
-        prev.day,
-        `Switched primary cultivation method to ${tech.name}.`
-      ),
-    }));
+    setGame((prev) => {
+      if (tech.cityExclusive && !prev.unlockedTechniques.includes(tech.id)) {
+        return prev;
+      }
+      sound.harvest();
+      return {
+        ...prev,
+        activeTechniqueId: techId,
+        unlockedTechniques: prev.unlockedTechniques.includes(techId)
+          ? prev.unlockedTechniques
+          : [...prev.unlockedTechniques, techId],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Switched primary cultivation method to ${tech.name}.`
+        ),
+      };
+    });
   };
 
   const handleTemperMeridian = () => {
@@ -1241,6 +1415,8 @@ export default function App() {
       if (!q || q.claimed || q.progress < q.target) return prev;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const qiBonus = Math.ceil((r.maxQi * q.rewardQiPct) / 100);
+      queueRewardBurst("stones", q.rewardStones, 0);
+      queueRewardBurst("qi", qiBonus, 110);
       return {
         ...prev,
         stones: prev.stones + q.rewardStones,
@@ -1363,6 +1539,9 @@ export default function App() {
         ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
           ? [...prev.storyFlags, ch.setFlag]
           : prev.storyFlags;
+
+      queueRewardBurst("stones", ch.stones, 0);
+      queueRewardBurst("qi", ch.qi, 100);
 
       return {
         ...prev,
@@ -1511,6 +1690,7 @@ export default function App() {
         const res = harvestPlot(plot, terraceLvl, doubleChance);
         const yieldCount = res?.herbs ?? 1;
         const seedBack = res?.seedBack ?? 0;
+        queueRewardBurst("herbs", yieldCount, 0);
         const nextPlots = prev.plots.map((p, i) => (i === index ? emptyPlot(p) : p));
         return {
           ...prev,
@@ -1618,6 +1798,7 @@ export default function App() {
         return emptyPlot(p);
       });
       if (harvestedTotal === 0) return prev;
+      queueRewardBurst("herbs", herbTotal, 0);
       return {
         ...prev,
         herbs: nextHerbs,
@@ -1738,10 +1919,12 @@ export default function App() {
       const nextPills = { ...prev.pills, [type]: prev.pills[type] - 1 };
 
       if (type === "qiPill") {
+        const qiGain = Math.ceil(r.maxQi * 0.45);
+        queueRewardBurst("qi", qiGain, 0);
         return {
           ...prev,
           pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + Math.ceil(r.maxQi * 0.45)),
+          qi: Math.min(r.maxQi, prev.qi + qiGain),
           log: appendLog(prev.log, prev.day, "Consumed a Spirit Qi Pill."),
         };
       }
@@ -1759,10 +1942,12 @@ export default function App() {
         };
       }
       if (type === "demonPill") {
+        const qiGain = Math.ceil(r.maxQi * 0.85);
+        queueRewardBurst("qi", qiGain, 0);
         return {
           ...prev,
           pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + Math.ceil(r.maxQi * 0.85)),
+          qi: Math.min(r.maxQi, prev.qi + qiGain),
           demon: prev.demon + 5,
           log: appendLog(
             prev.log,
@@ -1785,11 +1970,13 @@ export default function App() {
         };
       }
       if (type === "tribulationPill") {
+        const qiGain = Math.ceil(r.maxQi * 0.2);
+        queueRewardBurst("qi", qiGain, 0);
         return {
           ...prev,
           pills: nextPills,
           breakBonus: prev.breakBonus + 50,
-          qi: Math.min(r.maxQi, prev.qi + Math.ceil(r.maxQi * 0.2)),
+          qi: Math.min(r.maxQi, prev.qi + qiGain),
           log: appendLog(
             prev.log,
             prev.day,
@@ -1850,16 +2037,396 @@ export default function App() {
           heroSpirit: 25,
           palmCd: 0,
           guardCd: 0,
+          dodgeCd: 0,
+          counterReady: false,
+          enemyTelegraph: false,
+          lastPlayerDodged: false,
+          lastActionKind: "strike",
           lastSkillText: `${prev.protagonist.name} draws their spirit blade against ${target.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Engaged ${target.enemyName} inside ${target.name}. Auto-Battle active — unleash Martial Arts anytime!`,
+            `Engaged ${target.enemyName} inside ${target.name}. Idle Auto active — take control anytime with Dodge or Martial Arts!`,
           ],
           outcome: "ongoing",
           postResolved: false,
         },
       };
     });
+  };
+
+  // --- Phase 6: World Travel, Cities, Outposts & Multi-Stage Campaigns ---
+  const handleStartTravel = (
+    targetId: string,
+    kind: "sect" | "city" | "realm"
+  ) => {
+    setGame((prev) => {
+      if (prev.activeTravel || prev.currentLocationId === targetId) return prev;
+      let travelSec = SECT_HOME_TRAVEL_SEC;
+      if (kind === "city") {
+        const city = CITIES.find((c) => c.id === targetId);
+        if (!city || (prev.buildings.grand_gate ?? 0) < city.minGateLevel) return prev;
+        travelSec = city.travelSec;
+      } else if (kind === "realm") {
+        const outpost = REALM_OUTPOSTS[targetId];
+        const unlocked =
+          prev.conqueredRealms.includes(targetId) ||
+          Boolean(prev.realmStatus?.[targetId]);
+        if (!outpost || !unlocked) return prev;
+        travelSec = outpost.travelSec;
+      }
+      sound.meditate();
+      const now = Date.now();
+      return {
+        ...prev,
+        activeTravel: {
+          targetId,
+          kind,
+          startedAt: now,
+          endsAt: now + travelSec * 1000,
+        },
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Set off toward ${getLocationDisplayName(targetId)} (${travelSec}s travel).`
+        ),
+      };
+    });
+  };
+
+  const handleBuyMerchantItem = (item: MerchantStockItem) => {
+    setGame((prev) => {
+      if (prev.stones < item.costStones) return prev;
+      sound.harvest();
+      const nextResources = { ...prev.resources };
+      const nextHerbs = { ...prev.herbs };
+      const nextSeeds = { ...prev.seeds };
+      const nextPills = { ...prev.pills };
+      const nextScrolls = { ...prev.scrolls };
+      let nextDisc = prev.discoveredIds;
+
+      if (item.kind === "resource") {
+        const k = item.itemKey as ResourceKey;
+        nextResources[k] = (nextResources[k] ?? 0) + item.qty;
+        nextDisc = addDiscoveries(nextDisc, [`res:${k}`]);
+      } else if (item.kind === "herb") {
+        const k = item.itemKey as CropKey;
+        nextHerbs[k] = (nextHerbs[k] ?? 0) + item.qty;
+      } else if (item.kind === "seed") {
+        const k = item.itemKey as CropKey;
+        nextSeeds[k] = (nextSeeds[k] ?? 0) + item.qty;
+      } else if (item.kind === "pill") {
+        const k = item.itemKey as PillKey;
+        nextPills[k] = (nextPills[k] ?? 0) + item.qty;
+        nextDisc = addDiscoveries(nextDisc, [`pill:${k}`]);
+      } else if (item.kind === "scroll") {
+        const k = item.itemKey as ScrollKey;
+        nextScrolls[k] = (nextScrolls[k] ?? 0) + item.qty;
+        nextDisc = addDiscoveries(nextDisc, [`scroll:${k}`]);
+      }
+
+      return {
+        ...prev,
+        stones: prev.stones - item.costStones,
+        resources: nextResources,
+        herbs: nextHerbs,
+        seeds: nextSeeds,
+        pills: nextPills,
+        scrolls: nextScrolls,
+        discoveredIds: nextDisc,
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Purchased ${item.qty}x ${item.name} in ${getLocationDisplayName(prev.currentLocationId)}.`
+        ),
+      };
+    });
+  };
+
+  const handleBuyCityRecipe = (cityId: string) => {
+    const city = CITIES.find((c) => c.id === cityId);
+    if (!city) return;
+    setGame((prev) => {
+      if (prev.currentLocationId !== cityId) return prev;
+      if (prev.unlockedRecipes.includes(city.exclusiveRecipeId)) return prev;
+      if (prev.stones < city.exclusiveRecipeCost) return prev;
+      sound.breakthrough();
+      const recipe = FORGE_RECIPES.find((r) => r.id === city.exclusiveRecipeId);
+      return {
+        ...prev,
+        stones: prev.stones - city.exclusiveRecipeCost,
+        unlockedRecipes: [...prev.unlockedRecipes, city.exclusiveRecipeId],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Acquired exclusive Forge Blueprint [${recipe?.name ?? city.exclusiveRecipeId}] in ${city.name}!`
+        ),
+      };
+    });
+  };
+
+  const handleLearnCityTechnique = (cityId: string) => {
+    const city = CITIES.find((c) => c.id === cityId);
+    if (!city) return;
+    const tech = TECHNIQUES.find((t) => t.id === city.exclusiveTechniqueId);
+    if (!tech) return;
+    setGame((prev) => {
+      if (prev.currentLocationId !== cityId) return prev;
+      if (prev.unlockedTechniques.includes(tech.id)) return prev;
+      if (prev.realmIndex < tech.unlockRealm || prev.stones < city.exclusiveTechniqueCost) {
+        return prev;
+      }
+      sound.breakthrough();
+      return {
+        ...prev,
+        stones: prev.stones - city.exclusiveTechniqueCost,
+        unlockedTechniques: [...prev.unlockedTechniques, tech.id],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Learned exclusive cultivation scripture [${tech.name}] in ${city.name}!`
+        ),
+      };
+    });
+  };
+
+  const handleCompleteSideQuest = (questId: string) => {
+    const allNpcs = [
+      ...CITIES.flatMap((c) => c.npcs),
+      ...Object.values(REALM_OUTPOSTS).flatMap((o) => o.npcs),
+    ];
+    const npc = allNpcs.find((n) => n.quest?.id === questId);
+    const q = npc?.quest;
+    if (!q) return;
+
+    setGame((prev) => {
+      if (prev.completedSideQuests.includes(q.id)) return prev;
+      if (q.reqStones && prev.stones < q.reqStones) return prev;
+      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
+        if ((prev.resources[k as ResourceKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
+        if ((prev.herbs[k as CropKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
+        if ((prev.pills[k as PillKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+
+      const nextResources = { ...prev.resources };
+      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
+        nextResources[k as ResourceKey] =
+          (nextResources[k as ResourceKey] ?? 0) - (amt ?? 0);
+      }
+      for (const [k, amt] of Object.entries(q.rewardResources ?? {})) {
+        nextResources[k as ResourceKey] =
+          (nextResources[k as ResourceKey] ?? 0) + (amt ?? 0);
+      }
+
+      const nextHerbs = { ...prev.herbs };
+      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
+        nextHerbs[k as CropKey] = (nextHerbs[k as CropKey] ?? 0) - (amt ?? 0);
+      }
+
+      const nextPills = { ...prev.pills };
+      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
+        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) - (amt ?? 0);
+      }
+      for (const [k, amt] of Object.entries(q.rewardPills ?? {})) {
+        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) + (amt ?? 0);
+      }
+
+      sound.harvest();
+      queueRewardBurst("stones", q.rewardStones ?? 0, 0);
+      queueRewardBurst("insight", q.rewardInsight ?? 0, 110);
+      return {
+        ...prev,
+        stones: prev.stones - (q.reqStones ?? 0) + (q.rewardStones ?? 0),
+        insightPoints: prev.insightPoints + (q.rewardInsight ?? 0),
+        resources: nextResources,
+        herbs: nextHerbs,
+        pills: nextPills,
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + (q.rewardRenown ?? 0),
+          influence: prev.fame.influence + (q.rewardInfluence ?? 0),
+        },
+        completedSideQuests: [...prev.completedSideQuests, q.id],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Completed side quest [${q.title}] for ${q.npcName}!`
+        ),
+      };
+    });
+  };
+
+  const handleToggleRealmOutpost = (realmId: string) => {
+    setGame((prev) => {
+      const unlocked =
+        prev.conqueredRealms.includes(realmId) || Boolean(prev.realmStatus?.[realmId]);
+      if (!unlocked || !REALM_OUTPOSTS[realmId]) return prev;
+      const cur = prev.realmOutposts?.[realmId] ?? {
+        active: false,
+        progressMs: 0,
+        totalCycles: 0,
+      };
+      const activeCount = Object.values(prev.realmOutposts ?? {}).filter(
+        (o) => o?.active
+      ).length;
+      if (!cur.active && activeCount >= MAX_ACTIVE_OUTPOSTS) return prev;
+      sound.harvest();
+      return {
+        ...prev,
+        realmOutposts: {
+          ...prev.realmOutposts,
+          [realmId]: { ...cur, active: !cur.active },
+        },
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `${!cur.active ? "Activated" : "Paused"} resource gathering outpost in ${getLocationDisplayName(realmId)}.`
+        ),
+      };
+    });
+  };
+
+  const handleStartCampaign = (realmId: string) => {
+    const target = REALM_TARGETS.find((t) => t.id === realmId);
+    if (!target) return;
+    sound.meditate();
+    setGame((prev) => {
+      if (prev.activeCampaign || prev.activeCombat) return prev;
+      const rates = calculateEconomyRates(prev);
+      const report = evaluateCampaignPrep(prev, target, rates.playerPower);
+      const stageLog: string[] = report.unpreparedRisk
+        ? [
+            "Ambush on approach! Marching underprepared left your vanguard bruised (-25% HP, Enemy Boss +15%).",
+          ]
+        : [`Expedition marched into ${target.name} (${report.ratingLabel}).`];
+      return {
+        ...prev,
+        activeCampaign: {
+          realmId,
+          stageIndex: 0,
+          preparedScore: report.score,
+          unpreparedPenalty: report.unpreparedRisk,
+          heroHpPct: report.unpreparedRisk ? 75 : 100,
+          heroAtkBuffPct: 0,
+          bossWeakenPct: report.unpreparedRisk ? -15 : 0,
+          bonusStones: 0,
+          stageLog,
+        },
+      };
+    });
+  };
+
+  const handleResolveCampaignChoice = (choiceIndex: number) => {
+    setGame((prev) => {
+      const camp = prev.activeCampaign;
+      if (!camp || camp.stageIndex >= 2) return prev;
+      const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
+      if (!target) return prev;
+      const stages = getCampaignStages(target);
+      const stage = stages[camp.stageIndex];
+      const ch = stage?.choices[choiceIndex];
+      if (!ch) return prev;
+
+      const rates = calculateEconomyRates(prev);
+      if (ch.reqPill && (prev.pills[ch.reqPill] ?? 0) <= 0) return prev;
+      if (ch.reqScroll && (prev.scrolls[ch.reqScroll] ?? 0) <= 0) return prev;
+      if (ch.reqPowerRatio && rates.playerPower < target.recommendedPower * ch.reqPowerRatio) {
+        return prev;
+      }
+
+      const nextPills = { ...prev.pills };
+      if (ch.reqPill) nextPills[ch.reqPill] = Math.max(0, (nextPills[ch.reqPill] ?? 0) - 1);
+      const nextScrolls = { ...prev.scrolls };
+      if (ch.reqScroll) nextScrolls[ch.reqScroll] = Math.max(0, (nextScrolls[ch.reqScroll] ?? 0) - 1);
+
+      sound.harvest();
+      const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct + (ch.hpDeltaPct ?? 0)));
+      const nextAtkBuff = Math.min(35, camp.heroAtkBuffPct + (ch.heroAtkBuffPct ?? 0));
+      const bossMod = (ch.bossAtkWeakenPct ?? 0) + Math.round((ch.bossHpDamagePct ?? 0) * 0.5);
+      const nextBossWeaken = Math.max(-20, Math.min(40, camp.bossWeakenPct + bossMod));
+
+      return {
+        ...prev,
+        pills: nextPills,
+        scrolls: nextScrolls,
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + (ch.fame ?? 0),
+          dread: prev.fame.dread + (ch.dread ?? 0),
+        },
+        activeCampaign: {
+          ...camp,
+          stageIndex: camp.stageIndex + 1,
+          heroHpPct: nextHpPct,
+          heroAtkBuffPct: nextAtkBuff,
+          bossWeakenPct: nextBossWeaken,
+          bonusStones: camp.bonusStones + (ch.bonusStones ?? 0),
+          stageLog: [...camp.stageLog, ch.resultText],
+        },
+      };
+    });
+  };
+
+  const handleLaunchCampaignBoss = () => {
+    setGame((prev) => {
+      const camp = prev.activeCampaign;
+      if (!camp || prev.activeCombat) return prev;
+      const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
+      if (!target) return prev;
+      const rates = calculateEconomyRates(prev);
+      const maxHp = Math.round(
+        rates.playerPower * 2.1 * (1 + camp.heroAtkBuffPct * 0.008)
+      );
+      const startHp = Math.max(20, Math.round((maxHp * camp.heroHpPct) / 100));
+      const enemyScale = 1 - camp.bossWeakenPct / 100;
+      const enemyMaxHp = Math.max(80, Math.round(target.enemyMaxHp * enemyScale));
+      sound.meditate();
+
+      return {
+        ...prev,
+        activeCombat: {
+          targetId: target.id,
+          playerHp: startHp,
+          playerMaxHp: maxHp,
+          enemyHp: enemyMaxHp,
+          enemyMaxHp,
+          turn: 1,
+          roundStamp: Date.now(),
+          partyIds: prev.partyIds,
+          comboReady: true,
+          autoBattle: true,
+          speed: 1,
+          autoUseScrolls: true,
+          activeActorId: "protagonist",
+          heroSpirit: 25,
+          palmCd: 0,
+          guardCd: 0,
+          dodgeCd: 0,
+          counterReady: false,
+          enemyTelegraph: false,
+          lastPlayerDodged: false,
+          lastActionKind: "strike",
+          lastSkillText: `${prev.protagonist.name} confronts ${target.enemyName} in the throne hall!`,
+          enemyWeakenPct: Math.max(-0.2, Math.min(0.4, camp.bossWeakenPct / 100)),
+          battleLog: [
+            `Final Stage vs ${target.enemyName} (Start HP ${camp.heroHpPct}% · Boss Scale ${Math.round(enemyScale * 100)}%).`,
+          ],
+          outcome: "ongoing",
+          postResolved: false,
+        },
+      };
+    });
+  };
+
+  const handleAbandonCampaign = () => {
+    setGame((prev) => ({
+      ...prev,
+      activeCampaign: null,
+      log: appendLog(prev.log, prev.day, "Withdrew expedition squad back to Cloudpeak Sect."),
+    }));
   };
 
   const handleStartGroveCombat = (groveId: string) => {
@@ -1890,10 +2457,15 @@ export default function App() {
           heroSpirit: 25,
           palmCd: 0,
           guardCd: 0,
+          dodgeCd: 0,
+          counterReady: false,
+          enemyTelegraph: false,
+          lastPlayerDodged: false,
+          lastActionKind: "strike",
           lastSkillText: `${prev.protagonist.name} stalks into ${grove.name} to duel ${grove.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Entered ${grove.name} against ${grove.enemyName}! Auto-Battle active — use Martial Arts or let styles flow.`,
+            `Entered ${grove.name} against ${grove.enemyName}! Idle Auto active — use Dodge or Martial Arts for extra edge.`,
           ],
           outcome: "ongoing",
           postResolved: false,
@@ -1930,6 +2502,8 @@ export default function App() {
             lastHitDmg: 0,
             lastEnemyDmg: 0,
             wasCrit: false,
+            lastPlayerDodged: false,
+            lastActionKind: "item",
             lastSkillText: `Spirit Qi Pill restored +${healAmt} HP!`,
             playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
             battleLog: [
@@ -1956,6 +2530,8 @@ export default function App() {
             lastHitDmg: 0,
             lastEnemyDmg: 0,
             wasCrit: false,
+            lastPlayerDodged: false,
+            lastActionKind: "item",
             lastSkillText: `Jade Bell Shield raises an impenetrable golden ward (+${healAmt} HP)!`,
             shielded: true,
             playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
@@ -1987,6 +2563,8 @@ export default function App() {
           lastHealAmt: drain,
           lastEnemyDmg: 0,
           wasCrit: item === "lightningScroll",
+          lastPlayerDodged: false,
+          lastActionKind: "item",
           lastSkillText: line,
           enemyHp: nextEnemyHp,
           playerHp: Math.min(combat.playerMaxHp, combat.playerHp + drain),
@@ -2053,6 +2631,7 @@ export default function App() {
         discKeys.push(`recipe:${picked.id}`);
       }
 
+      queueRewardBurst("stones", stonesEarned, 0);
       return {
         ...prev,
         stones: prev.stones + stonesEarned,
@@ -2078,7 +2657,8 @@ export default function App() {
 
   const runCombatRound = (
     prev: GameState,
-    forcedAction?: "strike" | "palm" | "guard" | "combo"
+    forcedAction?: "strike" | "palm" | "guard" | "dodge" | "combo",
+    silent = false
   ): GameState => {
     const combat = prev.activeCombat;
     if (!combat || combat.outcome !== "ongoing") return prev;
@@ -2097,16 +2677,32 @@ export default function App() {
     const rates = calculateEconomyRates(prev);
     const partyComps = prev.companions.filter((c) => combat.partyIds.includes(c.id));
 
+    // Active Cultivation Technique + Mastery element resonance
+    const techElem = rates.tech.element ?? "Earth";
+    const masteryBonusSteps = Math.max(0, rates.masteryLevel - 1);
+    const metalStrikeBonus = techElem === "Metal" ? 0.06 + masteryBonusSteps * 0.01 : 0;
+    const metalCritBonus = techElem === "Metal" ? 0.04 + masteryBonusSteps * 0.008 : 0;
+    const waterLeechBonus = techElem === "Water" ? 0.02 + masteryBonusSteps * 0.004 : 0;
+    const waterCounterBonus = techElem === "Water" ? 0.08 : 0;
+    const fireSkillBonus = techElem === "Fire" ? 0.08 + masteryBonusSteps * 0.012 : 0;
+    const woodRegenPct = techElem === "Wood" ? 0.02 + masteryBonusSteps * 0.003 : 0;
+    const earthDmgRedPct = techElem === "Earth" ? 0.06 + masteryBonusSteps * 0.008 : 0;
+
     let curHp = combat.playerHp;
     let curShield = Boolean(combat.shielded);
     let heroSpirit = combat.heroSpirit ?? 25;
     let palmCd = Math.max(0, (combat.palmCd ?? 0) - 1);
     let guardCd = Math.max(0, (combat.guardCd ?? 0) - 1);
+    let dodgeCd = Math.max(0, (combat.dodgeCd ?? 0) - 1);
 
     const nextPills = { ...prev.pills };
     const nextScrolls = { ...prev.scrolls };
     const safetyLogs: string[] = [];
     let totalHeal = 0;
+
+    if (woodRegenPct > 0) {
+      totalHeal += Math.max(2, Math.round(combat.playerMaxHp * woodRegenPct));
+    }
 
     // Auto-Consumable Safety when enabled
     if (combat.autoUseScrolls !== false) {
@@ -2131,11 +2727,14 @@ export default function App() {
     }
 
     // Decide Protagonist Martial Art
+    const canDodge = (combat.dodgeCd ?? 0) <= 0;
     const canGuard = heroSpirit >= 40 && (combat.guardCd ?? 0) <= 0;
     const canPalm = heroSpirit >= 50 && (combat.palmCd ?? 0) <= 0;
 
-    let heroArt: "strike" | "palm" | "guard" = "strike";
-    if (forcedAction === "guard" && canGuard) {
+    let heroArt: "strike" | "palm" | "guard" | "dodge" = "strike";
+    if (forcedAction === "dodge" && canDodge) {
+      heroArt = "dodge";
+    } else if (forcedAction === "guard" && canGuard) {
       heroArt = "guard";
     } else if (forcedAction === "palm" && canPalm) {
       heroArt = "palm";
@@ -2147,41 +2746,77 @@ export default function App() {
       }
     }
 
-    let weakenPct = 0;
-    let heroDmgMult = 1;
+    const campaignBaseWeaken =
+      !isGrove && prev.activeCampaign
+        ? (prev.activeCampaign.bossWeakenPct ?? 0) / 100
+        : 0;
+    let weakenPct = techElem === "Fire" ? 0.06 : 0;
+    let heroDmgMult = 1 + metalStrikeBonus;
     let heroActionLabel = "Qi Sword Slash";
+    let didDodge = false;
+    let nextCounterReady = Boolean(combat.counterReady);
+    let lastActionKind: CombatState["lastActionKind"] = "strike";
 
-    if (heroArt === "guard") {
+    if (heroArt === "dodge") {
+      dodgeCd = 2;
+      heroSpirit = Math.min(100, heroSpirit + 20);
+      didDodge = true;
+      nextCounterReady = true;
+      heroDmgMult = 0;
+      lastActionKind = "dodge";
+      heroActionLabel = "Cloud-Step Dodge";
+    } else if (heroArt === "guard") {
       heroSpirit = Math.max(0, heroSpirit - 40);
       guardCd = 3;
       const guardHeal = Math.round(combat.playerMaxHp * 0.2);
       totalHeal += guardHeal;
       curShield = true;
       heroDmgMult = 0.55;
+      lastActionKind = "guard";
       heroActionLabel = "Jade Body Guard";
     } else if (heroArt === "palm") {
       heroSpirit = Math.max(0, heroSpirit - 50);
       palmCd = 2;
-      heroDmgMult = 1.75;
-      weakenPct = 0.18;
+      heroDmgMult = 1.75 + fireSkillBonus;
+      weakenPct = Math.min(0.45, weakenPct + 0.18);
+      lastActionKind = "palm";
       heroActionLabel = "Azure Lotus Palm";
     } else {
       heroSpirit = Math.min(100, heroSpirit + 25);
     }
 
-    // Protagonist active martial strike
-    let totalDmg = Math.round(
-      rates.playerPower *
-        (0.34 + Math.random() * 0.12) *
-        rates.skillBonuses.strikeDamageMult *
-        heroDmgMult
-    );
-    const critRoll = heroArt === "palm" || Math.random() < rates.protoGearBonus.critChanceBonus;
+    // Active Focus bonus when player manually triggers an offensive action
+    const activeFocusMult = forcedAction && !didDodge ? 1.15 : 1;
+    // Counter bonus primed by a previous Dodge
+    const counterMult = !didDodge && nextCounterReady ? 1.35 + waterCounterBonus : 1;
+    if (!didDodge && nextCounterReady) {
+      nextCounterReady = false;
+    }
+
+    let totalDmg = didDodge
+      ? 0
+      : Math.round(
+          rates.playerPower *
+            (0.34 + Math.random() * 0.12) *
+            rates.skillBonuses.strikeDamageMult *
+            heroDmgMult *
+            activeFocusMult *
+            counterMult
+        );
+
+    const effectiveCritChance =
+      0.06 + rates.protoGearBonus.critChanceBonus + metalCritBonus;
+    const critRoll =
+      !didDodge && (heroArt === "palm" || Math.random() < effectiveCritChance);
     if (critRoll) totalDmg = Math.round(totalDmg * 1.45);
 
     const lifesteal =
-      rates.skillBonuses.lifestealPct + rates.protoGearBonus.lifestealPct / 100;
-    totalHeal += Math.round(combat.playerMaxHp * lifesteal);
+      rates.skillBonuses.lifestealPct +
+      rates.protoGearBonus.lifestealPct / 100 +
+      waterLeechBonus;
+    if (!didDodge && lifesteal > 0) {
+      totalHeal += Math.round(combat.playerMaxHp * lifesteal);
+    }
 
     // Deployed Companion Role Actions
     const compActions: string[] = [];
@@ -2190,27 +2825,31 @@ export default function App() {
     partyComps.forEach((c) => {
       if (c.combatRole === "Vanguard") {
         const burst = Math.round(rates.playerPower * (0.16 + Math.min(0.14, c.level * 0.015)));
-        totalDmg += burst;
-        compActions.push(`${c.name} [${c.signatureSkill}] +${burst}`);
+        if (!didDodge) totalDmg += burst;
+        compActions.push(`${c.name} [${c.signatureSkill}]${didDodge ? " covers" : ` +${burst}`}`);
       } else if (c.combatRole === "Tactician") {
         const strike = Math.round(rates.playerPower * 0.12);
-        totalDmg += strike;
+        if (!didDodge) totalDmg += strike;
         weakenPct = Math.min(0.45, weakenPct + 0.18);
-        compActions.push(`${c.name} weakens enemy (-18% ATK, +${strike})`);
+        compActions.push(`${c.name} weakens enemy (-18% ATK${didDodge ? "" : `, +${strike}`})`);
       } else {
         const wardHeal = Math.round(combat.playerMaxHp * 0.08);
         const bolt = Math.round(rates.playerPower * 0.08);
         totalHeal += wardHeal;
-        totalDmg += bolt;
-        compActions.push(`${c.name} heals +${wardHeal} HP & +${bolt}`);
+        if (!didDodge) totalDmg += bolt;
+        compActions.push(`${c.name} heals +${wardHeal} HP${didDodge ? "" : ` & +${bolt}`}`);
       }
     });
+
+    const totalWeakenPct = Math.max(-0.25, Math.min(0.6, campaignBaseWeaken + weakenPct));
 
     const useCombo =
       forcedAction === "combo" && combat.comboReady && partyComps.length > 0;
 
     let nextComboReady = !combat.comboReady ? combat.turn % 2 === 0 : true;
-    let skillBanner = `${critRoll ? "CRIT! " : ""}${prev.protagonist.name} casts ${heroActionLabel} (${totalDmg} DMG)`;
+    let skillBanner = didDodge
+      ? `${prev.protagonist.name} evades with ${heroActionLabel}! (+20 Spirit · Counter +35% Ready)`
+      : `${critRoll ? "CRIT! " : ""}${counterMult > 1 ? "COUNTER! " : ""}${prev.protagonist.name} casts ${heroActionLabel} (${totalDmg} DMG)`;
 
     if (useCombo) {
       const multiplier =
@@ -2220,6 +2859,7 @@ export default function App() {
       skillBanner = `Squad Combo [${skillNames}] deals ${totalDmg} DMG!`;
       actingId = partyComps[combat.turn % partyComps.length]?.id ?? "protagonist";
       nextComboReady = false;
+      lastActionKind = "combo";
     } else if (heroArt === "strike" && partyComps.length > 0 && combat.turn % 2 === 0) {
       const rotComp = partyComps[(combat.turn - 1) % partyComps.length];
       actingId = rotComp.id;
@@ -2233,7 +2873,7 @@ export default function App() {
     const stamp = Date.now();
     const nextEnemyHp = Math.max(0, combat.enemyHp - totalDmg);
     if (nextEnemyHp <= 0) {
-      sound.breakthrough();
+      if (!silent) sound.breakthrough();
       return {
         ...prev,
         pills: nextPills,
@@ -2245,14 +2885,19 @@ export default function App() {
           lastEnemyDmg: 0,
           lastHealAmt: totalHeal,
           wasCrit: critRoll,
+          lastPlayerDodged: didDodge,
+          lastActionKind,
+          counterReady: false,
+          enemyTelegraph: false,
           heroSpirit,
           palmCd,
           guardCd,
+          dodgeCd,
           enemyHp: 0,
           playerHp: Math.min(combat.playerMaxHp, curHp + totalHeal),
           activeActorId: actingId,
           lastSkillText: `${enemyName} falls before ${prev.protagonist.name}'s blade!`,
-          enemyWeakenPct: weakenPct,
+          enemyWeakenPct: totalWeakenPct,
           outcome: "victory",
           battleLog: [
             `${enemyName} collapses!`,
@@ -2264,21 +2909,33 @@ export default function App() {
       };
     }
 
+    const wasTelegraphed = Boolean(combat.enemyTelegraph);
+    const heavyMult = wasTelegraphed ? 1.6 : 1;
     const rawEnemyDmg = Math.max(
       6,
-      Math.round(enemyAtk * (1 - weakenPct) * (0.85 + Math.random() * 0.3))
+      Math.round(
+        enemyAtk *
+          heavyMult *
+          (1 - totalWeakenPct) *
+          (1 - earthDmgRedPct) *
+          (0.85 + Math.random() * 0.3)
+      )
     );
-    const enemyDmg = curShield ? 0 : rawEnemyDmg;
+    const enemyDmg = didDodge || curShield ? 0 : rawEnemyDmg;
     const nextPlayerHp = Math.max(
       0,
       Math.min(combat.playerMaxHp, curHp + totalHeal) - enemyDmg
     );
-    const counterLine = curShield
+    const counterLine = didDodge
+      ? `Sidestepped ${enemyName}'s ${wasTelegraphed ? "Heavy Strike" : "attack"} completely!`
+      : curShield
       ? `Jade Shield absorbs ${enemyName}'s ${rawEnemyDmg}-damage strike!`
-      : `${enemyName} strikes back for ${enemyDmg} damage.`;
+      : `${enemyName}${wasTelegraphed ? " unleashes a Heavy Strike" : " strikes back"} for ${enemyDmg} damage.`;
+
+    const nextTelegraph = (combat.turn + 1) % 3 === 0;
 
     if (nextPlayerHp <= 0) {
-      sound.backlash();
+      if (!silent) sound.backlash();
       return {
         ...prev,
         pills: nextPills,
@@ -2290,15 +2947,20 @@ export default function App() {
           lastEnemyDmg: enemyDmg,
           lastHealAmt: totalHeal,
           wasCrit: critRoll,
+          lastPlayerDodged: didDodge,
+          lastActionKind,
+          counterReady: nextCounterReady,
+          enemyTelegraph: false,
           heroSpirit,
           palmCd,
           guardCd,
+          dodgeCd,
           playerHp: 0,
           enemyHp: nextEnemyHp,
           shielded: false,
           activeActorId: "enemy",
           lastSkillText: `${enemyName} overwhelmed your guard!`,
-          enemyWeakenPct: weakenPct,
+          enemyWeakenPct: totalWeakenPct,
           outcome: "defeat",
           battleLog: [
             "You were forced to fall back!",
@@ -2322,9 +2984,14 @@ export default function App() {
         lastEnemyDmg: enemyDmg,
         lastHealAmt: totalHeal,
         wasCrit: critRoll,
+        lastPlayerDodged: didDodge,
+        lastActionKind,
+        counterReady: nextCounterReady,
+        enemyTelegraph: nextTelegraph,
         heroSpirit,
         palmCd,
         guardCd,
+        dodgeCd,
         playerHp: nextPlayerHp,
         enemyHp: nextEnemyHp,
         shielded: false,
@@ -2332,7 +2999,7 @@ export default function App() {
         comboReady: nextComboReady,
         activeActorId: actingId,
         lastSkillText: skillBanner,
-        enemyWeakenPct: weakenPct,
+        enemyWeakenPct: totalWeakenPct,
         battleLog: [counterLine, roundLine, ...safetyLogs, ...combat.battleLog].slice(0, 14),
       },
     };
@@ -2401,7 +3068,7 @@ export default function App() {
   };
 
   const handleCombatAction = (
-    action: "strike" | "palm" | "guard" | "combo" | "retreat"
+    action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => {
     setGame((prev) => {
       const combat = prev.activeCombat;
@@ -2413,7 +3080,7 @@ export default function App() {
           log: appendLog(prev.log, prev.day, "Withdrew back to Cloudpeak Sect."),
         };
       }
-      if (action === "palm" || action === "guard" || action === "combo") {
+      if (action === "palm" || action === "guard" || action === "combo" || action === "dodge") {
         sound.breakthrough();
       } else {
         sound.meditate();
@@ -2521,9 +3188,18 @@ export default function App() {
           ? [...prev.storyFlags, "conquered_first_realm"]
           : prev.storyFlags;
 
+      const campaignSpoils = prev.activeCampaign?.bonusStones ?? 0;
+      queueRewardBurst("stones", stonesEarned + campaignSpoils, 0);
+      if (firstConquest) {
+        queueRewardBurst("insight", 2, 120);
+      }
+      if (nextQi > prev.qi) {
+        queueRewardBurst("qi", nextQi - prev.qi, 180);
+      }
+
       return {
         ...prev,
-        stones: prev.stones + stonesEarned,
+        stones: prev.stones + stonesEarned + campaignSpoils,
         qi: nextQi,
         herbs: nextHerbs,
         righteous: nextRight,
@@ -2566,8 +3242,15 @@ export default function App() {
           return next;
         }),
         activeCombat: null,
+        activeCampaign: null,
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "combat", 1),
-        log: appendLog(prev.log, prev.day, verdictMsg),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `${verdictMsg}${
+            campaignSpoils > 0 ? ` (+${campaignSpoils} Campaign War-Spoils)` : ""
+          }${firstConquest ? ` · ${target.name} unlocked as a World Destination & Idle Outpost!` : ""}`
+        ),
       };
     });
 
@@ -2580,7 +3263,7 @@ export default function App() {
       companionId: rulerComp?.id,
       companionName: target.rulerName,
       companionPortrait: rulerComp?.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: verdictText,
@@ -2653,6 +3336,10 @@ export default function App() {
       if (def.rewardSpecialHerb) {
         nextHerbs[def.rewardSpecialHerb.key] += def.rewardSpecialHerb.count;
       }
+
+      const totalHerbReward = grassEarned + (def.rewardSpecialHerb?.count ?? 0);
+      queueRewardBurst("stones", stonesEarned, 0);
+      queueRewardBurst("herbs", totalHerbReward, 110);
 
       return {
         ...prev,
@@ -2883,7 +3570,7 @@ export default function App() {
         }),
         chatHistory: {
           ...prev.chatHistory,
-          [companionId]: [...(prev.chatHistory[companionId] ?? []), userBeat, compBeat],
+          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), userBeat, compBeat]),
         },
         log: appendLog(
           prev.log,
@@ -2914,7 +3601,7 @@ export default function App() {
         companionId: comp.id,
         companionName: comp.name,
         companionPortrait: comp.portraitUrl,
-        protagonistPortrait: economy.costume.portraitUrl,
+        protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
         narrative: step.replyLine,
@@ -2958,6 +3645,7 @@ export default function App() {
       }
       const nextStage = stage + 1;
       const completed = nextStage >= 3;
+      queueRewardBurst("insight", step.insightGain, 0);
 
       return {
         ...prev,
@@ -3058,6 +3746,9 @@ export default function App() {
         extraText = "+1 Heaven-Defying Pill";
       }
 
+      queueRewardBurst("stones", stonesGift, 0);
+      queueRewardBurst("qi", qiGift, 110);
+
       return {
         ...prev,
         stones: prev.stones + stonesGift,
@@ -3124,7 +3815,7 @@ export default function App() {
       }),
       chatHistory: {
         ...prev.chatHistory,
-        [companionId]: [...(prev.chatHistory[companionId] ?? []), msg],
+        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), msg]),
       },
       log: appendLog(prev.log, prev.day, `Shared a lingering kiss with ${comp.name}.`),
     }));
@@ -3138,7 +3829,7 @@ export default function App() {
       companionId: comp.id,
       companionName: comp.name,
       companionPortrait: comp.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: kissNarrative,
@@ -3182,7 +3873,7 @@ export default function App() {
       }),
       chatHistory: {
         ...prev.chatHistory,
-        [companionId]: [...(prev.chatHistory[companionId] ?? []), msg],
+        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), msg]),
       },
       log: appendLog(
         prev.log,
@@ -3200,7 +3891,7 @@ export default function App() {
       companionId: comp.id,
       companionName: comp.name,
       companionPortrait: comp.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: trystNarrative,
@@ -3496,9 +4187,27 @@ export default function App() {
     if (!comp || isSendingChat) return;
     if (!checkOptionRequirements(option.req, comp, game).met) return;
 
-    const deltas = option.deltas ?? {};
+    const rawDeltas = option.deltas ?? {};
+    const isFemale = comp.gender === "female";
+    const effAff =
+      rawDeltas.affection && rawDeltas.affection > 0 && isFemale
+        ? Math.max(1, Math.round(rawDeltas.affection * economy.skillBonuses.affectionMult))
+        : rawDeltas.affection ?? 0;
+    const effJeal =
+      !isFemale
+        ? 0
+        : rawDeltas.jealousy && rawDeltas.jealousy > 0
+        ? Math.max(1, Math.round(rawDeltas.jealousy * economy.skillBonuses.jealousyMult))
+        : rawDeltas.jealousy ?? 0;
+    const deltas = {
+      ...rawDeltas,
+      affection: effAff,
+      jealousy: effJeal,
+    };
+
+    const affLabel = isFemale ? "Affection" : "Brotherhood";
     const statParts: string[] = [];
-    if (deltas.affection) statParts.push(`${deltas.affection > 0 ? "+" : ""}${deltas.affection} Affection`);
+    if (deltas.affection) statParts.push(`${deltas.affection > 0 ? "+" : ""}${deltas.affection} ${affLabel}`);
     if (deltas.trust) statParts.push(`${deltas.trust > 0 ? "+" : ""}${deltas.trust} Trust`);
     if (deltas.awe) statParts.push(`${deltas.awe > 0 ? "+" : ""}${deltas.awe} Awe`);
     if (deltas.jealousy) statParts.push(`${deltas.jealousy > 0 ? "+" : ""}${deltas.jealousy} Jealousy`);
@@ -3620,7 +4329,7 @@ export default function App() {
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
         chatHistory: {
           ...prev.chatHistory,
-          [companionId]: [...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg],
+          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg]),
         },
       };
     });
@@ -3690,7 +4399,7 @@ export default function App() {
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
       chatHistory: {
         ...prev.chatHistory,
-        [companionId]: [...(prev.chatHistory[companionId] ?? []), sceneMsg],
+        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), sceneMsg]),
       },
       log: appendLog(prev.log, prev.day, logMsg),
     }));
@@ -3714,7 +4423,7 @@ export default function App() {
       companionId: comp.id,
       companionName: comp.name,
       companionPortrait: comp.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: milestone.sceneText,
@@ -3754,7 +4463,7 @@ export default function App() {
       companionId: comp.id,
       companionName: comp.name,
       companionPortrait: comp.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: milestone.sceneText,
@@ -3766,6 +4475,7 @@ export default function App() {
 
   const handleClearChat = (companionId: string) => {
     setChatError(null);
+    setAiFollowUps((prev) => ({ ...prev, [companionId]: [] }));
     setGame((prev) => ({
       ...prev,
       chatHistory: {
@@ -3778,11 +4488,12 @@ export default function App() {
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
   const handleSendFreeChat = async (
     companionId: string,
-    text: string
-  ): Promise<{ ok: boolean; followUps?: AiFollowUpChoice[] }> => {
+    text: string,
+    tone: DialogueTone = "charm"
+  ): Promise<boolean> => {
     const comp = game.companions.find((c) => c.id === companionId);
     const message = text.trim().slice(0, 400);
-    if (!comp || !message || isSendingChat) return { ok: false };
+    if (!comp || !message || isSendingChat) return false;
     setIsSendingChat(true);
     setChatError(null);
     try {
@@ -3792,7 +4503,7 @@ export default function App() {
         body: JSON.stringify({
           companion: comp,
           otherCompanions: game.companions.filter((c) => c.id !== companionId),
-          tone: "charm",
+          tone,
           gameState: {
             realmName: realm.name,
             publicTitle,
@@ -3817,7 +4528,7 @@ export default function App() {
       if (!response.ok || typeof data.reply !== "string") {
         const reason = typeof data.error === "string" ? data.error : `HTTP ${response.status}`;
         setChatError(`AI chat is unavailable right now (${reason}). Try Scripted mode.`);
-        return { ok: false };
+        return false;
       }
 
       // Daily limit: only the first AI_CHAT_STAT_LIMIT messages per companion per day change stats.
@@ -3827,11 +4538,20 @@ export default function App() {
       const statsAllowed = usedToday < AI_CHAT_STAT_LIMIT;
       const d = (statsAllowed ? data.deltas ?? {} : {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
       const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0);
+      const isFemale = comp.gender === "female";
+      const rawAff = num(d.affection);
+      const rawJeal = isFemale ? num(d.jealousy) : 0;
       const deltas = {
-        affection: num(d.affection),
+        affection:
+          rawAff > 0 && isFemale
+            ? Math.max(1, Math.round(rawAff * economy.skillBonuses.affectionMult))
+            : rawAff,
         trust: num(d.trust),
         awe: num(d.awe),
-        jealousy: comp.gender === "female" ? num(d.jealousy) : 0,
+        jealousy:
+          rawJeal > 0 && isFemale
+            ? Math.max(1, Math.round(rawJeal * economy.skillBonuses.jealousyMult))
+            : rawJeal,
         corruption: num(d.corruption),
       };
       const affLabel = comp.gender === "male" ? "Brotherhood" : "Affection";
@@ -3846,7 +4566,7 @@ export default function App() {
       fmt(deltas.corruption, "Corruption");
 
       const now = Date.now();
-      const userMsg: ChatMessage = { id: `u_${now}`, role: "user", text: message, timestamp: now };
+      const userMsg: ChatMessage = { id: `u_${now}`, role: "user", text: message, tone, timestamp: now };
       const replyText = data.reply.trim() || "A quiet pause settles beneath the lantern light.";
       const thought = typeof data.innerThought === "string" ? data.innerThought.trim() : "";
       const replyMsg: ChatMessage = {
@@ -3886,16 +4606,17 @@ export default function App() {
         },
         chatHistory: {
           ...prev.chatHistory,
-          [companionId]: [...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg],
+          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg]),
         },
       }));
       const followUps: AiFollowUpChoice[] = Array.isArray(data.followUpChoices)
         ? data.followUpChoices.slice(0, 3)
         : [];
-      return { ok: true, followUps };
+      setAiFollowUps((prev) => ({ ...prev, [companionId]: followUps }));
+      return true;
     } catch {
       setChatError("Could not reach the AI. Check your connection or use Scripted mode.");
-      return { ok: false };
+      return false;
     } finally {
       setIsSendingChat(false);
     }
@@ -3966,7 +4687,7 @@ export default function App() {
         title: `Awakening at Cloudpeak`,
         subtitle: `${origin.name} · ${trait.name}`,
         backdropUrl: SCENE_BACKDROPS.abode,
-        protagonistPortrait: economy.costume.portraitUrl,
+        protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: cleanName,
         narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet—but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
@@ -4004,6 +4725,17 @@ export default function App() {
         ),
       };
     });
+  };
+
+  const handleSelectPose = (poseId: ProtagonistPoseId) => {
+    sound.harvest();
+    setGame((prev) => ({
+      ...prev,
+      protagonist: {
+        ...prev.protagonist,
+        poseId,
+      },
+    }));
   };
 
   const handleResetSave = () => {
@@ -4098,6 +4830,9 @@ export default function App() {
         ? `Story Saga [${ch.title} — ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
         : `Story Stage Complete [${bt.title}]: +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
 
+      queueRewardBurst("stones", bt.rewardStones, 0);
+      queueRewardBurst("insight", bt.rewardInsight, 110);
+
       return {
         ...prev,
         stones: prev.stones + bt.rewardStones,
@@ -4129,7 +4864,7 @@ export default function App() {
         title: `${chapter.title} Complete`,
         subtitle: beat.title,
         backdropUrl: SCENE_BACKDROPS.dragon,
-        protagonistPortrait: economy.costume.portraitUrl,
+        protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
@@ -4186,6 +4921,8 @@ export default function App() {
     const stonesReward = Math.round(
       step.rewardStones * economy.skillBonuses.bondQuestStoneMult
     );
+    queueRewardBurst("stones", stonesReward, 0);
+    queueRewardBurst("insight", step.rewardInsight, 110);
     const nextStage = stage + 1;
 
     const sceneMsg: ChatMessage = {
@@ -4264,7 +5001,7 @@ export default function App() {
         }),
         chatHistory: {
           ...prev.chatHistory,
-          [companionId]: [...(prev.chatHistory[companionId] ?? []), sceneMsg],
+          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), sceneMsg]),
         },
         log: appendLog(
           prev.log,
@@ -4283,7 +5020,7 @@ export default function App() {
       companionId: comp.id,
       companionName: comp.name,
       companionPortrait: comp.portraitUrl,
-      protagonistPortrait: economy.costume.portraitUrl,
+      protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: step.completionReply,
@@ -4313,6 +5050,9 @@ export default function App() {
       const nextSeen = prev.seenDispatchIds.includes(dispatch.defId)
         ? prev.seenDispatchIds
         : [...prev.seenDispatchIds, dispatch.defId];
+
+      queueRewardBurst("stones", ch.stones, 0);
+      queueRewardBurst("qi", ch.qi, 100);
 
       return {
         ...prev,
@@ -4408,6 +5148,9 @@ export default function App() {
     if (!recipe) return;
     setGame((prev) => {
       if (getJob(prev, "forge")) return prev;
+      if (recipe.cityExclusive && !prev.unlockedRecipes.includes(recipe.id)) {
+        return prev;
+      }
       const forgeLvl = prev.buildings.artifact_forge ?? 0;
       const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
       if (forgeLvl < recipe.minForgeLevel || skillLvl < recipe.reqSkillLevel) {
@@ -4636,6 +5379,8 @@ export default function App() {
       }
       if (key === "spiritArrayScroll") {
         const qiGain = Math.ceil(r.maxQi * 0.4);
+        queueRewardBurst("qi", qiGain, 0);
+        queueRewardBurst("insight", 1, 110);
         return {
           ...prev,
           scrolls: {
@@ -4739,6 +5484,7 @@ export default function App() {
       protagonistName={game.protagonist.name}
       origin={economy.origin}
       costume={economy.costume}
+      poseId={game.protagonist.poseId}
       insightPoints={game.insightPoints}
       activeDomainsCount={economy.domainBonuses.activeCount}
       equippedGearSummary={(() => {
@@ -4804,11 +5550,12 @@ export default function App() {
 
           <div className="flex shrink-0 items-center gap-2">
             <span
+              data-reward-target="stones"
               title="Spirit Stones"
               className="flex min-h-[38px] items-center gap-1 rounded-lg border border-[#e2cfa3] bg-[#f9efdc] px-2.5 font-mono text-xs font-semibold tabular-nums text-[#a46a10]"
             >
               <Gem className="h-3.5 w-3.5" />
-              {Math.floor(game.stones).toLocaleString()}
+              {animatedHeaderStones.toLocaleString()}
             </span>
             <button
               type="button"
@@ -4854,7 +5601,9 @@ export default function App() {
               <span className="font-mono font-semibold tabular-nums text-[#a46a10]">
                 +{offlineGainNotice.stonesGained.toLocaleString()} Spirit Stones
               </span>
-              .
+              {offlineGainNotice.combatSummary
+                ? ` · ${offlineGainNotice.combatSummary}`
+                : "."}
             </div>
             <button
               type="button"
@@ -4876,6 +5625,52 @@ export default function App() {
               currentTab === "expeditions" ||
               currentTab === "companions") &&
               renderStatusPanel(true)}
+
+            {currentTab !== "expeditions" && game.activeCombat && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#deb1b7] bg-[#fae9ec] px-3.5 py-2 text-xs shadow-sm">
+                <div className="flex items-center gap-2 text-[#851c29]">
+                  <Swords className="h-4 w-4 shrink-0 text-[#9e2433]" />
+                  <span>
+                    <strong>
+                      {game.activeCombat.outcome === "victory"
+                        ? "Battle Victory Ready!"
+                        : game.activeCombat.outcome === "defeat"
+                        ? "Expedition Defeat"
+                        : game.activeCombat.autoBattle !== false
+                        ? "Background Idle Battle"
+                        : "Paused Duel"}
+                    </strong>{" "}
+                    · Round {game.activeCombat.turn} · Hero{" "}
+                    <span className="font-mono font-semibold">
+                      {Math.max(
+                        0,
+                        Math.round(
+                          (game.activeCombat.playerHp / game.activeCombat.playerMaxHp) * 100
+                        )
+                      )}
+                      %
+                    </span>{" "}
+                    vs Enemy{" "}
+                    <span className="font-mono font-semibold">
+                      {Math.max(
+                        0,
+                        Math.round(
+                          (game.activeCombat.enemyHp / game.activeCombat.enemyMaxHp) * 100
+                        )
+                      )}
+                      %
+                    </span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
+                  className="rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#7d1b27]"
+                >
+                  {game.activeCombat.outcome === "ongoing" ? "Watch Duel" : "Resolve"}
+                </button>
+              </div>
+            )}
 
             {currentTab !== "sect" && (
               <ActiveJobsStrip
@@ -4932,7 +5727,7 @@ export default function App() {
             )}
 
             {storyFlash && (
-              <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-4 py-3 shadow-sm">
+              <section className="anim-panel-enter flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-4 py-3 shadow-sm">
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
                     Chronicle Blossomed · {storyFlash.chapterTitle}
@@ -5017,8 +5812,12 @@ export default function App() {
                 boughtInsight={game.boughtInsight}
                 skills={game.skills}
                 activeTechniqueId={game.activeTechniqueId}
+                unlockedTechniques={game.unlockedTechniques}
                 techniqueMastery={game.techniqueMastery}
                 scriptureTowerLevel={game.buildings.scripture_tower ?? 0}
+                samsaraCount={game.samsaraCount}
+                daoMarks={game.daoMarks}
+                onOpenSamsara={() => setSamsaraOpen(true)}
                 onSelectTechnique={handleSelectTechnique}
                 onTemperMeridian={handleTemperMeridian}
                 onUpgradeSkill={handleUpgradeSkill}
@@ -5069,16 +5868,20 @@ export default function App() {
                 onSalvageGear={handleSalvageGear}
                 onScribeScroll={handleScribeScroll}
                 onUseUtilityScroll={handleUseUtilityScroll}
-                onTriggerSamsara={handleTriggerSamsara}
+                onOpenSamsara={() => setSamsaraOpen(true)}
                 onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+                onOpenPavilion={() => handleActionJump("companions", "pavilion")}
+                onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
+                onSeekRumor={handleTriggerManualDispatch}
               />
             )}
 
             {currentTab === "expeditions" && (
               <ExpeditionsView
                 protagonistName={game.protagonist.name}
-                protagonistPortrait={economy.costume.portraitUrl}
+                protagonistPortrait={protagonistPortraitUrl}
                 protagonistFilter={economy.costume.portraitFilter}
+                protagonistCostumeId={economy.costume.id}
                 protagonistWeaponName={(() => {
                   const uid = game.protagonistGear.weapon;
                   const item = uid
@@ -5086,6 +5889,25 @@ export default function App() {
                     : null;
                   return item ? item.name : "Bare Spirit Blade";
                 })()}
+                activeTechniqueName={economy.tech.name}
+                activeTechniqueElement={economy.tech.element ?? "Earth"}
+                activeTechniqueMasteryLevel={economy.masteryLevel}
+                critChancePct={Math.round(
+                  (0.06 +
+                    economy.protoGearBonus.critChanceBonus +
+                    ((economy.tech.element ?? "Earth") === "Metal"
+                      ? 0.04 + Math.max(0, economy.masteryLevel - 1) * 0.008
+                      : 0)) *
+                    100
+                )}
+                lifestealPct={Math.round(
+                  (economy.skillBonuses.lifestealPct * 100 +
+                    economy.protoGearBonus.lifestealPct +
+                    ((economy.tech.element ?? "Earth") === "Water"
+                      ? 2 + Math.max(0, economy.masteryLevel - 1) * 0.4
+                      : 0)) *
+                    10
+                ) / 10}
                 companions={game.companions}
                 partyIds={game.partyIds}
                 maxPartySize={economy.skillBonuses.maxPartySize}
@@ -5134,6 +5956,17 @@ export default function App() {
                 onClaimMission={handleClaimMission}
                 onVisitDomain={handleVisitDomain}
                 onReapDomainBenefit={handleReapDomainBenefit}
+                gameState={game}
+                onStartTravel={handleStartTravel}
+                onBuyMerchantItem={handleBuyMerchantItem}
+                onBuyCityRecipe={handleBuyCityRecipe}
+                onLearnCityTechnique={handleLearnCityTechnique}
+                onCompleteSideQuest={handleCompleteSideQuest}
+                onToggleRealmOutpost={handleToggleRealmOutpost}
+                onStartCampaign={handleStartCampaign}
+                onResolveCampaignChoice={handleResolveCampaignChoice}
+                onLaunchCampaignBoss={handleLaunchCampaignBoss}
+                onAbandonCampaign={handleAbandonCampaign}
               />
             )}
 
@@ -5250,10 +6083,16 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => setCurrentTab(item.id)}
-                className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
+                className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
                   active ? "text-[#e8b954]" : "text-[#cbbda2]"
                 }`}
               >
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 h-0.5 w-8 rounded-full bg-[#e8b954]"
+                  />
+                )}
                 <Icon className="h-[19px] w-[19px]" />
                 <span className="text-[10.5px] font-medium leading-tight tracking-tight">
                   {item.id === "sect" ? "Sect" : item.label}
@@ -5271,6 +6110,7 @@ export default function App() {
           gameState={game}
           alignment={alignment}
           messages={game.chatHistory[activeDialogueCompanion.id] ?? []}
+          followUps={aiFollowUps[activeDialogueCompanion.id] ?? []}
           isSendingChat={isSendingChat}
           chatError={chatError}
           artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
@@ -5361,8 +6201,24 @@ export default function App() {
           onClose={() => setCreatorOpen(false)}
           onSaveProfile={handleSaveProfile}
           onEquipCostume={handleEquipCostume}
+          onSelectPose={handleSelectPose}
         />
       )}
+
+      {samsaraOpen && (
+        <SamsaraModal
+          game={game}
+          onConfirmRebirth={(heirloomUid) => {
+            handleTriggerSamsara(heirloomUid);
+            setSamsaraOpen(false);
+            setCurrentTab("cultivate");
+            setCultivateSubView("abode");
+          }}
+          onClose={() => setSamsaraOpen(false)}
+        />
+      )}
+
+      <RewardFlyOverlay />
     </div>
   );
 }

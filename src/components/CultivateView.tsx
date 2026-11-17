@@ -32,6 +32,7 @@ import {
 } from "../types/game";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
+import { DaoImg } from "./DaoImg";
 
 const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.jpg";
 
@@ -239,7 +240,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       </div>
 
       {subView === "abode" && (
-        <>
+        <div className="anim-panel-enter space-y-4">
           {activeEvent && (
             <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-4 shadow-sm">
               <div className="flex items-center justify-between gap-2">
@@ -288,10 +289,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
             <div className="relative h-44 w-full sm:h-52">
               {!abodeImgError ? (
-                <img
+                <DaoImg
                   src={ABODE_IMAGE}
                   alt="Immortal Cave Abode overlooking misty peaks with glowing jade spirit-vein runes"
-                  referrerPolicy="no-referrer"
                   onError={() => setAbodeImgError(true)}
                   className="h-full w-full object-cover"
                 />
@@ -369,7 +369,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   <button
                     type="button"
                     onClick={onBreakthrough}
-                    className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-sm font-semibold text-[#fffaf0] shadow-sm transition-all hover:bg-[#8a570b] active:scale-[0.98]"
+                    className="btn-breakthrough-ascend flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-sm font-semibold text-[#fffaf0] shadow-sm hover:bg-[#8a570b]"
                   >
                     <Zap className="h-4 w-4 shrink-0" />
                     <span>Prepare Breakthrough</span>
@@ -379,10 +379,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <button
                   type="button"
                   onClick={onMeditate}
-                  className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-all active:scale-[0.98] ${
+                  className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold ${
                     canBreak
-                      ? "min-h-[44px] border-[#1b7a58] bg-[#faf5ea] text-[#1b7a58] hover:bg-[#e4f2eb]"
-                      : "min-h-[52px] border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
+                      ? "btn-jade-sheen min-h-[44px] border-[#1b7a58] bg-[#faf5ea] text-[#1b7a58] hover:bg-[#e4f2eb]"
+                      : "btn-meditate-qi min-h-[52px] border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
                   }`}
                 >
                   <Flame className="h-4 w-4 shrink-0" />
@@ -410,7 +410,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     type="button"
                     disabled={Boolean(activeEvent) || isGeneratingFate}
                     onClick={onSeekFate}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:bg-[#e7dcc4] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-amber-sheen flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Compass className="h-3.5 w-3.5 shrink-0 text-[#a46a10]" />
                     <span className="whitespace-nowrap">Seek Fate</span>
@@ -420,7 +420,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     type="button"
                     disabled={Boolean(activeEvent) || isGeneratingFate}
                     onClick={onWeaveDynamicFate}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-2 text-xs font-semibold text-[#492f75] transition-colors hover:bg-[#e4daf2] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-fate-mystic flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-2 text-xs font-semibold text-[#492f75] hover:bg-[#e4daf2] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Sparkles className="h-3.5 w-3.5 shrink-0" />
                     <span className="whitespace-nowrap">
@@ -445,7 +445,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               onClick={() => setSubView("quests")}
               className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left shadow-sm transition-colors ${
                 storyProgress.met
-                  ? "border-[#a46a10] bg-[#f9efdc] hover:bg-[#fffaf0]"
+                  ? "btn-amber-sheen border-[#a46a10] bg-[#f9efdc] hover:bg-[#fffaf0]"
                   : "border-[#d5c7ad] bg-[#faf5ea] hover:border-[#a46a10]"
               }`}
             >
@@ -468,7 +468,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </span>
             </button>
           )}
-        </>
+        </div>
       )}
 
       {subView === "walk" && (
@@ -476,6 +476,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           walkSteps={gameState.spiritWalkSteps ?? 0}
           protagonistName={gameState.protagonist.name}
           protagonistCostume={protagonistCostume}
+          protagonistPoseId={gameState.protagonist.poseId}
           partyCompanions={partyCompanions}
           allCompanions={gameState.companions}
           activeEncounter={gameState.activeWalkEvent ?? null}
@@ -487,7 +488,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       )}
 
       {subView === "quests" && (
-        <div className="space-y-4">
+        <div className="anim-panel-enter space-y-4">
           {/* 1. Main Story Saga */}
           <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -584,7 +585,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                             key={idx}
                             type="button"
                             onClick={() => onClaimStoryBeat(idx)}
-                            className="min-h-[44px] w-full rounded-xl border border-[#c9b99c] bg-[#f9efdc] px-3.5 py-2.5 text-left text-xs font-semibold transition-colors hover:border-[#a46a10] hover:bg-[#fffaf0]"
+                            className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#c9b99c] bg-[#f9efdc] px-3.5 py-2.5 text-left text-xs font-semibold transition-colors hover:border-[#a46a10] hover:bg-[#fffaf0]"
                           >
                             <span className={toneColor}>{ch.label}</span>
                           </button>
@@ -595,7 +596,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onClaimStoryBeat()}
-                      className="min-h-[44px] w-full rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
+                      className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
                     >
                       Complete Story Stage &amp; Claim Rewards
                     </button>
@@ -630,7 +631,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <button
                   type="button"
                   onClick={onTriggerManualDispatch}
-                  className="min-h-[34px] rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#472e70]"
+                  className="btn-fate-mystic min-h-[34px] rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#472e70]"
                 >
                   Seek Mountain Rumor
                 </button>
@@ -657,7 +658,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenDispatch(d)}
-                      className="min-h-[34px] shrink-0 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70]"
+                      className="btn-fate-mystic min-h-[34px] shrink-0 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70]"
                     >
                       Open Scene
                     </button>
@@ -697,10 +698,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <img
+                        <DaoImg
                           src={comp.portraitUrl}
                           alt={comp.name}
-                          referrerPolicy="no-referrer"
                           className="h-9 w-9 rounded-lg border border-[#c9b99c] object-cover object-top"
                         />
                         <div>
@@ -775,7 +775,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                             type="button"
                             disabled={!canComplete}
                             onClick={() => onAdvanceCompanionBondQuest(comp.id)}
-                            className="min-h-[34px] rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-xs font-semibold text-white hover:bg-[#7d1b28] disabled:cursor-not-allowed disabled:opacity-45"
+                            className={`min-h-[34px] rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-xs font-semibold text-white hover:bg-[#7d1b28] disabled:cursor-not-allowed disabled:opacity-45 ${
+                              canComplete ? "btn-cinnabar-sheen" : ""
+                            }`}
                           >
                             {canComplete ? "Complete Stage" : "Requirements Pending"}
                           </button>
@@ -807,7 +809,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <button
                   type="button"
                   onClick={onRefreshQuests}
-                  className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
+                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Next Day Mandates</span>
@@ -853,7 +855,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         q.claimed
                           ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
                           : ready
-                          ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
+                          ? "btn-amber-sheen border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
                           : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-70"
                       }`}
                     >

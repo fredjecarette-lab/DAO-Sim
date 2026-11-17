@@ -2,7 +2,7 @@
 // All art here is placeholder shapes/colour blocks so real illustrations can be swapped in later.
 
 import React, { useState } from "react";
-import { ArrowUpRight, BookOpen, CheckCircle2, Circle, Clock, Dumbbell, Lock } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, Circle, Clock, Dumbbell, Eye, Heart, Lock, Sparkles } from "lucide-react";
 import { BUILDINGS } from "../data/gameData";
 import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade } from "../data/garden";
 import {
@@ -29,6 +29,7 @@ import {
 } from "../data/timedActions";
 import { Companion, GameState } from "../types/game";
 import { JobProgressCard } from "./JobProgressCard";
+import { DaoImg } from "./DaoImg";
 
 const card = "rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm";
 const heading = "text-base font-semibold text-[#221d18]";
@@ -387,13 +388,11 @@ export const TrainingGroundsPanel: React.FC<{
                     active ? "border-[#a46a10] bg-[#f9efdc]" : "border-[#d5c7ad] bg-[#f1e9d7]"
                   }`}
                 >
-                  {/* Placeholder avatar: initial on a colour block (portrait art can replace it) */}
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#a46a10] text-sm font-bold text-[#fffaf0]"
-                  >
-                    {c.name.charAt(0)}
-                  </span>
+                  <DaoImg
+                    src={c.portraitUrl}
+                    alt={c.name}
+                    className="h-9 w-8 shrink-0 rounded-md border border-[#c9b99c] object-cover object-top"
+                  />
                   <span>
                     <span className="block text-xs font-semibold text-[#221d18]">{c.name}</span>
                     <span className="block font-mono text-[10.5px] tabular-nums text-[#5c5243]">Lv.{c.level}</span>
@@ -459,6 +458,183 @@ export const TrainingGroundsPanel: React.FC<{
 };
 
 // ---------------------------------------------------------------------------
+// Inner Pavilion (jade_pavilion) & Shadow Hall (shadow_hall)
+// ---------------------------------------------------------------------------
+
+export const InnerPavilionPanel: React.FC<{
+  game: GameState;
+  onOpenUpgrades: () => void;
+  onOpenPavilion?: () => void;
+}> = ({ game, onOpenUpgrades, onOpenPavilion }) => {
+  const level = game.buildings.jade_pavilion ?? 0;
+  const residents = game.companions.filter((c) => c.recruited && !c.staysInDomain);
+  const incenseCount = game.pills.lotusIncense ?? 0;
+  const romanceBonus = Math.floor(level * 1.5);
+  const auraPct = level * 8;
+
+  return (
+    <div className="space-y-3">
+      {level === 0 && (
+        <BuildFirstNotice name="Inner Pavilion" onOpenUpgrades={onOpenUpgrades} />
+      )}
+
+      <section className={card}>
+        <div className="flex items-center gap-2">
+          <Heart className="h-4 w-4 text-[#9e2433]" />
+          <h3 className={heading} style={display}>
+            Sanctuary Harmony
+          </h3>
+        </div>
+        <p className="mt-1 text-xs text-[#5c5243]">
+          Quiet lantern chambers that amplify companion aura cultivation and intimacy during Pavilion Gatherings.
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Companion Aura</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
+              +{auraPct}% Passive Qi
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Gift Bond Bonus</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#9e2433]">
+              +{romanceBonus} Affection/Gift
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Sect Residents</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
+              {residents.length} Companions
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Velvet Lotus Incense</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
+              {incenseCount} Owned
+            </div>
+          </div>
+        </div>
+
+        {onOpenPavilion && (
+          <button
+            type="button"
+            disabled={level === 0 || residents.length === 0}
+            onClick={onOpenPavilion}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>
+              {level === 0
+                ? "Construct Pavilion First"
+                : residents.length === 0
+                ? "Recruit Companions First"
+                : "Host Pavilion Gathering"}
+            </span>
+          </button>
+        )}
+      </section>
+    </div>
+  );
+};
+
+export const ShadowHallPanel: React.FC<{
+  game: GameState;
+  onOpenUpgrades: () => void;
+  onOpenExpeditions?: (view: "raids" | "fame") => void;
+  onSeekRumor?: () => void;
+}> = ({ game, onOpenUpgrades, onOpenExpeditions, onSeekRumor }) => {
+  const level = game.buildings.shadow_hall ?? 0;
+  const spoilPct = level * 15;
+  const influencePerRaid = level * 2;
+  const activeRealms = Object.values(game.realmStatus ?? {}).filter(
+    (s) => s === "allied" || s === "dominated"
+  ).length;
+
+  return (
+    <div className="space-y-3">
+      {level === 0 && (
+        <BuildFirstNotice name="Shadow Hall" onOpenUpgrades={onOpenUpgrades} />
+      )}
+
+      <section className={card}>
+        <div className="flex items-center gap-2">
+          <Eye className="h-4 w-4 text-[#593b8b]" />
+          <h3 className={heading} style={display}>
+            Informant Network
+          </h3>
+        </div>
+        <p className="mt-1 text-xs text-[#5c5243]">
+          Spies and mist-couriers track rival sect treasuries, boosting realm raid plunder and court influence.
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Raid Spoils Bonus</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#a46a10]">
+              +{spoilPct}% Stones
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Takeover Influence</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
+              +{influencePerRaid} / Raid
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Court Influence</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
+              {game.fame.influence}
+            </div>
+          </div>
+          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <div className="text-[11px] text-[#5c5243]">Aligned Domains</div>
+            <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
+              {activeRealms} Realms
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-3 space-y-2">
+          {onSeekRumor && (
+            <button
+              type="button"
+              disabled={level === 0}
+              onClick={onSeekRumor}
+              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Eye className="h-4 w-4" />
+              <span>
+                {level === 0 ? "Construct Shadow Hall First" : "Gather Mountain Rumor"}
+              </span>
+            </button>
+          )}
+
+          {onOpenExpeditions && (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenExpeditions("raids")}
+                className="min-h-[40px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10]"
+              >
+                Open Realm Raids
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenExpeditions("fame")}
+                className="min-h-[40px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10]"
+              >
+                Reputation Ledger
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
 // Small shared bits
 // ---------------------------------------------------------------------------
 
@@ -486,19 +662,19 @@ export const BuildingHeader: React.FC<{
   onBack: () => void;
 }> = ({ buildingId, level, imageSrc, imagePos, onBack }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
-  const [imgError, setImgError] = useState(false);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   return (
     <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
       <div className="relative h-28 w-full">
-        {imageSrc && !imgError ? (
-          <img
+        {imageSrc ? (
+          <DaoImg
             src={imageSrc}
             alt=""
-            referrerPolicy="no-referrer"
-            onError={() => setImgError(true)}
             style={{ objectPosition: imagePos ?? "center" }}
             className="h-full w-full object-cover"
+            fallback={
+              <div className="h-full w-full bg-gradient-to-br from-[#e7dcc4] via-[#d9ccb0] to-[#c4b493]" />
+            }
           />
         ) : (
           <div className="h-full w-full bg-gradient-to-br from-[#e7dcc4] via-[#d9ccb0] to-[#c4b493]" />

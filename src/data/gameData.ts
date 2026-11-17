@@ -56,7 +56,7 @@ import { normalizePlot } from "./garden";
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
 
 export const SECT_VILLAGE_IMAGE =
-  "/src/assets/images/sect_village_vista_1794841687084.jpg";
+  "/src/assets/images/sect_village_vista_1794841687084.webp";
 
 export const ORIGINS: OriginDef[] = [
   {
@@ -155,11 +155,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "novice_jade",
     name: "Cloudpeak Jade Vestments",
     subtitle: "Starter Disciple Attire",
-    portraitUrl: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
+    portraitUrl: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
-      blade: "/src/assets/images/hero_jade_blade_1794906357124.jpg",
-      ascend: "/src/assets/images/hero_jade_ascend_1794906358730.jpg",
+      sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
+      blade: "/src/assets/images/hero_jade_blade_1794906357124.webp",
+      ascend: "/src/assets/images/hero_jade_ascend_1794906358730.webp",
     },
     accentColor: "#1b7a58",
     unlockHint: "Unlocked from the beginning",
@@ -173,11 +173,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "crimson_marshal",
     name: "Crimson War-Marshal Scale",
     subtitle: "Battlefield Vanguard Mantle",
-    portraitUrl: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
+    portraitUrl: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
-      blade: "/src/assets/images/hero_marshal_blade_1794906359908.jpg",
-      ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.jpg",
+      sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
+      blade: "/src/assets/images/hero_marshal_blade_1794906359908.webp",
+      ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.webp",
     },
     accentColor: "#9e2433",
     unlockHint: "Reach Qi Condensation I or 140 Party Power",
@@ -191,11 +191,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "snow_immortal",
     name: "Snow-Jade Immortal Robes",
     subtitle: "Orthodox Saint Vestments",
-    portraitUrl: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
+    portraitUrl: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
-      blade: "/src/assets/images/hero_snow_blade_1794906359933.jpg",
-      ascend: "/src/assets/images/hero_snow_ascend_1794906359422.jpg",
+      sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
+      blade: "/src/assets/images/hero_snow_blade_1794906359933.webp",
+      ascend: "/src/assets/images/hero_snow_ascend_1794906359422.webp",
     },
     accentColor: "#2d7888",
     unlockHint: "Reach 25 Immortal or 35 Righteous Renown",
@@ -209,11 +209,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "obsidian_villain",
     name: "Fated Sovereign Obsidian Cloak",
     subtitle: "Gilded Antagonist Mantle",
-    portraitUrl: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
+    portraitUrl: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
-      blade: "/src/assets/images/hero_obsidian_blade_1794906368230.jpg",
-      ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.jpg",
+      sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
+      blade: "/src/assets/images/hero_obsidian_blade_1794906368230.webp",
+      ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.webp",
     },
     accentColor: "#593b8b",
     unlockHint: "Reach 25 Heavenly Demon, 25 Influence, or conquer 1 Realm",
@@ -227,11 +227,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "nine_heavens_monarch",
     name: "Nine-Heavens Imperial Silk",
     subtitle: "Supreme Sect Ruler Regalia",
-    portraitUrl: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
+    portraitUrl: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
-      blade: "/src/assets/images/hero_monarch_blade_1794906364520.jpg",
-      ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.jpg",
+      sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
+      blade: "/src/assets/images/hero_monarch_blade_1794906364520.webp",
+      ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.webp",
     },
     accentColor: "#a46a10",
     unlockHint: "Reach Foundation Establishment or recruit 2 Realm Rulers",

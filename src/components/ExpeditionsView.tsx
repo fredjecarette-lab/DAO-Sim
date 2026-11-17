@@ -40,7 +40,7 @@ import { CostChips } from "./SectBuildingPanels";
 import { DaoImg } from "./DaoImg";
 
 const EXPEDITION_DRAGON_IMAGE =
-  "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg";
+  "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp";
 
 export type ExpSubView = "world" | "raids" | "groves" | "training" | "fame";
 

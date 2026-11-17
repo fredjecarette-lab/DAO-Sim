@@ -34,7 +34,7 @@ import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
 
-const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.jpg";
+const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
 // "quests" is the Dao Path screen (main story, rumors, bond arcs, daily mandates).
 export type CultivateSubView = "abode" | "walk" | "quests";

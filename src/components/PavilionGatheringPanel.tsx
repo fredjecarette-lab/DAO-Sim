@@ -155,7 +155,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
             <div className="relative h-36 w-full sm:h-40">
               <DaoImg
-                src="/src/assets/images/pavilion_lantern_hall_1794843101470.jpg"
+                src="/src/assets/images/pavilion_lantern_hall_1794843101470.webp"
                 alt="Crimson-Jade Inner Pavilion lit by warm golden lanterns"
                 className="h-full w-full object-cover"
               />

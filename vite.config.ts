@@ -4,6 +4,34 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+/**
+ * Re-compresses oversized .jpg/.png art in the build output (same file names, so no
+ * code changes needed). New AI Studio images stay light for players. Skipped quietly
+ * if the optional "sharp" package isn't available.
+ */
+async function shrinkLargeImages(dir: string): Promise<void> {
+  if (!fs.existsSync(dir)) return;
+  let sharp: typeof import('sharp') | undefined;
+  try {
+    sharp = (await import('sharp')).default;
+  } catch {
+    return;
+  }
+  for (const f of fs.readdirSync(dir)) {
+    const p = path.join(dir, f);
+    if (!/\.(jpe?g|png)$/i.test(f) || fs.statSync(p).size < 300_000) continue;
+    try {
+      const img = sharp(p).resize({width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true});
+      const buf = /\.png$/i.test(f)
+        ? await img.png({compressionLevel: 9, palette: true}).toBuffer()
+        : await img.jpeg({quality: 82, mozjpeg: true}).toBuffer();
+      if (buf.length < fs.statSync(p).size) fs.writeFileSync(p, buf);
+    } catch {
+      // leave the original if anything goes wrong
+    }
+  }
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
@@ -15,7 +43,7 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
+        async closeBundle(error?: Error): Promise<void> {
           if (error) {
             return;
           }
@@ -24,6 +52,7 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            await shrinkLargeImages(path.join(distAssets, 'images'));
           }
         },
       },

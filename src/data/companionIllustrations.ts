@@ -46,13 +46,13 @@ export interface PivotalSceneData {
 }
 
 export const SCENE_BACKDROPS = {
-  village: "/src/assets/images/sect_village_vista_1794841687084.jpg",
-  pavilion: "/src/assets/images/pavilion_lantern_hall_1794843101470.jpg",
-  arena: "/src/assets/images/sect_arena_hall_1794843100248.jpg",
-  garden: "/src/assets/images/spirit_herb_garden_1794843101433.jpg",
-  abode: "/src/assets/images/abode_meditation_cave_1794843100710.jpg",
-  alchemy: "/src/assets/images/alchemy_cauldron_hall_1794843100617.jpg",
-  dragon: "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg",
+  village: "/src/assets/images/sect_village_vista_1794841687084.webp",
+  pavilion: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
+  arena: "/src/assets/images/sect_arena_hall_1794843100248.webp",
+  garden: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
+  abode: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
+  alchemy: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
+  dragon: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
 } as const;
 
 // Alternate portrait overrides (cleared so only cohesive gufeng art is shown)
@@ -139,80 +139,80 @@ export function getCharacterIllustrationSet(c: Companion): IllustrationVariant[]
  */
 export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
   linyue: [
-    "/src/assets/images/char_linyue_base_1794906396551.jpg",
-    "/src/assets/images/char_linyue_alt1_1794906626971.jpg",
+    "/src/assets/images/char_linyue_base_1794906396551.webp",
+    "/src/assets/images/char_linyue_alt1_1794906626971.webp",
   ],
   waner: [
-    "/src/assets/images/char_waner_base_1794906402409.jpg",
-    "/src/assets/images/char_waner_alt1_1794906627171.jpg",
+    "/src/assets/images/char_waner_base_1794906402409.webp",
+    "/src/assets/images/char_waner_alt1_1794906627171.webp",
   ],
   qingxue: [
-    "/src/assets/images/char_qingxue_base_1794906492930.jpg",
-    "/src/assets/images/char_qingxue_alt1_1794906631592.jpg",
+    "/src/assets/images/char_qingxue_base_1794906492930.webp",
+    "/src/assets/images/char_qingxue_alt1_1794906631592.webp",
   ],
   shenlian: [
-    "/src/assets/images/char_shenlian_base_1794906494588.jpg",
-    "/src/assets/images/char_shenlian_alt1_1794906628206.jpg",
+    "/src/assets/images/char_shenlian_base_1794906494588.webp",
+    "/src/assets/images/char_shenlian_alt1_1794906628206.webp",
   ],
   ruoxi: [
-    "/src/assets/images/char_ruoxi_base_1794906494014.jpg",
-    "/src/assets/images/char_ruoxi_alt1_1794906630066.jpg",
+    "/src/assets/images/char_ruoxi_base_1794906494014.webp",
+    "/src/assets/images/char_ruoxi_alt1_1794906630066.webp",
   ],
   qingcheng: [
-    "/src/assets/images/char_qingcheng_base_1794906496558.jpg",
-    "/src/assets/images/char_qingcheng_alt1_1794906632189.jpg",
+    "/src/assets/images/char_qingcheng_base_1794906496558.webp",
+    "/src/assets/images/char_qingcheng_alt1_1794906632189.webp",
   ],
   sutang: [
-    "/src/assets/images/char_sutang_base_1794906497247.jpg",
-    "/src/assets/images/char_sutang_alt1_1794906632438.jpg",
+    "/src/assets/images/char_sutang_base_1794906497247.webp",
+    "/src/assets/images/char_sutang_alt1_1794906632438.webp",
   ],
   yunxi: [
-    "/src/assets/images/char_yunxi_base_1794906499492.jpg",
-    "/src/assets/images/char_yunxi_alt1_1794906634168.jpg",
+    "/src/assets/images/char_yunxi_base_1794906499492.webp",
+    "/src/assets/images/char_yunxi_alt1_1794906634168.webp",
   ],
   chilian: [
-    "/src/assets/images/char_chilian_base_1794906497864.jpg",
-    "/src/assets/images/char_chilian_alt1_1794906634554.jpg",
+    "/src/assets/images/char_chilian_base_1794906497864.webp",
+    "/src/assets/images/char_chilian_alt1_1794906634554.webp",
   ],
   huaqing: [
-    "/src/assets/images/char_huaqing_base_1794906406923.jpg",
-    "/src/assets/images/char_huaqing_alt1_1794906637152.jpg",
+    "/src/assets/images/char_huaqing_base_1794906406923.webp",
+    "/src/assets/images/char_huaqing_alt1_1794906637152.webp",
   ],
   xinglan: [
-    "/src/assets/images/char_xinglan_base_1794906495925.jpg",
-    "/src/assets/images/char_xinglan_alt1_1794906637550.jpg",
+    "/src/assets/images/char_xinglan_base_1794906495925.webp",
+    "/src/assets/images/char_xinglan_alt1_1794906637550.webp",
   ],
   chiyue: [
-    "/src/assets/images/char_chiyue_base_1794906499887.jpg",
-    "/src/assets/images/char_chiyue_alt1_1794906638184.jpg",
+    "/src/assets/images/char_chiyue_base_1794906499887.webp",
+    "/src/assets/images/char_chiyue_alt1_1794906638184.webp",
   ],
   mingyue: [
-    "/src/assets/images/char_mingyue_pipa_1794843147043.jpg",
-    "/src/assets/images/char_mingyue_alt1_1794906638935.jpg",
+    "/src/assets/images/char_mingyue_pipa_1794843147043.webp",
+    "/src/assets/images/char_mingyue_alt1_1794906638935.webp",
   ],
   huaqian: [
-    "/src/assets/images/char_huaqian_assassin_1794843149017.jpg",
-    "/src/assets/images/char_huaqian_alt1_1794906642234.jpg",
+    "/src/assets/images/char_huaqian_assassin_1794843149017.webp",
+    "/src/assets/images/char_huaqian_alt1_1794906642234.webp",
   ],
   zhaolinyu: [
-    "/src/assets/images/char_zhaolinyu_heiress_1794843147891.jpg",
-    "/src/assets/images/char_zhaolinyu_alt1_1794906881039.jpg",
+    "/src/assets/images/char_zhaolinyu_heiress_1794843147891.webp",
+    "/src/assets/images/char_zhaolinyu_alt1_1794906881039.webp",
   ],
   liuqing: [
-    "/src/assets/images/char_liuqing_courtesan_1794843149745.jpg",
-    "/src/assets/images/char_liuqing_alt1_1794906881562.jpg",
+    "/src/assets/images/char_liuqing_courtesan_1794843149745.webp",
+    "/src/assets/images/char_liuqing_alt1_1794906881562.webp",
   ],
   fengzhi: [
-    "/src/assets/images/char_fengzhi_princess_1794843150016.jpg",
-    "/src/assets/images/char_fengzhi_alt1_1794906883078.jpg",
+    "/src/assets/images/char_fengzhi_princess_1794843150016.webp",
+    "/src/assets/images/char_fengzhi_alt1_1794906883078.webp",
   ],
   yaoling: [
-    "/src/assets/images/char_yaoling_herbfairy_1794843152426.jpg",
-    "/src/assets/images/char_yaoling_alt1_1794906882943.jpg",
+    "/src/assets/images/char_yaoling_herbfairy_1794843152426.webp",
+    "/src/assets/images/char_yaoling_alt1_1794906882943.webp",
   ],
   xuanji: [
-    "/src/assets/images/char_xuanji_base_1794906520133.jpg",
-    "/src/assets/images/char_xuanji_alt1_1794906885662.jpg",
+    "/src/assets/images/char_xuanji_base_1794906520133.webp",
+    "/src/assets/images/char_xuanji_alt1_1794906885662.webp",
   ],
 };
 

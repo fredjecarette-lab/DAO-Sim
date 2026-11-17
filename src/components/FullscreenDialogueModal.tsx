@@ -47,6 +47,9 @@ interface FullscreenDialogueModalProps {
   /** How many times this companion's chat was opened before — picks the rotating illustration. */
   artIndex: number;
   chatMode: CompanionChatMode;
+  /** AI chat messages left today that can still change stats (daily limit per companion). */
+  aiStatChatsLeft: number;
+  aiStatChatsLimit: number;
   onChangeChatMode: (mode: CompanionChatMode) => void;
   onClose: () => void;
   onOpenProfile: (companionId: string) => void;
@@ -78,6 +81,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   chatError,
   artIndex,
   chatMode,
+  aiStatChatsLeft,
+  aiStatChatsLimit,
   onChangeChatMode,
   onClose,
   onOpenProfile,
@@ -450,7 +455,18 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 </button>
               </form>
               <p className="text-[10px] text-[#8f826d]">
-                Free chat uses the AI and can shift {companion.gender === "male" ? "Brotherhood" : "Affection"}, Trust and Awe a little.
+                {aiStatChatsLeft > 0 ? (
+                  <>
+                    Free chat uses the AI and can shift {companion.gender === "male" ? "Brotherhood" : "Affection"}, Trust and Awe a little.{" "}
+                    <span className="font-semibold text-[#cbbda2]">
+                      Stat changes left today: {aiStatChatsLeft}/{aiStatChatsLimit}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-semibold text-[#e8b954]">
+                    Daily limit reached: chat freely, but stats won't change until tomorrow.
+                  </span>
+                )}
               </p>
             </>
           )}

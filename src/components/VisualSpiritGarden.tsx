@@ -8,10 +8,14 @@ import {
 } from "lucide-react";
 import { CROPS } from "../data/gameData";
 import { CropKey, PlotState } from "../types/game";
+import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
+import { formatDuration } from "../data/timedActions";
 
 const GARDEN_PANORAMA = "/src/assets/images/spirit_herb_garden_1794843101433.jpg";
 
 interface VisualSpiritGardenProps {
+  /** "plots" = the garden field, "seeds" = the seed merchant. */
+  section?: "plots" | "seeds";
   herbTerraceLevel: number;
   selectedSeed: CropKey;
   seeds: Record<CropKey, number>;
@@ -40,6 +44,33 @@ const PLOT_COORDS = [
   { xPct: 40, yPct: 75 },
   { xPct: 84, yPct: 72 },
 ];
+
+/**
+ * Placeholder growth-stage art: Seed (mound) → Sprout (two leaves) → Growing (small plant) → Mature (full bloom).
+ * Swap these shapes for illustrations later.
+ */
+function StageEmblem({ crop, stage }: { crop: CropKey | null; stage: GrowthStage }) {
+  if (!crop || stage === "Empty") return <HerbBotanicalEmblem crop={null} />;
+  if (stage === "Seed") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
+        <ellipse cx="24" cy="32" rx="13" ry="5" fill="#7c6649" />
+        <ellipse cx="24" cy="29" rx="4" ry="3" fill="#c8a46a" stroke="#6d593e" strokeWidth="1" />
+      </svg>
+    );
+  }
+  if (stage === "Sprout") {
+    return (
+      <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
+        <ellipse cx="24" cy="34" rx="13" ry="4.5" fill="#7c6649" />
+        <path d="M24 33 L24 22" stroke="#2e7d5b" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M24 24 C19 23 16 19 16 16 C20 16 23 19 24 24 Z" fill="#4ad19e" stroke="#145c42" strokeWidth="0.9" />
+        <path d="M24 22 C29 21 32 17 32 14 C28 14 25 17 24 22 Z" fill="#62dfb0" stroke="#145c42" strokeWidth="0.9" />
+      </svg>
+    );
+  }
+  return <HerbBotanicalEmblem crop={crop} progress={stage === "Growing" ? 0.45 : 1} ready={stage === "Mature"} />;
+}
 
 function HerbBotanicalEmblem({
   crop,
@@ -199,6 +230,7 @@ function HerbBotanicalEmblem({
 }
 
 export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
+  section = "plots",
   herbTerraceLevel,
   selectedSeed,
   seeds,
@@ -280,6 +312,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   return (
     <div className="space-y-4">
       {/* Garden Controls & Seed Pouch */}
+      {section === "plots" && (
       <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -289,8 +322,11 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
             >
               Mystic Herb Terraces (Lv.{herbTerraceLevel})
             </h3>
+            <p className="text-[11px] text-[#5c5243]">
+              Herbs feed pills in the Alchemy Hall, breakthroughs, Library studies and building upgrades.
+            </p>
             <p className="text-xs text-[#5c5243]">
-              Grow Speed {Math.round(100 / growTimeMult)}% · Owned Herbs: Grass{" "}
+              Grow Speed {Math.round(100 / growTimeMult)}% · Herbs: Grass{" "}
               <span className="font-mono font-semibold tabular-nums">{herbs.grass}</span> · Lotus{" "}
               <span className="font-mono font-semibold tabular-nums">{herbs.lotus}</span> · Orchid{" "}
               <span className="font-mono font-semibold tabular-nums">{herbs.orchid}</span>
@@ -392,7 +428,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
           </div>
 
           <div className="pointer-events-none absolute bottom-2.5 left-3 z-30 rounded-md border border-[#cbbda2] bg-[#faf5ea]/92 px-2.5 py-1 text-[11px] font-medium text-[#4a4033] shadow-sm">
-            Click a terrace plot to plant, water, or harvest · Drag to pan
+            Tap a plot to plant, tend or harvest
           </div>
 
           <div
@@ -434,6 +470,8 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                 : 0;
               const ringCircumference = 2 * Math.PI * 24;
               const ringOffset = ringCircumference * (1 - progress);
+              const stage = getGrowthStage(plot, now, totalMs);
+              const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
 
               return (
                 <button
@@ -489,11 +527,17 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                       </svg>
                     )}
 
-                    <HerbBotanicalEmblem
-                      crop={plot.crop}
-                      progress={progress}
-                      ready={ready}
-                    />
+                    <StageEmblem crop={plot.crop} stage={stage} />
+
+                    {grade && (
+                      <span
+                        title={`Expected quality: ${grade.grade}`}
+                        className="absolute -bottom-0.5 -left-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#faf5ea] text-[9px] font-bold text-white shadow"
+                        style={{ background: grade.color }}
+                      >
+                        {grade.short}
+                      </span>
+                    )}
 
                     {plot.crop && plot.watered && !ready && (
                       <span
@@ -518,19 +562,25 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                     {!plot.crop
                       ? `Plant ${CROPS[selectedSeed].name.split(" ").pop()}`
                       : ready
-                      ? "Harvest Ready!"
-                      : `${CROPS[plot.crop].name.split(" ").pop()} · ${remSec}s${
-                          plot.watered ? " ✓" : " (Tend)"
-                        }`}
+                      ? "Harvest!"
+                      : `${stage} · ${formatDuration(remSec * 1000)}${plot.watered ? " ✓" : ""}`}
                   </div>
                 </button>
               );
             })}
           </div>
         </div>
+        <PlotStatusList
+          plots={plots}
+          now={now}
+          growTimeMult={growTimeMult}
+          herbTerraceLevel={herbTerraceLevel}
+        />
       </section>
+      )}
 
       {/* Seed Merchant */}
+      {section === "seeds" && (
       <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
         <h3
           className="text-base font-semibold text-[#221d18]"
@@ -575,6 +625,73 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
           })}
         </div>
       </section>
+      )}
     </div>
   );
 };
+
+const GRADE_HELP = "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
+
+/** Readable list of every plot: crop, growth stage, time left, expected quality and care. */
+function PlotStatusList({
+  plots,
+  now,
+  growTimeMult,
+  herbTerraceLevel,
+}: {
+  plots: PlotState[];
+  now: number;
+  growTimeMult: number;
+  herbTerraceLevel: number;
+}) {
+  return (
+    <div className="mt-3 rounded-xl border border-[#dcd0b6] bg-[#f4ede0] p-2.5">
+      <div className="flex items-baseline justify-between gap-2 px-1">
+        <span className="text-xs font-semibold text-[#221d18]">Plots</span>
+        <span className="text-[10px] text-[#5c5243]">Seed → Sprout → Growing → Mature</span>
+      </div>
+      <ul className="mt-1.5 grid grid-cols-1 gap-1">
+        {plots.map((plot, i) => {
+          const crop = plot.crop ? CROPS[plot.crop] : null;
+          const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
+          const stage = getGrowthStage(plot, now, totalMs);
+          const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
+          const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
+          return (
+            <li
+              key={i}
+              className="flex items-center gap-2 rounded-lg bg-[#faf5ea] px-2 py-1.5 text-[11px]"
+            >
+              <span className="w-9 shrink-0 font-semibold text-[#5c5243]">#{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate text-[#221d18]">
+                {crop ? (
+                  <>
+                    <span className="font-semibold">{crop.name}</span> · {stage}
+                    {stage !== "Mature" && ` · ${formatDuration(remMs)}`}
+                  </>
+                ) : (
+                  <span className="text-[#8f826d]">Empty</span>
+                )}
+              </span>
+              <span className="shrink-0 text-[10px] text-[#5c5243]">
+                {plot.crop ? (plot.watered ? "Tended" : stage === "Mature" ? "" : "Needs care") : ""}
+              </span>
+              <span className="shrink-0 font-mono text-[10px] text-[#8f826d]">Soil {plot.level ?? 0}</span>
+              {grade ? (
+                <span
+                  className="w-16 shrink-0 rounded px-1 py-0.5 text-center text-[10px] font-bold text-white"
+                  style={{ background: grade.color }}
+                >
+                  {grade.grade}
+                </span>
+              ) : (
+                <span className="w-16 shrink-0" />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-1.5 px-1 text-[10px] text-[#5c5243]">{GRADE_HELP}</p>
+    </div>
+  );
+}

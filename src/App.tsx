@@ -129,8 +129,22 @@ import {
 import {
   BREAKTHROUGH_TUNING,
   checkBreakthrough,
+  consumeBreakthroughItems,
   finalBreakthroughChance,
 } from "./data/breakthrough";
+import {
+  GARDEN_TUNING,
+  emptyPlot,
+  getSoilUpgrade,
+  harvestPlot,
+} from "./data/garden";
+import {
+  LIBRARY_STUDIES,
+  TRAINING_DRILLS,
+  canPay,
+  getBuildingUpgradeCost,
+  payCost,
+} from "./data/sectBuildings";
 import { craftParamsForJob } from "./components/minigames/craftIngredients";
 import {
   MinigameId,
@@ -152,7 +166,16 @@ import {
   getJob,
   injuryDurationMs,
   scribeDurationMs,
+  stationDurationMs,
 } from "./data/timedActions";
+
+/** AI free chat: messages per companion per calendar day that can still change stats. */
+const AI_CHAT_STAT_LIMIT = 10;
+
+function todayKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
 
 /** Adds cultivation time to the active technique's mastery counter. */
 function addTechniqueMastery(prev: GameState, seconds: number): Record<string, number> {
@@ -266,28 +289,32 @@ function stepGatheringAndStewards(
       const doubleChance = herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus;
 
       nextPlots = prev.plots.map((p) => {
+        const soil = p.level ?? 0;
         if (p.crop && now >= p.endTime) {
-          const bonus = Math.random() < doubleChance ? 1 : 0;
-          updatedHerbs[p.crop] = (updatedHerbs[p.crop] ?? 0) + 1 + bonus;
-          harvestedAny += 1 + bonus;
+          const res = harvestPlot(p, herbTerraceLvl, doubleChance);
+          if (res) {
+            updatedHerbs[res.crop] = (updatedHerbs[res.crop] ?? 0) + res.herbs;
+            updatedSeeds[res.crop] = (updatedSeeds[res.crop] ?? 0) + res.seedBack;
+            harvestedAny += res.herbs;
+          }
           // Replant selected seed if available
           const seedKey = prev.selectedSeed;
           if ((updatedSeeds[seedKey] ?? 0) > 0) {
             updatedSeeds[seedKey] -= 1;
             const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-            return { crop: seedKey, endTime: now + growDur, watered: true };
+            return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
           }
-          return { crop: null, endTime: 0, watered: false };
+          return emptyPlot(p);
         }
         if (p.crop && !p.watered) {
           const remaining = Math.max(1000, p.endTime - now);
-          return { ...p, watered: true, endTime: now + Math.round(remaining * 0.7) };
+          return { ...p, watered: true, care: GARDEN_TUNING.stewardCare, endTime: now + Math.round(remaining * 0.7) };
         }
         if (!p.crop && (updatedSeeds[prev.selectedSeed] ?? 0) > 0) {
           const seedKey = prev.selectedSeed;
           updatedSeeds[seedKey] -= 1;
           const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-          return { crop: seedKey, endTime: now + growDur, watered: true };
+          return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
         }
         return p;
       });
@@ -437,6 +464,61 @@ function finishJob(prev: GameState, job: TimedJob): GameState {
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
       discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
       log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}.`),
+    };
+  }
+  if (job.station === "library") {
+    const def = LIBRARY_STUDIES.find((d) => d.id === job.targetId);
+    if (!def) return prev;
+    const rates = calculateEconomyRates(prev);
+    const r = def.reward;
+    const techId = prev.activeTechniqueId;
+    const skillXp = r.skillXp
+      ? {
+          ...prev.skillXp,
+          [r.skillXp.skill]:
+            (prev.skillXp[r.skillXp.skill] ?? 0) +
+            Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult),
+        }
+      : prev.skillXp;
+    const parts: string[] = [];
+    if (r.insight) parts.push(`+${r.insight} Dao Insight`);
+    if (r.masterySec) parts.push(`+${Math.round(r.masterySec / 60)} min mastery`);
+    if (r.skillXp) parts.push(`+${r.skillXp.amount} ${r.skillXp.skill} XP`);
+    return {
+      ...prev,
+      insightPoints: prev.insightPoints + (r.insight ?? 0),
+      techniqueMastery: r.masterySec
+        ? {
+            ...prev.techniqueMastery,
+            [techId]: (prev.techniqueMastery?.[techId] ?? 0) + r.masterySec,
+          }
+        : prev.techniqueMastery,
+      skillXp,
+      log: appendLog(prev.log, prev.day, `Finished studying ${def.name} (${parts.join(", ")})${focusNote}.`),
+    };
+  }
+  if (job.station === "training") {
+    const def = TRAINING_DRILLS.find((d) => d.id === job.targetId);
+    const target = prev.companions.find((c) => c.id === job.subjectId);
+    if (!def || !target) return prev;
+    return {
+      ...prev,
+      companions: prev.companions.map((c) => {
+        if (c.id !== target.id) return c;
+        const next = {
+          ...c,
+          level: c.level + def.levels,
+          trust: clampStat(c.trust + (def.trust ?? 0)),
+          awe: clampStat(c.awe + (def.awe ?? 0)),
+        };
+        next.romanceStage = computeRomanceStage(next);
+        return next;
+      }),
+      log: appendLog(
+        prev.log,
+        prev.day,
+        `${target.name} completed ${def.name} (+${def.levels} Level${def.levels > 1 ? "s" : ""})${focusNote}.`
+      ),
     };
   }
   if (job.station === "build") {
@@ -989,10 +1071,10 @@ export default function App() {
       perf.skipped
     );
     const succeeded = Math.random() * 100 < chance;
-    const nextPills = { ...game.pills };
-    check.items.forEach((it) => {
-      nextPills[it.key] = Math.max(0, (nextPills[it.key] ?? 0) - it.need);
-    });
+    const paid = consumeBreakthroughItems(game, check);
+    const nextPills = paid.pills;
+    const nextHerbs = paid.herbs;
+    const nextScrolls = paid.scrolls;
     const injuryMs = injuryDurationMs(game.realmIndex);
 
     if (succeeded) {
@@ -1006,6 +1088,8 @@ export default function App() {
           realmIndex: nextRealmIdx,
           qi: 0,
           pills: nextPills,
+          herbs: nextHerbs,
+          scrolls: nextScrolls,
           breakBonus: 0,
           insightPoints: prev.insightPoints + 2,
           day: nextDay,
@@ -1044,6 +1128,8 @@ export default function App() {
           ...prev,
           qi: Math.floor(r.maxQi * BREAKTHROUGH_TUNING.failQiKeep),
           pills: nextPills,
+          herbs: nextHerbs,
+          scrolls: nextScrolls,
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(
@@ -1306,8 +1392,8 @@ export default function App() {
       if (getJob(prev, "build")) return prev;
       const lvl = prev.buildings[buildingId] ?? 0;
       if (lvl >= def.maxLevel) return prev;
-      const cost = Math.round(def.baseCostStones * Math.pow(def.costMult, lvl));
-      if (prev.stones < cost) return prev;
+      const cost = getBuildingUpgradeCost(buildingId, lvl);
+      if (!canPay(prev, cost)) return prev;
       sound.meditate();
       const nextLvl = lvl + 1;
       const job = createJob(
@@ -1317,8 +1403,7 @@ export default function App() {
         buildDurationMs(nextLvl)
       );
       return {
-        ...prev,
-        stones: prev.stones - cost,
+        ...payCost(prev, cost),
         jobs: [...(prev.jobs ?? []), job],
         log: appendLog(
           prev.log,
@@ -1406,7 +1491,7 @@ export default function App() {
         const growDuration = Math.round(CROPS[key].time * rates.growTimeMult);
         const nextPlots = prev.plots.map((p, i) =>
           i === index
-            ? { crop: key, watered: false, endTime: now + growDuration }
+            ? { crop: key, watered: false, endTime: now + growDuration, level: p.level ?? 0 }
             : p
         );
         return {
@@ -1423,17 +1508,17 @@ export default function App() {
           0.95,
           0.25 + terraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
         );
-        const yieldCount =
-          1 + (Math.random() < doubleChance ? 1 : 0) + (plot.bonusYield ?? 0);
-        const nextPlots = prev.plots.map((p, i) =>
-          i === index ? { crop: null, endTime: 0, watered: false } : p
-        );
+        const res = harvestPlot(plot, terraceLvl, doubleChance);
+        const yieldCount = res?.herbs ?? 1;
+        const seedBack = res?.seedBack ?? 0;
+        const nextPlots = prev.plots.map((p, i) => (i === index ? emptyPlot(p) : p));
         return {
           ...prev,
           herbs: {
             ...prev.herbs,
             [harvested]: prev.herbs[harvested] + yieldCount,
           },
+          seeds: { ...prev.seeds, [harvested]: (prev.seeds[harvested] ?? 0) + seedBack },
           righteous: prev.righteous + (harvested === "lotus" ? 2 : 0),
           demon: prev.demon + (harvested === "orchid" ? 2 : 0),
           plots: nextPlots,
@@ -1445,7 +1530,7 @@ export default function App() {
           log: appendLog(
             prev.log,
             prev.day,
-            `Harvested ${yieldCount}x ${CROPS[harvested].name}.`
+            `Harvested ${yieldCount}x ${res?.grade ?? "Common"} ${CROPS[harvested].name}${seedBack > 0 ? ` (+${seedBack} seed)` : ""}.`
           ),
         };
       }
@@ -1463,13 +1548,14 @@ export default function App() {
     setMinigame({
       id: "garden",
       title: "Tend the Herb Terraces",
-      bonusLabel: `+${Math.round((ACTION_TUNING.gardenTendSpeed - 1) * 100)}% growth speed and a chance of bonus herbs`,
+      bonusLabel: `Better care = higher crop quality. Success also gives +${Math.round((ACTION_TUNING.gardenTendSpeed - 1) * 100)}% growth speed`,
       onDone: (result) => handleTendGarden(result),
     });
   };
 
+  // Care (minigame score) sets crop quality; only a full success also speeds up growth.
   const handleTendGarden = (result: MinigameResult) => {
-    if (!result.success) return;
+    if (result.quality < GARDEN_TUNING.minCareToCount) return;
     const now = Date.now();
     sound.harvest();
     setGame((prev) => {
@@ -1477,24 +1563,25 @@ export default function App() {
       const plots = prev.plots.map((p) => {
         if (!p.crop || p.watered || now >= p.endTime) return p;
         tended += 1;
-        const bonusYield =
-          result.quality >= 0.95
-            ? 2
-            : Math.random() < ACTION_TUNING.gardenTendYieldChance
-            ? 1
-            : 0;
         return {
           ...p,
           watered: true,
-          bonusYield,
-          endTime: now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed),
+          care: Math.max(0, Math.min(1, result.quality)),
+          bonusYield: undefined,
+          endTime: result.success
+            ? now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed)
+            : p.endTime,
         };
       });
       if (tended === 0) return prev;
       return {
         ...prev,
         plots,
-        log: appendLog(prev.log, prev.day, `Tended ${tended} herb plot(s) with care.`),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Tended ${tended} herb plot(s) (care ${Math.round(result.quality * 100)}%).`
+        ),
       };
     });
   };
@@ -1510,23 +1597,31 @@ export default function App() {
         0.25 + terraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
       );
       const nextHerbs = { ...prev.herbs };
+      const nextSeeds = { ...prev.seeds };
       let lotusGain = 0;
       let orchidGain = 0;
       let harvestedTotal = 0;
+      let herbTotal = 0;
+      let seedTotal = 0;
       const nextPlots = prev.plots.map((p) => {
         if (!p.crop || now < p.endTime) return p;
         harvestedTotal += 1;
-        const yieldCount =
-          1 + (Math.random() < doubleChance ? 1 : 0) + (p.bonusYield ?? 0);
-        nextHerbs[p.crop] += yieldCount;
+        const res = harvestPlot(p, terraceLvl, doubleChance);
+        if (res) {
+          nextHerbs[res.crop] += res.herbs;
+          nextSeeds[res.crop] = (nextSeeds[res.crop] ?? 0) + res.seedBack;
+          herbTotal += res.herbs;
+          seedTotal += res.seedBack;
+        }
         if (p.crop === "lotus") lotusGain += 2;
         if (p.crop === "orchid") orchidGain += 2;
-        return { crop: null, endTime: 0, watered: false };
+        return emptyPlot(p);
       });
       if (harvestedTotal === 0) return prev;
       return {
         ...prev,
         herbs: nextHerbs,
+        seeds: nextSeeds,
         righteous: prev.righteous + lotusGain,
         demon: prev.demon + orchidGain,
         plots: nextPlots,
@@ -1538,8 +1633,69 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `Harvested ${harvestedTotal} ready spirit herb terrace(s).`
+          `Harvested ${harvestedTotal} plot(s): +${herbTotal} herbs${seedTotal > 0 ? `, +${seedTotal} seeds back` : ""}.`
         ),
+      };
+    });
+  };
+
+  /** Soil upgrade for one garden plot (raises crop quality). */
+  const handleUpgradeSoil = (index: number) => {
+    setGame((prev) => {
+      const plot = prev.plots[index];
+      if (!plot) return prev;
+      const up = getSoilUpgrade(plot.level ?? 0);
+      if (!up || (prev.buildings.herb_terrace ?? 0) < up.reqTerrace) return prev;
+      const cost = { stones: up.stones, resources: up.materials };
+      if (!canPay(prev, cost)) return prev;
+      sound.harvest();
+      return {
+        ...payCost(prev, cost),
+        plots: prev.plots.map((p, i) => (i === index ? { ...p, level: up.level } : p)),
+        log: appendLog(prev.log, prev.day, `Plot ${index + 1} soil improved to ${up.label} (Lv.${up.level}).`),
+      };
+    });
+  };
+
+  const handleStartStudy = (studyId: string) => {
+    const def = LIBRARY_STUDIES.find((d) => d.id === studyId);
+    if (!def) return;
+    setGame((prev) => {
+      if (getJob(prev, "library")) return prev;
+      const lvl = prev.buildings.scripture_tower ?? 0;
+      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
+      sound.meditate();
+      const job = createJob("library", def.id, def.name, stationDurationMs(def.durationSec, lvl));
+      return {
+        ...payCost(prev, def.cost),
+        jobs: [...(prev.jobs ?? []), job],
+        log: appendLog(prev.log, prev.day, `Began studying ${def.name} in the Library.`),
+      };
+    });
+  };
+
+  const handleStartDrill = (drillId: string, companionId: string) => {
+    const def = TRAINING_DRILLS.find((d) => d.id === drillId);
+    if (!def) return;
+    setGame((prev) => {
+      if (getJob(prev, "training")) return prev;
+      const lvl = prev.buildings.martial_arena ?? 0;
+      const comp = prev.companions.find((c) => c.id === companionId);
+      if (!comp || !comp.recruited || comp.staysInDomain) return prev;
+      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
+      sound.meditate();
+      const job = createJob(
+        "training",
+        def.id,
+        `${def.name}: ${comp.name}`,
+        stationDurationMs(def.durationSec, lvl),
+        Date.now(),
+        comp.id
+      );
+      return {
+        ...payCost(prev, def.cost),
+        jobs: [...(prev.jobs ?? []), job],
+        log: appendLog(prev.log, prev.day, `${comp.name} began ${def.name} at the Training Grounds.`),
       };
     });
   };
@@ -2452,12 +2608,14 @@ export default function App() {
           !prev.partyIds.includes(c.id)
       );
       if (available.length === 0) return prev;
+      const supplies = { pills: def.supplies?.pills, scrolls: def.supplies?.scrolls };
+      if (!canPay(prev, supplies)) return prev;
       const chosen = available.slice(0, 2).map((c) => c.id);
       const rates = calculateEconomyRates(prev);
       const durationMs = Math.round(def.durationSec * rates.missionTimeMult * 1000);
 
       return {
-        ...prev,
+        ...payCost(prev, supplies),
         activeMissions: [
           ...prev.activeMissions,
           {
@@ -3662,7 +3820,12 @@ export default function App() {
         return { ok: false };
       }
 
-      const d = (data.deltas ?? {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
+      // Daily limit: only the first AI_CHAT_STAT_LIMIT messages per companion per day change stats.
+      const day = todayKey();
+      const quota = game.aiChatStatQuota?.[companionId];
+      const usedToday = quota && quota.date === day ? quota.count : 0;
+      const statsAllowed = usedToday < AI_CHAT_STAT_LIMIT;
+      const d = (statsAllowed ? data.deltas ?? {} : {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
       const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0);
       const deltas = {
         affection: num(d.affection),
@@ -3692,7 +3855,11 @@ export default function App() {
         text: replyText,
         innerThought: thought || undefined,
         timestamp: now + 1,
-        statSummary: statParts.length > 0 ? statParts.join(" · ") : undefined,
+        statSummary: !statsAllowed
+          ? `Daily limit reached: no stat changes from AI chat until tomorrow (${AI_CHAT_STAT_LIMIT}/${AI_CHAT_STAT_LIMIT})`
+          : statParts.length > 0
+          ? statParts.join(" · ")
+          : undefined,
       };
       sound.message();
       setGame((prev) => ({
@@ -3713,6 +3880,10 @@ export default function App() {
         }),
         counters: { ...prev.counters, chats: (prev.counters?.chats ?? 0) + 1 },
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
+        aiChatStatQuota: {
+          ...(prev.aiChatStatQuota ?? {}),
+          [companionId]: { date: day, count: Math.min(AI_CHAT_STAT_LIMIT, usedToday + 1) },
+        },
         chatHistory: {
           ...prev.chatHistory,
           [companionId]: [...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg],
@@ -4718,6 +4889,10 @@ export default function App() {
                       ? "forge"
                       : station === "scribe"
                       ? "scrolls"
+                      : station === "library"
+                      ? "library"
+                      : station === "training"
+                      ? "training"
                       : "city"
                   )
                 }
@@ -4878,6 +5053,9 @@ export default function App() {
                 onWaterAll={openGardenTend}
                 onHarvestAll={handleHarvestAllPlots}
                 onBuySeed={handleBuySeed}
+                onUpgradeSoil={handleUpgradeSoil}
+                onStartStudy={handleStartStudy}
+                onStartDrill={handleStartDrill}
                 onBrewPill={handleBrewPill}
                 onConsumePill={handleConsumePill}
                 onVisitGate={() => handleActionJump("companions", "visitors")}
@@ -4928,6 +5106,7 @@ export default function App() {
                 publicTitle={publicTitle}
                 scrolls={game.scrolls}
                 qiPillCount={game.pills.qiPill ?? 0}
+                pills={game.pills}
                 storyCombatHint={(() => {
                   const beat =
                     MAIN_STORY_CHAPTERS[game.storyChapterIndex]?.beats[
@@ -5096,6 +5275,12 @@ export default function App() {
           chatError={chatError}
           artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
           chatMode={game.companionChatMode}
+          aiStatChatsLimit={AI_CHAT_STAT_LIMIT}
+          aiStatChatsLeft={(() => {
+            const q = game.aiChatStatQuota?.[activeDialogueCompanion.id];
+            const used = q && q.date === todayKey() ? q.count : 0;
+            return Math.max(0, AI_CHAT_STAT_LIMIT - used);
+          })()}
           onChangeChatMode={(mode) => {
             setChatError(null);
             setGame((prev) => ({ ...prev, companionChatMode: mode }));
@@ -5120,9 +5305,9 @@ export default function App() {
           game={game}
           baseChance={computeBaseBreakChance(game)}
           onAttempt={performBreakthrough}
-          onGoBrew={() => {
+          onGoTo={(source) => {
             setBreakthroughOpen(false);
-            handleActionJump("sect", "alchemy");
+            handleActionJump("sect", source);
           }}
           onClose={() => setBreakthroughOpen(false)}
         />

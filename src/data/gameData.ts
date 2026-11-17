@@ -49,6 +49,7 @@ export {
 } from "./guidedDialogue";
 
 import { ACTION_TUNING } from "./timedActions";
+import { normalizePlot } from "./garden";
 
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
 
@@ -515,6 +516,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     rewardGrass: 4,
     rewardSpecialHerb: { key: "lotus", count: 2 },
     rewardFame: 14,
+    supplies: { pills: { qiPill: 1 } },
     desc: "Temper sword intent among fallen elders' blade monuments.",
   },
   {
@@ -527,6 +529,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     rewardGrass: 5,
     rewardSpecialHerb: { key: "orchid", count: 2 },
     rewardFame: 24,
+    supplies: { pills: { qiPill: 1 }, scrolls: { shieldTalisman: 1 } },
     desc: "Hunt demonic remnants and seize forbidden spirit cores.",
   },
   {
@@ -539,6 +542,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     rewardGrass: 7,
     rewardSpecialHerb: { key: "lotus", count: 4 },
     rewardFame: 42,
+    supplies: { pills: { qiPill: 2 }, scrolls: { shieldTalisman: 1 } },
     desc: "Chart drifting meteorite vaults for pristine spirit veins and starlight herbs.",
   },
   {
@@ -551,6 +555,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     rewardGrass: 10,
     rewardSpecialHerb: { key: "orchid", count: 5 },
     rewardFame: 75,
+    supplies: { pills: { qiPill: 2, demonPill: 1 }, scrolls: { lightningScroll: 1 } },
     desc: "Raid ancient demon-king hunting grounds with your seasoned vanguard.",
   },
 ];
@@ -1432,7 +1437,7 @@ export function defaultState(): GameState {
     discoveredIds: [],
     samsaraCount: 0,
     daoMarks: 0,
-    plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false })),
+    plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false, level: 0 })),
     activeEvent: null,
     log: [
       "You awaken in your mountain sect courtyard with zero followers yet. Cultivate Qi, expand your sect map, and greet travelers arriving at your Mountain Gate.",
@@ -1473,6 +1478,7 @@ export function defaultState(): GameState {
     tourDismissed: false,
     jobs: [],
     injuryUntil: 0,
+    aiChatStatQuota: {},
     lastTickAt: Date.now(),
   };
 }
@@ -1523,6 +1529,26 @@ export function getTechniqueMasteryLevel(seconds: number): number {
   let lvl = 1;
   while (lvl < TECHNIQUE_MAX_MASTERY && seconds >= 240 * lvl * lvl) lvl += 1;
   return lvl;
+}
+
+/** Idle Qi bonus per mastery level above Lv.1 (Lv.1 = +0%, Lv.10 = +27%). */
+export const TECHNIQUE_MASTERY_QI_PER_LEVEL = 0.03;
+
+export function getTechniqueMasteryQiBonus(level: number): number {
+  return Math.max(0, level - 1) * TECHNIQUE_MASTERY_QI_PER_LEVEL;
+}
+
+/** Keeps only well-formed AI chat quota entries (safe default: {}). */
+function sanitizeChatQuota(value: unknown): GameState["aiChatStatQuota"] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out: GameState["aiChatStatQuota"] = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    const e = v as { date?: unknown; count?: unknown } | null;
+    if (e && typeof e.date === "string" && typeof e.count === "number" && Number.isFinite(e.count)) {
+      out[k] = { date: e.date, count: Math.max(0, Math.floor(e.count)) };
+    }
+  }
+  return out;
 }
 
 /** Seconds needed to reach the given mastery level. */
@@ -1632,7 +1658,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     },
     plots:
       Array.isArray(parsed.plots) && parsed.plots.length === 9
-        ? parsed.plots
+        ? parsed.plots.map(normalizePlot)
         : base.plots,
     log: Array.isArray(parsed.log) && parsed.log.length > 0 ? parsed.log : base.log,
     companions: mergedCompanions,
@@ -1664,6 +1690,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     tourDismissed: Boolean(parsed.tourDismissed ?? false),
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
+    aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
   };
 }
@@ -1823,9 +1850,12 @@ export function calculateEconomyRates(state: GameState) {
     { power: 0, qiPerSecBonus: 0, spoilsPct: 0 }
   );
 
+  const masteryLevel = getTechniqueMasteryLevel(state.techniqueMastery?.[tech.id] ?? 0);
+  const masteryQiBonus = getTechniqueMasteryQiBonus(masteryLevel);
   const qiPerSecRaw =
     (realm.passiveQi *
       tech.qiPerSecMult *
+      (1 + masteryQiBonus) *
       veinMult *
       meridianMult *
       harmonyBonus *
@@ -1942,6 +1972,8 @@ export function calculateEconomyRates(state: GameState) {
     partyGearAggregate,
     compendiumBonus,
     tech,
+    masteryLevel,
+    masteryQiBonus,
     origin,
     costume,
   };

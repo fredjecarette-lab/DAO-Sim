@@ -118,8 +118,12 @@ export interface PlotState {
   endTime: number;
   /** True once the plot has been tended (gardening minigame). */
   watered: boolean;
-  /** Extra herbs granted at harvest from good tending (0-2). */
+  /** Legacy (pre-Phase 4): extra herbs from good tending. Read as care for old saves. */
   bonusYield?: number;
+  /** 0..1 how well the plot was tended this growth (gardening minigame score). */
+  care?: number;
+  /** Soil upgrade level of this plot (0-3). Raises crop quality. */
+  level?: number;
 }
 
 export type SectStyleId = "inkwash" | "azure" | "crimson" | "imperial";
@@ -327,6 +331,11 @@ export interface TrainingMissionDef {
   rewardSpecialHerb?: { key: CropKey; count: number };
   rewardFame: number;
   desc: string;
+  /** Supplies consumed when the expedition is dispatched. */
+  supplies?: {
+    pills?: Partial<Record<PillKey, number>>;
+    scrolls?: Partial<Record<ScrollKey, number>>;
+  };
 }
 
 export interface ActiveMission {
@@ -872,6 +881,8 @@ export interface GameState {
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
   injuryUntil?: number;
+  /** AI free chat: stat-changing messages used per companion today (resets each calendar day). */
+  aiChatStatQuota: Record<string, { date: string; count: number }>;
   lastTickAt: number;
 }
 

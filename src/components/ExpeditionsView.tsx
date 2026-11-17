@@ -25,7 +25,12 @@ import {
   Companion,
   FameState,
   ScrollKey,
+  PillKey,
+  ResourceKey,
+  CropKey,
 } from "../types/game";
+import { costLines } from "../data/sectBuildings";
+import { CostChips } from "./SectBuildingPanels";
 
 const EXPEDITION_DRAGON_IMAGE =
   "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg";
@@ -65,6 +70,8 @@ interface ExpeditionsViewProps {
   publicTitle: string;
   scrolls: Record<ScrollKey, number>;
   qiPillCount: number;
+  /** All pills (for expedition supplies). */
+  pills?: Record<PillKey, number>;
   storyCombatHint?: {
     title: string;
     objectiveLabel: string;
@@ -117,6 +124,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   publicTitle,
   scrolls,
   qiPillCount,
+  pills,
   storyCombatHint,
   onTogglePartyMember,
   onStartCombat,
@@ -1264,9 +1272,21 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             <div className="mt-3 space-y-2.5">
               {TRAINING_MISSIONS.map((mission) => {
                 const dur = Math.round(mission.durationSec * missionTimeMult);
+                const supplyLines = costLines(
+                  {
+                    stones: 0,
+                    resources: {} as Record<ResourceKey, number>,
+                    herbs: {} as Record<CropKey, number>,
+                    pills: (pills ?? {}) as Record<PillKey, number>,
+                    scrolls,
+                  },
+                  { pills: mission.supplies?.pills, scrolls: mission.supplies?.scrolls }
+                );
+                const suppliesOk = supplyLines.every((l) => l.ok);
                 const canDispatch =
                   availableForTraining.length > 0 &&
-                  playerPower >= mission.minPower;
+                  playerPower >= mission.minPower &&
+                  suppliesOk;
 
                 return (
                   <div
@@ -1291,6 +1311,12 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           ? ` · +${mission.rewardSpecialHerb.count} Rare Herb`
                           : ""}
                       </p>
+                      {supplyLines.length > 0 && (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                          <span className="text-[10.5px] font-semibold text-[#5c5243]">Supplies:</span>
+                          <CostChips lines={supplyLines} />
+                        </div>
+                      )}
                     </div>
 
                     <button
@@ -1303,6 +1329,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         ? `Need ${mission.minPower} Power`
                         : availableForTraining.length === 0
                         ? "All Busy / In Party"
+                        : !suppliesOk
+                        ? "Need Supplies"
                         : "Dispatch"}
                     </button>
                   </div>

@@ -1,0 +1,141 @@
+// Spirit Garden rules: growth stages, crop quality and plot (soil) upgrades.
+// All numbers are meant to be tuned freely.
+
+import { CropKey, PlotState, ResourceKey } from "../types/game";
+
+export const GARDEN_TUNING = {
+  /** Quality points for a plot that was tended at all. */
+  tendBase: 15,
+  /** Extra quality points for a perfect tend (scaled by the minigame score 0..1). */
+  tendPerCare: 45,
+  /** Quality points per soil level of the plot. */
+  perSoilLevel: 15,
+  /** Quality points per Herb Terrace (Garden building) level, capped. */
+  perTerraceLevel: 2,
+  terraceCap: 20,
+  /** Minimum minigame score that still counts as tending (speed bonus needs a full success). */
+  minCareToCount: 0.3,
+  /** Care given by the Garden Steward's automatic watering. */
+  stewardCare: 0.3,
+};
+
+export type CropGrade = "Common" | "Fine" | "Superior" | "Perfect";
+
+export interface GradeDef {
+  grade: CropGrade;
+  minScore: number;
+  herbs: number;
+  /** Seeds returned at harvest (good care makes the garden self-sustaining). */
+  seedBack: number;
+  color: string;
+  short: string;
+}
+
+/** Highest grade first. */
+export const CROP_GRADES: GradeDef[] = [
+  { grade: "Perfect", minScore: 80, herbs: 3, seedBack: 1, color: "#a46a10", short: "S" },
+  { grade: "Superior", minScore: 55, herbs: 2, seedBack: 1, color: "#593b8b", short: "A" },
+  { grade: "Fine", minScore: 30, herbs: 2, seedBack: 0, color: "#1b7a58", short: "B" },
+  { grade: "Common", minScore: 0, herbs: 1, seedBack: 0, color: "#7c6a52", short: "C" },
+];
+
+export type GrowthStage = "Empty" | "Seed" | "Sprout" | "Growing" | "Mature";
+
+export function getGrowthStage(plot: PlotState, now: number, totalMs: number): GrowthStage {
+  if (!plot.crop) return "Empty";
+  if (now >= plot.endTime) return "Mature";
+  const remaining = plot.endTime - now;
+  const progress = 1 - remaining / Math.max(1, totalMs);
+  if (progress < 0.25) return "Seed";
+  if (progress < 0.6) return "Sprout";
+  return "Growing";
+}
+
+/** Care value of a plot, reading old saves' bonusYield when care is missing. */
+export function plotCare(plot: PlotState): number {
+  if (!plot.watered) return 0;
+  if (typeof plot.care === "number") return Math.max(0, Math.min(1, plot.care));
+  const legacy = plot.bonusYield ?? 0;
+  return legacy >= 2 ? 1 : legacy === 1 ? 0.8 : 0.6;
+}
+
+export function plotQualityScore(plot: PlotState, terraceLevel: number): number {
+  const care = plot.watered
+    ? GARDEN_TUNING.tendBase + plotCare(plot) * GARDEN_TUNING.tendPerCare
+    : 0;
+  const soil = (plot.level ?? 0) * GARDEN_TUNING.perSoilLevel;
+  const terrace = Math.min(GARDEN_TUNING.terraceCap, terraceLevel * GARDEN_TUNING.perTerraceLevel);
+  return Math.min(100, Math.round(care + soil + terrace));
+}
+
+export function gradeForScore(score: number): GradeDef {
+  return CROP_GRADES.find((g) => score >= g.minScore) ?? CROP_GRADES[CROP_GRADES.length - 1];
+}
+
+export function plotGrade(plot: PlotState, terraceLevel: number): GradeDef {
+  return gradeForScore(plotQualityScore(plot, terraceLevel));
+}
+
+export interface HarvestResult {
+  crop: CropKey;
+  herbs: number;
+  seedBack: number;
+  grade: CropGrade;
+}
+
+/** Herbs (and seeds) from a ripe plot. `doubleChance` is the existing terrace/skill double-yield roll. */
+export function harvestPlot(
+  plot: PlotState,
+  terraceLevel: number,
+  doubleChance: number
+): HarvestResult | null {
+  if (!plot.crop) return null;
+  const g = plotGrade(plot, terraceLevel);
+  const extra = Math.random() < doubleChance ? 1 : 0;
+  return { crop: plot.crop, herbs: g.herbs + extra, seedBack: g.seedBack, grade: g.grade };
+}
+
+/** A plot after harvest: empty, but it keeps its soil level. */
+export function emptyPlot(plot: PlotState): PlotState {
+  return { crop: null, endTime: 0, watered: false, level: plot.level ?? 0 };
+}
+
+export const MAX_SOIL_LEVEL = 3;
+
+export interface SoilUpgradeDef {
+  level: number;
+  /** Herb Terrace (Garden) level needed. */
+  reqTerrace: number;
+  stones: number;
+  materials: Partial<Record<ResourceKey, number>>;
+  label: string;
+}
+
+export const SOIL_UPGRADES: SoilUpgradeDef[] = [
+  { level: 1, reqTerrace: 1, stones: 40, materials: { spirit_bamboo: 3 }, label: "Tilled Soil" },
+  { level: 2, reqTerrace: 3, stones: 120, materials: { ironwood: 3, beast_hide: 2 }, label: "Spirit Loam" },
+  { level: 3, reqTerrace: 6, stones: 320, materials: { spirit_quartz: 4, ironwood: 4, runic_sand: 2 }, label: "Jade-Vein Bed" },
+];
+
+export function getSoilUpgrade(currentLevel: number): SoilUpgradeDef | null {
+  return SOIL_UPGRADES.find((u) => u.level === currentLevel + 1) ?? null;
+}
+
+/** Makes a saved plot safe to use (missing or bad fields get defaults). */
+export function normalizePlot(raw: unknown): PlotState {
+  const p = (raw && typeof raw === "object" ? raw : {}) as Partial<PlotState>;
+  const crop = p.crop === "grass" || p.crop === "lotus" || p.crop === "orchid" ? p.crop : null;
+  const level =
+    typeof p.level === "number" && Number.isFinite(p.level)
+      ? Math.max(0, Math.min(MAX_SOIL_LEVEL, Math.floor(p.level)))
+      : 0;
+  const out: PlotState = {
+    crop,
+    endTime: crop && typeof p.endTime === "number" && Number.isFinite(p.endTime) ? p.endTime : 0,
+    watered: crop ? Boolean(p.watered) : false,
+    level,
+  };
+  if (crop && typeof p.care === "number" && Number.isFinite(p.care)) out.care = Math.max(0, Math.min(1, p.care));
+  if (crop && typeof p.bonusYield === "number") out.bonusYield = p.bonusYield;
+  return out;
+}

@@ -1,0 +1,436 @@
+// Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
+// unlocks, and the Library / Training Grounds activities. Tune numbers freely.
+
+import {
+  BUILDINGS,
+  CROPS,
+  PILLS,
+  REALMS,
+  REALM_TARGETS,
+  TECHNIQUES,
+} from "./gameData";
+import { FORGE_RECIPES, RESOURCES, SCROLL_RECIPES, SECRET_GROVES } from "./craftingData";
+import { SOIL_UPGRADES } from "./garden";
+import {
+  Companion,
+  CropKey,
+  GameState,
+  IdleSkillId,
+  PillKey,
+  ResourceKey,
+  ScrollKey,
+} from "../types/game";
+
+// ---------------------------------------------------------------------------
+// Generic cost (used by building upgrades, soil upgrades, studies, drills, supplies)
+// ---------------------------------------------------------------------------
+
+export interface ItemCost {
+  stones?: number;
+  resources?: Partial<Record<ResourceKey, number>>;
+  herbs?: Partial<Record<CropKey, number>>;
+  pills?: Partial<Record<PillKey, number>>;
+  scrolls?: Partial<Record<ScrollKey, number>>;
+}
+
+export interface CostLine {
+  id: string;
+  label: string;
+  need: number;
+  have: number;
+  ok: boolean;
+}
+
+type CostState = Pick<GameState, "stones" | "resources" | "herbs" | "pills" | "scrolls">;
+
+const SCROLL_NAMES: Record<ScrollKey, string> = Object.fromEntries(
+  SCROLL_RECIPES.map((s) => [s.key, s.name])
+) as Record<ScrollKey, string>;
+
+export function costLines(state: CostState, cost: ItemCost): CostLine[] {
+  const lines: CostLine[] = [];
+  if (cost.stones && cost.stones > 0) {
+    const have = Math.floor(state.stones);
+    lines.push({ id: "stones", label: "Spirit Stones", need: cost.stones, have, ok: have >= cost.stones });
+  }
+  (Object.entries(cost.resources ?? {}) as [ResourceKey, number][]).forEach(([k, n]) => {
+    const have = state.resources[k] ?? 0;
+    lines.push({ id: `res:${k}`, label: RESOURCES[k]?.name ?? k, need: n, have, ok: have >= n });
+  });
+  (Object.entries(cost.herbs ?? {}) as [CropKey, number][]).forEach(([k, n]) => {
+    const have = state.herbs[k] ?? 0;
+    lines.push({ id: `herb:${k}`, label: CROPS[k]?.name ?? k, need: n, have, ok: have >= n });
+  });
+  (Object.entries(cost.pills ?? {}) as [PillKey, number][]).forEach(([k, n]) => {
+    const have = state.pills[k] ?? 0;
+    const name = PILLS.find((p) => p.key === k)?.name ?? k;
+    lines.push({ id: `pill:${k}`, label: name, need: n, have, ok: have >= n });
+  });
+  (Object.entries(cost.scrolls ?? {}) as [ScrollKey, number][]).forEach(([k, n]) => {
+    const have = state.scrolls[k] ?? 0;
+    lines.push({ id: `scroll:${k}`, label: SCROLL_NAMES[k] ?? k, need: n, have, ok: have >= n });
+  });
+  return lines;
+}
+
+export function canPay(state: CostState, cost: ItemCost): boolean {
+  return costLines(state, cost).every((l) => l.ok);
+}
+
+/** Returns the state fields after paying. Call canPay first. */
+export function payCost<T extends CostState>(state: T, cost: ItemCost): T {
+  const resources = { ...state.resources };
+  const herbs = { ...state.herbs };
+  const pills = { ...state.pills };
+  const scrolls = { ...state.scrolls };
+  (Object.entries(cost.resources ?? {}) as [ResourceKey, number][]).forEach(([k, n]) => {
+    resources[k] = Math.max(0, (resources[k] ?? 0) - n);
+  });
+  (Object.entries(cost.herbs ?? {}) as [CropKey, number][]).forEach(([k, n]) => {
+    herbs[k] = Math.max(0, (herbs[k] ?? 0) - n);
+  });
+  (Object.entries(cost.pills ?? {}) as [PillKey, number][]).forEach(([k, n]) => {
+    pills[k] = Math.max(0, (pills[k] ?? 0) - n);
+  });
+  (Object.entries(cost.scrolls ?? {}) as [ScrollKey, number][]).forEach(([k, n]) => {
+    scrolls[k] = Math.max(0, (scrolls[k] ?? 0) - n);
+  });
+  return {
+    ...state,
+    stones: state.stones - (cost.stones ?? 0),
+    resources,
+    herbs,
+    pills,
+    scrolls,
+  };
+}
+
+export function describeCost(cost: ItemCost): string {
+  return costLines(
+    { stones: 0, resources: {} as Record<ResourceKey, number>, herbs: {} as Record<CropKey, number>, pills: {} as Record<PillKey, number>, scrolls: {} as Record<ScrollKey, number> },
+    cost
+  )
+    .map((l) => `${l.need} ${l.label}`)
+    .join(" + ");
+}
+
+// ---------------------------------------------------------------------------
+// Building names on the map (short, player-facing)
+// ---------------------------------------------------------------------------
+
+export const BUILDING_SHORT_NAME: Record<string, string> = {
+  herb_terrace: "Garden",
+  alchemy_hall: "Alchemy Hall",
+  artifact_forge: "Forge",
+  scripture_tower: "Library",
+  martial_arena: "Training Grounds",
+  talisman_pavilion: "Talisman Workshop",
+  spirit_vein: "Spirit Vein",
+  grand_gate: "Mountain Gate",
+  jade_pavilion: "Inner Pavilion",
+  shadow_hall: "Shadow Hall",
+};
+
+/** Buildings whose activity already works at Lv.0 (shown as "Lv.0", not locked). */
+export const BUILDING_WORKS_UNBUILT = new Set<string>([
+  "herb_terrace",
+  "alchemy_hall",
+  "artifact_forge",
+  "talisman_pavilion",
+  "spirit_vein",
+  "grand_gate",
+]);
+
+/** One line on what you do inside each building. */
+export const BUILDING_ACTIVITY: Record<string, string> = {
+  herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",
+  alchemy_hall: "Brew garden herbs into pills for breakthroughs, combat and companions.",
+  artifact_forge: "Forge weapons, armor and treasures from gathered ore and timber.",
+  scripture_tower: "Study manuals for Dao Insight, technique mastery and crafting skill.",
+  martial_arena: "Train companions with pills to raise their level and combat power.",
+  talisman_pavilion: "Scribe talismans: combat scrolls and breakthrough wards.",
+  spirit_vein: "Gather ore, timber and beast materials (also while offline).",
+  grand_gate: "Greet visitors and open the way to stronger realms and groves.",
+  jade_pavilion: "Private quarters that deepen companion bonds.",
+  shadow_hall: "Informant network that boosts raid spoils and influence.",
+};
+
+// ---------------------------------------------------------------------------
+// Upgrade cost: stones (existing curve) + materials from Lv.2 onward + build time
+// ---------------------------------------------------------------------------
+
+type MatLine = { res?: ResourceKey[]; herb?: CropKey[]; base: number };
+
+const ORE: ResourceKey[] = ["copper_ore", "cold_iron", "starsteel", "heaven_jade"];
+const WOOD: ResourceKey[] = ["spirit_bamboo", "ironwood", "thunder_wood", "immortal_wood"];
+const ARCANE: ResourceKey[] = ["spirit_ink", "spirit_ink", "runic_sand", "void_essence"];
+const BEAST: ResourceKey[] = ["beast_hide", "beast_hide", "beast_core", "dragon_scale"];
+
+/** Two material lines per building. Each line has one material per tier (Lv.2-4, 5-7, 8-10, 11+). */
+const UPGRADE_MATERIALS: Record<string, MatLine[]> = {
+  spirit_vein: [{ res: ORE, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "runic_sand", "void_essence"], base: 1 }],
+  herb_terrace: [{ res: WOOD, base: 3 }, { herb: ["grass", "grass", "lotus", "lotus"], base: 2 }],
+  alchemy_hall: [{ res: ORE, base: 2 }, { herb: ["grass", "lotus", "orchid", "lotus"], base: 2 }],
+  scripture_tower: [{ res: WOOD, base: 3 }, { res: ARCANE, base: 2 }],
+  martial_arena: [{ res: WOOD, base: 3 }, { res: BEAST, base: 2 }],
+  jade_pavilion: [{ res: WOOD, base: 3 }, { res: ["spirit_quartz", "spirit_quartz", "heaven_jade", "heaven_jade"], base: 1 }],
+  shadow_hall: [{ res: ["beast_hide", "beast_hide", "beast_core", "demon_core"], base: 2 }, { res: ARCANE, base: 2 }],
+  grand_gate: [{ res: ORE, base: 3 }, { res: WOOD, base: 3 }],
+  artifact_forge: [{ res: ORE, base: 3 }, { res: WOOD, base: 2 }],
+  talisman_pavilion: [{ res: WOOD, base: 2 }, { res: ARCANE, base: 2 }],
+};
+
+export function getBuildingUpgradeCost(buildingId: string, currentLevel: number): ItemCost {
+  const def = BUILDINGS.find((b) => b.id === buildingId);
+  if (!def) return {};
+  const stones = Math.round(def.baseCostStones * Math.pow(def.costMult, currentLevel));
+  const target = currentLevel + 1;
+  // Constructing (Lv.1) costs only stones so a new sect can get started.
+  if (target <= 1) return { stones };
+  const tier = Math.min(3, Math.floor((target - 2) / 3));
+  const step = 1 + ((target - 2) % 3);
+  const resources: Partial<Record<ResourceKey, number>> = {};
+  const herbs: Partial<Record<CropKey, number>> = {};
+  (UPGRADE_MATERIALS[buildingId] ?? []).forEach((line) => {
+    const amount = line.base * step;
+    if (line.res) {
+      const k = line.res[tier];
+      resources[k] = (resources[k] ?? 0) + amount;
+    } else if (line.herb) {
+      const k = line.herb[tier];
+      herbs[k] = (herbs[k] ?? 0) + amount;
+    }
+  });
+  return { stones, resources, herbs };
+}
+
+// ---------------------------------------------------------------------------
+// Library (scripture_tower): study activities
+// ---------------------------------------------------------------------------
+
+export interface LibraryStudyDef {
+  id: string;
+  name: string;
+  desc: string;
+  minLevel: number;
+  durationSec: number;
+  cost: ItemCost;
+  reward: {
+    insight?: number;
+    /** Seconds of mastery added to the technique you are cultivating. */
+    masterySec?: number;
+    skillXp?: { skill: IdleSkillId; amount: number };
+  };
+}
+
+export const LIBRARY_STUDIES: LibraryStudyDef[] = [
+  {
+    id: "herbal_contemplation",
+    name: "Herbal Contemplation",
+    desc: "Burn spirit grass while reading breathing primers. Deepens your current technique.",
+    minLevel: 1,
+    durationSec: 45,
+    cost: { herbs: { grass: 3 } },
+    reward: { masterySec: 600 },
+  },
+  {
+    id: "copy_jade_slips",
+    name: "Copy Jade Slips",
+    desc: "Copy old scriptures by hand. Each finished copy grants Dao Insight for your Skill Tree.",
+    minLevel: 1,
+    durationSec: 120,
+    cost: { stones: 20, resources: { spirit_ink: 3, spirit_bamboo: 2 } },
+    reward: { insight: 1 },
+  },
+  {
+    id: "smithing_manuals",
+    name: "Smithing Manuals",
+    desc: "Study forge diagrams. Raises your Forging skill without using ore.",
+    minLevel: 2,
+    durationSec: 90,
+    cost: { resources: { spirit_ink: 2, copper_ore: 2 } },
+    reward: { skillXp: { skill: "forging", amount: 90 } },
+  },
+  {
+    id: "talisman_theory",
+    name: "Talisman Theory",
+    desc: "Practise brush strokes on sand trays. Raises your Scribing skill.",
+    minLevel: 2,
+    durationSec: 90,
+    cost: { resources: { spirit_ink: 3, runic_sand: 1 } },
+    reward: { skillXp: { skill: "scribing", amount: 90 } },
+  },
+  {
+    id: "lotus_sutra",
+    name: "Lotus Sutra Recitation",
+    desc: "Recite sutras over floating jade lotus. Greatly deepens your current technique.",
+    minLevel: 3,
+    durationSec: 90,
+    cost: { herbs: { lotus: 2 }, resources: { spirit_ink: 2 } },
+    reward: { masterySec: 1800 },
+  },
+  {
+    id: "forbidden_manual",
+    name: "Decipher Forbidden Manual",
+    desc: "Unseal a demonic manual with blood-marrow pills. Grants a large Dao Insight burst.",
+    minLevel: 5,
+    durationSec: 240,
+    cost: { pills: { demonPill: 1 }, resources: { demon_core: 1, spirit_ink: 4 } },
+    reward: { insight: 2 },
+  },
+];
+
+export function describeStudyReward(def: LibraryStudyDef): string {
+  const parts: string[] = [];
+  if (def.reward.insight) parts.push(`+${def.reward.insight} Dao Insight`);
+  if (def.reward.masterySec) parts.push(`+${Math.round(def.reward.masterySec / 60)} min technique mastery`);
+  if (def.reward.skillXp) {
+    const label = def.reward.skillXp.skill === "forging" ? "Forging" : def.reward.skillXp.skill === "scribing" ? "Scribing" : def.reward.skillXp.skill;
+    parts.push(`+${def.reward.skillXp.amount} ${label} XP`);
+  }
+  return parts.join(" · ");
+}
+
+// ---------------------------------------------------------------------------
+// Training Grounds (martial_arena): companion drills
+// ---------------------------------------------------------------------------
+
+export interface TrainingDrillDef {
+  id: string;
+  name: string;
+  desc: string;
+  minLevel: number;
+  durationSec: number;
+  cost: ItemCost;
+  levels: number;
+  trust?: number;
+  awe?: number;
+}
+
+export const TRAINING_DRILLS: TrainingDrillDef[] = [
+  {
+    id: "sparring",
+    name: "Sparring Drill",
+    desc: "Spar with the companion and restore them with a Qi Pill between rounds.",
+    minLevel: 1,
+    durationSec: 60,
+    cost: { stones: 15, pills: { qiPill: 1 } },
+    levels: 1,
+    trust: 3,
+  },
+  {
+    id: "blood_marrow",
+    name: "Blood-Marrow Tempering",
+    desc: "Temper muscle and bone with a Blood-Marrow Pill and beast-hide weights.",
+    minLevel: 3,
+    durationSec: 150,
+    cost: { pills: { demonPill: 1 }, resources: { beast_hide: 2 } },
+    levels: 2,
+    awe: 3,
+  },
+  {
+    id: "meridian_opening",
+    name: "Meridian Opening",
+    desc: "Guide a Nine-Star Meridian Pill through their meridians with a beast core focus.",
+    minLevel: 5,
+    durationSec: 300,
+    cost: { pills: { meridianPill: 1 }, resources: { beast_core: 1 } },
+    levels: 3,
+    trust: 4,
+    awe: 5,
+  },
+];
+
+export function describeDrillReward(def: TrainingDrillDef): string {
+  const parts = [`+${def.levels} Level${def.levels > 1 ? "s" : ""} (+${def.levels * 28} Power)`];
+  if (def.trust) parts.push(`+${def.trust} Trust`);
+  if (def.awe) parts.push(`+${def.awe} Awe`);
+  return parts.join(" · ");
+}
+
+// ---------------------------------------------------------------------------
+// What each building level unlocks (shown on the Upgrades tab)
+// ---------------------------------------------------------------------------
+
+export interface BuildingPerk {
+  level: number;
+  text: string;
+}
+
+const SPEED_LINE = "Each level: jobs here run 4% faster (up to 50%)";
+
+export function getBuildingPerks(buildingId: string, companions: Companion[] = []): {
+  perLevel: string[];
+  milestones: BuildingPerk[];
+} {
+  const perLevel: string[] = [];
+  const milestones: BuildingPerk[] = [];
+  const add = (level: number, text: string) => milestones.push({ level, text });
+
+  switch (buildingId) {
+    case "alchemy_hall":
+      perLevel.push(SPEED_LINE);
+      PILLS.forEach((p) => add(p.minAlchemyLevel, `Recipe: ${p.name}`));
+      break;
+    case "artifact_forge": {
+      perLevel.push(SPEED_LINE, "Each level: +4% chance of rarer gear");
+      const byLevel = new Map<number, string[]>();
+      FORGE_RECIPES.forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
+      byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));
+      break;
+    }
+    case "talisman_pavilion":
+      perLevel.push(SPEED_LINE);
+      SCROLL_RECIPES.forEach((s) => add(s.minWorkshopLevel, `Recipe: ${s.name}`));
+      break;
+    case "scripture_tower":
+      perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation");
+      LIBRARY_STUDIES.forEach((s) => add(s.minLevel, `Study: ${s.name}`));
+      TECHNIQUES.filter((t) => t.unlockTowerLevel > 0).forEach((t) =>
+        add(
+          t.unlockTowerLevel,
+          `Technique: ${t.name}${t.unlockRealm > 0 ? ` (also needs ${REALMS[t.unlockRealm]?.name ?? "a higher realm"})` : ""}`
+        )
+      );
+      break;
+    case "martial_arena":
+      perLevel.push(SPEED_LINE, "Each level: +45 Party Power, expeditions 5% shorter");
+      TRAINING_DRILLS.forEach((d) => add(d.minLevel, `Drill: ${d.name}`));
+      break;
+    case "herb_terrace":
+      perLevel.push("Each level: crops grow 6% faster, +12% double harvest, +2 crop quality");
+      SOIL_UPGRADES.forEach((u) => add(u.reqTerrace, `Soil upgrade: ${u.label} (plot Lv.${u.level})`));
+      break;
+    case "spirit_vein":
+      perLevel.push("Each level: +0.45 Spirit Stones/s and +15% passive Qi");
+      break;
+    case "grand_gate": {
+      perLevel.push("Each level: +15% Fame & Dread");
+      REALM_TARGETS.forEach((t) => {
+        if (t.minGateLevel > 0) add(t.minGateLevel, `Realm raid: ${t.name}`);
+      });
+      SECRET_GROVES.forEach((g) => {
+        if (g.minGateLevel > 0) add(g.minGateLevel, `Monster grove: ${g.name}`);
+      });
+      break;
+    }
+    case "jade_pavilion":
+      perLevel.push("Each level: +2 romance gain, +8% companion aura (passive Qi)");
+      break;
+    case "shadow_hall":
+      perLevel.push("Each level: +15% raid spoils, +2 influence per raid");
+      break;
+    default:
+      break;
+  }
+
+  companions.forEach((c) => {
+    const t = c.arrivalTrigger;
+    if (t?.buildingId === buildingId && (t.minBuildingLevel ?? 0) > 0) {
+      add(t.minBuildingLevel ?? 1, `Visitor arrives: ${c.name}`);
+    }
+  });
+
+  milestones.sort((a, b) => a.level - b.level);
+  return { perLevel, milestones };
+}

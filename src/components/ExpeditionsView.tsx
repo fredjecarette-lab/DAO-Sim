@@ -29,7 +29,7 @@ import {
 const EXPEDITION_DRAGON_IMAGE =
   "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg";
 
-export type ExpSubView = "raids" | "training" | "fame";
+export type ExpSubView = "raids" | "groves" | "training" | "fame";
 
 interface ExpeditionsViewProps {
   subView?: ExpSubView;
@@ -180,43 +180,34 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
-        <button
-          type="button"
-          onClick={() => setSubView("raids")}
-          className={`min-h-[40px] whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
-            subView === "raids"
-              ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
-          }`}
-        >
-          Realms &amp; Domains
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubView("training")}
-          className={`min-h-[40px] whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
-            subView === "training"
-              ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
-          }`}
-        >
-          Idle Training ({activeMissions.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubView("fame")}
-          className={`min-h-[40px] whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
-            subView === "fame"
-              ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
-          }`}
-        >
-          Fame &amp; Renown
-        </button>
+      <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+        {(
+          [
+            { id: "raids", label: "Realms" },
+            { id: "groves", label: "Groves" },
+            {
+              id: "training",
+              label: `Training${activeMissions.length > 0 ? ` (${activeMissions.length})` : ""}`,
+            },
+            { id: "fame", label: "Fame" },
+          ] as { id: ExpSubView; label: string }[]
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setSubView(tab.id)}
+            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1.5 py-1.5 text-xs font-semibold transition-colors ${
+              subView === tab.id
+                ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
+                : "text-[#5c5243] hover:text-[#221d18]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
-      {subView === "raids" && (
+      {(subView === "raids" || subView === "groves") && (
         <>
           {/* Compact Deployed Fighter Bar when in battle; Full Squad Selector otherwise */}
           {activeCombat ? (
@@ -265,9 +256,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
               {sectFighters.length === 0 ? (
                 <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs leading-relaxed text-[#5c5243]">
-                  No companions recruited yet—you fight solo right away! Start a battle in{" "}
-                  <strong className="text-[#221d18]">Azure Mist Valley</strong> or{" "}
-                  <strong className="text-[#1b7a58]">Whispering Pine Grove</strong> below to earn Stones, ore, and gear.
+                  No companions recruited yet—you fight solo right away! Start with{" "}
+                  <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Realms tab) or{" "}
+                  <strong className="text-[#1b7a58]">{SECRET_GROVES[0]?.name ?? "the first grove"}</strong> (Groves tab) to earn Stones, ore, and gear.
                 </div>
               ) : (
                 <div className="dao-scroll mt-3 grid max-h-[190px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
@@ -885,7 +876,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             );
           })()}
 
-          {!activeCombat && (
+          {subView === "raids" && !activeCombat && (
             <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
               <div className="relative h-32 w-full sm:h-40">
                 {!dragonImgError ? (
@@ -927,6 +918,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           )}
 
           {/* Realm Invasion Targets: open realms as full cards, locked ones folded away */}
+          {subView === "raids" && (
           <section className="space-y-3">
             {REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel).map((target) => {
               const unlocked = grandGateLevel >= target.minGateLevel;
@@ -1104,8 +1096,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </details>
             )}
           </section>
+          )}
 
           {/* Repeatable Secret Groves (Crafting Loot Dungeons) */}
+          {subView === "groves" && (
           <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <Compass className="h-4 w-4 text-[#1b7a58]" />
@@ -1113,11 +1107,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 className="text-sm font-semibold text-[#221d18]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Secret Monster Groves (Repeatable Material &amp; Relic Farms)
+                Secret Monster Groves
               </h4>
             </div>
             <p className="mt-1 text-xs text-[#5c5243]">
-              Hunt repeatable spirit beasts and guardians for forging ores, dragon scales, void essence, and rare forged weapon drops.
+              Repeatable hunts to train your party and farm forging ores, dragon scales, void essence and rare gear drops.
             </p>
 
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1174,6 +1168,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               })}
             </div>
           </section>
+          )}
         </>
       )}
 

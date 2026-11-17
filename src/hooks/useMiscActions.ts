@@ -4,7 +4,7 @@ import { normalizeState } from "../data/gameData";
 import { ProtagonistPoseId } from "../types/game";
 import { sound } from "../utils/sound";
 import { TRAINING_DRILLS, canPay, payCost } from "../data/sectBuildings";
-import { JobStation, createJob, focusJob, getJob, stationDurationMs } from "../data/timedActions";
+import { JobStation, createJob, focusJob, getJob, stationDurationMs, rechainStation } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { appendLog } from "../game/engine";
@@ -22,7 +22,10 @@ export function useMiscActions(
       if (!job || job.focused) return prev;
       return {
         ...prev,
-        jobs: (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j)),
+        jobs: rechainStation(
+          (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j)),
+          station
+        ),
       };
     });
   };

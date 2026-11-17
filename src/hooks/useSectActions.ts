@@ -7,7 +7,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, canPay, getBuildingUpgradeCost, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
@@ -196,7 +196,8 @@ export function useSectActions(
     const def = PILLS.find((p) => p.key === type);
     if (!def) return;
     setGame((prev) => {
-      if (getJob(prev, "alchemy")) return prev;
+      if (stationFull(prev, "alchemy")) return prev;
+      const startAt = nextJobStart(prev, "alchemy");
       const alchemyLvl = prev.buildings.alchemy_hall ?? 0;
       if (alchemyLvl < def.minAlchemyLevel) return prev;
       const entries = Object.entries(def.recipe) as [CropKey, number][];
@@ -211,13 +212,14 @@ export function useSectActions(
         "alchemy",
         type,
         def.name,
-        brewDurationMs(def.minAlchemyLevel, alchemyLvl)
+        brewDurationMs(def.minAlchemyLevel, alchemyLvl),
+        startAt
       );
       return {
         ...prev,
         herbs: nextHerbs,
         jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `Began refining ${def.name} in the cauldron.`),
+        log: appendLog(prev.log, prev.day, startAt > Date.now() + 500 ? `Queued ${def.name} in the cauldron.` : `Began refining ${def.name} in the cauldron.`),
       };
     });
   };
@@ -424,7 +426,8 @@ export function useSectActions(
     const recipe = FORGE_RECIPES.find((r) => r.id === recipeId);
     if (!recipe) return;
     setGame((prev) => {
-      if (getJob(prev, "forge")) return prev;
+      if (stationFull(prev, "forge")) return prev;
+      const startAt = nextJobStart(prev, "forge");
       if (recipe.cityExclusive && !prev.unlockedRecipes.includes(recipe.id)) {
         return prev;
       }
@@ -448,7 +451,8 @@ export function useSectActions(
         "forge",
         recipe.id,
         recipe.name,
-        forgeDurationMs(recipe.minForgeLevel, forgeLvl)
+        forgeDurationMs(recipe.minForgeLevel, forgeLvl),
+        startAt
       );
       return {
         ...prev,
@@ -596,7 +600,8 @@ export function useSectActions(
     const recipe = SCROLL_RECIPES.find((s) => s.key === key);
     if (!recipe) return;
     setGame((prev) => {
-      if (getJob(prev, "scribe")) return prev;
+      if (stationFull(prev, "scribe")) return prev;
+      const startAt = nextJobStart(prev, "scribe");
       const workshopLvl = prev.buildings.talisman_pavilion ?? 0;
       const skillLvl = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
       if (workshopLvl < recipe.minWorkshopLevel || skillLvl < recipe.reqSkillLevel) {
@@ -620,7 +625,8 @@ export function useSectActions(
         "scribe",
         key,
         recipe.name,
-        scribeDurationMs(recipe.minWorkshopLevel, workshopLvl)
+        scribeDurationMs(recipe.minWorkshopLevel, workshopLvl),
+        startAt
       );
       return {
         ...prev,

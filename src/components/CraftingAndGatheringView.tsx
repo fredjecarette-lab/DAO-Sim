@@ -752,7 +752,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                   <Hammer className="h-3.5 w-3.5" />
                   <span>
                     {busy
-                      ? "Forge busy"
+                      ? "Queue full"
                       : !blueprintUnlocked && blueprintCity
                       ? `Sold in ${blueprintCity}`
                       : !houseOk
@@ -1080,7 +1080,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>
                       {busy
-                        ? "Desk busy"
+                        ? "Queue full"
                         : !houseOk
                         ? `Workshop Lv.${recipe.minWorkshopLevel}`
                         : !skillOk

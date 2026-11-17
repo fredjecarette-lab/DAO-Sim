@@ -35,7 +35,7 @@ import {
 } from "./InteractiveSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard } from "./JobProgressCard";
-import { JobStation, TimedJob } from "../data/timedActions";
+import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
 import {
   CompendiumAndSamsaraPanel,
   ForgePanel,
@@ -404,7 +404,10 @@ const BuildingScreen: React.FC<
   const art = BUILDING_ART[buildingId];
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
   const alchemyLevel = buildings.alchemy_hall ?? 0;
-  const alchemyBusy = Boolean(jobFor("alchemy"));
+  const queueFor = (station: JobStation) => jobs.filter((j) => j.station === station);
+  const stationIsFull = (station: JobStation) =>
+    queueFor(station).length >= stationCapacity(station);
+  const alchemyBusy = stationIsFull("alchemy");
   const allCommissions = getActiveBondCommissions(game, playerPower);
   const alchemyCommissions = allCommissions.filter((c) => c.category === "alchemy");
   const forgeCommissions = allCommissions.filter((c) => c.category === "forge");
@@ -482,6 +485,8 @@ const BuildingScreen: React.FC<
           <JobProgressCard
             station="alchemy"
             job={jobFor("alchemy")}
+            queued={queueFor("alchemy").slice(1)}
+            capacity={stationCapacity("alchemy")}
             idleHint="Brew a pill below. Each brew takes time and finishes even while you're away."
             onFocus={onFocusJob}
           />
@@ -648,11 +653,13 @@ const BuildingScreen: React.FC<
           <JobProgressCard
             station="forge"
             job={jobFor("forge")}
+            queued={queueFor("forge").slice(1)}
+            capacity={stationCapacity("forge")}
             idleHint="Choose a recipe below. Forging takes time and finishes even while you're away."
             onFocus={onFocusJob}
           />
           <ForgePanel
-            busy={Boolean(jobFor("forge"))}
+            busy={stationIsFull("forge")}
             stones={stones}
             forgeBuildingLevel={buildings.artifact_forge ?? 0}
             skillXp={game.skillXp}
@@ -681,11 +688,13 @@ const BuildingScreen: React.FC<
           <JobProgressCard
             station="scribe"
             job={jobFor("scribe")}
+            queued={queueFor("scribe").slice(1)}
+            capacity={stationCapacity("scribe")}
             idleHint="Scribe a talisman below. Scribing takes time and finishes even while you're away."
             onFocus={onFocusJob}
           />
           <ScrollsPanel
-            busy={Boolean(jobFor("scribe"))}
+            busy={stationIsFull("scribe")}
             stones={stones}
             workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
             skillXp={game.skillXp}

@@ -20,10 +20,13 @@ import {
   Clock,
 } from "lucide-react";
 import {
+  COMPANION_GIFT_CATALOG,
   CROPS,
   REALM_TARGETS,
   STORY_FLAG_META,
+  TailoredGiftKey,
   getCompanionArrivalInfo,
+  getCompanionCourtingProfile,
   getCompanionLine,
   getCompanionMilestones,
   getCompanionRecruitSteps,
@@ -103,6 +106,8 @@ interface CompanionsViewProps {
   onOpenCompanion?: (companionId: string | null) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  onToggleFavoriteCompanion?: (companionId: string) => void;
+  onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
 }
 
 export type CompanionPageTab = "stats" | "gifts" | "quests" | "history";
@@ -149,6 +154,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onOpenCompanion,
   onTriggerMilestone,
   onReplayMilestone,
+  onToggleFavoriteCompanion,
+  onGiftItem,
 }) => {
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
@@ -266,13 +273,18 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     return true;
   };
 
-  // Inter-Romance Web summary pairs (deduplicated)
+  // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web)
   const seenPairs = new Set<string>();
-  const interRomancePairs: { a: Companion; b: Companion; note: string; status: string }[] = [];
+  const interRomancePairs: {
+    a: Companion;
+    b: Companion;
+    note: string;
+    status: string;
+  }[] = [];
   for (const c of companions) {
-    if (!c.interRomance) continue;
+    if (c.gender !== "female" || !c.interRomance) continue;
     const partner = compMap.get(c.interRomance.partnerId);
-    if (!partner) continue;
+    if (!partner || partner.gender !== "female") continue;
     const key = [c.id, partner.id].sort().join("_");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);
@@ -280,9 +292,42 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       a: c,
       b: partner,
       note: c.interRomance.note,
-      status: c.interRomance.status,
+      status: "Pillow-Sisters",
     });
   }
+  const recruitedLadies = companions.filter(
+    (c) => c.gender === "female" && (c.recruited || (c.staysInDomain && isRealmDomainOpen(c.homeRealmId)))
+  );
+  for (let i = 0; i < recruitedLadies.length; i++) {
+    for (let j = i + 1; j < recruitedLadies.length; j++) {
+      const a = recruitedLadies[i];
+      const b = recruitedLadies[j];
+      const key = [a.id, b.id].sort().join("_");
+      if (seenPairs.has(key)) continue;
+      if (a.dislikes.includes(b.id) || b.dislikes.includes(a.id)) {
+        seenPairs.add(key);
+        interRomancePairs.push({
+          a,
+          b,
+          note: `Sharp harem rivalry over your evening favor in the Crimson-Jade Inner Pavilion.`,
+          status: "Harem Rivals",
+        });
+      } else if (a.likes.includes(b.id) || b.likes.includes(a.id)) {
+        seenPairs.add(key);
+        interRomancePairs.push({
+          a,
+          b,
+          note: `Close Inner-Court sisters who share tea and scheme together for Cloudpeak's glory.`,
+          status: "Court Sisters",
+        });
+      }
+    }
+  }
+
+  const favoriteComp = gameState.favoriteCompanionId
+    ? compMap.get(gameState.favoriteCompanionId) ?? null
+    : null;
+  const unreadIds = gameState.unreadCompanionIds ?? [];
 
   const renderStatRow = (label: string, value: number, accentClass: string) => (
     <div>
@@ -336,7 +381,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         {next && talkable && (
           <div className="rounded-lg border border-[#d9b97e] bg-[#f9efdc] p-3">
             <div className="text-[10.5px] font-semibold text-[#a46a10]">
-              Next scene · Stage {next.stageNum}/4
+              Next scene · Stage {next.stageNum}/{all.length}
             </div>
             <div className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
               {next.title}
@@ -447,6 +492,231 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               <ChevronLeft className="h-4 w-4" />
               <span>All companions</span>
             </button>
+          )}
+
+          {!openCompanion && (recruitedLadies.length > 0 || unreadIds.length > 0) && (
+            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3.5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  {favoriteComp ? (
+                    <DaoImg
+                      src={favoriteComp.portraitUrl}
+                      alt={favoriteComp.name}
+                      className="h-12 w-12 shrink-0 rounded-xl border-2 border-[#a46a10] object-cover object-top"
+                    />
+                  ) : (
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d9b97e] bg-[#f9efdc] text-[#a46a10]">
+                      <Crown className="h-5 w-5" />
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#a46a10]">
+                      <span>Crimson-Jade Inner Court</span>
+                      <span>·</span>
+                      <span className="font-mono text-[#221d18]">
+                        {recruitedLadies.length} Consorts &amp; Ladies
+                      </span>
+                    </div>
+                    {favoriteComp ? (
+                      <p className="mt-0.5 text-xs text-[#221d18]">
+                        Crowned Favorite:{" "}
+                        <strong className="text-[#9e2433]">{favoriteComp.name}</strong>{" "}
+                        <span className="font-mono text-[11px] font-semibold text-[#1b7a58]">
+                          (+16% Passive Qi · +85 Power · +0.8 Stones/s)
+                        </span>
+                      </p>
+                    ) : (
+                      <p className="mt-0.5 text-xs text-[#5c5243]">
+                        No Crowned Favorite set yet — open any recruited lady&apos;s page or dialogue to bestow the Phoenix Hairpin (+16% Qi &amp; +85 Power).
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onGeneratePulse}
+                    className="flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-[#faf7ff] shadow-sm hover:bg-[#472e70]"
+                  >
+                    <Activity className="h-3.5 w-3.5" />
+                    <span>Listen In on Inner Court</span>
+                  </button>
+                  {favoriteComp && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenChat(favoriteComp.id)}
+                      className="btn-amber-sheen flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
+                    >
+                      <Heart className="h-3.5 w-3.5" />
+                      <span>Visit {favoriteComp.name}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Active Overheard Concubine Mini-Event & Conversation right in the Inner Court Card */}
+              {(() => {
+                const activeConcubineEvent =
+                  livingEvents.find((e) => !e.resolved) ?? livingEvents[0];
+                if (!activeConcubineEvent) return null;
+                const actorComp = compMap.get(activeConcubineEvent.actorId);
+                const targetComp = compMap.get(activeConcubineEvent.targetId);
+                return (
+                  <div className="mt-3 rounded-xl border border-[#c8b5e3] bg-[#efe9f7]/90 p-3.5 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        {actorComp && targetComp && (
+                          <div className="flex shrink-0 -space-x-2">
+                            <DaoImg
+                              src={actorComp.portraitUrl}
+                              alt={actorComp.name}
+                              className="h-8 w-8 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                            />
+                            <DaoImg
+                              src={targetComp.portraitUrl}
+                              alt={targetComp.name}
+                              className="h-8 w-8 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-[#593b8b]">
+                            Overheard Inner-Court Mini-Event · Day {activeConcubineEvent.day}
+                          </div>
+                          <h4 className="text-xs font-semibold text-[#221d18]">
+                            {activeConcubineEvent.title}
+                          </h4>
+                        </div>
+                      </div>
+                      {activeConcubineEvent.bondContextTag && (
+                        <span className="rounded-full border border-[#b69cd9] bg-[#faf5ea] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#492f75]">
+                          {activeConcubineEvent.bondContextTag}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#383028]">
+                      {activeConcubineEvent.summary}
+                    </p>
+
+                    {/* Back-and-Forth Overheard Dialogue Lines Between the Concubines */}
+                    {activeConcubineEvent.dialogueLines &&
+                      activeConcubineEvent.dialogueLines.length > 0 && (
+                        <div className="mt-2.5 space-y-2 rounded-xl border border-[#d6c5eb] bg-[#faf5ea]/90 p-2.5">
+                          {activeConcubineEvent.dialogueLines.map((line, idx) => {
+                            const spk = compMap.get(line.speakerId);
+                            const isSecond = line.speakerId === activeConcubineEvent.targetId;
+                            return (
+                              <div
+                                key={idx}
+                                className={`flex items-start gap-2 ${
+                                  isSecond ? "flex-row-reverse" : ""
+                                }`}
+                              >
+                                {spk && (
+                                  <DaoImg
+                                    src={spk.portraitUrl}
+                                    alt={spk.name}
+                                    className="mt-0.5 h-7 w-7 shrink-0 rounded-full border border-[#a46a10] object-cover object-top"
+                                  />
+                                )}
+                                <div
+                                  className={`max-w-[86%] rounded-xl border px-3 py-1.5 text-xs leading-relaxed ${
+                                    isSecond
+                                      ? "border-[#d8c08a] bg-[#f9efdc] text-[#221d18]"
+                                      : "border-[#dcd0b6] bg-[#f1e9d7] text-[#221d18]"
+                                  }`}
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-[#7c4d08]">
+                                    <span>{line.speakerName}</span>
+                                    {line.emotion && (
+                                      <span className="font-mono text-[9.5px] text-[#593b8b]">
+                                        {line.emotion}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="mt-0.5 italic text-[#2d251c]">{line.text}</p>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                    {activeConcubineEvent.resolved ? (
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#d6c5eb] pt-2">
+                        <p className="text-xs font-medium italic text-[#1b7a58]">
+                          {activeConcubineEvent.resolutionText}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={onGeneratePulse}
+                          className="rounded-lg border border-[#593b8b] bg-[#faf5ea] px-2.5 py-1 text-[11px] font-semibold text-[#593b8b] hover:bg-[#e6dcf5]"
+                        >
+                          Listen for Next Scene ▸
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="mt-2.5 space-y-1.5">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#593b8b]">
+                          Step In &amp; Respond:
+                        </div>
+                        {activeConcubineEvent.choices.map((ch, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => onResolvePulse(activeConcubineEvent.id, ch)}
+                            className="dao-dialogue-choice group flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-xs font-semibold text-[#221d18]"
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[10px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
+                                {i + 1}
+                              </span>
+                              <span className="leading-snug">{ch.label}</span>
+                            </span>
+                            <span className="shrink-0 font-mono text-[10.5px] font-semibold text-[#145c42]">
+                              {ch.actorAff || ch.targetAff
+                                ? `+${Math.max(ch.actorAff ?? 0, ch.targetAff ?? 0)} ♥`
+                                : ""}{" "}
+                              {ch.actorTrust || ch.targetTrust
+                                ? `+${Math.max(ch.actorTrust ?? 0, ch.targetTrust ?? 0)} Trust`
+                                : ""}{" "}
+                              ▸
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {unreadIds.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2">
+                  <span className="text-xs font-semibold text-[#851c29]">
+                    Companions Seeking Your Attention ({unreadIds.length}):
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {unreadIds.map((uid) => {
+                      const c = compMap.get(uid);
+                      if (!c) return null;
+                      return (
+                        <button
+                          key={uid}
+                          type="button"
+                          onClick={() => onOpenChat(uid)}
+                          className="flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-2.5 py-1 text-xs font-semibold text-[#fff5f7] hover:bg-[#7d1b28]"
+                        >
+                          <MessageSquare className="h-3 w-3" />
+                          <span>{c.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </section>
           )}
 
           {/* Roster Filters */}
@@ -756,35 +1026,73 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               style={{ fontFamily: "var(--font-display)" }}
                             >
                               {c.name}
+                              {gameState.favoriteCompanionId === c.id && (
+                                <span className="ml-1.5 text-xs font-semibold text-[#9e2433]">
+                                  ★ Favorite
+                                </span>
+                              )}
+                              {unreadIds.includes(c.id) && (
+                                <span className="ml-1.5 text-xs font-semibold text-[#a46a10]">
+                                  · Whisper Waiting
+                                </span>
+                              )}
                             </h3>
                             <span className="font-mono text-[11px] tabular-nums text-[#5c5243]">
                               Lv.{c.level} · {c.combatRole}
                             </span>
                           </div>
-                          <p className="text-xs font-semibold text-[#a46a10]">
-                            {c.title} · {c.romanceStage}
-                            {c.formalRank ? (
-                              <span className="text-[#1b7a58]">
-                                {" "}
-                                · {c.formalRank}
-                              </span>
-                            ) : null}
-                          </p>
-                          <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                            {milestoneReady ? (
-                              <span className="font-semibold text-[#9e2433]">
-                                New bond scene ready — see History
-                              </span>
-                            ) : (c.completedMilestones ?? []).length >= 4 ? (
-                              <span className="font-medium text-[#1b7a58]">
-                                All Bond Milestones Awakened
-                              </span>
-                            ) : (
-                              <span>
-                                Talk &amp; gift pills/incense to unlock next Milestone
-                              </span>
-                            )}
-                          </p>
+                          {(() => {
+                            const court = getCompanionCourtingProfile(c, gameState);
+                            return (
+                              <>
+                                <p className="text-xs font-semibold text-[#a46a10]">
+                                  {c.title} · Karma Tier {court.confidantRoman} ({court.arcanaTitle})
+                                  {c.formalRank ? (
+                                    <span className="text-[#1b7a58]">
+                                      {" "}
+                                      · {c.formalRank}
+                                    </span>
+                                  ) : null}
+                                </p>
+                                <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+                                  <span className="font-mono tracking-tight text-[#d9385a]">
+                                    {"♥".repeat(court.hearts)}
+                                    <span className="text-[#c5b69b]">
+                                      {"♡".repeat(Math.max(0, 10 - court.hearts))}
+                                    </span>{" "}
+                                    <span className="text-[10.5px] font-bold text-[#7c4d08]">
+                                      {court.hearts}/10
+                                    </span>
+                                  </span>
+                                  <span className="rounded border border-[#d8c08a] bg-[#f9efdc] px-1.5 py-0.2 text-[10px] font-semibold text-[#7c4d08]">
+                                    {court.archetypeLabel}: {court.dispositionStage}
+                                  </span>
+                                </div>
+                                <p className="mt-0.5 text-[11px] text-[#5c5243]">
+                                  {unreadIds.includes(c.id) ? (
+                                    <span className="font-semibold text-[#9e2433]">
+                                      Reached out to you — open Talk to reply
+                                    </span>
+                                  ) : milestoneReady ? (
+                                    <span className="font-semibold text-[#9e2433]">
+                                      New Heart Event ready — open Talk or History
+                                    </span>
+                                  ) : (c.completedMilestones ?? []).length >= 5 ? (
+                                    <span className="font-medium text-[#1b7a58]">
+                                      All 5 Bond Milestones Awakened
+                                    </span>
+                                  ) : (
+                                    <span>
+                                      Loved Gifts:{" "}
+                                      <strong className="text-[#8a570b]">
+                                        {court.lovedGiftNames.join(", ")}
+                                      </strong>
+                                    </span>
+                                  )}
+                                </p>
+                              </>
+                            );
+                          })()}
                           {c.personalityTags && c.personalityTags.length > 0 && (
                             <p className="mt-0.5 text-[11px] font-medium text-[#593b8b]">
                               {c.personalityTags.join(" · ")}
@@ -807,24 +1115,46 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </div>
                       </div>
 
-                      {/* Companion page: Talk + info tabs */}
+                      {/* Companion page: Talk + Crowned Favorite + info tabs */}
                       {isOpen && (
                         <div className="space-y-3 px-4 pb-3">
                           {canTalk && (
-                            <button
-                              type="button"
-                              data-tutorial={`companion-talk-${c.id}`}
-                              onClick={() => onOpenChat(c.id)}
-                              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
-                            >
-                              <MessageSquare className="h-4 w-4" />
-                              <span>{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
-                              {milestoneReady && (
-                                <span className="rounded-full bg-[#fffaf0] px-2 py-0.5 text-[10px] font-bold text-[#9e2433]">
-                                  Scene ready
-                                </span>
+                            <div className="flex flex-wrap gap-2">
+                              <button
+                                type="button"
+                                data-tutorial={`companion-talk-${c.id}`}
+                                onClick={() => onOpenChat(c.id)}
+                                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
+                              >
+                                <MessageSquare className="h-4 w-4" />
+                                <span>{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
+                                {milestoneReady && (
+                                  <span className="rounded-full bg-[#fffaf0] px-2 py-0.5 text-[10px] font-bold text-[#9e2433]">
+                                    Scene ready
+                                  </span>
+                                )}
+                              </button>
+
+                              {c.gender === "female" && onToggleFavoriteCompanion && (
+                                <button
+                                  type="button"
+                                  onClick={() => onToggleFavoriteCompanion(c.id)}
+                                  title="Crown as your First Favorite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
+                                  className={`flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                                    gameState.favoriteCompanionId === c.id
+                                      ? "border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
+                                      : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#a46a10]"
+                                  }`}
+                                >
+                                  <Crown className="h-4 w-4" />
+                                  <span>
+                                    {gameState.favoriteCompanionId === c.id
+                                      ? "Crowned Favorite ★"
+                                      : "Crown as Favorite"}
+                                  </span>
+                                </button>
                               )}
-                            </button>
+                            </div>
                           )}
                           <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
                             {(
@@ -918,10 +1248,10 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                                 {dislikeNames}
                               </p>
                             )}
-                            {sparkPartner && c.interRomance && (
+                            {sparkPartner && c.interRomance && c.gender === "female" && (
                               <p className="text-[#593b8b]">
                                 <span className="font-semibold">
-                                  Inter-Romance ({sparkPartner}):
+                                  Pillow-Sister Bond ({sparkPartner}):
                                 </span>{" "}
                                 {c.interRomance.note}
                               </p>
@@ -1233,6 +1563,48 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                             {getCompanionLine(c, alignment.type)}
                           </div>
 
+                          {/* Persona Confidant Rank & Multi-Layered Disposition Card */}
+                          {(() => {
+                            const court = getCompanionCourtingProfile(c, gameState);
+                            return (
+                              <div className="mt-3 rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-3">
+                                <div className="flex flex-wrap items-center justify-between gap-1">
+                                  <span className="text-xs font-semibold text-[#7c4d08]">
+                                    Karma Tier {court.confidantRoman} · {court.arcanaTitle}
+                                  </span>
+                                  <span className="font-mono text-[11px] font-bold text-[#9e2433]">
+                                    {court.hearts}/10 ♥ · {court.archetypeLabel}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-[11px] leading-relaxed text-[#383028]">
+                                  <strong>{court.dispositionStage}:</strong> {court.dispositionDesc}
+                                </p>
+                                <p className="mt-1 text-[10.5px] font-medium text-[#145c42]">
+                                  {court.pacingHint} · Loved Gifts: {court.lovedGiftNames.join(", ")}
+                                </p>
+                                <div className="mt-2 space-y-1 border-t border-[#e5d2ab] pt-2">
+                                  {court.activePerks.map((p) => (
+                                    <div
+                                      key={p.rank}
+                                      className={`flex items-center gap-1.5 text-[10.5px] ${
+                                        p.unlocked
+                                          ? "font-semibold text-[#145c42]"
+                                          : "text-[#7a6f5d]"
+                                      }`}
+                                    >
+                                      {p.unlocked ? (
+                                        <Check className="h-3 w-3 shrink-0 text-[#1b7a58]" />
+                                      ) : (
+                                        <Lock className="h-3 w-3 shrink-0 text-[#b5a383]" />
+                                      )}
+                                      <span>{p.label}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            );
+                          })()}
+
                           {c.recruited && !c.staysInDomain && onEquipCompanionGear && (
                             <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5">
                               {(() => {
@@ -1359,6 +1731,73 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </div>
                       ) : (
                         <>
+                          {/* Stardew-Style Tailored Gift Tastes Grid */}
+                          {onGiftItem && (() => {
+                            const court = getCompanionCourtingProfile(c, gameState);
+                            const getCount = (k: TailoredGiftKey) => {
+                              if (k === "qiPill") return qiPillCount;
+                              if (k === "lotusIncense") return incenseCount;
+                              return herbs[k as CropKey] ?? 0;
+                            };
+                            return (
+                              <div className="rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-2.5">
+                                <div className="flex items-center justify-between gap-1 text-[11px]">
+                                  <span className="font-semibold text-[#7c4d08]">
+                                    Personal Gift Tastes (Loved: {court.lovedGiftNames.join(", ")})
+                                  </span>
+                                  <span className="text-[10px] text-[#5c5243]">
+                                    ★★ Loved = 2× Bond
+                                  </span>
+                                </div>
+                                <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                                  {COMPANION_GIFT_CATALOG.map((item) => {
+                                    const count = getCount(item.key);
+                                    const isLoved = court.lovedGifts.includes(item.key);
+                                    const isLiked = !isLoved && court.likedGifts.includes(item.key);
+                                    return (
+                                      <button
+                                        key={item.key}
+                                        type="button"
+                                        disabled={count <= 0}
+                                        onClick={() => onGiftItem(c.id, item.key)}
+                                        className={`flex flex-col justify-between rounded-lg border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                                          isLoved
+                                            ? "border-[#a46a10] bg-[#faf5ea] shadow-sm hover:bg-[#fffdf7]"
+                                            : isLiked
+                                            ? "border-[#9ecdb9] bg-[#e4f2eb]/70 hover:bg-[#e4f2eb]"
+                                            : "border-[#dcd0b6] bg-[#f1e9d7] hover:bg-[#faf5ea]"
+                                        }`}
+                                      >
+                                        <div className="flex items-center justify-between gap-1">
+                                          <span className="truncate text-[11px] font-semibold text-[#221d18]">
+                                            {item.shortName}
+                                          </span>
+                                          <span className="font-mono text-[10px] font-bold text-[#a46a10]">
+                                            ×{count}
+                                          </span>
+                                        </div>
+                                        <div className="mt-1 flex items-center justify-between text-[10px]">
+                                          <span
+                                            className={
+                                              isLoved
+                                                ? "font-bold text-[#9e2433]"
+                                                : isLiked
+                                                ? "font-semibold text-[#145c42]"
+                                                : "text-[#5c5243]"
+                                            }
+                                          >
+                                            {isLoved ? "★★ Loved" : isLiked ? "★ Liked" : "Gift"}
+                                          </span>
+                                          <span className="font-semibold text-[#7c4d08]">Give ▸</span>
+                                        </div>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            );
+                          })()}
+
                           <button
                             type="button"
                             disabled={qiPillCount <= 0}
@@ -1503,47 +1942,130 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               </p>
             ) : (
               <div className="mt-4 space-y-3">
-                {livingEvents.map((ev) => (
-                  <article
-                    key={ev.id}
-                    className={`rounded-xl border p-3.5 ${
-                      ev.resolved
-                        ? "border-[#dcd0b6] bg-[#f1e9d7] opacity-85"
-                        : "border-[#c8b5e3] bg-[#efe9f7]"
-                    }`}
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h4 className="text-sm font-semibold text-[#221d18]">
-                        {ev.title}
-                      </h4>
-                      <span className="font-mono text-[11px] text-[#5c5243]">
-                        Day {ev.day}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#383028]">
-                      {ev.summary}
-                    </p>
-
-                    {ev.resolved ? (
-                      <p className="mt-2 border-t border-[#dcd0b6] pt-2 text-xs font-medium italic text-[#1b7a58]">
-                        {ev.resolutionText}
-                      </p>
-                    ) : (
-                      <div className="mt-3 space-y-1.5">
-                        {ev.choices.map((ch, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={() => onResolvePulse(ev.id, ch)}
-                            className="min-h-[38px] w-full rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-2 text-left text-xs font-medium text-[#221d18] hover:border-[#a46a10] hover:bg-white"
-                          >
-                            {ch.label}
-                          </button>
-                        ))}
+                {livingEvents.map((ev) => {
+                  const actorComp = compMap.get(ev.actorId);
+                  const targetComp = compMap.get(ev.targetId);
+                  return (
+                    <article
+                      key={ev.id}
+                      className={`rounded-xl border p-3.5 ${
+                        ev.resolved
+                          ? "border-[#dcd0b6] bg-[#f1e9d7] opacity-85"
+                          : "border-[#c8b5e3] bg-[#efe9f7]"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          {actorComp && targetComp && (
+                            <div className="flex shrink-0 -space-x-2">
+                              <DaoImg
+                                src={actorComp.portraitUrl}
+                                alt={actorComp.name}
+                                className="h-8 w-8 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                              />
+                              <DaoImg
+                                src={targetComp.portraitUrl}
+                                alt={targetComp.name}
+                                className="h-8 w-8 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                              />
+                            </div>
+                          )}
+                          <h4 className="text-sm font-semibold text-[#221d18]">
+                            {ev.title}
+                          </h4>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {ev.bondContextTag && (
+                            <span className="rounded-full border border-[#b69cd9] bg-[#faf5ea] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#492f75]">
+                              {ev.bondContextTag}
+                            </span>
+                          )}
+                          <span className="font-mono text-[11px] text-[#5c5243]">
+                            Day {ev.day}
+                          </span>
+                        </div>
                       </div>
-                    )}
-                  </article>
-                ))}
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#383028]">
+                        {ev.summary}
+                      </p>
+
+                      {ev.dialogueLines && ev.dialogueLines.length > 0 && (
+                        <div className="mt-2.5 space-y-2 rounded-xl border border-[#d6c5eb] bg-[#faf5ea]/90 p-2.5">
+                          {ev.dialogueLines.map((line, idx) => {
+                            const spk = compMap.get(line.speakerId);
+                            const isSecond = line.speakerId === ev.targetId;
+                            return (
+                              <div
+                                key={idx}
+                                className={`flex items-start gap-2 ${
+                                  isSecond ? "flex-row-reverse" : ""
+                                }`}
+                              >
+                                {spk && (
+                                  <DaoImg
+                                    src={spk.portraitUrl}
+                                    alt={spk.name}
+                                    className="mt-0.5 h-7 w-7 shrink-0 rounded-full border border-[#a46a10] object-cover object-top"
+                                  />
+                                )}
+                                <div
+                                  className={`max-w-[86%] rounded-xl border px-3 py-1.5 text-xs leading-relaxed ${
+                                    isSecond
+                                      ? "border-[#d8c08a] bg-[#f9efdc] text-[#221d18]"
+                                      : "border-[#dcd0b6] bg-[#f1e9d7] text-[#221d18]"
+                                  }`}
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold text-[#7c4d08]">
+                                    <span>{line.speakerName}</span>
+                                    {line.emotion && (
+                                      <span className="font-mono text-[9.5px] text-[#593b8b]">
+                                        {line.emotion}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="mt-0.5 italic text-[#2d251c]">{line.text}</p>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {ev.resolved ? (
+                        <p className="mt-2 border-t border-[#dcd0b6] pt-2 text-xs font-medium italic text-[#1b7a58]">
+                          {ev.resolutionText}
+                        </p>
+                      ) : (
+                        <div className="mt-3 space-y-1.5 rounded-xl border border-[#d6c5eb] bg-[#e6dcf5]/60 p-2.5">
+                          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#593b8b]">
+                            Choose How You Intervene:
+                          </p>
+                          {ev.choices.map((ch, i) => (
+                            <button
+                              key={i}
+                              type="button"
+                              onClick={() => onResolvePulse(ev.id, ch)}
+                              className="dao-dialogue-choice group flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-[#221d18]"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[10px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
+                                  {i + 1}
+                                </span>
+                                <span className="leading-snug">{ch.label}</span>
+                              </span>
+                              <span className="shrink-0 font-mono text-[11px] font-bold text-[#145c42] transition-transform group-hover:translate-x-0.5">
+                                {ch.actorAff || ch.targetAff
+                                  ? `+${Math.max(ch.actorAff ?? 0, ch.targetAff ?? 0)} ♥`
+                                  : ""}{" "}
+                                ▸
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
               </div>
             )}
           </section>
@@ -1553,8 +2075,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               className="text-sm font-semibold text-[#221d18]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Inter-Character Romance &amp; Crush Web
+              Inner Court Sisterhoods, Rivalries &amp; Harem Web
             </h3>
+            <p className="mt-0.5 text-xs text-[#5c5243]">
+              Every lady in the Crimson-Jade Inner Pavilion is devoted exclusively to you—yet their sisterly alliances and rivalries over your Crowned Favorite decree shape court life.
+            </p>
             <div className="mt-3 space-y-2.5">
               {interRomancePairs.map((pair, i) => (
                 <div
@@ -1577,7 +2102,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                     <div className="text-xs font-semibold text-[#221d18]">
                       {pair.a.name} &amp; {pair.b.name}{" "}
                       <span className="font-medium text-[#593b8b]">
-                        · {pair.status.replace("_", " ")}
+                        · {pair.status}
                       </span>
                     </div>
                     <p className="mt-0.5 text-[11px] text-[#5c5243]">{pair.note}</p>

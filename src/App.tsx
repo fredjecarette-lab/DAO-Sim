@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Flame, Castle, Swords, HeartHandshake, Settings, Volume2, VolumeX, BookOpen, UserRound, Gem } from "lucide-react";
-import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
+import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import { COMPANION_BOND_QUESTS, MAIN_STORY_CHAPTERS, evaluateStoryObjective, pickEligibleDispatch } from "./data/storyQuests";
 import { SCENE_BACKDROPS, PivotalSceneData } from "./data/companionIllustrations";
@@ -88,6 +88,9 @@ export default function App() {
     handleSalvageGear,
     handleScribeScroll,
     handleUseUtilityScroll,
+    handleAssignBuildingMaster,
+    handleRequestHallPetition,
+    handleResolveHallPetition,
   } = useSectActions(game, setGame);
   const {
     handleFocusJob,
@@ -119,6 +122,8 @@ export default function App() {
     handleMentorCompanion,
     handleGeneratePulse,
     handleResolvePulse,
+    handleToggleFavoriteCompanion,
+    handleGiftTailoredItem,
   } = useCompanionActions(game, setGame);
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
   const [cultivateSubView, setCultivateSubView] =
@@ -174,11 +179,14 @@ export default function App() {
     }
   }, [currentTab]);
 
-  // Each time a companion's chat opens, advance their illustration rotation.
+  // Each time a companion's chat opens, advance their illustration rotation and clear unread reach-out badge.
   useEffect(() => {
     if (!activeChatId) return;
     setGame((prev) => ({
       ...prev,
+      unreadCompanionIds: (prev.unreadCompanionIds ?? []).filter(
+        (id) => id !== activeChatId
+      ),
       companionArtRotation: {
         ...prev.companionArtRotation,
         [activeChatId]: (prev.companionArtRotation?.[activeChatId] ?? 0) + 1,
@@ -317,7 +325,11 @@ export default function App() {
       setGame((prev) => {
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
         if (unresolved >= 2) return prev;
-        const ev = generateSectPulseEvent(prev.companions, prev.day);
+        const ev = generateSectPulseEvent(
+          prev.companions,
+          prev.day,
+          prev.favoriteCompanionId
+        );
         if (!ev) return prev;
         return {
           ...prev,
@@ -325,6 +337,53 @@ export default function App() {
         };
       });
     }, 45000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Proactive Companion Reach-Outs (every 3 min check, with a 4-minute minimum cooldown so it feels organic)
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setGame((prev) => {
+        if (!prev.protagonist.customized) return prev;
+        if ((prev.unreadCompanionIds?.length ?? 0) >= 2) return prev;
+        const now = Date.now();
+        if (prev.lastReachOutAt && now - prev.lastReachOutAt < 240_000) return prev;
+        if (Math.random() > 0.55) return prev;
+        const reach = generateProactiveReachOut(prev);
+        if (!reach) return prev;
+        const comp = prev.companions.find((c) => c.id === reach.companionId);
+        if (!comp) return prev;
+        const proactiveMsg: ChatMessage = {
+          id: `proactive_${now}`,
+          role: "companion",
+          text: reach.text,
+          innerThought: reach.innerThought,
+          timestamp: now,
+          isProactive: true,
+        };
+        sound.message();
+        return {
+          ...prev,
+          lastReachOutAt: now,
+          unreadCompanionIds: [
+            reach.companionId,
+            ...(prev.unreadCompanionIds ?? []).filter((x) => x !== reach.companionId),
+          ],
+          chatHistory: {
+            ...prev.chatHistory,
+            [reach.companionId]: trimChatHistory([
+              ...(prev.chatHistory[reach.companionId] ?? []),
+              proactiveMsg,
+            ]),
+          },
+          log: appendLog(
+            prev.log,
+            prev.day,
+            `${reach.companionName} sought you out at your abode — open Companions or Abode to answer.`
+          ),
+        };
+      });
+    }, 180000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -1780,6 +1839,8 @@ export default function App() {
             dread: game.fame.dread,
             influence: game.fame.influence,
             storyFlags: game.storyFlags,
+            favoriteCompanionId: game.favoriteCompanionId,
+            favoriteCompanionName: economy.favoriteCompanion?.name,
           },
         }),
       });
@@ -1813,7 +1874,13 @@ export default function App() {
         };
       });
     } catch {
-      const local = buildLocalGatheringTurn(invited, occasion, undefined, alignment.type);
+      const local = buildLocalGatheringTurn(
+        invited,
+        occasion,
+        undefined,
+        alignment.type,
+        game.favoriteCompanionId
+      );
       sound.message();
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
@@ -1871,6 +1938,8 @@ export default function App() {
             dread: game.fame.dread,
             influence: game.fame.influence,
             storyFlags: game.storyFlags,
+            favoriteCompanionId: game.favoriteCompanionId,
+            favoriteCompanionName: economy.favoriteCompanion?.name,
           },
         }),
       });
@@ -1908,7 +1977,8 @@ export default function App() {
         invited,
         isCurtainTurn ? "tryst" : occasion,
         option.prompt,
-        alignment.type
+        alignment.type,
+        game.favoriteCompanionId
       );
       sound.message();
       setGame((prev) => {
@@ -1949,10 +2019,26 @@ export default function App() {
 
     const rawDeltas = option.deltas ?? {};
     const isFemale = comp.gender === "female";
+    const courtProfile = getCompanionCourtingProfile(comp, game);
     const effAff =
-      rawDeltas.affection && rawDeltas.affection > 0 && isFemale
-        ? Math.max(1, Math.round(rawDeltas.affection * economy.skillBonuses.affectionMult))
+      rawDeltas.affection && rawDeltas.affection > 0
+        ? Math.max(
+            1,
+            Math.round(
+              rawDeltas.affection *
+                courtProfile.affMult *
+                (isFemale ? economy.skillBonuses.affectionMult : 1)
+            )
+          )
         : rawDeltas.affection ?? 0;
+    const effTrust =
+      rawDeltas.trust && rawDeltas.trust > 0
+        ? Math.max(1, Math.round(rawDeltas.trust * courtProfile.trustMult))
+        : rawDeltas.trust ?? 0;
+    const effAwe =
+      rawDeltas.awe && rawDeltas.awe > 0
+        ? Math.max(1, Math.round(rawDeltas.awe * courtProfile.aweMult))
+        : rawDeltas.awe ?? 0;
     const effJeal =
       !isFemale
         ? 0
@@ -1962,6 +2048,8 @@ export default function App() {
     const deltas = {
       ...rawDeltas,
       affection: effAff,
+      trust: effTrust,
+      awe: effAwe,
       jealousy: effJeal,
     };
 
@@ -2021,6 +2109,8 @@ export default function App() {
               storyFlags: game.storyFlags,
               alignmentLabel: alignment.label,
               recentLogs: game.log.slice(0, 5),
+              favoriteCompanionId: game.favoriteCompanionId,
+              favoriteCompanionName: economy.favoriteCompanion?.name,
             },
             history: existingHistory.slice(-8),
             message: option.prompt,
@@ -2279,6 +2369,8 @@ export default function App() {
             storyFlags: game.storyFlags,
             alignmentLabel: alignment.label,
             recentLogs: game.log.slice(0, 5),
+            favoriteCompanionId: game.favoriteCompanionId,
+            favoriteCompanionName: economy.favoriteCompanion?.name,
           },
           history: (game.chatHistory[companionId] ?? []).slice(-8),
           message,
@@ -2811,12 +2903,17 @@ export default function App() {
   };
 
   // --- Melvor / Realm Idle Gathering, Forging, Scribing & Samsara ---
+  const unreadCompCount = game.unreadCompanionIds?.length ?? 0;
   const navItems: { id: TabId; label: string; icon: typeof Flame }[] = [
     { id: "cultivate", label: "Cultivate", icon: Flame },
     { id: "character", label: "Character", icon: UserRound },
     { id: "sect", label: "Sect & Garden", icon: Castle },
     { id: "expeditions", label: "Expeditions", icon: Swords },
-    { id: "companions", label: "Companions", icon: HeartHandshake },
+    {
+      id: "companions",
+      label: unreadCompCount > 0 ? `Companions (${unreadCompCount})` : "Companions",
+      icon: HeartHandshake,
+    },
   ];
 
   // Status bar + "Next" row are one slim bar on action screens (less scrolling before content).
@@ -2906,13 +3003,17 @@ export default function App() {
       {/* Top Bar: 3-Zone Header Contract */}
       <header className="sticky top-0 z-30 h-[52px] border-b border-[#d5c7ad] bg-[#faf5ea]/95 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <span
-            className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#221d18] sm:text-lg"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            <span className="sm:hidden">Fated Dao</span>
-            <span className="hidden sm:inline">Chronicles of the Fated Dao</span>
-          </span>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span
+              className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#221d18] sm:text-lg"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              <span className="sm:hidden">Fated Dao</span>
+              <span className="hidden sm:inline">Sovereign of the Fated Dao</span>
+            </span>
+            {/* Dedicated whitespace slot for the clear numeric reward box */}
+            <div id="reward-hud-slot" className="flex min-h-[34px] items-center" />
+          </div>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
             {navItems.map((item) => {
@@ -3154,6 +3255,7 @@ export default function App() {
                 subView={characterSubView}
                 onChangeSubView={setCharacterSubView}
                 profilePanel={renderStatusPanel(false)}
+                game={game}
                 realmIndex={game.realmIndex}
                 stones={game.stones}
                 meridianLevel={game.meridianLevel}
@@ -3167,6 +3269,10 @@ export default function App() {
                 samsaraCount={game.samsaraCount}
                 daoMarks={game.daoMarks}
                 onOpenSamsara={() => setSamsaraOpen(true)}
+                onOpenCompanionChat={(cid) => {
+                  setChatError(null);
+                  setActiveChatId(cid);
+                }}
                 onSelectTechnique={handleSelectTechnique}
                 onTemperMeridian={handleTemperMeridian}
                 onUpgradeSkill={handleUpgradeSkill}
@@ -3219,6 +3325,9 @@ export default function App() {
                 onUseUtilityScroll={handleUseUtilityScroll}
                 onOpenSamsara={() => setSamsaraOpen(true)}
                 onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+                onAssignBuildingMaster={handleAssignBuildingMaster}
+                onRequestHallPetition={handleRequestHallPetition}
+                onResolveHallPetition={handleResolveHallPetition}
                 onOpenPavilion={() => handleActionJump("companions", "pavilion")}
                 onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
                 onSeekRumor={handleTriggerManualDispatch}
@@ -3365,6 +3474,8 @@ export default function App() {
                 onOpenCompanion={setCompanionPageId}
                 onTriggerMilestone={handleTriggerMilestone}
                 onReplayMilestone={handleReplayMilestone}
+                onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
+                onGiftItem={handleGiftTailoredItem}
               />
             )}
 
@@ -3486,6 +3597,8 @@ export default function App() {
           onTriggerMilestone={handleTriggerMilestone}
           onToggleAiFreshProse={handleToggleAiFreshProse}
           onClearChat={handleClearChat}
+          onToggleFavorite={handleToggleFavoriteCompanion}
+          onGiftItem={handleGiftTailoredItem}
         />
       )}
 

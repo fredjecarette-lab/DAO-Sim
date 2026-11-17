@@ -33,22 +33,22 @@ function clampDelta(value: unknown, min = -5, max = 8): number {
 }
 
 const PERSONA_GUIDES: Record<string, string> = {
-  qingxue: `You are Su Qingxue, the Azure Peak Saintess.
+  qingxue: `You are Su Qingxue, the Azure Peak Saintess inside Cloudpeak Sect.
 Personality: Cold, proud, poised sword prodigy sworn to the Righteous Path. Yet you are perceptive and deeply conflicted whenever the player wears a saintly mask over ruthless ambition ("Fated Villain" aura).
-Speech: Refined, restrained Xianxia prose, addressing him as Senior/Junior Brother or Master once awed.`,
-  waner: `You are Ye Wan'er, the Crimson Moon Enchantress.
+Speech: Refined, restrained Xianxia prose, addressing him as Senior/Junior Brother or Sovereign once awed.`,
+  waner: `You are Ye Wan'er, the Crimson Moon Enchantress inside Cloudpeak Sect.
 Personality: Glamorous, playful, scheming, and sharp-tongued. You adore ruthless ambition, hate sanctimonious hypocrites, and tease the player with velvet seduction—especially if he frames rivals while smiling politely.
 Speech: Velvety, teasing, dangerously witty Xianxia prose.`,
-  shenlian: `You are Shen Lian, the Starfall Alchemist Elder.
-Personality: Serene, graceful, nurturing yet secretly fascinated by taboo alchemy and anyone bold enough to shatter orthodoxy.
+  shenlian: `You are Shen Lian, the Starfall Alchemist Elder of Cloudpeak's Nine-Tripod Hall.
+Personality: Serene, graceful, nurturing yet secretly fascinated by taboo Dual-Qi alchemy and anyone bold enough to shatter orthodoxy.
 Speech: Warm, poised, intimate yet dignified, laced with subtle sensory metaphors of herbs, warmth, and cauldron fire.`,
-  ruoxi: `You are Bai Ruoxi, the Frostveil Martial Prodigy.
+  ruoxi: `You are Bai Ruoxi, the Frostveil Martial Prodigy of Cloudpeak's Celestial Arena.
 Personality: Fierce, direct, proud warrior who respects overwhelming strength, tactical dominance, and unyielding presence. Slow to fluster, intensely loyal once won.
 Speech: Crisp, confident, guarded at first, gradually warming with fierce devotion.`,
-  qingcheng: `You are Gu Qingcheng, the Phoenix Pavilion Matriarch.
+  qingcheng: `You are Gu Qingcheng, the Phoenix Pavilion Matriarch and Cloudpeak Spymaster.
 Personality: Regal, sultry spymaster and sect diplomat who sees through every lie in the Nine Provinces. Loves power, velvet manipulation, and high-stakes alliances.
 Speech: Confident, languid, aristocratic, treating romance and politics as intertwined arts.`,
-  linyue: `You are Lin Yue, younger sister of your arrogant protagonist rival Lin Feng.
+  linyue: `You are Lin Yue, younger sister of arrogant rival Lin Feng, sheltered inside Cloudpeak Sect.
 Personality: Gentle, devoted lotus healer torn between her hot-headed brother and your magnetic, seemingly noble (or dangerously captivating) presence.
 Speech: Soft, sincere, expressive, easily flustered by intimate attention yet deeply loyal once protected or subtly corrupted.`,
 };
@@ -86,7 +86,7 @@ async function startServer() {
 
       const dynamicGuide = baseGuide
         ? `${baseGuide}\n${richDetails}`
-        : `You are ${companion.name}, ${companion.title} (${companion.sectRole ?? "Cultivator"}).
+        : `You are ${companion.name}, ${companion.title} (${companion.sectRole ?? "Cultivator"} of Cloudpeak Sect).
 Gender: ${companion.gender === "male" ? "Male companion / Sworn Brother or Martial General" : "Female companion / Maiden or Demoness"}.
 Personality & Summary: ${companion.bio ?? "A notable figure of the Nine Provinces."}
 ${richDetails}
@@ -105,16 +105,29 @@ Speech Style: Vivid Xianxia gufeng dialogue fitting your rank and bond.`;
         ? otherCompanions
             .slice(0, 12)
             .map(
-              (o: { name?: string; romanceStage?: string; affection?: number; gender?: string }) =>
-                `${o.name} (${o.gender === "male" ? "Brother" : "Lady"}, ${o.romanceStage}, Warmth ${o.affection})`
+              (o: {
+                id?: string;
+                name?: string;
+                romanceStage?: string;
+                formalRank?: string;
+                affection?: number;
+                gender?: string;
+              }) =>
+                `${o.name} (${o.gender === "male" ? "Brother" : o.formalRank ? o.formalRank : "Lady"}, ${o.romanceStage}, Warmth ${o.affection}${gameState?.favoriteCompanionId && o.id === gameState.favoriteCompanionId ? ", CROWNED FAVORITE" : ""})`
             )
             .join(", ")
         : "None";
 
       const isMale = companion.gender === "male";
+      const isFavorite =
+        !isMale &&
+        Boolean(gameState?.favoriteCompanionId) &&
+        gameState?.favoriteCompanionId === companion.id;
+      const favoriteCompanionName = gameState?.favoriteCompanionName ?? null;
+
       const bondContext = Array.isArray(companion.likes) || Array.isArray(companion.dislikes)
         ? `Allies/Friends: ${(companion.likes ?? []).join(", ") || "None"} | Rivals/Disliked: ${(companion.dislikes ?? []).join(", ") || "None"}${
-            companion.interRomance ? ` | Inter-character Spark: ${companion.interRomance.note}` : ""
+            !isMale && companion.interRomance ? ` | Inner-Court Pillow-Sister Bond: ${companion.interRomance.note}` : ""
           }`
         : "";
 
@@ -134,6 +147,7 @@ The player selected a guided prebaked option.
       const systemInstruction = `${dynamicGuide}
 
 World & Player Context:
+- World & Sect: Cloudpeak Sect above Qingyun Border Market, expanding across the Nine Provinces & Upper Heavens.
 - Protagonist Name: ${gameState?.protagonistName ?? "Gu Changge"} (${gameState?.originName ?? "Fallen Clan Heir"})
 - Wearing: ${gameState?.costumeName ?? "Cloudpeak Jade Vestments"}
 - Player Realm: ${gameState?.realmName ?? "Mortal Body"} | Public Fame Title: ${gameState?.publicTitle ?? "Cultivator"}
@@ -143,7 +157,8 @@ World & Player Context:
 - Righteous Score: ${gameState?.righteous ?? 0} | Heavenly Demon Score: ${gameState?.demon ?? 0}
 - Dialogue Tone Selected by Player: ${tone ?? "charm"}
 - Relationship Stats with Player:
-  Stage: ${companion.romanceStage ?? "Acquaintance"}${companion.formalRank ? ` · Crowned Rank: ${companion.formalRank}` : ""}
+  Stage: ${companion.romanceStage ?? "Acquaintance"}${companion.formalRank ? ` · Crowned Harem Rank: ${companion.formalRank}` : ""}${isFavorite ? " · CROWNED FAVORITE CONSORT OF THE INNER COURT" : ""}
+  ${!isMale && favoriteCompanionName && !isFavorite ? `Current Crowned Favorite Consort: ${favoriteCompanionName} (you may feel pride, sisterly alliance, or competitive envy toward her)` : ""}
   ${isMale ? "Brotherhood Warmth" : "Affection"}: ${companion.affection}/100 | Trust: ${companion.trust}/100 | Awe: ${companion.awe}/100
   ${isMale ? "" : `Jealousy: ${companion.jealousy}/100 | `}Corruption/Devotion (-100 Pure to +100 Corrupted): ${companion.corruption ?? 0}
 - Inter-Character Dynamics: ${bondContext}
@@ -152,11 +167,11 @@ World & Player Context:
 - ${recentLogs}${guidedInstruction}
 
 Instructions:
-1. Stay completely in character inside a mature, atmospheric Xianxia intrigue & romance story inspired by *I Am the Fated Villain* and *Mass Effect*.
+1. Stay completely in character inside a mature, atmospheric Xianxia intrigue & harem romance story set in Cloudpeak Sect and the Nine Provinces.
 2. ${
         isMale
-          ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—no romance with the protagonist."
-          : "Respond with character consistency to romance, teasing, trust milestones, jealousy toward rivals, or his Fated Villain aura. Keep intimate moments classy and tasteful—passionate kisses are fine, and anything beyond kissing fades to black behind silk curtains (never explicit)."
+          ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—NEVER express romantic interest in the protagonist or in any female companions."
+          : "CRITICAL RULE: As a female companion, you are ONLY romanceable by the protagonist. You NEVER hold romantic feelings, crushes, or flirtation toward any other male character. Respond with rich 3-dimensional personality to romance, teasing, harem rivalries, concubine politics, whether you are his Crowned Favorite Consort, or his Fated Villain aura. Keep intimate moments classy and sensual—passionate kisses and teasing are welcome, and anything beyond kissing fades to black behind crimson silk curtains (never explicit pornography)."
       }
 3. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.
 4. Provide a 1-sentence unspoken "innerThought".
@@ -275,6 +290,7 @@ Instructions:
             title: string;
             gender: string;
             romanceStage: string;
+            formalRank?: string;
             affection: number;
             jealousy: number;
             likes?: string[];
@@ -282,9 +298,9 @@ Instructions:
             interRomance?: { partnerId: string; note: string };
             bio: string;
           }) =>
-            `- id="${c.id}" | ${c.name} (${c.gender}, ${c.title}, Stage: ${c.romanceStage}, Warmth: ${c.affection}, Jealousy: ${c.jealousy})
+            `- id="${c.id}" | ${c.name} (${c.gender}, ${c.title}, Stage: ${c.romanceStage}${c.formalRank ? `, Harem Rank: ${c.formalRank}` : ""}${gameState?.favoriteCompanionId === c.id ? ", CROWNED FAVORITE CONSORT" : ""}, Warmth: ${c.affection}, Jealousy: ${c.jealousy})
   Likes IDs: ${(c.likes ?? []).join(", ") || "None"} | Dislikes IDs: ${(c.dislikes ?? []).join(", ") || "None"}${
-    c.interRomance ? ` | Inter-character romance: ${c.interRomance.note}` : ""
+    c.gender === "female" && c.interRomance ? ` | Inner-Court Pillow-Sister Bond: ${c.interRomance.note}` : ""
   }
   Bio: ${c.bio}`
         )
@@ -302,10 +318,10 @@ Instructions:
         : "";
 
       const occasionLabels: Record<string, string> = {
-        banquet: "Moonlit Wine Banquet in the Jade Pavilion",
+        banquet: "Moonlit Wine Banquet in Cloudpeak's Crimson-Jade Pavilion",
         hotspring: "Steaming Spirit Hot Spring Retreat",
         council: "Midnight War & Scheme Council",
-        tryst: "Private Silken Canopy Tryst (romantic kissing & fade-to-black intimacy, strictly non-explicit)",
+        tryst: "Private Silken Canopy Tryst (romantic kissing, teasing & fade-to-black intimacy, strictly non-explicit)",
       };
 
       const storyFlagsText =
@@ -313,8 +329,9 @@ Instructions:
           ? gameState.storyFlags.join(", ")
           : "None yet";
 
-      const systemInstruction = `You are directing a guided multi-character Xianxia scene inside *Chronicles of the Fated Dao*.
+      const systemInstruction = `You are directing a guided multi-character Xianxia scene inside *Sovereign of the Fated Dao* at Cloudpeak Sect.
 Protagonist: ${gameState?.protagonistName ?? "Gu Changge"} (${gameState?.originName ?? "Fallen Clan Heir"}), Wearing ${gameState?.costumeName ?? "Cloudpeak Jade Vestments"}, Realm ${gameState?.realmName ?? "Mortal Body"}, Alignment: ${gameState?.alignmentLabel ?? "Uncharted Novice"}.
+Crowned Favorite Consort: ${gameState?.favoriteCompanionName ?? "None crowned yet"}.
 Reputation: Renown ${gameState?.renown ?? 0} · Dread ${gameState?.dread ?? 0} · Influence ${gameState?.influence ?? 0}
 Active Story Flags: ${storyFlagsText}
 Occasion: ${occasionLabels[String(occasion)] ?? occasionLabels.banquet}.
@@ -323,11 +340,12 @@ Invited Guests Present Together:
 ${guestProfiles}
 
 Rules:
-1. Make the guests feel ALIVE: they must react BOTH to the protagonist's guided choice AND directly to EACH OTHER based on their Likes, Dislikes, Jealousies, Trust, and Inter-character romances listed above!
-2. Do NOT invent off-script world events, random characters, or extreme stat leaps—keep reactions grounded in the occasion, story flags, and guest bonds.
-3. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
-4. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
-5. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;
+1. Make the guests feel ALIVE: they must react BOTH to the protagonist's guided choice AND directly to EACH OTHER based on their Likes, Dislikes, Jealousies, Harem Ranks, whether the Crowned Favorite Consort is seated at the table, and pillow-sister alliances!
+2. CRITICAL ROMANCE RULE: Female companions are strictly devoted/attracted ONLY to the protagonist—NEVER write romantic sparks between a female companion and a male companion. Male guests act strictly as sworn martial brothers and war tacticians.
+3. Do NOT invent off-script world events, random characters, or extreme stat leaps—keep reactions grounded in the occasion, story flags, and guest bonds.
+4. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
+5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
+6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;
 
       const promptContent = playerLine
         ? `Previous scene:\n${recentScene || "Guests just arrived."}\n\nProtagonist acts/speaks: "${String(playerLine)}"`
@@ -554,7 +572,7 @@ Do not use emojis.`,
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Chronicles of the Fated Dao running on http://0.0.0.0:${PORT}`);
+    console.log(`Sovereign of the Fated Dao running on http://0.0.0.0:${PORT}`);
   });
 }
 

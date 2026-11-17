@@ -5,12 +5,13 @@ import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } f
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
-import { RewardBurstKind, emitRewardBurst } from "../components/RewardFlyOverlay";
+import { RewardBurstKind, captureRewardOrigin, emitRewardBurst } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob } from "../data/timedActions";
 
-export const AI_CHAT_STAT_LIMIT = 10;
+export const AI_CHAT_STAT_LIMIT = 2;
+export const DAILY_GIFT_LIMIT = 2;
 
 export function todayKey(): string {
   const d = new Date();
@@ -462,5 +463,10 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
 
 export function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {
   if (amount <= 0) return;
-  window.setTimeout(() => emitRewardBurst(kind, amount), delayMs);
+  const origin = captureRewardOrigin();
+  if (delayMs <= 0) {
+    emitRewardBurst(kind, amount, undefined, origin);
+    return;
+  }
+  window.setTimeout(() => emitRewardBurst(kind, amount, undefined, origin), delayMs);
 }

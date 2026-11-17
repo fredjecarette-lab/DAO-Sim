@@ -1,5 +1,7 @@
 import {
+  Companion,
   CompanionBondQuestDef,
+  CompanionBondStepDef,
   EncounterChoice,
   GameState,
   MainStoryBeatDef,
@@ -12,16 +14,16 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
   {
     id: "ch1_awakening",
     chapterNum: 1,
-    title: "Chapter I · Cloudpeak Awakening",
-    realmTheme: "Mortal Body · Establishing Your Footing",
-    unlockSummary: "Unlocks first Gate Companions, Herb Farming, and Outer Sect Standing",
+    title: "Chapter I · The Reincarnated Sovereign's Ruined Sect",
+    realmTheme: "Mortal Body · Reclaiming Forgotten Cloudpeak",
+    unlockSummary: "Unlocks first Gate Companions, Ruined Hall Restoration, and Hall Masters",
     beats: [
       {
         id: "ch1_b1",
-        title: "Breath of the Empty Courtyard",
+        title: "Soul Return in the Mossy Ruins",
         narrator:
-          "Cloudpeak Courtyard stands silent at dawn—moss across the flagstones, a lone Spirit Vein humming beneath your feet. Before sects or beauties kneel, you must awaken your own foundation.",
-        objectiveLabel: "Meditate 5 times inside your Cave Abode",
+          "Wandering in a newly reincarnated mortal vessel, you discover the shattered gates and collapsed pavilions of ancient Cloudpeak Sect. Beneath the cracked flagstones, a dormant Spirit Vein still hums in recognition of your past-life Dao.",
+        objectiveLabel: "Meditate 5 times inside your ruined Cave Abode",
         objectiveType: "meditates",
         target: 5,
         rewardInsight: 1,
@@ -30,10 +32,10 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
       },
       {
         id: "ch1_b2",
-        title: "Dew Upon the Spirit Terrace",
+        title: "Clearing the Ruined Herb Terrace",
         narrator:
-          "An inner disciple without herbs begs elders for stale pills. Raise your Mystic Herb Terrace on the Sect Map and tend your first harvest.",
-        objectiveLabel: "Build Mystic Herb Terrace Lv.1 & Harvest 2 Herbs",
+          "Even a reincarnated Sovereign cannot restore ten ruined halls on empty pockets. Clear the weeds from the collapsed Mystic Herb Terrace on the Sect Map and harvest your first spirit herbs.",
+        objectiveLabel: "Restore Mystic Herb Terrace Lv.1 & Harvest 2 Herbs",
         objectiveType: "harvested",
         target: 2,
         rewardInsight: 1,
@@ -42,10 +44,10 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
       },
       {
         id: "ch1_b3",
-        title: "Knocking at the Mountain Gate",
+        title: "First Hall Masters at the Broken Gate",
         narrator:
-          "Lanterns sway beside the outer arch as Lin Yue—sister of your arrogant rival Lin Feng—and Ye Wan'er of the Crimson Moon test the measure of your rising courtyard.",
-        objectiveLabel: "Recruit 1 Companion from Gate Visitors",
+          "To restore the sect's ruined halls back to their former glory under your name, you need capable companions running each hall. Lin Yue and Ye Wan'er arrive at the broken mountain arch—ready to be asked kindly or ordered by Sovereign decree.",
+        objectiveLabel: "Recruit 1 Companion from Gate Visitors to serve as a Hall Master",
         objectiveType: "recruited",
         target: 1,
         rewardInsight: 1,
@@ -53,17 +55,17 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         rewardPills: { qiPill: 1 },
         choices: [
           {
-            label: "[Immortal] Swear your mountain gate will shelter the deserving",
+            label: "[Immortal] Ask companions kindly to help rebuild Cloudpeak in harmony",
             type: "right",
             r: 8,
             d: 0,
             fame: 10,
             setFlag: "vowed_orthodox_pillar",
             outcomeText:
-              "Outer disciples whisper of your fairness—while Lin Yue watches with quiet gratitude.",
+              "Disciples and heroines alike pledge their hearts to help restore your ancient halls.",
           },
           {
-            label: "[Fated Villain] Smile kindly while turning rival disciples into pawns",
+            label: "[Fated Villain] Smile warmly while binding Hall Masters to your decree",
             type: "demon",
             r: 3,
             d: 8,
@@ -71,16 +73,16 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             influence: 8,
             setFlag: "embraced_fated_villain",
             outcomeText:
-              "Ye Wan'er laughs behind her silk fan as you wrap ambition in saintly courtesy.",
+              "Ye Wan'er laughs behind her silk fan as you turn the ruined sect into a gilded web.",
           },
           {
-            label: "[Pragmatic] Focus strictly on Spirit Stones & quiet strength",
+            label: "[Pragmatic] Assign each hall strictly by aptitude and Spirit Stone yield",
             type: "neutral",
             r: 4,
             d: 3,
             fame: 4,
             outcomeText:
-              "Neither saint nor brute—you keep your ledgers balanced and your gates selective.",
+              "Every ruined hall is matched to its sharpest overseer as Cloudpeak rises brick by brick.",
           },
         ],
       },
@@ -89,15 +91,15 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
   {
     id: "ch2_anvil_cauldron",
     chapterNum: 2,
-    title: "Chapter II · Anvil, Scroll & Qi Husk",
-    realmTheme: "Qi Condensation I · Sect Workshops",
+    title: "Chapter II · Restoring the Workshops of Old",
+    realmTheme: "Qi Condensation I · Hall Masters & Reconstruction",
     unlockSummary: "Unlocks Artifact Forging, Scroll Scribing & First Realm Ascension",
     beats: [
       {
         id: "ch2_b1",
-        title: "First Ring of the Spirit Anvil",
+        title: "Relighting the Collapsed Forge",
         narrator:
-          "Raw Spirit Copper waits in the mountain veins. Raise the Celestial Artifact Forge on your Sect Map, mine or gather ore, and hammer out your first true artifact.",
+          "Assign a companion Hall Master to oversee the ruined Celestial Artifact Forge, clear the cold slag, and hammer out your first true spirit weapon.",
         objectiveLabel: "Forge 1 Artifact in the Celestial Artifact Forge",
         objectiveType: "forged",
         target: 1,
@@ -107,9 +109,9 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
       },
       {
         id: "ch2_b2",
-        title: "Talismans in Vermilion Ink",
+        title: "Unsealing the Talisman Pavilion",
         narrator:
-          "Steel alone cannot turn an elder's ambush. Open the Scribe & Talisman Workshop and pen your first combat or utility talisman.",
+          "Appoint an overseer to restore the Scribe & Talisman Pavilion and pen your first combat or utility talisman.",
         objectiveLabel: "Scribe 1 Scroll or Talisman",
         objectiveType: "scribed",
         target: 1,
@@ -2100,6 +2102,467 @@ const DISPATCH_TEMPLATES: DispatchTemplate[] = [
       },
     ],
   },
+  {
+    id: "pop_harem_tea_rivalry",
+    title: "Frost & Fire Over Jasmine Tea",
+    subtitle: "Inner Court · Su Qingxue & Ye Wan'er",
+    category: "companion",
+    repeatable: true,
+    condition: (s) =>
+      s.companions.some((c) => c.id === "qingxue" && c.recruited) &&
+      s.companions.some((c) => c.id === "waner" && c.recruited),
+    text: () =>
+      "Passing the Inner Court veranda, you find Su Qingxue and Ye Wan'er seated across a jade tea-table. Frost rimes half the porcelain pot while crimson demon-fire keeps the other half boiling—both beauties arguing in hushed voices over whose pavilion you should visit tonight.",
+    choices: [
+      {
+        tag: "[Sovereign] Sit between them, claim both teacups, and keep both by your side tonight",
+        type: "demon",
+        r: 2,
+        d: 6,
+        qi: 95,
+        stones: 65,
+        msg: "Qingxue's ears turned pink while Wan'er purred triumphantly against your shoulder (+95 Qi, +65 Stones).",
+        setFlag: "velvet_court_truce",
+      },
+      {
+        tag: "[Warm] Praise Qingxue's sword-grace and Wan'er's devotion equally",
+        type: "right",
+        r: 6,
+        d: 1,
+        qi: 85,
+        stones: 50,
+        fame: 6,
+        msg: "Both ladies softened, pouring fragrant snow-lotus tea into your cup together (+85 Qi).",
+      },
+      {
+        tag: "[Playful] Decree a midnight Dual-Qi sparring match in the hot springs",
+        type: "neutral",
+        r: 3,
+        d: 4,
+        qi: 105,
+        stones: 45,
+        msg: "Their rivalry melted into breathless laughter behind the steaming jade screens (+105 Qi).",
+      },
+    ],
+  },
+  {
+    id: "pop_crowned_favorite_envy",
+    title: "Whispers Outside the Sovereign's Bedchamber",
+    subtitle: "Harem Court · Crowned Favorite Decree",
+    category: "companion",
+    repeatable: true,
+    condition: (s) =>
+      Boolean(s.favoriteCompanionId) &&
+      s.companions.filter((c) => c.recruited && c.gender === "female").length >= 2,
+    text: (s) => {
+      const fav = s.companions.find((c) => c.id === s.favoriteCompanionId);
+      const other = s.companions.find(
+        (c) => c.recruited && c.gender === "female" && c.id !== s.favoriteCompanionId
+      );
+      return `${other?.name ?? "One of your consorts"} intercepts you beneath the plum-blossom arch with a sultry, jealous pout—holding a jar of spiced peach wine to rival the privileges you bestowed upon your Crowned Favorite, ${fav?.name ?? "your First Consort"}.`;
+    },
+    choices: [
+      {
+        tag: "[Indulgent] Pull her behind the silk screen for a stolen kiss before returning to court",
+        type: "demon",
+        r: 1,
+        d: 6,
+        qi: 100,
+        stones: 60,
+        msg: "Her jealous pout melted into a breathless sigh against your collar (+100 Qi, +60 Stones).",
+      },
+      {
+        tag: "[Harmonious] Invite her to join you and your Crowned Favorite under the lanterns",
+        type: "right",
+        r: 6,
+        d: 2,
+        qi: 90,
+        stones: 70,
+        fame: 6,
+        msg: "The evening banquet turned warm and intoxicating as sisterly harmony returned (+90 Qi, +70 Stones).",
+      },
+      {
+        tag: "[Regal] Bestow a carved jade hairpin upon her as a token of your favor",
+        type: "neutral",
+        r: 4,
+        d: 2,
+        qi: 75,
+        stones: 80,
+        msg: "She touched the hairpin to her lips with a devoted bow (+75 Qi, +80 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_linyue_alchemy_steam",
+    title: "Fragrant Steam in the Pill Hall",
+    subtitle: "Midnight Visit · Lin Yue",
+    category: "companion",
+    speakerId: "linyue",
+    repeatable: true,
+    condition: (s) => s.companions.some((c) => c.id === "linyue" && c.recruited),
+    text: () =>
+      "Lin Yue sends a paper-crane talisman tapping against your window at midnight: 'The Nine-Turn Velvet Elixir is condensing! Come quickly—the cauldron steam is making my robes cling and my meridians tingle!'",
+    choices: [
+      {
+        tag: "[Intimate] Steady her hands from behind & absorb the rose-gold elixir mist together",
+        type: "demon",
+        r: 2,
+        d: 5,
+        qi: 115,
+        stones: 50,
+        msg: "Lin Yue leaned back against your chest, cheeks flushed crimson as warm Qi surged (+115 Qi).",
+      },
+      {
+        tag: "[Immortal] Channel calm Wood-element Qi into the tripod for a flawless batch",
+        type: "right",
+        r: 7,
+        d: 0,
+        qi: 95,
+        stones: 75,
+        fame: 5,
+        msg: "Three extra spirit pills condensed with a chime of golden light (+95 Qi, +75 Stones).",
+      },
+      {
+        tag: "[Merchant] Bottle the surplus fragrant露 for the Qingyun luxury auction",
+        type: "neutral",
+        r: 3,
+        d: 2,
+        qi: 60,
+        stones: 130,
+        msg: "Noble matrons paid handsomely for Cloudpeak's fragrant dew (+130 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_shenlian_moon_hotspring",
+    title: "Silk Veil by the Steaming Spring",
+    subtitle: "Private Invitation · Shen Lian",
+    category: "companion",
+    speakerId: "shenlian",
+    repeatable: true,
+    condition: (s) => s.companions.some((c) => c.id === "shenlian" && c.recruited),
+    text: () =>
+      "A single crimson lotus petal rests on your desk, perfumed with Shen Lian's unmistakable sandalwood scent: 'The upper jade spring is empty tonight, my Lord. Leave your guards at the gate.'",
+    choices: [
+      {
+        tag: "[Passion] Step into the steaming mist & draw her against your chest",
+        type: "demon",
+        r: 1,
+        d: 7,
+        qi: 125,
+        stones: 55,
+        msg: "Waterripples and whispered vows echoed beneath the silver pines until dawn (+125 Qi).",
+      },
+      {
+        tag: "[Refined] Listen to her zither beside the warm stone pool & circulate Dual Qi",
+        type: "right",
+        r: 6,
+        d: 1,
+        qi: 110,
+        stones: 65,
+        fame: 6,
+        msg: "Her music harmonized effortlessly with your dantian (+110 Qi, +65 Stones).",
+      },
+      {
+        tag: "[Spycraft] Review her secret ledger of Nine-Provinces noble secrets over wine",
+        type: "neutral",
+        r: 3,
+        d: 4,
+        qi: 70,
+        stones: 140,
+        msg: "Her whispered intelligence yielded immediate tribute from three merchant houses (+140 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_ancient_stele_rubbing",
+    title: "Moss-Veiled Stele of the First Patriarch",
+    subtitle: "Nine Provinces Lore · Cloudpeak Cliff",
+    category: "wilds",
+    repeatable: true,
+    condition: (s) => (s.buildings.scripture_tower ?? 0) >= 1 || s.realmIndex >= 1,
+    text: () =>
+      "While clearing ivy behind the Scripture Tower, disciples uncover a cracked basalt stele carved eight hundred years ago by Cloudpeak's founding Sovereign—recording how the Nine Provinces were sundered during the Blood-Moon War.",
+    choices: [
+      {
+        tag: "[Scholar] Transcribe the ancient Dao-script into the Sect Archive",
+        type: "right",
+        r: 7,
+        d: 0,
+        qi: 105,
+        stones: 65,
+        fame: 8,
+        msg: "Ancient breath-cadences illuminated your Scripture Tower (+105 Qi, +8 Renown).",
+      },
+      {
+        tag: "[Sovereign] Extract the hidden conqueror's seal embedded beneath the stone",
+        type: "demon",
+        r: 1,
+        d: 7,
+        qi: 95,
+        stones: 120,
+        infamy: 6,
+        msg: "The First Patriarch's secret war-seal resonated with your ambition (+95 Qi, +120 Stones).",
+      },
+      {
+        tag: "[Artisan] Sell ink rubbings of the calligraphy to Grand Sky Library scholars",
+        type: "neutral",
+        r: 3,
+        d: 2,
+        qi: 65,
+        stones: 135,
+        msg: "Imperial chroniclers paid generously for authentic Cloudpeak rubbings (+135 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_ruoxi_midnight_spar",
+    title: "Steel Sparks Beneath the Full Moon",
+    subtitle: "Midnight Arena · Bai Ruoxi",
+    category: "companion",
+    speakerId: "ruoxi",
+    repeatable: true,
+    condition: (s) => s.companions.some((c) => c.id === "ruoxi" && c.recruited),
+    text: () =>
+      "You hear the rhythmic whistle of a heavy glaive from the Martial Arena after midnight. Bai Ruoxi practices alone in a sleeveless martial vest, her skin glistening with sweat under the silver moon—waiting to see if you'll step into the ring.",
+    choices: [
+      {
+        tag: "[Dominant] Pin her glaive in three moves & claim a breathless victory kiss",
+        type: "demon",
+        r: 1,
+        d: 7,
+        qi: 120,
+        stones: 55,
+        msg: "Pinned against the arena pillar, Ruoxi tilted her chin up with a fierce, surrendered blush (+120 Qi, +55 Stones).",
+      },
+      {
+        tag: "[Martial] Exchange a hundred full-force stances to temper both your foundations",
+        type: "right",
+        r: 7,
+        d: 0,
+        qi: 135,
+        stones: 50,
+        fame: 7,
+        msg: "Resonant shockwaves cleared every bottleneck in your martial meridians (+135 Qi).",
+      },
+      {
+        tag: "[Tender] Toss her a jar of northern ice-wine & massage her sore shoulders",
+        type: "neutral",
+        r: 4,
+        d: 2,
+        qi: 95,
+        stones: 70,
+        msg: "The proud northern warrior melted under your hands with a soft sigh (+95 Qi, +70 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_qingcheng_caravan_bet",
+    title: "Velvet Ledger in the Candlelit Study",
+    subtitle: "Treasury Intrigue · Mu Qingcheng",
+    category: "companion",
+    speakerId: "qingcheng",
+    repeatable: true,
+    condition: (s) => s.companions.some((c) => c.id === "qingcheng" && c.recruited),
+    text: () =>
+      "Mu Qingcheng perches on the edge of your mahogany desk after hours, tapping a gilded abacus against your knee: 'I cornered three spirit-silk futures in Jade Harbor today, Sovereign. Guess the profit margin and I'll let you name my reward tonight~'",
+    choices: [
+      {
+        tag: "[Intimate] Sweep the ledgers aside & pull her onto your lap",
+        type: "demon",
+        r: 1,
+        d: 7,
+        qi: 115,
+        stones: 110,
+        msg: "Her golden abacus clattered to the rug as she wrapped her arms around your neck (+115 Qi, +110 Stones).",
+      },
+      {
+        tag: "[Sovereign] Reinvest half into Cloudpeak's Spirit Vein & reward her with a jade seal",
+        type: "right",
+        r: 6,
+        d: 1,
+        qi: 90,
+        stones: 145,
+        fame: 7,
+        msg: "Qingcheng beamed with pride at your long-sighted statecraft (+90 Qi, +145 Stones).",
+      },
+      {
+        tag: "[Shrewd] Liquidate the entire futures position for immediate Spirit Stones",
+        type: "neutral",
+        r: 2,
+        d: 3,
+        qi: 60,
+        stones: 185,
+        msg: "Silver chests rolled through the Mountain Gate before sunrise (+185 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_pavilion_lantern_banquet",
+    title: "Mooncake & Lotus Wine on the Lake",
+    subtitle: "Seasonal Festival · Crimson-Jade Pavilion",
+    category: "companion",
+    repeatable: true,
+    condition: (s) => s.companions.filter((c) => c.recruited && c.gender === "female").length >= 3,
+    text: () =>
+      "Your inner-court ladies have moored a painted dragon-boat in the center of the Spirit Lotus Pond, hanging red silk lanterns from the eaves and calling for you to join their moonlit banquet.",
+    choices: [
+      {
+        tag: "[Emperor] Recline among silk cushions while each consort offers you a cup lip-to-lip",
+        type: "demon",
+        r: 2,
+        d: 8,
+        qi: 145,
+        stones: 75,
+        setFlag: "velvet_court_truce",
+        msg: "Sweet wine, soft laughter, and fluttering silk sleeves turned the pond into an immortal paradise (+145 Qi).",
+      },
+      {
+        tag: "[Harmonious] Compose a poem honoring each maiden's grace beneath the silver moon",
+        type: "right",
+        r: 8,
+        d: 0,
+        qi: 125,
+        stones: 85,
+        fame: 10,
+        setFlag: "velvet_court_truce",
+        msg: "Every lady treasured your verse in her private chamber (+125 Qi, +85 Stones, +10 Renown).",
+      },
+      {
+        tag: "[Playful] Release a hundred glowing wish-lanterns across the water together",
+        type: "neutral",
+        r: 5,
+        d: 3,
+        qi: 115,
+        stones: 90,
+        msg: "Golden lantern reflections danced across the water until dawn (+115 Qi, +90 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_domain_maiden_tribute",
+    title: "Perfumed Palanquin from a Vassal Realm",
+    subtitle: "Domain Sovereign · Cross-Realm Envoy",
+    category: "companion",
+    repeatable: true,
+    condition: (s) => Object.keys(s.realmStatus ?? {}).length >= 1,
+    text: (s) => {
+      const maiden = s.companions.find((c) => c.staysInDomain && c.recruited);
+      return `${maiden?.name ?? "One of your allied Domain Rulers"} dispatches a gilded palanquin bearing tribute chests and a private jade voice-slip that plays only when pressed against your ear: 'My realm is peaceful, yet my throne feels cold without your shadow...'`;
+    },
+    choices: [
+      {
+        tag: "[Sovereign] Send back a warm Qi-imprinted talisman promising a private visit tonight",
+        type: "demon",
+        r: 2,
+        d: 6,
+        qi: 120,
+        stones: 130,
+        msg: "Her delighted reply arrived within the hour alongside an extra chest of stones (+120 Qi, +130 Stones).",
+      },
+      {
+        tag: "[Righteous] Bestow Cloudpeak protective wards upon her border garrisons",
+        type: "right",
+        r: 8,
+        d: 0,
+        qi: 105,
+        stones: 115,
+        fame: 10,
+        msg: "Allied realms praised your unwavering covenant (+105 Qi, +115 Stones, +10 Renown).",
+      },
+      {
+        tag: "[Treasury] Deposit the realm tribute directly into the Spirit Vein array",
+        type: "neutral",
+        r: 3,
+        d: 2,
+        qi: 85,
+        stones: 165,
+        msg: "Vassal tribute enriched your mountain coffers (+85 Qi, +165 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_spirit_beast_tide_warning",
+    title: "Howls Along the Crimson Gorge Border",
+    subtitle: "Frontier Defense · Cloudpeak Watch",
+    category: "wilds",
+    repeatable: true,
+    condition: (s) => s.realmIndex >= 1,
+    text: () =>
+      "Watchtower bells chime at dusk—a migrating pack of Iron-Back Spirit Wolves is fleeing a deeper mountain tremor and pressing against Cloudpeak's outer timber palisades.",
+    choices: [
+      {
+        tag: "[Vanguard] Lead your party out the gate to cull the alpha & harvest cores",
+        type: "right",
+        r: 8,
+        d: 0,
+        qi: 100,
+        stones: 95,
+        fame: 9,
+        msg: "Your swift strike scattered the pack and secured prime beast cores (+100 Qi, +95 Stones).",
+      },
+      {
+        tag: "[Heavenly Demon] Unleash a Blood-Siphon formation to devour the pack's vitality",
+        type: "demon",
+        r: 0,
+        d: 9,
+        qi: 150,
+        stones: 70,
+        infamy: 8,
+        msg: "Crimson mist funneled straight into your dantian as the pack fled in terror (+150 Qi).",
+      },
+      {
+        tag: "[Tactical] Funnel the stampede toward a rival clan's illegal mining camp",
+        type: "neutral",
+        r: 1,
+        d: 6,
+        qi: 80,
+        stones: 135,
+        msg: "The wolves wrecked the rival camp while your disciples salvaged the ore (+135 Stones).",
+      },
+    ],
+  },
+  {
+    id: "pop_sword_washing_assembly",
+    title: "Envoys of the Sword-Washing Assembly",
+    subtitle: "Nine Provinces Summit · Grand Gate",
+    category: "sect",
+    repeatable: true,
+    condition: (s) => s.realmIndex >= 3,
+    text: () =>
+      "Young sword-prodigies from three neighboring valleys arrive at your Grand Mountain Gate to witness Cloudpeak's rising prestige and request pointers from your inner pavilion.",
+    choices: [
+      {
+        tag: "[Immortal] Demonstrate a single transcendent sword-intent wave that leaves them enlightened",
+        type: "right",
+        r: 10,
+        d: 0,
+        qi: 130,
+        stones: 90,
+        fame: 14,
+        msg: "The visiting prodigies bowed to the ground and left generous gifts (+130 Qi, +14 Renown).",
+      },
+      {
+        tag: "[Fated Villain] Crush their lead champion in one breath & demand his sect's manuals",
+        type: "demon",
+        r: 1,
+        d: 10,
+        qi: 120,
+        stones: 155,
+        infamy: 12,
+        msg: "None dared lift their eyes as they surrendered their wagered treasures (+155 Stones).",
+      },
+      {
+        tag: "[Host] Charge admission to the Martial Arena gallery & sell Cloudpeak talismans",
+        type: "neutral",
+        r: 4,
+        d: 3,
+        qi: 85,
+        stones: 170,
+        msg: "Your workshop sold out of talismans in a single afternoon (+170 Stones).",
+      },
+    ],
+  },
 ];
 
 export const REALM_UNLOCK_ROADMAP: {
@@ -2283,9 +2746,264 @@ export interface ActiveBondCommission {
   stepTitle: string;
   stepPrompt: string;
   stageNum: number;
+  totalStages: number;
   canComplete: boolean;
   rewardText: string;
   category: "forge" | "scrolls" | "alchemy" | "other";
+}
+
+const HALL_DISPLAY_NAMES: Record<string, string> = {
+  spirit_vein: "Spirit Vein Pavilion",
+  herb_terrace: "Mystic Herb Terrace",
+  alchemy_hall: "Nine-Tripod Alchemy Hall",
+  scripture_tower: "Scripture & Technique Tower",
+  martial_arena: "Celestial Martial Arena",
+  jade_pavilion: "Crimson-Jade Inner Pavilion",
+  shadow_hall: "Shadow Intelligence Hall",
+  grand_gate: "Grand Sect Mountain Gate",
+  artifact_forge: "Celestial Artifact Forge",
+  talisman_pavilion: "Scribe & Talisman Workshop",
+};
+
+/**
+ * Returns the full 5-Chapter Personal Story Progression Questline for any companion.
+ * Chapters cover:
+ *   I. Arrival & First Footing at Ruined Cloudpeak
+ *   II. Duty & Stewardship in the Restored Halls (Unlocks First Kiss readiness at 5♥)
+ *   III. Courtyard Bonds, Friends & Rivals (Unlocks Bedchamber Tryst readiness at 7♥)
+ *   IV. Shadows of the Past & Personal Crisis (Unlocks Formal Elevation at 8♥)
+ *   V. Red-Thread Sovereign Covenant
+ */
+export function getCompanionBondQuest(
+  companion: Companion,
+  state?: GameState
+): CompanionBondQuestDef {
+  const baseDef = COMPANION_BOND_QUESTS.find((q) => q.companionId === companion.id);
+  const isMale = companion.gender === "male";
+  const fav = companion.favoriteThings?.[0] ?? "spirit tea";
+  const peeve = companion.petPeeves?.[0] ?? "arrogant sect elders";
+  const quirk =
+    companion.spicyQuirk ??
+    (isMale
+      ? "He grips his hilt with steady martial resolve."
+      : "Her lashes tremble softly whenever you step within arm's reach.");
+
+  // Resolve named ally & rival from roster for Chapter III (Courtyard Bonds & Friction)
+  const allyComp = state?.companions.find((c) => companion.likes.includes(c.id));
+  const rivalComp = state?.companions.find((c) => companion.dislikes.includes(c.id));
+  const allyName = allyComp?.name ?? "Lin Yue";
+  const rivalName = rivalComp?.name ?? "Ye Wan'er";
+
+  // Check assigned hall if any
+  const assignedHallEntry = Object.entries(state?.buildingMasters ?? {}).find(
+    ([, m]) => m?.companionId === companion.id
+  );
+  const assignedHallName = assignedHallEntry?.[0]
+    ? HALL_DISPLAY_NAMES[assignedHallEntry[0]] ?? "Sect Pavilion"
+    : companion.combatRole === "Vanguard"
+    ? "Celestial Martial Arena"
+    : companion.combatRole === "Tactician"
+    ? "Scripture & Shadow Halls"
+    : "Mystic Herb & Alchemy Terraces";
+
+  if (baseDef) {
+    // Normalize existing 3 bespoke steps to slow-burn stat gains and append Chapters IV & V
+    // so every bespoke companion also has a complete 5-stage saga!
+    const tunedBaseSteps: CompanionBondStepDef[] = baseDef.steps.map((s, idx) => ({
+      ...s,
+      chapterTheme: idx === 0 ? "arrival" : idx === 1 ? "duty" : "crisis",
+      reqAffection: idx === 0 ? 20 : idx === 1 ? 34 : 60,
+      reqTrust: idx === 0 ? 18 : idx === 1 ? 26 : 48,
+      affGain: idx === 0 ? 4 : idx === 1 ? 5 : 6,
+      trustGain: idx === 0 ? 4 : idx === 1 ? 4 : 5,
+      aweGain: idx === 0 ? 2 : idx === 1 ? 3 : 4,
+    }));
+
+    const step3Courtyard: CompanionBondStepDef = {
+      id: `${companion.id}_q_courtyard`,
+      title: `III. Courtyard Friction & ${allyName}'s Counsel`,
+      chapterTheme: "courtyard",
+      storyPrompt: `${companion.name} is finding ${isMale ? "his" : "her"} footing among the other disciples—warming to ${allyName} while clashing with ${rivalName}'s habits. Share 80 Spirit Stones and 2 Spirit Grass over an evening courtyard mediation so ${companion.name} truly feels at home in Cloudpeak.`,
+      completionReply: isMale
+        ? `*${companion.name} clinks his cup against yours after settling the dispute with ${rivalName}.* "A sect where brothers and sisters actually watch each other's backs... You've built more than stone halls here, Sovereign."`
+        : `*${companion.name} exhales softly as the courtyard lanterns glow, leaning closer to your sleeve.* *${quirk}* "Between ${allyName}'s kindness and your steady hand over ${rivalName}, this mountain finally feels like my real home."`,
+      innerThought: isMale
+        ? "No matter how many experts gather under Cloudpeak, his word holds us together."
+        : "He didn't just give me a roof—he gave me a place beside his heart.",
+      reqAffection: 46,
+      reqTrust: 36,
+      reqStones: 80,
+      reqHerbs: { grass: 2 },
+      rewardInsight: 1,
+      rewardStones: 135,
+      affGain: 5,
+      trustGain: 5,
+      aweGain: 3,
+    };
+
+    const step5Covenant: CompanionBondStepDef = {
+      id: `${companion.id}_q_covenant`,
+      title: isMale
+        ? "V. Eternal Banner of the Risen Peak"
+        : "V. Red-Thread Covenant Under Ten-Thousand Lanterns",
+      chapterTheme: "covenant",
+      storyPrompt: isMale
+        ? `At 74+ Brotherhood and 62+ Trust, forge a final blood-and-spirit oath with ${companion.name} (160 Spirit Stones & 1 Spirit Qi Pill) as Cloudpeak's halls stand fully restored.`
+        : `At 74+ Affection and 62+ Trust, bring 160 Spirit Stones and 1 Velvet Lotus Incense (or Spirit Qi Pill) to seal your Red-Thread Covenant with ${companion.name} beneath the restored eaves of Cloudpeak.`,
+      completionReply: isMale
+        ? `*${companion.name} kneels on one knee before the risen sect banner, blade across his palms.* "When I first walked through your ruined gate, I only hoped for a fair fight. Now my life, my blade, and my name belong to Cloudpeak forever!"`
+        : `*${companion.name} presses her palm over your heart as lantern light dances across her eyes.* *${quirk}* "From the day I stepped into your mossy ruins to tonight beneath these golden eaves—every step of my Dao led me into your arms, my Sovereign."`,
+      innerThought: isMale
+        ? "Through ten thousand tribulations, this brotherhood is unbreakable."
+        : "Body, meridian, and soul—I am his across every lifetime.",
+      reqAffection: 74,
+      reqTrust: 62,
+      reqStones: 160,
+      reqPills: 1,
+      rewardInsight: 2,
+      rewardStones: 280,
+      affGain: 6,
+      trustGain: 6,
+      aweGain: 5,
+      setFlag: `covenant_${companion.id}_complete`,
+    };
+
+    return {
+      ...baseDef,
+      steps: [
+        tunedBaseSteps[0],
+        tunedBaseSteps[1],
+        step3Courtyard,
+        {
+          ...tunedBaseSteps[2],
+          title: tunedBaseSteps[2].title.replace(/^III\./, "IV."),
+        },
+        step5Covenant,
+      ],
+    };
+  }
+
+  // Dynamic 5-Stage Personal Saga for all other companions in the 46-character roster
+  const steps: CompanionBondStepDef[] = [
+    {
+      id: `${companion.id}_s1_arrival`,
+      title: `I. Footsteps in the Ruined Courtyard`,
+      chapterTheme: "arrival",
+      storyPrompt: `${companion.name} (${companion.title}) has only recently settled into Cloudpeak's recovering quarters. Prepare ${isMale ? "his" : "her"} residence with 50 Spirit Stones and 2 Spirit Grass so ${isMale ? "he" : "she"} knows your sect honors its own.`,
+      completionReply: isMale
+        ? `*${companion.name} surveys the repaired timber and fresh spirit mats with a slow nod.* "Most patriarchs treat newcomers like expendable pawns. You actually care how your vanguard lives, Brother."`
+        : `*${companion.name} runs her fingers along the freshly swept lattice window, a soft warmth softening her gaze.* *${quirk}* "I expected a cold, crumbling ruin when I arrived... Thank you for making a place for me beside you, Sovereign."`,
+      innerThought: isMale
+        ? "This Sovereign leads with action, not empty bragging."
+        : "Perhaps coming to Cloudpeak was the luckiest turn of my fate.",
+      reqAffection: 20,
+      reqTrust: 18,
+      reqStones: 50,
+      reqHerbs: { grass: 2 },
+      rewardInsight: 1,
+      rewardStones: 80,
+      affGain: 4,
+      trustGain: 4,
+      aweGain: 2,
+    },
+    {
+      id: `${companion.id}_s2_duty`,
+      title: `II. Stewardship of the ${assignedHallName}`,
+      chapterTheme: "duty",
+      storyPrompt: `As ${companion.sectRole}, ${companion.name} is working late to restore the ${assignedHallName}. Deliver 1 Spirit Qi Pill and 75 Spirit Stones to support ${isMale ? "his" : "her"} hall duties and prove your trust.`,
+      completionReply: isMale
+        ? `*${companion.name} catches the elixir vial and grins.* "With your backing, the ${assignedHallName} is running twice as fast. Say the word and I'll push our output even higher!"`
+        : `*${companion.name} accepts the warm elixir as lantern light flickers across the ${assignedHallName}.* *${quirk}* "Working under your banner doesn't feel like a chore when you come check on me yourself..."`,
+      innerThought: isMale
+        ? "Serving a leader who notices hard work makes every drop of sweat worthwhile."
+        : "Whenever he visits my hall, my heart beats faster than my Qi.",
+      reqAffection: 34,
+      reqTrust: 26,
+      reqStones: 75,
+      reqPills: 1,
+      rewardInsight: 1,
+      rewardStones: 115,
+      affGain: 5,
+      trustGain: 4,
+      aweGain: 3,
+    },
+    {
+      id: `${companion.id}_s3_courtyard`,
+      title: `III. Between ${allyName} & ${rivalName}`,
+      chapterTheme: "courtyard",
+      storyPrompt: `Living inside the sect means navigating other strong personalities: ${companion.name} enjoys sharing ${fav} with ${allyName}, but bristles at ${rivalName} and ${peeve}. Bring 1 Jade Lotus and 95 Spirit Stones to host a private reconciliation tea.`,
+      completionReply: isMale
+        ? `*${companion.name} laughs after clearing the air.* "You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!"`
+        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper anymore—so long as you keep saving your warmest smile for me."`,
+      innerThought: isMale
+        ? "He commands both strength and wisdom."
+        : "I'm not just a guest in his sect anymore; I want to be the one closest to him.",
+      reqAffection: 46,
+      reqTrust: 36,
+      reqStones: 95,
+      reqHerbs: { lotus: 1 },
+      rewardInsight: 1,
+      rewardStones: 145,
+      affGain: 5,
+      trustGain: 5,
+      aweGain: 3,
+    },
+    {
+      id: `${companion.id}_s4_crisis`,
+      title: `IV. Severing Shadows of the Past`,
+      chapterTheme: "crisis",
+      storyPrompt: `Old troubles from ${companion.name}'s past (${companion.backstory ? companion.backstory.slice(0, 90) + "..." : companion.bio.slice(0, 90) + "..."}) resurface at the mountain gate. Stand with ${isMale ? "him" : "her"} at 300+ Party Power and provide 125 Spirit Stones to settle the score permanently.`,
+      completionReply: isMale
+        ? `*${companion.name} sheathes his weapon as the last remnants of his old grievance scatter into the mountain mist.* "For years I carried that weight alone. Today, you helped me bury it for good, Brother!"`
+        : `*${companion.name} steps straight into your embrace, hiding her flushed face against your collar as the crisis passes.* *${quirk}* "No one has ever protected me like that without demanding a price... My heart is yours, Sovereign."`,
+      innerThought: isMale
+        ? "My past is dead; my future belongs to Cloudpeak's Sovereign."
+        : "Every wall around my heart just crumbled completely.",
+      reqAffection: 60,
+      reqTrust: 48,
+      reqPower: 300,
+      reqStones: 125,
+      rewardInsight: 2,
+      rewardStones: 200,
+      affGain: 6,
+      trustGain: 5,
+      aweGain: 4,
+      setFlag: `bond_${companion.id}_complete`,
+    },
+    {
+      id: `${companion.id}_s5_covenant`,
+      title: isMale
+        ? `V. Sworn Pillar of Cloudpeak`
+        : `V. Red-Thread Vow Behind Crimson Silk`,
+      chapterTheme: "covenant",
+      storyPrompt: isMale
+        ? `At 74+ Brotherhood and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to toast ${companion.name}'s unbreakable place at the summit of your restored sect.`
+        : `At 74+ Affection and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to seal an intimate, lifelong vow with ${companion.name} in the Crimson-Jade Pavilion.`,
+      completionReply: isMale
+        ? `*${companion.name} drains the crimson spirit wine and clasps your forearm with fierce pride.* "Let the Nine Heavens send whatever tribulations they dare—we'll break them together!"`
+        : `*${companion.name} tilts her chin up for a slow, breathless kiss beneath the crimson silk lanterns.* *${quirk}* "You rebuilt this sect from ruins, and you rebuilt my life along with it. Keep me beside you forever, my Lord."`,
+      innerThought: isMale
+        ? "One banner, one brotherhood, for ten thousand years."
+        : "Nothing in the three thousand worlds could part me from him now.",
+      reqAffection: 74,
+      reqTrust: 62,
+      reqStones: 160,
+      reqHerbs: { orchid: 1 },
+      rewardInsight: 2,
+      rewardStones: 280,
+      affGain: 6,
+      trustGain: 6,
+      aweGain: 5,
+      setFlag: `covenant_${companion.id}_complete`,
+    },
+  ];
+
+  return {
+    companionId: companion.id,
+    title: `Chronicle of the ${companion.title}`,
+    subtitle: `${companion.sectRole} · 5-Chapter Personal Saga`,
+    steps,
+  };
 }
 
 export function getActiveBondCommissions(
@@ -2298,11 +3016,11 @@ export function getActiveBondCommissions(
   );
   const results: ActiveBondCommission[] = [];
 
-  for (const q of COMPANION_BOND_QUESTS) {
-    const comp = state.companions.find((c) => c.id === q.companionId);
-    if (!comp || !comp.recruited || comp.staysInDomain) continue;
-    const stage = state.companionQuests?.[q.companionId] ?? 0;
-    if (stage >= 3) continue;
+  for (const comp of state.companions) {
+    if (!comp.recruited || comp.staysInDomain) continue;
+    const q = getCompanionBondQuest(comp, state);
+    const stage = state.companionQuests?.[comp.id] ?? 0;
+    if (stage >= q.steps.length) continue;
     const step = q.steps[stage];
     if (!step) continue;
 
@@ -2357,8 +3075,9 @@ export function getActiveBondCommissions(
       stepTitle: step.title,
       stepPrompt: step.storyPrompt,
       stageNum: stage + 1,
+      totalStages: q.steps.length,
       canComplete: met,
-      rewardText: `+${step.rewardInsight} Dao Insight · +${step.rewardStones} Stones · +${step.affGain} Aff`,
+      rewardText: `+${step.rewardInsight} Dao Insight · +${step.rewardStones} Stones · +${step.affGain} Aff · +${step.trustGain} Trust`,
       category,
     });
   }

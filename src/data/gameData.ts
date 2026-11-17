@@ -44,15 +44,22 @@ export {
 } from "./companionsRoster";
 export {
   STORY_FLAG_META,
+  COMPANION_GIFT_CATALOG,
+  getCompanionCourtingProfile,
+  evaluateTailoredGift,
   getGuidedDialogueTopics,
+  getDynamicConversationBeat,
   getCompanionMilestones,
   getPavilionGuidedChoices,
   checkOptionRequirements,
   getFlagDisplayName,
+  generateProactiveReachOut,
 } from "./guidedDialogue";
+export type { TailoredGiftKey, CompanionCourtingProfile } from "./guidedDialogue";
 
 import { ACTION_TUNING } from "./timedActions";
 import { normalizePlot } from "./garden";
+import { computeAllHallMasterBonuses } from "./sectBuildings";
 
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
 
@@ -421,9 +428,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "spirit_vein",
     name: "Spirit Vein Pavilion",
     category: "Resource",
-    desc: "Channels subterranean spirit veins into steady Spirit Stones and denser ambient Qi.",
+    desc: "Ancient dragon-vein altar beneath Cloudpeak's ruins. Restoring its arrays channels steady Spirit Stones and denser ambient Qi.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `+${(lvl * 0.45).toFixed(1)} Stones/s · +${lvl * 15}% Passive Qi`,
+      lvl === 0 ? "In Ruins (Unawakened)" : `+${(lvl * 0.45).toFixed(1)} Stones/s · +${lvl * 15}% Passive Qi`,
     baseCostStones: 25,
     costMult: 1.65,
     maxLevel: 15,
@@ -432,9 +439,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "herb_terrace",
     name: "Mystic Herb Terrace",
     category: "Resource",
-    desc: "Nurtures your spirit garden with morning dew, speeding growth and boosting harvest yields.",
+    desc: "Overgrown ancestral terraces irrigated by mountain mist. Restoring them speeds growth and boosts harvest yields.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `-${Math.min(55, lvl * 6)}% Grow Time · +${lvl * 12}% Double Yield`,
+      lvl === 0 ? "In Ruins" : `-${Math.min(55, lvl * 6)}% Grow Time · +${lvl * 12}% Double Yield`,
     baseCostStones: 30,
     costMult: 1.65,
     maxLevel: 12,
@@ -443,9 +450,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "alchemy_hall",
     name: "Nine-Tripod Alchemy Hall",
     category: "Arcane",
-    desc: "Unlocks advanced elixirs, aphrodisiac incense, and tribulation pills.",
+    desc: "Shattered bronze cauldrons over an ancient earth-fire vein. Restoring the hall unlocks supreme elixirs and incense.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `Tier ${Math.min(4, 1 + Math.floor(lvl / 2))} Pills Unlocked`,
+      lvl === 0 ? "In Ruins" : `Tier ${Math.min(4, 1 + Math.floor(lvl / 2))} Pills Unlocked`,
     baseCostStones: 40,
     costMult: 1.75,
     maxLevel: 12,
@@ -454,9 +461,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "scripture_tower",
     name: "Scripture & Technique Tower",
     category: "Arcane",
-    desc: "Houses ancient jade slips and forbidden manuals, unlocking supreme Cultivation Techniques.",
+    desc: "Collapsed seven-story pagoda of buried jade slips and forbidden manuals. Rebuilding it unlocks ancient Cultivation Canons.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `Tier ${lvl} Techniques · +${lvl * 10}% Tap Qi`,
+      lvl === 0 ? "In Ruins" : `Tier ${lvl} Techniques · +${lvl * 10}% Tap Qi`,
     baseCostStones: 45,
     costMult: 1.8,
     maxLevel: 12,
@@ -465,9 +472,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "martial_arena",
     name: "Celestial Martial Arena",
     category: "Martial",
-    desc: "Drills your party and accelerates companion training expeditions.",
+    desc: "Sword-scarred flagstones of the old sect's grand drill court. Restoring it tempers your vanguard and speeds expeditions.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `+${lvl * 45} Party Power · -${Math.min(50, lvl * 5)}% Mission Time`,
+      lvl === 0 ? "In Ruins" : `+${lvl * 45} Party Power · -${Math.min(50, lvl * 5)}% Mission Time`,
     baseCostStones: 45,
     costMult: 1.7,
     maxLevel: 15,
@@ -476,9 +483,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "jade_pavilion",
     name: "Crimson-Jade Inner Pavilion",
     category: "Social",
-    desc: "Luxurious private quarters that deepen companion romance and passive dual-cultivation harmony.",
+    desc: "Secluded silk-and-lantern chambers overlooking the misted cliffside. Restoring it deepens consort bonds and dual-cultivation aura.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `+${lvl * 2} Romance Gain · +${lvl * 8}% Companion Aura`,
+      lvl === 0 ? "In Ruins" : `+${lvl * 2} Romance Gain · +${lvl * 8}% Companion Aura`,
     baseCostStones: 55,
     costMult: 1.75,
     maxLevel: 12,
@@ -487,9 +494,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "shadow_hall",
     name: "Shadow Intelligence Hall",
     category: "Social",
-    desc: "Networks of informants that amplify political influence, frame rivals, and boost raid loot.",
+    desc: "Hidden subterranean vault of cipher ledgers and spy owls. Restoring it expands your informant web and raid plunder.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `+${lvl * 15}% Raid Spoils · +${lvl * 2} Influence/Raid`,
+      lvl === 0 ? "In Ruins" : `+${lvl * 15}% Raid Spoils · +${lvl * 2} Influence/Raid`,
     baseCostStones: 65,
     costMult: 1.8,
     maxLevel: 12,
@@ -498,9 +505,9 @@ export const BUILDINGS: BuildingDef[] = [
     id: "grand_gate",
     name: "Grand Sect Mountain Gate",
     category: "Martial",
-    desc: "Projects your sect's majesty across the Nine Provinces and opens portals to higher Realms.",
+    desc: "Vine-draped stone archway bearing the broken plaque of Cloudpeak Sect. Raising it anew projects your name across the Nine Provinces.",
     effectSummary: (lvl) =>
-      lvl === 0 ? "Not built" : `Realm Gate Lv.${lvl} · +${lvl * 15}% Fame & Dread`,
+      lvl === 0 ? "Weathered Arch (Lv.0)" : `Restored Gate Lv.${lvl} · +${lvl * 15}% Fame & Dread`,
     baseCostStones: 70,
     costMult: 1.85,
     maxLevel: 10,
@@ -509,10 +516,10 @@ export const BUILDINGS: BuildingDef[] = [
     id: "artifact_forge",
     name: "Celestial Artifact Forge",
     category: "Martial",
-    desc: "Dedicated smithing hall housing your spirit anvil. Upgrading unlocks Tier 1–5 Weapons, Robes, and Treasures.",
+    desc: "Dormant star-iron smithy where ancient sect elders forged spirit blades. Restoring it unlocks Tier 1–5 Weapons, Robes, and Treasures.",
     effectSummary: (lvl) =>
       lvl === 0
-        ? "Tier I Starter Gear"
+        ? "Dormant Anvil (Tier I)"
         : `Tier ${Math.min(5, lvl + 1)} Recipes · +${lvl * 4}% Rare Quality`,
     baseCostStones: 40,
     costMult: 1.75,
@@ -522,10 +529,10 @@ export const BUILDINGS: BuildingDef[] = [
     id: "talisman_pavilion",
     name: "Scribe & Talisman Workshop",
     category: "Arcane",
-    desc: "Dedicated ink-and-jade workshop for scribing Combat Scrolls, Breakthrough Wards, and Companion Manuals.",
+    desc: "Misted ink-and-jade pavilion of weathered runic tables. Restoring it unlocks higher-tier Combat Scrolls and Breakthrough Wards.",
     effectSummary: (lvl) =>
       lvl === 0
-        ? "Tier I Talismans"
+        ? "Weathered Desk (Tier I)"
         : `Tier ${Math.min(4, lvl + 1)} Scrolls · +${lvl * 5}% Ink Save`,
     baseCostStones: 42,
     costMult: 1.75,
@@ -1328,11 +1335,11 @@ export const DIALOGUE_TOPICS: Record<
         },
         {
           tone: "charm",
-          label: "Swap stories & tease him about sect rumors",
-          prompt: "Half the outer disciples say you've been lingering near the inner pavilion lately. Don't tell me a cold warrior's heart finally stirred?",
-          localReply: "Tch—don't believe every tavern whisper! Worry about your own crowded courtyard before teasing mine.",
-          localThought: "How did he notice that so quickly?",
-          deltas: { affection: 5, trust: 4 },
+          label: "Swap tavern legends & tease him over spirit liquor",
+          prompt: "Half the outer camp swears you once broke three stone tables arm-wrestling a merchant caravan. Tell me the real story over this jar.",
+          localReply: "*He bursts out laughing and nearly spills his cup.* Who told you that?! Fine—pour another round and I'll tell you how I sent their strongest captain flying through the door!",
+          localThought: "Good wine, loud laughter, and a brother who has my back.",
+          deltas: { affection: 5, trust: 5 },
         },
         {
           tone: "villain",
@@ -1378,7 +1385,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_meditate",
       title: "Morning Qi Circulation",
-      desc: "Meditate 5 times to stabilize your dantian.",
+      desc: "Meditate 5 times at the Cave Abode to stabilize your dantian.",
       action: "meditate",
       target: 5,
       progress: 0,
@@ -1389,8 +1396,8 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_harvest",
-      title: "Spirit Garden Tend",
-      desc: "Harvest 2 spirit herbs from your garden.",
+      title: "Spirit Garden Dew-Harvest",
+      desc: "Harvest 2 mature spirit herbs from your terrace plots.",
       action: "harvest",
       target: 2,
       progress: 0,
@@ -1402,7 +1409,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_chat",
       title: "Heart-to-Heart Pavilion",
-      desc: "Converse with companions 2 times.",
+      desc: "Converse with your companions 2 times in their quarters.",
       action: "chat",
       target: 2,
       progress: 0,
@@ -1413,8 +1420,8 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_expedition",
-      title: "Sect Authority",
-      desc: "Complete a training mission, grove, or realm raid.",
+      title: "Sect Vanguard Authority",
+      desc: "Complete a training mission, secret grove, or realm raid.",
       action: "combat",
       target: 1,
       progress: 0,
@@ -1425,7 +1432,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_gather",
-      title: "Wilds Stockpile",
+      title: "Nine-Peaks Resource Stockpile",
       desc: "Complete 6 resource gathering cycles in Mining, Logging, or Hunting.",
       action: "gather",
       target: 6,
@@ -1437,7 +1444,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_forge",
-      title: "Hammer & Anvil",
+      title: "Celestial Hammer & Anvil",
       desc: "Forge 1 artifact at the Celestial Artifact Forge.",
       action: "forge",
       target: 1,
@@ -1449,8 +1456,8 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_scribe",
-      title: "Vermilion Talisman",
-      desc: "Scribe 1 scroll or talisman in the Workshop.",
+      title: "Vermilion Talisman Brush",
+      desc: "Scribe 1 scroll or talisman in the Scribe Workshop.",
       action: "scribe",
       target: 1,
       progress: 0,
@@ -1461,8 +1468,8 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     },
     {
       id: "q_brew",
-      title: "Cauldron Smoke",
-      desc: "Refine 2 pills or incense in the Alchemy Hall.",
+      title: "Nine-Tripod Cauldron Smoke",
+      desc: "Refine 2 pills or lotus incense in the Alchemy Hall.",
       action: "brew",
       target: 2,
       progress: 0,
@@ -1471,15 +1478,116 @@ export function createDailyQuests(day = 1): DailyQuest[] {
       rewardQiPct: 24,
       rewardFame: 10,
     },
+    {
+      id: "q_meditate_deep",
+      title: "Starlight Meridian Tempering",
+      desc: "Meditate 8 times to cycle pure astral Qi through your twelve meridians.",
+      action: "meditate",
+      target: 8,
+      progress: 0,
+      claimed: false,
+      rewardStones: 55,
+      rewardQiPct: 26,
+      rewardFame: 8,
+    },
+    {
+      id: "q_chat_harem",
+      title: "Crimson-Jade Court Rounds",
+      desc: "Visit and converse with companions 3 times to keep inner-court harmony high.",
+      action: "chat",
+      target: 3,
+      progress: 0,
+      claimed: false,
+      rewardStones: 68,
+      rewardQiPct: 24,
+      rewardFame: 11,
+    },
+    {
+      id: "q_harvest_bounty",
+      title: "Apothecary Herb Tribute",
+      desc: "Harvest 3 spirit herbs for Shen Lian's pill cauldrons.",
+      action: "harvest",
+      target: 3,
+      progress: 0,
+      claimed: false,
+      rewardStones: 72,
+      rewardQiPct: 24,
+      rewardFame: 9,
+    },
+    {
+      id: "q_combat_double",
+      title: "Pacify the Outer Ridges",
+      desc: "Triumph in 2 martial expeditions, Secret Groves, or Realm battles.",
+      action: "combat",
+      target: 2,
+      progress: 0,
+      claimed: false,
+      rewardStones: 115,
+      rewardQiPct: 35,
+      rewardFame: 18,
+    },
+    {
+      id: "q_gather_deep",
+      title: "Deep-Vein Caravan Supply",
+      desc: "Complete 10 gathering cycles across the mountain mines, woods, or hunting grounds.",
+      action: "gather",
+      target: 10,
+      progress: 0,
+      claimed: false,
+      rewardStones: 88,
+      rewardQiPct: 28,
+      rewardFame: 12,
+    },
+    {
+      id: "q_forge_master",
+      title: "Armoring the Inner Vanguard",
+      desc: "Forge 2 weapons, robes, or treasures in the Celestial Forge.",
+      action: "forge",
+      target: 2,
+      progress: 0,
+      claimed: false,
+      rewardStones: 125,
+      rewardQiPct: 30,
+      rewardFame: 16,
+    },
+    {
+      id: "q_scribe_array",
+      title: "Sealing the Mountain Wards",
+      desc: "Scribe 2 talismans or battle scrolls to reinforce Cloudpeak's perimeter.",
+      action: "scribe",
+      target: 2,
+      progress: 0,
+      claimed: false,
+      rewardStones: 98,
+      rewardQiPct: 28,
+      rewardFame: 14,
+    },
+    {
+      id: "q_brew_feast",
+      title: "Fragrant Elixir Batch",
+      desc: "Refine 3 pills or incense cones in the Nine-Tripod Alchemy Hall.",
+      action: "brew",
+      target: 3,
+      progress: 0,
+      claimed: false,
+      rewardStones: 95,
+      rewardQiPct: 28,
+      rewardFame: 14,
+    },
   ];
 
   if (day <= 1) {
     return [pool[0], pool[1], pool[2], pool[3]];
   }
-  const startIdx = (day * 2) % pool.length;
+  const startIdx = (day * 3) % pool.length;
   const picked: DailyQuest[] = [];
-  for (let i = 0; i < 4; i++) {
-    picked.push(pool[(startIdx + i) % pool.length]);
+  const usedActions = new Set<string>();
+  for (let i = 0; i < pool.length && picked.length < 4; i++) {
+    const candidate = pool[(startIdx + i) % pool.length];
+    if (!usedActions.has(candidate.action)) {
+      usedActions.add(candidate.action);
+      picked.push(candidate);
+    }
   }
   return picked;
 }
@@ -1613,7 +1721,7 @@ export function defaultState(): GameState {
     plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false, level: 0 })),
     activeEvent: null,
     log: [
-      "You awaken in your mountain sect courtyard with zero followers yet. Cultivate Qi, expand your sect map, and greet travelers arriving at your Mountain Gate.",
+      "Reincarnated into a mortal vessel with your ancient Sovereign memories intact, your wandering steps lead you to the mist-shrouded, vine-choked ruins of Cloudpeak Sect. Claim its broken ancestral plaque, recruit companions at the Mountain Gate, and appoint them as Hall Masters to slowly restore every ruined hall to its former glory under your name.",
     ],
     companions: createInitialCompanions(),
     partyIds: [],
@@ -1654,12 +1762,17 @@ export function defaultState(): GameState {
     jobs: [],
     injuryUntil: 0,
     aiChatStatQuota: {},
+    favoriteCompanionId: null,
+    unreadCompanionIds: [],
+    lastReachOutAt: 0,
     currentLocationId: "sect",
     activeTravel: null,
     unlockedRecipes: [],
     completedSideQuests: [],
     activeCampaign: null,
     realmOutposts: {},
+    buildingMasters: {},
+    activeHallPetition: null,
     lastTickAt: Date.now(),
   };
 }
@@ -1751,12 +1864,28 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
   );
   const maidenQuests = { ...(parsed.maidenQuests ?? {}) };
 
+  const baseGenderMap = new Map(baseCompanions.map((c) => [c.id, c.gender]));
+
   const mergedCompanions = baseCompanions.map((def) => {
     const saved = parsedCompMap.get(def.id);
     const questCompleted = (maidenQuests[def.id] ?? 0) >= 3;
     if (!saved) {
       return questCompleted ? { ...def, recruited: true, staysInDomain: false } : def;
     }
+    const candidateInter =
+      saved.interRomance === undefined ? def.interRomance : saved.interRomance;
+    // Enforce: male companions never romance anyone; female companions never romance males
+    const cleanInterRomance =
+      def.gender === "female" &&
+      candidateInter &&
+      baseGenderMap.get(candidateInter.partnerId) === "female"
+        ? candidateInter
+        : def.gender === "female" &&
+          def.interRomance &&
+          baseGenderMap.get(def.interRomance.partnerId) === "female"
+        ? def.interRomance
+        : undefined;
+
     const merged: Companion = {
       ...def,
       ...saved,
@@ -1774,7 +1903,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
       spicyQuirk: def.spicyQuirk,
       likes: def.likes,
       dislikes: def.dislikes,
-      interRomance: saved.interRomance === undefined ? def.interRomance : saved.interRomance,
+      interRomance: cleanInterRomance,
       portraitUrl: def.portraitUrl,
     };
     merged.romanceStage = computeRomanceStage(merged);
@@ -1888,6 +2017,19 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
+    favoriteCompanionId:
+      typeof parsed.favoriteCompanionId === "string" &&
+      mergedCompanions.some(
+        (c) => c.id === parsed.favoriteCompanionId && c.recruited && c.gender === "female"
+      )
+        ? parsed.favoriteCompanionId
+        : null,
+    unreadCompanionIds: Array.isArray(parsed.unreadCompanionIds)
+      ? parsed.unreadCompanionIds.filter(
+          (id): id is string => typeof id === "string" && baseGenderMap.has(id)
+        )
+      : [],
+    lastReachOutAt: typeof parsed.lastReachOutAt === "number" ? parsed.lastReachOutAt : 0,
     currentLocationId:
       typeof parsed.currentLocationId === "string" && parsed.currentLocationId
         ? parsed.currentLocationId
@@ -1913,6 +2055,18 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
       parsed.realmOutposts && typeof parsed.realmOutposts === "object" && !Array.isArray(parsed.realmOutposts)
         ? parsed.realmOutposts
         : {},
+    buildingMasters:
+      parsed.buildingMasters &&
+      typeof parsed.buildingMasters === "object" &&
+      !Array.isArray(parsed.buildingMasters)
+        ? parsed.buildingMasters
+        : {},
+    activeHallPetition:
+      parsed.activeHallPetition &&
+      typeof parsed.activeHallPetition === "object" &&
+      typeof parsed.activeHallPetition.companionId === "string"
+        ? parsed.activeHallPetition
+        : null,
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
   };
 }
@@ -1988,7 +2142,7 @@ export function getPublicFameTitle(state: GameState): string {
   if (dread >= 80) return "Dreaded Blood-Moon Prodigy";
   if (renown >= 80) return "Virtuous Pillar of the Righteous Sect";
   if (renown + dread >= 30) return "Rising Sect Star";
-  return "Obscure Mountain Cultivator";
+  return "Reincarnated Sovereign of Ruined Cloudpeak";
 }
 
 export function calculateEconomyRates(state: GameState) {
@@ -2003,6 +2157,7 @@ export function calculateEconomyRates(state: GameState) {
 
   const highAffectionCount = state.companions.filter((c) => c.affection >= 40).length;
   const skillBonuses = computeSkillBonuses(state.skills ?? {}, highAffectionCount);
+  const hallMasterBonuses = computeAllHallMasterBonuses(state);
 
   // Passive Domain Sovereign bonuses for Allied or Dominated realms
   const activeDomains = REALM_TARGETS.filter((t) => {
@@ -2094,6 +2249,15 @@ export function calculateEconomyRates(state: GameState) {
     { power: 0, qiPerSecBonus: 0, spoilsPct: 0 }
   );
 
+  const favoriteCompanion = state.favoriteCompanionId
+    ? state.companions.find(
+        (c) => c.id === state.favoriteCompanionId && c.recruited && c.gender === "female"
+      ) ?? null
+    : null;
+  const favoriteQiMult = favoriteCompanion ? 1.16 : 1;
+  const favoritePowerBonus = favoriteCompanion ? 85 : 0;
+  const favoriteStonesPerSec = favoriteCompanion ? 0.8 : 0;
+
   const masteryLevel = getTechniqueMasteryLevel(state.techniqueMastery?.[tech.id] ?? 0);
   const masteryQiBonus = getTechniqueMasteryQiBonus(masteryLevel);
   const qiPerSecRaw =
@@ -2108,6 +2272,8 @@ export function calculateEconomyRates(state: GameState) {
       skillBonuses.passiveQiMult *
       domainBonuses.qiMult *
       formalQiMult *
+      favoriteQiMult *
+      hallMasterBonuses.qiMult *
       compendiumBonus.qiMult *
       samsaraQiMult) +
     protoGearBonus.qiPerSecBonus +
@@ -2134,7 +2300,11 @@ export function calculateEconomyRates(state: GameState) {
   );
 
   const stonesPerSec =
-    (spiritVeinLvl * 0.45 + realmTributePerSec + formalStonesPerSec) *
+    (spiritVeinLvl * 0.45 +
+      realmTributePerSec +
+      formalStonesPerSec +
+      favoriteStonesPerSec +
+      hallMasterBonuses.stonesPerSec) *
     skillBonuses.stonesMult;
 
   const rawCompanionPower = partyCompanions.reduce((sum, c) => {
@@ -2173,6 +2343,8 @@ export function calculateEconomyRates(state: GameState) {
       skillBonuses.flatPowerBonus +
       domainBonuses.powerBonus +
       formalPowerBonus +
+      favoritePowerBonus +
+      hallMasterBonuses.powerBonus +
       protoGearBonus.power +
       companionPower) *
       compendiumBonus.powerMult *
@@ -2182,7 +2354,7 @@ export function calculateEconomyRates(state: GameState) {
 
   const growTimeMult = Math.max(
     0.35,
-    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus
+    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus
   );
   const missionTimeMult = Math.max(
     0.35,
@@ -2199,6 +2371,7 @@ export function calculateEconomyRates(state: GameState) {
     compendiumBonus.gatherSpeedBonus +
     samsaraGatherBonus +
     skillBonuses.gatherSpeedBonus +
+    hallMasterBonuses.gatherSpeedBonus +
     Math.min(0.45, (miningLvl + loggingLvl + huntingLvl - 3) * 0.01);
 
   return {
@@ -2209,6 +2382,8 @@ export function calculateEconomyRates(state: GameState) {
     partySynergy,
     skillBonuses,
     domainBonuses,
+    hallMasterBonuses,
+    favoriteCompanion,
     growTimeMult,
     missionTimeMult,
     gatherSpeedMult,

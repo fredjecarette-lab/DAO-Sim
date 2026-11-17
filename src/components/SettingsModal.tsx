@@ -222,7 +222,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-4 py-2 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0]"
             >
               <GraduationCap className="h-3.5 w-3.5" />
-              <span>Replay tutorial</span>
+              <span>Replay Story Initiation</span>
             </button>
           )}
 

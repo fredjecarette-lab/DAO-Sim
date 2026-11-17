@@ -1,4 +1,4 @@
-/* Chronicles of the Fated Dao - service worker (hand-written, no build step).
+/* Sovereign of the Fated Dao - service worker (hand-written, no build step).
  * Bump CACHE_VERSION to force clients to drop old caches. */
 const CACHE_VERSION = 'v1';
 const SHELL_CACHE = `fated-dao-shell-${CACHE_VERSION}`;

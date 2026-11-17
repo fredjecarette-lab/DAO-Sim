@@ -47,6 +47,7 @@ import {
   StewardStationId,
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
+import { LoreArchiveView } from "./LoreArchiveView";
 
 interface GatherPanelProps {
   skillXp: Record<IdleSkillId, number>;
@@ -1128,98 +1129,6 @@ export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
   game,
   onOpenSamsara,
 }) => {
-  const milestone = getCompendiumMilestones(game.discoveredIds.length);
-  const canSamsara = game.realmIndex >= 7; // Soul Transformation or above
-
-  return (
-    <div className="space-y-4">
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <BookOpenCheck className="h-5 w-5 text-[#1b7a58]" />
-            <div>
-              <h3
-                className="text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Nine-Provinces Dao Compendium
-              </h3>
-              <p className="text-xs text-[#5c5243]">
-                Discovered {game.discoveredIds.length}/{TOTAL_COMPENDIUM_TARGETS} entries ({milestone.pct}%) — every new resource, recipe, or grove permanently boosts Power &amp; Qi.
-              </p>
-            </div>
-          </div>
-          <div className="text-right font-mono text-xs font-semibold text-[#1b7a58]">
-            +{Math.round((milestone.powerMult - 1) * 100)}% All Power &amp; Qi · +
-            {Math.round(milestone.gatherSpeedBonus * 100)}% Gather
-          </div>
-        </div>
-
-        <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full border border-[#d5c7ad] bg-[#dfd5be]">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#a46a10] transition-all duration-300"
-            style={{ width: `${milestone.pct}%` }}
-          />
-        </div>
-
-        <div className="mt-3 grid grid-cols-4 gap-2 text-center text-[11px]">
-          {[25, 50, 75, 100].map((mark) => {
-            const reached = milestone.pct >= mark;
-            return (
-              <div
-                key={mark}
-                className={`rounded-lg border px-2 py-1.5 font-semibold ${
-                  reached
-                    ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]"
-                    : "border-[#dcd0b6] bg-[#f1e9d7] text-[#5c5243]"
-                }`}
-              >
-                {mark}% · +6% Pwr/Qi
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Samsara Reincarnation Screen Trigger */}
-      <section className="relative overflow-hidden rounded-xl border border-[#b69a68] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#c23b4a] bg-[#9e2433] text-xs font-bold text-[#fff5f7]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              輪迴
-            </span>
-            <div>
-              <h3
-                className="text-sm font-semibold text-[#9e2433]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Samsara Wheel · Late-Game Reincarnation
-              </h3>
-              <p className="text-xs text-[#5c5243]">
-                Cycle {game.samsaraCount + 1} · Permanent Dao Marks:{" "}
-                <strong className="font-mono text-[#a46a10]">{game.daoMarks}</strong>
-                {canSamsara
-                  ? ` · Ready to claim +${Math.max(1, game.realmIndex - 6)} Marks`
-                  : " · Unlocks at Soul Transformation (Realm 8)"}
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={onOpenSamsara}
-            className={`btn-cosmic-samsara flex min-h-[42px] items-center gap-2 rounded-xl border px-4 py-2 text-xs font-semibold ${
-              canSamsara ? "shadow-md" : "opacity-95"
-            }`}
-          >
-            <RefreshCw className="anim-wheel h-3.5 w-3.5 text-[#e8b954]" />
-            <span>{canSamsara ? "Enter Samsara Screen" : "Preview Samsara Cycle"}</span>
-          </button>
-        </div>
-      </section>
-    </div>
-  );
+  return <LoreArchiveView game={game} onOpenSamsara={onOpenSamsara} />;
 };
+

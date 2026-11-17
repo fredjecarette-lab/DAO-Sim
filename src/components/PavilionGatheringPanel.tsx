@@ -10,6 +10,8 @@ import {
   Swords,
   Moon,
   Lock,
+  ChevronRight,
+  MessageSquare,
 } from "lucide-react";
 import {
   checkOptionRequirements,
@@ -113,18 +115,31 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
 
   // Compute chemistry tags among selected guests
   const chemistryNotes: { text: string; tone: "ally" | "rival" | "spark" }[] = [];
+  const favGuest = selectedGuests.find(
+    (c) => c.id === gameState.favoriteCompanionId && c.gender === "female"
+  );
+  if (favGuest && selectedGuests.some((c) => c.id !== favGuest.id && c.gender === "female")) {
+    chemistryNotes.push({
+      text: `${favGuest.name}: Crowned Favorite Consort at Table`,
+      tone: "spark",
+    });
+  }
   for (let i = 0; i < selectedGuests.length; i++) {
     for (let j = i + 1; j < selectedGuests.length; j++) {
       const a = selectedGuests[i];
       const b = selectedGuests[j];
-      if (a.interRomance?.partnerId === b.id || b.interRomance?.partnerId === a.id) {
+      if (
+        a.gender === "female" &&
+        b.gender === "female" &&
+        (a.interRomance?.partnerId === b.id || b.interRomance?.partnerId === a.id)
+      ) {
         chemistryNotes.push({
-          text: `${a.name} & ${b.name}: Inter-Character Spark`,
+          text: `${a.name} & ${b.name}: Inner-Court Pillow-Sisters`,
           tone: "spark",
         });
       } else if (a.dislikes.includes(b.id) || b.dislikes.includes(a.id)) {
         chemistryNotes.push({
-          text: `${a.name} & ${b.name}: Sharp Rivalry`,
+          text: `${a.name} & ${b.name}: Harem / Martial Rivalry`,
           tone: "rival",
         });
       } else if (a.likes.includes(b.id) || b.likes.includes(a.id)) {
@@ -456,12 +471,13 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           </div>
 
           {/* Guided Prebaked Pavilion Choices */}
-          <div className="border-t border-[#d5c7ad] bg-[#f1e9d7] p-3.5">
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold text-[#a46a10]">
-                Guided Pavilion Choices
+          <div className="border-t-2 border-[#c29d5e] bg-[#221b14] p-3.5">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#e8b954]">
+                <MessageSquare className="h-3.5 w-3.5" />
+                Speak to the Pavilion · Choose Your Action
               </p>
-              <span className="text-[11px] text-[#5c5243]">
+              <span className="text-[11px] text-[#cbbda2]">
                 {gameState.aiFreshProse
                   ? "Guided choices · AI varies guest reactions within canon"
                   : "Prebaked canon · deterministic chemistry & intimacy"}
@@ -479,24 +495,44 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     type="button"
                     disabled={isHosting || !check.met}
                     onClick={() => void onAdvanceGathering(opt)}
-                    className="flex min-h-[44px] flex-col justify-center gap-1 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-2 text-left transition-colors hover:border-[#a46a10] hover:bg-[#f9efdc] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="dao-dialogue-choice-dark group flex min-h-[52px] items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-45"
                   >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${badge.style}`}
-                      >
-                        {badge.label}
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/70 bg-[#e8b954]/20 font-mono text-xs font-bold text-[#f4d58d] group-hover:bg-[#e8b954] group-hover:text-[#1c140a]">
+                        {idx + 1}
                       </span>
-                      <span className="text-xs font-medium text-[#221d18]">
-                        {opt.label}
-                      </span>
-                    </div>
-                    {!check.met && check.reason && (
-                      <div className="flex items-center gap-1 text-[10px] font-medium text-[#a46a10]">
-                        <Lock className="h-3 w-3" />
-                        <span>{check.reason}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${badge.style}`}
+                          >
+                            {badge.label}
+                          </span>
+                          {opt.isFadeToBlack && (
+                            <span className="shrink-0 rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-0.5 text-[10px] font-semibold text-[#faf5ea]">
+                              Curtain Tryst
+                            </span>
+                          )}
+                          <span className="text-xs font-semibold text-[#faf5ea] group-hover:text-[#ffe8b3]">
+                            {opt.label}
+                          </span>
+                        </div>
+                        {opt.prompt && (
+                          <p className="mt-0.5 line-clamp-1 text-[10.5px] italic text-[#d5c4a1]">
+                            “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                          </p>
+                        )}
+                        {!check.met && check.reason && (
+                          <div className="mt-1 flex items-center gap-1 text-[10px] font-medium text-[#ff9aa8]">
+                            <Lock className="h-3 w-3" />
+                            <span>{check.reason}</span>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/40 bg-[#e8b954]/10 text-[#f4d58d] transition-transform group-hover:translate-x-0.5 group-hover:border-[#e8b954] group-hover:bg-[#e8b954]/25">
+                      <ChevronRight className="h-4 w-4" />
+                    </span>
                   </button>
                 );
               })}

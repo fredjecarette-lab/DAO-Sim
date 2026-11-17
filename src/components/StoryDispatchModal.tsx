@@ -69,23 +69,44 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
         <div className="space-y-4 p-5">
           <p className="text-sm leading-relaxed text-[#2e2720]">{dispatch.text}</p>
 
-          <div className="space-y-2">
+          <div className="space-y-2 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a46a10]">
+              Choose Your Sovereign Decree:
+            </p>
             {dispatch.choices.map((ch, idx) => {
               const toneClass =
                 ch.type === "right"
-                  ? "text-[#1b7a58]"
+                  ? "text-[#145c42]"
                   : ch.type === "demon"
-                  ? "text-[#9e2433]"
-                  : "text-[#a46a10]";
+                  ? "text-[#851c29]"
+                  : "text-[#7c4d08]";
+              const sealCls =
+                ch.type === "right"
+                  ? "border-[#1b7a58]/50 bg-[#e4f2eb] text-[#145c42]"
+                  : ch.type === "demon"
+                  ? "border-[#9e2433]/50 bg-[#fae9ec] text-[#851c29]"
+                  : "border-[#a46a10]/50 bg-[#f9efdc] text-[#7c4d08]";
 
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => onResolve(dispatch.id, idx)}
-                  className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#d5c7ad] bg-[#f4ede0] px-4 py-2.5 text-left text-xs transition-colors hover:border-[#a46a10] hover:bg-[#faf5ea]"
+                  className="dao-dialogue-choice group flex min-h-[46px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs"
                 >
-                  <span className={`font-semibold ${toneClass}`}>{ch.tag}</span>
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[11px] font-bold ${sealCls}`}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span className={`font-semibold leading-snug ${toneClass}`}>
+                      {ch.tag}
+                    </span>
+                  </span>
+                  <span className="shrink-0 font-mono text-sm font-bold text-[#a46a10] transition-transform group-hover:translate-x-0.5">
+                    ▸
+                  </span>
                 </button>
               );
             })}

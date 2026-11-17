@@ -19,6 +19,7 @@ import {
   describeStudyReward,
   getBuildingPerks,
   getBuildingUpgradeCost,
+  getCompanionHallFit,
 } from "../data/sectBuildings";
 import {
   JobStation,
@@ -66,6 +67,11 @@ interface BuildingUpgradesPanelProps {
   buildJob: TimedJob | null;
   onUpgrade: (buildingId: string) => void;
   onFocusJob: (station: JobStation) => void;
+  onAssignMaster?: (
+    buildingId: string,
+    companionId: string | null,
+    mode: "asked" | "ordered"
+  ) => void;
   /** Extra section shown under the building upgrade (e.g. garden soil upgrades). */
   children?: React.ReactNode;
 }
@@ -76,6 +82,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   buildJob,
   onUpgrade,
   onFocusJob,
+  onAssignMaster,
   children,
 }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
@@ -89,19 +96,203 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const buildingThis = buildJob?.targetId === buildingId;
   const perks = getBuildingPerks(buildingId, game.companions);
 
+  const recruitedCompanions = game.companions.filter((c) => c.recruited && !c.staysInDomain);
+  const assignedMasterSlot = game.buildingMasters?.[buildingId] ?? null;
+  const assignedCompanion = assignedMasterSlot
+    ? game.companions.find((c) => c.id === assignedMasterSlot.companionId && c.recruited) ?? null
+    : null;
+  const assignedFit =
+    assignedCompanion && assignedMasterSlot
+      ? getCompanionHallFit(assignedCompanion, buildingId, assignedMasterSlot.mode)
+      : null;
+
+  const needsMasterToRestore =
+    recruitedCompanions.length > 0 &&
+    game.tutorial.status !== "active" &&
+    !assignedCompanion;
+
+  const tierSpeedBonus =
+    assignedFit?.tier === "S" ? 0.25 : assignedFit?.tier === "A" ? 0.15 : assignedFit ? 0.08 : 0;
+  const modeSpeedBonus = assignedMasterSlot?.mode === "ordered" ? 0.1 : 0;
+  const rawDuration = buildDurationMs(level + 1);
+  const effectiveDuration = Math.max(
+    4_000,
+    Math.round(rawDuration * (1 - tierSpeedBonus - modeSpeedBonus))
+  );
+
+  const sortedCandidates = [...recruitedCompanions].sort((a, b) => {
+    const rank = { S: 3, A: 2, B: 1 } as const;
+    const fitA = getCompanionHallFit(a, buildingId, "asked");
+    const fitB = getCompanionHallFit(b, buildingId, "asked");
+    if (rank[fitB.tier] !== rank[fitA.tier]) return rank[fitB.tier] - rank[fitA.tier];
+    return b.level - a.level;
+  });
+
   return (
     <div className="space-y-3">
       <JobProgressCard
         station="build"
         job={buildJob}
-        idleHint="Workers build one upgrade at a time. Upgrades finish even while you're away."
+        idleHint="Your Hall Masters oversee restoration one hall at a time. Rebuilding continues while you're away."
         onFocus={onFocusJob}
       />
+
+      {/* Hall Master & Restoration Overseer Card */}
+      <section className={card}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#a46a10]">
+              Reincarnated Sovereign · Hall Master &amp; Overseer
+            </div>
+            <h3 className={heading} style={display}>
+              {assignedCompanion
+                ? `${assignedCompanion.name} · ${assignedFit?.specialtyTitle}`
+                : "No Hall Master Assigned"}
+            </h3>
+          </div>
+          {assignedCompanion && assignedFit && (
+            <span
+              className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold ${
+                assignedFit.tier === "S"
+                  ? "border-[#a46a10] bg-[#f9efdc] text-[#8a570b]"
+                  : assignedFit.tier === "A"
+                  ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]"
+                  : "border-[#c9b99c] bg-[#f1e9d7] text-[#5c5243]"
+              }`}
+            >
+              Aptitude {assignedFit.tier} ·{" "}
+              {assignedMasterSlot?.mode === "ordered" ? "Ordered by Decree" : "Asked Kindly"}
+            </span>
+          )}
+        </div>
+
+        <p className="mt-1 text-xs text-[#5c5243]">
+          {assignedCompanion && assignedFit
+            ? `${assignedCompanion.name} oversees this hall as ${assignedFit.specialtyTitle}. Active Hall Bonus: `
+            : "Every ruined hall of ancient Cloudpeak Sect requires a companion to oversee its restoration and daily operations. Ask them kindly for harmonious Qi & bond growth, or order them by Sovereign Decree for +20% hall output."}
+          {assignedCompanion && assignedFit && (
+            <span className="font-semibold text-[#1b7a58]">{assignedFit.effectLabel}</span>
+          )}
+        </p>
+
+        {recruitedCompanions.length === 0 ? (
+          <div className="mt-2.5 rounded-lg border border-[#d8c08a] bg-[#f9efdc] px-3 py-2 text-xs text-[#5c5243]">
+            No companions recruited yet. You can restore your first ruined terrace personally, then greet visitors at the Mountain Gate to appoint Hall Masters!
+          </div>
+        ) : (
+          <div className="mt-3 space-y-2">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-[#5c5243]">
+              <span>Assign or Swap Companion Overseer ({recruitedCompanions.length} available)</span>
+              {assignedCompanion && onAssignMaster && (
+                <button
+                  type="button"
+                  onClick={() => onAssignMaster(buildingId, null, "asked")}
+                  className="text-[11px] font-semibold text-[#851c29] hover:underline"
+                >
+                  Relieve Overseer
+                </button>
+              )}
+            </div>
+            <div className="max-h-60 space-y-1.5 overflow-y-auto pr-1">
+              {sortedCandidates.map((comp) => {
+                const fitAsked = getCompanionHallFit(comp, buildingId, "asked");
+                const fitOrdered = getCompanionHallFit(comp, buildingId, "ordered");
+                const isCurrent = assignedCompanion?.id === comp.id;
+                const currentMode = isCurrent ? assignedMasterSlot?.mode : null;
+                const otherHallId = Object.entries(game.buildingMasters ?? {}).find(
+                  ([bId, m]) => bId !== buildingId && m?.companionId === comp.id
+                )?.[0];
+                const otherHallName = otherHallId
+                  ? BUILDING_SHORT_NAME[otherHallId] ?? otherHallId
+                  : null;
+
+                return (
+                  <div
+                    key={comp.id}
+                    className={`flex flex-col justify-between gap-2 rounded-lg border p-2.5 sm:flex-row sm:items-center ${
+                      isCurrent
+                        ? "border-[#a46a10] bg-[#f9efdc]"
+                        : "border-[#dcd0b6] bg-[#f1e9d7]"
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <DaoImg
+                        src={comp.portraitUrl}
+                        alt={comp.name}
+                        className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
+                      />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#221d18]">
+                            {comp.name}
+                          </span>
+                          <span
+                            className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                              fitAsked.tier === "S"
+                                ? "bg-[#a46a10] text-[#fffaf0]"
+                                : fitAsked.tier === "A"
+                                ? "bg-[#1b7a58] text-white"
+                                : "bg-[#d5c7ad] text-[#221d18]"
+                            }`}
+                          >
+                            Tier {fitAsked.tier}
+                          </span>
+                          <span className="font-mono text-[10.5px] text-[#5c5243]">
+                            Lv.{comp.level}
+                          </span>
+                          {otherHallName && (
+                            <span className="rounded bg-[#e8dff5] px-1.5 py-0.5 text-[10px] font-medium text-[#593b8b]">
+                              In {otherHallName}
+                            </span>
+                          )}
+                        </div>
+                        <p className="truncate text-[11px] font-medium text-[#1b7a58]">
+                          {fitAsked.specialtyTitle} · {fitAsked.effectLabel}
+                        </p>
+                      </div>
+                    </div>
+
+                    {onAssignMaster && (
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onAssignMaster(buildingId, comp.id, "asked")}
+                          className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                            isCurrent && currentMode === "asked"
+                              ? "border-[#1b7a58] bg-[#1b7a58] text-white"
+                              : "border-[#1b7a58]/50 bg-[#faf5ea] text-[#145c42] hover:bg-[#e4f2eb]"
+                          }`}
+                          title={`Ask kindly (+Affection & Trust, +6% Harmonious Qi): ${fitAsked.effectLabel}`}
+                        >
+                          {isCurrent && currentMode === "asked" ? "Asked ✓" : "Ask Kindly"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onAssignMaster(buildingId, comp.id, "ordered")}
+                          className={`min-h-[34px] rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                            isCurrent && currentMode === "ordered"
+                              ? "border-[#9e2433] bg-[#9e2433] text-white"
+                              : "border-[#9e2433]/50 bg-[#faf5ea] text-[#851c29] hover:bg-[#fae9ec]"
+                          }`}
+                          title={`Order by Sovereign Decree (+Awe & +20% Hall Output): ${fitOrdered.effectLabel}`}
+                        >
+                          {isCurrent && currentMode === "ordered" ? "Ordered ✓" : "Order Decree"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
 
       <section className={card}>
         <div className="flex items-baseline justify-between gap-2">
           <h3 className={heading} style={display}>
-            {level === 0 ? "Construct" : "Upgrade"} {BUILDING_SHORT_NAME[buildingId] ?? def.name}
+            {level === 0 ? "Restore Ruined" : "Reconstruct"}{" "}
+            {BUILDING_SHORT_NAME[buildingId] ?? def.name}
           </h3>
           <span className="font-mono text-xs font-semibold tabular-nums text-[#a46a10]">
             Lv.{level}/{def.maxLevel}
@@ -118,35 +309,44 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
 
         {!isMax && (
           <>
-            <div className="mt-3 text-[11px] font-semibold text-[#5c5243]">Cost</div>
+            <div className="mt-3 text-[11px] font-semibold text-[#5c5243]">Restoration Materials</div>
             <div className="mt-1">
               <CostChips lines={lines} />
             </div>
-            <div className="mt-2 flex items-center gap-1 text-[11px] text-[#5c5243]">
-              <Clock className="h-3.5 w-3.5" /> Build time {formatDuration(buildDurationMs(level + 1))}
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-[#5c5243]">
+              <span className="inline-flex items-center gap-1">
+                <Clock className="h-3.5 w-3.5" /> Restoration time {formatDuration(effectiveDuration)}
+              </span>
+              {effectiveDuration < rawDuration && (
+                <span className="rounded bg-[#e4f2eb] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#145c42]">
+                  Overseer Speedup ({formatDuration(rawDuration)} → {formatDuration(effectiveDuration)})
+                </span>
+              )}
             </div>
           </>
         )}
 
         <button
           type="button"
-          disabled={isMax || busy || !affordable}
+          disabled={isMax || busy || !affordable || needsMasterToRestore}
           data-tutorial={`upgrade-${buildingId}`}
           onClick={() => onUpgrade(buildingId)}
           className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <ArrowUpRight className="h-4 w-4" />
           {isMax
-            ? "Max level"
+            ? "Fully Restored (Max Level)"
             : buildingThis
-            ? "Under construction…"
+            ? "Restoration in progress…"
             : busy
-            ? "Workers busy elsewhere"
+            ? "Overseers restoring another hall"
+            : needsMasterToRestore
+            ? "Assign a Hall Master above to Restore"
             : !affordable
-            ? "Not enough materials"
+            ? "Not enough restoration materials"
             : level === 0
-            ? "Construct"
-            : `Upgrade to Lv.${level + 1}`}
+            ? "Restore from Ruins (Lv.1)"
+            : `Reconstruct to Lv.${level + 1}`}
         </button>
         {!isMax && !affordable && (
           <p className="mt-1.5 text-[11px] text-[#5c5243]">
@@ -642,14 +842,14 @@ export const ShadowHallPanel: React.FC<{
 const BuildFirstNotice: React.FC<{ name: string; onOpenUpgrades: () => void }> = ({ name, onOpenUpgrades }) => (
   <div className="flex items-center justify-between gap-2 rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2.5 text-xs text-[#5c5243]">
     <span>
-      <strong className="text-[#a46a10]">{name} not built yet.</strong> Construct it to unlock its activities.
+      <strong className="text-[#a46a10]">{name} still lies in ruins.</strong> Assign a Hall Master and restore it to unlock its activities.
     </span>
     <button
       type="button"
       onClick={onOpenUpgrades}
       className="min-h-[36px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 text-[11px] font-semibold text-[#fffaf0]"
     >
-      Build
+      Restore Hall
     </button>
   </div>
 );
@@ -690,7 +890,7 @@ export const BuildingHeader: React.FC<{
         </button>
         <div className="absolute bottom-2.5 left-3.5 right-3.5">
           <p className="text-[11px] text-[#e8d5b0]">
-            {def?.name} · {level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId) ? `Lv.${level}` : "Not built"}
+            {def?.name} · {level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId) ? `Restored Lv.${level}` : "In Ruins"}
           </p>
           <h2 className="text-xl font-semibold text-[#faf5ea]" style={display}>
             {name}

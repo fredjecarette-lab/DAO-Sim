@@ -88,13 +88,13 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               style={{ fontFamily: "var(--font-display)" }}
             >
               {isOpeningCreation
-                ? "Forge Your Dao Identity"
+                ? "Reincarnation of the Fallen Sovereign"
                 : "Protagonist Identity & Costume Wardrobe"}
             </h3>
             <p className="text-xs text-[#5c5243]">
               {isOpeningCreation
-                ? "Choose your Dao name, bloodline origin, and temperament to begin your cultivation chronicle."
-                : "Shape your Dao persona, bloodline origin, and unlockable vestments."}
+                ? "Your immortal soul awakens in a mortal vessel before the moss-choked ruins of ancient Cloudpeak Sect. Claim its broken plaque, appoint companions as Hall Masters, and restore the sect under your name."
+                : "Shape your reincarnated Dao persona, bloodline origin, and unlockable vestments."}
             </p>
           </div>
           <button

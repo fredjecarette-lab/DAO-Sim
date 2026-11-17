@@ -1,15 +1,13 @@
-// Interactive onboarding tutorial: one entry per step, in order.
+// Interactive story-themed onboarding tutorial: one entry per chapter, in order.
 //
-// Each step can:
-//   nav      – open a tab / sub-screen when the step starts (same ids as handleActionJump).
-//   targets  – data-tutorial ids to spotlight, in priority order. The first one that is on
-//              screen (and not disabled) is highlighted; its hint says what to tap.
-//   grant    – top up what the step needs so a new player can never get stuck.
-//   measure  – a number that goes up once the player has done the action.
-//   isDone   – custom completion check (base = measure when the step started).
-//   explainIf – when true at the start, the step only explains (shows "Got it").
-//
-// Text is meant to stay short and friendly: 1–3 sentences per card.
+// Each step combines:
+//   speaker  – in-world sect mentor / companion speaking to the player
+//   sceneUrl – illustrated Xianxia backdrop shown in the scroll banner
+//   visualKey – compact vector diagram illustrating the core mechanic
+//   storyQuote – short atmospheric line immersing the player in Cloudpeak Sect
+//   body     – concise, clear explanation of how the mechanic works
+//   nav      – opens the right tab / sub-screen when the step starts
+//   targets  – data-tutorial ids to spotlight, in priority order
 
 import type { CropKey, GameState, ResourceKey, TabId } from "../types/game";
 import { CROPS, REALMS } from "./gameData";
@@ -17,22 +15,50 @@ import { getBuildingUpgradeCost } from "./sectBuildings";
 import { FORGE_RECIPES, RESOURCES } from "./craftingData";
 import { getCompanionRecruitSteps } from "./companionsRoster";
 
+export type TutorialVisualKey =
+  | "status"
+  | "meditate"
+  | "idle_qi"
+  | "breakthrough"
+  | "skills"
+  | "build"
+  | "garden"
+  | "alchemy"
+  | "forge"
+  | "companions"
+  | "groves"
+  | "equip"
+  | "world"
+  | "dao_path"
+  | "finish";
+
+export interface TutorialSpeaker {
+  name: string;
+  role: string;
+  portraitUrl: string;
+}
+
 export interface TutorialTarget {
   /** Matches a data-tutorial="…" attribute in the UI. */
   id: string;
-  /** What to tap right now (shown in bold on the card). */
+  /** What to tap right now (shown on the action seal). */
   hint?: string;
 }
 
 export interface TutorialGrant {
   patch: Partial<GameState>;
-  /** Shown on the card, e.g. "The sect elders gift you 2 Spirit Grass." */
+  /** Shown on the scroll card when the sect elders gift starter supplies. */
   note: string;
 }
 
 export interface TutorialStep {
   id: string;
+  chapterLabel: string;
   title: string;
+  speaker: TutorialSpeaker;
+  sceneUrl: string;
+  visualKey: TutorialVisualKey;
+  storyQuote: string;
   body: string;
   /** "info": advance with a button. "action": advance when the player did it. */
   kind: "info" | "action";
@@ -42,7 +68,7 @@ export interface TutorialStep {
   measure?: (g: GameState) => number;
   isDone?: (g: GameState, base: number) => boolean;
   explainIf?: (g: GameState) => boolean;
-  /** Short line shown for a moment after the action is done. */
+  /** Short line shown after the action is done. */
   doneText?: string;
   /** Label of the button on info steps. */
   buttonLabel?: string;
@@ -57,9 +83,50 @@ const TUTORIAL_BUILDING_ID = "herb_terrace";
 const TUTORIAL_GROVE_ID = "grove_mist_den";
 const TUTORIAL_RECIPE = FORGE_RECIPES[0];
 
+const MENTOR_SHENLIAN: TutorialSpeaker = {
+  name: "Elder Shen Lian",
+  role: "Starfall Alchemist Elder",
+  portraitUrl: "/src/assets/images/char_shenlian_base_1794906494588.webp",
+};
+
+const MENTOR_QINGCHENG: TutorialSpeaker = {
+  name: "Elder Gu Qingcheng",
+  role: "Phoenix Pavilion Matriarch",
+  portraitUrl: "/src/assets/images/char_qingcheng_base_1794906496558.webp",
+};
+
+const MENTOR_YANMING: TutorialSpeaker = {
+  name: "Master Yan Ming",
+  role: "Grandmaster Forge Smith",
+  portraitUrl: "/src/assets/images/char_yanming_forge_1794843250025.webp",
+};
+
+const MENTOR_LINYUE: TutorialSpeaker = {
+  name: "Lin Yue",
+  role: "Lotus Gate Visitor",
+  portraitUrl: "/src/assets/images/char_linyue_base_1794906396551.webp",
+};
+
+const MENTOR_RUOXI: TutorialSpeaker = {
+  name: "Bai Ruoxi",
+  role: "Frostveil Vanguard",
+  portraitUrl: "/src/assets/images/char_ruoxi_base_1794906494014.webp",
+};
+
+const SCENES = {
+  gate: "/src/assets/images/sect_village_vista_1794841687084.webp",
+  cave: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
+  garden: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
+  alchemy: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
+  arena: "/src/assets/images/sect_arena_hall_1794843100248.webp",
+  pavilion: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
+  frontier: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
+  panorama: "/src/assets/images/sect_map_panorama_1794845936313.webp",
+} as const;
+
 // --- small helpers ----------------------------------------------------------
 
-/** Collects "top up to at least N" gifts into one patch + one friendly sentence. */
+/** Collects "top up to at least N" gifts into one patch + one atmospheric sentence. */
 class Gift {
   patch: Partial<GameState> = {};
   parts: string[] = [];
@@ -113,7 +180,7 @@ class Gift {
       this.parts.length === 1
         ? this.parts[0]
         : `${this.parts.slice(0, -1).join(", ")} and ${this.parts[this.parts.length - 1]}`;
-    return { patch: this.patch, note: `The sect elders gift you ${list}.` };
+    return { patch: this.patch, note: `The Cloudpeak elders gift you ${list}.` };
   }
 }
 
@@ -128,44 +195,69 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     id: "welcome",
     kind: "info",
-    title: "Welcome, young cultivator!",
+    chapterLabel: "Scroll I · Cloudpeak Gate",
+    title: "Return to Cloudpeak Ridge",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.gate,
+    visualKey: "status",
+    storyQuote:
+      "\"The mountain mist parts for its rightful heir. Take heart—our spirit veins still pulse beneath these ancient eaves.\"",
     body:
-      "Your sect keeps growing even while you're away. This bar shows your realm, Qi and Power; your Spirit Stones (money) are at the top right. Let's try every main feature once.",
+      "This header tracks your Realm, Qi, Combat Power, and Spirit Stones (top right). Your sect keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "status-bar" }],
-    buttonLabel: "Let's begin",
+    buttonLabel: "Begin Initiation",
   },
   {
     id: "meditate",
     kind: "action",
-    title: "Meditate",
-    body: "Meditating gives you a burst of Qi, the energy you need to grow stronger.",
+    chapterLabel: "Scroll II · Awakening the Dantian",
+    title: "Draw Heaven & Earth Qi",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.cave,
+    visualKey: "meditate",
+    storyQuote:
+      "\"Steady your breath inside the meditation cave. Gather ambient Qi, then release your palm right as the meridian turns gold.\"",
+    body:
+      "Meditating grants an immediate surge of Qi. Timing your release inside the golden zone yields bonus essence.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [
       {
         id: "meditate",
-        hint: "Tap Meditate. Hold the button and let go while the bar is in the gold zone.",
+        hint: "Tap Meditate, hold to gather breath, and release in the gold zone.",
       },
     ],
     measure: (g) => g.counters?.meditates ?? 0,
-    doneText: "Qi gathered! A good release gives extra Qi.",
+    doneText: "Pure Qi flows cleanly through your meridians.",
   },
   {
     id: "idle-qi",
     kind: "info",
-    title: "Qi also grows by itself",
+    chapterLabel: "Scroll III · Endless Spirit Vein",
+    title: "The Vein Flows Unceasingly",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.cave,
+    visualKey: "idle_qi",
+    storyQuote:
+      "\"Even when you step away from the peak, Cloudpeak's veins never sleep—they pour essence into your dantian day and night.\"",
     body:
-      "This bar fills every second on its own, even while the game is closed. When it's full, you can attempt a breakthrough.",
+      "This Qi bar fills automatically every second, including offline. Once full, you are ready to shatter your current bottleneck.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "idle-qi" }],
-    buttonLabel: "Got it",
+    buttonLabel: "Understood",
   },
   {
     id: "breakthrough",
     kind: "action",
-    title: "Your first breakthrough",
+    chapterLabel: "Scroll IV · Tribulation Sky",
+    title: "Shatter the Mortal Shackle",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.arena,
+    visualKey: "breakthrough",
+    storyQuote:
+      "\"Heaven tests every rising sovereign with thunder. Raise your jade ward when lightning falls, and step into a higher realm!\"",
     body:
-      "Breakthroughs raise your realm: more Qi, more Power and new features. It's a lightning trial: hold to block the bolts and raise your chance.",
+      "Breakthroughs raise your Realm, max Qi, and Power, and unlock new systems. Hold during the lightning trial to boost your success odds.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [
       {
@@ -179,38 +271,49 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       if (g.qi >= max) return null;
       return {
         patch: { qi: max },
-        note: "The sect elders pour their Qi into you: your bar is full.",
+        note: "Elder Shen Lian channels pure spirit Qi until your dantian brims.",
       };
     },
-    // Success raises the realm; a failure sets a new injury time. Either one counts.
     measure: (g) => g.realmIndex * 1e13 + (g.injuryUntil ?? 0),
-    doneText: "Whatever the outcome, you know how breakthroughs work now.",
+    doneText: "You weathered the heavens' test and felt a realm's weight.",
   },
   {
     id: "skills",
     kind: "action",
-    title: "Skill Tree",
+    chapterLabel: "Scroll V · Starlight Dao Manual",
+    title: "Awaken a Dao Constellation",
+    speaker: MENTOR_QINGCHENG,
+    sceneUrl: SCENES.pavilion,
+    visualKey: "skills",
+    storyQuote:
+      "\"Raw Qi fades without scripture to shape it. Inscribe your breakthrough insight upon our Starlight Manual, Sovereign.\"",
     body:
-      "Breakthroughs give Dao Insight. Spend it here on permanent bonuses: faster Qi, stronger attacks, better crafting.",
+      "Breakthroughs award Dao Insight. Spend Insight on permanent passives across Qi, Guile, Martial, and Craft branches.",
     nav: { tab: "character", sub: "skills" },
     targets: [
-      { id: "skill-tree", hint: "Tap a glowing node in the tree, then tap Learn." },
+      { id: "skill-tree", hint: "Tap a glowing constellation node, then tap Learn." },
     ],
     grant: (g) => new Gift(g).insight(1).done(),
     measure: (g) => sum(g.skills),
-    doneText: "Learned! That bonus is permanent.",
+    doneText: "That scripture is etched permanently into your Dao soul.",
   },
   {
     id: "build",
     kind: "action",
-    title: "Build your sect",
+    chapterLabel: "Scroll VI · Restoring the Mountain",
+    title: "Rebuild the Spirit Garden",
+    speaker: MENTOR_QINGCHENG,
+    sceneUrl: SCENES.panorama,
+    visualKey: "build",
+    storyQuote:
+      "\"A single cave cannot nourish a dynasty. Let us first restore the terraced herb beds below the waterfall.\"",
     body:
-      "Buildings give passive bonuses and unlock new activities. Building takes real time and keeps going while you're offline.",
+      "Sect halls grant passive bonuses and unlock new arts. Construction runs on real time and completes even while offline.",
     nav: { tab: "sect", sub: "city" },
     targets: [
-      { id: `upgrade-${TUTORIAL_BUILDING_ID}`, hint: "Tap Construct." },
+      { id: `upgrade-${TUTORIAL_BUILDING_ID}`, hint: "Tap Construct to raise the terrace." },
       { id: `building-tab-${TUTORIAL_BUILDING_ID}-upgrades`, hint: "Open the Upgrades tab." },
-      { id: `sect-row-${TUTORIAL_BUILDING_ID}`, hint: "Tap the Garden to go inside." },
+      { id: `sect-row-${TUTORIAL_BUILDING_ID}`, hint: "Tap Spirit Garden to enter." },
     ],
     explainIf: (g) =>
       (g.buildings[TUTORIAL_BUILDING_ID] ?? 0) >= 1 || Boolean(jobAt(g, "build")),
@@ -219,18 +322,24 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
         .stones(getBuildingUpgradeCost(TUTORIAL_BUILDING_ID, g.buildings[TUTORIAL_BUILDING_ID] ?? 0).stones ?? 0)
         .done(),
     measure: (g) => sum(g.buildings) + (jobAt(g, "build") ? 1 : 0),
-    doneText: "Construction started. It finishes on its own, even offline.",
+    doneText: "Artisans have laid the foundation stones.",
   },
   {
     id: "garden",
     kind: "action",
-    title: "Spirit Garden",
+    chapterLabel: "Scroll VII · Dew & Spirit Flora",
+    title: "Sow & Tend Spirit Grass",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.garden,
+    visualKey: "garden",
+    storyQuote:
+      "\"Every immortal elixir begins as a humble sprout. Press seeds into warm loam and draw mountain dew across the beds.\"",
     body:
-      "Plant seeds to grow herbs for pills and breakthroughs. Tending makes crops better and faster. When a plot glows gold, tap it to harvest.",
+      "Plant seeds to grow herbs for pills and breakthroughs. Tending speeds growth and raises yield; gold plots are ready to harvest.",
     nav: { tab: "sect", sub: "farm" },
     targets: [
-      { id: "garden-tend", hint: "Tap Tend Garden, then tap the tiles that need care." },
-      { id: "garden-plot-empty", hint: "Tap an empty plot to plant Spirit Grass." },
+      { id: "garden-tend", hint: "Tap Tend Garden, then tap plots needing dew." },
+      { id: "garden-plot-empty", hint: "Tap an empty soil plot to sow Spirit Grass." },
       { id: `building-tab-${TUTORIAL_BUILDING_ID}-plots`, hint: "Open the Plots tab." },
     ],
     explainIf: (g) => {
@@ -246,38 +355,49 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       };
     },
     measure: (g) => g.plots.filter((p) => p.crop && p.watered).length,
-    doneText: "Tended! Herbs grow while you do other things.",
+    doneText: "Morning dew settles over the beds—they will bloom soon.",
   },
   {
     id: "alchemy",
     kind: "action",
-    title: "Alchemy",
+    chapterLabel: "Scroll VIII · Bronze Cauldron",
+    title: "Refine Elixirs & Focus Fire",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.alchemy,
+    visualKey: "alchemy",
+    storyQuote:
+      "\"Come to the bronze cauldron. Drop the herbs in strict harmony—a true alchemist cuts the brew time in half.\"",
     body:
-      "Pills restore Qi, help breakthroughs and make good gifts. Brewing takes time and finishes even while you're away.",
+      "Pills heal you in battle, fuel breakthroughs, and win allies' hearts. Timed jobs run offline, or you can play Focus to speed them up by 50%.",
     nav: { tab: "sect", sub: "alchemy" },
     targets: [
       {
         id: "job-focus-alchemy",
-        hint: "Tap Focus and add the ingredients in the order shown: a win makes it 50% faster.",
+        hint: "Tap Focus and add ingredients in order for a 50% speed boost.",
       },
-      { id: "brew-qiPill", hint: "Tap Brew on the Spirit Qi Pill." },
+      { id: "brew-qiPill", hint: "Tap Brew on Spirit Qi Pill." },
     ],
     explainIf: (g) => Boolean(jobAt(g, "alchemy")),
     grant: (g) => new Gift(g).herb("grass", 2).done(),
     measure: (g) => g.counters?.brewed ?? 0,
-    // Done once the brew is focused, or already finished.
     isDone: (g, base) => Boolean(jobAt(g, "alchemy")?.focused) || (g.counters?.brewed ?? 0) > base,
-    doneText: "Focused! Every timed job has a Focus button like this.",
+    doneText: "Steady flame! Every workshop has a Focus ritual like this.",
   },
   {
     id: "forge",
     kind: "action",
-    title: "Artifact Forge",
+    chapterLabel: "Scroll IX · Celestial Anvil",
+    title: "Temper Your First Spirit Blade",
+    speaker: MENTOR_YANMING,
+    sceneUrl: SCENES.arena,
+    visualKey: "forge",
+    storyQuote:
+      "\"A cultivator without steel walks bare-handed into ambush! Toss spirit iron into the kiln—let us ring the anvil.\"",
     body:
-      "Forge weapons, armor and treasures from materials you gather or win in battle. Gear adds Power and Qi speed.",
+      "Use ores, wood, and beast cores to forge weapons, armor, and relics. Equipped gear permanently boosts Power and Qi flow.",
     nav: { tab: "sect", sub: "forge" },
     targets: [
-      { id: `forge-${TUTORIAL_RECIPE.id}`, hint: `Tap Forge Artifact on the ${TUTORIAL_RECIPE.name}.` },
+      { id: `forge-${TUTORIAL_RECIPE.id}`, hint: `Tap Forge Artifact on ${TUTORIAL_RECIPE.name}.` },
     ],
     explainIf: (g) => Boolean(jobAt(g, "forge")),
     grant: (g) => {
@@ -288,23 +408,29 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       return gift.done();
     },
     measure: (g) => (g.counters?.forged ?? 0) + (jobAt(g, "forge") ? 1 : 0),
-    doneText: "The forge is lit. We'll come back to equip it.",
+    doneText: "Sparks fly from the anvil—we will claim the blade shortly.",
   },
   {
     id: "companions",
     kind: "action",
-    title: "Companions",
+    chapterLabel: "Scroll X · Fated Encounters",
+    title: "Welcome Guests at the Gate",
+    speaker: MENTOR_LINYUE,
+    sceneUrl: SCENES.pavilion,
+    visualKey: "companions",
+    storyQuote:
+      "\"Senior! I heard Cloudpeak's lantern was relit and hurried up the stone steps. Might I walk this cultivation path beside you?\"",
     body:
-      "Travellers arrive at your gate as your sect grows. Recruit them to fight beside you, then talk and give gifts to grow your bond.",
+      "Talented maidens and sworn brothers arrive at your Mountain Gate as your renown spreads. Recruit them, converse, and gift elixirs to deepen bonds.",
     nav: (g) => ({
       tab: "companions",
       sub: tutorialCompanion(g)?.recruited ? "active" : "visitors",
     }),
     targets: [
-      { id: `companion-talk-${TUTORIAL_COMPANION_ID}`, hint: "She joined! Tap Talk to chat with her." },
+      { id: `companion-talk-${TUTORIAL_COMPANION_ID}`, hint: "She joined! Tap Talk to speak with Lin Yue." },
       {
         id: `companion-recruit-${TUTORIAL_COMPANION_ID}`,
-        hint: "Tap the red quest button (twice) to recruit her.",
+        hint: "Tap the red quest button (twice) to welcome her into the sect.",
       },
       { id: `companion-open-${TUTORIAL_COMPANION_ID}`, hint: "Tap Profile & Gifts on Lin Yue's card." },
     ],
@@ -327,34 +453,46 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       (Object.entries(needHerbs) as [CropKey, number][]).forEach(([k, n]) => gift.herb(k, n));
       return gift.done();
     },
-    // Opening a companion chat bumps their illustration rotation.
     measure: (g) => sum(g.companionArtRotation),
-    doneText: "Chat any time: choices change her trust and affection.",
+    doneText: "Lin Yue smiles beneath the lantern light—your words shape her trust.",
   },
   {
     id: "groves",
     kind: "action",
-    title: "Monster Groves",
+    chapterLabel: "Scroll XI · Secret Beast Groves",
+    title: "Blood-Test Your Blade",
+    speaker: MENTOR_RUOXI,
+    sceneUrl: SCENES.frontier,
+    visualKey: "groves",
+    storyQuote:
+      "\"Mist beasts prowl the outer valleys hoarding spirit ores. Let your squad duel while you command—or take up the sword yourself.\"",
     body:
-      "Hunt beasts for stones, materials and gear. Battles play out on their own; companions in your party fight with you.",
+      "Hunt Secret Groves to farm Spirit Stones, monster cores, and rare gear. Battles continue automatically even as you browse other halls.",
     nav: { tab: "expeditions", sub: "groves" },
     targets: [{ id: `grove-hunt-${TUTORIAL_GROVE_ID}`, hint: "Tap Hunt Secret Grove." }],
     explainIf: (g) => Boolean(g.activeCombat),
     measure: (g) => g.counters?.groves ?? 0,
     isDone: (g, base) => Boolean(g.activeCombat) || (g.counters?.groves ?? 0) > base,
-    doneText: "The hunt is on! It keeps fighting while you look around.",
+    doneText: "Steel meets claw—your squad fights on in the mist.",
   },
   {
     id: "equip",
     kind: "action",
-    title: "Equip your gear",
-    body: "Gear only helps once it's equipped, on you or on a companion.",
+    chapterLabel: "Scroll XII · Drawing Cold Steel",
+    title: "Equip Your Forged Gear",
+    speaker: MENTOR_YANMING,
+    sceneUrl: SCENES.arena,
+    visualKey: "equip",
+    storyQuote:
+      "\"A blade left cooling in the vault saves no one. Bind it to your waist and feel your martial aura surge!\"",
+    body:
+      "Forged weapons, armor, and relics grant their Power and Qi bonuses only once equipped on you or a companion.",
     nav: { tab: "sect", sub: "forge" },
     targets: [
-      { id: "gear-equip", hint: "Tap Equip on your new blade." },
+      { id: "gear-equip", hint: "Tap Equip on your newly forged blade." },
       {
         id: "job-forge",
-        hint: "Your blade is still on the anvil. Wait a moment, or tap Focus to speed it up.",
+        hint: "Still cooling on the anvil—wait a moment or tap Focus to speed it up.",
       },
     ],
     explainIf: (g) => {
@@ -365,36 +503,54 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       return !jobAt(g, "forge") && !g.inventoryGear.some((it) => !worn.has(it.uid));
     },
     measure: (g) => Object.values(g.protagonistGear ?? {}).filter(Boolean).length,
-    doneText: "Equipped! Your Power went up.",
+    doneText: "Equipped! Your aura sharpens visibly.",
   },
   {
     id: "world",
     kind: "info",
-    title: "World & Campaigns",
+    chapterLabel: "Scroll XIII · Nine Provinces",
+    title: "Cities, Realms & Sovereignty",
+    speaker: MENTOR_QINGCHENG,
+    sceneUrl: SCENES.frontier,
+    visualKey: "world",
+    storyQuote:
+      "\"Beyond these peaks lie nine bustling cities and ten rival realms. Trade rare blueprints, or conquer their thrones under your banner.\"",
     body:
-      "When you're stronger: travel the World to visit cities, merchants and new recipes, and use Campaigns to conquer the 10 outer realms with your party.",
+      "Travel the World map to visit city guilds and merchants, and launch Campaigns to ally, dominate, or plunder all 10 Outer Realms.",
     nav: { tab: "expeditions", sub: "raids" },
     targets: [{ id: "exp-tabs" }],
-    buttonLabel: "Got it",
+    buttonLabel: "Continue",
   },
   {
     id: "dao-path",
     kind: "info",
-    title: "The Dao Path",
+    chapterLabel: "Scroll XIV · Chronicle of Fate",
+    title: "Follow the Dao Path",
+    speaker: MENTOR_QINGCHENG,
+    sceneUrl: SCENES.pavilion,
+    visualKey: "dao_path",
+    storyQuote:
+      "\"Whenever the mountain mist leaves you unsure where to tread next, unroll the Dao Path—destiny marks every milestone there.\"",
     body:
-      "Your story lives here. Each chapter has a goal; reach it to unlock the next part and its rewards. Not sure what to do next? Look here.",
+      "Your Main Story chapters live under the Dao Path. Reach each chapter objective to unlock the next twist and claim major rewards.",
     nav: { tab: "cultivate", sub: "quests" },
     targets: [{ id: "story-panel" }],
-    buttonLabel: "Got it",
+    buttonLabel: "Continue",
   },
   {
     id: "finish",
     kind: "info",
-    title: "You're ready!",
+    chapterLabel: "Scroll XV · Seal of Cloudpeak",
+    title: "Your Legend Begins",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.gate,
+    visualKey: "finish",
+    storyQuote:
+      "\"The cauldron burns, the garden blooms, and your banner flies once more over Cloudpeak. Walk the Immortal or Heavenly Demon path—as Sovereign.\"",
     body:
-      "You've tried every main feature. Keep meditating, building, brewing and hunting: your sect grows even while you're away. Replay this tutorial any time from the Guide.",
+      "You have mastered the essentials of cultivation, sect craft, bonds, and battle. You can revisit this initiation scroll any time from the Guide.",
     nav: { tab: "cultivate", sub: "abode" },
-    buttonLabel: "Finish",
+    buttonLabel: "Complete Initiation",
   },
 ];
 

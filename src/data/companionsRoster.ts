@@ -452,7 +452,7 @@ export function createFullCompanionRoster(): Companion[] {
       interRomance: {
         partnerId: "mingyue",
         status: "courting",
-        note: "Shares late-night tea and tender silk-ribbons with Ming Yue.",
+        note: "Inner-court pillow-sisters who share midnight tea and jade pipa melodies while awaiting your step.",
       },
     },
     {
@@ -477,19 +477,14 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: -40,
       romanceStage: "Acquaintance",
       level: 1,
-      bio: "Noble young swordsman who treats you as an inspiring senior brother—completely unaware of any schemes behind your courteous smile.",
+      bio: "Noble young swordsman of Cloudpeak Sect who treats you as an inspiring senior brother—unaware of any schemes behind your courteous smile.",
       backstory:
         "Raised by traveling righteous sword-errants before entering Azure Mist Valley. Honest to a fault and the first shield beside you whenever ambush horns blow.",
       personalityTags: ["Sworn Brother", "Orthodox Blade", "Steadfast"],
       favoriteThings: ["Crisp sword dawn", "Clear spring wine", "Keeping oaths"],
       petPeeves: ["Poisoned daggers", "Bully elders", "Abandoning comrades"],
-      likes: ["qingxue", "yanfeiyan", "qinshuang"],
+      likes: ["hanfeng", "yanfeiyan", "tieshan"],
       dislikes: ["waner", "xiewuyou"],
-      interRomance: {
-        partnerId: "qingxue",
-        status: "secret_crush",
-        note: "Holds quiet, respectful admiration for Su Qingxue from afar.",
-      },
     },
     {
       id: "hanfeng",
@@ -594,7 +589,7 @@ export function createFullCompanionRoster(): Companion[] {
       interRomance: {
         partnerId: "sutang",
         status: "courting",
-        note: "Tenderly protective of Su Tang; the two often share moonlight balconies.",
+        note: "Tenderly protective of Su Tang beneath the lantern pavilion; both eagerly share your evening favor.",
       },
     },
     {
@@ -619,20 +614,15 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: 35,
       romanceStage: "Stranger",
       level: 2,
-      bio: "Masked assassin in slit crimson silk who speaks in sparse, dangerous whispers—and secretly exchanges coded poems with Xie Wuyou.",
+      bio: "Masked assassin in slit crimson silk who speaks in sparse, dangerous whispers—decoding plum-blossom ciphers until only your hand earns her quiet devotion.",
       backstory:
-        "Trained from childhood in the Blood-Lotus Shadow Guild before slaying her own handler. She kills cleanly, wears backless slit-silk robes for mobility, and answers only to lethal brilliance.",
-      personalityTags: ["Sultry Assassin", "Slit-Silk Lethal", "Coded Poet"],
+        "Trained from childhood in the Blood-Lotus Shadow Guild before slaying her own handler. She kills cleanly, wears backless slit-silk robes for mobility, and reserves her silent loyalty for a Sovereign bold enough to unmask her.",
+      personalityTags: ["Sultry Assassin", "Slit-Silk Lethal", "Silent Shadow"],
       favoriteThings: ["Rooftop moonlight", "Oiled daggers", "Plum-blossom ink"],
       petPeeves: ["Noisy bells", "Sloppy targets", "Empty threats"],
       spicyQuirk: "Drops silently from the rafters straight behind your chair, pressing her warm hip against your shoulder instead of a blade.",
-      likes: ["xiewuyou", "waner", "yingxue"],
+      likes: ["waner", "yingxue", "shuyao"],
       dislikes: ["luchen", "qinshuang"],
-      interRomance: {
-        partnerId: "xiewuyou",
-        status: "secret_crush",
-        note: "Leaves unmarked plum-blossom ciphers on Xie Wuyou's desk.",
-      },
     },
     {
       id: "xiewuyou",
@@ -656,19 +646,14 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: 40,
       romanceStage: "Acquaintance",
       level: 2,
-      bio: "Your sharpest male confidant and spymaster. Always smiling behind a gilded fan while framing rival prodigies on your behalf.",
+      bio: "Your sharpest male confidant and spymaster. Always smiling behind a gilded fan while framing rival prodigies on Cloudpeak's behalf.",
       backstory:
         "Disgraced scholar-minister who burned his academy's corrupt archives and vanished into Crimson Lotus Gorge. Loyal solely to a master who plays the Nine Provinces like a brutal weiqi board.",
       personalityTags: ["Ruthless Advisor", "Silver Fan", "Master Schemer"],
       favoriteThings: ["Weiqi ambushes", "Forged seals", "Bitter oolong"],
       petPeeves: ["Short-sighted brawlers", "Naive heroes", "Clumsy spies"],
-      likes: ["waner", "qingcheng", "huaqian"],
+      likes: ["moqing", "yanluo", "guwen"],
       dislikes: ["qingxue", "luchen", "hanfeng"],
-      interRomance: {
-        partnerId: "huaqian",
-        status: "secret_crush",
-        note: "Quietly decodes Hua Qian's midnight poems whenever no one watches.",
-      },
     },
     {
       id: "chilian",
@@ -800,13 +785,8 @@ export function createFullCompanionRoster(): Companion[] {
       personalityTags: ["Stoic Guardian", "Spear Captain", "Quiet Devotion"],
       favoriteThings: ["Polished spearheads", "Open roads", "Kept promises"],
       petPeeves: ["Highway extortion", "Betrayal", "Unnecessary bloodshed"],
-      likes: ["zhaolinyu", "yanfeiyan", "hanfeng"],
+      likes: ["yanfeiyan", "hanfeng", "tieshan"],
       dislikes: ["yanluo"],
-      interRomance: {
-        partnerId: "zhaolinyu",
-        status: "secret_crush",
-        note: "Has guarded Zhao Linyu's carriage for five years without confessing a word.",
-      },
     },
     {
       id: "fengzhi",
@@ -1001,20 +981,15 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: -10,
       romanceStage: "Stranger",
       level: 3,
-      bio: "Blunt, fiery duel-addict whose lightning sabre clashes endlessly with General Yan Feiyan—until sparks turn surprisingly warm.",
+      bio: "Blunt, fiery duel-addict whose lightning sabre crackles across the Martial Arena—demanding an equal sovereign strong enough to pin her blade and steal her breath.",
       backstory:
-        "Struck by astral thunder as a child and forged into Frostveil's loudest vanguard. Straightforward, athletic, and secretly thrilled whenever someone pins her mid-charge.",
-      personalityTags: ["Fiery Vanguard", "Lightning Sabre", "Tsundere Rival"],
+        "Struck by astral thunder as a child and forged into Frostveil's loudest vanguard. Straightforward, athletic, and secretly thrilled whenever you step into the ring to tame her storm.",
+      personalityTags: ["Fiery Vanguard", "Lightning Sabre", "Passionate Rival"],
       favoriteThings: ["Full-power spars", "Spicy skewers", "Stormy nights"],
       petPeeves: ["Cowardly poison", "Passive waiting", "Sly teasing"],
-      spicyQuirk: "Wears minimal leather-bound storm armor and gets hilariously flustered the moment conversation leaves battle tactics.",
-      likes: ["yanfeiyan", "ruoxi", "luchen"],
+      spicyQuirk: "Wears minimal leather-bound storm armor and gets hilariously flustered the moment your conversation leaves battle tactics.",
+      likes: ["ruoxi", "yingxue", "yanming"],
       dislikes: ["huaqian", "xiewuyou"],
-      interRomance: {
-        partnerId: "yanfeiyan",
-        status: "courting",
-        note: "Spars with General Yan Feiyan every dawn, though neither admits why they stay past dusk.",
-      },
     },
     {
       id: "yingxue",
@@ -1070,19 +1045,14 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: 0,
       romanceStage: "Acquaintance",
       level: 4,
-      bio: "Indomitable crimson-armored general who swears blood-oaths only to a ruler worth bleeding for. Fiercely protective of his comrades.",
+      bio: "Indomitable crimson-armored general who swears blood-oaths only to a ruler worth bleeding for. Fiercely protective of Cloudpeak's war-brothers.",
       backstory:
         "Commanded the Northern Iron Legion until corrupt ministers starved his garrison. Now pledges his spear and crimson banner to your rising sect.",
       personalityTags: ["Crimson Marshal", "Blood-Oath Brother", "Frontline Lion"],
       favoriteThings: ["Unbroken battle lines", "Good steel", "Ironclad loyalty"],
       petPeeves: ["Backstabbing courtiers", "Retreating first", "Wasted lives"],
-      likes: ["qinshuang", "hanfeng", "luchen", "ruoxi"],
+      likes: ["hanfeng", "luchen", "baizhan", "lingxiao"],
       dislikes: ["xiewuyou"],
-      interRomance: {
-        partnerId: "qinshuang",
-        status: "courting",
-        note: "Polishes Qin Shuang's sabre after every campaign without saying a word.",
-      },
     },
     {
       id: "lengshuang",
@@ -1183,13 +1153,8 @@ export function createFullCompanionRoster(): Companion[] {
       favoriteThings: ["Volcanic embers", "Spiced amber ale", "Broad shoulders"],
       petPeeves: ["Chipped blades", "Cold attitudes", "Broken tools"],
       spicyQuirk: "Sweat-glistened collarbones and bare forearms resting right against your chest while asking if your 'blade' needs tempering.",
-      likes: ["tieshan", "hanfeng", "yanfeiyan"],
+      likes: ["qinshuang", "fengling", "hanfeng"],
       dislikes: ["qingmo"],
-      interRomance: {
-        partnerId: "tieshan",
-        status: "bonded",
-        note: "Partnered with Tie Shan at the furnace for years—sparring as loudly as their hammers.",
-      },
     },
     {
       id: "tieshan",
@@ -1213,19 +1178,14 @@ export function createFullCompanionRoster(): Companion[] {
       corruption: 0,
       romanceStage: "Acquaintance",
       level: 4,
-      bio: "Towering scarred elder brother whose shield turns aside calamity strikes. Steady as granite and deeply devoted to Yan Ming.",
+      bio: "Towering scarred elder brother whose shield turns aside calamity strikes. Steady as granite and fierce in defense of Cloudpeak's forge towns.",
       backstory:
-        "Stood alone in a volcanic breach for three days holding back a beast tide so Yan Ming's forge town could evacuate safely.",
+        "Stood alone in a volcanic breach for three days holding back a beast tide so his frontier forge town could evacuate safely.",
       personalityTags: ["Iron Shield", "Devoted Brother", "Unbreakable"],
-      favoriteThings: ["Heavy ironwork", "Yan Ming's stew", "Protecting the line"],
+      favoriteThings: ["Heavy ironwork", "Hot camp stew", "Protecting the line"],
       petPeeves: ["Cowardly ambushes", "Shoddy armor", "Cruelty to artisans"],
-      likes: ["yanming", "hanfeng", "baizhan"],
+      likes: ["hanfeng", "baizhan", "yanfeiyan"],
       dislikes: ["yanluo"],
-      interRomance: {
-        partnerId: "yanming",
-        status: "bonded",
-        note: "Never steps onto a battlefield without a talisman forged by Yan Ming.",
-      },
     },
     {
       id: "fengling",
@@ -1643,11 +1603,21 @@ export function computePartySynergy(party: Companion[]): {
 } {
   if (party.length < 2) return { bonusPct: 0, label: null };
   const [a, b] = party;
+  // Strictly female-female harem pillow-sisters resonance (never male-female romance)
   if (
-    a.interRomance?.partnerId === b.id ||
-    b.interRomance?.partnerId === a.id
+    a.gender === "female" &&
+    b.gender === "female" &&
+    (a.interRomance?.partnerId === b.id || b.interRomance?.partnerId === a.id)
   ) {
-    return { bonusPct: 20, label: `Resonant Bond (${a.name} & ${b.name})` };
+    return { bonusPct: 22, label: `Harem Pillow-Sisters (${a.name} & ${b.name})` };
+  }
+  if (
+    a.gender === "female" &&
+    b.gender === "female" &&
+    a.formalRank &&
+    b.formalRank
+  ) {
+    return { bonusPct: 18, label: `Inner Court Consorts (${a.name} & ${b.name})` };
   }
   if (a.likes.includes(b.id) || b.likes.includes(a.id)) {
     return { bonusPct: 14, label: `Allied Synergy (${a.name} & ${b.name})` };
@@ -1660,12 +1630,23 @@ export function computePartySynergy(party: Companion[]): {
 
 export function generateSectPulseEvent(
   companions: Companion[],
-  day: number
+  day: number,
+  favoriteCompanionId?: string | null
 ): SectPulseEvent | null {
-  const active = companions.filter((c) => c.recruited);
+  const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
+  // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
+  const fallbackVisitors = companions
+    .filter((c) => !c.recruited && c.gender === "female")
+    .slice(0, 2);
+  const active =
+    recruited.length >= 2
+      ? recruited
+      : [...recruited, ...fallbackVisitors].slice(0, 3);
   if (active.length < 2) return null;
 
   const activeMap = new Map(active.map((c) => [c.id, c]));
+  const favComp = favoriteCompanionId ? activeMap.get(favoriteCompanionId) : undefined;
+  const activeLadies = active.filter((c) => c.gender === "female");
 
   const candidates: {
     actor: Companion;
@@ -1673,24 +1654,43 @@ export function generateSectPulseEvent(
     kind: SectPulseEvent["kind"];
   }[] = [];
 
-  for (const c of active) {
-    if (c.interRomance && activeMap.has(c.interRomance.partnerId)) {
+  // 1. Strongly prioritize Concubine / Female Companion inter-dynamics driven by Affection & Trust
+  if (favComp && favComp.gender === "female") {
+    const otherLadies = activeLadies.filter((c) => c.id !== favComp.id);
+    for (const challenger of otherLadies) {
       candidates.push({
-        actor: c,
-        target: activeMap.get(c.interRomance.partnerId)!,
-        kind: "crush",
+        actor: challenger,
+        target: favComp,
+        kind: "harem",
+      });
+      candidates.push({
+        actor: challenger,
+        target: favComp,
+        kind: "harem",
       });
     }
-    for (const dId of c.dislikes) {
-      const t = activeMap.get(dId);
-      if (t) {
-        candidates.push({
-          actor: c,
-          target: t,
-          kind: c.gender === "female" && t.gender === "female" ? "jealousy" : "spar",
-        });
+  }
+
+  for (let i = 0; i < activeLadies.length; i++) {
+    for (let j = i + 1; j < activeLadies.length; j++) {
+      const a = activeLadies[i];
+      const b = activeLadies[j];
+      // Weight female-female harem conversations highest so the harem feels alive
+      candidates.push({ actor: a, target: b, kind: "harem" });
+      candidates.push({ actor: a, target: b, kind: "harem" });
+      if (a.jealousy >= 12 || b.jealousy >= 12 || a.dislikes.includes(b.id) || b.dislikes.includes(a.id)) {
+        candidates.push({ actor: a, target: b, kind: "jealousy" });
+      }
+      if (
+        (a.interRomance && a.interRomance.partnerId === b.id) ||
+        (b.interRomance && b.interRomance.partnerId === a.id)
+      ) {
+        candidates.push({ actor: a, target: b, kind: "crush" });
       }
     }
+  }
+
+  for (const c of active) {
     for (const lId of c.likes) {
       const t = activeMap.get(lId);
       if (t) {
@@ -1709,12 +1709,396 @@ export function generateSectPulseEvent(
     pair = {
       actor: shuffled[0],
       target: shuffled[1],
-      kind: "banter",
+      kind:
+        shuffled[0].gender === "female" && shuffled[1].gender === "female"
+          ? "harem"
+          : "spar",
     };
   }
 
   const { actor, target, kind } = pair;
   const id = `pulse_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+  const actorFav = actor.favoriteThings?.[0] ?? "spirit tea";
+  const targetFav = target.favoriteThings?.[0] ?? "lotus incense";
+
+  // ===== CONCUBINE / HAREM MINI-EVENTS DRIVEN BY AFFECTION & TRUST WITH THE PROTAGONIST =====
+  if (
+    (kind === "harem" || kind === "tea") &&
+    actor.gender === "female" &&
+    target.gender === "female"
+  ) {
+    const involvesFav = favComp && (actor.id === favComp.id || target.id === favComp.id);
+
+    // Sub-case A: Crowned Favorite & Fellow Consort
+    if (involvesFav && favComp) {
+      const rival = actor.id === favComp.id ? target : actor;
+      const bothHighTrust = favComp.trust >= 45 && rival.trust >= 40;
+      return {
+        id,
+        actorId: rival.id,
+        targetId: favComp.id,
+        kind: "harem",
+        title: bothHighTrust
+          ? `Golden Lotus Confidences: ${rival.name} & ${favComp.name}`
+          : `Crowned Favorite's Privilege: ${rival.name} & ${favComp.name}`,
+        bondContextTag: `Crowned Favorite (${favComp.name}: ${favComp.affection}♥ / ${favComp.trust} Trust) & ${rival.name} (${rival.affection}♥ / ${rival.trust} Trust)`,
+        summary: bothHighTrust
+          ? `Passing the Crimson-Jade Pavilion lattice, you overhear ${rival.name} admiring the Golden Lotus Hairpin in ${favComp.name}'s hair—before the two of them start whispering about how to spoil you tonight.`
+          : `${rival.name} pauses beneath the Crimson-Jade Pavilion doorway as attendants carry fresh spirit-lotus silks to your Crowned Favorite, ${favComp.name}. Smiling sweetly yet sharply, ${rival.name} lingers until you step out.`,
+        dialogueLines: bothHighTrust
+          ? [
+              {
+                speakerId: rival.id,
+                speakerName: rival.name,
+                emotion: `Affection ${rival.affection} · Trust ${rival.trust}`,
+                text: `"The Golden Lotus Hairpin suits you, Sister ${favComp.name}. I used to envy your place at his right hand—until I saw how tirelessly you help him restore Cloudpeak."`,
+              },
+              {
+                speakerId: favComp.id,
+                speakerName: favComp.name,
+                emotion: `Crowned Favorite · Affection ${favComp.affection}`,
+                text: `"You know his heart is vast enough for both of us, ${rival.name}. Come—help me steep his favorite ${actorFav}. When he finishes meditating, neither of us is letting him sleep early."`,
+              },
+              {
+                speakerId: rival.id,
+                speakerName: rival.name,
+                emotion: "Blushing Conspiracy",
+                text: `"A joint ambush in the inner chamber? ...Count me in, Sister."`,
+              },
+            ]
+          : [
+              {
+                speakerId: rival.id,
+                speakerName: rival.name,
+                emotion: `Affection ${rival.affection} · Vying for Favor`,
+                text: `"Another Bolt of Cloud-Silk for the Crowned Favorite? Careful, Sister ${favComp.name}—if I brew my ${actorFav} for him tonight, he might forget whose pavilion he meant to visit."`,
+              },
+              {
+                speakerId: favComp.id,
+                speakerName: favComp.name,
+                emotion: `Crowned Favorite · Trust ${favComp.trust}`,
+                text: `"He placed this Golden Lotus Hairpin in my hair with his own hands, ${rival.name}. If you want a taste of his favor tonight, you'll have to impress us both."`,
+              },
+              {
+                speakerId: rival.id,
+                speakerName: rival.name,
+                emotion: "Competitive Spark",
+                text: `"Wait— isn't that his footstep outside the screen right now?!"`,
+              },
+            ],
+        day,
+        resolved: false,
+        choices: [
+          {
+            label: `Draw the silk screen & invite both ${favComp.name} and ${rival.name} to serve your tea together`,
+            outcomeText: `Your effortless warmth melts every trace of tension—soon both consorts sit pressed against either side of your cushions.`,
+            actorAff: 7,
+            targetAff: 6,
+            actorTrust: 5,
+            targetTrust: 5,
+            actorJeal: -7,
+            targetJeal: -5,
+            righteous: 3,
+          },
+          {
+            label: `Reaffirm ${favComp.name}'s Crown while promising ${rival.name} a private midnight walk`,
+            outcomeText: `${favComp.name} beams with quiet pride while ${rival.name}'s heart races at your whispered promise for later tonight.`,
+            actorAff: 6,
+            targetAff: 8,
+            actorTrust: 4,
+            targetTrust: 6,
+            actorJeal: -3,
+            targetJeal: -6,
+          },
+          {
+            label: `Kiss ${rival.name}'s bold cheek in front of ${favComp.name} to stoke their passionate rivalry`,
+            outcomeText: `${rival.name} gasps in breathless triumph while ${favComp.name} pulls you by the collar into the inner chamber to reclaim her throne.`,
+            actorAff: 9,
+            targetAff: 5,
+            actorAwe: 5,
+            targetAwe: 5,
+            actorJeal: -5,
+            targetJeal: 6,
+            demon: 4,
+          },
+        ],
+      };
+    }
+
+    // Sub-case B: Both High Affection (>= 50) & High Trust (>= 40) -> Deep Sisterly Conspiracy
+    if (actor.affection >= 50 && target.affection >= 50 && actor.trust >= 40 && target.trust >= 40) {
+      return {
+        id,
+        actorId: actor.id,
+        targetId: target.id,
+        kind: "harem",
+        title: `Velvet Pavilion Pact: ${actor.name} & ${target.name}`,
+        bondContextTag: `High Affection & Deep Trust (${actor.name}: ${actor.affection}♥/${actor.trust}✦ · ${target.name}: ${target.affection}♥/${target.trust}✦)`,
+        summary: `Because both ${actor.name} and ${target.name} deeply trust and adore you, their rivalry has blossomed into an intimate sisterhood—and you catch them plotting how to pamper you behind closed doors.`,
+        dialogueLines: [
+          {
+            speakerId: actor.id,
+            speakerName: actor.name,
+            emotion: `Devoted · ${actor.affection}♥ / ${actor.trust} Trust`,
+            text: `"Have you noticed how warm his hands are when he checks our meridians after dusk, ${target.name}? I can never keep my pulse steady around him."`,
+          },
+          {
+            speakerId: target.id,
+            speakerName: target.name,
+            emotion: `Smitten · ${target.affection}♥ / ${target.trust} Trust`,
+            text: `"You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?"`,
+          },
+          {
+            speakerId: actor.id,
+            speakerName: actor.name,
+            emotion: "Whispered Conspiracy",
+            text: `"I'll bring the ${actorFav}, and you light the ${targetFav}. The moment he steps inside, we lock the lattice behind him."`,
+          },
+        ],
+        day,
+        resolved: false,
+        choices: [
+          {
+            label: "Step inside & let both devoted consorts spoil you behind the crimson curtains",
+            outcomeText: `Soft laughter and intertwined silk sleeves fill the candlelit chamber as both women pour their whole hearts into pleasing you.`,
+            actorAff: 8,
+            targetAff: 8,
+            actorTrust: 6,
+            targetTrust: 6,
+            actorJeal: -8,
+            targetJeal: -8,
+            stones: 30,
+          },
+          {
+            label: `Praise their harmony & gift them twin jade hairpins for the Inner Court`,
+            outcomeText: `Touched by your generosity, ${actor.name} and ${target.name} vow to keep the Crimson-Jade Pavilion in perfect harmony under your name.`,
+            actorAff: 6,
+            targetAff: 6,
+            actorTrust: 8,
+            targetTrust: 8,
+            actorJeal: -10,
+            targetJeal: -10,
+            righteous: 4,
+          },
+          {
+            label: "Tease them that whoever pours the sweetest cup claims the first kiss",
+            outcomeText: `Playful gasps echo across the veranda as both scramble to press their cups—and their lips—to yours first.`,
+            actorAff: 9,
+            targetAff: 9,
+            actorAwe: 4,
+            targetAwe: 4,
+            demon: 3,
+          },
+        ],
+      };
+    }
+
+    // Sub-case C: Trust Gap (One companion trusts you deeply >= 38, the other is still guarded < 38)
+    const highTrustComp = actor.trust >= target.trust ? actor : target;
+    const lowTrustComp = actor.trust >= target.trust ? target : actor;
+    if (highTrustComp.trust - lowTrustComp.trust >= 10 || (highTrustComp.trust >= 38 && lowTrustComp.trust < 38)) {
+      return {
+        id,
+        actorId: lowTrustComp.id,
+        targetId: highTrustComp.id,
+        kind: "harem",
+        title: `Melting a Guarded Heart: ${highTrustComp.name} & ${lowTrustComp.name}`,
+        bondContextTag: `Trust Bridge (${highTrustComp.name}: ${highTrustComp.trust} Trust reassures ${lowTrustComp.name}: ${lowTrustComp.trust} Trust)`,
+        summary: `By the moonlit lotus pond, you overhear ${highTrustComp.name} speaking warmly about your character to ${lowTrustComp.name}, helping melt the last of ${lowTrustComp.name}'s hesitation.`,
+        dialogueLines: [
+          {
+            speakerId: lowTrustComp.id,
+            speakerName: lowTrustComp.name,
+            emotion: `Hesitant · ${lowTrustComp.affection}♥ / ${lowTrustComp.trust} Trust`,
+            text: `"Tell me honestly, ${highTrustComp.name}... A man with such terrifying cultivation and ambition—does he truly treasure the women in his inner court, or are we merely ornaments to his throne?"`,
+          },
+          {
+            speakerId: highTrustComp.id,
+            speakerName: highTrustComp.name,
+            emotion: `Deep Trust · ${highTrustComp.affection}♥ / ${highTrustComp.trust} Trust`,
+            text: `"I wondered the same thing at first. Then I watched him remember my favorite ${highTrustComp.favoriteThings?.[0] ?? "spirit tea"} and shield our halls in person. Once you let him past your guard, you'll realize no one in the Nine Heavens protects his own like he does."`,
+          },
+          {
+            speakerId: lowTrustComp.id,
+            speakerName: lowTrustComp.name,
+            emotion: "Softening Gaze",
+            text: `"...When you put it like that, my chest feels strangely warm. Perhaps I'll stay a little longer the next time he calls for me."`,
+          },
+        ],
+        day,
+        resolved: false,
+        choices: [
+          {
+            label: `Step onto the terrace & gently reassure ${lowTrustComp.name} while thanking ${highTrustComp.name}`,
+            outcomeText: `${lowTrustComp.name}'s guarded posture melts into a shy, genuine smile, while ${highTrustComp.name} beams with pride at bringing her closer to you.`,
+            actorAff: 8,
+            targetAff: 6,
+            actorTrust: 10,
+            targetTrust: 6,
+            actorJeal: -5,
+            targetJeal: -5,
+            righteous: 4,
+          },
+          {
+            label: `Wrap your outer robe around ${lowTrustComp.name}'s shoulders against the night chill`,
+            outcomeText: `${lowTrustComp.name} clutches your warm collar with flushing cheeks—her doubts vanishing in a single heartbeat.`,
+            actorAff: 10,
+            targetAff: 5,
+            actorTrust: 8,
+            targetTrust: 4,
+            actorAwe: 4,
+          },
+          {
+            label: `Declare that both of their fates belong eternally to your Sovereign banner`,
+            outcomeText: `Your commanding certainty leaves both women breathless with admiration.`,
+            actorAff: 6,
+            targetAff: 7,
+            actorTrust: 6,
+            targetTrust: 5,
+            actorAwe: 7,
+            targetAwe: 6,
+            demon: 3,
+          },
+        ],
+      };
+    }
+
+    // Sub-case D: Affection Disparity (One companion is much more smitten than the other)
+    const highAffComp = actor.affection >= target.affection ? actor : target;
+    const lowAffComp = actor.affection >= target.affection ? target : actor;
+    if (highAffComp.affection - lowAffComp.affection >= 12) {
+      return {
+        id,
+        actorId: lowAffComp.id,
+        targetId: highAffComp.id,
+        kind: "harem",
+        title: `Secrets of His Favor: ${lowAffComp.name} & ${highAffComp.name}`,
+        bondContextTag: `Affection Gap (${highAffComp.name}: ${highAffComp.affection}♥ vs ${lowAffComp.name}: ${lowAffComp.affection}♥)`,
+        summary: `In the herb-scented corridor, ${lowAffComp.name} corners ${highAffComp.name} to ask how she managed to capture so much of your attention lately.`,
+        dialogueLines: [
+          {
+            speakerId: lowAffComp.id,
+            speakerName: lowAffComp.name,
+            emotion: `Curious & Flustered · ${lowAffComp.affection}♥`,
+            text: `"Don't think I haven't noticed, ${highAffComp.name}! Every time the Sovereign walks past the courtyard, his eyes linger on you first. What secret charm are you using on him?"`,
+          },
+          {
+            speakerId: highAffComp.id,
+            speakerName: highAffComp.name,
+            emotion: `Smitten Glow · ${highAffComp.affection}♥`,
+            text: `"A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of ${highAffComp.favoriteThings?.[0] ?? "spirit tea"} after cultivating."`,
+          },
+          {
+            speakerId: lowAffComp.id,
+            speakerName: lowAffComp.name,
+            emotion: "Determined Blush",
+            text: `"Just watch me—next time he visits the pavilion, I'll make sure his heart beats just as fast for me!"`,
+          },
+        ],
+        day,
+        resolved: false,
+        choices: [
+          {
+            label: `Surprise ${lowAffComp.name} by asking her to pour your first cup right now`,
+            outcomeText: `${lowAffComp.name} nearly drops the teapot in delighted shock as her affection for you surges, while ${highAffComp.name} laughs warmly beside you.`,
+            actorAff: 10,
+            targetAff: 5,
+            actorTrust: 6,
+            targetTrust: 5,
+            actorJeal: -6,
+            targetJeal: -4,
+            righteous: 3,
+          },
+          {
+            label: `Pull ${highAffComp.name} against your waist to show ${lowAffComp.name} what devotion earns`,
+            outcomeText: `${highAffComp.name} melts against your shoulder with a breathless sigh, leaving ${lowAffComp.name} blushing crimson and eager to earn the same embrace.`,
+            actorAff: 7,
+            targetAff: 9,
+            actorAwe: 5,
+            targetAwe: 4,
+            actorJeal: 3,
+            targetJeal: -6,
+            demon: 3,
+          },
+          {
+            label: "Invite both ladies into your study to share spirit fruit and mountain lore",
+            outcomeText: `An easy, affectionate warmth fills the study as both women compete to sit closer to your desk.`,
+            actorAff: 7,
+            targetAff: 7,
+            actorTrust: 6,
+            targetTrust: 6,
+            actorJeal: -5,
+            targetJeal: -5,
+          },
+        ],
+      };
+    }
+
+    // Sub-case E: Balanced / Warming Up Concubine Banter
+    return {
+      id,
+      actorId: actor.id,
+      targetId: target.id,
+      kind: "harem",
+      title: `Lantern-Veranda Whispers: ${actor.name} & ${target.name}`,
+      bondContextTag: `Growing Harem Bond (${actor.name}: ${actor.affection}♥/${actor.trust}✦ · ${target.name}: ${target.affection}♥/${target.trust}✦)`,
+      summary: `Stepping toward the Lantern Hall at dusk, you overhear ${actor.name} and ${target.name} sitting side by side over twin porcelain cups—comparing notes on you when they think you're out of earshot.`,
+      dialogueLines: [
+        {
+          speakerId: actor.id,
+          speakerName: actor.name,
+          emotion: `Affection ${actor.affection} · Trust ${actor.trust}`,
+          text: `"Be honest with me, ${target.name}—since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?"`,
+        },
+        {
+          speakerId: target.id,
+          speakerName: target.name,
+          emotion: `Affection ${target.affection} · Trust ${target.trust}`,
+          text: `"Who wouldn't? When he speaks, it feels as though the mountain itself bows to his voice... Wait, why are you smiling at me like that?"`,
+        },
+        {
+          speakerId: actor.id,
+          speakerName: actor.name,
+          emotion: "Playful Tease",
+          text: `"Because he's standing right behind you on the veranda steps right now!"`,
+        },
+      ],
+      day,
+      resolved: false,
+      choices: [
+        {
+          label: "Sit right between them & share their evening pot of spirit tea",
+          outcomeText: `Both women flush prettily and scoot closer from either side, delighted that you heard every word.`,
+          actorAff: 7,
+          targetAff: 7,
+          actorTrust: 5,
+          targetTrust: 5,
+          actorJeal: -5,
+          targetJeal: -5,
+          righteous: 2,
+        },
+        {
+          label: `Compliment ${actor.name}'s wit and brush a stray lock of hair behind ${target.name}'s ear`,
+          outcomeText: `A single smooth gesture leaves both beauties flustered and vying for your next compliment.`,
+          actorAff: 8,
+          targetAff: 8,
+          actorTrust: 4,
+          targetTrust: 4,
+          actorAwe: 3,
+          targetAwe: 3,
+        },
+        {
+          label: "Tell them to prepare the Crimson-Jade Pavilion for a late night",
+          outcomeText: `Velvet sleeves brush your wrists as their exchanged glance turns from shyness to anticipation.`,
+          actorAff: 7,
+          targetAff: 7,
+          actorAwe: 6,
+          targetAwe: 6,
+          demon: 4,
+        },
+      ],
+    };
+  }
 
   if (kind === "crush") {
     return {
@@ -1722,34 +2106,56 @@ export function generateSectPulseEvent(
       actorId: actor.id,
       targetId: target.id,
       kind: "crush",
-      title: `Quiet Sparks: ${actor.name} & ${target.name}`,
-      summary: `${actor.name} lingers near ${target.name} beneath the lantern eaves, passing a folded silk sleeve with an unmistakable flush. ${actor.interRomance?.note ?? ""}`,
+      title: `Pillow-Sister Alliance: ${actor.name} & ${target.name}`,
+      bondContextTag: `Pillow-Sister Bond (${actor.name}: ${actor.affection}♥ · ${target.name}: ${target.affection}♥)`,
+      summary: `${actor.name} braids crimson silk beside ${target.name} in your Crimson-Jade Pavilion, whispering softly about how much sweeter Cloudpeak nights feel when they share the lantern terrace awaiting you.`,
+      dialogueLines: [
+        {
+          speakerId: actor.id,
+          speakerName: actor.name,
+          emotion: `Pillow-Sister · ${actor.affection}♥`,
+          text: `"Hold still, ${target.name}—let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts."`,
+        },
+        {
+          speakerId: target.id,
+          speakerName: target.name,
+          emotion: `Pillow-Sister · ${target.affection}♥`,
+          text: `"Only if you stay beside me on the silk cushions too, Sister ${actor.name}. Serving him together feels ten times sweeter than waiting alone."`,
+        },
+      ],
       day,
       resolved: false,
       choices: [
         {
-          label: "Bless their bond & leave them wine",
-          outcomeText: `Both smile warmly at your generosity. Their mutual bond deepens while their loyalty to your sect surges.`,
-          actorAff: 4,
-          targetAff: 4,
+          label: "Bless their sisterhood & send lotus wine for three cups",
+          outcomeText: `Both beam brightly as you sit right between them—their bond only deepens their shared devotion to you.`,
+          actorAff: 7,
+          targetAff: 7,
           actorTrust: 6,
           targetTrust: 6,
-          righteous: 4,
+          actorJeal: -8,
+          targetJeal: -8,
+          righteous: 3,
           deepenInterRomance: true,
         },
         {
-          label: "[Fated Villain] Interrupt smoothly & claim their attention",
-          outcomeText: `With one velvet remark, you draw ${target.name}'s gaze straight onto yourself—leaving ${actor.name} clenching their fist in quiet frustration.`,
-          actorAff: -2,
-          targetAff: 7,
-          actorJeal: 8,
+          label: "[Fated Villain] Whisper that neither gets a turn without kissing first",
+          outcomeText: `Red stains both pairs of cheeks as they exchange a breathless glance—and lean in together to indulge their Sovereign.`,
+          actorAff: 9,
+          targetAff: 9,
+          actorAwe: 5,
+          targetAwe: 5,
+          actorJeal: -4,
+          targetJeal: -4,
           demon: 5,
-          breakInterRomance: true,
+          deepenInterRomance: true,
         },
         {
-          label: "Observe quietly from the corridor",
-          outcomeText: `You memorize every nuance of their unspoken feelings for future leverage.`,
-          stones: 15,
+          label: "Leave them rare honeyed pastries & watch their laughter",
+          outcomeText: `Gentle warmth ripples across the inner court—harmonizing the whole pavilion tonight.`,
+          actorAff: 5,
+          targetAff: 5,
+          stones: 25,
         },
       ],
     };
@@ -1762,26 +2168,45 @@ export function generateSectPulseEvent(
       targetId: target.id,
       kind: "jealousy",
       title: `Pavilion Friction: ${actor.name} vs ${target.name}`,
-      summary: `Frost hangs in the courtyard as ${actor.name} and ${target.name} trade razor-sharp barbs over who deserves to escort you tonight.`,
+      bondContextTag: `Rival Sparks (${actor.name}: ${actor.affection}♥ / Jealousy ${actor.jealousy} · ${target.name}: ${target.affection}♥ / Jealousy ${target.jealousy})`,
+      summary: `Frost hangs in the Cloudpeak courtyard as ${actor.name} and ${target.name} trade razor-sharp barbs over who deserves to brew your midnight spirit tea tonight.`,
+      dialogueLines: [
+        {
+          speakerId: actor.id,
+          speakerName: actor.name,
+          emotion: `Jealous Spark · ${actor.affection}♥`,
+          text: `"Step aside from the stove, ${target.name}. You already monopolized the Sovereign's veranda yesterday—tonight's ${actorFav} belongs to me."`,
+        },
+        {
+          speakerId: target.id,
+          speakerName: target.name,
+          emotion: `Unwilling to Yield · ${target.affection}♥`,
+          text: `"If you think I'm surrendering a single evening with him without a fight, ${actor.name}, you underestimate how fiercely I guard what's mine."`,
+        },
+      ],
       day,
       resolved: false,
       choices: [
         {
-          label: "Invite both for moonlit tea together",
-          outcomeText: `Neither yields an inch, yet both soften slightly when you pour tea for each of them equally.`,
-          actorAff: 4,
-          targetAff: 4,
-          actorJeal: -5,
-          targetJeal: -5,
+          label: "Take both of their hands & invite them for moonlit tea together",
+          outcomeText: `Neither yields an inch at first, yet both soften visibly when you hold each hand beneath the lantern table.`,
+          actorAff: 6,
+          targetAff: 6,
+          actorTrust: 5,
+          targetTrust: 5,
+          actorJeal: -8,
+          targetJeal: -8,
           righteous: 3,
         },
         {
-          label: "Whisper praise to one & stoke their rivalry",
-          outcomeText: `Their eyes lock with competitive fire—both vow to outdo the other for your favor.`,
-          actorAff: 5,
-          targetAff: 2,
-          actorJeal: 6,
-          targetJeal: 8,
+          label: "Command both to serve side by side in your inner chamber tonight",
+          outcomeText: `Their eyes lock with competitive fire—both vow to outdo the other in pleasing you tonight.`,
+          actorAff: 7,
+          targetAff: 7,
+          actorAwe: 6,
+          targetAwe: 6,
+          actorJeal: -3,
+          targetJeal: -3,
           demon: 4,
         },
       ],
@@ -1795,25 +2220,42 @@ export function generateSectPulseEvent(
       targetId: target.id,
       kind: "spar",
       title: `Martial Spar: ${actor.name} & ${target.name}`,
-      summary: `Steel rings across the Martial Arena as ${actor.name} tests ${target.name}'s guard in front of cheering outer disciples.`,
+      bondContextTag: `Martial Camaraderie (${actor.name}: ${actor.affection} · ${target.name}: ${target.affection})`,
+      summary: `Steel rings across the Celestial Martial Arena as ${actor.name} tests ${target.name}'s guard in front of cheering Cloudpeak disciples.`,
+      dialogueLines: [
+        {
+          speakerId: actor.id,
+          speakerName: actor.name,
+          emotion: `Martial Spirit · ${actor.affection}`,
+          text: `"Show me the footwork the Sovereign taught you, ${target.name}! If we're to guard Cloudpeak's vanguard, our strikes must be sharper than lightning!"`,
+        },
+        {
+          speakerId: target.id,
+          speakerName: target.name,
+          emotion: `Focused · ${target.affection}`,
+          text: `"Watch closely then—he's watching us from the high terrace right now!"`,
+        },
+      ],
       day,
       resolved: false,
       choices: [
         {
           label: "Step in & demonstrate Sovereign technique",
           outcomeText: `Your effortless stance halts both blades at once, earning deep martial awe from both.`,
-          actorAff: 4,
-          targetAff: 4,
-          actorTrust: 4,
-          targetTrust: 4,
-          stones: 20,
+          actorAff: 5,
+          targetAff: 5,
+          actorTrust: 6,
+          targetTrust: 6,
+          actorAwe: 6,
+          targetAwe: 6,
+          stones: 25,
         },
         {
           label: "Wager a jar of Spirit Wine on the victor",
-          outcomeText: `Laughter echoes across the arena as both fight twice as hard to impress you.`,
-          actorAff: 5,
-          targetAff: 5,
-          stones: 30,
+          outcomeText: `Laughter echoes across the arena as both fight twice as hard to impress their leader.`,
+          actorAff: 6,
+          targetAff: 6,
+          stones: 35,
         },
       ],
     };
@@ -1825,23 +2267,38 @@ export function generateSectPulseEvent(
     targetId: target.id,
     kind: "tea",
     title: `Jade Terrace Tea: ${actor.name} & ${target.name}`,
-    summary: `${actor.name} and ${target.name} are sharing spiced tea and trading rumors about rival sects and your latest exploits.`,
+    bondContextTag: `Courtyard Bond (${actor.name}: ${actor.affection}♥/${actor.trust}✦ · ${target.name}: ${target.affection}♥/${target.trust}✦)`,
+    summary: `${actor.name} and ${target.name} are sharing spiced tea in the inner pavilion, trading gossip about rival Nine Provinces sects and how fiercely you command the room.`,
+    dialogueLines: [
+      {
+        speakerId: actor.id,
+        speakerName: actor.name,
+        emotion: `Warm Fondness · ${actor.affection}♥`,
+        text: `"The ancient arrays of Cloudpeak feel brighter every day under his hand, ${target.name}."`,
+      },
+      {
+        speakerId: target.id,
+        speakerName: target.name,
+        emotion: `Shared Trust · ${target.trust}✦`,
+        text: `"Indeed—and here he comes now. Pour a third cup quickly!"`,
+      },
+    ],
     day,
     resolved: false,
     choices: [
       {
         label: "Join them & share sect plans",
-        outcomeText: `They welcome you warmly at the table, sharing gossip and genuine affection.`,
-        actorAff: 5,
-        targetAff: 5,
-        actorTrust: 4,
-        targetTrust: 4,
+        outcomeText: `They welcome you warmly at the table, sharing rumors and genuine affection.`,
+        actorAff: 6,
+        targetAff: 6,
+        actorTrust: 6,
+        targetTrust: 6,
       },
       {
         label: "Send sweet lotus pastries from afar",
         outcomeText: `Both appreciate your thoughtful gesture, raising their fondness for you.`,
-        actorAff: 4,
-        targetAff: 4,
+        actorAff: 5,
+        targetAff: 5,
         righteous: 2,
       },
     ],
@@ -1852,7 +2309,8 @@ export function buildLocalGatheringTurn(
   invited: Companion[],
   occasion: GatheringOccasion,
   playerLine: string | undefined,
-  alignType: AlignmentType
+  alignType: AlignmentType,
+  favoriteCompanionId?: string | null
 ): {
   turn: GatheringTurn;
   followUpChoices: DialogueOption[];
@@ -1863,56 +2321,77 @@ export function buildLocalGatheringTurn(
     string,
     { affection: number; trust: number; awe: number; jealousy: number }
   > = {};
+  const favInRoom = invited.find((g) => g.id === favoriteCompanionId);
 
   const beats: GatheringBeat[] = invited.slice(0, 4).map((c, idx) => {
     const other = invited[(idx + 1) % invited.length];
     const dislikesOther = other && c.dislikes.includes(other.id);
-    const likesOther = other && (c.likes.includes(other.id) || c.interRomance?.partnerId === other.id);
+    const likesOther =
+      other &&
+      (c.likes.includes(other.id) ||
+        (c.gender === "female" &&
+          other.gender === "female" &&
+          c.interRomance?.partnerId === other.id));
+    const isFav = c.id === favoriteCompanionId;
+    const reactsToFav = Boolean(favInRoom && favInRoom.id !== c.id && c.gender === "female");
 
     let text = "";
     let innerThought = "";
 
     if (isTryst && c.gender === "female") {
-      text =
-        idx === 0
-          ? `*She leans close against your shoulder as the silk canopy lowers, her fingertips tracing your collar.* "If we're sharing tonight, then don't hold back..."`
-          : dislikesOther
-          ? `*Glancing across the cushions at ${other.name}, she smiles wickedly and steals your chin with two fingers.* "Look at me first—let ${other.name} wait her turn."`
-          : `*Her breath warms your cheek beside ${other?.name ?? "the lantern"}.* "Together beneath one veil... you truly know how to spoil us."`;
-      innerThought = "My heart is hammering—even with the others here, I can't look away from him.";
-      deltas[c.id] = { affection: 7, trust: 2, awe: 2, jealousy: dislikesOther ? 4 : -3 };
+      text = isFav
+        ? `*As your Crowned Favorite, she rests smoothly against your bare chest as the crimson canopy falls, brushing ${other?.name ?? "her sister"}'s hand away playfully.* "Right beside your heart is my seat tonight—even when we share the velvet cushions."`
+        : reactsToFav && favInRoom
+        ? `*She glances across the silk pillows at your Crowned Favorite, ${favInRoom.name}, before kissing softly below your jaw.* "Don't think ${favInRoom.name} owns all of tonight, Sovereign—watch what happens when you hold me too..."`
+        : idx === 0
+        ? `*She leans close against your shoulder as the silk canopy lowers, her fingertips tracing your collar.* "If we're sharing tonight, then don't hold back..."`
+        : dislikesOther
+        ? `*Glancing across the cushions at ${other.name}, she smiles wickedly and steals your chin with two fingers.* "Look at me first—let ${other.name} wait her turn."`
+        : `*Her breath warms your cheek beside ${other?.name ?? "the lantern"}.* "Together beneath one veil... you truly know how to spoil us."`;
+      innerThought = isFav
+        ? "Being his Crowned Favorite makes every rival's jealous gaze feel sweeter."
+        : "My heart is hammering—even with the others here, I can't look away from him.";
+      deltas[c.id] = { affection: 8, trust: 3, awe: 2, jealousy: dislikesOther ? 4 : -4 };
     } else if (occasion === "hotspring") {
-      text = dislikesOther
+      text = isFav
+        ? `*She glides straight through the warm spirit mist to drape her wet sleeves across your shoulders, glancing smugly toward ${other?.name ?? "the pool"}.* "The spring was heated for your Crowned Favorite first—though I suppose they may watch."`
+        : reactsToFav && favInRoom
+        ? `*Stepping lightly down the jade steps, she pauses beside ${favInRoom.name}.* "Warm water washes rank aside, Favorite—let's see who wins our Sovereign's cup tonight."`
+        : dislikesOther
         ? `*Steam curls over her shoulders as she eyes ${other.name} across the spirit pool.* "The spring is wide enough, ${other.name}—though some of us clearly came to monopolize our host."`
         : likesOther
         ? `*She splashes warm spirit water gently toward ${other.name} with a playful laugh.* "Careful, Sovereign—if you relax too much between us, you'll never leave this pool."`
         : `*Resting her arms along the carved jade rim, she watches mist drift across your collarbone.* "Every meridian feels reborn in this spring."`;
       innerThought = "The heat of the spring has nothing on the way he's watching us.";
-      deltas[c.id] = { affection: 5, trust: 3, awe: 1, jealousy: dislikesOther ? 3 : -2 };
+      deltas[c.id] = { affection: 6, trust: 3, awe: 1, jealousy: dislikesOther || reactsToFav ? 3 : -2 };
     } else if (occasion === "council") {
       text =
         c.gender === "male"
-          ? `*He sets down his porcelain cup with steady resolve.* "Say the word, Brother, and our vanguard will crush their outer gates before dawn—even ${other?.name ?? "the elders"} won't slow us."`
+          ? `*He sets down his porcelain cup with steady resolve.* "Say the word, Brother, and our Cloudpeak vanguard will crush their outer gates before dawn—even ${other?.name ?? "the elders"} won't slow us."`
           : dislikesOther
           ? `*Tapping her sleeve thoughtfully, she smirks at ${other.name}.* "Brute force is charming, ${other.name}, yet intelligence still wins provinces."`
-          : `*She traces the border map beside your hand.* "With this alliance seated at one table, no rival sect in the Nine Provinces can touch us."`;
+          : `*She traces the Nine Provinces map beside your hand.* "With this alliance seated at one table, no rival sect can touch Cloudpeak."`;
       innerThought = "With him commanding the table, victory feels inevitable.";
       deltas[c.id] = { affection: 2, trust: 5, awe: 4, jealousy: 0 };
     } else {
       text =
         c.gender === "male"
-          ? `*Raising a brimming jade goblet toward you and ${other?.name ?? "the hall"}.* "To rising higher than every arrogant elder in the mountain—drink!"`
+          ? `*Raising a brimming jade goblet toward you and ${other?.name ?? "the hall"}.* "To Cloudpeak rising above every arrogant elder in the Nine Provinces—drink!"`
+          : isFav
+          ? `*Seated at your immediate right, your Crowned Favorite clinks her porcelain cup against yours with luminous poise.* "Let the courtyard drink deep tonight—none can dispute whose hand stays beside the throne."`
           : dislikesOther
           ? `*Swirling crimson wine in her cup while casting a sidelong glance at ${other.name}.* "Interesting guest list tonight... Tell me, which of us poured the sweeter cup?"`
           : likesOther
-          ? `*Clinking her jade cup softly against ${other.name}'s before smiling at you.* "When the courtyard gathers like this, even cultivating feels effortless."`
+          ? `*Clinking her jade cup softly against ${other.name}'s before smiling at you.* "When our sisterhood gathers beneath these lanterns, even cultivating feels effortless."`
           : alignType === "villain"
-          ? `*She lowers her lashes over the candlelight.* "Half the sect thinks you're a saint, yet here we sit drinking to your next conquest."`
+          ? `*She lowers her lashes over the candlelight.* "Half the provinces think you're a saint, yet here we sit drinking to your next conquest."`
           : `*Warm lantern light softens her expression.* "Moments like this make every bitter tribulation worth enduring."`;
       innerThought = dislikesOther
-        ? `Why does ${other?.name} always sit closest to him?`
+        ? `Why does ${other?.name} always try to sit closest to him?`
+        : isFav
+        ? "He placed me right beside him before the whole hall."
         : "I'm genuinely glad I accepted this invitation tonight.";
-      deltas[c.id] = { affection: 4, trust: 3, awe: 1, jealousy: dislikesOther ? 4 : -2 };
+      deltas[c.id] = { affection: 5, trust: 3, awe: 1, jealousy: dislikesOther ? 4 : -2 };
     }
 
     return {
@@ -1926,28 +2405,30 @@ export function buildLocalGatheringTurn(
   });
 
   const narratorNote = isTryst
-    ? "*The fragrant lotus candles gutter low behind layers of embroidered crimson silk. Outside, night wind sweeps quietly over the bamboo eaves until dawn tints the courtyard gold... (Fade to Black)*"
+    ? "*The fragrant lotus candles gutter low behind layers of embroidered crimson silk. Outside, mountain wind sweeps softly over Cloudpeak's bamboo eaves until golden dawn warms the pillows... (Fade to Black)*"
     : occasion === "hotspring"
-    ? "Warm mineral mist drifts across the moonlit Jade Spring as laughter and sharp banter mingle."
+    ? "Warm mineral mist drifts across Cloudpeak's moonlit Jade Spring as teasing laughter and velvet whispers mingle."
     : occasion === "council"
-    ? "Lanterns illuminate province maps, jade tallies, and steel resolve across the war table."
-    : "Spiced lotus wine flows freely beneath swaying golden lanterns in your private pavilion.";
+    ? "Lanterns illuminate Nine Provinces maps, jade tallies, and steel resolve across the war table."
+    : "Spiced lotus wine flows freely beneath swaying golden lanterns in your Crimson-Jade Inner Pavilion.";
 
   const followUpChoices: DialogueOption[] = [
     {
       tone: "charm",
-      label: "Toast everyone & bridge old rivalries",
+      label: "Toast everyone & harmonize old rivalries",
       prompt: "Leave sect feuds outside my door tonight. Drink with me, and let's see who laughs loudest by dawn.",
     },
     {
       tone: "intimate",
-      label: "Pull the closest guest into a slow kiss",
+      label: favInRoom
+        ? `Pull ${favInRoom.name} close for a slow velvet kiss`
+        : "Pull the closest lady into a slow kiss",
       prompt: "Actions speak truer than wine. Come closer—let me reward the devotion in your eyes.",
     },
     {
       tone: "villain",
-      label: "Unveil your next scheme over the wine",
-      prompt: "Before sunrise, our rivals will tear each other apart while our pavilion takes their spirit veins.",
+      label: "Unveil your next Nine Provinces scheme over wine",
+      prompt: "Before sunrise, our rivals will tear each other apart while Cloudpeak claims their spirit veins.",
     },
   ];
 

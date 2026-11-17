@@ -1,10 +1,12 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
-import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState } from "../data/gameData";
+import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
+import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
+import { generateHallPetition } from "../data/sectBuildings";
 import { Companion, CropKey, IdleSkillId, PillKey, ResourceKey } from "../types/game";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
@@ -240,17 +242,40 @@ export function useCultivationActions(
     // One fresh set of mandates per real-world day (prevents endless stone farming).
     if (game.lastMandateRefresh === todayKey()) return;
     sound.meditate();
-    setGame((prev) => ({
-      ...prev,
-      lastMandateRefresh: todayKey(),
-      day: prev.day + 1,
-      dailyQuests: createDailyQuests(prev.day + 1),
-      log: appendLog(
-        prev.log,
-        prev.day + 1,
-        "Dawn breaks over the mountain peak. Fresh rotating daily mandates issued."
-      ),
-    }));
+    setGame((prev) => {
+      const nextDay = prev.day + 1;
+      const nextState: GameState = {
+        ...prev,
+        lastMandateRefresh: todayKey(),
+        day: nextDay,
+        dailyQuests: createDailyQuests(nextDay),
+        log: appendLog(
+          prev.log,
+          nextDay,
+          "Dawn breaks over the mountain peak. Fresh rotating daily mandates & morning chronicles issued."
+        ),
+      };
+      if ((nextState.pendingDispatches?.length ?? 0) < 2) {
+        const ev = pickEligibleDispatch(nextState);
+        if (ev) {
+          nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+        }
+      }
+      if (nextState.livingEvents.filter((e) => !e.resolved).length < 2) {
+        const pulse = generateSectPulseEvent(
+          nextState.companions,
+          nextDay,
+          nextState.favoriteCompanionId
+        );
+        if (pulse) {
+          nextState.livingEvents = [pulse, ...nextState.livingEvents].slice(0, 10);
+        }
+      }
+      if (!nextState.activeHallPetition) {
+        nextState.activeHallPetition = generateHallPetition(nextState);
+      }
+      return nextState;
+    });
   };
 
   const handleResolveChoice = (idx: number) => {

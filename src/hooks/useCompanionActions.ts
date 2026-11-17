@@ -1,11 +1,19 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
-import { calculateEconomyRates, computeRomanceStage, generateSectPulseEvent } from "../data/gameData";
-import { SectPulseChoice } from "../types/game";
+import {
+  COMPANION_GIFT_CATALOG,
+  TailoredGiftKey,
+  calculateEconomyRates,
+  computeRomanceStage,
+  evaluateTailoredGift,
+  generateSectPulseEvent,
+  trimChatHistory,
+} from "../data/gameData";
+import { ChatMessage, CropKey, SectPulseChoice } from "../types/game";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
-import { clampStat, appendLog } from "../game/engine";
+import { clampStat, appendLog, advanceQuestProgress } from "../game/engine";
 
 export function useCompanionActions(
   game: GameState,
@@ -93,7 +101,11 @@ export function useCompanionActions(
   const handleGeneratePulse = () => {
     sound.message();
     setGame((prev) => {
-      const ev = generateSectPulseEvent(prev.companions, prev.day);
+      const ev = generateSectPulseEvent(
+        prev.companions,
+        prev.day,
+        prev.favoriteCompanionId
+      );
       if (!ev) return prev;
       return {
         ...prev,
@@ -107,6 +119,11 @@ export function useCompanionActions(
     setGame((prev) => {
       const ev = prev.livingEvents.find((e) => e.id === eventId);
       if (!ev || ev.resolved) return prev;
+      const actorComp = prev.companions.find((x) => x.id === ev.actorId);
+      const targetComp = prev.companions.find((x) => x.id === ev.targetId);
+      const bothFemale =
+        actorComp?.gender === "female" && targetComp?.gender === "female";
+
       return {
         ...prev,
         stones: prev.stones + (choice.stones ?? 0),
@@ -115,9 +132,9 @@ export function useCompanionActions(
         companions: prev.companions.map((c) => {
           if (c.id !== ev.actorId && c.id !== ev.targetId) return c;
           const isActor = c.id === ev.actorId;
-          let nextInter = c.interRomance;
-          if (choice.breakInterRomance) nextInter = undefined;
-          if (choice.deepenInterRomance && nextInter) {
+          let nextInter = c.gender === "female" ? c.interRomance : undefined;
+          if (choice.breakInterRomance || !bothFemale) nextInter = undefined;
+          if (choice.deepenInterRomance && nextInter && bothFemale) {
             nextInter = {
               ...nextInter,
               status: nextInter.status === "secret_crush" ? "courting" : "bonded",
@@ -130,6 +147,9 @@ export function useCompanionActions(
             ),
             trust: clampStat(
               c.trust + (isActor ? choice.actorTrust ?? 0 : choice.targetTrust ?? 0)
+            ),
+            awe: clampStat(
+              c.awe + (isActor ? choice.actorAwe ?? 0 : choice.targetAwe ?? 0)
             ),
             jealousy: clampStat(
               c.jealousy + (isActor ? choice.actorJeal ?? 0 : choice.targetJeal ?? 0)
@@ -149,10 +169,150 @@ export function useCompanionActions(
     });
   };
 
+  const handleToggleFavoriteCompanion = (companionId: string) => {
+    sound.breakthrough();
+    setGame((prev) => {
+      const target = prev.companions.find((c) => c.id === companionId);
+      if (!target || target.gender !== "female") return prev;
+      const isRemoving = prev.favoriteCompanionId === companionId;
+      const nextFavId = isRemoving ? null : companionId;
+      const nextFlags =
+        !isRemoving && !prev.storyFlags.includes("crowned_inner_favorite")
+          ? [...prev.storyFlags, "crowned_inner_favorite"]
+          : prev.storyFlags;
+
+      return {
+        ...prev,
+        favoriteCompanionId: nextFavId,
+        storyFlags: nextFlags,
+        companions: prev.companions.map((c) => {
+          if (c.id === companionId && !isRemoving) {
+            const next = {
+              ...c,
+              affection: clampStat(c.affection + 6),
+              trust: clampStat(c.trust + 4),
+              jealousy: clampStat(c.jealousy - 10),
+            };
+            next.romanceStage = computeRomanceStage(next);
+            return next;
+          }
+          if (
+            !isRemoving &&
+            c.recruited &&
+            c.gender === "female" &&
+            c.id !== companionId &&
+            c.affection >= 50
+          ) {
+            return {
+              ...c,
+              jealousy: clampStat(c.jealousy + 3),
+            };
+          }
+          return c;
+        }),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          isRemoving
+            ? `Lifted the Crowned Favorite decree from ${target.name}.`
+            : `Crowned ${target.name} as First Favorite of the Inner Court (+16% Passive Qi, +85 Power, +0.8 Stones/s)!`
+        ),
+      };
+    });
+  };
+
+  const handleGiftTailoredItem = (companionId: string, giftKey: TailoredGiftKey) => {
+    setGame((prev) => {
+      const target = prev.companions.find((c) => c.id === companionId);
+      if (!target) return prev;
+      const itemDef = COMPANION_GIFT_CATALOG.find((g) => g.key === giftKey);
+      if (!itemDef) return prev;
+
+      if (giftKey === "qiPill" && (prev.pills.qiPill ?? 0) <= 0) return prev;
+      if (giftKey === "lotusIncense" && (prev.pills.lotusIncense ?? 0) <= 0) return prev;
+      if (itemDef.category === "herb") {
+        const herbKey = giftKey as CropKey;
+        if ((prev.herbs[herbKey] ?? 0) <= 0) return prev;
+      }
+
+      sound.harvest();
+      const rates = calculateEconomyRates(prev);
+      const result = evaluateTailoredGift(target, giftKey, prev);
+      const affGain = Math.max(
+        2,
+        Math.round(result.affGain * rates.skillBonuses.affectionMult)
+      );
+      const affLabel = target.gender === "male" ? "Brotherhood" : "Affection";
+
+      const now = Date.now();
+      const userMsg: ChatMessage = {
+        id: `gift_u_${now}`,
+        role: "user",
+        text: `*Offers ${itemDef.name} as a personal gift.*`,
+        tone: "charm",
+        timestamp: now,
+      };
+      const replyMsg: ChatMessage = {
+        id: `gift_c_${now + 1}`,
+        role: "companion",
+        text: result.replyText,
+        innerThought: result.innerThought,
+        timestamp: now + 1,
+        statSummary: `${result.tasteLabel} · +${affGain} ${affLabel} · +${result.trustGain} Trust · +${result.aweGain} Awe`,
+      };
+
+      const nextPills = { ...prev.pills };
+      const nextHerbs = { ...prev.herbs };
+      if (giftKey === "qiPill") {
+        nextPills.qiPill = Math.max(0, (nextPills.qiPill ?? 0) - 1);
+      } else if (giftKey === "lotusIncense") {
+        nextPills.lotusIncense = Math.max(0, (nextPills.lotusIncense ?? 0) - 1);
+      } else {
+        const herbKey = giftKey as CropKey;
+        nextHerbs[herbKey] = Math.max(0, (nextHerbs[herbKey] ?? 0) - 1);
+      }
+
+      return {
+        ...prev,
+        pills: nextPills,
+        herbs: nextHerbs,
+        companions: prev.companions.map((c) => {
+          if (c.id !== companionId) return c;
+          const next = {
+            ...c,
+            affection: clampStat(c.affection + affGain),
+            trust: clampStat(c.trust + result.trustGain),
+            awe: clampStat(c.awe + result.aweGain),
+            jealousy: clampStat(c.jealousy + result.jealousyDelta),
+            lastThought: result.innerThought,
+          };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        }),
+        dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
+        chatHistory: {
+          ...prev.chatHistory,
+          [companionId]: trimChatHistory([
+            ...(prev.chatHistory[companionId] ?? []),
+            userMsg,
+            replyMsg,
+          ]),
+        },
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: +${affGain} ${affLabel}, +${result.trustGain} Trust).`
+        ),
+      };
+    });
+  };
+
   return {
     handleUseIncense,
     handleMentorCompanion,
     handleGeneratePulse,
     handleResolvePulse,
+    handleToggleFavoriteCompanion,
+    handleGiftTailoredItem,
   };
 }

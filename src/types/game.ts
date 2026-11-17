@@ -230,12 +230,13 @@ export interface DialogueOption {
 
 export interface MilestoneSceneDef {
   id: string;
-  stageNum: 1 | 2 | 3 | 4;
+  stageNum: 1 | 2 | 3 | 4 | 5;
   title: string;
   subtitle: string;
   kind: "fun" | "kiss" | "intimate" | "elevation";
   reqAffection: number;
   reqTrust: number;
+  reqQuestStage?: number;
   reqAwe?: number;
   reqRenown?: number;
   reqDread?: number;
@@ -264,6 +265,7 @@ export interface ChatMessage {
   timestamp: number;
   statSummary?: string;
   isFadeToBlack?: boolean;
+  isProactive?: boolean;
 }
 
 export type GatheringOccasion = "banquet" | "hotspring" | "council" | "tryst";
@@ -293,6 +295,13 @@ export interface GatheringSession {
   followUpChoices: DialogueOption[];
 }
 
+export interface SectPulseDialogueLine {
+  speakerId: string;
+  speakerName: string;
+  text: string;
+  emotion?: string;
+}
+
 export interface SectPulseChoice {
   label: string;
   outcomeText: string;
@@ -300,6 +309,8 @@ export interface SectPulseChoice {
   targetAff?: number;
   actorTrust?: number;
   targetTrust?: number;
+  actorAwe?: number;
+  targetAwe?: number;
   actorJeal?: number;
   targetJeal?: number;
   righteous?: number;
@@ -313,9 +324,11 @@ export interface SectPulseEvent {
   id: string;
   actorId: string;
   targetId: string;
-  kind: "banter" | "spar" | "jealousy" | "crush" | "scheme" | "tea";
+  kind: "banter" | "spar" | "jealousy" | "crush" | "scheme" | "tea" | "harem";
   title: string;
   summary: string;
+  bondContextTag?: string;
+  dialogueLines?: SectPulseDialogueLine[];
   day: number;
   resolved: boolean;
   resolutionText?: string;
@@ -770,6 +783,7 @@ export interface MainStoryChapterDef {
 export interface CompanionBondStepDef {
   id: string;
   title: string;
+  chapterTheme?: "arrival" | "duty" | "courtyard" | "crisis" | "covenant";
   storyPrompt: string;
   completionReply: string;
   innerThought: string;
@@ -796,7 +810,7 @@ export interface CompanionBondQuestDef {
   companionId: string;
   title: string;
   subtitle: string;
-  steps: [CompanionBondStepDef, CompanionBondStepDef, CompanionBondStepDef];
+  steps: CompanionBondStepDef[];
 }
 
 export interface StoryDispatchEvent {
@@ -922,6 +936,15 @@ export interface GameState {
   lastMandateRefresh?: string;
   /** AI free chat: stat-changing messages used per companion today (resets each calendar day). */
   aiChatStatQuota: Record<string, { date: string; count: number }>;
+  /** Daily gift quota per companion (max 2 tailored gifts per companion per sect day). */
+  companionGiftQuota?: Record<string, { day: number; count: number }>;
+  /** Completed scripted story episodes and last completed sect day per companion. */
+  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; completedEpisodes: string[] }>;
+  /** Crowned Favorite Consort / Lady inside the Inner Court */
+  favoriteCompanionId?: string | null;
+  /** Companion IDs with unread proactive doorstep whispers/notes */
+  unreadCompanionIds?: string[];
+  lastReachOutAt?: number;
   /** Phase 6: World travel, cities, campaigns & realm outposts */
   currentLocationId: string;
   activeTravel: TravelState | null;
@@ -929,7 +952,28 @@ export interface GameState {
   completedSideQuests: string[];
   activeCampaign: CampaignState | null;
   realmOutposts: Record<string, RealmOutpostProgress>;
+  /** Assigned Companion Hall Masters overseeing each restored Sect Hall */
+  buildingMasters?: Record<string, HallMasterAssignment>;
+  /** Active petition from a Companion requesting to oversee a specific Sect Hall */
+  activeHallPetition?: HallPetition | null;
   lastTickAt: number;
+}
+
+export interface HallMasterAssignment {
+  companionId: string;
+  mode: "asked" | "ordered";
+  assignedDay: number;
+}
+
+export interface HallPetition {
+  id: string;
+  companionId: string;
+  buildingId: string;
+  pitch: string;
+  rewardStones: number;
+  rewardQiPct: number;
+  affBonus: number;
+  aweBonus: number;
 }
 
 export interface AlignmentInfo {

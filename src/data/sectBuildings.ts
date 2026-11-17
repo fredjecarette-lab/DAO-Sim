@@ -15,6 +15,7 @@ import {
   Companion,
   CropKey,
   GameState,
+  HallPetition,
   IdleSkillId,
   PillKey,
   ResourceKey,
@@ -434,3 +435,297 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
   milestones.sort((a, b) => a.level - b.level);
   return { perLevel, milestones };
 }
+
+// ---------------------------------------------------------------------------
+// Reincarnated Sovereign Sect Restoration: Companion Hall Masters & Petitions
+// ---------------------------------------------------------------------------
+
+export interface CompanionHallFit {
+  tier: "S" | "A" | "B";
+  specialtyTitle: string;
+  effectLabel: string;
+  qiBonusPct: number;
+  stonesPerSecBonus: number;
+  powerBonus: number;
+  growSpeedPct: number;
+  gatherSpeedPct: number;
+}
+
+const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string[]; title: string }> = {
+  herb_terrace: {
+    tierS: ["linyue", "xuanji", "yunxi"],
+    tierA: ["shenlian", "qingxue"],
+    title: "Spirit-Terrace Herbalist",
+  },
+  alchemy_hall: {
+    tierS: ["shenlian", "xuanji"],
+    tierA: ["linyue", "waner", "yunxi"],
+    title: "Grand Cauldron Overseer",
+  },
+  artifact_forge: {
+    tierS: ["ruoxi", "qinlie", "fengling"],
+    tierA: ["hanjue", "qingcheng"],
+    title: "Crimson Anvil Warden",
+  },
+  scripture_tower: {
+    tierS: ["qingxue", "lengshuang"],
+    tierA: ["shenlian", "qingcheng", "hanjue"],
+    title: "Scripture Vault Archivist",
+  },
+  martial_arena: {
+    tierS: ["ruoxi", "qinlie", "hanjue", "fengling"],
+    tierA: ["qingxue", "lengshuang"],
+    title: "Celestial Drill Marshal",
+  },
+  talisman_pavilion: {
+    tierS: ["qingxue", "waner", "yemo"],
+    tierA: ["shenlian", "qingcheng"],
+    title: "Vermilion Talisman Scribe",
+  },
+  spirit_vein: {
+    tierS: ["qingcheng", "fengzhi", "yunxi"],
+    tierA: ["linyue", "qingxue"],
+    title: "Dragon-Vein Chancellor",
+  },
+  grand_gate: {
+    tierS: ["qingcheng", "ruoxi", "hanjue"],
+    tierA: ["qinlie", "fengzhi"],
+    title: "Mountain Gate Warden",
+  },
+  jade_pavilion: {
+    tierS: ["waner", "chilian", "yemo"],
+    tierA: ["qingxue", "shenlian", "linyue"],
+    title: "Inner Court Matron",
+  },
+  shadow_hall: {
+    tierS: ["waner", "qingcheng", "chilian", "yemo"],
+    tierA: ["fengzhi", "ruoxi"],
+    title: "Shadow Spymistress",
+  },
+};
+
+export function getCompanionHallFit(
+  companion: Companion,
+  buildingId: string,
+  mode: "asked" | "ordered" = "asked",
+  buildingLevel = 1
+): CompanionHallFit {
+  const sig = HALL_SIGNATURE_COMPANIONS[buildingId] ?? {
+    tierS: [],
+    tierA: [],
+    title: "Hall Overseer",
+  };
+
+  let tier: "S" | "A" | "B" = "B";
+  if (sig.tierS.includes(companion.id)) {
+    tier = "S";
+  } else if (
+    sig.tierA.includes(companion.id) ||
+    (buildingId === "alchemy_hall" && companion.combatRole === "Support") ||
+    (buildingId === "martial_arena" && companion.combatRole === "Vanguard") ||
+    (buildingId === "shadow_hall" && companion.combatRole === "Tactician") ||
+    (buildingId === "scripture_tower" && companion.combatRole === "Tactician")
+  ) {
+    tier = "A";
+  }
+
+  const tierMult = tier === "S" ? 1.55 : tier === "A" ? 1.25 : 1.0;
+  const bondStat =
+    mode === "ordered"
+      ? Math.max(companion.awe, companion.affection * 0.7)
+      : Math.max(companion.affection, companion.trust);
+  const scale =
+    tierMult *
+    (1 + Math.max(0, companion.level - 1) * 0.14 + bondStat * 0.005) *
+    (1 + Math.max(0, buildingLevel - 1) * 0.06);
+
+  // Ordered by Sovereign Decree gives +20% raw Hall output; Asked Kindly grants extra Harmonious Qi
+  const decreeMult = mode === "ordered" ? 1.2 : 1.0;
+  const harmonyQiExtra = mode === "asked" ? Math.round(4 * tierMult) : 0;
+
+  let qiBonusPct = harmonyQiExtra;
+  let stonesPerSecBonus = 0;
+  let powerBonus = 0;
+  let growSpeedPct = 0;
+  let gatherSpeedPct = 0;
+  const parts: string[] = [];
+
+  switch (buildingId) {
+    case "spirit_vein":
+      stonesPerSecBonus = Number((0.35 * scale * decreeMult).toFixed(2));
+      qiBonusPct += Math.round(8 * scale * decreeMult);
+      gatherSpeedPct = Math.round(8 * scale * decreeMult);
+      parts.push(`+${stonesPerSecBonus} Stones/s`, `+${qiBonusPct}% Qi`);
+      break;
+    case "herb_terrace":
+      growSpeedPct = Math.min(35, Math.round(7 * scale * decreeMult));
+      qiBonusPct += Math.round(5 * scale);
+      parts.push(`-${growSpeedPct}% Herb Grow Time`, `+${qiBonusPct}% Qi`);
+      break;
+    case "alchemy_hall":
+      qiBonusPct += Math.round(9 * scale * decreeMult);
+      powerBonus = Math.round(22 * scale);
+      parts.push(`+${qiBonusPct}% Pill & Qi Aura`, `+${powerBonus} Power`);
+      break;
+    case "scripture_tower":
+      qiBonusPct += Math.round(11 * scale * decreeMult);
+      powerBonus = Math.round(18 * scale);
+      parts.push(`+${qiBonusPct}% Scripture Qi`, `+${powerBonus} Power`);
+      break;
+    case "martial_arena":
+      powerBonus = Math.round(42 * scale * decreeMult);
+      parts.push(`+${powerBonus} Party Power`);
+      if (qiBonusPct > 0) parts.push(`+${qiBonusPct}% Harmony Qi`);
+      break;
+    case "artifact_forge":
+      powerBonus = Math.round(36 * scale * decreeMult);
+      gatherSpeedPct = Math.round(7 * scale * decreeMult);
+      parts.push(`+${powerBonus} Forge Power`, `+${gatherSpeedPct}% Gather Speed`);
+      break;
+    case "talisman_pavilion":
+      qiBonusPct += Math.round(7 * scale * decreeMult);
+      powerBonus = Math.round(26 * scale * decreeMult);
+      parts.push(`+${powerBonus} Ward Power`, `+${qiBonusPct}% Qi`);
+      break;
+    case "jade_pavilion":
+      qiBonusPct += Math.round(12 * scale * decreeMult);
+      stonesPerSecBonus = Number((0.22 * scale).toFixed(2));
+      parts.push(`+${qiBonusPct}% Consort Aura Qi`, `+${stonesPerSecBonus} Stones/s`);
+      break;
+    case "shadow_hall":
+      stonesPerSecBonus = Number((0.4 * scale * decreeMult).toFixed(2));
+      powerBonus = Math.round(24 * scale * decreeMult);
+      parts.push(`+${stonesPerSecBonus} Shadow Tribute/s`, `+${powerBonus} Power`);
+      break;
+    case "grand_gate":
+      powerBonus = Math.round(32 * scale * decreeMult);
+      stonesPerSecBonus = Number((0.28 * scale * decreeMult).toFixed(2));
+      parts.push(`+${powerBonus} Gate Prestige Power`, `+${stonesPerSecBonus} Stones/s`);
+      break;
+    default:
+      qiBonusPct += Math.round(6 * scale);
+      parts.push(`+${qiBonusPct}% Qi`);
+      break;
+  }
+
+  return {
+    tier,
+    specialtyTitle: sig.title,
+    effectLabel: parts.join(" · "),
+    qiBonusPct,
+    stonesPerSecBonus,
+    powerBonus,
+    growSpeedPct,
+    gatherSpeedPct,
+  };
+}
+
+export function computeAllHallMasterBonuses(state: GameState): {
+  qiMult: number;
+  stonesPerSec: number;
+  powerBonus: number;
+  growSpeedBonus: number;
+  gatherSpeedBonus: number;
+  assignedCount: number;
+} {
+  const masters = state.buildingMasters ?? {};
+  let totalQiPct = 0;
+  let totalStones = 0;
+  let totalPower = 0;
+  let totalGrowPct = 0;
+  let totalGatherPct = 0;
+  let assignedCount = 0;
+
+  for (const [bId, assign] of Object.entries(masters)) {
+    if (!assign?.companionId) continue;
+    const comp = state.companions.find((c) => c.id === assign.companionId && c.recruited);
+    if (!comp) continue;
+    const bLvl = state.buildings[bId] ?? 0;
+    const fit = getCompanionHallFit(comp, bId, assign.mode, Math.max(1, bLvl));
+    totalQiPct += fit.qiBonusPct;
+    totalStones += fit.stonesPerSecBonus;
+    totalPower += fit.powerBonus;
+    totalGrowPct += fit.growSpeedPct;
+    totalGatherPct += fit.gatherSpeedPct;
+    assignedCount += 1;
+  }
+
+  return {
+    qiMult: 1 + totalQiPct / 100,
+    stonesPerSec: totalStones,
+    powerBonus: totalPower,
+    growSpeedBonus: Math.min(0.35, totalGrowPct / 100),
+    gatherSpeedBonus: totalGatherPct / 100,
+    assignedCount,
+  };
+}
+
+const PETITION_PITCHES: Record<string, string> = {
+  herb_terrace:
+    "The ancient Spirit Terrace soil is parched and overgrown with weeds. Appoint me to oversee its restoration, and I will coax double harvests from the mountain dew for you.",
+  alchemy_hall:
+    "The Nine-Tripod Alchemy Hall's earth-fire still smolders beneath the rubble. Let me take charge of the cauldrons—I've already prepared a tribute of Spirit Stones and refined Qi for your breakthrough.",
+  artifact_forge:
+    "A Sovereign reclaiming his sect cannot let the Celestial Anvil sit cold. Place the Forge under my watch, and our vanguard blades will ring across the Nine Provinces.",
+  scripture_tower:
+    "Half the ancestral jade slips in the Scripture Tower are buried under fallen beams. Entrust the archives to me, and I will restore our lost cultivation canons.",
+  martial_arena:
+    "The flagstones of the Celestial Martial Arena still carry ancient sword intent. Give me the Marshal's seal to drill our disciples, and watch our sect's combat power soar.",
+  talisman_pavilion:
+    "Vermilion ink and runic sand lie scattered in the Talisman Workshop. Let me organize the scribing tables—I'll ward our sect gates and enrich our treasury.",
+  spirit_vein:
+    "The subterranean Dragon-Vein beneath Cloudpeak is choked by shattered阵-arrays. Appoint me as Dragon-Vein Chancellor, and Spirit Stones will flow like mountain springwater.",
+  grand_gate:
+    "Every sect in the province watches our Mountain Gate to see if Cloudpeak truly rises again. Let me stand as Gate Warden under your banner!",
+  jade_pavilion:
+    "The Crimson-Jade Inner Pavilion deserves silk lanterns and warm incense worthy of a Sovereign's court. Let me tend the inner chambers for you tonight.",
+  shadow_hall:
+    "Whispers travel faster than flying swords. Appoint me over the Shadow Intelligence Hall, and no rival elder will move a single Spirit Stone without our knowledge.",
+};
+
+export function generateHallPetition(state: GameState): HallPetition | null {
+  const roster = state.companions.filter((c) => c.recruited && !c.staysInDomain);
+  if (roster.length === 0) return null;
+
+  const masters = state.buildingMasters ?? {};
+  const busyCompIds = new Set(Object.values(masters).map((m) => m.companionId));
+
+  // Prefer companions not yet overseeing a hall, or companions whose Tier-S hall has a weaker/no master
+  const candidates: { comp: Companion; buildingId: string; score: number }[] = [];
+  for (const comp of roster) {
+    for (const b of BUILDINGS) {
+      const currentMaster = masters[b.id];
+      if (currentMaster?.companionId === comp.id) continue;
+      const fit = getCompanionHallFit(comp, b.id, "asked", Math.max(1, state.buildings[b.id] ?? 1));
+      const isUnmanned = !currentMaster;
+      const isRuined = (state.buildings[b.id] ?? 0) === 0;
+      const isUnbusyComp = !busyCompIds.has(comp.id);
+      const score =
+        (fit.tier === "S" ? 50 : fit.tier === "A" ? 30 : 12) +
+        (isUnmanned ? 25 : 0) +
+        (isRuined ? 18 : 0) +
+        (isUnbusyComp ? 20 : 0) +
+        Math.random() * 15;
+      candidates.push({ comp, buildingId: b.id, score });
+    }
+  }
+
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => b.score - a.score);
+  const picked = candidates[0];
+  const rewardStones = Math.round(45 + state.realmIndex * 35 + picked.comp.level * 15);
+
+  return {
+    id: `petition_${state.day}_${picked.comp.id}_${picked.buildingId}`,
+    companionId: picked.comp.id,
+    buildingId: picked.buildingId,
+    pitch:
+      PETITION_PITCHES[picked.buildingId] ??
+      "Appoint me to oversee this hall's restoration, and I will make sure it brings glory and tribute to your name.",
+    rewardStones,
+    rewardQiPct: 18,
+    affBonus: 8,
+    aweBonus: 8,
+  };
+}
+

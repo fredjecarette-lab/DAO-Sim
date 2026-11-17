@@ -5,7 +5,7 @@ import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, 
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
-import { LIBRARY_STUDIES, canPay, getBuildingUpgradeCost, payCost } from "../data/sectBuildings";
+import { LIBRARY_STUDIES, canPay, generateHallPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
 import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
@@ -24,15 +24,45 @@ export function useSectActions(
       if (getJob(prev, "build")) return prev;
       const lvl = prev.buildings[buildingId] ?? 0;
       if (lvl >= def.maxLevel) return prev;
+      const recruitedRoster = prev.companions.filter((c) => c.recruited && !c.staysInDomain);
+      const assignedMaster = prev.buildingMasters?.[buildingId];
+      // Once you have recruited at least one companion (and tutorial is not actively forcing a step),
+      // restoring or upgrading a hall requires an assigned Companion Hall Master!
+      if (
+        recruitedRoster.length > 0 &&
+        prev.tutorial.status !== "active" &&
+        !assignedMaster?.companionId
+      ) {
+        return prev;
+      }
       const cost = getBuildingUpgradeCost(buildingId, lvl);
       if (!canPay(prev, cost)) return prev;
       sound.meditate();
       const nextLvl = lvl + 1;
+      const masterComp = assignedMaster?.companionId
+        ? prev.companions.find((c) => c.id === assignedMaster.companionId)
+        : null;
+      const fit = masterComp
+        ? getCompanionHallFit(masterComp, buildingId, assignedMaster?.mode, nextLvl)
+        : null;
+      const speedFactor =
+        fit?.tier === "S"
+          ? assignedMaster?.mode === "ordered"
+            ? 0.72
+            : 0.8
+          : fit?.tier === "A"
+          ? assignedMaster?.mode === "ordered"
+            ? 0.8
+            : 0.88
+          : assignedMaster?.mode === "ordered"
+          ? 0.86
+          : 1;
+      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl) * speedFactor));
       const job = createJob(
         "build",
         buildingId,
-        `${def.name} Lv.${nextLvl}`,
-        buildDurationMs(nextLvl)
+        `${lvl === 0 ? "Restore" : "Reconstruct"} ${def.name} Lv.${nextLvl}`,
+        durationMs
       );
       return {
         ...payCost(prev, cost),
@@ -40,7 +70,9 @@ export function useSectActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Workers began ${lvl === 0 ? "constructing" : "upgrading"} ${def.name}.`
+          `${masterComp ? `${masterComp.name}` : "Workers"} began ${
+            lvl === 0 ? "restoring the ruins of" : "reconstructing"
+          } ${def.name} to Lv.${nextLvl}.`
         ),
       };
     });
@@ -710,8 +742,175 @@ export function useSectActions(
     });
   };
 
+  const handleAssignBuildingMaster = (
+    buildingId: string,
+    companionId: string | null,
+    mode: "asked" | "ordered" = "asked"
+  ) => {
+    setGame((prev) => {
+      const def = BUILDINGS.find((b) => b.id === buildingId);
+      if (!def) return prev;
+      const nextMasters = { ...(prev.buildingMasters ?? {}) };
+
+      if (!companionId) {
+        delete nextMasters[buildingId];
+        return {
+          ...prev,
+          buildingMasters: nextMasters,
+          log: appendLog(prev.log, prev.day, `Cleared Hall Master assignment for ${def.name}.`),
+        };
+      }
+
+      const comp = prev.companions.find((c) => c.id === companionId && c.recruited);
+      if (!comp) return prev;
+
+      // If this companion was overseeing another hall, swap or vacate their previous post
+      const prevOccupiedHall = Object.entries(nextMasters).find(
+        ([bId, m]) => bId !== buildingId && m?.companionId === companionId
+      )?.[0];
+      const existingInTarget = nextMasters[buildingId];
+      if (prevOccupiedHall) {
+        if (existingInTarget?.companionId) {
+          nextMasters[prevOccupiedHall] = existingInTarget;
+        } else {
+          delete nextMasters[prevOccupiedHall];
+        }
+      }
+
+      const alreadySame =
+        existingInTarget?.companionId === companionId && existingInTarget?.mode === mode;
+      if (alreadySame) return prev;
+
+      nextMasters[buildingId] = {
+        companionId,
+        mode,
+        assignedDay: prev.day,
+      };
+
+      sound.harvest();
+      const fit = getCompanionHallFit(comp, buildingId, mode, Math.max(1, prev.buildings[buildingId] ?? 1));
+
+      const nextCompanions = prev.companions.map((c) => {
+        if (c.id !== companionId) return c;
+        const updated =
+          mode === "ordered"
+            ? {
+                ...c,
+                awe: clampStat(c.awe + 6),
+                corruption: clampStat(c.corruption + 4),
+              }
+            : {
+                ...c,
+                affection: clampStat(c.affection + 5),
+                trust: clampStat(c.trust + 5),
+              };
+        updated.romanceStage = computeRomanceStage(updated);
+        return updated;
+      });
+
+      return {
+        ...prev,
+        buildingMasters: nextMasters,
+        companions: nextCompanions,
+        righteous: prev.righteous + (mode === "asked" ? 3 : 0),
+        demon: prev.demon + (mode === "ordered" ? 4 : 0),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          mode === "ordered"
+            ? `Ordered ${comp.name} by Sovereign Decree to oversee ${def.name} (${fit.specialtyTitle} · Tier ${fit.tier}: ${fit.effectLabel}).`
+            : `Asked ${comp.name} kindly to oversee ${def.name} (${fit.specialtyTitle} · Tier ${fit.tier}: ${fit.effectLabel}).`
+        ),
+      };
+    });
+  };
+
+  const handleRequestHallPetition = () => {
+    setGame((prev) => {
+      const pet = generateHallPetition(prev);
+      if (!pet) return prev;
+      sound.message();
+      return {
+        ...prev,
+        activeHallPetition: pet,
+      };
+    });
+  };
+
+  const handleResolveHallPetition = (mode: "asked" | "ordered" | "dismiss") => {
+    setGame((prev) => {
+      const pet = prev.activeHallPetition;
+      if (!pet) return prev;
+      if (mode === "dismiss") {
+        return {
+          ...prev,
+          activeHallPetition: null,
+        };
+      }
+      const comp = prev.companions.find((c) => c.id === pet.companionId && c.recruited);
+      const def = BUILDINGS.find((b) => b.id === pet.buildingId);
+      if (!comp || !def) {
+        return { ...prev, activeHallPetition: null };
+      }
+
+      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const qiBonus = Math.ceil((r.maxQi * pet.rewardQiPct) / 100);
+      sound.harvest();
+      queueRewardBurst("stones", pet.rewardStones, 0);
+      queueRewardBurst("qi", qiBonus, 110);
+
+      const nextMasters = { ...(prev.buildingMasters ?? {}) };
+      for (const [bId, m] of Object.entries(nextMasters)) {
+        if (m?.companionId === comp.id) delete nextMasters[bId];
+      }
+      nextMasters[pet.buildingId] = {
+        companionId: comp.id,
+        mode,
+        assignedDay: prev.day,
+      };
+
+      const nextCompanions = prev.companions.map((c) => {
+        if (c.id !== comp.id) return c;
+        const updated =
+          mode === "ordered"
+            ? {
+                ...c,
+                awe: clampStat(c.awe + pet.aweBonus + 4),
+                affection: clampStat(c.affection + 4),
+                corruption: clampStat(c.corruption + 5),
+              }
+            : {
+                ...c,
+                affection: clampStat(c.affection + pet.affBonus + 4),
+                trust: clampStat(c.trust + 6),
+              };
+        updated.romanceStage = computeRomanceStage(updated);
+        return updated;
+      });
+
+      return {
+        ...prev,
+        stones: prev.stones + pet.rewardStones,
+        qi: Math.min(r.maxQi, prev.qi + qiBonus),
+        righteous: prev.righteous + (mode === "asked" ? 4 : 0),
+        demon: prev.demon + (mode === "ordered" ? 5 : 0),
+        buildingMasters: nextMasters,
+        companions: nextCompanions,
+        activeHallPetition: null,
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Granted ${comp.name}'s petition to oversee ${def.name} (+${pet.rewardStones} Stones, +${qiBonus} Qi).`
+        ),
+      };
+    });
+  };
+
   return {
     handleUpgradeBuilding,
+    handleAssignBuildingMaster,
+    handleRequestHallPetition,
+    handleResolveHallPetition,
     handleChangeSectStyle,
     handleSelectSeed,
     handleBuySeed,

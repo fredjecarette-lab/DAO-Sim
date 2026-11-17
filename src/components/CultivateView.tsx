@@ -260,24 +260,43 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {activeEvent.text}
               </p>
 
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 space-y-2 rounded-xl border border-[#d6c5eb] bg-[#e6dcf5]/70 p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#593b8b]">
+                  Choose Your Path Through Fate:
+                </p>
                 {activeEvent.choices.map((ch, idx) => {
                   const toneClass =
                     ch.type === "right"
-                      ? "text-[#1b7a58]"
+                      ? "text-[#145c42]"
                       : ch.type === "demon"
-                      ? "text-[#9e2433]"
-                      : "text-[#a46a10]";
+                      ? "text-[#851c29]"
+                      : "text-[#7c4d08]";
+                  const sealCls =
+                    ch.type === "right"
+                      ? "border-[#1b7a58]/50 bg-[#e4f2eb] text-[#145c42]"
+                      : ch.type === "demon"
+                      ? "border-[#9e2433]/50 bg-[#fae9ec] text-[#851c29]"
+                      : "border-[#a46a10]/50 bg-[#f9efdc] text-[#7c4d08]";
 
                   return (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => onResolveChoice(idx)}
-                      className="min-h-[44px] w-full rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2.5 text-left text-sm transition-colors hover:border-[#a46a10] hover:bg-[#f9efdc] active:scale-[0.99]"
+                      className="dao-dialogue-choice group flex min-h-[46px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-sm"
                     >
-                      <span className={`font-semibold ${toneClass}`}>
-                        {ch.tag}
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span
+                          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold ${sealCls}`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className={`font-semibold leading-snug ${toneClass}`}>
+                          {ch.tag}
+                        </span>
+                      </span>
+                      <span className="shrink-0 font-mono text-sm font-bold text-[#a46a10] transition-transform group-hover:translate-x-0.5">
+                        ▸
                       </span>
                     </button>
                   );
@@ -321,6 +340,66 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             </div>
 
             <div className="p-4 pt-3">
+              {gameState.favoriteCompanionId && (() => {
+                const fav = gameState.companions.find(
+                  (c) => c.id === gameState.favoriteCompanionId && c.recruited && c.gender === "female"
+                );
+                if (!fav) return null;
+                return (
+                  <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#d9b97e] bg-[#f9efdc] px-3 py-1.5 text-xs text-[#7c4d08]">
+                    <span>
+                      ★ Crowned Favorite Consort:{" "}
+                      <strong className="text-[#9e2433]">{fav.name}</strong>{" "}
+                      <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
+                        (+16% Passive Qi · +85 Power · +0.8 Stones/s)
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenCompanionChat(fav.id)}
+                      className="font-semibold text-[#a46a10] underline hover:text-[#7c4d08]"
+                    >
+                      Visit →
+                    </button>
+                  </div>
+                );
+              })()}
+
+              {(gameState.unreadCompanionIds?.length ?? 0) > 0 && (() => {
+                const firstId = gameState.unreadCompanionIds![0];
+                const comp = gameState.companions.find((c) => c.id === firstId);
+                if (!comp) return null;
+                const history = gameState.chatHistory[firstId] ?? [];
+                const latestMsg = history[history.length - 1];
+                return (
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#deb1b7] bg-[#fae9ec] p-3 shadow-sm">
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      <DaoImg
+                        src={comp.portraitUrl}
+                        alt={comp.name}
+                        className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-semibold text-[#851c29]">
+                          {comp.name} Sought You Out at Your Abode
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-xs italic text-[#4a4033]">
+                          {latestMsg?.text ?? "She waits outside your lantern screen with a private word for you..."}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onOpenCompanionChat(comp.id)}
+                      className="flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1.5 text-xs font-semibold text-[#fff5f7] hover:bg-[#7d1b28]"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5" />
+                      <span>Answer {comp.name}</span>
+                    </button>
+                  </div>
+                );
+              })()}
+
               {(domainQiPct > 0 || domainPowerBonus > 0) && (
                 <p className="mb-2.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-3 py-1.5 text-xs text-[#492f75]">
                   Sovereign Domain Resonance active:{" "}
@@ -572,25 +651,33 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
                 {storyProgress.met ? (
                   currentBeat.choices && currentBeat.choices.length > 0 ? (
-                    <div className="space-y-2">
-                      <p className="text-xs font-semibold text-[#593b8b]">
+                    <div className="space-y-2 rounded-xl border border-[#d6c5eb] bg-[#efe9f7] p-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#593b8b]">
                         Chapter Climax — Choose Your Stance to Complete:
                       </p>
                       {currentBeat.choices.map((ch, idx) => {
                         const toneColor =
                           ch.type === "right"
-                            ? "text-[#1b7a58]"
+                            ? "text-[#145c42]"
                             : ch.type === "demon"
-                            ? "text-[#9e2433]"
-                            : "text-[#a46a10]";
+                            ? "text-[#851c29]"
+                            : "text-[#7c4d08]";
                         return (
                           <button
                             key={idx}
                             type="button"
                             onClick={() => onClaimStoryBeat(idx)}
-                            className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#c9b99c] bg-[#f9efdc] px-3.5 py-2.5 text-left text-xs font-semibold transition-colors hover:border-[#a46a10] hover:bg-[#fffaf0]"
+                            className="dao-dialogue-choice group flex min-h-[46px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold"
                           >
-                            <span className={toneColor}>{ch.label}</span>
+                            <span className="flex min-w-0 items-center gap-2.5">
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[11px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
+                                {idx + 1}
+                              </span>
+                              <span className={toneColor}>{ch.label}</span>
+                            </span>
+                            <span className="shrink-0 font-mono text-sm font-bold text-[#a46a10] transition-transform group-hover:translate-x-0.5">
+                              ▸
+                            </span>
                           </button>
                         );
                       })}

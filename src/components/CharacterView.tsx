@@ -8,7 +8,7 @@ import {
   getTechniqueMasteryQiBonus,
   getTechniqueMasteryThreshold,
 } from "../data/gameData";
-import { TechniqueDef } from "../types/game";
+import { GameState, TechniqueDef } from "../types/game";
 import {
   DAO_KEYSTONES,
   DAO_SKILLS,
@@ -17,6 +17,7 @@ import {
 import { REALM_UNLOCK_ROADMAP } from "../data/storyQuests";
 import { CITIES } from "../data/worldData";
 import { SkillTreeCanvas } from "./SkillTreeCanvas";
+import { LoreArchiveView } from "./LoreArchiveView";
 
 /** Placeholder element styling for technique cards (glyph + colours). */
 const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; color: string; soft: string }> = {
@@ -34,13 +35,14 @@ function formatDuration(totalSec: number): string {
   return `${s}s`;
 }
 
-export type CharacterSubView = "profile" | "skills" | "techniques" | "unlocks";
+export type CharacterSubView = "profile" | "skills" | "techniques" | "archive" | "unlocks";
 
 interface CharacterViewProps {
   subView: CharacterSubView;
   onChangeSubView: (view: CharacterSubView) => void;
   /** The full protagonist status card (portrait, realm, power, gear, wardrobe). */
   profilePanel: React.ReactNode;
+  game?: GameState;
   realmIndex: number;
   stones: number;
   meridianLevel: number;
@@ -54,6 +56,7 @@ interface CharacterViewProps {
   samsaraCount?: number;
   daoMarks?: number;
   onOpenSamsara?: () => void;
+  onOpenCompanionChat?: (companionId: string) => void;
   onSelectTechnique: (techId: string) => void;
   onTemperMeridian: () => void;
   onUpgradeSkill: (skillId: string) => void;
@@ -64,6 +67,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
   subView,
   onChangeSubView,
   profilePanel,
+  game,
   realmIndex,
   stones,
   meridianLevel,
@@ -77,6 +81,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
   samsaraCount = 0,
   daoMarks = 0,
   onOpenSamsara,
+  onOpenCompanionChat,
   onSelectTechnique,
   onTemperMeridian,
   onUpgradeSkill,
@@ -92,6 +97,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
     { id: "profile", label: "Profile" },
     { id: "skills", label: `Skill Tree${insightPoints > 0 ? ` (${insightPoints})` : ""}` },
     { id: "techniques", label: "Techniques" },
+    { id: "archive", label: "Lore & Bestiary" },
     { id: "unlocks", label: "Unlocks" },
   ];
 
@@ -99,7 +105,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+      <div className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -471,6 +477,16 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
               })}
             </div>
           </section>
+        </div>
+      )}
+
+      {subView === "archive" && game && (
+        <div className="anim-panel-enter">
+          <LoreArchiveView
+            game={game}
+            onOpenSamsara={onOpenSamsara}
+            onOpenCompanionChat={onOpenCompanionChat}
+          />
         </div>
       )}
 

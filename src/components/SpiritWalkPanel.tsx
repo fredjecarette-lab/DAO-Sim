@@ -192,7 +192,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               </div>
             ))}
 
-            <div className="flex flex-col items-center">
+            <div data-reward-origin="spirit-walk" className="flex flex-col items-center">
               <div className="relative">
                 <DaoImg
                   src={getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId)}
@@ -282,22 +282,36 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             </div>
           </div>
 
-          <div className="mt-3 space-y-2">
+          <div className="mt-3 space-y-2 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a46a10]">
+              Choose Your Action on the Ridge:
+            </p>
             {activeEncounter.choices.map((ch, idx) => {
-              const cls =
+              const toneTag =
                 ch.tone === "right"
-                  ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42] hover:bg-[#d5ebdf]"
+                  ? { label: "Immortal", cls: "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]" }
                   : ch.tone === "demon"
-                  ? "border-[#deb1b7] bg-[#fae9ec] text-[#851c29] hover:bg-[#f4d8dd]"
-                  : "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18] hover:bg-[#e7dcc4]";
+                  ? { label: "Sovereign", cls: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" }
+                  : { label: "Pragmatic", cls: "border-[#d9b97e] bg-[#f9efdc] text-[#7c4d08]" };
               return (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => onResolveEncounter(idx)}
-                  className={`min-h-[42px] w-full rounded-lg border px-3.5 py-2 text-left text-xs font-semibold transition-colors ${cls}`}
+                  className="dao-dialogue-choice group flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#221d18]"
                 >
-                  {ch.label}
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[11px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
+                      {idx + 1}
+                    </span>
+                    <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${toneTag.cls}`}>
+                      {toneTag.label}
+                    </span>
+                    <span className="leading-snug text-[#221d18]">{ch.label}</span>
+                  </span>
+                  <span className="shrink-0 font-mono text-sm font-bold text-[#a46a10] transition-transform group-hover:translate-x-0.5">
+                    ▸
+                  </span>
                 </button>
               );
             })}

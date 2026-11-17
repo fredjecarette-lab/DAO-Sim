@@ -1,12 +1,36 @@
 import React from "react";
-import { Sparkles, Award, ArrowUpRight, Map as MapIcon } from "lucide-react";
-import { TECHNIQUES } from "../data/gameData";
+import { Sparkles, Award, ArrowUpRight, Lock, Map as MapIcon } from "lucide-react";
+import {
+  REALMS,
+  TECHNIQUES,
+  TECHNIQUE_MAX_MASTERY,
+  getTechniqueMasteryLevel,
+  getTechniqueMasteryThreshold,
+} from "../data/gameData";
+import { TechniqueDef } from "../types/game";
 import {
   DAO_KEYSTONES,
   DAO_SKILLS,
   getInsightRefineCost,
 } from "../data/skillsAndQuests";
 import { REALM_UNLOCK_ROADMAP } from "../data/storyQuests";
+import { SkillTreeCanvas } from "./SkillTreeCanvas";
+
+/** Placeholder element styling for technique cards (glyph + colours). */
+const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; color: string; soft: string }> = {
+  Metal: { glyph: "金", color: "#5b6b7a", soft: "#e7ebef" },
+  Wood: { glyph: "木", color: "#1b7a58", soft: "#e4f2eb" },
+  Water: { glyph: "水", color: "#245a8a", soft: "#e3edf6" },
+  Fire: { glyph: "火", color: "#9e2433", soft: "#fae9ec" },
+  Earth: { glyph: "土", color: "#a46a10", soft: "#f9efdc" },
+};
+
+function formatDuration(totalSec: number): string {
+  const s = Math.ceil(totalSec);
+  if (s >= 3600) return `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+  if (s >= 60) return `${Math.floor(s / 60)}m`;
+  return `${s}s`;
+}
 
 export type CharacterSubView = "profile" | "skills" | "techniques" | "unlocks";
 
@@ -22,6 +46,7 @@ interface CharacterViewProps {
   boughtInsight: number;
   skills: Record<string, number>;
   activeTechniqueId: string;
+  techniqueMastery: Record<string, number>;
   scriptureTowerLevel: number;
   onSelectTechnique: (techId: string) => void;
   onTemperMeridian: () => void;
@@ -40,6 +65,7 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
   boughtInsight,
   skills,
   activeTechniqueId,
+  techniqueMastery,
   scriptureTowerLevel,
   onSelectTechnique,
   onTemperMeridian,
@@ -136,6 +162,15 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
             </div>
           </section>
 
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3 shadow-sm">
+            <SkillTreeCanvas
+              skills={skills}
+              allSkills={DAO_SKILLS}
+              insightPoints={insightPoints}
+              onUpgradeSkill={onUpgradeSkill}
+            />
+          </section>
+
           {/* Keystone Unlocks */}
           <section className="rounded-xl border border-[#c9b99c] bg-[#f6efe0] p-4 shadow-sm">
             <div className="flex items-center justify-between gap-2">
@@ -187,122 +222,6 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
             </div>
           </section>
 
-          {(
-            [
-              {
-                key: "qi",
-                title: "Branch I · Primordial Qi & Meridian Arts",
-                accent: "text-[#1b7a58]",
-                barColor: "bg-[#1b7a58]",
-              },
-              {
-                key: "guile",
-                title: "Branch II · Fated Villain & Sovereign Guile",
-                accent: "text-[#593b8b]",
-                barColor: "bg-[#593b8b]",
-              },
-              {
-                key: "martial",
-                title: "Branch III · Martial Supremacy & Pill Mastery",
-                accent: "text-[#a46a10]",
-                barColor: "bg-[#a46a10]",
-              },
-              {
-                key: "craft",
-                title: "Branch IV · Sect Stewardship & Craftsmanship",
-                accent: "text-[#851c29]",
-                barColor: "bg-[#9e2433]",
-              },
-            ] as const
-          ).map((branch) => {
-            const branchSkills = DAO_SKILLS.filter((s) => s.branch === branch.key);
-            return (
-              <section
-                key={branch.key}
-                className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm"
-              >
-                <h4
-                  className={`text-sm font-semibold ${branch.accent}`}
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {branch.title}
-                </h4>
-
-                <div className="mt-3 space-y-2.5">
-                  {branchSkills.map((sk) => {
-                    const currentRank = skills[sk.id] ?? 0;
-                    const maxed = currentRank >= sk.maxRank;
-                    const reqDef = sk.requires
-                      ? DAO_SKILLS.find((d) => d.id === sk.requires?.skillId)
-                      : undefined;
-                    const reqMet =
-                      !sk.requires ||
-                      (skills[sk.requires.skillId] ?? 0) >= sk.requires.rank;
-                    const canUpgrade = !maxed && reqMet && insightPoints >= 1;
-                    const pct = (currentRank / sk.maxRank) * 100;
-
-                    return (
-                      <div
-                        key={sk.id}
-                        className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 sm:flex-row sm:items-center ${
-                          currentRank > 0
-                            ? "border-[#c9b99c] bg-[#f6efe0]"
-                            : "border-[#dcd0b6] bg-[#f1e9d7]"
-                        }`}
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline justify-between gap-2">
-                            <span className="text-sm font-semibold text-[#221d18]">
-                              {sk.name}
-                            </span>
-                            <span className="font-mono text-xs tabular-nums text-[#5c5243]">
-                              Rank {currentRank} / {sk.maxRank}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-xs text-[#5c5243]">{sk.desc}</p>
-                          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
-                            <div
-                              className={`h-full rounded-full transition-all duration-200 ${branch.barColor}`}
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                            <span className="font-mono font-medium text-[#1b7a58]">
-                              {sk.effectPerRank}
-                            </span>
-                            {!reqMet && sk.requires && reqDef && (
-                              <span className="font-medium text-[#9e2433]">
-                                Requires {reqDef.name} Rank {sk.requires.rank}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          disabled={!canUpgrade}
-                          onClick={() => onUpgradeSkill(sk.id)}
-                          className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
-                            maxed
-                              ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-                              : canUpgrade
-                              ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
-                              : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-65"
-                          }`}
-                        >
-                          {maxed
-                            ? "Mastered"
-                            : !reqMet
-                            ? "Locked"
-                            : "Upgrade (1 Insight)"}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
         </div>
       )}
 
@@ -354,73 +273,138 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
               </span>
             </div>
 
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {TECHNIQUES.map((tech) => {
                 const isActive = tech.id === activeTechniqueId;
                 const unlocked =
                   realmIndex >= tech.unlockRealm &&
                   scriptureTowerLevel >= tech.unlockTowerLevel;
-                const pathTone =
+                const el = ELEMENT_STYLE[tech.element ?? "Earth"];
+                const pathLabel =
                   tech.path === "right"
-                    ? "text-[#1b7a58]"
+                    ? "Immortal"
                     : tech.path === "demon"
-                    ? "text-[#9e2433]"
+                    ? "Heavenly Demon"
                     : tech.path === "villain"
-                    ? "text-[#593b8b]"
-                    : "text-[#a46a10]";
+                    ? "Fated Villain"
+                    : "Balanced";
+                const secs = techniqueMastery[tech.id] ?? 0;
+                const level = getTechniqueMasteryLevel(secs);
+                const isMax = level >= TECHNIQUE_MAX_MASTERY;
+                const lvlFloor = getTechniqueMasteryThreshold(level);
+                const lvlNext = getTechniqueMasteryThreshold(level + 1);
+                const lvlPct = isMax
+                  ? 100
+                  : Math.min(100, ((secs - lvlFloor) / Math.max(1, lvlNext - lvlFloor)) * 100);
 
                 return (
-                  <div
+                  <article
                     key={tech.id}
-                    className={`flex flex-col justify-between gap-3 rounded-xl border p-3.5 sm:flex-row sm:items-center ${
+                    className={`flex flex-col overflow-hidden rounded-xl border ${
                       isActive
-                        ? "border-[#a46a10] bg-[#f9efdc]"
+                        ? "border-[#a46a10] bg-[#fffaf0] shadow-md"
+                        : unlocked
+                        ? "border-[#d5c7ad] bg-[#faf5ea]"
                         : "border-[#dcd0b6] bg-[#f1e9d7]"
                     }`}
                   >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-sm font-semibold text-[#221d18]">
+                    {/* Element band — placeholder art slot (swap for an illustration later) */}
+                    <div
+                      className="flex items-center gap-2.5 px-3 py-2"
+                      style={{ background: unlocked ? el.soft : "#e6ddc9" }}
+                    >
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg font-bold"
+                        style={{
+                          background: unlocked ? el.color : "#b9ab90",
+                          color: "#fffaf0",
+                          fontFamily: "var(--font-display)",
+                        }}
+                        aria-hidden="true"
+                      >
+                        {unlocked ? el.glyph : <Lock className="h-4 w-4" />}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h4
+                          className={`text-sm font-semibold leading-tight ${unlocked ? "text-[#221d18]" : "text-[#736654]"}`}
+                          style={{ fontFamily: "var(--font-display)" }}
+                        >
                           {tech.name}
-                        </span>
-                        <span className={`text-xs font-semibold capitalize ${pathTone}`}>
-                          ·{" "}
-                          {tech.path === "right"
-                            ? "Immortal"
-                            : tech.path === "demon"
-                            ? "Heavenly Demon"
-                            : tech.path === "villain"
-                            ? "Fated Villain"
-                            : "Balanced"}
-                        </span>
+                        </h4>
+                        <div className="mt-0.5 flex flex-wrap gap-1 text-[10.5px] font-semibold">
+                          <span
+                            className="rounded px-1.5 py-px"
+                            style={{ background: "#fffaf0", color: el.color }}
+                          >
+                            {tech.element ?? "Earth"}
+                          </span>
+                          <span className="rounded bg-[#fffaf0] px-1.5 py-px text-[#5c5243]">
+                            {pathLabel}
+                          </span>
+                          {isActive && (
+                            <span className="rounded bg-[#a46a10] px-1.5 py-px text-[#fffaf0]">
+                              Active
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <p className="mt-1 text-xs text-[#5c5243]">{tech.desc}</p>
-                      <p className="mt-1 font-mono text-[11px] tabular-nums text-[#4a4033]">
-                        {tech.qiPerSecMult}x Idle Qi · {tech.tapMult}x Meditate · +
-                        {tech.powerBonus} Power
-                        {tech.breakBonus > 0 ? ` · +${tech.breakBonus}% Breakthrough` : ""}
-                      </p>
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={!unlocked || isActive}
-                      onClick={() => onSelectTechnique(tech.id)}
-                      className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
-                        isActive
-                          ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
+                    <div className="flex flex-1 flex-col gap-2 p-3">
+                      <p className="text-[11.5px] leading-snug text-[#5c5243]">{tech.desc}</p>
+                      <div className="grid grid-cols-2 gap-1 font-mono text-[10.5px] tabular-nums text-[#221d18]">
+                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">{tech.qiPerSecMult}x Idle Qi</span>
+                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">{tech.tapMult}x Meditate</span>
+                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">+{tech.powerBonus} Power</span>
+                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">
+                          {tech.breakBonus > 0 ? `+${tech.breakBonus}% Breakthru` : "— Breakthru"}
+                        </span>
+                      </div>
+
+                      <div>
+                        <div className="flex items-baseline justify-between text-[11px]">
+                          <span className="font-semibold text-[#221d18]">
+                            Mastery Lv.{level}
+                            <span className="font-normal text-[#5c5243]"> / {TECHNIQUE_MAX_MASTERY}</span>
+                          </span>
+                          <span className="text-[10px] text-[#5c5243]">
+                            {isMax
+                              ? "Perfected"
+                              : unlocked
+                              ? `${formatDuration(Math.max(0, lvlNext - secs))} to Lv.${level + 1}`
+                              : "Not learned"}
+                          </span>
+                        </div>
+                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                          <div
+                            className="h-full rounded-full transition-all duration-300"
+                            style={{ width: `${lvlPct}%`, background: el.color }}
+                          />
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={!unlocked || isActive}
+                        onClick={() => onSelectTechnique(tech.id)}
+                        className={`mt-auto min-h-[40px] w-full rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                          isActive
+                            ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
+                            : unlocked
+                            ? "border-[#c9b99c] bg-[#faf5ea] text-[#221d18] hover:border-[#a46a10]"
+                            : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-80"
+                        }`}
+                      >
+                        {isActive
+                          ? "Cultivating now"
                           : unlocked
-                          ? "border-[#c9b99c] bg-[#faf5ea] text-[#221d18] hover:border-[#a46a10]"
-                          : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-70"
-                      }`}
-                    >
-                      {isActive
-                        ? "Active"
-                        : unlocked
-                        ? "Cultivate"
-                        : `Requires Tower Lv.${tech.unlockTowerLevel}`}
-                    </button>
-                  </div>
+                          ? "Cultivate this"
+                          : realmIndex < tech.unlockRealm
+                          ? `Requires ${REALMS[tech.unlockRealm]?.name ?? `Realm ${tech.unlockRealm + 1}`} · Tower Lv.${tech.unlockTowerLevel}`
+                          : `Requires Tower Lv.${tech.unlockTowerLevel}`}
+                      </button>
+                    </div>
+                  </article>
                 );
               })}
             </div>

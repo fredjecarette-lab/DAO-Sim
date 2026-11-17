@@ -156,3 +156,22 @@ export function getCharacterIllustrationSet(c: Companion): IllustrationVariant[]
     },
   ];
 }
+
+/**
+ * Extra illustrations per companion for the chat screen. Empty for now — when real
+ * art exists, list image URLs here (e.g. `shenlian: ["/src/assets/images/a.jpg", ...]`)
+ * and the chat screen will rotate through them each time the companion is opened.
+ */
+export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {};
+
+/**
+ * Picks the chat-screen illustration for the Nth time a companion is opened, rotating
+ * through their scene variants (and through COMPANION_ART_SETS portraits when provided).
+ */
+export function getRotatingIllustration(c: Companion, openCount: number): IllustrationVariant {
+  const variants = getCharacterIllustrationSet(c);
+  const n = Math.max(0, Math.floor(openCount));
+  const variant = variants[n % variants.length];
+  const extra = COMPANION_ART_SETS[c.id] ?? [];
+  return extra.length > 0 ? { ...variant, portraitUrl: extra[n % extra.length] } : variant;
+}

@@ -238,6 +238,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     id: "basic_breath",
     name: "Primordial Breath Scripture",
     path: "neutral",
+    element: "Earth",
     desc: "Steady breathing circulation balancing Qi gathering and meridian stability.",
     unlockRealm: 0,
     unlockTowerLevel: 0,
@@ -250,6 +251,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     id: "azure_sword_sutra",
     name: "Azure Sword Heart Sutra",
     path: "right",
+    element: "Metal",
     desc: "Righteous sword-intent circulation. Boosts breakthrough clarity and party strike power.",
     unlockRealm: 1,
     unlockTowerLevel: 1,
@@ -262,6 +264,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     id: "nine_nether_art",
     name: "Nine-Nether Devouring Art",
     path: "demon",
+    element: "Water",
     desc: "Forbidden abyssal vortex that greedily refines ambient Qi and empowers demonic raids.",
     unlockRealm: 1,
     unlockTowerLevel: 1,
@@ -274,6 +277,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     id: "myriad_illusion",
     name: "Myriad Illusion Sovereign Mask",
     path: "villain",
+    element: "Fire",
     desc: "Conceals demonic aura behind saintly radiance. Excels in schemes, influence, and dual growth.",
     unlockRealm: 3,
     unlockTowerLevel: 2,
@@ -286,6 +290,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     id: "taiyi_harmony",
     name: "Taiyi Dual-Harmony Method",
     path: "neutral",
+    element: "Wood",
     desc: "Resonates with bonded Dao Companions—each point of total Affection amplifies passive Qi gain.",
     unlockRealm: 4,
     unlockTowerLevel: 3,
@@ -1460,6 +1465,9 @@ export function defaultState(): GameState {
     livingEvents: [],
     storyFlags: [],
     aiFreshProse: false,
+    techniqueMastery: {},
+    companionChatMode: "scripted",
+    companionArtRotation: {},
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     tourDismissed: false,
@@ -1496,6 +1504,30 @@ export function computeRomanceStage(c: Companion): RomanceStage {
   if (c.affection >= 35 || c.trust >= 40) return "Confidant";
   if (c.affection >= 18 || c.trust >= 20) return "Acquaintance";
   return "Stranger";
+}
+
+/** Keeps only finite numeric entries of a saved record (safe default: {}). */
+function sanitizeNumberRecord(value: unknown): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (typeof v === "number" && Number.isFinite(v) && v >= 0) out[k] = v;
+  }
+  return out;
+}
+
+export const TECHNIQUE_MAX_MASTERY = 10;
+
+/** Mastery level 1–10 from seconds cultivated with a technique (Lv2 after 4 min, Lv10 after ~5.4 h). */
+export function getTechniqueMasteryLevel(seconds: number): number {
+  let lvl = 1;
+  while (lvl < TECHNIQUE_MAX_MASTERY && seconds >= 240 * lvl * lvl) lvl += 1;
+  return lvl;
+}
+
+/** Seconds needed to reach the given mastery level. */
+export function getTechniqueMasteryThreshold(level: number): number {
+  return level <= 1 ? 0 : 240 * (level - 1) * (level - 1);
 }
 
 export function normalizeState(parsed: Partial<GameState>): GameState {
@@ -1624,6 +1656,9 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     livingEvents: Array.isArray(parsed.livingEvents) ? parsed.livingEvents : [],
     storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
+    techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
+    companionChatMode: parsed.companionChatMode === "ai" ? "ai" : "scripted",
+    companionArtRotation: sanitizeNumberRecord(parsed.companionArtRotation),
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     tourDismissed: Boolean(parsed.tourDismissed ?? false),

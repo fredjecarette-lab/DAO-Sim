@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Gift,
   MessageSquare,
@@ -9,6 +9,10 @@ import {
   Moon,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Crown,
   UserPlus,
   Compass,
   Users,
@@ -94,7 +98,14 @@ interface CompanionsViewProps {
   onGeneratePulse: () => void;
   onResolvePulse: (eventId: string, choice: SectPulseChoice) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+  /** Companion whose full page (tabs) is open; null shows the roster list. */
+  openCompanionId?: string | null;
+  onOpenCompanion?: (companionId: string | null) => void;
+  onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
 }
+
+export type CompanionPageTab = "stats" | "gifts" | "quests" | "history";
 
 export const CompanionsView: React.FC<CompanionsViewProps> = ({
   gameState,
@@ -134,7 +145,16 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onGeneratePulse,
   onResolvePulse,
   onEquipCompanionGear,
+  openCompanionId: controlledOpenId,
+  onOpenCompanion,
+  onTriggerMilestone,
+  onReplayMilestone,
 }) => {
+  const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
+  const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
+  const setOpenId = onOpenCompanion ?? setInternalOpenId;
+  const [pageTab, setPageTab] = useState<CompanionPageTab>("stats");
+  const pageTopRef = useRef<HTMLButtonElement | null>(null);
   const [internalSubTab, setInternalSubTab] = useState<CompSubTab>("roster");
   const subTab = controlledSubTab ?? internalSubTab;
   const setSubTab = onChangeSubTab ?? setInternalSubTab;
@@ -221,6 +241,19 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const unresolvedPulses = livingEvents.filter((e) => !e.resolved).length;
 
+  const openCompanion = openId ? compMap.get(openId) ?? null : null;
+
+  // Each time a companion page opens, start on the most useful tab.
+  useEffect(() => {
+    if (!openId) return;
+    const c = compMap.get(openId);
+    if (!c) return;
+    const talkable = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
+    setPageTab(talkable ? "stats" : "quests");
+    requestAnimationFrame(() => pageTopRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openId]);
+
   const isMilestoneMet = (m: MilestoneSceneDef, c: Companion): boolean => {
     if (c.affection < m.reqAffection) return false;
     if (c.trust < m.reqTrust) return false;
@@ -269,6 +302,96 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     </div>
   );
 
+  const getMilestoneGaps = (m: MilestoneSceneDef, c: Companion): string[] => {
+    const gaps: string[] = [];
+    const affLabel = c.gender === "male" ? "Brotherhood" : "Affection";
+    if (c.affection < m.reqAffection) gaps.push(`${affLabel} ${c.affection}/${m.reqAffection}`);
+    if (c.trust < m.reqTrust) gaps.push(`Trust ${c.trust}/${m.reqTrust}`);
+    if (m.reqAwe !== undefined && c.awe < m.reqAwe) gaps.push(`Awe ${c.awe}/${m.reqAwe}`);
+    if (m.reqRenown !== undefined && gameState.fame.renown < m.reqRenown)
+      gaps.push(`Renown ${gameState.fame.renown}/${m.reqRenown}`);
+    if (m.reqDread !== undefined && gameState.fame.dread < m.reqDread)
+      gaps.push(`Dread ${gameState.fame.dread}/${m.reqDread}`);
+    if (m.reqAlignment && !m.reqAlignment.includes(alignment.type))
+      gaps.push(`Path: ${m.reqAlignment.join(" or ")}`);
+    return gaps;
+  };
+
+  /** Bond scenes for the History tab: next scene (with unlock needs) + replayable memories. */
+  const renderMilestoneHistory = (c: Companion) => {
+    const all = getCompanionMilestones(c);
+    const done = all.filter((m) => (c.completedMilestones ?? []).includes(m.id));
+    const pending = all.filter(
+      (m) => !(c.completedMilestones ?? []).includes(m.id) && !(m.elevationRank && c.formalRank)
+    );
+    const next = pending.find((m) => isMilestoneMet(m, c)) ?? pending[0] ?? null;
+    const talkable = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
+    return (
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="font-semibold text-[#221d18]">Bond Scenes</span>
+          <span className="font-mono font-semibold text-[#593b8b]">
+            {done.length} / {all.length}
+          </span>
+        </div>
+        {next && talkable && (
+          <div className="rounded-lg border border-[#d9b97e] bg-[#f9efdc] p-3">
+            <div className="text-[10.5px] font-semibold text-[#a46a10]">
+              Next scene · Stage {next.stageNum}/4
+            </div>
+            <div className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
+              {next.title}
+            </div>
+            {isMilestoneMet(next, c) ? (
+              onTriggerMilestone && (
+                <button
+                  type="button"
+                  onClick={() => onTriggerMilestone(c.id, next)}
+                  className="mt-2 min-h-[40px] w-full rounded-lg bg-[#9e2433] px-3 text-xs font-semibold text-white hover:bg-[#7d1b28]"
+                >
+                  {next.elevationRank ? `View Scene & Crown ${next.elevationRank}` : "View Scene"}
+                </button>
+              )
+            ) : (
+              <p className="mt-1 font-mono text-[10.5px] font-medium text-[#851c29]">
+                Needs: {getMilestoneGaps(next, c).join(" · ")}
+              </p>
+            )}
+          </div>
+        )}
+        {done.length > 0 && (
+          <div className="space-y-1.5">
+            {done.map((ms) => (
+              <div
+                key={ms.id}
+                className="flex items-center justify-between gap-2 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-3 py-2"
+              >
+                <span className="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-[#221d18]">
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#1b7a58]" />
+                  <span className="truncate">{ms.title}</span>
+                </span>
+                {onReplayMilestone && (
+                  <button
+                    type="button"
+                    onClick={() => onReplayMilestone(c.id, ms)}
+                    className="shrink-0 rounded border border-[#9ecdb9] bg-[#faf5ea] px-2.5 py-1 text-[11px] font-semibold text-[#145c42]"
+                  >
+                    Replay
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+        {!next && done.length === all.length && all.length > 0 && (
+          <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#1b7a58]">
+            <Crown className="h-3.5 w-3.5" /> Every bond scene unlocked.
+          </p>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="space-y-4">
       {/* Top Sub-Navigation */}
@@ -315,7 +438,20 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
       {subTab === "roster" && (
         <>
+          {openCompanion && (
+            <button
+              ref={pageTopRef}
+              type="button"
+              onClick={() => setOpenId(null)}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 text-xs font-semibold text-[#4a4033] hover:text-[#221d18]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span>All companions</span>
+            </button>
+          )}
+
           {/* Roster Filters */}
+          {!openCompanion && (
           <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
@@ -398,8 +534,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               </div>
             )}
           </section>
+          )}
 
-          {filteredCompanions.length === 0 ? (
+          {!openCompanion && filteredCompanions.length === 0 ? (
             <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-6 text-center text-xs text-[#5c5243]">
               {filter === "active" && activeCompanions.length === 0 ? (
                 <>
@@ -452,9 +589,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               )}
             </section>
           ) : (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-              {filteredCompanions.map((c) => {
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                openCompanion ? "" : "md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+              }`}
+            >
+              {(openCompanion ? [openCompanion] : filteredCompanions).map((c) => {
                 const isActiveChat = activeChatId === c.id;
+                const isOpen = openCompanion?.id === c.id;
                 const imgFailed = failedImages[c.id];
                 const corruptionPct = ((c.corruption + 100) / 200) * 100;
                 const mentorReady = canMentor || c.awe >= 40;
@@ -538,6 +680,20 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                     isMilestoneMet(m, c)
                 );
 
+                const canTalk =
+                  (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && domainOpen);
+                const bondStageForCard = gameState.companionQuests?.[c.id] ?? 0;
+                const hasAnyQuest =
+                  (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep)) ||
+                  Boolean(c.staysInDomain && questDef) ||
+                  Boolean(
+                    c.recruited &&
+                      !c.staysInDomain &&
+                      onAdvanceCompanionBondQuest &&
+                      COMPANION_BOND_QUESTS.some((q) => q.companionId === c.id) &&
+                      bondStageForCard <= 3
+                  );
+
                 return (
                   <article
                     key={c.id}
@@ -548,7 +704,10 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                     }`}
                   >
                     <div>
-                      <div className="flex gap-3.5 p-4 pb-3">
+                      <div
+                        className={`flex gap-3.5 p-4 pb-3 ${isOpen ? "" : "cursor-pointer"}`}
+                        onClick={isOpen ? undefined : () => setOpenId(c.id)}
+                      >
                         <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#f1e9d7]">
                           {!imgFailed ? (
                             <img
@@ -600,7 +759,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           <p className="mt-0.5 text-[11px] text-[#5c5243]">
                             {milestoneReady ? (
                               <span className="font-semibold text-[#9e2433]">
-                                Next Milestone Ready — Open Dialogue to view
+                                New bond scene ready — see History
                               </span>
                             ) : (c.completedMilestones ?? []).length >= 4 ? (
                               <span className="font-medium text-[#1b7a58]">
@@ -617,13 +776,80 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               {c.personalityTags.join(" · ")}
                             </p>
                           )}
-                          <p className="mt-1 text-xs leading-relaxed text-[#4b4135]">
-                            {c.bio}
-                          </p>
+                          {(c.recruited || (c.staysInDomain && domainOpen)) && (
+                            <div className="mt-1.5 flex flex-wrap gap-1 font-mono text-[10.5px] tabular-nums">
+                              <span className="rounded bg-[#fae9ec] px-1.5 py-0.5 text-[#851c29]">
+                                <Heart className="mr-0.5 inline h-3 w-3" />
+                                {c.affection}
+                              </span>
+                              <span className="rounded bg-[#e4f2eb] px-1.5 py-0.5 text-[#145c42]">
+                                Trust {c.trust}
+                              </span>
+                              <span className="rounded bg-[#f9efdc] px-1.5 py-0.5 text-[#7c4d08]">
+                                Awe {c.awe}
+                              </span>
+                            </div>
+                          )}
                         </div>
                       </div>
 
-                      {/* Expandable Background, Likes & Secrets */}
+                      {/* Companion page: Talk + info tabs */}
+                      {isOpen && (
+                        <div className="space-y-3 px-4 pb-3">
+                          {canTalk && (
+                            <button
+                              type="button"
+                              onClick={() => onOpenChat(c.id)}
+                              className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
+                            >
+                              <MessageSquare className="h-4 w-4" />
+                              <span>{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
+                              {milestoneReady && (
+                                <span className="rounded-full bg-[#fffaf0] px-2 py-0.5 text-[10px] font-bold text-[#9e2433]">
+                                  Scene ready
+                                </span>
+                              )}
+                            </button>
+                          )}
+                          <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+                            {(
+                              [
+                                { id: "stats", label: "Stats" },
+                                { id: "gifts", label: "Gifts" },
+                                { id: "quests", label: "Quests" },
+                                { id: "history", label: "History" },
+                              ] as const
+                            ).map((t) => (
+                              <button
+                                key={t.id}
+                                type="button"
+                                onClick={() => setPageTab(t.id)}
+                                className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors ${
+                                  pageTab === t.id
+                                    ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
+                                    : "text-[#5c5243] hover:text-[#221d18]"
+                                }`}
+                              >
+                                {t.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* HISTORY TAB: bio, background & bond scenes */}
+                      {isOpen && pageTab === "history" && (
+                        <div className="space-y-3 px-4 pb-3">
+                          <p className="text-xs leading-relaxed text-[#4b4135]">{c.bio}</p>
+                          {renderMilestoneHistory(c)}
+                          <p className="text-[11px] text-[#5c5243]">
+                            Conversation log: {(gameState.chatHistory[c.id] ?? []).length} messages exchanged.
+                          </p>
+                        </div>
+                      )}
+
+                      {/* Background, Likes & Secrets (History tab) */}
+                      {isOpen && pageTab === "history" && (
                       <div className="px-4">
                         <button
                           type="button"
@@ -704,9 +930,24 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           </div>
                         )}
                       </div>
+                      )}
+
+                      {/* QUESTS TAB */}
+                      {isOpen && pageTab === "quests" && !c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
+                        <div className="mx-4 mb-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#4a4033]">
+                          <Clock className="mr-1.5 inline h-3.5 w-3.5 text-[#a46a10]" />
+                          <span className="font-semibold text-[#221d18]">Arrival Trigger:</span>{" "}
+                          {arrivalInfo.requirementHint}
+                        </div>
+                      )}
+                      {isOpen && pageTab === "quests" && !hasAnyQuest && (arrivalInfo.arrived || c.recruited || c.staysInDomain) && (
+                        <p className="mx-4 mb-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#5c5243]">
+                          No open quests with {c.name} right now.
+                        </p>
+                      )}
 
                       {/* Gate Visitor 2-Step Recruitment Questline */}
-                      {!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && (
+                      {isOpen && pageTab === "quests" && !c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && (
                         <div className="mx-4 mb-3 rounded-lg border border-[#d9b97e] bg-[#f9efdc] p-3">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-[#7c4d08]">
@@ -765,7 +1006,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       )}
 
                       {/* Realm Maiden 3-Stage Invitation Questline */}
-                      {c.staysInDomain && questDef && (
+                      {isOpen && pageTab === "quests" && c.staysInDomain && questDef && (
                         <div className="mx-4 mb-3 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] p-3">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-[#492f75]">
@@ -832,7 +1073,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       )}
 
                       {/* Companion Personal Bond Questline */}
-                      {c.recruited && !c.staysInDomain && onAdvanceCompanionBondQuest && (() => {
+                      {isOpen && pageTab === "quests" && c.recruited && !c.staysInDomain && onAdvanceCompanionBondQuest && (() => {
                         const bondDef = COMPANION_BOND_QUESTS.find(
                           (q) => q.companionId === c.id
                         );
@@ -940,7 +1181,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       })()}
 
                       {/* Stats + Alignment Spectrum */}
-                      {(c.recruited || (c.staysInDomain && domainOpen)) && (
+                      {isOpen && pageTab === "stats" && !canTalk && (
+                        <p className="mx-4 mb-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#5c5243]">
+                          {c.name}'s bond stats appear once {c.gender === "male" ? "he joins" : "she joins"} your sect or you open {c.gender === "male" ? "his" : "her"} domain. See the Quests tab.
+                        </p>
+                      )}
+                      {isOpen && pageTab === "stats" && (c.recruited || (c.staysInDomain && domainOpen)) && (
                         <div className="px-4">
                           <div className="grid grid-cols-2 gap-x-4 gap-y-2">
                             {renderStatRow(
@@ -1062,8 +1308,37 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       )}
                     </div>
 
-                    {/* Card Footer Actions */}
-                    <div className="mt-3 space-y-2 p-4 pt-0">
+                    {/* Roster card footer (list mode): Talk + open page */}
+                    {!isOpen && (
+                      <div className="grid grid-cols-2 gap-2 p-4 pt-1">
+                        {canTalk ? (
+                          <button
+                            type="button"
+                            onClick={() => onOpenChat(c.id)}
+                            className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
+                          >
+                            <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
+                          </button>
+                        ) : (
+                          <div className="flex min-h-[40px] items-center rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-2.5 text-[11px] leading-tight text-[#5c5243]">
+                            {!arrivalInfo.arrived && !c.staysInDomain ? "Not arrived yet" : hasAnyQuest ? "Quest available" : "Locked"}
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setOpenId(c.id)}
+                          className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10]"
+                        >
+                          <span>Profile &amp; Gifts</span>
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
+
+                    {/* GIFTS TAB: gifts, training & intimacy actions */}
+                    {isOpen && pageTab === "gifts" && (
+                    <div className="mt-1 space-y-2 p-4 pt-0">
                       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived ? (
                         <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#4a4033]">
                           <Clock className="mr-1.5 inline h-3.5 w-3.5 text-[#a46a10]" />
@@ -1083,28 +1358,15 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </div>
                       ) : (
                         <>
-                          <div className="grid grid-cols-2 gap-2">
-                            <button
-                              type="button"
-                              disabled={qiPillCount <= 0}
-                              onClick={() => onGiftPill(c.id)}
-                              className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <Gift className="h-3.5 w-3.5 shrink-0" />
-                              <span className="truncate">Gift Pill ({qiPillCount})</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              onClick={() => onOpenChat(c.id)}
-                              className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
-                            >
-                              <MessageSquare className="h-3.5 w-3.5 shrink-0" />
-                              <span className="truncate">
-                                {c.staysInDomain ? "Visit Domain (Fullscreen)" : "Talk (Fullscreen)"}
-                              </span>
-                            </button>
-                          </div>
+                          <button
+                            type="button"
+                            disabled={qiPillCount <= 0}
+                            onClick={() => onGiftPill(c.id)}
+                            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                          >
+                            <Gift className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">Gift Qi Pill ({qiPillCount})</span>
+                          </button>
 
                           <div className="grid grid-cols-3 gap-1.5">
                             <button
@@ -1186,6 +1448,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </>
                       )}
                     </div>
+                    )}
                   </article>
                 );
               })}

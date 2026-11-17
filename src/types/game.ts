@@ -114,7 +114,10 @@ export interface Encounter {
 export interface PlotState {
   crop: CropKey | null;
   endTime: number;
+  /** True once the plot has been tended (gardening minigame). */
   watered: boolean;
+  /** Extra herbs granted at harvest from good tending (0-2). */
+  bonusYield?: number;
 }
 
 export type SectStyleId = "inkwash" | "azure" | "crimson" | "imperial";
@@ -857,6 +860,10 @@ export interface GameState {
   spiritWalkSteps?: number;
   activeWalkEvent?: SpiritWalkEncounter | null;
   tourDismissed?: boolean;
+  /** Running timed actions (one per station). See data/timedActions.ts */
+  jobs: import("../data/timedActions").TimedJob[];
+  /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
+  injuryUntil?: number;
   lastTickAt: number;
 }
 

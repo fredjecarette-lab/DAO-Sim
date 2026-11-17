@@ -18,6 +18,7 @@ import {
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
 import { RESOURCES, SECRET_GROVES } from "../data/craftingData";
+import { formatDuration } from "../data/timedActions";
 import {
   ActiveMission,
   CombatState,
@@ -1204,6 +1205,22 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <p className="mt-0.5 text-xs text-[#5c5243]">
                           Assigned: {names}
                         </p>
+                        {!done && (
+                          <div className="mt-1.5 h-1.5 w-40 max-w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                            <div
+                              className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-500"
+                              style={{
+                                width: `${Math.min(
+                                  100,
+                                  100 -
+                                    (remSec /
+                                      Math.max(1, def.durationSec * (missionTimeMult ?? 1))) *
+                                      100
+                                )}%`,
+                              }}
+                            />
+                          </div>
+                        )}
                       </div>
 
                       {done ? (
@@ -1218,7 +1235,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       ) : (
                         <span className="flex items-center gap-1.5 font-mono text-xs font-semibold tabular-nums text-[#1b7a58]">
                           <Clock className="h-3.5 w-3.5" />
-                          <span>{remSec}s</span>
+                          <span>{formatDuration(remSec * 1000)}</span>
                         </span>
                       )}
                     </div>

@@ -74,6 +74,8 @@ interface InteractiveSectMapProps {
   companions: Companion[];
   arrivedVisitorsCount: number;
   onChangeStyle: (style: SectStyleId) => void;
+  /** True while a construction job is already running. */
+  buildBusy?: boolean;
   onUpgradeBuilding: (buildingId: string) => void;
   onVisitGate: () => void;
   onOpenBench?: (buildingId: string) => void;
@@ -148,6 +150,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   companions,
   arrivedVisitorsCount,
   onChangeStyle,
+  buildBusy = false,
   onUpgradeBuilding,
   onVisitGate,
   onOpenBench,
@@ -180,7 +183,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   const upgradeCost = Math.round(
     selectedDef.baseCostStones * Math.pow(selectedDef.costMult, selectedLevel)
   );
-  const canUpgrade = !isMax && stones >= upgradeCost;
+  const canUpgrade = !isMax && stones >= upgradeCost && !buildBusy;
 
   const strollingCompanions = companions
     .filter((c) => c.recruited && !c.staysInDomain)
@@ -535,6 +538,8 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
               <span>
                 {isMax
                   ? "Max Level"
+                  : buildBusy
+                  ? "Workers busy"
                   : selectedLevel === 0
                   ? `Construct (${upgradeCost.toLocaleString()} Stones)`
                   : `Upgrade Lv.${selectedLevel + 1} (${upgradeCost.toLocaleString()})`}

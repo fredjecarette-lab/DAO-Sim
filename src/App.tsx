@@ -117,6 +117,39 @@ import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
 import { CharacterView, CharacterSubView } from "./components/CharacterView";
+import { MinigameHost } from "./components/minigames/MinigameHost";
+import {
+  BreakthroughModal,
+  BreakthroughOutcome,
+  BreakthroughPerformance,
+} from "./components/BreakthroughModal";
+import {
+  BREAKTHROUGH_TUNING,
+  checkBreakthrough,
+  finalBreakthroughChance,
+} from "./data/breakthrough";
+import { craftParamsForJob } from "./components/minigames/craftIngredients";
+import {
+  MinigameId,
+  MinigameParams,
+  MinigameResult,
+} from "./components/minigames/types";
+import { ActiveJobsStrip } from "./components/JobProgressCard";
+import {
+  ACTION_TUNING,
+  JobStation,
+  STATION_MINIGAME,
+  TimedJob,
+  brewDurationMs,
+  buildDurationMs,
+  createJob,
+  focusJob,
+  forgeDurationMs,
+  formatDuration,
+  getJob,
+  injuryDurationMs,
+  scribeDurationMs,
+} from "./data/timedActions";
 
 function clampStat(val: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, val));
@@ -319,6 +352,109 @@ function stepGatheringAndStewards(
   };
 }
 
+// ---------------------------------------------------------------------------
+// Timed actions: results are applied when a job's timer runs out (also offline).
+// ---------------------------------------------------------------------------
+function finishJob(prev: GameState, job: TimedJob): GameState {
+  const focusNote = job.focused ? " (Focused)" : "";
+  if (job.station === "alchemy") {
+    const def = PILLS.find((p) => p.key === job.targetId);
+    if (!def) return prev;
+    const type = def.key;
+    const rates = calculateEconomyRates(prev);
+    const bonusYield = Math.random() < rates.skillBonuses.bonusPillChance ? 1 : 0;
+    const count = 1 + bonusYield;
+    return {
+      ...prev,
+      pills: { ...prev.pills, [type]: (prev.pills[type] ?? 0) + count },
+      counters: { ...prev.counters, brewed: (prev.counters?.brewed ?? 0) + 1 },
+      dailyQuests: advanceQuestProgress(prev.dailyQuests, "brew", 1),
+      discoveredIds: addDiscoveries(prev.discoveredIds, [`pill:${type}`]),
+      log: appendLog(
+        prev.log,
+        prev.day,
+        bonusYield > 0
+          ? `Masterwork alchemy! Refined 2x ${def.name}${focusNote}.`
+          : `Refined ${def.name}${focusNote}.`
+      ),
+    };
+  }
+  if (job.station === "forge") {
+    const recipe = FORGE_RECIPES.find((r) => r.id === job.targetId);
+    if (!recipe) return prev;
+    const rates = calculateEconomyRates(prev);
+    const forgeLvl = prev.buildings.artifact_forge ?? 0;
+    const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
+    const rarity = rollGearRarity(
+      forgeLvl,
+      skillLvl,
+      Boolean(prev.stewards.workshop),
+      rates.skillBonuses.rareForgeBonus
+    );
+    const item = createGearInstance(recipe, rarity);
+    return {
+      ...prev,
+      skillXp: {
+        ...prev.skillXp,
+        forging:
+          (prev.skillXp.forging ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
+      },
+      inventoryGear: [item, ...prev.inventoryGear],
+      counters: { ...prev.counters, forged: (prev.counters?.forged ?? 0) + 1 },
+      dailyQuests: advanceQuestProgress(prev.dailyQuests, "forge", 1),
+      discoveredIds: addDiscoveries(prev.discoveredIds, [`recipe:${recipe.id}`]),
+      log: appendLog(
+        prev.log,
+        prev.day,
+        `Forged [${item.rarity}] ${item.name} (+${item.stats.power} Power)${focusNote}!`
+      ),
+    };
+  }
+  if (job.station === "scribe") {
+    const recipe = SCROLL_RECIPES.find((r) => r.key === job.targetId);
+    if (!recipe) return prev;
+    const key = recipe.key;
+    const rates = calculateEconomyRates(prev);
+    return {
+      ...prev,
+      scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
+      skillXp: {
+        ...prev.skillXp,
+        scribing:
+          (prev.skillXp.scribing ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
+      },
+      counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
+      dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
+      discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
+      log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}.`),
+    };
+  }
+  if (job.station === "build") {
+    const def = BUILDINGS.find((b) => b.id === job.targetId);
+    if (!def) return prev;
+    const lvl = prev.buildings[def.id] ?? 0;
+    const nextLvl = Math.min(def.maxLevel, lvl + 1);
+    return {
+      ...prev,
+      buildings: { ...prev.buildings, [def.id]: nextLvl },
+      fame: { ...prev.fame, influence: prev.fame.influence + 4 },
+      log: appendLog(prev.log, prev.day, `${def.name} ${lvl === 0 ? "constructed" : "upgraded"} to Lv.${nextLvl}${focusNote}.`),
+    };
+  }
+  return prev;
+}
+
+/** Completes every job whose timer has run out. Returns the same object if nothing finished. */
+function completeFinishedJobs(prev: GameState, now: number): GameState {
+  const jobs = prev.jobs ?? [];
+  if (!jobs.some((j) => j.endsAt <= now)) return prev;
+  let next: GameState = { ...prev, jobs: jobs.filter((j) => j.endsAt > now) };
+  for (const job of jobs) {
+    if (job.endsAt <= now) next = finishJob(next, job);
+  }
+  return next;
+}
+
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
@@ -327,6 +463,15 @@ export default function App() {
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
   const [characterSubView, setCharacterSubView] =
     useState<CharacterSubView>("profile");
+  const [breakthroughOpen, setBreakthroughOpen] = useState(false);
+  const [minigame, setMinigame] = useState<{
+    id: MinigameId;
+    title: string;
+    bonusLabel: string;
+    params?: MinigameParams;
+    autoCloseMs?: number;
+    onDone: (result: MinigameResult) => void;
+  } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>(() =>
     game.companions.some((c) => c.recruited && !c.staysInDomain)
@@ -401,6 +546,8 @@ export default function App() {
         setGame((prev) => stepGatheringAndStewards(prev, cappedSec * 1000, false));
       }
     }
+    // Timed actions that finished while the app was closed
+    setGame((prev) => completeFinishedJobs(prev, Date.now()));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -421,7 +568,10 @@ export default function App() {
           stones: nextStones,
           lastTickAt: Date.now(),
         };
-        return stepGatheringAndStewards(baseTick, 1000, runSteward);
+        return completeFinishedJobs(
+          stepGatheringAndStewards(baseTick, 1000, runSteward),
+          Date.now()
+        );
       });
     }, 1000);
     return () => window.clearInterval(id);
@@ -613,13 +763,35 @@ export default function App() {
   );
 
   // --- Cultivation Actions & Spirit Walk ---
+  // Active cultivation: every meditation is a short qi-meter minigame.
+  // A hit gives +activeBonus Qi (more for a perfect release); a miss still gives base Qi.
   const handleMeditate = () => {
+    if (minigame) return;
+    setMinigame({
+      id: "cultivate",
+      title: "Meditate",
+      bonusLabel: `+${Math.round(ACTION_TUNING.activeBonus * 100)}% Qi from this meditation`,
+      params: { difficulty: Math.min(0.8, game.realmIndex * 0.06) },
+      autoCloseMs: 1100,
+      onDone: (result) => {
+        if (result.detail === "Cancelled") return;
+        const mult = result.success
+          ? 1 +
+            ACTION_TUNING.activeBonus +
+            (result.quality > 0.9 ? ACTION_TUNING.meditatePerfectExtra : 0)
+          : 1;
+        applyMeditation(mult);
+      },
+    });
+  };
+
+  const applyMeditation = (focusMult: number) => {
     sound.meditate();
     setGame((prev) => {
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const rates = calculateEconomyRates(prev);
       const isCrit = Math.random() < rates.skillBonuses.tapCritChance;
-      const qiGain = isCrit ? rates.tapQi * 3 : rates.tapQi;
+      const qiGain = Math.round((isCrit ? rates.tapQi * 3 : rates.tapQi) * focusMult);
       const foundStones = Math.random() < 0.25 ? 2 : 0;
       const nextMeditates = (prev.counters?.meditates ?? 0) + 1;
 
@@ -756,34 +928,59 @@ export default function App() {
     });
   };
 
-  const handleBreakthrough = () => {
-    const r = REALMS[game.realmIndex] ?? REALMS[0];
-    if (game.qi < r.maxQi || game.realmIndex >= REALMS.length - 1) return;
-    const rates = calculateEconomyRates(game);
-    const tech =
-      TECHNIQUES.find((t) => t.id === game.activeTechniqueId) ?? TECHNIQUES[0];
-    const chance = Math.min(
-      95,
-      65 +
-        game.breakBonus +
+  const computeBaseBreakChance = (g: GameState): number => {
+    const rates = calculateEconomyRates(g);
+    const tech = TECHNIQUES.find((t) => t.id === g.activeTechniqueId) ?? TECHNIQUES[0];
+    return Math.min(
+      BREAKTHROUGH_TUNING.maxChance,
+      BREAKTHROUGH_TUNING.baseChance +
+        g.breakBonus +
         tech.breakBonus +
         rates.costume.breakBonus +
         rates.skillBonuses.breakBonus +
         rates.domainBonuses.breakBonus +
         rates.protoGearBonus.breakBonus
     );
-    const succeeded = Math.random() * 100 <= chance;
+  };
+
+  /** Opens the full-screen breakthrough event (requirements → challenge → result). */
+  const handleBreakthrough = () => {
+    if (game.realmIndex >= REALMS.length - 1) return;
+    setBreakthroughOpen(true);
+  };
+
+  /** Rolls the breakthrough using the challenge performance and applies the outcome. */
+  const performBreakthrough = (
+    perf: BreakthroughPerformance
+  ): BreakthroughOutcome | null => {
+    const check = checkBreakthrough(game);
+    if (!check.ready) return null;
+    const r = REALMS[game.realmIndex] ?? REALMS[0];
+    const rates = calculateEconomyRates(game);
+    const chance = finalBreakthroughChance(
+      computeBaseBreakChance(game),
+      perf.blocked,
+      perf.missed,
+      perf.skipped
+    );
+    const succeeded = Math.random() * 100 < chance;
+    const nextPills = { ...game.pills };
+    check.items.forEach((it) => {
+      nextPills[it.key] = Math.max(0, (nextPills[it.key] ?? 0) - it.need);
+    });
+    const injuryMs = injuryDurationMs(game.realmIndex);
 
     if (succeeded) {
       sound.breakthrough();
       const nextRealmIdx = game.realmIndex + 1;
       const nextRealm = REALMS[nextRealmIdx];
-      const nextDay = game.day + 3;
       setGame((prev) => {
+        const nextDay = prev.day + 3;
         const nextState: GameState = {
           ...prev,
           realmIndex: nextRealmIdx,
           qi: 0,
+          pills: nextPills,
           breakBonus: 0,
           insightPoints: prev.insightPoints + 2,
           day: nextDay,
@@ -814,37 +1011,32 @@ export default function App() {
         }
         return nextState;
       });
-
-      setPivotalScene({
-        id: `break_${nextRealmIdx}_${Date.now()}`,
-        kind: "breakthrough",
-        title: `Ascended to ${nextRealm.name}`,
-        subtitle: `${nextRealm.titlePrefix} · Breakthrough Complete`,
-        backdropUrl: SCENE_BACKDROPS.abode,
-        protagonistPortrait: rates.costume.portraitUrl,
-        protagonistFilter: rates.costume.portraitFilter,
-        protagonistName: game.protagonist.name,
-        narrative: `Golden spirit pressure erupts from your Cave Abode, parting the mountain mist for thirty miles. Your meridians shatter their old limits and reforge into the ${nextRealm.name} vessel.\n\nWord of your breakthrough ripples across Cloudpeak Valley, drawing awe from allies and travelers alike.`,
-        statLine: `+2 Dao Insight · +8 Companion Awe · Max Qi ${nextRealm.maxQi.toLocaleString()}`,
-        sealText: "Realm Ascended",
+    } else {
+      sound.backlash();
+      setGame((prev) => {
+        const nextDay = prev.day + 1;
+        return {
+          ...prev,
+          qi: Math.floor(r.maxQi * BREAKTHROUGH_TUNING.failQiKeep),
+          pills: nextPills,
+          injuryUntil: Date.now() + injuryMs,
+          day: nextDay,
+          log: appendLog(
+            prev.log,
+            nextDay,
+            `Qi backlash! The breakthrough failed and left you injured (${formatDuration(injuryMs)}).`
+          ),
+        };
       });
-      return;
     }
-
-    sound.backlash();
-    setGame((prev) => {
-      const nextDay = prev.day + 1;
-      return {
-        ...prev,
-        qi: Math.floor(r.maxQi * 0.45),
-        day: nextDay,
-        log: appendLog(
-          prev.log,
-          nextDay,
-          "Qi backlash during breakthrough shook your foundation."
-        ),
-      };
-    });
+    return {
+      success: succeeded,
+      chance,
+      fromRealmIndex: game.realmIndex,
+      targetRealmIndex: game.realmIndex + 1,
+      injuryMs,
+      qiKeptPct: Math.round(BREAKTHROUGH_TUNING.failQiKeep * 100),
+    };
   };
 
   const handleUpgradeSkill = (skillId: string) => {
@@ -1086,28 +1278,55 @@ export default function App() {
     const def = BUILDINGS.find((b) => b.id === buildingId);
     if (!def) return;
     setGame((prev) => {
+      if (getJob(prev, "build")) return prev;
       const lvl = prev.buildings[buildingId] ?? 0;
       if (lvl >= def.maxLevel) return prev;
       const cost = Math.round(def.baseCostStones * Math.pow(def.costMult, lvl));
       if (prev.stones < cost) return prev;
-      sound.breakthrough();
+      sound.meditate();
       const nextLvl = lvl + 1;
+      const job = createJob(
+        "build",
+        buildingId,
+        `${def.name} Lv.${nextLvl}`,
+        buildDurationMs(nextLvl)
+      );
       return {
         ...prev,
         stones: prev.stones - cost,
-        buildings: {
-          ...prev.buildings,
-          [buildingId]: nextLvl,
-        },
-        fame: {
-          ...prev.fame,
-          influence: prev.fame.influence + 4,
-        },
+        jobs: [...(prev.jobs ?? []), job],
         log: appendLog(
           prev.log,
           prev.day,
-          `${def.name} upgraded to Lv.${nextLvl}.`
+          `Workers began ${lvl === 0 ? "constructing" : "upgrading"} ${def.name}.`
         ),
+      };
+    });
+  };
+
+  const openStationFocus = (station: JobStation) => {
+    if (minigame) return;
+    const job = getJob(game, station);
+    if (!job || job.focused) return;
+    setMinigame({
+      id: STATION_MINIGAME[station],
+      title: station === "build" ? `Reinforce: ${job.label}` : `Focus: ${job.label}`,
+      bonusLabel: `+${Math.round(ACTION_TUNING.activeBonus * 100)}% speed on this job`,
+      params: station === "build" ? { difficulty: 0.3 } : craftParamsForJob(job),
+      onDone: (result) => handleFocusJob(station, result.success),
+    });
+  };
+
+  /** Active mode: winning a station's minigame speeds up its running job once. */
+  const handleFocusJob = (station: JobStation, success: boolean) => {
+    if (!success) return;
+    sound.harvest();
+    setGame((prev) => {
+      const job = getJob(prev, station);
+      if (!job || job.focused) return prev;
+      return {
+        ...prev,
+        jobs: (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j)),
       };
     });
   };
@@ -1140,6 +1359,11 @@ export default function App() {
 
   const handleTapPlot = (index: number) => {
     const now = Date.now();
+    const tapped = game.plots[index];
+    if (tapped?.crop && now < tapped.endTime && !tapped.watered) {
+      openGardenTend();
+      return;
+    }
     setGame((prev) => {
       const plot = prev.plots[index];
       if (!plot) return prev;
@@ -1174,7 +1398,8 @@ export default function App() {
           0.95,
           0.25 + terraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
         );
-        const yieldCount = 1 + (Math.random() < doubleChance ? 1 : 0);
+        const yieldCount =
+          1 + (Math.random() < doubleChance ? 1 : 0) + (plot.bonusYield ?? 0);
         const nextPlots = prev.plots.map((p, i) =>
           i === index ? { crop: null, endTime: 0, watered: false } : p
         );
@@ -1200,33 +1425,53 @@ export default function App() {
         };
       }
 
-      if (!plot.watered) {
-        const acceleratedEnd = now + Math.floor((plot.endTime - now) * 0.55);
-        return {
-          ...prev,
-          plots: prev.plots.map((p, i) =>
-            i === index ? { ...p, watered: true, endTime: acceleratedEnd } : p
-          ),
-        };
-      }
       return prev;
     });
   };
 
-  const handleWaterAllPlots = () => {
+  // Gardening active mode: the tending minigame speeds up every growing, untended plot
+  // and can add bonus herbs at harvest.
+  const openGardenTend = () => {
+    if (minigame) return;
     const now = Date.now();
-    sound.meditate();
-    setGame((prev) => ({
-      ...prev,
-      plots: prev.plots.map((p) => {
+    if (!game.plots.some((p) => p.crop && now < p.endTime && !p.watered)) return;
+    setMinigame({
+      id: "garden",
+      title: "Tend the Herb Terraces",
+      bonusLabel: `+${Math.round((ACTION_TUNING.gardenTendSpeed - 1) * 100)}% growth speed and a chance of bonus herbs`,
+      onDone: (result) => handleTendGarden(result),
+    });
+  };
+
+  const handleTendGarden = (result: MinigameResult) => {
+    if (!result.success) return;
+    const now = Date.now();
+    sound.harvest();
+    setGame((prev) => {
+      let tended = 0;
+      const plots = prev.plots.map((p) => {
         if (!p.crop || p.watered || now >= p.endTime) return p;
+        tended += 1;
+        const bonusYield =
+          result.quality >= 0.95
+            ? 2
+            : Math.random() < ACTION_TUNING.gardenTendYieldChance
+            ? 1
+            : 0;
         return {
           ...p,
           watered: true,
-          endTime: now + Math.floor((p.endTime - now) * 0.55),
+          bonusYield,
+          endTime: now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed),
         };
-      }),
-    }));
+      });
+      if (tended === 0) return prev;
+      return {
+        ...prev,
+        plots,
+        log: appendLog(prev.log, prev.day, `Tended ${tended} herb plot(s) with care.`),
+      };
+    });
   };
 
   const handleHarvestAllPlots = () => {
@@ -1246,7 +1491,8 @@ export default function App() {
       const nextPlots = prev.plots.map((p) => {
         if (!p.crop || now < p.endTime) return p;
         harvestedTotal += 1;
-        const yieldCount = 1 + (Math.random() < doubleChance ? 1 : 0);
+        const yieldCount =
+          1 + (Math.random() < doubleChance ? 1 : 0) + (p.bonusYield ?? 0);
         nextHerbs[p.crop] += yieldCount;
         if (p.crop === "lotus") lotusGain += 2;
         if (p.crop === "orchid") orchidGain += 2;
@@ -1277,39 +1523,28 @@ export default function App() {
     const def = PILLS.find((p) => p.key === type);
     if (!def) return;
     setGame((prev) => {
+      if (getJob(prev, "alchemy")) return prev;
       const alchemyLvl = prev.buildings.alchemy_hall ?? 0;
       if (alchemyLvl < def.minAlchemyLevel) return prev;
       const entries = Object.entries(def.recipe) as [CropKey, number][];
       if (!entries.every(([k, req]) => prev.herbs[k] >= req)) return prev;
 
-      const rates = calculateEconomyRates(prev);
-      const bonusYield = Math.random() < rates.skillBonuses.bonusPillChance ? 1 : 0;
-      const count = 1 + bonusYield;
-
-      sound.harvest();
+      sound.meditate();
       const nextHerbs = { ...prev.herbs };
       for (const [k, req] of entries) {
         nextHerbs[k] -= req;
       }
-
+      const job = createJob(
+        "alchemy",
+        type,
+        def.name,
+        brewDurationMs(def.minAlchemyLevel, alchemyLvl)
+      );
       return {
         ...prev,
         herbs: nextHerbs,
-        pills: {
-          ...prev.pills,
-          [type]: (prev.pills[type] ?? 0) + count,
-        },
-        counters: {
-          ...prev.counters,
-          brewed: (prev.counters?.brewed ?? 0) + 1,
-        },
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "brew", 1),
-        discoveredIds: addDiscoveries(prev.discoveredIds, [`pill:${type}`]),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          bonusYield > 0 ? `Masterwork alchemy! Refined 2x ${def.name}.` : `Refined ${def.name}.`
-        ),
+        jobs: [...(prev.jobs ?? []), job],
+        log: appendLog(prev.log, prev.day, `Began refining ${def.name} in the cauldron.`),
       };
     });
   };
@@ -3863,6 +4098,7 @@ export default function App() {
     const recipe = FORGE_RECIPES.find((r) => r.id === recipeId);
     if (!recipe) return;
     setGame((prev) => {
+      if (getJob(prev, "forge")) return prev;
       const forgeLvl = prev.buildings.artifact_forge ?? 0;
       const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
       if (forgeLvl < recipe.minForgeLevel || skillLvl < recipe.reqSkillLevel) {
@@ -3874,43 +4110,23 @@ export default function App() {
       );
       if (!hasMats) return prev;
 
-      const rates = calculateEconomyRates(prev);
       const nextResources = { ...prev.resources };
       Object.entries(recipe.materials).forEach(([k, amt]) => {
         nextResources[k as ResourceKey] -= amt ?? 0;
       });
-
-      const rarity = rollGearRarity(
-        forgeLvl,
-        skillLvl,
-        Boolean(prev.stewards.workshop),
-        rates.skillBonuses.rareForgeBonus
+      sound.meditate();
+      const job = createJob(
+        "forge",
+        recipe.id,
+        recipe.name,
+        forgeDurationMs(recipe.minForgeLevel, forgeLvl)
       );
-      const item = createGearInstance(recipe, rarity);
-      sound.breakthrough();
-
       return {
         ...prev,
         stones: prev.stones - recipe.costStones,
         resources: nextResources,
-        skillXp: {
-          ...prev.skillXp,
-          forging:
-            (prev.skillXp.forging ?? 0) +
-            Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
-        },
-        inventoryGear: [item, ...prev.inventoryGear],
-        counters: {
-          ...prev.counters,
-          forged: (prev.counters?.forged ?? 0) + 1,
-        },
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "forge", 1),
-        discoveredIds: addDiscoveries(prev.discoveredIds, [`recipe:${recipe.id}`]),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Forged [${item.rarity}] ${item.name} (+${item.stats.power} Power)!`
-        ),
+        jobs: [...(prev.jobs ?? []), job],
+        log: appendLog(prev.log, prev.day, `The forge fires roar: crafting ${recipe.name}.`),
       };
     });
   };
@@ -4051,6 +4267,7 @@ export default function App() {
     const recipe = SCROLL_RECIPES.find((s) => s.key === key);
     if (!recipe) return;
     setGame((prev) => {
+      if (getJob(prev, "scribe")) return prev;
       const workshopLvl = prev.buildings.talisman_pavilion ?? 0;
       const skillLvl = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
       if (workshopLvl < recipe.minWorkshopLevel || skillLvl < recipe.reqSkillLevel) {
@@ -4062,7 +4279,6 @@ export default function App() {
       );
       if (!hasMats) return prev;
 
-      const rates = calculateEconomyRates(prev);
       const saveMats = Math.random() < workshopLvl * 0.05;
       const nextResources = { ...prev.resources };
       if (!saveMats) {
@@ -4070,28 +4286,22 @@ export default function App() {
           nextResources[k as ResourceKey] -= amt ?? 0;
         });
       }
-      sound.harvest();
+      sound.meditate();
+      const job = createJob(
+        "scribe",
+        key,
+        recipe.name,
+        scribeDurationMs(recipe.minWorkshopLevel, workshopLvl)
+      );
       return {
         ...prev,
         stones: prev.stones - recipe.costStones,
         resources: nextResources,
-        scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
-        skillXp: {
-          ...prev.skillXp,
-          scribing:
-            (prev.skillXp.scribing ?? 0) +
-            Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
-        },
-        counters: {
-          ...prev.counters,
-          scribed: (prev.counters?.scribed ?? 0) + 1,
-        },
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
-        discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
+        jobs: [...(prev.jobs ?? []), job],
         log: appendLog(
           prev.log,
           prev.day,
-          `Scribed ${recipe.name}${saveMats ? " (Materials Preserved!)" : ""}.`
+          `Began scribing ${recipe.name}${saveMats ? " (Materials Preserved!)" : ""}.`
         ),
       };
     });
@@ -4358,6 +4568,24 @@ export default function App() {
               currentTab === "companions") &&
               renderStatusPanel(true)}
 
+            {currentTab !== "sect" && (
+              <ActiveJobsStrip
+                jobs={game.jobs ?? []}
+                onOpen={(station) =>
+                  handleActionJump(
+                    "sect",
+                    station === "alchemy"
+                      ? "alchemy"
+                      : station === "forge"
+                      ? "forge"
+                      : station === "scribe"
+                      ? "scrolls"
+                      : "city"
+                  )
+                }
+              />
+            )}
+
             <GuidedTourCard
               game={game}
               onJump={handleActionJump}
@@ -4502,11 +4730,13 @@ export default function App() {
                 gatherSpeedMult={economy.gatherSpeedMult}
                 subView={sectSubView}
                 onChangeSubView={setSectSubView}
+                jobs={game.jobs ?? []}
+                onFocusJob={openStationFocus}
                 onChangeSectStyle={handleChangeSectStyle}
                 onUpgradeBuilding={handleUpgradeBuilding}
                 onSelectSeed={handleSelectSeed}
                 onTapPlot={handleTapPlot}
-                onWaterAll={handleWaterAllPlots}
+                onWaterAll={openGardenTend}
                 onHarvestAll={handleHarvestAllPlots}
                 onBuySeed={handleBuySeed}
                 onBrewPill={handleBrewPill}
@@ -4731,6 +4961,35 @@ export default function App() {
           onToggleAiFreshProse={handleToggleAiFreshProse}
           onClearChat={handleClearChat}
           onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+        />
+      )}
+
+      {breakthroughOpen && (
+        <BreakthroughModal
+          game={game}
+          baseChance={computeBaseBreakChance(game)}
+          onAttempt={performBreakthrough}
+          onGoBrew={() => {
+            setBreakthroughOpen(false);
+            handleActionJump("sect", "alchemy");
+          }}
+          onClose={() => setBreakthroughOpen(false)}
+        />
+      )}
+
+      {minigame && (
+        <MinigameHost
+          key={`${minigame.id}_${minigame.title}`}
+          id={minigame.id}
+          title={minigame.title}
+          bonusLabel={minigame.bonusLabel}
+          params={minigame.params}
+          autoCloseMs={minigame.autoCloseMs}
+          onFinish={(result) => {
+            const done = minigame.onDone;
+            setMinigame(null);
+            done(result);
+          }}
         />
       )}
 

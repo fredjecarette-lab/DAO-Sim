@@ -308,6 +308,8 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   const unwateredCount = plots.filter(
     (p) => p.crop && now < p.endTime && !p.watered
   ).length;
+  // Tutorial spotlight: only the first empty plot.
+  const firstEmptyPlot = plots.findIndex((p) => !p.crop);
 
   return (
     <div className="space-y-4">
@@ -337,6 +339,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               <button
                 type="button"
                 disabled={unwateredCount === 0}
+                data-tutorial="garden-tend"
                 onClick={onWaterAll}
                 className="flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0] disabled:cursor-not-allowed disabled:opacity-45"
               >
@@ -463,6 +466,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                         <button
                           key={index}
                           type="button"
+                          data-tutorial={index === firstEmptyPlot ? "garden-plot-empty" : undefined}
                           onClick={() => onTapPlot(index)}
                           style={{ touchAction: "manipulation" }}
                           className={`group relative flex min-h-[118px] cursor-pointer flex-col justify-between overflow-hidden rounded-xl border-2 bg-gradient-to-b p-1.5 text-left transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b7a58] active:scale-[0.98] sm:min-h-[132px] sm:p-2 ${soilBg} ${

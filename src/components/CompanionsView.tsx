@@ -813,6 +813,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           {canTalk && (
                             <button
                               type="button"
+                              data-tutorial={`companion-talk-${c.id}`}
                               onClick={() => onOpenChat(c.id)}
                               className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
                             >
@@ -989,6 +990,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           <button
                             type="button"
                             disabled={!canAdvanceRecruit}
+                            data-tutorial={`companion-recruit-${c.id}`}
                             onClick={() => onAdvanceRecruitQuest(c.id)}
                             className="mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1.5 text-xs font-semibold text-[#fff5f7] hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
                           >
@@ -1311,6 +1313,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         {canTalk ? (
                           <button
                             type="button"
+                            data-tutorial={`companion-talk-${c.id}`}
                             onClick={() => onOpenChat(c.id)}
                             className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
                           >
@@ -1324,6 +1327,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         )}
                         <button
                           type="button"
+                          data-tutorial={`companion-open-${c.id}`}
                           onClick={() => setOpenId(c.id)}
                           className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10]"
                         >

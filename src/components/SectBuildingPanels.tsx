@@ -131,6 +131,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         <button
           type="button"
           disabled={isMax || busy || !affordable}
+          data-tutorial={`upgrade-${buildingId}`}
           onClick={() => onUpgrade(buildingId)}
           className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
         >

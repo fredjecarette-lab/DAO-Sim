@@ -1,3 +1,4 @@
+import { todayKey } from "../game/engine";
 import React, { useState } from "react";
 import {
   Compass,
@@ -34,7 +35,7 @@ import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
 
-const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.jpg";
+const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
 // "quests" is the Dao Path screen (main story, rumors, bond arcs, daily mandates).
 export type CultivateSubView = "abode" | "walk" | "quests";
@@ -330,7 +331,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               )}
 
               {/* Idle cultivation progress (runs in the background and offline) */}
-              <div className="mb-3">
+              <div data-tutorial="idle-qi" className="mb-3">
                 <div className="mb-1 flex items-center justify-between text-[11px] text-[#5c5243]">
                   <span>
                     Idle cultivation{" "}
@@ -368,6 +369,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {canBreak && (
                   <button
                     type="button"
+                    data-tutorial="breakthrough"
                     onClick={onBreakthrough}
                     className="btn-breakthrough-ascend flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-sm font-semibold text-[#fffaf0] shadow-sm hover:bg-[#8a570b]"
                   >
@@ -378,6 +380,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
                 <button
                   type="button"
+                  data-tutorial="meditate"
                   onClick={onMeditate}
                   className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold ${
                     canBreak
@@ -490,7 +493,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       {subView === "quests" && (
         <div className="anim-panel-enter space-y-4">
           {/* 1. Main Story Saga */}
-          <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+          <section data-tutorial="story-panel" className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-[#a46a10]" />
@@ -808,11 +811,16 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               {allClaimed && (
                 <button
                   type="button"
+                  disabled={gameState.lastMandateRefresh === todayKey()}
                   onClick={onRefreshQuests}
-                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
+                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
-                  <span>Next Day Mandates</span>
+                  <span>
+                    {gameState.lastMandateRefresh === todayKey()
+                      ? "New mandates tomorrow"
+                      : "Next Day Mandates"}
+                  </span>
                 </button>
               )}
             </div>

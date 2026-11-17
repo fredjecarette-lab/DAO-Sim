@@ -40,7 +40,7 @@ import { CostChips } from "./SectBuildingPanels";
 import { DaoImg } from "./DaoImg";
 
 const EXPEDITION_DRAGON_IMAGE =
-  "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg";
+  "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp";
 
 export type ExpSubView = "world" | "raids" | "groves" | "training" | "fame";
 
@@ -227,7 +227,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+      <div data-tutorial="exp-tabs" className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
         {(
           [
             {
@@ -323,7 +323,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               {sectFighters.length === 0 ? (
                 <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs leading-relaxed text-[#5c5243]">
                   No companions recruited yet—you fight solo right away! Start with{" "}
-                  <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Realms tab) or{" "}
+                  <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Campaigns tab) or{" "}
                   <strong className="text-[#1b7a58]">{SECRET_GROVES[0]?.name ?? "the first grove"}</strong> (Groves tab) to earn Stones, ore, and gear.
                 </div>
               ) : (
@@ -1101,6 +1101,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       disabled={disabled}
+                      data-tutorial={`grove-hunt-${grove.id}`}
                       onClick={() => onStartGroveCombat(grove.id)}
                       className="btn-jade-sheen mt-3 min-h-[38px] w-full rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >

@@ -10,52 +10,52 @@ export const BUILDING_ART: Record<
   { src: string; objectPos?: string; subtitle: string }
 > = {
   spirit_vein: {
-    src: "/src/assets/images/abode_meditation_cave_1794843100710.jpg",
+    src: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
     objectPos: "center",
     subtitle: "Jade Vein Nexus",
   },
   herb_terrace: {
-    src: "/src/assets/images/spirit_herb_garden_1794843101433.jpg",
+    src: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
     objectPos: "left center",
     subtitle: "Spirit Flora Beds",
   },
   alchemy_hall: {
-    src: "/src/assets/images/alchemy_cauldron_hall_1794843100617.jpg",
+    src: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
     objectPos: "center",
     subtitle: "Bronze Cauldron",
   },
   scripture_tower: {
-    src: "/src/assets/images/sect_map_panorama_1794845936313.jpg",
+    src: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     objectPos: "64% 28%",
     subtitle: "Dao Archives",
   },
   martial_arena: {
-    src: "/src/assets/images/sect_arena_hall_1794843100248.jpg",
+    src: "/src/assets/images/sect_arena_hall_1794843100248.webp",
     objectPos: "center",
     subtitle: "Bagua Dueling Court",
   },
   jade_pavilion: {
-    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.jpg",
+    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     objectPos: "center",
     subtitle: "Lantern Sanctuary",
   },
   shadow_hall: {
-    src: "/src/assets/images/expedition_dragon_inkwash_1794843255056.jpg",
+    src: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     objectPos: "center",
     subtitle: "Mist Intelligence",
   },
   grand_gate: {
-    src: "/src/assets/images/sect_village_vista_1794841687084.jpg",
+    src: "/src/assets/images/sect_village_vista_1794841687084.webp",
     objectPos: "center",
     subtitle: "Mountain Portal",
   },
   artifact_forge: {
-    src: "/src/assets/images/sect_arena_hall_1794843100248.jpg",
+    src: "/src/assets/images/sect_arena_hall_1794843100248.webp",
     objectPos: "left center",
     subtitle: "Spirit Anvil & Forge",
   },
   talisman_pavilion: {
-    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.jpg",
+    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     objectPos: "right center",
     subtitle: "Scroll & Talisman Desk",
   },

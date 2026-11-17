@@ -1,9 +1,11 @@
 import React from "react";
-import { X, Flame, Castle, Users, Hammer, Swords } from "lucide-react";
+import { X, Flame, Castle, Users, Hammer, Swords, GraduationCap } from "lucide-react";
 
 interface GameplayGuideModalProps {
   isOpen: boolean;
   onClose: () => void;
+  /** Restarts the interactive tutorial. */
+  onReplayTutorial?: () => void;
 }
 
 const FLOW_STEPS = [
@@ -47,6 +49,7 @@ const FLOW_STEPS = [
 export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
   isOpen,
   onClose,
+  onReplayTutorial,
 }) => {
   if (!isOpen) return null;
 
@@ -105,7 +108,17 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
           })}
         </div>
 
-        <div className="border-t border-[#dfd3bc] bg-[#f4ecdb] px-5 py-3 text-right">
+        <div className="flex items-center justify-end gap-2 border-t border-[#dfd3bc] bg-[#f4ecdb] px-5 py-3">
+          {onReplayTutorial && (
+            <button
+              type="button"
+              onClick={onReplayTutorial}
+              className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-4 py-2 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0]"
+            >
+              <GraduationCap className="h-4 w-4" />
+              Replay tutorial
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}

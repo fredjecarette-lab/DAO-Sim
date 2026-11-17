@@ -423,6 +423,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
       {/* Canvas */}
       <div
         ref={containerRef}
+        data-tutorial="skill-tree"
         className={`relative select-none overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#f4ecdb] ${
           isFullscreen ? "min-h-0 flex-1" : "h-[52dvh] min-h-[380px] max-h-[580px]"
         }`}

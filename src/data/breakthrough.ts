@@ -7,7 +7,7 @@ import { REALM_UNLOCK_ROADMAP } from "./storyQuests";
 
 export const BREAKTHROUGH_TUNING = {
   /** Base success chance before bonuses (matches the original game). */
-  baseChance: 65,
+  baseChance: 80,
   maxChance: 95,
   minChance: 10,
   /** Tribulation challenge: change in success chance per bolt withstood / missed. */
@@ -70,7 +70,8 @@ export function getBreakthroughRequirements(targetRealmIndex: number): Breakthro
     { kind: "pill", key: "tribulationPill", need: 1 },
     { kind: "scroll", key: "breakTalisman", need: 1 },
     { kind: "herb", key: t % 2 === 0 ? "lotus" : "orchid", need: 2 + Math.floor((t - 7) / 2) },
-    { kind: "gear", key: "gear", need: Math.min(5, 2 + Math.floor((t - 6) / 2)) },
+    // Artifact tier rises every two realms: T2 at 7-8, T3 at 9-10, T4 at 11-12, T5 at 13.
+    { kind: "gear", key: "gear", need: Math.min(5, 2 + Math.floor((t - 7) / 2)) },
   ];
 }
 

@@ -1,0 +1,592 @@
+// Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
+
+import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState } from "../data/gameData";
+import { DAO_SKILLS, MAIDEN_QUESTLINES, getInsightRefineCost } from "../data/skillsAndQuests";
+import { createInitialResources, createInitialScrolls } from "../data/craftingData";
+import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
+import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
+import { Companion, CropKey, IdleSkillId, PillKey, ResourceKey } from "../types/game";
+import { sound } from "../utils/sound";
+import type { GameState } from "../types/game";
+import type { Dispatch, SetStateAction } from "react";
+import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
+
+export function useCultivationActions(
+  game: GameState,
+  setGame: Dispatch<SetStateAction<GameState>>
+) {
+  void game;
+  const handleSpiritWalkStride = () => {
+    sound.meditate();
+    setGame((prev) => {
+      if (prev.activeWalkEvent) return prev;
+      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const rates = calculateEconomyRates(prev);
+      const nextSteps = (prev.spiritWalkSteps ?? 0) + 1;
+      const strideQi = Math.max(4, Math.round(rates.tapQi * 0.55));
+      const foundStone = Math.random() < 0.35 ? 3 : 0;
+      queueRewardBurst("qi", strideQi, 0);
+      queueRewardBurst("stones", foundStone, 100);
+
+      // Trigger a ridge encounter roughly every 3–4 strides
+      const shouldEncounter = nextSteps % 3 === 0 || Math.random() < 0.28;
+      const encounter = shouldEncounter ? generateSpiritWalkEncounter(prev) : null;
+      if (encounter) {
+        sound.message();
+      }
+
+      return {
+        ...prev,
+        qi: Math.min(r.maxQi, prev.qi + strideQi),
+        stones: prev.stones + foundStone,
+        spiritWalkSteps: nextSteps,
+        activeWalkEvent: encounter,
+        log: encounter
+          ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
+          : prev.log,
+      };
+    });
+  };
+
+  const handleResolveWalkEncounter = (choiceIdx: number) => {
+    sound.harvest();
+    setGame((prev) => {
+      const ev = prev.activeWalkEvent;
+      if (!ev) return prev;
+      const ch = ev.choices[choiceIdx];
+      if (!ch) return prev;
+
+      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const nextHerbs = { ...prev.herbs };
+      if (ch.herbs) {
+        (Object.entries(ch.herbs) as [CropKey, number][]).forEach(([k, amt]) => {
+          nextHerbs[k] = (nextHerbs[k] ?? 0) + amt;
+        });
+      }
+      const nextResources = { ...prev.resources };
+      if (ch.resources) {
+        (Object.entries(ch.resources) as [ResourceKey, number][]).forEach(([k, amt]) => {
+          nextResources[k] = (nextResources[k] ?? 0) + amt;
+        });
+      }
+      const nextSkillXp = { ...prev.skillXp };
+      if (ch.skillXp) {
+        const sk: IdleSkillId = ch.skillXp.skill;
+        nextSkillXp[sk] = (nextSkillXp[sk] ?? 0) + ch.skillXp.amount;
+      }
+      const nextFlags =
+        ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
+          ? [...prev.storyFlags, ch.setFlag]
+          : prev.storyFlags;
+
+      const nextCompanions = ch.companionId
+        ? prev.companions.map((c) => {
+            if (c.id !== ch.companionId) return c;
+            const updated: Companion = {
+              ...c,
+              affection: clampStat(c.affection + (ch.affection ?? 0)),
+              trust: clampStat(c.trust + (ch.trust ?? 0)),
+              awe: clampStat(c.awe + (ch.awe ?? 0)),
+            };
+            updated.romanceStage = computeRomanceStage(updated);
+            return updated;
+          })
+        : prev.companions;
+
+      const herbSum = ch.herbs
+        ? Object.values(ch.herbs).reduce((sum, n) => sum + (n ?? 0), 0)
+        : 0;
+      queueRewardBurst("stones", ch.stones ?? 0, 0);
+      queueRewardBurst("qi", ch.qi ?? 0, 90);
+      queueRewardBurst("herbs", herbSum, 170);
+
+      return {
+        ...prev,
+        qi: Math.min(r.maxQi, prev.qi + (ch.qi ?? 0)),
+        stones: prev.stones + (ch.stones ?? 0),
+        righteous: prev.righteous + (ch.r ?? 0),
+        demon: prev.demon + (ch.d ?? 0),
+        herbs: nextHerbs,
+        resources: nextResources,
+        skillXp: nextSkillXp,
+        storyFlags: nextFlags,
+        companions: nextCompanions,
+        activeWalkEvent: null,
+        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${ch.msg}`),
+      };
+    });
+  };
+
+  const handleUpgradeSkill = (skillId: string) => {
+    const def = DAO_SKILLS.find((s) => s.id === skillId);
+    if (!def) return;
+    setGame((prev) => {
+      if (prev.insightPoints < 1) return prev;
+      const curRank = prev.skills[skillId] ?? 0;
+      if (curRank >= def.maxRank) return prev;
+      if (def.requires && (prev.skills[def.requires.skillId] ?? 0) < def.requires.rank) {
+        return prev;
+      }
+      sound.breakthrough();
+      const nextRank = curRank + 1;
+      return {
+        ...prev,
+        insightPoints: prev.insightPoints - 1,
+        skills: {
+          ...prev.skills,
+          [skillId]: nextRank,
+        },
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Dao Skill ascended: ${def.name} reached Rank ${nextRank}.`
+        ),
+      };
+    });
+  };
+
+  const handleRefineInsight = () => {
+    setGame((prev) => {
+      const cost = getInsightRefineCost(prev.boughtInsight);
+      if (prev.stones < cost) return prev;
+      sound.harvest();
+      queueRewardBurst("insight", 1, 0);
+      return {
+        ...prev,
+        stones: prev.stones - cost,
+        insightPoints: prev.insightPoints + 1,
+        boughtInsight: prev.boughtInsight + 1,
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Refined Spirit Stones into +1 Dao Insight Point.`
+        ),
+      };
+    });
+  };
+
+  const handleSelectTechnique = (techId: string) => {
+    const tech = TECHNIQUES.find((t) => t.id === techId);
+    if (!tech) return;
+    setGame((prev) => {
+      if (tech.cityExclusive && !prev.unlockedTechniques.includes(tech.id)) {
+        return prev;
+      }
+      sound.harvest();
+      return {
+        ...prev,
+        activeTechniqueId: techId,
+        unlockedTechniques: prev.unlockedTechniques.includes(techId)
+          ? prev.unlockedTechniques
+          : [...prev.unlockedTechniques, techId],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Switched primary cultivation method to ${tech.name}.`
+        ),
+      };
+    });
+  };
+
+  const handleTemperMeridian = () => {
+    setGame((prev) => {
+      const cost = Math.round(35 * Math.pow(1.55, prev.meridianLevel));
+      if (prev.stones < cost) return prev;
+      sound.breakthrough();
+      const nextLvl = prev.meridianLevel + 1;
+      return {
+        ...prev,
+        stones: prev.stones - cost,
+        meridianLevel: nextLvl,
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Tempered Meridians to Rank ${nextLvl} (+12% Qi Rate & +45 Power).`
+        ),
+      };
+    });
+  };
+
+  const handleClaimQuest = (questId: string) => {
+    sound.harvest();
+    setGame((prev) => {
+      const q = prev.dailyQuests.find((item) => item.id === questId);
+      if (!q || q.claimed || q.progress < q.target) return prev;
+      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const qiBonus = Math.ceil((r.maxQi * q.rewardQiPct) / 100);
+      queueRewardBurst("stones", q.rewardStones, 0);
+      queueRewardBurst("qi", qiBonus, 110);
+      return {
+        ...prev,
+        stones: prev.stones + q.rewardStones,
+        qi: Math.min(r.maxQi, prev.qi + qiBonus),
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + q.rewardFame,
+        },
+        dailyQuests: prev.dailyQuests.map((item) =>
+          item.id === questId ? { ...item, claimed: true } : item
+        ),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Mandate completed: ${q.title} (+${q.rewardStones} Stones, +${qiBonus} Qi).`
+        ),
+      };
+    });
+  };
+
+  const handleRefreshQuests = () => {
+    // One fresh set of mandates per real-world day (prevents endless stone farming).
+    if (game.lastMandateRefresh === todayKey()) return;
+    sound.meditate();
+    setGame((prev) => ({
+      ...prev,
+      lastMandateRefresh: todayKey(),
+      day: prev.day + 1,
+      dailyQuests: createDailyQuests(prev.day + 1),
+      log: appendLog(
+        prev.log,
+        prev.day + 1,
+        "Dawn breaks over the mountain peak. Fresh rotating daily mandates issued."
+      ),
+    }));
+  };
+
+  const handleResolveChoice = (idx: number) => {
+    setGame((prev) => {
+      if (!prev.activeEvent) return prev;
+      const ch = prev.activeEvent.choices[idx];
+      if (!ch) return prev;
+      const r = REALMS[prev.realmIndex] ?? REALMS[0];
+      const nextDay = prev.day + 1;
+
+      const updatedCompanions = prev.companions.map((comp, cIdx) => {
+        if (ch.type === "right" && (cIdx === 0 || cIdx === 5)) {
+          const next = { ...comp, trust: clampStat(comp.trust + 4) };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        }
+        if (ch.type === "demon") {
+          if (cIdx === 1 || cIdx === 4) {
+            const next = {
+              ...comp,
+              affection: clampStat(comp.affection + 4),
+              awe: clampStat(comp.awe + 3),
+            };
+            next.romanceStage = computeRomanceStage(next);
+            return next;
+          }
+          if (cIdx === 0) {
+            const next = {
+              ...comp,
+              trust: clampStat(comp.trust - 3),
+              awe: clampStat(comp.awe + 4),
+            };
+            next.romanceStage = computeRomanceStage(next);
+            return next;
+          }
+        }
+        return comp;
+      });
+
+      const nextFlags =
+        ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
+          ? [...prev.storyFlags, ch.setFlag]
+          : prev.storyFlags;
+
+      queueRewardBurst("stones", ch.stones, 0);
+      queueRewardBurst("qi", ch.qi, 100);
+
+      return {
+        ...prev,
+        righteous: prev.righteous + ch.r,
+        demon: prev.demon + ch.d,
+        qi: Math.min(r.maxQi, prev.qi + ch.qi),
+        stones: prev.stones + ch.stones,
+        day: nextDay,
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + (ch.fame ?? 0),
+          dread: prev.fame.dread + (ch.infamy ?? 0),
+        },
+        storyFlags: nextFlags,
+        companions: updatedCompanions,
+        activeEvent: null,
+        log: appendLog(prev.log, nextDay, ch.msg),
+      };
+    });
+  };
+
+  const handleLearnCityTechnique = (cityId: string) => {
+    const city = CITIES.find((c) => c.id === cityId);
+    if (!city) return;
+    const tech = TECHNIQUES.find((t) => t.id === city.exclusiveTechniqueId);
+    if (!tech) return;
+    setGame((prev) => {
+      if (prev.currentLocationId !== cityId) return prev;
+      if (prev.unlockedTechniques.includes(tech.id)) return prev;
+      if (prev.realmIndex < tech.unlockRealm || prev.stones < city.exclusiveTechniqueCost) {
+        return prev;
+      }
+      sound.breakthrough();
+      return {
+        ...prev,
+        stones: prev.stones - city.exclusiveTechniqueCost,
+        unlockedTechniques: [...prev.unlockedTechniques, tech.id],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Learned exclusive cultivation scripture [${tech.name}] in ${city.name}!`
+        ),
+      };
+    });
+  };
+
+  const handleCompleteSideQuest = (questId: string) => {
+    const allNpcs = [
+      ...CITIES.flatMap((c) => c.npcs),
+      ...Object.values(REALM_OUTPOSTS).flatMap((o) => o.npcs),
+    ];
+    const npc = allNpcs.find((n) => n.quest?.id === questId);
+    const q = npc?.quest;
+    if (!q) return;
+
+    setGame((prev) => {
+      if (prev.completedSideQuests.includes(q.id)) return prev;
+      if (q.reqStones && prev.stones < q.reqStones) return prev;
+      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
+        if ((prev.resources[k as ResourceKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
+        if ((prev.herbs[k as CropKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
+        if ((prev.pills[k as PillKey] ?? 0) < (amt ?? 0)) return prev;
+      }
+
+      const nextResources = { ...prev.resources };
+      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
+        nextResources[k as ResourceKey] =
+          (nextResources[k as ResourceKey] ?? 0) - (amt ?? 0);
+      }
+      for (const [k, amt] of Object.entries(q.rewardResources ?? {})) {
+        nextResources[k as ResourceKey] =
+          (nextResources[k as ResourceKey] ?? 0) + (amt ?? 0);
+      }
+
+      const nextHerbs = { ...prev.herbs };
+      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
+        nextHerbs[k as CropKey] = (nextHerbs[k as CropKey] ?? 0) - (amt ?? 0);
+      }
+
+      const nextPills = { ...prev.pills };
+      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
+        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) - (amt ?? 0);
+      }
+      for (const [k, amt] of Object.entries(q.rewardPills ?? {})) {
+        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) + (amt ?? 0);
+      }
+
+      sound.harvest();
+      queueRewardBurst("stones", q.rewardStones ?? 0, 0);
+      queueRewardBurst("insight", q.rewardInsight ?? 0, 110);
+      return {
+        ...prev,
+        stones: prev.stones - (q.reqStones ?? 0) + (q.rewardStones ?? 0),
+        insightPoints: prev.insightPoints + (q.rewardInsight ?? 0),
+        resources: nextResources,
+        herbs: nextHerbs,
+        pills: nextPills,
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + (q.rewardRenown ?? 0),
+          influence: prev.fame.influence + (q.rewardInfluence ?? 0),
+        },
+        completedSideQuests: [...prev.completedSideQuests, q.id],
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Completed side quest [${q.title}] for ${q.npcName}!`
+        ),
+      };
+    });
+  };
+
+  const handleResolveCampaignChoice = (choiceIndex: number) => {
+    setGame((prev) => {
+      const camp = prev.activeCampaign;
+      if (!camp || camp.stageIndex >= 2) return prev;
+      const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
+      if (!target) return prev;
+      const stages = getCampaignStages(target);
+      const stage = stages[camp.stageIndex];
+      const ch = stage?.choices[choiceIndex];
+      if (!ch) return prev;
+
+      const rates = calculateEconomyRates(prev);
+      if (ch.reqPill && (prev.pills[ch.reqPill] ?? 0) <= 0) return prev;
+      if (ch.reqScroll && (prev.scrolls[ch.reqScroll] ?? 0) <= 0) return prev;
+      if (ch.reqPowerRatio && rates.playerPower < target.recommendedPower * ch.reqPowerRatio) {
+        return prev;
+      }
+
+      const nextPills = { ...prev.pills };
+      if (ch.reqPill) nextPills[ch.reqPill] = Math.max(0, (nextPills[ch.reqPill] ?? 0) - 1);
+      const nextScrolls = { ...prev.scrolls };
+      if (ch.reqScroll) nextScrolls[ch.reqScroll] = Math.max(0, (nextScrolls[ch.reqScroll] ?? 0) - 1);
+
+      sound.harvest();
+      const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct + (ch.hpDeltaPct ?? 0)));
+      const nextAtkBuff = Math.min(35, camp.heroAtkBuffPct + (ch.heroAtkBuffPct ?? 0));
+      const bossMod = (ch.bossAtkWeakenPct ?? 0) + Math.round((ch.bossHpDamagePct ?? 0) * 0.5);
+      const nextBossWeaken = Math.max(-20, Math.min(40, camp.bossWeakenPct + bossMod));
+
+      return {
+        ...prev,
+        pills: nextPills,
+        scrolls: nextScrolls,
+        fame: {
+          ...prev.fame,
+          renown: prev.fame.renown + (ch.fame ?? 0),
+          dread: prev.fame.dread + (ch.dread ?? 0),
+        },
+        activeCampaign: {
+          ...camp,
+          stageIndex: camp.stageIndex + 1,
+          heroHpPct: nextHpPct,
+          heroAtkBuffPct: nextAtkBuff,
+          bossWeakenPct: nextBossWeaken,
+          bonusStones: camp.bonusStones + (ch.bonusStones ?? 0),
+          stageLog: [...camp.stageLog, ch.resultText],
+        },
+      };
+    });
+  };
+
+  const handleAdvanceMaidenQuest = (companionId: string) => {
+    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === companionId);
+    if (!questDef) return;
+    setGame((prev) => {
+      const comp = prev.companions.find((c) => c.id === companionId);
+      if (!comp) return prev;
+      const rStatus = prev.realmStatus[questDef.realmId];
+      if (rStatus !== "allied" && rStatus !== "dominated") return prev;
+
+      const stage = prev.maidenQuests[companionId] ?? 0;
+      if (stage >= 3) return prev;
+      const step = questDef.steps[stage];
+      if (!step) return prev;
+
+      const rates = calculateEconomyRates(prev);
+      if (comp.affection < step.reqAffection) return prev;
+      if (step.reqStones && prev.stones < step.reqStones) return prev;
+      if (step.reqIncense && (prev.pills.lotusIncense ?? 0) < step.reqIncense) return prev;
+      if (step.reqPower && rates.playerPower < step.reqPower) return prev;
+      if (step.reqHerbs) {
+        const entries = Object.entries(step.reqHerbs) as [CropKey, number][];
+        if (!entries.every(([k, req]) => (prev.herbs[k] ?? 0) >= req)) return prev;
+      }
+
+      sound.breakthrough();
+      const nextHerbs = { ...prev.herbs };
+      if (step.reqHerbs) {
+        for (const [k, req] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
+          nextHerbs[k] -= req;
+        }
+      }
+      const nextStage = stage + 1;
+      const completed = nextStage >= 3;
+      queueRewardBurst("insight", step.insightGain, 0);
+
+      return {
+        ...prev,
+        stones: prev.stones - (step.reqStones ?? 0),
+        herbs: nextHerbs,
+        pills: step.reqIncense
+          ? {
+              ...prev.pills,
+              lotusIncense: (prev.pills.lotusIncense ?? 0) - step.reqIncense,
+            }
+          : prev.pills,
+        insightPoints: prev.insightPoints + step.insightGain,
+        maidenQuests: {
+          ...prev.maidenQuests,
+          [companionId]: nextStage,
+        },
+        companions: prev.companions.map((c) => {
+          if (c.id !== companionId) return c;
+          const next: Companion = {
+            ...c,
+            affection: clampStat(c.affection + step.affGain),
+            trust: clampStat(c.trust + (step.trustGain ?? 0)),
+            awe: clampStat(c.awe + (step.aweGain ?? 0)),
+            corruption: clampStat(c.corruption + (step.corruptionGain ?? 0), -100, 100),
+            recruited: completed ? true : c.recruited,
+            staysInDomain: completed ? false : c.staysInDomain,
+          };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        }),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          completed
+            ? `Maiden Quest Complete! ${comp.name} stepped out of her domain to join your Sect Party (+${step.insightGain} Dao Insight)!`
+            : `Completed "${step.title}" for ${comp.name} (+${step.insightGain} Dao Insight).`
+        ),
+      };
+    });
+  };
+
+  const handleTriggerSamsara = (heirloomUid?: string) => {
+    setGame((prev) => {
+      if (prev.realmIndex < 7) return prev;
+      const marksEarned = Math.max(1, prev.realmIndex - 6);
+      const heirloom = heirloomUid
+        ? prev.inventoryGear.find((g) => g.uid === heirloomUid) ?? null
+        : null;
+      const fresh = defaultState();
+      sound.breakthrough();
+
+      return {
+        ...fresh,
+        protagonist: prev.protagonist,
+        // A rebirth is not a new player: keep tutorial / starter-path progress.
+        tutorial: prev.tutorial,
+        tourDismissed: prev.tourDismissed,
+        skillXp: prev.skillXp,
+        discoveredIds: prev.discoveredIds,
+        resources: createInitialResources(),
+        scrolls: createInitialScrolls(),
+        inventoryGear: heirloom ? [heirloom] : [],
+        protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
+        samsaraCount: prev.samsaraCount + 1,
+        daoMarks: prev.daoMarks + marksEarned,
+        insightPoints: 3 + marksEarned,
+        log: [
+          `Entered Samsara Cycle ${prev.samsaraCount + 2}! Carried over +${marksEarned} Dao Marks${
+            heirloom ? ` and heirloom ${heirloom.name}` : ""
+          }.`,
+        ],
+      };
+    });
+  };
+
+  return {
+    handleSpiritWalkStride,
+    handleResolveWalkEncounter,
+    handleUpgradeSkill,
+    handleRefineInsight,
+    handleSelectTechnique,
+    handleTemperMeridian,
+    handleClaimQuest,
+    handleRefreshQuests,
+    handleResolveChoice,
+    handleLearnCityTechnique,
+    handleCompleteSideQuest,
+    handleResolveCampaignChoice,
+    handleAdvanceMaidenQuest,
+    handleTriggerSamsara,
+  };
+}

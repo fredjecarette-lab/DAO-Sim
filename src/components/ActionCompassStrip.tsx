@@ -24,6 +24,8 @@ interface ActionCompassStripProps {
   game: GameState;
   onJump: (tab: TabId, subTab?: string) => void;
   onOpenLatestDispatch?: () => void;
+  /** Rendered inside the status bar (no card of its own). */
+  embedded?: boolean;
   /** Starts the breakthrough attempt directly (same flow as the Abode button). */
   onBreakthrough: () => void;
 }
@@ -31,6 +33,7 @@ interface ActionCompassStripProps {
 export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
   game,
   onJump,
+  embedded = false,
   onOpenLatestDispatch,
   onBreakthrough,
 }) => {
@@ -193,47 +196,55 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
     });
   }
 
+  const storyChip =
+    currentBeat && storyStatus && !storyStatus.met
+      ? `${currentBeat.objectiveLabel} (${storyStatus.current}/${storyStatus.target})`
+      : null;
+
   return (
     <section
       aria-label="Recommended Next Actions"
-      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2"
+      className={
+        embedded
+          ? "-mx-3.5 mt-2 border-t border-[#e4dac4] px-3.5 pt-2"
+          : "rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2"
+      }
     >
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-semibold text-[#5c5243]">Next:</span>
-        {actions.slice(0, 2).map((act) => {
+      {/* One scrollable row: suggested actions first, then story goal and unspent insight */}
+      <div className="dao-scroll -mb-1 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <span className="shrink-0 text-[11px] font-semibold text-[#5c5243]">Next</span>
+        {actions.slice(0, 3).map((act) => {
           const Icon = act.icon;
           return (
             <button
               key={act.id}
               type="button"
               onClick={act.onClick}
-              className={`flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-transform hover:-translate-y-0.5 ${act.tone}`}
+              className={`flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${act.tone}`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
               <span className="whitespace-nowrap">{act.label}</span>
-              <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
             </button>
           );
         })}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 text-[11px]">
-        {currentBeat && storyStatus && !storyStatus.met && (
+        {storyChip && (
           <button
             type="button"
             onClick={() => onJump("cultivate", "quests")}
-            className="font-medium text-[#593b8b] hover:underline"
+            className="flex min-h-[32px] max-w-[220px] shrink-0 items-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2.5 py-1 text-xs font-medium text-[#492f75]"
           >
-            Story: {currentBeat.objectiveLabel} ({storyStatus.current}/{storyStatus.target})
+            <BookOpen className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{storyChip}</span>
           </button>
         )}
         {game.insightPoints > 0 && (
           <button
             type="button"
             onClick={() => onJump("character", "skills")}
-            className="font-semibold text-[#1b7a58] hover:underline"
+            className="flex min-h-[32px] shrink-0 items-center gap-1 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-2.5 py-1 text-xs font-semibold text-[#145c42]"
           >
-            {game.insightPoints} Insight Unspent →
+            <span className="whitespace-nowrap">{game.insightPoints} Insight</span>
+            <ChevronRight className="h-3 w-3 shrink-0" />
           </button>
         )}
       </div>

@@ -219,7 +219,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               })()}
               {check.items.some((i) => i.consumed) && (
                 <p className="mt-2 text-[11px] text-[#cbbda2]">
-                  Pills, herbs and wards are used up when you attempt. Gear is only checked.
+                  Pills, herbs and wards are only used up if you succeed. Gear is only checked.
                 </p>
               )}
             </section>
@@ -442,7 +442,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     <li>
                       Injured for {formatDuration(outcome.injuryMs)}: Qi gain is halved until you heal.
                     </li>
-                    {check.items.some((i) => i.consumed) && <li>The items used were consumed.</li>}
+                    {check.items.some((i) => i.consumed) && <li>Your pills and wards were kept for the next attempt.</li>}
                   </ul>
                 </section>
               </>

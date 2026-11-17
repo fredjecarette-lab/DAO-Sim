@@ -9,6 +9,8 @@
 import { GameState } from "../types/game";
 
 export const ACTION_TUNING = {
+  /** Crafting stations (alchemy, forge, scribe) hold this many jobs: 1 running + queued. */
+  queueSize: 3,
   /** Bonus for winning a minigame. 0.5 = +50% speed (or +50% yield for meditation). */
   activeBonus: 0.5,
   /** Brewing: base seconds + seconds per required Alchemy Hall level. */
@@ -110,6 +112,44 @@ export function buildDurationMs(nextLevel: number): number {
 
 export function getJob(state: GameState, station: JobStation): TimedJob | null {
   return state.jobs?.find((j) => j.station === station) ?? null;
+}
+
+/** Stations that accept a small queue of jobs (others run one job at a time). */
+export const QUEUED_STATIONS: JobStation[] = ["alchemy", "forge", "scribe"];
+
+/** All jobs of one station, running job first, then the queue in order. */
+export function stationJobs(state: GameState, station: JobStation): TimedJob[] {
+  return (state.jobs ?? []).filter((j) => j.station === station);
+}
+
+export function stationCapacity(station: JobStation): number {
+  return QUEUED_STATIONS.includes(station) ? ACTION_TUNING.queueSize : 1;
+}
+
+export function stationFull(state: GameState, station: JobStation): boolean {
+  return stationJobs(state, station).length >= stationCapacity(station);
+}
+
+/** When a newly added job would start: right away, or when the station's last job ends. */
+export function nextJobStart(state: GameState, station: JobStation, now = Date.now()): number {
+  const js = stationJobs(state, station);
+  return js.length === 0 ? now : Math.max(now, ...js.map((j) => j.endsAt));
+}
+
+/** Re-times a station's queued jobs back-to-back after the running job changed (e.g. Focus). */
+export function rechainStation(jobs: TimedJob[], station: JobStation): TimedJob[] {
+  let prevEnd: number | null = null;
+  return jobs.map((j) => {
+    if (j.station !== station) return j;
+    if (prevEnd === null) {
+      prevEnd = j.endsAt;
+      return j;
+    }
+    const start = prevEnd;
+    const next = { ...j, startedAt: start, endsAt: start + j.durationMs };
+    prevEnd = next.endsAt;
+    return next;
+  });
 }
 
 export function createJob(

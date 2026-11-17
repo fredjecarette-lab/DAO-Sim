@@ -25,6 +25,10 @@ interface JobProgressCardProps {
   /** Shown when the station is idle. */
   idleHint: string;
   onFocus: (station: JobStation) => void;
+  /** Jobs waiting behind the running one (crafting stations hold a small queue). */
+  queued?: TimedJob[];
+  /** How many jobs the station holds in total (1 running + queued). */
+  capacity?: number;
 }
 
 /**
@@ -36,6 +40,8 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   job,
   idleHint,
   onFocus,
+  queued = [],
+  capacity = 1,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
@@ -55,7 +61,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   const remaining = job.endsAt - now;
 
   return (
-    <div className="rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-3.5 py-3 shadow-sm">
+    <div data-tutorial={`job-${station}`} className="rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-3.5 py-3 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
@@ -86,6 +92,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           <button
             type="button"
             disabled={remaining <= 1000}
+            data-tutorial={`job-focus-${station}`}
             onClick={() => onFocus(station)}
             className="flex min-h-[36px] items-center gap-1 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70] disabled:opacity-45"
           >
@@ -94,6 +101,28 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           </button>
         )}
       </div>
+      {capacity > 1 && (
+        <div className="mt-2 border-t border-[#e4cf9f] pt-2 text-[11px] text-[#5c5243]">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-[#7c4d08]">
+              Queue {queued.length + 1}/{capacity}
+            </span>
+            <span>
+              {queued.length + 1 < capacity
+                ? "Add more below: they start one after another"
+                : "Queue full"}
+            </span>
+          </div>
+          {queued.map((q) => (
+            <div key={q.id} className="mt-1 flex items-center justify-between gap-2">
+              <span className="truncate">⏳ {q.label}</span>
+              <span className="shrink-0 font-mono tabular-nums">
+                ready in {formatDuration(q.endsAt - now)}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
@@ -120,7 +149,7 @@ export const ActiveJobsStrip: React.FC<{
             className="flex w-full items-center gap-2 text-left"
           >
             <span className="w-28 shrink-0 truncate text-[11px] font-semibold text-[#221d18]">
-              {job.label}
+              {job.startedAt > now ? `⏳ ${job.label}` : job.label}
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#dfd5be]">
               <span

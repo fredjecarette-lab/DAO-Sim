@@ -18,6 +18,7 @@ import {
   RomanceStage,
   TechniqueDef,
   TrainingMissionDef,
+  TutorialState,
 } from "../types/game";
 import {
   computePartySynergy,
@@ -56,7 +57,7 @@ import { normalizePlot } from "./garden";
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
 
 export const SECT_VILLAGE_IMAGE =
-  "/src/assets/images/sect_village_vista_1794841687084.jpg";
+  "/src/assets/images/sect_village_vista_1794841687084.webp";
 
 export const ORIGINS: OriginDef[] = [
   {
@@ -155,11 +156,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "novice_jade",
     name: "Cloudpeak Jade Vestments",
     subtitle: "Starter Disciple Attire",
-    portraitUrl: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
+    portraitUrl: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.jpg",
-      blade: "/src/assets/images/hero_jade_blade_1794906357124.jpg",
-      ascend: "/src/assets/images/hero_jade_ascend_1794906358730.jpg",
+      sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
+      blade: "/src/assets/images/hero_jade_blade_1794906357124.webp",
+      ascend: "/src/assets/images/hero_jade_ascend_1794906358730.webp",
     },
     accentColor: "#1b7a58",
     unlockHint: "Unlocked from the beginning",
@@ -173,11 +174,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "crimson_marshal",
     name: "Crimson War-Marshal Scale",
     subtitle: "Battlefield Vanguard Mantle",
-    portraitUrl: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
+    portraitUrl: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.jpg",
-      blade: "/src/assets/images/hero_marshal_blade_1794906359908.jpg",
-      ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.jpg",
+      sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
+      blade: "/src/assets/images/hero_marshal_blade_1794906359908.webp",
+      ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.webp",
     },
     accentColor: "#9e2433",
     unlockHint: "Reach Qi Condensation I or 140 Party Power",
@@ -191,11 +192,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "snow_immortal",
     name: "Snow-Jade Immortal Robes",
     subtitle: "Orthodox Saint Vestments",
-    portraitUrl: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
+    portraitUrl: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.jpg",
-      blade: "/src/assets/images/hero_snow_blade_1794906359933.jpg",
-      ascend: "/src/assets/images/hero_snow_ascend_1794906359422.jpg",
+      sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
+      blade: "/src/assets/images/hero_snow_blade_1794906359933.webp",
+      ascend: "/src/assets/images/hero_snow_ascend_1794906359422.webp",
     },
     accentColor: "#2d7888",
     unlockHint: "Reach 25 Immortal or 35 Righteous Renown",
@@ -209,11 +210,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "obsidian_villain",
     name: "Fated Sovereign Obsidian Cloak",
     subtitle: "Gilded Antagonist Mantle",
-    portraitUrl: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
+    portraitUrl: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.jpg",
-      blade: "/src/assets/images/hero_obsidian_blade_1794906368230.jpg",
-      ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.jpg",
+      sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
+      blade: "/src/assets/images/hero_obsidian_blade_1794906368230.webp",
+      ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.webp",
     },
     accentColor: "#593b8b",
     unlockHint: "Reach 25 Heavenly Demon, 25 Influence, or conquer 1 Realm",
@@ -227,11 +228,11 @@ export const COSTUMES: CostumeDef[] = [
     id: "nine_heavens_monarch",
     name: "Nine-Heavens Imperial Silk",
     subtitle: "Supreme Sect Ruler Regalia",
-    portraitUrl: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
+    portraitUrl: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
     posePortraits: {
-      sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.jpg",
-      blade: "/src/assets/images/hero_monarch_blade_1794906364520.jpg",
-      ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.jpg",
+      sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
+      blade: "/src/assets/images/hero_monarch_blade_1794906364520.webp",
+      ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.webp",
     },
     accentColor: "#a46a10",
     unlockHint: "Reach Foundation Establishment or recruit 2 Realm Rulers",
@@ -275,20 +276,20 @@ export function isCostumeEligible(costumeId: string, state: GameState): boolean 
 }
 
 export const REALMS: Realm[] = [
-  { name: "Mortal Body", maxQi: 50, baseGain: 8, passiveQi: 1.2, basePower: 40, titlePrefix: "Outer Novice" },
-  { name: "Qi Condensation I", maxQi: 140, baseGain: 15, passiveQi: 2.8, basePower: 95, titlePrefix: "Inner Disciple" },
-  { name: "Qi Condensation II", maxQi: 280, baseGain: 25, passiveQi: 5.0, basePower: 165, titlePrefix: "Core Disciple" },
-  { name: "Qi Condensation III", maxQi: 480, baseGain: 40, passiveQi: 8.5, basePower: 260, titlePrefix: "Peak Prodigy" },
-  { name: "Foundation Establishment", maxQi: 900, baseGain: 68, passiveQi: 15, basePower: 420, titlePrefix: "Sect Elder" },
-  { name: "Golden Core", maxQi: 1850, baseGain: 120, passiveQi: 28, basePower: 720, titlePrefix: "Dao Master" },
-  { name: "Nascent Soul", maxQi: 3600, baseGain: 210, passiveQi: 50, basePower: 1250, titlePrefix: "Venerable Sovereign" },
-  { name: "Soul Transformation", maxQi: 7000, baseGain: 360, passiveQi: 90, basePower: 2100, titlePrefix: "Grand Patriarch" },
-  { name: "Void Tribulation", maxQi: 13500, baseGain: 620, passiveQi: 165, basePower: 3500, titlePrefix: "Heavenly Overlord" },
-  { name: "Dao Sovereign", maxQi: 25000, baseGain: 1100, passiveQi: 300, basePower: 5200, titlePrefix: "Nine-Heavens Sovereign" },
-  { name: "Mahayana Ascension", maxQi: 46000, baseGain: 1950, passiveQi: 540, basePower: 7800, titlePrefix: "Mahayana Venerable" },
-  { name: "Half-Step Immortal", maxQi: 84000, baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
-  { name: "True Immortal", maxQi: 150000, baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
-  { name: "Eternal Dao Monarch", maxQi: 280000, baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
+  { name: "Mortal Body", maxQi: 150, baseGain: 8, passiveQi: 1.2, basePower: 40, titlePrefix: "Outer Novice" },
+  { name: "Qi Condensation I", maxQi: 600, baseGain: 15, passiveQi: 2.8, basePower: 95, titlePrefix: "Inner Disciple" },
+  { name: "Qi Condensation II", maxQi: 1500, baseGain: 25, passiveQi: 5.0, basePower: 165, titlePrefix: "Core Disciple" },
+  { name: "Qi Condensation III", maxQi: 3200, baseGain: 40, passiveQi: 8.5, basePower: 260, titlePrefix: "Peak Prodigy" },
+  { name: "Foundation Establishment", maxQi: 8000, baseGain: 68, passiveQi: 15, basePower: 420, titlePrefix: "Sect Elder" },
+  { name: "Golden Core", maxQi: 18000, baseGain: 120, passiveQi: 28, basePower: 720, titlePrefix: "Dao Master" },
+  { name: "Nascent Soul", maxQi: 40000, baseGain: 210, passiveQi: 50, basePower: 1250, titlePrefix: "Venerable Sovereign" },
+  { name: "Soul Transformation", maxQi: 84000, baseGain: 360, passiveQi: 90, basePower: 2100, titlePrefix: "Grand Patriarch" },
+  { name: "Void Tribulation", maxQi: 162000, baseGain: 620, passiveQi: 165, basePower: 3500, titlePrefix: "Heavenly Overlord" },
+  { name: "Dao Sovereign", maxQi: 300000, baseGain: 1100, passiveQi: 300, basePower: 5200, titlePrefix: "Nine-Heavens Sovereign" },
+  { name: "Mahayana Ascension", maxQi: 552000, baseGain: 1950, passiveQi: 540, basePower: 7800, titlePrefix: "Mahayana Venerable" },
+  { name: "Half-Step Immortal", maxQi: 1008000, baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
+  { name: "True Immortal", maxQi: 1800000, baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
+  { name: "Eternal Dao Monarch", maxQi: 3360000, baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
 ];
 
 export const TECHNIQUES: TechniqueDef[] = [
@@ -535,21 +536,21 @@ export const BUILDINGS: BuildingDef[] = [
 export const CROPS: Record<CropKey, CropDef> = {
   grass: {
     name: "Spirit Grass",
-    time: 15000,
+    time: 45000,
     cost: 5,
     desc: "Essential Qi herb used in nearly all pill refinements",
     affinity: "Neutral",
   },
   lotus: {
     name: "Jade Lotus",
-    time: 28000,
+    time: 90000,
     cost: 14,
     desc: "Pure blossom for breakthroughs & serene elixirs (+2 Immortal)",
     affinity: "Immortal",
   },
   orchid: {
     name: "Blood Orchid",
-    time: 32000,
+    time: 120000,
     cost: 16,
     desc: "Bewitching crimson bloom for demonic & heart-binding pills (+2 Demon)",
     affinity: "Heavenly Demon",
@@ -602,7 +603,7 @@ export const PILLS: PillDef[] = [
     name: "Heaven-Defying Pill",
     desc: "Grants +50% Breakthrough chance and +20% Max Qi.",
     recipe: { lotus: 2, orchid: 1, grass: 2 },
-    minAlchemyLevel: 4,
+    minAlchemyLevel: 3,
     tone: "gold",
   },
 ];
@@ -612,7 +613,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     id: "mist_woods",
     name: "Spirit Beast Woods Patrol",
     location: "Outer Mountain Range",
-    durationSec: 25,
+    durationSec: 90,
     minPower: 40,
     rewardStones: 28,
     rewardGrass: 3,
@@ -623,7 +624,7 @@ export const TRAINING_MISSIONS: TrainingMissionDef[] = [
     id: "sword_ruins",
     name: "Ancient Sword Ruins",
     location: "Azure Cloud Gorge",
-    durationSec: 50,
+    durationSec: 180,
     minPower: 180,
     rewardStones: 65,
     rewardGrass: 4,
@@ -1483,6 +1484,65 @@ export function createDailyQuests(day = 1): DailyQuest[] {
   return picked;
 }
 
+/** Tutorial progress for a brand-new save: starts once the character creator closes. */
+export function createTutorialState(): TutorialState {
+  return {
+    status: "pending",
+    step: 0,
+    startedStep: -1,
+    base: 0,
+    explainOnly: false,
+    giftNote: "",
+    replay: false,
+    rewarded: false,
+    fromOldSave: false,
+  };
+}
+
+/**
+ * Reads saved tutorial progress. Saves from before the tutorial existed that already made
+ * progress are treated as completed so nobody is forced back through the basics.
+ */
+function normalizeTutorial(parsed: Partial<GameState>): TutorialState {
+  const base = createTutorialState();
+  const t = parsed.tutorial as Partial<TutorialState> | undefined;
+  if (t && typeof t === "object" && !Array.isArray(t)) {
+    const status =
+      t.status === "active" || t.status === "done" || t.status === "pending" ? t.status : "done";
+    const num = (v: unknown, d: number) =>
+      typeof v === "number" && Number.isFinite(v) ? v : d;
+    return {
+      status,
+      step: Math.max(0, Math.floor(num(t.step, 0))),
+      startedStep: Math.floor(num(t.startedStep, -1)),
+      base: num(t.base, 0),
+      explainOnly: Boolean(t.explainOnly),
+      giftNote: typeof t.giftNote === "string" ? t.giftNote : "",
+      replay: Boolean(t.replay),
+      rewarded: Boolean(t.rewarded),
+      fromOldSave: Boolean(t.fromOldSave),
+    };
+  }
+  const buildingLevels = Object.values(parsed.buildings ?? {}).reduce(
+    (sum, lvl) => sum + (typeof lvl === "number" ? lvl : 0),
+    0
+  );
+  const companionProgress =
+    (Array.isArray(parsed.companions) && parsed.companions.some((c) => c?.recruited)) ||
+    Object.keys(parsed.recruitProgress ?? {}).length > 0;
+  const progressed =
+    (parsed.realmIndex ?? 0) > 0 ||
+    Boolean(parsed.tourDismissed) ||
+    buildingLevels > 1 ||
+    companionProgress ||
+    (Array.isArray(parsed.jobs) && parsed.jobs.length > 0) ||
+    (Array.isArray(parsed.inventoryGear) && parsed.inventoryGear.length > 0) ||
+    (parsed.samsaraCount ?? 0) > 0;
+  return progressed
+    ? { ...base, status: "done", rewarded: true, fromOldSave: true }
+    : base;
+}
+
 export function defaultState(): GameState {
   return {
     realmIndex: 0,
@@ -1590,6 +1650,7 @@ export function defaultState(): GameState {
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     tourDismissed: false,
+    tutorial: createTutorialState(),
     jobs: [],
     injuryUntil: 0,
     aiChatStatQuota: {},
@@ -1823,6 +1884,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     tourDismissed: Boolean(parsed.tourDismissed ?? false),
+    tutorial: normalizeTutorial(parsed),
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
@@ -1855,23 +1917,45 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
   };
 }
 
+const BACKUP_KEY = `${SAVE_STORAGE_KEY}_backup`;
+const BACKUP_EVERY_MS = 5 * 60 * 1000;
+let lastBackupAt = 0;
+
 export function loadState(): GameState {
-  try {
-    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
-    if (raw) {
-      return normalizeState(JSON.parse(raw));
+  // Try the main save first, then the automatic backup copy (e.g. if the main save got corrupted).
+  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY]) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        return normalizeState(JSON.parse(raw));
+      }
+    } catch {
+      // try the next copy
     }
-  } catch {
-    // Fallback to clean state
   }
   return defaultState();
 }
 
 export function saveState(state: GameState): void {
   try {
-    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(state));
+    const raw = JSON.stringify(state);
+    localStorage.setItem(SAVE_STORAGE_KEY, raw);
+    const now = Date.now();
+    if (now - lastBackupAt > BACKUP_EVERY_MS) {
+      lastBackupAt = now;
+      localStorage.setItem(BACKUP_KEY, raw);
+    }
   } catch {
     // Ignore quota limits
+  }
+}
+
+/** Asks the browser not to evict this game's storage when the phone is low on space. */
+export function requestPersistentStorage(): void {
+  try {
+    navigator.storage?.persist?.().catch(() => undefined);
+  } catch {
+    // unsupported
   }
 }
 

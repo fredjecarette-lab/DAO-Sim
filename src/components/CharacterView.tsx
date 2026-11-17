@@ -5,6 +5,7 @@ import {
   TECHNIQUES,
   TECHNIQUE_MAX_MASTERY,
   getTechniqueMasteryLevel,
+  getTechniqueMasteryQiBonus,
   getTechniqueMasteryThreshold,
 } from "../data/gameData";
 import { TechniqueDef } from "../types/game";
@@ -293,6 +294,9 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                 const isMax = level >= TECHNIQUE_MAX_MASTERY;
                 const lvlFloor = getTechniqueMasteryThreshold(level);
                 const lvlNext = getTechniqueMasteryThreshold(level + 1);
+                const masteryPct = Math.round(getTechniqueMasteryQiBonus(level) * 100);
+                const nextMasteryPct = Math.round(getTechniqueMasteryQiBonus(level + 1) * 100);
+                const effectiveQiMult = tech.qiPerSecMult * (1 + masteryPct / 100);
                 const lvlPct = isMax
                   ? 100
                   : Math.min(100, ((secs - lvlFloor) / Math.max(1, lvlNext - lvlFloor)) * 100);
@@ -353,7 +357,9 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                     <div className="flex flex-1 flex-col gap-2 p-3">
                       <p className="text-[11.5px] leading-snug text-[#5c5243]">{tech.desc}</p>
                       <div className="grid grid-cols-2 gap-1 font-mono text-[10.5px] tabular-nums text-[#221d18]">
-                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">{tech.qiPerSecMult}x Idle Qi</span>
+                        <span className="rounded bg-[#f1e9d7] px-1.5 py-1">
+                          {Number(effectiveQiMult.toFixed(2))}x Idle Qi
+                        </span>
                         <span className="rounded bg-[#f1e9d7] px-1.5 py-1">{tech.tapMult}x Meditate</span>
                         <span className="rounded bg-[#f1e9d7] px-1.5 py-1">+{tech.powerBonus} Power</span>
                         <span className="rounded bg-[#f1e9d7] px-1.5 py-1">
@@ -381,6 +387,14 @@ export const CharacterView: React.FC<CharacterViewProps> = ({
                             style={{ width: `${lvlPct}%`, background: el.color }}
                           />
                         </div>
+                        <p className="mt-1 text-[10.5px] font-semibold text-[#1b7a58]">
+                          Mastery bonus: +{masteryPct}% idle Qi
+                          {!isMax && (
+                            <span className="font-normal text-[#5c5243]">
+                              {" "}· Lv.{level + 1}: +{nextMasteryPct}%
+                            </span>
+                          )}
+                        </p>
                       </div>
 
                       <button

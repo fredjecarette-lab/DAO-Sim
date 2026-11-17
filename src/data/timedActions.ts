@@ -38,7 +38,7 @@ export const ACTION_TUNING = {
   injuryPerRealmSec: 30,
 } as const;
 
-export type JobStation = "alchemy" | "forge" | "scribe" | "build";
+export type JobStation = "alchemy" | "forge" | "scribe" | "build" | "library" | "training";
 
 export interface TimedJob {
   id: string;
@@ -51,6 +51,8 @@ export interface TimedJob {
   endsAt: number;
   /** True once the player has won this job's minigame (bonus already applied). */
   focused?: boolean;
+  /** Who the job is for (e.g. the companion being trained). */
+  subjectId?: string;
 }
 
 export const STATION_LABELS: Record<JobStation, string> = {
@@ -58,6 +60,8 @@ export const STATION_LABELS: Record<JobStation, string> = {
   forge: "Artifact Forge",
   scribe: "Talisman Desk",
   build: "Construction",
+  library: "Library Study",
+  training: "Training Grounds",
 };
 
 export const STATION_MINIGAME: Record<JobStation, "craft" | "build"> = {
@@ -65,6 +69,8 @@ export const STATION_MINIGAME: Record<JobStation, "craft" | "build"> = {
   forge: "craft",
   scribe: "craft",
   build: "build",
+  library: "craft",
+  training: "build",
 };
 
 function stationLevelMult(level: number): number {
@@ -89,6 +95,11 @@ export function scribeDurationMs(minWorkshopLevel: number, workshopLevel: number
   return Math.round(sec * 1000 * stationLevelMult(workshopLevel));
 }
 
+/** Library studies and training drills: base seconds, shortened by the building's level. */
+export function stationDurationMs(baseSec: number, stationLevel: number): number {
+  return Math.round(baseSec * 1000 * stationLevelMult(stationLevel));
+}
+
 export function buildDurationMs(nextLevel: number): number {
   const sec = Math.min(
     ACTION_TUNING.buildMaxSec,
@@ -106,7 +117,8 @@ export function createJob(
   targetId: string,
   label: string,
   durationMs: number,
-  now = Date.now()
+  now = Date.now(),
+  subjectId?: string
 ): TimedJob {
   return {
     id: `${station}_${targetId}_${now}`,
@@ -116,6 +128,7 @@ export function createJob(
     startedAt: now,
     durationMs,
     endsAt: now + durationMs,
+    ...(subjectId ? { subjectId } : {}),
   };
 }
 

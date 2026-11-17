@@ -1,6 +1,19 @@
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight, Hammer } from "lucide-react";
 import { BUILDINGS, CROPS, PILLS } from "../data/gameData";
+import {
+  BUILDING_SHORT_NAME,
+  BUILDING_WORKS_UNBUILT,
+  canPay,
+  getBuildingUpgradeCost,
+} from "../data/sectBuildings";
+import {
+  BuildingHeader,
+  BuildingUpgradesPanel,
+  LibraryPanel,
+  SoilUpgradesSection,
+  TrainingGroundsPanel,
+} from "./SectBuildingPanels";
 import { getActiveBondCommissions } from "../data/storyQuests";
 import {
   Companion,
@@ -24,9 +37,7 @@ import {
   ScrollsPanel,
 } from "./CraftingAndGatheringView";
 
-const ALCHEMY_CAULDRON_IMAGE =
-  "/src/assets/images/alchemy_cauldron_hall_1794843100617.jpg";
-
+/** Sect screens: "city" is the map; every other value is a building's own screen. */
 export type SectSubView =
   | "city"
   | "farm"
@@ -34,7 +45,68 @@ export type SectSubView =
   | "alchemy"
   | "forge"
   | "scrolls"
-  | "compendium";
+  | "compendium"
+  | "library"
+  | "training"
+  | "gate"
+  | "pavilion"
+  | "shadow";
+
+/** Which building each screen belongs to ("compendium" opens the Library's Codex tab). */
+const SCREEN_BUILDING: Record<Exclude<SectSubView, "city">, string> = {
+  farm: "herb_terrace",
+  gather: "spirit_vein",
+  alchemy: "alchemy_hall",
+  forge: "artifact_forge",
+  scrolls: "talisman_pavilion",
+  compendium: "scripture_tower",
+  library: "scripture_tower",
+  training: "martial_arena",
+  gate: "grand_gate",
+  pavilion: "jade_pavilion",
+  shadow: "shadow_hall",
+};
+
+export const BUILDING_SCREEN: Record<string, SectSubView> = {
+  herb_terrace: "farm",
+  spirit_vein: "gather",
+  alchemy_hall: "alchemy",
+  artifact_forge: "forge",
+  talisman_pavilion: "scrolls",
+  scripture_tower: "library",
+  martial_arena: "training",
+  grand_gate: "gate",
+  jade_pavilion: "pavilion",
+  shadow_hall: "shadow",
+};
+
+/** Where each pill is needed (Phase 4 progression loop), shown on the brewing list. */
+const PILL_USES: Record<PillKey, string> = {
+  qiPill: "Breakthroughs (early realms) · Sparring drills · Expedition supplies · Battle heal · Gifts",
+  breakPill: "Required for every breakthrough from Foundation Establishment on",
+  demonPill: "Blood-Marrow drills · Forbidden Manual study · Expedition supplies",
+  meridianPill: "Breakthroughs (Golden Core, Nascent Soul) · Meridian Opening drills",
+  lotusIncense: "Companion bonding (gift in the Companions tab)",
+  tribulationPill: "Required for breakthroughs from Soul Transformation on",
+};
+
+/** Tabs inside each building screen: its activity first, Upgrades last. */
+const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
+  herb_terrace: [
+    { id: "plots", label: "Plots" },
+    { id: "seeds", label: "Seeds" },
+  ],
+  alchemy_hall: [{ id: "brew", label: "Brew" }],
+  artifact_forge: [{ id: "forge", label: "Forge" }],
+  talisman_pavilion: [{ id: "scribe", label: "Scribe" }],
+  scripture_tower: [
+    { id: "study", label: "Study" },
+    { id: "codex", label: "Codex" },
+  ],
+  martial_arena: [{ id: "train", label: "Train" }],
+  spirit_vein: [{ id: "gather", label: "Gather" }],
+  grand_gate: [{ id: "gate", label: "Gate" }],
+};
 
 interface SectAndAlchemyViewProps {
   game: GameState;
@@ -64,6 +136,9 @@ interface SectAndAlchemyViewProps {
   onWaterAll: () => void;
   onHarvestAll: () => void;
   onBuySeed: (key: CropKey) => void;
+  onUpgradeSoil: (index: number) => void;
+  onStartStudy: (studyId: string) => void;
+  onStartDrill: (drillId: string, companionId: string) => void;
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onVisitGate: () => void;
@@ -114,12 +189,162 @@ function renderElixirEmblem(tone: "jade" | "gold" | "demon" | "violet") {
   );
 }
 
-export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
+export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => {
+  const { subView: controlledSubView, onChangeSubView } = props;
+  const [internalSubView, setInternalSubView] = useState<SectSubView>("city");
+  const subView = controlledSubView ?? internalSubView;
+  const setSubView = onChangeSubView ?? setInternalSubView;
+
+  if (subView === "city") {
+    return <SectMapScreen {...props} onOpenBuilding={(id) => setSubView(BUILDING_SCREEN[id] ?? "city")} />;
+  }
+  const buildingId = SCREEN_BUILDING[subView] ?? "spirit_vein";
+  return (
+    <BuildingScreen
+      key={subView}
+      {...props}
+      buildingId={buildingId}
+      initialTab={subView === "compendium" ? "codex" : undefined}
+      onBack={() => setSubView("city")}
+    />
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Sect map (home of the Sect tab)
+// ---------------------------------------------------------------------------
+
+const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: string) => void }> = ({
+  game,
+  stones,
+  buildings,
+  sectStyle,
+  companions,
+  arrivedVisitorsCount,
+  jobs,
+  onFocusJob,
+  onChangeSectStyle,
+  onVisitGate,
+  onOpenBuilding,
+}) => {
+  const buildJob = jobs.find((j) => j.station === "build") ?? null;
+  const upgradeReady: Record<string, boolean> = {};
+  BUILDINGS.forEach((b) => {
+    const lvl = buildings[b.id] ?? 0;
+    upgradeReady[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl));
+  });
+  const busyStations = new Set(jobs.map((j) => j.station));
+  const stationOf: Record<string, string> = {
+    alchemy_hall: "alchemy",
+    artifact_forge: "forge",
+    talisman_pavilion: "scribe",
+    scripture_tower: "library",
+    martial_arena: "training",
+  };
+  const now = Date.now();
+  const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
+
+  return (
+    <div className="space-y-3">
+      <div className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2 text-xs text-[#5c5243]">
+        <strong className="text-[#a46a10]">Sect Map:</strong> Tap a building to enter it. Each building has its own activity and an Upgrades tab.
+      </div>
+      {buildJob && (
+        <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />
+      )}
+      <InteractiveSectMap
+        sectStyle={sectStyle}
+        buildings={buildings}
+        companions={companions}
+        arrivedVisitorsCount={arrivedVisitorsCount}
+        upgradeReady={upgradeReady}
+        constructingId={buildJob?.targetId ?? null}
+        onChangeStyle={onChangeSectStyle}
+        onVisitGate={onVisitGate}
+        onOpenBuilding={onOpenBuilding}
+      />
+
+      {/* Same buildings as a list (easier to tap on small phones) */}
+      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
+        <div className="px-4 pt-3 text-sm font-semibold text-[#221d18]">Buildings</div>
+        <div className="mt-1 divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
+          {BUILDINGS.map((b) => {
+            const lvl = buildings[b.id] ?? 0;
+            const art = BUILDING_ART[b.id] ?? BUILDING_ART.spirit_vein;
+            const station = stationOf[b.id];
+            const working = station ? busyStations.has(station as JobStation) : false;
+            const status =
+              buildJob?.targetId === b.id
+                ? "Under construction"
+                : b.id === "herb_terrace" && readyPlots > 0
+                ? `${readyPlots} plot${readyPlots > 1 ? "s" : ""} ready`
+                : working
+                ? "Working…"
+                : upgradeReady[b.id]
+                ? lvl === 0 && !BUILDING_WORKS_UNBUILT.has(b.id)
+                  ? "Can build"
+                  : "Can upgrade"
+                : "";
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => onOpenBuilding(b.id)}
+                className="flex min-h-[52px] w-full items-center gap-3 px-4 py-2 text-left hover:bg-[#f4ecdb]"
+              >
+                <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#e7dcc4]">
+                  <img
+                    src={art.src}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    style={{ objectPosition: art.objectPos ?? "center", filter: lvl === 0 ? "grayscale(70%)" : undefined }}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold text-[#221d18]">
+                    {BUILDING_SHORT_NAME[b.id] ?? b.name}
+                  </div>
+                  <p className="truncate text-[11px] text-[#5c5243]">
+                    <span className="font-mono font-semibold text-[#a46a10]">
+                      {lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id) ? `Lv.${lvl}` : "Not built"}
+                    </span>
+                    {lvl > 0 ? ` · ${b.effectSummary(lvl)}` : ""}
+                  </p>
+                </div>
+                {status && (
+                  <span
+                    className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
+                      status === "Can upgrade" || status === "Can build"
+                        ? "bg-[#e4f2eb] text-[#145c42]"
+                        : "bg-[#f9efdc] text-[#8a570b]"
+                    }`}
+                  >
+                    {status === "Under construction" && <Hammer className="h-3 w-3" />}
+                    {status}
+                  </span>
+                )}
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#b5a383]" />
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// One building's screen: header, activity tab(s) and an Upgrades tab
+// ---------------------------------------------------------------------------
+
+const BuildingScreen: React.FC<
+  SectAndAlchemyViewProps & { buildingId: string; initialTab?: string; onBack: () => void }
+> = ({
   game,
   playerPower,
   stones,
   buildings,
-  sectStyle,
   companions,
   arrivedVisitorsCount,
   selectedSeed,
@@ -129,17 +354,17 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
   plots,
   growTimeMult,
   gatherSpeedMult,
-  subView: controlledSubView,
-  onChangeSubView,
   jobs,
   onFocusJob,
-  onChangeSectStyle,
   onUpgradeBuilding,
   onSelectSeed,
   onTapPlot,
   onWaterAll,
   onHarvestAll,
   onBuySeed,
+  onUpgradeSoil,
+  onStartStudy,
+  onStartDrill,
   onBrewPill,
   onConsumePill,
   onVisitGate,
@@ -155,145 +380,73 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
   onUseUtilityScroll,
   onTriggerSamsara,
   onAdvanceCompanionBondQuest,
+  buildingId,
+  initialTab,
+  onBack,
 }) => {
-  const [internalSubView, setInternalSubView] = useState<SectSubView>("city");
-  const subView = controlledSubView ?? internalSubView;
-  const setSubView = onChangeSubView ?? setInternalSubView;
-  const [alchemyImgError, setAlchemyImgError] = useState(false);
-
-  const alchemyLevel = buildings.alchemy_hall ?? 0;
+  const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades" }];
+  const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
+  const level = buildings[buildingId] ?? 0;
+  const art = BUILDING_ART[buildingId];
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
-  const buildBusy = Boolean(jobFor("build"));
+  const alchemyLevel = buildings.alchemy_hall ?? 0;
   const alchemyBusy = Boolean(jobFor("alchemy"));
-  const totalBuildingLevels = Object.values(buildings).reduce((a, b) => a + b, 0);
   const allCommissions = getActiveBondCommissions(game, playerPower);
   const alchemyCommissions = allCommissions.filter((c) => c.category === "alchemy");
   const forgeCommissions = allCommissions.filter((c) => c.category === "forge");
   const scrollCommissions = allCommissions.filter((c) => c.category === "scrolls");
-
-  const handleOpenBench = (buildingId: string) => {
-    if (buildingId === "herb_terrace") setSubView("farm");
-    else if (buildingId === "alchemy_hall") setSubView("alchemy");
-    else if (buildingId === "artifact_forge") setSubView("forge");
-    else if (buildingId === "talisman_pavilion") setSubView("scrolls");
-    else if (buildingId === "spirit_vein") setSubView("gather");
-  };
+  const openUpgrades = () => setTab("upgrades");
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1 sm:grid-cols-7">
-        {[
-          { id: "city" as SectSubView, label: `Map (${totalBuildingLevels})`, activeText: "text-[#a46a10]" },
-          { id: "farm" as SectSubView, label: "Garden", activeText: "text-[#1b7a58]" },
-          { id: "gather" as SectSubView, label: "Gather", activeText: "text-[#1b7a58]" },
-          { id: "alchemy" as SectSubView, label: "Alchemy", activeText: "text-[#593b8b]" },
-          { id: "forge" as SectSubView, label: "Forge", activeText: "text-[#a46a10]" },
-          { id: "scrolls" as SectSubView, label: "Scrolls", activeText: "text-[#593b8b]" },
-          { id: "compendium" as SectSubView, label: "Codex", activeText: "text-[#9e2433]" },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setSubView(tab.id)}
-            className={`min-h-[38px] whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
-              subView === tab.id
-                ? `bg-[#faf5ea] ${tab.activeText} shadow-sm`
-                : "text-[#5c5243] hover:text-[#221d18]"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+    <div className="space-y-3">
+      <BuildingHeader
+        buildingId={buildingId}
+        level={level}
+        imageSrc={art?.src}
+        imagePos={art?.objectPos}
+        onBack={onBack}
+      />
 
-      {subView === "city" && (
-        <div className="space-y-4">
-          <div className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2 text-xs text-[#5c5243]">
-            <strong className="text-[#a46a10]">Sect Map:</strong> Upgrade houses to boost passive Spirit Stones/s, unlock higher Forge/Alchemy/Scroll recipes, and draw Gate Visitors.
-          </div>
-          <JobProgressCard
-            station="build"
-            job={jobFor("build")}
-            idleHint="Pick a building on the map to construct or upgrade it. Workers build one at a time."
-            onFocus={onFocusJob}
-          />
-          <InteractiveSectMap
-            buildBusy={buildBusy}
-            sectStyle={sectStyle}
-            buildings={buildings}
-            stones={stones}
-            companions={companions}
-            arrivedVisitorsCount={arrivedVisitorsCount}
-            onChangeStyle={onChangeSectStyle}
-            onUpgradeBuilding={onUpgradeBuilding}
-            onVisitGate={onVisitGate}
-            onOpenBench={handleOpenBench}
-          />
-
-          {/* Collapsible directory of all buildings (the map above is the main way in) */}
-          <details className="group rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
-            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#221d18]">
-              <span>All Buildings ({BUILDINGS.length})</span>
-              <span className="text-xs font-medium text-[#a46a10] group-open:hidden">Show list</span>
-              <span className="hidden text-xs font-medium text-[#a46a10] group-open:inline">Hide list</span>
-            </summary>
-            <div className="divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
-              {BUILDINGS.map((b) => {
-                const lvl = buildings[b.id] ?? 0;
-                const isMax = lvl >= b.maxLevel;
-                const cost = Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
-                const affordable = stones >= cost && !isMax && !buildBusy;
-                const art = BUILDING_ART[b.id] ?? BUILDING_ART.spirit_vein;
-
-                return (
-                  <div key={b.id} className="flex items-center gap-3 px-4 py-2.5">
-                    <div className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#f1e9d7]">
-                      <img
-                        src={art.src}
-                        alt={b.name}
-                        referrerPolicy="no-referrer"
-                        style={{ objectPosition: art.objectPos ?? "center" }}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-2">
-                        <span className="truncate text-xs font-semibold text-[#221d18]">
-                          {b.name}
-                        </span>
-                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[#a46a10]">
-                          Lv.{lvl}/{b.maxLevel}
-                        </span>
-                      </div>
-                      <p className="truncate text-[11px] text-[#5c5243]">
-                        {b.effectSummary(lvl)}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!affordable}
-                      onClick={() => onUpgradeBuilding(b.id)}
-                      className="flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      <ArrowUpRight className="h-3 w-3" />
-                      <span>
-                        {isMax ? "Max" : `${lvl === 0 ? "Build" : "Up"} ${cost.toLocaleString()}`}
-                      </span>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </details>
+      {tabs.length > 1 && (
+        <div
+          role="tablist"
+          className="grid gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1"
+          style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+        >
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              onClick={() => setTab(t.id)}
+              className={`min-h-[40px] rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
+                tab === t.id ? "bg-[#faf5ea] text-[#a46a10] shadow-sm" : "text-[#5c5243] hover:text-[#221d18]"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
       )}
 
-      {subView === "farm" && (
-        <div className="space-y-3">
-          <div className="rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] px-3.5 py-2 text-xs text-[#33463c]">
-            <strong className="text-[#145c42]">Spirit Garden:</strong> Plots grow on their own. Tend them (minigame) for faster growth and bonus herbs.
-          </div>
-          <VisualSpiritGarden
+      {tab === "upgrades" && (
+        <BuildingUpgradesPanel
+          buildingId={buildingId}
+          game={game}
+          buildJob={jobFor("build")}
+          onUpgrade={onUpgradeBuilding}
+          onFocusJob={onFocusJob}
+        >
+          {buildingId === "herb_terrace" && (
+            <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />
+          )}
+        </BuildingUpgradesPanel>
+      )}
+
+      {buildingId === "herb_terrace" && (tab === "plots" || tab === "seeds") && (
+        <VisualSpiritGarden
+          section={tab === "seeds" ? "seeds" : "plots"}
           herbTerraceLevel={buildings.herb_terrace ?? 0}
           selectedSeed={selectedSeed}
           seeds={seeds}
@@ -306,74 +459,28 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
           onWaterAll={onWaterAll}
           onHarvestAll={onHarvestAll}
           onBuySeed={onBuySeed}
-          />
-        </div>
+        />
       )}
 
-      {subView === "alchemy" && (
-        <div className="space-y-4">
-          <div className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] px-3.5 py-2 text-xs text-[#492f75]">
-            <strong className="text-[#492f75]">Alchemy Cauldron:</strong> Brew Garden herbs into Qi Pills (battle heals &amp; companion gifts), Foundation Elixirs (+breakthrough odds), and Lotus Incense (bond boosts).
-          </div>
+      {buildingId === "alchemy_hall" && tab === "brew" && (
+        <div className="space-y-3">
           <JobProgressCard
             station="alchemy"
             job={jobFor("alchemy")}
             idleHint="Brew a pill below. Each brew takes time and finishes even while you're away."
             onFocus={onFocusJob}
           />
-          <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
-            <div className="relative h-44 w-full sm:h-48">
-              {!alchemyImgError ? (
-                <img
-                  src={ALCHEMY_CAULDRON_IMAGE}
-                  alt="Nine-dragon bronze alchemy cauldron burning with emerald and violet spirit flame"
-                  referrerPolicy="no-referrer"
-                  onError={() => setAlchemyImgError(true)}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#f1e9d7] text-xs text-[#5c5243]">
-                  Nine-Tripod Alchemy Hall
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3">
+            <div className="text-[11px] font-semibold text-[#5c5243]">Herbs from your Garden</div>
+            <div className="mt-1.5 grid grid-cols-3 gap-2">
+              {(Object.keys(CROPS) as CropKey[]).map((k) => (
+                <div key={k} className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2 text-center">
+                  <div className="truncate text-[11px] font-medium text-[#5c5243]">{CROPS[k].name}</div>
+                  <div className="font-mono text-lg font-semibold tabular-nums text-[#221d18]">{herbs[k]}</div>
                 </div>
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <p className="text-xs text-[#e8d5b0]">
-                    Alchemy Hall Lv.{alchemyLevel} · Spirit Flame Active
-                  </p>
-                  <h3
-                    className="text-lg font-semibold text-[#faf5ea]"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    Nine-Tripod Alchemy Cauldron
-                  </h3>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 p-4 pt-3">
-              <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-center">
-                <div className="text-xs font-medium text-[#5c5243]">Spirit Grass</div>
-                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                  {herbs.grass}
-                </div>
-              </div>
-              <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-center">
-                <div className="text-xs font-semibold text-[#1b7a58]">Jade Lotus</div>
-                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                  {herbs.lotus}
-                </div>
-              </div>
-              <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-center">
-                <div className="text-xs font-semibold text-[#9e2433]">Blood Orchid</div>
-                <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                  {herbs.orchid}
-                </div>
-              </div>
+              ))}
             </div>
           </section>
-
           {alchemyCommissions.length > 0 && (
             <section className="rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] p-3.5 shadow-sm">
               <div className="text-xs font-semibold text-[#145c42]">
@@ -466,6 +573,9 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
                         <p className="mt-0.5 text-xs text-[#5c5243]">
                           {recipeText} · {pill.desc}
                         </p>
+                        <p className="mt-0.5 text-[11px] font-medium text-[#593b8b]">
+                          Used for: {PILL_USES[pill.key]}
+                        </p>
                         {!unlocked && (
                           <p className="mt-1 text-[11px] font-medium text-[#a46a10]">
                             Requires Alchemy Hall Lv.{pill.minAlchemyLevel}
@@ -502,7 +612,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
         </div>
       )}
 
-      {subView === "gather" && (
+      {buildingId === "spirit_vein" && tab === "gather" && (
         <GatherPanel
           skillXp={game.skillXp}
           resources={game.resources}
@@ -518,67 +628,105 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
         />
       )}
 
-      {subView === "forge" && (
-        <div className="space-y-4">
-        <JobProgressCard
-          station="forge"
-          job={jobFor("forge")}
-          idleHint="Choose a recipe below. Forging takes time and finishes even while you're away."
-          onFocus={onFocusJob}
-        />
-        <ForgePanel
-          busy={Boolean(jobFor("forge"))}
-          stones={stones}
-          forgeBuildingLevel={buildings.artifact_forge ?? 0}
-          skillXp={game.skillXp}
-          resources={game.resources}
-          inventoryGear={game.inventoryGear}
-          protagonistGear={game.protagonistGear}
-          companionGear={game.companionGear}
-          companions={companions}
-          protagonistName={game.protagonist.name}
-          stewardActive={Boolean(game.stewards.workshop)}
-          commissions={forgeCommissions}
-          onFulfillCommission={onAdvanceCompanionBondQuest}
-          onUpgradeForgeHouse={() => onUpgradeBuilding("artifact_forge")}
-          onForgeItem={onForgeItem}
-          onEquipProtagonist={onEquipProtagonist}
-          onEquipCompanion={onEquipCompanion}
-          onTemperGear={onTemperGear}
-          onSalvageGear={onSalvageGear}
-        />
+      {buildingId === "artifact_forge" && tab === "forge" && (
+        <div className="space-y-3">
+          <JobProgressCard
+            station="forge"
+            job={jobFor("forge")}
+            idleHint="Choose a recipe below. Forging takes time and finishes even while you're away."
+            onFocus={onFocusJob}
+          />
+          <ForgePanel
+            busy={Boolean(jobFor("forge"))}
+            stones={stones}
+            forgeBuildingLevel={buildings.artifact_forge ?? 0}
+            skillXp={game.skillXp}
+            resources={game.resources}
+            inventoryGear={game.inventoryGear}
+            protagonistGear={game.protagonistGear}
+            companionGear={game.companionGear}
+            companions={companions}
+            protagonistName={game.protagonist.name}
+            stewardActive={Boolean(game.stewards.workshop)}
+            commissions={forgeCommissions}
+            onFulfillCommission={onAdvanceCompanionBondQuest}
+            onUpgradeForgeHouse={openUpgrades}
+            onForgeItem={onForgeItem}
+            onEquipProtagonist={onEquipProtagonist}
+            onEquipCompanion={onEquipCompanion}
+            onTemperGear={onTemperGear}
+            onSalvageGear={onSalvageGear}
+          />
         </div>
       )}
 
-      {subView === "scrolls" && (
-        <div className="space-y-4">
-        <JobProgressCard
-          station="scribe"
-          job={jobFor("scribe")}
-          idleHint="Scribe a talisman below. Scribing takes time and finishes even while you're away."
-          onFocus={onFocusJob}
-        />
-        <ScrollsPanel
-          busy={Boolean(jobFor("scribe"))}
-          stones={stones}
-          workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
-          skillXp={game.skillXp}
-          resources={game.resources}
-          scrolls={game.scrolls}
-          companions={companions}
-          commissions={scrollCommissions}
-          onFulfillCommission={onAdvanceCompanionBondQuest}
-          onScribeScroll={onScribeScroll}
-          onUseUtilityScroll={onUseUtilityScroll}
-        />
+      {buildingId === "talisman_pavilion" && tab === "scribe" && (
+        <div className="space-y-3">
+          <JobProgressCard
+            station="scribe"
+            job={jobFor("scribe")}
+            idleHint="Scribe a talisman below. Scribing takes time and finishes even while you're away."
+            onFocus={onFocusJob}
+          />
+          <ScrollsPanel
+            busy={Boolean(jobFor("scribe"))}
+            stones={stones}
+            workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
+            skillXp={game.skillXp}
+            resources={game.resources}
+            scrolls={game.scrolls}
+            companions={companions}
+            commissions={scrollCommissions}
+            onFulfillCommission={onAdvanceCompanionBondQuest}
+            onScribeScroll={onScribeScroll}
+            onUseUtilityScroll={onUseUtilityScroll}
+          />
         </div>
       )}
 
-      {subView === "compendium" && (
-        <CompendiumAndSamsaraPanel
+      {buildingId === "scripture_tower" && tab === "study" && (
+        <LibraryPanel
           game={game}
-          onTriggerSamsara={onTriggerSamsara}
+          job={jobFor("library")}
+          onStartStudy={onStartStudy}
+          onFocusJob={onFocusJob}
+          onOpenUpgrades={openUpgrades}
         />
+      )}
+
+      {buildingId === "scripture_tower" && tab === "codex" && (
+        <CompendiumAndSamsaraPanel game={game} onTriggerSamsara={onTriggerSamsara} />
+      )}
+
+      {buildingId === "martial_arena" && tab === "train" && (
+        <TrainingGroundsPanel
+          game={game}
+          job={jobFor("training")}
+          onStartDrill={onStartDrill}
+          onFocusJob={onFocusJob}
+          onOpenUpgrades={openUpgrades}
+        />
+      )}
+
+      {buildingId === "grand_gate" && tab === "gate" && (
+        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <h3 className="text-base font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
+            Gate Visitors
+          </h3>
+          <p className="mt-1 text-xs text-[#5c5243]">
+            Travellers who arrive at your gate can be recruited as companions. Upgrading the gate opens stronger realm raids and monster groves (see Upgrades).
+          </p>
+          <button
+            type="button"
+            disabled={arrivedVisitorsCount === 0}
+            onClick={onVisitGate}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45"
+          >
+            {arrivedVisitorsCount > 0
+              ? `Greet ${arrivedVisitorsCount} visitor${arrivedVisitorsCount > 1 ? "s" : ""}`
+              : "No visitors waiting"}
+          </button>
+        </section>
       )}
     </div>
   );

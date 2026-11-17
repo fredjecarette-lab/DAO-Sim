@@ -500,7 +500,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             </div>
           </div>
           <span className="rounded border border-[#c9b99c] bg-[#f1e9d7] px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
-            Upgrade Forge Hall on Sect Map for Tiers 2–5
+            Upgrade the Forge (Upgrades tab) for Tiers 2–5
           </span>
         </div>
         <p className="mt-2 text-xs text-[#5c5243]">

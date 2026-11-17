@@ -1,7 +1,8 @@
 // Breakthrough requirements and tuning. Edit freely to balance progression.
 
-import { PillKey, GameState } from "../types/game";
-import { PILLS, REALMS, TECHNIQUES } from "./gameData";
+import { CropKey, PillKey, GameState, ScrollKey } from "../types/game";
+import { CROPS, PILLS, REALMS, TECHNIQUES } from "./gameData";
+import { SCROLL_RECIPES } from "./craftingData";
 import { REALM_UNLOCK_ROADMAP } from "./storyQuests";
 
 export const BREAKTHROUGH_TUNING = {
@@ -22,23 +23,82 @@ export const BREAKTHROUGH_TUNING = {
   failQiKeep: 0.6,
 };
 
-/** Items consumed when attempting the breakthrough INTO targetRealmIndex. */
-export function getBreakthroughRequirements(
-  targetRealmIndex: number
-): Partial<Record<PillKey, number>> {
-  if (targetRealmIndex <= 1) return {};
-  if (targetRealmIndex <= 3) return { qiPill: 1 };
-  if (targetRealmIndex === 4) return { breakPill: 1 };
-  if (targetRealmIndex <= 6) return { breakPill: 1, meridianPill: 1 };
-  return { breakPill: 1, tribulationPill: 1 };
+export type BreakthroughItemKind = "pill" | "herb" | "scroll" | "gear";
+
+/** Where the player makes a missing item (Sect screen id). */
+export type BreakthroughSource = "alchemy" | "farm" | "scrolls" | "forge";
+
+export interface BreakthroughRequirement {
+  kind: BreakthroughItemKind;
+  /** Pill / herb / scroll key. For gear: unused ("gear"). */
+  key: string;
+  need: number;
+}
+
+/**
+ * What the breakthrough INTO targetRealmIndex needs. Pills, herbs and scrolls are consumed;
+ * gear is a check only ("wear an artifact of at least this tier").
+ * Garden -> Alchemy / Workshop / Forge -> Breakthrough.
+ */
+export function getBreakthroughRequirements(targetRealmIndex: number): BreakthroughRequirement[] {
+  const t = targetRealmIndex;
+  if (t <= 1) return [];
+  if (t === 2) return [{ kind: "pill", key: "qiPill", need: 1 }, { kind: "herb", key: "grass", need: 2 }];
+  if (t === 3) return [{ kind: "pill", key: "qiPill", need: 1 }, { kind: "herb", key: "lotus", need: 1 }];
+  if (t === 4)
+    return [
+      { kind: "pill", key: "breakPill", need: 1 },
+      { kind: "herb", key: "lotus", need: 2 },
+      { kind: "gear", key: "gear", need: 1 },
+    ];
+  if (t === 5)
+    return [
+      { kind: "pill", key: "breakPill", need: 1 },
+      { kind: "pill", key: "meridianPill", need: 1 },
+      { kind: "scroll", key: "breakTalisman", need: 1 },
+    ];
+  if (t === 6)
+    return [
+      { kind: "pill", key: "breakPill", need: 1 },
+      { kind: "pill", key: "meridianPill", need: 1 },
+      { kind: "scroll", key: "breakTalisman", need: 1 },
+      { kind: "gear", key: "gear", need: 2 },
+    ];
+  // Realm 7+: tribulation pills, a ward, rare herbs and ever stronger artifacts.
+  return [
+    { kind: "pill", key: "breakPill", need: 1 },
+    { kind: "pill", key: "tribulationPill", need: 1 },
+    { kind: "scroll", key: "breakTalisman", need: 1 },
+    { kind: "herb", key: t % 2 === 0 ? "lotus" : "orchid", need: 2 + Math.floor((t - 7) / 2) },
+    { kind: "gear", key: "gear", need: Math.min(5, 2 + Math.floor((t - 6) / 2)) },
+  ];
+}
+
+export interface BreakthroughItem {
+  kind: BreakthroughItemKind;
+  key: string;
+  name: string;
+  need: number;
+  have: number;
+  ok: boolean;
+  consumed: boolean;
+  source: BreakthroughSource;
 }
 
 export interface BreakthroughCheck {
   targetRealmIndex: number;
   qiReady: boolean;
   isMaxRealm: boolean;
-  items: { key: PillKey; name: string; need: number; have: number; ok: boolean }[];
+  items: BreakthroughItem[];
   ready: boolean;
+}
+
+/** Highest tier among the protagonist's equipped gear (0 = nothing equipped). */
+export function equippedGearTier(state: GameState): number {
+  const uids = Object.values(state.protagonistGear ?? {}).filter(Boolean);
+  return (state.inventoryGear ?? [])
+    .filter((g) => uids.includes(g.uid))
+    .reduce((max, g) => Math.max(max, g.tier), 0);
 }
 
 export function checkBreakthrough(state: GameState): BreakthroughCheck {
@@ -46,15 +106,48 @@ export function checkBreakthrough(state: GameState): BreakthroughCheck {
   const targetRealmIndex = state.realmIndex + 1;
   const isMaxRealm = state.realmIndex >= REALMS.length - 1;
   const qiReady = state.qi >= realm.maxQi;
-  const reqs = getBreakthroughRequirements(targetRealmIndex);
-  const items = (Object.entries(reqs) as [PillKey, number][]).map(([key, need]) => {
-    const have = state.pills[key] ?? 0;
+  const gearTier = equippedGearTier(state);
+  const items: BreakthroughItem[] = getBreakthroughRequirements(targetRealmIndex).map((req) => {
+    if (req.kind === "pill") {
+      const have = state.pills[req.key as PillKey] ?? 0;
+      return {
+        ...req,
+        name: PILLS.find((p) => p.key === req.key)?.name ?? req.key,
+        have,
+        ok: have >= req.need,
+        consumed: true,
+        source: "alchemy" as const,
+      };
+    }
+    if (req.kind === "herb") {
+      const have = state.herbs[req.key as CropKey] ?? 0;
+      return {
+        ...req,
+        name: CROPS[req.key as CropKey]?.name ?? req.key,
+        have,
+        ok: have >= req.need,
+        consumed: true,
+        source: "farm" as const,
+      };
+    }
+    if (req.kind === "scroll") {
+      const have = state.scrolls[req.key as ScrollKey] ?? 0;
+      return {
+        ...req,
+        name: SCROLL_RECIPES.find((r) => r.key === req.key)?.name ?? req.key,
+        have,
+        ok: have >= req.need,
+        consumed: true,
+        source: "scrolls" as const,
+      };
+    }
     return {
-      key,
-      name: PILLS.find((p) => p.key === key)?.name ?? key,
-      need,
-      have,
-      ok: have >= need,
+      ...req,
+      name: `Equipped artifact of Tier ${req.need}+`,
+      have: gearTier,
+      ok: gearTier >= req.need,
+      consumed: false,
+      source: "forge" as const,
     };
   });
   return {
@@ -64,6 +157,23 @@ export function checkBreakthrough(state: GameState): BreakthroughCheck {
     items,
     ready: !isMaxRealm && qiReady && items.every((i) => i.ok),
   };
+}
+
+/** Removes the consumed breakthrough items from the state (gear is only checked, never taken). */
+export function consumeBreakthroughItems<T extends Pick<GameState, "pills" | "herbs" | "scrolls">>(
+  state: T,
+  check: BreakthroughCheck
+): T {
+  const pills = { ...state.pills };
+  const herbs = { ...state.herbs };
+  const scrolls = { ...state.scrolls };
+  check.items.forEach((it) => {
+    if (!it.consumed) return;
+    if (it.kind === "pill") pills[it.key as PillKey] = Math.max(0, (pills[it.key as PillKey] ?? 0) - it.need);
+    if (it.kind === "herb") herbs[it.key as CropKey] = Math.max(0, (herbs[it.key as CropKey] ?? 0) - it.need);
+    if (it.kind === "scroll") scrolls[it.key as ScrollKey] = Math.max(0, (scrolls[it.key as ScrollKey] ?? 0) - it.need);
+  });
+  return { ...state, pills, herbs, scrolls };
 }
 
 export function getBoltCount(targetRealmIndex: number): number {

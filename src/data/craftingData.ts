@@ -681,7 +681,7 @@ export const SCROLL_RECIPES: ScrollDef[] = [
     xp: 40,
     materials: { spirit_quartz: 2, spirit_ink: 2, runic_sand: 1 },
     costStones: 45,
-    desc: "Utility: Permanently adds +16% Breakthrough Success to your next ascension.",
+    desc: "Utility: Adds +16% Breakthrough Success to your next ascension. One is also required for every breakthrough from Golden Core on.",
   },
   {
     key: "spiritArrayScroll",

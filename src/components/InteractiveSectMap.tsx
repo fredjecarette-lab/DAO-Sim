@@ -1,14 +1,7 @@
 import React, { useRef, useState } from "react";
-import {
-  ZoomIn,
-  ZoomOut,
-  RotateCcw,
-  ArrowUpRight,
-  Users,
-  Sparkles,
-  Lock,
-} from "lucide-react";
+import { ZoomIn, ZoomOut, RotateCcw, Users, Lock, Hammer } from "lucide-react";
 import { BUILDINGS } from "../data/gameData";
+import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../data/sectBuildings";
 import { Companion, SectStyleId } from "../types/game";
 
 export const BUILDING_ART: Record<
@@ -70,15 +63,16 @@ export const BUILDING_ART: Record<
 interface InteractiveSectMapProps {
   sectStyle: SectStyleId;
   buildings: Record<string, number>;
-  stones: number;
   companions: Companion[];
   arrivedVisitorsCount: number;
   onChangeStyle: (style: SectStyleId) => void;
-  /** True while a construction job is already running. */
-  buildBusy?: boolean;
-  onUpgradeBuilding: (buildingId: string) => void;
+  /** Buildings whose next upgrade is affordable (shows a "+" badge). */
+  upgradeReady: Record<string, boolean>;
+  /** Building currently under construction (shows a hammer badge). */
+  constructingId: string | null;
   onVisitGate: () => void;
-  onOpenBench?: (buildingId: string) => void;
+  /** Tapping a building opens its own screen. */
+  onOpenBuilding: (buildingId: string) => void;
 }
 
 const STYLE_PRESETS: Record<
@@ -118,20 +112,18 @@ const STYLE_PRESETS: Record<
   },
 };
 
-const BUILDING_COORDS: Record<
-  string,
-  { xPct: number; yPct: number; shortLabel: string }
-> = {
-  spirit_vein: { xPct: 18, yPct: 22, shortLabel: "Spirit Vein" },
-  scripture_tower: { xPct: 43, yPct: 18, shortLabel: "Scripture Tower" },
-  jade_pavilion: { xPct: 68, yPct: 24, shortLabel: "Inner Pavilion" },
-  herb_terrace: { xPct: 15, yPct: 50, shortLabel: "Herb Terrace" },
-  alchemy_hall: { xPct: 48, yPct: 45, shortLabel: "Alchemy Hall" },
-  talisman_pavilion: { xPct: 68, yPct: 52, shortLabel: "Talisman Desk" },
-  shadow_hall: { xPct: 86, yPct: 58, shortLabel: "Shadow Hall" },
-  artifact_forge: { xPct: 37, yPct: 68, shortLabel: "Artifact Forge" },
-  martial_arena: { xPct: 18, yPct: 79, shortLabel: "Martial Arena" },
-  grand_gate: { xPct: 62, yPct: 81, shortLabel: "Mountain Gate" },
+// Four rows; kept inside the frame at phone width (labels sit under each medallion).
+const BUILDING_COORDS: Record<string, { xPct: number; yPct: number }> = {
+  spirit_vein: { xPct: 17, yPct: 13 },
+  scripture_tower: { xPct: 50, yPct: 13 },
+  jade_pavilion: { xPct: 83, yPct: 13 },
+  herb_terrace: { xPct: 17, yPct: 38 },
+  alchemy_hall: { xPct: 50, yPct: 38 },
+  talisman_pavilion: { xPct: 83, yPct: 38 },
+  artifact_forge: { xPct: 30, yPct: 63 },
+  shadow_hall: { xPct: 72, yPct: 63 },
+  martial_arena: { xPct: 22, yPct: 87 },
+  grand_gate: { xPct: 74, yPct: 87 },
 };
 
 const STROLL_POSITIONS = [
@@ -146,16 +138,14 @@ const STROLL_POSITIONS = [
 export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   sectStyle,
   buildings,
-  stones,
   companions,
   arrivedVisitorsCount,
   onChangeStyle,
-  buildBusy = false,
-  onUpgradeBuilding,
+  upgradeReady,
+  constructingId,
   onVisitGate,
-  onOpenBench,
+  onOpenBuilding,
 }) => {
-  const [selectedId, setSelectedId] = useState<string>("spirit_vein");
   const [zoom, setZoom] = useState<number>(1.0);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [bgError, setBgError] = useState(false);
@@ -176,14 +166,6 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   });
 
   const palette = STYLE_PRESETS[sectStyle] ?? STYLE_PRESETS.inkwash;
-  const selectedDef = BUILDINGS.find((b) => b.id === selectedId) ?? BUILDINGS[0];
-  const selectedArt = BUILDING_ART[selectedDef.id] ?? BUILDING_ART.spirit_vein;
-  const selectedLevel = buildings[selectedDef.id] ?? 0;
-  const isMax = selectedLevel >= selectedDef.maxLevel;
-  const upgradeCost = Math.round(
-    selectedDef.baseCostStones * Math.pow(selectedDef.costMult, selectedLevel)
-  );
-  const canUpgrade = !isMax && stones >= upgradeCost && !buildBusy;
 
   const strollingCompanions = companions
     .filter((c) => c.recruited && !c.staysInDomain)
@@ -297,6 +279,20 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
         </div>
       </div>
 
+        {/* Visitors At Gate Floating Callout */}
+      {arrivedVisitorsCount > 0 && (
+        <button
+          type="button"
+          onClick={onVisitGate}
+          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1.5 text-xs font-semibold text-[#fff5f7] shadow-md transition-transform hover:scale-[1.02]"
+        >
+          <Users className="h-3.5 w-3.5" />
+          <span>
+            {arrivedVisitorsCount} Gate Visitor{arrivedVisitorsCount > 1 ? "s" : ""} Waiting
+          </span>
+        </button>
+      )}
+
       {/* Fully Illustrated Interactive Pan/Zoom Valley Canvas */}
       <div
         onPointerDown={handlePointerDown}
@@ -305,23 +301,6 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
         onWheel={handleWheel}
         className="relative h-[400px] w-full cursor-grab select-none overflow-hidden rounded-xl border border-[#c9b99c] bg-[#e8dec9] shadow-sm active:cursor-grabbing sm:h-[460px]"
       >
-        {/* Visitors At Gate Floating Callout */}
-        {arrivedVisitorsCount > 0 && (
-          <button
-            type="button"
-            onClick={onVisitGate}
-            className="absolute left-3 top-3 z-30 flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1.5 text-xs font-semibold text-[#fff5f7] shadow-md transition-transform hover:scale-[1.02]"
-          >
-            <Users className="h-3.5 w-3.5" />
-            <span>
-              {arrivedVisitorsCount} Gate Visitor{arrivedVisitorsCount > 1 ? "s" : ""} Waiting
-            </span>
-          </button>
-        )}
-
-        <div className="pointer-events-none absolute bottom-2.5 left-3 z-30 rounded-md border border-[#cbbda2] bg-[#faf5ea]/92 px-2.5 py-1 text-[11px] font-medium text-[#4a4033] shadow-sm backdrop-blur-xs">
-          Drag to pan · Scroll or + / - to zoom · Click any building medallion to construct or upgrade
-        </div>
 
         {/* Pan/Zoom Transform Stage */}
         <div
@@ -380,10 +359,10 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
             if (!pos) return null;
             const art = BUILDING_ART[b.id] ?? BUILDING_ART.spirit_vein;
             const lvl = buildings[b.id] ?? 0;
-            const selected = selectedId === b.id;
-            const cost = Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
-            const affordable = lvl < b.maxLevel && stones >= cost;
+            const affordable = Boolean(upgradeReady[b.id]);
+            const constructing = constructingId === b.id;
             const built = lvl > 0;
+            const usable = built || BUILDING_WORKS_UNBUILT.has(b.id);
 
             return (
               <button
@@ -392,23 +371,19 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                 onClick={(e) => {
                   e.stopPropagation();
                   if (!dragRef.current.moved) {
-                    setSelectedId(b.id);
+                    onOpenBuilding(b.id);
                   }
                 }}
                 style={{
                   left: `${pos.xPct}%`,
                   top: `${pos.yPct}%`,
                 }}
-                className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none ${
-                  selected ? "z-30 scale-105" : "hover:scale-105"
-                } transition-transform duration-150`}
+                className="group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center transition-transform duration-150 hover:scale-105 focus:outline-none"
               >
                 {/* Illustrated Medallion Crest */}
                 <div
                   className={`relative h-12 w-12 overflow-hidden rounded-full border-2 shadow-lg transition-all sm:h-14 sm:w-14 ${
-                    selected
-                      ? "border-[#ffd97d] ring-2 ring-[#a46a10]"
-                      : built
+                    built
                       ? "border-[#faf5ea] ring-1 ring-[#3d3326]/60"
                       : "border-dashed border-[#c9b99c] bg-[#e9dfc8] opacity-85"
                   }`}
@@ -420,18 +395,26 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                     draggable={false}
                     style={{
                       objectPosition: art.objectPos ?? "center",
-                      filter: !built ? "grayscale(75%) sepia(30%) brightness(0.88)" : undefined,
+                      filter: !usable ? "grayscale(75%) sepia(30%) brightness(0.88)" : undefined,
                     }}
                     className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-110"
                   />
 
-                  {!built && (
+                  {!usable && (
                     <div className="absolute inset-0 flex items-center justify-center bg-[#221d18]/35">
                       <Lock className="h-3.5 w-3.5 text-[#faf5ea]" />
                     </div>
                   )}
 
-                  {affordable && (
+                  {constructing && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#fffaf0] bg-[#a46a10] text-white shadow"
+                    >
+                      <Hammer className="h-2.5 w-2.5" />
+                    </span>
+                  )}
+                  {affordable && !constructing && (
                     <span
                       aria-hidden="true"
                       className="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#fffaf0] bg-[#1b7a58] text-[9px] font-bold text-white shadow"
@@ -444,14 +427,15 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                 {/* Parchment Scroll Plaque */}
                 <div
                   className={`mt-1 whitespace-nowrap rounded border px-2 py-0.5 text-[10px] font-bold leading-tight shadow-sm transition-colors ${
-                    selected
-                      ? "border-[#a46a10] bg-[#221d18] text-[#faf5ea]"
-                      : built
+                    built
                       ? "border-[#9b8663] bg-[#faf5ea]/95 text-[#221d18]"
                       : "border-[#b5a383] bg-[#efe7d6]/92 text-[#5c5243]"
                   }`}
                 >
-                  {pos.shortLabel} · {built ? `Lv.${lvl}` : "Unbuilt"}
+                  {BUILDING_SHORT_NAME[b.id] ?? b.name}
+                  <span className="block text-center font-mono text-[9px] font-semibold opacity-80">
+                    {usable ? `Lv.${lvl}` : "Not built"}
+                  </span>
                 </div>
               </button>
             );
@@ -459,95 +443,6 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
         </div>
       </div>
 
-      {/* Selected Building Inspector Drawer with Painted Scene Preview */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-col justify-between gap-3.5 sm:flex-row sm:items-center">
-          <div className="flex min-w-0 items-start gap-3">
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#f1e9d7] shadow-xs sm:h-[72px] sm:w-[72px]">
-              <img
-                src={selectedArt.src}
-                alt={selectedDef.name}
-                referrerPolicy="no-referrer"
-                style={{ objectPosition: selectedArt.objectPos ?? "center" }}
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-2">
-                <h4
-                  className="text-base font-semibold text-[#221d18]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {selectedDef.name}
-                </h4>
-                <span className="font-mono text-xs font-semibold tabular-nums text-[#a46a10]">
-                  Lv.{selectedLevel}/{selectedDef.maxLevel} · {selectedDef.category}
-                </span>
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-[#5c5243]">
-                {selectedDef.desc}
-              </p>
-              <p className="mt-1 text-xs font-medium text-[#1b7a58]">
-                Current: {selectedDef.effectSummary(selectedLevel)}
-                {!isMax ? ` · Next: ${selectedDef.effectSummary(selectedLevel + 1)}` : ""}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {onOpenBench &&
-              ["herb_terrace", "alchemy_hall", "artifact_forge", "talisman_pavilion", "spirit_vein"].includes(
-                selectedDef.id
-              ) && (
-                <button
-                  type="button"
-                  onClick={() => onOpenBench(selectedDef.id)}
-                  className="flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#a46a10] bg-[#f9efdc] px-3.5 py-2 text-xs font-semibold text-[#8a570b] hover:bg-[#f1e1c0]"
-                >
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>
-                    {selectedDef.id === "herb_terrace"
-                      ? "Open Garden"
-                      : selectedDef.id === "alchemy_hall"
-                      ? "Open Cauldron"
-                      : selectedDef.id === "artifact_forge"
-                      ? "Open Forge"
-                      : selectedDef.id === "talisman_pavilion"
-                      ? "Open Scroll Desk"
-                      : "Gather Ores"}
-                  </span>
-                </button>
-              )}
-            {selectedDef.id === "grand_gate" && arrivedVisitorsCount > 0 && (
-              <button
-                type="button"
-                onClick={onVisitGate}
-                className="flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#9e2433] bg-[#fae9ec] px-3.5 py-2 text-xs font-semibold text-[#851c29] hover:bg-[#f4d6dc]"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Greet Gate Visitors ({arrivedVisitorsCount})</span>
-              </button>
-            )}
-            <button
-              type="button"
-              disabled={!canUpgrade}
-              onClick={() => onUpgradeBuilding(selectedDef.id)}
-              className="flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <ArrowUpRight className="h-3.5 w-3.5" />
-              <span>
-                {isMax
-                  ? "Max Level"
-                  : buildBusy
-                  ? "Workers busy"
-                  : selectedLevel === 0
-                  ? `Construct (${upgradeCost.toLocaleString()} Stones)`
-                  : `Upgrade Lv.${selectedLevel + 1} (${upgradeCost.toLocaleString()})`}
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

@@ -5,6 +5,7 @@ import { REALMS } from "../data/gameData";
 import {
   BREAKTHROUGH_TUNING,
   BreakthroughCheck,
+  BreakthroughSource,
   checkBreakthrough,
   describeRealmGains,
   getBoltCount,
@@ -33,7 +34,8 @@ interface BreakthroughModalProps {
   /** Success chance before the tribulation challenge. */
   baseChance: number;
   onAttempt: (perf: BreakthroughPerformance) => BreakthroughOutcome | null;
-  onGoBrew: () => void;
+  /** Opens the Sect building where a missing item is made. */
+  onGoTo: (source: BreakthroughSource) => void;
   onClose: () => void;
 }
 
@@ -53,7 +55,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
   game,
   baseChance,
   onAttempt,
-  onGoBrew,
+  onGoTo,
   onClose,
 }) => {
   const [stage, setStage] = useState<Stage>("requirements");
@@ -152,35 +154,47 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   </span>
                 </li>
                 {check.items.map((it) => (
-                  <li key={it.key} className="flex items-center justify-between gap-2">
+                  <li key={`${it.kind}_${it.key}`} className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2">
                       {it.ok ? (
                         <CheckCircle2 className="h-4 w-4 text-[#7ee3bc]" />
                       ) : (
                         <XCircle className="h-4 w-4 text-[#f0a3ad]" />
                       )}
-                      {it.name} ×{it.need}
+                      {it.kind === "gear" ? it.name : `${it.name} ×${it.need}`}
                     </span>
                     <span className="font-mono text-xs tabular-nums text-[#cbbda2]">
-                      have {it.have}
+                      {it.kind === "gear" ? (it.have > 0 ? `best T${it.have}` : "none") : `have ${it.have}`}
                     </span>
                   </li>
                 ))}
                 {check.items.length === 0 && (
-                  <li className="text-xs text-[#cbbda2]">No pills needed for this realm.</li>
+                  <li className="text-xs text-[#cbbda2]">No items needed for this realm.</li>
                 )}
               </ul>
-              {check.items.some((i) => !i.ok) && (
-                <button
-                  type="button"
-                  onClick={onGoBrew}
-                  className="mt-3 w-full rounded-lg border border-[#b9a6ff]/50 bg-[#b9a6ff]/10 px-3 py-2 text-xs font-semibold text-[#d9ceff]"
-                >
-                  Brew missing pills in the Alchemy Hall →
-                </button>
-              )}
-              {check.items.length > 0 && (
-                <p className="mt-2 text-[11px] text-[#cbbda2]">Pills are consumed when you attempt.</p>
+              {(() => {
+                const missing = check.items.find((i) => !i.ok);
+                if (!missing) return null;
+                const where: Record<BreakthroughSource, string> = {
+                  alchemy: "Brew it in the Alchemy Hall",
+                  farm: "Grow it in the Garden",
+                  scrolls: "Scribe it in the Talisman Workshop",
+                  forge: "Forge and equip gear at the Forge",
+                };
+                return (
+                  <button
+                    type="button"
+                    onClick={() => onGoTo(missing.source)}
+                    className="mt-3 w-full rounded-lg border border-[#b9a6ff]/50 bg-[#b9a6ff]/10 px-3 py-2 text-xs font-semibold text-[#d9ceff]"
+                  >
+                    Missing {missing.kind === "gear" ? "artifact" : missing.name}: {where[missing.source]} →
+                  </button>
+                );
+              })()}
+              {check.items.some((i) => i.consumed) && (
+                <p className="mt-2 text-[11px] text-[#cbbda2]">
+                  Pills, herbs and wards are used up when you attempt. Gear is only checked.
+                </p>
               )}
             </section>
 
@@ -336,7 +350,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     <li>
                       Injured for {formatDuration(outcome.injuryMs)}: Qi gain is halved until you heal.
                     </li>
-                    {check.items.length > 0 && <li>The pills used were consumed.</li>}
+                    {check.items.some((i) => i.consumed) && <li>The items used were consumed.</li>}
                   </ul>
                 </section>
               </>

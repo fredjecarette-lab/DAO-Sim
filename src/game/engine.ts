@@ -123,10 +123,14 @@ export function stepGatheringAndStewards(
     // Garden Steward: auto-harvest ripe plots & auto-replant/water
     if (prev.stewards?.garden) {
       let harvestedAny = 0;
+      let harvestedPlots = 0;
       const updatedHerbs = { ...nextHerbs };
       const updatedSeeds = { ...nextSeeds };
       const herbTerraceLvl = prev.buildings.herb_terrace ?? 0;
-      const doubleChance = herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus;
+      const doubleChance = Math.min(
+        0.95,
+        0.25 + herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
+      );
 
       nextPlots = prev.plots.map((p) => {
         const soil = p.level ?? 0;
@@ -136,6 +140,7 @@ export function stepGatheringAndStewards(
             updatedHerbs[res.crop] = (updatedHerbs[res.crop] ?? 0) + res.herbs;
             updatedSeeds[res.crop] = (updatedSeeds[res.crop] ?? 0) + res.seedBack;
             harvestedAny += res.herbs;
+            harvestedPlots += 1;
           }
           // Replant selected seed if available
           const seedKey = prev.selectedSeed;
@@ -163,9 +168,9 @@ export function stepGatheringAndStewards(
         nextSeeds = updatedSeeds;
         nextCounters = {
           ...nextCounters,
-          harvested: (nextCounters?.harvested ?? 0) + harvestedAny,
+          harvested: (nextCounters?.harvested ?? 0) + harvestedPlots,
         };
-        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", harvestedAny);
+        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", harvestedPlots);
         nextLog = appendLog(
           nextLog,
           prev.day,

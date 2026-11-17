@@ -1,3 +1,4 @@
+import { todayKey } from "../game/engine";
 import React, { useState } from "react";
 import {
   Compass,
@@ -808,11 +809,16 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               {allClaimed && (
                 <button
                   type="button"
+                  disabled={gameState.lastMandateRefresh === todayKey()}
                   onClick={onRefreshQuests}
-                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146]"
+                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
-                  <span>Next Day Mandates</span>
+                  <span>
+                    {gameState.lastMandateRefresh === todayKey()
+                      ? "New mandates tomorrow"
+                      : "Next Day Mandates"}
+                  </span>
                 </button>
               )}
             </div>

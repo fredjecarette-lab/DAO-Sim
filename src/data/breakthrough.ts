@@ -7,7 +7,7 @@ import { REALM_UNLOCK_ROADMAP } from "./storyQuests";
 
 export const BREAKTHROUGH_TUNING = {
   /** Base success chance before bonuses (matches the original game). */
-  baseChance: 65,
+  baseChance: 80,
   maxChance: 95,
   minChance: 10,
   /** Tribulation challenge: change in success chance per bolt withstood / missed. */

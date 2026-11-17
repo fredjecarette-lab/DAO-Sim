@@ -894,6 +894,8 @@ export interface GameState {
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */
   injuryUntil?: number;
+  /** Real-world date (YYYY-MM-DD) the daily mandates were last refreshed. */
+  lastMandateRefresh?: string;
   /** AI free chat: stat-changing messages used per companion today (resets each calendar day). */
   aiChatStatQuota: Record<string, { date: string; count: number }>;
   /** Phase 6: World travel, cities, campaigns & realm outposts */

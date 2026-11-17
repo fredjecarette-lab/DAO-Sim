@@ -542,6 +542,7 @@ export function useWorldActions(
       if (!canPay(prev, supplies)) return prev;
       const chosen = available.slice(0, 2).map((c) => c.id);
       const rates = calculateEconomyRates(prev);
+      if (def.minPower && rates.playerPower < def.minPower) return prev;
       const durationMs = Math.round(def.durationSec * rates.missionTimeMult * 1000);
 
       return {

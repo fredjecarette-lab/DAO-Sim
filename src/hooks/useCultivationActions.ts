@@ -9,7 +9,7 @@ import { Companion, CropKey, IdleSkillId, PillKey, ResourceKey } from "../types/
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
-import { clampStat, appendLog, queueRewardBurst } from "../game/engine";
+import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
 
 export function useCultivationActions(
   game: GameState,
@@ -237,9 +237,12 @@ export function useCultivationActions(
   };
 
   const handleRefreshQuests = () => {
+    // One fresh set of mandates per real-world day (prevents endless stone farming).
+    if (game.lastMandateRefresh === todayKey()) return;
     sound.meditate();
     setGame((prev) => ({
       ...prev,
+      lastMandateRefresh: todayKey(),
       day: prev.day + 1,
       dailyQuests: createDailyQuests(prev.day + 1),
       log: appendLog(

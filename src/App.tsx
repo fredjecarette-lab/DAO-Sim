@@ -614,6 +614,7 @@ export default function App() {
       perf.skipped
     );
     const succeeded = Math.random() * 100 < chance;
+    // Items are only used up when the breakthrough succeeds (a failure already costs Qi + an injury).
     const paid = consumeBreakthroughItems(game, check);
     const nextPills = paid.pills;
     const nextHerbs = paid.herbs;
@@ -671,9 +672,6 @@ export default function App() {
         return {
           ...prev,
           qi: Math.floor(r.maxQi * BREAKTHROUGH_TUNING.failQiKeep),
-          pills: nextPills,
-          herbs: nextHerbs,
-          scrolls: nextScrolls,
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(

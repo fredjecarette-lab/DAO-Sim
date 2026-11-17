@@ -1855,23 +1855,45 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
   };
 }
 
+const BACKUP_KEY = `${SAVE_STORAGE_KEY}_backup`;
+const BACKUP_EVERY_MS = 5 * 60 * 1000;
+let lastBackupAt = 0;
+
 export function loadState(): GameState {
-  try {
-    const raw = localStorage.getItem(SAVE_STORAGE_KEY);
-    if (raw) {
-      return normalizeState(JSON.parse(raw));
+  // Try the main save first, then the automatic backup copy (e.g. if the main save got corrupted).
+  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY]) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        return normalizeState(JSON.parse(raw));
+      }
+    } catch {
+      // try the next copy
     }
-  } catch {
-    // Fallback to clean state
   }
   return defaultState();
 }
 
 export function saveState(state: GameState): void {
   try {
-    localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(state));
+    const raw = JSON.stringify(state);
+    localStorage.setItem(SAVE_STORAGE_KEY, raw);
+    const now = Date.now();
+    if (now - lastBackupAt > BACKUP_EVERY_MS) {
+      lastBackupAt = now;
+      localStorage.setItem(BACKUP_KEY, raw);
+    }
   } catch {
     // Ignore quota limits
+  }
+}
+
+/** Asks the browser not to evict this game's storage when the phone is low on space. */
+export function requestPersistentStorage(): void {
+  try {
+    navigator.storage?.persist?.().catch(() => undefined);
+  } catch {
+    // unsupported
   }
 }
 

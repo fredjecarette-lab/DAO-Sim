@@ -323,7 +323,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               {sectFighters.length === 0 ? (
                 <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs leading-relaxed text-[#5c5243]">
                   No companions recruited yet—you fight solo right away! Start with{" "}
-                  <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Realms tab) or{" "}
+                  <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Campaigns tab) or{" "}
                   <strong className="text-[#1b7a58]">{SECRET_GROVES[0]?.name ?? "the first grove"}</strong> (Groves tab) to earn Stones, ore, and gear.
                 </div>
               ) : (

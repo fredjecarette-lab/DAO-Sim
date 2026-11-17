@@ -28,6 +28,8 @@ interface StatusPanelProps {
   equippedGearSummary?: string;
   activeTaskLabel?: string | null;
   compact?: boolean;
+  /** Extra content shown inside the compact bar (e.g. the Next-actions row). */
+  children?: React.ReactNode;
   onOpenCreator: () => void;
   onOpenForge?: () => void;
 }
@@ -55,6 +57,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
   equippedGearSummary,
   activeTaskLabel,
   compact = false,
+  children,
   onOpenCreator,
   onOpenForge,
 }) => {
@@ -77,8 +80,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
 
   if (compact) {
     return (
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2 shadow-sm">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2 shadow-sm">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenCreator}
@@ -100,43 +103,35 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               }
             />
           </button>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
-              <span className="font-semibold text-[#221d18]">{protagonistName}</span>
-              <span className="font-medium text-[#a46a10]">· {realm.name}</span>
-              <span className={`text-[11px] font-medium ${alignmentColor}`}>
-                · {alignment.label}
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="min-w-0 truncate">
+                <span className="font-semibold text-[#221d18]">{protagonistName}</span>
+                <span className="font-medium text-[#a46a10]"> · {realm.name}</span>
+                <span className={`text-[11px] font-medium ${alignmentColor}`}> · {alignment.label}</span>
+              </span>
+              <span className="shrink-0 text-[11px] text-[#5c5243]">
+                Power{" "}
+                <span className="font-mono font-semibold tabular-nums text-[#221d18]">
+                  {playerPower.toLocaleString()}
+                </span>
               </span>
             </div>
-            <div data-reward-target="qi" className="mt-1 flex items-center gap-2 rounded-md px-0.5">
-              <div className="h-1.5 w-28 overflow-hidden rounded-full bg-[#dfd5be] sm:w-36">
+            <div data-reward-target="qi" className="mt-1 flex items-center gap-2 rounded-md">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#dfd5be]">
                 <div
                   className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
                   style={{ width: `${qiPct}%` }}
                 />
               </div>
-              <span className="font-mono text-[10px] tabular-nums text-[#5c5243]">
+              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#5c5243]">
                 {displayQi.toLocaleString()}/{realm.maxQi.toLocaleString()} Qi (+
                 {qiPerSec.toFixed(1)}/s)
               </span>
             </div>
           </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-4 text-xs">
-          <div>
-            <span className="text-[#5c5243]">Power </span>
-            <span className="font-mono font-semibold tabular-nums text-[#221d18]">
-              {playerPower.toLocaleString()}
-            </span>
-          </div>
-          <div data-reward-target="insight" className="rounded-md px-1 py-0.5">
-            <span className="text-[#5c5243]">Insight </span>
-            <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
-              {insightPoints}
-            </span>
-          </div>
-        </div>
+        {children}
       </section>
     );
   }

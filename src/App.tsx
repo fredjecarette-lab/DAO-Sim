@@ -1,649 +1,124 @@
-import { useEffect, useMemo, useState } from "react";
-import {
-  Flame,
-  Castle,
-  Swords,
-  HeartHandshake,
-  Settings,
-  Volume2,
-  VolumeX,
-  X,
-  BookOpen,
-  UserRound,
-  Gem,
-} from "lucide-react";
-import {
-  BUILDINGS,
-  COSTUMES,
-  CROPS,
-  ENCOUNTERS,
-  ORIGINS,
-  PILLS,
-  REALMS,
-  REALM_TARGETS,
-  SAVE_STORAGE_KEY,
-  TECHNIQUES,
-  TRAITS,
-  TRAINING_MISSIONS,
-  calculateEconomyRates,
-  checkOptionRequirements,
-  computeRomanceStage,
-  createDailyQuests,
-  defaultState,
-  generateSectPulseEvent,
-  getAlignment,
-  getCompanionArrivalInfo,
-  getCompanionRecruitSteps,
-  getFlagDisplayName,
-  getProtagonistPortraitUrl,
-  getPublicFameTitle,
-  isCostumeEligible,
-  loadState,
-  normalizeState,
-  saveState,
-  trimChatHistory,
-} from "./data/gameData";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Flame, Castle, Swords, HeartHandshake, Settings, Volume2, VolumeX, BookOpen, UserRound, Gem } from "lucide-react";
+import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
-import {
-  DAO_SKILLS,
-  MAIDEN_QUESTLINES,
-  getInsightRefineCost,
-} from "./data/skillsAndQuests";
-import {
-  COMPANION_BOND_QUESTS,
-  MAIN_STORY_CHAPTERS,
-  evaluateStoryObjective,
-  pickEligibleDispatch,
-} from "./data/storyQuests";
-import {
-  SCENE_BACKDROPS,
-  PivotalSceneData,
-} from "./data/companionIllustrations";
-import {
-  FORGE_RECIPES,
-  GATHERING_NODES,
-  RESOURCES,
-  SCROLL_RECIPES,
-  SECRET_GROVES,
-  createGearInstance,
-  createInitialResources,
-  createInitialScrolls,
-  getGearSalvageEssence,
-  getIdleSkillLevel,
-  isCompanionFavoredGear,
-  rollGearRarity,
-} from "./data/craftingData";
-import { generateSpiritWalkEncounter } from "./data/spiritWalkData";
-import {
-  CITIES,
-  MAX_ACTIVE_OUTPOSTS,
-  REALM_OUTPOSTS,
-  SECT_HOME_TRAVEL_SEC,
-  evaluateCampaignPrep,
-  getCampaignStages,
-  getLocationDisplayName,
-} from "./data/worldData";
-import {
-  ChatMessage,
-  CombatState,
-  Companion,
-  CropKey,
-  DailyQuest,
-  DialogueOption,
-  DialogueTone,
-  EquipSlot,
-  GameState,
-  GatheringOccasion,
-  IdleSkillId,
-  MerchantStockItem,
-  MilestoneSceneDef,
-  PillKey,
-  ProtagonistPoseId,
-  QuestActionType,
-  ResourceKey,
-  ScrollKey,
-  SectPulseChoice,
-  SectStyleId,
-  StewardStationId,
-  StoryDispatchEvent,
-  TabId,
-} from "./types/game";
+import { COMPANION_BOND_QUESTS, MAIN_STORY_CHAPTERS, evaluateStoryObjective, pickEligibleDispatch } from "./data/storyQuests";
+import { SCENE_BACKDROPS, PivotalSceneData } from "./data/companionIllustrations";
+import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
+import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
+import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, EquipSlot, GameState, GatheringOccasion, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
 import { StatusPanel } from "./components/StatusPanel";
 import { ActionCompassStrip } from "./components/ActionCompassStrip";
-import {
-  CultivateView,
-  CultivateSubView,
-  StoryFlashNotice,
-} from "./components/CultivateView";
+import { CultivateView, CultivateSubView, StoryFlashNotice } from "./components/CultivateView";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
-import {
-  CompanionsView,
-  CompSubTab,
-  RosterFilter,
-} from "./components/CompanionsView";
+import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { ChroniclePanel } from "./components/ChroniclePanel";
 import { SettingsModal } from "./components/SettingsModal";
 import { SamsaraModal } from "./components/SamsaraModal";
-import {
-  RewardBurstKind,
-  RewardFlyOverlay,
-  emitRewardBurst,
-  useAnimatedNumber,
-} from "./components/RewardFlyOverlay";
+import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
-import {
-  AiFollowUpChoice,
-  FullscreenDialogueModal,
-} from "./components/FullscreenDialogueModal";
+import { AiFollowUpChoice, FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
 import { CharacterView, CharacterSubView } from "./components/CharacterView";
 import { MinigameHost } from "./components/minigames/MinigameHost";
-import {
-  BreakthroughModal,
-  BreakthroughOutcome,
-  BreakthroughPerformance,
-} from "./components/BreakthroughModal";
-import {
-  BREAKTHROUGH_TUNING,
-  checkBreakthrough,
-  consumeBreakthroughItems,
-  finalBreakthroughChance,
-} from "./data/breakthrough";
-import {
-  GARDEN_TUNING,
-  emptyPlot,
-  getSoilUpgrade,
-  harvestPlot,
-} from "./data/garden";
-import {
-  LIBRARY_STUDIES,
-  TRAINING_DRILLS,
-  canPay,
-  getBuildingUpgradeCost,
-  payCost,
-} from "./data/sectBuildings";
+import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
+import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance } from "./data/breakthrough";
+import { emptyPlot, harvestPlot } from "./data/garden";
 import { craftParamsForJob } from "./components/minigames/craftIngredients";
-import {
-  MinigameId,
-  MinigameParams,
-  MinigameResult,
-} from "./components/minigames/types";
+import { MinigameId, MinigameParams, MinigameResult } from "./components/minigames/types";
 import { ActiveJobsStrip } from "./components/JobProgressCard";
-import {
-  ACTION_TUNING,
-  JobStation,
-  STATION_MINIGAME,
-  TimedJob,
-  brewDurationMs,
-  buildDurationMs,
-  createJob,
-  focusJob,
-  forgeDurationMs,
-  formatDuration,
-  getJob,
-  injuryDurationMs,
-  scribeDurationMs,
-  stationDurationMs,
-} from "./data/timedActions";
+import { AwaySummaryCard } from "./components/AwaySummaryCard";
+import { AwaySummary, buildAwaySummary, hasAnythingToReport } from "./data/awaySummary";
+import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, injuryDurationMs } from "./data/timedActions";
 
 /** AI free chat: messages per companion per calendar day that can still change stats. */
-const AI_CHAT_STAT_LIMIT = 10;
-
-function todayKey(): string {
-  const d = new Date();
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
-
-/** Adds cultivation time to the active technique's mastery counter. */
-function addTechniqueMastery(prev: GameState, seconds: number): Record<string, number> {
-  const id = prev.activeTechniqueId;
-  const cur = prev.techniqueMastery ?? {};
-  return { ...cur, [id]: (cur[id] ?? 0) + seconds };
-}
-
-function clampStat(val: number, min = 0, max = 100): number {
-  return Math.max(min, Math.min(max, val));
-}
-
-function appendLog(logs: string[], day: number, msg: string): string[] {
-  const next = [`Day ${day}: ${msg}`, ...logs];
-  return next.slice(0, 30);
-}
-
-function advanceQuestProgress(
-  quests: DailyQuest[],
-  action: QuestActionType,
-  amount = 1
-): DailyQuest[] {
-  return quests.map((q) => {
-    if (q.action !== action || q.claimed) return q;
-    return {
-      ...q,
-      progress: Math.min(q.target, q.progress + amount),
-    };
-  });
-}
-
-function addDiscoveries(prevIds: string[], keys: string[]): string[] {
-  const next = new Set(prevIds);
-  let changed = false;
-  keys.forEach((k) => {
-    if (!next.has(k)) {
-      next.add(k);
-      changed = true;
-    }
-  });
-  return changed ? Array.from(next) : prevIds;
-}
-
-function stepGatheringAndStewards(
-  prev: GameState,
-  elapsedMs: number,
-  runStewardPulse: boolean
-): GameState {
-  const rates = calculateEconomyRates(prev);
-  let nextResources = prev.resources;
-  let nextSkillXp = prev.skillXp;
-  let nextActiveTask = prev.activeTask;
-  let nextDiscovered = prev.discoveredIds;
-  let nextPlots = prev.plots;
-  let nextSeeds = prev.seeds;
-  let nextHerbs = prev.herbs;
-  let nextStones = prev.stones;
-  let nextDailyQuests = prev.dailyQuests;
-  let nextCounters = prev.counters;
-  let nextLog = prev.log;
-
-  if (prev.activeTask) {
-    const node = GATHERING_NODES.find((n) => n.id === prev.activeTask?.nodeId);
-    if (node) {
-      const effectiveDur = Math.max(800, Math.round(node.durationMs / rates.gatherSpeedMult));
-      const totalMs = prev.activeTask.progressMs + elapsedMs;
-      const completedCycles = Math.min(500, Math.floor(totalMs / effectiveDur));
-      const remMs = totalMs % effectiveDur;
-
-      if (completedCycles > 0) {
-        nextResources = { ...nextResources };
-        nextSkillXp = { ...nextSkillXp };
-        const foundKeys: string[] = [];
-
-        for (let i = 0; i < completedCycles; i++) {
-          const span = node.primaryDrop.max - node.primaryDrop.min + 1;
-          const amt = node.primaryDrop.min + Math.floor(Math.random() * span);
-          nextResources[node.primaryDrop.key] =
-            (nextResources[node.primaryDrop.key] ?? 0) + amt;
-          foundKeys.push(`res:${node.primaryDrop.key}`);
-
-          if (node.bonusDrop && Math.random() < node.bonusDrop.chance) {
-            const bSpan = node.bonusDrop.max - node.bonusDrop.min + 1;
-            const bAmt = node.bonusDrop.min + Math.floor(Math.random() * bSpan);
-            nextResources[node.bonusDrop.key] =
-              (nextResources[node.bonusDrop.key] ?? 0) + bAmt;
-            foundKeys.push(`res:${node.bonusDrop.key}`);
-          }
-        }
-        nextSkillXp[node.skill] =
-          (nextSkillXp[node.skill] ?? 0) +
-          Math.round(node.xp * completedCycles * rates.skillBonuses.skillXpMult);
-        nextDiscovered = addDiscoveries(nextDiscovered, foundKeys);
-        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "gather", completedCycles);
-      }
-
-      nextActiveTask = { ...prev.activeTask, progressMs: remMs };
-    }
-  }
-
-  if (runStewardPulse) {
-    const now = Date.now();
-    const stewardBonus = rates.skillBonuses.stewardBonusRank ?? 0;
-
-    // Garden Steward: auto-harvest ripe plots & auto-replant/water
-    if (prev.stewards?.garden) {
-      let harvestedAny = 0;
-      const updatedHerbs = { ...nextHerbs };
-      const updatedSeeds = { ...nextSeeds };
-      const herbTerraceLvl = prev.buildings.herb_terrace ?? 0;
-      const doubleChance = herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus;
-
-      nextPlots = prev.plots.map((p) => {
-        const soil = p.level ?? 0;
-        if (p.crop && now >= p.endTime) {
-          const res = harvestPlot(p, herbTerraceLvl, doubleChance);
-          if (res) {
-            updatedHerbs[res.crop] = (updatedHerbs[res.crop] ?? 0) + res.herbs;
-            updatedSeeds[res.crop] = (updatedSeeds[res.crop] ?? 0) + res.seedBack;
-            harvestedAny += res.herbs;
-          }
-          // Replant selected seed if available
-          const seedKey = prev.selectedSeed;
-          if ((updatedSeeds[seedKey] ?? 0) > 0) {
-            updatedSeeds[seedKey] -= 1;
-            const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-            return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
-          }
-          return emptyPlot(p);
-        }
-        if (p.crop && !p.watered) {
-          const remaining = Math.max(1000, p.endTime - now);
-          return { ...p, watered: true, care: GARDEN_TUNING.stewardCare, endTime: now + Math.round(remaining * 0.7) };
-        }
-        if (!p.crop && (updatedSeeds[prev.selectedSeed] ?? 0) > 0) {
-          const seedKey = prev.selectedSeed;
-          updatedSeeds[seedKey] -= 1;
-          const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
-          return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
-        }
-        return p;
-      });
-      if (harvestedAny > 0) {
-        nextHerbs = updatedHerbs;
-        nextSeeds = updatedSeeds;
-        nextCounters = {
-          ...nextCounters,
-          harvested: (nextCounters?.harvested ?? 0) + harvestedAny,
-        };
-        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "harvest", harvestedAny);
-        nextLog = appendLog(
-          nextLog,
-          prev.day,
-          `Garden Steward tended terraces and stored +${harvestedAny} Spirit Herbs.`
-        );
-      } else {
-        nextSeeds = updatedSeeds;
-      }
-      if (stewardBonus > 0) {
-        nextStones += stewardBonus * 2;
-      }
-    }
-
-    // Mining Overseer
-    if (prev.stewards?.mining) {
-      const miningLvl = getIdleSkillLevel(nextSkillXp.mining ?? 0);
-      const oreKey: ResourceKey = miningLvl >= 5 ? "cold_iron" : "copper_ore";
-      const extraOre = stewardBonus > 0 && Math.random() < stewardBonus * 0.25 ? 1 : 0;
-      nextResources = {
-        ...nextResources,
-        [oreKey]: (nextResources[oreKey] ?? 0) + 1 + extraOre,
-        ...(Math.random() < 0.35 + stewardBonus * 0.08
-          ? { spirit_quartz: (nextResources.spirit_quartz ?? 0) + 1 }
-          : {}),
-      };
-      nextDiscovered = addDiscoveries(nextDiscovered, [`res:${oreKey}`]);
-    }
-
-    // Wilds Warden
-    if (prev.stewards?.wilds) {
-      const loggingLvl = getIdleSkillLevel(nextSkillXp.logging ?? 0);
-      const woodKey: ResourceKey = loggingLvl >= 5 ? "ironwood" : "spirit_bamboo";
-      const extraWood = stewardBonus > 0 && Math.random() < stewardBonus * 0.25 ? 1 : 0;
-      nextResources = {
-        ...nextResources,
-        [woodKey]: (nextResources[woodKey] ?? 0) + 1 + extraWood,
-        ...(Math.random() < 0.45 + stewardBonus * 0.08
-          ? { beast_hide: (nextResources.beast_hide ?? 0) + 1 }
-          : {}),
-        ...(Math.random() < 0.35 + stewardBonus * 0.08
-          ? { spirit_ink: (nextResources.spirit_ink ?? 0) + 1 }
-          : {}),
-      };
-      nextDiscovered = addDiscoveries(nextDiscovered, [`res:${woodKey}`]);
-    }
-  }
-
-  // Phase 6: Completed Realm Outpost Idle Gathering (progresses online & offline)
-  let nextOutposts = prev.realmOutposts ?? {};
-  const activeOutpostEntries = Object.entries(nextOutposts).filter(
-    ([rid, p]) => p?.active && Boolean(REALM_OUTPOSTS[rid])
-  );
-  if (activeOutpostEntries.length > 0) {
-    nextOutposts = { ...nextOutposts };
-    for (const [realmId, prog] of activeOutpostEntries) {
-      const outpost = REALM_OUTPOSTS[realmId];
-      if (!outpost) continue;
-      const isDestroyed = prev.realmStatus?.[realmId] === "destroyed";
-      const cycleMs = Math.round(
-        outpost.gatherCycleSec * 1000 * (isDestroyed ? 1.8 : 1)
-      );
-      const totalMs = (prog.progressMs ?? 0) + elapsedMs;
-      const completedCycles = Math.min(300, Math.floor(totalMs / cycleMs));
-      const remMs = totalMs % cycleMs;
-
-      if (completedCycles > 0) {
-        if (nextResources === prev.resources) nextResources = { ...nextResources };
-        const pKey = outpost.primaryDrop.key;
-        nextResources[pKey] =
-          (nextResources[pKey] ?? 0) + outpost.primaryDrop.qty * completedCycles;
-        const foundKeys = [`res:${pKey}`];
-
-        if (outpost.secondaryDrop) {
-          let secEarned = 0;
-          for (let i = 0; i < completedCycles; i += 1) {
-            if (Math.random() < outpost.secondaryDrop.chance) {
-              secEarned += outpost.secondaryDrop.qty;
-            }
-          }
-          if (secEarned > 0) {
-            if (outpost.secondaryDrop.kind === "herb") {
-              if (nextHerbs === prev.herbs) nextHerbs = { ...nextHerbs };
-              const hKey = outpost.secondaryDrop.key as CropKey;
-              nextHerbs[hKey] = (nextHerbs[hKey] ?? 0) + secEarned;
-            } else {
-              const rKey = outpost.secondaryDrop.key as ResourceKey;
-              nextResources[rKey] = (nextResources[rKey] ?? 0) + secEarned;
-              foundKeys.push(`res:${rKey}`);
-            }
-          }
-        }
-        nextDiscovered = addDiscoveries(nextDiscovered, foundKeys);
-      }
-
-      nextOutposts[realmId] = {
-        active: true,
-        progressMs: remMs,
-        totalCycles: (prog.totalCycles ?? 0) + completedCycles,
-      };
-    }
-  }
-
-  return {
-    ...prev,
-    stones: nextStones,
-    resources: nextResources,
-    skillXp: nextSkillXp,
-    activeTask: nextActiveTask,
-    discoveredIds: nextDiscovered,
-    plots: nextPlots,
-    seeds: nextSeeds,
-    herbs: nextHerbs,
-    dailyQuests: nextDailyQuests,
-    counters: nextCounters,
-    realmOutposts: nextOutposts,
-    log: nextLog,
-  };
-}
-
-function stepTravel(prev: GameState, now: number): GameState {
-  if (!prev.activeTravel || prev.activeTravel.endsAt > now) return prev;
-  const destId = prev.activeTravel.targetId;
-  const destName = getLocationDisplayName(destId);
-  return {
-    ...prev,
-    currentLocationId: destId,
-    activeTravel: null,
-    log: appendLog(prev.log, prev.day, `Arrived at ${destName}.`),
-  };
-}
-
-// ---------------------------------------------------------------------------
-// Timed actions: results are applied when a job's timer runs out (also offline).
-// ---------------------------------------------------------------------------
-function finishJob(prev: GameState, job: TimedJob): GameState {
-  const focusNote = job.focused ? " (Focused)" : "";
-  if (job.station === "alchemy") {
-    const def = PILLS.find((p) => p.key === job.targetId);
-    if (!def) return prev;
-    const type = def.key;
-    const rates = calculateEconomyRates(prev);
-    const bonusYield = Math.random() < rates.skillBonuses.bonusPillChance ? 1 : 0;
-    const count = 1 + bonusYield;
-    return {
-      ...prev,
-      pills: { ...prev.pills, [type]: (prev.pills[type] ?? 0) + count },
-      counters: { ...prev.counters, brewed: (prev.counters?.brewed ?? 0) + 1 },
-      dailyQuests: advanceQuestProgress(prev.dailyQuests, "brew", 1),
-      discoveredIds: addDiscoveries(prev.discoveredIds, [`pill:${type}`]),
-      log: appendLog(
-        prev.log,
-        prev.day,
-        bonusYield > 0
-          ? `Masterwork alchemy! Refined 2x ${def.name}${focusNote}.`
-          : `Refined ${def.name}${focusNote}.`
-      ),
-    };
-  }
-  if (job.station === "forge") {
-    const recipe = FORGE_RECIPES.find((r) => r.id === job.targetId);
-    if (!recipe) return prev;
-    const rates = calculateEconomyRates(prev);
-    const forgeLvl = prev.buildings.artifact_forge ?? 0;
-    const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
-    const rarity = rollGearRarity(
-      forgeLvl,
-      skillLvl,
-      Boolean(prev.stewards.workshop),
-      rates.skillBonuses.rareForgeBonus
-    );
-    const item = createGearInstance(recipe, rarity);
-    return {
-      ...prev,
-      skillXp: {
-        ...prev.skillXp,
-        forging:
-          (prev.skillXp.forging ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
-      },
-      inventoryGear: [item, ...prev.inventoryGear],
-      counters: { ...prev.counters, forged: (prev.counters?.forged ?? 0) + 1 },
-      dailyQuests: advanceQuestProgress(prev.dailyQuests, "forge", 1),
-      discoveredIds: addDiscoveries(prev.discoveredIds, [`recipe:${recipe.id}`]),
-      log: appendLog(
-        prev.log,
-        prev.day,
-        `Forged [${item.rarity}] ${item.name} (+${item.stats.power} Power)${focusNote}!`
-      ),
-    };
-  }
-  if (job.station === "scribe") {
-    const recipe = SCROLL_RECIPES.find((r) => r.key === job.targetId);
-    if (!recipe) return prev;
-    const key = recipe.key;
-    const rates = calculateEconomyRates(prev);
-    return {
-      ...prev,
-      scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
-      skillXp: {
-        ...prev.skillXp,
-        scribing:
-          (prev.skillXp.scribing ?? 0) + Math.round(recipe.xp * rates.skillBonuses.skillXpMult),
-      },
-      counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
-      dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
-      discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
-      log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}.`),
-    };
-  }
-  if (job.station === "library") {
-    const def = LIBRARY_STUDIES.find((d) => d.id === job.targetId);
-    if (!def) return prev;
-    const rates = calculateEconomyRates(prev);
-    const r = def.reward;
-    const techId = prev.activeTechniqueId;
-    const skillXp = r.skillXp
-      ? {
-          ...prev.skillXp,
-          [r.skillXp.skill]:
-            (prev.skillXp[r.skillXp.skill] ?? 0) +
-            Math.round(r.skillXp.amount * rates.skillBonuses.skillXpMult),
-        }
-      : prev.skillXp;
-    const parts: string[] = [];
-    if (r.insight) parts.push(`+${r.insight} Dao Insight`);
-    if (r.masterySec) parts.push(`+${Math.round(r.masterySec / 60)} min mastery`);
-    if (r.skillXp) parts.push(`+${r.skillXp.amount} ${r.skillXp.skill} XP`);
-    return {
-      ...prev,
-      insightPoints: prev.insightPoints + (r.insight ?? 0),
-      techniqueMastery: r.masterySec
-        ? {
-            ...prev.techniqueMastery,
-            [techId]: (prev.techniqueMastery?.[techId] ?? 0) + r.masterySec,
-          }
-        : prev.techniqueMastery,
-      skillXp,
-      log: appendLog(prev.log, prev.day, `Finished studying ${def.name} (${parts.join(", ")})${focusNote}.`),
-    };
-  }
-  if (job.station === "training") {
-    const def = TRAINING_DRILLS.find((d) => d.id === job.targetId);
-    const target = prev.companions.find((c) => c.id === job.subjectId);
-    if (!def || !target) return prev;
-    return {
-      ...prev,
-      companions: prev.companions.map((c) => {
-        if (c.id !== target.id) return c;
-        const next = {
-          ...c,
-          level: c.level + def.levels,
-          trust: clampStat(c.trust + (def.trust ?? 0)),
-          awe: clampStat(c.awe + (def.awe ?? 0)),
-        };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      }),
-      log: appendLog(
-        prev.log,
-        prev.day,
-        `${target.name} completed ${def.name} (+${def.levels} Level${def.levels > 1 ? "s" : ""})${focusNote}.`
-      ),
-    };
-  }
-  if (job.station === "build") {
-    const def = BUILDINGS.find((b) => b.id === job.targetId);
-    if (!def) return prev;
-    const lvl = prev.buildings[def.id] ?? 0;
-    const nextLvl = Math.min(def.maxLevel, lvl + 1);
-    return {
-      ...prev,
-      buildings: { ...prev.buildings, [def.id]: nextLvl },
-      fame: { ...prev.fame, influence: prev.fame.influence + 4 },
-      log: appendLog(prev.log, prev.day, `${def.name} ${lvl === 0 ? "constructed" : "upgraded"} to Lv.${nextLvl}${focusNote}.`),
-    };
-  }
-  return prev;
-}
-
-/** Completes every job whose timer has run out. Returns the same object if nothing finished. */
-function completeFinishedJobs(prev: GameState, now: number): GameState {
-  const jobs = prev.jobs ?? [];
-  if (!jobs.some((j) => j.endsAt <= now)) return prev;
-  let next: GameState = { ...prev, jobs: jobs.filter((j) => j.endsAt > now) };
-  for (const job of jobs) {
-    if (job.endsAt <= now) next = finishJob(next, job);
-  }
-  return next;
-}
-
-function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {
-  if (amount <= 0) return;
-  window.setTimeout(() => emitRewardBurst(kind, amount), delayMs);
-}
+import { useCultivationActions } from "./hooks/useCultivationActions";
+import { useSectActions } from "./hooks/useSectActions";
+import { useMiscActions } from "./hooks/useMiscActions";
+import { useWorldActions } from "./hooks/useWorldActions";
+import { useCompanionActions } from "./hooks/useCompanionActions";
+import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
+  // Action handlers that only touch the game state live in src/hooks/.
+  const {
+    handleSpiritWalkStride,
+    handleResolveWalkEncounter,
+    handleUpgradeSkill,
+    handleRefineInsight,
+    handleSelectTechnique,
+    handleTemperMeridian,
+    handleClaimQuest,
+    handleRefreshQuests,
+    handleResolveChoice,
+    handleLearnCityTechnique,
+    handleCompleteSideQuest,
+    handleResolveCampaignChoice,
+    handleAdvanceMaidenQuest,
+    handleTriggerSamsara,
+  } = useCultivationActions(game, setGame);
+  const {
+    handleUpgradeBuilding,
+    handleChangeSectStyle,
+    handleSelectSeed,
+    handleBuySeed,
+    handleTendGarden,
+    handleHarvestAllPlots,
+    handleUpgradeSoil,
+    handleStartStudy,
+    handleBrewPill,
+    handleConsumePill,
+    handleToggleAutoScrolls,
+    handleGiftPill,
+    handleEquipCostume,
+    handleStartGather,
+    handleStopGather,
+    handleAssignSteward,
+    handleForgeItem,
+    handleEquipProtagonist,
+    handleEquipCompanion,
+    handleTemperGear,
+    handleSalvageGear,
+    handleScribeScroll,
+    handleUseUtilityScroll,
+  } = useSectActions(game, setGame);
+  const {
+    handleFocusJob,
+    handleStartDrill,
+    handleToggleAiFreshProse,
+    handleImportSave,
+    handleSelectPose,
+  } = useMiscActions(game, setGame);
+  const {
+    handleTogglePartyMember,
+    handleStartCombat,
+    handleBuyMerchantItem,
+    handleBuyCityRecipe,
+    handleToggleRealmOutpost,
+    handleStartCampaign,
+    handleLaunchCampaignBoss,
+    handleAbandonCampaign,
+    handleStartGroveCombat,
+    handleUseCombatItem,
+    handleResolveGroveVictory,
+    handleToggleAutoBattle,
+    handleToggleCombatSpeed,
+    handleStartMission,
+    handleClaimMission,
+    handleReapDomainBenefit,
+  } = useWorldActions(game, setGame);
+  const {
+    handleUseIncense,
+    handleMentorCompanion,
+    handleGeneratePulse,
+    handleResolvePulse,
+  } = useCompanionActions(game, setGame);
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
   const [cultivateSubView, setCultivateSubView] =
     useState<CultivateSubView>("abode");
@@ -676,12 +151,16 @@ export default function App() {
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
   const [muted, setMuted] = useState(false);
 
-  const [offlineGainNotice, setOfflineGainNotice] = useState<{
-    elapsedText: string;
-    qiGained: number;
-    stonesGained: number;
-    combatSummary?: string;
-  } | null>(null);
+  const [offlineGainNotice, setOfflineGainNotice] = useState<AwaySummary | null>(null);
+  // Filled by the offline-progress updater, shown by the effect below.
+  const awaySummaryRef = useRef<AwaySummary | null>(null);
+  useEffect(() => {
+    if (awaySummaryRef.current) {
+      const summary = awaySummaryRef.current;
+      awaySummaryRef.current = null;
+      if (hasAnythingToReport(summary)) setOfflineGainNotice(summary);
+    }
+  }, [game]);
 
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [companionPageId, setCompanionPageId] = useState<string | null>(null);
@@ -714,6 +193,9 @@ export default function App() {
   const [gatheringError, setGatheringError] = useState<string | null>(null);
   const [activeDispatch, setActiveDispatch] = useState<StoryDispatchEvent | null>(null);
   const [storyFlash, setStoryFlash] = useState<StoryFlashNotice | null>(null);
+
+  // Ask the browser to keep this game's save even when the phone is low on storage.
+  useEffect(() => requestPersistentStorage(), []);
 
   // Calculate offline idle gains (plus background idle combat) once on initial mount
   useEffect(() => {
@@ -762,15 +244,6 @@ export default function App() {
         }
       }
 
-      if (qiGained > 0 || rawStones > 0 || combatSummary) {
-        setOfflineGainNotice({
-          elapsedText,
-          qiGained: Math.max(0, qiGained),
-          stonesGained: rawStones,
-          combatSummary,
-        });
-      }
-
       setGame((prev) => {
         const r = REALMS[prev.realmIndex] ?? REALMS[0];
         let next: GameState = {
@@ -789,7 +262,11 @@ export default function App() {
             next = runCombatRound(next, undefined, true);
           }
         }
-        return stepTravel(completeFinishedJobs(next, now), now);
+        const finalState = stepTravel(completeFinishedJobs(next, now), now);
+        if (elapsedSec >= 60 || combatSummary) {
+          awaySummaryRef.current = buildAwaySummary(prev, finalState, elapsedText, now, combatSummary);
+        }
+        return finalState;
       });
     } else {
       // Timed actions that finished while the app was closed
@@ -1101,107 +578,6 @@ export default function App() {
     });
   };
 
-  const handleSpiritWalkStride = () => {
-    sound.meditate();
-    setGame((prev) => {
-      if (prev.activeWalkEvent) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const rates = calculateEconomyRates(prev);
-      const nextSteps = (prev.spiritWalkSteps ?? 0) + 1;
-      const strideQi = Math.max(4, Math.round(rates.tapQi * 0.55));
-      const foundStone = Math.random() < 0.35 ? 3 : 0;
-      queueRewardBurst("qi", strideQi, 0);
-      queueRewardBurst("stones", foundStone, 100);
-
-      // Trigger a ridge encounter roughly every 3–4 strides
-      const shouldEncounter = nextSteps % 3 === 0 || Math.random() < 0.28;
-      const encounter = shouldEncounter ? generateSpiritWalkEncounter(prev) : null;
-      if (encounter) {
-        sound.message();
-      }
-
-      return {
-        ...prev,
-        qi: Math.min(r.maxQi, prev.qi + strideQi),
-        stones: prev.stones + foundStone,
-        spiritWalkSteps: nextSteps,
-        activeWalkEvent: encounter,
-        log: encounter
-          ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
-          : prev.log,
-      };
-    });
-  };
-
-  const handleResolveWalkEncounter = (choiceIdx: number) => {
-    sound.harvest();
-    setGame((prev) => {
-      const ev = prev.activeWalkEvent;
-      if (!ev) return prev;
-      const ch = ev.choices[choiceIdx];
-      if (!ch) return prev;
-
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const nextHerbs = { ...prev.herbs };
-      if (ch.herbs) {
-        (Object.entries(ch.herbs) as [CropKey, number][]).forEach(([k, amt]) => {
-          nextHerbs[k] = (nextHerbs[k] ?? 0) + amt;
-        });
-      }
-      const nextResources = { ...prev.resources };
-      if (ch.resources) {
-        (Object.entries(ch.resources) as [ResourceKey, number][]).forEach(([k, amt]) => {
-          nextResources[k] = (nextResources[k] ?? 0) + amt;
-        });
-      }
-      const nextSkillXp = { ...prev.skillXp };
-      if (ch.skillXp) {
-        const sk: IdleSkillId = ch.skillXp.skill;
-        nextSkillXp[sk] = (nextSkillXp[sk] ?? 0) + ch.skillXp.amount;
-      }
-      const nextFlags =
-        ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
-          ? [...prev.storyFlags, ch.setFlag]
-          : prev.storyFlags;
-
-      const nextCompanions = ch.companionId
-        ? prev.companions.map((c) => {
-            if (c.id !== ch.companionId) return c;
-            const updated: Companion = {
-              ...c,
-              affection: clampStat(c.affection + (ch.affection ?? 0)),
-              trust: clampStat(c.trust + (ch.trust ?? 0)),
-              awe: clampStat(c.awe + (ch.awe ?? 0)),
-            };
-            updated.romanceStage = computeRomanceStage(updated);
-            return updated;
-          })
-        : prev.companions;
-
-      const herbSum = ch.herbs
-        ? Object.values(ch.herbs).reduce((sum, n) => sum + (n ?? 0), 0)
-        : 0;
-      queueRewardBurst("stones", ch.stones ?? 0, 0);
-      queueRewardBurst("qi", ch.qi ?? 0, 90);
-      queueRewardBurst("herbs", herbSum, 170);
-
-      return {
-        ...prev,
-        qi: Math.min(r.maxQi, prev.qi + (ch.qi ?? 0)),
-        stones: prev.stones + (ch.stones ?? 0),
-        righteous: prev.righteous + (ch.r ?? 0),
-        demon: prev.demon + (ch.d ?? 0),
-        herbs: nextHerbs,
-        resources: nextResources,
-        skillXp: nextSkillXp,
-        storyFlags: nextFlags,
-        companions: nextCompanions,
-        activeWalkEvent: null,
-        log: appendLog(prev.log, prev.day, `[Spirit Walk] ${ch.msg}`),
-      };
-    });
-  };
-
   const computeBaseBreakChance = (g: GameState): number => {
     const rates = calculateEconomyRates(g);
     const tech = TECHNIQUES.find((t) => t.id === g.activeTechniqueId) ?? TECHNIQUES[0];
@@ -1318,139 +694,6 @@ export default function App() {
     };
   };
 
-  const handleUpgradeSkill = (skillId: string) => {
-    const def = DAO_SKILLS.find((s) => s.id === skillId);
-    if (!def) return;
-    setGame((prev) => {
-      if (prev.insightPoints < 1) return prev;
-      const curRank = prev.skills[skillId] ?? 0;
-      if (curRank >= def.maxRank) return prev;
-      if (def.requires && (prev.skills[def.requires.skillId] ?? 0) < def.requires.rank) {
-        return prev;
-      }
-      sound.breakthrough();
-      const nextRank = curRank + 1;
-      return {
-        ...prev,
-        insightPoints: prev.insightPoints - 1,
-        skills: {
-          ...prev.skills,
-          [skillId]: nextRank,
-        },
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Dao Skill ascended: ${def.name} reached Rank ${nextRank}.`
-        ),
-      };
-    });
-  };
-
-  const handleRefineInsight = () => {
-    setGame((prev) => {
-      const cost = getInsightRefineCost(prev.boughtInsight);
-      if (prev.stones < cost) return prev;
-      sound.harvest();
-      queueRewardBurst("insight", 1, 0);
-      return {
-        ...prev,
-        stones: prev.stones - cost,
-        insightPoints: prev.insightPoints + 1,
-        boughtInsight: prev.boughtInsight + 1,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Refined Spirit Stones into +1 Dao Insight Point.`
-        ),
-      };
-    });
-  };
-
-  const handleSelectTechnique = (techId: string) => {
-    const tech = TECHNIQUES.find((t) => t.id === techId);
-    if (!tech) return;
-    setGame((prev) => {
-      if (tech.cityExclusive && !prev.unlockedTechniques.includes(tech.id)) {
-        return prev;
-      }
-      sound.harvest();
-      return {
-        ...prev,
-        activeTechniqueId: techId,
-        unlockedTechniques: prev.unlockedTechniques.includes(techId)
-          ? prev.unlockedTechniques
-          : [...prev.unlockedTechniques, techId],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Switched primary cultivation method to ${tech.name}.`
-        ),
-      };
-    });
-  };
-
-  const handleTemperMeridian = () => {
-    setGame((prev) => {
-      const cost = Math.round(35 * Math.pow(1.55, prev.meridianLevel));
-      if (prev.stones < cost) return prev;
-      sound.breakthrough();
-      const nextLvl = prev.meridianLevel + 1;
-      return {
-        ...prev,
-        stones: prev.stones - cost,
-        meridianLevel: nextLvl,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tempered Meridians to Rank ${nextLvl} (+12% Qi Rate & +45 Power).`
-        ),
-      };
-    });
-  };
-
-  const handleClaimQuest = (questId: string) => {
-    sound.harvest();
-    setGame((prev) => {
-      const q = prev.dailyQuests.find((item) => item.id === questId);
-      if (!q || q.claimed || q.progress < q.target) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const qiBonus = Math.ceil((r.maxQi * q.rewardQiPct) / 100);
-      queueRewardBurst("stones", q.rewardStones, 0);
-      queueRewardBurst("qi", qiBonus, 110);
-      return {
-        ...prev,
-        stones: prev.stones + q.rewardStones,
-        qi: Math.min(r.maxQi, prev.qi + qiBonus),
-        fame: {
-          ...prev.fame,
-          renown: prev.fame.renown + q.rewardFame,
-        },
-        dailyQuests: prev.dailyQuests.map((item) =>
-          item.id === questId ? { ...item, claimed: true } : item
-        ),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Mandate completed: ${q.title} (+${q.rewardStones} Stones, +${qiBonus} Qi).`
-        ),
-      };
-    });
-  };
-
-  const handleRefreshQuests = () => {
-    sound.meditate();
-    setGame((prev) => ({
-      ...prev,
-      day: prev.day + 1,
-      dailyQuests: createDailyQuests(prev.day + 1),
-      log: appendLog(
-        prev.log,
-        prev.day + 1,
-        "Dawn breaks over the mountain peak. Fresh rotating daily mandates issued."
-      ),
-    }));
-  };
-
   // --- Fate Encounters ---
   const handleSeekFate = () => {
     if (game.activeEvent) return;
@@ -1498,101 +741,7 @@ export default function App() {
     }
   };
 
-  const handleResolveChoice = (idx: number) => {
-    setGame((prev) => {
-      if (!prev.activeEvent) return prev;
-      const ch = prev.activeEvent.choices[idx];
-      if (!ch) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const nextDay = prev.day + 1;
-
-      const updatedCompanions = prev.companions.map((comp, cIdx) => {
-        if (ch.type === "right" && (cIdx === 0 || cIdx === 5)) {
-          const next = { ...comp, trust: clampStat(comp.trust + 4) };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }
-        if (ch.type === "demon") {
-          if (cIdx === 1 || cIdx === 4) {
-            const next = {
-              ...comp,
-              affection: clampStat(comp.affection + 4),
-              awe: clampStat(comp.awe + 3),
-            };
-            next.romanceStage = computeRomanceStage(next);
-            return next;
-          }
-          if (cIdx === 0) {
-            const next = {
-              ...comp,
-              trust: clampStat(comp.trust - 3),
-              awe: clampStat(comp.awe + 4),
-            };
-            next.romanceStage = computeRomanceStage(next);
-            return next;
-          }
-        }
-        return comp;
-      });
-
-      const nextFlags =
-        ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
-          ? [...prev.storyFlags, ch.setFlag]
-          : prev.storyFlags;
-
-      queueRewardBurst("stones", ch.stones, 0);
-      queueRewardBurst("qi", ch.qi, 100);
-
-      return {
-        ...prev,
-        righteous: prev.righteous + ch.r,
-        demon: prev.demon + ch.d,
-        qi: Math.min(r.maxQi, prev.qi + ch.qi),
-        stones: prev.stones + ch.stones,
-        day: nextDay,
-        fame: {
-          ...prev.fame,
-          renown: prev.fame.renown + (ch.fame ?? 0),
-          dread: prev.fame.dread + (ch.infamy ?? 0),
-        },
-        storyFlags: nextFlags,
-        companions: updatedCompanions,
-        activeEvent: null,
-        log: appendLog(prev.log, nextDay, ch.msg),
-      };
-    });
-  };
-
   // --- Sect Buildings, Farm & Alchemy ---
-  const handleUpgradeBuilding = (buildingId: string) => {
-    const def = BUILDINGS.find((b) => b.id === buildingId);
-    if (!def) return;
-    setGame((prev) => {
-      if (getJob(prev, "build")) return prev;
-      const lvl = prev.buildings[buildingId] ?? 0;
-      if (lvl >= def.maxLevel) return prev;
-      const cost = getBuildingUpgradeCost(buildingId, lvl);
-      if (!canPay(prev, cost)) return prev;
-      sound.meditate();
-      const nextLvl = lvl + 1;
-      const job = createJob(
-        "build",
-        buildingId,
-        `${def.name} Lv.${nextLvl}`,
-        buildDurationMs(nextLvl)
-      );
-      return {
-        ...payCost(prev, cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Workers began ${lvl === 0 ? "constructing" : "upgrading"} ${def.name}.`
-        ),
-      };
-    });
-  };
-
   const openStationFocus = (station: JobStation) => {
     if (minigame) return;
     const job = getJob(game, station);
@@ -1607,45 +756,6 @@ export default function App() {
   };
 
   /** Active mode: winning a station's minigame speeds up its running job once. */
-  const handleFocusJob = (station: JobStation, success: boolean) => {
-    if (!success) return;
-    sound.harvest();
-    setGame((prev) => {
-      const job = getJob(prev, station);
-      if (!job || job.focused) return prev;
-      return {
-        ...prev,
-        jobs: (prev.jobs ?? []).map((j) => (j.id === job.id ? focusJob(j) : j)),
-      };
-    });
-  };
-
-  const handleChangeSectStyle = (style: SectStyleId) => {
-    sound.harvest();
-    setGame((prev) => ({
-      ...prev,
-      sectStyle: style,
-      log: appendLog(prev.log, prev.day, `Refurbished Cloudpeak Sect architecture.`),
-    }));
-  };
-
-  const handleSelectSeed = (key: CropKey) => {
-    setGame((prev) => ({ ...prev, selectedSeed: key }));
-  };
-
-  const handleBuySeed = (key: CropKey) => {
-    const crop = CROPS[key];
-    setGame((prev) => {
-      if (prev.stones < crop.cost) return prev;
-      return {
-        ...prev,
-        stones: prev.stones - crop.cost,
-        seeds: { ...prev.seeds, [key]: prev.seeds[key] + 1 },
-        log: appendLog(prev.log, prev.day, `Purchased 1 ${crop.name} seed.`),
-      };
-    });
-  };
-
   const handleTapPlot = (index: number) => {
     const now = Date.now();
     const tapped = game.plots[index];
@@ -1734,326 +844,8 @@ export default function App() {
   };
 
   // Care (minigame score) sets crop quality; only a full success also speeds up growth.
-  const handleTendGarden = (result: MinigameResult) => {
-    if (result.quality < GARDEN_TUNING.minCareToCount) return;
-    const now = Date.now();
-    sound.harvest();
-    setGame((prev) => {
-      let tended = 0;
-      const plots = prev.plots.map((p) => {
-        if (!p.crop || p.watered || now >= p.endTime) return p;
-        tended += 1;
-        return {
-          ...p,
-          watered: true,
-          care: Math.max(0, Math.min(1, result.quality)),
-          bonusYield: undefined,
-          endTime: result.success
-            ? now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed)
-            : p.endTime,
-        };
-      });
-      if (tended === 0) return prev;
-      return {
-        ...prev,
-        plots,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tended ${tended} herb plot(s) (care ${Math.round(result.quality * 100)}%).`
-        ),
-      };
-    });
-  };
-
-  const handleHarvestAllPlots = () => {
-    const now = Date.now();
-    sound.harvest();
-    setGame((prev) => {
-      const rates = calculateEconomyRates(prev);
-      const terraceLvl = prev.buildings.herb_terrace ?? 0;
-      const doubleChance = Math.min(
-        0.95,
-        0.25 + terraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
-      );
-      const nextHerbs = { ...prev.herbs };
-      const nextSeeds = { ...prev.seeds };
-      let lotusGain = 0;
-      let orchidGain = 0;
-      let harvestedTotal = 0;
-      let herbTotal = 0;
-      let seedTotal = 0;
-      const nextPlots = prev.plots.map((p) => {
-        if (!p.crop || now < p.endTime) return p;
-        harvestedTotal += 1;
-        const res = harvestPlot(p, terraceLvl, doubleChance);
-        if (res) {
-          nextHerbs[res.crop] += res.herbs;
-          nextSeeds[res.crop] = (nextSeeds[res.crop] ?? 0) + res.seedBack;
-          herbTotal += res.herbs;
-          seedTotal += res.seedBack;
-        }
-        if (p.crop === "lotus") lotusGain += 2;
-        if (p.crop === "orchid") orchidGain += 2;
-        return emptyPlot(p);
-      });
-      if (harvestedTotal === 0) return prev;
-      queueRewardBurst("herbs", herbTotal, 0);
-      return {
-        ...prev,
-        herbs: nextHerbs,
-        seeds: nextSeeds,
-        righteous: prev.righteous + lotusGain,
-        demon: prev.demon + orchidGain,
-        plots: nextPlots,
-        counters: {
-          ...prev.counters,
-          harvested: (prev.counters?.harvested ?? 0) + harvestedTotal,
-        },
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "harvest", harvestedTotal),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Harvested ${harvestedTotal} plot(s): +${herbTotal} herbs${seedTotal > 0 ? `, +${seedTotal} seeds back` : ""}.`
-        ),
-      };
-    });
-  };
-
   /** Soil upgrade for one garden plot (raises crop quality). */
-  const handleUpgradeSoil = (index: number) => {
-    setGame((prev) => {
-      const plot = prev.plots[index];
-      if (!plot) return prev;
-      const up = getSoilUpgrade(plot.level ?? 0);
-      if (!up || (prev.buildings.herb_terrace ?? 0) < up.reqTerrace) return prev;
-      const cost = { stones: up.stones, resources: up.materials };
-      if (!canPay(prev, cost)) return prev;
-      sound.harvest();
-      return {
-        ...payCost(prev, cost),
-        plots: prev.plots.map((p, i) => (i === index ? { ...p, level: up.level } : p)),
-        log: appendLog(prev.log, prev.day, `Plot ${index + 1} soil improved to ${up.label} (Lv.${up.level}).`),
-      };
-    });
-  };
-
-  const handleStartStudy = (studyId: string) => {
-    const def = LIBRARY_STUDIES.find((d) => d.id === studyId);
-    if (!def) return;
-    setGame((prev) => {
-      if (getJob(prev, "library")) return prev;
-      const lvl = prev.buildings.scripture_tower ?? 0;
-      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
-      sound.meditate();
-      const job = createJob("library", def.id, def.name, stationDurationMs(def.durationSec, lvl));
-      return {
-        ...payCost(prev, def.cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `Began studying ${def.name} in the Library.`),
-      };
-    });
-  };
-
-  const handleStartDrill = (drillId: string, companionId: string) => {
-    const def = TRAINING_DRILLS.find((d) => d.id === drillId);
-    if (!def) return;
-    setGame((prev) => {
-      if (getJob(prev, "training")) return prev;
-      const lvl = prev.buildings.martial_arena ?? 0;
-      const comp = prev.companions.find((c) => c.id === companionId);
-      if (!comp || !comp.recruited || comp.staysInDomain) return prev;
-      if (lvl < def.minLevel || !canPay(prev, def.cost)) return prev;
-      sound.meditate();
-      const job = createJob(
-        "training",
-        def.id,
-        `${def.name}: ${comp.name}`,
-        stationDurationMs(def.durationSec, lvl),
-        Date.now(),
-        comp.id
-      );
-      return {
-        ...payCost(prev, def.cost),
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `${comp.name} began ${def.name} at the Training Grounds.`),
-      };
-    });
-  };
-
-  const handleBrewPill = (type: PillKey) => {
-    const def = PILLS.find((p) => p.key === type);
-    if (!def) return;
-    setGame((prev) => {
-      if (getJob(prev, "alchemy")) return prev;
-      const alchemyLvl = prev.buildings.alchemy_hall ?? 0;
-      if (alchemyLvl < def.minAlchemyLevel) return prev;
-      const entries = Object.entries(def.recipe) as [CropKey, number][];
-      if (!entries.every(([k, req]) => prev.herbs[k] >= req)) return prev;
-
-      sound.meditate();
-      const nextHerbs = { ...prev.herbs };
-      for (const [k, req] of entries) {
-        nextHerbs[k] -= req;
-      }
-      const job = createJob(
-        "alchemy",
-        type,
-        def.name,
-        brewDurationMs(def.minAlchemyLevel, alchemyLvl)
-      );
-      return {
-        ...prev,
-        herbs: nextHerbs,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `Began refining ${def.name} in the cauldron.`),
-      };
-    });
-  };
-
-  const handleConsumePill = (type: PillKey) => {
-    setGame((prev) => {
-      if ((prev.pills[type] ?? 0) <= 0) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      sound.meditate();
-      const nextPills = { ...prev.pills, [type]: prev.pills[type] - 1 };
-
-      if (type === "qiPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.45);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          log: appendLog(prev.log, prev.day, "Consumed a Spirit Qi Pill."),
-        };
-      }
-      if (type === "breakPill") {
-        return {
-          ...prev,
-          pills: nextPills,
-          breakBonus: prev.breakBonus + 25,
-          righteous: prev.righteous + 3,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed a Jade Breakthrough Elixir (+25% Breakthrough chance)."
-          ),
-        };
-      }
-      if (type === "demonPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.85);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          demon: prev.demon + 5,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed a Blood-Marrow Pill. Dark Qi floods your meridians."
-          ),
-        };
-      }
-      if (type === "meridianPill") {
-        const nextMeridian = prev.meridianLevel + 1;
-        return {
-          ...prev,
-          pills: nextPills,
-          meridianLevel: nextMeridian,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            `Consumed Nine-Star Meridian Pill! Meridians reached Rank ${nextMeridian}.`
-          ),
-        };
-      }
-      if (type === "tribulationPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.2);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          breakBonus: prev.breakBonus + 50,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed Heaven-Defying Pill (+50% Breakthrough chance & +20% Qi)."
-          ),
-        };
-      }
-      return prev;
-    });
-  };
-
   // --- Party Combat, Idle Training & Fame ---
-  const handleTogglePartyMember = (companionId: string) => {
-    setGame((prev) => {
-      if (prev.activeCombat) return prev;
-      const isBusy = prev.activeMissions.some((m) =>
-        m.companionIds.includes(companionId)
-      );
-      if (isBusy) return prev;
-
-      const exists = prev.partyIds.includes(companionId);
-      if (exists) {
-        return {
-          ...prev,
-          partyIds: prev.partyIds.filter((id) => id !== companionId),
-        };
-      }
-      const maxParty = calculateEconomyRates(prev).skillBonuses.maxPartySize;
-      const next = [...prev.partyIds, companionId].slice(-maxParty);
-      return { ...prev, partyIds: next };
-    });
-  };
-
-  const handleStartCombat = (targetId: string) => {
-    const target = REALM_TARGETS.find((t) => t.id === targetId);
-    if (!target) return;
-    sound.meditate();
-    setGame((prev) => {
-      if (prev.activeCombat) return prev;
-      const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(rates.playerPower * 2.1);
-      return {
-        ...prev,
-        activeCombat: {
-          targetId,
-          playerHp: maxHp,
-          playerMaxHp: maxHp,
-          enemyHp: target.enemyMaxHp,
-          enemyMaxHp: target.enemyMaxHp,
-          turn: 1,
-          roundStamp: Date.now(),
-          partyIds: prev.partyIds,
-          comboReady: true,
-          autoBattle: true,
-          speed: 1,
-          autoUseScrolls: true,
-          activeActorId: "protagonist",
-          heroSpirit: 25,
-          palmCd: 0,
-          guardCd: 0,
-          dodgeCd: 0,
-          counterReady: false,
-          enemyTelegraph: false,
-          lastPlayerDodged: false,
-          lastActionKind: "strike",
-          lastSkillText: `${prev.protagonist.name} draws their spirit blade against ${target.enemyName}!`,
-          enemyWeakenPct: 0,
-          battleLog: [
-            `Engaged ${target.enemyName} inside ${target.name}. Idle Auto active — take control anytime with Dodge or Martial Arts!`,
-          ],
-          outcome: "ongoing",
-          postResolved: false,
-        },
-      };
-    });
-  };
-
   // --- Phase 6: World Travel, Cities, Outposts & Multi-Stage Campaigns ---
   const handleStartTravel = (
     targetId: string,
@@ -2088,568 +880,6 @@ export default function App() {
           prev.log,
           prev.day,
           `Set off toward ${getLocationDisplayName(targetId)} (${travelSec}s travel).`
-        ),
-      };
-    });
-  };
-
-  const handleBuyMerchantItem = (item: MerchantStockItem) => {
-    setGame((prev) => {
-      if (prev.stones < item.costStones) return prev;
-      sound.harvest();
-      const nextResources = { ...prev.resources };
-      const nextHerbs = { ...prev.herbs };
-      const nextSeeds = { ...prev.seeds };
-      const nextPills = { ...prev.pills };
-      const nextScrolls = { ...prev.scrolls };
-      let nextDisc = prev.discoveredIds;
-
-      if (item.kind === "resource") {
-        const k = item.itemKey as ResourceKey;
-        nextResources[k] = (nextResources[k] ?? 0) + item.qty;
-        nextDisc = addDiscoveries(nextDisc, [`res:${k}`]);
-      } else if (item.kind === "herb") {
-        const k = item.itemKey as CropKey;
-        nextHerbs[k] = (nextHerbs[k] ?? 0) + item.qty;
-      } else if (item.kind === "seed") {
-        const k = item.itemKey as CropKey;
-        nextSeeds[k] = (nextSeeds[k] ?? 0) + item.qty;
-      } else if (item.kind === "pill") {
-        const k = item.itemKey as PillKey;
-        nextPills[k] = (nextPills[k] ?? 0) + item.qty;
-        nextDisc = addDiscoveries(nextDisc, [`pill:${k}`]);
-      } else if (item.kind === "scroll") {
-        const k = item.itemKey as ScrollKey;
-        nextScrolls[k] = (nextScrolls[k] ?? 0) + item.qty;
-        nextDisc = addDiscoveries(nextDisc, [`scroll:${k}`]);
-      }
-
-      return {
-        ...prev,
-        stones: prev.stones - item.costStones,
-        resources: nextResources,
-        herbs: nextHerbs,
-        seeds: nextSeeds,
-        pills: nextPills,
-        scrolls: nextScrolls,
-        discoveredIds: nextDisc,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Purchased ${item.qty}x ${item.name} in ${getLocationDisplayName(prev.currentLocationId)}.`
-        ),
-      };
-    });
-  };
-
-  const handleBuyCityRecipe = (cityId: string) => {
-    const city = CITIES.find((c) => c.id === cityId);
-    if (!city) return;
-    setGame((prev) => {
-      if (prev.currentLocationId !== cityId) return prev;
-      if (prev.unlockedRecipes.includes(city.exclusiveRecipeId)) return prev;
-      if (prev.stones < city.exclusiveRecipeCost) return prev;
-      sound.breakthrough();
-      const recipe = FORGE_RECIPES.find((r) => r.id === city.exclusiveRecipeId);
-      return {
-        ...prev,
-        stones: prev.stones - city.exclusiveRecipeCost,
-        unlockedRecipes: [...prev.unlockedRecipes, city.exclusiveRecipeId],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Acquired exclusive Forge Blueprint [${recipe?.name ?? city.exclusiveRecipeId}] in ${city.name}!`
-        ),
-      };
-    });
-  };
-
-  const handleLearnCityTechnique = (cityId: string) => {
-    const city = CITIES.find((c) => c.id === cityId);
-    if (!city) return;
-    const tech = TECHNIQUES.find((t) => t.id === city.exclusiveTechniqueId);
-    if (!tech) return;
-    setGame((prev) => {
-      if (prev.currentLocationId !== cityId) return prev;
-      if (prev.unlockedTechniques.includes(tech.id)) return prev;
-      if (prev.realmIndex < tech.unlockRealm || prev.stones < city.exclusiveTechniqueCost) {
-        return prev;
-      }
-      sound.breakthrough();
-      return {
-        ...prev,
-        stones: prev.stones - city.exclusiveTechniqueCost,
-        unlockedTechniques: [...prev.unlockedTechniques, tech.id],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Learned exclusive cultivation scripture [${tech.name}] in ${city.name}!`
-        ),
-      };
-    });
-  };
-
-  const handleCompleteSideQuest = (questId: string) => {
-    const allNpcs = [
-      ...CITIES.flatMap((c) => c.npcs),
-      ...Object.values(REALM_OUTPOSTS).flatMap((o) => o.npcs),
-    ];
-    const npc = allNpcs.find((n) => n.quest?.id === questId);
-    const q = npc?.quest;
-    if (!q) return;
-
-    setGame((prev) => {
-      if (prev.completedSideQuests.includes(q.id)) return prev;
-      if (q.reqStones && prev.stones < q.reqStones) return prev;
-      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
-        if ((prev.resources[k as ResourceKey] ?? 0) < (amt ?? 0)) return prev;
-      }
-      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
-        if ((prev.herbs[k as CropKey] ?? 0) < (amt ?? 0)) return prev;
-      }
-      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
-        if ((prev.pills[k as PillKey] ?? 0) < (amt ?? 0)) return prev;
-      }
-
-      const nextResources = { ...prev.resources };
-      for (const [k, amt] of Object.entries(q.reqResources ?? {})) {
-        nextResources[k as ResourceKey] =
-          (nextResources[k as ResourceKey] ?? 0) - (amt ?? 0);
-      }
-      for (const [k, amt] of Object.entries(q.rewardResources ?? {})) {
-        nextResources[k as ResourceKey] =
-          (nextResources[k as ResourceKey] ?? 0) + (amt ?? 0);
-      }
-
-      const nextHerbs = { ...prev.herbs };
-      for (const [k, amt] of Object.entries(q.reqHerbs ?? {})) {
-        nextHerbs[k as CropKey] = (nextHerbs[k as CropKey] ?? 0) - (amt ?? 0);
-      }
-
-      const nextPills = { ...prev.pills };
-      for (const [k, amt] of Object.entries(q.reqPills ?? {})) {
-        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) - (amt ?? 0);
-      }
-      for (const [k, amt] of Object.entries(q.rewardPills ?? {})) {
-        nextPills[k as PillKey] = (nextPills[k as PillKey] ?? 0) + (amt ?? 0);
-      }
-
-      sound.harvest();
-      queueRewardBurst("stones", q.rewardStones ?? 0, 0);
-      queueRewardBurst("insight", q.rewardInsight ?? 0, 110);
-      return {
-        ...prev,
-        stones: prev.stones - (q.reqStones ?? 0) + (q.rewardStones ?? 0),
-        insightPoints: prev.insightPoints + (q.rewardInsight ?? 0),
-        resources: nextResources,
-        herbs: nextHerbs,
-        pills: nextPills,
-        fame: {
-          ...prev.fame,
-          renown: prev.fame.renown + (q.rewardRenown ?? 0),
-          influence: prev.fame.influence + (q.rewardInfluence ?? 0),
-        },
-        completedSideQuests: [...prev.completedSideQuests, q.id],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Completed side quest [${q.title}] for ${q.npcName}!`
-        ),
-      };
-    });
-  };
-
-  const handleToggleRealmOutpost = (realmId: string) => {
-    setGame((prev) => {
-      const unlocked =
-        prev.conqueredRealms.includes(realmId) || Boolean(prev.realmStatus?.[realmId]);
-      if (!unlocked || !REALM_OUTPOSTS[realmId]) return prev;
-      const cur = prev.realmOutposts?.[realmId] ?? {
-        active: false,
-        progressMs: 0,
-        totalCycles: 0,
-      };
-      const activeCount = Object.values(prev.realmOutposts ?? {}).filter(
-        (o) => o?.active
-      ).length;
-      if (!cur.active && activeCount >= MAX_ACTIVE_OUTPOSTS) return prev;
-      sound.harvest();
-      return {
-        ...prev,
-        realmOutposts: {
-          ...prev.realmOutposts,
-          [realmId]: { ...cur, active: !cur.active },
-        },
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `${!cur.active ? "Activated" : "Paused"} resource gathering outpost in ${getLocationDisplayName(realmId)}.`
-        ),
-      };
-    });
-  };
-
-  const handleStartCampaign = (realmId: string) => {
-    const target = REALM_TARGETS.find((t) => t.id === realmId);
-    if (!target) return;
-    sound.meditate();
-    setGame((prev) => {
-      if (prev.activeCampaign || prev.activeCombat) return prev;
-      const rates = calculateEconomyRates(prev);
-      const report = evaluateCampaignPrep(prev, target, rates.playerPower);
-      const stageLog: string[] = report.unpreparedRisk
-        ? [
-            "Ambush on approach! Marching underprepared left your vanguard bruised (-25% HP, Enemy Boss +15%).",
-          ]
-        : [`Expedition marched into ${target.name} (${report.ratingLabel}).`];
-      return {
-        ...prev,
-        activeCampaign: {
-          realmId,
-          stageIndex: 0,
-          preparedScore: report.score,
-          unpreparedPenalty: report.unpreparedRisk,
-          heroHpPct: report.unpreparedRisk ? 75 : 100,
-          heroAtkBuffPct: 0,
-          bossWeakenPct: report.unpreparedRisk ? -15 : 0,
-          bonusStones: 0,
-          stageLog,
-        },
-      };
-    });
-  };
-
-  const handleResolveCampaignChoice = (choiceIndex: number) => {
-    setGame((prev) => {
-      const camp = prev.activeCampaign;
-      if (!camp || camp.stageIndex >= 2) return prev;
-      const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
-      if (!target) return prev;
-      const stages = getCampaignStages(target);
-      const stage = stages[camp.stageIndex];
-      const ch = stage?.choices[choiceIndex];
-      if (!ch) return prev;
-
-      const rates = calculateEconomyRates(prev);
-      if (ch.reqPill && (prev.pills[ch.reqPill] ?? 0) <= 0) return prev;
-      if (ch.reqScroll && (prev.scrolls[ch.reqScroll] ?? 0) <= 0) return prev;
-      if (ch.reqPowerRatio && rates.playerPower < target.recommendedPower * ch.reqPowerRatio) {
-        return prev;
-      }
-
-      const nextPills = { ...prev.pills };
-      if (ch.reqPill) nextPills[ch.reqPill] = Math.max(0, (nextPills[ch.reqPill] ?? 0) - 1);
-      const nextScrolls = { ...prev.scrolls };
-      if (ch.reqScroll) nextScrolls[ch.reqScroll] = Math.max(0, (nextScrolls[ch.reqScroll] ?? 0) - 1);
-
-      sound.harvest();
-      const nextHpPct = Math.max(30, Math.min(120, camp.heroHpPct + (ch.hpDeltaPct ?? 0)));
-      const nextAtkBuff = Math.min(35, camp.heroAtkBuffPct + (ch.heroAtkBuffPct ?? 0));
-      const bossMod = (ch.bossAtkWeakenPct ?? 0) + Math.round((ch.bossHpDamagePct ?? 0) * 0.5);
-      const nextBossWeaken = Math.max(-20, Math.min(40, camp.bossWeakenPct + bossMod));
-
-      return {
-        ...prev,
-        pills: nextPills,
-        scrolls: nextScrolls,
-        fame: {
-          ...prev.fame,
-          renown: prev.fame.renown + (ch.fame ?? 0),
-          dread: prev.fame.dread + (ch.dread ?? 0),
-        },
-        activeCampaign: {
-          ...camp,
-          stageIndex: camp.stageIndex + 1,
-          heroHpPct: nextHpPct,
-          heroAtkBuffPct: nextAtkBuff,
-          bossWeakenPct: nextBossWeaken,
-          bonusStones: camp.bonusStones + (ch.bonusStones ?? 0),
-          stageLog: [...camp.stageLog, ch.resultText],
-        },
-      };
-    });
-  };
-
-  const handleLaunchCampaignBoss = () => {
-    setGame((prev) => {
-      const camp = prev.activeCampaign;
-      if (!camp || prev.activeCombat) return prev;
-      const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
-      if (!target) return prev;
-      const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(
-        rates.playerPower * 2.1 * (1 + camp.heroAtkBuffPct * 0.008)
-      );
-      const startHp = Math.max(20, Math.round((maxHp * camp.heroHpPct) / 100));
-      const enemyScale = 1 - camp.bossWeakenPct / 100;
-      const enemyMaxHp = Math.max(80, Math.round(target.enemyMaxHp * enemyScale));
-      sound.meditate();
-
-      return {
-        ...prev,
-        activeCombat: {
-          targetId: target.id,
-          playerHp: startHp,
-          playerMaxHp: maxHp,
-          enemyHp: enemyMaxHp,
-          enemyMaxHp,
-          turn: 1,
-          roundStamp: Date.now(),
-          partyIds: prev.partyIds,
-          comboReady: true,
-          autoBattle: true,
-          speed: 1,
-          autoUseScrolls: true,
-          activeActorId: "protagonist",
-          heroSpirit: 25,
-          palmCd: 0,
-          guardCd: 0,
-          dodgeCd: 0,
-          counterReady: false,
-          enemyTelegraph: false,
-          lastPlayerDodged: false,
-          lastActionKind: "strike",
-          lastSkillText: `${prev.protagonist.name} confronts ${target.enemyName} in the throne hall!`,
-          enemyWeakenPct: Math.max(-0.2, Math.min(0.4, camp.bossWeakenPct / 100)),
-          battleLog: [
-            `Final Stage vs ${target.enemyName} (Start HP ${camp.heroHpPct}% · Boss Scale ${Math.round(enemyScale * 100)}%).`,
-          ],
-          outcome: "ongoing",
-          postResolved: false,
-        },
-      };
-    });
-  };
-
-  const handleAbandonCampaign = () => {
-    setGame((prev) => ({
-      ...prev,
-      activeCampaign: null,
-      log: appendLog(prev.log, prev.day, "Withdrew expedition squad back to Cloudpeak Sect."),
-    }));
-  };
-
-  const handleStartGroveCombat = (groveId: string) => {
-    const grove = SECRET_GROVES.find((g) => g.id === groveId);
-    if (!grove) return;
-    sound.meditate();
-    setGame((prev) => {
-      if (prev.activeCombat) return prev;
-      const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(rates.playerPower * 2.1);
-      return {
-        ...prev,
-        activeCombat: {
-          targetId: groveId,
-          mode: "grove",
-          playerHp: maxHp,
-          playerMaxHp: maxHp,
-          enemyHp: grove.enemyMaxHp,
-          enemyMaxHp: grove.enemyMaxHp,
-          turn: 1,
-          roundStamp: Date.now(),
-          partyIds: prev.partyIds,
-          comboReady: true,
-          autoBattle: true,
-          speed: 1,
-          autoUseScrolls: true,
-          activeActorId: "protagonist",
-          heroSpirit: 25,
-          palmCd: 0,
-          guardCd: 0,
-          dodgeCd: 0,
-          counterReady: false,
-          enemyTelegraph: false,
-          lastPlayerDodged: false,
-          lastActionKind: "strike",
-          lastSkillText: `${prev.protagonist.name} stalks into ${grove.name} to duel ${grove.enemyName}!`,
-          enemyWeakenPct: 0,
-          battleLog: [
-            `Entered ${grove.name} against ${grove.enemyName}! Idle Auto active — use Dodge or Martial Arts for extra edge.`,
-          ],
-          outcome: "ongoing",
-          postResolved: false,
-        },
-      };
-    });
-  };
-
-  const handleUseCombatItem = (
-    item: "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill"
-  ) => {
-    setGame((prev) => {
-      const combat = prev.activeCombat;
-      if (!combat || combat.outcome !== "ongoing") return prev;
-      const isGrove = combat.mode === "grove";
-      const enemyName = isGrove
-        ? SECRET_GROVES.find((g) => g.id === combat.targetId)?.enemyName ?? "Beast"
-        : REALM_TARGETS.find((t) => t.id === combat.targetId)?.enemyName ?? "Guardian";
-      const rates = calculateEconomyRates(prev);
-      const stamp = Date.now();
-
-      if (item === "qiPill") {
-        if ((prev.pills.qiPill ?? 0) <= 0) return prev;
-        const healAmt = Math.round(combat.playerMaxHp * 0.45);
-        sound.harvest();
-        return {
-          ...prev,
-          pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
-          activeCombat: {
-            ...combat,
-            roundStamp: stamp,
-            activeActorId: "protagonist",
-            lastHealAmt: healAmt,
-            lastHitDmg: 0,
-            lastEnemyDmg: 0,
-            wasCrit: false,
-            lastPlayerDodged: false,
-            lastActionKind: "item",
-            lastSkillText: `Spirit Qi Pill restored +${healAmt} HP!`,
-            playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
-            battleLog: [
-              `Consumed Spirit Qi Pill (+${healAmt} HP restored).`,
-              ...combat.battleLog,
-            ].slice(0, 12),
-          },
-        };
-      }
-
-      if ((prev.scrolls[item] ?? 0) <= 0) return prev;
-      sound.breakthrough();
-
-      if (item === "shieldTalisman") {
-        const healAmt = Math.round(combat.playerMaxHp * 0.18);
-        return {
-          ...prev,
-          scrolls: { ...prev.scrolls, shieldTalisman: prev.scrolls.shieldTalisman - 1 },
-          activeCombat: {
-            ...combat,
-            roundStamp: stamp,
-            activeActorId: "protagonist",
-            lastHealAmt: healAmt,
-            lastHitDmg: 0,
-            lastEnemyDmg: 0,
-            wasCrit: false,
-            lastPlayerDodged: false,
-            lastActionKind: "item",
-            lastSkillText: `Jade Bell Shield raises an impenetrable golden ward (+${healAmt} HP)!`,
-            shielded: true,
-            playerHp: Math.min(combat.playerMaxHp, combat.playerHp + healAmt),
-            battleLog: [
-              `Activated Jade Bell Shield! Next attack absorbed (+${healAmt} HP).`,
-              ...combat.battleLog,
-            ].slice(0, 12),
-          },
-        };
-      }
-
-      const dmgMult = item === "lightningScroll" ? 1.65 : 1.25;
-      const dmg = Math.round(rates.playerPower * dmgMult);
-      const drain = item === "bloodSeal" ? Math.round(dmg * 0.35) : 0;
-      const nextEnemyHp = Math.max(0, combat.enemyHp - dmg);
-      const line =
-        item === "lightningScroll"
-          ? `Nine-Lightning Scroll blasts ${enemyName} for ${dmg} Qi damage!`
-          : `Abyssal Blood-Siphon hits ${enemyName} for ${dmg} damage (+${drain} HP)!`;
-
-      return {
-        ...prev,
-        scrolls: { ...prev.scrolls, [item]: prev.scrolls[item] - 1 },
-        activeCombat: {
-          ...combat,
-          roundStamp: stamp,
-          activeActorId: "protagonist",
-          lastHitDmg: dmg,
-          lastHealAmt: drain,
-          lastEnemyDmg: 0,
-          wasCrit: item === "lightningScroll",
-          lastPlayerDodged: false,
-          lastActionKind: "item",
-          lastSkillText: line,
-          enemyHp: nextEnemyHp,
-          playerHp: Math.min(combat.playerMaxHp, combat.playerHp + drain),
-          outcome: nextEnemyHp <= 0 ? "victory" : "ongoing",
-          battleLog: [
-            ...(nextEnemyHp <= 0 ? [`${enemyName} collapses!`] : []),
-            line,
-            ...combat.battleLog,
-          ].slice(0, 12),
-        },
-      };
-    });
-  };
-
-  const handleResolveGroveVictory = () => {
-    setGame((prev) => {
-      const combat = prev.activeCombat;
-      if (!combat || combat.outcome !== "victory" || combat.mode !== "grove") return prev;
-      const grove = SECRET_GROVES.find((g) => g.id === combat.targetId);
-      if (!grove) return { ...prev, activeCombat: null };
-
-      sound.harvest();
-      const rates = calculateEconomyRates(prev);
-      const spoilMult =
-        1 + (rates.protoGearBonus.spoilsPct + rates.partyGearAggregate.spoilsPct) / 100;
-      const stonesEarned = Math.round(grove.rewardStones * spoilMult);
-
-      const nextResources = { ...prev.resources };
-      const gainedNotes: string[] = [];
-      const discKeys: string[] = [`grove:${grove.id}`];
-
-      grove.drops.forEach((drop) => {
-        if (Math.random() <= drop.chance) {
-          const baseAmt =
-            drop.min + Math.floor(Math.random() * (drop.max - drop.min + 1));
-          const amt = Math.max(
-            1,
-            Math.round(baseAmt * rates.skillBonuses.groveDropMult)
-          );
-          nextResources[drop.key] = (nextResources[drop.key] ?? 0) + amt;
-          gainedNotes.push(`${amt}x ${RESOURCES[drop.key].name}`);
-          discKeys.push(`res:${drop.key}`);
-        }
-      });
-
-      let nextInv = prev.inventoryGear;
-      let droppedGearName = "";
-      if (Math.random() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
-        const tierCandidates = FORGE_RECIPES.filter(
-          (r) => r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
-        );
-        const picked =
-          tierCandidates[Math.floor(Math.random() * tierCandidates.length)] ??
-          FORGE_RECIPES[0];
-        const rarity = rollGearRarity(
-          prev.buildings.artifact_forge ?? 0,
-          getIdleSkillLevel(prev.skillXp.forging ?? 0),
-          Boolean(prev.stewards.workshop),
-          rates.skillBonuses.rareForgeBonus
-        );
-        const gearItem = createGearInstance(picked, rarity);
-        nextInv = [gearItem, ...prev.inventoryGear];
-        droppedGearName = ` + Found [${gearItem.rarity}] ${gearItem.name}!`;
-        discKeys.push(`recipe:${picked.id}`);
-      }
-
-      queueRewardBurst("stones", stonesEarned, 0);
-      return {
-        ...prev,
-        stones: prev.stones + stonesEarned,
-        resources: nextResources,
-        inventoryGear: nextInv,
-        counters: {
-          ...prev.counters,
-          groves: (prev.counters?.groves ?? 0) + 1,
-        },
-        discoveredIds: addDiscoveries(prev.discoveredIds, discKeys),
-        activeCombat: null,
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "combat", 1),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Cleared ${grove.name}: +${stonesEarned} Stones${
-            gainedNotes.length > 0 ? `, ${gainedNotes.join(", ")}` : ""
-          }${droppedGearName}`
         ),
       };
     });
@@ -3018,48 +1248,6 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [game.activeCombat?.outcome, game.activeCombat?.autoBattle, game.activeCombat?.speed]);
 
-  const handleToggleAutoBattle = () => {
-    setGame((prev) =>
-      prev.activeCombat
-        ? {
-            ...prev,
-            activeCombat: {
-              ...prev.activeCombat,
-              autoBattle: prev.activeCombat.autoBattle === false,
-            },
-          }
-        : prev
-    );
-  };
-
-  const handleToggleCombatSpeed = () => {
-    setGame((prev) =>
-      prev.activeCombat
-        ? {
-            ...prev,
-            activeCombat: {
-              ...prev.activeCombat,
-              speed: (prev.activeCombat.speed ?? 1) === 1 ? 2 : 1,
-            },
-          }
-        : prev
-    );
-  };
-
-  const handleToggleAutoScrolls = () => {
-    setGame((prev) =>
-      prev.activeCombat
-        ? {
-            ...prev,
-            activeCombat: {
-              ...prev.activeCombat,
-              autoUseScrolls: prev.activeCombat.autoUseScrolls === false,
-            },
-          }
-        : prev
-    );
-  };
-
   const handleHuntGroveAgain = (groveId: string) => {
     handleResolveGroveVictory();
     window.setTimeout(() => {
@@ -3277,213 +1465,7 @@ export default function App() {
     });
   };
 
-  const handleStartMission = (missionId: string) => {
-    const def = TRAINING_MISSIONS.find((m) => m.id === missionId);
-    if (!def) return;
-    sound.meditate();
-    setGame((prev) => {
-      const busy = new Set(prev.activeMissions.flatMap((m) => m.companionIds));
-      const available = prev.companions.filter(
-        (c) =>
-          c.recruited &&
-          !c.staysInDomain &&
-          !busy.has(c.id) &&
-          !prev.partyIds.includes(c.id)
-      );
-      if (available.length === 0) return prev;
-      const supplies = { pills: def.supplies?.pills, scrolls: def.supplies?.scrolls };
-      if (!canPay(prev, supplies)) return prev;
-      const chosen = available.slice(0, 2).map((c) => c.id);
-      const rates = calculateEconomyRates(prev);
-      const durationMs = Math.round(def.durationSec * rates.missionTimeMult * 1000);
-
-      return {
-        ...payCost(prev, supplies),
-        activeMissions: [
-          ...prev.activeMissions,
-          {
-            missionId,
-            companionIds: chosen,
-            endTime: Date.now() + durationMs,
-          },
-        ],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Dispatched ${chosen.length} companion(s) to ${def.name}.`
-        ),
-      };
-    });
-  };
-
-  const handleClaimMission = (missionIndex: number) => {
-    sound.harvest();
-    setGame((prev) => {
-      const mission = prev.activeMissions[missionIndex];
-      if (!mission || Date.now() < mission.endTime) return prev;
-      const def = TRAINING_MISSIONS.find((m) => m.id === mission.missionId);
-      if (!def) return prev;
-
-      const rates = calculateEconomyRates(prev);
-      const stonesEarned = Math.round(def.rewardStones * rates.skillBonuses.missionLootMult);
-      const grassEarned = Math.round(def.rewardGrass * rates.skillBonuses.missionLootMult);
-      const fameEarned = Math.round(def.rewardFame * rates.skillBonuses.fameMult);
-
-      const nextHerbs = {
-        ...prev.herbs,
-        grass: prev.herbs.grass + grassEarned,
-      };
-      if (def.rewardSpecialHerb) {
-        nextHerbs[def.rewardSpecialHerb.key] += def.rewardSpecialHerb.count;
-      }
-
-      const totalHerbReward = grassEarned + (def.rewardSpecialHerb?.count ?? 0);
-      queueRewardBurst("stones", stonesEarned, 0);
-      queueRewardBurst("herbs", totalHerbReward, 110);
-
-      return {
-        ...prev,
-        stones: prev.stones + stonesEarned,
-        herbs: nextHerbs,
-        fame: { ...prev.fame, renown: prev.fame.renown + fameEarned },
-        activeMissions: prev.activeMissions.filter((_, idx) => idx !== missionIndex),
-        companions: prev.companions.map((c) => {
-          if (!mission.companionIds.includes(c.id)) return c;
-          const next = {
-            ...c,
-            level: c.level + 1,
-            trust: clampStat(c.trust + 4),
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "combat", 1),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Expedition returned from ${def.name} (+${stonesEarned} Stones, +${grassEarned} Herbs).`
-        ),
-      };
-    });
-  };
-
   // --- Companion Romance, Quests, Domains, Pavilion & Living Pulse ---
-  const handleGiftPill = (companionId: string) => {
-    setGame((prev) => {
-      if (prev.pills.qiPill <= 0) return prev;
-      const gifted = prev.companions.find((c) => c.id === companionId);
-      if (!gifted) return prev;
-      sound.harvest();
-      const rates = calculateEconomyRates(prev);
-      const jadeBonus = Math.floor((prev.buildings.jade_pavilion ?? 0) * 1.5);
-      const affGain = Math.round((8 + jadeBonus) * rates.skillBonuses.affectionMult);
-      const jealGain = Math.max(1, Math.round(4 * rates.skillBonuses.jealousyMult));
-
-      const nextCompanions = prev.companions.map((c) => {
-        if (c.id === companionId) {
-          const next = {
-            ...c,
-            affection: clampStat(c.affection + affGain),
-            trust: clampStat(c.trust + 5),
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }
-        if (c.recruited && c.gender === "female" && c.affection >= 20) {
-          const next = { ...c, jealousy: clampStat(c.jealousy + jealGain) };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }
-        return c;
-      });
-
-      return {
-        ...prev,
-        pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
-        companions: nextCompanions,
-        log: appendLog(prev.log, prev.day, `Gifted a Spirit Qi Pill to ${gifted.name}.`),
-      };
-    });
-  };
-
-  const handleUseIncense = (companionId: string) => {
-    setGame((prev) => {
-      if ((prev.pills.lotusIncense ?? 0) <= 0) return prev;
-      const target = prev.companions.find((c) => c.id === companionId);
-      if (!target) return prev;
-      sound.message();
-      const rates = calculateEconomyRates(prev);
-      const affGain = Math.round(12 * rates.skillBonuses.affectionMult);
-
-      const nextCompanions = prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
-        const next = {
-          ...c,
-          affection: clampStat(c.affection + affGain),
-          corruption: clampStat(c.corruption + 8, -100, 100),
-        };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      });
-      return {
-        ...prev,
-        pills: { ...prev.pills, lotusIncense: prev.pills.lotusIncense - 1 },
-        companions: nextCompanions,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Lit Velvet Lotus Incense with ${target.name} in the Inner Pavilion.`
-        ),
-      };
-    });
-  };
-
-  const handleMentorCompanion = (companionId: string, mode: "train" | "corrupt") => {
-    sound.meditate();
-    setGame((prev) => {
-      const target = prev.companions.find((c) => c.id === companionId);
-      if (!target) return prev;
-      const rates = calculateEconomyRates(prev);
-      const affGain = Math.round(5 * rates.skillBonuses.affectionMult);
-
-      const nextCompanions = prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
-        const next =
-          mode === "train"
-            ? {
-                ...c,
-                level: c.level + 1,
-                trust: clampStat(c.trust + 6),
-                awe: clampStat(c.awe + 5),
-                corruption: clampStat(c.corruption - 8, -100, 100),
-              }
-            : {
-                ...c,
-                level: c.level + 1,
-                affection: clampStat(c.affection + affGain),
-                awe: clampStat(c.awe + 6),
-                corruption: clampStat(c.corruption + 12, -100, 100),
-              };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      });
-
-      return {
-        ...prev,
-        righteous: prev.righteous + (mode === "train" ? 4 : 0),
-        demon: prev.demon + (mode === "corrupt" ? 5 : 0),
-        companions: nextCompanions,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          mode === "train"
-            ? `Guided ${target.name}'s martial path (+Level, +Trust, +Immortal).`
-            : `Whispered forbidden truths to ${target.name} (+Level, +Corruption, +Demon).`
-        ),
-      };
-    });
-  };
-
   const handleAdvanceRecruitQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || comp.recruited || comp.staysInDomain) return;
@@ -3612,174 +1594,10 @@ export default function App() {
     }
   };
 
-  const handleAdvanceMaidenQuest = (companionId: string) => {
-    const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === companionId);
-    if (!questDef) return;
-    setGame((prev) => {
-      const comp = prev.companions.find((c) => c.id === companionId);
-      if (!comp) return prev;
-      const rStatus = prev.realmStatus[questDef.realmId];
-      if (rStatus !== "allied" && rStatus !== "dominated") return prev;
-
-      const stage = prev.maidenQuests[companionId] ?? 0;
-      if (stage >= 3) return prev;
-      const step = questDef.steps[stage];
-      if (!step) return prev;
-
-      const rates = calculateEconomyRates(prev);
-      if (comp.affection < step.reqAffection) return prev;
-      if (step.reqStones && prev.stones < step.reqStones) return prev;
-      if (step.reqIncense && (prev.pills.lotusIncense ?? 0) < step.reqIncense) return prev;
-      if (step.reqPower && rates.playerPower < step.reqPower) return prev;
-      if (step.reqHerbs) {
-        const entries = Object.entries(step.reqHerbs) as [CropKey, number][];
-        if (!entries.every(([k, req]) => (prev.herbs[k] ?? 0) >= req)) return prev;
-      }
-
-      sound.breakthrough();
-      const nextHerbs = { ...prev.herbs };
-      if (step.reqHerbs) {
-        for (const [k, req] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
-          nextHerbs[k] -= req;
-        }
-      }
-      const nextStage = stage + 1;
-      const completed = nextStage >= 3;
-      queueRewardBurst("insight", step.insightGain, 0);
-
-      return {
-        ...prev,
-        stones: prev.stones - (step.reqStones ?? 0),
-        herbs: nextHerbs,
-        pills: step.reqIncense
-          ? {
-              ...prev.pills,
-              lotusIncense: (prev.pills.lotusIncense ?? 0) - step.reqIncense,
-            }
-          : prev.pills,
-        insightPoints: prev.insightPoints + step.insightGain,
-        maidenQuests: {
-          ...prev.maidenQuests,
-          [companionId]: nextStage,
-        },
-        companions: prev.companions.map((c) => {
-          if (c.id !== companionId) return c;
-          const next: Companion = {
-            ...c,
-            affection: clampStat(c.affection + step.affGain),
-            trust: clampStat(c.trust + (step.trustGain ?? 0)),
-            awe: clampStat(c.awe + (step.aweGain ?? 0)),
-            corruption: clampStat(c.corruption + (step.corruptionGain ?? 0), -100, 100),
-            recruited: completed ? true : c.recruited,
-            staysInDomain: completed ? false : c.staysInDomain,
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          completed
-            ? `Maiden Quest Complete! ${comp.name} stepped out of her domain to join your Sect Party (+${step.insightGain} Dao Insight)!`
-            : `Completed "${step.title}" for ${comp.name} (+${step.insightGain} Dao Insight).`
-        ),
-      };
-    });
-  };
-
   const handleVisitDomain = (companionId: string) => {
     setChatError(null);
     setActiveChatId(companionId);
     setCurrentTab("companions");
-  };
-
-  const handleReapDomainBenefit = (realmId: string) => {
-    const now = Date.now();
-    const target = REALM_TARGETS.find((t) => t.id === realmId);
-    if (!target) return;
-    setGame((prev) => {
-      const rStatus = prev.realmStatus[realmId];
-      if (rStatus !== "allied" && rStatus !== "dominated") return prev;
-      if ((prev.domainBenefitCooldowns[realmId] ?? 0) > now) return prev;
-
-      sound.harvest();
-      const rates = calculateEconomyRates(prev);
-      const scale = rates.skillBonuses.domainBonusMult;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const cooldownMs = Math.max(
-        20000,
-        (90 - rates.skillBonuses.domainCooldownReductionSec) * 1000
-      );
-
-      const stonesGift = Math.round(target.rewardStones * 0.45 * scale);
-      const qiGift = Math.round(r.maxQi * 0.18 * scale);
-      const nextHerbs = { ...prev.herbs };
-      const nextPills = { ...prev.pills };
-      let extraText = "";
-
-      if (realmId === "azure_mist_valley") {
-        nextHerbs.grass += Math.round(4 * scale);
-        extraText = `+${Math.round(4 * scale)} Spirit Grass`;
-      } else if (realmId === "crimson_lotus_gorge") {
-        nextHerbs.orchid += Math.round(2 * scale);
-        nextPills.lotusIncense += 1;
-        extraText = `+${Math.round(2 * scale)} Blood Orchids, +1 Velvet Incense`;
-      } else if (realmId === "jade_merchant_city") {
-        extraText = `+${Math.round(10 * scale)} Court Influence`;
-      } else if (realmId === "emerald_bamboo_sanctuary") {
-        nextHerbs.lotus += Math.round(2 * scale);
-        nextPills.breakPill += 1;
-        extraText = `+${Math.round(2 * scale)} Jade Lotuses, +1 Breakthrough Elixir`;
-      } else if (realmId === "frostveil_domain") {
-        nextHerbs.lotus += Math.round(2 * scale);
-        extraText = `+${Math.round(2 * scale)} Jade Lotuses & Astral Qi`;
-      } else if (realmId === "ashen_blade_wastes") {
-        nextHerbs.orchid += Math.round(3 * scale);
-        nextPills.demonPill += 1;
-        extraText = `+${Math.round(3 * scale)} Orchids, +1 Blood-Marrow Pill`;
-      } else if (realmId === "velvet_abyss_citadel") {
-        nextPills.lotusIncense += 1;
-        nextPills.demonPill += 1;
-        extraText = "+1 Velvet Incense, +1 Blood-Marrow Pill";
-      } else {
-        nextPills.tribulationPill += 1;
-        extraText = "+1 Heaven-Defying Pill";
-      }
-
-      queueRewardBurst("stones", stonesGift, 0);
-      queueRewardBurst("qi", qiGift, 110);
-
-      return {
-        ...prev,
-        stones: prev.stones + stonesGift,
-        qi: Math.min(r.maxQi, prev.qi + qiGift),
-        herbs: nextHerbs,
-        pills: nextPills,
-        fame:
-          realmId === "jade_merchant_city"
-            ? { ...prev.fame, influence: prev.fame.influence + Math.round(10 * scale) }
-            : prev.fame,
-        domainBenefitCooldowns: {
-          ...prev.domainBenefitCooldowns,
-          [realmId]: now + cooldownMs,
-        },
-        companions: prev.companions.map((c) => {
-          if (c.id !== target.linkedCompanionId) return c;
-          const next = {
-            ...c,
-            affection: clampStat(c.affection + 3),
-            trust: clampStat(c.trust + 2),
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Visited ${target.rulerName}'s Domain Sanctuary (+${stonesGift} Stones, +${qiGift} Qi, ${extraText}).`
-        ),
-      };
-    });
   };
 
   const handleKissCompanion = (companionId: string) => {
@@ -3923,10 +1741,6 @@ export default function App() {
       next.romanceStage = computeRomanceStage(next);
       return next;
     });
-  };
-
-  const handleToggleAiFreshProse = () => {
-    setGame((prev) => ({ ...prev, aiFreshProse: !prev.aiFreshProse }));
   };
 
   const handleStartGathering = async (
@@ -4118,65 +1932,6 @@ export default function App() {
   const handleEndGathering = () => {
     setGatheringError(null);
     setGame((prev) => ({ ...prev, gathering: null }));
-  };
-
-  const handleGeneratePulse = () => {
-    sound.message();
-    setGame((prev) => {
-      const ev = generateSectPulseEvent(prev.companions, prev.day);
-      if (!ev) return prev;
-      return {
-        ...prev,
-        livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
-      };
-    });
-  };
-
-  const handleResolvePulse = (eventId: string, choice: SectPulseChoice) => {
-    sound.harvest();
-    setGame((prev) => {
-      const ev = prev.livingEvents.find((e) => e.id === eventId);
-      if (!ev || ev.resolved) return prev;
-      return {
-        ...prev,
-        stones: prev.stones + (choice.stones ?? 0),
-        righteous: prev.righteous + (choice.righteous ?? 0),
-        demon: prev.demon + (choice.demon ?? 0),
-        companions: prev.companions.map((c) => {
-          if (c.id !== ev.actorId && c.id !== ev.targetId) return c;
-          const isActor = c.id === ev.actorId;
-          let nextInter = c.interRomance;
-          if (choice.breakInterRomance) nextInter = undefined;
-          if (choice.deepenInterRomance && nextInter) {
-            nextInter = {
-              ...nextInter,
-              status: nextInter.status === "secret_crush" ? "courting" : "bonded",
-            };
-          }
-          const next = {
-            ...c,
-            affection: clampStat(
-              c.affection + (isActor ? choice.actorAff ?? 0 : choice.targetAff ?? 0)
-            ),
-            trust: clampStat(
-              c.trust + (isActor ? choice.actorTrust ?? 0 : choice.targetTrust ?? 0)
-            ),
-            jealousy: clampStat(
-              c.jealousy + (isActor ? choice.actorJeal ?? 0 : choice.targetJeal ?? 0)
-            ),
-            interRomance: nextInter,
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        livingEvents: prev.livingEvents.map((e) =>
-          e.id === eventId
-            ? { ...e, resolved: true, resolutionText: choice.outcomeText }
-            : e
-        ),
-        log: appendLog(prev.log, prev.day, `${ev.title}: ${choice.outcomeText}`),
-      };
-    });
   };
 
   const handleSelectDialogueOption = async (
@@ -4622,19 +2377,6 @@ export default function App() {
     }
   };
 
-  const handleImportSave = (rawJson: string): { ok: boolean; error?: string } => {
-    try {
-      const parsed = JSON.parse(rawJson);
-      if (!parsed || typeof parsed !== "object") {
-        return { ok: false, error: "Invalid JSON save object." };
-      }
-      setGame(normalizeState(parsed));
-      return { ok: true };
-    } catch {
-      return { ok: false, error: "Could not parse backup text. Verify the full JSON string." };
-    }
-  };
-
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
     const cleanName = name.trim().slice(0, 28) || "Gu Changge";
     const origin = ORIGINS.find((o) => o.id === originId) ?? ORIGINS[0];
@@ -4698,49 +2440,10 @@ export default function App() {
     }
   };
 
-  const handleEquipCostume = (costumeId: string) => {
-    const costume = COSTUMES.find((c) => c.id === costumeId);
-    if (!costume) return;
-    sound.harvest();
-    setGame((prev) => {
-      const alreadyUnlocked = prev.protagonist.unlockedCostumes.includes(costumeId);
-      const eligible = isCostumeEligible(costumeId, prev);
-      if (!alreadyUnlocked && !eligible) return prev;
-      const nextUnlocked = alreadyUnlocked
-        ? prev.protagonist.unlockedCostumes
-        : [...prev.protagonist.unlockedCostumes, costumeId];
-      return {
-        ...prev,
-        protagonist: {
-          ...prev.protagonist,
-          equippedCostumeId: costumeId,
-          unlockedCostumes: nextUnlocked,
-        },
-        log: appendLog(
-          prev.log,
-          prev.day,
-          alreadyUnlocked
-            ? `Changed vestments to ${costume.name}.`
-            : `Unlocked & donned ${costume.name}!`
-        ),
-      };
-    });
-  };
-
-  const handleSelectPose = (poseId: ProtagonistPoseId) => {
-    sound.harvest();
-    setGame((prev) => ({
-      ...prev,
-      protagonist: {
-        ...prev.protagonist,
-        poseId,
-      },
-    }));
-  };
-
   const handleResetSave = () => {
     try {
       localStorage.removeItem(SAVE_STORAGE_KEY);
+      localStorage.removeItem(`${SAVE_STORAGE_KEY}_backup`);
     } catch {
       // Ignore storage errors
     }
@@ -5103,361 +2806,6 @@ export default function App() {
   };
 
   // --- Melvor / Realm Idle Gathering, Forging, Scribing & Samsara ---
-  const handleStartGather = (nodeId: string) => {
-    const node = GATHERING_NODES.find((n) => n.id === nodeId);
-    if (!node) return;
-    sound.meditate();
-    setGame((prev) => ({
-      ...prev,
-      activeTask: { kind: "gather", nodeId, progressMs: 0 },
-      log: appendLog(prev.log, prev.day, `Started idle gathering at ${node.name}.`),
-    }));
-  };
-
-  const handleStopGather = () => {
-    setGame((prev) => ({
-      ...prev,
-      activeTask: null,
-    }));
-  };
-
-  const handleAssignSteward = (
-    station: StewardStationId,
-    companionId: string | null
-  ) => {
-    sound.harvest();
-    setGame((prev) => {
-      const nextStewards = { ...prev.stewards };
-      if (companionId) {
-        (Object.keys(nextStewards) as StewardStationId[]).forEach((k) => {
-          if (nextStewards[k] === companionId) delete nextStewards[k];
-        });
-        nextStewards[station] = companionId;
-      } else {
-        delete nextStewards[station];
-      }
-      return {
-        ...prev,
-        stewards: nextStewards,
-      };
-    });
-  };
-
-  const handleForgeItem = (recipeId: string) => {
-    const recipe = FORGE_RECIPES.find((r) => r.id === recipeId);
-    if (!recipe) return;
-    setGame((prev) => {
-      if (getJob(prev, "forge")) return prev;
-      if (recipe.cityExclusive && !prev.unlockedRecipes.includes(recipe.id)) {
-        return prev;
-      }
-      const forgeLvl = prev.buildings.artifact_forge ?? 0;
-      const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
-      if (forgeLvl < recipe.minForgeLevel || skillLvl < recipe.reqSkillLevel) {
-        return prev;
-      }
-      if (prev.stones < recipe.costStones) return prev;
-      const hasMats = Object.entries(recipe.materials).every(
-        ([k, amt]) => (prev.resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-      );
-      if (!hasMats) return prev;
-
-      const nextResources = { ...prev.resources };
-      Object.entries(recipe.materials).forEach(([k, amt]) => {
-        nextResources[k as ResourceKey] -= amt ?? 0;
-      });
-      sound.meditate();
-      const job = createJob(
-        "forge",
-        recipe.id,
-        recipe.name,
-        forgeDurationMs(recipe.minForgeLevel, forgeLvl)
-      );
-      return {
-        ...prev,
-        stones: prev.stones - recipe.costStones,
-        resources: nextResources,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `The forge fires roar: crafting ${recipe.name}.`),
-      };
-    });
-  };
-
-  const handleEquipProtagonist = (slot: EquipSlot, uid: string | null) => {
-    sound.harvest();
-    setGame((prev) => {
-      const nextProtoGear = { ...prev.protagonistGear };
-      const nextCompGear = { ...prev.companionGear };
-      if (uid) {
-        // Unequip from any companion holding it first
-        Object.keys(nextCompGear).forEach((cid) => {
-          if (nextCompGear[cid]?.[slot] === uid) {
-            nextCompGear[cid] = { ...nextCompGear[cid], [slot]: undefined };
-          }
-        });
-        nextProtoGear[slot] = uid;
-      } else {
-        delete nextProtoGear[slot];
-      }
-      return {
-        ...prev,
-        protagonistGear: nextProtoGear,
-        companionGear: nextCompGear,
-      };
-    });
-  };
-
-  const handleEquipCompanion = (
-    companionId: string,
-    slot: EquipSlot,
-    uid: string | null
-  ) => {
-    sound.harvest();
-    setGame((prev) => {
-      const nextProtoGear = { ...prev.protagonistGear };
-      const nextCompGear = { ...prev.companionGear };
-      let favoredMsg = "";
-      let nextCompanions = prev.companions;
-
-      if (uid) {
-        if (nextProtoGear[slot] === uid) delete nextProtoGear[slot];
-        Object.keys(nextCompGear).forEach((cid) => {
-          if (nextCompGear[cid]?.[slot] === uid) {
-            nextCompGear[cid] = { ...nextCompGear[cid], [slot]: undefined };
-          }
-        });
-        nextCompGear[companionId] = {
-          ...(nextCompGear[companionId] ?? {}),
-          [slot]: uid,
-        };
-
-        const item = prev.inventoryGear.find((g) => g.uid === uid);
-        const comp = prev.companions.find((c) => c.id === companionId);
-        if (item && comp && isCompanionFavoredGear(comp, item)) {
-          favoredMsg = ` (${comp.name} delights in this favored gear: +2 Affection!)`;
-          nextCompanions = prev.companions.map((c) => {
-            if (c.id !== companionId) return c;
-            const updated = { ...c, affection: clampStat(c.affection + 2) };
-            updated.romanceStage = computeRomanceStage(updated);
-            return updated;
-          });
-        }
-      } else if (nextCompGear[companionId]) {
-        nextCompGear[companionId] = {
-          ...nextCompGear[companionId],
-          [slot]: undefined,
-        };
-      }
-
-      return {
-        ...prev,
-        protagonistGear: nextProtoGear,
-        companionGear: nextCompGear,
-        companions: nextCompanions,
-        log: favoredMsg
-          ? appendLog(prev.log, prev.day, `Equipped gear${favoredMsg}`)
-          : prev.log,
-      };
-    });
-  };
-
-  const handleTemperGear = (uid: string) => {
-    setGame((prev) => {
-      const item = prev.inventoryGear.find((g) => g.uid === uid);
-      if (!item || item.temperLevel >= 10) return prev;
-      const essenceCost = (item.temperLevel + 1) * 2;
-      const stoneCost = (item.temperLevel + 1) * 25;
-      if (
-        (prev.resources.refining_essence ?? 0) < essenceCost ||
-        prev.stones < stoneCost
-      ) {
-        return prev;
-      }
-      sound.harvest();
-      return {
-        ...prev,
-        stones: prev.stones - stoneCost,
-        resources: {
-          ...prev.resources,
-          refining_essence: prev.resources.refining_essence - essenceCost,
-        },
-        inventoryGear: prev.inventoryGear.map((g) =>
-          g.uid === uid ? { ...g, temperLevel: g.temperLevel + 1 } : g
-        ),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tempered ${item.name} to +${item.temperLevel + 1}!`
-        ),
-      };
-    });
-  };
-
-  const handleSalvageGear = (uid: string) => {
-    setGame((prev) => {
-      const item = prev.inventoryGear.find((g) => g.uid === uid);
-      if (!item) return prev;
-      const yieldEssence = getGearSalvageEssence(item);
-      sound.harvest();
-      return {
-        ...prev,
-        resources: {
-          ...prev.resources,
-          refining_essence: (prev.resources.refining_essence ?? 0) + yieldEssence,
-        },
-        inventoryGear: prev.inventoryGear.filter((g) => g.uid !== uid),
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Salvaged ${item.name} into +${yieldEssence} Refining Essence.`
-        ),
-      };
-    });
-  };
-
-  const handleScribeScroll = (key: ScrollKey) => {
-    const recipe = SCROLL_RECIPES.find((s) => s.key === key);
-    if (!recipe) return;
-    setGame((prev) => {
-      if (getJob(prev, "scribe")) return prev;
-      const workshopLvl = prev.buildings.talisman_pavilion ?? 0;
-      const skillLvl = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
-      if (workshopLvl < recipe.minWorkshopLevel || skillLvl < recipe.reqSkillLevel) {
-        return prev;
-      }
-      if (prev.stones < recipe.costStones) return prev;
-      const hasMats = Object.entries(recipe.materials).every(
-        ([k, amt]) => (prev.resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-      );
-      if (!hasMats) return prev;
-
-      const saveMats = Math.random() < workshopLvl * 0.05;
-      const nextResources = { ...prev.resources };
-      if (!saveMats) {
-        Object.entries(recipe.materials).forEach(([k, amt]) => {
-          nextResources[k as ResourceKey] -= amt ?? 0;
-        });
-      }
-      sound.meditate();
-      const job = createJob(
-        "scribe",
-        key,
-        recipe.name,
-        scribeDurationMs(recipe.minWorkshopLevel, workshopLvl)
-      );
-      return {
-        ...prev,
-        stones: prev.stones - recipe.costStones,
-        resources: nextResources,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Began scribing ${recipe.name}${saveMats ? " (Materials Preserved!)" : ""}.`
-        ),
-      };
-    });
-  };
-
-  const handleUseUtilityScroll = (key: ScrollKey, companionId?: string) => {
-    setGame((prev) => {
-      if ((prev.scrolls[key] ?? 0) <= 0) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      sound.breakthrough();
-
-      if (key === "breakTalisman") {
-        return {
-          ...prev,
-          scrolls: { ...prev.scrolls, breakTalisman: prev.scrolls.breakTalisman - 1 },
-          breakBonus: prev.breakBonus + 16,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Activated Heaven-Stabilizing Ward (+16% Breakthrough Chance)."
-          ),
-        };
-      }
-      if (key === "spiritArrayScroll") {
-        const qiGain = Math.ceil(r.maxQi * 0.4);
-        queueRewardBurst("qi", qiGain, 0);
-        queueRewardBurst("insight", 1, 110);
-        return {
-          ...prev,
-          scrolls: {
-            ...prev.scrolls,
-            spiritArrayScroll: prev.scrolls.spiritArrayScroll - 1,
-          },
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          insightPoints: prev.insightPoints + 1,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            `Unfurled Spirit-Gathering Array (+${qiGain} Qi, +1 Dao Insight).`
-          ),
-        };
-      }
-      if (key === "companionManual" && companionId) {
-        const target = prev.companions.find((c) => c.id === companionId);
-        if (!target) return prev;
-        return {
-          ...prev,
-          scrolls: {
-            ...prev.scrolls,
-            companionManual: prev.scrolls.companionManual - 1,
-          },
-          companions: prev.companions.map((c) => {
-            if (c.id !== companionId) return c;
-            const next = {
-              ...c,
-              level: c.level + 1,
-              affection: clampStat(c.affection + 6),
-              trust: clampStat(c.trust + 5),
-            };
-            next.romanceStage = computeRomanceStage(next);
-            return next;
-          }),
-          log: appendLog(
-            prev.log,
-            prev.day,
-            `Bestowed Dao-Heart Manual on ${target.name} (+1 Level, +6 Affection, +5 Trust).`
-          ),
-        };
-      }
-      return prev;
-    });
-  };
-
-  const handleTriggerSamsara = (heirloomUid?: string) => {
-    setGame((prev) => {
-      if (prev.realmIndex < 7) return prev;
-      const marksEarned = Math.max(1, prev.realmIndex - 6);
-      const heirloom = heirloomUid
-        ? prev.inventoryGear.find((g) => g.uid === heirloomUid) ?? null
-        : null;
-      const fresh = defaultState();
-      sound.breakthrough();
-
-      return {
-        ...fresh,
-        protagonist: prev.protagonist,
-        skillXp: prev.skillXp,
-        discoveredIds: prev.discoveredIds,
-        resources: createInitialResources(),
-        scrolls: createInitialScrolls(),
-        inventoryGear: heirloom ? [heirloom] : [],
-        protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
-        samsaraCount: prev.samsaraCount + 1,
-        daoMarks: prev.daoMarks + marksEarned,
-        insightPoints: 3 + marksEarned,
-        log: [
-          `Entered Samsara Cycle ${prev.samsaraCount + 2}! Carried over +${marksEarned} Dao Marks${
-            heirloom ? ` and heirloom ${heirloom.name}` : ""
-          }.`,
-        ],
-      };
-    });
-  };
-
   const navItems: { id: TabId; label: string; icon: typeof Flame }[] = [
     { id: "cultivate", label: "Cultivate", icon: Flame },
     { id: "character", label: "Character", icon: UserRound },
@@ -5466,7 +2814,38 @@ export default function App() {
     { id: "companions", label: "Companions", icon: HeartHandshake },
   ];
 
-  const renderStatusPanel = (compact: boolean) => (
+  // Status bar + "Next" row are one slim bar on action screens (less scrolling before content).
+  const statusShown =
+    currentTab === "cultivate" || currentTab === "expeditions" || currentTab === "companions";
+  const compassVisible = (Boolean(game.tourDismissed) ||
+              (game.realmIndex >= 1 &&
+                ((game.buildings.grand_gate ?? 0) >= 1 ||
+                  Object.values(game.buildings).reduce((a, b) => a + b, 0) >= 3 ||
+                  Boolean(game.activeTask)) &&
+                ((game.counters?.brewed ?? 0) >= 1 ||
+                  (game.counters?.forged ?? 0) >= 1 ||
+                  game.inventoryGear.length >= 1) &&
+                game.companions.some((c) => c.recruited) &&
+                ((game.counters?.groves ?? 0) >= 1 ||
+                  game.conqueredRealms.length >= 1)));
+  const renderCompass = (embedded: boolean) => (
+    <ActionCompassStrip
+      game={game}
+      embedded={embedded}
+      onJump={handleActionJump}
+      onBreakthrough={handleBreakthrough}
+      onOpenLatestDispatch={() => {
+        const latest = game.pendingDispatches[0];
+        if (latest) {
+          setActiveDispatch(latest);
+        } else {
+          handleTriggerManualDispatch();
+        }
+      }}
+    />
+  );
+
+  const renderStatusPanel = (compact: boolean, extra?: React.ReactNode) => (
     <StatusPanel
       realm={realm}
       realmIndex={game.realmIndex}
@@ -5509,7 +2888,9 @@ export default function App() {
       onOpenCreator={() => setCreatorOpen(true)}
       onOpenForge={() => handleActionJump("sect", "forge")}
       compact={compact}
-    />
+    >
+      {extra}
+    </StatusPanel>
   );
 
   const activeDialogueCompanion =
@@ -5588,32 +2969,18 @@ export default function App() {
       {/* Main Responsive Workspace */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-4 sm:px-6 md:pb-8 lg:pt-6">
         {offlineGainNotice && (
-          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] px-4 py-3 text-xs text-[#145c42]">
-            <div>
-              <span className="font-semibold text-[#1b7a58]">
-                Idle Cultivation ({offlineGainNotice.elapsedText} away):
-              </span>{" "}
-              You refined{" "}
-              <span className="font-mono font-semibold tabular-nums text-[#221d18]">
-                +{offlineGainNotice.qiGained.toLocaleString()} Qi
-              </span>{" "}
-              and{" "}
-              <span className="font-mono font-semibold tabular-nums text-[#a46a10]">
-                +{offlineGainNotice.stonesGained.toLocaleString()} Spirit Stones
-              </span>
-              {offlineGainNotice.combatSummary
-                ? ` · ${offlineGainNotice.combatSummary}`
-                : "."}
-            </div>
-            <button
-              type="button"
-              onClick={() => setOfflineGainNotice(null)}
-              aria-label="Dismiss offline summary"
-              className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg text-[#1b7a58] hover:bg-[#d2eadd]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+          <AwaySummaryCard
+            summary={offlineGainNotice}
+            onDismiss={() => setOfflineGainNotice(null)}
+            onHarvest={() => {
+              setOfflineGainNotice(null);
+              handleActionJump("sect", "farm");
+            }}
+            onCollectMissions={() => {
+              setOfflineGainNotice(null);
+              handleActionJump("expeditions", "training");
+            }}
+          />
         )}
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
@@ -5621,10 +2988,8 @@ export default function App() {
           <div className="space-y-4 lg:col-span-8">
             {/* Character status: compact strip on action screens, full card lives in Character > Profile.
                 Not shown on Sect & Garden (Phase 1 declutter). */}
-            {(currentTab === "cultivate" ||
-              currentTab === "expeditions" ||
-              currentTab === "companions") &&
-              renderStatusPanel(true)}
+            {statusShown &&
+              renderStatusPanel(true, compassVisible ? renderCompass(true) : null)}
 
             {currentTab !== "expeditions" && game.activeCombat && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#deb1b7] bg-[#fae9ec] px-3.5 py-2 text-xs shadow-sm">
@@ -5700,31 +3065,7 @@ export default function App() {
               onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
             />
 
-            {(Boolean(game.tourDismissed) ||
-              (game.realmIndex >= 1 &&
-                ((game.buildings.grand_gate ?? 0) >= 1 ||
-                  Object.values(game.buildings).reduce((a, b) => a + b, 0) >= 3 ||
-                  Boolean(game.activeTask)) &&
-                ((game.counters?.brewed ?? 0) >= 1 ||
-                  (game.counters?.forged ?? 0) >= 1 ||
-                  game.inventoryGear.length >= 1) &&
-                game.companions.some((c) => c.recruited) &&
-                ((game.counters?.groves ?? 0) >= 1 ||
-                  game.conqueredRealms.length >= 1))) && (
-              <ActionCompassStrip
-                game={game}
-                onJump={handleActionJump}
-                onBreakthrough={handleBreakthrough}
-                onOpenLatestDispatch={() => {
-                  const latest = game.pendingDispatches[0];
-                  if (latest) {
-                    setActiveDispatch(latest);
-                  } else {
-                    handleTriggerManualDispatch();
-                  }
-                }}
-              />
-            )}
+            {!statusShown && compassVisible && renderCompass(false)}
 
             {storyFlash && (
               <section className="anim-panel-enter flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-4 py-3 shadow-sm">

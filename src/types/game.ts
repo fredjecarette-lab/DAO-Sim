@@ -54,6 +54,8 @@ export interface TechniqueDef {
   id: string;
   name: string;
   path: AlignmentType;
+  /** Display element (five phases). Purely cosmetic label for the technique card. */
+  element?: "Metal" | "Wood" | "Water" | "Fire" | "Earth";
   desc: string;
   unlockRealm: number;
   unlockTowerLevel: number;
@@ -821,6 +823,12 @@ export interface GameState {
   sectStyle: SectStyleId;
   activeTechniqueId: string;
   unlockedTechniques: string[];
+  /** Seconds spent cultivating with each technique (drives the mastery level shown on technique cards). */
+  techniqueMastery: Record<string, number>;
+  /** Companion chat input mode: tappable scripted options or free-typed AI chat. */
+  companionChatMode: "scripted" | "ai";
+  /** How many times each companion's chat has been opened; picks the rotating illustration. */
+  companionArtRotation: Record<string, number>;
   buildings: Record<string, number>;
   selectedSeed: CropKey;
   seeds: Record<CropKey, number>;

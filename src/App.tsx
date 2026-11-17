@@ -111,7 +111,10 @@ import {
 import { ChroniclePanel } from "./components/ChroniclePanel";
 import { SettingsModal } from "./components/SettingsModal";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
-import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
+import {
+  AiFollowUpChoice,
+  FullscreenDialogueModal,
+} from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
@@ -150,6 +153,13 @@ import {
   injuryDurationMs,
   scribeDurationMs,
 } from "./data/timedActions";
+
+/** Adds cultivation time to the active technique's mastery counter. */
+function addTechniqueMastery(prev: GameState, seconds: number): Record<string, number> {
+  const id = prev.activeTechniqueId;
+  const cur = prev.techniqueMastery ?? {};
+  return { ...cur, [id]: (cur[id] ?? 0) + seconds };
+}
 
 function clampStat(val: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, val));
@@ -495,6 +505,19 @@ export default function App() {
   } | null>(null);
 
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
+  const [companionPageId, setCompanionPageId] = useState<string | null>(null);
+
+  // Each time a companion's chat opens, advance their illustration rotation.
+  useEffect(() => {
+    if (!activeChatId) return;
+    setGame((prev) => ({
+      ...prev,
+      companionArtRotation: {
+        ...prev.companionArtRotation,
+        [activeChatId]: (prev.companionArtRotation?.[activeChatId] ?? 0) + 1,
+      },
+    }));
+  }, [activeChatId]);
   const [isSendingChat, setIsSendingChat] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
 
@@ -538,6 +561,7 @@ export default function App() {
             ...prev,
             qi: Math.min(r.maxQi, prev.qi + Math.max(0, qiGained)),
             stones: prev.stones + rawStones,
+            techniqueMastery: addTechniqueMastery(prev, cappedSec),
             lastTickAt: now,
           };
           return stepGatheringAndStewards(updated, cappedSec * 1000, false);
@@ -566,6 +590,7 @@ export default function App() {
           ...prev,
           qi: nextQi,
           stones: nextStones,
+          techniqueMastery: addTechniqueMastery(prev, 1),
           lastTickAt: Date.now(),
         };
         return completeFinishedJobs(
@@ -3592,6 +3617,119 @@ export default function App() {
     }));
   };
 
+  /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
+  const handleSendFreeChat = async (
+    companionId: string,
+    text: string
+  ): Promise<{ ok: boolean; followUps?: AiFollowUpChoice[] }> => {
+    const comp = game.companions.find((c) => c.id === companionId);
+    const message = text.trim().slice(0, 400);
+    if (!comp || !message || isSendingChat) return { ok: false };
+    setIsSendingChat(true);
+    setChatError(null);
+    try {
+      const response = await fetch("/api/companion/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          companion: comp,
+          otherCompanions: game.companions.filter((c) => c.id !== companionId),
+          tone: "charm",
+          gameState: {
+            realmName: realm.name,
+            publicTitle,
+            protagonistName: game.protagonist.name,
+            originName: economy.origin.name,
+            costumeName: economy.costume.name,
+            day: game.day,
+            righteous: game.righteous,
+            demon: game.demon,
+            renown: game.fame.renown,
+            dread: game.fame.dread,
+            influence: game.fame.influence,
+            storyFlags: game.storyFlags,
+            alignmentLabel: alignment.label,
+            recentLogs: game.log.slice(0, 5),
+          },
+          history: (game.chatHistory[companionId] ?? []).slice(-8),
+          message,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || typeof data.reply !== "string") {
+        const reason = typeof data.error === "string" ? data.error : `HTTP ${response.status}`;
+        setChatError(`AI chat is unavailable right now (${reason}). Try Scripted mode.`);
+        return { ok: false };
+      }
+
+      const d = (data.deltas ?? {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
+      const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0);
+      const deltas = {
+        affection: num(d.affection),
+        trust: num(d.trust),
+        awe: num(d.awe),
+        jealousy: comp.gender === "female" ? num(d.jealousy) : 0,
+        corruption: num(d.corruption),
+      };
+      const affLabel = comp.gender === "male" ? "Brotherhood" : "Affection";
+      const statParts: string[] = [];
+      const fmt = (v: number, label: string) => {
+        if (v) statParts.push(`${v > 0 ? "+" : ""}${v} ${label}`);
+      };
+      fmt(deltas.affection, affLabel);
+      fmt(deltas.trust, "Trust");
+      fmt(deltas.awe, "Awe");
+      fmt(deltas.jealousy, "Jealousy");
+      fmt(deltas.corruption, "Corruption");
+
+      const now = Date.now();
+      const userMsg: ChatMessage = { id: `u_${now}`, role: "user", text: message, timestamp: now };
+      const replyText = data.reply.trim() || "A quiet pause settles beneath the lantern light.";
+      const thought = typeof data.innerThought === "string" ? data.innerThought.trim() : "";
+      const replyMsg: ChatMessage = {
+        id: `c_${now + 1}`,
+        role: "companion",
+        text: replyText,
+        innerThought: thought || undefined,
+        timestamp: now + 1,
+        statSummary: statParts.length > 0 ? statParts.join(" · ") : undefined,
+      };
+      sound.message();
+      setGame((prev) => ({
+        ...prev,
+        companions: prev.companions.map((c) => {
+          if (c.id !== companionId) return c;
+          const next = {
+            ...c,
+            affection: clampStat(c.affection + deltas.affection),
+            trust: clampStat(c.trust + deltas.trust),
+            awe: clampStat(c.awe + deltas.awe),
+            jealousy: clampStat(c.jealousy + deltas.jealousy),
+            corruption: clampStat(c.corruption + deltas.corruption, -100, 100),
+            lastThought: thought || c.lastThought,
+          };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        }),
+        counters: { ...prev.counters, chats: (prev.counters?.chats ?? 0) + 1 },
+        dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
+        chatHistory: {
+          ...prev.chatHistory,
+          [companionId]: [...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg],
+        },
+      }));
+      const followUps: AiFollowUpChoice[] = Array.isArray(data.followUpChoices)
+        ? data.followUpChoices.slice(0, 3)
+        : [];
+      return { ok: true, followUps };
+    } catch {
+      setChatError("Could not reach the AI. Check your connection or use Scripted mode.");
+      return { ok: false };
+    } finally {
+      setIsSendingChat(false);
+    }
+  };
+
   const handleImportSave = (rawJson: string): { ok: boolean; error?: string } => {
     try {
       const parsed = JSON.parse(rawJson);
@@ -4704,6 +4842,7 @@ export default function App() {
                 boughtInsight={game.boughtInsight}
                 skills={game.skills}
                 activeTechniqueId={game.activeTechniqueId}
+                techniqueMastery={game.techniqueMastery}
                 scriptureTowerLevel={game.buildings.scripture_tower ?? 0}
                 onSelectTechnique={handleSelectTechnique}
                 onTemperMeridian={handleTemperMeridian}
@@ -4861,6 +5000,10 @@ export default function App() {
                 onGeneratePulse={handleGeneratePulse}
                 onResolvePulse={handleResolvePulse}
                 onEquipCompanionGear={handleEquipCompanion}
+                openCompanionId={companionPageId}
+                onOpenCompanion={setCompanionPageId}
+                onTriggerMilestone={handleTriggerMilestone}
+                onReplayMilestone={handleReplayMilestone}
               />
             )}
 
@@ -4944,23 +5087,31 @@ export default function App() {
 
       {activeDialogueCompanion && (
         <FullscreenDialogueModal
+          key={activeDialogueCompanion.id}
           companion={activeDialogueCompanion}
           gameState={game}
-          playerPower={economy.playerPower}
           alignment={alignment}
-          protagonistCostume={economy.costume}
           messages={game.chatHistory[activeDialogueCompanion.id] ?? []}
           isSendingChat={isSendingChat}
           chatError={chatError}
+          artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
+          chatMode={game.companionChatMode}
+          onChangeChatMode={(mode) => {
+            setChatError(null);
+            setGame((prev) => ({ ...prev, companionChatMode: mode }));
+          }}
           onClose={() => setActiveChatId(null)}
+          onOpenProfile={(cid) => {
+            setActiveChatId(null);
+            setCompanionPageId(cid);
+            setCompSubTab("roster");
+            setCurrentTab("companions");
+          }}
           onSelectDialogueOption={handleSelectDialogueOption}
+          onSendFreeMessage={handleSendFreeChat}
           onTriggerMilestone={handleTriggerMilestone}
-          onReplayMilestone={handleReplayMilestone}
-          onKissCompanion={handleKissCompanion}
-          onFadeToBlackTryst={handleFadeToBlackTryst}
           onToggleAiFreshProse={handleToggleAiFreshProse}
           onClearChat={handleClearChat}
-          onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
         />
       )}
 

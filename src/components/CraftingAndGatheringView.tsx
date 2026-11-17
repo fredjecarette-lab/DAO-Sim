@@ -398,6 +398,8 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
 };
 
 interface ForgePanelProps {
+  /** True while this station already has a timed job running. */
+  busy?: boolean;
   stones: number;
   forgeBuildingLevel: number;
   skillXp: Record<IdleSkillId, number>;
@@ -419,6 +421,7 @@ interface ForgePanelProps {
 }
 
 export const ForgePanel: React.FC<ForgePanelProps> = ({
+  busy = false,
   stones,
   forgeBuildingLevel,
   skillXp,
@@ -671,7 +674,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
             );
             const stonesOk = stones >= recipe.costStones;
-            const canCraft = houseOk && skillOk && matsOk && stonesOk;
+            const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
 
             return (
               <div
@@ -735,7 +738,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                 >
                   <Hammer className="h-3.5 w-3.5" />
                   <span>
-                    {!houseOk
+                    {busy
+                      ? "Forge busy"
+                      : !houseOk
                       ? `Needs Forge Hall Lv.${recipe.minForgeLevel}`
                       : !skillOk
                       ? `Needs Forging Lv.${recipe.reqSkillLevel}`
@@ -857,6 +862,8 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
 };
 
 interface ScrollsPanelProps {
+  /** True while this station already has a timed job running. */
+  busy?: boolean;
   stones: number;
   workshopBuildingLevel: number;
   skillXp: Record<IdleSkillId, number>;
@@ -870,6 +877,7 @@ interface ScrollsPanelProps {
 }
 
 export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
+  busy = false,
   stones,
   workshopBuildingLevel,
   skillXp,
@@ -973,7 +981,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
             ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
           );
           const stonesOk = stones >= recipe.costStones;
-          const canCraft = houseOk && skillOk && matsOk && stonesOk;
+          const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
           const count = scrolls[recipe.key] ?? 0;
 
           return (
@@ -1056,7 +1064,9 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>
-                      {!houseOk
+                      {busy
+                        ? "Desk busy"
+                        : !houseOk
                         ? `Workshop Lv.${recipe.minWorkshopLevel}`
                         : !skillOk
                         ? `Scribing Lv.${recipe.reqSkillLevel}`

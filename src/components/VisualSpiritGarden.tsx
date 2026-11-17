@@ -305,7 +305,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               className="flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Droplets className="h-3.5 w-3.5" />
-              <span>Water Growing ({unwateredCount})</span>
+              <span>Tend Garden ({unwateredCount})</span>
             </button>
 
             <button
@@ -520,7 +520,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                       : ready
                       ? "Harvest Ready!"
                       : `${CROPS[plot.crop].name.split(" ").pop()} · ${remSec}s${
-                          plot.watered ? "" : " (Water)"
+                          plot.watered ? " ✓" : " (Tend)"
                         }`}
                   </div>
                 </button>

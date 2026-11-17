@@ -15,6 +15,8 @@ import {
 } from "../types/game";
 import { InteractiveSectMap, BUILDING_ART } from "./InteractiveSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
+import { JobProgressCard } from "./JobProgressCard";
+import { JobStation, TimedJob } from "../data/timedActions";
 import {
   CompendiumAndSamsaraPanel,
   ForgePanel,
@@ -51,6 +53,10 @@ interface SectAndAlchemyViewProps {
   gatherSpeedMult: number;
   subView?: SectSubView;
   onChangeSubView?: (view: SectSubView) => void;
+  /** Running timed actions (brew / forge / scribe / build). */
+  jobs: TimedJob[];
+  /** Opens the station's minigame (active mode bonus). */
+  onFocusJob: (station: JobStation) => void;
   onChangeSectStyle: (style: SectStyleId) => void;
   onUpgradeBuilding: (buildingId: string) => void;
   onSelectSeed: (key: CropKey) => void;
@@ -125,6 +131,8 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
   gatherSpeedMult,
   subView: controlledSubView,
   onChangeSubView,
+  jobs,
+  onFocusJob,
   onChangeSectStyle,
   onUpgradeBuilding,
   onSelectSeed,
@@ -154,6 +162,9 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
   const [alchemyImgError, setAlchemyImgError] = useState(false);
 
   const alchemyLevel = buildings.alchemy_hall ?? 0;
+  const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
+  const buildBusy = Boolean(jobFor("build"));
+  const alchemyBusy = Boolean(jobFor("alchemy"));
   const totalBuildingLevels = Object.values(buildings).reduce((a, b) => a + b, 0);
   const allCommissions = getActiveBondCommissions(game, playerPower);
   const alchemyCommissions = allCommissions.filter((c) => c.category === "alchemy");
@@ -200,7 +211,14 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
           <div className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2 text-xs text-[#5c5243]">
             <strong className="text-[#a46a10]">Sect Map:</strong> Upgrade houses to boost passive Spirit Stones/s, unlock higher Forge/Alchemy/Scroll recipes, and draw Gate Visitors.
           </div>
+          <JobProgressCard
+            station="build"
+            job={jobFor("build")}
+            idleHint="Pick a building on the map to construct or upgrade it. Workers build one at a time."
+            onFocus={onFocusJob}
+          />
           <InteractiveSectMap
+            buildBusy={buildBusy}
             sectStyle={sectStyle}
             buildings={buildings}
             stones={stones}
@@ -224,7 +242,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
                 const lvl = buildings[b.id] ?? 0;
                 const isMax = lvl >= b.maxLevel;
                 const cost = Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
-                const affordable = stones >= cost && !isMax;
+                const affordable = stones >= cost && !isMax && !buildBusy;
                 const art = BUILDING_ART[b.id] ?? BUILDING_ART.spirit_vein;
 
                 return (
@@ -273,7 +291,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
       {subView === "farm" && (
         <div className="space-y-3">
           <div className="rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] px-3.5 py-2 text-xs text-[#33463c]">
-            <strong className="text-[#145c42]">Spirit Garden:</strong> Plant seeds and water plots to harvest Spirit Herbs used in Alchemy to brew Healing Pills, Breakthrough Elixirs, and Companion Gifts.
+            <strong className="text-[#145c42]">Spirit Garden:</strong> Plots grow on their own. Tend them (minigame) for faster growth and bonus herbs.
           </div>
           <VisualSpiritGarden
           herbTerraceLevel={buildings.herb_terrace ?? 0}
@@ -297,6 +315,12 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
           <div className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] px-3.5 py-2 text-xs text-[#492f75]">
             <strong className="text-[#492f75]">Alchemy Cauldron:</strong> Brew Garden herbs into Qi Pills (battle heals &amp; companion gifts), Foundation Elixirs (+breakthrough odds), and Lotus Incense (bond boosts).
           </div>
+          <JobProgressCard
+            station="alchemy"
+            job={jobFor("alchemy")}
+            idleHint="Brew a pill below. Each brew takes time and finishes even while you're away."
+            onFocus={onFocusJob}
+          />
           <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
             <div className="relative h-44 w-full sm:h-48">
               {!alchemyImgError ? (
@@ -403,6 +427,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
                 const unlocked = alchemyLevel >= pill.minAlchemyLevel;
                 const canBrew =
                   unlocked &&
+                  !alchemyBusy &&
                   (Object.entries(pill.recipe) as [CropKey, number][]).every(
                     ([cropKey, req]) => herbs[cropKey] >= req
                   );
@@ -494,7 +519,15 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
       )}
 
       {subView === "forge" && (
+        <div className="space-y-4">
+        <JobProgressCard
+          station="forge"
+          job={jobFor("forge")}
+          idleHint="Choose a recipe below. Forging takes time and finishes even while you're away."
+          onFocus={onFocusJob}
+        />
         <ForgePanel
+          busy={Boolean(jobFor("forge"))}
           stones={stones}
           forgeBuildingLevel={buildings.artifact_forge ?? 0}
           skillXp={game.skillXp}
@@ -514,10 +547,19 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
           onTemperGear={onTemperGear}
           onSalvageGear={onSalvageGear}
         />
+        </div>
       )}
 
       {subView === "scrolls" && (
+        <div className="space-y-4">
+        <JobProgressCard
+          station="scribe"
+          job={jobFor("scribe")}
+          idleHint="Scribe a talisman below. Scribing takes time and finishes even while you're away."
+          onFocus={onFocusJob}
+        />
         <ScrollsPanel
+          busy={Boolean(jobFor("scribe"))}
           stones={stones}
           workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
           skillXp={game.skillXp}
@@ -529,6 +571,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = ({
           onScribeScroll={onScribeScroll}
           onUseUtilityScroll={onUseUtilityScroll}
         />
+        </div>
       )}
 
       {subView === "compendium" && (

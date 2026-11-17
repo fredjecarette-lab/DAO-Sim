@@ -48,6 +48,8 @@ export {
   getFlagDisplayName,
 } from "./guidedDialogue";
 
+import { ACTION_TUNING } from "./timedActions";
+
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
 
 export const SECT_VILLAGE_IMAGE =
@@ -1461,6 +1463,8 @@ export function defaultState(): GameState {
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     tourDismissed: false,
+    jobs: [],
+    injuryUntil: 0,
     lastTickAt: Date.now(),
   };
 }
@@ -1623,6 +1627,8 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     tourDismissed: Boolean(parsed.tourDismissed ?? false),
+    jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
+    injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
   };
 }
@@ -1782,7 +1788,7 @@ export function calculateEconomyRates(state: GameState) {
     { power: 0, qiPerSecBonus: 0, spoilsPct: 0 }
   );
 
-  const qiPerSec =
+  const qiPerSecRaw =
     (realm.passiveQi *
       tech.qiPerSecMult *
       veinMult *
@@ -1797,6 +1803,8 @@ export function calculateEconomyRates(state: GameState) {
       samsaraQiMult) +
     protoGearBonus.qiPerSecBonus +
     partyGearAggregate.qiPerSecBonus;
+  const injuryMult = (state.injuryUntil ?? 0) > Date.now() ? ACTION_TUNING.injuryQiMult : 1;
+  const qiPerSec = qiPerSecRaw * injuryMult;
 
   const tapQi = Math.round(
     (realm.baseGain *
@@ -1806,7 +1814,8 @@ export function calculateEconomyRates(state: GameState) {
       costume.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
-      samsaraQiMult
+      samsaraQiMult *
+      injuryMult
   );
 
   const realmTributePerSec = REALM_TARGETS.reduce(

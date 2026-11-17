@@ -31,6 +31,7 @@ import {
   StoryDispatchEvent,
 } from "../types/game";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
+import { formatDuration } from "../data/timedActions";
 
 const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.jpg";
 
@@ -137,6 +138,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   ).length;
   const allClaimed = dailyQuests.every((q) => q.claimed);
   const domainQiPct = Math.round((domainQiMult - 1) * 100);
+  const injuryLeftMs = Math.max(0, (gameState.injuryUntil ?? 0) - Date.now());
 
   // Story Chapter state
   const currentChapter =
@@ -327,6 +329,41 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </p>
               )}
 
+              {/* Idle cultivation progress (runs in the background and offline) */}
+              <div className="mb-3">
+                <div className="mb-1 flex items-center justify-between text-[11px] text-[#5c5243]">
+                  <span>
+                    Idle cultivation{" "}
+                    <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
+                      +{qiPerSec.toFixed(1)} Qi/s
+                    </span>
+                  </span>
+                  <span className="font-mono tabular-nums">
+                    {qi >= realm.maxQi
+                      ? "Qi full"
+                      : qiPerSec > 0
+                      ? `Full in ${formatDuration(((realm.maxQi - qi) / qiPerSec) * 1000)}`
+                      : ""}
+                  </span>
+                </div>
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#36a67d] transition-[width] duration-500"
+                    style={{ width: `${Math.min(100, (qi / realm.maxQi) * 100)}%` }}
+                  />
+                </div>
+              </div>
+
+              {injuryLeftMs > 0 && (
+                <p className="mb-3 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2 text-xs text-[#851c29]">
+                  <strong>Injured</strong> by a failed breakthrough: Qi gain is halved for{" "}
+                  <span className="font-mono font-semibold tabular-nums">
+                    {formatDuration(injuryLeftMs)}
+                  </span>
+                  .
+                </p>
+              )}
+
               <div className="space-y-2.5">
                 {canBreak && (
                   <button
@@ -335,7 +372,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-sm font-semibold text-[#fffaf0] shadow-sm transition-all hover:bg-[#8a570b] active:scale-[0.98]"
                   >
                     <Zap className="h-4 w-4 shrink-0" />
-                    <span>Attempt Breakthrough ({breakChance}%)</span>
+                    <span>Prepare Breakthrough</span>
                   </button>
                 )}
 
@@ -349,7 +386,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   }`}
                 >
                   <Flame className="h-4 w-4 shrink-0" />
-                  <span>Meditate &amp; Gather Qi (+{tapQi})</span>
+                  <span>Meditate (+{tapQi} Qi, more if focused)</span>
                 </button>
 
                 {!canBreak && (
@@ -362,8 +399,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         Breakthrough unlocks at{" "}
                         <span className="font-mono font-semibold tabular-nums text-[#221d18]">
                           {realm.maxQi.toLocaleString()} Qi
-                        </span>{" "}
-                        · {breakChance}% chance
+                        </span>
                       </>
                     )}
                   </p>

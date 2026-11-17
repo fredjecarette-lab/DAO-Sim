@@ -75,7 +75,7 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
         hasRecruited &&
         ((game.counters?.groves ?? 0) >= 1 || game.conqueredRealms.length >= 1),
       tab: "expeditions",
-      subTab: "raids",
+      subTab: "groves",
     },
   ];
 

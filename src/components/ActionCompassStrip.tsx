@@ -1,0 +1,239 @@
+import React from "react";
+import {
+  Zap,
+  Users,
+  Sprout,
+  CheckCircle2,
+  Castle,
+  Crown,
+  ChevronRight,
+  BookOpen,
+  ScrollText,
+} from "lucide-react";
+import {
+  BUILDINGS,
+  REALMS,
+  REALM_TARGETS,
+  calculateEconomyRates,
+  getCompanionArrivalInfo,
+} from "../data/gameData";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../data/storyQuests";
+import { GameState } from "../types/game";
+
+interface ActionCompassStripProps {
+  game: GameState;
+  onJump: (
+    tab: "cultivate" | "sect" | "expeditions" | "companions",
+    subTab?: string
+  ) => void;
+  onOpenLatestDispatch?: () => void;
+}
+
+export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
+  game,
+  onJump,
+  onOpenLatestDispatch,
+}) => {
+  const now = Date.now();
+  const realm = REALMS[game.realmIndex] ?? REALMS[0];
+  const canBreak = game.qi >= realm.maxQi && game.realmIndex < REALMS.length - 1;
+
+  const arrivedVisitorsCount = game.companions.filter(
+    (c) =>
+      getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus)
+        .arrived
+  ).length;
+
+  const readyHerbsCount = game.plots.filter(
+    (p) => p.crop && now >= p.endTime
+  ).length;
+
+  const claimableMandates = game.dailyQuests.filter(
+    (q) => !q.claimed && q.progress >= q.target
+  ).length;
+
+  const readyDomains = REALM_TARGETS.filter((t) => {
+    const st = game.realmStatus[t.id];
+    const open = st === "allied" || st === "dominated";
+    return open && (game.domainBenefitCooldowns[t.id] ?? 0) <= now;
+  }).length;
+
+  const currentChapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
+  const currentBeat = currentChapter
+    ? currentChapter.beats[game.storyBeatIndex] ?? null
+    : null;
+  const { playerPower } = calculateEconomyRates(game);
+  const storyStatus = currentBeat
+    ? evaluateStoryObjective(currentBeat, game, playerPower)
+    : null;
+  const pendingDispatchCount = game.pendingDispatches?.length ?? 0;
+
+  const affordableBuilding = BUILDINGS.find((b) => {
+    const lvl = game.buildings[b.id] ?? 0;
+    if (lvl >= b.maxLevel) return false;
+    const cost = Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
+    return game.stones >= cost;
+  });
+
+  const actions: {
+    id: string;
+    label: string;
+    sublabel: string;
+    tone: string;
+    icon: typeof Zap;
+    onClick: () => void;
+  }[] = [];
+
+  if (pendingDispatchCount > 0) {
+    actions.push({
+      id: "dispatch",
+      label: `${pendingDispatchCount} Story Event${pendingDispatchCount > 1 ? "s" : ""}`,
+      sublabel: "Open dispatch",
+      tone: "border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
+      icon: ScrollText,
+      onClick: () =>
+        onOpenLatestDispatch
+          ? onOpenLatestDispatch()
+          : onJump("cultivate", "quests"),
+    });
+  }
+
+  if (storyStatus?.met && currentBeat) {
+    actions.push({
+      id: "story_ready",
+      label: "Story Stage Complete",
+      sublabel: currentBeat.title,
+      tone: "border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
+      icon: BookOpen,
+      onClick: () => onJump("cultivate", "quests"),
+    });
+  }
+
+  if (canBreak) {
+    actions.push({
+      id: "breakthrough",
+      label: "Breakthrough Ready",
+      sublabel: "Ascend realm",
+      tone: "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]",
+      icon: Zap,
+      onClick: () => onJump("cultivate", "abode"),
+    });
+  }
+
+  if (arrivedVisitorsCount > 0) {
+    actions.push({
+      id: "visitors",
+      label: `${arrivedVisitorsCount} Gate Visitor${arrivedVisitorsCount > 1 ? "s" : ""}`,
+      sublabel: "Recruit questline",
+      tone: "border-[#9e2433] bg-[#fae9ec] text-[#851c29]",
+      icon: Users,
+      onClick: () => onJump("companions", "visitors"),
+    });
+  }
+
+  if (readyHerbsCount > 0) {
+    actions.push({
+      id: "herbs",
+      label: `${readyHerbsCount} Herb${readyHerbsCount > 1 ? "s" : ""} Ready`,
+      sublabel: "Harvest garden",
+      tone: "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42]",
+      icon: Sprout,
+      onClick: () => onJump("sect", "farm"),
+    });
+  }
+
+  if (claimableMandates > 0) {
+    actions.push({
+      id: "mandates",
+      label: `${claimableMandates} Mandate${claimableMandates > 1 ? "s" : ""} Done`,
+      sublabel: "Claim reward",
+      tone: "border-[#a46a10] bg-[#f9efdc] text-[#7c4d08]",
+      icon: CheckCircle2,
+      onClick: () => onJump("cultivate", "quests"),
+    });
+  }
+
+  if (readyDomains > 0) {
+    actions.push({
+      id: "domains",
+      label: `${readyDomains} Domain Gift${readyDomains > 1 ? "s" : ""}`,
+      sublabel: "Reap tribute",
+      tone: "border-[#593b8b] bg-[#efe9f7] text-[#492f75]",
+      icon: Crown,
+      onClick: () => onJump("expeditions", "raids"),
+    });
+  }
+
+  if (actions.length < 3 && affordableBuilding) {
+    const lvl = game.buildings[affordableBuilding.id] ?? 0;
+    actions.push({
+      id: "build",
+      label:
+        lvl === 0
+          ? `Build ${affordableBuilding.name.split(" ")[0]}`
+          : `Upgrade ${affordableBuilding.name.split(" ")[0]}`,
+      sublabel: "Sect map",
+      tone: "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18]",
+      icon: Castle,
+      onClick: () => onJump("sect", "city"),
+    });
+  }
+
+  if (actions.length === 0) {
+    actions.push({
+      id: "meditate",
+      label: "Cultivate or Seek Fate",
+      sublabel: "Gather Qi & Stones",
+      tone: "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18]",
+      icon: Zap,
+      onClick: () => onJump("cultivate", "abode"),
+    });
+  }
+
+  return (
+    <section
+      aria-label="Recommended Next Actions"
+      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-semibold text-[#5c5243]">Next:</span>
+        {actions.slice(0, 2).map((act) => {
+          const Icon = act.icon;
+          return (
+            <button
+              key={act.id}
+              type="button"
+              onClick={act.onClick}
+              className={`flex min-h-[32px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-transform hover:-translate-y-0.5 ${act.tone}`}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap">{act.label}</span>
+              <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 text-[11px]">
+        {currentBeat && storyStatus && !storyStatus.met && (
+          <button
+            type="button"
+            onClick={() => onJump("cultivate", "quests")}
+            className="font-medium text-[#593b8b] hover:underline"
+          >
+            Story: {currentBeat.objectiveLabel} ({storyStatus.current}/{storyStatus.target})
+          </button>
+        )}
+        {game.insightPoints > 0 && (
+          <button
+            type="button"
+            onClick={() => onJump("cultivate", "skills")}
+            className="font-semibold text-[#1b7a58] hover:underline"
+          >
+            {game.insightPoints} Insight Unspent →
+          </button>
+        )}
+      </div>
+    </section>
+  );
+};

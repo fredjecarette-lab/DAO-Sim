@@ -1,0 +1,540 @@
+import { DaoKeystoneDef, DaoSkillDef, MaidenQuestlineDef } from "../types/game";
+
+export const DAO_SKILLS: DaoSkillDef[] = [
+  // =========================================================
+  // BRANCH 1: PRIMORDIAL QI & MERIDIAN ARTS
+  // =========================================================
+  {
+    id: "spirit_breath",
+    branch: "qi",
+    name: "Endless Spirit Circulation",
+    desc: "Refines your breathing cycle to draw denser ambient heaven-and-earth Qi every second.",
+    effectPerRank: "+15% Passive Qi / rank",
+    maxRank: 5,
+  },
+  {
+    id: "lotus_focus",
+    branch: "qi",
+    name: "Jade Lotus Concentration",
+    desc: "Sharpens active meditation and awakens Critical Epiphanies that triple tap Qi.",
+    effectPerRank: "+20% Meditate Qi & +6% Crit Chance / rank",
+    maxRank: 5,
+    requires: { skillId: "spirit_breath", rank: 1 },
+  },
+  {
+    id: "tribulation_ward",
+    branch: "qi",
+    name: "Nine-Heavens Tribulation Ward",
+    desc: "Fortifies your dantian against lightning tribulations and breakthrough backlash.",
+    effectPerRank: "+4% Breakthrough Chance / rank",
+    maxRank: 5,
+    requires: { skillId: "spirit_breath", rank: 2 },
+  },
+  {
+    id: "vein_resonance",
+    branch: "qi",
+    name: "Subterranean Vein Mastery",
+    desc: "Harmonizes sect Spirit Veins and vassal domain tributes for steady stone wealth.",
+    effectPerRank: "+18% Spirit Stones/s / rank",
+    maxRank: 5,
+    requires: { skillId: "lotus_focus", rank: 2 },
+  },
+  {
+    id: "immortal_dantian",
+    branch: "qi",
+    name: "Boundless Celestial Sea",
+    desc: "Expands your dantian into an ocean of Qi that empowers both cultivation and might.",
+    effectPerRank: "+12% All Qi & +85 Combat Power / rank",
+    maxRank: 5,
+    requires: { skillId: "tribulation_ward", rank: 2 },
+  },
+
+  // =========================================================
+  // BRANCH 2: FATED VILLAIN & SOVEREIGN GUILE
+  // =========================================================
+  {
+    id: "velvet_facade",
+    branch: "guile",
+    name: "Saintly Mask, Ruthless Heart",
+    desc: "Amplifies your public Renown, Demonic Dread, and Court Influence across every move.",
+    effectPerRank: "+20% Fame, Dread & Influence gains / rank",
+    maxRank: 5,
+  },
+  {
+    id: "pavilion_harmony",
+    branch: "guile",
+    name: "Harem Equilibrium",
+    desc: "Keeps romantic rivalries simmering playfully instead of turning bitter while deepening warmth.",
+    effectPerRank: "-14% Jealousy & +15% Affection gains / rank",
+    maxRank: 5,
+    requires: { skillId: "velvet_facade", rank: 1 },
+  },
+  {
+    id: "domain_sovereignty",
+    branch: "guile",
+    name: "Nine-Provinces Vassalage",
+    desc: "Strengthens passive blessings from Allied & Dominated Realm Sovereigns and speeds visits.",
+    effectPerRank: "+25% Domain Bonuses & -8s Reap Cooldown / rank",
+    maxRank: 5,
+    requires: { skillId: "velvet_facade", rank: 2 },
+  },
+  {
+    id: "dual_qi_resonance",
+    branch: "guile",
+    name: "Yin-Yang Harmony",
+    desc: "Draws continuous dual-cultivation Qi from every companion who holds high warmth (40+).",
+    effectPerRank: "+1.5% Passive Qi per bonded companion / rank",
+    maxRank: 5,
+    requires: { skillId: "pavilion_harmony", rank: 2 },
+  },
+  {
+    id: "fated_plunder",
+    branch: "guile",
+    name: "Destiny Plunder Mandate",
+    desc: "Strips luck and treasuries from defeated realm rivals with surgical precision.",
+    effectPerRank: "+18% Raid Spoils & +6% Strike Penetration / rank",
+    maxRank: 5,
+    requires: { skillId: "domain_sovereignty", rank: 2 },
+  },
+
+  // =========================================================
+  // BRANCH 3: MARTIAL SUPREMACY & PILL MASTERY
+  // =========================================================
+  {
+    id: "sword_intent",
+    branch: "martial",
+    name: "Sovereign Blade Intent",
+    desc: "Condenses lethal sword qi into every strike and reinforces your party vanguard.",
+    effectPerRank: "+65 Combat Power & +8% Strike Damage / rank",
+    maxRank: 5,
+  },
+  {
+    id: "combo_synergy",
+    branch: "martial",
+    name: "Twin-Star Formation",
+    desc: "Synchronizes your two party companions for devastating joint techniques.",
+    effectPerRank: "+15% Party Companion Power & +12% Combo / rank",
+    maxRank: 5,
+    requires: { skillId: "sword_intent", rank: 1 },
+  },
+  {
+    id: "botanical_alchemy",
+    branch: "martial",
+    name: "Sacred Cauldron Affinity",
+    desc: "Improves double-yield spirit herb harvests and chance to refine bonus elixir pills.",
+    effectPerRank: "+10% Double Harvest & +10% Bonus Pill / rank",
+    maxRank: 5,
+    requires: { skillId: "sword_intent", rank: 1 },
+  },
+  {
+    id: "blood_rejuvenation",
+    branch: "martial",
+    name: "Abyssal Vigor Recovery",
+    desc: "Recovers vital Qi-HP on every combat strike, sustaining long realm expeditions.",
+    effectPerRank: "+4% Max HP healed per Strike / rank",
+    maxRank: 5,
+    requires: { skillId: "combo_synergy", rank: 2 },
+  },
+  {
+    id: "expedition_logistics",
+    branch: "martial",
+    name: "Swift Banner March",
+    desc: "Accelerates companion idle training expeditions and increases returned loot.",
+    effectPerRank: "-8% Mission Time & +15% Mission Spoils / rank",
+    maxRank: 5,
+    requires: { skillId: "combo_synergy", rank: 2 },
+  },
+  // =========================================================
+  // BRANCH 4: SECT STEWARDSHIP & CRAFTSMANSHIP
+  // =========================================================
+  {
+    id: "artisan_hammer",
+    branch: "craft",
+    name: "Celestial Smith-Heart",
+    desc: "Harmonizes gathering strikes and spirit-anvil forging to harvest faster and refine finer tiers.",
+    effectPerRank: "+12% Gather Speed & +4% Rare Forge Chance / rank",
+    maxRank: 5,
+  },
+  {
+    id: "runic_brush",
+    branch: "craft",
+    name: "Jade Brush Mastery",
+    desc: "Sharpens skill XP retention across mining, logging, hunting, forging, and scribing.",
+    effectPerRank: "+15% Gathering & Crafting XP / rank",
+    maxRank: 5,
+    requires: { skillId: "artisan_hammer", rank: 1 },
+  },
+  {
+    id: "steward_command",
+    branch: "craft",
+    name: "Pavilion Steward Mandate",
+    desc: "Empowers assigned Sect Stewards to bring back extra stones and rare stockpiles each cycle.",
+    effectPerRank: "+1 Bonus Resource Chance & +10% Steward Stones / rank",
+    maxRank: 5,
+    requires: { skillId: "artisan_hammer", rank: 2 },
+  },
+  {
+    id: "grove_seeker",
+    branch: "craft",
+    name: "Secret Grove Fortune",
+    desc: "Guides your party to hidden treasure caches inside repeatable Secret Groves.",
+    effectPerRank: "+15% Grove Drops & +5% Gear Drop Chance / rank",
+    maxRank: 5,
+    requires: { skillId: "runic_brush", rank: 2 },
+  },
+  {
+    id: "dao_harmony_crest",
+    branch: "craft",
+    name: "Boundless Sect Synergy",
+    desc: "Amplifies the combat resonance of equipped companion artifacts and bond quest rewards.",
+    effectPerRank: "+45 Companion Gear Power & +15% Bond Stones / rank",
+    maxRank: 5,
+    requires: { skillId: "steward_command", rank: 2 },
+  },
+];
+
+export const DAO_KEYSTONES: DaoKeystoneDef[] = [
+  {
+    id: "ks_vanguard_3",
+    reqRanks: 8,
+    title: "Keystone I · Tri-Star Battle Array",
+    effectSummary: "Unlocks 3rd Party Slot · +10% Passive Qi/s",
+    desc: "Allows 3 companions to march together in Expeditions & Secret Groves, activating deeper party synergies.",
+  },
+  {
+    id: "ks_artisan_spark",
+    reqRanks: 16,
+    title: "Keystone II · Artisan's Heavenly Spark",
+    effectSummary: "+15% Gather Speed · +8% Rare Forge Odds",
+    desc: "Your sect's mines, timber groves, and spirit anvils hum with effortless immortal efficiency.",
+  },
+  {
+    id: "ks_twin_vein",
+    reqRanks: 26,
+    title: "Keystone III · Twin-Vein Sovereign",
+    effectSummary: "+15% Passive Qi/s · +20% Spirit Stones/s",
+    desc: "Channels surplus Dao Insight straight into subterranean Spirit Veins and dantian circulation.",
+  },
+  {
+    id: "ks_vanguard_4",
+    reqRanks: 40,
+    title: "Keystone IV · Four-Pillars Vanguard",
+    effectSummary: "Unlocks 4th Party Slot · +12% Breakthrough Chance",
+    desc: "Expands your expedition vanguard to 4 companions while stabilizing violent realm tribulations.",
+  },
+  {
+    id: "ks_immortal_authority",
+    reqRanks: 60,
+    title: "Keystone V · Eternal Dao Authority",
+    effectSummary: "+25% Combat Power · +25% All Qi/s",
+    desc: "Every branch of your Dao converges—projection of pure sovereign authority across the Nine Provinces.",
+  },
+];
+
+export function getInsightRefineCost(boughtInsight: number): number {
+  return Math.round(110 * Math.pow(1.42, boughtInsight));
+}
+
+export function computeSkillBonuses(
+  skills: Record<string, number>,
+  highAffectionCount: number
+) {
+  const rank = (id: string) => Math.max(0, skills[id] ?? 0);
+  const totalSkillRanks = Object.values(skills).reduce((sum, v) => sum + Math.max(0, v), 0);
+
+  const spiritBreath = rank("spirit_breath");
+  const lotusFocus = rank("lotus_focus");
+  const tribulationWard = rank("tribulation_ward");
+  const veinResonance = rank("vein_resonance");
+  const immortalDantian = rank("immortal_dantian");
+
+  const velvetFacade = rank("velvet_facade");
+  const pavilionHarmony = rank("pavilion_harmony");
+  const domainSovereignty = rank("domain_sovereignty");
+  const dualQi = rank("dual_qi_resonance");
+  const fatedPlunder = rank("fated_plunder");
+
+  const swordIntent = rank("sword_intent");
+  const comboSynergy = rank("combo_synergy");
+  const botanicalAlchemy = rank("botanical_alchemy");
+  const bloodRejuv = rank("blood_rejuvenation");
+  const expLogistics = rank("expedition_logistics");
+
+  const artisanHammer = rank("artisan_hammer");
+  const runicBrush = rank("runic_brush");
+  const stewardCommand = rank("steward_command");
+  const groveSeeker = rank("grove_seeker");
+  const daoHarmonyCrest = rank("dao_harmony_crest");
+
+  // Keystones
+  const maxPartySize = totalSkillRanks >= 40 ? 4 : totalSkillRanks >= 8 ? 3 : 2;
+  const keystoneQiMult =
+    (totalSkillRanks >= 8 ? 1.1 : 1) *
+    (totalSkillRanks >= 26 ? 1.15 : 1) *
+    (totalSkillRanks >= 60 ? 1.25 : 1);
+  const keystoneGatherBonus = totalSkillRanks >= 16 ? 0.15 : 0;
+  const keystoneForgeBonus = totalSkillRanks >= 16 ? 0.08 : 0;
+  const keystoneStonesMult = totalSkillRanks >= 26 ? 1.2 : 1;
+  const keystoneBreakBonus = totalSkillRanks >= 40 ? 12 : 0;
+  const keystonePowerMult = totalSkillRanks >= 60 ? 1.25 : 1;
+
+  const passiveQiMult =
+    (1 + spiritBreath * 0.15) *
+    (1 + immortalDantian * 0.12) *
+    (1 + dualQi * 0.015 * highAffectionCount) *
+    keystoneQiMult;
+
+  const tapQiMult = (1 + lotusFocus * 0.2) * (1 + immortalDantian * 0.12);
+  const tapCritChance = lotusFocus * 0.06;
+  const breakBonus = tribulationWard * 4 + keystoneBreakBonus;
+  const stonesMult = (1 + veinResonance * 0.18) * keystoneStonesMult;
+  const flatPowerBonus = immortalDantian * 85 + swordIntent * 65;
+
+  const fameMult = 1 + velvetFacade * 0.2;
+  const jealousyMult = Math.max(0.25, 1 - pavilionHarmony * 0.14);
+  const affectionMult = 1 + pavilionHarmony * 0.15;
+  const domainBonusMult = 1 + domainSovereignty * 0.25;
+  const domainCooldownReductionSec = domainSovereignty * 8;
+  const raidSpoilMult = 1 + fatedPlunder * 0.18;
+  const strikeDamageMult = 1 + swordIntent * 0.08 + fatedPlunder * 0.06;
+
+  const companionPowerMult = 1 + comboSynergy * 0.15;
+  const comboBonusMult = 1 + comboSynergy * 0.12;
+  const doubleHarvestBonus = botanicalAlchemy * 0.1;
+  const bonusPillChance = botanicalAlchemy * 0.1;
+  const lifestealPct = bloodRejuv * 0.04;
+  const missionTimeMult = Math.max(0.55, 1 - expLogistics * 0.08);
+  const missionLootMult = 1 + expLogistics * 0.15;
+
+  const gatherSpeedBonus = artisanHammer * 0.12 + keystoneGatherBonus;
+  const rareForgeBonus = artisanHammer * 0.04 + keystoneForgeBonus;
+  const skillXpMult = 1 + runicBrush * 0.15;
+  const stewardBonusRank = stewardCommand;
+  const groveDropMult = 1 + groveSeeker * 0.15;
+  const groveGearBonus = groveSeeker * 0.05;
+  const companionGearFlatBonus = daoHarmonyCrest * 45;
+  const bondQuestStoneMult = 1 + daoHarmonyCrest * 0.15;
+
+  return {
+    totalSkillRanks,
+    maxPartySize,
+    keystonePowerMult,
+    passiveQiMult,
+    tapQiMult,
+    tapCritChance,
+    breakBonus,
+    stonesMult,
+    flatPowerBonus,
+    fameMult,
+    jealousyMult,
+    affectionMult,
+    domainBonusMult,
+    domainCooldownReductionSec,
+    raidSpoilMult,
+    strikeDamageMult,
+    companionPowerMult,
+    comboBonusMult,
+    doubleHarvestBonus,
+    bonusPillChance,
+    lifestealPct,
+    missionTimeMult,
+    missionLootMult,
+    gatherSpeedBonus,
+    rareForgeBonus,
+    skillXpMult,
+    stewardBonusRank,
+    groveDropMult,
+    groveGearBonus,
+    companionGearFlatBonus,
+    bondQuestStoneMult,
+  };
+}
+
+export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
+  {
+    companionId: "yunxi",
+    realmId: "azure_mist_valley",
+    title: "Mist-Veiled Promise",
+    steps: [
+      {
+        title: "I. Misted Tea Audience",
+        desc: "Visit Fairy Yun Xi's valley terrace bearing Spirit Stones to rebuild the shattered lotus pavilion.",
+        reqAffection: 28,
+        reqStones: 80,
+        rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
+        affGain: 8,
+        trustGain: 8,
+        insightGain: 1,
+      },
+      {
+        title: "II. Purify the Stolen Lotus",
+        desc: "Bring fresh Jade Lotuses to restore the corrupted spring vein Lin Feng once hoarded.",
+        reqAffection: 42,
+        reqHerbs: { lotus: 2 },
+        rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
+        affGain: 10,
+        aweGain: 10,
+        insightGain: 1,
+      },
+      {
+        title: "III. Oath Beneath the Mist",
+        desc: "With her heart warmed, invite Fairy Yun Xi to leave her secluded valley and walk beside your party.",
+        reqAffection: 58,
+        reqStones: 160,
+        rewardText: "Fairy Yun Xi joins your Sect Party! +12 Affection · +2 Dao Insight",
+        affGain: 12,
+        trustGain: 10,
+        insightGain: 2,
+      },
+    ],
+  },
+  {
+    companionId: "chilian",
+    realmId: "crimson_lotus_gorge",
+    title: "Crimson Silk Pact",
+    steps: [
+      {
+        title: "I. Hot Spring Goblet",
+        desc: "Share a private evening in Demoness Chi Lian's crimson spring, funding her gorge guards.",
+        reqAffection: 32,
+        reqStones: 140,
+        rewardText: "+8 Affection · +6 Corruption · +1 Dao Insight",
+        affGain: 8,
+        corruptionGain: 6,
+        insightGain: 1,
+      },
+      {
+        title: "II. Silence the Gorge Mutineers",
+        desc: "Demonstrate overwhelming martial supremacy to crush the last whispers challenging her rule.",
+        reqAffection: 48,
+        reqPower: 340,
+        rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
+        affGain: 10,
+        aweGain: 10,
+        insightGain: 1,
+      },
+      {
+        title: "III. Silk Ribbon Surrender",
+        desc: "Light Velvet Lotus Incense in her crimson chamber and claim Chi Lian as an active Sect Companion.",
+        reqAffection: 62,
+        reqIncense: 1,
+        rewardText: "Demoness Chi Lian joins your Sect Party! +14 Affection · +2 Dao Insight",
+        affGain: 14,
+        corruptionGain: 10,
+        insightGain: 2,
+      },
+    ],
+  },
+  {
+    companionId: "lengshuang",
+    realmId: "frostveil_domain",
+    title: "Thawing the Glacial Crown",
+    steps: [
+      {
+        title: "I. Ember in the Snow Palace",
+        desc: "Present Spirit Stones to reinforce Frostveil's astral barriers against encroaching beasts.",
+        reqAffection: 32,
+        reqStones: 260,
+        rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
+        affGain: 8,
+        trustGain: 8,
+        insightGain: 1,
+      },
+      {
+        title: "II. Duel of Glacial Steel",
+        desc: "Prove your martial stature (1,050+ Power) in a private midnight spar upon the ice terrace.",
+        reqAffection: 48,
+        reqPower: 1050,
+        rewardText: "+10 Affection · +12 Awe · +1 Dao Insight",
+        affGain: 10,
+        aweGain: 12,
+        insightGain: 1,
+      },
+      {
+        title: "III. Sovereign's Warmth",
+        desc: "Melt Queen Leng Shuang's final reserve and invite the Snow Sovereign to fight by your side.",
+        reqAffection: 65,
+        reqHerbs: { lotus: 2, orchid: 1 },
+        rewardText: "Queen Leng Shuang joins your Sect Party! +14 Affection · +2 Dao Insight",
+        affGain: 14,
+        trustGain: 10,
+        insightGain: 2,
+      },
+    ],
+  },
+  {
+    companionId: "yemo",
+    realmId: "velvet_abyss_citadel",
+    title: "Velvet Throne Covenant",
+    steps: [
+      {
+        title: "I. Abyssal Vault Tribute",
+        desc: "Indulge Empress Ye Mo's taste for opulence across her obsidian halls.",
+        reqAffection: 35,
+        reqStones: 450,
+        rewardText: "+8 Affection · +8 Corruption · +1 Dao Insight",
+        affGain: 8,
+        corruptionGain: 8,
+        insightGain: 1,
+      },
+      {
+        title: "II. Blood-Orchid Elixir",
+        desc: "Supply rare Blood Orchids for her forbidden abyssal rejuvenation bath.",
+        reqAffection: 52,
+        reqHerbs: { orchid: 3 },
+        rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
+        affGain: 10,
+        aweGain: 10,
+        insightGain: 1,
+      },
+      {
+        title: "III. Obsidian Veil Oath",
+        desc: "Burn Velvet Lotus Incense beside her throne—convincing Empress Ye Mo to campaign personally with you.",
+        reqAffection: 68,
+        reqIncense: 1,
+        rewardText: "Empress Ye Mo joins your Sect Party! +15 Affection · +2 Dao Insight",
+        affGain: 15,
+        corruptionGain: 12,
+        insightGain: 2,
+      },
+    ],
+  },
+  {
+    companionId: "xinglan",
+    realmId: "starfall_celestial_court",
+    title: "Starfall Destiny Seal",
+    steps: [
+      {
+        title: "I. Astral Court Offering",
+        desc: "Stabilize the Starfall astrolabe pillars with massive Spirit Stone reserves.",
+        reqAffection: 36,
+        reqStones: 750,
+        rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
+        affGain: 8,
+        trustGain: 8,
+        insightGain: 1,
+      },
+      {
+        title: "II. Star-Vein Awakening",
+        desc: "Deliver pristine Jade Lotuses and prove 3,000+ Combat Power before the celestial tribunal.",
+        reqAffection: 54,
+        reqHerbs: { lotus: 3 },
+        reqPower: 3000,
+        rewardText: "+10 Affection · +12 Awe · +1 Dao Insight",
+        affGain: 10,
+        aweGain: 12,
+        insightGain: 1,
+      },
+      {
+        title: "III. Starlight Companion Vow",
+        desc: "Bind your Dao threads beneath falling meteors—inviting Saintess Xing Lan into your personal vanguard.",
+        reqAffection: 70,
+        reqIncense: 1,
+        rewardText: "Saintess Xing Lan joins your Sect Party! +16 Affection · +2 Dao Insight",
+        affGain: 16,
+        trustGain: 12,
+        insightGain: 2,
+      },
+    ],
+  },
+];

@@ -1,0 +1,1366 @@
+import React, { useEffect, useState } from "react";
+import {
+  Gift,
+  MessageSquare,
+  Flame,
+  Shield,
+  Sparkles,
+  Heart,
+  Moon,
+  ChevronDown,
+  ChevronUp,
+  UserPlus,
+  Compass,
+  Users,
+  Activity,
+  Lock,
+  Bookmark,
+  Clock,
+} from "lucide-react";
+import {
+  CROPS,
+  REALM_TARGETS,
+  STORY_FLAG_META,
+  getCompanionArrivalInfo,
+  getCompanionLine,
+  getCompanionMilestones,
+  getCompanionRecruitSteps,
+  getFlagDisplayName,
+} from "../data/gameData";
+import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
+import { COMPANION_BOND_QUESTS } from "../data/storyQuests";
+import {
+  RESOURCES,
+  SCROLL_RECIPES,
+  computeCompanionGearStats,
+  getEffectiveGearStats,
+  isCompanionFavoredGear,
+} from "../data/craftingData";
+import {
+  AlignmentInfo,
+  Companion,
+  CropKey,
+  DialogueOption,
+  EquipSlot,
+  GameState,
+  GatheringOccasion,
+  GatheringSession,
+  MilestoneSceneDef,
+  ResourceKey,
+  ScrollKey,
+  SectPulseChoice,
+  SectPulseEvent,
+} from "../types/game";
+import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
+
+export type CompSubTab = "roster" | "pavilion" | "pulse";
+export type RosterFilter = "visitors" | "active" | "upcoming" | "domains";
+
+interface CompanionsViewProps {
+  gameState: GameState;
+  companions: Companion[];
+  alignment: AlignmentInfo;
+  realmIndex: number;
+  stones: number;
+  herbs: Record<CropKey, number>;
+  playerPower: number;
+  qiPillCount: number;
+  incenseCount: number;
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  domainBenefitCooldowns: Record<string, number>;
+  maidenQuests: Record<string, number>;
+  activeChatId: string | null;
+  gathering: GatheringSession | null;
+  isHostingGathering: boolean;
+  gatheringError: string | null;
+  subTab?: CompSubTab;
+  onChangeSubTab?: (tab: CompSubTab) => void;
+  rosterFilter?: RosterFilter;
+  onChangeRosterFilter?: (filter: RosterFilter) => void;
+  onGiftPill: (companionId: string) => void;
+  onUseIncense: (companionId: string) => void;
+  onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
+  onKissCompanion: (companionId: string) => void;
+  onFadeToBlackTryst: (companionId: string) => void;
+  onAdvanceRecruitQuest: (companionId: string) => void;
+  onReapDomainBenefit: (realmId: string) => void;
+  onAdvanceMaidenQuest: (companionId: string) => void;
+  onAdvanceCompanionBondQuest?: (companionId: string) => void;
+  onOpenChat: (companionId: string) => void;
+  onToggleAiFreshProse: () => void;
+  onStartGathering: (invitedIds: string[], occasion: GatheringOccasion) => Promise<void>;
+  onAdvanceGathering: (option: DialogueOption) => Promise<void>;
+  onEndGathering: () => void;
+  onGeneratePulse: () => void;
+  onResolvePulse: (eventId: string, choice: SectPulseChoice) => void;
+  onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+}
+
+export const CompanionsView: React.FC<CompanionsViewProps> = ({
+  gameState,
+  companions,
+  alignment,
+  realmIndex,
+  stones,
+  herbs,
+  playerPower,
+  qiPillCount,
+  incenseCount,
+  realmStatus,
+  domainBenefitCooldowns,
+  maidenQuests,
+  activeChatId,
+  gathering,
+  isHostingGathering,
+  gatheringError,
+  subTab: controlledSubTab,
+  onChangeSubTab,
+  rosterFilter: controlledFilter,
+  onChangeRosterFilter,
+  onGiftPill,
+  onUseIncense,
+  onMentorCompanion,
+  onKissCompanion,
+  onFadeToBlackTryst,
+  onAdvanceRecruitQuest,
+  onReapDomainBenefit,
+  onAdvanceMaidenQuest,
+  onAdvanceCompanionBondQuest,
+  onOpenChat,
+  onToggleAiFreshProse,
+  onStartGathering,
+  onAdvanceGathering,
+  onEndGathering,
+  onGeneratePulse,
+  onResolvePulse,
+  onEquipCompanionGear,
+}) => {
+  const [internalSubTab, setInternalSubTab] = useState<CompSubTab>("roster");
+  const subTab = controlledSubTab ?? internalSubTab;
+  const setSubTab = onChangeSubTab ?? setInternalSubTab;
+
+  const arrivedInitial = companions.some(
+    (c) =>
+      getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus)
+        .arrived
+  );
+  const [internalFilter, setInternalFilter] = useState<RosterFilter>(
+    companions.some((c) => c.recruited && !c.staysInDomain)
+      ? "active"
+      : arrivedInitial
+      ? "visitors"
+      : "upcoming"
+  );
+  const filter = controlledFilter ?? internalFilter;
+  const setFilter = onChangeRosterFilter ?? setInternalFilter;
+
+  const [realmFilter, setRealmFilter] = useState<string>("all");
+  const [genderFilter, setGenderFilter] = useState<"all" | "female" | "male">("all");
+  const [showFilters, setShowFilters] = useState(false);
+  const [expandedLore, setExpandedLore] = useState<Record<string, boolean>>({});
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [now, setNow] = useState(() => Date.now());
+
+  const livingEvents: SectPulseEvent[] = gameState.livingEvents;
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const compMap = new Map(companions.map((c) => [c.id, c]));
+  const canMentor = realmIndex >= 2;
+
+  const isRealmDomainOpen = (realmId: string) => {
+    const st = realmStatus[realmId];
+    return st === "allied" || st === "dominated";
+  };
+
+  const arrivedCompanions = companions.filter(
+    (c) =>
+      getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus)
+        .arrived
+  );
+  const activeCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
+  const upcomingCompanions = companions.filter(
+    (c) =>
+      !c.recruited &&
+      !c.staysInDomain &&
+      !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus)
+        .arrived
+  );
+  const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain));
+
+  const gatheringEligible = companions.filter(
+    (c) => c.recruited || (c.staysInDomain && isRealmDomainOpen(c.homeRealmId))
+  );
+
+  const filteredCompanions = companions.filter((c) => {
+    if (realmFilter !== "all" && c.homeRealmId !== realmFilter) return false;
+    if (genderFilter !== "all" && c.gender !== genderFilter) return false;
+    if (filter === "visitors") {
+      return getCompanionArrivalInfo(
+        c,
+        gameState.buildings,
+        realmIndex,
+        realmStatus
+      ).arrived;
+    }
+    if (filter === "active") return c.recruited && !c.staysInDomain;
+    if (filter === "upcoming") {
+      return (
+        !c.recruited &&
+        !c.staysInDomain &&
+        !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus)
+          .arrived
+      );
+    }
+    if (filter === "domains") return Boolean(c.staysInDomain);
+    return true;
+  });
+
+  const unresolvedPulses = livingEvents.filter((e) => !e.resolved).length;
+
+  const isMilestoneMet = (m: MilestoneSceneDef, c: Companion): boolean => {
+    if (c.affection < m.reqAffection) return false;
+    if (c.trust < m.reqTrust) return false;
+    if (m.reqAwe !== undefined && c.awe < m.reqAwe) return false;
+    if (m.reqRenown !== undefined && gameState.fame.renown < m.reqRenown)
+      return false;
+    if (m.reqDread !== undefined && gameState.fame.dread < m.reqDread)
+      return false;
+    if (m.reqAlignment && !m.reqAlignment.includes(alignment.type))
+      return false;
+    return true;
+  };
+
+  // Inter-Romance Web summary pairs (deduplicated)
+  const seenPairs = new Set<string>();
+  const interRomancePairs: { a: Companion; b: Companion; note: string; status: string }[] = [];
+  for (const c of companions) {
+    if (!c.interRomance) continue;
+    const partner = compMap.get(c.interRomance.partnerId);
+    if (!partner) continue;
+    const key = [c.id, partner.id].sort().join("_");
+    if (seenPairs.has(key)) continue;
+    seenPairs.add(key);
+    interRomancePairs.push({
+      a: c,
+      b: partner,
+      note: c.interRomance.note,
+      status: c.interRomance.status,
+    });
+  }
+
+  const renderStatRow = (label: string, value: number, accentClass: string) => (
+    <div>
+      <div className="mb-1 flex items-center justify-between text-[11px]">
+        <span className="text-[#5c5243]">{label}</span>
+        <span className="font-mono font-medium tabular-nums text-[#221d18]">
+          {value}/100
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+        <div
+          className={`h-full rounded-full transition-all duration-300 ${accentClass}`}
+          style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+        />
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-4">
+      {/* Top Sub-Navigation */}
+      <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+        <button
+          type="button"
+          onClick={() => setSubTab("roster")}
+          className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
+            subTab === "roster"
+              ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
+              : "text-[#5c5243] hover:text-[#221d18]"
+          }`}
+        >
+          <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+          <span>Sect &amp; Gate ({activeCompanions.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab("pavilion")}
+          className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
+            subTab === "pavilion"
+              ? "bg-[#faf5ea] text-[#9e2433] shadow-sm"
+              : "text-[#5c5243] hover:text-[#221d18]"
+          }`}
+        >
+          <Users className="h-3.5 w-3.5 shrink-0" />
+          <span>Pavilion Gatherings</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab("pulse")}
+          className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
+            subTab === "pulse"
+              ? "bg-[#faf5ea] text-[#593b8b] shadow-sm"
+              : "text-[#5c5243] hover:text-[#221d18]"
+          }`}
+        >
+          <Activity className="h-3.5 w-3.5 shrink-0" />
+          <span>
+            Living Pulse{unresolvedPulses > 0 ? ` (${unresolvedPulses})` : ""}
+          </span>
+        </button>
+      </div>
+
+      {subTab === "roster" && (
+        <>
+          {/* Roster Filters */}
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    {
+                      id: "visitors",
+                      label: `Gate Visitors (${arrivedCompanions.length})`,
+                    },
+                    {
+                      id: "active",
+                      label: `My Sect (${activeCompanions.length})`,
+                    },
+                    {
+                      id: "upcoming",
+                      label: `Coming Soon (${upcomingCompanions.length})`,
+                    },
+                    {
+                      id: "domains",
+                      label: `Realm Sovereigns (${domainCompanions.length})`,
+                    },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setFilter(item.id)}
+                    className={`min-h-[36px] whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-semibold transition-colors ${
+                      filter === item.id
+                        ? item.id === "visitors" && arrivedCompanions.length > 0
+                          ? "border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
+                          : "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
+                        : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowFilters((prev) => !prev)}
+                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs font-semibold text-[#5c5243] hover:border-[#a46a10] hover:text-[#221d18]"
+                >
+                  {showFilters ? "Hide Filters" : "Filter"}
+                </button>
+              </div>
+            </div>
+
+            {showFilters && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[#e4dac4] pt-2.5">
+                <select
+                  value={genderFilter}
+                  onChange={(e) =>
+                    setGenderFilter(e.target.value as "all" | "female" | "male")
+                  }
+                  aria-label="Filter by gender"
+                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs text-[#221d18] focus:border-[#a46a10] focus:outline-none"
+                >
+                  <option value="all">All Companions</option>
+                  <option value="female">Ladies Only</option>
+                  <option value="male">Sworn Brothers</option>
+                </select>
+
+                <select
+                  value={realmFilter}
+                  onChange={(e) => setRealmFilter(e.target.value)}
+                  aria-label="Filter by Home Realm"
+                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs text-[#221d18] focus:border-[#a46a10] focus:outline-none"
+                >
+                  <option value="all">All 10 Realms</option>
+                  {REALM_TARGETS.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </section>
+
+          {filteredCompanions.length === 0 ? (
+            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-6 text-center text-xs text-[#5c5243]">
+              {filter === "active" && activeCompanions.length === 0 ? (
+                <>
+                  Your sect begins with zero recruited companions. Build halls on the Sect Map or ascend Realms to draw travelers to your{" "}
+                  <button
+                    type="button"
+                    onClick={() => setFilter("visitors")}
+                    className="font-semibold text-[#9e2433] underline"
+                  >
+                    Gate Visitors ({arrivedCompanions.length})
+                  </button>{" "}
+                  or preview unlock triggers in{" "}
+                  <button
+                    type="button"
+                    onClick={() => setFilter("upcoming")}
+                    className="font-semibold text-[#a46a10] underline"
+                  >
+                    Coming Soon ({upcomingCompanions.length})
+                  </button>
+                  .
+                </>
+              ) : (
+                <>
+                  No companions match this filter right now. Check{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFilter("visitors");
+                      setRealmFilter("all");
+                      setGenderFilter("all");
+                    }}
+                    className="font-semibold text-[#9e2433] underline"
+                  >
+                    Gate Visitors
+                  </button>{" "}
+                  or{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFilter("upcoming");
+                      setRealmFilter("all");
+                      setGenderFilter("all");
+                    }}
+                    className="font-semibold text-[#a46a10] underline"
+                  >
+                    Coming Soon
+                  </button>
+                  .
+                </>
+              )}
+            </section>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {filteredCompanions.map((c) => {
+                const isActiveChat = activeChatId === c.id;
+                const imgFailed = failedImages[c.id];
+                const corruptionPct = ((c.corruption + 100) / 200) * 100;
+                const mentorReady = canMentor || c.awe >= 40;
+                const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);
+                const rStatus = realmStatus[c.homeRealmId];
+                const domainOpen = rStatus === "allied" || rStatus === "dominated";
+                const loreOpen = Boolean(expandedLore[c.id]);
+
+                const arrivalInfo = getCompanionArrivalInfo(
+                  c,
+                  gameState.buildings,
+                  realmIndex,
+                  realmStatus
+                );
+                const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
+                const recruitStepIdx = gameState.recruitProgress[c.id] ?? 0;
+                const currentRecruitStep = recruitSteps[recruitStepIdx];
+                const canAdvanceRecruit = currentRecruitStep
+                  ? (currentRecruitStep.reqStones === undefined ||
+                      stones >= currentRecruitStep.reqStones) &&
+                    (currentRecruitStep.reqPower === undefined ||
+                      playerPower >= currentRecruitStep.reqPower) &&
+                    (currentRecruitStep.reqPills === undefined ||
+                      qiPillCount >= currentRecruitStep.reqPills) &&
+                    (!currentRecruitStep.reqHerbs ||
+                      (
+                        Object.entries(currentRecruitStep.reqHerbs) as [
+                          CropKey,
+                          number
+                        ][]
+                      ).every(([k, req]) => (herbs[k] ?? 0) >= req))
+                  : false;
+
+                const questDef = MAIDEN_QUESTLINES.find(
+                  (q) => q.companionId === c.id
+                );
+                const questStage = maidenQuests[c.id] ?? 0;
+                const activeQuestStep =
+                  questDef && questStage < 3 ? questDef.steps[questStage] : null;
+
+                const canAffordQuest = activeQuestStep
+                  ? c.affection >= activeQuestStep.reqAffection &&
+                    (activeQuestStep.reqStones === undefined ||
+                      stones >= activeQuestStep.reqStones) &&
+                    (activeQuestStep.reqIncense === undefined ||
+                      incenseCount >= activeQuestStep.reqIncense) &&
+                    (activeQuestStep.reqPower === undefined ||
+                      playerPower >= activeQuestStep.reqPower) &&
+                    (!activeQuestStep.reqHerbs ||
+                      (
+                        Object.entries(activeQuestStep.reqHerbs) as [
+                          CropKey,
+                          number
+                        ][]
+                      ).every(([k, req]) => (herbs[k] ?? 0) >= req))
+                  : false;
+
+                const cooldownSec = Math.max(
+                  0,
+                  Math.ceil(
+                    ((domainBenefitCooldowns[c.homeRealmId] ?? 0) - now) / 1000
+                  )
+                );
+
+                const likeNames = c.likes
+                  .map((id) => compMap.get(id)?.name)
+                  .filter(Boolean)
+                  .join(", ");
+                const dislikeNames = c.dislikes
+                  .map((id) => compMap.get(id)?.name)
+                  .filter(Boolean)
+                  .join(", ");
+                const sparkPartner = c.interRomance
+                  ? compMap.get(c.interRomance.partnerId)?.name
+                  : null;
+
+                const milestoneReady = getCompanionMilestones(c).some(
+                  (m) =>
+                    !(c.completedMilestones ?? []).includes(m.id) &&
+                    !(m.elevationRank && c.formalRank) &&
+                    isMilestoneMet(m, c)
+                );
+
+                return (
+                  <article
+                    key={c.id}
+                    className={`flex flex-col justify-between overflow-hidden rounded-xl border transition-colors ${
+                      isActiveChat
+                        ? "border-[#9e2433] bg-[#fffdf7] shadow-md"
+                        : "border-[#d5c7ad] bg-[#faf5ea]"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex gap-3.5 p-4 pb-3">
+                        <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#f1e9d7]">
+                          {!imgFailed ? (
+                            <img
+                              src={c.portraitUrl}
+                              alt={c.name}
+                              referrerPolicy="no-referrer"
+                              onError={() =>
+                                setFailedImages((prev) => ({
+                                  ...prev,
+                                  [c.id]: true,
+                                }))
+                              }
+                              className="h-full w-full object-cover object-top"
+                            />
+                          ) : (
+                            <div
+                              className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#faf5ea]"
+                              style={{
+                                backgroundColor: c.bg,
+                                fontFamily: "var(--font-display)",
+                              }}
+                            >
+                              {c.name.slice(0, 2)}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline justify-between gap-1">
+                            <h3
+                              className="text-base font-semibold text-[#221d18]"
+                              style={{ fontFamily: "var(--font-display)" }}
+                            >
+                              {c.name}
+                            </h3>
+                            <span className="font-mono text-[11px] tabular-nums text-[#5c5243]">
+                              Lv.{c.level} · {c.combatRole}
+                            </span>
+                          </div>
+                          <p className="text-xs font-semibold text-[#a46a10]">
+                            {c.title} · {c.romanceStage}
+                            {c.formalRank ? (
+                              <span className="text-[#1b7a58]">
+                                {" "}
+                                · {c.formalRank}
+                              </span>
+                            ) : null}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-[#5c5243]">
+                            {milestoneReady ? (
+                              <span className="font-semibold text-[#9e2433]">
+                                Next Milestone Ready — Open Dialogue to view
+                              </span>
+                            ) : (c.completedMilestones ?? []).length >= 4 ? (
+                              <span className="font-medium text-[#1b7a58]">
+                                All Bond Milestones Awakened
+                              </span>
+                            ) : (
+                              <span>
+                                Talk &amp; gift pills/incense to unlock next Milestone
+                              </span>
+                            )}
+                          </p>
+                          {c.personalityTags && c.personalityTags.length > 0 && (
+                            <p className="mt-0.5 text-[11px] font-medium text-[#593b8b]">
+                              {c.personalityTags.join(" · ")}
+                            </p>
+                          )}
+                          <p className="mt-1 text-xs leading-relaxed text-[#4b4135]">
+                            {c.bio}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Expandable Background, Likes & Secrets */}
+                      <div className="px-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedLore((prev) => ({
+                              ...prev,
+                              [c.id]: !prev[c.id],
+                            }))
+                          }
+                          className="mb-2.5 flex w-full items-center justify-between rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-1.5 text-[11px] font-semibold text-[#4a4033] hover:border-[#b39c74] hover:text-[#221d18]"
+                        >
+                          <span>Background, Likes &amp; Secrets</span>
+                          {loreOpen ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+
+                        {loreOpen && (
+                          <div className="mb-3 space-y-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-[11px] leading-relaxed text-[#383028]">
+                            {c.backstory && (
+                              <p>
+                                <span className="font-semibold text-[#a46a10]">
+                                  Origin:
+                                </span>{" "}
+                                {c.backstory}
+                              </p>
+                            )}
+                            {c.favoriteThings && c.favoriteThings.length > 0 && (
+                              <p>
+                                <span className="font-semibold text-[#1b7a58]">
+                                  Favorites:
+                                </span>{" "}
+                                {c.favoriteThings.join(" · ")}
+                              </p>
+                            )}
+                            {c.petPeeves && c.petPeeves.length > 0 && (
+                              <p>
+                                <span className="font-semibold text-[#9e2433]">
+                                  Pet Peeves:
+                                </span>{" "}
+                                {c.petPeeves.join(" · ")}
+                              </p>
+                            )}
+                            {c.spicyQuirk && (
+                              <p className="italic text-[#593b8b]">
+                                <span className="font-semibold not-italic text-[#593b8b]">
+                                  Intimate Quirk:
+                                </span>{" "}
+                                {c.spicyQuirk}
+                              </p>
+                            )}
+                            {likeNames && (
+                              <p>
+                                <span className="font-semibold text-[#1b7a58]">
+                                  Allies:
+                                </span>{" "}
+                                {likeNames}
+                              </p>
+                            )}
+                            {dislikeNames && (
+                              <p>
+                                <span className="font-semibold text-[#9e2433]">
+                                  Rivals:
+                                </span>{" "}
+                                {dislikeNames}
+                              </p>
+                            )}
+                            {sparkPartner && c.interRomance && (
+                              <p className="text-[#593b8b]">
+                                <span className="font-semibold">
+                                  Inter-Romance ({sparkPartner}):
+                                </span>{" "}
+                                {c.interRomance.note}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Gate Visitor 2-Step Recruitment Questline */}
+                      {!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && (
+                        <div className="mx-4 mb-3 rounded-lg border border-[#d9b97e] bg-[#f9efdc] p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-[#7c4d08]">
+                              Gate Questline: {currentRecruitStep.title}
+                            </span>
+                            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#9e2433]">
+                              Step {recruitStepIdx + 1}/{recruitSteps.length}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[11px] leading-relaxed text-[#4a4033]">
+                            {currentRecruitStep.desc}
+                          </p>
+                          <p className="mt-1 rounded bg-[#faf5ea] px-2.5 py-1.5 text-[11px] italic text-[#593b8b]">
+                            {currentRecruitStep.dialogueLine}
+                          </p>
+                          {(currentRecruitStep.reqStones ||
+                            currentRecruitStep.reqPower ||
+                            currentRecruitStep.reqPills ||
+                            currentRecruitStep.reqHerbs) && (
+                            <p className="mt-1.5 font-mono text-[10px] font-medium tabular-nums text-[#5c5243]">
+                              Needs:
+                              {currentRecruitStep.reqStones
+                                ? ` ${currentRecruitStep.reqStones} Stones`
+                                : ""}
+                              {currentRecruitStep.reqPower
+                                ? ` · ${currentRecruitStep.reqPower} Power`
+                                : ""}
+                              {currentRecruitStep.reqPills
+                                ? ` · ${currentRecruitStep.reqPills} Qi Pill`
+                                : ""}
+                              {currentRecruitStep.reqHerbs
+                                ? ` · ${(
+                                    Object.entries(
+                                      currentRecruitStep.reqHerbs
+                                    ) as [CropKey, number][]
+                                  )
+                                    .map(([k, amt]) => `${amt} ${CROPS[k].name}`)
+                                    .join(", ")}`
+                                : ""}
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            disabled={!canAdvanceRecruit}
+                            onClick={() => onAdvanceRecruitQuest(c.id)}
+                            className="mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1.5 text-xs font-semibold text-[#fff5f7] hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
+                          >
+                            <UserPlus className="h-3.5 w-3.5" />
+                            <span>
+                              {recruitStepIdx + 1 >= recruitSteps.length
+                                ? "Seal Sect Oath & Recruit"
+                                : "Complete Step 1"}
+                            </span>
+                          </button>
+                        </div>
+                      )}
+
+                      {/* Realm Maiden 3-Stage Invitation Questline */}
+                      {c.staysInDomain && questDef && (
+                        <div className="mx-4 mb-3 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-[#492f75]">
+                              Maiden Questline: {questDef.title}
+                            </span>
+                            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#a46a10]">
+                              {questStage}/3
+                            </span>
+                          </div>
+                          {!domainOpen ? (
+                            <p className="mt-1 text-[11px] text-[#5c5243]">
+                              Support or Dominate{" "}
+                              <span className="font-semibold text-[#221d18]">
+                                {homeRealm?.name}
+                              </span>{" "}
+                              in Expeditions first to unlock her 3-stage invitation questline.
+                            </p>
+                          ) : activeQuestStep ? (
+                            <div className="mt-1.5 space-y-1.5">
+                              <div className="text-xs font-semibold text-[#a46a10]">
+                                {activeQuestStep.title}
+                              </div>
+                              <p className="text-[11px] leading-relaxed text-[#383028]">
+                                {activeQuestStep.desc}
+                              </p>
+                              <p className="font-mono text-[10px] tabular-nums text-[#5c5243]">
+                                Req: Aff {activeQuestStep.reqAffection}
+                                {activeQuestStep.reqStones
+                                  ? ` · ${activeQuestStep.reqStones} Stones`
+                                  : ""}
+                                {activeQuestStep.reqIncense
+                                  ? ` · ${activeQuestStep.reqIncense} Incense`
+                                  : ""}
+                                {activeQuestStep.reqPower
+                                  ? ` · ${activeQuestStep.reqPower} Power`
+                                  : ""}
+                                {activeQuestStep.reqHerbs
+                                  ? ` · ${(
+                                      Object.entries(activeQuestStep.reqHerbs) as [
+                                        CropKey,
+                                        number
+                                      ][]
+                                    )
+                                      .map(([k, amt]) => `${amt} ${CROPS[k].name}`)
+                                      .join(", ")}`
+                                  : ""}
+                              </p>
+                              <p className="text-[11px] font-medium text-[#1b7a58]">
+                                Reward: {activeQuestStep.rewardText}
+                              </p>
+                              <button
+                                type="button"
+                                disabled={!canAffordQuest}
+                                onClick={() => onAdvanceMaidenQuest(c.id)}
+                                className="mt-1 min-h-[36px] w-full rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
+                              >
+                                {canAffordQuest
+                                  ? `Complete Stage ${questStage + 1}/3`
+                                  : "Requirements Not Met"}
+                              </button>
+                            </div>
+                          ) : null}
+                        </div>
+                      )}
+
+                      {/* Companion Personal Bond Questline */}
+                      {c.recruited && !c.staysInDomain && onAdvanceCompanionBondQuest && (() => {
+                        const bondDef = COMPANION_BOND_QUESTS.find(
+                          (q) => q.companionId === c.id
+                        );
+                        if (!bondDef) return null;
+                        const bondStage = gameState.companionQuests?.[c.id] ?? 0;
+                        const bondStep = bondStage < 3 ? bondDef.steps[bondStage] : null;
+                        if (!bondStep) {
+                          return (
+                            <div className="mx-4 mb-3 flex items-center justify-between rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-3 py-2 text-[11px]">
+                              <span className="font-semibold text-[#145c42]">
+                                Bond Saga Complete: {bondDef.title}
+                              </span>
+                              <span className="font-mono font-semibold text-[#1b7a58]">3/3</span>
+                            </div>
+                          );
+                        }
+                        const forgedCount = Math.max(
+                          gameState.counters?.forged ?? 0,
+                          gameState.inventoryGear?.length ?? 0
+                        );
+                        const canCompleteBond =
+                          c.affection >= bondStep.reqAffection &&
+                          (bondStep.reqTrust === undefined || c.trust >= bondStep.reqTrust) &&
+                          (bondStep.reqStones === undefined || stones >= bondStep.reqStones) &&
+                          (bondStep.reqPills === undefined || qiPillCount >= bondStep.reqPills) &&
+                          (bondStep.reqIncense === undefined || incenseCount >= bondStep.reqIncense) &&
+                          (bondStep.reqPower === undefined || playerPower >= bondStep.reqPower) &&
+                          (bondStep.reqForgedCount === undefined ||
+                            forgedCount >= bondStep.reqForgedCount) &&
+                          (!bondStep.reqHerbs ||
+                            (Object.entries(bondStep.reqHerbs) as [CropKey, number][]).every(
+                              ([k, amt]) => (herbs[k] ?? 0) >= amt
+                            )) &&
+                          (!bondStep.reqResources ||
+                            (
+                              Object.entries(bondStep.reqResources) as [ResourceKey, number][]
+                            ).every(([k, amt]) => (gameState.resources?.[k] ?? 0) >= amt)) &&
+                          (!bondStep.reqScrolls ||
+                            (Object.entries(bondStep.reqScrolls) as [ScrollKey, number][]).every(
+                              ([k, amt]) => (gameState.scrolls?.[k] ?? 0) >= amt
+                            ));
+
+                        const reqChips: string[] = [`Aff ${bondStep.reqAffection}`];
+                        if (bondStep.reqTrust) reqChips.push(`Trust ${bondStep.reqTrust}`);
+                        if (bondStep.reqStones) reqChips.push(`${bondStep.reqStones} Stones`);
+                        if (bondStep.reqPills) reqChips.push(`${bondStep.reqPills} Qi Pill`);
+                        if (bondStep.reqIncense) reqChips.push(`${bondStep.reqIncense} Incense`);
+                        if (bondStep.reqPower) reqChips.push(`${bondStep.reqPower} Pwr`);
+                        if (bondStep.reqForgedCount) {
+                          reqChips.push(`${bondStep.reqForgedCount} Forged`);
+                        }
+                        if (bondStep.reqHerbs) {
+                          (Object.entries(bondStep.reqHerbs) as [CropKey, number][]).forEach(
+                            ([k, amt]) => reqChips.push(`${amt} ${CROPS[k].name}`)
+                          );
+                        }
+                        if (bondStep.reqResources) {
+                          (
+                            Object.entries(bondStep.reqResources) as [ResourceKey, number][]
+                          ).forEach(([k, amt]) =>
+                            reqChips.push(`${amt} ${RESOURCES[k].name}`)
+                          );
+                        }
+                        if (bondStep.reqScrolls) {
+                          (Object.entries(bondStep.reqScrolls) as [ScrollKey, number][]).forEach(
+                            ([k, amt]) => {
+                              const sDef = SCROLL_RECIPES.find((sr) => sr.key === k);
+                              reqChips.push(`${amt} ${sDef?.name ?? k}`);
+                            }
+                          );
+                        }
+
+                        return (
+                          <div className="mx-4 mb-3 rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs font-semibold text-[#7c4d08]">
+                                Bond Quest: {bondStep.title}
+                              </span>
+                              <span className="font-mono text-[11px] font-semibold tabular-nums text-[#9e2433]">
+                                {bondStage}/3
+                              </span>
+                            </div>
+                            <p className="mt-1 text-[11px] leading-relaxed text-[#383028]">
+                              {bondStep.storyPrompt}
+                            </p>
+                            <p className="mt-1 font-mono text-[10px] tabular-nums text-[#5c5243]">
+                              Req: {reqChips.join(" · ")}
+                            </p>
+                            <p className="mt-0.5 text-[11px] font-medium text-[#1b7a58]">
+                              +{bondStep.rewardInsight} Dao Insight · +{bondStep.rewardStones} Stones · +
+                              {bondStep.affGain} Aff
+                            </p>
+                            <button
+                              type="button"
+                              disabled={!canCompleteBond}
+                              onClick={() => onAdvanceCompanionBondQuest(c.id)}
+                              className="mt-2 min-h-[34px] w-full rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              {canCompleteBond
+                                ? `Complete Bond Stage ${bondStage + 1}/3`
+                                : "Requirements Not Met"}
+                            </button>
+                          </div>
+                        );
+                      })()}
+
+                      {/* Stats + Alignment Spectrum */}
+                      {(c.recruited || (c.staysInDomain && domainOpen)) && (
+                        <div className="px-4">
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                            {renderStatRow(
+                              c.gender === "male" ? "Brotherhood" : "Affection",
+                              c.affection,
+                              "bg-[#9e2433]"
+                            )}
+                            {renderStatRow("Trust", c.trust, "bg-[#1b7a58]")}
+                            {renderStatRow("Awe", c.awe, "bg-[#a46a10]")}
+                            {c.gender === "female" ? (
+                              renderStatRow("Jealousy", c.jealousy, "bg-[#593b8b]")
+                            ) : (
+                              <div className="flex flex-col justify-end text-[11px] text-[#5c5243]">
+                                <span>Sworn Skill</span>
+                                <span className="font-mono font-medium text-[#221d18]">
+                                  {c.signatureSkill}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="mt-3">
+                            <div className="mb-1 flex justify-between text-[11px] text-[#5c5243]">
+                              <span className="font-medium text-[#1b7a58]">
+                                {c.gender === "male" ? "Honorable" : "Pure Disciple"}
+                              </span>
+                              <span className="font-mono tabular-nums text-[#221d18]">
+                                Alignment ({c.corruption > 0 ? `+${c.corruption}` : c.corruption})
+                              </span>
+                              <span className="font-medium text-[#9e2433]">
+                                {c.gender === "male" ? "Ruthless" : "Corrupted"}
+                              </span>
+                            </div>
+                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                              <div
+                                className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#9e2433] transition-all duration-300"
+                                style={{
+                                  width: `${Math.min(100, Math.max(4, corruptionPct))}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5 text-xs italic leading-relaxed text-[#383028]">
+                            {getCompanionLine(c, alignment.type)}
+                          </div>
+
+                          {c.recruited && !c.staysInDomain && onEquipCompanionGear && (
+                            <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5">
+                              {(() => {
+                                const gearBonuses = computeCompanionGearStats(
+                                  c,
+                                  gameState.companionGear ?? {},
+                                  gameState.inventoryGear ?? []
+                                );
+                                const slots = gameState.companionGear?.[c.id] ?? {};
+                                return (
+                                  <>
+                                    <div className="mb-1.5 flex items-center justify-between text-[11px]">
+                                      <span className="font-semibold text-[#221d18]">
+                                        Gear Loadout
+                                      </span>
+                                      <span className="font-mono font-semibold text-[#1b7a58]">
+                                        +{gearBonuses.power} Pwr
+                                        {gearBonuses.favoredCount > 0
+                                          ? ` · ${gearBonuses.favoredCount} Favored (+15%)`
+                                          : ""}
+                                      </span>
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-1.5">
+                                      {(["weapon", "armor", "treasure"] as EquipSlot[]).map(
+                                        (slot) => {
+                                          const currentUid = slots[slot] ?? "";
+                                          const candidates = (
+                                            gameState.inventoryGear ?? []
+                                          ).filter((g) => g.slot === slot);
+                                          return (
+                                            <select
+                                              key={slot}
+                                              value={currentUid}
+                                              aria-label={`${c.name} ${slot}`}
+                                              onChange={(e) =>
+                                                onEquipCompanionGear(
+                                                  c.id,
+                                                  slot,
+                                                  e.target.value || null
+                                                )
+                                              }
+                                              className="min-h-[32px] w-full rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 text-[10px] font-medium text-[#221d18]"
+                                            >
+                                              <option value="">
+                                                {slot === "weapon"
+                                                  ? "No Weapon"
+                                                  : slot === "armor"
+                                                  ? "No Robe"
+                                                  : "No Relic"}
+                                              </option>
+                                              {candidates.map((g) => {
+                                                const eff = getEffectiveGearStats(g);
+                                                const fav = isCompanionFavoredGear(c, g);
+                                                return (
+                                                  <option key={g.uid} value={g.uid}>
+                                                    {fav ? "★ " : ""}
+                                                    {g.name} ({g.rarity} +{eff.power})
+                                                  </option>
+                                                );
+                                              })}
+                                            </select>
+                                          );
+                                        }
+                                      )}
+                                    </div>
+                                  </>
+                                );
+                              })()}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Card Footer Actions */}
+                    <div className="mt-3 space-y-2 p-4 pt-0">
+                      {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived ? (
+                        <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#4a4033]">
+                          <Clock className="mr-1.5 inline h-3.5 w-3.5 text-[#a46a10]" />
+                          <span className="font-semibold text-[#221d18]">
+                            Arrival Trigger:
+                          </span>{" "}
+                          {arrivalInfo.requirementHint}
+                        </div>
+                      ) : !c.recruited && !c.staysInDomain ? (
+                        <p className="text-[11px] text-[#5c5243]">
+                          Complete the Gate Questline above to induct {c.name} into Cloudpeak Sect.
+                        </p>
+                      ) : c.staysInDomain && !domainOpen ? (
+                        <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#4a4033]">
+                          <Compass className="mr-1.5 inline h-3.5 w-3.5 text-[#a46a10]" />
+                          {c.recruitHint}
+                        </div>
+                      ) : (
+                        <>
+                          <div className="grid grid-cols-2 gap-2">
+                            <button
+                              type="button"
+                              disabled={qiPillCount <= 0}
+                              onClick={() => onGiftPill(c.id)}
+                              className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              <Gift className="h-3.5 w-3.5 shrink-0" />
+                              <span className="truncate">Gift Pill ({qiPillCount})</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => onOpenChat(c.id)}
+                              className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
+                            >
+                              <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                              <span className="truncate">
+                                {c.staysInDomain ? "Visit Domain (Fullscreen)" : "Talk (Fullscreen)"}
+                              </span>
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-3 gap-1.5">
+                            <button
+                              type="button"
+                              disabled={!mentorReady}
+                              onClick={() => onMentorCompanion(c.id, "train")}
+                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-2 py-1.5 text-[11px] font-semibold text-[#145c42] hover:bg-[#d5ebe0] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              <Shield className="h-3 w-3 shrink-0" />
+                              <span>Train</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={!mentorReady}
+                              onClick={() => onMentorCompanion(c.id, "corrupt")}
+                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              <Flame className="h-3 w-3 shrink-0" />
+                              <span>Corrupt</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              disabled={incenseCount <= 0}
+                              onClick={() => onUseIncense(c.id)}
+                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              <Sparkles className="h-3 w-3 shrink-0" />
+                              <span>Incense ({incenseCount})</span>
+                            </button>
+                          </div>
+
+                          {c.gender === "female" && (
+                            <div className="grid grid-cols-2 gap-1.5">
+                              <button
+                                type="button"
+                                disabled={c.affection < 45}
+                                onClick={() => onKissCompanion(c.id)}
+                                className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
+                              >
+                                <Heart className="h-3 w-3 shrink-0" />
+                                <span>
+                                  {c.affection >= 45 ? "Kiss Her" : "Kiss (Aff 45)"}
+                                </span>
+                              </button>
+
+                              <button
+                                type="button"
+                                disabled={c.affection < 65}
+                                onClick={() => onFadeToBlackTryst(c.id)}
+                                className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
+                              >
+                                <Moon className="h-3 w-3 shrink-0" />
+                                <span>
+                                  {c.affection >= 65
+                                    ? "Tryst (Fade to Black)"
+                                    : "Tryst (Aff 65)"}
+                                </span>
+                              </button>
+                            </div>
+                          )}
+
+                          {c.staysInDomain && domainOpen && (
+                            <button
+                              type="button"
+                              disabled={cooldownSec > 0}
+                              onClick={() => onReapDomainBenefit(c.homeRealmId)}
+                              className="flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#d9b97e] bg-[#f9efdc] px-3 py-1.5 text-xs font-semibold text-[#7c4d08] hover:bg-[#f2e1bf] disabled:cursor-not-allowed disabled:opacity-45"
+                            >
+                              <Sparkles className="h-3.5 w-3.5" />
+                              <span>
+                                {cooldownSec > 0
+                                  ? `Domain Tribute Cooldown (${cooldownSec}s)`
+                                  : `Reap Domain Gift (${c.domainBenefitLabel})`}
+                              </span>
+                            </button>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+
+      {subTab === "pavilion" && (
+        <PavilionGatheringPanel
+          availableCompanions={gatheringEligible}
+          gameState={gameState}
+          gathering={gathering}
+          isHosting={isHostingGathering}
+          gatheringError={gatheringError}
+          onStartGathering={onStartGathering}
+          onAdvanceGathering={onAdvanceGathering}
+          onEndGathering={onEndGathering}
+          onToggleAiFreshProse={onToggleAiFreshProse}
+        />
+      )}
+
+      {subTab === "pulse" && (
+        <div className="space-y-4">
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3
+                  className="text-base font-semibold text-[#221d18]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Living Sect Pulse
+                </h3>
+                <p className="mt-0.5 text-xs text-[#5c5243]">
+                  Companions mingle, spar, clash over jealousy, and pursue unspoken crushes across the courtyard on their own.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onGeneratePulse}
+                className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3.5 py-2 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70]"
+              >
+                <Activity className="h-3.5 w-3.5" />
+                <span>Observe Sect Courtyard</span>
+              </button>
+            </div>
+
+            {livingEvents.length === 0 ? (
+              <p className="mt-4 text-xs text-[#5c5243]">
+                The courtyard is quiet right now. Recruit companions or observe the sect courtyard to witness autonomous interactions.
+              </p>
+            ) : (
+              <div className="mt-4 space-y-3">
+                {livingEvents.map((ev) => (
+                  <article
+                    key={ev.id}
+                    className={`rounded-xl border p-3.5 ${
+                      ev.resolved
+                        ? "border-[#dcd0b6] bg-[#f1e9d7] opacity-85"
+                        : "border-[#c8b5e3] bg-[#efe9f7]"
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h4 className="text-sm font-semibold text-[#221d18]">
+                        {ev.title}
+                      </h4>
+                      <span className="font-mono text-[11px] text-[#5c5243]">
+                        Day {ev.day}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-[#383028]">
+                      {ev.summary}
+                    </p>
+
+                    {ev.resolved ? (
+                      <p className="mt-2 border-t border-[#dcd0b6] pt-2 text-xs font-medium italic text-[#1b7a58]">
+                        {ev.resolutionText}
+                      </p>
+                    ) : (
+                      <div className="mt-3 space-y-1.5">
+                        {ev.choices.map((ch, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => onResolvePulse(ev.id, ch)}
+                            className="min-h-[38px] w-full rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-2 text-left text-xs font-medium text-[#221d18] hover:border-[#a46a10] hover:bg-white"
+                          >
+                            {ch.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+            <h3
+              className="text-sm font-semibold text-[#221d18]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Inter-Character Romance &amp; Crush Web
+            </h3>
+            <div className="mt-3 space-y-2.5">
+              {interRomancePairs.map((pair, i) => (
+                <div
+                  key={i}
+                  className="flex items-start gap-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                >
+                  <div className="flex shrink-0 -space-x-2">
+                    <img
+                      src={pair.a.portraitUrl}
+                      alt={pair.a.name}
+                      referrerPolicy="no-referrer"
+                      className="h-9 w-9 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                    />
+                    <img
+                      src={pair.b.portraitUrl}
+                      alt={pair.b.name}
+                      referrerPolicy="no-referrer"
+                      className="h-9 w-9 rounded-full border-2 border-[#faf5ea] object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#221d18]">
+                      {pair.a.name} &amp; {pair.b.name}{" "}
+                      <span className="font-medium text-[#593b8b]">
+                        · {pair.status.replace("_", " ")}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-[#5c5243]">{pair.note}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+            <div className="flex items-center gap-2">
+              <Bookmark className="h-4 w-4 text-[#a46a10]" />
+              <h3
+                className="text-sm font-semibold text-[#221d18]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Recorded Story Flags &amp; World Canon ({gameState.storyFlags.length})
+              </h3>
+            </div>
+            {gameState.storyFlags.length === 0 ? (
+              <p className="mt-2 text-xs text-[#5c5243]">
+                No major story flags recorded yet. Your guided choices in Sect Encounters, Realm Conquests, and Companion Chambers will unlock flag-specific dialogue options here.
+              </p>
+            ) : (
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {gameState.storyFlags.map((flag) => (
+                  <div
+                    key={flag}
+                    className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5"
+                  >
+                    <div className="text-xs font-semibold text-[#221d18]">
+                      {getFlagDisplayName(flag)}
+                    </div>
+                    {STORY_FLAG_META[flag]?.desc && (
+                      <p className="mt-0.5 text-[11px] text-[#5c5243]">
+                        {STORY_FLAG_META[flag].desc}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+};

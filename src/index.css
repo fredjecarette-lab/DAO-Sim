@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #efe7d6;
+    color: #221d18;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm parchment scrollbar */
+.dao-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dao-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dao-scroll::-webkit-scrollbar-thumb {
+  background: #cbbda2;
+  border-radius: 9999px;
+}
+
+.dao-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b19f7d;
+}
+
+/* Compositor-only ambient animations for Sect Map & Spirit Garden */
+@keyframes daoMistDrift {
+  0%, 100% {
+    transform: translate3d(-12px, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(14px, 0, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes daoFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes daoLeafSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes daoWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes daoWalkCycle {
+  0%, 100% {
+    transform: translate3d(-8px, 0, 0);
+  }
+  50% {
+    transform: translate3d(8px, -2px, 0);
+  }
+}
+
+.anim-mist {
+  animation: daoMistDrift 14s ease-in-out infinite;
+}
+
+.anim-float {
+  animation: daoFloatSlow 4.5s ease-in-out infinite;
+}
+
+.anim-sway {
+  transform-origin: center bottom;
+  animation: daoLeafSway 3.6s ease-in-out infinite;
+}
+
+.anim-wheel {
+  transform-origin: center;
+  animation: daoWheelSpin 12s linear infinite;
+}
+
+.anim-stroll {
+  animation: daoWalkCycle 7s ease-in-out infinite;
+}
+
+@keyframes daoLungeRight {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(22px, -4px, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes daoLungeLeft {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(-22px, -4px, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes daoHitShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 2px, 0); }
+  45% { transform: translate3d(6px, -2px, 0); }
+  70% { transform: translate3d(-4px, 0, 0); }
+}
+
+@keyframes daoSlashArc {
+  0% { transform: scale(0.45) rotate(-25deg); opacity: 0; }
+  35% { transform: scale(1.12) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1.3) rotate(22deg); opacity: 0; }
+}
+
+@keyframes daoFloatNum {
+  0% { transform: translate3d(0, 8px, 0) scale(0.85); opacity: 0; }
+  22% { transform: translate3d(0, -6px, 0) scale(1.08); opacity: 1; }
+  100% { transform: translate3d(0, -34px, 0) scale(0.95); opacity: 0; }
+}
+
+.anim-lunge-right {
+  animation: daoLungeRight 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-lunge-left {
+  animation: daoLungeLeft 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-hit-shake {
+  animation: daoHitShake 320ms ease-out;
+}
+
+.anim-slash-arc {
+  animation: daoSlashArc 420ms ease-out forwards;
+}
+
+.anim-float-num {
+  animation: daoFloatNum 780ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-mist,
+  .anim-float,
+  .anim-sway,
+  .anim-wheel,
+  .anim-stroll,
+  .anim-lunge-right,
+  .anim-lunge-left,
+  .anim-hit-shake,
+  .anim-slash-arc,
+  .anim-float-num {
+    animation: none !important;
+  }
+}

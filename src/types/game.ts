@@ -1,0 +1,868 @@
+export type CropKey = "grass" | "lotus" | "orchid";
+
+export type PillKey =
+  | "qiPill"
+  | "breakPill"
+  | "demonPill"
+  | "meridianPill"
+  | "lotusIncense"
+  | "tribulationPill";
+
+export type TabId = "cultivate" | "sect" | "expeditions" | "companions";
+
+export type AlignmentType = "right" | "demon" | "villain" | "neutral";
+
+export type DialogueTone = "noble" | "charm" | "villain" | "intimate";
+
+export type RomanceStage =
+  | "Stranger"
+  | "Acquaintance"
+  | "Confidant"
+  | "Entangled"
+  | "Dao Companion"
+  | "Devoted Disciple"
+  | "Corrupted Thrall"
+  | "Trusted Ally"
+  | "Sworn Brother"
+  | "Blood General";
+
+export type CompanionGender = "female" | "male";
+
+export type CompanionFormalRank =
+  | "Dao Partner"
+  | "Imperial Concubine"
+  | "Corrupted Devotee"
+  | "Sworn Brother"
+  | "Blood Marshal";
+
+export interface InterRomanceLink {
+  partnerId: string;
+  status: "secret_crush" | "courting" | "bonded";
+  note: string;
+}
+
+export interface Realm {
+  name: string;
+  maxQi: number;
+  baseGain: number;
+  passiveQi: number;
+  basePower: number;
+  titlePrefix: string;
+}
+
+export interface TechniqueDef {
+  id: string;
+  name: string;
+  path: AlignmentType;
+  desc: string;
+  unlockRealm: number;
+  unlockTowerLevel: number;
+  qiPerSecMult: number;
+  tapMult: number;
+  powerBonus: number;
+  breakBonus: number;
+}
+
+export interface BuildingDef {
+  id: string;
+  name: string;
+  category: "Resource" | "Martial" | "Arcane" | "Social";
+  desc: string;
+  effectSummary: (level: number) => string;
+  baseCostStones: number;
+  costMult: number;
+  maxLevel: number;
+}
+
+export interface CropDef {
+  name: string;
+  time: number;
+  cost: number;
+  desc: string;
+  affinity: string;
+}
+
+export interface PillDef {
+  key: PillKey;
+  name: string;
+  desc: string;
+  recipe: Partial<Record<CropKey, number>>;
+  minAlchemyLevel: number;
+  tone: "jade" | "gold" | "demon" | "violet";
+}
+
+export interface EncounterChoice {
+  tag: string;
+  type: "right" | "neutral" | "demon";
+  r: number;
+  d: number;
+  qi: number;
+  stones: number;
+  fame?: number;
+  infamy?: number;
+  setFlag?: string;
+  msg: string;
+}
+
+export interface Encounter {
+  title: string;
+  text: string;
+  choices: EncounterChoice[];
+  isDynamic?: boolean;
+}
+
+export interface PlotState {
+  crop: CropKey | null;
+  endTime: number;
+  watered: boolean;
+}
+
+export type SectStyleId = "inkwash" | "azure" | "crimson" | "imperial";
+
+export interface ArrivalTrigger {
+  minRealmIndex?: number;
+  buildingId?: string;
+  minBuildingLevel?: number;
+  minFameTotal?: number;
+  hint: string;
+}
+
+export interface RecruitQuestStep {
+  title: string;
+  desc: string;
+  reqStones?: number;
+  reqHerbs?: Partial<Record<CropKey, number>>;
+  reqPills?: number;
+  reqPower?: number;
+  dialogueLine: string;
+  replyLine: string;
+  innerThought: string;
+}
+
+export interface Companion {
+  id: string;
+  name: string;
+  title: string;
+  sectRole: string;
+  gender: CompanionGender;
+  recruited: boolean;
+  staysInDomain?: boolean;
+  domainStatus?: "allied" | "dominated";
+  domainBenefitLabel?: string;
+  homeRealmId: string;
+  recruitCostStones: number;
+  recruitHint: string;
+  arrivalTrigger?: ArrivalTrigger;
+  recruitSteps?: RecruitQuestStep[];
+  portraitUrl: string;
+  bg: string;
+  combatRole: "Vanguard" | "Tactician" | "Support";
+  signatureSkill: string;
+  basePower: number;
+  affection: number; // Romance / Brotherhood warmth (0..100)
+  trust: number;
+  awe: number;
+  jealousy: number;
+  corruption: number; // -100 (Pure Righteous) to +100 (Corrupted Devotee)
+  romanceStage: RomanceStage;
+  level: number;
+  bio: string;
+  backstory?: string;
+  personalityTags?: string[];
+  favoriteThings?: string[];
+  petPeeves?: string[];
+  spicyQuirk?: string;
+  likes: string[];
+  dislikes: string[];
+  interRomance?: InterRomanceLink;
+  kissCount?: number;
+  trystCount?: number;
+  formalRank?: CompanionFormalRank;
+  completedMilestones?: string[];
+  lastThought?: string;
+}
+
+export interface DialogueRequirement {
+  affection?: number;
+  trust?: number;
+  awe?: number;
+  renown?: number;
+  dread?: number;
+  influence?: number;
+  realmIndex?: number;
+  alignment?: AlignmentType[];
+  flag?: string;
+  notFlag?: string;
+}
+
+export interface DialogueOption {
+  id?: string;
+  tone: DialogueTone;
+  label: string;
+  prompt: string;
+  localReply?: string;
+  localThought?: string;
+  req?: DialogueRequirement;
+  setFlag?: string;
+  onceFlag?: string;
+  isFadeToBlack?: boolean;
+  deltas?: {
+    affection?: number;
+    trust?: number;
+    awe?: number;
+    jealousy?: number;
+    corruption?: number;
+    righteous?: number;
+    demon?: number;
+  };
+}
+
+export interface MilestoneSceneDef {
+  id: string;
+  stageNum: 1 | 2 | 3 | 4;
+  title: string;
+  subtitle: string;
+  kind: "fun" | "kiss" | "intimate" | "elevation";
+  reqAffection: number;
+  reqTrust: number;
+  reqAwe?: number;
+  reqRenown?: number;
+  reqDread?: number;
+  reqAlignment?: AlignmentType[];
+  sceneText: string;
+  innerThought: string;
+  isFadeToBlack?: boolean;
+  deltas: {
+    affection?: number;
+    trust?: number;
+    awe?: number;
+    jealousy?: number;
+    corruption?: number;
+    righteous?: number;
+    demon?: number;
+  };
+  elevationRank?: CompanionFormalRank;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "companion";
+  text: string;
+  tone?: DialogueTone;
+  innerThought?: string;
+  timestamp: number;
+  statSummary?: string;
+  isFadeToBlack?: boolean;
+}
+
+export type GatheringOccasion = "banquet" | "hotspring" | "council" | "tryst";
+
+export interface GatheringBeat {
+  id: string;
+  speakerId: string;
+  speakerName: string;
+  text: string;
+  innerThought?: string;
+  towardName?: string;
+}
+
+export interface GatheringTurn {
+  id: string;
+  playerLine?: string;
+  narratorNote?: string;
+  isFadeToBlack?: boolean;
+  beats: GatheringBeat[];
+  timestamp: number;
+}
+
+export interface GatheringSession {
+  invitedIds: string[];
+  occasion: GatheringOccasion;
+  turns: GatheringTurn[];
+  followUpChoices: DialogueOption[];
+}
+
+export interface SectPulseChoice {
+  label: string;
+  outcomeText: string;
+  actorAff?: number;
+  targetAff?: number;
+  actorTrust?: number;
+  targetTrust?: number;
+  actorJeal?: number;
+  targetJeal?: number;
+  righteous?: number;
+  demon?: number;
+  stones?: number;
+  breakInterRomance?: boolean;
+  deepenInterRomance?: boolean;
+}
+
+export interface SectPulseEvent {
+  id: string;
+  actorId: string;
+  targetId: string;
+  kind: "banter" | "spar" | "jealousy" | "crush" | "scheme" | "tea";
+  title: string;
+  summary: string;
+  day: number;
+  resolved: boolean;
+  resolutionText?: string;
+  choices: SectPulseChoice[];
+}
+
+export interface TrainingMissionDef {
+  id: string;
+  name: string;
+  location: string;
+  durationSec: number;
+  minPower: number;
+  rewardStones: number;
+  rewardGrass: number;
+  rewardSpecialHerb?: { key: CropKey; count: number };
+  rewardFame: number;
+  desc: string;
+}
+
+export interface ActiveMission {
+  missionId: string;
+  companionIds: string[];
+  endTime: number;
+}
+
+export interface RealmTarget {
+  id: string;
+  name: string;
+  realmTier: string;
+  enemyName: string;
+  enemyTitle: string;
+  rulerName: string;
+  rulerArchetype: "Heavenly Maiden" | "Demoness";
+  linkedCompanionId: string;
+  miniStory: string;
+  recommendedPower: number;
+  enemyMaxHp: number;
+  enemyAtk: number;
+  minGateLevel: number;
+  rewardStones: number;
+  rewardFame: number;
+  rewardInfamy: number;
+  tributePerSec: number;
+  domainBenefitTitle?: string;
+  domainBenefitDesc?: string;
+  desc: string;
+  outcomes: {
+    help: {
+      title: string;
+      summary: string;
+      stones: number;
+      fame: number;
+      righteous: number;
+    };
+    takeover: {
+      title: string;
+      summary: string;
+      stones: number;
+      influence: number;
+      righteous: number;
+      demon: number;
+      persuadeNote: string;
+    };
+    destroy: {
+      title: string;
+      summary: string;
+      stones: number;
+      herbs: number;
+      dread: number;
+      demon: number;
+      qiPct: number;
+    };
+  };
+}
+
+export interface CombatState {
+  targetId: string;
+  mode?: "realm" | "grove";
+  playerHp: number;
+  playerMaxHp: number;
+  enemyHp: number;
+  enemyMaxHp: number;
+  turn: number;
+  partyIds: string[];
+  comboReady: boolean;
+  shielded?: boolean;
+  autoBattle?: boolean;
+  speed?: 1 | 2;
+  autoUseScrolls?: boolean;
+  activeActorId?: string;
+  lastSkillText?: string;
+  enemyWeakenPct?: number;
+  roundStamp?: number;
+  lastHitDmg?: number;
+  lastEnemyDmg?: number;
+  lastHealAmt?: number;
+  wasCrit?: boolean;
+  heroSpirit?: number;
+  palmCd?: number;
+  guardCd?: number;
+  battleLog: string[];
+  outcome: "ongoing" | "victory" | "defeat";
+  postResolved: boolean;
+}
+
+export interface SpiritWalkChoice {
+  label: string;
+  tone: "right" | "demon" | "neutral";
+  r?: number;
+  d?: number;
+  qi?: number;
+  stones?: number;
+  herbs?: Partial<Record<CropKey, number>>;
+  resources?: Partial<Record<ResourceKey, number>>;
+  companionId?: string;
+  affection?: number;
+  trust?: number;
+  awe?: number;
+  skillXp?: { skill: IdleSkillId; amount: number };
+  setFlag?: string;
+  msg: string;
+}
+
+export interface SpiritWalkEncounter {
+  id: string;
+  kind: "companion" | "stele" | "forage" | "skirmish" | "omen";
+  title: string;
+  subtitle: string;
+  speakerId?: string;
+  text: string;
+  choices: SpiritWalkChoice[];
+}
+
+export type QuestActionType =
+  | "meditate"
+  | "harvest"
+  | "brew"
+  | "build"
+  | "chat"
+  | "combat"
+  | "mission"
+  | "forge"
+  | "scribe"
+  | "gather";
+
+export interface DailyQuest {
+  id: string;
+  title: string;
+  desc: string;
+  action: QuestActionType;
+  target: number;
+  progress: number;
+  claimed: boolean;
+  rewardStones: number;
+  rewardQiPct: number;
+  rewardFame: number;
+}
+
+export interface OriginDef {
+  id: string;
+  name: string;
+  desc: string;
+  bonusLabel: string;
+  startingRighteous: number;
+  startingDemon: number;
+  startingStones: number;
+  powerBonus: number;
+  qiMult: number;
+}
+
+export interface CostumeDef {
+  id: string;
+  name: string;
+  subtitle: string;
+  portraitUrl: string;
+  portraitFilter?: string;
+  accentColor?: string;
+  unlockHint: string;
+  bonusLabel: string;
+  powerBonus: number;
+  qiMult: number;
+  tapMult: number;
+  breakBonus: number;
+}
+
+export interface ProtagonistProfile {
+  name: string;
+  originId: string;
+  traitId: string;
+  equippedCostumeId: string;
+  unlockedCostumes: string[];
+  customized: boolean;
+}
+
+export interface FameState {
+  renown: number; // Righteous Heroic Fame
+  dread: number; // Heavenly Demon Infamy
+  influence: number; // Court & Sect Political Reach
+}
+
+export interface DaoSkillDef {
+  id: string;
+  branch: "qi" | "guile" | "martial" | "craft";
+  name: string;
+  desc: string;
+  effectPerRank: string;
+  maxRank: number;
+  requires?: { skillId: string; rank: number };
+}
+
+export interface DaoKeystoneDef {
+  id: string;
+  reqRanks: number;
+  title: string;
+  effectSummary: string;
+  desc: string;
+}
+
+export interface MaidenQuestStep {
+  title: string;
+  desc: string;
+  reqAffection: number;
+  reqStones?: number;
+  reqHerbs?: Partial<Record<CropKey, number>>;
+  reqIncense?: number;
+  reqPower?: number;
+  rewardText: string;
+  affGain: number;
+  trustGain?: number;
+  aweGain?: number;
+  corruptionGain?: number;
+  insightGain: number;
+}
+
+export interface MaidenQuestlineDef {
+  companionId: string;
+  realmId: string;
+  title: string;
+  steps: [MaidenQuestStep, MaidenQuestStep, MaidenQuestStep];
+}
+
+export type GatheringSkillId = "mining" | "logging" | "hunting";
+export type CraftingSkillId = "forging" | "scribing";
+export type IdleSkillId = GatheringSkillId | CraftingSkillId;
+
+export type ResourceKey =
+  | "copper_ore"
+  | "cold_iron"
+  | "starsteel"
+  | "heaven_jade"
+  | "spirit_quartz"
+  | "runic_sand"
+  | "spirit_bamboo"
+  | "ironwood"
+  | "thunder_wood"
+  | "immortal_wood"
+  | "beast_hide"
+  | "spirit_ink"
+  | "beast_core"
+  | "dragon_scale"
+  | "demon_core"
+  | "void_essence"
+  | "refining_essence";
+
+export type EquipSlot = "weapon" | "armor" | "treasure";
+
+export type GearRarity =
+  | "Common"
+  | "Spirit"
+  | "Earth"
+  | "Heaven"
+  | "Immortal";
+
+export type ScrollKey =
+  | "shieldTalisman"
+  | "lightningScroll"
+  | "bloodSeal"
+  | "breakTalisman"
+  | "spiritArrayScroll"
+  | "companionManual";
+
+export type StewardStationId =
+  | "garden"
+  | "mining"
+  | "wilds"
+  | "workshop";
+
+export interface ResourceDef {
+  key: ResourceKey;
+  name: string;
+  category: "Ore" | "Timber" | "Monster" | "Arcane";
+  tier: 1 | 2 | 3 | 4;
+  desc: string;
+  color: string;
+}
+
+export interface GatheringNodeDef {
+  id: string;
+  skill: GatheringSkillId;
+  name: string;
+  reqLevel: number;
+  durationMs: number;
+  xp: number;
+  primaryDrop: { key: ResourceKey; min: number; max: number };
+  bonusDrop?: { key: ResourceKey; chance: number; min: number; max: number };
+  desc: string;
+}
+
+export interface GearStats {
+  power: number;
+  qiPerSecBonus: number;
+  tapQiBonus: number;
+  breakBonus: number;
+  critChanceBonus: number;
+  lifestealPct: number;
+  spoilsPct: number;
+}
+
+export interface GearInstance {
+  uid: string;
+  recipeId: string;
+  name: string;
+  slot: EquipSlot;
+  tier: number;
+  rarity: GearRarity;
+  temperLevel: number;
+  affinityTag?: string;
+  stats: GearStats;
+  createdAt: number;
+}
+
+export interface ForgeRecipeDef {
+  id: string;
+  name: string;
+  slot: EquipSlot;
+  tier: 1 | 2 | 3 | 4 | 5;
+  minForgeLevel: number;
+  reqSkillLevel: number;
+  xp: number;
+  costStones: number;
+  materials: Partial<Record<ResourceKey, number>>;
+  baseStats: GearStats;
+  affinityTag: string;
+  desc: string;
+}
+
+export interface ScrollDef {
+  key: ScrollKey;
+  name: string;
+  kind: "combat" | "utility" | "companion";
+  minWorkshopLevel: number;
+  reqSkillLevel: number;
+  xp: number;
+  materials: Partial<Record<ResourceKey, number>>;
+  costStones: number;
+  desc: string;
+}
+
+export interface SecretGroveDef {
+  id: string;
+  name: string;
+  tierLabel: string;
+  enemyName: string;
+  recommendedPower: number;
+  enemyMaxHp: number;
+  enemyAtk: number;
+  minGateLevel: number;
+  rewardStones: number;
+  drops: { key: ResourceKey; min: number; max: number; chance: number }[];
+  gearDropChance: number;
+  gearDropTier: number;
+  desc: string;
+}
+
+export interface ActiveIdleTask {
+  kind: "gather";
+  nodeId: string;
+  progressMs: number;
+}
+
+export type StoryObjectiveType =
+  | "realm"
+  | "power"
+  | "building"
+  | "recruited"
+  | "forged"
+  | "scribed"
+  | "brewed"
+  | "harvested"
+  | "meditates"
+  | "chats"
+  | "conquered"
+  | "groves"
+  | "gather_level"
+  | "affection";
+
+export interface MainStoryChoice {
+  label: string;
+  type: "right" | "demon" | "neutral";
+  r: number;
+  d: number;
+  fame?: number;
+  infamy?: number;
+  influence?: number;
+  setFlag?: string;
+  outcomeText: string;
+}
+
+export interface MainStoryBeatDef {
+  id: string;
+  title: string;
+  narrator: string;
+  objectiveLabel: string;
+  objectiveType: StoryObjectiveType;
+  target: number;
+  targetId?: string;
+  rewardInsight: number;
+  rewardStones: number;
+  rewardHerbs?: Partial<Record<CropKey, number>>;
+  rewardSeeds?: Partial<Record<CropKey, number>>;
+  rewardResources?: Partial<Record<ResourceKey, number>>;
+  rewardScrolls?: Partial<Record<ScrollKey, number>>;
+  rewardPills?: Partial<Record<PillKey, number>>;
+  choices?: MainStoryChoice[];
+}
+
+export interface MainStoryChapterDef {
+  id: string;
+  chapterNum: number;
+  title: string;
+  realmTheme: string;
+  unlockSummary: string;
+  beats: MainStoryBeatDef[];
+}
+
+export interface CompanionBondStepDef {
+  id: string;
+  title: string;
+  storyPrompt: string;
+  completionReply: string;
+  innerThought: string;
+  reqAffection: number;
+  reqTrust?: number;
+  reqStones?: number;
+  reqHerbs?: Partial<Record<CropKey, number>>;
+  reqResources?: Partial<Record<ResourceKey, number>>;
+  reqScrolls?: Partial<Record<ScrollKey, number>>;
+  reqPills?: number;
+  reqIncense?: number;
+  reqPower?: number;
+  reqForgedCount?: number;
+  rewardInsight: number;
+  rewardStones: number;
+  affGain: number;
+  trustGain: number;
+  aweGain?: number;
+  xpBonus?: { skill: IdleSkillId; amount: number };
+  setFlag?: string;
+}
+
+export interface CompanionBondQuestDef {
+  companionId: string;
+  title: string;
+  subtitle: string;
+  steps: [CompanionBondStepDef, CompanionBondStepDef, CompanionBondStepDef];
+}
+
+export interface StoryDispatchEvent {
+  id: string;
+  defId: string;
+  title: string;
+  subtitle: string;
+  category: "companion" | "sect" | "wilds" | "rival";
+  speakerId?: string;
+  text: string;
+  choices: EncounterChoice[];
+  triggeredAt: number;
+}
+
+export interface StoryCounters {
+  meditates: number;
+  forged: number;
+  scribed: number;
+  brewed: number;
+  harvested: number;
+  chats: number;
+  groves: number;
+}
+
+export interface GameState {
+  realmIndex: number;
+  qi: number;
+  stones: number;
+  day: number;
+  righteous: number;
+  demon: number;
+  breakBonus: number;
+  meridianLevel: number;
+  insightPoints: number;
+  boughtInsight: number;
+  skills: Record<string, number>;
+  maidenQuests: Record<string, number>;
+  companionQuests: Record<string, number>;
+  recruitProgress: Record<string, number>;
+  storyChapterIndex: number;
+  storyBeatIndex: number;
+  pendingDispatches: StoryDispatchEvent[];
+  seenDispatchIds: string[];
+  autoStoryPopups: boolean;
+  counters: StoryCounters;
+  sectStyle: SectStyleId;
+  activeTechniqueId: string;
+  unlockedTechniques: string[];
+  buildings: Record<string, number>;
+  selectedSeed: CropKey;
+  seeds: Record<CropKey, number>;
+  herbs: Record<CropKey, number>;
+  pills: Record<PillKey, number>;
+  resources: Record<ResourceKey, number>;
+  scrolls: Record<ScrollKey, number>;
+  skillXp: Record<IdleSkillId, number>;
+  activeTask: ActiveIdleTask | null;
+  inventoryGear: GearInstance[];
+  protagonistGear: Partial<Record<EquipSlot, string>>;
+  companionGear: Record<string, Partial<Record<EquipSlot, string>>>;
+  stewards: Partial<Record<StewardStationId, string>>;
+  discoveredIds: string[];
+  samsaraCount: number;
+  daoMarks: number;
+  plots: PlotState[];
+  activeEvent: Encounter | null;
+  log: string[];
+  companions: Companion[];
+  partyIds: string[];
+  activeMissions: ActiveMission[];
+  activeCombat: CombatState | null;
+  conqueredRealms: string[];
+  destroyedRealms: string[];
+  recruitedRulers: string[];
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  domainBenefitCooldowns: Record<string, number>;
+  fame: FameState;
+  protagonist: ProtagonistProfile;
+  dailyQuests: DailyQuest[];
+  chatHistory: Record<string, ChatMessage[]>;
+  gathering: GatheringSession | null;
+  livingEvents: SectPulseEvent[];
+  storyFlags: string[];
+  aiFreshProse: boolean;
+  spiritWalkSteps?: number;
+  activeWalkEvent?: SpiritWalkEncounter | null;
+  tourDismissed?: boolean;
+  lastTickAt: number;
+}
+
+export interface AlignmentInfo {
+  label: string;
+  type: AlignmentType;
+}
+
+

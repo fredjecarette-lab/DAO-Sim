@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>Chronicles of the Fated Dao</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --panel: #141824;
+      --panel2: #1b2133;
+      --border: #2a324b;
+      --text: #e8ecf5;
+      --muted: #8b95b0;
+      --gold: #e8b954;
+      --jade: #3dd6a3;
+      --crimson: #e04f67;
+      --violet: #9b6dff;
+      --cyan: #4fc3f7;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    html, body {
+      margin: 0; padding: 0;
+      background: #05070b; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100%; overflow: hidden;
+    }
+
+    #app {
+      max-width: 480px; height: 100dvh; margin: 0 auto;
+      background: var(--bg); display: flex; flex-direction: column;
+      border-left: 1px solid #1a1f2e; border-right: 1px solid #1a1f2e;
+    }
+
+    .hud {
+      padding: 12px 14px 10px;
+      background: linear-gradient(180deg, #131724 0%, #0e111b 100%);
+      border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+
+    .hud-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .realm-badge { font-weight: 700; font-size: 15px; color: var(--gold); }
+    .sub-stats { display: flex; gap: 10px; font-size: 12px; color: var(--muted); align-items: center; }
+    .stones { color: var(--cyan); font-weight: 600; }
+
+    .settings-btn {
+      background: var(--panel2); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 4px 8px; font-size: 13px; cursor: pointer;
+    }
+
+    .bar-wrap { margin-top: 8px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .bar-track { width: 100%; height: 8px; background: #090b10; border-radius: 99px; overflow: hidden; border: 1px solid #22293d; }
+    .bar-fill { height: 100%; transition: width 0.25s ease; border-radius: 99px; }
+    .qi-fill { background: linear-gradient(90deg, #2d8cf0, var(--jade)); }
+    .right-fill { background: linear-gradient(90deg, #2fb889, var(--gold)); }
+    .demon-fill { background: linear-gradient(90deg, #7c3aed, var(--crimson)); }
+
+    .morality-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .alignment-tag { margin-top: 6px; font-size: 11px; text-align: center; color: var(--text); opacity: 0.9; }
+
+    .main { flex: 1; overflow-y: auto; padding: 12px 14px 18px; -webkit-overflow-scrolling: touch; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--gold); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    .btn {
+      width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--text); font-size: 14px; font-weight: 600;
+      cursor: pointer; touch-action: manipulation; transition: transform 0.08s ease, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-jade { background: linear-gradient(135deg, #175c4a, #1d7a60); border-color: #2ea682; }
+    .btn-gold { background: linear-gradient(135deg, #87631d, #b58528); border-color: var(--gold); color: #fff9eb; }
+    .btn-demon { background: linear-gradient(135deg, #5e1a36, #8c2341); border-color: var(--crimson); }
+    .btn-small { padding: 7px 10px; font-size: 12px; width: auto; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+
+    .farm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .plot {
+      aspect-ratio: 1 / 1; background: #10141f; border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 6px; text-align: center; cursor: pointer; touch-action: manipulation;
+    }
+    .plot.ready {
+      border-color: var(--gold);
+      background: radial-gradient(circle, #2a2414 0%, #121622 100%);
+      box-shadow: 0 0 12px rgba(232, 185, 84, 0.22);
+    }
+    .plot-icon { font-size: 24px; line-height: 1.1; }
+    .plot-name { font-size: 11px; font-weight: 600; margin-top: 4px; color: var(--text); }
+    .plot-timer { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .seed-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .seed-pill {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 6px; text-align: center; font-size: 11px; cursor: pointer;
+    }
+    .seed-pill.active { border-color: var(--jade); background: #162b28; }
+
+    .log-box { max-height: 150px; overflow-y: auto; font-size: 12px; line-height: 1.45; color: var(--muted); }
+    .log-item { padding: 5px 0; border-bottom: 1px solid #1d2334; }
+    .log-item:first-child { color: var(--text); }
+
+    .event-box {
+      background: linear-gradient(180deg, #1b1729 0%, #141824 100%);
+      border: 1px solid #49386b; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 10px 12px; margin-top: 7px; border-radius: 10px;
+      background: #101420; border: 1px solid var(--border); color: var(--text); font-size: 12.5px; cursor: pointer;
+    }
+    .choice-tag { font-weight: 700; font-size: 11.5px; display: block; }
+    .tag-right { color: var(--jade); }
+    .tag-neutral { color: var(--gold); }
+    .tag-demon { color: var(--crimson); }
+
+    .comp-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .comp-header { display: flex; gap: 12px; align-items: center; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 26px; flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 10px 0; font-size: 11px; color: var(--muted); }
+    .quote-box {
+      background: #0e111a; border-left: 3px solid var(--violet); padding: 9px 10px;
+      border-radius: 0 8px 8px 0; font-size: 12.5px; font-style: italic; line-height: 1.4;
+      color: #dce2f0; margin: 8px 0 10px;
+    }
+
+    .nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); background: #10131e;
+      border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 4px); flex-shrink: 0;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); padding: 10px 4px; font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--gold); font-weight: 700; }
+    .nav-icon { font-size: 18px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+
+    .pill-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #1e2436; gap: 8px;
+    }
+    .pill-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="hud">
+    <div class="hud-row">
+      <div class="realm-badge" id="hud-realm">Mortal Body</div>
+      <div class="sub-stats">
+        <span>Day <b id="hud-day">1</b></span>
+        <span class="stones">💎 <span id="hud-stones">30</span></span>
+        <button class="settings-btn" onclick="openSettings()">⚙️</button>
+      </div>
+    </div>
+
+    <div class="bar-wrap">
+      <div class="bar-label"><span>Spirit Qi</span><span id="hud-qi-text">0 / 50</span></div>
+      <div class="bar-track"><div class="bar-fill qi-fill" id="hud-qi-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="morality-mini">
+      <div>
+        <div class="bar-label"><span>Immortal</span><span id="hud-right-val">0</span></div>
+        <div class="bar-track"><div class="bar-fill right-fill" id="hud-right-bar" style="width:0%"></div></div>
+      </div>
+      <div>
+        <div class="bar-label"><span>Heavenly Demon</span><span id="hud-demon-val">0</span></div>
+        <div class="bar-track"><div class="bar-fill demon-fill" id="hud-demon-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="alignment-tag" id="hud-alignment">Path: Uncharted Novice</div>
+  </div>
+
+  <div class="main" id="main-content"></div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="switchTab('cultivate', this)"><span class="nav-icon">🧘</span><span>Cultivate</span></button>
+    <button class="nav-btn" onclick="switchTab('farm', this)"><span class="nav-icon">🌿</span><span>Spirit Farm</span></button>
+    <button class="nav-btn" onclick="switchTab('bag', this)"><span class="nav-icon">⚗️</span><span>Alchemy</span></button>
+    <button class="nav-btn" onclick="switchTab('companions', this)"><span class="nav-icon">💞</span><span>Companions</span></button>
+  </div>
+</div>
+
+<div class="modal-bg" id="settings-modal">
+  <div class="modal">
+    <h3 style="margin:0 0 10px; color:var(--gold);">Dao Pavilion Settings</h3>
+    <p style="font-size:12px; color:var(--muted); margin-top:0;">
+      Progress auto-saves on your phone. In Step 2, we will add your free AI key here for live romance chat!
+    </p>
+    <button class="btn" style="margin-bottom:8px;" onclick="exportSave()">📋 Export Save Backup</button>
+    <button class="btn" style="margin-bottom:8px;" onclick="importSave()">📥 Import Save Backup</button>
+    <button class="btn btn-demon" style="margin-bottom:8px;" onclick="resetSave()">🗑️ Reset Progress</button>
+    <button class="btn" onclick="closeSettings()">Close</button>
+  </div>
+</div>
+
+<script>
+  const REALMS = [
+    { name: "Mortal Body", maxQi: 50, baseGain: 6 },
+    { name: "Qi Condensation I", maxQi: 120, baseGain: 12 },
+    { name: "Qi Condensation II", maxQi: 240, baseGain: 20 },
+    { name: "Qi Condensation III", maxQi: 420, baseGain: 32 },
+    { name: "Foundation Establishment", maxQi: 800, baseGain: 55 },
+    { name: "Golden Core", maxQi: 1600, baseGain: 95 },
+    { name: "Nascent Soul", maxQi: 3200, baseGain: 160 },
+    { name: "Dao Sovereign", maxQi: 6500, baseGain: 280 }
+  ];
+
+  const CROPS = {
+    grass:  { name: "Spirit Grass", icon: "🌱", time: 15000, cost: 5,  desc: "Fast herb for Qi Pills" },
+    lotus:  { name: "Jade Lotus",   icon: "🪷", time: 30000, cost: 14, desc: "Righteous breakthrough herb" },
+    orchid: { name: "Blood Orchid", icon: "🥀", time: 35000, cost: 16, desc: "Forbidden Demon Qi herb" }
+  };
+
+  const ENCOUNTERS = [
+    {
+      title: "The Fallen Elder's Jade Slip",
+      text: "In the misty forest behind your courtyard, you find an injured Elder clutching a glowing cultivation manual.",
+      choices: [
+        { tag: "[Immortal] Heal his wounds & escort him back", type: "right", r: 10, d: 0, qi: 20, stones: 15, msg: "The Elder bows deeply and gifts you 15 Spirit Stones." },
+        { tag: "[Neutral] Trade a basic herb for a copy of the slip", type: "neutral", r: 3, d: 3, qi: 35, stones: 5, msg: "A quiet, fair exchange. You gain insight into Qi flow." },
+        { tag: "[Heavenly Demon] Drain his remnant Qi & blame a rival sect", type: "demon", r: 0, d: 12, qi: 65, stones: 25, msg: "You absorb his essence cleanly and leave false tracks pointing to the Azure Sect." }
+      ]
+    },
+    {
+      title: "The Arrogant 'Chosen One'",
+      text: "Lin Feng, a loud protagonist-type disciple with a mysterious ring, demands you hand over your best Spirit Plot.",
+      choices: [
+        { tag: "[Immortal] Humble him in a fair, honorable spar", type: "right", r: 12, d: 0, qi: 25, stones: 10, msg: "Your pure swordsmanship leaves spectators in awe." },
+        { tag: "[Fated Villain] Smile warmly & frame him for sect theft", type: "demon", r: 2, d: 14, qi: 30, stones: 35, msg: "Everyone praises your 'generosity' while Lin Feng is thrown into the Punishment Hall!" },
+        { tag: "[Neutral] Ignore his tantrum and return to your garden", type: "neutral", r: 4, d: 2, qi: 15, stones: 10, msg: "Peace of mind is rarer than gold. He leaves looking foolish." }
+      ]
+    },
+    {
+      title: "Moonlit Spirit Spring",
+      text: "You discover a hidden hot spring overflowing with ancient heaven-and-earth aura.",
+      choices: [
+        { tag: "[Immortal] Share the location with your companions", type: "right", r: 10, d: 0, qi: 25, stones: 0, msg: "Your generosity warms hearts across the sect." },
+        { tag: "[Neutral] Meditate quietly until dawn", type: "neutral", r: 2, d: 2, qi: 45, stones: 5, msg: "Your meridians feel refreshed and clear." },
+        { tag: "[Heavenly Demon] Seal the spring and refine its core alone", type: "demon", r: 0, d: 12, qi: 75, stones: 20, msg: "You devour the spring's heart, leaving barren stone behind." }
+      ]
+    }
+  ];
+
+  function defaultState() {
+    return {
+      realmIndex: 0, qi: 0, stones: 30, day: 1,
+      righteous: 0, demon: 0, breakBonus: 0, selectedSeed: "grass",
+      seeds: { grass: 3, lotus: 1, orchid: 1 },
+      herbs: { grass: 0, lotus: 0, orchid: 0 },
+      pills: { qiPill: 1, breakPill: 0, demonPill: 0 },
+      plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false })),
+      activeEvent: null,
+      log: ["You awaken in a quiet mountain courtyard. Your path—Immortal or Heavenly Demon—begins today."],
+      companions: [
+        { id: "qingxue", name: "Su Qingxue", title: "Azure Peak Saintess", avatar: "❄️", bg: "#152538", affection: 20, trust: 30, awe: 15, jealousy: 5, bio: "Cold, proud, and sworn to the Righteous Path. Easily suspicious—yet strangely drawn to mystery." },
+        { id: "waner", name: "Ye Wan'er", title: "Crimson Moon Enchantress", avatar: "🦊", bg: "#2e1526", affection: 25, trust: 15, awe: 20, jealousy: 10, bio: "Playful, scheming, and sharp-tongued. Respects ruthless ambition and hates boring hypocrites." }
+      ]
+    };
+  }
+
+  let game = loadState();
+  let currentTab = "cultivate";
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem("fated_dao_save_v1");
+      if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+    } catch (e) {}
+    return defaultState();
+  }
+
+  function saveState() {
+    try { localStorage.setItem("fated_dao_save_v1", JSON.stringify(game)); } catch (e) {}
+  }
+
+  function addLog(msg) {
+    game.log.unshift(`Day ${game.day}: ${msg}`);
+    if (game.log.length > 25) game.log.pop();
+  }
+
+  function getAlignment() {
+    const diff = game.righteous - game.demon;
+    const total = game.righteous + game.demon;
+    if (total < 10) return { label: "Uncharted Novice", type: "neutral" };
+    if (game.righteous >= 25 && game.demon >= 25) return { label: "Fated Villain (Noble Mask, Demon Heart)", type: "villain" };
+    if (diff >= 15) return { label: "Peerless Immortal Path", type: "right" };
+    if (diff <= -15) return { label: "Heavenly Demon Inheritor", type: "demon" };
+    return { label: "Pragmatic Rogue Cultivator", type: "neutral" };
+  }
+
+  function switchTab(tab, btn) {
+    currentTab = tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderMain();
+  }
+
+  function meditate() {
+    const r = REALMS[game.realmIndex];
+    game.qi = Math.min(r.maxQi, game.qi + r.baseGain);
+    if (Math.random() < 0.25) game.stones += 2;
+    saveState(); renderHud(); renderMain();
+  }
+
+  function attemptBreakthrough() {
+    const r = REALMS[game.realmIndex];
+    if (game.qi < r.maxQi || game.realmIndex >= REALMS.length - 1) return;
+    const chance = Math.min(95, 65 + game.breakBonus);
+    if (Math.random() * 100 <= chance) {
+      game.realmIndex++; game.qi = 0; game.breakBonus = 0; game.day += 3;
+      game.companions.forEach(c => c.awe = Math.min(100, c.awe + 8));
+      addLog(`⚡ Heaven & Earth tremble! You broke through to ${REALMS[game.realmIndex].name}!`);
+    } else {
+      game.qi = Math.floor(r.maxQi * 0.45); game.day += 1;
+      addLog(`💥 Qi backlash during breakthrough! Your foundation shook, losing some Qi.`);
+    }
+    saveState(); renderHud(); renderMain();
+  }
+
+  function triggerEncounter() {
+    if (game.activeEvent) return;
+    game.activeEvent = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
+    renderMain();
+  }
+
+  function resolveChoice(idx) {
+    const ch = game.activeEvent.choices[idx];
+    const r = REALMS[game.realmIndex];
+    game.righteous += ch.r; game.demon += ch.d;
+    game.qi = Math.min(r.maxQi, game.qi + ch.qi);
+    game.stones += ch.stones; game.day += 1;
+    if (ch.type === "right") game.companions[0].trust = Math.min(100, game.companions[0].trust + 4);
+    else if (ch.type === "demon") {
+      game.companions[1].affection = Math.min(100, game.companions[1].affection + 5);
+      game.companions[0].trust = Math.max(0, game.companions[0].trust - 3);
+      game.companions[0].awe = Math.min(100, game.companions[0].awe + 4);
+    }
+    addLog(ch.msg); game.activeEvent = null;
+    saveState(); renderHud(); renderMain();
+  }
+
+  function selectSeed(key) { game.selectedSeed = key; renderMain(); }
+
+  function buySeed(key) {
+    const c = CROPS[key];
+    if (game.stones < c.cost) return;
+    game.stones -= c.cost; game.seeds[key]++;
+    addLog(`Bought 1 ${c.name} seed.`);
+    saveState(); renderHud(); renderMain();
+  }
+
+  function tapPlot(i) {
+    const plot = game.plots[i];
+    const now = Date.now();
+    if (!plot.crop) {
+      const key = game.selectedSeed;
+      if (game.seeds[key] <= 0) { addLog(`Out of ${CROPS[key].name} seeds!`); renderMain(); return; }
+      game.seeds[key]--; plot.crop = key; plot.watered = false; plot.endTime = now + CROPS[key].time;
+      saveState(); renderMain();
+    } else if (now >= plot.endTime) {
+      const harvested = plot.crop;
+      game.herbs[harvested] += 1 + (Math.random() < 0.25 ? 1 : 0);
+      if (harvested === "lotus") game.righteous += 2;
+      if (harvested === "orchid") game.demon += 2;
+      addLog(`Harvested ${CROPS[harvested].name}!`);
+      game.plots[i] = { crop: null, endTime: 0, watered: false };
+      saveState(); renderHud(); renderMain();
+    } else if (!plot.watered) {
+      plot.endTime = now + Math.floor((plot.endTime - now) * 0.55);
+      plot.watered = true;
+      saveState(); renderMain();
+    }
+  }
+
+  function brewPill(type) {
+    if (type === "qiPill" && game.herbs.grass >= 2) { game.herbs.grass -= 2; game.pills.qiPill++; addLog("Refined a Spirit Qi Pill!"); }
+    else if (type === "breakPill" && game.herbs.lotus >= 1 && game.herbs.grass >= 1) { game.herbs.lotus -= 1; game.herbs.grass -= 1; game.pills.breakPill++; addLog("Refined a Jade Breakthrough Elixir!"); }
+    else if (type === "demonPill" && game.herbs.orchid >= 1 && game.herbs.grass >= 1) { game.herbs.orchid -= 1; game.herbs.grass -= 1; game.pills.demonPill++; addLog("Refined a Forbidden Blood-Marrow Pill!"); }
+    saveState(); renderMain();
+  }
+
+  function consumePill(type) {
+    if (game.pills[type] <= 0) return;
+    const r = REALMS[game.realmIndex];
+    game.pills[type]--;
+    if (type === "qiPill") { game.qi = Math.min(r.maxQi, game.qi + Math.ceil(r.maxQi * 0.45)); addLog("Consumed Spirit Qi Pill!"); }
+    else if (type === "breakPill") { game.breakBonus += 25; game.righteous += 3; addLog("Consumed Jade Elixir (+25% Breakthrough chance)."); }
+    else if (type === "demonPill") { game.qi = Math.min(r.maxQi, game.qi + Math.ceil(r.maxQi * 0.85)); game.demon += 5; addLog("Consumed Blood-Marrow Pill. Dark Qi surges!"); }
+    saveState(); renderHud(); renderMain();
+  }
+
+  function getCompanionLine(c) {
+    const align = getAlignment().type;
+    if (c.id === "qingxue") {
+      if (align === "villain") return `"Your smile is immaculate, Senior Brother... yet whenever you look at me, I feel like prey in a silk trap."`;
+      if (align === "demon") return `"The demonic aura clinging to your robes disgusts me... Why can't I bring myself to draw my sword against you?"`;
+      if (c.affection >= 45) return `"I brewed snow-petal tea in my pavilion. If you aren't busy cultivating... you may stay awhile."`;
+      return `"Keep your mind pure and your blade sharp. Distractions only slow the Dao."`;
+    } else {
+      if (align === "villain" || align === "demon") return `"Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race."`;
+      if (align === "right") return `"So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?"`;
+      return `"Cultivating alone in a garden all day? Come closer, let me teach you something far more intoxicating."`;
+    }
+  }
+
+  function giftPill(compIdx) {
+    if (game.pills.qiPill <= 0) { addLog("Brew a Spirit Qi Pill in Alchemy first!"); renderMain(); return; }
+    game.pills.qiPill--;
+    const c = game.companions[compIdx];
+    const other = game.companions[compIdx === 0 ? 1 : 0];
+    c.affection = Math.min(100, c.affection + 8);
+    c.trust = Math.min(100, c.trust + 5);
+    other.jealousy = Math.min(100, other.jealousy + 6);
+    addLog(`Gifted a Spirit Qi Pill to ${c.name}. (${other.name} heard rumors...)`);
+    saveState(); renderMain();
+  }
+
+  function renderHud() {
+    const r = REALMS[game.realmIndex];
+    document.getElementById("hud-realm").textContent = r.name;
+    document.getElementById("hud-day").textContent = game.day;
+    document.getElementById("hud-stones").textContent = game.stones;
+    document.getElementById("hud-qi-text").textContent = `${Math.floor(game.qi)} / ${r.maxQi}`;
+    document.getElementById("hud-qi-bar").style.width = `${Math.min(100, (game.qi / r.maxQi) * 100)}%`;
+    document.getElementById("hud-right-val").textContent = game.righteous;
+    document.getElementById("hud-demon-val").textContent = game.demon;
+    const maxM = Math.max(50, game.righteous + game.demon);
+    document.getElementById("hud-right-bar").style.width = `${Math.min(100, (game.righteous / maxM) * 100)}%`;
+    document.getElementById("hud-demon-bar").style.width = `${Math.min(100, (game.demon / maxM) * 100)}%`;
+    document.getElementById("hud-alignment").textContent = `Path: ${getAlignment().label}`;
+  }
+
+  function renderPlotsHtml() {
+    const now = Date.now();
+    return game.plots.map((p, i) => {
+      if (!p.crop) return `<div class="plot" onclick="tapPlot(${i})"><div class="plot-icon">🟫</div><div class="plot-name">Empty Soil</div><div class="plot-timer">Tap to plant</div></div>`;
+      const c = CROPS[p.crop];
+      const rem = Math.ceil((p.endTime - now) / 1000);
+      if (rem <= 0) return `<div class="plot ready" onclick="tapPlot(${i})"><div class="plot-icon">${c.icon}</div><div class="plot-name">${c.name}</div><div class="plot-timer" style="color:var(--gold);font-weight:700;">READY! Tap</div></div>`;
+      return `<div class="plot" onclick="tapPlot(${i})"><div class="plot-icon">${c.icon}</div><div class="plot-name">${c.name}</div><div class="plot-timer">${rem}s ${p.watered ? '💧' : '· Tap=Water'}</div></div>`;
+    }).join("");
+  }
+
+  function renderMain() {
+    const el = document.getElementById("main-content");
+    const r = REALMS[game.realmIndex];
+
+    if (currentTab === "cultivate") {
+      const canBreak = game.qi >= r.maxQi && game.realmIndex < REALMS.length - 1;
+      let html = "";
+      if (game.activeEvent) {
+        html += `<div class="event-box">
+          <div class="card-title" style="color:var(--violet);">✨ Fate Encounter: ${game.activeEvent.title}</div>
+          <p style="font-size:13px; line-height:1.45; margin:0 0 8px;">${game.activeEvent.text}</p>
+          ${game.activeEvent.choices.map((ch, idx) => `<button class="choice-btn" onclick="resolveChoice(${idx})"><span class="choice-tag ${ch.type === 'right' ? 'tag-right' : ch.type === 'demon' ? 'tag-demon' : 'tag-neutral'}">${ch.tag}</span></button>`).join("")}
+        </div>`;
+      }
+      html += `<div class="card">
+        <div class="card-title"><span>Immortal Cave Abode</span><span style="font-size:11px; color:var(--muted);">+${r.baseGain} Qi/tap</span></div>
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 12px;">Draw heaven-and-earth Qi into your dantian, or seek opportunities and scheme against rivals.</p>
+        <button class="btn btn-jade" onclick="meditate()">🧘 Meditate & Gather Qi</button>
+        <div class="btn-row">
+          <button class="btn ${canBreak ? 'btn-gold' : ''}" ${canBreak ? '' : 'disabled'} onclick="attemptBreakthrough()">⚡ Breakthrough ${game.breakBonus > 0 ? `(+${game.breakBonus}%)` : ''}</button>
+          <button class="btn" onclick="triggerEncounter()">🧭 Seek Fate</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Dao Chronicle</span></div>
+        <div class="log-box">${game.log.map(l => `<div class="log-item">${l}</div>`).join("")}</div>
+      </div>`;
+      el.innerHTML = html;
+    }
+
+    else if (currentTab === "farm") {
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>Spirit Herb Garden</span><span style="font-size:11px; color:var(--muted);">Tap growing plot to water</span></div>
+          <div class="seed-selector">
+            ${Object.keys(CROPS).map(k => `<div class="seed-pill ${game.selectedSeed === k ? 'active' : ''}" onclick="selectSeed('${k}')">
+              <div>${CROPS[k].icon} ${CROPS[k].name}</div>
+              <div style="color:var(--muted); margin-top:2px;">Seeds: <b style="color:var(--text);">${game.seeds[k]}</b></div>
+            </div>`).join("")}
+          </div>
+          <div class="farm-grid" id="farm-grid">${renderPlotsHtml()}</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Pavilion Seed Merchant</span></div>
+          ${Object.keys(CROPS).map(k => `<div class="pill-item">
+            <div><div style="font-size:13px; font-weight:600;">${CROPS[k].icon} ${CROPS[k].name}</div><div style="font-size:11px; color:var(--muted);">${CROPS[k].desc}</div></div>
+            <button class="btn btn-small" ${game.stones < CROPS[k].cost ? 'disabled' : ''} onclick="buySeed('${k}')">Buy (${CROPS[k].cost} 💎)</button>
+          </div>`).join("")}
+        </div>`;
+    }
+
+    else if (currentTab === "bag") {
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>Harvested Spirit Herbs</span></div>
+          <div style="display:flex; justify-content:space-around; text-align:center; font-size:13px;">
+            <div>🌱 Grass<br><b>${game.herbs.grass}</b></div>
+            <div>🪷 Lotus<br><b>${game.herbs.lotus}</b></div>
+            <div>🥀 Orchid<br><b>${game.herbs.orchid}</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Alchemy Cauldron</span></div>
+          <div class="pill-item">
+            <div><div style="font-size:13px; font-weight:600;">💊 Spirit Qi Pill (Owned: ${game.pills.qiPill})</div><div style="font-size:11px; color:var(--muted);">2 🌱 → +45% Qi or Companion Gift</div></div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-small" ${game.herbs.grass < 2 ? 'disabled' : ''} onclick="brewPill('qiPill')">Brew</button>
+              <button class="btn btn-small btn-jade" ${game.pills.qiPill <= 0 ? 'disabled' : ''} onclick="consumePill('qiPill')">Use</button>
+            </div>
+          </div>
+          <div class="pill-item">
+            <div><div style="font-size:13px; font-weight:600;">🌟 Jade Elixir (Owned: ${game.pills.breakPill})</div><div style="font-size:11px; color:var(--muted);">1 🪷 + 1 🌱 → +25% Breakthrough</div></div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-small" ${(game.herbs.lotus < 1 || game.herbs.grass < 1) ? 'disabled' : ''} onclick="brewPill('breakPill')">Brew</button>
+              <button class="btn btn-small btn-gold" ${game.pills.breakPill <= 0 ? 'disabled' : ''} onclick="consumePill('breakPill')">Use</button>
+            </div>
+          </div>
+          <div class="pill-item">
+            <div><div style="font-size:13px; font-weight:600;">🩸 Blood-Marrow Pill (Owned: ${game.pills.demonPill})</div><div style="font-size:11px; color:var(--muted);">1 🥀 + 1 🌱 → +85% Qi & +5 Demon</div></div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-small" ${(game.herbs.orchid < 1 || game.herbs.grass < 1) ? 'disabled' : ''} onclick="brewPill('demonPill')">Brew</button>
+              <button class="btn btn-small btn-demon" ${game.pills.demonPill <= 0 ? 'disabled' : ''} onclick="consumePill('demonPill')">Use</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    else if (currentTab === "companions") {
+      el.innerHTML = `
+        <div class="card" style="padding:10px 14px;">
+          <div style="font-size:12px; color:var(--muted);">
+            Companions react to your <b style="color:var(--gold);">Morality Path</b>. Next in <b>Step 2</b>: Live free AI chat so you can talk to them anytime!
+          </div>
+        </div>
+        ${game.companions.map((c, idx) => `
+          <div class="comp-card">
+            <div class="comp-header">
+              <div class="avatar" style="background:${c.bg};">${c.avatar}</div>
+              <div>
+                <div style="font-weight:700; font-size:15px;">${c.name}</div>
+                <div style="font-size:12px; color:var(--gold);">${c.title}</div>
+                <div style="font-size:11px; color:var(--muted); margin-top:2px;">${c.bio}</div>
+              </div>
+            </div>
+            <div class="stat-grid">
+              <div>❤️ Affection: <b style="color:var(--text);">${c.affection}/100</b></div>
+              <div>🤝 Trust: <b style="color:var(--text);">${c.trust}/100</b></div>
+              <div>⚡ Awe: <b style="color:var(--text);">${c.awe}/100</b></div>
+              <div>🔥 Jealousy: <b style="color:var(--text);">${c.jealousy}/100</b></div>
+            </div>
+            <div class="quote-box">${getCompanionLine(c)}</div>
+            <div class="btn-row">
+              <button class="btn btn-jade" style="padding:9px; font-size:12.5px;" onclick="giftPill(${idx})">🎁 Gift Qi Pill (${game.pills.qiPill})</button>
+              <button class="btn" style="padding:9px; font-size:12.5px;" disabled>💬 AI Chat (Step 2)</button>
+            </div>
+          </div>
+        `).join("")}`;
+    }
+  }
+
+  function openSettings() { document.getElementById("settings-modal").classList.add("open"); }
+  function closeSettings() { document.getElementById("settings-modal").classList.remove("open"); }
+
+  function exportSave() {
+    const data = JSON.stringify(game);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data).then(() => alert("Save copied to clipboard!")).catch(() => prompt("Copy your save text:", data));
+    } else {
+      prompt("Copy your save text:", data);
+    }
+  }
+
+  function importSave() {
+    const raw = prompt("Paste your exported save text here:");
+    if (!raw) return;
+    try {
+      game = Object.assign(defaultState(), JSON.parse(raw));
+      saveState(); renderHud(); renderMain(); closeSettings();
+      alert("Save restored!");
+    } catch (e) { alert("Invalid save text."); }
+  }
+
+  function resetSave() {
+    if (!confirm("Reset all cultivation progress?")) return;
+    game = defaultState();
+    saveState(); renderHud(); renderMain(); closeSettings();
+  }
+
+  setInterval(() => {
+    if (currentTab === "farm") {
+      const grid = document.getElementById("farm-grid");
+      if (grid) grid.innerHTML = renderPlotsHtml();
+    }
+  }, 1000);
+
+  renderHud();
+  renderMain();
+</script>
+</body>
+</html>

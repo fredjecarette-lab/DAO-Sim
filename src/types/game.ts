@@ -8,7 +8,7 @@ export type PillKey =
   | "lotusIncense"
   | "tribulationPill";
 
-export type TabId = "cultivate" | "sect" | "expeditions" | "companions";
+export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
 export type AlignmentType = "right" | "demon" | "villain" | "neutral";
 

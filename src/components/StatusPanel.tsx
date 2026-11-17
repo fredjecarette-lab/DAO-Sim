@@ -121,12 +121,6 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             </span>
           </div>
           <div>
-            <span className="text-[#5c5243]">Stones </span>
-            <span className="font-mono font-semibold tabular-nums text-[#a46a10]">
-              {Math.floor(stones).toLocaleString()}
-            </span>
-          </div>
-          <div>
             <span className="text-[#5c5243]">Insight </span>
             <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
               {insightPoints}

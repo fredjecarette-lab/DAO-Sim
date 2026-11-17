@@ -926,9 +926,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </section>
           )}
 
-          {/* Realm Invasion Targets */}
+          {/* Realm Invasion Targets: open realms as full cards, locked ones folded away */}
           <section className="space-y-3">
-            {REALM_TARGETS.map((target) => {
+            {REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel).map((target) => {
               const unlocked = grandGateLevel >= target.minGateLevel;
               const recruited = recruitedRulers.includes(target.id);
               const destroyed = destroyedRealms.includes(target.id);
@@ -1070,6 +1070,39 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 </article>
               );
             })}
+            {REALM_TARGETS.some((t) => grandGateLevel < t.minGateLevel) && (
+              <details className="group rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#221d18]">
+                  <span>
+                    Locked Realms (
+                    {REALM_TARGETS.filter((t) => grandGateLevel < t.minGateLevel).length})
+                  </span>
+                  <span className="text-xs font-medium text-[#a46a10] group-open:hidden">
+                    Show
+                  </span>
+                  <span className="hidden text-xs font-medium text-[#a46a10] group-open:inline">
+                    Hide
+                  </span>
+                </summary>
+                <div className="divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
+                  {REALM_TARGETS.filter((t) => grandGateLevel < t.minGateLevel).map((t) => (
+                    <div key={t.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-[#221d18]">
+                          {t.name}
+                        </div>
+                        <div className="truncate text-[11px] text-[#5c5243]">
+                          {t.realmTier} · Rec. Power {t.recommendedPower.toLocaleString()}
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-md border border-[#d5c7ad] bg-[#f1e9d7] px-2 py-1 font-mono text-[11px] text-[#5c5243]">
+                        Gate Lv.{t.minGateLevel}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </details>
+            )}
           </section>
 
           {/* Repeatable Secret Groves (Crafting Loot Dungeons) */}

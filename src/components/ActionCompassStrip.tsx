@@ -18,21 +18,21 @@ import {
   getCompanionArrivalInfo,
 } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../data/storyQuests";
-import { GameState } from "../types/game";
+import { GameState, TabId } from "../types/game";
 
 interface ActionCompassStripProps {
   game: GameState;
-  onJump: (
-    tab: "cultivate" | "sect" | "expeditions" | "companions",
-    subTab?: string
-  ) => void;
+  onJump: (tab: TabId, subTab?: string) => void;
   onOpenLatestDispatch?: () => void;
+  /** Starts the breakthrough attempt directly (same flow as the Abode button). */
+  onBreakthrough: () => void;
 }
 
 export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
   game,
   onJump,
   onOpenLatestDispatch,
+  onBreakthrough,
 }) => {
   const now = Date.now();
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
@@ -116,7 +116,10 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       sublabel: "Ascend realm",
       tone: "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]",
       icon: Zap,
-      onClick: () => onJump("cultivate", "abode"),
+      onClick: () => {
+        onJump("cultivate", "abode");
+        onBreakthrough();
+      },
     });
   }
 
@@ -227,7 +230,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
         {game.insightPoints > 0 && (
           <button
             type="button"
-            onClick={() => onJump("cultivate", "skills")}
+            onClick={() => onJump("character", "skills")}
             className="font-semibold text-[#1b7a58] hover:underline"
           >
             {game.insightPoints} Insight Unspent →

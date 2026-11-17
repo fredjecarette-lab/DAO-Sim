@@ -9,6 +9,8 @@ import {
   VolumeX,
   X,
   BookOpen,
+  UserRound,
+  Gem,
 } from "lucide-react";
 import {
   BUILDINGS,
@@ -114,6 +116,7 @@ import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
+import { CharacterView, CharacterSubView } from "./components/CharacterView";
 
 function clampStat(val: number, min = 0, max = 100): number {
   return Math.max(min, Math.min(max, val));
@@ -322,6 +325,8 @@ export default function App() {
   const [cultivateSubView, setCultivateSubView] =
     useState<CultivateSubView>("abode");
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
+  const [characterSubView, setCharacterSubView] =
+    useState<CharacterSubView>("profile");
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>(() =>
     game.companions.some((c) => c.recruited && !c.staysInDomain)
@@ -571,13 +576,16 @@ export default function App() {
     setMuted(next);
   };
 
-  const handleActionJump = (
-    tab: "cultivate" | "sect" | "expeditions" | "companions",
-    subTab?: string
-  ) => {
+  const handleActionJump = (tab: TabId, subTab?: string) => {
+    // Skill trees & techniques used to live under Cultivate; route old links to Character.
+    if (tab === "cultivate" && (subTab === "skills" || subTab === "techniques")) {
+      tab = "character";
+    }
     setCurrentTab(tab);
     if (tab === "cultivate" && subTab) {
       setCultivateSubView(subTab as CultivateSubView);
+    } else if (tab === "character" && subTab) {
+      setCharacterSubView(subTab as CharacterSubView);
     } else if (tab === "sect" && subTab) {
       setSectSubView(subTab as SectSubView);
     } else if (tab === "expeditions" && subTab) {
@@ -4188,10 +4196,56 @@ export default function App() {
 
   const navItems: { id: TabId; label: string; icon: typeof Flame }[] = [
     { id: "cultivate", label: "Cultivate", icon: Flame },
+    { id: "character", label: "Character", icon: UserRound },
     { id: "sect", label: "Sect & Garden", icon: Castle },
     { id: "expeditions", label: "Expeditions", icon: Swords },
     { id: "companions", label: "Companions", icon: HeartHandshake },
   ];
+
+  const renderStatusPanel = (compact: boolean) => (
+    <StatusPanel
+      realm={realm}
+      realmIndex={game.realmIndex}
+      totalRealms={REALMS.length}
+      qi={game.qi}
+      stones={game.stones}
+      day={game.day}
+      righteous={game.righteous}
+      demon={game.demon}
+      alignment={alignment}
+      qiPerSec={economy.qiPerSec}
+      stonesPerSec={economy.stonesPerSec}
+      playerPower={economy.playerPower}
+      publicTitle={publicTitle}
+      protagonistName={game.protagonist.name}
+      origin={economy.origin}
+      costume={economy.costume}
+      insightPoints={game.insightPoints}
+      activeDomainsCount={economy.domainBonuses.activeCount}
+      equippedGearSummary={(() => {
+        const parts = (["weapon", "armor", "treasure"] as EquipSlot[])
+          .map((s) => {
+            const uid = game.protagonistGear[s];
+            const item = uid
+              ? game.inventoryGear.find((g) => g.uid === uid)
+              : null;
+            return item
+              ? `${item.name}${item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}`
+              : null;
+          })
+          .filter(Boolean);
+        return parts.length > 0 ? parts.join(" · ") : "No gear forged yet";
+      })()}
+      activeTaskLabel={
+        game.activeTask
+          ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId)?.name ?? null
+          : null
+      }
+      onOpenCreator={() => setCreatorOpen(true)}
+      onOpenForge={() => handleActionJump("sect", "forge")}
+      compact={compact}
+    />
+  );
 
   const activeDialogueCompanion =
     game.companions.find((c) => c.id === activeChatId) ?? null;
@@ -4200,12 +4254,13 @@ export default function App() {
     <div className="flex min-h-dvh flex-col bg-[#efe7d6] text-[#221d18]">
       {/* Top Bar: 3-Zone Header Contract */}
       <header className="sticky top-0 z-30 h-[52px] border-b border-[#d5c7ad] bg-[#faf5ea]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <span
-            className="shrink-0 whitespace-nowrap text-base font-semibold tracking-wide text-[#221d18] sm:text-lg"
+            className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#221d18] sm:text-lg"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Chronicles of the Fated Dao
+            <span className="sm:hidden">Fated Dao</span>
+            <span className="hidden sm:inline">Chronicles of the Fated Dao</span>
           </span>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
@@ -4229,6 +4284,13 @@ export default function App() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <span
+              title="Spirit Stones"
+              className="flex min-h-[38px] items-center gap-1 rounded-lg border border-[#e2cfa3] bg-[#f9efdc] px-2.5 font-mono text-xs font-semibold tabular-nums text-[#a46a10]"
+            >
+              <Gem className="h-3.5 w-3.5" />
+              {Math.floor(game.stones).toLocaleString()}
+            </span>
             <button
               type="button"
               onClick={() => setGuideOpen(true)}
@@ -4289,48 +4351,12 @@ export default function App() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
           {/* Primary Game Column */}
           <div className="space-y-4 lg:col-span-8">
-            <StatusPanel
-              realm={realm}
-              realmIndex={game.realmIndex}
-              totalRealms={REALMS.length}
-              qi={game.qi}
-              stones={game.stones}
-              day={game.day}
-              righteous={game.righteous}
-              demon={game.demon}
-              alignment={alignment}
-              qiPerSec={economy.qiPerSec}
-              stonesPerSec={economy.stonesPerSec}
-              playerPower={economy.playerPower}
-              publicTitle={publicTitle}
-              protagonistName={game.protagonist.name}
-              origin={economy.origin}
-              costume={economy.costume}
-              insightPoints={game.insightPoints}
-              activeDomainsCount={economy.domainBonuses.activeCount}
-              compact={!(currentTab === "cultivate" && cultivateSubView === "abode")}
-              equippedGearSummary={(() => {
-                const parts = (["weapon", "armor", "treasure"] as EquipSlot[])
-                  .map((s) => {
-                    const uid = game.protagonistGear[s];
-                    const item = uid
-                      ? game.inventoryGear.find((g) => g.uid === uid)
-                      : null;
-                    return item
-                      ? `${item.name}${item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}`
-                      : null;
-                  })
-                  .filter(Boolean);
-                return parts.length > 0 ? parts.join(" · ") : "No gear forged yet";
-              })()}
-              activeTaskLabel={
-                game.activeTask
-                  ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId)?.name ?? null
-                  : null
-              }
-              onOpenCreator={() => setCreatorOpen(true)}
-              onOpenForge={() => handleActionJump("sect", "forge")}
-            />
+            {/* Character status: compact strip on action screens, full card lives in Character > Profile.
+                Not shown on Sect & Garden (Phase 1 declutter). */}
+            {(currentTab === "cultivate" ||
+              currentTab === "expeditions" ||
+              currentTab === "companions") &&
+              renderStatusPanel(true)}
 
             <GuidedTourCard
               game={game}
@@ -4352,6 +4378,7 @@ export default function App() {
               <ActionCompassStrip
                 game={game}
                 onJump={handleActionJump}
+                onBreakthrough={handleBreakthrough}
                 onOpenLatestDispatch={() => {
                   const latest = game.pendingDispatches[0];
                   if (latest) {
@@ -4407,12 +4434,7 @@ export default function App() {
                   economy.domainBonuses.breakBonus +
                   economy.protoGearBonus.breakBonus
                 }
-                meridianLevel={game.meridianLevel}
-                insightPoints={game.insightPoints}
-                boughtInsight={game.boughtInsight}
-                skills={game.skills}
                 activeTechniqueId={game.activeTechniqueId}
-                scriptureTowerLevel={game.buildings.scripture_tower ?? 0}
                 activeEvent={game.activeEvent}
                 dailyQuests={game.dailyQuests}
                 isGeneratingFate={isGeneratingFate}
@@ -4428,10 +4450,6 @@ export default function App() {
                 onResolveChoice={handleResolveChoice}
                 onSpiritWalkStride={handleSpiritWalkStride}
                 onResolveWalkEncounter={handleResolveWalkEncounter}
-                onSelectTechnique={handleSelectTechnique}
-                onTemperMeridian={handleTemperMeridian}
-                onUpgradeSkill={handleUpgradeSkill}
-                onRefineInsight={handleRefineInsight}
                 onClaimQuest={handleClaimQuest}
                 onRefreshQuests={handleRefreshQuests}
                 onClaimStoryBeat={handleClaimStoryBeat}
@@ -4443,6 +4461,26 @@ export default function App() {
                   setActiveChatId(cid);
                   setCurrentTab("companions");
                 }}
+              />
+            )}
+
+            {currentTab === "character" && (
+              <CharacterView
+                subView={characterSubView}
+                onChangeSubView={setCharacterSubView}
+                profilePanel={renderStatusPanel(false)}
+                realmIndex={game.realmIndex}
+                stones={game.stones}
+                meridianLevel={game.meridianLevel}
+                insightPoints={game.insightPoints}
+                boughtInsight={game.boughtInsight}
+                skills={game.skills}
+                activeTechniqueId={game.activeTechniqueId}
+                scriptureTowerLevel={game.buildings.scripture_tower ?? 0}
+                onSelectTechnique={handleSelectTechnique}
+                onTemperMeridian={handleTemperMeridian}
+                onUpgradeSkill={handleUpgradeSkill}
+                onRefineInsight={handleRefineInsight}
               />
             )}
 
@@ -4651,7 +4689,7 @@ export default function App() {
         className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#3d3228] bg-[#26211c] md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
-        <div className="grid h-[58px] grid-cols-4 items-center">
+        <div className="grid h-[58px] grid-cols-5 items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentTab === item.id;
@@ -4665,8 +4703,8 @@ export default function App() {
                 }`}
               >
                 <Icon className="h-[19px] w-[19px]" />
-                <span className="text-[11px] font-medium tracking-tight">
-                  {item.label}
+                <span className="text-[10.5px] font-medium leading-tight tracking-tight">
+                  {item.id === "sect" ? "Sect" : item.label}
                 </span>
               </button>
             );

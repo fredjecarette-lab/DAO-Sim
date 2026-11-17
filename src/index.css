@@ -660,7 +660,22 @@ button:not(:disabled):active {
   animation: daoRewardArrivalFloat 880ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Interactive tutorial: glowing ring around the highlighted element. */
+@keyframes daoTutorialRing {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px #e8b954, 0 0 14px 3px rgba(232, 185, 84, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #f4d17a, 0 0 26px 8px rgba(232, 185, 84, 0.8);
+  }
+}
+.anim-tutorial-ring {
+  animation: daoTutorialRing 1.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .anim-tutorial-ring,
   .anim-scroll-unroll,
   .anim-panel-enter,
   .anim-tap-ripple,

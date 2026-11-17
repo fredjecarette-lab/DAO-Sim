@@ -331,7 +331,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               )}
 
               {/* Idle cultivation progress (runs in the background and offline) */}
-              <div className="mb-3">
+              <div data-tutorial="idle-qi" className="mb-3">
                 <div className="mb-1 flex items-center justify-between text-[11px] text-[#5c5243]">
                   <span>
                     Idle cultivation{" "}
@@ -369,6 +369,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {canBreak && (
                   <button
                     type="button"
+                    data-tutorial="breakthrough"
                     onClick={onBreakthrough}
                     className="btn-breakthrough-ascend flex min-h-[52px] w-full items-center justify-center gap-2 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-sm font-semibold text-[#fffaf0] shadow-sm hover:bg-[#8a570b]"
                   >
@@ -379,6 +380,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
                 <button
                   type="button"
+                  data-tutorial="meditate"
                   onClick={onMeditate}
                   className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold ${
                     canBreak
@@ -491,7 +493,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       {subView === "quests" && (
         <div className="anim-panel-enter space-y-4">
           {/* 1. Main Story Saga */}
-          <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+          <section data-tutorial="story-panel" className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-[#a46a10]" />

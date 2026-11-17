@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
+import { X, Copy, Check, Upload, RotateCcw, Download, GraduationCap } from "lucide-react";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -7,6 +7,8 @@ interface SettingsModalProps {
   onClose: () => void;
   onImportSave: (rawJson: string) => { ok: boolean; error?: string };
   onResetSave: () => void;
+  /** Restarts the interactive tutorial. */
+  onReplayTutorial?: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -15,6 +17,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
   onImportSave,
   onResetSave,
+  onReplayTutorial,
 }) => {
   const [copied, setCopied] = useState(false);
   const [importText, setImportText] = useState("");
@@ -211,6 +214,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <span>Load Backup</span>
             </button>
           </div>
+
+          {onReplayTutorial && (
+            <button
+              type="button"
+              onClick={onReplayTutorial}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-4 py-2 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0]"
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              <span>Replay tutorial</span>
+            </button>
+          )}
 
           {/* Reset */}
           <div className="border-t border-[#e4dac4] pt-3">

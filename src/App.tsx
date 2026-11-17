@@ -24,6 +24,7 @@ import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
+import { TutorialOverlay, startTutorialReplay } from "./components/TutorialOverlay";
 import { CharacterView, CharacterSubView } from "./components/CharacterView";
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
@@ -486,6 +487,12 @@ export default function App() {
         }
       }
     }
+  };
+
+  const handleReplayTutorial = () => {
+    setGuideOpen(false);
+    setSettingsOpen(false);
+    setGame((prev) => startTutorialReplay(prev));
   };
 
   const arrivedVisitorsCount = useMemo(
@@ -3057,11 +3064,14 @@ export default function App() {
               />
             )}
 
-            <GuidedTourCard
-              game={game}
-              onJump={handleActionJump}
-              onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
-            />
+            {/* Old saves keep the Starter Path card; new players get the interactive tutorial. */}
+            {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
+              <GuidedTourCard
+                game={game}
+                onJump={handleActionJump}
+                onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
+              />
+            )}
 
             {!statusShown && compassVisible && renderCompass(false)}
 
@@ -3523,6 +3533,7 @@ export default function App() {
       <GameplayGuideModal
         isOpen={guideOpen}
         onClose={() => setGuideOpen(false)}
+        onReplayTutorial={handleReplayTutorial}
       />
 
       <SettingsModal
@@ -3531,6 +3542,7 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
         onImportSave={handleImportSave}
         onResetSave={handleResetSave}
+        onReplayTutorial={handleReplayTutorial}
       />
 
       {creatorOpen && (
@@ -3556,6 +3568,13 @@ export default function App() {
           onClose={() => setSamsaraOpen(false)}
         />
       )}
+
+      <TutorialOverlay
+        game={game}
+        setGame={setGame}
+        paused={creatorOpen}
+        onNavigate={handleActionJump}
+      />
 
       <RewardFlyOverlay />
     </div>

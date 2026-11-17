@@ -552,6 +552,9 @@ export function useCultivationActions(
       return {
         ...fresh,
         protagonist: prev.protagonist,
+        // A rebirth is not a new player: keep tutorial / starter-path progress.
+        tutorial: prev.tutorial,
+        tourDismissed: prev.tourDismissed,
         skillXp: prev.skillXp,
         discoveredIds: prev.discoveredIds,
         resources: createInitialResources(),

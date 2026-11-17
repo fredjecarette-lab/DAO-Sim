@@ -821,6 +821,28 @@ export interface StoryCounters {
   groves: number;
 }
 
+/** Interactive onboarding tutorial progress (steps live in data/tutorialSteps.ts). */
+export interface TutorialState {
+  /** pending = not started yet (fresh save), active = running, done = finished or skipped. */
+  status: "pending" | "active" | "done";
+  /** Index of the current step. */
+  step: number;
+  /** Step whose setup (gift + starting measure) has been applied; -1 = none yet. */
+  startedStep: number;
+  /** The step's progress measure when it started; the step is done once it goes up. */
+  base: number;
+  /** The step only explains (player already did it, or it can't be done right now). */
+  explainOnly: boolean;
+  /** "The sect elders gift you…" note for the current step ("" = no gift). */
+  giftNote: string;
+  /** Replays (from the Guide or Settings) never give gifts or the final reward again. */
+  replay: boolean;
+  /** The completion reward has been paid. */
+  rewarded: boolean;
+  /** Save from before the tutorial existed: treated as completed, keeps the old Starter Path card. */
+  fromOldSave: boolean;
+}
+
 export interface GameState {
   realmIndex: number;
   qi: number;
@@ -890,6 +912,8 @@ export interface GameState {
   spiritWalkSteps?: number;
   activeWalkEvent?: SpiritWalkEncounter | null;
   tourDismissed?: boolean;
+  /** Interactive onboarding tutorial (spotlight steps). */
+  tutorial: TutorialState;
   /** Running timed actions (one per station). See data/timedActions.ts */
   jobs: import("../data/timedActions").TimedJob[];
   /** Breakthrough failure injury: Qi gain is slowed until this timestamp. */

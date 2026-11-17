@@ -18,6 +18,7 @@ import {
   RomanceStage,
   TechniqueDef,
   TrainingMissionDef,
+  TutorialState,
 } from "../types/game";
 import {
   computePartySynergy,
@@ -1483,6 +1484,65 @@ export function createDailyQuests(day = 1): DailyQuest[] {
   return picked;
 }
 
+/** Tutorial progress for a brand-new save: starts once the character creator closes. */
+export function createTutorialState(): TutorialState {
+  return {
+    status: "pending",
+    step: 0,
+    startedStep: -1,
+    base: 0,
+    explainOnly: false,
+    giftNote: "",
+    replay: false,
+    rewarded: false,
+    fromOldSave: false,
+  };
+}
+
+/**
+ * Reads saved tutorial progress. Saves from before the tutorial existed that already made
+ * progress are treated as completed so nobody is forced back through the basics.
+ */
+function normalizeTutorial(parsed: Partial<GameState>): TutorialState {
+  const base = createTutorialState();
+  const t = parsed.tutorial as Partial<TutorialState> | undefined;
+  if (t && typeof t === "object" && !Array.isArray(t)) {
+    const status =
+      t.status === "active" || t.status === "done" || t.status === "pending" ? t.status : "done";
+    const num = (v: unknown, d: number) =>
+      typeof v === "number" && Number.isFinite(v) ? v : d;
+    return {
+      status,
+      step: Math.max(0, Math.floor(num(t.step, 0))),
+      startedStep: Math.floor(num(t.startedStep, -1)),
+      base: num(t.base, 0),
+      explainOnly: Boolean(t.explainOnly),
+      giftNote: typeof t.giftNote === "string" ? t.giftNote : "",
+      replay: Boolean(t.replay),
+      rewarded: Boolean(t.rewarded),
+      fromOldSave: Boolean(t.fromOldSave),
+    };
+  }
+  const buildingLevels = Object.values(parsed.buildings ?? {}).reduce(
+    (sum, lvl) => sum + (typeof lvl === "number" ? lvl : 0),
+    0
+  );
+  const companionProgress =
+    (Array.isArray(parsed.companions) && parsed.companions.some((c) => c?.recruited)) ||
+    Object.keys(parsed.recruitProgress ?? {}).length > 0;
+  const progressed =
+    (parsed.realmIndex ?? 0) > 0 ||
+    Boolean(parsed.tourDismissed) ||
+    buildingLevels > 1 ||
+    companionProgress ||
+    (Array.isArray(parsed.jobs) && parsed.jobs.length > 0) ||
+    (Array.isArray(parsed.inventoryGear) && parsed.inventoryGear.length > 0) ||
+    (parsed.samsaraCount ?? 0) > 0;
+  return progressed
+    ? { ...base, status: "done", rewarded: true, fromOldSave: true }
+    : base;
+}
+
 export function defaultState(): GameState {
   return {
     realmIndex: 0,
@@ -1590,6 +1650,7 @@ export function defaultState(): GameState {
     spiritWalkSteps: 0,
     activeWalkEvent: null,
     tourDismissed: false,
+    tutorial: createTutorialState(),
     jobs: [],
     injuryUntil: 0,
     aiChatStatQuota: {},
@@ -1823,6 +1884,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     spiritWalkSteps: typeof parsed.spiritWalkSteps === "number" ? parsed.spiritWalkSteps : 0,
     activeWalkEvent: parsed.activeWalkEvent ?? null,
     tourDismissed: Boolean(parsed.tourDismissed ?? false),
+    tutorial: normalizeTutorial(parsed),
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),

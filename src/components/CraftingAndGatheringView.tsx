@@ -467,6 +467,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     });
   });
 
+  // Tutorial spotlight: only the first piece nobody wears yet.
+  const firstUnequippedUid = inventoryGear.find((g) => !equippedByMap.has(g.uid))?.uid;
+
   const targetSlots: Partial<Record<EquipSlot, string>> =
     equipTarget === "protagonist"
       ? protagonistGear
@@ -742,6 +745,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                 <button
                   type="button"
                   disabled={!canCraft}
+                  data-tutorial={`forge-${recipe.id}`}
                   onClick={() => onForgeItem(recipe.id)}
                   className="btn-amber-sheen mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
                 >
@@ -829,6 +833,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     <button
                       type="button"
+                      data-tutorial={item.uid === firstUnequippedUid ? "gear-equip" : undefined}
                       onClick={() =>
                         equipTarget === "protagonist"
                           ? onEquipProtagonist(item.slot, item.uid)

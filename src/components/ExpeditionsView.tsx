@@ -227,7 +227,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+      <div data-tutorial="exp-tabs" className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
         {(
           [
             {
@@ -1101,6 +1101,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     <button
                       type="button"
                       disabled={disabled}
+                      data-tutorial={`grove-hunt-${grove.id}`}
                       onClick={() => onStartGroveCombat(grove.id)}
                       className="btn-jade-sheen mt-3 min-h-[38px] w-full rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >

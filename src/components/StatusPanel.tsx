@@ -80,7 +80,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
 
   if (compact) {
     return (
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2 shadow-sm">
+      <section data-tutorial="status-bar" className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2 shadow-sm">
         <div className="flex items-center gap-2.5">
           <button
             type="button"

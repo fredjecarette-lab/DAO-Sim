@@ -25,7 +25,7 @@ export const ELEMENTS: Record<Element, ElementDef> = {
   water: { id: "water", name: "Water", glyph: "水", color: "#2f5f8a", skills: ["fishing"], signature: "+3% meditation Qi", desc: "Patient and deep. Your meditations flow without end.", purifyItem: "turtle_shell" },
   fire: { id: "fire", name: "Fire", glyph: "火", color: "#b8452c", skills: ["alchemy", "cooking"], signature: "Pills 4% stronger", desc: "Fierce and refining. The cauldron's flame obeys you.", purifyItem: "ancient_lingzhi" },
   earth: { id: "earth", name: "Earth", glyph: "土", color: "#a4772c", skills: ["tempering"], signature: "−1% Qi deviation risk", desc: "Steady as the mountain. Your foundation rarely cracks.", purifyItem: "beast_egg" },
-  thunder: { id: "thunder", name: "Thunder", glyph: "雷", color: "#6d4fa3", rare: true, skills: ["hunting", "mining"], signature: "+2% breakthrough chance", desc: "A rare mutated root. Heaven's lightning recognises its own.", purifyItem: "dao_fruit" },
+  thunder: { id: "thunder", name: "Thunder", glyph: "雷", color: "#6d4fa3", rare: true, skills: ["hunting", "mining"], signature: "+2% breakthrough chance", desc: "A rare mutated root. Heaven's lightning recognizes its own.", purifyItem: "dao_fruit" },
   ice: { id: "ice", name: "Ice", glyph: "冰", color: "#5f8fa8", rare: true, skills: ["scribing", "fishing"], signature: "+2 Comprehension", desc: "A rare mutated root. A cold, clear mind sees the Dao.", purifyItem: "dao_fruit" },
 };
 

@@ -19,9 +19,9 @@ export interface TribulationDef {
 }
 
 export const TRIBULATIONS: Record<TribulationType, TribulationDef> = {
-  lightning: { type: "lightning", minigame: "tribulation", name: "Heavenly Lightning", glyph: "雷", intro: "Tribulation clouds coil above the peak. Heaven tests you with lightning.", howTo: "Hold to raise your Qi shield as each bolt lands.", wardHint: "Thunder Ward blessing, Thunder-Warding Seal" },
-  fire: { type: "fire", minigame: "tribFire", name: "Heart-Burning Fire", glyph: "火", intro: "Heavenly fire falls like rain and crawls toward your dantian.", howTo: "Tap each spark before it reaches your centre.", wardHint: "Frost Lotus Marrow Pill, a Water root" },
-  wind: { type: "wind", minigame: "tribWind", name: "Bone-Scouring Wind", glyph: "風", intro: "A black wind howls from every direction, trying to strip your Qi away.", howTo: "Swipe toward each gust (or tap its arrow) to brace.", wardHint: "Iron Skin blessing, an Earth root" },
+  lightning: { type: "lightning", minigame: "tribulation", name: "Heavenly Lightning", glyph: "雷", intro: "Tribulation clouds coil above the peak. Heaven tests you with lightning, and the Script watches how you fall.", howTo: "Hold to raise your Qi shield as each bolt lands.", wardHint: "Thunder-Warding Seal · Thunder Ward blessing" },
+  fire: { type: "fire", minigame: "tribFire", name: "Heart-Burning Fire", glyph: "火", intro: "Heavenly fire falls like rain and crawls toward your dantian, hunting the cracks in your foundation.", howTo: "Tap each spark before it reaches your center.", wardHint: "Frost Lotus Marrow Pill · Heaven-Stabilizing Ward" },
+  wind: { type: "wind", minigame: "tribWind", name: "Bone-Scouring Wind", glyph: "風", intro: "A black wind howls from every direction, trying to strip the Qi from your bones.", howTo: "Swipe toward each gust (or tap its arrow) to brace.", wardHint: "Heaven's Favor blessing · Snow-Lotus Foundation Pill" },
 };
 
 /**

@@ -340,6 +340,11 @@ export interface SectPulseChoice {
   stones?: number;
   breakInterRomance?: boolean;
   deepenInterRomance?: boolean;
+  /** Remember this choice (e.g. a joint scene happened). */
+  setFlag?: string;
+  /** Full scene text shown after choosing (e.g. an invitation accepted); cut away at the explicit moment. */
+  sceneText?: string;
+  isFadeToBlack?: boolean;
 }
 
 export interface SectPulseEvent {

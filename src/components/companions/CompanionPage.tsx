@@ -33,6 +33,7 @@ import type {
   ScrollKey,
 } from "../../types/game";
 import { getCompanionPack } from "../../data/companions";
+import { JourneyPanel } from "./JourneyPanel";
 import {
   Button,
   EmptyState,
@@ -500,6 +501,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const questsTab = (
     <div className="space-y-3">
+      <JourneyPanel c={c} gameState={gameState} names={new Map([...compMap].map(([id, x]) => [id, x.name]))} />
       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
         <Panel>
           <EmptyState glyph="待" title="Not arrived yet" body={arrivalInfo.requirementHint} />

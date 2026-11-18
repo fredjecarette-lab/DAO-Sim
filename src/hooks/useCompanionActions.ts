@@ -104,7 +104,8 @@ export function useCompanionActions(
         prev.companions,
         prev.day,
         prev.favoriteCompanionId,
-        prev.storyChapterIndex + 1
+        prev.storyChapterIndex + 1,
+        prev.storyFlags
       );
       if (!ev) return prev;
       return {
@@ -163,10 +164,14 @@ export function useCompanionActions(
           next.romanceStage = computeRomanceStage(next);
           return next;
         }),
+        storyFlags:
+          choice.setFlag && !prev.storyFlags.includes(choice.setFlag)
+            ? [...prev.storyFlags, choice.setFlag]
+            : prev.storyFlags,
         lastPulseAt: Date.now(),
         livingEvents: prev.livingEvents.map((e) =>
           e.id === eventId
-            ? { ...e, resolved: true, resolutionText: choice.outcomeText }
+            ? { ...e, resolved: true, resolutionText: choice.sceneText ? `${choice.sceneText}\n\n${choice.outcomeText}` : choice.outcomeText }
             : e
         ),
         log: appendLog(prev.log, prev.day, `${ev.title}: ${choice.outcomeText}`),

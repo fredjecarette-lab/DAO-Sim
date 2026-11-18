@@ -268,7 +268,7 @@ export const PulseEventView: React.FC<{
       {ev.resolved ? (
         <>
           {ev.resolutionText && (
-            <p className="mt-2 text-[12.5px] font-medium italic leading-relaxed text-jade">{ev.resolutionText}</p>
+            <p className="mt-2 whitespace-pre-line text-[12.5px] font-medium italic leading-relaxed text-jade">{ev.resolutionText}</p>
           )}
           <details className="group mt-1">
             <summary className="pressable inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">

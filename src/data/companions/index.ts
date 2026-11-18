@@ -19,3 +19,6 @@ export { COURT_SCENES } from "./courtScenes";
 
 /** Authored conversations per companion id. */
 export const COMPANION_TALKS: Record<string, CompanionTalk[]> = { ...TA, ...TB, ...TC };
+
+export { REACH_OUTS } from "./reachOuts";
+export { JOINT_SCENES } from "./jointScenes";

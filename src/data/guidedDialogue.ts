@@ -9,7 +9,7 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { COMPANION_TALKS, getCompanionPack } from "./companions";
+import { COMPANION_TALKS, REACH_OUTS, getCompanionPack } from "./companions";
 import type { CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
 
@@ -3649,6 +3649,23 @@ export function generateProactiveReachOut(state: GameState): {
     if (fresh.length === 0) return null;
     return fresh[Math.floor(Math.random() * fresh.length)];
   };
+
+  // Authored notes first: the closest band she qualifies for that wasn't sent recently.
+  const notes = (REACH_OUTS[chosen.id] ?? []).filter(
+    (n) => n.minAffection <= chosen.affection && (n.minChapter ?? 0) <= state.storyChapterIndex + 1 && !recentTexts.has(n.text.trim())
+  );
+  if (notes.length > 0) {
+    const top = notes.sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);
+    const note = top[Math.floor(Math.random() * top.length)];
+    return {
+      companionId: chosen.id,
+      companionName: chosen.name,
+      text: note.text,
+      innerThought: note.thought,
+      affectionDelta: 1,
+      trustDelta: 1,
+    };
+  }
 
   const favThing = chosen.favoriteThings?.[0] ?? "warm spirit tea";
   const quirk =

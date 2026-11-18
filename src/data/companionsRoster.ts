@@ -7,7 +7,7 @@ import {
   GatheringTurn,
   SectPulseEvent,
 } from "../types/game";
-import { COURT_SCENES, getCompanionPack } from "./companions";
+import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -1660,7 +1660,9 @@ export function generateSectPulseEvent(
   day: number,
   favoriteCompanionId?: string | null,
   /** Main-story chapter (1-based) for authored court scenes. */
-  storyChapter?: number
+  storyChapter?: number,
+  /** Story flags (joint scenes happen once). */
+  storyFlags?: string[]
 ): SectPulseEvent | null {
   const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
   // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
@@ -1742,6 +1744,51 @@ export function generateSectPulseEvent(
         shuffled[0].gender === "female" && shuffled[1].gender === "female"
           ? "harem"
           : "spar",
+    };
+  }
+
+  // Invitations between two close women who both love the Sovereign (once each).
+  const joint = eligibleJointScenes(active, storyChapter ?? 99, storyFlags ?? []);
+  if (joint.length > 0 && Math.random() < 0.5) {
+    const js = joint[0];
+    const host = activeMap.get(js.hostId)!;
+    const guest = activeMap.get(js.guestId)!;
+    return {
+      id: `joint_${js.id}_${Date.now()}`,
+      actorId: js.hostId,
+      targetId: js.guestId,
+      kind: "harem",
+      title: js.title,
+      summary: js.invitation,
+      dialogueLines: [
+        { speakerId: host.id, speakerName: host.name, text: js.hostLine },
+        { speakerId: guest.id, speakerName: guest.name, text: js.guestLine },
+      ],
+      day,
+      resolved: false,
+      choices: [
+        {
+          label: "Accept the invitation",
+          outcomeText: `You spend the night with ${host.name} and ${guest.name}.`,
+          sceneText: js.scene,
+          isFadeToBlack: true,
+          actorAff: 4,
+          targetAff: 4,
+          actorTrust: 2,
+          targetTrust: 2,
+          deepenInterRomance: true,
+          setFlag: `joint_${js.id}`,
+        },
+        {
+          label: "Kiss them both goodnight — another time",
+          outcomeText: js.declineText,
+          actorAff: 1,
+          targetAff: 1,
+          actorTrust: 2,
+          targetTrust: 2,
+          setFlag: `joint_${js.id}_declined`,
+        },
+      ],
     };
   }
 
@@ -2672,4 +2719,25 @@ export function admitGateVisitors<T extends {
     .sort((a, b) => order(a.c) - order(b.c) || a.i - b.i)[0];
   if (!next) return state;
   return { ...state, gateArrivals: { ...arrivals, [next.c.id]: now } };
+}
+
+/** Joint scenes whose two women are both present, close enough, and both love the Sovereign enough. */
+export function eligibleJointScenes(active: Companion[], storyChapter: number, flags: string[]) {
+  const byId = new Map(active.map((c) => [c.id, c]));
+  return JOINT_SCENES.filter((js) => {
+    const host = byId.get(js.hostId);
+    const guest = byId.get(js.guestId);
+    if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
+    if (!host.recruited || !guest.recruited) return false;
+    if (flags.includes(`joint_${js.id}`) || flags.includes(`joint_${js.id}_declined`)) return false;
+    if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
+    if ((js.minChapter ?? 0) > storyChapter) return false;
+    if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
+    const romance =
+      (host.interRomance?.partnerId === guest.id && host.interRomance.status !== "secret_crush") ||
+      (guest.interRomance?.partnerId === host.id && guest.interRomance.status !== "secret_crush");
+    if (js.requires === "lovers") return romance;
+    const rel = getCompanionPack(host.id)?.relations.find((r) => r.id === guest.id);
+    return romance || Boolean(rel && ["sister", "friend", "lover", "mentor", "disciple"].includes(rel.kind));
+  });
 }

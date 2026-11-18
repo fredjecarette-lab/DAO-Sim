@@ -121,3 +121,45 @@ export interface CompanionTalk {
   conclusion: string;
   stages: [TalkStage, TalkStage, TalkStage];
 }
+
+/** A message she or he sends unprompted (Living Pulse "reach out"), by closeness. */
+export interface ReachOutNote {
+  /** Shown once affection is at least this. */
+  minAffection: number;
+  /** What arrives (*actions* allowed), 1–3 sentences. May mention friends, rivals or the main story. */
+  text: string;
+  /** Private thought. */
+  thought: string;
+  /** Optional: only after this main-story chapter. */
+  minChapter?: number;
+}
+
+/**
+ * Two women who are close (lovers, or close friends/sisters) and both deeply bonded with the
+ * Sovereign: the host invites the guest to join them. Shown in the Inner Court as an invitation
+ * the player can accept or decline. Adult and steamy, cut away at the explicit moment.
+ * Male companions never take part.
+ */
+export interface JointScene {
+  id: string;
+  hostId: string;
+  guestId: string;
+  title: string;
+  /** The invitation (1–2 sentences) shown in the Inner Court. */
+  invitation: string;
+  /** Host's spoken invitation line. */
+  hostLine: string;
+  /** Guest's reaction line. */
+  guestLine: string;
+  /** The scene if accepted (4–8 sentences, *actions*, cut away at the explicit moment). */
+  scene: string;
+  /** Shown if the player gently declines. */
+  declineText: string;
+  /** Both must have at least this affection with the Sovereign. */
+  minAffection: number;
+  minChapter?: number;
+  /** "lovers": they are courting/bonded with each other; "close": friends/sisters (pack relations) or any romance. */
+  requires: "lovers" | "close";
+  /** Optional: a previous joint scene that must have happened. */
+  afterScene?: string;
+}

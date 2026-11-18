@@ -72,8 +72,8 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0 flex-1">
-              <h4 className="truncate font-heading text-[16px] font-bold text-[#faf5ea]">{plate.title}</h4>
-              <p className="truncate text-[12px] text-[#cbbda2]">{plate.subtitle}</p>
+              <h4 className="truncate font-heading text-[16px] font-bold text-[#fbfaf6]">{plate.title}</h4>
+              <p className="truncate text-[12px] text-[#cbc7be]">{plate.subtitle}</p>
             </div>
             {count > 1 && (
               <span className="shrink-0 text-[12px] font-semibold tabular-nums text-gold-2">
@@ -84,7 +84,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
               type="button"
               onClick={onClose}
               aria-label="Close artwork viewer"
-              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/40 text-[#faf5ea]"
+              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/40 text-[#fbfaf6]"
             >
               <InkIcon name="close" size={18} />
             </button>
@@ -139,7 +139,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(-1);
                   }}
                   aria-label="Previous illustration"
-                  className="pressable absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#1e1813]/85 text-[#faf5ea]"
+                  className="pressable absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
                 >
                   <InkIcon name="back" size={20} />
                 </button>
@@ -150,7 +150,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
                     go(1);
                   }}
                   aria-label="Next illustration"
-                  className="pressable absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#1e1813]/85 text-[#faf5ea]"
+                  className="pressable absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#17181d]/85 text-[#fbfaf6]"
                 >
                   <InkIcon name="chevronRight" size={20} />
                 </button>

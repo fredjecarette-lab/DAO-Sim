@@ -466,7 +466,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
       {holeVisible && clip && placement !== "center" && !celebrating && (
         <div
           aria-hidden="true"
-          className="absolute h-3 w-3 -translate-x-1/2 rotate-45 border-[#d9b97e] bg-[#faf5ea]"
+          className="absolute h-3 w-3 -translate-x-1/2 rotate-45 border-[#d9b97e] bg-[#fbfaf6]"
           style={
             placement === "below"
               ? { top: cardTop - 6, left: targetCenterX, borderLeftWidth: 1, borderTopWidth: 1 }
@@ -484,7 +484,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         aria-modal="false"
         aria-labelledby="tutorial-card-title"
         data-tutorial-card=""
-        className="anim-scroll-unroll dao-scroll absolute max-h-[calc(100dvh-16px)] overflow-y-auto rounded-2xl border border-[#c9b99c] bg-[#faf5ea] text-[#221d18] shadow-2xl transition-[top] duration-200"
+        className="anim-scroll-unroll dao-scroll absolute max-h-[calc(100dvh-16px)] overflow-y-auto rounded-2xl border border-[#c4c0b7] bg-[#fbfaf6] text-[#1d1e23] shadow-2xl transition-[top] duration-200"
         style={{ top: cardTop, left: (vw - cardW) / 2, width: cardW, pointerEvents: "auto" }}
       >
         {/* Illustrated Scenic Header Ribbon */}
@@ -503,7 +503,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           <div className="absolute left-3 right-3 top-2 flex items-center justify-between gap-2">
             <span className="truncate text-[11px] font-semibold tracking-wide text-[#f2ca6b]">
               {step.chapterLabel} ·{" "}
-              <span className="tabular-nums text-[#faf5ea]">
+              <span className="tabular-nums text-[#fbfaf6]">
                 {stepIdx + 1}/{TUTORIAL_STEPS.length}
               </span>
             </span>
@@ -536,7 +536,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               />
             </div>
             <div className="min-w-0 flex-1 pb-0.5">
-              <div className="truncate text-xs font-semibold text-[#faf5ea]">
+              <div className="truncate text-xs font-semibold text-[#fbfaf6]">
                 {step.speaker.name}
                 <span className="font-normal text-[#d8cbb0]"> · {step.speaker.role}</span>
               </div>
@@ -564,12 +564,12 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           {confirmSkip ? (
             <div>
               <p
-                className="text-sm font-semibold text-[#221d18]"
+                className="text-sm font-semibold text-[#1d1e23]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Step away from Initiation?
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5c5243]">
+              <p className="mt-1 text-xs leading-relaxed text-[#55555c]">
                 You can replay the Cloudpeak Initiation any time from the menu (☰) in the top bar.
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -583,7 +583,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                 <button
                   type="button"
                   onClick={skipAll}
-                  className="min-h-[44px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 text-sm font-semibold text-[#5c5243] hover:text-[#221d18]"
+                  className="min-h-[44px] rounded-lg border border-[#c4c0b7] bg-[#eeece6] px-3 text-sm font-semibold text-[#55555c] hover:text-[#1d1e23]"
                 >
                   Skip
                 </button>
@@ -597,10 +597,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               </p>
 
               {/* Gameplay Explanation */}
-              <p className="mt-2 text-[13px] leading-relaxed text-[#221d18]">{step.body}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-[#1d1e23]">{step.body}</p>
 
               {/* Visual Mechanic Diagram */}
-              <div className="mt-2.5 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7]/90 px-2.5 py-1.5">
+              <div className="mt-2.5 rounded-xl border border-[#dcd0b6] bg-[#eeece6]/90 px-2.5 py-1.5">
                 <TutorialDiagram visualKey={step.visualKey} />
               </div>
 
@@ -617,14 +617,14 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                   <span>Seal Attained! {step.doneText ?? ""}</span>
                 </p>
               ) : hint ? (
-                <p className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-[#e2cfa3] bg-[#f9efdc] px-2.5 py-2 text-xs font-semibold text-[#7c4d08]">
+                <p className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-[#e2cfa3] bg-[#f6f3ec] px-2.5 py-2 text-xs font-semibold text-[#7c4d08]">
                   <Hand className="mt-px h-4 w-4 shrink-0 text-[#a46a10]" />
                   <span>{hint}</span>
                 </p>
               ) : isAction && !view.rect ? (
-                <p className="mt-2 text-xs italic text-[#5c5243]">Unfurling the hall…</p>
+                <p className="mt-2 text-xs italic text-[#55555c]">Unfurling the hall…</p>
               ) : step.kind === "action" && t.explainOnly ? (
-                <p className="mt-2 text-xs italic text-[#5c5243]">
+                <p className="mt-2 text-xs italic text-[#55555c]">
                   You have already mastered this rite—read ahead and continue when ready.
                 </p>
               ) : null}
@@ -646,7 +646,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                           if (t) scrollTargetIntoRoom(t.el as HTMLElement, cardH);
                         }
                       }
-                      className="min-h-[44px] flex-1 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 text-sm font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
+                      className="min-h-[44px] flex-1 rounded-lg border border-[#c4c0b7] bg-[#eeece6] px-3 text-sm font-semibold text-[#1d1e23] hover:bg-[#e7dcc4]"
                     >
                       Locate Target
                     </button>
@@ -661,7 +661,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                             )
                           : advance(stepIdx)
                       }
-                      className="btn-amber-sheen min-h-[44px] flex-1 rounded-lg bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm hover:bg-[#8a570b]"
+                      className="btn-amber-sheen min-h-[44px] flex-1 rounded-lg bg-[#a46a10] px-4 text-sm font-semibold text-[#fffdf8] shadow-sm hover:bg-[#8a570b]"
                     >
                       {isLast && !t.rewarded && !t.replay
                         ? `Claim ${TUTORIAL_REWARD_STONES} Stones`
@@ -672,7 +672,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                     <button
                       type="button"
                       onClick={() => advance(stepIdx)}
-                      className="min-h-[44px] px-2 text-xs text-[#7c6f5c] underline underline-offset-2 hover:text-[#221d18]"
+                      className="min-h-[44px] px-2 text-xs text-[#7c6f5c] underline underline-offset-2 hover:text-[#1d1e23]"
                     >
                       Advance past step
                     </button>

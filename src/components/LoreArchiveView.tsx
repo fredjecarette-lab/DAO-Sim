@@ -320,13 +320,13 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         <Panel padding="none">
           <div className="relative h-32 w-full">
             <DaoImg src={categoryMeta.bannerUrl} alt="" className="h-full w-full object-cover" fallback={<div className="h-full w-full bg-paper-3" />} />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/40 to-transparent" />
             <div className="absolute inset-x-3.5 bottom-3 flex items-end gap-2">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] text-[#e8d5b0]">{categoryMeta.subtitle}</p>
-                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#faf5ea]">{categoryMeta.label}</h3>
+                <p className="truncate text-[11px] text-[#e3dfd4]">{categoryMeta.subtitle}</p>
+                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#fbfaf6]">{categoryMeta.label}</h3>
               </div>
-              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#1c1712]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
+              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
                 {activeCategory === "art_gallery"
                   ? `${galleryAllPlates.length} plates`
                   : `${unlockedInCategory}/${categoryEntries.length} recorded`}
@@ -506,7 +506,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                   style={sheetEntry.imageFilter ? { filter: sheetEntry.imageFilter } : undefined}
                   className="h-full w-full object-cover object-top"
                 />
-                <span className="absolute bottom-2 right-2 rounded-full bg-[#1c1712]/70 px-2.5 py-1 text-[11px] font-semibold text-[#faf5ea]">
+                <span className="absolute bottom-2 right-2 rounded-full bg-[#16171c]/70 px-2.5 py-1 text-[11px] font-semibold text-[#fbfaf6]">
                   Tap to enlarge
                 </span>
               </button>

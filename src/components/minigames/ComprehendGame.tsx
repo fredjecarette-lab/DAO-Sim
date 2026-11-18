@@ -170,7 +170,7 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         {phase === "show" ? (
           <>Watch the brush trace the constellation…</>
         ) : (
@@ -180,7 +180,7 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
         )}
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
         <span>
           {connected} / {total} stars · misses {misses}/{MAX_MISSES}
         </span>
@@ -188,7 +188,7 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
           {Math.ceil(timeLeft / 1000)}s
         </span>
       </div>
-      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#14110d]" aria-hidden="true">
+      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]" aria-hidden="true">
         <div
           className={`h-full ${timeLeft < 4000 ? "bg-[#c4473c]" : "bg-[#d9b465]/70"}`}
           style={{ width: `${(timeLeft / timeMs) * 100}%` }}
@@ -196,14 +196,14 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
       </div>
 
       <div
-        className="relative aspect-square w-full max-w-[300px] rounded-xl border-2 border-[#5c4b35]"
+        className="relative aspect-square w-full max-w-[300px] rounded-xl border-2 border-[#4a4a52]"
         style={{ background: "radial-gradient(circle at 50% 40%, #241c2c 0%, #16121a 70%, #100d0c 100%)" }}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
           {/* Demo brush trace: a wide faint bleed under a firm stroke */}
           <g opacity={traceOpacity} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points={tracePts.join(" ")} stroke="#e8d5b0" strokeWidth="3.4" opacity="0.18" />
-            <polyline points={tracePts.join(" ")} stroke="#f3e6c8" strokeWidth="1.3" opacity="0.85" />
+            <polyline points={tracePts.join(" ")} stroke="#e3dfd4" strokeWidth="3.4" opacity="0.18" />
+            <polyline points={tracePts.join(" ")} stroke="#f1eee6" strokeWidth="1.3" opacity="0.85" />
           </g>
           {/* Player's gold ink lines */}
           <g fill="none" strokeLinecap="round">
@@ -247,7 +247,7 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
         })}
       </div>
 
-      <p className="h-5 text-center text-[13px] text-[#cbbda2]" aria-live="polite">
+      <p className="h-5 text-center text-[13px] text-[#cbc7be]" aria-live="polite">
         {phase === "show" ? "Remember the path" : phase === "play" ? (wrong !== null ? "Not that star" : "Follow the Dao") : "…"}
       </p>
     </div>

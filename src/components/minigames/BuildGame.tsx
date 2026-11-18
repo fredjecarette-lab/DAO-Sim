@@ -109,16 +109,16 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
 
   return (
     <div className="flex select-none flex-col items-center gap-4">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         {phase === "place"
           ? "Hold to lift the beam into place."
           : `Tap when the marker is in the green zone (${hits.length}/${TAPS}).`}
       </p>
-      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#14110d]">
+      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#e8b954] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
 
-      <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border-2 border-[#5c4b35] bg-[#1c1712]">
+      <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border-2 border-[#4a4a52] bg-[#16171c]">
         {/* Placeholder structure: two pillars and a beam that rises with the hold */}
         <div className="absolute bottom-0 left-8 h-28 w-4 rounded-t bg-[#7a5a35]" />
         <div className="absolute bottom-0 right-8 h-28 w-4 rounded-t bg-[#7a5a35]" />
@@ -127,13 +127,13 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           style={{ bottom: phase === "reinforce" ? "7rem" : `${(holdPct / 100) * 7}rem` }}
         />
         {phase === "reinforce" && (
-          <div className="absolute bottom-3 left-3 right-3 h-6 rounded-full bg-[#14110d]">
+          <div className="absolute bottom-3 left-3 right-3 h-6 rounded-full bg-[#0f1014]">
             <div
               className="absolute top-0 h-full rounded-full bg-[#36a67d]/60"
               style={{ left: `${zone.start}%`, width: `${zone.end - zone.start}%` }}
             />
             <div
-              className="absolute top-[-4px] h-8 w-1.5 -translate-x-1/2 rounded bg-[#faf5ea]"
+              className="absolute top-[-4px] h-8 w-1.5 -translate-x-1/2 rounded bg-[#fbfaf6]"
               style={{ left: `${marker}%` }}
             />
           </div>
@@ -145,7 +145,7 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           <span
             key={i}
             className={`h-3 w-3 rounded-full ${
-              hits[i] === undefined ? "bg-[#5c4b35]" : hits[i] ? "bg-[#36a67d]" : "bg-[#c2414f]"
+              hits[i] === undefined ? "bg-[#4a4a52]" : hits[i] ? "bg-[#36a67d]" : "bg-[#c2414f]"
             }`}
           />
         ))}
@@ -158,7 +158,7 @@ export const BuildGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         onPointerCancel={onUp}
         onContextMenu={(e) => e.preventDefault()}
         style={{ touchAction: "none" }}
-        className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#5c4b35] bg-[#26211c] text-sm font-semibold text-[#e8d5b0] active:scale-95 active:border-[#e8b954]"
+        className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#4a4a52] bg-[#212228] text-sm font-semibold text-[#e3dfd4] active:scale-95 active:border-[#e8b954]"
       >
         {phase === "place" ? (holdPct > 0 ? `${Math.round(holdPct)}%` : "Hold") : "Tap!"}
       </button>

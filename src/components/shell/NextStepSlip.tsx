@@ -35,7 +35,7 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
       onClick={run}
       aria-label={`Next step: ${step.title}. ${step.cta}`}
       data-next-step={step.id}
-      className="pressable anim-unroll mb-3 flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2.5 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+      className="pressable anim-unroll mb-3 flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2.5 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
     >
       <Seal key={step.id} glyph={step.glyph} tone={step.tone} size={28} stamp />
       <span className="min-w-0 flex-1">

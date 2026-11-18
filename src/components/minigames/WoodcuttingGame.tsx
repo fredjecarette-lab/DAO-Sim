@@ -144,15 +144,15 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
       onPointerDown={swing}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Tap to swing when the marker is in the <span className="font-semibold text-[#e8b954]">gold notch</span>.
       </p>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#14110d]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#e8b954]" style={{ width: `${timePct}%` }} />
       </div>
 
       {/* Trunk with notches */}
-      <div className="relative flex h-36 w-full items-end justify-center overflow-hidden rounded-xl border-2 border-[#5c4b35] bg-[#1c1712]">
+      <div className="relative flex h-36 w-full items-end justify-center overflow-hidden rounded-xl border-2 border-[#4a4a52] bg-[#16171c]">
         <div className="absolute bottom-0 left-0 right-0 h-3 bg-[#2a2016]" />
         <motion.div
           className="relative mb-3 h-28 w-16 rounded-t-md border-x-2 border-[#3b2a1a]"
@@ -184,7 +184,7 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
             key={`arc-${chop.n}`}
             aria-hidden="true"
             className={`pointer-events-none absolute right-[calc(50%-4.5rem)] top-6 h-14 w-14 rounded-full border-r-4 border-t-4 ${
-              chop.hit ? "border-[#e8b954]" : "border-[#cbbda2]/50"
+              chop.hit ? "border-[#e8b954]" : "border-[#cbc7be]/50"
             }`}
             initial={{ opacity: 1, rotate: -40 }}
             animate={{ opacity: 0, rotate: 30 }}
@@ -194,14 +194,14 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
       </div>
 
       {/* Swing bar */}
-      <div className="relative h-10 w-full rounded-full border-2 border-[#5c4b35] bg-[#14110d]">
+      <div className="relative h-10 w-full rounded-full border-2 border-[#4a4a52] bg-[#0f1014]">
         <div
           className="absolute top-0 h-full rounded-md border-x-2 border-[#e8b954] bg-[#e8b954]/30"
           style={{ left: `${zone.start}%`, width: `${zone.width}%` }}
         />
         <div
           className={`absolute -top-2 h-[calc(100%+1rem)] w-1.5 -translate-x-1/2 rounded ${
-            inZone ? "bg-[#f5d78a] shadow-[0_0_10px_rgba(232,185,84,0.9)]" : "bg-[#faf5ea]"
+            inZone ? "bg-[#f5d78a] shadow-[0_0_10px_rgba(232,185,84,0.9)]" : "bg-[#fbfaf6]"
           }`}
           style={{ left: `${marker}%` }}
         />
@@ -213,17 +213,17 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
             <span
               key={i}
               className={`h-3 w-3 rounded-full ${
-                swings[i] === undefined ? "bg-[#5c4b35]" : swings[i] >= 0.6 ? "bg-[#e8b954]" : "bg-[#c2414f]"
+                swings[i] === undefined ? "bg-[#4a4a52]" : swings[i] >= 0.6 ? "bg-[#e8b954]" : "bg-[#c2414f]"
               }`}
             />
           ))}
         </span>
-        <span className="text-xs tabular-nums text-[#cbbda2]">
+        <span className="text-xs tabular-nums text-[#cbc7be]">
           Notches: {hits} / {SWINGS}
         </span>
       </div>
 
-      <div className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#5c4b35] bg-[#26211c] font-heading text-[15px] font-bold text-[#faf5ea]">
+      <div className="flex h-14 w-full items-center justify-center rounded-xl border-2 border-[#4a4a52] bg-[#212228] font-heading text-[15px] font-bold text-[#fbfaf6]">
         Tap anywhere to swing
       </div>
     </div>

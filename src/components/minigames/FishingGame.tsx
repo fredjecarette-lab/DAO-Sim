@@ -142,11 +142,11 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Wait for the float to <span className="font-semibold text-[#e8b954]">dip</span>, then tap at once.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
         <span className="tabular-nums">
           Cast {Math.min(castIdx + 1, CASTS)} / {CASTS}
         </span>
@@ -156,7 +156,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
                 casts[i] === undefined
-                  ? "bg-[#5c4b35]"
+                  ? "bg-[#4a4a52]"
                   : casts[i].outcome === "hooked"
                   ? "bg-[#e8b954]"
                   : "bg-[#c2414f]"
@@ -171,7 +171,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         aria-label={phase === "bite" ? "The float dipped, hook now" : "Water, tap when the float dips"}
         onPointerDown={tap}
         onContextMenu={(e) => e.preventDefault()}
-        className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-[#5c4b35]"
+        className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
         style={{ background: "linear-gradient(#1d2c2f 0%, #132022 55%, #0d1719 100%)", touchAction: "manipulation" }}
       >
         {/* Ink wave strokes + fishing line */}
@@ -192,7 +192,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
             y1="0"
             x2="50"
             y2={phase === "bite" ? 60 : 52}
-            stroke="#cbbda2"
+            stroke="#cbc7be"
             strokeWidth="1"
             opacity="0.55"
             vectorEffect="non-scaling-stroke"
@@ -242,9 +242,9 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
               : { duration: reduce ? 0 : 0.12 }
           }
         >
-          <span className="mx-auto block h-2.5 w-0.5 bg-[#cbbda2]" />
+          <span className="mx-auto block h-2.5 w-0.5 bg-[#cbc7be]" />
           <span className="block h-3 w-3.5 rounded-t-full bg-[#c2414f]" />
-          <span className="block h-3 w-3.5 rounded-b-full bg-[#f3e6c8]" />
+          <span className="block h-3 w-3.5 rounded-b-full bg-[#f1eee6]" />
         </motion.span>
 
         {phase === "bite" && (
@@ -259,7 +259,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
           phase === "bite" || phase === "hooked"
             ? "text-[#e8b954]"
             : phase === "waiting"
-            ? "text-[#faf5ea]"
+            ? "text-[#fbfaf6]"
             : "text-[#f0a3a0]"
         }`}
       >

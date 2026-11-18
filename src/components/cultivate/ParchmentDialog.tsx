@@ -93,7 +93,7 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
             aria-modal="true"
             aria-labelledby={titleId}
             className={cx(
-              "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(20,12,6,0.35)]",
+              "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
               center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
               width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
               className

@@ -55,7 +55,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             c={c}
             src={art.portraitUrl}
             alt={`${c.name} (${art.moodLabel})`}
-            className="h-[92px] w-[70px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_2px_6px_rgba(60,40,15,0.18)]"
+            className="h-[92px] w-[70px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_2px_6px_rgba(20,20,30,0.18)]"
           />
           {unread && (
             <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-paper-2 bg-vermilion" aria-label="New message" />

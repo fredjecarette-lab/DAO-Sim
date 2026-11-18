@@ -52,7 +52,7 @@ const PivotalSceneBody: React.FC<{
       title={scene.title}
       hero={
         <div
-          className={`relative w-full overflow-hidden bg-[#1e1813] ${
+          className={`relative w-full overflow-hidden bg-[#17181d] ${
             isEventCg ? "aspect-[16/9] max-h-[54dvh]" : "h-64 sm:h-96"
           }`}
         >
@@ -73,8 +73,8 @@ const PivotalSceneBody: React.FC<{
           <div
             className={
               isEventCg
-                ? "absolute inset-0 bg-gradient-to-t from-[#1a1410]/80 via-transparent to-[#1a1410]/20"
-                : "absolute inset-0 bg-gradient-to-t from-[#1a1410] via-[#1a1410]/45 to-[#1a1410]/20"
+                ? "absolute inset-0 bg-gradient-to-t from-[#14151a]/80 via-transparent to-[#14151a]/20"
+                : "absolute inset-0 bg-gradient-to-t from-[#14151a] via-[#14151a]/45 to-[#14151a]/20"
             }
           />
 
@@ -89,7 +89,7 @@ const PivotalSceneBody: React.FC<{
             >
               {scene.protagonistPortrait && (
                 <div
-                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#1e1813] shadow-2xl ${
+                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
                     isEventCg
                       ? "h-28 w-20 opacity-95 sm:h-40 sm:w-28"
                       : "h-52 w-36 sm:h-68 sm:w-48"
@@ -105,7 +105,7 @@ const PivotalSceneBody: React.FC<{
                         : undefined
                     }
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14100d]/90 to-transparent px-1.5 py-1 text-center text-[10px] font-semibold text-[#faf5ea] sm:text-[11px]">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14100d]/90 to-transparent px-1.5 py-1 text-center text-[10px] font-semibold text-[#fbfaf6] sm:text-[11px]">
                     {scene.protagonistName ?? "You"}
                   </div>
                 </div>
@@ -113,7 +113,7 @@ const PivotalSceneBody: React.FC<{
 
               {scene.companionPortrait && (
                 <div
-                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#1e1813] shadow-2xl ${
+                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
                     isEventCg
                       ? "h-32 w-24 sm:h-44 sm:w-32"
                       : "h-56 w-40 sm:h-72 sm:w-52"
@@ -143,7 +143,7 @@ const PivotalSceneBody: React.FC<{
               {scene.sealText}
             </span>
             {scene.sceneBadge && (
-              <span className="rounded-[4px] bg-[#1a1410]/85 px-2 py-1 text-[11px] font-semibold text-gold-2">
+              <span className="rounded-[4px] bg-[#14151a]/85 px-2 py-1 text-[11px] font-semibold text-gold-2">
                 {scene.sceneBadge}
               </span>
             )}
@@ -156,7 +156,7 @@ const PivotalSceneBody: React.FC<{
                 onClick={() => setShowPortraits((v) => !v)}
                 aria-label={showPortraits ? "View pure event CG" : "Show character portraits"}
                 title={showPortraits ? "Hide portraits to admire full scene" : "Show portraits"}
-                className="pressable flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#1a1410]/80 px-2.5 text-[11px] font-semibold text-gold-2 hover:bg-[#1a1410]"
+                className="pressable flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#14151a]/80 px-2.5 text-[11px] font-semibold text-gold-2 hover:bg-[#14151a]"
               >
                 {showPortraits ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 <span className="hidden sm:inline">{showPortraits ? "Full CG" : "Portraits"}</span>
@@ -166,7 +166,7 @@ const PivotalSceneBody: React.FC<{
               type="button"
               onClick={onClose}
               aria-label="Close pivotal scene illustration"
-              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#1a1410]/80 text-[#f3e6c8] hover:bg-[#1a1410]"
+              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-[#f1eee6] hover:bg-[#14151a]"
             >
               <InkIcon name="close" size={18} />
             </button>

@@ -310,7 +310,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
       <button
         type="button"
         onClick={onManageGear}
-        className="pressable relative flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-lg bg-paper-4 py-2 pl-4 pr-3 text-left shadow-[0_1px_0_rgba(90,74,56,0.12),0_2px_6px_-3px_rgba(60,40,15,0.35)] ring-1 ring-[color:var(--thread)]"
+        className="pressable relative flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-lg bg-paper-4 py-2 pl-4 pr-3 text-left shadow-[0_1px_0_rgba(90,74,56,0.12),0_2px_6px_-3px_rgba(20,20,30,0.35)] ring-1 ring-[color:var(--thread)]"
       >
         <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-vermilion" />
         <InkIcon name="character" size={20} className="shrink-0 text-ink-2" />

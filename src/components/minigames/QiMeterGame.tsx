@@ -101,11 +101,11 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
 
   return (
     <div className="flex flex-col items-center gap-5 select-none">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Hold to draw in Qi. Release inside the <span className="font-semibold text-[#e8b954]">golden zone</span>.
       </p>
 
-      <div className="relative h-56 w-14 overflow-hidden rounded-full border-2 border-[#5c4b35] bg-[#14110d]">
+      <div className="relative h-56 w-14 overflow-hidden rounded-full border-2 border-[#4a4a52] bg-[#0f1014]">
         <div
           className="absolute left-0 right-0 border-y-2 border-[#e8b954] bg-[#e8b954]/25"
           style={{ bottom: `${zone.start}%`, height: `${zone.end - zone.start}%` }}
@@ -129,7 +129,7 @@ export const QiMeterGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         className={`flex h-28 w-28 items-center justify-center rounded-full border-4 text-sm font-semibold transition-transform ${
           holding
             ? "scale-95 border-[#e8b954] bg-[#1b7a58] text-white shadow-[0_0_30px_rgba(232,185,84,0.6)]"
-            : "border-[#5c4b35] bg-[#26211c] text-[#e8d5b0]"
+            : "border-[#4a4a52] bg-[#212228] text-[#e3dfd4]"
         }`}
       >
         {done ? "…" : holding ? "Release!" : "Hold"}

@@ -64,7 +64,9 @@ import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
-import { comprehendReady, inSeclusion, recordPerfectMeditation } from "./game/cultivationEngine";
+import { comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
+import { travelPlan } from "./data/worldTravel";
+import { formatQi } from "./components/cultivation/format";
 import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
@@ -1079,23 +1081,40 @@ export default function App() {
   // --- Phase 6: World Travel, Cities, Outposts & Multi-Stage Campaigns ---
   const handleStartTravel = (
     targetId: string,
-    kind: "sect" | "city" | "realm"
+    kind: "sect" | "city" | "realm",
+    teleport = false
   ) => {
     setGame((prev) => {
       if (prev.activeTravel || prev.currentLocationId === targetId) return prev;
-      let travelSec = SECT_HOME_TRAVEL_SEC;
       if (kind === "city") {
         const city = CITIES.find((c) => c.id === targetId);
         if (!city || (prev.buildings.grand_gate ?? 0) < city.minGateLevel) return prev;
-        travelSec = city.travelSec;
       } else if (kind === "realm") {
         const outpost = REALM_OUTPOSTS[targetId];
         const unlocked =
           prev.conqueredRealms.includes(targetId) ||
           Boolean(prev.realmStatus?.[targetId]);
         if (!outpost || !unlocked) return prev;
-        travelSec = outpost.travelSec;
       }
+      // Phase 8 travel: walking takes time, Sword Flight halves it, Shrink the Earth teleports for Qi.
+      const rates = calculateEconomyRates(prev);
+      const plan = travelPlan(prev, targetId, rates.qiPerSec / Math.max(1, rates.cultivation.seclusionMult));
+      if (teleport) {
+        if (!plan.teleport.unlocked) return prev;
+        const paid = spendLayerQi(prev, plan.teleport.qi);
+        if (!paid) return prev;
+        sound.breakthrough();
+        return {
+          ...paid,
+          currentLocationId: targetId,
+          log: appendLog(
+            prev.log,
+            prev.day,
+            `Shrank the earth to an inch and stepped into ${getLocationDisplayName(targetId)} (−${formatQi(plan.teleport.qi)} Qi).`
+          ),
+        };
+      }
+      const travelSec = plan.seconds;
       sound.meditate();
       const now = Date.now();
       return {
@@ -1109,7 +1128,7 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `Set off toward ${getLocationDisplayName(targetId)} (${travelSec}s travel).`
+          `${plan.flight ? "Flew on your sword" : "Set off"} toward ${getLocationDisplayName(targetId)} (${formatDuration(travelSec * 1000)}).`
         ),
       };
     });
@@ -3190,7 +3209,7 @@ export default function App() {
 
   // Transient notices (story auto-claim, background battle, timed jobs) as slim slips.
   const storyFlashSlip = storyFlash && (
-    <div className="anim-unroll mb-3 flex items-start gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2.5 shadow-[0_1px_3px_rgba(60,40,15,0.15)]">
+    <div className="anim-unroll mb-3 flex items-start gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2.5 shadow-[0_1px_3px_rgba(20,20,30,0.15)]">
       <Seal glyph="道" tone="jade" size={28} stamp />
       <div className="min-w-0 flex-1">
         <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-jade">
@@ -3214,7 +3233,7 @@ export default function App() {
     <button
       type="button"
       onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
-      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
     >
       <Seal glyph="戰" tone="vermilion" size={26} />
       <span className="min-w-0 flex-1">
@@ -3266,7 +3285,7 @@ export default function App() {
     <button
       type="button"
       onClick={() => handleActionJump("cultivate", "abode")}
-      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
     >
       <Seal glyph="閉" tone="vermilion" size={26} />
       <span className="min-w-0 flex-1">

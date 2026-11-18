@@ -78,7 +78,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   const refineCost = getInsightRefineCost(game.boughtInsight);
   const meta = BRANCHES.find((b) => b.key === branch) ?? BRANCHES[0];
   const branchInfos = infos.filter((i) => i.def.branch === branch);
-  const tiers = [0, 1, 2].map((t) => branchInfos.filter((i) => daoSkillTier(i.def) === t));
+  const tiers = [0, 1, 2, 3].map((t) => branchInfos.filter((i) => daoSkillTier(i.def) === t));
   const tutorialTarget = branchInfos.find((i) => i.canBuy)?.def.id;
 
   return (
@@ -256,7 +256,9 @@ const RankPips: React.FC<{ rank: number; max: number }> = ({ rank, max }) => (
 /** Ink stroke linking one tier to the next (a fork when one node leads to two). */
 const Connector: React.FC<{ from: number; to: number }> = ({ from, to }) => (
   <svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true" className="my-1 block h-[18px] w-full text-ink-3">
-    {from === 1 && to === 2 ? (
+    {from === 2 && to === 1 ? (
+      <path d="M25 0 V5 Q25 9 29 9 H71 Q75 9 75 5 V0 M50 9 V18" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+    ) : from === 1 && to === 2 ? (
       <path d="M50 0 V7 M25 18 V9 Q25 7 28 7 H72 Q75 7 75 9 V18" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
     ) : (
       <path d={to === 2 ? "M25 0 V18 M75 0 V18" : "M50 0 V18"} fill="none" stroke="currentColor" strokeOpacity="0.5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

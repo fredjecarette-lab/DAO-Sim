@@ -165,11 +165,11 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Swipe <span className="font-semibold text-[#8fd6b4]">toward</span> the gust, or tap its direction, before it lands.
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
         <span>
           Gust {Math.min(idx + 1, n)} / {n}
         </span>
@@ -178,7 +178,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#5c4b35]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
+                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
               }`}
             />
           ))}
@@ -186,7 +186,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       <div
-        className="relative aspect-square w-full max-w-[230px] overflow-hidden rounded-xl border-2 border-[#5c4b35]"
+        className="relative aspect-square w-full max-w-[230px] overflow-hidden rounded-xl border-2 border-[#4a4a52]"
         style={{ background: "radial-gradient(circle, #23241f 0%, #181914 65%, #11120e 100%)", touchAction: "none" }}
         onPointerDown={onDown}
         onPointerUp={onUp}
@@ -202,7 +202,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                   <path
                     key={k}
                     d={`M0 ${y} q ${len / 2} ${k % 2 ? -3 : 3} ${len} 0`}
-                    stroke="#e8d5b0"
+                    stroke="#e3dfd4"
                     strokeWidth={1 + prog * 1.6}
                     opacity={0.25 + prog * 0.6}
                     strokeDasharray={reduce ? undefined : "10 4"}
@@ -228,7 +228,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           />
         )}
         <div
-          className={`absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#2c2018] text-gold-2 transition-shadow duration-100 ${
+          className={`absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#25262d] text-gold-2 transition-shadow duration-100 ${
             flash === "braced" ? "shadow-[0_0_30px_rgba(232,185,84,0.8)]" : "shadow-[0_0_0_1px_rgba(176,131,43,0.55)]"
           }`}
         >
@@ -236,7 +236,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         </div>
       </div>
 
-      <p className="h-5 text-center font-heading text-[15px] font-bold text-[#faf5ea]" aria-live="assertive">
+      <p className="h-5 text-center font-heading text-[15px] font-bold text-[#fbfaf6]" aria-live="assertive">
         {live && dir ? `Gust from the ${NAME[dir]}!` : idx >= n ? "The winds fall still" : "The air stirs…"}
       </p>
 
@@ -250,7 +250,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               type="button"
               aria-label={`Brace ${NAME[d]}`}
               onClick={() => brace(d)}
-              className="pressable flex h-12 items-center justify-center gap-1 rounded-lg border border-[#5c4b35] bg-[#26211c] text-[13px] font-semibold text-[#e8d5b0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8b954]"
+              className="pressable flex h-12 items-center justify-center gap-1 rounded-lg border border-[#4a4a52] bg-[#212228] text-[13px] font-semibold text-[#e3dfd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8b954]"
               style={{ touchAction: "manipulation" }}
             >
               <span aria-hidden="true" className="text-[17px] leading-none">

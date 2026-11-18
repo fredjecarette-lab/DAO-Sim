@@ -192,7 +192,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         {phase === "track" ? (
           <>Tap each <span className="font-semibold text-[#e8b954]">footprint</span> as it appears.</>
         ) : (
@@ -200,27 +200,27 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         )}
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
         <span>{phase === "track" ? "Tracking" : "Strike"}</span>
         <span className="flex gap-1">
           {Array.from({ length: PRINTS }, (_, i) => (
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                printHits[i] === undefined ? "bg-[#5c4b35]" : printHits[i] ? "bg-[#36a67d]" : "bg-[#c2414f]"
+                printHits[i] === undefined ? "bg-[#4a4a52]" : printHits[i] ? "bg-[#36a67d]" : "bg-[#c2414f]"
               }`}
             />
           ))}
           <span
             className={`ml-1 h-2.5 w-2.5 rotate-45 ${
-              strike == null ? "bg-[#5c4b35]" : strike === "hit" ? "bg-[#e8b954]" : "bg-[#c2414f]"
+              strike == null ? "bg-[#4a4a52]" : strike === "hit" ? "bg-[#e8b954]" : "bg-[#c2414f]"
             }`}
           />
         </span>
       </div>
 
       <div
-        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#5c4b35]"
+        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
         style={{ background: "linear-gradient(#34331f 0%, #26261a 60%, #1c1c13 100%)", touchAction: "none" }}
         onPointerDown={onFieldDown}
         onContextMenu={(e) => e.preventDefault()}
@@ -283,7 +283,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                   className="h-8 w-8"
                   style={{ transform: `rotate(${p.rot}deg)`, opacity: live ? 1 : 0.3 }}
                 >
-                  <g fill={past ? (printHits[i] ? "#7ee3bc" : "#c2414f") : "#e8d5b0"}>
+                  <g fill={past ? (printHits[i] ? "#7ee3bc" : "#c2414f") : "#e3dfd4"}>
                     <ellipse cx="12" cy="15" rx="5" ry="4.2" />
                     <circle cx="6.2" cy="9.5" r="1.9" />
                     <circle cx="10" cy="6.5" r="1.9" />
@@ -331,7 +331,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                 <path d="M45 14 L60 21 L58 28 L45 29 Z" />
                 <path d="M14 14 L18 9 L22 13 L26 8 L30 12 L34 8 L38 12 L42 9" fill="none" />
               </g>
-              <path d="M57 26 q4 -1 3 -6" fill="none" stroke="#f3e6c8" strokeWidth="1.4" />
+              <path d="M57 26 q4 -1 3 -6" fill="none" stroke="#f1eee6" strokeWidth="1.4" />
               <circle cx="52" cy="19" r="1.5" fill="#e8b954" />
             </svg>
           </button>
@@ -347,7 +347,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         )}
       </div>
 
-      <p className="text-xs text-[#cbbda2]">
+      <p className="text-xs text-[#cbc7be]">
         {phase === "track" ? "Follow the trail…" : "Tap the beast inside the ring"}
       </p>
     </div>

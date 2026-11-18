@@ -23,7 +23,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
     aria-label="Mobile Navigation"
     data-app-bottomnav=""
     className="ui-lacquer fixed inset-x-0 bottom-0 z-30 border-t-2 border-gold shadow-[0_-6px_18px_-8px_rgba(15,11,8,0.5)]"
-    style={{ paddingBottom: "var(--safe-bottom)", background: "linear-gradient(#2c2018,#1a130e)" }}
+    style={{ paddingBottom: "var(--safe-bottom)", background: "linear-gradient(#25262d,#1a130e)" }}
   >
     <div className="mx-auto grid h-[var(--nav-h)] w-full max-w-3xl grid-cols-5">
       {ITEMS.map((item) => {
@@ -37,7 +37,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             aria-current={active ? "page" : undefined}
             className={cx(
               "pressable relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
-              active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f3e6c8]"
+              active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f1eee6]"
             )}
           >
             {active && (

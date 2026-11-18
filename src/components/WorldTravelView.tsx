@@ -21,6 +21,9 @@ import {
   getLocationDisplayName,
 } from "../data/worldData";
 import { formatDuration } from "../data/timedActions";
+import { travelPlan } from "../data/worldTravel";
+import { spendableLayerQi } from "../game/cultivationEngine";
+import { calculateEconomyRates } from "../data/gameData";
 import { DaoImg } from "./DaoImg";
 import {
   Button,
@@ -45,7 +48,8 @@ interface WorldTravelViewProps {
   game: GameState;
   now: number;
   grandGateLevel: number;
-  onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
+  /** teleport = Shrink the Earth (Dao Tree skill): instant, costs Qi. */
+  onStartTravel: (targetId: string, kind: "sect" | "city" | "realm", teleport?: boolean) => void;
   onBuyMerchantItem: (item: MerchantStockItem) => void;
   onBuyCityRecipe: (cityId: string) => void;
   onLearnCityTechnique: (cityId: string) => void;
@@ -124,6 +128,12 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     : 0;
 
   const here = game.currentLocationId || "sect";
+  // Phase 8 travel: walking time (Sword Flight from Foundation) or a Qi-paid teleport.
+  const rates = calculateEconomyRates(game);
+  const idleRate = rates.qiPerSec / Math.max(1, rates.cultivation.seclusionMult);
+  const spendable = spendableLayerQi(game);
+  const planFor = (id: string) => travelPlan(game, id, idleRate);
+  const travelLabel = (id: string) => `${planFor(id).flight ? "Fly" : "Travel"} · ${formatDuration(planFor(id).seconds * 1000)}`;
   const currentCity = CITIES.find((c) => c.id === here) ?? null;
   const currentRealm = REALM_TARGETS.find((r) => r.id === here) ?? null;
   const currentRealmOutpost = currentRealm ? REALM_OUTPOSTS[currentRealm.id] ?? null : null;
@@ -185,7 +195,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       onClick={() => onStartTravel("sect", "sect")}
       icon={<InkIcon name="sect" size={16} />}
     >
-      Home · {SECT_HOME_TRAVEL_SEC}s
+      Home · {formatDuration(planFor("sect").seconds * 1000)}
     </Button>
   );
 
@@ -298,11 +308,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           className={cx("h-full w-full object-cover", artClass)}
           fallback={<div className="h-full w-full bg-paper-3" />}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/35 to-transparent" />
         <div className="absolute inset-x-3.5 bottom-3">
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-2">You are in</div>
-          <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#faf5ea]">{title}</h3>
-          <p className="truncate text-[11.5px] text-[#e8d5b0]">{subtitle}</p>
+          <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#fbfaf6]">{title}</h3>
+          <p className="truncate text-[11.5px] text-[#e3dfd4]">{subtitle}</p>
         </div>
       </div>
     </Panel>
@@ -546,7 +556,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             className="h-full w-full object-cover"
             fallback={<div className="h-full w-full bg-paper-3" />}
           />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,23,18,0.05),rgba(28,23,18,0.15)_55%,rgba(28,23,18,0.55))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,18,24,0.05),rgba(18,18,24,0.15)_55%,rgba(18,18,24,0.55))]" />
           {plaques.map((p) => {
             const pos = PLAQUE_POS[p.id];
             const isHere = p.id === here;
@@ -562,9 +572,9 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               >
                 <span
                   className={cx(
-                    "flex max-w-[112px] items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold leading-tight shadow-[0_2px_6px_rgba(20,12,6,0.35)]",
+                    "flex max-w-[112px] items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold leading-tight shadow-[0_2px_6px_rgba(10,10,16,0.35)]",
                     isHere
-                      ? "border-[#6c1e18] bg-vermilion text-[#fff3e4]"
+                      ? "border-[#6c1e18] bg-vermilion text-[#fffaf2]"
                       : isDest
                       ? "anim-telegraph-pulse border-gold bg-paper-2 text-ink"
                       : p.locked
@@ -577,7 +587,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   ) : (
                     <span
                       aria-hidden="true"
-                      className={cx("h-1.5 w-1.5 shrink-0 rounded-full", isHere ? "bg-[#fff3e4]" : "bg-vermilion")}
+                      className={cx("h-1.5 w-1.5 shrink-0 rounded-full", isHere ? "bg-[#fffaf2]" : "bg-vermilion")}
                     />
                   )}
                   <span className="truncate">{p.label}</span>
@@ -631,7 +641,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               padding="none"
               className={cx(
                 "flex transition-shadow duration-300",
-                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(60,40,15,0.14)]"
+                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(20,20,30,0.14)]"
               )}
             >
               <ArtThumb src={cityArt(city.id)} alt="" className="w-[88px] self-stretch rounded-none border-0 border-r" />
@@ -663,7 +673,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       onClick={() => onStartTravel(city.id, "city")}
                       className="tabular-nums"
                     >
-                      Travel here · {city.travelSec}s
+                      {travelLabel(city.id)}
                     </Button>
                   )}
                 </div>
@@ -716,7 +726,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-ink-3">
                         <span className="capitalize">{status}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{outpost?.travelSec ?? 20}s</span>
+                        <span className="tabular-nums">{formatDuration(planFor(realm.id).seconds * 1000)}</span>
                         {isActive && <Tag tone="jade">Gathering</Tag>}
                         {isHere && <Tag tone="vermilion">Here</Tag>}
                       </div>

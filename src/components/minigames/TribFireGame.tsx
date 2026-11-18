@@ -156,11 +156,11 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Tap each <span className="font-semibold text-[#f0a05a]">heavenly spark</span> before it reaches your dantian.
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
         <span>
           Quenched {blocked} · Burned {missed}
         </span>
@@ -169,7 +169,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                s.state === "quenched" ? "bg-[#7ee3bc]" : s.state === "burned" ? "bg-[#c2414f]" : "bg-[#5c4b35]"
+                s.state === "quenched" ? "bg-[#7ee3bc]" : s.state === "burned" ? "bg-[#c2414f]" : "bg-[#4a4a52]"
               }`}
             />
           ))}
@@ -177,12 +177,12 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       <div
-        className="relative aspect-square w-full max-w-[280px] rounded-full border-2 border-[#5c4b35]"
+        className="relative aspect-square w-full max-w-[280px] rounded-full border-2 border-[#4a4a52]"
         style={{ background: "radial-gradient(circle, #2a1a12 0%, #1a120d 60%, #120d0a 100%)", touchAction: "manipulation" }}
         onContextMenu={(e) => e.preventDefault()}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
-          <circle cx="50" cy="50" r={RIM} fill="none" stroke="#5c4b35" strokeWidth="0.6" strokeDasharray="1 2.5" />
+          <circle cx="50" cy="50" r={RIM} fill="none" stroke="#4a4a52" strokeWidth="0.6" strokeDasharray="1 2.5" />
           <circle cx="50" cy="50" r={radiusAt(KEY_REACH)} fill="none" stroke="#8a5a3a" strokeWidth="0.5" strokeDasharray="2 2" opacity="0.7" />
           {/* Ember trails: ink brush streaks from the rim to each live spark */}
           {live.map((s, i) => {
@@ -206,7 +206,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         {/* Dantian */}
         <div
           className={`absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-gold-2 transition-shadow duration-150 ${
-            burn ? "bg-[#7a2a1c] shadow-[0_0_34px_rgba(240,120,60,0.9)]" : "bg-[#2c2018] shadow-[0_0_0_1px_rgba(176,131,43,0.55)]"
+            burn ? "bg-[#7a2a1c] shadow-[0_0_34px_rgba(240,120,60,0.9)]" : "bg-[#25262d] shadow-[0_0_0_1px_rgba(176,131,43,0.55)]"
           }`}
           style={{ width: `${CORE * 2}%`, height: `${CORE * 2}%` }}
         >
@@ -247,12 +247,12 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       <div className="w-full max-w-xs">
-        <div className="mb-1 flex justify-between text-[11px] text-[#cbbda2]">
+        <div className="mb-1 flex justify-between text-[11px] text-[#cbc7be]">
           <span>Dantian heat</span>
           <span className="tabular-nums">{Math.round(heat)}%</span>
         </div>
         <div
-          className="h-2 overflow-hidden rounded-full bg-[#14110d]"
+          className="h-2 overflow-hidden rounded-full bg-[#0f1014]"
           role="meter"
           aria-label="Dantian heat"
           aria-valuemin={0}
@@ -264,7 +264,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             style={{ width: `${heat}%` }}
           />
         </div>
-        <p className="mt-2 text-center text-[12px] text-[#cbbda2]">Keyboard: Space / Enter quenches inside the inner ring</p>
+        <p className="mt-2 text-center text-[12px] text-[#cbc7be]">Keyboard: Space / Enter quenches inside the inner ring</p>
       </div>
     </div>
   );

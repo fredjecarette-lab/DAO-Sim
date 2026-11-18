@@ -382,6 +382,26 @@ export function canOpenAcupoint(state: GameState, id: string): { ok: boolean; re
   return { ok: true };
 }
 
+/** Qi you can spend without dropping a layer: Qi inside the current layer (+ the reserve at the peak). */
+export function spendableLayerQi(state: GameState): number {
+  const lp = layerProgress(state.realmIndex, state.qi);
+  return Math.floor(lp.into + (lp.peakFull ? state.cultivation.reserve : 0));
+}
+
+/** Spends Qi from the current layer (reserve first at the peak). Returns null if not enough. */
+export function spendLayerQi(state: GameState, amount: number): GameState | null {
+  if (spendableLayerQi(state) < amount) return null;
+  const lp = layerProgress(state.realmIndex, state.qi);
+  let next = state;
+  let left = amount;
+  if (lp.peakFull) {
+    const fromReserve = Math.min(left, state.cultivation.reserve);
+    next = withCult(next, { reserve: state.cultivation.reserve - fromReserve });
+    left -= fromReserve;
+  }
+  return { ...next, qi: Math.max(lp.start, next.qi - left) };
+}
+
 export function startOpenAcupoint(state: GameState, id: string, now = Date.now()): GameState | null {
   if (!canOpenAcupoint(state, id).ok) return null;
   const cost = acupointCostFor(state, id);

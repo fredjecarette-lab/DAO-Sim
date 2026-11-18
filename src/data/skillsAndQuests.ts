@@ -243,6 +243,17 @@ export const DAO_SKILLS: DaoSkillDef[] = [
     requires: { skillId: "cauldron_body", rank: 2 },
     glyph: "海",
   },
+  {
+    id: "shrink_earth",
+    branch: "inner",
+    name: "Shrink the Earth to an Inch",
+    desc: "Fold the land under your feet: teleport to any place you can travel to, paying Qi instead of time.",
+    effectPerRank: "Rank 1: teleport for Qi · each further rank −25% Qi cost",
+    maxRank: 3,
+    requires: { skillId: "shoreless_dantian", rank: 1 },
+    reqRealm: 6,
+    glyph: "縮",
+  },
 ];
 
 /** Tier of a node in its branch (0 = root, 1, 2 …) from its prerequisite chain. */

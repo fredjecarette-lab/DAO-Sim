@@ -276,7 +276,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCompanionChat(unreadComp.id)}
-                className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+                className="pressable anim-unroll flex min-h-[56px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(20,20,30,0.15)]"
               >
                 <DaoImg
                   src={unreadComp.portraitUrl}

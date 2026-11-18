@@ -46,7 +46,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     <header
       data-app-topbar=""
       data-tutorial="status-bar"
-      className="ui-lacquer sticky top-0 z-30 border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(20,12,6,0.6)]"
+      className="ui-lacquer sticky top-0 z-30 border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
       style={{ paddingTop: "var(--safe-top)" }}
     >
       <div className="mx-auto flex h-[var(--topbar-h)] w-full max-w-3xl items-center gap-2 pl-3 pr-2">
@@ -70,7 +70,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             />
           </span>
           <span className="min-w-0 leading-tight">
-            <span className="block truncate font-heading text-[15px] font-bold tracking-[0.02em] text-[#f3e6c8]">
+            <span className="block truncate font-heading text-[15px] font-bold tracking-[0.02em] text-[#f1eee6]">
               {name}
             </span>
             <span className="block truncate text-[11px] text-gold-2">
@@ -93,11 +93,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={onOpenJournal}
           data-tutorial="journal-button"
           aria-label={journalCount > 0 ? `Dao Journal, ${journalCount} waiting` : "Dao Journal"}
-          className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+          className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
         >
           <InkIcon name="journal" size={21} />
           {journalCount > 0 && (
-            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-[1.5px] border-[#1f1712] bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
+            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full border-[1.5px] border-[#18191e] bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
               {journalCount > 9 ? "9+" : journalCount}
             </span>
           )}
@@ -106,7 +106,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={onOpenMenu}
           aria-label="Menu"
-          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
         >
           <InkIcon name="menu" size={21} />
         </button>
@@ -118,7 +118,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(qiPct)}
-        className="relative h-[var(--qibar-h)] bg-[#1f1712]"
+        className="relative h-[var(--qibar-h)] bg-[#18191e]"
       >
         <div
           className="absolute inset-y-0 left-0 bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] transition-[width] duration-300 ease-out"

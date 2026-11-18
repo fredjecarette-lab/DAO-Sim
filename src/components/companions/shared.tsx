@@ -81,7 +81,7 @@ export const Portrait: React.FC<{
     fallback={
       <span
         className={cx(
-          "grid shrink-0 place-items-center font-heading font-bold text-[#faf5ea]",
+          "grid shrink-0 place-items-center font-heading font-bold text-[#fbfaf6]",
           round ? "rounded-full" : "rounded-md",
           className
         )}
@@ -231,7 +231,7 @@ export const PulseEventView: React.FC<{
                 {spk && <Portrait c={spk} round className="mt-0.5 h-7 w-7 border border-gold/60" />}
                 <div
                   className={cx(
-                    "max-w-[84%] rounded-lg border px-3 py-1.5 shadow-[0_1px_3px_rgba(60,40,15,0.08)]",
+                    "max-w-[84%] rounded-lg border px-3 py-1.5 shadow-[0_1px_3px_rgba(20,20,30,0.08)]",
                     second ? "rounded-tr-sm border-gold/35 bg-[#f8ecd2]" : "rounded-tl-sm border-ink/12 bg-paper-4"
                   )}
                 >

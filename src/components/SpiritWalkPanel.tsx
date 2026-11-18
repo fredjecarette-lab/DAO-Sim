@@ -81,8 +81,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             className="anim-mist pointer-events-none absolute inset-x-0 top-4 h-20 w-full opacity-45"
             aria-hidden="true"
           >
-            <ellipse cx="95" cy="30" rx="58" ry="10" fill="#faf5ea" />
-            <ellipse cx="265" cy="22" rx="72" ry="12" fill="#faf5ea" />
+            <ellipse cx="95" cy="30" rx="58" ry="10" fill="#fbfaf6" />
+            <ellipse cx="265" cy="22" rx="72" ry="12" fill="#fbfaf6" />
           </svg>
 
           {/* Far Mountain Silhouette Layer */}
@@ -114,12 +114,12 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               opacity="0.6"
             />
             {/* Pagoda silhouettes along the ridge */}
-            <g transform="translate(245, 114)" fill="#5c5243" opacity="0.65">
+            <g transform="translate(245, 114)" fill="#55555c" opacity="0.65">
               <polygon points="0,18 28,18 14,6" />
               <rect x="6" y="18" width="16" height="14" />
               <polygon points="-4,10 32,10 14,0" />
             </g>
-            <g transform="translate(690, 120)" fill="#5c5243" opacity="0.55">
+            <g transform="translate(690, 120)" fill="#55555c" opacity="0.55">
               <polygon points="0,16 24,16 12,5" />
               <rect x="5" y="16" width="14" height="12" />
             </g>
@@ -186,7 +186,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                   alt={comp.name}
                   className="h-10 w-10 rounded-full border-2 border-[#e4dac4] object-cover object-top shadow-md"
                 />
-                <span className="dao-ink-plaque mt-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold text-[#faf5ea]">
+                <span className="dao-ink-plaque mt-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold text-[#fbfaf6]">
                   {comp.name}
                 </span>
               </div>
@@ -201,12 +201,12 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-[#faf5ea] bg-[#1b7a58] text-white"
+                  className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-[#fbfaf6] bg-[#1b7a58] text-white"
                 >
                   <Footprints className="h-3 w-3" />
                 </span>
               </div>
-              <span className="dao-ink-plaque mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-[#f9efdc]">
+              <span className="dao-ink-plaque mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-[#f6f3ec]">
                 {protagonistName}
               </span>
             </div>

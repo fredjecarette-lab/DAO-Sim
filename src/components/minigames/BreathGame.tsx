@@ -156,12 +156,12 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         <span className="font-semibold text-[#8fd6b4]">Hold</span> as the circle swells,{" "}
         <span className="font-semibold text-[#e8b954]">release</span> as it sinks.
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
         <span>
           Breath {breathNo} / {breaths}
         </span>
@@ -170,7 +170,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
             <span
               key={i}
               className={`h-2.5 w-2.5 ${i % 2 ? "rounded-sm" : "rounded-full"} ${
-                scores[i] === undefined ? "bg-[#5c4b35]" : scores[i] >= PASS ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
+                scores[i] === undefined ? "bg-[#4a4a52]" : scores[i] >= PASS ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
               }`}
             />
           ))}
@@ -195,7 +195,7 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
           {/* Ink wash backdrop and phase-progress arc (the arc carries the rhythm under reduced motion) */}
-          <circle cx="50" cy="50" r="48" fill="#14110d" stroke="#5c4b35" strokeWidth="1.2" />
+          <circle cx="50" cy="50" r="48" fill="#0f1014" stroke="#4a4a52" strokeWidth="1.2" />
           <circle
             cx="50"
             cy="50"
@@ -220,19 +220,19 @@ export const BreathGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
             <path
               d="M-24 6 C -12 -10, 10 14, 24 -4"
               fill="none"
-              stroke="#e8d5b0"
+              stroke="#e3dfd4"
               strokeWidth="1.4"
               strokeLinecap="round"
               opacity={0.25 + size * 0.4}
             />
           </g>
         </svg>
-        <span className="relative font-heading text-[19px] font-bold text-[#faf5ea]" aria-live="polite">
+        <span className="relative font-heading text-[19px] font-bold text-[#fbfaf6]" aria-live="polite">
           {!cur ? (elapsed < LEAD_MS ? "Settle…" : "…") : want ? "Inhale" : "Exhale"}
         </span>
       </button>
 
-      <p className="h-5 text-center text-[13px] text-[#cbbda2]">
+      <p className="h-5 text-center text-[13px] text-[#cbc7be]">
         {!cur ? "Hold the circle or Space / Enter" : inSync ? "In rhythm" : want ? "Hold now" : "Let go"}
       </p>
     </div>

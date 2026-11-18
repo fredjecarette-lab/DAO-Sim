@@ -82,7 +82,7 @@ function StageEmblem({
         <ellipse cx="28" cy="36" rx="20" ry="6.5" fill="#5b452d" />
         <ellipse cx="28" cy="33" rx="12" ry="4.5" fill="#73583b" />
         <ellipse cx="28" cy="29" rx="5" ry="3.8" fill={seedColor} stroke="#3b2b19" strokeWidth="1.2" />
-        <circle cx="26.5" cy="27.8" r="1.1" fill="#fffaf0" opacity="0.75" />
+        <circle cx="26.5" cy="27.8" r="1.1" fill="#fffdf8" opacity="0.75" />
       </svg>
     );
   }
@@ -441,7 +441,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                   : "border-dashed border-[#d6c3a0]/70"
               )}
             >
-              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f3e6c8]/85">
+              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f1eee6]/85">
                 <span className="tabular-nums">
                   {index + 1}
                   {soilLv > 0 ? ` · S${soilLv}` : ""}

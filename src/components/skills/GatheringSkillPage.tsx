@@ -63,7 +63,7 @@ const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
           {it.chance >= 1 ? "" : pct(it.chance)}
         </span>
       ))}
-      <span title={`Rare: ${RESOURCES[rare]?.name}`} className="inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-[#f9efdc] pl-[3px] pr-2 text-[11px] font-semibold text-gold">
+      <span title={`Rare: ${RESOURCES[rare]?.name}`} className="inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-[#f6f3ec] pl-[3px] pr-2 text-[11px] font-semibold text-gold">
         <ItemIcon kind="resource" itemKey={rare} size={20} className="rounded-full" />
         <span className="sr-only">{RESOURCES[rare]?.name}</span>
         rare

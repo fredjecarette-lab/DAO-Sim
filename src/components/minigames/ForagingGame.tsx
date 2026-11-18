@@ -152,11 +152,11 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Watch for the <span className="font-semibold text-[#e8b954]">faint shimmer</span>, then tap where the herb hides.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
         <span className="tabular-nums">
           Patch {Math.min(Math.max(round, 0) + 1, ROUNDS)} / {ROUNDS}
         </span>
@@ -165,7 +165,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                outcomes[i] === undefined ? "bg-[#5c4b35]" : outcomes[i].found ? "bg-[#36a67d]" : "bg-[#c2414f]"
+                outcomes[i] === undefined ? "bg-[#4a4a52]" : outcomes[i].found ? "bg-[#36a67d]" : "bg-[#c2414f]"
               }`}
             />
           ))}
@@ -173,7 +173,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
       </div>
 
       {/* Round timer */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#14110d]">
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0f1014]">
         {target != null && (
           <motion.div
             key={`timer-${round}`}
@@ -213,7 +213,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             >
               {/* Leaves (ink shapes) */}
               <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute inset-0 h-full w-full">
-                <g fill={tint} stroke="#14110d" strokeWidth="0.8">
+                <g fill={tint} stroke="#0f1014" strokeWidth="0.8">
                   <ellipse cx="14" cy="22" rx="9" ry="5" transform={`rotate(${-30 + (i % 3) * 8} 14 22)`} />
                   <ellipse cx="26" cy="20" rx="9" ry="5" transform={`rotate(${35 - (i % 4) * 6} 26 20)`} />
                   <ellipse cx="20" cy="28" rx="8" ry="4.5" transform="rotate(85 20 28)" />
@@ -227,7 +227,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                   viewBox="0 0 40 40"
                   className={`absolute inset-0 h-full w-full ${m.kind === "reveal" ? "opacity-60" : ""}`}
                 >
-                  <g fill="#f3e6c8">
+                  <g fill="#f1eee6">
                     {[0, 72, 144, 216, 288].map((a) => (
                       <ellipse key={a} cx="20" cy="13" rx="3" ry="6" transform={`rotate(${a} 20 19)`} />
                     ))}
@@ -261,7 +261,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         })}
       </div>
 
-      <p className="text-xs tabular-nums text-[#cbbda2]">
+      <p className="text-xs tabular-nums text-[#cbc7be]">
         Found: {outcomes.filter((o) => o.found).length}
       </p>
     </div>

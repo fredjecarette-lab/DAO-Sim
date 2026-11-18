@@ -97,7 +97,7 @@ const HeroMiniSprite: React.FC<{
   return (
     <svg viewBox="0 0 64 64" className="h-16 w-16 drop-shadow-sm" aria-hidden="true">
       {/* Ground shadow */}
-      <ellipse cx="30" cy="58" rx="16" ry="4" fill="#221d18" opacity="0.18" />
+      <ellipse cx="30" cy="58" rx="16" ry="4" fill="#1d1e23" opacity="0.18" />
       {/* Counter aura ring */}
       {counterReady && (
         <circle
@@ -133,12 +133,12 @@ const HeroMiniSprite: React.FC<{
       <path d="M24 31 L34 31 L36 44 L23 44 Z" fill={slot.primaryColor} />
       <rect x="23" y="37" width="12" height="3" rx="1" fill={slot.accentColor} />
       {/* Head & topknot */}
-      <circle cx="30" cy="19" r="7" fill="#f7dec8" stroke="#221d18" strokeWidth="1.5" />
+      <circle cx="30" cy="19" r="7" fill="#f7dec8" stroke="#1d1e23" strokeWidth="1.5" />
       <path
         d="M23 18 C24 11, 36 11, 37 18 C34 15, 26 15, 23 18 Z"
-        fill="#221d18"
+        fill="#1d1e23"
       />
-      <circle cx="30" cy="10" r="3" fill="#221d18" />
+      <circle cx="30" cy="10" r="3" fill="#1d1e23" />
       <rect x="28" y="8" width="4" height="2" rx="1" fill={slot.accentColor} />
       {/* Spirit Blade */}
       <path
@@ -176,14 +176,14 @@ const AllyMiniSprite: React.FC<{
   }
   return (
     <svg viewBox="0 0 48 48" className="h-10 w-10 drop-shadow-sm" aria-hidden="true">
-      <ellipse cx="24" cy="43" rx="11" ry="3" fill="#221d18" opacity="0.16" />
+      <ellipse cx="24" cy="43" rx="11" ry="3" fill="#1d1e23" opacity="0.16" />
       <path
         d="M17 22 L31 22 L34 40 L14 40 Z"
         fill={slot.cloakColor}
         stroke={slot.primaryColor}
         strokeWidth="1.8"
       />
-      <circle cx="24" cy="15" r="5.5" fill="#f7dec8" stroke="#221d18" strokeWidth="1.4" />
+      <circle cx="24" cy="15" r="5.5" fill="#f7dec8" stroke="#1d1e23" strokeWidth="1.4" />
       <path d="M18 14 C19 8, 29 8, 30 14 Z" fill="#2b211b" />
       {role === "Vanguard" && (
         <line x1="29" y1="29" x2="42" y2="16" stroke={slot.primaryColor} strokeWidth="2.2" strokeLinecap="round" />
@@ -214,7 +214,7 @@ const EnemyMiniSprite: React.FC<{
   }
   return (
     <svg viewBox="0 0 64 64" className="h-16 w-16 drop-shadow-sm" aria-hidden="true">
-      <ellipse cx="34" cy="58" rx="17" ry="4" fill="#221d18" opacity="0.2" />
+      <ellipse cx="34" cy="58" rx="17" ry="4" fill="#1d1e23" opacity="0.2" />
       {telegraph && (
         <circle
           cx="34"
@@ -238,7 +238,7 @@ const EnemyMiniSprite: React.FC<{
           />
           <path d="M25 29 L43 29 L41 44 L27 44 Z" fill={slot.primaryColor} />
           <path d="M19 27 L27 24 L27 32 Z M49 27 L41 24 L41 32 Z" fill={slot.accentColor} />
-          <circle cx="34" cy="18" r="7.5" fill="#ecd2c2" stroke="#221d18" strokeWidth="1.5" />
+          <circle cx="34" cy="18" r="7.5" fill="#ecd2c2" stroke="#1d1e23" strokeWidth="1.5" />
           <path d="M26 16 L34 9 L42 16 Z" fill={slot.primaryColor} />
           {/* Halberd / Demon Blade pointing left */}
           <path
@@ -262,12 +262,12 @@ const EnemyMiniSprite: React.FC<{
           <path
             d="M19 19 L14 9 L23 16 M29 19 L34 9 L26 16"
             fill={slot.accentColor}
-            stroke="#221d18"
+            stroke="#1d1e23"
             strokeWidth="1.2"
           />
           <circle cx="21" cy="26" r="1.8" fill="#ffe08c" />
           <circle cx="26" cy="26" r="1.8" fill="#ffe08c" />
-          <path d="M12 37 L22 34 L16 42 Z" fill="#fffaf0" stroke={slot.primaryColor} strokeWidth="1.4" />
+          <path d="M12 37 L22 34 L16 42 Z" fill="#fffdf8" stroke={slot.primaryColor} strokeWidth="1.4" />
         </>
       )}
     </svg>
@@ -368,8 +368,8 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
           <path d="M0 105 L70 54 L135 90 L215 36 L295 85 L350 48 L400 95 L400 120 L0 120 Z" fill="#5a4a38" />
           <circle cx="320" cy="28" r="14" fill="#a8322a" opacity="0.55" />
           <g className="anim-mist">
-            <ellipse cx="110" cy="46" rx="54" ry="8" fill="#fbf4e3" opacity="0.6" />
-            <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fbf4e3" opacity="0.5" />
+            <ellipse cx="110" cy="46" rx="54" ry="8" fill="#fcfbf8" opacity="0.6" />
+            <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fcfbf8" opacity="0.5" />
           </g>
         </svg>
         <div className="pointer-events-none absolute inset-x-4 bottom-[58px] h-px bg-ink-2/20" aria-hidden="true" />
@@ -468,7 +468,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                 <div key={`arc-${stamp}`} className="anim-slash-arc grid h-14 w-14 place-items-center" aria-hidden="true">
                   <svg viewBox="0 0 64 64" className="h-14 w-14">
                     <path d="M12 50 C 24 18, 42 14, 54 12 C 44 26, 30 36, 16 54 Z" fill={slashColor} opacity="0.92" />
-                    <path d="M18 48 C 28 24, 40 20, 50 18" stroke="#fbf4e3" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                    <path d="M18 48 C 28 24, 40 20, 50 18" stroke="#fcfbf8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
                   </svg>
                 </div>
               )

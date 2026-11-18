@@ -66,7 +66,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
     <div className="space-y-3">
       <Panel padding="none" animate>
         {/* Animated Ink-Wash Moving Mountain Ridge Viewport */}
-        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f3ead8] via-[#e7dcc5] to-[#d6c6a6] sm:h-64">
+        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f2f0ea] via-[#e6e3dc] to-[#d6c6a6] sm:h-64">
           {/* Subtle Sun / Moon Halo + Drifting Cloud Wisps */}
           <div
             className="pointer-events-none absolute right-10 top-6 h-16 w-16 rounded-full opacity-75"
@@ -148,7 +148,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             {/* Pine silhouettes & lanterns */}
             {[95, 290, 440, 610, 815].map((x, idx) => (
               <g key={x} transform={`translate(${x}, ${idx % 2 === 0 ? 142 : 148})`}>
-                <rect x="6" y="18" width="4" height="16" fill="#2c261f" />
+                <rect x="6" y="18" width="4" height="16" fill="#26272d" />
                 <polygon points="8,0 -2,16 18,16" fill="#2d4c3e" />
                 <polygon points="8,8 -4,22 20,22" fill="#233d31" />
               </g>

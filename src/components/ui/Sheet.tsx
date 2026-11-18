@@ -62,7 +62,7 @@ export const Sheet: React.FC<SheetProps> = ({
         >
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#140e09]/55"
+            className="absolute inset-0 bg-[#0f1013]/55"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

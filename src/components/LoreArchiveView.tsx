@@ -57,7 +57,7 @@ const PlateTile: React.FC<{
       className
     )}
   >
-    <span className={cx("relative block w-full overflow-hidden bg-[#1e1914]", aspect)}>
+    <span className={cx("relative block w-full overflow-hidden bg-[#18191e]", aspect)}>
       <DaoImg
         src={src}
         alt={alt}
@@ -498,7 +498,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                 type="button"
                 onClick={() => openEntryLightbox(sheetEntry, 0)}
                 aria-label={`Enlarge artwork: ${sheetEntry.title}`}
-                className="pressable relative block h-52 w-full overflow-hidden rounded-lg border border-ink-2/20 bg-[#1e1914]"
+                className="pressable relative block h-52 w-full overflow-hidden rounded-lg border border-ink-2/20 bg-[#18191e]"
               >
                 <DaoImg
                   src={sheetEntry.imageUrl}

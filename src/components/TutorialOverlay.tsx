@@ -497,7 +497,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
               <div className="h-full w-full bg-gradient-to-br from-[#382d22] via-[#594734] to-[#282018]" />
             }
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#19130d]/95 via-[#19130d]/55 to-[#19130d]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141519]/95 via-[#141519]/55 to-[#141519]/25" />
 
           {/* Top Scroll Chapter Metadata & Skip Action */}
           <div className="absolute left-3 right-3 top-2 flex items-center justify-between gap-2">
@@ -552,7 +552,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         </div>
 
         {/* Thin Gold Scroll Progress Strip */}
-        <div className="h-1 w-full bg-[#e7dcc4]">
+        <div className="h-1 w-full bg-[#e6e3dc]">
           <div
             className="h-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#e8b954] transition-[width] duration-300"
             style={{ width: `${((stepIdx + (celebrating ? 1 : 0)) / TUTORIAL_STEPS.length) * 100}%` }}
@@ -646,7 +646,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                           if (t) scrollTargetIntoRoom(t.el as HTMLElement, cardH);
                         }
                       }
-                      className="min-h-[44px] flex-1 rounded-lg border border-[#c4c0b7] bg-[#eeece6] px-3 text-sm font-semibold text-[#1d1e23] hover:bg-[#e7dcc4]"
+                      className="min-h-[44px] flex-1 rounded-lg border border-[#c4c0b7] bg-[#eeece6] px-3 text-sm font-semibold text-[#1d1e23] hover:bg-[#e6e3dc]"
                     >
                       Locate Target
                     </button>

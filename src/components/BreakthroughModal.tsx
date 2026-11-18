@@ -230,7 +230,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         paddingTop: "var(--safe-top)",
         paddingBottom: "var(--safe-bottom)",
         background:
-          "radial-gradient(90% 45% at 50% 0%, rgba(217,180,101,0.20) 0%, rgba(217,180,101,0) 70%), radial-gradient(80% 40% at 50% 100%, rgba(98,72,150,0.22) 0%, rgba(98,72,150,0) 70%), linear-gradient(180deg, #17110d 0%, #18191e 50%, #120d0a 100%)",
+          "radial-gradient(90% 45% at 50% 0%, rgba(217,180,101,0.20) 0%, rgba(217,180,101,0) 70%), radial-gradient(80% 40% at 50% 100%, rgba(98,72,150,0.22) 0%, rgba(98,72,150,0) 70%), linear-gradient(180deg, #121317 0%, #18191e 50%, #0e0f12 100%)",
       }}
     >
       {/* Faint tribulation array watermark */}
@@ -478,7 +478,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               >
                 <path d="M22 72 Q34 62 48 66 Q62 62 74 72 Q60 80 48 78 Q36 80 22 72 Z" fill="#2f7d62" stroke="#8fd6b4" strokeWidth="1.5" />
                 <path d="M30 70 Q40 58 48 62 Q56 58 66 70" fill="#4fa584" stroke="#d9b465" strokeWidth="1.2" />
-                <circle cx="48" cy="30" r="8" fill="#f6edd9" stroke="#d9b465" strokeWidth="1.5" />
+                <circle cx="48" cy="30" r="8" fill="#f8f7f3" stroke="#d9b465" strokeWidth="1.5" />
                 <path d="M44 21 Q48 16 52 21" fill="none" stroke="#d9b465" strokeWidth="2" strokeLinecap="round" />
                 <path d="M34 56 C36 42, 41 39, 48 39 C55 39, 60 42, 62 56 L66 64 C56 68, 40 68, 30 64 Z" fill="#25262d" stroke="#d9b465" strokeWidth="1.6" />
                 <circle cx="48" cy="53" r="4" fill="#d9b465" />

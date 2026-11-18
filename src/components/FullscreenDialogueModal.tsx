@@ -530,7 +530,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 aria-pressed={isGiftDrawerOpen}
                 title={`Offer Spirit Herb, Qi Pill, or Lotus Incense (${totalOwnedGifts} owned)`}
                 className={`${headerShell} flex h-11 gap-1 px-3 ${
-                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#1c140a]" : headerIdle
+                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle
                 }`}
               >
                 <Gift className="h-4 w-4" />
@@ -909,7 +909,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           : `Heart Event Unlocked: ${m.title}`}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#1c140a]">
+                    <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#16171c]">
                       Begin ▸
                     </span>
                   </button>

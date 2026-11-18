@@ -178,7 +178,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
       <div
         className="relative aspect-square w-full max-w-[280px] rounded-full border-2 border-[#4a4a52]"
-        style={{ background: "radial-gradient(circle, #2a1a12 0%, #1a120d 60%, #120d0a 100%)", touchAction: "manipulation" }}
+        style={{ background: "radial-gradient(circle, #2a1a12 0%, #1a120d 60%, #0e0f12 100%)", touchAction: "manipulation" }}
         onContextMenu={(e) => e.preventDefault()}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">

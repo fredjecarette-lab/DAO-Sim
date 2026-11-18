@@ -839,7 +839,7 @@ button:not(:disabled):active {
 .btn-cosmic-gold {
   background-image: linear-gradient(135deg, #cf9427 0%, #edc159 50%, #d89b2e 100%);
   border-color: #f3d689 !important;
-  color: #1c140a !important;
+  color: #16171c !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 250, 232, 0.58),
     0 4px 12px -2px rgba(164, 106, 16, 0.38);

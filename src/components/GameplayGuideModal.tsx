@@ -90,7 +90,7 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
           className="h-full w-full object-cover"
           fallback={<div className="ink-mountains h-full w-full opacity-30" />}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/70 to-transparent" />
       </div>
     }
     footer={

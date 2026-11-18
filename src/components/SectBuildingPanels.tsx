@@ -728,7 +728,7 @@ export const BuildingHeader: React.FC<{
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
-  const fallback = <div className="h-full w-full bg-[linear-gradient(135deg,#e7dcc4,#c4b493)]" />;
+  const fallback = <div className="h-full w-full bg-[linear-gradient(135deg,#e6e3dc,#c4b493)]" />;
   return (
     <Panel padding="none" animate>
       <div className="relative h-40 w-full bg-lacquer">
@@ -761,13 +761,13 @@ export const BuildingHeader: React.FC<{
         )}
         <div className="absolute inset-x-3.5 bottom-3">
           <div className="flex items-end gap-2">
-            <h2 className="min-w-0 truncate font-heading text-[22px] font-extrabold leading-tight text-[#fbf1dc]">
+            <h2 className="min-w-0 truncate font-heading text-[22px] font-extrabold leading-tight text-[#f9f8f3]">
               {name}
             </h2>
             <span
               className={cx(
                 "mb-1 shrink-0 rounded-[4px] px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
-                usable ? "bg-gold text-[#fff8ea]" : "bg-ink-3 text-paper-2"
+                usable ? "bg-gold text-[#fffcf6]" : "bg-ink-3 text-paper-2"
               )}
             >
               {usable ? `Lv.${level}` : "Ruins"}

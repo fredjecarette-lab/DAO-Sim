@@ -81,7 +81,7 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
         >
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#140e09]/60"
+            className="absolute inset-0 bg-[#0f1013]/60"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

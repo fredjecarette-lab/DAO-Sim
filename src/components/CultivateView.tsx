@@ -323,7 +323,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 ) : (
                   <div className="ink-mountains h-full w-full opacity-30" />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/90 via-[#1c1410]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
                 <div className="absolute inset-x-3.5 bottom-3">
                   <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.1em] text-gold-2">
                     Active method · {activeTech.name}

@@ -110,7 +110,7 @@ const INK = "#231b14";
 const GOLD = "#b0832b";
 const GOLD_2 = "#d9b465";
 const VERMILION = "#a8322a";
-const PAPER = "#f6edd9";
+const PAPER = "#f8f7f3";
 
 /* ----------------------------------------------------------------- helpers */
 const r1 = (n: number) => Math.round(n * 10) / 10;

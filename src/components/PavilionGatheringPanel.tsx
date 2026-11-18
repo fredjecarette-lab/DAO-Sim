@@ -181,7 +181,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       onClick={() => toggleGuest(c.id)}
                       className={cx(
                         "pressable relative flex min-h-[52px] min-w-0 items-center gap-2 rounded-lg border p-1.5 text-left transition-colors",
-                        chosen ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                        chosen ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                       )}
                     >
                       <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
@@ -239,7 +239,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   onClick={() => setOccasion(occ.id)}
                   className={cx(
                     "pressable flex min-h-[52px] w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                    active ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                    active ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                   )}
                 >
                   <span

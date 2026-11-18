@@ -232,7 +232,7 @@ export const PulseEventView: React.FC<{
                 <div
                   className={cx(
                     "max-w-[84%] rounded-lg border px-3 py-1.5 shadow-[0_1px_3px_rgba(20,20,30,0.08)]",
-                    second ? "rounded-tr-sm border-gold/35 bg-[#f8ecd2]" : "rounded-tl-sm border-ink/12 bg-paper-4"
+                    second ? "rounded-tr-sm border-gold/35 bg-[#f6f3eb]" : "rounded-tl-sm border-ink/12 bg-paper-4"
                   )}
                 >
                   <div className="flex items-center justify-between gap-2 text-[10.5px] font-bold text-gold">

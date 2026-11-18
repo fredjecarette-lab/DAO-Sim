@@ -198,14 +198,16 @@ export default function App() {
   );
   const [guideOpen, setGuideOpen] = useState(false);
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
+
+  const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  // Phase 8: one-time spirit root awakening (new characters after the prologue; old saves on load).
   const [rootOpen, setRootOpen] = useState(false);
   const rootPromptShown = useRef(false);
   useEffect(() => {
-    if (creatorOpen || !game.protagonist.customized || !game.cultivation.rootChoicePending || rootPromptShown.current) return;
+    if (creatorOpen || pivotalScene || !game.protagonist.customized || !game.cultivation.rootChoicePending || rootPromptShown.current) return;
     rootPromptShown.current = true;
     setRootOpen(true);
-  }, [creatorOpen, game.protagonist.customized, game.cultivation.rootChoicePending]);
-  const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  }, [creatorOpen, pivotalScene, game.protagonist.customized, game.cultivation.rootChoicePending]);
   const [muted, setMuted] = useState(false);
 
   const [offlineGainNotice, setOfflineGainNotice] = useState<AwaySummary | null>(null);
@@ -308,9 +310,10 @@ export default function App() {
           techniqueMastery: addTechniqueMastery(prev, cappedSec),
           lastTickAt: now,
         };
-        // Phase 8: idle Qi (and seclusion, acupoints, toxicity, layer-ups) for the time away.
-        next = stepCultivation(next, cappedSec * 1000, now);
+        // Life skills first (they need to see the seclusion window), then Phase 8 cultivation:
+        // idle Qi, seclusion, acupoints, toxicity and layer-ups for the time away.
         next = stepGatheringAndStewards(next, cappedSec * 1000, false);
+        next = stepCultivation(next, cappedSec * 1000, now);
         if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
           const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
           const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
@@ -342,20 +345,16 @@ export default function App() {
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
         const nextStones = prev.stones + rates.stonesPerSec;
-        // Phase 8: idle Qi, layer-ups, seclusion, acupoint timers and toxicity.
-        const baseTick: GameState = stepCultivation(
-          {
-            ...prev,
-            stones: nextStones,
-            techniqueMastery: addTechniqueMastery(prev, 1),
-            lastTickAt: tickNow,
-          },
-          1000,
-          tickNow
-        );
+        const baseTick: GameState = {
+          ...prev,
+          stones: nextStones,
+          techniqueMastery: addTechniqueMastery(prev, 1),
+          lastTickAt: tickNow,
+        };
+        // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
         return stepTravel(
           completeFinishedJobs(
-            stepGatheringAndStewards(baseTick, 1000, runSteward),
+            stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow),
             tickNow
           ),
           tickNow
@@ -3319,7 +3318,10 @@ export default function App() {
           onOpenLatestDispatch={openLatestDispatch}
         />
       )}
-      {notices}
+      {/* The Abode shows the seclusion itself; skip its slip here. */}
+      {storyFlashSlip}
+      {combatSlip}
+      {jobsStrip}
     </>
   );
 
@@ -3402,7 +3404,11 @@ export default function App() {
                 meditationPct: mp.pct / 100,
                 spotName: getMeditationSpot(game.lifeSkills.meditationSpot).name,
                 activity: node
-                  ? { skill: node.skill, glyph: SKILL_DEFS[node.skill].glyph, label: `${SKILL_DEFS[node.skill].verb}: ${node.name}` }
+                  ? {
+                      skill: node.skill,
+                      glyph: SKILL_DEFS[node.skill].glyph,
+                      label: `${SKILL_DEFS[node.skill].verb}: ${node.name}${inSeclusion(game) ? " (paused in seclusion)" : ""}`,
+                    }
                   : null,
                 onOpen: (skill: IdleSkillId) => handleActionJump("character", `life:${skill}`),
               };

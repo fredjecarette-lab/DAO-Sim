@@ -32,7 +32,7 @@ import { getDish } from "../data/skills/recipes";
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
 import { LIFE_SCROLL_RECIPES } from "../data/skills/gear";
-import { formatQi } from "./cultivation/format";
+import { formatQi, formatRate } from "./cultivation/format";
 
 export interface BreakthroughPerformance {
   blocked: number;
@@ -532,9 +532,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                       <li key={st.label} className="flex min-h-[36px] items-center justify-between gap-2 py-1 text-[13px]">
                         <span className="text-[#e8d5b0]">{st.label}</span>
                         <span className="tabular-nums">
-                          <span className="text-[#9d8d70]">{formatQi(st.from)}</span>
+                          <span className="text-[#9d8d70]">{st.label.includes("/s") ? formatRate(st.from) : formatQi(st.from)}</span>
                           <span className="mx-1.5 text-gold-2">→</span>
-                          <span className="font-bold text-[#8fd6b4]">{formatQi(st.to)}</span>
+                          <span className="font-bold text-[#8fd6b4]">{st.label.includes("/s") ? formatRate(st.to) : formatQi(st.to)}</span>
                         </span>
                       </li>
                     ))}

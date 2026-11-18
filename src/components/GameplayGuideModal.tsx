@@ -60,6 +60,14 @@ const FLOW_STEPS = [
     icon: Hammer,
     tone: "text-gold",
   },
+  {
+    step: "Scroll VII",
+    title: "Deepen Your Cultivation",
+    desc: "Every realm has 9 layers that rise by themselves; fill the peak to break through. Choose a dense meditation spot, Breathe for bonus Qi, absorb Spirit Stones, and enter Closed-door Seclusion for 1–8 hours (×2–3 Qi, a small risk of Qi deviation). Your spirit roots favour certain arts, spots and skills. Open acupoints on the Meridians chart, watch pill toxicity, and steady your Dao Heart for Heart Demon trials. Cultivate › Path shows it all.",
+    sceneUrl: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
+    icon: Flame,
+    tone: "text-jade",
+  },
 ];
 
 export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({

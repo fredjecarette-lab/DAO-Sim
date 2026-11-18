@@ -337,14 +337,18 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   const b = collectLifeBonuses(state, now);
 
   // Phase 8: during Closed-door Seclusion your own gathering action pauses (overseers keep working).
-  const secluded = Boolean(state.cultivation?.seclusion && state.cultivation.seclusion.endsAt > now - elapsedMs);
+  // Only the part of this step that overlaps the seclusion is paused (offline catch-up spans both).
+  const sec = state.cultivation?.seclusion;
+  const secludedMs = sec ? Math.max(0, Math.min(now, sec.endsAt) - Math.max(now - elapsedMs, sec.startedAt)) : 0;
+  const playerMs = Math.max(0, elapsedMs - secludedMs);
+  const secludedShare = elapsedMs > 0 ? secludedMs / elapsedMs : 0;
 
   // 1) Your one main gathering action.
-  if (state.activeTask && !secluded) {
+  if (state.activeTask && playerMs > 0) {
     const node = GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId);
     if (node) {
       const actionMs = gatherActionMs(state, node, b);
-      const total = state.activeTask.progressMs + elapsedMs;
+      const total = state.activeTask.progressMs + playerMs;
       const cycles = Math.min(50000, Math.floor(total / actionMs));
       const rem = total - cycles * actionMs;
       if (cycles > 0) state = performGatherActions(state, node, cycles, { player: true }, now).state;
@@ -377,16 +381,16 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   }
 
   // 3) Meditation: always running while you cultivate.
-  const sec = elapsedMs / 1000;
+  const secs = elapsedMs / 1000;
   const spot = getMeditationSpot(state.lifeSkills.meditationSpot);
   const medMult = skillXpMult(state, "meditation", b) * (1 + skillOwnSpeed(state, "meditation"));
-  const secMult = secluded ? CULTIVATION_TUNING.seclusionMeditationXp : 1;
-  const rawMedXp = spot.xpPerSec * sec * medMult * secMult + (state.lifeSkills.meditationXpCarry ?? 0);
+  const secMult = 1 + secludedShare * (CULTIVATION_TUNING.seclusionMeditationXp - 1);
+  const rawMedXp = spot.xpPerSec * secs * medMult * secMult + (state.lifeSkills.meditationXpCarry ?? 0);
   const medXp = Math.floor(rawMedXp);
   state = { ...state, lifeSkills: { ...state.lifeSkills, meditationXpCarry: rawMedXp - medXp } };
   if (medXp > 0) state = addSkillXp(state, "meditation", medXp, now);
   if (spot.insightEveryHours) {
-    const carry = (state.lifeSkills.insightCarrySec ?? 0) + sec;
+    const carry = (state.lifeSkills.insightCarrySec ?? 0) + secs;
     const every = spot.insightEveryHours * 3600;
     const gained = Math.floor(carry / every);
     state = {
@@ -395,7 +399,7 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
       lifeSkills: { ...state.lifeSkills, insightCarrySec: carry - gained * every },
     };
   }
-  state = rollPet(state, "meditation", sec);
+  state = rollPet(state, "meditation", secs);
 
   // 4) Dao Rites blessings use Devotion over time.
   if (state.lifeSkills.activeBlessings.length > 0) {

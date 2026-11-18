@@ -73,7 +73,7 @@ if (process.argv.includes("--calibrate")) {
 type Style = "idle" | "active";
 /**
  * idle: plays twice a day; offline is capped at 8h, so ~16h of progress per real day.
- * active: ~2h online per day meditating (live game every 8s, ~70% wins), seclusion 8h every
+ * active: 2h online per day meditating, then 8h seclusion (live game every 8s, ~70% wins), seclusion 8h every
  * night, ~6h ordinary offline — ~16h of real progress plus the seclusion multiplier.
  */
 function timeline(style: Style, maxDays = 400) {
@@ -88,8 +88,8 @@ function timeline(style: Style, maxDays = 400) {
   while (g.realmIndex < REALMS.length - 1 && realSec < maxDays * 86400) {
     const hourOfDay = Math.floor((realSec % 86400) / HOUR);
     const progressing = style === "active" ? true : hourOfDay < 16; // idle: 8h a day lost to the offline cap
-    const online = style === "active" && hourOfDay >= 8 && hourOfDay < 10;
-    if (style === "active" && hourOfDay === 0 && realSec >= 86400 && !g.cultivation.seclusion) {
+    const online = style === "active" && hourOfDay < 2;
+    if (style === "active" && hourOfDay === 2 && g.realmIndex >= 1 && !g.cultivation.seclusion) {
       g = startSeclusion(g, 8, undefined, [], now) ?? g;
     }
     const step = online || g.realmIndex <= 4 ? 30 : 600;
@@ -127,6 +127,18 @@ function timeline(style: Style, maxDays = 400) {
 console.log("=== Before Phase 8: idle time to fill each realm's old Qi total (same rates) ===");
 console.log(REALMS.map((r, i) => `${r.name.replace("Qi Condensation", "QC")} ${fmt(T.legacyRealmQi[i] / midRate(i))}`).join(" · "));
 console.log("\n=== Typical idle Qi/s by realm (profile at layer 5) ===");
+{
+  const noLife = (r: number) => {
+    const g = profile(r, { lifeSkills: false });
+    g.lifeSkills = { ...g.lifeSkills, meditationSpot: "quiet_cave" };
+    g.qi = REALMS[r].maxQi * 0.45;
+    return calculateEconomyRates(g).qiPerSec;
+  };
+  console.log(
+    "Phase 7 share (Meditation level + spot density): " +
+      [1, 4, 7, 10, 13].map((r) => `${REALMS[r].name.replace("Qi Condensation", "QC")} +${Math.round((midRate(r) / noLife(r) - 1) * 100)}%`).join(" · ")
+  );
+}
 console.log(REALMS.map((r, i) => `${r.name.replace("Qi Condensation", "QC")} ${midRate(i).toFixed(1)}`).join(" · "));
 
 for (const style of ["idle", "active"] as Style[]) {

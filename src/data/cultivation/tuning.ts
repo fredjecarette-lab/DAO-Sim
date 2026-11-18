@@ -16,8 +16,8 @@ export const CULTIVATION_TUNING = {
   realmQi: [
     150, // Mortal Body (tutorial: a couple of minutes)
     7_000, // Qi Condensation I
-    50_000, // Qi Condensation II
-    260_000, // Qi Condensation III
+    35_000, // Qi Condensation II
+    180_000, // Qi Condensation III
     2_900_000, // Foundation Establishment
     50_000_000, // Golden Core
     600_000_000, // Nascent Soul
@@ -63,7 +63,7 @@ export const CULTIVATION_TUNING = {
   reservePerAcupoint: 0.01,
 
   // --- Foundation & Golden Core --------------------------------------------
-  foundationBase: 30,
+  foundationBase: 40,
   foundationPerAcupoint: 0.8,
   foundationAcupointMax: 25,
   foundationPerPerfectMeditation: 0.05,
@@ -71,7 +71,7 @@ export const CULTIVATION_TUNING = {
   /** Grade thresholds (score ≥) and their breakthrough chance effect. */
   foundationGrades: [
     { min: 0, name: "Flawed", chance: -6 },
-    { min: 40, name: "Common", chance: 0 },
+    { min: 35, name: "Common", chance: 0 },
     { min: 60, name: "Heavenly", chance: 5 },
     { min: 80, name: "Perfect", chance: 10 },
   ],

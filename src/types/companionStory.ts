@@ -162,6 +162,11 @@ export interface JointScene {
   requires: "lovers" | "close";
   /** Optional: a previous joint scene that must have happened. */
   afterScene?: string;
+  /**
+   * Fresh wordings for when the invitation comes again (weeks later). Played in order, then cycled.
+   * Without them the original scene is reused.
+   */
+  repeats?: { invitation: string; hostLine: string; guestLine: string; scene: string }[];
 }
 
 /* ------------------------------------------------------------------ Domain courts */

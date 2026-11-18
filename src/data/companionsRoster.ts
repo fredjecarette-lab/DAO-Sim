@@ -1661,8 +1661,10 @@ export function generateSectPulseEvent(
   favoriteCompanionId?: string | null,
   /** Main-story chapter (1-based) for authored court scenes. */
   storyChapter?: number,
-  /** Story flags (joint scenes happen once). */
-  storyFlags?: string[]
+  /** Story flags (joint-scene chains). */
+  storyFlags?: string[],
+  /** Which authored scenes were seen and when (they rest before repeating). */
+  sceneLog?: Record<string, { count: number; last: number }>
 ): SectPulseEvent | null {
   const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
   // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
@@ -1748,21 +1750,27 @@ export function generateSectPulseEvent(
   }
 
   // Invitations between two close women who both love the Sovereign (once each).
-  const joint = eligibleJointScenes(active, storyChapter ?? 99, storyFlags ?? []);
+  const now = Date.now();
+  const joint = eligibleJointScenes(active, storyChapter ?? 99, storyFlags ?? [], sceneLog ?? {}, now);
   if (joint.length > 0 && Math.random() < 0.5) {
     const js = joint[0];
     const host = activeMap.get(js.hostId)!;
     const guest = activeMap.get(js.guestId)!;
+    const seen = sceneLog?.[`joint_${js.id}`]?.count ?? 0;
+    const variant =
+      seen > 0 && js.repeats && js.repeats.length > 0 ? js.repeats[(seen - 1) % js.repeats.length] : null;
+    const v = variant ?? js;
     return {
-      id: `joint_${js.id}_${Date.now()}`,
+      id: `joint_${js.id}_${now}`,
+      sceneKey: `joint_${js.id}`,
       actorId: js.hostId,
       targetId: js.guestId,
       kind: "harem",
-      title: js.title,
-      summary: js.invitation,
+      title: seen > 0 && !variant ? `${js.title} (again)` : js.title,
+      summary: v.invitation,
       dialogueLines: [
-        { speakerId: host.id, speakerName: host.name, text: js.hostLine },
-        { speakerId: guest.id, speakerName: guest.name, text: js.guestLine },
+        { speakerId: host.id, speakerName: host.name, text: v.hostLine },
+        { speakerId: guest.id, speakerName: guest.name, text: v.guestLine },
       ],
       day,
       resolved: false,
@@ -1770,7 +1778,7 @@ export function generateSectPulseEvent(
         {
           label: "Accept the invitation",
           outcomeText: `You spend the night with ${host.name} and ${guest.name}.`,
-          sceneText: js.scene,
+          sceneText: v.scene,
           isFadeToBlack: true,
           actorAff: 4,
           targetAff: 4,
@@ -1793,13 +1801,20 @@ export function generateSectPulseEvent(
   }
 
   // Authored scenes between these two specific companions come first (most of the time).
-  const authored = COURT_SCENES.filter(
+  const possible = COURT_SCENES.filter(
     (sc) => activeMap.has(sc.actorId) && activeMap.has(sc.targetId) && (sc.minChapter ?? 0) <= (storyChapter ?? 99)
   );
+  const unseen = possible.filter((sc) => !sceneLog?.[`court_${sc.id}`]);
+  const rested = possible.filter((sc) => {
+    const l = sceneLog?.[`court_${sc.id}`];
+    return l && now - l.last >= SCENE_REPEAT.courtRestMs;
+  });
+  const authored = unseen.length > 0 ? unseen : rested;
   if (authored.length > 0 && Math.random() < 0.65) {
     const sc = authored[Math.floor(Math.random() * authored.length)];
     return {
-      id: `court_${sc.id}_${Date.now()}`,
+      id: `court_${sc.id}_${now}`,
+      sceneKey: `court_${sc.id}`,
       actorId: sc.actorId,
       targetId: sc.targetId,
       kind: sc.kind,
@@ -2722,14 +2737,37 @@ export function admitGateVisitors<T extends {
 }
 
 /** Joint scenes whose two women are both present, close enough, and both love the Sovereign enough. */
-export function eligibleJointScenes(active: Companion[], storyChapter: number, flags: string[]) {
+/** How long authored scenes rest before they can happen again (real time). */
+export const SCENE_REPEAT = {
+  /** A court scene between two companions. */
+  courtRestMs: 3 * 24 * 3600 * 1000,
+  /** An invitation for a shared night (accepted or declined). Grows a little each time. */
+  jointRestMs: 6 * 24 * 3600 * 1000,
+  jointRestGrowthMs: 2 * 24 * 3600 * 1000,
+  jointRestMaxMs: 14 * 24 * 3600 * 1000,
+};
+
+export function eligibleJointScenes(
+  active: Companion[],
+  storyChapter: number,
+  flags: string[],
+  sceneLog: Record<string, { count: number; last: number }> = {},
+  now = Date.now()
+) {
   const byId = new Map(active.map((c) => [c.id, c]));
   return JOINT_SCENES.filter((js) => {
     const host = byId.get(js.hostId);
     const guest = byId.get(js.guestId);
     if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
     if (!host.recruited || !guest.recruited) return false;
-    if (flags.includes(`joint_${js.id}`) || flags.includes(`joint_${js.id}_declined`)) return false;
+    const log = sceneLog[`joint_${js.id}`];
+    if (log) {
+      const rest = Math.min(
+        SCENE_REPEAT.jointRestMaxMs,
+        SCENE_REPEAT.jointRestMs + (log.count - 1) * SCENE_REPEAT.jointRestGrowthMs
+      );
+      if (now - log.last < rest) return false;
+    }
     if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
     if ((js.minChapter ?? 0) > storyChapter) return false;
     if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;

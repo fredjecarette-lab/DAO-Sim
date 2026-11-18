@@ -388,7 +388,8 @@ export default function App() {
           prev.day,
           prev.favoriteCompanionId,
           prev.storyChapterIndex + 1,
-          prev.storyFlags
+          prev.storyFlags,
+          prev.sceneLog
         );
         if (!ev) return prev;
         return {

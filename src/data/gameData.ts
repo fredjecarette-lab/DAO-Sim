@@ -2240,6 +2240,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
     gateArrivals: sanitizeNumberRecord(parsed.gateArrivals),
     domainCourts: parsed.domainCourts && typeof parsed.domainCourts === "object" ? parsed.domainCourts : {},
+    sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
   };
 }
 

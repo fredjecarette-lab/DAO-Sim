@@ -360,6 +360,8 @@ export interface SectPulseEvent {
   resolved: boolean;
   resolutionText?: string;
   choices: SectPulseChoice[];
+  /** Authored scene id (court_<id> / joint_<id>) recorded in sceneLog when resolved. */
+  sceneKey?: string;
 }
 
 export interface TrainingMissionDef {
@@ -1063,6 +1065,8 @@ export interface GameState {
   realmOutposts: Record<string, RealmOutpostProgress>;
   /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
   lifeSkills: import("./skills").SkillsState;
+  /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
+  sceneLog?: Record<string, { count: number; last: number }>;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */

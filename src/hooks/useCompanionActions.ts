@@ -105,7 +105,8 @@ export function useCompanionActions(
         prev.day,
         prev.favoriteCompanionId,
         prev.storyChapterIndex + 1,
-        prev.storyFlags
+        prev.storyFlags,
+        prev.sceneLog
       );
       if (!ev) return prev;
       return {
@@ -164,6 +165,12 @@ export function useCompanionActions(
           next.romanceStage = computeRomanceStage(next);
           return next;
         }),
+        sceneLog: ev.sceneKey
+          ? {
+              ...(prev.sceneLog ?? {}),
+              [ev.sceneKey]: { count: (prev.sceneLog?.[ev.sceneKey]?.count ?? 0) + 1, last: Date.now() },
+            }
+          : prev.sceneLog,
         storyFlags:
           choice.setFlag && !prev.storyFlags.includes(choice.setFlag)
             ? [...prev.storyFlags, choice.setFlag]

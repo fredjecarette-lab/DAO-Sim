@@ -595,6 +595,26 @@ export function useCultivationActions(
           attunedSpots: prev.cultivation.attunedSpots,
         },
         samsaraCount: prev.samsaraCount + 1,
+        // The soul remembers who it loved (and what it did) — echoes in the next life.
+        pastLives: [
+          ...(prev.pastLives ?? []),
+          {
+            cycle: prev.samsaraCount + 1,
+            bonds: Object.fromEntries(
+              prev.companions.map((c) => [
+                c.id,
+                {
+                  affection: c.affection,
+                  recruited: c.recruited,
+                  elevated: (c.completedMilestones?.length ?? 0) >= 5,
+                  wed: prev.storyFlags.includes(`wed_${c.id}`),
+                },
+              ])
+            ),
+            flags: prev.storyFlags,
+            chapter: prev.storyChapterIndex + 1,
+          },
+        ].slice(-5),
         daoMarks: prev.daoMarks + marksEarned,
         insightPoints: 3 + marksEarned,
         log: [

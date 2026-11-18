@@ -102,7 +102,7 @@ export interface TalkStage {
 export interface CompanionTalk {
   id: string;
   title: string;
-  kind: "personal" | "lore" | "romance" | "brotherhood" | "reaction" | "quest" | "banter";
+  kind: "personal" | "lore" | "romance" | "brotherhood" | "reaction" | "quest" | "banter" | "life" | "echo";
   unlock: {
     minChapter?: number;
     minAffection?: number;
@@ -116,6 +116,17 @@ export interface CompanionTalk {
     /** Personal bond-quest steps completed. */
     minQuestStage?: number;
     alignment?: AlignmentType[];
+    /**
+     * "Life together": number of her milestone (bond) scenes completed, e.g. 5 = after the final one.
+     * Domain maidens also count as 5 once wed.
+     */
+    minMilestones?: number;
+    /** Real hours that must pass since the previous authored talk with this companion. */
+    restHours?: number;
+    /** Samsara echoes: how close you were to her in your last life. */
+    pastLife?: "met" | "bonded" | "elevated";
+    /** Samsara echoes: a story flag from your last life (e.g. "spared_lin_feng"). */
+    pastFlag?: string;
   };
   /** Shown after the conversation ends (1–2 sentences). */
   conclusion: string;
@@ -266,4 +277,70 @@ export interface DomainCourtDef {
     /** Her line if you bring her home to Cloudpeak. */
     comeHomeLine: string;
   };
+}
+
+/* ------------------------------------------------------------------ Entwined Fates (pair arcs) */
+
+export interface PairArcChoice {
+  /** What you do or say (≤ 60 chars). */
+  label: string;
+  /** What happens (2–4 sentences, both companions react). */
+  outcome: string;
+  /** Approval changes for companion a and b. */
+  aAff?: number;
+  bAff?: number;
+  aTrust?: number;
+  bTrust?: number;
+  righteous?: number;
+  demon?: number;
+  stones?: number;
+  setFlag?: string;
+  /**
+   * Romance between the two (women only; ignored if either is male):
+   * spark = secret crush begins, deepen = crush → courting → lovers, break = it ends.
+   */
+  romance?: "spark" | "deepen" | "break";
+  /** Hidden option (skill-check style). */
+  req?: { minAffection?: number; minCorruption?: number; flag?: string; alignment?: AlignmentType[] };
+}
+
+export interface PairArcStep {
+  title: string;
+  /** Hook shown before it opens: what is going on and what is needed (1–2 sentences). */
+  hook: string;
+  /** The scene, with both of them (4–7 sentences, *actions*, dialogue). */
+  scene: string;
+  choices: PairArcChoice[];
+  req?: {
+    /** Both companions need at least this affection with you. */
+    minAffection?: number;
+    minChapter?: number;
+    realmIndex?: number;
+    stones?: number;
+    resources?: Partial<Record<import("./game").ResourceKey, number>>;
+    flag?: string;
+  };
+  /** Real hours after the previous step before this one opens (default 20). */
+  restHours?: number;
+}
+
+/** A questline in which two companions' stories collide (rivals, sisters, lovers, comrades…). */
+export interface PairArc {
+  id: string;
+  a: string;
+  b: string;
+  title: string;
+  /** One line shown on the arc card. */
+  summary: string;
+  kind: "rivals" | "sisters" | "lovers" | "friends" | "mentor" | "brothers" | "comrades" | "enemies";
+  /** Arc opens only from this main-story chapter. */
+  minChapter?: number;
+  /** Both companions need this much affection with you to start. */
+  minAffection?: number;
+  /** Optional: arc opens only after this story flag. */
+  flag?: string;
+  /** 3–5 steps. */
+  steps: PairArcStep[];
+  /** Shown when the arc is complete (1–2 sentences). */
+  epilogue: string;
 }

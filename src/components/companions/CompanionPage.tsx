@@ -33,6 +33,7 @@ import type {
   ScrollKey,
 } from "../../types/game";
 import { getCompanionPack } from "../../data/companions";
+import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import {
   Button,
@@ -213,7 +214,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         <EmptyState
           glyph="緣"
           title="Waiting at your gate"
-          body={pack?.arrivalScene ?? `Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
+          body={getArrivalScene(c, gameState) ?? `Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
           action={
             <Button variant="primary" size="sm" onClick={() => p.onTab("quests")}>
               Open quests

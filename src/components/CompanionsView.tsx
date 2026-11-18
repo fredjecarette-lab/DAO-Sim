@@ -71,6 +71,7 @@ interface CompanionsViewProps {
   onEndGathering: () => void;
   onGeneratePulse: () => void;
   onResolvePulse: (eventId: string, choice: SectPulseChoice) => void;
+  onAdvancePairArc?: (arcId: string, choiceIdx: number) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
   openCompanionId?: string | null;
@@ -120,6 +121,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onEndGathering,
   onGeneratePulse,
   onResolvePulse,
+  onAdvancePairArc,
   onEquipCompanionGear,
   openCompanionId: controlledOpenId,
   onOpenCompanion,
@@ -556,6 +558,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             compMap={compMap}
             onGenerate={onGeneratePulse}
             onResolve={onResolvePulse}
+            onAdvanceArc={onAdvancePairArc}
           />
         )}
       </FadeSwitch>

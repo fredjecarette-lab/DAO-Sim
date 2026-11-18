@@ -9,7 +9,7 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { COMPANION_TALKS, REACH_OUTS, getCompanionPack } from "./companions";
+import { COMPANION_TALKS, ECHO_ARRIVALS, REACH_OUTS, getCompanionPack } from "./companions";
 import type { CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
 
@@ -3274,7 +3274,37 @@ export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state:
   if (u.afterTalk && !completed.has(u.afterTalk)) return false;
   if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
+  if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
+  if (u.restHours) {
+    const last = state.companionStoryProgress?.[companion.id]?.lastCompletedAt ?? 0;
+    if (last && Date.now() - last < u.restHours * 3_600_000) return false;
+  }
+  if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
+  if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
   return true;
+}
+
+/** Her bond scenes completed (a wedded domain maiden counts as all five). */
+export function milestonesDone(companion: Companion, state: GameState): number {
+  const n = companion.completedMilestones?.length ?? 0;
+  const wed = state.storyFlags.includes(`wed_${companion.id}`);
+  return wed ? Math.max(n, 5) : n;
+}
+
+/** Her arrival scene; a déjà-vu version if she was close to you in your last life. */
+export function getArrivalScene(c: Companion, state: GameState): string | undefined {
+  if (ECHO_ARRIVALS[c.id] && pastLifeBond(c.id, state, "bonded")) return ECHO_ARRIVALS[c.id];
+  return getCompanionPack(c.id)?.arrivalScene;
+}
+
+/** Was she close to you in your last life? */
+export function pastLifeBond(id: string, state: GameState, level: "met" | "bonded" | "elevated"): boolean {
+  const life = state.pastLives?.[state.pastLives.length - 1];
+  const b = life?.bonds[id];
+  if (!b) return false;
+  if (level === "met") return b.recruited || b.affection >= 20;
+  if (level === "bonded") return b.affection >= 60;
+  return b.elevated || b.wed;
 }
 
 /** The next authored talk for this companion, or null (then a generic episode plays). */

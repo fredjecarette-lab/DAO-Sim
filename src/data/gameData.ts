@@ -2241,6 +2241,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     gateArrivals: sanitizeNumberRecord(parsed.gateArrivals),
     domainCourts: parsed.domainCourts && typeof parsed.domainCourts === "object" ? parsed.domainCourts : {},
     sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
+    pairArcs: parsed.pairArcs && typeof parsed.pairArcs === "object" ? parsed.pairArcs : {},
+    pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
   };
 }
 

@@ -52,6 +52,7 @@ import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, in
 import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
+import { loadCompanionTalks } from "./data/companions";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -76,6 +77,11 @@ import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
+  // Authored conversations load in the background; re-render once they're in.
+  const [, setTalksReady] = useState(false);
+  useEffect(() => {
+    loadCompanionTalks().then(() => setTalksReady(true)).catch(() => undefined);
+  }, []);
   // Action handlers that only touch the game state live in src/hooks/.
   const {
     handleSpiritWalkStride,
@@ -155,6 +161,7 @@ export default function App() {
     handleMentorCompanion,
     handleGeneratePulse,
     handleResolvePulse,
+    handleAdvancePairArc,
     handleToggleFavoriteCompanion,
     handleGiftTailoredItem,
   } = useCompanionActions(game, setGame);
@@ -2380,6 +2387,7 @@ export default function App() {
             ...(prev.companionStoryProgress ?? {}),
             [companionId]: {
               lastCompletedEpisodeDay: prev.day,
+              lastCompletedAt: Date.now(),
               completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
                 ? prevProg.completedEpisodes
                 : [...prevProg.completedEpisodes, episodeMeta.episodeId],
@@ -3687,6 +3695,7 @@ export default function App() {
             onEndGathering={handleEndGathering}
             onGeneratePulse={handleGeneratePulse}
             onResolvePulse={handleResolvePulse}
+            onAdvancePairArc={handleAdvancePairArc}
             onEquipCompanionGear={handleEquipCompanion}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}

@@ -3,6 +3,7 @@ import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
 import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
 import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, PulseEventView } from "./shared";
+import { PairArcsPanel } from "./PairArcsPanel";
 
 export interface CourtPair {
   a: Companion;
@@ -18,6 +19,7 @@ interface PulseTabProps {
   compMap: Map<string, Companion>;
   onGenerate: () => void;
   onResolve: (eventId: string, choice: SectPulseChoice) => void;
+  onAdvanceArc?: (arcId: string, choiceIdx: number) => void;
 }
 
 const PAIR_TONE: Record<string, string> = {
@@ -27,7 +29,7 @@ const PAIR_TONE: Record<string, string> = {
 };
 
 /** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
-export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve }) => {
+export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
   return (
     <div className="space-y-3">
@@ -55,6 +57,8 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
           </div>
         )}
       </Panel>
+
+      {onAdvanceArc && <PairArcsPanel gameState={gameState} compMap={compMap} onAdvance={onAdvanceArc} />}
 
       <Panel>
         <ScrollHeader title="Court bonds" meta={pairs.length || undefined} />

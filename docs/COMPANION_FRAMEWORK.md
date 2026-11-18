@@ -121,3 +121,25 @@ Win her realm (World › campaign: ally or subdue)
   - give her a courting style.
 - **New talk:** add to `COMPANION_TALKS[id]` in a talks file. Use `unlock` to place it in time, and `setFlag` and `req` for consequences.
 - **New court scene, reach-out or invitation:** add to the matching file in `src/data/companions/`. Use only real ids from the packs.
+
+## 10. Long-term content (keeps characters alive after the last milestone)
+
+### Life together (`src/data/companions/lifeA/B/C.ts`)
+About 10 more talks per companion that unlock after her final bond scene (`unlock.minMilestones: 5`; a wedded domain maiden counts as 5) and are spaced out with `unlock.restHours` (24–72h).
+- **Women:** life as your Dao Partner, wife or devotee. She has jealousy, ambitions and old lovers; she reacts to the other women and to late-story events; and she gets new intimacy.
+- **Men:** sworn-brother life (no romance).
+
+They play after her main ten talks, in order.
+
+### Entwined fates (`src/data/companions/pairArcsA/B.ts`, rules in `src/data/pairArcs.ts`)
+Questlines in which two companions' stories collide. Each arc has 3–5 steps, and each step is a scene with choices.
+- **Pacing:** steps rest about 20h between them (`restHours`), and at most 3 arcs run at once (`PAIR_ARC_TUNING`).
+- **Requirements:** a step can ask for affection with both, a story chapter, stones or resources, or a flag.
+- **Romance:** between two women, a choice can `spark`, `deepen` or `break` a romance between them. Men are friends, rivals, brothers or enemies only.
+- **Where it shows:** Companions › Living Pulse › Entwined fates, and in each companion's Journey panel.
+
+### Samsara echoes (`src/data/companions/echoes.ts`)
+At each rebirth the soul keeps a `PastLife`: who you were close to, who you married, the story flags you set, and the chapter you reached. In the next life:
+- `ECHO_ARRIVALS[id]` replaces her arrival scene if you were close (affection 60+).
+- Echo talks (`unlock.pastLife: "met" | "bonded" | "elevated"`, `unlock.pastFlag`) play before her normal talks. They carry déjà vu, half-memories and the Script's interference.
+- `CHAPTER_ECHOES[n]` shows "The Script remembers…" at the start of each main-story chapter.

@@ -10,6 +10,7 @@ import { isTalkUnlocked } from "../../data/guidedDialogue";
 import { MAIN_STORY_CHAPTERS } from "../../data/mainStory";
 import { Panel, ProgressBar, ScrollHeader } from "../ui";
 import { InfoRow } from "./shared";
+import { arcProgress, arcsFor } from "../../data/pairArcs";
 import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourtByCompanion } from "../../data/domains";
 
 const RELATION_LABEL: Record<string, string> = {
@@ -37,6 +38,14 @@ function lockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<st
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
   if (u.minQuestStage) return `after step ${u.minQuestStage} of her personal quest`;
+  if (u.minMilestones && (c.completedMilestones?.length ?? 0) < u.minMilestones && !state.storyFlags.includes(`wed_${c.id}`))
+    return u.minMilestones >= 5 ? "after your final bond scene together (life together)" : `after bond scene ${u.minMilestones}`;
+  if (u.restHours) {
+    const last = state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0;
+    const left = last + u.restHours * 3_600_000 - Date.now();
+    if (left > 0) return `in about ${Math.ceil(left / 3_600_000)}h (give her a little time)`;
+  }
+  if (u.pastLife || u.pastFlag) return "only in a life after Samsara";
   if (u.flag || u.notFlag) return "depends on a choice you made";
   if (u.alignment) return "only on a certain path (Righteous / Demonic)";
   return "soon";
@@ -53,6 +62,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
   const jointsDone = joints.filter((j) => gameState.storyFlags.includes(`joint_${j.id}`)).length;
   const romance = c.gender === "female" ? c.interRomance : undefined;
 
+  const arcs = arcsFor(c.id);
   const court = getDomainCourtByCompanion(c.id);
   const courtStage = court ? domainStage(gameState, court.realmId) : null;
   const courtVisits = court ? courtProgress(gameState, court.realmId).visits : 0;
@@ -84,6 +94,18 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
                 ? "Travel there (World) and open “Her Court” to hold court, swear a pact or wed her."
                 : "Ally with or subdue her realm through a World campaign first."}
             </span>
+          </InfoRow>
+        )}
+        {arcs.length > 0 && (
+          <InfoRow label="Entwined fates" tone="text-[#593b8b]">
+            {arcs
+              .map((arc) => {
+                const other = names.get(arc.a === c.id ? arc.b : arc.a) ?? "";
+                const step = arcProgress(gameState, arc.id).step;
+                return `${arc.title} (with ${other}) · ${step >= arc.steps.length ? "woven" : step > 0 ? `step ${step + 1}/${arc.steps.length}` : "not begun"}`;
+              })
+              .join(" · ")}
+            <span className="mt-0.5 block text-[11px] text-ink-3">Stories she shares with another companion — see Living Pulse.</span>
           </InfoRow>
         )}
         {romance && (

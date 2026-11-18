@@ -1049,7 +1049,11 @@ export interface GameState {
   /** Daily gift quota per companion (max 2 tailored gifts per companion per sect day). */
   companionGiftQuota?: Record<string, { day: number; count: number }>;
   /** Completed scripted story episodes and last completed sect day per companion. */
-  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; completedEpisodes: string[] }>;
+  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; lastCompletedAt?: number; completedEpisodes: string[] }>;
+  /** Entwined Fates: questlines between two companions (arc id → progress). */
+  pairArcs?: Record<string, PairArcProgress>;
+  /** Memories of earlier lives, saved at each Samsara (newest last). */
+  pastLives?: PastLife[];
   /** Crowned Favorite Consort / Lady inside the Inner Court */
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */
@@ -1078,6 +1082,28 @@ export interface GameState {
   /** Active petition from a Companion requesting to oversee a specific Sect Hall */
   activeHallPetition?: HallPetition | null;
   lastTickAt: number;
+}
+
+export interface PairArcProgress {
+  /** Steps completed. */
+  step: number;
+  /** When the last step was completed (steps rest before the next one opens). */
+  lastAt: number;
+  /** Choice index taken at each step. */
+  choices: number[];
+  /** Outcome text of the latest step, shown until the next one. */
+  lastOutcome?: string;
+}
+
+/** What the soul remembers of a past life (Samsara). */
+export interface PastLife {
+  cycle: number;
+  /** Per companion: how close you were. */
+  bonds: Record<string, { affection: number; recruited: boolean; elevated: boolean; wed: boolean }>;
+  /** Story flags of that life (who you spared, harvested, married…). */
+  flags: string[];
+  /** Highest main-story chapter reached (1-based). */
+  chapter: number;
 }
 
 export interface DomainCourtProgress {

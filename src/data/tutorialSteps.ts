@@ -30,6 +30,7 @@ export type TutorialVisualKey =
   | "equip"
   | "world"
   | "dao_path"
+  | "life"
   | "finish";
 
 export interface TutorialSpeaker {
@@ -541,9 +542,30 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     buttonLabel: "Continue",
   },
   {
+    id: "life-skills",
+    kind: "action",
+    chapterLabel: "Scroll XV · The Hundred Arts",
+    title: "Learn the Life Skills",
+    speaker: MENTOR_YANMING,
+    sceneUrl: SCENES.panorama,
+    visualKey: "life",
+    storyQuote:
+      "\"A sovereign who cannot swing a pick, cast a line or tend a fire depends on others for everything. Learn the hundred arts—each one feeds your cultivation.\"",
+    body:
+      "Character › Life holds 12 skills that level to 99: Meditation, Tempering and Rites, five gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
+    nav: { tab: "character", sub: "life" },
+    targets: [
+      { id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." },
+      { id: "life-card-mining", hint: "Tap the Mining card." },
+    ],
+    explainIf: (g) => Boolean(g.activeTask),
+    isDone: (g) => Boolean(g.activeTask),
+    doneText: "The pick rings on spirit copper. Gathering continues even while you sleep.",
+  },
+  {
     id: "finish",
     kind: "info",
-    chapterLabel: "Scroll XV · Seal of Cloudpeak",
+    chapterLabel: "Scroll XVI · Seal of Cloudpeak",
     title: "Your Legend Begins",
     speaker: MENTOR_SHENLIAN,
     sceneUrl: SCENES.gate,

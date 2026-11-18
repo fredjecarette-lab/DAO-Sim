@@ -21,11 +21,14 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
   if (summary.stonesGained > 0)
     lines.push(`+${summary.stonesGained.toLocaleString()} Spirit Stones`);
   summary.finished.forEach((f) => lines.push(`Finished: ${f}`));
+  (summary.skillLevels ?? []).forEach((l) => lines.push(l));
+  (summary.skillXp ?? []).slice(0, 3).forEach((l) => lines.push(l));
   summary.gains.slice(0, 6).forEach((g) => lines.push(g));
   if (summary.gains.length > 6) lines.push(`…and ${summary.gains.length - 6} more`);
   if (summary.combatSummary) lines.push(summary.combatSummary);
   if (summary.arrivedAt) lines.push(`Arrived at ${summary.arrivedAt}`);
   if (summary.injuryHealed) lines.push("Your breakthrough injury has healed");
+  if (summary.blessingsFaded) lines.push("Your shrine blessings faded (out of Devotion)");
 
   return (
     <Panel aria-label="While you were away" className="mb-3" animate>

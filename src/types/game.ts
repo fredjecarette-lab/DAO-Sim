@@ -1077,7 +1077,7 @@ export interface TravelState {
 
 export interface MerchantStockItem {
   id: string;
-  kind: "resource" | "herb" | "seed" | "pill" | "scroll";
+  kind: "resource" | "herb" | "seed" | "pill" | "scroll" | "tool";
   itemKey: string;
   name: string;
   qty: number;

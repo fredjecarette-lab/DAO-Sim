@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { CollectionTab } from "./CollectionTab";
 import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../../data/craftingData";
 import { REALM_UNLOCK_ROADMAP } from "../../data/storyQuests";
 import type { GameState, JumpTarget, StoryDispatchEvent } from "../../types/game";
@@ -9,8 +10,8 @@ import { getJournalCounts } from "../shell/nextStep";
 import { DaoPathTab } from "./DaoPathTab";
 import { MandatesTab } from "./MandatesTab";
 
-export type JournalTab = "path" | "mandates" | "bestiary" | "lore" | "unlocks" | "chronicle";
-export const JOURNAL_TABS: JournalTab[] = ["path", "mandates", "bestiary", "lore", "unlocks", "chronicle"];
+export type JournalTab = "path" | "mandates" | "bestiary" | "collection" | "lore" | "unlocks" | "chronicle";
+export const JOURNAL_TABS: JournalTab[] = ["path", "mandates", "bestiary", "collection", "lore", "unlocks", "chronicle"];
 
 interface DaoJournalProps {
   open: boolean;
@@ -103,6 +104,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
             { id: "path", label: "Dao Path", badge: counts.story + counts.dispatches },
             { id: "mandates", label: "Mandates", badge: counts.mandates },
             { id: "bestiary", label: "Bestiary" },
+            { id: "collection", label: "Collection" },
             { id: "lore", label: "Lore" },
             { id: "unlocks", label: "Unlocks" },
             { id: "chronicle", label: "Chronicle" },
@@ -122,6 +124,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           onOpenCompanionChat={onOpenCompanionChat}
         />
       )}
+      {tab === "collection" && <CollectionTab game={game} />}
       {tab === "mandates" && (
         <MandatesTab game={game} onClaimQuest={onClaimQuest} onRefreshQuests={onRefreshQuests} />
       )}

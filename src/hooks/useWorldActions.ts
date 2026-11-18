@@ -9,6 +9,7 @@ import { canPay, payCost } from "../data/sectBuildings";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
+import { getTool } from "../data/skills/tools";
 
 export function useWorldActions(
   game: GameState,
@@ -83,6 +84,7 @@ export function useWorldActions(
   const handleBuyMerchantItem = (item: MerchantStockItem) => {
     setGame((prev) => {
       if (prev.stones < item.costStones) return prev;
+      if (item.kind === "tool" && prev.lifeSkills.toolsOwned.includes(item.itemKey)) return prev;
       sound.harvest();
       const nextResources = { ...prev.resources };
       const nextHerbs = { ...prev.herbs };
@@ -111,8 +113,25 @@ export function useWorldActions(
         nextDisc = addDiscoveries(nextDisc, [`scroll:${k}`]);
       }
 
+      let nextLife = prev.lifeSkills;
+      if (item.kind === "tool") {
+        const tool = getTool(item.itemKey);
+        const cur = getTool(prev.lifeSkills.equippedTools[tool?.skill ?? "mining"]);
+        const lvl = tool ? getIdleSkillLevel(prev.skillXp[tool.skill] ?? 0) : 0;
+        nextLife = {
+          ...prev.lifeSkills,
+          toolsOwned: [...prev.lifeSkills.toolsOwned, item.itemKey],
+          equippedTools:
+            tool && (!cur || cur.tier < tool.tier) && lvl >= tool.reqSkill
+              ? { ...prev.lifeSkills.equippedTools, [tool.skill]: tool.id }
+              : prev.lifeSkills.equippedTools,
+        };
+        nextDisc = addDiscoveries(nextDisc, [`tool:${item.itemKey}`]);
+      }
+
       return {
         ...prev,
+        lifeSkills: nextLife,
         stones: prev.stones - item.costStones,
         resources: nextResources,
         herbs: nextHerbs,

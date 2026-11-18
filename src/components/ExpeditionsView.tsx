@@ -94,6 +94,7 @@ interface ExpeditionsViewProps {
   gameState: GameState;
   onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
   onBuyMerchantItem: (item: MerchantStockItem) => void;
+  onSellItem?: (kind: import("../game/skillsEngine").OfferKind, key: string, qty: number) => void;
   onBuyCityRecipe: (cityId: string) => void;
   onLearnCityTechnique: (cityId: string) => void;
   onCompleteSideQuest: (questId: string) => void;
@@ -154,6 +155,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   gameState,
   onStartTravel,
   onBuyMerchantItem,
+  onSellItem,
   onBuyCityRecipe,
   onLearnCityTechnique,
   onCompleteSideQuest,
@@ -330,6 +332,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             grandGateLevel={grandGateLevel}
             onStartTravel={onStartTravel}
             onBuyMerchantItem={onBuyMerchantItem}
+            onSellItem={onSellItem}
             onBuyCityRecipe={onBuyCityRecipe}
             onLearnCityTechnique={onLearnCityTechnique}
             onCompleteSideQuest={onCompleteSideQuest}

@@ -52,6 +52,14 @@ const FLOW_STEPS = [
     icon: Swords,
     tone: "text-[#593b8b]",
   },
+  {
+    step: "Scroll VI",
+    title: "Master the Hundred Life Skills",
+    desc: "Character › Life holds 12 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or hunting) even while away, tap Play live for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery; Lv.99 earns a Dao Seal.",
+    sceneUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
+    icon: Hammer,
+    tone: "text-gold",
+  },
 ];
 
 export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({

@@ -3495,6 +3495,7 @@ export default function App() {
             gameState={game}
             onStartTravel={handleStartTravel}
             onBuyMerchantItem={handleBuyMerchantItem}
+            onSellItem={lifeActions.sell}
             onBuyCityRecipe={handleBuyCityRecipe}
             onLearnCityTechnique={handleLearnCityTechnique}
             onCompleteSideQuest={handleCompleteSideQuest}

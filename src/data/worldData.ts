@@ -4,15 +4,19 @@ import {
   CityDef,
   EquipSlot,
   GameState,
+  MerchantStockItem,
   RealmOutpostDef,
   RealmTarget,
+  ResourceKey,
 } from "../types/game";
+import { TOOLS } from "./skills/tools";
+import { SKILL_DEFS } from "./skills/skillDefs";
 import { REALM_TARGETS, getTechniqueMasteryLevel } from "./gameData";
 
 export const SECT_HOME_TRAVEL_SEC = 8;
 export const MAX_ACTIVE_OUTPOSTS = 3;
 
-export const CITIES: CityDef[] = [
+const BASE_CITIES: CityDef[] = [
   {
     id: "qingyun_market",
     name: "Qingyun Border Market",
@@ -409,6 +413,53 @@ export const CITIES: CityDef[] = [
     ],
   },
 ];
+
+// --- Phase 7: life-skill wares (tools and gathering materials) added to each city merchant ---
+const toolStock = (tier: number, prefix: string): MerchantStockItem[] =>
+  TOOLS.filter((t) => t.tier === tier && t.buyPrice).map((t) => ({
+    id: `${prefix}_${t.id}`,
+    kind: "tool" as const,
+    itemKey: t.id,
+    name: t.name,
+    qty: 1,
+    costStones: t.buyPrice ?? 0,
+    desc: `${SKILL_DEFS[t.skill].name} tool: +${Math.round(t.speed * 100)}% speed. Wield at Lv.${t.reqSkill}.`,
+  }));
+const mat = (id: string, key: ResourceKey, name: string, qty: number, cost: number, desc: string): MerchantStockItem => ({
+  id,
+  kind: "resource",
+  itemKey: key,
+  name,
+  qty,
+  costStones: cost,
+  desc,
+});
+
+export const LIFE_MERCHANT_WARES: Record<string, MerchantStockItem[]> = {
+  qingyun_market: [
+    ...toolStock(1, "qm"),
+    mat("qm_dew", "dew_grass", "Morning Dew Grass", 5, 20, "Wild grass for porridge and Qi-Gathering Powder."),
+    mat("qm_minnow", "silver_minnow", "Silver Minnows", 4, 18, "Fresh fish for your first dishes."),
+  ],
+  jade_harbor: [
+    ...toolStock(2, "jh"),
+    mat("jh_carp", "jade_carp", "Jade Carp", 3, 40, "Pond carp for Jade Carp Soup."),
+    mat("jh_meat", "game_meat", "Spirit Game Meat", 4, 30, "Hunter's cut for roasts and skewers."),
+  ],
+  cinnabar_valley: [
+    mat("cv_mushroom", "cloud_mushroom", "Cloudcap Mushrooms", 4, 45, "Soft mushrooms for Clarity Pills."),
+    mat("cv_ginseng", "spirit_ginseng", "Cliff Spirit Ginseng", 2, 90, "Hundred-year ginseng for strong pills."),
+  ],
+  starfall_citadel: [
+    mat("sc_crystal", "spirit_crystal", "Spirit Crystals", 3, 120, "Crystals for tools, gear and tempering."),
+    mat("sc_resin", "pine_resin", "Resin-Pine Amber", 4, 90, "Amber for talismans and tempering."),
+  ],
+};
+
+export const CITIES: CityDef[] = BASE_CITIES.map((c) => ({
+  ...c,
+  merchantStock: [...c.merchantStock, ...(LIFE_MERCHANT_WARES[c.id] ?? [])],
+}));
 
 export const REALM_CAMPAIGN_PREP: Record<string, CampaignPrepSpec> = {
   azure_mist_valley: { minGearTier: 1, minTechMastery: 1, minPills: 1, minScrolls: 0 },

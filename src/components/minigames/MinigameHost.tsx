@@ -11,6 +11,10 @@ import { WoodcuttingGame } from "./WoodcuttingGame";
 import { ForagingGame } from "./ForagingGame";
 import { FishingGame } from "./FishingGame";
 import { HuntingGame } from "./HuntingGame";
+import { BreathGame } from "./BreathGame";
+import { ComprehendGame } from "./ComprehendGame";
+import { TribFireGame } from "./TribFireGame";
+import { TribWindGame } from "./TribWindGame";
 
 /** Registry: add new minigames here and they can be launched from anywhere. */
 export const MINIGAMES: Record<MinigameId, React.FC<MinigameProps>> = {
@@ -24,6 +28,10 @@ export const MINIGAMES: Record<MinigameId, React.FC<MinigameProps>> = {
   forage: ForagingGame,
   fish: FishingGame,
   hunt: HuntingGame,
+  breath: BreathGame,
+  comprehend: ComprehendGame,
+  tribFire: TribFireGame,
+  tribWind: TribWindGame,
 };
 
 interface MinigameHostProps {
@@ -136,4 +144,8 @@ const GLYPH: Partial<Record<MinigameId, string>> = {
   forage: "採",
   fish: "漁",
   hunt: "獵",
+  breath: "息",
+  comprehend: "悟",
+  tribFire: "火",
+  tribWind: "風",
 };

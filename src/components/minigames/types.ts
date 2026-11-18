@@ -13,7 +13,11 @@ export type MinigameId =
   | "chop"
   | "forage"
   | "fish"
-  | "hunt";
+  | "hunt"
+  | "breath"
+  | "comprehend"
+  | "tribFire"
+  | "tribWind";
 
 export interface MinigameResult {
   success: boolean;
@@ -39,7 +43,7 @@ export interface MinigameParams {
   decoys?: CraftIngredient[];
   /** Difficulty 0..1 scales speed / window sizes. */
   difficulty?: number;
-  /** Tribulation: number of lightning bolts. */
+  /** Tribulation (lightning / fire / wind): number of bolts, sparks or gusts. */
   bolts?: number;
 }
 

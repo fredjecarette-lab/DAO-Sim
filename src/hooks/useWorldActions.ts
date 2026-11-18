@@ -10,7 +10,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
-import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
+import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useWorldActions(
   game: GameState,
@@ -39,6 +39,8 @@ export function useWorldActions(
   };
 
   const handleStartCombat = (targetId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const target = REALM_TARGETS.find((t) => t.id === targetId);
     if (!target) return;
     sound.meditate();
@@ -232,6 +234,8 @@ export function useWorldActions(
   };
 
   const handleLaunchCampaignBoss = () => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     setGame((prev) => {
       const camp = prev.activeCampaign;
       if (!camp || prev.activeCombat) return prev;
@@ -289,6 +293,8 @@ export function useWorldActions(
   };
 
   const handleStartGroveCombat = (groveId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const grove = SECRET_GROVES.find((g) => g.id === groveId);
     if (!grove) return;
     sound.meditate();
@@ -543,6 +549,8 @@ export function useWorldActions(
   };
 
   const handleStartMission = (missionId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const def = TRAINING_MISSIONS.find((m) => m.id === missionId);
     if (!def) return;
     sound.meditate();

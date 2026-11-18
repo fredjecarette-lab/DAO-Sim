@@ -13,7 +13,7 @@ import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
-import { CultivateView, CultivateSubView, StoryFlashNotice } from "./components/CultivateView";
+import { CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
@@ -62,7 +62,13 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { LevelUpToast } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
-import { gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
+import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
+import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
+import { comprehendReady, inSeclusion, recordPerfectMeditation } from "./game/cultivationEngine";
+import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
+import { heartOutcomeChance } from "./data/cultivation/tribulations";
+import { foundationScore } from "./data/cultivation/bonuses";
+import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
@@ -120,6 +126,7 @@ export default function App() {
   } = useMiscActions(game, setGame);
   // Phase 7: Life Skills & Inner Arts
   const lifeActions = useLifeSkillActions(setGame);
+  const deepActions = useDeepCultivationActions(setGame);
   const {
     handleTogglePartyMember,
     handleStartCombat,
@@ -190,6 +197,14 @@ export default function App() {
     () => !game.protagonist.customized
   );
   const [guideOpen, setGuideOpen] = useState(false);
+  // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
+  const [rootOpen, setRootOpen] = useState(false);
+  const rootPromptShown = useRef(false);
+  useEffect(() => {
+    if (creatorOpen || !game.protagonist.customized || !game.cultivation.rootChoicePending || rootPromptShown.current) return;
+    rootPromptShown.current = true;
+    setRootOpen(true);
+  }, [creatorOpen, game.protagonist.customized, game.cultivation.rootChoicePending]);
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
   const [muted, setMuted] = useState(false);
 
@@ -590,8 +605,8 @@ export default function App() {
     }
     setJournalOpen(false);
     setCurrentTab(tab);
-    if (tab === "cultivate" && (sub === "abode" || sub === "walk")) {
-      setCultivateSubView(sub);
+    if (tab === "cultivate" && sub && (CULTIVATE_SUBVIEWS as string[]).includes(sub)) {
+      setCultivateSubView(sub as CultivateSubView);
     } else if (tab === "character" && sub) {
       const view = normalizeCharacterSubView(sub);
       if (view) setCharacterSubView(view);
@@ -647,7 +662,7 @@ export default function App() {
   // Active cultivation: every meditation is a short qi-meter minigame.
   // A hit gives +activeBonus Qi (more for a perfect release); a miss still gives base Qi.
   const handleMeditate = () => {
-    if (minigame) return;
+    if (minigame || inSeclusion(game)) return;
     setMinigame({
       id: "cultivate",
       title: "Meditate",
@@ -663,14 +678,54 @@ export default function App() {
           : 1;
         applyMeditation(mult);
         // Phase 7: every meditation also trains the Meditation skill.
-        setGame((prev) => meditationTapXp(prev, result.success, result.quality));
+        setGame((prev) => {
+          const next = meditationTapXp(prev, result.success, result.quality);
+          // Phase 8: perfect releases strengthen your foundation.
+          return result.success && result.quality > 0.9 ? recordPerfectMeditation(next) : next;
+        });
+      },
+    });
+  };
+
+  /** Phase 8: live Breathing Rhythm meditation (bonus Qi for keeping the rhythm). */
+  const handleBreathe = () => {
+    if (minigame || inSeclusion(game)) return;
+    setMinigame({
+      id: "breath",
+      title: "Breathing Rhythm",
+      bonusLabel: `up to +${Math.round(CULTIVATION_TUNING.breathBonus * 100)}% Qi from this meditation`,
+      params: { difficulty: Math.min(0.8, game.realmIndex * 0.06) },
+      autoCloseMs: 1300,
+      onDone: (result) => {
+        if (result.detail === "Cancelled") return;
+        const q = Math.max(0, Math.min(1, result.quality));
+        applyMeditation(result.success ? 1 + CULTIVATION_TUNING.breathBonus * q : 1);
+        setGame((prev) => {
+          const next = meditationTapXp(prev, result.success, q);
+          return result.success && q > 0.9 ? recordPerfectMeditation(next) : next;
+        });
+      },
+    });
+  };
+
+  /** Phase 8: Dao Comprehension (connect the constellation). */
+  const handleComprehend = () => {
+    if (minigame || !comprehendReady(game) || inSeclusion(game)) return;
+    setMinigame({
+      id: "comprehend",
+      title: "Ponder the Dao",
+      bonusLabel: "Comprehension and a chance of Dao Insight",
+      params: { difficulty: Math.min(0.9, 0.15 + game.realmIndex * 0.05) },
+      onDone: (result) => {
+        if (result.detail === "Cancelled") return;
+        deepActions.comprehend(result.success, result.quality);
       },
     });
   };
 
   /** Live gathering: a short minigame for the running gathering action. */
   const openLiveGather = (skill: GatheringSkillId) => {
-    if (minigame) return;
+    if (minigame || inSeclusion(game)) return;
     const def = SKILL_DEFS[skill];
     const id = (def.minigame ?? "mine") as MinigameId;
     const lvl = levelForXp(game.skillXp[skill] ?? 0);
@@ -750,7 +805,9 @@ export default function App() {
         rates.skillBonuses.breakBonus +
         rates.domainBonuses.breakBonus +
         rates.protoGearBonus.breakBonus +
-        rates.lifeBonuses.breakBonus
+        rates.lifeBonuses.breakBonus +
+        // Phase 8: foundation, Dao Heart, toxicity, core grade… minus the realm's difficulty.
+        cultivationBreakModifier(g, g.realmIndex + 1)
     );
   };
 
@@ -772,8 +829,10 @@ export default function App() {
       computeBaseBreakChance(game),
       perf.blocked,
       perf.missed,
-      perf.skipped
+      perf.skipped,
+      perf.heart ? heartOutcomeChance(perf.heart) : 0
     );
+    const cleanTrib = !perf.skipped && perf.missed === 0 && perf.blocked > 0;
     const succeeded = Math.random() * 100 < chance;
     // Items are only used up when the breakthrough succeeds (a failure already costs Qi + an injury).
     const paid = consumeBreakthroughItems(game, check);
@@ -824,15 +883,15 @@ export default function App() {
             nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
           }
         }
-        return nextState;
+        // Phase 8: dantian reserve pours in, Golden Core grade, heart demon, Dao Heart.
+        return afterBreakthroughSuccess(nextState, { targetRealm: nextRealmIdx, clean: cleanTrib, heart: perf.heart ?? null });
       });
     } else {
       sound.backlash();
       setGame((prev) => {
         const nextDay = prev.day + 1;
         return {
-          ...prev,
-          qi: Math.floor(r.maxQi * BREAKTHROUGH_TUNING.failQiKeep),
+          ...afterBreakthroughFailure(prev, perf.heart ?? null),
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(
@@ -843,6 +902,16 @@ export default function App() {
         };
       });
     }
+    const predictedCore =
+      succeeded && game.realmIndex + 1 === 5 && game.cultivation.coreGrade === 0
+        ? Math.max(
+            1,
+            Math.min(
+              9,
+              Math.round(foundationScore(game) / CULTIVATION_TUNING.coreGradeDiv) + (cleanTrib ? 1 : 0) + (perf.heart === "win" ? 1 : 0)
+            )
+          )
+        : 0;
     return {
       success: succeeded,
       chance,
@@ -850,6 +919,9 @@ export default function App() {
       targetRealmIndex: game.realmIndex + 1,
       injuryMs,
       qiKeptPct: Math.round(BREAKTHROUGH_TUNING.failQiKeep * 100),
+      heart: perf.heart ?? null,
+      coreGrade: predictedCore,
+      failLayer: CULTIVATION_TUNING.failLayer,
     };
   };
 
@@ -3190,8 +3262,25 @@ export default function App() {
     />
   );
 
+  // Phase 8: while secluded, other tabs say what is paused.
+  const seclusionSlip = inSeclusion(game) && game.cultivation.seclusion && (
+    <button
+      type="button"
+      onClick={() => handleActionJump("cultivate", "abode")}
+      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+    >
+      <Seal glyph="閉" tone="vermilion" size={26} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-bold text-ink">In seclusion · {formatDuration(game.cultivation.seclusion.endsAt - Date.now())} left</span>
+        <span className="block truncate text-[11.5px] text-ink-3">Battles, expeditions and your gathering wait. Crafting keeps going.</span>
+      </span>
+      <span className="shrink-0 text-[13px] font-bold text-vermilion">Abode ›</span>
+    </button>
+  );
+
   const notices = (
     <>
+      {seclusionSlip}
       {storyFlashSlip}
       {combatSlip}
       {jobsStrip}
@@ -3318,10 +3407,19 @@ export default function App() {
                 onOpen: (skill: IdleSkillId) => handleActionJump("character", `life:${skill}`),
               };
             })()}
+            cult={{
+              actions: deepActions,
+              onBreathe: handleBreathe,
+              onComprehend: handleComprehend,
+              onOpenRootChoice: () => setRootOpen(true),
+              onOpenArts: () => handleActionJump("character", "arts"),
+            }}
             onSeekFate={handleSeekFate}
             onWeaveDynamicFate={handleWeaveDynamicFate}
             onResolveChoice={handleResolveChoice}
-            onSpiritWalkStride={handleSpiritWalkStride}
+            onSpiritWalkStride={() => {
+              if (!inSeclusion(game)) handleSpiritWalkStride();
+            }}
             onResolveWalkEncounter={handleResolveWalkEncounter}
             onOpenCompanionChat={openCompanionChat}
           />
@@ -3657,6 +3755,11 @@ export default function App() {
             setBreakthroughOpen(false);
             handleActionJump("sect", source);
           }}
+          onUsePrep={(it) => {
+            if (it.kind === "pill") handleConsumePill(it.key as PillKey);
+            else if (it.kind === "scroll") handleUseUtilityScroll(it.key as ScrollKey);
+            else lifeActions.eatDish(it.key);
+          }}
           onClose={() => setBreakthroughOpen(false)}
         />
       )}
@@ -3728,10 +3831,19 @@ export default function App() {
         />
       )}
 
+      <RootChoiceSheet
+        open={rootOpen}
+        onClose={() => setRootOpen(false)}
+        onConfirm={(roots) => {
+          deepActions.chooseRoots(roots);
+          setRootOpen(false);
+        }}
+      />
+
       <TutorialOverlay
         game={game}
         setGame={setGame}
-        paused={creatorOpen}
+        paused={creatorOpen || rootOpen}
         onNavigate={handleActionJump}
       />
 

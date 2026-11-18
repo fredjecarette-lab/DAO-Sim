@@ -164,9 +164,12 @@ export function afterBreakthroughSuccess(
 export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shaken" | "fall" | null): GameState {
   const c = state.cultivation;
   const daoHeart = heart === "fall" ? c.daoHeart + T.heartDemonDaoHeartFall : heart === "win" ? c.daoHeart + 1 : c.daoHeart;
+  // A heart demon you overcame stays overcome, even if the tribulation knocked you down.
+  const target = state.realmIndex + 1;
+  const heartDemonsPassed = heart && heart !== "fall" && !c.heartDemonsPassed.includes(target) ? [...c.heartDemonsPassed, target] : c.heartDemonsPassed;
   return withCult(
     { ...state, qi: Math.min(state.qi, qiAtLayerStart(state.realmIndex, T.failLayer)) },
-    { foundationEvents: Math.max(-30, c.foundationEvents - 1), daoHeart: Math.max(0, Math.min(100, daoHeart)) }
+    { foundationEvents: Math.max(-30, c.foundationEvents - 1), daoHeart: Math.max(0, Math.min(100, daoHeart)), heartDemonsPassed }
   );
 }
 

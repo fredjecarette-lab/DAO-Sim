@@ -576,6 +576,15 @@ export function useCultivationActions(
         scrolls: createInitialScrolls(),
         inventoryGear: heirloom ? [heirloom] : [],
         protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
+        // Phase 8: the soul keeps its spirit roots, Comprehension and part of its Dao Heart.
+        cultivation: {
+          ...fresh.cultivation,
+          roots: prev.cultivation.roots,
+          rootChoicePending: prev.cultivation.rootChoicePending,
+          comprehension: prev.cultivation.comprehension,
+          daoHeart: Math.max(fresh.cultivation.daoHeart, Math.round(prev.cultivation.daoHeart * 0.5)),
+          attunedSpots: prev.cultivation.attunedSpots,
+        },
         samsaraCount: prev.samsaraCount + 1,
         daoMarks: prev.daoMarks + marksEarned,
         insightPoints: 3 + marksEarned,

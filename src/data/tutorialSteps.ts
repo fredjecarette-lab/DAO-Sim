@@ -242,7 +242,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Even when you step away from the peak, Cloudpeak's veins never sleep—they pour essence into your dantian day and night.\"",
     body:
-      "This Qi bar fills automatically every second, including offline. Once full, you are ready to shatter your current bottleneck.",
+      "Every realm has 9 layers. Qi flows in every second, even offline, and each full layer stamps the next one by itself. Fill Layer 9 (the peak) and you are ready to shatter your bottleneck.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "idle-qi" }],
     buttonLabel: "Understood",
@@ -258,7 +258,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Heaven tests every rising sovereign with thunder. Raise your jade ward when lightning falls, and step into a higher realm!\"",
     body:
-      "Breakthroughs raise your Realm, max Qi, and Power, and unlock new systems. Hold during the lightning trial to boost your success odds.",
+      "Breakthroughs raise your Realm and Power and unlock new systems. Withstand the tribulation to boost your odds; from Foundation on, a Heart Demon tests you first.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [
       {
@@ -563,9 +563,25 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     doneText: "The pick rings on spirit copper. Gathering continues even while you sleep.",
   },
   {
+    id: "seclusion",
+    kind: "info",
+    chapterLabel: "Scroll XVI · The Closed Door",
+    title: "Layers, Spots & Seclusion",
+    speaker: MENTOR_SHENLIAN,
+    sceneUrl: SCENES.cave,
+    visualKey: "idle_qi",
+    storyQuote:
+      "\"A true cultivator seals the cave door and lets a night pass like a breath. Only guard against your Qi turning on you.\"",
+    body:
+      "Pick a denser meditation spot, Breathe for bonus Qi, or absorb Spirit Stones. From Qi Condensation, Seclusion (1–8 hours) multiplies your Qi: perfect overnight. Path shows your roots and next goals; Meridians opens acupoints.",
+    nav: { tab: "cultivate", sub: "abode" },
+    targets: [{ id: "cultivate-more" }, { id: "idle-qi" }],
+    buttonLabel: "Understood",
+  },
+  {
     id: "finish",
     kind: "info",
-    chapterLabel: "Scroll XVI · Seal of Cloudpeak",
+    chapterLabel: "Scroll XVII · Seal of Cloudpeak",
     title: "Your Legend Begins",
     speaker: MENTOR_SHENLIAN,
     sceneUrl: SCENES.gate,

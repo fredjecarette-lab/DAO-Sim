@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Check, Compass, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
@@ -9,11 +9,24 @@ import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
 import { ChoiceList } from "./cultivate/ChoiceList";
+import { LayerRing } from "./cultivation/LayerRing";
+import { PathView } from "./cultivation/PathView";
+import { MeridiansView } from "./cultivation/MeridiansView";
+import { SpotSheet } from "./cultivation/SpotSheet";
+import { SeclusionSheet } from "./cultivation/SeclusionSheet";
+import { formatQi, formatRate } from "./cultivation/format";
+import { layerKey, layerLabel, layerProgress } from "../data/cultivation/layers";
+import { getMeditationSpot } from "../data/skills/inner";
+import { spotDensity, spotElementLabel } from "../data/cultivation/spots";
+import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
+import { absorbInfo, inSeclusion } from "../game/cultivationEngine";
+import type { DeepCultivationActions } from "../hooks/useDeepCultivationActions";
 
 const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
 // The Dao Path (story, rumors, bond arcs) and daily mandates now live in the Dao Journal.
-export type CultivateSubView = "abode" | "walk";
+export type CultivateSubView = "abode" | "path" | "meridians" | "walk";
+export const CULTIVATE_SUBVIEWS: CultivateSubView[] = ["abode", "path", "meridians", "walk"];
 
 export interface StoryFlashNotice {
   title: string;
@@ -52,6 +65,16 @@ interface CultivateViewProps {
     spotName: string;
     activity: { skill: IdleSkillId; glyph: string; label: string } | null;
     onOpen: (skill: IdleSkillId) => void;
+  };
+  /** Phase 8: deeper cultivation actions. */
+  cult: {
+    actions: DeepCultivationActions;
+    /** Live breathing-rhythm meditation (minigame). */
+    onBreathe: () => void;
+    /** Dao Comprehension minigame. */
+    onComprehend: () => void;
+    onOpenRootChoice: () => void;
+    onOpenArts: () => void;
   };
   onSeekFate: () => void;
   onWeaveDynamicFate: () => void;
@@ -100,6 +123,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onMeditate,
   onBreakthrough,
   lifeStrip,
+  cult,
   onSeekFate,
   onWeaveDynamicFate,
   onResolveChoice,
@@ -129,7 +153,36 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const activeTech = TECHNIQUES.find((t) => t.id === activeTechniqueId) ?? TECHNIQUES[0];
   const isMaxRealm = realmIndex >= totalRealms - 1;
   const canBreak = qi >= realm.maxQi && !isMaxRealm;
-  const qiFrac = realm.maxQi > 0 ? qi / realm.maxQi : 0;
+  // Phase 8: layers, spot density, seclusion, stones.
+  const lp = layerProgress(realmIndex, qi);
+  const c = gameState.cultivation;
+  const secluded = inSeclusion(gameState);
+  const seclusion = c.seclusion;
+  const spot = getMeditationSpot(gameState.lifeSkills.meditationSpot);
+  const density = spotDensity(gameState, spot);
+  const absorb = absorbInfo(gameState);
+  const [spotsOpen, setSpotsOpen] = useState(false);
+  const [seclusionOpen, setSeclusionOpen] = useState(false);
+  const [, setNow] = useState(0);
+  useEffect(() => {
+    if (!secluded) return;
+    const id = window.setInterval(() => setNow((n) => n + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [secluded]);
+  // Layer-up seal stamp (small, automatic).
+  const key = layerKey(realmIndex, qi);
+  const prevKey = useRef(key);
+  const [stamp, setStamp] = useState<{ id: number; text: string } | null>(null);
+  useEffect(() => {
+    if (key > prevKey.current && Math.floor(key / 10) === Math.floor(prevKey.current / 10)) {
+      setStamp({ id: key, text: layerLabel(key % 10) });
+      const t = window.setTimeout(() => setStamp(null), 1900);
+      prevKey.current = key;
+      return () => window.clearTimeout(t);
+    }
+    prevKey.current = key;
+  }, [key]);
+  const nextLayerMs = qiPerSec > 0 ? ((lp.size - lp.into) / qiPerSec) * 1000 : 0;
 
   const domainQiPct = Math.round((domainQiMult - 1) * 100);
   const injuryLeftMs = Math.max(0, (gameState.injuryUntil ?? 0) - Date.now());
@@ -151,7 +204,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   const check = isMaxRealm ? null : checkBreakthrough(gameState);
   const reqs = check
     ? [
-        { key: "qi", label: "Qi full", ok: check.qiReady },
+        { key: "qi", label: "Peak layer full", ok: check.qiReady },
         ...check.items.map((it) => ({
           key: `${it.kind}_${it.key}`,
           label: it.kind === "gear" ? it.name : it.need > 1 ? `${it.name} ×${it.need}` : it.name,
@@ -209,12 +262,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
         onChange={setSubView}
         tabs={[
           { id: "abode", label: "Abode" },
-          { id: "walk", label: "Spirit Walk", badge: gameState.activeWalkEvent ? true : undefined },
+          { id: "path", label: "Path", badge: c.rootChoicePending ? true : undefined },
+          { id: "meridians", label: "Meridians" },
+          { id: "walk", label: "Walk", badge: gameState.activeWalkEvent ? true : undefined },
         ]}
       />
       {header}
 
-      <FadeSwitch switchKey={subView} index={subView === "abode" ? 0 : 1}>
+      <FadeSwitch switchKey={subView} index={CULTIVATE_SUBVIEWS.indexOf(subView)}>
         {subView === "abode" && (
           <div className="space-y-3">
             {unreadComp && (
@@ -280,27 +335,86 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </div>
 
               <div className="p-3.5">
-                <div data-tutorial="idle-qi">
-                  <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12px]">
-                    <span className="font-medium text-ink-2">Idle cultivation</span>
-                    <span className="truncate font-bold tabular-nums text-jade">
-                      +{qiPerSec.toFixed(1)} Qi/s
-                      <span className="font-medium text-ink-3">
-                        {" · "}
-                        {qi >= realm.maxQi
-                          ? "Qi full"
-                          : qiPerSec > 0
-                          ? `full in ${formatDuration(((realm.maxQi - qi) / qiPerSec) * 1000)}`
-                          : `${Math.round(qiFrac * 100)}%`}
+                <div data-tutorial="idle-qi" className="relative flex items-center gap-3">
+                  <div className="relative" data-tutorial="layer-ring">
+                    <LayerRing layer={lp.layer} frac={lp.frac} peakFull={lp.peakFull} size={104} />
+                    {stamp && (
+                      <span key={stamp.id} className="pointer-events-none absolute inset-0 grid place-items-center">
+                        <Seal glyph="層" tone="vermilion" size={44} stamp label={`Reached ${stamp.text}`} />
                       </span>
-                    </span>
+                    )}
                   </div>
-                  <ProgressBar
-                    value={qiFrac}
-                    tone={canBreak ? "gold" : "jade"}
-                    label={`Qi ${Math.floor(qi).toLocaleString()} of ${realm.maxQi.toLocaleString()}`}
-                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-3">
+                      {lp.peakFull ? "Peak · ready to break through" : layerLabel(lp.layer)}
+                    </p>
+                    <p className="truncate text-[17px] font-bold leading-tight text-jade tabular-nums">
+                      +{formatRate(qiPerSec)} Qi/s
+                      {secluded && <span className="ml-1 text-[12px] font-semibold text-vermilion">×{seclusion?.mult.toFixed(1)}</span>}
+                    </p>
+                    <p className="truncate text-[12px] text-ink-3 tabular-nums">
+                      {lp.peakFull
+                        ? `Reserve ${formatQi(c.reserve)}`
+                        : qiPerSec > 0
+                        ? `Next layer in ${formatDuration(nextLayerMs)}`
+                        : `${Math.round(lp.frac * 100)}%`}
+                    </p>
+                    <ProgressBar
+                      className="mt-1.5"
+                      size="sm"
+                      value={qi / Math.max(1, realm.maxQi)}
+                      tone={canBreak ? "gold" : "jade"}
+                      label={`Realm Qi ${formatQi(qi)} of ${formatQi(realm.maxQi)}`}
+                    />
+                    <p className="mt-0.5 truncate text-[11px] tabular-nums text-ink-3">
+                      Realm {formatQi(qi)} / {formatQi(realm.maxQi)}
+                    </p>
+                  </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSpotsOpen(true)}
+                  data-tutorial="spot-chip"
+                  className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
+                >
+                  <Seal glyph={spot.glyph} tone="ink" size={26} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[12px] font-semibold text-ink">{spot.name}</span>
+                    <span className="block truncate text-[11px] text-ink-3">
+                      {spotElementLabel(spot)} Qi · density ×{density.total.toFixed(2)}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-[12px] font-bold text-vermilion">Spots ›</span>
+                </button>
+
+                {secluded && seclusion && (
+                  <div className="anim-unroll mt-2.5 rounded-lg border-l-4 border-vermilion bg-paper-4 px-3 py-2">
+                    <div className="flex items-center gap-2.5">
+                      <Seal glyph="閉" tone="vermilion" size={28} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[13px] font-bold text-ink">In Closed-door Seclusion</p>
+                        <p className="truncate text-[11.5px] tabular-nums text-ink-3">
+                          {formatDuration(seclusion.endsAt - Date.now())} left · +{formatQi(seclusion.bonusQi)} bonus Qi
+                          {seclusion.guardId ? ` · guarded` : ""}
+                        </p>
+                      </div>
+                    </div>
+                    <ProgressBar
+                      className="mt-1.5"
+                      size="sm"
+                      tone="violet"
+                      value={(Date.now() - seclusion.startedAt) / Math.max(1, seclusion.endsAt - seclusion.startedAt)}
+                      label="Seclusion progress"
+                    />
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <span className="text-[11.5px] tabular-nums text-ink-3">Deviation risk {(seclusion.risk * 100).toFixed(1)}%</span>
+                      <Button variant="quiet" size="sm" onClick={cult.actions.leaveSeclusion}>
+                        Leave early
+                      </Button>
+                    </div>
+                  </div>
+                )}
 
                 {/* Phase 7: Meditation skill + the running gathering action */}
                 {lifeStrip && (
@@ -356,14 +470,42 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     size={canBreak ? "md" : "lg"}
                     block
                     data-tutorial="meditate"
+                    disabled={secluded}
                     onClick={onMeditate}
                     icon={<InkIcon name="cultivate" size={20} />}
                   >
-                    Meditate
-                    <span className={cx("font-semibold tabular-nums", canBreak ? "text-ink-3" : "text-[#ffd9c9]")}>
-                      +{tapQi.toLocaleString()} Qi
-                    </span>
+                    {secluded ? "Sealed in seclusion" : "Meditate"}
+                    {!secluded && (
+                      <span className={cx("font-semibold tabular-nums", canBreak ? "text-ink-3" : "text-[#ffd9c9]")}>
+                        +{formatQi(tapQi)} Qi
+                      </span>
+                    )}
                   </Button>
+                  <div className="grid grid-cols-3 gap-2" data-tutorial="cultivate-more">
+                    <Button variant="ghost" size="sm" disabled={secluded} onClick={cult.onBreathe} title="Breathing rhythm: bonus Qi">
+                      Breathe
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={secluded || gameState.stones < absorb.cost}
+                      onClick={cult.actions.absorb}
+                      title={`Absorb ${absorb.cost} Spirit Stones for ${formatQi(absorb.qi)} Qi`}
+                      className="flex-col !gap-0"
+                    >
+                      <span>Absorb</span>
+                      <span className="text-[10.5px] font-semibold tabular-nums text-ink-3">{formatQi(absorb.cost)} stones</span>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      data-tutorial="seclusion"
+                      disabled={secluded || realmIndex < CULTIVATION_TUNING.seclusionMinRealm}
+                      onClick={() => setSeclusionOpen(true)}
+                    >
+                      Seclusion
+                    </Button>
+                  </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <Button
                       variant="ghost"
@@ -445,7 +587,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </ul>
                   {!canBreak && (
                     <p className="mt-2.5 text-[12px] text-ink-3">
-                      Fill your Qi to attempt the breakthrough. Missing offerings can be made in the Sect.
+                      Reach the peak (Layer 9) and fill it to attempt the breakthrough. Missing offerings can be made in the Sect.
                     </p>
                   )}
                 </>
@@ -453,6 +595,22 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             </Panel>
           </div>
         )}
+
+        {subView === "path" && (
+          <PathView
+            game={gameState}
+            onOpenRootChoice={cult.onOpenRootChoice}
+            onPurifyRoot={cult.actions.purifyRoot}
+            onComprehend={cult.onComprehend}
+            onDualCultivate={cult.actions.dualCultivate}
+            onOpenSpots={() => setSpotsOpen(true)}
+            onOpenSeclusion={() => (secluded ? setSubView("abode") : setSeclusionOpen(true))}
+            onOpenMeridians={() => setSubView("meridians")}
+            onOpenArts={cult.onOpenArts}
+          />
+        )}
+
+        {subView === "meridians" && <MeridiansView game={gameState} onOpenAcupoint={cult.actions.openAcupoint} />}
 
         {subView === "walk" && (
           <SpiritWalkPanel
@@ -470,6 +628,22 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           />
         )}
       </FadeSwitch>
+      <SpotSheet
+        open={spotsOpen}
+        onClose={() => setSpotsOpen(false)}
+        game={gameState}
+        onChoose={(id) => {
+          cult.actions.chooseSpot(id);
+          setSpotsOpen(false);
+        }}
+        onAttune={cult.actions.attuneSpot}
+      />
+      <SeclusionSheet
+        open={seclusionOpen}
+        onClose={() => setSeclusionOpen(false)}
+        game={gameState}
+        onStart={cult.actions.startSeclusion}
+      />
     </div>
   );
 };

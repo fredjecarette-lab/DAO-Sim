@@ -1,3 +1,4 @@
+import { formatQi } from "./cultivation/format";
 import React from "react";
 import { Button, InkIcon, Panel, Seal } from "./ui";
 import { AwaySummary } from "../data/awaySummary";
@@ -17,7 +18,8 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
   onCollectMissions,
 }) => {
   const lines: string[] = [];
-  if (summary.qiGained > 0) lines.push(`+${summary.qiGained.toLocaleString()} Qi refined`);
+  if (summary.qiGained > 0) lines.push(`+${formatQi(summary.qiGained)} Qi refined`);
+  (summary.cultivation ?? []).forEach((l) => lines.push(l));
   if (summary.stonesGained > 0)
     lines.push(`+${summary.stonesGained.toLocaleString()} Spirit Stones`);
   summary.finished.forEach((f) => lines.push(`Finished: ${f}`));

@@ -184,7 +184,7 @@ export const CULTIVATION_TUNING = {
   acupointTimeSec: 60,
   acupointTimeGrowth: 1.115,
   /** Qi cost = this share of your current layer's requirement (paid from Qi inside the layer). */
-  acupointLayerShare: 0.35,
+  acupointLayerShare: 0.15,
   /** Old meridian rank → acupoints. */
   acupointsPerOldRank: 3,
 

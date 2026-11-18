@@ -27,6 +27,7 @@ import { LifeSkillsView, LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BagTab } from "./character/BagTab";
 import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
+import { MASTERY_TIERS, masteryTier } from "../data/cultivation/techniques";
 
 /** Element seal glyph + colour for technique cards. */
 const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; tone: "ink" | "jade" | "vermilion" | "gold" }> = {
@@ -230,6 +231,9 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
 
       <Panel>
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
+        <p className="mb-1 text-[11.5px] leading-snug text-ink-3">
+          Mastery grows as you cultivate with an art: {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
+        </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {TECHNIQUES.map((tech) => {
             const isActive = tech.id === game.activeTechniqueId;
@@ -269,11 +273,14 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
                       {tech.breakBonus > 0 ? ` · +${tech.breakBonus}% break` : ""}
                     </div>
                     <p className="mt-1 text-[12px] leading-snug text-ink-2">{tech.desc}</p>
+                    {game.cultivation.roots.some((r) => r.element === (tech.element ?? "Earth").toLowerCase()) && (
+                      <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root: runs faster for you</p>
+                    )}
                     {unlocked && (
                       <div className="mt-1.5">
                         <div className="mb-1 flex justify-between text-[11px] text-ink-3">
                           <span>
-                            Mastery {level}/{TECHNIQUE_MAX_MASTERY} · +{masteryPct}% Qi
+                            Mastery {level}/{TECHNIQUE_MAX_MASTERY} · {masteryTier(level).name} · +{masteryPct}% Qi
                           </span>
                           <span className="tabular-nums">
                             {isMax ? "Perfected" : `${formatDuration(Math.max(0, next - secs))} to next`}

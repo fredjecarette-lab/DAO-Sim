@@ -81,9 +81,21 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "破",
       tone: "gold",
       title: "Breakthrough ready",
-      sub: `Your Qi is full · ascend beyond ${realm.name}`,
+      sub: `Peak layer full · ascend beyond ${realm.name}`,
       cta: "Ascend",
       action: { kind: "breakthrough" },
+    });
+  }
+  // Phase 8: one-time spirit root awakening.
+  if (game.cultivation?.rootChoicePending && game.protagonist.customized) {
+    out.push({
+      id: "spirit_root",
+      glyph: "根",
+      tone: "vermilion",
+      title: "Awaken your Spirit Root",
+      sub: "Choose it, or let fate decide",
+      cta: "Path",
+      action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
   }
   const visitors = game.companions.filter(

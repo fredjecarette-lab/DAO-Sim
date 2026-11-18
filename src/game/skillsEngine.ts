@@ -6,6 +6,7 @@ import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
 import { gainQi, qiFromPct } from "./qi";
 import { pillEffectiveness } from "../data/cultivation/bonuses";
 import { nextFreeAcupoints } from "../data/cultivation/meridians";
+import { spotLock } from "../data/cultivation/spots";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { FORGE_RECIPES, GATHERING_NODES, RESOURCES, SCROLL_RECIPES } from "../data/craftingData";
 import {
@@ -492,7 +493,8 @@ export function equipTool(state: GameState, toolId: string): GameState | null {
 export function chooseMeditationSpot(state: GameState, spotId: string): GameState | null {
   const spot = MEDITATION_SPOTS.find((s) => s.id === spotId);
   if (!spot) return null;
-  if (skillLevel(state, "meditation") < spot.reqLevel || state.realmIndex < spot.reqRealm) return null;
+  // Phase 8: also building / outpost / attunement gates.
+  if (!spotLock(state, spot).ok) return null;
   return {
     ...state,
     lifeSkills: { ...state.lifeSkills, meditationSpot: spotId },

@@ -8,6 +8,8 @@ import { getDish } from "./skills/recipes";
 import { SKILL_DEFS, SKILL_ORDER } from "./skills/skillDefs";
 import { SPIRIT_PETS } from "./skills/milestones";
 import { levelForXp } from "./skills/xp";
+import { layerLabel, layerOf } from "./cultivation/layers";
+import { parseAcupoint } from "./cultivation/meridians";
 
 export interface AwaySummary {
   elapsedText: string;
@@ -26,6 +28,8 @@ export interface AwaySummary {
   skillXp: string[];
   /** Note when blessings ran out of Devotion. */
   blessingsFaded: boolean;
+  /** Phase 8: layers, seclusion result, acupoints, toxicity. */
+  cultivation?: string[];
   /** Things waiting for the player. */
   readyHerbs: number;
   readyMissions: number;
@@ -82,8 +86,36 @@ export function buildAwaySummary(
   newPets.forEach((p) => gains.unshift(`New spirit pet: ${SPIRIT_PETS.find((x) => x.id === p)?.name ?? p}!`));
   const newGear = (after.inventoryGear?.length ?? 0) - (before.inventoryGear?.length ?? 0);
   if (newGear > 0) gains.push(`+${newGear} new gear`);
+  // Phase 8: cultivation lines.
+  const cultivation: string[] = [];
+  const bc = before.cultivation;
+  const ac = after.cultivation;
+  if (bc && ac) {
+    const lb = layerOf(before.realmIndex, before.qi);
+    const la = layerOf(after.realmIndex, after.qi);
+    if (after.realmIndex === before.realmIndex && la > lb) cultivation.push(`Cultivation rose to ${layerLabel(la)} (+${la - lb} layer${la - lb > 1 ? "s" : ""})`);
+    const sr = ac.lastSeclusion;
+    if (sr && sr.endedAt > before.lastTickAt && sr !== bc.lastSeclusion) {
+      cultivation.push(
+        sr.deviated
+          ? `Seclusion broke after ${sr.spentHours}h: Qi deviation, lost ${sr.qiLost.toLocaleString()} Qi and injured`
+          : `Emerged from ${sr.hours}h seclusion: +${sr.qiGained.toLocaleString()} bonus Qi${sr.guardName ? ` (${sr.guardName} kept watch)` : ""}`
+      );
+    } else if (ac.seclusion) {
+      cultivation.push(`Still in seclusion: +${Math.floor(ac.seclusion.bonusQi).toLocaleString()} bonus Qi so far`);
+    }
+    ac.acupoints
+      .filter((id) => !bc.acupoints.includes(id))
+      .forEach((id) => {
+        const p = parseAcupoint(id);
+        if (p) cultivation.push(`Opened the ${p.channel.acupoints[p.index]} acupoint (${p.channel.name})`);
+      });
+    if (bc.toxicity >= 1 && ac.toxicity < bc.toxicity - 1) cultivation.push(`Pill toxicity eased ${Math.round(bc.toxicity)} → ${Math.round(ac.toxicity)}`);
+    if (ac.reserve > bc.reserve + 1) cultivation.push(`Dantian reserve +${Math.floor(ac.reserve - bc.reserve).toLocaleString()} Qi`);
+  }
   return {
     elapsedText,
+    cultivation,
     qiGained: Math.max(0, Math.floor(after.qi - before.qi)),
     stonesGained: Math.max(0, Math.floor(after.stones - before.stones)),
     finished,
@@ -106,6 +138,7 @@ export function buildAwaySummary(
 export function hasAnythingToReport(s: AwaySummary): boolean {
   return (
     s.qiGained > 0 ||
+    (s.cultivation?.length ?? 0) > 0 ||
     s.stonesGained > 0 ||
     s.finished.length > 0 ||
     s.gains.length > 0 ||

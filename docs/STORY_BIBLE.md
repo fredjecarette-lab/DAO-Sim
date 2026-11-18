@@ -48,9 +48,12 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
 
 - **Voice:** wuxia/xianxia prose, vivid but readable. Short paragraphs. Each character has
   a distinct voice (see cast). Wit and menace over purple prose. No modern slang.
-- **Romance:** a deep dating-sim layer, flirtatious and sensual but **never explicit**.
-  Intimate scenes fade to black (`isFadeToBlack`). **Every romanceable character is an adult**
-  (see ages) and consenting; power plays are mutual games, never coercion.
+- **Romance (adult game):** a deep, spicy dating-sim layer. Characters may be openly
+  seductive, teasing, possessive and naughty; banter can be bold and full of innuendo;
+  intimate scenes are steamy — desire, tension, touch, undressing, the morning after — but
+  cut away at the most explicit moment (`isFadeToBlack`) instead of describing sex graphically.
+  **Every romanceable character is an adult** (see ages) and consenting; power plays,
+  dominance games and corruption arcs are mutual and enjoyed, never coercion.
 - **Corruption** means a moral shift (righteous → ruthless/demonic), never abuse. A pure
   maiden "falls" because she *chooses* the player's path, and the text shows her agency.
 - **Male companions** are sworn brothers, rivals, mentors — loyalty and brotherhood, no romance.

@@ -1,6 +1,5 @@
 // All companion story packs, keyed by companion id.
 import type { CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
-import { ECHO_TALKS } from "./echoes";
 import { PAIR_ARCS_A } from "./pairArcsA";
 import { PAIR_ARCS_B } from "./pairArcsB";
 import { PACKS as A } from "./packA";
@@ -21,9 +20,12 @@ export { COURT_SCENES } from "./courtScenes";
  * Authored conversations per companion id, in the order they are offered:
  * past-life echoes (only after a rebirth), her main story, then "life together".
  * The big talk files load in the background after start-up (loadCompanionTalks), so the
- * game opens fast on phones; until then only echoes are known and generic talks play.
+ * game opens fast on phones; until then generic talks play.
  */
-export const COMPANION_TALKS: Record<string, CompanionTalk[]> = { ...ECHO_TALKS };
+export const COMPANION_TALKS: Record<string, CompanionTalk[]> = {};
+/** Samsara echoes (filled by loadCompanionTalks). */
+export const ECHO_ARRIVALS: Record<string, string> = {};
+export const CHAPTER_ECHOES: Record<number, string> = {};
 
 let talksLoading: Promise<void> | null = null;
 export function loadCompanionTalks(): Promise<void> {
@@ -35,7 +37,11 @@ export function loadCompanionTalks(): Promise<void> {
       import("./lifeA"),
       import("./lifeB"),
       import("./lifeC"),
-    ]).then(([a, b, c, la, lb, lc]) => {
+      import("./echoes"),
+    ]).then(([a, b, c, la, lb, lc, e]) => {
+      const ECHO_TALKS = e.ECHO_TALKS;
+      Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
+      Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);
       const main: Record<string, CompanionTalk[]> = { ...a.TALKS, ...b.TALKS, ...c.TALKS };
       const life: Record<string, CompanionTalk[]> = { ...la.LIFE_TALKS, ...lb.LIFE_TALKS, ...lc.LIFE_TALKS };
       const ids = new Set([...Object.keys(main), ...Object.keys(life), ...Object.keys(ECHO_TALKS)]);
@@ -45,7 +51,6 @@ export function loadCompanionTalks(): Promise<void> {
   return talksLoading;
 }
 
-export { ECHO_ARRIVALS, CHAPTER_ECHOES } from "./echoes";
 export const PAIR_ARCS = [...PAIR_ARCS_A, ...PAIR_ARCS_B];
 
 export { REACH_OUTS } from "./reachOuts";

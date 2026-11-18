@@ -2,6 +2,8 @@ import React from "react";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import {
+  getNewItemArt,
+  isLegacyItem,
   getCropIllustration,
   getGearIllustration,
   getPillIllustration,
@@ -11,9 +13,13 @@ import {
 } from "../../data/itemIllustrations";
 import type { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { resourceGlyph } from "../../data/skills/items";
+import { getDish } from "../../data/skills/recipes";
+import { getTool } from "../../data/skills/tools";
+import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { cx } from "./cx";
 
-export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear";
+export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear" | "dish" | "tool" | "pet";
 
 /** Item art lookup: always goes through src/data/itemIllustrations.ts. */
 export function resolveItemArt(kind: ItemKind, key: string): { src?: string; filter?: string } {
@@ -23,13 +29,22 @@ export function resolveItemArt(kind: ItemKind, key: string): { src?: string; fil
       case "seed":
         return { src: getCropIllustration(key as CropKey) };
       case "pill":
+        if (!isLegacyItem("pill", key)) return { src: getNewItemArt("pill", key) };
         return { src: getPillIllustration(key as PillKey), filter: getPillImageFilter(key as PillKey) };
       case "resource": {
+        if (!isLegacyItem("res", key)) return { src: getNewItemArt("res", key) };
         const def = RESOURCES[key as ResourceKey];
         return { src: getResourceIllustration(key as ResourceKey, def?.category) };
       }
       case "scroll":
+        if (!isLegacyItem("scroll", key)) return { src: getNewItemArt("scroll", key) };
         return { src: getScrollIllustration(key as ScrollKey) };
+      case "dish":
+        return { src: getNewItemArt("dish", key) };
+      case "tool":
+        return { src: getNewItemArt("tool", key) };
+      case "pet":
+        return { src: getNewItemArt("pet", key) };
       case "gear":
         return { src: getGearIllustration(key as EquipSlot) };
     }
@@ -46,13 +61,28 @@ const KIND_GLYPH: Record<ItemKind, string> = {
   resource: "材",
   scroll: "符",
   gear: "器",
+  dish: "膳",
+  tool: "具",
+  pet: "靈",
 };
+
+/** Placeholder glyph per item (new materials, dishes, tools, pets have their own). */
+function itemGlyph(kind: ItemKind, key: string): string {
+  if (kind === "resource") return resourceGlyph(key as ResourceKey) ?? KIND_GLYPH.resource;
+  if (kind === "dish") return getDish(key)?.glyph ?? KIND_GLYPH.dish;
+  if (kind === "tool") return getTool(key)?.glyph ?? KIND_GLYPH.tool;
+  if (kind === "pet") return SPIRIT_PETS.find((p) => p.id === key)?.glyph ?? KIND_GLYPH.pet;
+  return KIND_GLYPH[kind];
+}
 
 function itemName(kind: ItemKind, key: string): string {
   if (kind === "crop" || kind === "seed") return CROPS[key as CropKey]?.name ?? key;
   if (kind === "pill") return PILLS.find((p) => p.key === key)?.name ?? key;
   if (kind === "resource") return RESOURCES[key as ResourceKey]?.name ?? key;
   if (kind === "scroll") return SCROLL_RECIPES.find((s) => s.key === key)?.name ?? key;
+  if (kind === "dish") return getDish(key)?.name ?? key;
+  if (kind === "tool") return getTool(key)?.name ?? key;
+  if (kind === "pet") return SPIRIT_PETS.find((p) => p.id === key)?.name ?? key;
   return key;
 }
 
@@ -93,7 +123,7 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   const placeholder = (
     <span className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]">
       <span className="font-seal leading-none text-ink-2/80" style={{ fontSize: size ? Math.round(size * 0.46) : "1.6em" }}>
-        {glyph ?? KIND_GLYPH[kind]}
+        {glyph ?? itemGlyph(kind, itemKey)}
       </span>
     </span>
   );

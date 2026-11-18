@@ -21,8 +21,9 @@ import { CITIES } from "../data/worldData";
 import { SkillTreeCanvas } from "./SkillTreeCanvas";
 import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
 
-const SUB_ORDER = ["hero", "bag", "skills", "arts"];
+const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
+import { LifeSkillsView, LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BagTab } from "./character/BagTab";
 
 /** Element seal glyph + colour for technique cards. */
@@ -41,14 +42,15 @@ function formatDuration(totalSec: number): string {
   return `${s}s`;
 }
 
-export type CharacterSubView = "hero" | "bag" | "skills" | "arts";
+export type CharacterSubView = "hero" | "bag" | "life" | "skills" | "arts";
 
 /** Old sub-view ids (links, tutorial, saves of UI state) → new ones. */
 export function normalizeCharacterSubView(sub?: string): CharacterSubView | null {
   if (!sub) return null;
   if (sub === "profile" || sub === "hero" || sub === "fame") return "hero";
   if (sub === "bag" || sub === "inventory" || sub === "gear") return "bag";
-  if (sub === "skills") return "skills";
+  if (sub === "skills" || sub === "dao") return "skills";
+  if (sub === "life" || sub.startsWith("life:") || sub === "lifeskills") return "life";
   if (sub === "arts" || sub === "techniques") return "arts";
   return null;
 }
@@ -75,6 +77,8 @@ interface CharacterViewProps {
   onTemperMeridian: () => void;
   onUpgradeSkill: (skillId: string) => void;
   onRefineInsight: () => void;
+  /** Phase 7: Life Skills screen. */
+  life: LifeSkillsViewProps;
 }
 
 export const CharacterView: React.FC<CharacterViewProps> = (props) => {
@@ -101,7 +105,8 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
         tabs={[
           { id: "hero", label: "Hero", badge: spareGear || undefined },
           { id: "bag", label: "Bag" },
-          { id: "skills", label: "Skills", badge: game.insightPoints },
+          { id: "life", label: "Life" },
+          { id: "skills", label: "Dao Tree", badge: game.insightPoints },
           { id: "arts", label: "Arts" },
         ]}
       />
@@ -130,8 +135,10 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onConsumePill={props.onConsumePill}
           onUseScroll={props.onUseScroll}
           onJump={props.onJump}
+          lifeActions={props.life.actions}
         />
       )}
+      {subView === "life" && <LifeSkillsView {...props.life} />}
       {subView === "skills" && <SkillsTab {...props} />}
       {subView === "arts" && <ArtsTab {...props} />}
       </FadeSwitch>

@@ -1,0 +1,122 @@
+// Adds up every Phase 7 bonus: timed buffs (dishes / pills / talismans), Dao Rites blessings,
+// the meditation spot, spirit pets, Dao Seals (level 99) and the Inner Arts level bonuses.
+// Pure data: no imports from gameData, so economy code can call it freely.
+
+import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
+import type { BuffEffects } from "../../types/skills";
+import { BLESSINGS, getMeditationSpot } from "./inner";
+import { DAO_SEALS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
+import { SKILL_DEFS } from "./skillDefs";
+import { getTool } from "./tools";
+import { SKILL_TUNING as T } from "./tuning";
+import { levelForXp, masteryLevel } from "./xp";
+
+export type LifeBonuses = Required<Omit<BuffEffects, never>> & {
+  /** Combat max-health multiplier. */
+  hpMult: number;
+  /** Multiplier for technique mastery gain from the meditation spot. */
+  masteryMult: number;
+};
+
+const ZERO: LifeBonuses = {
+  qiMult: 0,
+  tapQiMult: 0,
+  powerMult: 0,
+  gatherSpeed: 0,
+  craftSpeed: 0,
+  skillXp: 0,
+  meditationXp: 0,
+  breakBonus: 0,
+  doubleDrop: 0,
+  injuryReduce: 0,
+  hpMult: 1,
+  masteryMult: 1,
+};
+
+function add(into: LifeBonuses, e: BuffEffects | undefined) {
+  if (!e) return;
+  for (const [k, v] of Object.entries(e) as [keyof BuffEffects, number][]) {
+    if (typeof v === "number") into[k] += v;
+  }
+}
+
+export function skillLevelOf(state: Pick<GameState, "skillXp">, skill: IdleSkillId): number {
+  return levelForXp(state.skillXp?.[skill] ?? 0);
+}
+
+/** Every global bonus from life skills, as of `now`. */
+export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonuses {
+  const out: LifeBonuses = { ...ZERO };
+  const ls = state.lifeSkills;
+  if (!ls) return out;
+
+  ls.buffs.forEach((b) => {
+    if (b.endsAt > now) add(out, b.effects);
+  });
+  ls.activeBlessings.forEach((id) => add(out, BLESSINGS.find((b) => b.id === id)?.effects));
+  const spot = getMeditationSpot(ls.meditationSpot);
+  add(out, spot.effects);
+  if (spot.masteryMult) out.masteryMult = spot.masteryMult;
+  ls.pets.forEach((id) => add(out, SPIRIT_PETS.find((p) => p.id === id)?.effects));
+  (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
+    if (skillLevelOf(state, s) >= T.maxLevel) add(out, DAO_SEALS[s].global);
+  });
+
+  const med = skillLevelOf(state, "meditation");
+  out.qiMult += (med - 1) * T.meditationQiPerLevel;
+  out.tapQiMult += (med - 1) * T.meditationTapPerLevel;
+
+  const temp = skillLevelOf(state, "tempering");
+  out.powerMult += (temp - 1) * T.temperingPowerPerLevel;
+  out.hpMult += (temp - 1) * T.temperingHpPerLevel;
+  out.injuryReduce = Math.min(T.temperingInjuryMax, out.injuryReduce + (temp - 1) * T.temperingInjuryPerLevel);
+  return out;
+}
+
+/** Speed bonus that applies to ONE skill: its Sect building, pet and Dao Seal. (Fraction, 0.1 = +10%.) */
+export function skillOwnSpeed(state: GameState, skill: IdleSkillId): number {
+  const def = SKILL_DEFS[skill];
+  let bonus = 0;
+  if (def.buildingId) bonus += (state.buildings?.[def.buildingId] ?? 0) * T.buildingSkillBonusPerLevel;
+  const pet = SPIRIT_PETS.find((p) => p.skill === skill);
+  if (pet && state.lifeSkills?.pets.includes(pet.id)) bonus += pet.skillSpeed;
+  if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
+  return bonus;
+}
+
+/** Extra XP multiplier for one skill (Dao Seal +10%, meditation buffs). */
+export function skillOwnXpBonus(state: GameState, skill: IdleSkillId, b: LifeBonuses): number {
+  let bonus = b.skillXp;
+  if (skill === "meditation") bonus += b.meditationXp;
+  if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
+  return bonus;
+}
+
+/** Breakdown of what speeds up a gathering location (for the UI and the engine). */
+export function gatherSpeedBreakdown(
+  state: GameState,
+  skill: GatheringSkillId,
+  nodeId: string,
+  globalGatherMult: number,
+  b: LifeBonuses
+) {
+  const tool = getTool(state.lifeSkills?.equippedTools?.[skill]);
+  const mLvl = masteryLevel(state.lifeSkills?.mastery?.[nodeId] ?? 0);
+  const toolSpeed = tool?.speed ?? 0;
+  const masterySpeed = (mLvl - 1) * T.masterySpeedPerLevel;
+  const own = skillOwnSpeed(state, skill);
+  const mult = globalGatherMult * (1 + toolSpeed + masterySpeed + own + b.gatherSpeed);
+  const doubleChance = Math.min(
+    0.9,
+    (tool?.doubleChance ?? 0) + (mLvl - 1) * T.masteryDoublePerLevel + b.doubleDrop
+  );
+  return { mult, toolSpeed, masterySpeed, own, buff: b.gatherSpeed, doubleChance, masteryLevel: mLvl, tool };
+}
+
+/** Speed multiplier for a production skill's jobs (on top of the station building's own speed). */
+export function craftSpeedMult(state: GameState, skill: IdleSkillId, b: LifeBonuses): number {
+  // The station building already speeds its own jobs (timedActions.stationLevelMult); only add pet/seal/buffs here.
+  const def = SKILL_DEFS[skill];
+  const buildingPart = def.buildingId ? (state.buildings?.[def.buildingId] ?? 0) * T.buildingSkillBonusPerLevel : 0;
+  return 1 + Math.max(0, skillOwnSpeed(state, skill) - buildingPart) + b.craftSpeed;
+}

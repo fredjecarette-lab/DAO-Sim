@@ -1,6 +1,7 @@
 // Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
 
+import { SKILL_TUNING } from "./skills/tuning";
 import {
   BUILDINGS,
   CROPS,
@@ -130,6 +131,7 @@ export const BUILDING_SHORT_NAME: Record<string, string> = {
   grand_gate: "Mountain Gate",
   jade_pavilion: "Inner Pavilion",
   shadow_hall: "Shadow Hall",
+  spirit_kitchen: "Spirit Kitchen",
 };
 
 /** Buildings whose activity already works at Lv.0 (shown as "Lv.0", not locked). */
@@ -140,6 +142,7 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
   "talisman_pavilion",
   "spirit_vein",
   "grand_gate",
+  "spirit_kitchen",
 ]);
 
 /** One line on what you do inside each building. */
@@ -155,6 +158,7 @@ export const BUILDING_ACTIVITY: Record<string, string> = {
   grand_gate: "Greet visitors and open the way to stronger realms and groves.",
   jade_pavilion: "Private quarters that deepen companion bonds.",
   shadow_hall: "Informant network that boosts raid spoils and influence.",
+  spirit_kitchen: "Cook spirit dishes from fish, meat and wild herbs. Speeds Cooking and Spirit Fishing.",
 };
 
 // ---------------------------------------------------------------------------
@@ -180,6 +184,7 @@ const UPGRADE_MATERIALS: Record<string, MatLine[]> = {
   grand_gate: [{ res: ORE, base: 3 }, { res: WOOD, base: 3 }],
   artifact_forge: [{ res: ORE, base: 3 }, { res: WOOD, base: 2 }],
   talisman_pavilion: [{ res: WOOD, base: 2 }, { res: ARCANE, base: 2 }],
+  spirit_kitchen: [{ res: WOOD, base: 3 }, { res: ["copper_ore", "cold_iron", "starsteel", "heaven_jade"], base: 2 }],
 };
 
 export function getBuildingUpgradeCost(buildingId: string, currentLevel: number): ItemCost {
@@ -369,24 +374,28 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
   const milestones: BuildingPerk[] = [];
   const add = (level: number, text: string) => milestones.push({ level, text });
 
+  const SKILL_LINE = (names: string) => `Each level: ${names} ${Math.round(SKILL_TUNING.buildingSkillBonusPerLevel * 100)}% faster`;
+  const QUEUE_LINE = `Lv.${SKILL_TUNING.queueBonusLevels.join(" and Lv.")}: +1 queue slot each · each level: +${SKILL_TUNING.batchPerBuildingLevel} per order`;
   switch (buildingId) {
     case "alchemy_hall":
-      perLevel.push(SPEED_LINE);
-      PILLS.forEach((p) => add(p.minAlchemyLevel, `Recipe: ${p.name}`));
+      perLevel.push(SPEED_LINE, QUEUE_LINE, "Formulas unlock with the Alchemy skill (Character › Life)");
+      break;
+    case "spirit_kitchen":
+      perLevel.push(SPEED_LINE, QUEUE_LINE, SKILL_LINE("Spirit Fishing"));
       break;
     case "artifact_forge": {
-      perLevel.push(SPEED_LINE, "Each level: +4% chance of rarer gear");
+      perLevel.push(SPEED_LINE, QUEUE_LINE, "Each level: +4% chance of rarer gear");
       const byLevel = new Map<number, string[]>();
       FORGE_RECIPES.forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
       byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));
       break;
     }
     case "talisman_pavilion":
-      perLevel.push(SPEED_LINE);
+      perLevel.push(SPEED_LINE, QUEUE_LINE);
       SCROLL_RECIPES.forEach((s) => add(s.minWorkshopLevel, `Recipe: ${s.name}`));
       break;
     case "scripture_tower":
-      perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation");
+      perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation", "Each level: Meditation skill XP +3%");
       add(1, "Grand Archive & Art Gallery (Characters, Items, Enemies, Worlds, All Art)");
       LIBRARY_STUDIES.forEach((s) => add(s.minLevel, `Study: ${s.name}`));
       TECHNIQUES.filter((t) => t.unlockTowerLevel > 0).forEach((t) =>
@@ -397,18 +406,18 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       );
       break;
     case "martial_arena":
-      perLevel.push(SPEED_LINE, "Each level: +45 Party Power, expeditions 5% shorter");
+      perLevel.push(SPEED_LINE, "Each level: +45 Party Power, expeditions 5% shorter", SKILL_LINE("Beast Hunting"), "Body Tempering sessions run here (4% faster per level)");
       TRAINING_DRILLS.forEach((d) => add(d.minLevel, `Drill: ${d.name}`));
       break;
     case "herb_terrace":
-      perLevel.push("Each level: crops grow 6% faster, +12% double harvest, +2 crop quality");
+      perLevel.push("Each level: crops grow 6% faster, +12% double harvest, +2 crop quality", SKILL_LINE("Herb Foraging"));
       SOIL_UPGRADES.forEach((u) => add(u.reqTerrace, `Soil upgrade: ${u.label} (plot Lv.${u.level})`));
       break;
     case "spirit_vein":
-      perLevel.push("Each level: +0.45 Spirit Stones/s and +15% passive Qi");
+      perLevel.push("Each level: +0.45 Spirit Stones/s and +15% passive Qi", SKILL_LINE("Mining and Woodcutting"));
       break;
     case "grand_gate": {
-      perLevel.push("Each level: +15% Fame & Dread");
+      perLevel.push("Each level: +15% Fame & Dread", "Each level: +3% Devotion from Dao Rites offerings");
       REALM_TARGETS.forEach((t) => {
         if (t.minGateLevel > 0) add(t.minGateLevel, `Realm raid: ${t.name}`);
       });
@@ -454,6 +463,11 @@ export interface CompanionHallFit {
 }
 
 const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string[]; title: string }> = {
+  spirit_kitchen: {
+    tierS: ["linyue", "waner", "yunxi"],
+    tierA: ["shenlian", "fengzhi"],
+    title: "Spirit Kitchen Steward",
+  },
   herb_terrace: {
     tierS: ["linyue", "xuanji", "yunxi"],
     tierA: ["shenlian", "qingxue"],
@@ -559,6 +573,11 @@ export function getCompanionHallFit(
       gatherSpeedPct = Math.round(8 * scale * decreeMult);
       parts.push(`+${stonesPerSecBonus} Stones/s`, `+${qiBonusPct}% Qi`);
       break;
+    case "spirit_kitchen":
+      gatherSpeedPct = Math.round(6 * scale * decreeMult);
+      qiBonusPct += Math.round(5 * scale);
+      parts.push(`+${gatherSpeedPct}% Gather Speed`, `+${qiBonusPct}% Qi`);
+      break;
     case "herb_terrace":
       growSpeedPct = Math.min(35, Math.round(7 * scale * decreeMult));
       qiBonusPct += Math.round(5 * scale);
@@ -663,6 +682,8 @@ export function computeAllHallMasterBonuses(state: GameState): {
 }
 
 const PETITION_PITCHES: Record<string, string> = {
+  spirit_kitchen:
+    "A sect that eats cold rice cultivates cold Qi. Give me the kitchen and the koi pond, and every disciple will train on a warm spirit meal.",
   herb_terrace:
     "The ancient Spirit Terrace soil is parched and overgrown with weeds. Appoint me to oversee its restoration, and I will coax double harvests from the mountain dew for you.",
   alchemy_hall:

@@ -1,0 +1,105 @@
+// Phase 7: player actions for Life Skills & Inner Arts. Each handler is a thin wrapper
+// around the pure functions in game/skillsEngine.ts.
+
+import type { Dispatch, SetStateAction } from "react";
+import type { GameState, GatheringSkillId } from "../types/game";
+import type { JobStation } from "../data/timedActions";
+import { sound } from "../utils/sound";
+import { finishJob, queueRewardBurst } from "../game/engine";
+import {
+  OfferKind,
+  applyLiveGather,
+  assignOverseer,
+  cancelJob,
+  chooseMeditationSpot,
+  eatDish,
+  equipTool,
+  offerItems,
+  sellItems,
+  setOverseerNode,
+  setProvisionDish,
+  startCraft,
+  startGathering,
+  toggleBlessing,
+} from "../game/skillsEngine";
+import { getTool } from "../data/skills/tools";
+
+export interface LifeSkillActions {
+  startGather: (nodeId: string) => void;
+  stopGather: () => void;
+  /** Live minigame finished: quality 0..1 (only called on success). */
+  liveGather: (quality: number) => void;
+  craft: (station: JobStation, targetId: string, count: number) => void;
+  cancelJob: (jobId: string) => void;
+  equipTool: (toolId: string) => void;
+  buyTool: (toolId: string) => void;
+  assignOverseer: (skill: GatheringSkillId, companionId: string | null) => void;
+  setOverseerNode: (skill: GatheringSkillId, nodeId: string) => void;
+  eatDish: (dishId: string) => void;
+  setProvision: (dishId: string | null) => void;
+  offer: (kind: OfferKind, key: string, qty: number) => void;
+  sell: (kind: OfferKind, key: string, qty: number) => void;
+  chooseSpot: (spotId: string) => void;
+  toggleBlessing: (id: string) => void;
+}
+
+export function useLifeSkillActions(setGame: Dispatch<SetStateAction<GameState>>): LifeSkillActions {
+  /** Runs a pure update; ignores it (keeps state) when the update isn't allowed. */
+  const run = (fn: (g: GameState) => GameState | null, onOk?: () => void) => {
+    setGame((prev) => {
+      const next = fn(prev);
+      if (!next || next === prev) return prev;
+      onOk?.();
+      return next;
+    });
+  };
+
+  return {
+    startGather: (nodeId) => run((g) => startGathering(g, nodeId), () => sound.meditate()),
+    stopGather: () => run((g) => (g.activeTask ? { ...g, activeTask: null } : null)),
+    liveGather: (quality) =>
+      run(
+        (g) => {
+          const res = applyLiveGather(g, quality);
+          if (!res.gains) return null;
+          if (res.gains.stones > 0) queueRewardBurst("stones", res.gains.stones, 0);
+          return res.state;
+        },
+        () => sound.harvest()
+      ),
+    craft: (station, targetId, count) => run((g) => startCraft(g, station, targetId, count), () => sound.meditate()),
+    cancelJob: (jobId) => run((g) => cancelJob(g, jobId, finishJob)),
+    equipTool: (toolId) => run((g) => equipTool(g, toolId), () => sound.harvest()),
+    buyTool: (toolId) =>
+      run(
+        (g) => {
+          const tool = getTool(toolId);
+          if (!tool?.buyPrice || g.stones < tool.buyPrice || g.lifeSkills.toolsOwned.includes(toolId)) return null;
+          const bought: GameState = {
+            ...g,
+            stones: g.stones - tool.buyPrice,
+            lifeSkills: { ...g.lifeSkills, toolsOwned: [...g.lifeSkills.toolsOwned, toolId] },
+            discoveredIds: g.discoveredIds.includes(`tool:${toolId}`) ? g.discoveredIds : [...g.discoveredIds, `tool:${toolId}`],
+          };
+          return equipTool(bought, toolId) ?? bought;
+        },
+        () => sound.harvest()
+      ),
+    assignOverseer: (skill, companionId) => run((g) => assignOverseer(g, skill, companionId), () => sound.harvest()),
+    setOverseerNode: (skill, nodeId) => run((g) => setOverseerNode(g, skill, nodeId)),
+    eatDish: (dishId) => run((g) => eatDish(g, dishId), () => sound.harvest()),
+    setProvision: (dishId) => run((g) => setProvisionDish(g, dishId)),
+    offer: (kind, key, qty) => run((g) => offerItems(g, kind, key, qty), () => sound.meditate()),
+    sell: (kind, key, qty) =>
+      run(
+        (g) => {
+          const next = sellItems(g, kind, key, qty);
+          if (next) queueRewardBurst("stones", Math.round(next.stones - g.stones), 0);
+          return next;
+        },
+        () => sound.harvest()
+      ),
+    chooseSpot: (spotId) => run((g) => chooseMeditationSpot(g, spotId), () => sound.meditate()),
+    toggleBlessing: (id) => run((g) => toggleBlessing(g, id), () => sound.meditate()),
+  };
+}

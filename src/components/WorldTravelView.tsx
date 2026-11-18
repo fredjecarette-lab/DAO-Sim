@@ -1,3 +1,6 @@
+import { offerableRows } from "./skills/InnerArtsPages";
+import { itemSellPrice } from "../game/skillsEngine";
+import type { OfferKind } from "../game/skillsEngine";
 import React, { useEffect, useRef, useState } from "react";
 import {
   CityDef,
@@ -32,6 +35,7 @@ import {
   Seal,
   Stagger,
   cx,
+  FilterChips,
 } from "./ui";
 import type { ItemKind } from "./ui";
 import { About, ArtThumb, LockedList, Tag } from "./world/parts";
@@ -48,11 +52,13 @@ interface WorldTravelViewProps {
   onCompleteSideQuest: (questId: string) => void;
   onToggleRealmOutpost: (realmId: string) => void;
   onVisitDomain: (companionId: string) => void;
+  /** Phase 7: sell surplus items to the city merchant. */
+  onSellItem?: (kind: OfferKind, key: string, qty: number) => void;
 }
 
-type CityTab = "merchant" | "guild" | "npcs";
+type CityTab = "merchant" | "sell" | "guild" | "npcs";
 type RealmTab = "outpost" | "merchant" | "npcs";
-const CITY_TABS: CityTab[] = ["merchant", "guild", "npcs"];
+const CITY_TABS: CityTab[] = ["merchant", "sell", "guild", "npcs"];
 const REALM_TABS: RealmTab[] = ["outpost", "merchant", "npcs"];
 
 /** Plaque positions on the painted map (percent of the map box). */
@@ -70,6 +76,7 @@ const MERCHANT_KIND: Record<MerchantStockItem["kind"], ItemKind> = {
   seed: "seed",
   pill: "pill",
   scroll: "scroll",
+  tool: "tool",
 };
 
 /** Gold travel bar that glides between the 1s ticks. */
@@ -95,6 +102,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   grandGateLevel,
   onStartTravel,
   onBuyMerchantItem,
+  onSellItem,
   onBuyCityRecipe,
   onLearnCityTechnique,
   onCompleteSideQuest,
@@ -191,7 +199,8 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       <p className="-mt-1 mb-2 text-[12px] italic leading-snug text-ink-3">&ldquo;{greeting}&rdquo;</p>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {stock.map((item) => {
-          const canAfford = game.stones >= item.costStones;
+          const owned = item.kind === "tool" && game.lifeSkills.toolsOwned.includes(item.itemKey);
+          const canAfford = game.stones >= item.costStones && !owned;
           return (
             <li key={item.id} className="flex items-center gap-3 py-2.5 last:pb-0">
               <ItemIcon kind={MERCHANT_KIND[item.kind]} itemKey={item.itemKey} size={44} count={item.qty} />
@@ -208,7 +217,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 className="shrink-0 tabular-nums"
                 icon={<InkIcon name="stones" size={14} />}
               >
-                {item.costStones}
+                {owned ? "Owned" : item.costStones}
               </Button>
             </li>
           );
@@ -323,13 +332,15 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           value={cityTab}
           onChange={setCityTab}
           tabs={[
-            { id: "merchant", label: "Merchant" },
+            { id: "merchant", label: "Buy" },
+            { id: "sell", label: "Sell" },
             { id: "guild", label: "Arts" },
             { id: "npcs", label: `People` },
           ]}
         />
         <FadeSwitch switchKey={cityTab} index={CITY_TABS.indexOf(cityTab)}>
           {cityTab === "merchant" && renderMerchant(city.merchantName, city.merchantGreeting, city.merchantStock)}
+          {cityTab === "sell" && <SellPanel game={game} merchantName={city.merchantName} onSell={onSellItem} />}
           {cityTab === "guild" && (
             <Panel>
               <ScrollHeader title="Exclusive arts" />
@@ -742,5 +753,62 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         )}
       </Panel>
     </div>
+  );
+};
+
+// --- Phase 7: sell surplus to city merchants ---------------------------------------------
+
+type SellFilter = "materials" | "herbs" | "dishes" | "pills" | "talismans";
+
+const SellPanel: React.FC<{
+  game: GameState;
+  merchantName: string;
+  onSell?: (kind: OfferKind, key: string, qty: number) => void;
+}> = ({ game, merchantName, onSell }) => {
+  const [filter, setFilter] = useState<SellFilter>("materials");
+  const rows = offerableRows(game, filter);
+  return (
+    <Panel>
+      <ScrollHeader title="Sell surplus" meta={merchantName} />
+      <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">Turn spare materials, herbs, dishes, pills and talismans into Spirit Stones.</p>
+      <FilterChips<SellFilter>
+        label="What to sell"
+        value={filter}
+        onChange={setFilter}
+        options={[
+          { id: "materials", label: "Materials" },
+          { id: "herbs", label: "Herbs" },
+          { id: "dishes", label: "Dishes" },
+          { id: "pills", label: "Pills" },
+          { id: "talismans", label: "Talismans" },
+        ]}
+      />
+      {rows.length === 0 ? (
+        <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing of this kind to sell.</p>
+      ) : (
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {rows.map((r) => {
+            const price = itemSellPrice(r.kind, r.key);
+            return (
+              <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13px] font-semibold text-ink">{r.name}</div>
+                  <div className="text-[11px] tabular-nums text-ink-3">
+                    ×{r.have.toLocaleString()} · {price} stones each
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => onSell?.(r.kind, r.key, 1)} aria-label={`Sell one ${r.name}`}>
+                  1
+                </Button>
+                <Button variant="gold" size="sm" onClick={() => onSell?.(r.kind, r.key, r.have)} aria-label={`Sell all ${r.name} for ${price * r.have} stones`}>
+                  All
+                </Button>
+              </li>
+            );
+          })}
+        </Stagger>
+      )}
+    </Panel>
   );
 };

@@ -7,6 +7,8 @@ import { TimedJob } from "../../data/timedActions";
 import { LIBRARY_STUDIES } from "../../data/sectBuildings";
 import { CropKey, ResourceKey } from "../../types/game";
 import { CraftIngredient, MinigameParams } from "./types";
+import { getTool } from "../../data/skills/tools";
+import { getDish } from "../../data/skills/recipes";
 
 const CROP_ICON: Record<CropKey, string> = { grass: "🌱", lotus: "🪷", orchid: "🥀" };
 const CATEGORY_ICON: Record<string, string> = {
@@ -14,6 +16,10 @@ const CATEGORY_ICON: Record<string, string> = {
   Timber: "🪵",
   Monster: "🦴",
   Arcane: "💠",
+  Herb: "🌿",
+  Fish: "🐟",
+  Meat: "🍖",
+  Treasure: "💎",
 };
 
 const CATALYST: Record<string, CraftIngredient> = {
@@ -21,6 +27,7 @@ const CATALYST: Record<string, CraftIngredient> = {
   forge: { id: "cat_quench", name: "Quench Water", icon: "💧" },
   scribe: { id: "cat_ink", name: "Cinnabar Ink", icon: "🖋️" },
   library: { id: "cat_lamp", name: "Reading Lamp", icon: "🏮" },
+  cooking: { id: "cat_wok", name: "Hot Wok", icon: "🍳" },
 };
 
 const DECOYS: CraftIngredient[] = [
@@ -41,8 +48,12 @@ export function craftParamsForJob(job: TimedJob, difficulty = 0.3): MinigamePara
     Object.keys(def?.recipe ?? {}).forEach((k) =>
       seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] })
     );
+    Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
   } else if (job.station === "forge") {
-    const def = FORGE_RECIPES.find((r) => r.id === job.targetId);
+    const def = FORGE_RECIPES.find((r) => r.id === job.targetId) ?? getTool(job.targetId);
+    Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
+  } else if (job.station === "cooking") {
+    const def = getDish(job.targetId);
     Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
   } else if (job.station === "scribe") {
     const def = SCROLL_RECIPES.find((r) => r.key === job.targetId);

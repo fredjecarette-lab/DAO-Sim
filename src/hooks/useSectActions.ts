@@ -11,6 +11,7 @@ import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDuratio
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
+import { applyConsumableEffect, startCraft, startGathering } from "../game/skillsEngine";
 
 export function useSectActions(
   game: GameState,
@@ -224,35 +225,12 @@ export function useSectActions(
     });
   };
 
-  const handleBrewPill = (type: PillKey) => {
-    const def = PILLS.find((p) => p.key === type);
-    if (!def) return;
+  const handleBrewPill = (type: PillKey, count = 1) => {
     setGame((prev) => {
-      if (stationFull(prev, "alchemy")) return prev;
-      const startAt = nextJobStart(prev, "alchemy");
-      const alchemyLvl = prev.buildings.alchemy_hall ?? 0;
-      if (alchemyLvl < def.minAlchemyLevel) return prev;
-      const entries = Object.entries(def.recipe) as [CropKey, number][];
-      if (!entries.every(([k, req]) => prev.herbs[k] >= req)) return prev;
-
+      const next = startCraft(prev, "alchemy", type, count);
+      if (!next) return prev;
       sound.meditate();
-      const nextHerbs = { ...prev.herbs };
-      for (const [k, req] of entries) {
-        nextHerbs[k] -= req;
-      }
-      const job = createJob(
-        "alchemy",
-        type,
-        def.name,
-        brewDurationMs(def.minAlchemyLevel, alchemyLvl),
-        startAt
-      );
-      return {
-        ...prev,
-        herbs: nextHerbs,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, startAt > Date.now() + 500 ? `Queued ${def.name} in the cauldron.` : `Began refining ${def.name} in the cauldron.`),
-      };
+      return next;
     });
   };
 
@@ -328,6 +306,14 @@ export function useSectActions(
             "Consumed Heaven-Defying Pill (+50% Breakthrough chance & +20% Qi)."
           ),
         };
+      }
+      // Phase 7 pills: effect described in data (PILLS[].effect).
+      const def = PILLS.find((p) => p.key === type);
+      if (def?.effect) {
+        if (def.effect.qiPctOfMax) queueRewardBurst("qi", Math.ceil(r.maxQi * def.effect.qiPctOfMax), 0);
+        if (def.effect.insight) queueRewardBurst("insight", def.effect.insight, 100);
+        const applied = applyConsumableEffect({ ...prev, pills: nextPills }, def.effect, "pill", def.key, def.name);
+        return { ...applied, log: appendLog(applied.log, applied.day, `Consumed ${def.name}.`) };
       }
       return prev;
     });
@@ -427,14 +413,12 @@ export function useSectActions(
   };
 
   const handleStartGather = (nodeId: string) => {
-    const node = GATHERING_NODES.find((n) => n.id === nodeId);
-    if (!node) return;
-    sound.meditate();
-    setGame((prev) => ({
-      ...prev,
-      activeTask: { kind: "gather", nodeId, progressMs: 0 },
-      log: appendLog(prev.log, prev.day, `Started idle gathering at ${node.name}.`),
-    }));
+    setGame((prev) => {
+      const next = startGathering(prev, nodeId);
+      if (!next) return prev;
+      sound.meditate();
+      return next;
+    });
   };
 
   const handleStopGather = () => {
@@ -466,45 +450,12 @@ export function useSectActions(
     });
   };
 
-  const handleForgeItem = (recipeId: string) => {
-    const recipe = FORGE_RECIPES.find((r) => r.id === recipeId);
-    if (!recipe) return;
+  const handleForgeItem = (recipeId: string, count = 1) => {
     setGame((prev) => {
-      if (stationFull(prev, "forge")) return prev;
-      const startAt = nextJobStart(prev, "forge");
-      if (recipe.cityExclusive && !prev.unlockedRecipes.includes(recipe.id)) {
-        return prev;
-      }
-      const forgeLvl = prev.buildings.artifact_forge ?? 0;
-      const skillLvl = getIdleSkillLevel(prev.skillXp.forging ?? 0);
-      if (forgeLvl < recipe.minForgeLevel || skillLvl < recipe.reqSkillLevel) {
-        return prev;
-      }
-      if (prev.stones < recipe.costStones) return prev;
-      const hasMats = Object.entries(recipe.materials).every(
-        ([k, amt]) => (prev.resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-      );
-      if (!hasMats) return prev;
-
-      const nextResources = { ...prev.resources };
-      Object.entries(recipe.materials).forEach(([k, amt]) => {
-        nextResources[k as ResourceKey] -= amt ?? 0;
-      });
+      const next = startCraft(prev, "forge", recipeId, count);
+      if (!next) return prev;
       sound.meditate();
-      const job = createJob(
-        "forge",
-        recipe.id,
-        recipe.name,
-        forgeDurationMs(recipe.minForgeLevel, forgeLvl),
-        startAt
-      );
-      return {
-        ...prev,
-        stones: prev.stones - recipe.costStones,
-        resources: nextResources,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(prev.log, prev.day, `The forge fires roar: crafting ${recipe.name}.`),
-      };
+      return next;
     });
   };
 
@@ -640,49 +591,12 @@ export function useSectActions(
     });
   };
 
-  const handleScribeScroll = (key: ScrollKey) => {
-    const recipe = SCROLL_RECIPES.find((s) => s.key === key);
-    if (!recipe) return;
+  const handleScribeScroll = (key: ScrollKey, count = 1) => {
     setGame((prev) => {
-      if (stationFull(prev, "scribe")) return prev;
-      const startAt = nextJobStart(prev, "scribe");
-      const workshopLvl = prev.buildings.talisman_pavilion ?? 0;
-      const skillLvl = getIdleSkillLevel(prev.skillXp.scribing ?? 0);
-      if (workshopLvl < recipe.minWorkshopLevel || skillLvl < recipe.reqSkillLevel) {
-        return prev;
-      }
-      if (prev.stones < recipe.costStones) return prev;
-      const hasMats = Object.entries(recipe.materials).every(
-        ([k, amt]) => (prev.resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-      );
-      if (!hasMats) return prev;
-
-      const saveMats = Math.random() < workshopLvl * 0.05;
-      const nextResources = { ...prev.resources };
-      if (!saveMats) {
-        Object.entries(recipe.materials).forEach(([k, amt]) => {
-          nextResources[k as ResourceKey] -= amt ?? 0;
-        });
-      }
+      const next = startCraft(prev, "scribe", key, count);
+      if (!next) return prev;
       sound.meditate();
-      const job = createJob(
-        "scribe",
-        key,
-        recipe.name,
-        scribeDurationMs(recipe.minWorkshopLevel, workshopLvl),
-        startAt
-      );
-      return {
-        ...prev,
-        stones: prev.stones - recipe.costStones,
-        resources: nextResources,
-        jobs: [...(prev.jobs ?? []), job],
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Began scribing ${recipe.name}${saveMats ? " (Materials Preserved!)" : ""}.`
-        ),
-      };
+      return next;
     });
   };
 
@@ -749,6 +663,19 @@ export function useSectActions(
             `Bestowed Dao-Heart Manual on ${target.name} (+1 Level, +6 Affection, +5 Trust).`
           ),
         };
+      }
+      // Phase 7 talismans: effect described in data (SCROLL_RECIPES[].effect).
+      const def = SCROLL_RECIPES.find((x) => x.key === key);
+      if (def?.effect) {
+        const applied = applyConsumableEffect(
+          { ...prev, scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) - 1 } },
+          def.effect,
+          "scroll",
+          def.key,
+          def.name
+        );
+        if (def.effect.insight) queueRewardBurst("insight", def.effect.insight, 100);
+        return { ...applied, log: appendLog(applied.log, applied.day, `Used ${def.name}.`) };
       }
       return prev;
     });

@@ -1,5 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BUILDINGS } from "../data/gameData";
+import { ProductionStation } from "./skills/ProductionStation";
+import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
+import type { IdleSkillId } from "../types/game";
 import {
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
@@ -66,7 +69,8 @@ export type SectSubView =
   | "training"
   | "gate"
   | "pavilion"
-  | "shadow";
+  | "shadow"
+  | "kitchen";
 
 /** Which building each screen belongs to ("compendium" opens the Library's Codex tab). */
 const SCREEN_BUILDING: Record<Exclude<SectSubView, "city">, string> = {
@@ -81,6 +85,7 @@ const SCREEN_BUILDING: Record<Exclude<SectSubView, "city">, string> = {
   gate: "grand_gate",
   pavilion: "jade_pavilion",
   shadow: "shadow_hall",
+  kitchen: "spirit_kitchen",
 };
 
 export const BUILDING_SCREEN: Record<string, SectSubView> = {
@@ -94,6 +99,7 @@ export const BUILDING_SCREEN: Record<string, SectSubView> = {
   grand_gate: "gate",
   jade_pavilion: "pavilion",
   shadow_hall: "shadow",
+  spirit_kitchen: "kitchen",
 };
 
 /** Tabs inside each building screen: its activity first, Upgrades last. */
@@ -115,6 +121,7 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   grand_gate: [{ id: "gate", label: "Gate" }],
   jade_pavilion: [{ id: "sanctuary", label: "Sanctuary" }],
   shadow_hall: [{ id: "network", label: "Network" }],
+  spirit_kitchen: [{ id: "cook", label: "Cook" }],
 };
 
 /** Station that runs inside each building (for the "working" state on the hall list). */
@@ -124,9 +131,14 @@ const STATION_OF: Record<string, JobStation> = {
   talisman_pavilion: "scribe",
   scripture_tower: "library",
   martial_arena: "training",
+  spirit_kitchen: "cooking",
 };
 
 interface SectAndAlchemyViewProps {
+  /** Phase 7: life-skill actions (crafting queues with batches, cancel, cooking…). */
+  lifeActions: LifeSkillActions;
+  /** Opens a skill in Character › Life. */
+  onOpenLifeSkill: (skill: IdleSkillId) => void;
   game: GameState;
   playerPower: number;
   stones: number;
@@ -536,6 +548,8 @@ const BuildingScreen: React.FC<
   onOpenExpeditions,
   onSeekRumor,
   onOpenCompanionChat,
+  lifeActions,
+  onOpenLifeSkill,
   buildingId,
   initialTab,
   onBack,
@@ -582,6 +596,21 @@ const BuildingScreen: React.FC<
     />
   );
 
+  const productionStation = (station: JobStation) => (
+    <ProductionStation
+      game={game}
+      station={station}
+      playerPower={playerPower}
+      actions={lifeActions}
+      onFocusJob={onFocusJob}
+      onConsumePill={onConsumePill}
+      onUseUtilityScroll={onUseUtilityScroll}
+      onDeliverCommission={onAdvanceCompanionBondQuest}
+      onManageGear={onManageGear}
+      onOpenUpgrades={openUpgrades}
+    />
+  );
+
   const content = (() => {
     if (tab === "upgrades") {
       return (
@@ -617,21 +646,7 @@ const BuildingScreen: React.FC<
           />
         );
       case "alchemy_hall":
-        return (
-          <div className="space-y-3">
-            {stationCard("alchemy", "Brew a pill below. It finishes while you're away.")}
-            <AlchemyPanel
-              pills={pills}
-              herbs={herbs}
-              alchemyLevel={buildings.alchemy_hall ?? 0}
-              busy={stationIsFull("alchemy")}
-              commissions={commissionsFor("alchemy")}
-              onBrewPill={onBrewPill}
-              onConsumePill={onConsumePill}
-              onDeliver={onAdvanceCompanionBondQuest}
-            />
-          </div>
-        );
+        return productionStation("alchemy");
       case "spirit_vein":
         return (
           <GatherPanel
@@ -646,46 +661,27 @@ const BuildingScreen: React.FC<
             onStartGather={onStartGather}
             onStopGather={onStopGather}
             onAssignSteward={onAssignSteward}
+            onOpenSkill={onOpenLifeSkill}
+            game={game}
           />
         );
       case "artifact_forge":
-        return (
-          <div className="space-y-3">
-            {stationCard("forge", "Choose a blueprint below. It finishes while you're away.")}
-            <ForgePanel
-              busy={stationIsFull("forge")}
-              stones={stones}
-              forgeBuildingLevel={buildings.artifact_forge ?? 0}
-              skillXp={game.skillXp}
-              resources={game.resources}
-              gearCount={game.inventoryGear.length}
-              stewardActive={Boolean(game.stewards.workshop)}
-              unlockedRecipes={game.unlockedRecipes}
-              commissions={commissionsFor("forge")}
-              onFulfillCommission={onAdvanceCompanionBondQuest}
-              onUpgradeForgeHouse={openUpgrades}
-              onForgeItem={onForgeItem}
-              onManageGear={onManageGear}
-            />
-          </div>
-        );
+        return productionStation("forge");
       case "talisman_pavilion":
+        return productionStation("scribe");
+      case "spirit_kitchen":
         return (
           <div className="space-y-3">
-            {stationCard("scribe", "Scribe a talisman below. It finishes while you're away.")}
-            <ScrollsPanel
-              busy={stationIsFull("scribe")}
-              stones={stones}
-              workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
-              skillXp={game.skillXp}
-              resources={game.resources}
-              scrolls={game.scrolls}
-              companions={companions}
-              commissions={commissionsFor("scrolls")}
-              onFulfillCommission={onAdvanceCompanionBondQuest}
-              onScribeScroll={onScribeScroll}
-              onUseUtilityScroll={onUseUtilityScroll}
-            />
+            <Panel padding="sm" className="flex items-center gap-3">
+              <Seal glyph="漁" tone="ink" size={30} />
+              <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
+                Each Kitchen level speeds Cooking and Spirit Fishing. Catch fish in Character › Life.
+              </p>
+              <Button variant="quiet" size="sm" onClick={() => onOpenLifeSkill("fishing")}>
+                Fish ›
+              </Button>
+            </Panel>
+            {productionStation("cooking")}
           </div>
         );
       case "scripture_tower":
@@ -817,7 +813,6 @@ const BuildingScreen: React.FC<
         value={tab}
         onChange={setTab}
         tabTutorialPrefix={`building-tab-${buildingId}`}
-        className="!mb-0"
       />
 
       <FadeSwitch switchKey={tab} index={tabIndex}>

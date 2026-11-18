@@ -1,0 +1,343 @@
+// A gathering skill: locations (idle action + live minigame), tools, overseer.
+
+import React, { useMemo, useState } from "react";
+import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
+import { REALMS, calculateEconomyRates } from "../../data/gameData";
+import { RESOURCES } from "../../data/craftingData";
+import { CROPS } from "../../data/gameData";
+import { nodesForSkill, RARE_FIND } from "../../data/skills/nodes";
+import { gatherSpeedBreakdown } from "../../data/skills/bonuses";
+import { masteryProgress } from "../../data/skills/xp";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import { SKILL_TUNING } from "../../data/skills/tuning";
+import { TOOLS, getTool } from "../../data/skills/tools";
+import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
+import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
+import { useNow } from "../JobProgressCard";
+import { DaoImg } from "../DaoImg";
+import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { MetaLine, fmtSec } from "./skillUi";
+
+export type GatherTab = "locations" | "tools" | "overseer";
+
+interface Props {
+  game: GameState;
+  skill: GatheringSkillId;
+  tab: GatherTab;
+  actions: LifeSkillActions;
+  onPlayLive: (skill: GatheringSkillId) => void;
+  onOpenSkill: (skill: "forging") => void;
+}
+
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+/** Small drop icons with chances. */
+const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
+  const items: { key: string; kind: "resource" | "crop" | "seed" | "stones"; label: string; chance: number }[] = [
+    { key: node.primaryDrop.key, kind: "resource", label: RESOURCES[node.primaryDrop.key]?.name ?? node.primaryDrop.key, chance: 1 },
+  ];
+  if (node.bonusDrop) items.push({ key: node.bonusDrop.key, kind: "resource", label: RESOURCES[node.bonusDrop.key]?.name ?? "", chance: node.bonusDrop.chance });
+  node.extraDrops?.forEach((d) => {
+    if (d.kind === "stones") items.push({ key: "stones", kind: "stones", label: "Spirit Stones", chance: d.chance });
+    else if (d.kind === "seed" || d.kind === "herb")
+      items.push({ key: d.key as string, kind: d.kind === "seed" ? "seed" : "crop", label: `${CROPS[d.key as keyof typeof CROPS]?.name ?? d.key}${d.kind === "seed" ? " seed" : ""}`, chance: d.chance });
+    else items.push({ key: d.key as string, kind: "resource", label: RESOURCES[d.key as ResourceKey]?.name ?? "", chance: d.chance });
+  });
+  const rare = RARE_FIND[node.skill].key;
+  return (
+    <div className="flex flex-wrap items-center gap-1">
+      {items.map((it) => (
+        <span
+          key={`${it.kind}-${it.key}`}
+          title={`${it.label} ${it.chance >= 1 ? "" : pct(it.chance)}`}
+          className="inline-flex h-7 items-center gap-1 rounded-full border border-ink-2/20 bg-paper-4 pl-[3px] pr-2 text-[11px] font-semibold tabular-nums text-ink-2"
+        >
+          {it.kind === "stones" ? (
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[radial-gradient(circle_at_40%_35%,#f3dc9c,#b0832b)] text-[#5a3d0c]">
+              <InkIcon name="stones" size={14} />
+            </span>
+          ) : (
+            <ItemIcon kind={it.kind === "seed" ? "seed" : it.kind} itemKey={it.key} size={20} className="rounded-full" />
+          )}
+          <span className="sr-only">{it.label}</span>
+          {it.chance >= 1 ? "" : pct(it.chance)}
+        </span>
+      ))}
+      <span title={`Rare: ${RESOURCES[rare]?.name}`} className="inline-flex h-7 items-center gap-1 rounded-full border border-gold/40 bg-[#f9efdc] pl-[3px] pr-2 text-[11px] font-semibold text-gold">
+        <ItemIcon kind="resource" itemKey={rare} size={20} className="rounded-full" />
+        <span className="sr-only">{RESOURCES[rare]?.name}</span>
+        rare
+      </span>
+    </div>
+  );
+};
+
+export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill }) => {
+  const now = useNow(250);
+  const def = SKILL_DEFS[skill];
+  const rates = useMemo(() => calculateEconomyRates(game), [game]);
+  const nodes = nodesForSkill(skill);
+  const level = skillLevel(game, skill);
+  const activeNode = game.activeTask ? nodes.find((n) => n.id === game.activeTask?.nodeId) ?? null : null;
+  const otherActive = game.activeTask && !activeNode ? game.activeTask.nodeId : null;
+
+  if (tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
+  if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
+
+  const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);
+  const active = activeNode ? speedOf(activeNode) : null;
+  const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
+  const progress =
+    activeNode && game.activeTask
+      ? Math.min(1, (game.activeTask.progressMs + Math.max(0, now - game.lastTickAt)) / activeMs)
+      : 0;
+
+  return (
+    <div className="space-y-3">
+      {activeNode && active ? (
+        <Panel animate data-tutorial="life-active-node">
+          <div className="flex items-center gap-3">
+            <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
+            <div className="min-w-0 flex-1">
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb} · idle</div>
+              <div className="truncate text-[15px] font-bold leading-tight text-ink">{activeNode.name}</div>
+              <div className="text-[11.5px] tabular-nums text-ink-3">
+                {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
+              </div>
+            </div>
+          </div>
+          <ProgressBar className="mt-2.5" value={progress} label={`${activeNode.name} progress`} />
+          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+            Keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h).
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
+              Play live
+            </Button>
+            <Button variant="ghost" onClick={actions.stopGather}>
+              Stop
+            </Button>
+          </div>
+          <p className="mt-1.5 text-center text-[11px] text-ink-3">
+            Live: a short minigame. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
+            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
+          </p>
+        </Panel>
+      ) : (
+        <Panel padding="sm" className="flex items-center gap-3">
+          <Seal glyph={def.glyph} tone="muted" size={30} />
+          <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
+            {otherActive
+              ? "You are gathering somewhere else. Starting here switches your one idle action."
+              : "Pick a location to start. You can run one gathering action at a time."}
+          </p>
+        </Panel>
+      )}
+
+      <Panel>
+        <ScrollHeader title="Locations" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {nodes.map((node) => {
+            const open = canUseNode(game, node);
+            const sp = speedOf(node);
+            const m = masteryProgress(game.lifeSkills.mastery[node.id] ?? 0);
+            const isActive = activeNode?.id === node.id;
+            const realmLocked = game.realmIndex < (node.reqRealm ?? 0);
+            return (
+              <li key={node.id} className={cx("py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
+                <div className="flex items-start gap-3">
+                  <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{node.name}</span>
+                      {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+                    </div>
+                    <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), `+${node.xp} XP`]} />
+                    <p className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">{node.desc}</p>
+                  </div>
+                </div>
+                <div className="mt-1.5">
+                  <DropRow node={node} />
+                </div>
+                {open ? (
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex justify-between text-[11px] text-ink-3">
+                        <span>
+                          Mastery {m.level}/{SKILL_TUNING.masteryMaxLevel}
+                          {sp.doubleChance > 0 ? ` · ${pct(sp.doubleChance)} double` : ""}
+                        </span>
+                        {m.level < SKILL_TUNING.masteryMaxLevel && <span className="tabular-nums">{m.toNext} to next</span>}
+                      </div>
+                      <ProgressBar size="sm" tone="gold" value={m.pct / 100} label={`${node.name} mastery`} />
+                    </div>
+                    {isActive ? (
+                      <Button variant="ghost" size="sm" onClick={actions.stopGather}>
+                        Stop
+                      </Button>
+                    ) : (
+                      <Button variant="jade" size="sm" onClick={() => actions.startGather(node.id)} data-tutorial={`life-start-${node.id}`}>
+                        Start
+                      </Button>
+                    )}
+                  </div>
+                ) : (
+                  <p className="mt-1.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
+                    <InkIcon name="lock" size={12} />
+                    Needs {def.name} Lv.{node.reqLevel}
+                    {realmLocked ? ` and ${REALMS[node.reqRealm ?? 0]?.name}` : ""}
+                    {level < node.reqLevel ? ` (you: Lv.${level})` : ""}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </Stagger>
+        <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] leading-snug text-ink-3">
+          Mastery: every level makes that location {pct(SKILL_TUNING.masterySpeedPerLevel)} faster and adds {pct(SKILL_TUNING.masteryDoublePerLevel)} double-drop chance.
+          Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 to every main drop. Mastery {SKILL_TUNING.masteryRareLevel}: rare finds twice as often.
+        </p>
+      </Panel>
+    </div>
+  );
+};
+
+const ToolsTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: LifeSkillActions; onOpenForge: () => void }> = ({
+  game,
+  skill,
+  actions,
+  onOpenForge,
+}) => {
+  const tools = TOOLS.filter((t) => t.skill === skill);
+  const equipped = getTool(game.lifeSkills.equippedTools[skill]);
+  const level = skillLevel(game, skill);
+  return (
+    <Panel animate>
+      <ScrollHeader title="Tools" meta={equipped ? equipped.name : "None equipped"} />
+      <p className="mb-2 text-[12px] leading-snug text-ink-3">
+        Forge tools at the Artifact Forge (Tools tab). City merchants sell the first two tiers. Better tools gather faster and double drops more often.
+      </p>
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+        {tools.map((t) => {
+          const owned = game.lifeSkills.toolsOwned.includes(t.id);
+          const isEq = equipped?.id === t.id;
+          const canWield = level >= t.reqSkill;
+          return (
+            <li key={t.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+              <ItemIcon kind="tool" itemKey={t.id} size={44} marker={isEq ? <Seal glyph="裝" tone="jade" size={16} /> : undefined} />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[13.5px] font-bold text-ink">{t.name}</div>
+                <div className="text-[11.5px] text-ink-3">
+                  +{pct(t.speed)} speed{t.doubleChance ? ` · +${pct(t.doubleChance)} double` : ""} · wield Lv.{t.reqSkill}
+                </div>
+              </div>
+              {isEq ? (
+                <span className="shrink-0 text-[11.5px] font-bold text-jade">Equipped</span>
+              ) : owned ? (
+                <Button variant="jade" size="sm" disabled={!canWield} onClick={() => actions.equipTool(t.id)}>
+                  {canWield ? "Equip" : `Lv.${t.reqSkill}`}
+                </Button>
+              ) : (
+                <Button variant="ghost" size="sm" onClick={onOpenForge}>
+                  Forge ›
+                </Button>
+              )}
+            </li>
+          );
+        })}
+      </Stagger>
+    </Panel>
+  );
+};
+
+const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: LifeSkillActions }> = ({ game, skill, actions }) => {
+  const slot = game.lifeSkills.overseers[skill];
+  const comp = slot ? game.companions.find((c) => c.id === slot.companionId) : null;
+  const nodes = nodesForSkill(skill).filter((n) => canUseNode(game, n));
+  const busyIds = new Set<string>([
+    ...Object.values(game.lifeSkills.overseers).map((s) => s?.companionId ?? ""),
+    ...Object.values(game.stewards).filter(Boolean) as string[],
+  ]);
+  const roster = game.companions.filter((c) => c.recruited && !c.staysInDomain);
+  const [picking, setPicking] = useState(false);
+  return (
+    <div className="space-y-3">
+      <Panel animate>
+        <ScrollHeader title="Overseer" meta={comp ? `${Math.round(overseerSpeed(comp.level) * 100)}% of your speed` : undefined} />
+        <p className="mb-2 text-[12px] leading-snug text-ink-3">
+          A companion can work one location for you in the background (also offline) while you do something else. Overseers bring
+          back materials but no XP. Higher-level companions work faster.
+        </p>
+        {comp && slot ? (
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <DaoImg src={comp.portraitUrl} alt="" className="h-11 w-11 shrink-0 rounded-full border border-gold object-cover object-top" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[13.5px] font-bold text-ink">{comp.name}</div>
+                <div className="text-[11.5px] text-ink-3">Lv.{comp.level}</div>
+              </div>
+              <Button variant="ghost" size="sm" onClick={() => setPicking((p) => !p)}>
+                Change
+              </Button>
+              <Button variant="quiet" size="sm" onClick={() => actions.assignOverseer(skill, null)}>
+                Dismiss
+              </Button>
+            </div>
+            <label className="block text-[12px] font-semibold text-ink-2" htmlFor={`overseer-node-${skill}`}>
+              Works at
+            </label>
+            <select
+              id={`overseer-node-${skill}`}
+              value={slot.nodeId}
+              onChange={(e) => actions.setOverseerNode(skill, e.target.value)}
+              className="min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
+            >
+              {nodes.map((n) => (
+                <option key={n.id} value={n.id}>
+                  {n.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : roster.length === 0 ? (
+          <EmptyState glyph="監" title="No companions yet" body="Recruit companions at the Mountain Gate, then appoint one here." />
+        ) : (
+          <Button variant="gold" block onClick={() => setPicking((p) => !p)}>
+            {picking ? "Close" : "Appoint an overseer"}
+          </Button>
+        )}
+      </Panel>
+      {picking && roster.length > 0 && (
+        <Panel>
+          <ScrollHeader title="Choose a companion" />
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {roster.map((c) => {
+              const elsewhere = busyIds.has(c.id) && c.id !== comp?.id;
+              return (
+                <li key={c.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
+                  <DaoImg src={c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-ink-2/30 object-cover object-top" />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[13px] font-semibold text-ink">{c.name}</div>
+                    <div className="text-[11.5px] text-ink-3">
+                      Lv.{c.level} · {Math.round(overseerSpeed(c.level) * 100)}% speed{elsewhere ? " · has another post" : ""}
+                    </div>
+                  </div>
+                  <Button
+                    variant="jade"
+                    size="sm"
+                    onClick={() => {
+                      actions.assignOverseer(skill, c.id);
+                      setPicking(false);
+                    }}
+                  >
+                    Appoint
+                  </Button>
+                </li>
+              );
+            })}
+          </Stagger>
+        </Panel>
+      )}
+    </div>
+  );
+};

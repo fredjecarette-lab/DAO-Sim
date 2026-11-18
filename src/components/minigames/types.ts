@@ -3,7 +3,17 @@
 //   2. Register it in MINIGAMES (registry.ts) under a new id.
 //   3. Open it via <MinigameHost id="your-id" ... /> from any screen.
 
-export type MinigameId = "cultivate" | "craft" | "garden" | "build" | "tribulation";
+export type MinigameId =
+  | "cultivate"
+  | "craft"
+  | "garden"
+  | "build"
+  | "tribulation"
+  | "mine"
+  | "chop"
+  | "forage"
+  | "fish"
+  | "hunt";
 
 export interface MinigameResult {
   success: boolean;

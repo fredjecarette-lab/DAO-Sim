@@ -4,6 +4,10 @@ import { GameState, CropKey, PillKey, ResourceKey, ScrollKey } from "../types/ga
 import { CROPS, PILLS } from "./gameData";
 import { RESOURCES, SCROLL_RECIPES } from "./craftingData";
 import { getLocationDisplayName } from "./worldData";
+import { getDish } from "./skills/recipes";
+import { SKILL_DEFS, SKILL_ORDER } from "./skills/skillDefs";
+import { SPIRIT_PETS } from "./skills/milestones";
+import { levelForXp } from "./skills/xp";
 
 export interface AwaySummary {
   elapsedText: string;
@@ -16,6 +20,12 @@ export interface AwaySummary {
   combatSummary?: string;
   arrivedAt?: string;
   injuryHealed: boolean;
+  /** Skill level-ups, e.g. "Mining Lv.12 → 15". */
+  skillLevels: string[];
+  /** Skill XP earned per skill (for skills without a level-up), e.g. "+1,240 Mining XP". */
+  skillXp: string[];
+  /** Note when blessings ran out of Devotion. */
+  blessingsFaded: boolean;
   /** Things waiting for the player. */
   readyHerbs: number;
   readyMissions: number;
@@ -54,6 +64,22 @@ export function buildAwaySummary(
     ),
     ...diffLines<ResourceKey>(before.resources, after.resources, (k) => RESOURCES[k]?.name ?? k),
   ];
+  gains.push(
+    ...diffLines<string>(before.lifeSkills?.dishes, after.lifeSkills?.dishes, (k) => getDish(k)?.name ?? k)
+  );
+  const skillLevels: string[] = [];
+  const skillXp: string[] = [];
+  SKILL_ORDER.forEach((sk) => {
+    const a = before.skillXp?.[sk] ?? 0;
+    const b = after.skillXp?.[sk] ?? 0;
+    if (b <= a) return;
+    const la = levelForXp(a);
+    const lb = levelForXp(b);
+    if (lb > la) skillLevels.push(`${SKILL_DEFS[sk].name} Lv.${la} → ${lb}`);
+    else skillXp.push(`+${Math.floor(b - a).toLocaleString()} ${SKILL_DEFS[sk].name} XP`);
+  });
+  const newPets = (after.lifeSkills?.pets ?? []).filter((p) => !(before.lifeSkills?.pets ?? []).includes(p));
+  newPets.forEach((p) => gains.unshift(`New spirit pet: ${SPIRIT_PETS.find((x) => x.id === p)?.name ?? p}!`));
   const newGear = (after.inventoryGear?.length ?? 0) - (before.inventoryGear?.length ?? 0);
   if (newGear > 0) gains.push(`+${newGear} new gear`);
   return {
@@ -68,6 +94,10 @@ export function buildAwaySummary(
         ? getLocationDisplayName(after.currentLocationId)
         : undefined,
     injuryHealed: (before.injuryUntil ?? 0) > before.lastTickAt && (before.injuryUntil ?? 0) <= now,
+    skillLevels,
+    skillXp,
+    blessingsFaded:
+      (before.lifeSkills?.activeBlessings?.length ?? 0) > 0 && (after.lifeSkills?.activeBlessings?.length ?? 0) === 0,
     readyHerbs: after.plots.filter((p) => p.crop && p.endTime <= now).length,
     readyMissions: (after.activeMissions ?? []).filter((m) => m.endTime <= now).length,
   };
@@ -79,6 +109,8 @@ export function hasAnythingToReport(s: AwaySummary): boolean {
     s.stonesGained > 0 ||
     s.finished.length > 0 ||
     s.gains.length > 0 ||
+    s.skillLevels.length > 0 ||
+    s.skillXp.length > 0 ||
     Boolean(s.combatSummary) ||
     Boolean(s.arrivedAt) ||
     s.readyHerbs > 0 ||

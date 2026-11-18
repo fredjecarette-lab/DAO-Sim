@@ -5,7 +5,7 @@ import {
   LoreCategoryId,
   buildLoreArchiveEntries,
 } from "../data/loreArchive";
-import { TOTAL_COMPENDIUM_TARGETS, getCompendiumMilestones } from "../data/craftingData";
+import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../data/craftingData";
 import { GameState } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import {
@@ -104,7 +104,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   }, [initialCategory]);
 
   const allEntries = useMemo(() => buildLoreArchiveEntries(game), [game]);
-  const milestone = getCompendiumMilestones(game.discoveredIds.length);
+  const milestone = getCompendiumMilestones(compendiumCount(game.discoveredIds));
   const canSamsara = game.realmIndex >= 7;
 
   const categoryMeta =
@@ -279,7 +279,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         <Panel>
           <ScrollHeader
             title="Archive Pavilion"
-            meta={`${game.discoveredIds.length}/${TOTAL_COMPENDIUM_TARGETS}`}
+            meta={`${compendiumCount(game.discoveredIds)}/${TOTAL_COMPENDIUM_TARGETS}`}
             right={
               <span className="text-[11.5px] font-semibold text-jade">
                 +{Math.round((milestone.powerMult - 1) * 100)}% Power &amp; Qi

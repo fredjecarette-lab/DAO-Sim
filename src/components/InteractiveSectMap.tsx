@@ -135,6 +135,7 @@ const BUILDING_COORDS: Record<string, { xPct: number; yPct: number }> = {
   martial_arena: { xPct: 20, yPct: 81 },
   grand_gate: { xPct: 50, yPct: 82 },
   shadow_hall: { xPct: 80, yPct: 81 },
+  spirit_kitchen: { xPct: 35, yPct: 66 },
 };
 
 const MOBILE_SHORT_LABEL: Record<string, string> = {
@@ -148,11 +149,12 @@ const MOBILE_SHORT_LABEL: Record<string, string> = {
   alchemy_hall: "Alchemy",
   scripture_tower: "Archive",
   grand_gate: "Gate",
+  spirit_kitchen: "Kitchen",
 };
 
 const STROLL_POSITIONS = [
   { xPct: 50, yPct: 65 },
-  { xPct: 33, yPct: 66 },
+  { xPct: 42, yPct: 31 },
   { xPct: 67, yPct: 66 },
   { xPct: 32, yPct: 33 },
   { xPct: 68, yPct: 33 },
@@ -266,6 +268,21 @@ export const BuildingVectorIcon: React.FC<{
           <rect x="41" y="50" width="8" height="4" fill="#2d333b" />
           <line x1="41" y1="22" x2="53" y2="34" stroke="#7c522c" strokeWidth="3" strokeLinecap="round" />
           <rect x="37" y="18" width="10" height="6" rx="1" transform="rotate(-45 42 21)" fill="#4c5866" stroke="#1e242b" strokeWidth="1.3" />
+        </svg>
+      );
+
+    case "spirit_kitchen":
+      return (
+        <svg viewBox="0 0 64 64" className={className} style={{ opacity: op }} aria-hidden="true">
+          {/* Kitchen hut with a smoking chimney beside a koi pond */}
+          <ellipse cx="44" cy="52" rx="16" ry="5" fill="#6fa7b5" stroke="#2f5560" strokeWidth="1.4" />
+          <path d="M40 51 q3 -3 6 0" stroke="#e07a3a" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <rect x="10" y="30" width="28" height="20" fill="#e9dcc2" stroke="#3b2f24" strokeWidth="1.6" />
+          <path d="M5 31 Q24 18 43 31 L37 25 L11 25 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
+          <rect x="30" y="13" width="5" height="11" fill="#7c4a22" stroke="#231c15" strokeWidth="1.2" />
+          <path d="M33 11 q-3 -3 0 -6 q3 -3 0 -6" stroke="#b9ad9a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+          <rect x="20" y="38" width="8" height="12" rx="1" fill="#7c4a22" />
+          <circle cx="15" cy="37" r="2.4" fill="#f6c95b" />
         </svg>
       );
 

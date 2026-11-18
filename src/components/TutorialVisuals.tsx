@@ -184,6 +184,25 @@ export const TutorialDiagram: React.FC<{ visualKey: TutorialVisualKey }> = ({ vi
         </svg>
       );
 
+    case "life":
+      return (
+        <svg viewBox="0 0 280 54" className="h-12 w-full" aria-hidden="true">
+          <rect x="12" y="13" width="72" height="28" rx="6" fill="#f1e9d7" stroke="#8b7352" strokeWidth="1.3" />
+          <text x="48" y="25" textAnchor="middle" fontSize="7.5" fill="#221d18" fontWeight="600">Gather</text>
+          <text x="48" y="36" textAnchor="middle" fontSize="6.5" fill="#5c5243">Mine · Fish · Hunt</text>
+          <path d="M90 27 L104 27" stroke="#a46a10" strokeWidth="1.5" />
+          <polygon points="104,24 110,27 104,30" fill="#a46a10" />
+          <rect x="114" y="13" width="56" height="28" rx="6" fill="#f9efdc" stroke="#a46a10" strokeWidth="1.4" />
+          <text x="142" y="25" textAnchor="middle" fontSize="7.5" fill="#8a570b" fontWeight="700">Craft</text>
+          <text x="142" y="36" textAnchor="middle" fontSize="6.5" fill="#5c5243">Pills · Dishes</text>
+          <path d="M176 27 L190 27" stroke="#1b7a58" strokeWidth="1.5" />
+          <polygon points="190,24 196,27 190,30" fill="#1b7a58" />
+          <rect x="200" y="13" width="68" height="28" rx="6" fill="#e4f2eb" stroke="#1b7a58" strokeWidth="1.4" />
+          <text x="234" y="25" textAnchor="middle" fontSize="7.5" fill="#145c42" fontWeight="700">Cultivate</text>
+          <text x="234" y="36" textAnchor="middle" fontSize="6.5" fill="#145c42">Lv 1 → 99</text>
+        </svg>
+      );
+
     case "forge":
       return (
         <svg viewBox="0 0 280 54" className="h-12 w-full" aria-hidden="true">

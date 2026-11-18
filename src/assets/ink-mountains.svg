@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet">
+  <!-- Shan-shui ink-wash range used behind the top of each tab (same brush as the sect map). -->
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7b7a82" stop-opacity=".34"/>
+      <stop offset=".45" stop-color="#7b7a82" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#7b7a82" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c22" stop-opacity=".5"/>
+      <stop offset=".18" stop-color="#1c1c22" stop-opacity=".26"/>
+      <stop offset=".5" stop-color="#1c1c22" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#1c1c22" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15151a" stop-opacity=".7"/>
+      <stop offset=".35" stop-color="#15151a" stop-opacity=".18"/>
+      <stop offset=".7" stop-color="#15151a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c22" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#1c1c22" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#1c1c22" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="brush" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wash" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".014 .035" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3.5"/>
+    </filter>
+    <filter id="fine" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="mist" x="-30%" y="-200%" width="160%" height="500%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <!-- Distant range -->
+  <path filter="url(#wash)" fill="url(#far)" d="M0 214 C34 196 62 158 92 146 C116 152 132 182 160 194 C188 168 220 128 252 118 C282 128 300 170 328 184 C356 166 386 152 416 160 C446 172 466 194 498 190 C526 158 556 116 588 108 C618 118 640 166 668 180 C700 166 734 150 764 158 C782 164 800 174 820 176 L820 360 L-20 360 Z"/>
+
+  <!-- Gold stardust -->
+  <g fill="#b8923a">
+    <circle cx="352" cy="62" r="1.4" opacity=".55"/>
+    <circle cx="410" cy="38" r="1" opacity=".45"/>
+    <circle cx="455" cy="74" r="1.6" opacity=".5"/>
+    <circle cx="300" cy="96" r="1" opacity=".4"/>
+    <circle cx="505" cy="48" r="1.1" opacity=".45"/>
+    <circle cx="230" cy="44" r="1.2" opacity=".4"/>
+    <circle cx="560" cy="80" r="1" opacity=".4"/>
+    <path d="M430 92 l1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6z" opacity=".55"/>
+    <path d="M268 70 l1.1 3.4 3.4 1.1 -3.4 1.1 -1.1 3.4 -1.1 -3.4 -3.4 -1.1 3.4 -1.1z" opacity=".45"/>
+  </g>
+
+  <!-- Karst peaks: each washes dark at the crest and fades into mist -->
+  <g filter="url(#brush)">
+    <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.6" d="M6 360 C30 290 52 230 70 196 C80 178 92 172 98 150 C106 118 114 76 128 58 C140 66 146 92 154 118 C160 138 172 146 178 168 C190 214 210 290 242 360 Z"/>
+    <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.4" d="M150 360 C168 300 186 230 198 180 C204 150 212 126 224 120 C234 124 238 142 246 156 C256 172 268 178 276 200 C292 248 310 300 334 360 Z"/>
+    <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.4" d="M468 360 C492 304 516 244 534 206 C544 186 552 170 560 146 C568 128 582 122 594 136 C602 150 606 172 618 190 C634 222 646 290 662 360 Z"/>
+    <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.7" d="M556 360 C576 290 592 220 604 170 C610 146 620 132 624 108 C630 80 636 56 648 44 C660 52 664 76 672 96 C680 116 690 124 694 150 C704 212 714 290 726 360 Z"/>
+    <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.3" d="M678 360 C696 300 712 240 724 196 C732 168 740 140 752 124 C762 118 770 130 774 146 C780 170 792 186 800 214 C812 262 818 310 826 360 Z"/>
+  </g>
+
+  <!-- Cun texture strokes -->
+  <g filter="url(#fine)" fill="none" stroke="#15151a" stroke-linecap="round">
+    <path d="M118 84 C112 108 108 128 100 152" stroke-width="1.3" opacity=".3"/>
+    <path d="M136 92 C140 116 146 136 150 160" stroke-width="1" opacity=".22"/>
+    <path d="M214 136 C210 152 204 168 198 186" stroke-width="1" opacity=".22"/>
+    <path d="M640 72 C634 100 628 126 620 156" stroke-width="1.3" opacity=".3"/>
+    <path d="M652 82 C658 108 662 130 668 160" stroke-width="1" opacity=".22"/>
+    <path d="M574 146 C570 162 564 180 558 198" stroke-width="1" opacity=".2"/>
+    <path d="M754 132 C750 150 746 166 740 184" stroke-width="1" opacity=".2"/>
+  </g>
+
+  <!-- Moss dots (dian) on the crests -->
+  <g fill="#15151a" filter="url(#fine)">
+    <ellipse cx="124" cy="66" rx="2.6" ry="1.4" opacity=".45"/>
+    <ellipse cx="132" cy="70" rx="2" ry="1.1" opacity=".38"/>
+    <ellipse cx="100" cy="152" rx="2.4" ry="1.2" opacity=".35"/>
+    <ellipse cx="220" cy="124" rx="2.2" ry="1.2" opacity=".4"/>
+    <ellipse cx="644" cy="52" rx="2.6" ry="1.4" opacity=".45"/>
+    <ellipse cx="652" cy="56" rx="2" ry="1.1" opacity=".38"/>
+    <ellipse cx="626" cy="112" rx="2.2" ry="1.2" opacity=".35"/>
+    <ellipse cx="586" cy="130" rx="2.2" ry="1.2" opacity=".38"/>
+    <ellipse cx="756" cy="128" rx="2" ry="1.1" opacity=".38"/>
+  </g>
+
+  <!-- Mist band between the peaks and the foothills -->
+  <g fill="#f4f2ec" filter="url(#mist)">
+    <ellipse cx="160" cy="250" rx="190" ry="18" opacity=".85"/>
+    <ellipse cx="610" cy="244" rx="210" ry="20" opacity=".85"/>
+    <ellipse cx="400" cy="270" rx="200" ry="14" opacity=".7"/>
+  </g>
+
+  <!-- Near foothills -->
+  <path filter="url(#wash)" fill="url(#hill)" d="M-20 360 C60 318 150 296 250 304 C330 312 380 294 440 290 C520 286 600 306 680 296 C740 290 780 294 820 290 L820 360 Z"/>
+</svg>

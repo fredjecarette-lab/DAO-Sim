@@ -1,4 +1,5 @@
 import React from "react";
+import inkMountains from "../assets/ink-mountains.svg";
 import { AlertTriangle, Shield, Zap } from "lucide-react";
 import { CombatState, Companion } from "../types/game";
 import { DaoImg } from "./DaoImg";
@@ -359,14 +360,18 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
         className="relative overflow-hidden rounded-lg border border-ink-2/20 px-2.5 pb-3 pt-2"
         style={{ background: "linear-gradient(var(--paper-4), var(--paper-2) 58%, var(--paper-3))" }}
       >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{ background: `url(${inkMountains}) center 30% / cover no-repeat` }}
+        />
         <svg
           viewBox="0 0 400 120"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden="true"
         >
-          <path d="M0 105 L70 54 L135 90 L215 36 L295 85 L350 48 L400 95 L400 120 L0 120 Z" fill="#5a4a38" />
-          <circle cx="320" cy="28" r="14" fill="#a8322a" opacity="0.55" />
+          <circle cx="320" cy="28" r="12" fill="#a8322a" opacity="0.22" />
           <g className="anim-mist">
             <ellipse cx="110" cy="46" rx="54" ry="8" fill="#fcfbf8" opacity="0.6" />
             <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fcfbf8" opacity="0.5" />

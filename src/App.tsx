@@ -3400,7 +3400,7 @@ export default function App() {
       >
         <div
           aria-hidden="true"
-          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 opacity-[0.18]"
+          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 aspect-[20/9] opacity-90"
         />
 
         {currentTab !== "cultivate" && notices}

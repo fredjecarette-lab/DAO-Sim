@@ -1859,4 +1859,181 @@ export const PAIR_ARCS_B: PairArc[] = [
     epilogue:
       "Mo Qing wears the blindfold only for star-reading now. Dugu Xue has taken up a new challenge: making him lose at blind Go. She's on attempt nine.",
   },
+
+  /* ------------------------------------------------------------------ Mei Ying × Shu Yao (lovers) */
+  {
+    id: "b_lantern_and_foxfire",
+    a: "meiying",
+    b: "shuyao",
+    title: "Foxfire Does Not Keep Warm",
+    summary: "A fox who hides behind faces, and a ghost who has stopped waiting. Now that nothing holds Shu Yao to the world but love, Mei Ying has to learn to be enough.",
+    kind: "lovers",
+    minChapter: 8,
+    minAffection: 55,
+    steps: [
+      {
+        title: "The Fox Wears the Empress",
+        hook: "At last night's court banquet Mei Ying wore Empress Ye Mo's face, from the gilded nails to the voice, and flirted outrageously with Shu Yao in it. Shu Yao has not spoken to her since.",
+        scene:
+          "*You find them in the moon-viewing gallery: Mei Ying still wearing Ye Mo's face out of sheer stubbornness, Shu Yao standing very still with her lantern, which has gone out.* “We were only teasing,” purrs the false Empress, lounging on the rail. “You used to blush when she looked at you, ghost. Four hundred years ago. I remember.” *Shu Yao's voice is soft and perfectly level.* “This one blushed because her liege was kind to a homeless dead girl. This one does not blush for masks.” *A pause, quieter still.* “If it please you, fox. When you court this one, do it with your own face, or not at all.” *The Empress's painted smile wavers, and for a moment, under it, you glimpse a faint scar along a jaw.*",
+        choices: [
+          {
+            label: "“Take it off, Mei Ying. She's asking for you.”",
+            outcome:
+              "The Empress's face slides away like water off silk. What's left is plain, unpainted and frightened, with one tail and one scar. Shu Yao's lantern relights by itself, very small. “There,” says the ghost. “That one. This one has been waiting for that one.” Mei Ying covers her face with both sleeves and does not come out for some time.",
+            aTrust: 3,
+            bAff: 4,
+            romance: "deepen",
+            setFlag: "b_my_sy_unmasked",
+          },
+          {
+            label: "Remind her of the face she only wears for you.",
+            outcome:
+              "You say it quietly: “The one with the scar. You told me it was only for me. Share it.” Mei Ying stares at you, betrayed and grateful at once, and lets the glamour fall. Shu Yao reaches up with cold fingers and traces the scar from ear to chin. “Who did this?” “A fire,” says the fox. “A long time ago. Nobody's ever asked.”",
+            aAff: 3,
+            aTrust: 4,
+            bAff: 3,
+            romance: "deepen",
+            setFlag: "b_my_sy_unmasked",
+            req: { flag: "meiying_real_face" },
+          },
+          {
+            label: "Laugh. The real Empress is standing right behind you.",
+            outcome:
+              "Ye Mo, who has been listening at the gallery door, strolls in. “We see we have been impersonated.” Two Empresses regard each other. Shu Yao, despite herself, makes a sound like wind chimes. Mei Ying is made to wear her own face for a week by imperial decree, and admits by the third day that she doesn't hate it.",
+            aAff: 2,
+            bAff: 3,
+            stones: 100,
+          },
+        ],
+      },
+      {
+        title: "Cold Hands",
+        hook: "Shu Yao is fading. A ghost stays in the world by what she waits for, and she has stopped waiting for her groom. Mei Ying's fox-fire no longer warms her hands. Bring ghost willow for a soul-anchor.",
+        scene:
+          "*In the east wing at the third watch, Mei Ying is holding both of Shu Yao's hands inside a ball of violet fox-fire, and the ghost's fingers are going translucent anyway.* “It's fine,” Mei Ying is saying, much too fast. “It's a draught. I'll make it hotter. I'll make it so hot—” *Shu Yao, calm as snow, watches the fire pass through her palms.* “It is not a draught, fox. This one stopped waiting. A ghost who is not waiting has no reason to stay.” *Mei Ying turns to you, all nine illusory tails bristling, and for the first time in nine centuries there is no flourish at all in her voice.* “Fix it. You see threads. Find one. Please.”",
+        req: { resources: { ghost_willow: 8 } },
+        restHours: 30,
+        choices: [
+          {
+            label: "“She needs a reason to stay. Not a wait. A want.”",
+            outcome:
+              "You carve the ghost willow into a lantern frame, and Shu Yao is asked, for once, not what she is waiting for but what she wants. She thinks for a long time. “Breakfast,” she says at last. “With the fox. Every morning. This one would like to see what she wears.” Her hands stop fading. Mei Ying laughs, cries, and is outraged about both.",
+            aAff: 4,
+            bAff: 4,
+            bTrust: 3,
+            righteous: 2,
+            romance: "deepen",
+          },
+          {
+            label: "Help Mei Ying weave a tether from her own true tail.",
+            outcome:
+              "It costs her. Silver fur goes dull for a season and she limps like an old woman for a month. But the thread of fox-fire runs from her one true tail to the ghost's wrist and holds, warm, and whenever Shu Yao's hands go cold now, Mei Ying feels it, wherever she is, and comes.",
+            aAff: 3,
+            aTrust: 3,
+            bAff: 4,
+            romance: "deepen",
+            setFlag: "b_my_sy_tether",
+          },
+          {
+            label: "Anchor her to yourself instead. Through Fate Sight.",
+            outcome:
+              "You take the ghost's fading thread and knot it to your own. It holds instantly: Shu Yao is warm, solid, and now bound to the Sovereign, not to the fox. She is grateful in her formal way. Mei Ying stares at the knot for a long time, then smiles too brightly, and the lantern at the ghost's door is not lit that night. It is lit the next, a little defiantly.",
+            aAff: -3,
+            bAff: 4,
+            bTrust: 2,
+            demon: 2,
+            setFlag: "b_my_sy_anchored",
+            req: { alignment: ["demon", "villain"] },
+          },
+        ],
+      },
+      {
+        title: "A Spark in the Soul-Lantern",
+        hook: "Every ghost's soul burns in a lantern. Shu Yao has asked Mei Ying to put a spark of her true fox-fire into hers, which for a ghost is a vow, and for a fox is a piece of her life. She wants you to keep watch.",
+        scene:
+          "*The ghost's own soul-lantern is a small, plain thing of old paper, and the flame inside it is the palest silver you have ever seen.* *Shu Yao kneels and opens its little door with both hands, as formally as unrolling a marriage contract.* “This one asks for no vow. Only warmth. If it please you.” *Mei Ying kneels opposite her, no illusions, no flourishes, cupping a single violet spark in her palm like a child holding a moth.* “If I do this,” she says plainly, “you'll feel everything I feel. Every lie I tell. Every time I'm frightened.” *The ghost meets her eyes.* “Yes. That is rather the point.”",
+        restHours: 36,
+        choices: [
+          {
+            label: "Keep watch outside, and keep the corridor empty.",
+            outcome:
+              "You stand guard at the door until dawn. Through the paper screen the light turns from silver to violet to a colour the Script has no word for, and the sounds that follow are soft and private and, toward the end, decidedly not formal at all. In the morning Shu Yao's hands are warm. Mei Ying cannot stop touching them.",
+            aAff: 4,
+            bAff: 4,
+            romance: "deepen",
+          },
+          {
+            label: "Stay inside. They asked for a witness.",
+            outcome:
+              "The spark goes in and the lantern blazes, and both women gasp at once, as if they had touched the same live wire. Shu Yao reaches for the fox, and the fox reaches for you, and the lantern is left to light the three of you until the cut of dawn, which none of you notices arrive.",
+            aAff: 5,
+            bAff: 4,
+            romance: "deepen",
+            req: { minAffection: 65 },
+          },
+          {
+            label: "Ask Mei Ying first: “No tricks? Not one?”",
+            outcome:
+              "She looks at you, hurt, then at the ghost, then she laughs, small and shaky. “One. I was going to make it look prettier than it is.” She lets the glamour go and the spark is only a spark, ragged and real. Shu Yao takes it into the lantern exactly as it is. “This one prefers it,” she says.",
+            aTrust: 4,
+            bTrust: 4,
+            romance: "deepen",
+            req: { flag: "b_my_sy_unmasked" },
+          },
+        ],
+      },
+      {
+        title: "The Earrings for a Lantern",
+        hook: "Shu Yao will not move her soul-lantern out of the Abyss without her liege's leave, four hundred years of courtesy. Empress Ye Mo has named her price, and it is Mei Ying's to pay.",
+        scene:
+          "*In Ye Mo's obsidian hall the Empress lounges on her throne and the ghost kneels before it, while Mei Ying stands slightly behind her, wearing her own face and the Empress's stolen black pearl earrings.* “Of course you may go, Shu Yao,” says Ye Mo languidly. “We took in a homeless ghost. We may as well give away a happy one.” *Her gaze slides to the fox.* “The lantern hall will, however, require a dowry. We will take those.” *Mei Ying's hands fly to her ears.* “Three hundred years I've worn them!” “And three hundred years we have wanted them back. Choose, fox.” *The Empress's voice drops, and there is no 'we' in it.* “I would like you to choose her.”",
+        restHours: 24,
+        choices: [
+          {
+            label: "Let Mei Ying decide, and say nothing.",
+            outcome:
+              "She takes the earrings off slowly, one, then the other, and lays them in the Empress's palm with a flourish that doesn't quite hide her shaking hands. “For the ghost,” she says. “Not for you.” “Naturally,” says Ye Mo, and her eyes are suspiciously bright. Shu Yao carries her lantern out of the Abyss that night with the fox's arm round her waist.",
+            aTrust: 3,
+            bAff: 4,
+            righteous: 1,
+            romance: "deepen",
+          },
+          {
+            label: "“Give her illusions. She'll know, and take them anyway.”",
+            outcome:
+              "Mei Ying hands over two perfect fox-fire copies with her most innocent smile. Ye Mo weighs them, sees through them in a heartbeat, and laughs aloud for the first time in a decade. “Keep the real ones,” she says. “A fox who'd steal from us on her wedding night is a fox we'd hate to lose.” Shu Yao bows to her liege, deeply, and to you, slightly less deeply.",
+            aAff: 4,
+            bAff: 2,
+            stones: 150,
+            romance: "deepen",
+          },
+          {
+            label: "Buy the lantern hall, and hang her lantern in yours.",
+            outcome:
+              "You buy the whole hall, four centuries of soul-lanterns and all, and the Empress, amused, accepts. Shu Yao's own lantern you hang in your bedchamber, beside the knot that already binds her to you. Mei Ying keeps her earrings and laughs it off beautifully. The fox and the ghost still share breakfast, as rivals now, both of them watching your door.",
+            aAff: 2,
+            bAff: 3,
+            bTrust: -1,
+            demon: 3,
+            stones: 200,
+            romance: "break",
+            req: { flag: "b_my_sy_anchored" },
+          },
+          {
+            label: "Pull the fox-fire thread: “She already chose.”",
+            outcome:
+              "You lift the thread of fox-fire that runs from Mei Ying's tail to the ghost's wrist, and it glows in the dark hall for everyone to see. Ye Mo looks at it for a long moment, then waves a gilded hand. “Keep the earrings, fox. We have been outbid.” Mei Ying does not say a word. She just takes Shu Yao's warm hand and holds on.",
+            aAff: 4,
+            bAff: 4,
+            bTrust: 2,
+            romance: "deepen",
+            req: { flag: "b_my_sy_tether" },
+          },
+        ],
+      },
+    ],
+    epilogue:
+      "Two lanterns hang at the door of the east wing now, one silver, one violet, and the violet spark burns inside the silver one. Shu Yao's hands are warm every morning at breakfast, where the fox wears her own face.",
+  },
 ];

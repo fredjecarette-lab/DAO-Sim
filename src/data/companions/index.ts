@@ -38,12 +38,19 @@ export function loadCompanionTalks(): Promise<void> {
       import("./lifeB"),
       import("./lifeC"),
       import("./echoes"),
-    ]).then(([a, b, c, la, lb, lc, e]) => {
+      Promise.all([import("./lifeD"), import("./lifeE"), import("./lifeF"), import("./lifeG"), import("./lifeH")]),
+    ]).then(([a, b, c, la, lb, lc, e, more]) => {
       const ECHO_TALKS = e.ECHO_TALKS;
       Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
       Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);
       const main: Record<string, CompanionTalk[]> = { ...a.TALKS, ...b.TALKS, ...c.TALKS };
-      const life: Record<string, CompanionTalk[]> = { ...la.LIFE_TALKS, ...lb.LIFE_TALKS, ...lc.LIFE_TALKS };
+      const life: Record<string, CompanionTalk[]> = Object.assign(
+        {},
+        la.LIFE_TALKS,
+        lb.LIFE_TALKS,
+        lc.LIFE_TALKS,
+        ...more.map((m) => m.LIFE_TALKS)
+      );
       const ids = new Set([...Object.keys(main), ...Object.keys(life), ...Object.keys(ECHO_TALKS)]);
       for (const id of ids) COMPANION_TALKS[id] = [...(ECHO_TALKS[id] ?? []), ...(main[id] ?? []), ...(life[id] ?? [])];
     });

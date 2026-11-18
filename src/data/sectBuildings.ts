@@ -495,7 +495,7 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
     title: "Scripture Vault Archivist",
   },
   martial_arena: {
-    tierS: ["ruoxi", "qinlie", "hanjue", "fengling"],
+    tierS: ["ruoxi", "baizhan", "tieshan", "fengling"],
     tierA: ["qingxue", "lengshuang"],
     title: "Celestial Drill Marshal",
   },
@@ -510,8 +510,8 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
     title: "Dragon-Vein Chancellor",
   },
   grand_gate: {
-    tierS: ["qingcheng", "ruoxi", "hanjue"],
-    tierA: ["qinlie", "fengzhi"],
+    tierS: ["qingcheng", "ruoxi", "lingxiao"],
+    tierA: ["yanfeiyan", "fengzhi"],
     title: "Mountain Gate Warden",
   },
   jade_pavilion: {

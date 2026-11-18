@@ -10,6 +10,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
+import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useWorldActions(
   game: GameState,
@@ -651,7 +652,7 @@ export function useWorldActions(
       );
 
       const stonesGift = Math.round(target.rewardStones * 0.45 * scale);
-      const qiGift = Math.round(r.maxQi * 0.18 * scale);
+      const qiGift = qiFromPct(prev, 0.18 * scale);
       const nextHerbs = { ...prev.herbs };
       const nextPills = { ...prev.pills };
       let extraText = "";
@@ -691,7 +692,7 @@ export function useWorldActions(
       return {
         ...prev,
         stones: prev.stones + stonesGift,
-        qi: Math.min(r.maxQi, prev.qi + qiGift),
+        ...qiGainFields(prev, qiGift),
         herbs: nextHerbs,
         pills: nextPills,
         fame:

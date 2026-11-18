@@ -1,0 +1,49 @@
+// Phase 8 cultivation methods: more arts per element and path, plus mastery tier effects.
+// Added to TECHNIQUES in gameData.ts (after the original nine).
+
+import type { AlignmentType, TechniqueDef } from "../../types/game";
+
+export const PHASE8_TECHNIQUES: TechniqueDef[] = [
+  { id: "mountain_bulwark", name: "Mountain-Bearing Bulwark Canon", path: "right", element: "Earth", desc: "The righteous sects' foundation art: slow, heavy breaths that make the body a mountain.", unlockRealm: 2, unlockTowerLevel: 1, qiPerSecMult: 1.35, tapMult: 1.25, powerBonus: 120, breakBonus: 6 },
+  { id: "clear_lake_mirror", name: "Clear-Lake Mirror Heart", path: "right", element: "Water", desc: "Still the heart like a lake at dawn; heaven's Qi reflects into you.", unlockRealm: 2, unlockTowerLevel: 1, qiPerSecMult: 1.45, tapMult: 1.45, powerBonus: 70, breakBonus: 8 },
+  { id: "evergreen_spring", name: "Evergreen Spring Sutra", path: "right", element: "Wood", desc: "Circulates Qi like rising sap. Heals the meridians as it gathers.", unlockRealm: 3, unlockTowerLevel: 2, qiPerSecMult: 1.75, tapMult: 1.6, powerBonus: 80, breakBonus: 10 },
+  { id: "poison_peony", name: "Poison Peony Smiling Art", path: "villain", element: "Wood", desc: "A gentle face over a venomous heart: draws Qi from every admirer nearby.", unlockRealm: 4, unlockTowerLevel: 3, qiPerSecMult: 2.15, tapMult: 1.9, powerBonus: 160, breakBonus: 2 },
+  { id: "corpse_earth", name: "Corpse-Earth Burial Art", path: "demon", element: "Earth", desc: "Sinks your breath into graveyard soil and devours the Qi of the long dead.", unlockRealm: 5, unlockTowerLevel: 3, qiPerSecMult: 2.45, tapMult: 1.8, powerBonus: 240, breakBonus: 0 },
+  { id: "blood_furnace", name: "Nine-Hells Blood Furnace", path: "demon", element: "Fire", desc: "Turns the dantian into a furnace fed with blood essence. Fast and ferocious.", unlockRealm: 5, unlockTowerLevel: 4, qiPerSecMult: 2.6, tapMult: 2.2, powerBonus: 280, breakBonus: 0 },
+  { id: "blade_devouring", name: "Ten-Thousand Blade Devouring", path: "demon", element: "Metal", desc: "Swallow the intent of every blade you break and make it your Qi.", unlockRealm: 6, unlockTowerLevel: 4, qiPerSecMult: 2.9, tapMult: 2.3, powerBonus: 340, breakBonus: 2 },
+  { id: "frost_mirror_deceit", name: "Frost-Mirror Heart Deceit", path: "villain", element: "Ice", desc: "A rare ice art: show the world a mirror while your true heart stays frozen and hidden.", unlockRealm: 6, unlockTowerLevel: 5, qiPerSecMult: 3.0, tapMult: 2.5, powerBonus: 300, breakBonus: 6 },
+  { id: "purple_thunder", name: "Purple Thunder Heaven Canon", path: "right", element: "Thunder", desc: "The orthodox thunder art. Every bolt of tribulation becomes a lesson.", unlockRealm: 7, unlockTowerLevel: 5, qiPerSecMult: 3.3, tapMult: 2.8, powerBonus: 380, breakBonus: 10 },
+  { id: "calamity_thunder", name: "Calamity Thunder Devourer", path: "demon", element: "Thunder", desc: "Swallow heaven's lightning whole. Terrifying power, terrifying risk.", unlockRealm: 8, unlockTowerLevel: 6, qiPerSecMult: 3.8, tapMult: 3.0, powerBonus: 520, breakBonus: 0 },
+  { id: "moonfrost_lotus", name: "Moonfrost Lotus Scripture", path: "right", element: "Ice", desc: "A lotus blooms on a frozen lake under the moon: clarity without end.", unlockRealm: 9, unlockTowerLevel: 6, qiPerSecMult: 4.2, tapMult: 3.4, powerBonus: 480, breakBonus: 12 },
+  { id: "phoenix_nirvana", name: "Phoenix Nirvana Scripture", path: "neutral", element: "Fire", desc: "Burn the old self to ash and rise again, a little closer to immortality each time.", unlockRealm: 10, unlockTowerLevel: 7, qiPerSecMult: 4.8, tapMult: 3.9, powerBonus: 620, breakBonus: 8 },
+];
+
+/** Mastery tiers (technique mastery level → tier). */
+export const MASTERY_TIERS = [
+  { level: 1, name: "Novice", text: "" },
+  { level: 4, name: "Minor Mastery", text: "+3% breakthrough chance" },
+  { level: 7, name: "Major Mastery", text: "Element resonance: counts as a Common root of its element" },
+  { level: 10, name: "Perfect Mastery", text: "Pills 20% less toxic · +5% combat power" },
+];
+
+export function masteryTier(level: number) {
+  return [...MASTERY_TIERS].reverse().find((t) => level >= t.level) ?? MASTERY_TIERS[0];
+}
+
+/** Effects unlocked by the active technique's mastery tier. */
+export function masteryTierEffects(level: number) {
+  return {
+    breakBonus: level >= 4 ? 3 : 0,
+    resonance: level >= 7,
+    toxicityMult: level >= 10 ? 0.8 : 1,
+    powerMult: level >= 10 ? 0.05 : 0,
+  };
+}
+
+/** Walking the path your heart walks: +10% Qi when the technique's path matches your alignment. */
+export function pathResonance(techPath: AlignmentType, alignment: AlignmentType): number {
+  if (techPath === "neutral") return 0;
+  if (techPath === alignment) return 0.1;
+  if ((techPath === "right" && alignment === "demon") || (techPath === "demon" && alignment === "right")) return -0.1;
+  return 0;
+}

@@ -62,6 +62,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { LevelUpToast } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
+import { gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
@@ -252,10 +253,7 @@ export default function App() {
     if (elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2)) {
       const cappedSec = Math.min(elapsedSec, 8 * 3600);
       const rates = calculateEconomyRates(game);
-      const realm = REALMS[game.realmIndex] ?? REALMS[0];
-      const rawQi = Math.floor(rates.qiPerSec * cappedSec);
       const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
-      const qiGained = Math.min(realm.maxQi - game.qi, rawQi);
 
       const mins = Math.floor(cappedSec / 60);
       const elapsedText =
@@ -289,14 +287,14 @@ export default function App() {
       }
 
       setGame((prev) => {
-        const r = REALMS[prev.realmIndex] ?? REALMS[0];
         let next: GameState = {
           ...prev,
-          qi: Math.min(r.maxQi, prev.qi + Math.max(0, qiGained)),
           stones: prev.stones + rawStones,
           techniqueMastery: addTechniqueMastery(prev, cappedSec),
           lastTickAt: now,
         };
+        // Phase 8: idle Qi (and seclusion, acupoints, toxicity, layer-ups) for the time away.
+        next = stepCultivation(next, cappedSec * 1000, now);
         next = stepGatheringAndStewards(next, cappedSec * 1000, false);
         if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
           const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
@@ -328,16 +326,18 @@ export default function App() {
       const tickNow = Date.now();
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
-        const r = REALMS[prev.realmIndex] ?? REALMS[0];
-        const nextQi = Math.min(r.maxQi, prev.qi + rates.qiPerSec);
         const nextStones = prev.stones + rates.stonesPerSec;
-        const baseTick: GameState = {
-          ...prev,
-          qi: nextQi,
-          stones: nextStones,
-          techniqueMastery: addTechniqueMastery(prev, 1),
-          lastTickAt: tickNow,
-        };
+        // Phase 8: idle Qi, layer-ups, seclusion, acupoint timers and toxicity.
+        const baseTick: GameState = stepCultivation(
+          {
+            ...prev,
+            stones: nextStones,
+            techniqueMastery: addTechniqueMastery(prev, 1),
+            lastTickAt: tickNow,
+          },
+          1000,
+          tickNow
+        );
         return stepTravel(
           completeFinishedJobs(
             stepGatheringAndStewards(baseTick, 1000, runSteward),
@@ -714,7 +714,7 @@ export default function App() {
 
       return {
         ...prev,
-        qi: Math.min(r.maxQi, prev.qi + qiGain),
+        ...qiGainFields(prev, qiGain),
         stones: prev.stones + foundStones,
         pendingDispatches: nextPending,
         counters: {
@@ -1518,8 +1518,8 @@ export default function App() {
         const out = target.outcomes.destroy;
         stonesEarned = Math.round(out.stones * spoilMult);
         const dreadGain = Math.round(out.dread * fameMult);
-        const qiGain = Math.ceil((r.maxQi * out.qiPct) / 100);
-        nextQi = Math.min(r.maxQi, prev.qi + qiGain);
+        const qiGain = qiFromPct(prev, out.qiPct / 100);
+        nextQi = gainQi(prev, qiGain).qi;
         nextDemon += out.demon;
         nextFame.dread += dreadGain;
         nextHerbs = {
@@ -3011,7 +3011,7 @@ export default function App() {
         ...prev,
         righteous: prev.righteous + ch.r,
         demon: prev.demon + ch.d,
-        qi: Math.min(r.maxQi, prev.qi + ch.qi),
+        ...qiGainFields(prev, ch.qi),
         stones: prev.stones + ch.stones,
         fame: {
           ...prev.fame,

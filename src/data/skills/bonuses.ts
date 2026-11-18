@@ -10,6 +10,9 @@ import { SKILL_DEFS } from "./skillDefs";
 import { getTool } from "./tools";
 import { SKILL_TUNING as T } from "./tuning";
 import { levelForXp, masteryLevel } from "./xp";
+import { channelBonuses } from "../cultivation/meridians";
+import { rootSkillSpeed } from "../cultivation/roots";
+import { CULTIVATION_TUNING } from "../cultivation/tuning";
 
 export type LifeBonuses = Required<Omit<BuffEffects, never>> & {
   /** Combat max-health multiplier. */
@@ -29,6 +32,8 @@ const ZERO: LifeBonuses = {
   breakBonus: 0,
   doubleDrop: 0,
   injuryReduce: 0,
+  detox: 0,
+  heartWard: 0,
   hpMult: 1,
   masteryMult: 1,
 };
@@ -66,6 +71,13 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   out.qiMult += (med - 1) * T.meditationQiPerLevel;
   out.tapQiMult += (med - 1) * T.meditationTapPerLevel;
 
+  // Phase 8: cultivation feeds the life skills (major realm, completed meridians).
+  const ch = channelBonuses(state.cultivation?.acupoints ?? []);
+  const realmSpeed = (state.realmIndex ?? 0) * CULTIVATION_TUNING.realmSkillSpeed;
+  out.gatherSpeed += realmSpeed + ch.gatherSpeed;
+  out.craftSpeed += realmSpeed + ch.craftSpeed;
+  out.skillXp += ch.skillXp;
+
   const temp = skillLevelOf(state, "tempering");
   out.powerMult += (temp - 1) * T.temperingPowerPerLevel;
   out.hpMult += (temp - 1) * T.temperingHpPerLevel;
@@ -81,6 +93,8 @@ export function skillOwnSpeed(state: GameState, skill: IdleSkillId): number {
   const pet = SPIRIT_PETS.find((p) => p.skill === skill);
   if (pet && state.lifeSkills?.pets.includes(pet.id)) bonus += pet.skillSpeed;
   if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
+  // Phase 8: a matching spirit root (e.g. Metal → Mining / Forging).
+  bonus += rootSkillSpeed(state.cultivation?.roots ?? [], skill);
   return bonus;
 }
 

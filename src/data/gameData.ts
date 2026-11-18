@@ -27,6 +27,11 @@ import {
   generateSectPulseEvent,
 } from "./companionsRoster";
 import { computeSkillBonuses } from "./skillsAndQuests";
+import { CULTIVATION_TUNING } from "./cultivation/tuning";
+import { PHASE8_TECHNIQUES } from "./cultivation/techniques";
+import { defaultCultivation, migrateToCultivation, normalizeCultivation } from "./cultivation/state";
+import { layerOf as layerOfQi } from "./cultivation/layers";
+import { collectCultivationBonuses } from "./cultivation/bonuses";
 import { ENCOUNTER_DECK } from "./guidedDialogue";
 import {
   computeCompanionGearStats,
@@ -289,21 +294,22 @@ export function isCostumeEligible(costumeId: string, state: GameState): boolean 
   return false;
 }
 
+// Phase 8: each realm's total Qi (all 9 layers) lives in src/data/cultivation/tuning.ts.
 export const REALMS: Realm[] = [
-  { name: "Mortal Body", maxQi: 150, baseGain: 8, passiveQi: 1.2, basePower: 40, titlePrefix: "Outer Novice" },
-  { name: "Qi Condensation I", maxQi: 600, baseGain: 15, passiveQi: 2.8, basePower: 95, titlePrefix: "Inner Disciple" },
-  { name: "Qi Condensation II", maxQi: 1500, baseGain: 25, passiveQi: 5.0, basePower: 165, titlePrefix: "Core Disciple" },
-  { name: "Qi Condensation III", maxQi: 3200, baseGain: 40, passiveQi: 8.5, basePower: 260, titlePrefix: "Peak Prodigy" },
-  { name: "Foundation Establishment", maxQi: 8000, baseGain: 68, passiveQi: 15, basePower: 420, titlePrefix: "Sect Elder" },
-  { name: "Golden Core", maxQi: 18000, baseGain: 120, passiveQi: 28, basePower: 720, titlePrefix: "Dao Master" },
-  { name: "Nascent Soul", maxQi: 40000, baseGain: 210, passiveQi: 50, basePower: 1250, titlePrefix: "Venerable Sovereign" },
-  { name: "Soul Transformation", maxQi: 84000, baseGain: 360, passiveQi: 90, basePower: 2100, titlePrefix: "Grand Patriarch" },
-  { name: "Void Tribulation", maxQi: 162000, baseGain: 620, passiveQi: 165, basePower: 3500, titlePrefix: "Heavenly Overlord" },
-  { name: "Dao Sovereign", maxQi: 300000, baseGain: 1100, passiveQi: 300, basePower: 5200, titlePrefix: "Nine-Heavens Sovereign" },
-  { name: "Mahayana Ascension", maxQi: 552000, baseGain: 1950, passiveQi: 540, basePower: 7800, titlePrefix: "Mahayana Venerable" },
-  { name: "Half-Step Immortal", maxQi: 1008000, baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
-  { name: "True Immortal", maxQi: 1800000, baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
-  { name: "Eternal Dao Monarch", maxQi: 3360000, baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
+  { name: "Mortal Body", maxQi: CULTIVATION_TUNING.realmQi[0], baseGain: 8, passiveQi: 1.2, basePower: 40, titlePrefix: "Outer Novice" },
+  { name: "Qi Condensation I", maxQi: CULTIVATION_TUNING.realmQi[1], baseGain: 15, passiveQi: 2.8, basePower: 95, titlePrefix: "Inner Disciple" },
+  { name: "Qi Condensation II", maxQi: CULTIVATION_TUNING.realmQi[2], baseGain: 25, passiveQi: 5.0, basePower: 165, titlePrefix: "Core Disciple" },
+  { name: "Qi Condensation III", maxQi: CULTIVATION_TUNING.realmQi[3], baseGain: 40, passiveQi: 8.5, basePower: 260, titlePrefix: "Peak Prodigy" },
+  { name: "Foundation Establishment", maxQi: CULTIVATION_TUNING.realmQi[4], baseGain: 68, passiveQi: 15, basePower: 420, titlePrefix: "Sect Elder" },
+  { name: "Golden Core", maxQi: CULTIVATION_TUNING.realmQi[5], baseGain: 120, passiveQi: 28, basePower: 720, titlePrefix: "Dao Master" },
+  { name: "Nascent Soul", maxQi: CULTIVATION_TUNING.realmQi[6], baseGain: 210, passiveQi: 50, basePower: 1250, titlePrefix: "Venerable Sovereign" },
+  { name: "Soul Transformation", maxQi: CULTIVATION_TUNING.realmQi[7], baseGain: 360, passiveQi: 90, basePower: 2100, titlePrefix: "Grand Patriarch" },
+  { name: "Void Tribulation", maxQi: CULTIVATION_TUNING.realmQi[8], baseGain: 620, passiveQi: 165, basePower: 3500, titlePrefix: "Heavenly Overlord" },
+  { name: "Dao Sovereign", maxQi: CULTIVATION_TUNING.realmQi[9], baseGain: 1100, passiveQi: 300, basePower: 5200, titlePrefix: "Nine-Heavens Sovereign" },
+  { name: "Mahayana Ascension", maxQi: CULTIVATION_TUNING.realmQi[10], baseGain: 1950, passiveQi: 540, basePower: 7800, titlePrefix: "Mahayana Venerable" },
+  { name: "Half-Step Immortal", maxQi: CULTIVATION_TUNING.realmQi[11], baseGain: 3400, passiveQi: 960, basePower: 11500, titlePrefix: "Quasi-Immortal" },
+  { name: "True Immortal", maxQi: CULTIVATION_TUNING.realmQi[12], baseGain: 6000, passiveQi: 1700, basePower: 17000, titlePrefix: "Celestial Immortal" },
+  { name: "Eternal Dao Monarch", maxQi: CULTIVATION_TUNING.realmQi[13], baseGain: 11000, passiveQi: 3100, basePower: 26000, titlePrefix: "Eternal Dao Monarch" },
 ];
 
 export const TECHNIQUES: TechniqueDef[] = [
@@ -428,6 +434,8 @@ export const TECHNIQUES: TechniqueDef[] = [
     powerBonus: 360,
     breakBonus: 13,
   },
+  // Phase 8: more arts per element and path (data/cultivation/techniques.ts).
+  ...PHASE8_TECHNIQUES,
 ];
 
 export const BUILDINGS: BuildingDef[] = [
@@ -725,6 +733,18 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     reqSkillLevel: 85,
     tone: "gold",
     effect: { breakBonus: 50, insight: 2 },
+  },
+  // --- Phase 8: clears pill toxicity ---
+  {
+    key: "purifyPill",
+    name: "Clear-Spring Purification Pill",
+    desc: "Washes 45 pill toxicity out of your meridians. Adds no toxicity itself.",
+    recipe: { grass: 1 },
+    materials: { dew_grass: 4, river_pearl: 1 },
+    minAlchemyLevel: 1,
+    reqSkillLevel: 15,
+    tone: "jade",
+    effect: { toxicity: -45 },
   },
 ];
 
@@ -1780,6 +1800,7 @@ export function defaultState(): GameState {
     demon: 0,
     breakBonus: 0,
     meridianLevel: 0,
+    cultivation: defaultCultivation(),
     insightPoints: 2,
     boughtInsight: 0,
     skills: {},
@@ -1973,6 +1994,28 @@ export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
 
 export function normalizeState(parsed: Partial<GameState>): GameState {
   let next = normalizeStateCore(parsed);
+  // Phase 8: saves from before Deeper Cultivation: Qi → layer, meridian ranks → acupoints.
+  if (!parsed.cultivation || typeof parsed.cultivation !== "object") {
+    const m = migrateToCultivation({
+      realmIndex: next.realmIndex,
+      qi: typeof parsed.qi === "number" ? parsed.qi : 0,
+      meridianLevel: typeof parsed.meridianLevel === "number" ? parsed.meridianLevel : 0,
+    });
+    next = {
+      ...next,
+      qi: m.qi,
+      meridianLevel: 0,
+      stones: next.stones + m.refundStones,
+      cultivation: { ...m.cultivation, layerSeen: next.realmIndex * 10 + layerOfQi(next.realmIndex, m.qi) },
+    };
+  } else {
+    next = {
+      ...next,
+      meridianLevel: 0,
+      qi: Math.max(0, Math.min(REALMS[next.realmIndex]?.maxQi ?? 0, next.qi)),
+      cultivation: normalizeCultivation(parsed.cultivation),
+    };
+  }
   // Phase 7: saves from before Life Skills get their skills migrated once.
   if (!parsed.lifeSkills || typeof parsed.lifeSkills !== "object") {
     next = migrateLegacySkills(next, parsed);
@@ -2336,7 +2379,7 @@ export function calculateEconomyRates(state: GameState) {
     formalRankCounts.marshal * 110;
   const formalStonesPerSec = formalRankCounts.concubine * 0.6;
 
-  const meridianMult = 1 + state.meridianLevel * 0.12;
+  // Phase 8: meridian ranks became acupoints (see collectCultivationBonuses below).
   const veinMult = 1 + spiritVeinLvl * 0.15;
 
   const origin =
@@ -2387,12 +2430,19 @@ export function calculateEconomyRates(state: GameState) {
 
   const masteryLevel = getTechniqueMasteryLevel(state.techniqueMastery?.[tech.id] ?? 0);
   const masteryQiBonus = getTechniqueMasteryQiBonus(masteryLevel);
+  // Phase 8: layer, acupoints, roots, spot density, core grade, seclusion…
+  const cultivation = collectCultivationBonuses(
+    state,
+    { element: tech.element, path: tech.path, masteryLevel },
+    getAlignment(state.righteous, state.demon).type,
+    realm.maxQi
+  );
   const qiPerSecRaw =
     (realm.passiveQi *
       tech.qiPerSecMult *
       (1 + masteryQiBonus) *
       veinMult *
-      meridianMult *
+      cultivation.qiMult *
       harmonyBonus *
       origin.qiMult *
       costume.qiMult *
@@ -2407,13 +2457,13 @@ export function calculateEconomyRates(state: GameState) {
     protoGearBonus.qiPerSecBonus +
     partyGearAggregate.qiPerSecBonus;
   const injuryMult = (state.injuryUntil ?? 0) > Date.now() ? ACTION_TUNING.injuryQiMult : 1;
-  const qiPerSec = qiPerSecRaw * injuryMult;
+  const qiPerSec = qiPerSecRaw * injuryMult * cultivation.seclusionMult;
 
   const tapQi = Math.round(
     (realm.baseGain *
       tech.tapMult *
       (1 + scriptureLvl * 0.1) *
-      meridianMult *
+      cultivation.tapMult *
       costume.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
@@ -2463,8 +2513,8 @@ export function calculateEconomyRates(state: GameState) {
   );
 
   const playerPower = Math.round(
-    (realm.basePower +
-      state.meridianLevel * 45 +
+    (realm.basePower * cultivation.layerPowerMult +
+      cultivation.flatPower +
       tech.powerBonus +
       martialLvl * 45 +
       origin.powerBonus +
@@ -2479,7 +2529,7 @@ export function calculateEconomyRates(state: GameState) {
       compendiumBonus.powerMult *
       samsaraPowerMult *
       skillBonuses.keystonePowerMult *
-      (1 + lifeBonuses.powerMult)
+      (1 + lifeBonuses.powerMult + cultivation.powerMult)
   );
   /** Combat health at the start of a battle (Body Tempering raises it). */
   const playerMaxHp = Math.round(playerPower * 2.1 * lifeBonuses.hpMult);
@@ -2534,6 +2584,7 @@ export function calculateEconomyRates(state: GameState) {
     masteryQiBonus,
     origin,
     costume,
+    cultivation,
   };
 }
 

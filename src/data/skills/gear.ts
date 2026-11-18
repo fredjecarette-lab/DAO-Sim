@@ -49,5 +49,5 @@ export const LIFE_SCROLL_RECIPES: ScrollDef[] = [
     effect: { healInjury: true, buff: { effects: { powerMult: 0.3 }, minutes: 30 } }, desc: "Utility: heals injuries and gives +30% combat power for 30 minutes." },
   { key: "worldTreeScroll", name: "World-Tree Covenant", kind: "utility", minWorkshopLevel: 4, reqSkillLevel: 85, xp: 0,
     materials: { world_tree_bark: 2, dragon_bone: 1, moon_pearl: 1 }, costStones: 420,
-    effect: { meridian: 1 }, desc: "Utility: permanently tempers +1 Meridian Rank." },
+    effect: { acupoints: 3 }, desc: "Utility: permanently opens your next 3 acupoints." },
 ];

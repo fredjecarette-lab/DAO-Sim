@@ -37,6 +37,10 @@ export interface BuffEffects {
   doubleDrop?: number;
   /** Shorter injuries after a failed breakthrough. */
   injuryReduce?: number;
+  /** Phase 8: pill toxicity fades faster (0.5 = +50%). */
+  detox?: number;
+  /** Phase 8: extra clear-win chance in Heart Demon trials (0.1 = +10%). */
+  heartWard?: number;
 }
 
 /** What a dish / new pill / new scroll does when used from the Bag. */
@@ -49,6 +53,10 @@ export interface ConsumableEffect {
   meridian?: number;
   /** Ends a breakthrough injury. */
   healInjury?: boolean;
+  /** Phase 8: change pill toxicity (negative clears it). */
+  toxicity?: number;
+  /** Phase 8: opens this many acupoints for free (replaces the old +1 meridian rank). */
+  acupoints?: number;
   righteous?: number;
   demon?: number;
   /** Timed buff. Only one buff per source kind (dish / pill / scroll) runs at a time. */

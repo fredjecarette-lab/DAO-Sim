@@ -12,6 +12,7 @@ import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
+import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useCultivationActions(
   game: GameState,
@@ -39,7 +40,7 @@ export function useCultivationActions(
 
       return {
         ...prev,
-        qi: Math.min(r.maxQi, prev.qi + strideQi),
+        ...qiGainFields(prev, strideQi),
         stones: prev.stones + foundStone,
         spiritWalkSteps: nextSteps,
         activeWalkEvent: encounter,
@@ -104,7 +105,7 @@ export function useCultivationActions(
 
       return {
         ...prev,
-        qi: Math.min(r.maxQi, prev.qi + (ch.qi ?? 0)),
+        ...qiGainFields(prev, (ch.qi ?? 0)),
         stones: prev.stones + (ch.stones ?? 0),
         righteous: prev.righteous + (ch.r ?? 0),
         demon: prev.demon + (ch.d ?? 0),
@@ -190,24 +191,8 @@ export function useCultivationActions(
     });
   };
 
-  const handleTemperMeridian = () => {
-    setGame((prev) => {
-      const cost = Math.round(35 * Math.pow(1.55, prev.meridianLevel));
-      if (prev.stones < cost) return prev;
-      sound.breakthrough();
-      const nextLvl = prev.meridianLevel + 1;
-      return {
-        ...prev,
-        stones: prev.stones - cost,
-        meridianLevel: nextLvl,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tempered Meridians to Rank ${nextLvl} (+12% Qi Rate & +45 Power).`
-        ),
-      };
-    });
-  };
+  /** Legacy: Meridian Tempering became the acupoint chart (Cultivate › Meridians). */
+  const handleTemperMeridian = () => undefined;
 
   const handleClaimQuest = (questId: string) => {
     sound.harvest();
@@ -215,13 +200,13 @@ export function useCultivationActions(
       const q = prev.dailyQuests.find((item) => item.id === questId);
       if (!q || q.claimed || q.progress < q.target) return prev;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const qiBonus = Math.ceil((r.maxQi * q.rewardQiPct) / 100);
+      const qiBonus = qiFromPct(prev, q.rewardQiPct / 100);
       queueRewardBurst("stones", q.rewardStones, 0);
       queueRewardBurst("qi", qiBonus, 110);
       return {
         ...prev,
         stones: prev.stones + q.rewardStones,
-        qi: Math.min(r.maxQi, prev.qi + qiBonus),
+        ...qiGainFields(prev, qiBonus),
         fame: {
           ...prev.fame,
           renown: prev.fame.renown + q.rewardFame,
@@ -332,7 +317,7 @@ export function useCultivationActions(
         ...prev,
         righteous: prev.righteous + ch.r,
         demon: prev.demon + ch.d,
-        qi: Math.min(r.maxQi, prev.qi + ch.qi),
+        ...qiGainFields(prev, ch.qi),
         stones: prev.stones + ch.stones,
         day: nextDay,
         fame: {

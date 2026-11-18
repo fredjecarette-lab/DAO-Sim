@@ -25,6 +25,8 @@ const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
 import { LifeSkillsView, LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BagTab } from "./character/BagTab";
+import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
+import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 
 /** Element seal glyph + colour for technique cards. */
 const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; tone: "ink" | "jade" | "vermilion" | "gold" }> = {
@@ -33,6 +35,8 @@ const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: strin
   Water: { glyph: "水", tone: "ink" },
   Fire: { glyph: "火", tone: "vermilion" },
   Earth: { glyph: "土", tone: "gold" },
+  Thunder: { glyph: "雷", tone: "vermilion" },
+  Ice: { glyph: "冰", tone: "jade" },
 };
 
 function formatDuration(totalSec: number): string {
@@ -209,26 +213,18 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
   );
 };
 
-const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onTemperMeridian, onJump }) => {
-  const meridianCost = Math.round(35 * Math.pow(1.55, game.meridianLevel));
+const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump }) => {
   const towerLevel = game.buildings.scripture_tower ?? 0;
   return (
     <div className="space-y-4">
       <Panel animate>
-        <ScrollHeader title="Meridian Tempering" meta={`Rank ${game.meridianLevel}`} />
+        <ScrollHeader title="Meridians" meta={`${game.cultivation.acupoints.length}/${ACUPOINT_COUNT} acupoints`} />
         <div className="grid grid-cols-2 gap-1.5">
-          <StatTile label="Qi rate" value={`+${game.meridianLevel * 12}%`} tone="jade" />
-          <StatTile label="Combat power" value={`+${game.meridianLevel * 45}`} />
+          <StatTile label="Qi rate" value={`+${Math.round(game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointQi * 100)}%`} tone="jade" />
+          <StatTile label="Combat power" value={`+${game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointPower}`} />
         </div>
-        <Button
-          variant="jade"
-          size="sm"
-          block
-          className="mt-2.5"
-          disabled={game.stones < meridianCost}
-          onClick={onTemperMeridian}
-        >
-          Temper meridians · {meridianCost.toLocaleString()} stones
+        <Button variant="jade" size="sm" block className="mt-2.5" onClick={() => onJump("cultivate", "meridians")}>
+          Open acupoints on the meridian chart ›
         </Button>
       </Panel>
 

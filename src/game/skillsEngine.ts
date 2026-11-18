@@ -3,6 +3,10 @@
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
+import { gainQi, qiFromPct } from "./qi";
+import { pillEffectiveness } from "../data/cultivation/bonuses";
+import { nextFreeAcupoints } from "../data/cultivation/meridians";
+import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { FORGE_RECIPES, GATHERING_NODES, RESOURCES, SCROLL_RECIPES } from "../data/craftingData";
 import {
   CraftingSkillId,
@@ -63,6 +67,25 @@ import {
   resourceSellPrice,
   scrollOfferValue,
 } from "../data/skills/items";
+
+// Phase 8 helpers that live below cultivationEngine (which imports this file).
+function pillStrengthOf(state: GameState): number {
+  const tox = state.cultivation?.toxicity ?? 0;
+  return pillEffectiveness(tox) * (1 + calculateEconomyRates(state).cultivation.pillPotency);
+}
+
+export function openFreeAcupoints(state: GameState, n: number, source: string): GameState {
+  const c = state.cultivation;
+  if (!c) return state;
+  const ids = nextFreeAcupoints(c.acupoints, state.realmIndex, n).filter((id) => id !== c.opening?.id);
+  const refund = (n - ids.length) * Math.round(CULTIVATION_TUNING.acupointStoneBase * Math.pow(CULTIVATION_TUNING.acupointStoneGrowth, c.acupoints.length));
+  return {
+    ...state,
+    stones: state.stones + refund,
+    cultivation: { ...c, acupoints: [...c.acupoints, ...ids] },
+    log: log(state.log, state.day, `${source}: opened ${ids.length} acupoint${ids.length === 1 ? "" : "s"}${refund ? ` (+${refund} Stones for meridians not yet reachable)` : ""}.`),
+  };
+}
 
 // Small local helpers (kept here to avoid an import cycle with engine.ts).
 function log(logs: string[], day: number, msg: string): string[] {
@@ -133,20 +156,21 @@ export function addSkillXp(state: GameState, skill: IdleSkillId, amount: number,
   const extras = [
     stones ? `+${stones} Stones` : "",
     insight ? `+${insight} Insight` : "",
-    meridian ? `+${meridian} Meridian Rank` : "",
+    meridian ? `+${meridian * 3} acupoints` : "",
   ].filter(Boolean);
   next = {
     ...next,
     lifeSkills: ls,
     stones: next.stones + stones,
     insightPoints: next.insightPoints + insight,
-    meridianLevel: next.meridianLevel + meridian,
     log: log(
       next.log,
       next.day,
       `${name} reached Lv.${after}${after >= T.maxLevel ? " — Dao Seal of Mastery earned!" : "!"}${extras.length ? ` (${extras.join(", ")})` : ""}`
     ),
   };
+  // Phase 8: Body Tempering milestones open 3 acupoints each (was +1 meridian rank).
+  if (meridian > 0) next = openFreeAcupoints(next, meridian * 3, `${name} Lv.${after}`);
   return next;
 }
 
@@ -311,8 +335,11 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   if (!state.lifeSkills || elapsedMs <= 0) return state;
   const b = collectLifeBonuses(state, now);
 
+  // Phase 8: during Closed-door Seclusion your own gathering action pauses (overseers keep working).
+  const secluded = Boolean(state.cultivation?.seclusion && state.cultivation.seclusion.endsAt > now - elapsedMs);
+
   // 1) Your one main gathering action.
-  if (state.activeTask) {
+  if (state.activeTask && !secluded) {
     const node = GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId);
     if (node) {
       const actionMs = gatherActionMs(state, node, b);
@@ -352,7 +379,8 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   const sec = elapsedMs / 1000;
   const spot = getMeditationSpot(state.lifeSkills.meditationSpot);
   const medMult = skillXpMult(state, "meditation", b) * (1 + skillOwnSpeed(state, "meditation"));
-  const rawMedXp = spot.xpPerSec * sec * medMult + (state.lifeSkills.meditationXpCarry ?? 0);
+  const secMult = secluded ? CULTIVATION_TUNING.seclusionMeditationXp : 1;
+  const rawMedXp = spot.xpPerSec * sec * medMult * secMult + (state.lifeSkills.meditationXpCarry ?? 0);
   const medXp = Math.floor(rawMedXp);
   state = { ...state, lifeSkills: { ...state.lifeSkills, meditationXpCarry: rawMedXp - medXp } };
   if (medXp > 0) state = addSkillXp(state, "meditation", medXp, now);
@@ -522,7 +550,7 @@ export function itemSellPrice(kind: OfferKind, key: string): number {
   return Math.round(itemOfferValue("scroll", key) * 1.2);
 }
 
-function ownedCount(state: GameState, kind: OfferKind, key: string): number {
+export function ownedCount(state: GameState, kind: OfferKind, key: string): number {
   if (kind === "resource") return state.resources[key as ResourceKey] ?? 0;
   if (kind === "herb") return state.herbs[key as CropKey] ?? 0;
   if (kind === "pill") return state.pills[key as PillKey] ?? 0;
@@ -530,7 +558,7 @@ function ownedCount(state: GameState, kind: OfferKind, key: string): number {
   return state.lifeSkills.dishes[key] ?? 0;
 }
 
-function removeItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState {
+export function removeItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState {
   if (kind === "resource") return { ...state, resources: { ...state.resources, [key]: (state.resources[key as ResourceKey] ?? 0) - qty } };
   if (kind === "herb") return { ...state, herbs: { ...state.herbs, [key]: (state.herbs[key as CropKey] ?? 0) - qty } };
   if (kind === "pill") return { ...state, pills: { ...state.pills, [key]: (state.pills[key as PillKey] ?? 0) - qty } };
@@ -578,12 +606,20 @@ export function applyConsumableEffect(
   label: string,
   now = Date.now()
 ): GameState {
-  const realm = REALMS[state.realmIndex] ?? REALMS[0];
+  // Phase 8: pills are weakened by toxicity (and strengthened by a Fire root).
+  const strength = source === "pill" ? pillStrengthOf(state) : 1;
   let next = { ...state };
-  if (effect.qiPctOfMax) next.qi = Math.min(realm.maxQi, next.qi + Math.ceil(realm.maxQi * effect.qiPctOfMax));
-  if (effect.breakBonus) next.breakBonus = next.breakBonus + effect.breakBonus;
+  if (effect.qiPctOfMax) next = gainQi(next, Math.round(qiFromPct(state, effect.qiPctOfMax) * strength));
+  if (effect.breakBonus) next.breakBonus = next.breakBonus + Math.round(effect.breakBonus * strength);
   if (effect.insight) next.insightPoints = next.insightPoints + effect.insight;
-  if (effect.meridian) next.meridianLevel = next.meridianLevel + effect.meridian;
+  const freeAcupoints = (effect.acupoints ?? 0) + (effect.meridian ?? 0) * 3;
+  if (freeAcupoints > 0) next = openFreeAcupoints(next, freeAcupoints, label);
+  if (effect.toxicity) {
+    next = {
+      ...next,
+      cultivation: { ...next.cultivation, toxicity: Math.max(0, Math.min(100, next.cultivation.toxicity + effect.toxicity)) },
+    };
+  }
   if (effect.healInjury) next.injuryUntil = 0;
   if (effect.righteous) next.righteous = next.righteous + effect.righteous;
   if (effect.demon) next.demon = next.demon + effect.demon;

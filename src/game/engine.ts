@@ -11,6 +11,8 @@ import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { afterClassicCraftUnit, finishLifeCraftUnit, stepLifeSkills } from "./skillsEngine";
 import { getMeditationSpot } from "../data/skills/inner";
+import { effectiveComprehension } from "../data/cultivation/bonuses";
+import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 
 export const AI_CHAT_STAT_LIMIT = 2;
 export const DAILY_GIFT_LIMIT = 2;
@@ -25,7 +27,9 @@ export function addTechniqueMastery(prev: GameState, seconds: number): Record<st
   const id = prev.activeTechniqueId;
   const cur = prev.techniqueMastery ?? {};
   // Some meditation spots speed up technique mastery.
-  const mult = prev.lifeSkills ? getMeditationSpot(prev.lifeSkills.meditationSpot).masteryMult ?? 1 : 1;
+  const spotMult = prev.lifeSkills ? getMeditationSpot(prev.lifeSkills.meditationSpot).masteryMult ?? 1 : 1;
+  // Phase 8: Comprehension speeds up technique mastery (+1% per point).
+  const mult = spotMult * (1 + effectiveComprehension(prev) * CULTIVATION_TUNING.comprehensionMasteryPerPoint);
   return { ...cur, [id]: (cur[id] ?? 0) + seconds * mult };
 }
 

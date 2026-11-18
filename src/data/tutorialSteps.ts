@@ -434,7 +434,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
         id: `companion-recruit-${TUTORIAL_COMPANION_ID}`,
         hint: "Tap the red quest button (twice) to welcome her into the sect.",
       },
-      { id: `companion-open-${TUTORIAL_COMPANION_ID}`, hint: "Tap Profile & Gifts on Lin Yue's card." },
+      { id: `companion-open-${TUTORIAL_COMPANION_ID}`, hint: "Tap Profile on Lin Yue's card." },
     ],
     explainIf: (g) => {
       const c = tutorialCompanion(g);

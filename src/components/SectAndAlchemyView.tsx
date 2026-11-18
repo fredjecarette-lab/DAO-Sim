@@ -813,7 +813,6 @@ const BuildingScreen: React.FC<
         value={tab}
         onChange={setTab}
         tabTutorialPrefix={`building-tab-${buildingId}`}
-        className="!mb-0"
       />
 
       <FadeSwitch switchKey={tab} index={tabIndex}>

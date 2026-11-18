@@ -260,7 +260,6 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         value={current}
         onChange={setTab}
         tabTutorialPrefix={`life-tab-${skill}`}
-        className="!mb-0"
       />
       <FadeSwitch switchKey={`${skill}-${current}`} index={tabs.findIndex((t) => t.id === current)}>
         {content}

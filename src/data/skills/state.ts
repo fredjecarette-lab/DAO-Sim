@@ -83,6 +83,8 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
     actions: numRecord(r.actions) as SkillsState["actions"],
     rewardedLevels: numRecord(r.rewardedLevels) as SkillsState["rewardedLevels"],
     stoneCarry: typeof r.stoneCarry === "number" ? r.stoneCarry : 0,
+    insightCarrySec: typeof r.insightCarrySec === "number" ? r.insightCarrySec : 0,
+    meditationXpCarry: typeof r.meditationXpCarry === "number" ? r.meditationXpCarry : 0,
   };
 }
 

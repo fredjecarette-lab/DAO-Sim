@@ -101,4 +101,8 @@ export interface SkillsState {
   rewardedLevels: Partial<Record<IdleSkillId, number>>;
   /** Partial Spirit Stones from Spirit-Stone veins etc. (kept between ticks). */
   stoneCarry?: number;
+  /** Seconds meditated at a spot that grants Dao Insight over time (carried between ticks). */
+  insightCarrySec?: number;
+  /** Partial Meditation XP carried between ticks. */
+  meditationXpCarry?: number;
 }

@@ -8,7 +8,9 @@ import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "..
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
-import { TimedJob } from "../data/timedActions";
+import { TimedJob, jobUnitsDue } from "../data/timedActions";
+import { afterClassicCraftUnit, finishLifeCraftUnit, stepLifeSkills } from "./skillsEngine";
+import { getMeditationSpot } from "../data/skills/inner";
 
 export const AI_CHAT_STAT_LIMIT = 2;
 export const DAILY_GIFT_LIMIT = 2;
@@ -22,7 +24,9 @@ export function todayKey(): string {
 export function addTechniqueMastery(prev: GameState, seconds: number): Record<string, number> {
   const id = prev.activeTechniqueId;
   const cur = prev.techniqueMastery ?? {};
-  return { ...cur, [id]: (cur[id] ?? 0) + seconds };
+  // Some meditation spots speed up technique mastery.
+  const mult = prev.lifeSkills ? getMeditationSpot(prev.lifeSkills.meditationSpot).masteryMult ?? 1 : 1;
+  return { ...cur, [id]: (cur[id] ?? 0) + seconds * mult };
 }
 
 export function clampStat(val: number, min = 0, max = 100): number {
@@ -77,45 +81,6 @@ export function stepGatheringAndStewards(
   let nextDailyQuests = prev.dailyQuests;
   let nextCounters = prev.counters;
   let nextLog = prev.log;
-
-  if (prev.activeTask) {
-    const node = GATHERING_NODES.find((n) => n.id === prev.activeTask?.nodeId);
-    if (node) {
-      const effectiveDur = Math.max(800, Math.round(node.durationMs / rates.gatherSpeedMult));
-      const totalMs = prev.activeTask.progressMs + elapsedMs;
-      const completedCycles = Math.min(500, Math.floor(totalMs / effectiveDur));
-      const remMs = totalMs % effectiveDur;
-
-      if (completedCycles > 0) {
-        nextResources = { ...nextResources };
-        nextSkillXp = { ...nextSkillXp };
-        const foundKeys: string[] = [];
-
-        for (let i = 0; i < completedCycles; i++) {
-          const span = node.primaryDrop.max - node.primaryDrop.min + 1;
-          const amt = node.primaryDrop.min + Math.floor(Math.random() * span);
-          nextResources[node.primaryDrop.key] =
-            (nextResources[node.primaryDrop.key] ?? 0) + amt;
-          foundKeys.push(`res:${node.primaryDrop.key}`);
-
-          if (node.bonusDrop && Math.random() < node.bonusDrop.chance) {
-            const bSpan = node.bonusDrop.max - node.bonusDrop.min + 1;
-            const bAmt = node.bonusDrop.min + Math.floor(Math.random() * bSpan);
-            nextResources[node.bonusDrop.key] =
-              (nextResources[node.bonusDrop.key] ?? 0) + bAmt;
-            foundKeys.push(`res:${node.bonusDrop.key}`);
-          }
-        }
-        nextSkillXp[node.skill] =
-          (nextSkillXp[node.skill] ?? 0) +
-          Math.round(node.xp * completedCycles * rates.skillBonuses.skillXpMult);
-        nextDiscovered = addDiscoveries(nextDiscovered, foundKeys);
-        nextDailyQuests = advanceQuestProgress(nextDailyQuests, "gather", completedCycles);
-      }
-
-      nextActiveTask = { ...prev.activeTask, progressMs: remMs };
-    }
-  }
 
   if (runStewardPulse) {
     const now = Date.now();
@@ -185,38 +150,6 @@ export function stepGatheringAndStewards(
       }
     }
 
-    // Mining Overseer
-    if (prev.stewards?.mining) {
-      const miningLvl = getIdleSkillLevel(nextSkillXp.mining ?? 0);
-      const oreKey: ResourceKey = miningLvl >= 5 ? "cold_iron" : "copper_ore";
-      const extraOre = stewardBonus > 0 && Math.random() < stewardBonus * 0.25 ? 1 : 0;
-      nextResources = {
-        ...nextResources,
-        [oreKey]: (nextResources[oreKey] ?? 0) + 1 + extraOre,
-        ...(Math.random() < 0.35 + stewardBonus * 0.08
-          ? { spirit_quartz: (nextResources.spirit_quartz ?? 0) + 1 }
-          : {}),
-      };
-      nextDiscovered = addDiscoveries(nextDiscovered, [`res:${oreKey}`]);
-    }
-
-    // Wilds Warden
-    if (prev.stewards?.wilds) {
-      const loggingLvl = getIdleSkillLevel(nextSkillXp.logging ?? 0);
-      const woodKey: ResourceKey = loggingLvl >= 5 ? "ironwood" : "spirit_bamboo";
-      const extraWood = stewardBonus > 0 && Math.random() < stewardBonus * 0.25 ? 1 : 0;
-      nextResources = {
-        ...nextResources,
-        [woodKey]: (nextResources[woodKey] ?? 0) + 1 + extraWood,
-        ...(Math.random() < 0.45 + stewardBonus * 0.08
-          ? { beast_hide: (nextResources.beast_hide ?? 0) + 1 }
-          : {}),
-        ...(Math.random() < 0.35 + stewardBonus * 0.08
-          ? { spirit_ink: (nextResources.spirit_ink ?? 0) + 1 }
-          : {}),
-      };
-      nextDiscovered = addDiscoveries(nextDiscovered, [`res:${woodKey}`]);
-    }
   }
 
   // Phase 6: Completed Realm Outpost Idle Gathering (progresses online & offline)
@@ -274,7 +207,7 @@ export function stepGatheringAndStewards(
     }
   }
 
-  return {
+  const merged: GameState = {
     ...prev,
     stones: nextStones,
     resources: nextResources,
@@ -289,6 +222,8 @@ export function stepGatheringAndStewards(
     realmOutposts: nextOutposts,
     log: nextLog,
   };
+  // Phase 7: your gathering action, overseers, meditation, blessings and buffs.
+  return stepLifeSkills(merged, elapsedMs);
 }
 
 export function stepTravel(prev: GameState, now: number): GameState {
@@ -308,6 +243,14 @@ export function stepTravel(prev: GameState, now: number): GameState {
 // ---------------------------------------------------------------------------
 export function finishJob(prev: GameState, job: TimedJob): GameState {
   const focusNote = job.focused ? " (Focused)" : "";
+  // Phase 7 crafts (cooking, tempering, tools).
+  const life = finishLifeCraftUnit(prev, job);
+  if (life) return life;
+  const classic = finishClassicJob(prev, job, focusNote);
+  return classic === prev ? prev : afterClassicCraftUnit(classic, job);
+}
+
+function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): GameState {
   if (job.station === "alchemy") {
     const def = PILLS.find((p) => p.key === job.targetId);
     if (!def) return prev;
@@ -366,8 +309,17 @@ export function finishJob(prev: GameState, job: TimedJob): GameState {
     if (!recipe) return prev;
     const key = recipe.key;
     const rates = calculateEconomyRates(prev);
+    // Workshop level: chance to get this talisman's materials back.
+    const saveMats = Math.random() < (prev.buildings.talisman_pavilion ?? 0) * 0.05;
+    const resources = { ...prev.resources };
+    if (saveMats) {
+      for (const [k, v] of Object.entries(recipe.materials) as [ResourceKey, number][]) {
+        resources[k] = (resources[k] ?? 0) + v;
+      }
+    }
     return {
       ...prev,
+      resources,
       scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
       skillXp: {
         ...prev.skillXp,
@@ -377,7 +329,7 @@ export function finishJob(prev: GameState, job: TimedJob): GameState {
       counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
       discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
-      log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}.`),
+      log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.`),
     };
   }
   if (job.station === "library") {
@@ -453,10 +405,20 @@ export function finishJob(prev: GameState, job: TimedJob): GameState {
 /** Completes every job whose timer has run out. Returns the same object if nothing finished. */
 export function completeFinishedJobs(prev: GameState, now: number): GameState {
   const jobs = prev.jobs ?? [];
-  if (!jobs.some((j) => j.endsAt <= now)) return prev;
-  let next: GameState = { ...prev, jobs: jobs.filter((j) => j.endsAt > now) };
-  for (const job of jobs) {
-    if (job.endsAt <= now) next = finishJob(next, job);
+  // Batch jobs deliver their units one by one; everything else finishes at the end.
+  const progressed = jobs.filter(
+    (j) => j.endsAt <= now || ((j.count ?? 1) > 1 && j.startedAt <= now && jobUnitsDue(j, now) > (j.unitsDone ?? 0))
+  );
+  if (progressed.length === 0) return prev;
+  let next: GameState = {
+    ...prev,
+    jobs: jobs
+      .filter((j) => j.endsAt > now)
+      .map((j) => ((j.count ?? 1) > 1 && j.startedAt <= now ? { ...j, unitsDone: jobUnitsDue(j, now) } : j)),
+  };
+  for (const job of progressed) {
+    const due = job.endsAt <= now ? job.count ?? 1 : jobUnitsDue(job, now);
+    for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishJob(next, job);
   }
   return next;
 }

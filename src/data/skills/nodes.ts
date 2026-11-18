@@ -12,7 +12,7 @@ const DUR = [3000, 3600, 4200, 4800, 5400, 6000, 6600, 7200];
 const XP = [6, 11, 18, 27, 38, 55, 75, 100];
 /** Realm needed for the top locations (index into REALMS): Qi Condensation II / Foundation / Nascent Soul. */
 const REALM = [0, 0, 0, 0, 0, 2, 4, 6];
-const RARE = [0.0015, 0.0016, 0.0017, 0.0018, 0.0019, 0.002, 0.0021, 0.0022];
+const RARE = [0.0002, 0.00022, 0.00024, 0.00026, 0.00028, 0.0003, 0.00032, 0.00034];
 
 /** The rare treasure each gathering skill can find. */
 export const RARE_FIND: Record<GatheringSkillId, { key: ResourceKey }> = {

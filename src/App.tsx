@@ -54,6 +54,8 @@ import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
+import { autoEatProvision, meditationTapXp } from "./game/skillsEngine";
+import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 
 export default function App() {
@@ -647,6 +649,8 @@ export default function App() {
             (result.quality > 0.9 ? ACTION_TUNING.meditatePerfectExtra : 0)
           : 1;
         applyMeditation(mult);
+        // Phase 7: every meditation also trains the Meditation skill.
+        setGame((prev) => meditationTapXp(prev, result.success, result.quality));
       },
     });
   };
@@ -715,7 +719,8 @@ export default function App() {
         rates.costume.breakBonus +
         rates.skillBonuses.breakBonus +
         rates.domainBonuses.breakBonus +
-        rates.protoGearBonus.breakBonus
+        rates.protoGearBonus.breakBonus +
+        rates.lifeBonuses.breakBonus
     );
   };
 
@@ -745,7 +750,7 @@ export default function App() {
     const nextPills = paid.pills;
     const nextHerbs = paid.herbs;
     const nextScrolls = paid.scrolls;
-    const injuryMs = injuryDurationMs(game.realmIndex);
+    const injuryMs = Math.round(injuryDurationMs(game.realmIndex) * (1 - rates.lifeBonuses.injuryReduce));
 
     if (succeeded) {
       sound.breakthrough();
@@ -1080,6 +1085,18 @@ export default function App() {
       }
     }
 
+    // Phase 7: provisions — eat the chosen dish when health is low.
+    let nextLifeSkills = prev.lifeSkills;
+    if (combat.autoUseScrolls !== false) {
+      const eaten = autoEatProvision(prev, curHp, combat.playerMaxHp);
+      if (eaten.heal > 0) {
+        nextLifeSkills = eaten.state.lifeSkills;
+        curHp = Math.min(combat.playerMaxHp, curHp + eaten.heal);
+        totalHeal += eaten.heal;
+        safetyLogs.push(`Provisions: ${eaten.dishName} restored +${eaten.heal} HP.`);
+      }
+    }
+
     // Decide Protagonist Martial Art
     const canDodge = (combat.dodgeCd ?? 0) <= 0;
     const canGuard = heroSpirit >= 40 && (combat.guardCd ?? 0) <= 0;
@@ -1232,6 +1249,7 @@ export default function App() {
         ...prev,
         pills: nextPills,
         scrolls: nextScrolls,
+        lifeSkills: nextLifeSkills,
         activeCombat: {
           ...combat,
           roundStamp: stamp,
@@ -1294,6 +1312,7 @@ export default function App() {
         ...prev,
         pills: nextPills,
         scrolls: nextScrolls,
+        lifeSkills: nextLifeSkills,
         activeCombat: {
           ...combat,
           roundStamp: stamp,
@@ -1331,6 +1350,7 @@ export default function App() {
       ...prev,
       pills: nextPills,
       scrolls: nextScrolls,
+      lifeSkills: nextLifeSkills,
       activeCombat: {
         ...combat,
         roundStamp: stamp,
@@ -3054,7 +3074,8 @@ export default function App() {
     economy.costume.breakBonus +
     economy.skillBonuses.breakBonus +
     economy.domainBonuses.breakBonus +
-    economy.protoGearBonus.breakBonus;
+    economy.protoGearBonus.breakBonus +
+    economy.lifeBonuses.breakBonus;
 
   const openCompanionChat = (cid: string) => {
     setChatError(null);

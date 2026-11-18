@@ -43,7 +43,7 @@ export function useWorldActions(
     setGame((prev) => {
       if (prev.activeCombat) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(rates.playerPower * 2.1);
+      const maxHp = rates.playerMaxHp;
       return {
         ...prev,
         activeCombat: {
@@ -218,9 +218,7 @@ export function useWorldActions(
       const target = REALM_TARGETS.find((t) => t.id === camp.realmId);
       if (!target) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(
-        rates.playerPower * 2.1 * (1 + camp.heroAtkBuffPct * 0.008)
-      );
+      const maxHp = Math.round(rates.playerMaxHp * (1 + camp.heroAtkBuffPct * 0.008));
       const startHp = Math.max(20, Math.round((maxHp * camp.heroHpPct) / 100));
       const enemyScale = 1 - camp.bossWeakenPct / 100;
       const enemyMaxHp = Math.max(80, Math.round(target.enemyMaxHp * enemyScale));
@@ -277,7 +275,7 @@ export function useWorldActions(
     setGame((prev) => {
       if (prev.activeCombat) return prev;
       const rates = calculateEconomyRates(prev);
-      const maxHp = Math.round(rates.playerPower * 2.1);
+      const maxHp = rates.playerMaxHp;
       return {
         ...prev,
         activeCombat: {

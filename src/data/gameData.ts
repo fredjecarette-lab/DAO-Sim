@@ -61,6 +61,9 @@ export type { TailoredGiftKey, CompanionCourtingProfile } from "./guidedDialogue
 
 import { ACTION_TUNING, brewDurationMs } from "./timedActions";
 import { autoCraftXp } from "./skills/recipes";
+import { collectLifeBonuses } from "./skills/bonuses";
+import { GATHERING_SKILLS } from "./skills/skillDefs";
+import { SKILL_TUNING } from "./skills/tuning";
 import { createInitialSkillsState, migrateLegacySkills, normalizeSkillsState, validateActiveTask } from "./skills/state";
 import { normalizePlot } from "./garden";
 import { computeAllHallMasterBonuses } from "./sectBuildings";
@@ -2368,6 +2371,9 @@ export function calculateEconomyRates(state: GameState) {
   const favoritePowerBonus = favoriteCompanion ? 85 : 0;
   const favoriteStonesPerSec = favoriteCompanion ? 0.8 : 0;
 
+  // Phase 7: life-skill bonuses (buffs, blessings, meditation spot, pets, seals, Inner Arts levels).
+  const lifeBonuses = collectLifeBonuses(state);
+
   const masteryLevel = getTechniqueMasteryLevel(state.techniqueMastery?.[tech.id] ?? 0);
   const masteryQiBonus = getTechniqueMasteryQiBonus(masteryLevel);
   const qiPerSecRaw =
@@ -2385,7 +2391,8 @@ export function calculateEconomyRates(state: GameState) {
       favoriteQiMult *
       hallMasterBonuses.qiMult *
       compendiumBonus.qiMult *
-      samsaraQiMult) +
+      samsaraQiMult *
+      (1 + lifeBonuses.qiMult)) +
     protoGearBonus.qiPerSecBonus +
     partyGearAggregate.qiPerSecBonus;
   const injuryMult = (state.injuryUntil ?? 0) > Date.now() ? ACTION_TUNING.injuryQiMult : 1;
@@ -2400,6 +2407,7 @@ export function calculateEconomyRates(state: GameState) {
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
       samsaraQiMult *
+      (1 + lifeBonuses.tapQiMult) *
       injuryMult
   );
 
@@ -2459,8 +2467,11 @@ export function calculateEconomyRates(state: GameState) {
       companionPower) *
       compendiumBonus.powerMult *
       samsaraPowerMult *
-      skillBonuses.keystonePowerMult
+      skillBonuses.keystonePowerMult *
+      (1 + lifeBonuses.powerMult)
   );
+  /** Combat health at the start of a battle (Body Tempering raises it). */
+  const playerMaxHp = Math.round(playerPower * 2.1 * lifeBonuses.hpMult);
 
   const growTimeMult = Math.max(
     0.35,
@@ -2472,9 +2483,11 @@ export function calculateEconomyRates(state: GameState) {
   );
 
   const workshopSteward = Boolean(state.stewards?.workshop);
-  const miningLvl = getIdleSkillLevel(state.skillXp?.mining ?? 0);
-  const loggingLvl = getIdleSkillLevel(state.skillXp?.logging ?? 0);
-  const huntingLvl = getIdleSkillLevel(state.skillXp?.hunting ?? 0);
+  const gatheringLevelSum = GATHERING_SKILLS.reduce(
+    (sum, s) => sum + getIdleSkillLevel(state.skillXp?.[s] ?? 0),
+    0
+  );
+  /** Global gathering speed (each location adds its own tool / mastery / building bonus on top). */
   const gatherSpeedMult =
     1 +
     (workshopSteward ? 0.2 : 0) +
@@ -2482,7 +2495,10 @@ export function calculateEconomyRates(state: GameState) {
     samsaraGatherBonus +
     skillBonuses.gatherSpeedBonus +
     hallMasterBonuses.gatherSpeedBonus +
-    Math.min(0.45, (miningLvl + loggingLvl + huntingLvl - 3) * 0.01);
+    Math.min(
+      SKILL_TUNING.globalGatherMax,
+      (gatheringLevelSum - GATHERING_SKILLS.length) * SKILL_TUNING.globalGatherPerLevel
+    );
 
   return {
     qiPerSec,
@@ -2497,6 +2513,8 @@ export function calculateEconomyRates(state: GameState) {
     growTimeMult,
     missionTimeMult,
     gatherSpeedMult,
+    lifeBonuses,
+    playerMaxHp,
     protoGearBonus,
     partyGearAggregate,
     compendiumBonus,

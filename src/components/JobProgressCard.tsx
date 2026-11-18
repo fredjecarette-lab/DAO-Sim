@@ -6,6 +6,7 @@ import {
   TimedJob,
   formatDuration,
   jobProgress,
+  jobUnitsDue,
 } from "../data/timedActions";
 import { Button, Panel, ProgressBar, Seal } from "./ui";
 
@@ -27,6 +28,8 @@ export const STATION_GLYPH: Record<JobStation, string> = {
   build: "工",
   library: "書",
   training: "武",
+  cooking: "膳",
+  tempering: "煉",
 };
 
 interface JobProgressCardProps {
@@ -39,6 +42,8 @@ interface JobProgressCardProps {
   queued?: TimedJob[];
   /** How many jobs the station holds in total (1 running + queued). */
   capacity?: number;
+  /** Cancel a job (unfinished units are refunded). */
+  onCancel?: (jobId: string) => void;
 }
 
 /**
@@ -52,6 +57,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   onFocus,
   queued = [],
   capacity = 1,
+  onCancel,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
@@ -84,6 +90,11 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             {STATION_LABELS[station]}
           </div>
           <div className="truncate text-[14px] font-bold leading-tight text-ink">{job.label}</div>
+          {(job.count ?? 1) > 1 && (
+            <div className="text-[11.5px] font-semibold tabular-nums text-jade">
+              {jobUnitsDue(job, now)}/{job.count} made
+            </div>
+          )}
         </div>
         <span className="shrink-0 text-[15px] font-bold tabular-nums text-jade">
           {remaining > 0 ? formatDuration(remaining) : "Done"}
@@ -98,6 +109,11 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             "Runs on its own, even offline"
           )}
         </span>
+        {onCancel && (
+          <Button variant="quiet" size="sm" onClick={() => onCancel(job.id)} aria-label={`Cancel ${job.label}`}>
+            Cancel
+          </Button>
+        )}
         {!job.focused && (
           <Button
             variant="gold"
@@ -127,6 +143,16 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
                   </span>
                   <span className="min-w-0 flex-1 truncate text-ink">{q.label}</span>
                   <span className="shrink-0 tabular-nums text-ink-3">in {formatDuration(q.endsAt - now)}</span>
+                  {onCancel && (
+                    <button
+                      type="button"
+                      onClick={() => onCancel(q.id)}
+                      aria-label={`Cancel ${q.label}`}
+                      className="pressable -my-1 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-3 hover:text-vermilion"
+                    >
+                      ×
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

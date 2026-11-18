@@ -6,7 +6,8 @@
 //
 // All numbers here are meant to be tuned freely.
 
-import { GameState } from "../types/game";
+import { CropKey, GameState, ResourceKey } from "../types/game";
+import { SKILL_TUNING } from "./skills/tuning";
 
 export const ACTION_TUNING = {
   /** Crafting stations (alchemy, forge, scribe) hold this many jobs: 1 running + queued. */
@@ -40,7 +41,22 @@ export const ACTION_TUNING = {
   injuryPerRealmSec: 30,
 } as const;
 
-export type JobStation = "alchemy" | "forge" | "scribe" | "build" | "library" | "training";
+export type JobStation =
+  | "alchemy"
+  | "forge"
+  | "scribe"
+  | "build"
+  | "library"
+  | "training"
+  | "cooking"
+  | "tempering";
+
+/** What one unit of a crafting job cost (refunded for unfinished units if the job is cancelled). */
+export interface JobUnitCost {
+  stones?: number;
+  resources?: Partial<Record<ResourceKey, number>>;
+  herbs?: Partial<Record<CropKey, number>>;
+}
 
 export interface TimedJob {
   id: string;
@@ -55,6 +71,12 @@ export interface TimedJob {
   focused?: boolean;
   /** Who the job is for (e.g. the companion being trained). */
   subjectId?: string;
+  /** Batch size (crafting): this many units, finished one by one over the job's time. Default 1. */
+  count?: number;
+  /** Units already delivered. */
+  unitsDone?: number;
+  /** Cost of one unit, refunded for units not yet made when cancelled. */
+  unitCost?: JobUnitCost;
 }
 
 export const STATION_LABELS: Record<JobStation, string> = {
@@ -64,6 +86,8 @@ export const STATION_LABELS: Record<JobStation, string> = {
   build: "Construction",
   library: "Library Study",
   training: "Training Grounds",
+  cooking: "Spirit Kitchen",
+  tempering: "Tempering Chamber",
 };
 
 export const STATION_MINIGAME: Record<JobStation, "craft" | "build"> = {
@@ -73,9 +97,20 @@ export const STATION_MINIGAME: Record<JobStation, "craft" | "build"> = {
   build: "build",
   library: "craft",
   training: "build",
+  cooking: "craft",
+  tempering: "build",
 };
 
-function stationLevelMult(level: number): number {
+/** Sect building that houses each crafting station (its level = speed, batch size, queue slots). */
+export const STATION_BUILDING: Partial<Record<JobStation, string>> = {
+  alchemy: "alchemy_hall",
+  forge: "artifact_forge",
+  scribe: "talisman_pavilion",
+  cooking: "spirit_kitchen",
+  tempering: "martial_arena",
+};
+
+export function stationLevelMult(level: number): number {
   return Math.max(0.5, 1 - level * ACTION_TUNING.stationSpeedPerLevel);
 }
 
@@ -115,19 +150,32 @@ export function getJob(state: GameState, station: JobStation): TimedJob | null {
 }
 
 /** Stations that accept a small queue of jobs (others run one job at a time). */
-export const QUEUED_STATIONS: JobStation[] = ["alchemy", "forge", "scribe"];
+export const QUEUED_STATIONS: JobStation[] = ["alchemy", "forge", "scribe", "cooking", "tempering"];
 
 /** All jobs of one station, running job first, then the queue in order. */
 export function stationJobs(state: GameState, station: JobStation): TimedJob[] {
   return (state.jobs ?? []).filter((j) => j.station === station);
 }
 
-export function stationCapacity(station: JobStation): number {
-  return QUEUED_STATIONS.includes(station) ? ACTION_TUNING.queueSize : 1;
+function stationBuildingLevel(state: GameState | undefined, station: JobStation): number {
+  const b = STATION_BUILDING[station];
+  return b && state ? state.buildings?.[b] ?? 0 : 0;
+}
+
+/** Queue slots: 3, +1 at the station building's Lv.5 and Lv.10. */
+export function stationCapacity(station: JobStation, state?: GameState): number {
+  if (!QUEUED_STATIONS.includes(station)) return 1;
+  const lvl = stationBuildingLevel(state, station);
+  return ACTION_TUNING.queueSize + SKILL_TUNING.queueBonusLevels.filter((l) => lvl >= l).length;
+}
+
+/** Most units one queued crafting job may hold. */
+export function stationBatchMax(station: JobStation, state?: GameState): number {
+  return SKILL_TUNING.batchBase + SKILL_TUNING.batchPerBuildingLevel * stationBuildingLevel(state, station);
 }
 
 export function stationFull(state: GameState, station: JobStation): boolean {
-  return stationJobs(state, station).length >= stationCapacity(station);
+  return stationJobs(state, station).length >= stationCapacity(station, state);
 }
 
 /** When a newly added job would start: right away, or when the station's last job ends. */
@@ -158,18 +206,30 @@ export function createJob(
   label: string,
   durationMs: number,
   now = Date.now(),
-  subjectId?: string
+  subjectId?: string,
+  batch?: { count: number; unitCost?: JobUnitCost }
 ): TimedJob {
+  const count = Math.max(1, Math.floor(batch?.count ?? 1));
+  const total = durationMs * count;
   return {
-    id: `${station}_${targetId}_${now}`,
+    id: `${station}_${targetId}_${now}_${Math.random().toString(36).slice(2, 6)}`,
     station,
     targetId,
-    label,
+    label: count > 1 ? `${label} ×${count}` : label,
     startedAt: now,
-    durationMs,
-    endsAt: now + durationMs,
+    durationMs: total,
+    endsAt: now + total,
     ...(subjectId ? { subjectId } : {}),
+    ...(count > 1 ? { count, unitsDone: 0 } : {}),
+    ...(batch?.unitCost ? { unitCost: batch.unitCost } : {}),
   };
+}
+
+/** How many units of a (batch) job are finished by `now`. */
+export function jobUnitsDue(job: TimedJob, now = Date.now()): number {
+  const count = job.count ?? 1;
+  if (now >= job.endsAt) return count;
+  return Math.min(count, Math.floor(count * jobProgress(job, now) + 1e-9));
 }
 
 /** Applies the active-mode speed bonus to the remaining time of a running job. */

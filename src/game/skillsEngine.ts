@@ -1,0 +1,901 @@
+// Phase 7: Life Skills & Inner Arts — pure game logic.
+// Every function takes a GameState and returns a new one (no React, no side effects
+// except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
+
+import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
+import { FORGE_RECIPES, GATHERING_NODES, RESOURCES, SCROLL_RECIPES } from "../data/craftingData";
+import {
+  CraftingSkillId,
+  CropKey,
+  GameState,
+  GatheringNodeDef,
+  GatheringSkillId,
+  IdleSkillId,
+  PillKey,
+  ResourceKey,
+  ScrollKey,
+} from "../types/game";
+import type { BuffSource, ConsumableEffect } from "../types/skills";
+import {
+  JobStation,
+  JobUnitCost,
+  TimedJob,
+  brewDurationMs,
+  createJob,
+  forgeDurationMs,
+  jobUnitsDue,
+  nextJobStart,
+  rechainStation,
+  scribeDurationMs,
+  stationBatchMax,
+  stationFull,
+  stationLevelMult,
+} from "../data/timedActions";
+import { SKILL_TUNING as T } from "../data/skills/tuning";
+import { levelForXp } from "../data/skills/xp";
+import {
+  LifeBonuses,
+  collectLifeBonuses,
+  craftSpeedMult,
+  gatherSpeedBreakdown,
+  skillOwnSpeed,
+  skillOwnXpBonus,
+} from "../data/skills/bonuses";
+import { RARE_FIND } from "../data/skills/nodes";
+import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
+import { milestoneReward, petForSkill } from "../data/skills/milestones";
+import { SKILL_DEFS } from "../data/skills/skillDefs";
+import { TOOLS, getTool } from "../data/skills/tools";
+import {
+  DISHES,
+  TEMPERING_SESSIONS,
+  dishDurationSec,
+  dishXp,
+  getDish,
+  temperingXp,
+  temperingDurationSec,
+} from "../data/skills/recipes";
+import {
+  HERB_OFFER_VALUE,
+  HERB_SELL_PRICE,
+  pillOfferValue,
+  resourceOfferValue,
+  resourceSellPrice,
+  scrollOfferValue,
+} from "../data/skills/items";
+
+// Small local helpers (kept here to avoid an import cycle with engine.ts).
+function log(logs: string[], day: number, msg: string): string[] {
+  return [`Day ${day}: ${msg}`, ...logs].slice(0, 30);
+}
+function discover(ids: string[], keys: string[]): string[] {
+  const set = new Set(ids);
+  let changed = false;
+  keys.forEach((k) => {
+    if (!set.has(k)) {
+      set.add(k);
+      changed = true;
+    }
+  });
+  return changed ? Array.from(set) : ids;
+}
+const randInt = (min: number, max: number) => min + Math.floor(Math.random() * (max - min + 1));
+
+export function skillLevel(state: GameState, skill: IdleSkillId): number {
+  return levelForXp(state.skillXp?.[skill] ?? 0);
+}
+
+/** Total of all 12 skill levels. */
+export function totalSkillLevel(state: GameState): number {
+  return (Object.keys(SKILL_DEFS) as IdleSkillId[]).reduce((s, k) => s + skillLevel(state, k), 0);
+}
+
+/** Multiplier on XP earned in `skill`. */
+export function skillXpMult(state: GameState, skill: IdleSkillId, b?: LifeBonuses): number {
+  const bonuses = b ?? collectLifeBonuses(state);
+  const rates = calculateEconomyRates(state);
+  return rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, skill, bonuses));
+}
+
+// -----------------------------------------------------------------------------
+// XP, level-ups and milestone rewards
+// -----------------------------------------------------------------------------
+
+/** Adds skill XP and pays milestone rewards for every level crossed. */
+export function addSkillXp(state: GameState, skill: IdleSkillId, amount: number, now = Date.now()): GameState {
+  if (!(amount > 0)) return state;
+  const before = skillLevel(state, skill);
+  const skillXp = { ...state.skillXp, [skill]: (state.skillXp[skill] ?? 0) + amount };
+  let next: GameState = { ...state, skillXp };
+  const after = levelForXp(skillXp[skill]);
+  if (after <= before) return next;
+
+  const ls = { ...next.lifeSkills };
+  const paidUpTo = ls.rewardedLevels[skill] ?? 1;
+  let stones = 0;
+  let insight = 0;
+  let meridian = 0;
+  const ups = [...ls.levelUps];
+  for (let L = before + 1; L <= after; L += 1) {
+    ups.unshift({ skill, level: L, at: now });
+    if (L > paidUpTo) {
+      const r = milestoneReward(L);
+      if (r) {
+        stones += r.stones;
+        insight += r.insight ?? 0;
+      }
+      if (skill === "tempering" && (T.temperingMeridianLevels as readonly number[]).includes(L)) meridian += 1;
+    }
+  }
+  ls.levelUps = ups.slice(0, 20);
+  ls.rewardedLevels = { ...ls.rewardedLevels, [skill]: Math.max(paidUpTo, after) };
+  const name = SKILL_DEFS[skill].name;
+  const extras = [
+    stones ? `+${stones} Stones` : "",
+    insight ? `+${insight} Insight` : "",
+    meridian ? `+${meridian} Meridian Rank` : "",
+  ].filter(Boolean);
+  next = {
+    ...next,
+    lifeSkills: ls,
+    stones: next.stones + stones,
+    insightPoints: next.insightPoints + insight,
+    meridianLevel: next.meridianLevel + meridian,
+    log: log(
+      next.log,
+      next.day,
+      `${name} reached Lv.${after}${after >= T.maxLevel ? " — Dao Seal of Mastery earned!" : "!"}${extras.length ? ` (${extras.join(", ")})` : ""}`
+    ),
+  };
+  return next;
+}
+
+/** Rolls for the skill's spirit pet over `seconds` of activity. */
+function rollPet(state: GameState, skill: IdleSkillId, seconds: number): GameState {
+  const pet = petForSkill(skill);
+  if (!pet || state.lifeSkills.pets.includes(pet.id) || seconds <= 0) return state;
+  const p = 1 - Math.pow(1 - T.petChancePerSecond, seconds);
+  if (Math.random() >= p) return state;
+  return {
+    ...state,
+    lifeSkills: { ...state.lifeSkills, pets: [...state.lifeSkills.pets, pet.id] },
+    discoveredIds: discover(state.discoveredIds, [`pet:${pet.id}`]),
+    log: log(state.log, state.day, `A spirit pet appeared: ${pet.name} now follows you! (${pet.effectText})`),
+  };
+}
+
+function countAction(state: GameState, skill: IdleSkillId, n: number): GameState {
+  const actions = { ...state.lifeSkills.actions, [skill]: (state.lifeSkills.actions[skill] ?? 0) + n };
+  return { ...state, lifeSkills: { ...state.lifeSkills, actions } };
+}
+
+// -----------------------------------------------------------------------------
+// Gathering
+// -----------------------------------------------------------------------------
+
+export function canUseNode(state: GameState, node: GatheringNodeDef): boolean {
+  return skillLevel(state, node.skill) >= node.reqLevel && state.realmIndex >= (node.reqRealm ?? 0);
+}
+
+/** Milliseconds per action at this location, with every bonus. */
+export function gatherActionMs(state: GameState, node: GatheringNodeDef, b?: LifeBonuses): number {
+  const bonuses = b ?? collectLifeBonuses(state);
+  const rates = calculateEconomyRates(state);
+  const sp = gatherSpeedBreakdown(state, node.skill, node.id, rates.gatherSpeedMult, bonuses);
+  return Math.max(600, Math.round(node.durationMs / sp.mult));
+}
+
+export interface GatherGains {
+  resources: Partial<Record<ResourceKey, number>>;
+  herbs: Partial<Record<CropKey, number>>;
+  seeds: Partial<Record<CropKey, number>>;
+  stones: number;
+  xp: number;
+  rare: number;
+}
+
+interface GatherOpts {
+  /** Grant skill XP + mastery XP + pet rolls (the player's own action). False for overseers. */
+  player: boolean;
+  /** Extra rare-find rolls (live minigame). */
+  extraRareRolls?: number;
+}
+
+/** Performs `count` gathering actions at `node` instantly. */
+export function performGatherActions(
+  state: GameState,
+  node: GatheringNodeDef,
+  count: number,
+  opts: GatherOpts,
+  now = Date.now()
+): { state: GameState; gains: GatherGains } {
+  const gains: GatherGains = { resources: {}, herbs: {}, seeds: {}, stones: 0, xp: 0, rare: 0 };
+  if (count <= 0) return { state, gains };
+  const b = collectLifeBonuses(state, now);
+  const rates = calculateEconomyRates(state);
+  const sp = gatherSpeedBreakdown(state, node.skill, node.id, rates.gatherSpeedMult, b);
+  const bonusMin = sp.masteryLevel >= T.masteryBonusMinLevel ? 1 : 0;
+  const rareMult = sp.masteryLevel >= T.masteryRareLevel ? 2 : 1;
+  const rareKey = RARE_FIND[node.skill].key;
+  const addRes = (k: ResourceKey, n: number) => {
+    gains.resources[k] = (gains.resources[k] ?? 0) + n;
+  };
+
+  for (let i = 0; i < count; i += 1) {
+    let amt = randInt(node.primaryDrop.min, node.primaryDrop.max) + bonusMin;
+    if (Math.random() < sp.doubleChance) amt *= 2;
+    addRes(node.primaryDrop.key, amt);
+    if (node.bonusDrop && Math.random() < node.bonusDrop.chance) {
+      addRes(node.bonusDrop.key, randInt(node.bonusDrop.min, node.bonusDrop.max));
+    }
+    node.extraDrops?.forEach((d) => {
+      if (Math.random() >= d.chance) return;
+      const n = randInt(d.min, d.max);
+      if (d.kind === "stones") gains.stones += n;
+      else if (d.kind === "herb") gains.herbs[d.key as CropKey] = (gains.herbs[d.key as CropKey] ?? 0) + n;
+      else if (d.kind === "seed") gains.seeds[d.key as CropKey] = (gains.seeds[d.key as CropKey] ?? 0) + n;
+      else addRes(d.key as ResourceKey, n);
+    });
+    if (node.rareChance && Math.random() < node.rareChance * rareMult) gains.rare += 1;
+  }
+  for (let i = 0; i < (opts.extraRareRolls ?? 0); i += 1) {
+    if (node.rareChance && Math.random() < node.rareChance * rareMult * 10) gains.rare += 1;
+  }
+  if (gains.rare > 0) addRes(rareKey, gains.rare);
+
+  const resources = { ...state.resources };
+  for (const [k, n] of Object.entries(gains.resources) as [ResourceKey, number][]) {
+    resources[k] = (resources[k] ?? 0) + n;
+  }
+  const herbs = { ...state.herbs };
+  for (const [k, n] of Object.entries(gains.herbs) as [CropKey, number][]) herbs[k] = (herbs[k] ?? 0) + n;
+  const seeds = { ...state.seeds };
+  for (const [k, n] of Object.entries(gains.seeds) as [CropKey, number][]) seeds[k] = (seeds[k] ?? 0) + n;
+
+  let next: GameState = {
+    ...state,
+    resources,
+    herbs,
+    seeds,
+    stones: state.stones + gains.stones,
+    discoveredIds: discover(
+      state.discoveredIds,
+      Object.keys(gains.resources).map((k) => `res:${k}`)
+    ),
+  };
+  if (gains.rare > 0) {
+    next = { ...next, log: log(next.log, next.day, `Rare find! ${RESOURCES[rareKey]?.name ?? rareKey} ×${gains.rare}.`) };
+  }
+
+  if (opts.player) {
+    const xpMult = rates.skillBonuses.skillXpMult * (1 + skillOwnXpBonus(state, node.skill, b));
+    gains.xp = Math.round(node.xp * count * xpMult);
+    const masteryXp = (node.durationMs / 1000) * T.masteryXpPerSec * count;
+    next = {
+      ...next,
+      lifeSkills: {
+        ...next.lifeSkills,
+        mastery: { ...next.lifeSkills.mastery, [node.id]: (next.lifeSkills.mastery[node.id] ?? 0) + masteryXp },
+      },
+      dailyQuests: next.dailyQuests.map((q) =>
+        q.action === "gather" && !q.claimed ? { ...q, progress: Math.min(q.target, q.progress + count) } : q
+      ),
+    };
+    next = countAction(next, node.skill, count);
+    next = addSkillXp(next, node.skill, gains.xp, now);
+    next = rollPet(next, node.skill, (node.durationMs / 1000) * count);
+  }
+  return { state: next, gains };
+}
+
+/** Live minigame: a won round gives a burst of actions (more for better play). */
+export function applyLiveGather(state: GameState, quality: number, now = Date.now()) {
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  if (!node) return { state, gains: null as GatherGains | null, actions: 0 };
+  const q = Math.max(0, Math.min(1, quality));
+  const actions = T.liveBaseActions + Math.round(T.liveQualityActions * q);
+  const res = performGatherActions(state, node, actions, {
+    player: true,
+    extraRareRolls: q >= 0.95 ? T.livePerfectRareRolls : 0,
+  }, now);
+  return { ...res, actions };
+}
+
+// -----------------------------------------------------------------------------
+// The tick: gathering task, overseers, meditation, blessings, buffs
+// -----------------------------------------------------------------------------
+
+/** Advances every life-skill activity by `elapsedMs` (works for 1s ticks and 8h offline). */
+export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.now()): GameState {
+  let state = prev;
+  if (!state.lifeSkills || elapsedMs <= 0) return state;
+  const b = collectLifeBonuses(state, now);
+
+  // 1) Your one main gathering action.
+  if (state.activeTask) {
+    const node = GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId);
+    if (node) {
+      const actionMs = gatherActionMs(state, node, b);
+      const total = state.activeTask.progressMs + elapsedMs;
+      const cycles = Math.min(50000, Math.floor(total / actionMs));
+      const rem = total - cycles * actionMs;
+      if (cycles > 0) state = performGatherActions(state, node, cycles, { player: true }, now).state;
+      state = { ...state, activeTask: state.activeTask ? { ...state.activeTask, progressMs: Math.max(0, rem) } : null };
+    } else {
+      state = { ...state, activeTask: null };
+    }
+  }
+
+  // 2) Overseers (companions working a location; drops only).
+  const overseers = state.lifeSkills.overseers;
+  const entries = Object.entries(overseers) as [GatheringSkillId, NonNullable<(typeof overseers)[GatheringSkillId]>][];
+  if (entries.length > 0) {
+    const nextOverseers = { ...overseers };
+    for (const [skill, slot] of entries) {
+      const comp = state.companions.find((c) => c.id === slot.companionId && c.recruited);
+      const node = GATHERING_NODES.find((n) => n.id === slot.nodeId && n.skill === skill);
+      if (!comp || !node) {
+        delete nextOverseers[skill];
+        continue;
+      }
+      const speed = overseerSpeed(comp.level);
+      const actionMs = gatherActionMs(state, node, b) / speed;
+      const total = slot.progressMs + elapsedMs;
+      const cycles = Math.min(20000, Math.floor(total / actionMs));
+      if (cycles > 0) state = performGatherActions(state, node, cycles, { player: false }, now).state;
+      nextOverseers[skill] = { ...slot, progressMs: total - cycles * actionMs };
+    }
+    state = { ...state, lifeSkills: { ...state.lifeSkills, overseers: nextOverseers } };
+  }
+
+  // 3) Meditation: always running while you cultivate.
+  const sec = elapsedMs / 1000;
+  const spot = getMeditationSpot(state.lifeSkills.meditationSpot);
+  const medMult = skillXpMult(state, "meditation", b) * (1 + skillOwnSpeed(state, "meditation"));
+  const rawMedXp = spot.xpPerSec * sec * medMult + (state.lifeSkills.meditationXpCarry ?? 0);
+  const medXp = Math.floor(rawMedXp);
+  state = { ...state, lifeSkills: { ...state.lifeSkills, meditationXpCarry: rawMedXp - medXp } };
+  if (medXp > 0) state = addSkillXp(state, "meditation", medXp, now);
+  if (spot.insightEveryHours) {
+    const carry = (state.lifeSkills.insightCarrySec ?? 0) + sec;
+    const every = spot.insightEveryHours * 3600;
+    const gained = Math.floor(carry / every);
+    state = {
+      ...state,
+      insightPoints: state.insightPoints + gained,
+      lifeSkills: { ...state.lifeSkills, insightCarrySec: carry - gained * every },
+    };
+  }
+  state = rollPet(state, "meditation", sec);
+
+  // 4) Dao Rites blessings use Devotion over time.
+  if (state.lifeSkills.activeBlessings.length > 0) {
+    const perMin = state.lifeSkills.activeBlessings.reduce(
+      (s, id) => s + (BLESSINGS.find((x) => x.id === id)?.costPerMin ?? 0),
+      0
+    );
+    const cost = (perMin * elapsedMs) / 60000;
+    const devotion = state.lifeSkills.devotion - cost;
+    state =
+      devotion <= 0
+        ? {
+            ...state,
+            lifeSkills: { ...state.lifeSkills, devotion: 0, activeBlessings: [] },
+            log: log(state.log, state.day, "Your Devotion ran dry and the shrine's blessings faded."),
+          }
+        : { ...state, lifeSkills: { ...state.lifeSkills, devotion } };
+  }
+
+  // 5) Expired buffs.
+  if (state.lifeSkills.buffs.some((x) => x.endsAt <= now)) {
+    state = { ...state, lifeSkills: { ...state.lifeSkills, buffs: state.lifeSkills.buffs.filter((x) => x.endsAt > now) } };
+  }
+  return state;
+}
+
+export function overseerSpeed(companionLevel: number): number {
+  return Math.min(T.overseerMaxSpeed, T.overseerBaseSpeed + companionLevel * T.overseerSpeedPerLevel);
+}
+
+// -----------------------------------------------------------------------------
+// Player actions (return null when not allowed)
+// -----------------------------------------------------------------------------
+
+export function startGathering(state: GameState, nodeId: string): GameState | null {
+  const node = GATHERING_NODES.find((n) => n.id === nodeId);
+  if (!node || !canUseNode(state, node)) return null;
+  if (state.activeTask?.nodeId === nodeId) return state;
+  return {
+    ...state,
+    activeTask: { kind: "gather", nodeId, progressMs: 0 },
+    log: log(state.log, state.day, `Started ${SKILL_DEFS[node.skill].verb.toLowerCase()} at ${node.name}.`),
+  };
+}
+
+export function assignOverseer(
+  state: GameState,
+  skill: GatheringSkillId,
+  companionId: string | null,
+  nodeId?: string
+): GameState {
+  const overseers = { ...state.lifeSkills.overseers };
+  if (!companionId) {
+    delete overseers[skill];
+  } else {
+    // One job per companion: remove them from other overseer posts and the old stewards.
+    (Object.keys(overseers) as GatheringSkillId[]).forEach((k) => {
+      if (overseers[k]?.companionId === companionId) delete overseers[k];
+    });
+    const stewards = { ...state.stewards };
+    (Object.keys(stewards) as (keyof typeof stewards)[]).forEach((k) => {
+      if (stewards[k] === companionId) delete stewards[k];
+    });
+    const target =
+      nodeId ??
+      overseers[skill]?.nodeId ??
+      GATHERING_NODES.filter((n) => n.skill === skill && canUseNode(state, n)).slice(-1)[0]?.id;
+    if (!target) return state;
+    overseers[skill] = { companionId, nodeId: target, progressMs: 0 };
+    state = { ...state, stewards };
+  }
+  return { ...state, lifeSkills: { ...state.lifeSkills, overseers } };
+}
+
+export function setOverseerNode(state: GameState, skill: GatheringSkillId, nodeId: string): GameState {
+  const slot = state.lifeSkills.overseers[skill];
+  const node = GATHERING_NODES.find((n) => n.id === nodeId && n.skill === skill);
+  if (!slot || !node || !canUseNode(state, node)) return state;
+  return {
+    ...state,
+    lifeSkills: { ...state.lifeSkills, overseers: { ...state.lifeSkills.overseers, [skill]: { ...slot, nodeId, progressMs: 0 } } },
+  };
+}
+
+export function equipTool(state: GameState, toolId: string): GameState | null {
+  const tool = getTool(toolId);
+  if (!tool || !state.lifeSkills.toolsOwned.includes(toolId)) return null;
+  if (skillLevel(state, tool.skill) < tool.reqSkill) return null;
+  return {
+    ...state,
+    lifeSkills: { ...state.lifeSkills, equippedTools: { ...state.lifeSkills.equippedTools, [tool.skill]: toolId } },
+  };
+}
+
+export function chooseMeditationSpot(state: GameState, spotId: string): GameState | null {
+  const spot = MEDITATION_SPOTS.find((s) => s.id === spotId);
+  if (!spot) return null;
+  if (skillLevel(state, "meditation") < spot.reqLevel || state.realmIndex < spot.reqRealm) return null;
+  return {
+    ...state,
+    lifeSkills: { ...state.lifeSkills, meditationSpot: spotId },
+    log: log(state.log, state.day, `You now meditate at the ${spot.name}.`),
+  };
+}
+
+export function blessingSlots(state: GameState): number {
+  const lvl = skillLevel(state, "rites");
+  return 1 + T.blessingSlotLevels.filter((l) => lvl >= l).length;
+}
+
+export function toggleBlessing(state: GameState, id: string): GameState | null {
+  const def = BLESSINGS.find((x) => x.id === id);
+  if (!def) return null;
+  const active = state.lifeSkills.activeBlessings;
+  if (active.includes(id)) {
+    return { ...state, lifeSkills: { ...state.lifeSkills, activeBlessings: active.filter((x) => x !== id) } };
+  }
+  if (skillLevel(state, "rites") < def.reqLevel || state.realmIndex < def.reqRealm) return null;
+  if (state.lifeSkills.devotion < 1) return null;
+  if (active.length >= blessingSlots(state)) return null;
+  return {
+    ...state,
+    lifeSkills: { ...state.lifeSkills, activeBlessings: [...active, id] },
+    log: log(state.log, state.day, `Invoked the blessing ${def.name} (${def.effectText}).`),
+  };
+}
+
+/** Meditate button: the Meditation skill also gains XP (more when the minigame is won). */
+export function meditationTapXp(state: GameState, success: boolean, quality: number): GameState {
+  const base = T.meditateTapXp * (success ? 1 + Math.max(0, Math.min(1, quality)) : 1);
+  const xp = Math.round(base * skillXpMult(state, "meditation"));
+  return addSkillXp(state, "meditation", xp);
+}
+
+// --- Offerings & selling --------------------------------------------------------------
+
+export type OfferKind = "resource" | "herb" | "pill" | "scroll" | "dish";
+
+export function itemOfferValue(kind: OfferKind, key: string): number {
+  if (kind === "resource") return resourceOfferValue(RESOURCES[key as ResourceKey]);
+  if (kind === "herb") return HERB_OFFER_VALUE[key as CropKey] ?? 3;
+  if (kind === "pill") return pillOfferValue(key as PillKey, PILLS.find((p) => p.key === key)?.reqSkillLevel ?? 1);
+  if (kind === "scroll") return scrollOfferValue(key as ScrollKey, SCROLL_RECIPES.find((s) => s.key === key)?.reqSkillLevel ?? 1);
+  const dish = getDish(key);
+  return dish ? Math.round(6 + dish.reqLevel * 0.6) : 4;
+}
+
+export function itemSellPrice(kind: OfferKind, key: string): number {
+  if (kind === "resource") return resourceSellPrice(RESOURCES[key as ResourceKey]);
+  if (kind === "herb") return HERB_SELL_PRICE[key as CropKey] ?? 2;
+  if (kind === "dish") return getDish(key)?.sellPrice ?? 4;
+  if (kind === "pill") return Math.round(itemOfferValue("pill", key) * 1.2);
+  return Math.round(itemOfferValue("scroll", key) * 1.2);
+}
+
+function ownedCount(state: GameState, kind: OfferKind, key: string): number {
+  if (kind === "resource") return state.resources[key as ResourceKey] ?? 0;
+  if (kind === "herb") return state.herbs[key as CropKey] ?? 0;
+  if (kind === "pill") return state.pills[key as PillKey] ?? 0;
+  if (kind === "scroll") return state.scrolls[key as ScrollKey] ?? 0;
+  return state.lifeSkills.dishes[key] ?? 0;
+}
+
+function removeItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState {
+  if (kind === "resource") return { ...state, resources: { ...state.resources, [key]: (state.resources[key as ResourceKey] ?? 0) - qty } };
+  if (kind === "herb") return { ...state, herbs: { ...state.herbs, [key]: (state.herbs[key as CropKey] ?? 0) - qty } };
+  if (kind === "pill") return { ...state, pills: { ...state.pills, [key]: (state.pills[key as PillKey] ?? 0) - qty } };
+  if (kind === "scroll") return { ...state, scrolls: { ...state.scrolls, [key]: (state.scrolls[key as ScrollKey] ?? 0) - qty } };
+  return { ...state, lifeSkills: { ...state.lifeSkills, dishes: { ...state.lifeSkills.dishes, [key]: (state.lifeSkills.dishes[key] ?? 0) - qty } } };
+}
+
+/** Offer items at the Ancestral Shrine: Dao Rites XP + Devotion. */
+export function offerItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState | null {
+  const n = Math.min(Math.floor(qty), ownedCount(state, kind, key));
+  if (n <= 0) return null;
+  const lvl = skillLevel(state, "rites");
+  const value = itemOfferValue(kind, key) * n * (1 + (lvl - 1) * 0.005) * (1 + skillOwnSpeed(state, "rites"));
+  let next = removeItems(state, kind, key, n);
+  next = {
+    ...next,
+    lifeSkills: {
+      ...next.lifeSkills,
+      devotion: Math.min(T.devotionCap, next.lifeSkills.devotion + value),
+    },
+  };
+  next = countAction(next, "rites", n);
+  next = addSkillXp(next, "rites", Math.round(value * skillXpMult(next, "rites")));
+  next = rollPet(next, "rites", n * 3);
+  return next;
+}
+
+/** Sell surplus to a city merchant. */
+export function sellItems(state: GameState, kind: OfferKind, key: string, qty: number): GameState | null {
+  const n = Math.min(Math.floor(qty), ownedCount(state, kind, key));
+  if (n <= 0) return null;
+  const stones = itemSellPrice(kind, key) * n;
+  const next = removeItems(state, kind, key, n);
+  return { ...next, stones: next.stones + stones };
+}
+
+// --- Consumables -------------------------------------------------------------------------
+
+/** Applies a dish / new pill / new talisman effect. */
+export function applyConsumableEffect(
+  state: GameState,
+  effect: ConsumableEffect,
+  source: BuffSource,
+  itemId: string,
+  label: string,
+  now = Date.now()
+): GameState {
+  const realm = REALMS[state.realmIndex] ?? REALMS[0];
+  let next = { ...state };
+  if (effect.qiPctOfMax) next.qi = Math.min(realm.maxQi, next.qi + Math.ceil(realm.maxQi * effect.qiPctOfMax));
+  if (effect.breakBonus) next.breakBonus = next.breakBonus + effect.breakBonus;
+  if (effect.insight) next.insightPoints = next.insightPoints + effect.insight;
+  if (effect.meridian) next.meridianLevel = next.meridianLevel + effect.meridian;
+  if (effect.healInjury) next.injuryUntil = 0;
+  if (effect.righteous) next.righteous = next.righteous + effect.righteous;
+  if (effect.demon) next.demon = next.demon + effect.demon;
+  if (effect.buff) {
+    const buffs = next.lifeSkills.buffs.filter((x) => x.source !== source && x.endsAt > now);
+    buffs.push({ source, itemId, label, effects: effect.buff.effects, endsAt: now + effect.buff.minutes * 60000 });
+    next = { ...next, lifeSkills: { ...next.lifeSkills, buffs } };
+  }
+  return next;
+}
+
+export function eatDish(state: GameState, dishId: string): GameState | null {
+  const dish = getDish(dishId);
+  if (!dish || (state.lifeSkills.dishes[dishId] ?? 0) <= 0) return null;
+  let next = removeItems(state, "dish", dishId, 1);
+  if (dish.effect) next = applyConsumableEffect(next, dish.effect, "dish", dish.id, dish.name);
+  return { ...next, log: log(next.log, next.day, `Ate ${dish.name}.`) };
+}
+
+export function setProvisionDish(state: GameState, dishId: string | null): GameState {
+  return { ...state, lifeSkills: { ...state.lifeSkills, provisionDishId: dishId } };
+}
+
+/** Combat: eat the provision dish when health is low. Returns the heal amount (0 if none). */
+export function autoEatProvision(
+  state: GameState,
+  hp: number,
+  maxHp: number
+): { state: GameState; heal: number; dishName?: string } {
+  const id = state.lifeSkills?.provisionDishId;
+  const dish = getDish(id);
+  if (!dish || hp >= maxHp * 0.4 || (state.lifeSkills.dishes[dish.id] ?? 0) <= 0) return { state, heal: 0 };
+  const heal = Math.round(maxHp * dish.heal);
+  return { state: removeItems(state, "dish", dish.id, 1), heal, dishName: dish.name };
+}
+
+// -----------------------------------------------------------------------------
+// Production (timed jobs)
+// -----------------------------------------------------------------------------
+
+export interface CraftPlan {
+  station: JobStation;
+  skill: CraftingSkillId;
+  label: string;
+  /** Milliseconds per unit with every speed bonus. */
+  unitMs: number;
+  unitCost: JobUnitCost;
+  xp: number;
+  /** Null if allowed, otherwise why not (plain text). */
+  blocked: string | null;
+}
+
+export const STATION_SKILL: Partial<Record<JobStation, CraftingSkillId>> = {
+  alchemy: "alchemy",
+  forge: "forging",
+  scribe: "scribing",
+  cooking: "cooking",
+  tempering: "tempering",
+};
+
+export function planCraft(state: GameState, station: JobStation, targetId: string): CraftPlan | null {
+  const skill = STATION_SKILL[station];
+  if (!skill) return null;
+  const b = collectLifeBonuses(state);
+  const speed = craftSpeedMult(state, skill, b);
+  const lvl = skillLevel(state, skill);
+  const need = (req: number) => (lvl < req ? `Needs ${SKILL_DEFS[skill].name} Lv.${req}` : null);
+  const bld = (id: string) => state.buildings?.[id] ?? 0;
+
+  if (station === "alchemy") {
+    const p = PILLS.find((x) => x.key === targetId);
+    if (!p) return null;
+    return {
+      station, skill, label: p.name,
+      unitMs: Math.round(brewDurationMs(p.minAlchemyLevel, bld("alchemy_hall")) / speed),
+      unitCost: { herbs: p.recipe, resources: p.materials },
+      xp: p.xp,
+      blocked: need(p.reqSkillLevel),
+    };
+  }
+  if (station === "forge") {
+    const tool = getTool(targetId);
+    if (tool) {
+      return {
+        station, skill, label: tool.name,
+        unitMs: Math.round(forgeDurationMs(Math.min(4, tool.tier - 1), bld("artifact_forge")) / speed),
+        unitCost: { stones: tool.stones, resources: tool.materials },
+        xp: tool.xp,
+        blocked: need(tool.reqForging) ?? (state.lifeSkills.toolsOwned.includes(tool.id) ? "Already owned" : null),
+      };
+    }
+    const r = FORGE_RECIPES.find((x) => x.id === targetId);
+    if (!r) return null;
+    return {
+      station, skill, label: r.name,
+      unitMs: Math.round(forgeDurationMs(r.minForgeLevel, bld("artifact_forge")) / speed),
+      unitCost: { stones: r.costStones, resources: r.materials },
+      xp: r.xp,
+      blocked:
+        r.cityExclusive && !state.unlockedRecipes.includes(r.id)
+          ? "Blueprint sold in a city"
+          : bld("artifact_forge") < r.minForgeLevel
+          ? `Needs Forge Lv.${r.minForgeLevel}`
+          : need(r.reqSkillLevel),
+    };
+  }
+  if (station === "scribe") {
+    const r = SCROLL_RECIPES.find((x) => x.key === targetId);
+    if (!r) return null;
+    return {
+      station, skill, label: r.name,
+      unitMs: Math.round(scribeDurationMs(r.minWorkshopLevel, bld("talisman_pavilion")) / speed),
+      unitCost: { stones: r.costStones, resources: r.materials },
+      xp: r.xp,
+      blocked: bld("talisman_pavilion") < r.minWorkshopLevel ? `Needs Workshop Lv.${r.minWorkshopLevel}` : need(r.reqSkillLevel),
+    };
+  }
+  if (station === "cooking") {
+    const d = DISHES.find((x) => x.id === targetId);
+    if (!d) return null;
+    return {
+      station, skill, label: d.name,
+      unitMs: Math.round((dishDurationSec(d) * 1000 * stationLevelMult(bld("spirit_kitchen"))) / speed),
+      unitCost: { resources: d.materials },
+      xp: autoXpDish(d.id),
+      blocked: need(d.reqLevel),
+    };
+  }
+  if (station === "tempering") {
+    const d = TEMPERING_SESSIONS.find((x) => x.id === targetId);
+    if (!d) return null;
+    return {
+      station, skill, label: d.name,
+      unitMs: Math.round((temperingDurationSec(d) * 1000 * stationLevelMult(bld("martial_arena"))) / speed),
+      unitCost: { stones: d.stones, resources: d.materials },
+      xp: temperingXpFor(d.id),
+      blocked: need(d.reqLevel),
+    };
+  }
+  return null;
+}
+
+function autoXpDish(id: string): number {
+  const d = DISHES.find((x) => x.id === id);
+  return d ? dishXp(d) : 0;
+}
+function temperingXpFor(id: string): number {
+  const d = TEMPERING_SESSIONS.find((x) => x.id === id);
+  return d ? temperingXp(d) : 0;
+}
+
+/** How many units of `cost` the player can pay for. */
+export function affordableUnits(state: GameState, cost: JobUnitCost): number {
+  let n = Infinity;
+  if (cost.stones) n = Math.min(n, Math.floor(state.stones / cost.stones));
+  for (const [k, v] of Object.entries(cost.resources ?? {}) as [ResourceKey, number][]) {
+    if (v > 0) n = Math.min(n, Math.floor((state.resources[k] ?? 0) / v));
+  }
+  for (const [k, v] of Object.entries(cost.herbs ?? {}) as [CropKey, number][]) {
+    if (v > 0) n = Math.min(n, Math.floor((state.herbs[k] ?? 0) / v));
+  }
+  return n === Infinity ? 999 : n;
+}
+
+function payCost(state: GameState, cost: JobUnitCost, times: number, sign = -1): GameState {
+  const resources = { ...state.resources };
+  for (const [k, v] of Object.entries(cost.resources ?? {}) as [ResourceKey, number][]) {
+    resources[k] = (resources[k] ?? 0) + sign * v * times;
+  }
+  const herbs = { ...state.herbs };
+  for (const [k, v] of Object.entries(cost.herbs ?? {}) as [CropKey, number][]) {
+    herbs[k] = (herbs[k] ?? 0) + sign * v * times;
+  }
+  return { ...state, resources, herbs, stones: state.stones + sign * (cost.stones ?? 0) * times };
+}
+
+/** Queues a crafting job of `count` units. Returns null if not allowed / not affordable / queue full. */
+export function startCraft(state: GameState, station: JobStation, targetId: string, count = 1): GameState | null {
+  const plan = planCraft(state, station, targetId);
+  if (!plan || plan.blocked) return null;
+  if (stationFull(state, station)) return null;
+  const isTool = station === "forge" && Boolean(getTool(targetId));
+  const max = isTool ? 1 : stationBatchMax(station, state);
+  const n = Math.max(1, Math.min(Math.floor(count), max, affordableUnits(state, plan.unitCost)));
+  if (affordableUnits(state, plan.unitCost) < 1) return null;
+  // A tool already queued can't be queued twice.
+  if (isTool && (state.jobs ?? []).some((j) => j.targetId === targetId)) return null;
+  const startAt = nextJobStart(state, station);
+  const job = createJob(station, targetId, plan.label, plan.unitMs, startAt, undefined, { count: n, unitCost: plan.unitCost });
+  const paid = payCost(state, plan.unitCost, n);
+  return {
+    ...paid,
+    jobs: [...(paid.jobs ?? []), job],
+    log: log(
+      paid.log,
+      paid.day,
+      `${startAt > Date.now() + 500 ? "Queued" : "Started"} ${plan.label}${n > 1 ? ` ×${n}` : ""}.`
+    ),
+  };
+}
+
+/** Cancels a crafting job: finished units are kept, the rest is refunded. */
+export function cancelJob(
+  state: GameState,
+  jobId: string,
+  finishUnit: (s: GameState, job: TimedJob) => GameState,
+  now = Date.now()
+): GameState {
+  const job = (state.jobs ?? []).find((j) => j.id === jobId);
+  if (!job) return state;
+  const count = job.count ?? 1;
+  const due = job.startedAt > now ? 0 : jobUnitsDue(job, now);
+  let next: GameState = state;
+  for (let i = job.unitsDone ?? 0; i < due; i += 1) next = finishUnit(next, job);
+  const refundUnits = count - Math.max(due, job.unitsDone ?? 0);
+  if (job.unitCost && refundUnits > 0) next = payCost(next, job.unitCost, refundUnits, +1);
+  const remaining = (next.jobs ?? []).filter((j) => j.id !== jobId);
+  // Re-time the station's queue so the next job starts now.
+  const stationJobs = remaining.filter((j) => j.station === job.station);
+  let rechained = remaining;
+  if (stationJobs.length > 0) {
+    const first = stationJobs[0];
+    if (first.startedAt > now) {
+      const shifted = { ...first, startedAt: now, endsAt: now + first.durationMs };
+      rechained = rechainStation(
+        remaining.map((j) => (j.id === first.id ? shifted : j)),
+        job.station
+      );
+    }
+  }
+  return { ...next, jobs: rechained, log: log(next.log, next.day, `Cancelled ${job.label}.`) };
+}
+
+/** Finishes one unit of a Phase 7 crafting job (cooking, tempering, tools) + skill XP for the
+ *  older stations. Returns null when the station isn't handled here. */
+export function finishLifeCraftUnit(prev: GameState, job: TimedJob): GameState | null {
+  const plan = planCraftForFinish(prev, job);
+  if (job.station === "cooking") {
+    const d = DISHES.find((x) => x.id === job.targetId);
+    if (!d) return prev;
+    const extra = Math.random() < skillLevel(prev, "cooking") * 0.002 ? 1 : 0;
+    let next: GameState = {
+      ...prev,
+      lifeSkills: { ...prev.lifeSkills, dishes: { ...prev.lifeSkills.dishes, [d.id]: (prev.lifeSkills.dishes[d.id] ?? 0) + 1 + extra } },
+      discoveredIds: discover(prev.discoveredIds, [`dish:${d.id}`]),
+    };
+    next = countAction(next, "cooking", 1);
+    next = addSkillXp(next, "cooking", Math.round(plan.xp * skillXpMult(next, "cooking")));
+    return rollPet(next, "cooking", plan.unitSec);
+  }
+  if (job.station === "tempering") {
+    let next = countAction(prev, "tempering", 1);
+    next = addSkillXp(next, "tempering", Math.round(plan.xp * skillXpMult(next, "tempering")));
+    return rollPet(next, "tempering", plan.unitSec);
+  }
+  if (job.station === "forge") {
+    const tool = getTool(job.targetId);
+    if (!tool) return null;
+    const owned = prev.lifeSkills.toolsOwned.includes(tool.id) ? prev.lifeSkills.toolsOwned : [...prev.lifeSkills.toolsOwned, tool.id];
+    const cur = getTool(prev.lifeSkills.equippedTools[tool.skill]);
+    const autoEquip = (!cur || cur.tier < tool.tier) && skillLevel(prev, tool.skill) >= tool.reqSkill;
+    let next: GameState = {
+      ...prev,
+      lifeSkills: {
+        ...prev.lifeSkills,
+        toolsOwned: owned,
+        equippedTools: autoEquip ? { ...prev.lifeSkills.equippedTools, [tool.skill]: tool.id } : prev.lifeSkills.equippedTools,
+      },
+      discoveredIds: discover(prev.discoveredIds, [`tool:${tool.id}`]),
+      log: log(prev.log, prev.day, `Forged a ${tool.name}${autoEquip ? " and equipped it" : ""}.`),
+    };
+    next = countAction(next, "forging", 1);
+    next = addSkillXp(next, "forging", Math.round(tool.xp * skillXpMult(next, "forging")));
+    return rollPet(next, "forging", plan.unitSec);
+  }
+  return null;
+}
+
+/** Extra skill XP / pets / counters for the original stations (alchemy, forge gear, scribing). */
+export function afterClassicCraftUnit(prev: GameState, job: TimedJob): GameState {
+  const skill = STATION_SKILL[job.station];
+  if (!skill) return prev;
+  const plan = planCraftForFinish(prev, job);
+  let next = countAction(prev, skill, 1);
+  if (skill === "alchemy") next = addSkillXp(next, "alchemy", Math.round(plan.xp * skillXpMult(next, "alchemy")));
+  return rollPet(next, skill, plan.unitSec);
+}
+
+function planCraftForFinish(state: GameState, job: TimedJob): { xp: number; unitSec: number } {
+  const plan = planCraft(state, job.station, job.targetId);
+  const units = job.count ?? 1;
+  return { xp: plan?.xp ?? 0, unitSec: job.durationMs / units / 1000 };
+}
+
+/** Owned tool ids that are better than what is equipped (for a "new tool" badge). */
+export function bestOwnedTool(state: GameState, skill: GatheringSkillId) {
+  return TOOLS.filter((t) => t.skill === skill && state.lifeSkills.toolsOwned.includes(t.id)).sort((a, b) => b.tier - a.tier)[0];
+}
+
+/** For the UI: what a skill is doing right now. */
+export function currentActivity(state: GameState, skill: IdleSkillId, now = Date.now()): string | null {
+  if (skill === "meditation") return getMeditationSpot(state.lifeSkills.meditationSpot).name;
+  if (skill === "rites") {
+    const n = state.lifeSkills.activeBlessings.length;
+    return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
+  }
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  if (node && node.skill === skill) return node.name;
+  const over = (state.lifeSkills.overseers as Record<string, { nodeId: string } | undefined>)[skill];
+  const station = (Object.keys(STATION_SKILL) as JobStation[]).find((s) => STATION_SKILL[s] === skill);
+  const job = station ? (state.jobs ?? []).find((j) => j.station === station && j.startedAt <= now) : null;
+  if (job) return job.label;
+  if (over) return `Overseer at ${GATHERING_NODES.find((n) => n.id === over.nodeId)?.name ?? "work"}`;
+  return null;
+}

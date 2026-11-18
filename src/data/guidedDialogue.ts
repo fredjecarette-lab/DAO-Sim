@@ -3269,8 +3269,13 @@ export function nextAuthoredTalk(companion: Companion, state: GameState, complet
 
 export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {
   // Authored milestone scenes from the companion's story pack come first.
-  const authored = getCompanionPack(c.id)?.milestones;
-  if (authored && authored.length > 0) return authored;
+  const pack = getCompanionPack(c.id);
+  const authored = pack?.milestones;
+  if (authored && authored.length > 0) {
+    // Never ask for more bond-quest steps than the companion's quest has.
+    const steps = pack.bondQuest.steps.length;
+    return authored.map((m) => (m.reqQuestStage && m.reqQuestStage > steps ? { ...m, reqQuestStage: steps } : m));
+  }
   return genericMilestones(c);
 }
 

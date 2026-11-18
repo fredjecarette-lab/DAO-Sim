@@ -328,7 +328,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                       className="h-full w-full object-cover"
                     />
                     {!isUnlocked && (
-                      <span className="absolute inset-0 grid place-items-center text-[#f3e6c8]">
+                      <span className="absolute inset-0 grid place-items-center text-[#f1eee6]">
                         <InkIcon name="lock" size={18} />
                       </span>
                     )}
@@ -728,7 +728,7 @@ export const BuildingHeader: React.FC<{
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   const usable = level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId);
-  const fallback = <div className="h-full w-full bg-[linear-gradient(135deg,#e7dcc4,#c4b493)]" />;
+  const fallback = <div className="h-full w-full bg-[linear-gradient(135deg,#e6e3dc,#c4b493)]" />;
   return (
     <Panel padding="none" animate>
       <div className="relative h-40 w-full bg-lacquer">
@@ -750,24 +750,24 @@ export const BuildingHeader: React.FC<{
           aria-label="Back to Sect map"
           className="pressable absolute left-2 top-2 flex min-h-[44px] items-center px-0.5"
         >
-          <span className="flex h-9 items-center gap-1 rounded-full bg-[#241a14]/75 pl-2 pr-3 text-[12.5px] font-semibold text-[#f3e6c8] shadow-[0_0_0_1px_rgba(217,180,101,0.6)]">
+          <span className="flex h-9 items-center gap-1 rounded-full bg-[#16171c]/75 pl-2 pr-3 text-[12.5px] font-semibold text-[#f1eee6] shadow-[0_0_0_1px_rgba(217,180,101,0.6)]">
             <InkIcon name="back" size={16} /> Sect
           </span>
         </button>
         {stageLabel && (
-          <span className="absolute right-2.5 top-3.5 max-w-[50%] truncate rounded-full bg-[#241a14]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
+          <span className="absolute right-2.5 top-3.5 max-w-[50%] truncate rounded-full bg-[#16171c]/75 px-2.5 py-1 text-[11px] font-semibold text-gold-2 shadow-[0_0_0_1px_rgba(217,180,101,0.45)]">
             {stageLabel}
           </span>
         )}
         <div className="absolute inset-x-3.5 bottom-3">
           <div className="flex items-end gap-2">
-            <h2 className="min-w-0 truncate font-heading text-[22px] font-extrabold leading-tight text-[#fbf1dc]">
+            <h2 className="min-w-0 truncate font-heading text-[22px] font-extrabold leading-tight text-[#f9f8f3]">
               {name}
             </h2>
             <span
               className={cx(
                 "mb-1 shrink-0 rounded-[4px] px-1.5 py-0.5 text-[11px] font-bold tabular-nums",
-                usable ? "bg-gold text-[#fff8ea]" : "bg-ink-3 text-paper-2"
+                usable ? "bg-gold text-[#fffcf6]" : "bg-ink-3 text-paper-2"
               )}
             >
               {usable ? `Lv.${level}` : "Ruins"}

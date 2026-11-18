@@ -130,11 +130,11 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Tap the <span className="font-semibold text-[#e8b954]">glowing vein</span> before it fades.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
         <span className="tabular-nums">
           Vein {Math.min(round + 1, ROUNDS)} / {ROUNDS}
         </span>
@@ -143,7 +143,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#5c4b35]" : results[i] ? "bg-[#e8b954]" : "bg-[#c2414f]"
+                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#e8b954]" : "bg-[#c2414f]"
               }`}
             />
           ))}
@@ -151,7 +151,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
       </div>
 
       <div
-        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#5c4b35]"
+        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
         style={{
           background: "radial-gradient(circle at 30% 20%, #3a3029 0%, #241d18 55%, #17120e 100%)",
           touchAction: "manipulation",
@@ -164,7 +164,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          <g fill="none" stroke="#0e0a07" strokeWidth="1.4" opacity="0.7" vectorEffect="non-scaling-stroke">
+          <g fill="none" stroke="#0b0b0e" strokeWidth="1.4" opacity="0.7" vectorEffect="non-scaling-stroke">
             <polyline points="0,48 14,44 30,52 46,46 60,50 74,44 100,52" vectorEffect="non-scaling-stroke" />
             <polyline points="34,0 36,14 32,30 38,46" vectorEffect="non-scaling-stroke" />
             <polyline points="66,100 64,84 70,66 66,50" vectorEffect="non-scaling-stroke" />
@@ -213,7 +213,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
                       : "border-[#f0a3a0] bg-[#c2414f]"
                     : isActive
                     ? "border-[#f5d78a] bg-[#e8b954] shadow-[0_0_22px_rgba(232,185,84,0.85)]"
-                    : "border-[#5c4b35] bg-[#2f2822]"
+                    : "border-[#4a4a52] bg-[#2f2822]"
                 }`}
               />
             </button>
@@ -221,7 +221,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
         })}
       </div>
 
-      <p className="text-xs tabular-nums text-[#cbbda2]">
+      <p className="text-xs tabular-nums text-[#cbc7be]">
         Struck: {results.filter(Boolean).length}
       </p>
     </div>

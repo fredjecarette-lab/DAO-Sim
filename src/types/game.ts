@@ -14,7 +14,8 @@ export type PillKey =
   | "flameCorePill"
   | "foundationPill"
   | "bloodvineElixir"
-  | "daoFruitPill";
+  | "daoFruitPill"
+  | "purifyPill";
 
 export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
@@ -66,7 +67,7 @@ export interface TechniqueDef {
   name: string;
   path: AlignmentType;
   /** Display element (five phases). Purely cosmetic label for the technique card. */
-  element?: "Metal" | "Wood" | "Water" | "Fire" | "Earth";
+  element?: "Metal" | "Wood" | "Water" | "Fire" | "Earth" | "Thunder" | "Ice";
   desc: string;
   unlockRealm: number;
   unlockTowerLevel: number;
@@ -566,12 +567,16 @@ export interface FameState {
 
 export interface DaoSkillDef {
   id: string;
-  branch: "qi" | "guile" | "martial" | "craft";
+  branch: "qi" | "guile" | "martial" | "craft" | "inner";
   name: string;
   desc: string;
   effectPerRank: string;
   maxRank: number;
   requires?: { skillId: string; rank: number };
+  /** Phase 8: realm index needed to learn it (defaults by tier, see daoSkillReqRealm). */
+  reqRealm?: number;
+  /** Placeholder seal glyph until node art exists. */
+  glyph?: string;
 }
 
 export interface DaoKeystoneDef {
@@ -949,6 +954,7 @@ export interface GameState {
   righteous: number;
   demon: number;
   breakBonus: number;
+  /** Legacy meridian ranks (pre-Phase 8). Converted into opened acupoints on load; always 0 afterwards. */
   meridianLevel: number;
   insightPoints: number;
   boughtInsight: number;
@@ -1039,6 +1045,8 @@ export interface GameState {
   realmOutposts: Record<string, RealmOutpostProgress>;
   /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
   lifeSkills: import("./skills").SkillsState;
+  /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */
+  cultivation: import("./cultivation").CultivationState;
   /** Assigned Companion Hall Masters overseeing each restored Sect Hall */
   buildingMasters?: Record<string, HallMasterAssignment>;
   /** Active petition from a Companion requesting to oversee a specific Sect Hall */

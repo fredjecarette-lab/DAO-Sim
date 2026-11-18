@@ -10,6 +10,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { clampStat, appendLog, advanceQuestProgress, addDiscoveries, queueRewardBurst } from "../game/engine";
 import { getTool } from "../data/skills/tools";
+import { inSeclusion, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useWorldActions(
   game: GameState,
@@ -38,6 +39,8 @@ export function useWorldActions(
   };
 
   const handleStartCombat = (targetId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const target = REALM_TARGETS.find((t) => t.id === targetId);
     if (!target) return;
     sound.meditate();
@@ -231,6 +234,8 @@ export function useWorldActions(
   };
 
   const handleLaunchCampaignBoss = () => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     setGame((prev) => {
       const camp = prev.activeCampaign;
       if (!camp || prev.activeCombat) return prev;
@@ -288,6 +293,8 @@ export function useWorldActions(
   };
 
   const handleStartGroveCombat = (groveId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const grove = SECRET_GROVES.find((g) => g.id === groveId);
     if (!grove) return;
     sound.meditate();
@@ -542,6 +549,8 @@ export function useWorldActions(
   };
 
   const handleStartMission = (missionId: string) => {
+    // Phase 8: no battles or expeditions while sealed in seclusion.
+    if (inSeclusion(game)) return;
     const def = TRAINING_MISSIONS.find((m) => m.id === missionId);
     if (!def) return;
     sound.meditate();
@@ -651,7 +660,7 @@ export function useWorldActions(
       );
 
       const stonesGift = Math.round(target.rewardStones * 0.45 * scale);
-      const qiGift = Math.round(r.maxQi * 0.18 * scale);
+      const qiGift = qiFromPct(prev, 0.18 * scale);
       const nextHerbs = { ...prev.herbs };
       const nextPills = { ...prev.pills };
       let extraText = "";
@@ -691,7 +700,7 @@ export function useWorldActions(
       return {
         ...prev,
         stones: prev.stones + stonesGift,
-        qi: Math.min(r.maxQi, prev.qi + qiGift),
+        ...qiGainFields(prev, qiGift),
         herbs: nextHerbs,
         pills: nextPills,
         fame:

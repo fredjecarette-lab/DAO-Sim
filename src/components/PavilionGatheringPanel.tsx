@@ -59,7 +59,7 @@ const OCCASIONS: {
 
 const TONE_BADGE: Record<DialogueTone, { label: string; style: string }> = {
   noble: { label: "Noble", style: "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]" },
-  charm: { label: "Charm", style: "border-[#d9b97e] bg-[#f9efdc] text-[#7c4d08]" },
+  charm: { label: "Charm", style: "border-[#d9b97e] bg-[#f6f3ec] text-[#7c4d08]" },
   villain: { label: "Villain", style: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" },
   intimate: { label: "Intimate", style: "border-[#c8b5e3] bg-[#efe9f7] text-[#492f75]" },
 };
@@ -153,13 +153,13 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               alt="Crimson-Jade Inner Pavilion lit by warm golden lanterns"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/35 to-transparent" />
             <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11.5px] text-[#e8d5b0]">Invite 2–4 guests</p>
-                <h3 className="truncate font-heading text-[18px] font-bold text-[#faf5ea]">Crimson-Jade Pavilion</h3>
+                <p className="text-[11.5px] text-[#e3dfd4]">Invite 2–4 guests</p>
+                <h3 className="truncate font-heading text-[18px] font-bold text-[#fbfaf6]">Crimson-Jade Pavilion</h3>
               </div>
-              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#1c1712]/70 px-2.5 py-1 text-[12px] font-bold tabular-nums text-gold-2">
+              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/70 px-2.5 py-1 text-[12px] font-bold tabular-nums text-gold-2">
                 {selectedIds.length}/4
               </span>
             </div>
@@ -181,7 +181,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       onClick={() => toggleGuest(c.id)}
                       className={cx(
                         "pressable relative flex min-h-[52px] min-w-0 items-center gap-2 rounded-lg border p-1.5 text-left transition-colors",
-                        chosen ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                        chosen ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                       )}
                     >
                       <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
@@ -239,13 +239,13 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   onClick={() => setOccasion(occ.id)}
                   className={cx(
                     "pressable flex min-h-[52px] w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                    active ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                    active ? "border-gold bg-[#f6f3eb] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
                   )}
                 >
                   <span
                     className={cx(
                       "grid h-9 w-9 shrink-0 place-items-center rounded-full",
-                      active ? "bg-vermilion text-[#fff3e4]" : "bg-paper-3 text-gold"
+                      active ? "bg-vermilion text-[#fffaf2]" : "bg-paper-3 text-gold"
                     )}
                   >
                     <Icon className="h-4 w-4" />
@@ -348,7 +348,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             <div key={turn.id} className="anim-stagger space-y-2.5">
               {turn.playerLine && (
                 <div className="flex justify-end">
-                  <div className="max-w-[86%] rounded-lg rounded-tr-sm border border-jade/25 bg-[#e3efe6] px-3 py-2 text-[13.5px] leading-relaxed text-[#123d2d] shadow-[0_1px_3px_rgba(60,40,15,0.1)]">
+                  <div className="max-w-[86%] rounded-lg rounded-tr-sm border border-jade/25 bg-[#e3efe6] px-3 py-2 text-[13.5px] leading-relaxed text-[#123d2d] shadow-[0_1px_3px_rgba(20,20,30,0.1)]">
                     {turn.playerLine}
                   </div>
                 </div>
@@ -376,7 +376,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                 return (
                   <div key={beat.id} className="flex items-start gap-2">
                     {guest && <Portrait c={guest} round className="mt-0.5 h-9 w-9 border border-gold/60" alt={beat.speakerName} />}
-                    <div className="min-w-0 flex-1 rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4 px-3 py-2 shadow-[0_1px_4px_rgba(60,40,15,0.1)]">
+                    <div className="min-w-0 flex-1 rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4 px-3 py-2 shadow-[0_1px_4px_rgba(20,20,30,0.1)]">
                       <div className="flex flex-wrap items-baseline gap-x-1.5">
                         <span className="font-heading text-[13px] font-bold text-gold">{beat.speakerName}</span>
                         {beat.towardName && <span className="text-[11px] text-ink-3">→ {beat.towardName}</span>}
@@ -425,7 +425,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       {badge.label}
                     </span>
                     {opt.isFadeToBlack && (
-                      <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#faf5ea]">
+                      <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#fbfaf6]">
                         Curtain Tryst
                       </span>
                     )}

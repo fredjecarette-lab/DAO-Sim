@@ -9,6 +9,7 @@ import {
   getCompanionArrivalInfo,
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
+import { daoAffordableCount } from "../../data/skillsAndQuests";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -81,9 +82,21 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "破",
       tone: "gold",
       title: "Breakthrough ready",
-      sub: `Your Qi is full · ascend beyond ${realm.name}`,
+      sub: `Peak layer full · ascend beyond ${realm.name}`,
       cta: "Ascend",
       action: { kind: "breakthrough" },
+    });
+  }
+  // Phase 8: one-time spirit root awakening.
+  if (game.cultivation?.rootChoicePending && game.protagonist.customized) {
+    out.push({
+      id: "spirit_root",
+      glyph: "根",
+      tone: "vermilion",
+      title: "Awaken your Spirit Root",
+      sub: "Choose it, or let fate decide",
+      cta: "Path",
+      action: { kind: "jump", tab: "cultivate", sub: "path" },
     });
   }
   const visitors = game.companions.filter(
@@ -139,13 +152,14 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "expeditions", sub: "raids" },
     });
   }
-  if (game.insightPoints > 0) {
+  const learnable = daoAffordableCount(game);
+  if (learnable > 0) {
     out.push({
       id: "insight",
       glyph: "悟",
       tone: "jade",
-      title: `${game.insightPoints} Dao Insight unspent`,
-      sub: "Learn a constellation in the Skill Tree",
+      title: `${game.insightPoints} Dao Insight to spend`,
+      sub: `${learnable} Dao Tree node${learnable > 1 ? "s" : ""} ready to learn`,
       cta: "Learn",
       action: { kind: "jump", tab: "character", sub: "skills" },
     });

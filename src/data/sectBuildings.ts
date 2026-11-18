@@ -2,6 +2,7 @@
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
 
 import { SKILL_TUNING } from "./skills/tuning";
+import { CULTIVATION_TUNING } from "./cultivation/tuning";
 import {
   BUILDINGS,
   CROPS,
@@ -415,6 +416,11 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       break;
     case "spirit_vein":
       perLevel.push("Each level: +0.45 Spirit Stones/s and +15% passive Qi", SKILL_LINE("Mining and Woodcutting"));
+      // Phase 8: the Spirit Gathering Array is part of the Spirit Vein's upgrades.
+      add(2, "Meditation spot: Sect Spirit Vein");
+      CULTIVATION_TUNING.arrayLevels.forEach((l, i) =>
+        add(l, `Spirit Gathering Array ${["I", "II", "III", "IV", "V", "VI"][i]}: +${Math.round(CULTIVATION_TUNING.arrayDensityPerPerk * 100)}% Qi density at every spot (double at the Sect Spirit Vein)`)
+      );
       break;
     case "grand_gate": {
       perLevel.push("Each level: +15% Fame & Dread", "Each level: +3% Devotion from Dao Rites offerings");

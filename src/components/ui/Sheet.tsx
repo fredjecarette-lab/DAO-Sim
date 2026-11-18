@@ -62,7 +62,7 @@ export const Sheet: React.FC<SheetProps> = ({
         >
           <motion.div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#140e09]/55"
+            className="absolute inset-0 bg-[#0f1013]/55"
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -74,7 +74,7 @@ export const Sheet: React.FC<SheetProps> = ({
             aria-modal="true"
             aria-labelledby={titleId}
             className={cx(
-              "relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl bg-paper-2 shadow-[0_-8px_30px_rgba(20,12,6,0.35)] sm:rounded-2xl",
+              "relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
               className
             )}
             style={{ backgroundImage: "var(--paper-noise)" }}
@@ -165,7 +165,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
       style={{
         backgroundColor: "var(--paper)",
         backgroundImage:
-          "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, #f7eedb 0%, var(--paper) 55%, #e4d3ae 100%)",
+          "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
       }}
     >
       <header
@@ -178,7 +178,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Back"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#f3e6c8] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#f1eee6] hover:bg-white/5"
           >
             <InkIcon name="back" size={22} />
           </button>
@@ -190,7 +190,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
           >
             <InkIcon name="close" size={18} />
           </button>

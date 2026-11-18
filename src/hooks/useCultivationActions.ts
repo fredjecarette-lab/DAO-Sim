@@ -1,7 +1,7 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
-import { DAO_SKILLS, MAIDEN_QUESTLINES, getInsightRefineCost } from "../data/skillsAndQuests";
+import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { pickEligibleDispatch } from "../data/storyQuests";
@@ -12,6 +12,7 @@ import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
+import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useCultivationActions(
   game: GameState,
@@ -39,7 +40,7 @@ export function useCultivationActions(
 
       return {
         ...prev,
-        qi: Math.min(r.maxQi, prev.qi + strideQi),
+        ...qiGainFields(prev, strideQi),
         stones: prev.stones + foundStone,
         spiritWalkSteps: nextSteps,
         activeWalkEvent: encounter,
@@ -104,7 +105,7 @@ export function useCultivationActions(
 
       return {
         ...prev,
-        qi: Math.min(r.maxQi, prev.qi + (ch.qi ?? 0)),
+        ...qiGainFields(prev, (ch.qi ?? 0)),
         stones: prev.stones + (ch.stones ?? 0),
         righteous: prev.righteous + (ch.r ?? 0),
         demon: prev.demon + (ch.d ?? 0),
@@ -123,17 +124,19 @@ export function useCultivationActions(
     const def = DAO_SKILLS.find((s) => s.id === skillId);
     if (!def) return;
     setGame((prev) => {
-      if (prev.insightPoints < 1) return prev;
       const curRank = prev.skills[skillId] ?? 0;
       if (curRank >= def.maxRank) return prev;
       if (def.requires && (prev.skills[def.requires.skillId] ?? 0) < def.requires.rank) {
         return prev;
       }
+      // Phase 8: deeper ranks cost more Insight and deeper nodes open at later realms.
+      const cost = daoRankCost(def, curRank + 1);
+      if (prev.insightPoints < cost || prev.realmIndex < daoSkillReqRealm(def)) return prev;
       sound.breakthrough();
       const nextRank = curRank + 1;
       return {
         ...prev,
-        insightPoints: prev.insightPoints - 1,
+        insightPoints: prev.insightPoints - cost,
         skills: {
           ...prev.skills,
           [skillId]: nextRank,
@@ -190,24 +193,8 @@ export function useCultivationActions(
     });
   };
 
-  const handleTemperMeridian = () => {
-    setGame((prev) => {
-      const cost = Math.round(35 * Math.pow(1.55, prev.meridianLevel));
-      if (prev.stones < cost) return prev;
-      sound.breakthrough();
-      const nextLvl = prev.meridianLevel + 1;
-      return {
-        ...prev,
-        stones: prev.stones - cost,
-        meridianLevel: nextLvl,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Tempered Meridians to Rank ${nextLvl} (+12% Qi Rate & +45 Power).`
-        ),
-      };
-    });
-  };
+  /** Legacy: Meridian Tempering became the acupoint chart (Cultivate › Meridians). */
+  const handleTemperMeridian = () => undefined;
 
   const handleClaimQuest = (questId: string) => {
     sound.harvest();
@@ -215,13 +202,13 @@ export function useCultivationActions(
       const q = prev.dailyQuests.find((item) => item.id === questId);
       if (!q || q.claimed || q.progress < q.target) return prev;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const qiBonus = Math.ceil((r.maxQi * q.rewardQiPct) / 100);
+      const qiBonus = qiFromPct(prev, q.rewardQiPct / 100);
       queueRewardBurst("stones", q.rewardStones, 0);
       queueRewardBurst("qi", qiBonus, 110);
       return {
         ...prev,
         stones: prev.stones + q.rewardStones,
-        qi: Math.min(r.maxQi, prev.qi + qiBonus),
+        ...qiGainFields(prev, qiBonus),
         fame: {
           ...prev.fame,
           renown: prev.fame.renown + q.rewardFame,
@@ -332,7 +319,7 @@ export function useCultivationActions(
         ...prev,
         righteous: prev.righteous + ch.r,
         demon: prev.demon + ch.d,
-        qi: Math.min(r.maxQi, prev.qi + ch.qi),
+        ...qiGainFields(prev, ch.qi),
         stones: prev.stones + ch.stones,
         day: nextDay,
         fame: {
@@ -591,6 +578,15 @@ export function useCultivationActions(
         scrolls: createInitialScrolls(),
         inventoryGear: heirloom ? [heirloom] : [],
         protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
+        // Phase 8: the soul keeps its spirit roots, Comprehension and part of its Dao Heart.
+        cultivation: {
+          ...fresh.cultivation,
+          roots: prev.cultivation.roots,
+          rootChoicePending: prev.cultivation.rootChoicePending,
+          comprehension: prev.cultivation.comprehension,
+          daoHeart: Math.max(fresh.cultivation.daoHeart, Math.round(prev.cultivation.daoHeart * 0.5)),
+          attunedSpots: prev.cultivation.attunedSpots,
+        },
         samsaraCount: prev.samsaraCount + 1,
         daoMarks: prev.daoMarks + marksEarned,
         insightPoints: 3 + marksEarned,

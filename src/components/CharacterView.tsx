@@ -16,15 +16,18 @@ import type {
   ScrollKey,
   TechniqueDef,
 } from "../types/game";
-import { DAO_KEYSTONES, DAO_SKILLS, getInsightRefineCost } from "../data/skillsAndQuests";
 import { CITIES } from "../data/worldData";
-import { SkillTreeCanvas } from "./SkillTreeCanvas";
+import { DaoTreeView } from "./character/DaoTreeView";
+import { daoAffordableCount } from "../data/skillsAndQuests";
 import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
 
 const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
 import { LifeSkillsView, LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BagTab } from "./character/BagTab";
+import { ACUPOINT_COUNT } from "../data/cultivation/meridians";
+import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
+import { MASTERY_TIERS, masteryTier } from "../data/cultivation/techniques";
 
 /** Element seal glyph + colour for technique cards. */
 const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: string; tone: "ink" | "jade" | "vermilion" | "gold" }> = {
@@ -33,6 +36,8 @@ const ELEMENT_STYLE: Record<NonNullable<TechniqueDef["element"]>, { glyph: strin
   Water: { glyph: "水", tone: "ink" },
   Fire: { glyph: "火", tone: "vermilion" },
   Earth: { glyph: "土", tone: "gold" },
+  Thunder: { glyph: "雷", tone: "vermilion" },
+  Ice: { glyph: "冰", tone: "jade" },
 };
 
 function formatDuration(totalSec: number): string {
@@ -106,7 +111,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           { id: "hero", label: "Hero", badge: spareGear || undefined },
           { id: "bag", label: "Bag" },
           { id: "life", label: "Life" },
-          { id: "skills", label: "Dao Tree", badge: game.insightPoints },
+          { id: "skills", label: "Dao Tree", badge: daoAffordableCount(game) || undefined },
           { id: "arts", label: "Arts" },
         ]}
       />
@@ -146,94 +151,31 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
   );
 };
 
-const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefineInsight }) => {
-  const totalRanks = Object.values(game.skills).reduce((s, r) => s + r, 0);
-  const maxRanks = DAO_SKILLS.reduce((s, d) => s + d.maxRank, 0);
-  const refineCost = getInsightRefineCost(game.boughtInsight);
-  const keystones = DAO_KEYSTONES.filter((ks) => totalRanks >= ks.reqRanks).length;
-  return (
-    <div className="space-y-4">
-      <Panel padding="sm" animate>
-        <SkillTreeCanvas
-          skills={game.skills}
-          allSkills={DAO_SKILLS}
-          insightPoints={game.insightPoints}
-          onUpgradeSkill={onUpgradeSkill}
-        />
-      </Panel>
-      <Panel>
-        <ScrollHeader title="Dao Insight" />
-        <div className="grid grid-cols-3 gap-1.5">
-          <StatTile label="Insight" value={game.insightPoints} tone="jade" />
-          <StatTile label="Ranks" value={`${totalRanks}/${maxRanks}`} />
-          <StatTile label="Keystones" value={`${keystones}/${DAO_KEYSTONES.length}`} tone="gold" />
-        </div>
-        <p className="mt-2 text-[12px] leading-relaxed text-ink-3">
-          Each rank permanently boosts Qi, combat, pill potency or crafting. Breakthroughs and the story grant Insight.
-        </p>
-        <Button
-          variant="gold"
-          size="sm"
-          block
-          className="mt-2"
-          disabled={game.stones < refineCost}
-          onClick={onRefineInsight}
-        >
-          Refine +1 Insight · {refineCost.toLocaleString()} stones
-        </Button>
-      </Panel>
-      <Panel>
-        <ScrollHeader title="Keystones" meta={`${totalRanks} ranks invested`} />
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {DAO_KEYSTONES.map((ks) => {
-            const unlocked = totalRanks >= ks.reqRanks;
-            return (
-              <li key={ks.id} className="flex items-start gap-2.5 py-2.5 first:pt-0 last:pb-0">
-                <Seal glyph={unlocked ? "鑰" : "未"} tone={unlocked ? "jade" : "muted"} size={26} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className={cx("text-[13px] font-semibold", unlocked ? "text-ink" : "text-ink-2")}>{ks.title}</span>
-                    <span className={cx("shrink-0 text-[11px] font-semibold tabular-nums", unlocked ? "text-jade" : "text-gold")}>
-                      {unlocked ? "Unlocked" : `${ks.reqRanks} ranks`}
-                    </span>
-                  </div>
-                  <p className="text-[12px] font-medium text-jade">{ks.effectSummary}</p>
-                  <p className="text-[11.5px] leading-snug text-ink-3">{ks.desc}</p>
-                </div>
-              </li>
-            );
-          })}
-        </Stagger>
-      </Panel>
-    </div>
-  );
-};
+/** Dao Tree: a normal scrolling page (Phase 8 redesign, no pannable canvas). */
+const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefineInsight }) => (
+  <DaoTreeView game={game} onUpgradeSkill={onUpgradeSkill} onRefineInsight={onRefineInsight} />
+);
 
-const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onTemperMeridian, onJump }) => {
-  const meridianCost = Math.round(35 * Math.pow(1.55, game.meridianLevel));
+const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump }) => {
   const towerLevel = game.buildings.scripture_tower ?? 0;
   return (
     <div className="space-y-4">
       <Panel animate>
-        <ScrollHeader title="Meridian Tempering" meta={`Rank ${game.meridianLevel}`} />
+        <ScrollHeader title="Meridians" meta={`${game.cultivation.acupoints.length}/${ACUPOINT_COUNT} acupoints`} />
         <div className="grid grid-cols-2 gap-1.5">
-          <StatTile label="Qi rate" value={`+${game.meridianLevel * 12}%`} tone="jade" />
-          <StatTile label="Combat power" value={`+${game.meridianLevel * 45}`} />
+          <StatTile label="Qi rate" value={`+${Math.round(game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointQi * 100)}%`} tone="jade" />
+          <StatTile label="Combat power" value={`+${game.cultivation.acupoints.length * CULTIVATION_TUNING.acupointPower}`} />
         </div>
-        <Button
-          variant="jade"
-          size="sm"
-          block
-          className="mt-2.5"
-          disabled={game.stones < meridianCost}
-          onClick={onTemperMeridian}
-        >
-          Temper meridians · {meridianCost.toLocaleString()} stones
+        <Button variant="jade" size="sm" block className="mt-2.5" onClick={() => onJump("cultivate", "meridians")}>
+          Open acupoints on the meridian chart ›
         </Button>
       </Panel>
 
       <Panel>
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
+        <p className="mb-1 text-[11.5px] leading-snug text-ink-3">
+          Mastery grows as you cultivate with an art: {MASTERY_TIERS.slice(1).map((t) => `Lv.${t.level} ${t.name} (${t.text})`).join(" · ")}.
+        </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {TECHNIQUES.map((tech) => {
             const isActive = tech.id === game.activeTechniqueId;
@@ -273,11 +215,14 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onTemp
                       {tech.breakBonus > 0 ? ` · +${tech.breakBonus}% break` : ""}
                     </div>
                     <p className="mt-1 text-[12px] leading-snug text-ink-2">{tech.desc}</p>
+                    {game.cultivation.roots.some((r) => r.element === (tech.element ?? "Earth").toLowerCase()) && (
+                      <p className="mt-0.5 text-[11.5px] font-semibold text-jade">Matches your spirit root: runs faster for you</p>
+                    )}
                     {unlocked && (
                       <div className="mt-1.5">
                         <div className="mb-1 flex justify-between text-[11px] text-ink-3">
                           <span>
-                            Mastery {level}/{TECHNIQUE_MAX_MASTERY} · +{masteryPct}% Qi
+                            Mastery {level}/{TECHNIQUE_MAX_MASTERY} · {masteryTier(level).name} · +{masteryPct}% Qi
                           </span>
                           <span className="tabular-nums">
                             {isMax ? "Perfected" : `${formatDuration(Math.max(0, next - secs))} to next`}

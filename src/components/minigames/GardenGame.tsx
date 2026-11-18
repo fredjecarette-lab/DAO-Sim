@@ -135,10 +135,10 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
       onPointerUp={() => (pointerDown.current = false)}
       onPointerCancel={() => (pointerDown.current = false)}
     >
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Pull weeds, water dry soil and catch the sparkling spirit fruit.
       </p>
-      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#14110d]">
+      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#36a67d] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
       <div className="grid w-full max-w-xs grid-cols-3 gap-2">
@@ -157,11 +157,11 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
             }`}
           >
             <span>{NEED_ICON[t.need]}</span>
-            <span className="mt-0.5 text-[9px] text-[#cbbda2]">{NEED_HINT[t.need]}</span>
+            <span className="mt-0.5 text-[9px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
           </div>
         ))}
       </div>
-      <p className="text-xs tabular-nums text-[#cbbda2]">Tended: {score}</p>
+      <p className="text-xs tabular-nums text-[#cbc7be]">Tended: {score}</p>
     </div>
   );
 };

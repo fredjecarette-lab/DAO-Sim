@@ -714,7 +714,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       ).join("\n"),
     traitsOrSpecs: [
       `Attained Realms: ${state.realmIndex + 1} / ${REALMS.length}`,
-      `Meridian Tempering Rank: Lv.${state.meridianLevel}`,
+      `Acupoints Opened: ${state.cultivation?.acupoints.length ?? 0} / 60`,
       `Samsara Cycles Completed: ${state.samsaraCount}`,
     ],
     spoilsOrEffects: "Each realm breakthrough multiplies base Qi flow, unlocks higher tiers, and deepens longevity.",

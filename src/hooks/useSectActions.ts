@@ -12,6 +12,7 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
 import { applyConsumableEffect, startCraft, startGathering } from "../game/skillsEngine";
+import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useSectActions(
   game: GameState,
@@ -237,83 +238,57 @@ export function useSectActions(
   const handleConsumePill = (type: PillKey) => {
     setGame((prev) => {
       if ((prev.pills[type] ?? 0) <= 0) return prev;
-      const r = REALMS[prev.realmIndex] ?? REALMS[0];
       sound.meditate();
-      const nextPills = { ...prev.pills, [type]: prev.pills[type] - 1 };
+      // Phase 8: toxicity weakens pills (a Fire root strengthens them); every pill adds toxicity.
+      const strength = pillStrength(prev);
+      const pct = Math.round(strength * 100);
+      const weak = pct < 98 ? ` (${pct}% potency)` : "";
+      const base: GameState = { ...prev, pills: { ...prev.pills, [type]: prev.pills[type] - 1 } };
+      const done = (s: GameState, msg: string) =>
+        addPillToxicity({ ...s, log: appendLog(s.log, s.day, msg + weak) }, type);
+      const qiPill = (pctOfMax: number) => {
+        const qi = Math.round(qiFromPct(prev, pctOfMax) * strength);
+        queueRewardBurst("qi", qi, 0);
+        return qi;
+      };
 
       if (type === "qiPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.45);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          log: appendLog(prev.log, prev.day, "Consumed a Spirit Qi Pill."),
-        };
+        const qi = qiPill(0.45);
+        return done({ ...base, ...qiGainFields(base, qi) }, `Consumed a Spirit Qi Pill (+${qi.toLocaleString()} Qi).`);
       }
       if (type === "breakPill") {
-        return {
-          ...prev,
-          pills: nextPills,
-          breakBonus: prev.breakBonus + 25,
-          righteous: prev.righteous + 3,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed a Jade Breakthrough Elixir (+25% Breakthrough chance)."
-          ),
-        };
+        const bonus = Math.round(25 * strength);
+        return done(
+          { ...base, breakBonus: prev.breakBonus + bonus, righteous: prev.righteous + 3 },
+          `Consumed a Jade Breakthrough Elixir (+${bonus}% Breakthrough chance).`
+        );
       }
       if (type === "demonPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.85);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          demon: prev.demon + 5,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed a Blood-Marrow Pill. Dark Qi floods your meridians."
-          ),
-        };
+        const qi = qiPill(0.85);
+        return done(
+          { ...base, ...qiGainFields(base, qi), demon: prev.demon + 5 },
+          `Consumed a Blood-Marrow Pill. Dark Qi floods your meridians (+${qi.toLocaleString()} Qi).`
+        );
       }
       if (type === "meridianPill") {
-        const nextMeridian = prev.meridianLevel + 1;
-        return {
-          ...prev,
-          pills: nextPills,
-          meridianLevel: nextMeridian,
-          log: appendLog(
-            prev.log,
-            prev.day,
-            `Consumed Nine-Star Meridian Pill! Meridians reached Rank ${nextMeridian}.`
-          ),
-        };
+        // Phase 8: the Meridian Pill opens your next 3 acupoints (= one old meridian rank).
+        return done(grantFreeAcupoints(base, 3, "Nine-Star Meridian Pill"), "Consumed a Nine-Star Meridian Pill.");
       }
       if (type === "tribulationPill") {
-        const qiGain = Math.ceil(r.maxQi * 0.2);
-        queueRewardBurst("qi", qiGain, 0);
-        return {
-          ...prev,
-          pills: nextPills,
-          breakBonus: prev.breakBonus + 50,
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
-          log: appendLog(
-            prev.log,
-            prev.day,
-            "Consumed Heaven-Defying Pill (+50% Breakthrough chance & +20% Qi)."
-          ),
-        };
+        const qi = qiPill(0.2);
+        const bonus = Math.round(50 * strength);
+        return done(
+          { ...base, ...qiGainFields(base, qi), breakBonus: prev.breakBonus + bonus },
+          `Consumed a Heaven-Defying Pill (+${bonus}% Breakthrough chance, +${qi.toLocaleString()} Qi).`
+        );
       }
       // Phase 7 pills: effect described in data (PILLS[].effect).
       const def = PILLS.find((p) => p.key === type);
       if (def?.effect) {
-        if (def.effect.qiPctOfMax) queueRewardBurst("qi", Math.ceil(r.maxQi * def.effect.qiPctOfMax), 0);
+        if (def.effect.qiPctOfMax) queueRewardBurst("qi", Math.round(qiFromPct(prev, def.effect.qiPctOfMax) * strength), 0);
         if (def.effect.insight) queueRewardBurst("insight", def.effect.insight, 100);
-        const applied = applyConsumableEffect({ ...prev, pills: nextPills }, def.effect, "pill", def.key, def.name);
-        return { ...applied, log: appendLog(applied.log, applied.day, `Consumed ${def.name}.`) };
+        const applied = applyConsumableEffect(base, def.effect, "pill", def.key, def.name);
+        return done(applied, `Consumed ${def.name}.`);
       }
       return prev;
     });
@@ -619,7 +594,7 @@ export function useSectActions(
         };
       }
       if (key === "spiritArrayScroll") {
-        const qiGain = Math.ceil(r.maxQi * 0.4);
+        const qiGain = qiFromPct(prev, 0.4);
         queueRewardBurst("qi", qiGain, 0);
         queueRewardBurst("insight", 1, 110);
         return {
@@ -628,7 +603,7 @@ export function useSectActions(
             ...prev.scrolls,
             spiritArrayScroll: prev.scrolls.spiritArrayScroll - 1,
           },
-          qi: Math.min(r.maxQi, prev.qi + qiGain),
+          ...qiGainFields(prev, qiGain),
           insightPoints: prev.insightPoints + 1,
           log: appendLog(
             prev.log,
@@ -793,7 +768,7 @@ export function useSectActions(
       }
 
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const qiBonus = Math.ceil((r.maxQi * pet.rewardQiPct) / 100);
+      const qiBonus = qiFromPct(prev, pet.rewardQiPct / 100);
       sound.harvest();
       queueRewardBurst("stones", pet.rewardStones, 0);
       queueRewardBurst("qi", qiBonus, 110);
@@ -830,7 +805,7 @@ export function useSectActions(
       return {
         ...prev,
         stones: prev.stones + pet.rewardStones,
-        qi: Math.min(r.maxQi, prev.qi + qiBonus),
+        ...qiGainFields(prev, qiBonus),
         righteous: prev.righteous + (mode === "asked" ? 4 : 0),
         demon: prev.demon + (mode === "ordered" ? 5 : 0),
         buildingMasters: nextMasters,

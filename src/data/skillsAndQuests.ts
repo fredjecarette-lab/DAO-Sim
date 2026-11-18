@@ -191,7 +191,122 @@ export const DAO_SKILLS: DaoSkillDef[] = [
     maxRank: 5,
     requires: { skillId: "steward_command", rank: 2 },
   },
+  // =========================================================
+  // BRANCH 5 (Phase 8): INNER ARTS — SECLUSION, HEART & THE HUNDRED ARTS
+  // =========================================================
+  {
+    id: "closed_door_patience",
+    branch: "inner",
+    name: "Closed-Door Patience",
+    desc: "A night in seclusion passes like a single breath. Your sealed cultivation runs deeper.",
+    effectPerRank: "+8% Seclusion Qi multiplier / rank",
+    maxRank: 5,
+    glyph: "閉",
+  },
+  {
+    id: "still_lake_heart",
+    branch: "inner",
+    name: "Still-Lake Heart",
+    desc: "Your heart settles like a lake at dawn. Heart demons find no ripple to grasp.",
+    effectPerRank: "+3 Dao Heart & −1% Qi deviation risk / rank",
+    maxRank: 5,
+    requires: { skillId: "closed_door_patience", rank: 1 },
+    glyph: "湖",
+  },
+  {
+    id: "cauldron_body",
+    branch: "inner",
+    name: "Cauldron-Tempered Body",
+    desc: "Your meridians learn to burn away pill dross before it settles.",
+    effectPerRank: "−8% Pill toxicity / rank",
+    maxRank: 5,
+    requires: { skillId: "closed_door_patience", rank: 2 },
+    glyph: "鼎",
+  },
+  {
+    id: "hundred_arts_accord",
+    branch: "inner",
+    name: "Hundred Arts Accord",
+    desc: "Mining, brewing, fishing, forging: every art becomes a form of cultivation.",
+    effectPerRank: "+4% Life-skill XP & speed / rank",
+    maxRank: 5,
+    requires: { skillId: "still_lake_heart", rank: 2 },
+    glyph: "藝",
+  },
+  {
+    id: "shoreless_dantian",
+    branch: "inner",
+    name: "Shoreless Dantian",
+    desc: "Your dantian has no far shore. More Qi waits in reserve for the next realm.",
+    effectPerRank: "+10% Dantian reserve & +3% Idle Qi / rank",
+    maxRank: 5,
+    requires: { skillId: "cauldron_body", rank: 2 },
+    glyph: "海",
+  },
+  {
+    id: "shrink_earth",
+    branch: "inner",
+    name: "Shrink the Earth to an Inch",
+    desc: "Fold the land under your feet: teleport to any place you can travel to, paying Qi instead of time.",
+    effectPerRank: "Rank 1: teleport for Qi · each further rank −25% Qi cost",
+    maxRank: 3,
+    requires: { skillId: "shoreless_dantian", rank: 1 },
+    reqRealm: 6,
+    glyph: "縮",
+  },
 ];
+
+/** Tier of a node in its branch (0 = root, 1, 2 …) from its prerequisite chain. */
+export function daoSkillTier(def: DaoSkillDef): number {
+  let tier = 0;
+  let cur: DaoSkillDef | undefined = def;
+  while (cur?.requires && tier < 6) {
+    const reqId: string = cur.requires.skillId;
+    cur = DAO_SKILLS.find((s) => s.id === reqId);
+    tier += 1;
+  }
+  return tier;
+}
+
+/**
+ * Phase 8 pacing: deeper nodes open at later realms, and every rank costs more Insight
+ * (rank × (tier + 1)). A root rank 1 still costs 1 Insight.
+ */
+export const DAO_TREE_TUNING = {
+  /** Realm needed by tier (root, tier 1, tier 2). The Inner Arts branch opens later. */
+  reqRealmByTier: [0, 1, 4],
+  innerReqRealmByTier: [1, 3, 5],
+};
+
+export function daoSkillReqRealm(def: DaoSkillDef): number {
+  if (typeof def.reqRealm === "number") return def.reqRealm;
+  const t = Math.min(2, daoSkillTier(def));
+  return (def.branch === "inner" ? DAO_TREE_TUNING.innerReqRealmByTier : DAO_TREE_TUNING.reqRealmByTier)[t];
+}
+
+/** Insight cost of buying `nextRank` (1-based) of this node. */
+export function daoRankCost(def: DaoSkillDef, nextRank: number): number {
+  return nextRank * (daoSkillTier(def) + 1);
+}
+
+/** Total Insight to max every node (for the progress header). */
+export function daoTreeTotalCost(): number {
+  return DAO_SKILLS.reduce((sum, d) => {
+    let c = 0;
+    for (let r = 1; r <= d.maxRank; r += 1) c += daoRankCost(d, r);
+    return sum + c;
+  }, 0);
+}
+
+/** How many Dao Tree nodes can be learned / deepened right now. */
+export function daoAffordableCount(game: { skills: Record<string, number>; insightPoints: number; realmIndex: number }): number {
+  return DAO_SKILLS.filter((d) => {
+    const r = game.skills[d.id] ?? 0;
+    if (r >= d.maxRank || game.realmIndex < daoSkillReqRealm(d)) return false;
+    if (d.requires && (game.skills[d.requires.skillId] ?? 0) < d.requires.rank) return false;
+    return game.insightPoints >= daoRankCost(d, r + 1);
+  }).length;
+}
 
 export const DAO_KEYSTONES: DaoKeystoneDef[] = [
   {
@@ -228,6 +343,20 @@ export const DAO_KEYSTONES: DaoKeystoneDef[] = [
     title: "Keystone V · Eternal Dao Authority",
     effectSummary: "+25% Combat Power · +25% All Qi/s",
     desc: "Every branch of your Dao converges—projection of pure sovereign authority across the Nine Provinces.",
+  },
+  {
+    id: "ks_unshaken_foundation",
+    reqRanks: 85,
+    title: "Keystone VI · Unshaken Foundation",
+    effectSummary: "+10 Foundation · −2% Qi deviation risk",
+    desc: "Ten thousand insights settle into bedrock. Your cultivation base no longer trembles.",
+  },
+  {
+    id: "ks_hundred_arts_sovereign",
+    reqRanks: 115,
+    title: "Keystone VII · Sovereign of the Hundred Arts",
+    effectSummary: "+10% All life-skill XP · +15% All Qi/s",
+    desc: "Every art, every breath and every strike is one Dao. Nothing you do is wasted.",
   },
 ];
 
@@ -271,7 +400,22 @@ export function computeSkillBonuses(
   const keystoneQiMult =
     (totalSkillRanks >= 8 ? 1.1 : 1) *
     (totalSkillRanks >= 26 ? 1.15 : 1) *
-    (totalSkillRanks >= 60 ? 1.25 : 1);
+    (totalSkillRanks >= 60 ? 1.25 : 1) *
+    (totalSkillRanks >= 115 ? 1.15 : 1);
+  // Phase 8: Inner Arts branch + late keystones.
+  const closedDoor = rank("closed_door_patience");
+  const stillLake = rank("still_lake_heart");
+  const cauldronBody = rank("cauldron_body");
+  const hundredArts = rank("hundred_arts_accord");
+  const shoreless = rank("shoreless_dantian");
+  const seclusionBonus = closedDoor * 0.08;
+  const daoHeartBonus = stillLake * 3;
+  const deviationReduce = stillLake * 0.01 + (totalSkillRanks >= 85 ? 0.02 : 0);
+  const toxicityReduce = Math.min(0.6, cauldronBody * 0.08);
+  const lifeSkillBonus = hundredArts * 0.04;
+  const lifeSkillXpBonus = hundredArts * 0.04 + (totalSkillRanks >= 115 ? 0.1 : 0);
+  const reserveBonus = shoreless * 0.1;
+  const foundationBonus = totalSkillRanks >= 85 ? 10 : 0;
   const keystoneGatherBonus = totalSkillRanks >= 16 ? 0.15 : 0;
   const keystoneForgeBonus = totalSkillRanks >= 16 ? 0.08 : 0;
   const keystoneStonesMult = totalSkillRanks >= 26 ? 1.2 : 1;
@@ -279,6 +423,7 @@ export function computeSkillBonuses(
   const keystonePowerMult = totalSkillRanks >= 60 ? 1.25 : 1;
 
   const passiveQiMult =
+    (1 + shoreless * 0.03) *
     (1 + spiritBreath * 0.15) *
     (1 + immortalDantian * 0.12) *
     (1 + dualQi * 0.015 * highAffectionCount) *
@@ -318,6 +463,14 @@ export function computeSkillBonuses(
   return {
     totalSkillRanks,
     maxPartySize,
+    seclusionBonus,
+    daoHeartBonus,
+    deviationReduce,
+    toxicityReduce,
+    lifeSkillBonus,
+    lifeSkillXpBonus,
+    reserveBonus,
+    foundationBonus,
     keystonePowerMult,
     passiveQiMult,
     tapQiMult,

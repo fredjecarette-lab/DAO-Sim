@@ -19,7 +19,7 @@ export const BREAKTHROUGH_TUNING = {
   boltsMax: 6,
   /** "Let fate decide" (skip the challenge) applies this to the chance. */
   skipPenalty: -10,
-  /** Fraction of max Qi kept after a failed attempt. */
+  /** Legacy: a failed attempt now drops you to CULTIVATION_TUNING.failLayer (≈ 60% of the realm). */
   failQiKeep: 0.6,
 };
 
@@ -189,12 +189,14 @@ export function finalBreakthroughChance(
   baseChance: number,
   blocked: number,
   missed: number,
-  skipped: boolean
+  skipped: boolean,
+  /** Phase 8: Heart Demon trial result in chance points. */
+  heartDelta = 0
 ): number {
-  const delta = skipped
-    ? BREAKTHROUGH_TUNING.skipPenalty
-    : blocked * BREAKTHROUGH_TUNING.perBoltBlocked +
-      missed * BREAKTHROUGH_TUNING.perBoltMissed;
+  const delta =
+    (skipped
+      ? BREAKTHROUGH_TUNING.skipPenalty
+      : blocked * BREAKTHROUGH_TUNING.perBoltBlocked + missed * BREAKTHROUGH_TUNING.perBoltMissed) + heartDelta;
   return Math.round(
     Math.min(
       BREAKTHROUGH_TUNING.maxChance,
@@ -208,7 +210,7 @@ export function describeRealmGains(fromIndex: number, targetRealmIndex: number) 
   const from = REALMS[fromIndex] ?? REALMS[0];
   const to = REALMS[targetRealmIndex] ?? from;
   const stats = [
-    { label: "Max Qi", from: from.maxQi, to: to.maxQi },
+    { label: "Realm Qi (9 layers)", from: from.maxQi, to: to.maxQi },
     { label: "Qi per meditation", from: from.baseGain, to: to.baseGain },
     { label: "Passive Qi/s", from: from.passiveQi, to: to.passiveQi },
     { label: "Base Power", from: from.basePower, to: to.basePower },

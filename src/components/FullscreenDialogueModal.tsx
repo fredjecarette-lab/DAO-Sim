@@ -87,7 +87,7 @@ interface FullscreenDialogueModalProps {
 
 const TONE_STYLE: Record<DialogueTone, { label: string; cls: string }> = {
   noble: { label: "Righteous Dao", cls: "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]" },
-  charm: { label: "Silver Tongue", cls: "border-[#d9b97e] bg-[#f9efdc] text-[#7c4d08]" },
+  charm: { label: "Silver Tongue", cls: "border-[#d9b97e] bg-[#f6f3ec] text-[#7c4d08]" },
   villain: { label: "Fated Villain", cls: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" },
   intimate: { label: "Dual Heart", cls: "border-[#c8b5e3] bg-[#efe9f7] text-[#492f75]" },
 };
@@ -417,13 +417,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
   const headerShell =
     "pressable shrink-0 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors";
-  const headerIdle = "border-gold-2/35 bg-[#1f1712]/72 text-[#f3e6c8]";
+  const headerIdle = "border-gold-2/35 bg-[#18191e]/72 text-[#f1eee6]";
   const headerBtn = `${headerShell} ${headerIdle} grid h-11 w-11`;
   const segBtn = (active: boolean, dark: boolean) =>
     `pressable flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors ${
       active
         ? dark
-          ? "bg-[#f3e6c8] text-[#1f1712]"
+          ? "bg-[#f1eee6] text-[#18191e]"
           : "bg-ink text-paper-2"
         : dark
         ? "text-[#e9dcc0] hover:text-white"
@@ -445,7 +445,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         style={{
           backgroundColor: "var(--paper)",
           backgroundImage:
-            "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #f7eedb 0%, var(--paper) 55%, #e4d3ae 100%)",
+            "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
         }}
       >
         {/* ===== Character illustration: ink-washed scene that fades into the paper below ===== */}
@@ -484,7 +484,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 maskImage: fadeMask,
               }}
             >
-              <span className="font-heading text-7xl font-bold text-[#faf5ea]/80">{companion.name.slice(0, 2)}</span>
+              <span className="font-heading text-7xl font-bold text-[#fbfaf6]/80">{companion.name.slice(0, 2)}</span>
             </div>
           )}
           <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/30 to-transparent" />
@@ -500,7 +500,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             <div className="min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
               <h2
                 id="companion-chat-name"
-                className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#fbf4e3]"
+                className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#fcfbf8]"
               >
                 {companion.name}
               </h2>
@@ -508,7 +508,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 className={`mt-0.5 inline-flex items-center gap-1 rounded-full border px-2 py-px text-[11.5px] font-semibold tabular-nums ${
                   pulsingStats.affection
                     ? "anim-counter-pop border-[#ff8fa6] bg-[#9e2433]/92 text-[#ffe4ea]"
-                    : "border-[#ff9fb4]/40 bg-[#1f1712]/70 text-[#ffb3c3]"
+                    : "border-[#ff9fb4]/40 bg-[#18191e]/70 text-[#ffb3c3]"
                 }`}
               >
                 <Heart className="h-3 w-3 fill-current" />
@@ -530,7 +530,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 aria-pressed={isGiftDrawerOpen}
                 title={`Offer Spirit Herb, Qi Pill, or Lotus Incense (${totalOwnedGifts} owned)`}
                 className={`${headerShell} flex h-11 gap-1 px-3 ${
-                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#1c140a]" : headerIdle
+                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#16171c]" : headerIdle
                 }`}
               >
                 <Gift className="h-4 w-4" />
@@ -579,7 +579,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div
             role="tablist"
             aria-label="Companion conversation view"
-            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#1f1712]/72 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-[2px]"
+            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#18191e]/72 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-[2px]"
           >
             <button
               type="button"
@@ -642,7 +642,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <DaoImg
                   src={art.portraitUrl}
                   alt={companion.name}
-                  className="h-24 w-[72px] shrink-0 rounded-md border border-[color:var(--thread)] object-cover object-top shadow-[0_2px_8px_rgba(60,40,15,0.25)]"
+                  className="h-24 w-[72px] shrink-0 rounded-md border border-[color:var(--thread)] object-cover object-top shadow-[0_2px_8px_rgba(20,20,30,0.25)]"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start gap-1.5">
@@ -899,7 +899,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     key={m.id}
                     type="button"
                     onClick={() => onTriggerMilestone(companion.id, m)}
-                    className="pressable flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg bg-[linear-gradient(#b23b30,#8f2a22)] px-3 py-2 text-left text-[13px] font-semibold text-[#fff3e4] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)]"
+                    className="pressable flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg bg-[linear-gradient(#b23b30,#8f2a22)] px-3 py-2 text-left text-[13px] font-semibold text-[#fffaf2] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)]"
                   >
                     <span className="flex min-w-0 items-center gap-2">
                       <Crown className="h-4 w-4 shrink-0 text-gold-2" />
@@ -909,7 +909,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           : `Heart Event Unlocked: ${m.title}`}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#1c140a]">
+                    <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#16171c]">
                       Begin ▸
                     </span>
                   </button>
@@ -1118,7 +1118,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                     {badge.label}
                                   </span>
                                   {opt.isFadeToBlack && (
-                                    <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#faf5ea]">
+                                    <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#fbfaf6]">
                                       Bedchamber Tryst
                                     </span>
                                   )}
@@ -1210,7 +1210,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         maxLength={400}
                         placeholder={`Say something to ${companion.name}…`}
                         aria-label={`Message ${companion.name}`}
-                        className="max-h-28 min-h-[48px] min-w-0 flex-1 resize-none rounded-xl border border-ink/25 bg-paper-4 px-3.5 py-3 text-[16px] leading-snug text-ink shadow-[inset_0_1px_3px_rgba(60,40,15,0.08)] placeholder:text-ink-3 focus:border-gold focus:outline-none"
+                        className="max-h-28 min-h-[48px] min-w-0 flex-1 resize-none rounded-xl border border-ink/25 bg-paper-4 px-3.5 py-3 text-[16px] leading-snug text-ink shadow-[inset_0_1px_3px_rgba(20,20,30,0.08)] placeholder:text-ink-3 focus:border-gold focus:outline-none"
                       />
                       <Button
                         type="submit"

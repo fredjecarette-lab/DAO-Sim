@@ -196,7 +196,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <StatTile label="Break" value={`+${stats.breakBonus}%`} tone="gold" />
           <StatTile label="Meditate" value={`+${stats.tapQi}`} />
           <StatTile label="Lifesteal" value={`${stats.lifestealPct}%`} />
-          <StatTile label="Meridian" value={game.meridianLevel} />
+          <StatTile label="Acupoints" value={game.cultivation.acupoints.length} />
           <StatTile
             label="Insight"
             value={game.insightPoints}

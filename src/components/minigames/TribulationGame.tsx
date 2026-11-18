@@ -132,7 +132,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
       onPointerCancel={up}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbbda2]">
+      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
         <span>
           Bolt {Math.min(boltIdx + 1, boltCount)} / {boltCount}
         </span>
@@ -141,7 +141,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
             <span
               key={i}
               className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#5c4b35]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
+                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
               }`}
             />
           ))}
@@ -178,23 +178,23 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           }`}
         />
         {/* Placeholder cultivator */}
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#2c2018] text-gold-2 shadow-[0_0_0_1px_rgba(176,131,43,0.55)]">
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#25262d] text-gold-2 shadow-[0_0_0_1px_rgba(176,131,43,0.55)]">
           <InkIcon name="character" size={34} />
         </div>
       </div>
 
       <div className="w-full max-w-xs">
-        <div className="mb-1 flex justify-between text-[11px] text-[#cbbda2]">
+        <div className="mb-1 flex justify-between text-[11px] text-[#cbc7be]">
           <span>Qi Reserve</span>
           <span className="tabular-nums">{Math.round(reserve)}%</span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-[#14110d]">
+        <div className="h-2 overflow-hidden rounded-full bg-[#0f1014]">
           <div
             className={`h-full ${reserve < 25 ? "bg-[#c2414f]" : "bg-[#36a67d]"}`}
             style={{ width: `${reserve}%` }}
           />
         </div>
-        <p className="mt-3 text-center font-heading text-[15px] font-bold text-[#faf5ea]">
+        <p className="mt-3 text-center font-heading text-[15px] font-bold text-[#fbfaf6]">
           {shieldUp ? "Shield raised!" : "Hold anywhere as the ring closes"}
         </p>
       </div>

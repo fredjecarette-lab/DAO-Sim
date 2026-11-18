@@ -122,7 +122,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
   return (
     <div className="flex select-none flex-col items-center gap-4" onPointerMove={onMove}>
-      <p className="text-center text-sm text-[#e8d5b0]">
+      <p className="text-center text-sm text-[#e3dfd4]">
         Drag or tap the ingredients into the cauldron <span className="font-semibold text-[#e8b954]">in this order</span>:
       </p>
       <ol className="flex flex-wrap justify-center gap-2">
@@ -133,8 +133,8 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               i < step
                 ? "border-[#36a67d] bg-[#1b7a58]/30 text-[#7ee3bc] line-through"
                 : i === step
-                ? "border-[#e8b954] bg-[#e8b954]/15 text-[#faf5ea]"
-                : "border-[#5c4b35] text-[#cbbda2]"
+                ? "border-[#e8b954] bg-[#e8b954]/15 text-[#fbfaf6]"
+                : "border-[#4a4a52] text-[#cbc7be]"
             }`}
           >
             <span className="tabular-nums">{i + 1}.</span> <span>{ing.icon}</span> {ing.name}
@@ -142,7 +142,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         ))}
       </ol>
 
-      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#14110d]">
+      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#e8b954] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
 
@@ -153,12 +153,12 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             ? "border-[#36a67d] bg-[#1b7a58]/40"
             : flash === "bad"
             ? "border-[#c2414f] bg-[#9e2433]/40"
-            : "border-[#5c4b35] bg-[#26211c]"
+            : "border-[#4a4a52] bg-[#212228]"
         }`}
       >
         <span aria-hidden>⚱️</span>
       </div>
-      <p className="text-[11px] text-[#cbbda2]">
+      <p className="text-[11px] text-[#cbc7be]">
         Mistakes: {mistakes}/{MAX_MISTAKES}
       </p>
 
@@ -173,7 +173,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               onPointerDown={(e) => onDown(e, ing)}
               onPointerUp={(e) => onUp(e, ing)}
               style={{ touchAction: "none", opacity: drag?.id === ing.id ? 0.3 : undefined }}
-              className="flex min-h-[64px] flex-col items-center justify-center rounded-xl border border-[#5c4b35] bg-[#26211c] p-1 text-[10px] text-[#e8d5b0] disabled:opacity-20"
+              className="flex min-h-[64px] flex-col items-center justify-center rounded-xl border border-[#4a4a52] bg-[#212228] p-1 text-[10px] text-[#e3dfd4] disabled:opacity-20"
             >
               <span className="text-2xl">{ing.icon}</span>
               <span className="leading-tight">{ing.name}</span>

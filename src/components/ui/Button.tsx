@@ -23,8 +23,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT: Record<ButtonVariant, string> = {
   primary:
-    "bg-[linear-gradient(#b23b30,#8f2a22)] text-[#fff3e4] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
-  gold: "bg-[linear-gradient(#c79a43,#a27526)] text-[#fff8ea] shadow-[0_2px_0_#7a5718,inset_0_0_0_1px_rgba(255,255,255,0.18)] hover:brightness-105",
+    "bg-[linear-gradient(#b23b30,#8f2a22)] text-[#fffaf2] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
+  gold: "bg-[linear-gradient(#c79a43,#a27526)] text-[#fffcf6] shadow-[0_2px_0_#7a5718,inset_0_0_0_1px_rgba(255,255,255,0.18)] hover:brightness-105",
   jade: "bg-[linear-gradient(#3a8d6f,#2a6f56)] text-white shadow-[0_2px_0_#1f5341,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
   ghost: "border-[1.5px] border-ink/35 bg-transparent text-ink hover:bg-paper-4/70",
   quiet: "bg-transparent text-vermilion hover:underline underline-offset-2",

@@ -21,6 +21,9 @@ import {
   getLocationDisplayName,
 } from "../data/worldData";
 import { formatDuration } from "../data/timedActions";
+import { travelPlan } from "../data/worldTravel";
+import { spendableLayerQi } from "../game/cultivationEngine";
+import { calculateEconomyRates } from "../data/gameData";
 import { DaoImg } from "./DaoImg";
 import {
   Button,
@@ -40,12 +43,15 @@ import {
 import type { ItemKind } from "./ui";
 import { About, ArtThumb, LockedList, Tag } from "./world/parts";
 import { FRONTIER_ART, SECT_ART, cityArt, cityShortName } from "./world/art";
+import { InkWorldMap, WorldMapNode } from "./world/InkWorldMap";
+import { PlaceSheet, REALM_SHORT } from "./world/PlaceSheet";
 
 interface WorldTravelViewProps {
   game: GameState;
   now: number;
   grandGateLevel: number;
-  onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
+  /** teleport = Shrink the Earth (Dao Tree skill): instant, costs Qi. */
+  onStartTravel: (targetId: string, kind: "sect" | "city" | "realm", teleport?: boolean) => void;
   onBuyMerchantItem: (item: MerchantStockItem) => void;
   onBuyCityRecipe: (cityId: string) => void;
   onLearnCityTechnique: (cityId: string) => void;
@@ -61,14 +67,6 @@ type RealmTab = "outpost" | "merchant" | "npcs";
 const CITY_TABS: CityTab[] = ["merchant", "sell", "guild", "npcs"];
 const REALM_TABS: RealmTab[] = ["outpost", "merchant", "npcs"];
 
-/** Plaque positions on the painted map (percent of the map box). */
-const PLAQUE_POS: Record<string, { x: number; y: number }> = {
-  sect: { x: 22, y: 74 },
-  qingyun_market: { x: 50, y: 56 },
-  jade_harbor: { x: 76, y: 76 },
-  cinnabar_valley: { x: 28, y: 34 },
-  starfall_citadel: { x: 70, y: 22 },
-};
 
 const MERCHANT_KIND: Record<MerchantStockItem["kind"], ItemKind> = {
   resource: "resource",
@@ -113,6 +111,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   const [cityTab, setCityTab] = useState<CityTab>("merchant");
   const [realmTab, setRealmTab] = useState<RealmTab>("outpost");
   const [focusId, setFocusId] = useState<string | null>(null);
+  const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const activeTravel = game.activeTravel;
@@ -124,6 +123,12 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     : 0;
 
   const here = game.currentLocationId || "sect";
+  // Phase 8 travel: walking time (Sword Flight from Foundation) or a Qi-paid teleport.
+  const rates = calculateEconomyRates(game);
+  const idleRate = rates.qiPerSec / Math.max(1, rates.cultivation.seclusionMult);
+  const spendable = spendableLayerQi(game);
+  const planFor = (id: string) => travelPlan(game, id, idleRate);
+  const travelLabel = (id: string) => `${planFor(id).flight ? "Fly" : "Travel"} · ${formatDuration(planFor(id).seconds * 1000)}`;
   const currentCity = CITIES.find((c) => c.id === here) ?? null;
   const currentRealm = REALM_TARGETS.find((r) => r.id === here) ?? null;
   const currentRealmOutpost = currentRealm ? REALM_OUTPOSTS[currentRealm.id] ?? null : null;
@@ -185,7 +190,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       onClick={() => onStartTravel("sect", "sect")}
       icon={<InkIcon name="sect" size={16} />}
     >
-      Home · {SECT_HOME_TRAVEL_SEC}s
+      Home · {formatDuration(planFor("sect").seconds * 1000)}
     </Button>
   );
 
@@ -298,11 +303,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           className={cx("h-full w-full object-cover", artClass)}
           fallback={<div className="h-full w-full bg-paper-3" />}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/35 to-transparent" />
         <div className="absolute inset-x-3.5 bottom-3">
           <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-2">You are in</div>
-          <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#faf5ea]">{title}</h3>
-          <p className="truncate text-[11.5px] text-[#e8d5b0]">{subtitle}</p>
+          <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#fbfaf6]">{title}</h3>
+          <p className="truncate text-[11.5px] text-[#e3dfd4]">{subtitle}</p>
         </div>
       </div>
     </Panel>
@@ -521,72 +526,45 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   // Map view
   // ---------------------------------------------------------------------------
 
-  const plaques = [
-    { id: "sect", label: "Your Sect", locked: false },
-    ...CITIES.filter((c) => PLAQUE_POS[c.id]).map((c) => ({
+  // Phase 8: the ink travel map. Every place is a landmark; tap one to travel, teleport or enter.
+  const mapNodes: WorldMapNode[] = [
+    { id: "sect", kind: "sect", name: "Cloudpeak Sect", short: "Your Sect", locked: false, here: here === "sect", destination: activeTravel?.targetId === "sect" },
+    ...CITIES.map((c) => ({
       id: c.id,
-      label: cityShortName(c.id, c.name),
+      kind: "city" as const,
+      name: c.name,
+      short: cityShortName(c.id, c.name),
       locked: grandGateLevel < c.minGateLevel,
+      lockReason: `Gate Lv.${c.minGateLevel}`,
+      here: here === c.id,
+      destination: activeTravel?.targetId === c.id,
     })),
+    ...REALM_TARGETS.map((t) => {
+      const status = game.realmStatus?.[t.id] ?? (game.conqueredRealms.includes(t.id) ? "allied" : null);
+      return {
+        id: t.id,
+        kind: "realm" as const,
+        name: t.name,
+        short: REALM_SHORT[t.id] ?? t.name.split(" ").slice(0, 2).join(" "),
+        locked: !status || !REALM_OUTPOSTS[t.id],
+        lockReason: "Win its campaign",
+        status,
+        here: here === t.id,
+        destination: activeTravel?.targetId === t.id,
+      };
+    }),
   ];
-
-  const tapPlaque = (id: string) => {
-    if (id === here && canEnter) setInside(true);
-    else setFocusId(id);
-  };
+  const selected = mapNodes.find((n) => n.id === selectedPlace) ?? null;
 
   return (
     <div className="space-y-3">
-      {/* Painted map + current location */}
-      <Panel padding="none">
-        <div className="relative h-[200px] w-full">
-          <DaoImg
-            src={FRONTIER_ART}
-            alt="Map of the Nine Provinces"
-            className="h-full w-full object-cover"
-            fallback={<div className="h-full w-full bg-paper-3" />}
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,23,18,0.05),rgba(28,23,18,0.15)_55%,rgba(28,23,18,0.55))]" />
-          {plaques.map((p) => {
-            const pos = PLAQUE_POS[p.id];
-            const isHere = p.id === here;
-            const isDest = activeTravel?.targetId === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => tapPlaque(p.id)}
-                aria-label={`${p.label}${isHere ? " (you are here)" : isDest ? " (travelling)" : p.locked ? " (locked)" : ""}`}
-                className="pressable absolute flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 items-center px-1"
-                style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-              >
-                <span
-                  className={cx(
-                    "flex max-w-[112px] items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold leading-tight shadow-[0_2px_6px_rgba(20,12,6,0.35)]",
-                    isHere
-                      ? "border-[#6c1e18] bg-vermilion text-[#fff3e4]"
-                      : isDest
-                      ? "anim-telegraph-pulse border-gold bg-paper-2 text-ink"
-                      : p.locked
-                      ? "border-ink-2/30 bg-paper-3/90 text-ink-3"
-                      : "border-gold/70 bg-paper-2/95 text-ink"
-                  )}
-                >
-                  {p.locked ? (
-                    <InkIcon name="lock" size={11} />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className={cx("h-1.5 w-1.5 shrink-0 rounded-full", isHere ? "bg-[#fff3e4]" : "bg-vermilion")}
-                    />
-                  )}
-                  <span className="truncate">{p.label}</span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
+      <Panel padding="none" animate>
+        <InkWorldMap
+          nodes={mapNodes}
+          selectedId={selectedPlace}
+          onSelect={setSelectedPlace}
+          travel={activeTravel ? { fromId: here, toId: activeTravel.targetId, progress: travelPct / 100 } : null}
+        />
         <div className="flex items-center gap-3 p-3">
           <ArtThumb src={locationArt} alt="" className="h-11 w-11" imgClassName="object-top" />
           <div className="min-w-0 flex-1">
@@ -631,7 +609,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               padding="none"
               className={cx(
                 "flex transition-shadow duration-300",
-                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(60,40,15,0.14)]"
+                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(20,20,30,0.14)]"
               )}
             >
               <ArtThumb src={cityArt(city.id)} alt="" className="w-[88px] self-stretch rounded-none border-0 border-r" />
@@ -663,7 +641,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       onClick={() => onStartTravel(city.id, "city")}
                       className="tabular-nums"
                     >
-                      Travel here · {city.travelSec}s
+                      {travelLabel(city.id)}
                     </Button>
                   )}
                 </div>
@@ -716,7 +694,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                       <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-ink-3">
                         <span className="capitalize">{status}</span>
                         <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{outpost?.travelSec ?? 20}s</span>
+                        <span className="tabular-nums">{formatDuration(planFor(realm.id).seconds * 1000)}</span>
                         {isActive && <Tag tone="jade">Gathering</Tag>}
                         {isHere && <Tag tone="vermilion">Here</Tag>}
                       </div>
@@ -752,6 +730,30 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           </Stagger>
         )}
       </Panel>
+      <PlaceSheet
+        node={selected}
+        game={game}
+        here={here}
+        traveling={Boolean(activeTravel)}
+        canEnter={canEnter}
+        plan={selected ? planFor(selected.id) : null}
+        spendableQi={spendable}
+        onClose={() => setSelectedPlace(null)}
+        onEnter={() => {
+          setSelectedPlace(null);
+          setInside(true);
+        }}
+        onTravel={(teleport) => {
+          if (!selected) return;
+          onStartTravel(selected.id, selected.kind, teleport);
+          setSelectedPlace(null);
+        }}
+        onShowCard={() => {
+          if (!selected) return;
+          setFocusId(selected.id);
+          setSelectedPlace(null);
+        }}
+      />
     </div>
   );
 };

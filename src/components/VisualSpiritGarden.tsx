@@ -62,7 +62,7 @@ function StageEmblem({
           <circle cx="28" cy="21" r="7" fill="rgba(250, 245, 234, 0.22)" stroke="#dfd2b8" strokeWidth="1.2" strokeDasharray="2.5 2" />
           <path
             d="M28 17 L28 25 M24 21 L32 21"
-            stroke="#f5ecd9"
+            stroke="#f4f2ec"
             strokeWidth="1.8"
             strokeLinecap="round"
           />
@@ -82,7 +82,7 @@ function StageEmblem({
         <ellipse cx="28" cy="36" rx="20" ry="6.5" fill="#5b452d" />
         <ellipse cx="28" cy="33" rx="12" ry="4.5" fill="#73583b" />
         <ellipse cx="28" cy="29" rx="5" ry="3.8" fill={seedColor} stroke="#3b2b19" strokeWidth="1.2" />
-        <circle cx="26.5" cy="27.8" r="1.1" fill="#fffaf0" opacity="0.75" />
+        <circle cx="26.5" cy="27.8" r="1.1" fill="#fffdf8" opacity="0.75" />
       </svg>
     );
   }
@@ -167,7 +167,7 @@ function HerbBotanicalEmblem({
             <stop offset="100%" stopColor="#4ad19e" />
           </linearGradient>
         </defs>
-        <ellipse cx="24" cy="39" rx="13" ry="3.6" fill="#2b2116" opacity="0.32" />
+        <ellipse cx="24" cy="39" rx="13" ry="3.6" fill="#24252b" opacity="0.32" />
         <path
           d="M24 38 C18 28 11 21 8 15 C14 18 20 26 24 38 Z"
           fill={`url(#${gradId})`}
@@ -441,7 +441,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                   : "border-dashed border-[#d6c3a0]/70"
               )}
             >
-              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f3e6c8]/85">
+              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f1eee6]/85">
                 <span className="tabular-nums">
                   {index + 1}
                   {soilLv > 0 ? ` · S${soilLv}` : ""}
@@ -468,7 +468,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               <span
                 className={cx(
                   "block truncate rounded-[4px] px-1 py-0.5 text-center text-[10.5px] font-bold leading-tight",
-                  ready ? "bg-gold text-[#fff8ea]" : "bg-paper-4/92 text-ink"
+                  ready ? "bg-gold text-[#fffcf6]" : "bg-paper-4/92 text-ink"
                 )}
               >
                 {!crop ? `+ ${shortCropName(selectedSeed)}` : ready ? "Harvest" : formatDuration(remMs)}

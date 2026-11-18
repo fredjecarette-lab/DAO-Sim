@@ -158,7 +158,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
               fill="#d9b465"
               opacity="0.75"
             />
-            <circle cx="40" cy="40" r="4.8" fill="#f6edd9" stroke="#d9b465" strokeWidth="1.5" />
+            <circle cx="40" cy="40" r="4.8" fill="#f8f7f3" stroke="#d9b465" strokeWidth="1.5" />
           </svg>
         </div>
         <p className="mt-2.5 max-w-[34ch] text-[12.5px] leading-relaxed text-ink-2">

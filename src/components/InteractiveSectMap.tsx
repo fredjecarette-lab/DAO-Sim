@@ -190,9 +190,9 @@ export const BuildingVectorIcon: React.FC<{
           {/* Multi-tier Pagoda Archive */}
           <rect x="20" y="42" width="24" height="12" fill="#e9dcc2" stroke="#3b2f24" strokeWidth="1.6" />
           <rect x="23" y="29" width="18" height="10" fill="#f3e9d2" stroke="#3b2f24" strokeWidth="1.6" />
-          <path d="M12 43 Q32 37 52 43 L48 39 L16 39 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M15 30 Q32 24 49 30 L44 25 L20 25 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M19 21 Q32 10 45 21 Z" fill="#a46a10" stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M12 43 Q32 37 52 43 L48 39 L16 39 Z" fill={roofAccent} stroke="#1b1c21" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M15 30 Q32 24 49 30 L44 25 L20 25 Z" fill={roofAccent} stroke="#1b1c21" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M19 21 Q32 10 45 21 Z" fill="#a46a10" stroke="#1b1c21" strokeWidth="1.6" strokeLinejoin="round" />
           <line x1="32" y1="8" x2="32" y2="14" stroke="#a46a10" strokeWidth="2.4" strokeLinecap="round" />
           <circle cx="32" cy="8" r="2.2" fill="#f6c95b" />
           <rect x="29" y="46" width="6" height="8" rx="1" fill="#7c4a22" />
@@ -207,8 +207,8 @@ export const BuildingVectorIcon: React.FC<{
           <line x1="21" y1="30" x2="21" y2="49" stroke="#8a2c24" strokeWidth="3" />
           <line x1="43" y1="30" x2="43" y2="49" stroke="#8a2c24" strokeWidth="3" />
           <line x1="32" y1="31" x2="32" y2="49" stroke="#6d221c" strokeWidth="2.4" />
-          <path d="M10 31 Q32 16 54 31 L48 25 L16 25 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
-          <path d="M22 21 L32 11 L42 21 Z" fill="#d3962e" stroke="#231c15" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M10 31 Q32 16 54 31 L48 25 L16 25 Z" fill={roofAccent} stroke="#1b1c21" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M22 21 L32 11 L42 21 Z" fill="#d3962e" stroke="#1b1c21" strokeWidth="1.5" strokeLinejoin="round" />
           <circle cx="17" cy="35" r="3" fill="#e64545" stroke="#5c1313" strokeWidth="1" />
           <circle cx="47" cy="35" r="3" fill="#e64545" stroke="#5c1313" strokeWidth="1" />
           <circle cx="32" cy="10" r="2.2" fill="#ffdf80" />
@@ -278,8 +278,8 @@ export const BuildingVectorIcon: React.FC<{
           <ellipse cx="44" cy="52" rx="16" ry="5" fill="#6fa7b5" stroke="#2f5560" strokeWidth="1.4" />
           <path d="M40 51 q3 -3 6 0" stroke="#e07a3a" strokeWidth="2" fill="none" strokeLinecap="round" />
           <rect x="10" y="30" width="28" height="20" fill="#e9dcc2" stroke="#3b2f24" strokeWidth="1.6" />
-          <path d="M5 31 Q24 18 43 31 L37 25 L11 25 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.6" strokeLinejoin="round" />
-          <rect x="30" y="13" width="5" height="11" fill="#7c4a22" stroke="#231c15" strokeWidth="1.2" />
+          <path d="M5 31 Q24 18 43 31 L37 25 L11 25 Z" fill={roofAccent} stroke="#1b1c21" strokeWidth="1.6" strokeLinejoin="round" />
+          <rect x="30" y="13" width="5" height="11" fill="#7c4a22" stroke="#1b1c21" strokeWidth="1.2" />
           <path d="M33 11 q-3 -3 0 -6 q3 -3 0 -6" stroke="#b9ad9a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           <rect x="20" y="38" width="8" height="12" rx="1" fill="#7c4a22" />
           <circle cx="15" cy="37" r="2.4" fill="#f6c95b" />
@@ -321,9 +321,9 @@ export const BuildingVectorIcon: React.FC<{
           <rect x="16" y="24" width="5" height="28" fill="#8f2d28" stroke="#2c1715" strokeWidth="1.5" />
           <rect x="43" y="24" width="5" height="28" fill="#8f2d28" stroke="#2c1715" strokeWidth="1.5" />
           <rect x="21" y="27" width="22" height="5" fill="#d4a448" stroke="#473314" strokeWidth="1.3" />
-          <path d="M8 25 Q32 14 56 25 L50 19 L14 19 Z" fill={roofAccent} stroke="#231c15" strokeWidth="1.7" strokeLinejoin="round" />
-          <path d="M18 19 Q32 10 46 19 Z" fill="#c48622" stroke="#231c15" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M22 52 L25 44 L39 44 L42 52 Z" fill="#cbbda2" stroke="#5c5243" strokeWidth="1.3" />
+          <path d="M8 25 Q32 14 56 25 L50 19 L14 19 Z" fill={roofAccent} stroke="#1b1c21" strokeWidth="1.7" strokeLinejoin="round" />
+          <path d="M18 19 Q32 10 46 19 Z" fill="#c48622" stroke="#1b1c21" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M22 52 L25 44 L39 44 L42 52 Z" fill="#cbc7be" stroke="#55555c" strokeWidth="1.3" />
         </svg>
       );
   }
@@ -549,7 +549,7 @@ const PlaqueSeal: React.FC<{ glyph: string; tone: "jade" | "gold"; pulse?: boole
     aria-label={label}
     role="img"
     className={cx(
-      "font-seal grid h-[18px] w-[18px] place-items-center rounded-[3px] text-[12px] leading-none text-[#fff6e0] shadow-[0_0_0_1px_rgba(255,246,224,0.7),0_2px_4px_rgba(20,12,6,0.4)]",
+      "font-seal grid h-[18px] w-[18px] place-items-center rounded-[3px] text-[12px] leading-none text-[#fff6e0] shadow-[0_0_0_1px_rgba(255,246,224,0.7),0_2px_4px_rgba(10,10,16,0.4)]",
       tone === "jade" ? "bg-jade" : "bg-gold"
     )}
     animate={pulse ? { scale: [1, 1.14, 1] } : undefined}
@@ -762,7 +762,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                   roofAccent={theme.roofAccent}
                   dimmed={!usable}
                   className={cx(
-                    "h-10 w-10 drop-shadow-[0_3px_3px_rgba(30,20,10,0.3)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95 sm:h-13 sm:w-13",
+                    "h-10 w-10 drop-shadow-[0_3px_3px_rgba(15,15,22,0.3)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95 sm:h-13 sm:w-13",
                     !usable && "grayscale-[0.6]"
                   )}
                 />
@@ -789,15 +789,15 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                 <span
                   className={cx(
                     "relative flex flex-col items-center whitespace-nowrap rounded-[5px] px-2 pb-[3px] pt-[3px] leading-none transition-transform duration-150 group-active:scale-95",
-                    usable ? "text-[#f8ead0]" : "text-[#e3d8c6]"
+                    usable ? "text-[#f3f0e8]" : "text-[#dedad1]"
                   )}
                   style={{
                     background: usable
-                      ? "linear-gradient(180deg, #44301f 0%, #2a1d14 100%)"
+                      ? "linear-gradient(180deg, #2c2d34 0%, #1c1d22 100%)"
                       : "linear-gradient(180deg, #6e655b 0%, #4c443d 100%)",
                     boxShadow: usable
-                      ? "0 0 0 1px #d9b465, inset 0 0 0 2px #2a1d14, inset 0 0 0 3px rgba(217,180,101,0.38), 0 3px 6px -2px rgba(20,12,6,0.55)"
-                      : "0 0 0 1px #b3a690, inset 0 0 0 2px #4c443d, inset 0 0 0 3px rgba(227,216,198,0.22), 0 3px 6px -2px rgba(20,12,6,0.45)",
+                      ? "0 0 0 1px #d9b465, inset 0 0 0 2px #1c1d22, inset 0 0 0 3px rgba(217,180,101,0.38), 0 3px 6px -2px rgba(10,10,16,0.55)"
+                      : "0 0 0 1px #b3a690, inset 0 0 0 2px #4c443d, inset 0 0 0 3px rgba(227,216,198,0.22), 0 3px 6px -2px rgba(10,10,16,0.45)",
                   }}
                 >
                   <span className="font-heading text-[10.5px] font-bold tracking-[0.02em] sm:text-[12px]">{name}</span>

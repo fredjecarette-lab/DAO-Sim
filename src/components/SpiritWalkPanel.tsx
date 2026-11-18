@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { Button, InkIcon, Panel, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
+import { GLIDE_MS, InkLandscape, SCENE_H, pathY } from "./walk/InkLandscape";
 
 const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
   companion: "友",
@@ -51,12 +52,20 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
     return () => window.clearInterval(id);
   }, [autoStroll, activeEncounter, onStride]);
 
-  // Smooth parallax offsets derived from walkSteps (compositor transforms only)
-  const farHillShift = -((walkSteps * 18) % 240);
-  const midHillShift = -((walkSteps * 34) % 240);
-  const foregroundShift = -((walkSteps * 56) % 240);
-  const strideBob = walkSteps % 2 === 0 ? 0 : -4;
-  const ridgeSlopeY = Math.round(Math.sin(walkSteps * 0.7) * 8);
+  // Measured scene width: the tiled ink layers cover it and the walkers sit on the path.
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [sceneW, setSceneW] = useState(360);
+  useLayoutEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return;
+    const measure = () => setSceneW(Math.max(1, Math.round(el.clientWidth)));
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const strideBob = walkSteps % 2 === 0 ? 0 : -3;
 
   const encounterSpeaker = activeEncounter?.speakerId
     ? allCompanions.find((c) => c.id === activeEncounter.speakerId) ?? null
@@ -65,152 +74,121 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
   return (
     <div className="space-y-3">
       <Panel padding="none" animate>
-        {/* Animated Ink-Wash Moving Mountain Ridge Viewport */}
-        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f3ead8] via-[#e7dcc5] to-[#d6c6a6] sm:h-64">
-          {/* Subtle Sun / Moon Halo + Drifting Cloud Wisps */}
-          <div
-            className="pointer-events-none absolute right-10 top-6 h-16 w-16 rounded-full opacity-75"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(232,185,84,0.65) 0%, rgba(232,185,84,0.12) 60%, transparent 75%)",
+        {/* Shan-shui ink-wash ridge: parallax layers glide one stride at a time */}
+        <div ref={sceneRef} className="relative w-full overflow-hidden" style={{ height: SCENE_H, background: "#f2f0ea" }}>
+          <InkLandscape walkSteps={walkSteps} width={sceneW}>
+            {(nearX, glide) => {
+              const heroX = Math.round(sceneW * 0.47);
+              const footAt = (sx: number) => Math.round(pathY(nearX + sx));
+              const move = glide ? `transform ${GLIDE_MS}ms cubic-bezier(0.33, 0.02, 0.2, 1)` : "none";
+              return (
+                <>
+                  {/* Encounter waiting further along the path */}
+                  {activeEncounter && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 top-0"
+                      style={{ transform: `translate3d(${heroX + 62}px, ${footAt(heroX + 62) - 34}px, 0) translateX(-50%)`, transition: move }}
+                    >
+                      <div className="anim-float flex flex-col items-center">
+                        <Seal glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="vermilion" size={24} stamp />
+                        <span className="mt-0.5 block h-3 w-px bg-[#15151a]/60" />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Party companions follow as small ink-ringed dots */}
+                  {partyCompanions.slice(0, 2).map((comp, idx) => {
+                    const sx = heroX - 64 - idx * 30;
+                    return (
+                      <div
+                        key={comp.id}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-0 top-0"
+                        style={{
+                          transform: `translate3d(${sx}px, ${footAt(sx) - 26 + (idx % 2 === 0 ? -strideBob : strideBob)}px, 0) translateX(-50%)`,
+                          transition: move,
+                        }}
+                      >
+                        <DaoImg
+                          src={comp.portraitUrl}
+                          alt=""
+                          className="h-6 w-6 rounded-full object-cover object-top shadow-[0_0_0_1.5px_#f8f7f3,0_0_0_2.5px_#15151a,0_2px_4px_rgba(21,21,26,0.35)]"
+                        />
+                      </div>
+                    );
+                  })}
+
+                  {/* The hero on the path: ink-framed medallion with a vermilion scarf */}
+                  <div
+                    className="pointer-events-none absolute left-0 top-0"
+                    style={{ transform: `translate3d(${heroX}px, ${footAt(heroX) - 54 + strideBob}px, 0) translateX(-50%)`, transition: move }}
+                  >
+                    <div data-reward-origin="spirit-walk" className="flex flex-col items-center">
+                      <div className="relative">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 40 26"
+                          className="sw-scarf absolute -left-[22px] top-[26px] h-[20px] w-[32px]"
+                        >
+                          <path d="M40,6 C28,3 20,10 9,7 C5,6 2,8 0,11 C6,10 9,13 15,12 C24,11 30,9 40,11Z" fill="#a8322a" />
+                          <path d="M38,10 C29,12 23,18 12,20 C8,21 5,24 3,26 C9,23 13,25 18,23 C27,20 32,15 39,14Z" fill="#8f2a23" />
+                          <path d="M40,6 C28,3 20,10 9,7" fill="none" stroke="#15151a" strokeWidth="0.6" opacity="0.5" />
+                        </svg>
+                        <DaoImg
+                          src={getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId)}
+                          alt={protagonistName}
+                          className="relative h-[52px] w-[52px] rounded-full object-cover object-top shadow-[0_0_0_1px_#d6bc7c,0_0_0_3px_#f8f7f3,0_0_0_4.5px_#15151a,0_4px_10px_rgba(21,21,26,0.45)]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-0.5 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[#a8322a] text-[#f8f7f3] shadow-[0_0_0_1.5px_#f8f7f3]"
+                        >
+                          <Footprints className="h-[11px] w-[11px]" />
+                        </span>
+                      </div>
+                      <span className="mt-1.5 max-w-[120px] truncate rounded-[3px] bg-[#f8f7f3]/95 px-1.5 py-[1px] text-[10.5px] font-semibold leading-[15px] text-[#15151a] shadow-[0_0_0_1px_rgba(214,188,124,0.9),0_1px_3px_rgba(21,21,26,0.3)]">
+                        {protagonistName}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              );
             }}
-          />
-          <svg
-            viewBox="0 0 400 80"
-            preserveAspectRatio="none"
-            className="anim-mist pointer-events-none absolute inset-x-0 top-4 h-20 w-full opacity-45"
-            aria-hidden="true"
-          >
-            <ellipse cx="95" cy="30" rx="58" ry="10" fill="#faf5ea" />
-            <ellipse cx="265" cy="22" rx="72" ry="12" fill="#faf5ea" />
-          </svg>
+          </InkLandscape>
 
-          {/* Far Mountain Silhouette Layer */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 960 220"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-full w-[160%] transition-transform duration-700 ease-out"
-            style={{ transform: `translateX(${farHillShift}px)` }}
-          >
-            <path
-              d="M0,165 Q90,95 190,140 T390,115 T580,145 T770,105 T960,140 L960,220 L0,220 Z"
-              fill="#c5b89e"
-              opacity="0.55"
-            />
-          </svg>
-
-          {/* Mid-Ridge Mist & Distant Pagoda Pavilion */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 960 220"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-full w-[160%] transition-transform duration-700 ease-out"
-            style={{ transform: `translateX(${midHillShift}px)` }}
-          >
-            <path
-              d="M0,180 Q130,115 260,152 T520,130 T780,158 T960,132 L960,220 L0,220 Z"
-              fill="#9c937f"
-              opacity="0.6"
-            />
-            {/* Pagoda silhouettes along the ridge */}
-            <g transform="translate(245, 114)" fill="#5c5243" opacity="0.65">
-              <polygon points="0,18 28,18 14,6" />
-              <rect x="6" y="18" width="16" height="14" />
-              <polygon points="-4,10 32,10 14,0" />
-            </g>
-            <g transform="translate(690, 120)" fill="#5c5243" opacity="0.55">
-              <polygon points="0,16 24,16 12,5" />
-              <rect x="5" y="16" width="14" height="12" />
-            </g>
-          </svg>
-
-          {/* Foreground Rolling Hill & Stone Trail */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 960 220"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 left-0 h-full w-[160%] transition-transform duration-700 ease-out"
-            style={{ transform: `translateX(${foregroundShift}px)` }}
-          >
-            <path
-              d="M0,185 Q120,150 240,175 T480,165 T720,182 T960,168 L960,220 L0,220 Z"
-              fill="#5d5848"
-            />
-            <path
-              d="M0,192 Q120,160 240,183 T480,174 T720,189 T960,177"
-              fill="none"
-              stroke="#dfd2b8"
-              strokeWidth="4"
-              strokeDasharray="10 8"
-              opacity="0.7"
-            />
-            {/* Pine silhouettes & lanterns */}
-            {[95, 290, 440, 610, 815].map((x, idx) => (
-              <g key={x} transform={`translate(${x}, ${idx % 2 === 0 ? 142 : 148})`}>
-                <rect x="6" y="18" width="4" height="16" fill="#2c261f" />
-                <polygon points="8,0 -2,16 18,16" fill="#2d4c3e" />
-                <polygon points="8,8 -4,22 20,22" fill="#233d31" />
-              </g>
-            ))}
-          </svg>
-
-          {/* Distance plaque */}
-          <div className="absolute left-3 top-3 rounded-md bg-paper-2/90 px-2.5 py-1 shadow-[0_0_0_1px_var(--thread)]">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-3">Cloudpeak ridge</p>
-            <p className="text-[13px] font-bold tabular-nums text-ink">
-              {walkSteps.toLocaleString()} li
+          {/* Distance plaque: paper slip with a gold hairline */}
+          <div className="absolute left-3 top-3 rounded-[3px] bg-[#f8f7f3]/92 px-2.5 py-1.5 shadow-[0_0_0_1px_#d6bc7c,inset_0_0_0_2px_#f8f7f3,inset_0_0_0_2.5px_rgba(214,188,124,0.45),0_1px_4px_rgba(21,21,26,0.12)]">
+            <p className="whitespace-nowrap text-[10.5px] font-semibold uppercase leading-[14px] tracking-[0.12em] text-[#43434b]">
+              Cloudpeak ridge <span aria-hidden="true">·</span>{" "}
+              <span className="font-bold normal-case tracking-normal tabular-nums text-[#15151a]">
+                {walkSteps.toLocaleString()} li
+              </span>
               {autoStroll && !activeEncounter && (
-                <span className="ml-1.5 text-[11px] font-semibold text-jade">· strolling</span>
+                <span className="ml-1.5 font-semibold normal-case tracking-normal text-jade">· strolling</span>
               )}
             </p>
           </div>
           {storyBeatTitle && (
-            <div className="absolute right-3 top-3 hidden max-w-[260px] rounded-md bg-paper-2/90 px-2.5 py-1 text-right shadow-[0_0_0_1px_var(--thread)] sm:block">
-              <p className="truncate text-[11px] font-semibold text-gold">Thread: {storyBeatTitle}</p>
-              {storyObjectiveLabel && <p className="truncate text-[10.5px] text-ink-3">{storyObjectiveLabel}</p>}
+            <div className="absolute right-3 top-3 hidden max-w-[260px] rounded-[3px] bg-[#f8f7f3]/92 px-2.5 py-1 text-right shadow-[0_0_0_1px_#d6bc7c,0_1px_4px_rgba(21,21,26,0.12)] sm:block">
+              <p className="truncate text-[11px] font-semibold text-[#8a6d2c]">Thread: {storyBeatTitle}</p>
+              {storyObjectiveLabel && <p className="truncate text-[10.5px] text-[#43434b]">{storyObjectiveLabel}</p>}
             </div>
           )}
 
-          {/* Walking Cultivators on the Trail */}
-          <div
-            className="absolute bottom-7 left-1/2 flex -translate-x-1/2 items-end gap-3 transition-transform duration-500 ease-out"
-            style={{
-              transform: `translate(-50%, ${strideBob + ridgeSlopeY}px)`,
-            }}
+          {/* Painter's inscription and seal */}
+          <p
+            aria-hidden="true"
+            className="font-seal pointer-events-none absolute right-3.5 top-3 text-[13px] leading-[15px] text-[#15151a]/70 [writing-mode:vertical-rl] sm:hidden"
           >
-            {partyCompanions.slice(0, 2).map((comp) => (
-              <div key={comp.id} className="flex flex-col items-center">
-                <DaoImg
-                  src={comp.portraitUrl}
-                  alt={comp.name}
-                  className="h-10 w-10 rounded-full border-2 border-[#e4dac4] object-cover object-top shadow-md"
-                />
-                <span className="dao-ink-plaque mt-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold text-[#faf5ea]">
-                  {comp.name}
-                </span>
-              </div>
-            ))}
-
-            <div data-reward-origin="spirit-walk" className="flex flex-col items-center">
-              <div className="relative">
-                <DaoImg
-                  src={getProtagonistPortraitUrl(protagonistCostume.id, protagonistPoseId)}
-                  alt={protagonistName}
-                  className="h-14 w-14 rounded-full border-2 border-[#e8b954] object-cover object-top shadow-lg"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border border-[#faf5ea] bg-[#1b7a58] text-white"
-                >
-                  <Footprints className="h-3 w-3" />
-                </span>
-              </div>
-              <span className="dao-ink-plaque mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-[#f9efdc]">
-                {protagonistName}
-              </span>
-            </div>
-          </div>
+            雲峰行旅
+          </p>
+          <span
+            aria-hidden="true"
+            className="font-seal pointer-events-none absolute bottom-3 right-3 grid h-[26px] w-[26px] rotate-[-3deg] place-items-center rounded-[3px] bg-[#a8322a]/90 text-[15px] leading-none text-[#f8f7f3] shadow-[inset_0_0_0_1.5px_rgba(248,247,243,0.35)]"
+          >
+            道
+          </span>
         </div>
 
         {/* Trail controls: one main action (Stride), auto-stroll toggle beside it */}

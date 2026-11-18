@@ -115,7 +115,7 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
             className="absolute inset-0 h-full w-full object-cover"
             fallback={<div className="ink-mountains absolute inset-0 opacity-30" />}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/85 to-transparent" />
           <span className="absolute bottom-2 left-0 right-0 text-center text-[10.5px] font-bold tabular-nums text-gold-2">
             {completedCount}/{steps.length}
           </span>

@@ -180,7 +180,7 @@ export const ActiveJobsStrip: React.FC<{
             type="button"
             data-tutorial={`jobstrip-${job.station}`}
             onClick={() => onOpen(job.station)}
-            className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(60,40,15,0.12)]"
+            className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(20,20,30,0.12)]"
           >
             <Seal glyph={STATION_GLYPH[job.station]} tone={job.startedAt > now ? "muted" : "gold"} size={22} />
             <span className="w-[38%] shrink-0 truncate text-[12px] font-semibold text-ink">

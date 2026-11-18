@@ -807,7 +807,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             c={c}
             src={art.portraitUrl}
             alt={`${c.name} (${art.moodLabel})`}
-            className="h-[128px] w-[96px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_3px_10px_rgba(60,40,15,0.25)]"
+            className="h-[128px] w-[96px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_3px_10px_rgba(20,20,30,0.25)]"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-start gap-1.5">
@@ -849,7 +849,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               >
                 {c.staysInDomain ? "Visit & Talk" : "Talk"}
                 {milestoneReady && (
-                  <span className="rounded-full bg-[#fff3e4] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
+                  <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
                 )}
               </Button>
               {c.gender === "female" && p.onToggleFavoriteCompanion && (

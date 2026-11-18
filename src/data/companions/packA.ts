@@ -1313,7 +1313,7 @@ const YUNXI: CompanionStoryPack = {
         title: "I. Azure Lotuses for Cloudpeak",
         chapterTheme: "arrival",
         storyPrompt:
-          "Yun Xi has left her valley for the first time in a century, carrying cuttings of Azure Mist lotus to plant in Cloudpeak's spring so that something of home will grow there. Supply Jade Lotuses and Dew Grass to settle the roots.",
+          "Sworn to you, Yun Xi crosses to Cloudpeak for the first time in a century, carrying cuttings of Azure Mist lotus to plant in Cloudpeak's spring so that something of home will grow there. Supply Jade Lotuses and Dew Grass to settle the roots.",
         completionReply:
           "*She kneels at the spring's edge, sleeves in the water, entirely unbothered by the mud.* “A hundred years I guarded one valley. I had forgotten a guardian may also plant something new.” *A small, surprised smile.* “It is strange to want things, Sect Master. I had better grow used to it.”",
         innerThought: "He knelt in the mud beside me without being asked. People kneel before me. No one kneels beside me.",
@@ -2549,7 +2549,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "I. A Spring Worthy of Her",
         chapterTheme: "arrival",
         storyPrompt:
-          "Chi Lian has deigned to move into Cloudpeak, and informs you that she does not bathe in 'puddles'. Supply Spirit Crystal to heat a new spring behind the Inner Pavilion, and a great many Stones to line it in red lotus-stone.",
+          "Chi Lian has deigned to keep a second residence at Cloudpeak for her visits, and informs you that she does not bathe in 'puddles'. Supply Spirit Crystal to heat a new spring behind the Inner Pavilion, and a great many Stones to line it in red lotus-stone.",
         completionReply:
           "*She tests the water with one toe, then sinks in to her shoulders with a long, indecent sigh.* “Acceptable.” *She crooks one finger at you from the steam.* “Don't stand there like a servant, boy. A queen's spring is wasted on one queen.”",
         innerThought: "He didn't jump in when I called. He sat on the rim and made me wait. Oh, he's going to be such fun.",
@@ -2587,7 +2587,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "III. The Voice in the Steam",
         chapterTheme: "crisis",
         storyPrompt:
-          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or an Echo of it, offering Chi Lian the sky-tearing art if she leaves Cloudpeak and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
+          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or an Echo of it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
         completionReply:
           "*The enforcers lie broken on the lotus-stones. Chi Lian stands over the crack, steam curling around her ankles, and answers the voice at last.* “Three hundred years you said nothing, Grandmother, and now you want me alone? No. When I come to the Eclipse, I come with him, and you will receive us both.” *The crack hisses shut. Her hands are shaking. She hides them in your sleeves.*",
         innerThought: "Everyone in my line leaves. I am going to be the first who stays, and makes the sky come to me.",

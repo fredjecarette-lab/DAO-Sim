@@ -582,7 +582,7 @@ const fengzhi: CompanionStoryPack = {
       title: "I. A Seal Without a Throne",
       chapterTheme: "arrival",
       storyPrompt:
-        "Having left her spire to walk beside you, Feng Zhi must leave the Metropolis in someone's hands. She names a regency council of guild-masters—and, through gritted teeth, Zhao Linyu. Provide heaven jade for the regency seals and stones for the transition.",
+        "Sworn to you, Feng Zhi means to spend whole seasons at your side, and the Metropolis needs hands to hold it while she is away. She names a regency council of guild-masters—and, through gritted teeth, Zhao Linyu. Provide heaven jade for the regency seals and stones for the transition.",
       reqAffection: 30,
       reqStones: 120,
       reqResources: { heaven_jade: 5 },
@@ -1214,7 +1214,7 @@ const xuanji: CompanionStoryPack = {
       title: "I. Springwater Carried Uphill",
       chapterTheme: "arrival",
       storyPrompt:
-        "Having left her springs to walk beside you, Xuan Ji finds she cannot sleep without the sound of water. She proposes, mildly, that Cloudpeak should have a proper spirit spring—she'll guide one up from the Sanctuary vein if you supply jade lotuses to seed it and stones for the channels.",
+        "Each time she stays at Cloudpeak, Xuan Ji finds she cannot sleep without the sound of water. She proposes, mildly, that Cloudpeak should have a proper spirit spring—she'll guide one up from the Sanctuary vein if you supply jade lotuses to seed it and stones for the channels.",
       reqAffection: 30,
       reqStones: 120,
       reqHerbs: { lotus: 2 },
@@ -1832,7 +1832,7 @@ const lengshuang: CompanionStoryPack = {
       title: "I. The Frost Heart",
       chapterTheme: "arrival",
       storyPrompt:
-        "Now that she walks with Cloudpeak, the Queen tells you what her physicians whisper: the Frost Heart art is freezing her meridians, and the only cure the old texts name is a destined yang sword intent—Qin Haoran's. She refuses that cure. She'll accept frost lotuses to slow the cold while you find another.",
+        "Now that she is sworn to you, the Queen tells you what her physicians whisper: the Frost Heart art is freezing her meridians, and the only cure the old texts name is a destined yang sword intent—Qin Haoran's. She refuses that cure. She'll accept frost lotuses to slow the cold while you find another.",
       reqAffection: 30,
       reqStones: 180,
       reqResources: { frost_lotus: 4 },
@@ -1869,7 +1869,7 @@ const lengshuang: CompanionStoryPack = {
       title: "III. Banners on the Border",
       chapterTheme: "crisis",
       storyPrompt:
-        "With the Queen away at Cloudpeak, War-Queen Feng Ling's banners cross the Frostveil border for the fourth time—and the Correction makes sure the Citadel's ice walls crack 'by chance' the same night. The Queen will not ask for help. Go anyway, with thunder wards.",
+        "With the Queen away on a visit to Cloudpeak, War-Queen Feng Ling's banners cross the Frostveil border for the fourth time—and the Correction makes sure the Citadel's ice walls crack 'by chance' the same night. The Queen will not ask for help. Go anyway, with thunder wards.",
       reqAffection: 60,
       reqTrust: 48,
       reqPower: 1300,

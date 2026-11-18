@@ -6,6 +6,7 @@ import { REALMS } from "../data/gameData";
 import {
   RARITY_STYLE,
   TOTAL_COMPENDIUM_TARGETS,
+  compendiumCount,
   getEffectiveGearStats,
   getIdleSkillLevel,
 } from "../data/craftingData";
@@ -266,7 +267,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span><b>{projectedMarks} Dao Marks</b> and <b>{startingInsight} Insight</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Heirloom: <b>{selectedHeirloom ? selectedHeirloom.name : "none"}</b></span></li>
           <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Skill XP ({skillSummary.map((x) => `${x.label} ${x.lv}`).join(", ")})</span></li>
-          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({game.discoveredIds.length}/{TOTAL_COMPENDIUM_TARGETS}) and wardrobe</span></li>
+          <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-jade" /><span>Compendium ({compendiumCount(game.discoveredIds)}/{TOTAL_COMPENDIUM_TARGETS}) and wardrobe</span></li>
         </ul>
       </section>
 

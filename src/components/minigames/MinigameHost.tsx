@@ -6,6 +6,11 @@ import { CauldronGame } from "./CauldronGame";
 import { GardenGame } from "./GardenGame";
 import { BuildGame } from "./BuildGame";
 import { TribulationGame } from "./TribulationGame";
+import { MiningGame } from "./MiningGame";
+import { WoodcuttingGame } from "./WoodcuttingGame";
+import { ForagingGame } from "./ForagingGame";
+import { FishingGame } from "./FishingGame";
+import { HuntingGame } from "./HuntingGame";
 
 /** Registry: add new minigames here and they can be launched from anywhere. */
 export const MINIGAMES: Record<MinigameId, React.FC<MinigameProps>> = {
@@ -14,6 +19,11 @@ export const MINIGAMES: Record<MinigameId, React.FC<MinigameProps>> = {
   garden: GardenGame,
   build: BuildGame,
   tribulation: TribulationGame,
+  mine: MiningGame,
+  chop: WoodcuttingGame,
+  forage: ForagingGame,
+  fish: FishingGame,
+  hunt: HuntingGame,
 };
 
 interface MinigameHostProps {
@@ -121,4 +131,9 @@ const GLYPH: Partial<Record<MinigameId, string>> = {
   garden: "苗",
   build: "築",
   tribulation: "雷",
+  mine: "礦",
+  chop: "伐",
+  forage: "採",
+  fish: "漁",
+  hunt: "獵",
 };

@@ -6,7 +6,15 @@ export type PillKey =
   | "demonPill"
   | "meridianPill"
   | "lotusIncense"
-  | "tribulationPill";
+  | "tribulationPill"
+  | "gatheringPill"
+  | "clarityPill"
+  | "ginsengPill"
+  | "frostMarrowPill"
+  | "flameCorePill"
+  | "foundationPill"
+  | "bloodvineElixir"
+  | "daoFruitPill";
 
 export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
@@ -93,9 +101,19 @@ export interface PillDef {
   key: PillKey;
   name: string;
   desc: string;
+  /** Garden herbs used. */
   recipe: Partial<Record<CropKey, number>>;
+  /** Life-skill materials used (wild herbs, fish, cores…). */
+  materials?: Partial<Record<ResourceKey, number>>;
+  /** Brewing-time tier (0 = fastest). Historically the Alchemy Hall level. */
   minAlchemyLevel: number;
+  /** Alchemy skill level needed to brew. */
+  reqSkillLevel: number;
+  /** Alchemy XP per pill. */
+  xp: number;
   tone: "jade" | "gold" | "demon" | "violet";
+  /** Effect of newer pills (older pills keep their hand-written effects). */
+  effect?: import("./skills").ConsumableEffect;
 }
 
 export interface EncounterChoice {
@@ -587,9 +605,15 @@ export interface MaidenQuestlineDef {
   steps: [MaidenQuestStep, MaidenQuestStep, MaidenQuestStep];
 }
 
-export type GatheringSkillId = "mining" | "logging" | "hunting";
-export type CraftingSkillId = "forging" | "scribing";
-export type IdleSkillId = GatheringSkillId | CraftingSkillId;
+/** Gathering life skills ("logging" is shown to players as Woodcutting). */
+export type GatheringSkillId = "mining" | "logging" | "foraging" | "fishing" | "hunting";
+/** Production life skills (timed jobs with a queue). */
+export type CraftingSkillId = "alchemy" | "forging" | "scribing" | "cooking" | "tempering";
+/** Inner Arts: cultivation-side skills. */
+export type InnerSkillId = "meditation" | "rites";
+/** Every levelled skill (1-99). Stored in GameState.skillXp. */
+export type IdleSkillId = GatheringSkillId | CraftingSkillId | InnerSkillId;
+export type SkillId = IdleSkillId;
 
 export type ResourceKey =
   | "copper_ore"
@@ -608,7 +632,47 @@ export type ResourceKey =
   | "dragon_scale"
   | "demon_core"
   | "void_essence"
-  | "refining_essence";
+  | "refining_essence"
+  // Phase 7 life-skill materials (see src/data/skills/items.ts)
+  | "spirit_crystal"
+  | "cinnabar_ore"
+  | "chaos_ore"
+  | "earth_marrow"
+  | "pine_resin"
+  | "spirit_peach"
+  | "ghost_willow"
+  | "wutong_wood"
+  | "phoenix_feather"
+  | "world_tree_bark"
+  | "heartwood_seed"
+  | "dew_grass"
+  | "cloud_mushroom"
+  | "spirit_ginseng"
+  | "frost_lotus"
+  | "flame_lily"
+  | "snow_lotus"
+  | "bloodvine"
+  | "dao_fruit"
+  | "ancient_lingzhi"
+  | "silver_minnow"
+  | "river_pearl"
+  | "jade_carp"
+  | "mist_eel"
+  | "jade_shell"
+  | "thunder_sturgeon"
+  | "frostfin"
+  | "dragon_koi"
+  | "star_ray"
+  | "moon_pearl"
+  | "void_angler"
+  | "turtle_shell"
+  | "game_meat"
+  | "frost_wolf_pelt"
+  | "wyrm_meat"
+  | "roc_feather"
+  | "qilin_horn"
+  | "dragon_bone"
+  | "beast_egg";
 
 export type EquipSlot = "weapon" | "armor" | "treasure";
 
@@ -625,7 +689,15 @@ export type ScrollKey =
   | "bloodSeal"
   | "breakTalisman"
   | "spiritArrayScroll"
-  | "companionManual";
+  | "companionManual"
+  | "gatherWard"
+  | "insightScroll"
+  | "meditationScroll"
+  | "thunderWard"
+  | "phoenixScroll"
+  | "worldTreeScroll";
+
+export type { SkillsState } from "./skills";
 
 export type StewardStationId =
   | "garden"
@@ -636,8 +708,9 @@ export type StewardStationId =
 export interface ResourceDef {
   key: ResourceKey;
   name: string;
-  category: "Ore" | "Timber" | "Monster" | "Arcane";
-  tier: 1 | 2 | 3 | 4;
+  category: "Ore" | "Timber" | "Monster" | "Arcane" | "Herb" | "Fish" | "Meat" | "Treasure";
+  /** 1-8. Original materials use 1-4. */
+  tier: number;
   desc: string;
   color: string;
 }
@@ -647,10 +720,16 @@ export interface GatheringNodeDef {
   skill: GatheringSkillId;
   name: string;
   reqLevel: number;
+  /** Optional cultivation realm needed (index into REALMS). */
+  reqRealm?: number;
   durationMs: number;
   xp: number;
   primaryDrop: { key: ResourceKey; min: number; max: number };
   bonusDrop?: { key: ResourceKey; chance: number; min: number; max: number };
+  /** Extra drop rolls (meat, garden seeds/herbs, stones…). */
+  extraDrops?: import("./skills").DropRoll[];
+  /** Rare find chance for the skill's rare treasure (per action). */
+  rareChance?: number;
   desc: string;
 }
 
@@ -695,6 +774,8 @@ export interface ForgeRecipeDef {
 }
 
 export interface ScrollDef {
+  /** Effect of newer scrolls (used from the Bag). */
+  effect?: import("./skills").ConsumableEffect;
   key: ScrollKey;
   name: string;
   kind: "combat" | "utility" | "companion";
@@ -956,6 +1037,8 @@ export interface GameState {
   completedSideQuests: string[];
   activeCampaign: CampaignState | null;
   realmOutposts: Record<string, RealmOutpostProgress>;
+  /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
+  lifeSkills: import("./skills").SkillsState;
   /** Assigned Companion Hall Masters overseeing each restored Sect Hall */
   buildingMasters?: Record<string, HallMasterAssignment>;
   /** Active petition from a Companion requesting to oversee a specific Sect Hall */

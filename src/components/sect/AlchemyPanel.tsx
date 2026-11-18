@@ -7,7 +7,7 @@ import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui
 import { CommissionsPanel, LockNote, NeedChip, SubHeading } from "./SectParts";
 
 /** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
-const PILL_USES: Record<PillKey, string> = {
+const PILL_USES: Partial<Record<PillKey, string>> = {
   qiPill: "Breakthroughs (early realms) · Sparring drills · Expedition supplies · Battle heal · Gifts",
   breakPill: "Required for every breakthrough from Foundation Establishment on",
   demonPill: "Blood-Marrow drills · Forbidden Manual study · Expedition supplies",

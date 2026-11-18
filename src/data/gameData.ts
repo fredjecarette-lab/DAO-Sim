@@ -12,6 +12,7 @@ import {
   GameState,
   OriginDef,
   PillDef,
+  PillKey,
   ProtagonistPoseId,
   Realm,
   RealmTarget,
@@ -34,6 +35,7 @@ import {
   createInitialScrolls,
   createInitialSkillXp,
   getCompendiumMilestones,
+  compendiumCount,
   getIdleSkillLevel,
 } from "./craftingData";
 
@@ -57,7 +59,9 @@ export {
 } from "./guidedDialogue";
 export type { TailoredGiftKey, CompanionCourtingProfile } from "./guidedDialogue";
 
-import { ACTION_TUNING } from "./timedActions";
+import { ACTION_TUNING, brewDurationMs } from "./timedActions";
+import { autoCraftXp } from "./skills/recipes";
+import { createInitialSkillsState, migrateLegacySkills, normalizeSkillsState, validateActiveTask } from "./skills/state";
 import { normalizePlot } from "./garden";
 import { computeAllHallMasterBonuses } from "./sectBuildings";
 
@@ -564,13 +568,14 @@ export const CROPS: Record<CropKey, CropDef> = {
   },
 };
 
-export const PILLS: PillDef[] = [
+const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "qiPill",
     name: "Spirit Qi Pill",
     desc: "Restores +45% Max Qi or serves as a warm companion gift.",
     recipe: { grass: 2 },
     minAlchemyLevel: 0,
+    reqSkillLevel: 1,
     tone: "jade",
   },
   {
@@ -579,6 +584,7 @@ export const PILLS: PillDef[] = [
     desc: "Grants +25% Breakthrough success and +3 Immortal standing.",
     recipe: { lotus: 1, grass: 1 },
     minAlchemyLevel: 0,
+    reqSkillLevel: 1,
     tone: "gold",
   },
   {
@@ -587,6 +593,7 @@ export const PILLS: PillDef[] = [
     desc: "Surges +85% Max Qi instantly while deepening Heavenly Demon Qi (+5).",
     recipe: { orchid: 1, grass: 1 },
     minAlchemyLevel: 0,
+    reqSkillLevel: 1,
     tone: "demon",
   },
   {
@@ -595,6 +602,7 @@ export const PILLS: PillDef[] = [
     desc: "Permanently tempers 1 Meridian Rank (+Power & +Passive Qi).",
     recipe: { lotus: 1, orchid: 1, grass: 2 },
     minAlchemyLevel: 1,
+    reqSkillLevel: 5,
     tone: "jade",
   },
   {
@@ -603,6 +611,7 @@ export const PILLS: PillDef[] = [
     desc: "Intoxicating aroma for a chosen companion: +12 Affection & +8 Corruption/Devotion.",
     recipe: { orchid: 2, lotus: 1 },
     minAlchemyLevel: 2,
+    reqSkillLevel: 10,
     tone: "violet",
   },
   {
@@ -611,9 +620,105 @@ export const PILLS: PillDef[] = [
     desc: "Grants +50% Breakthrough chance and +20% Max Qi.",
     recipe: { lotus: 2, orchid: 1, grass: 2 },
     minAlchemyLevel: 3,
+    reqSkillLevel: 15,
     tone: "gold",
   },
+  // --- Phase 7: pills from wild herbs, fish and beast parts ---
+  {
+    key: "gatheringPill",
+    name: "Dew Qi-Gathering Powder",
+    desc: "+8% idle Qi for 20 minutes.",
+    recipe: { grass: 1 },
+    materials: { dew_grass: 3 },
+    minAlchemyLevel: 1,
+    reqSkillLevel: 8,
+    tone: "jade",
+    effect: { buff: { effects: { qiMult: 0.08 }, minutes: 20 } },
+  },
+  {
+    key: "clarityPill",
+    name: "Cloudcap Clarity Pill",
+    desc: "+15% XP for all skills for 20 minutes.",
+    recipe: {},
+    materials: { cloud_mushroom: 3, dew_grass: 2 },
+    minAlchemyLevel: 2,
+    reqSkillLevel: 18,
+    tone: "violet",
+    effect: { buff: { effects: { skillXp: 0.15 }, minutes: 20 } },
+  },
+  {
+    key: "ginsengPill",
+    name: "Thousand-Year Ginseng Pill",
+    desc: "Fills +60% Max Qi and adds +8% to your next breakthrough.",
+    recipe: { lotus: 1 },
+    materials: { spirit_ginseng: 2 },
+    minAlchemyLevel: 2,
+    reqSkillLevel: 25,
+    tone: "gold",
+    effect: { qiPctOfMax: 0.6, breakBonus: 8 },
+  },
+  {
+    key: "frostMarrowPill",
+    name: "Frost Lotus Marrow Pill",
+    desc: "Heals breakthrough injuries and adds +12% to your next breakthrough.",
+    recipe: {},
+    materials: { frost_lotus: 2, mist_eel: 1 },
+    minAlchemyLevel: 3,
+    reqSkillLevel: 35,
+    tone: "jade",
+    effect: { healInjury: true, breakBonus: 12 },
+  },
+  {
+    key: "flameCorePill",
+    name: "Flame-Lily Core Pill",
+    desc: "+20% combat power for 30 minutes.",
+    recipe: {},
+    materials: { flame_lily: 2, beast_core: 2 },
+    minAlchemyLevel: 3,
+    reqSkillLevel: 45,
+    tone: "demon",
+    effect: { buff: { effects: { powerMult: 0.2 }, minutes: 30 } },
+  },
+  {
+    key: "foundationPill",
+    name: "Snow-Lotus Foundation Pill",
+    desc: "Adds +35% to your next breakthrough.",
+    recipe: { lotus: 2 },
+    materials: { snow_lotus: 2, spirit_crystal: 1 },
+    minAlchemyLevel: 4,
+    reqSkillLevel: 55,
+    tone: "gold",
+    effect: { breakBonus: 35 },
+  },
+  {
+    key: "bloodvineElixir",
+    name: "Nether Bloodvine Elixir",
+    desc: "Fills +100% Max Qi instantly; deepens Heavenly Demon Qi (+6).",
+    recipe: { orchid: 2 },
+    materials: { bloodvine: 2, demon_core: 1 },
+    minAlchemyLevel: 5,
+    reqSkillLevel: 70,
+    tone: "demon",
+    effect: { qiPctOfMax: 1, demon: 6 },
+  },
+  {
+    key: "daoFruitPill",
+    name: "Dao Fruit Ascension Pill",
+    desc: "+50% to your next breakthrough and +2 Dao Insight.",
+    recipe: {},
+    materials: { dao_fruit: 1, snow_lotus: 2, moon_pearl: 1 },
+    minAlchemyLevel: 6,
+    reqSkillLevel: 85,
+    tone: "gold",
+    effect: { breakBonus: 50, insight: 2 },
+  },
 ];
+
+/** All pills. Alchemy XP per pill follows the shared crafting pace (brew time × level). */
+export const PILLS: PillDef[] = BASE_PILLS.map((p) => ({
+  ...p,
+  xp: autoCraftXp(brewDurationMs(p.minAlchemyLevel, 0) / 1000, p.reqSkillLevel),
+}));
 
 export const TRAINING_MISSIONS: TrainingMissionDef[] = [
   {
@@ -1695,18 +1800,12 @@ export function defaultState(): GameState {
       grand_gate: 0,
       artifact_forge: 0,
       talisman_pavilion: 0,
+      spirit_kitchen: 0,
     },
     selectedSeed: "grass",
     seeds: { grass: 4, lotus: 1, orchid: 1 },
     herbs: { grass: 2, lotus: 0, orchid: 0 },
-    pills: {
-      qiPill: 1,
-      breakPill: 0,
-      demonPill: 0,
-      meridianPill: 0,
-      lotusIncense: 0,
-      tribulationPill: 0,
-    },
+    pills: { ...(Object.fromEntries(PILLS.map((p) => [p.key, 0])) as Record<PillKey, number>), qiPill: 1 },
     resources: createInitialResources(),
     scrolls: createInitialScrolls(),
     skillXp: createInitialSkillXp(),
@@ -1760,6 +1859,7 @@ export function defaultState(): GameState {
     tourDismissed: false,
     tutorial: createTutorialState(),
     jobs: [],
+    lifeSkills: createInitialSkillsState(),
     injuryUntil: 0,
     aiChatStatQuota: {},
     favoriteCompanionId: null,
@@ -1858,6 +1958,15 @@ export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
 }
 
 export function normalizeState(parsed: Partial<GameState>): GameState {
+  let next = normalizeStateCore(parsed);
+  // Phase 7: saves from before Life Skills get their skills migrated once.
+  if (!parsed.lifeSkills || typeof parsed.lifeSkills !== "object") {
+    next = migrateLegacySkills(next, parsed);
+  }
+  return validateActiveTask(next);
+}
+
+function normalizeStateCore(parsed: Partial<GameState>): GameState {
   const base = defaultState();
   const baseCompanions = createInitialCompanions();
   const parsedCompMap = new Map(
@@ -2016,6 +2125,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
     tourDismissed: Boolean(parsed.tourDismissed ?? false),
     tutorial: normalizeTutorial(parsed),
     jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
+    lifeSkills: normalizeSkillsState(parsed.lifeSkills),
     injuryUntil: typeof parsed.injuryUntil === "number" ? parsed.injuryUntil : 0,
     aiChatStatQuota: sanitizeChatQuota(parsed.aiChatStatQuota),
     favoriteCompanionId:
@@ -2225,9 +2335,7 @@ export function calculateEconomyRates(state: GameState) {
     state.protagonistGear ?? {},
     state.inventoryGear ?? []
   );
-  const compendiumBonus = getCompendiumMilestones(
-    (state.discoveredIds ?? []).length
-  );
+  const compendiumBonus = getCompendiumMilestones(compendiumCount(state.discoveredIds ?? []));
   const samsaraQiMult = 1 + (state.daoMarks ?? 0) * 0.2;
   const samsaraPowerMult = 1 + (state.daoMarks ?? 0) * 0.15;
   const samsaraGatherBonus = (state.daoMarks ?? 0) * 0.12;

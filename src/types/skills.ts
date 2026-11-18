@@ -1,0 +1,104 @@
+// Phase 7: Life Skills & Inner Arts — shared types.
+// Data lives in src/data/skills/*, logic in src/game/skillsEngine.ts.
+
+import type { CropKey, GatheringSkillId, IdleSkillId, ResourceKey } from "./game";
+
+/** One possible drop of a gathering action. */
+export interface DropRoll {
+  /** resource (default), garden herb, garden seed, or Spirit Stones (currency). */
+  kind?: "resource" | "herb" | "seed" | "stones";
+  /** Resource / crop key. Unused for stones. */
+  key?: ResourceKey | CropKey;
+  min: number;
+  max: number;
+  /** 0..1 chance per action. */
+  chance: number;
+}
+
+/** Timed bonuses from dishes, pills, scrolls and blessings. All values are fractions (0.1 = +10%). */
+export interface BuffEffects {
+  /** Passive (idle) Qi per second. */
+  qiMult?: number;
+  /** Qi per meditation. */
+  tapQiMult?: number;
+  /** Combat power. */
+  powerMult?: number;
+  /** Gathering action speed. */
+  gatherSpeed?: number;
+  /** Crafting job speed (alchemy, forge, scribe, cooking, tempering). */
+  craftSpeed?: number;
+  /** All skill XP. */
+  skillXp?: number;
+  /** Meditation XP. */
+  meditationXp?: number;
+  /** Breakthrough chance, in percentage points (8 = +8%). */
+  breakBonus?: number;
+  /** Extra chance to double a gathering drop. */
+  doubleDrop?: number;
+  /** Shorter injuries after a failed breakthrough. */
+  injuryReduce?: number;
+}
+
+/** What a dish / new pill / new scroll does when used from the Bag. */
+export interface ConsumableEffect {
+  /** Instantly fill this fraction of the realm's max Qi. */
+  qiPctOfMax?: number;
+  /** Adds to the next breakthrough's chance (percentage points). */
+  breakBonus?: number;
+  insight?: number;
+  meridian?: number;
+  /** Ends a breakthrough injury. */
+  healInjury?: boolean;
+  righteous?: number;
+  demon?: number;
+  /** Timed buff. Only one buff per source kind (dish / pill / scroll) runs at a time. */
+  buff?: { effects: BuffEffects; minutes: number };
+}
+
+export type BuffSource = "dish" | "pill" | "scroll";
+
+export interface ActiveBuff {
+  source: BuffSource;
+  /** Item id that gave it. */
+  itemId: string;
+  label: string;
+  effects: BuffEffects;
+  endsAt: number;
+}
+
+/** A companion working a gathering location in the background. */
+export interface OverseerSlot {
+  companionId: string;
+  nodeId: string;
+  progressMs: number;
+}
+
+export interface SkillsState {
+  /** Mastery XP per gathering location id. */
+  mastery: Record<string, number>;
+  /** Tool ids crafted / bought. */
+  toolsOwned: string[];
+  /** Equipped tool per gathering skill. */
+  equippedTools: Partial<Record<GatheringSkillId, string>>;
+  /** Cooked dishes in the bag. */
+  dishes: Record<string, number>;
+  /** Dish eaten automatically in combat when health is low. */
+  provisionDishId: string | null;
+  buffs: ActiveBuff[];
+  /** Spirit pet ids found. */
+  pets: string[];
+  /** Chosen meditation spot id. */
+  meditationSpot: string;
+  /** Dao Rites points spent by active blessings. */
+  devotion: number;
+  activeBlessings: string[];
+  overseers: Partial<Record<GatheringSkillId, OverseerSlot>>;
+  /** Recent level-ups (newest first) for toasts and the away card. */
+  levelUps: { skill: IdleSkillId; level: number; at: number }[];
+  /** Lifetime actions per skill (Journal stats). */
+  actions: Partial<Record<IdleSkillId, number>>;
+  /** Highest level whose milestone reward has been paid, per skill. */
+  rewardedLevels: Partial<Record<IdleSkillId, number>>;
+  /** Partial Spirit Stones from Spirit-Stone veins etc. (kept between ticks). */
+  stoneCarry?: number;
+}

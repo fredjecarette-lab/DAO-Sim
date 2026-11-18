@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { TOTAL_COMPENDIUM_TARGETS, getCompendiumMilestones } from "../../data/craftingData";
+import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../../data/craftingData";
 import { REALM_UNLOCK_ROADMAP } from "../../data/storyQuests";
 import type { GameState, JumpTarget, StoryDispatchEvent } from "../../types/game";
 import { ChroniclePanel } from "../ChroniclePanel";
@@ -57,7 +57,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
 
   const counts = getJournalCounts(game);
   const archiveBuilt = (game.buildings.scripture_tower ?? 0) >= 1;
-  const milestone = getCompendiumMilestones(game.discoveredIds.length);
+  const milestone = getCompendiumMilestones(compendiumCount(game.discoveredIds));
 
   const archiveLocked = (
     <Panel>
@@ -78,7 +78,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
     <Panel className="mb-4">
       <ScrollHeader
         title="Compendium"
-        meta={`${game.discoveredIds.length}/${TOTAL_COMPENDIUM_TARGETS}`}
+        meta={`${compendiumCount(game.discoveredIds)}/${TOTAL_COMPENDIUM_TARGETS}`}
         right={<span className="text-[11.5px] font-semibold text-jade">+{Math.round((milestone.powerMult - 1) * 100)}% Power &amp; Qi</span>}
       />
       <ProgressBar tone="gold" value={milestone.pct / 100} label="Compendium mastery" />

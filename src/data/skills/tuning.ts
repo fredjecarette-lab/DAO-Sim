@@ -1,0 +1,90 @@
+// =============================================================================
+// LIFE SKILLS & INNER ARTS — BALANCE KNOBS
+// Every number that controls skill pacing lives here. Edit freely; then run
+//   npx tsx scripts/skillSim.ts
+// to see how fast a fresh idle / active player levels and unlocks things.
+// =============================================================================
+
+export const SKILL_TUNING = {
+  // --- XP curve -------------------------------------------------------------
+  /** XP needed to go from level L to L+1 = round(xpBase * L^xpPower * xpGrowth^L). */
+  xpBase: 50,
+  xpPower: 1.5,
+  xpGrowth: 1.058,
+  maxLevel: 99,
+
+  // --- Offline -------------------------------------------------------------
+  /** Max hours of offline progress (gathering, meditation, overseers…). */
+  offlineCapHours: 8,
+
+  // --- Mastery (per gathering location, levels 1-20) ------------------------
+  masteryMaxLevel: 20,
+  /** Mastery XP needed for level L→L+1 = masteryBase * L^masteryPower. */
+  masteryBase: 40,
+  masteryPower: 1.7,
+  /** Mastery XP per action = action seconds × this. */
+  masteryXpPerSec: 1,
+  /** Each mastery level: action speed +X. */
+  masterySpeedPerLevel: 0.015,
+  /** Each mastery level: chance to double the main drop +X. */
+  masteryDoublePerLevel: 0.01,
+  /** Mastery 10: +1 to the main drop. Mastery 20: rare-find chance ×2. */
+  masteryBonusMinLevel: 10,
+  masteryRareLevel: 20,
+
+  // --- Live (minigame) -------------------------------------------------------
+  /** A winning live round gives this many actions' worth of drops+XP instantly… */
+  liveBaseActions: 3,
+  /** …plus this many more at perfect quality. */
+  liveQualityActions: 3,
+  /** Extra rare-find rolls on a perfect round. */
+  livePerfectRareRolls: 1,
+  /** Meditation XP per meditate tap (×(1+quality) when the minigame is won). */
+  meditateTapXp: 8,
+
+  // --- Overseers ------------------------------------------------------------
+  /** Overseer speed vs. your own speed: base + per companion level (capped). */
+  overseerBaseSpeed: 0.25,
+  overseerSpeedPerLevel: 0.01,
+  overseerMaxSpeed: 0.5,
+
+  // --- Crafting batches & queues -------------------------------------------
+  /** Max units per queued crafting job = base + per station-building level. */
+  batchBase: 5,
+  batchPerBuildingLevel: 2,
+  /** Queue slots: 3, +1 at station building Lv.5 and Lv.10. */
+  queueBonusLevels: [5, 10],
+
+  // --- Sect buildings -------------------------------------------------------
+  /** Each level of the linked Sect building gives this much speed / XP to its skills. */
+  buildingSkillBonusPerLevel: 0.03,
+
+  // --- Spirit pets ----------------------------------------------------------
+  /** Chance per second of skill activity to find that skill's pet (~1 per 70h). */
+  petChancePerSecond: 1 / 250000,
+
+  // --- Dao Rites ------------------------------------------------------------
+  /** Max devotion points that can be stored. */
+  devotionCap: 5000,
+  /** Blessing slots: 1, +1 at each level listed. */
+  blessingSlotLevels: [30, 60, 90],
+
+  // --- Meditation -----------------------------------------------------------
+  /** Passive Qi bonus per Meditation level (0.004 = +0.4%/level, +39.6% at 99). */
+  meditationQiPerLevel: 0.004,
+  /** Qi-per-meditation bonus per Meditation level. */
+  meditationTapPerLevel: 0.008,
+
+  // --- Body Tempering ---------------------------------------------------------
+  temperingPowerPerLevel: 0.006,
+  temperingHpPerLevel: 0.01,
+  temperingInjuryPerLevel: 0.005,
+  temperingInjuryMax: 0.45,
+  /** Levels that grant +1 meridian rank. */
+  temperingMeridianLevels: [20, 40, 60, 80, 99],
+
+  // --- Gathering level → global speed (old rule kept small) -------------------
+  /** Each gathering level above 1 (all 5 skills) adds this much global gather speed, capped. */
+  globalGatherPerLevel: 0.002,
+  globalGatherMax: 0.3,
+} as const;

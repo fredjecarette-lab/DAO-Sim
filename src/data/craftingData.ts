@@ -14,8 +14,13 @@ import {
   SecretGroveDef,
   StewardStationId,
 } from "../types/game";
+import { NEW_RESOURCES } from "./skills/items";
+import { LIFE_FORGE_RECIPES, LIFE_SCROLL_RECIPES } from "./skills/gear";
+import { autoCraftXp } from "./skills/recipes";
+import { levelForXp, levelProgress } from "./skills/xp";
+import { forgeDurationMs, scribeDurationMs } from "./timedActions";
 
-export const RESOURCES: Record<ResourceKey, ResourceDef> = {
+const LEGACY_RESOURCES = {
   copper_ore: {
     key: "copper_ore",
     name: "Spirit Copper Ore",
@@ -154,149 +159,18 @@ export const RESOURCES: Record<ResourceKey, ResourceDef> = {
   },
 };
 
+/** Every material: the original 17 plus the Phase 7 life-skill materials. */
+export const RESOURCES = { ...LEGACY_RESOURCES, ...NEW_RESOURCES } as Record<ResourceKey, ResourceDef>;
+
+/** The original materials (the Compendium bonus keeps counting only these, so old saves keep their bonus). */
+export const LEGACY_RESOURCE_KEYS = Object.keys(LEGACY_RESOURCES) as ResourceKey[];
+
 export const RESOURCE_LIST: ResourceDef[] = Object.values(RESOURCES);
 
-export const GATHERING_NODES: GatheringNodeDef[] = [
-  // Mining
-  {
-    id: "mine_copper",
-    skill: "mining",
-    name: "Spirit Copper Seam",
-    reqLevel: 1,
-    durationMs: 3200,
-    xp: 14,
-    primaryDrop: { key: "copper_ore", min: 1, max: 3 },
-    bonusDrop: { key: "spirit_quartz", chance: 0.25, min: 1, max: 1 },
-    desc: "Shallow cliffside vein rich in Spirit Copper and stray quartz.",
-  },
-  {
-    id: "mine_iron",
-    skill: "mining",
-    name: "Frost-Mist Cold Iron Vein",
-    reqLevel: 4,
-    durationMs: 4600,
-    xp: 26,
-    primaryDrop: { key: "cold_iron", min: 1, max: 2 },
-    bonusDrop: { key: "runic_sand", chance: 0.3, min: 1, max: 2 },
-    desc: "Chilled subterranean seam yielding Cold Iron and Cinnabar Sand.",
-  },
-  {
-    id: "mine_starsteel",
-    skill: "mining",
-    name: "Astral Starsteel Crater",
-    reqLevel: 10,
-    durationMs: 6500,
-    xp: 48,
-    primaryDrop: { key: "starsteel", min: 1, max: 2 },
-    bonusDrop: { key: "dragon_scale", chance: 0.16, min: 1, max: 1 },
-    desc: "Fallen star-metal crater bathed in midnight celestial Qi.",
-  },
-  {
-    id: "mine_heaven_jade",
-    skill: "mining",
-    name: "Nine-Heavens Dragon Vein",
-    reqLevel: 18,
-    durationMs: 8800,
-    xp: 85,
-    primaryDrop: { key: "heaven_jade", min: 1, max: 2 },
-    bonusDrop: { key: "void_essence", chance: 0.22, min: 1, max: 1 },
-    desc: "Ancestral spirit lode guarded by dense primordial pressure.",
-  },
+// Gathering locations moved to src/data/skills/nodes.ts (Phase 7).
+export { GATHERING_NODES } from "./skills/nodes";
 
-  // Logging
-  {
-    id: "log_bamboo",
-    skill: "logging",
-    name: "Cloudpeak Bamboo Grove",
-    reqLevel: 1,
-    durationMs: 2800,
-    xp: 12,
-    primaryDrop: { key: "spirit_bamboo", min: 1, max: 3 },
-    bonusDrop: { key: "spirit_ink", chance: 0.2, min: 1, max: 1 },
-    desc: "Verdant stalks ideal for talisman scroll rods and light gear.",
-  },
-  {
-    id: "log_ironwood",
-    skill: "logging",
-    name: "Black Ironwood Ridge",
-    reqLevel: 4,
-    durationMs: 4400,
-    xp: 24,
-    primaryDrop: { key: "ironwood", min: 1, max: 2 },
-    bonusDrop: { key: "spirit_quartz", chance: 0.22, min: 1, max: 1 },
-    desc: "Ancient dark-barked trees harder than mortal bronze.",
-  },
-  {
-    id: "log_thunderwood",
-    skill: "logging",
-    name: "Thunder-Peach Sanctuary",
-    reqLevel: 10,
-    durationMs: 6200,
-    xp: 46,
-    primaryDrop: { key: "thunder_wood", min: 1, max: 2 },
-    bonusDrop: { key: "runic_sand", chance: 0.25, min: 1, max: 2 },
-    desc: "Sacred peach-trees tempered by heavenly tribulation arcs.",
-  },
-  {
-    id: "log_immortal",
-    skill: "logging",
-    name: "Immortal Mulberry Canopy",
-    reqLevel: 18,
-    durationMs: 8500,
-    xp: 82,
-    primaryDrop: { key: "immortal_wood", min: 1, max: 2 },
-    bonusDrop: { key: "void_essence", chance: 0.2, min: 1, max: 1 },
-    desc: "Golden-veined boughs humming with thousand-year spiritual vigor.",
-  },
-
-  // Hunting / Wilds Foraging
-  {
-    id: "hunt_fox",
-    skill: "hunting",
-    name: "Misty Valley Spirit Beasts",
-    reqLevel: 1,
-    durationMs: 3400,
-    xp: 15,
-    primaryDrop: { key: "beast_hide", min: 1, max: 2 },
-    bonusDrop: { key: "spirit_ink", chance: 0.45, min: 1, max: 2 },
-    desc: "Track agile mist-foxes and spirit stags for hides and ink glands.",
-  },
-  {
-    id: "hunt_boar",
-    skill: "hunting",
-    name: "Iron-Back Beast Ravine",
-    reqLevel: 5,
-    durationMs: 4800,
-    xp: 28,
-    primaryDrop: { key: "beast_core", min: 1, max: 2 },
-    bonusDrop: { key: "beast_hide", chance: 0.5, min: 1, max: 2 },
-    desc: "Hunt armored spirit beasts bearing condensed inner cores.",
-  },
-  {
-    id: "hunt_wyrm",
-    skill: "hunting",
-    name: "Crimson Wyrm Gorge",
-    reqLevel: 11,
-    durationMs: 6800,
-    xp: 52,
-    primaryDrop: { key: "dragon_scale", min: 1, max: 2 },
-    bonusDrop: { key: "demon_core", chance: 0.35, min: 1, max: 1 },
-    desc: "Skirmish lesser flame wyrms for scales and fiery cores.",
-  },
-  {
-    id: "hunt_void",
-    skill: "hunting",
-    name: "Abyssal Rift Outskirts",
-    reqLevel: 19,
-    durationMs: 9000,
-    xp: 90,
-    primaryDrop: { key: "void_essence", min: 1, max: 2 },
-    bonusDrop: { key: "demon_core", chance: 0.45, min: 1, max: 2 },
-    desc: "Reap void-touched fiends prowling the fracture between realms.",
-  },
-];
-
-export const FORGE_RECIPES: ForgeRecipeDef[] = [
+const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
   // Tier 1 (Forge Lv. 0+)
   {
     id: "bamboo_sword",
@@ -755,7 +629,7 @@ export const FORGE_RECIPES: ForgeRecipeDef[] = [
   },
 ];
 
-export const SCROLL_RECIPES: ScrollDef[] = [
+const BASE_SCROLL_RECIPES: ScrollDef[] = [
   {
     key: "shieldTalisman",
     name: "Jade Bell Shield Talisman",
@@ -823,6 +697,17 @@ export const SCROLL_RECIPES: ScrollDef[] = [
     desc: "Companion Gift: Grants +1 Companion Level, +6 Affection, and +5 Trust.",
   },
 ];
+
+/** Forge recipes: original gear + Phase 7 gear. Crafting XP follows the shared crafting pace. */
+export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES].map((r) => ({
+  ...r,
+  xp: Math.max(r.xp, autoCraftXp(forgeDurationMs(r.minForgeLevel, 0) / 1000, r.reqSkillLevel)),
+}));
+
+export const SCROLL_RECIPES: ScrollDef[] = [...BASE_SCROLL_RECIPES, ...LIFE_SCROLL_RECIPES].map((r) => ({
+  ...r,
+  xp: Math.max(r.xp, autoCraftXp(scribeDurationMs(r.minWorkshopLevel, 0) / 1000, r.reqSkillLevel)),
+}));
 
 export const SECRET_GROVES: SecretGroveDef[] = [
   {
@@ -916,36 +801,16 @@ export const STEWARD_STATIONS: {
     desc: "Automatically harvests ripe herbs, replants your selected seed, and waters plots every cycle.",
   },
   {
-    id: "mining",
-    name: "Vein & Quarry Overseer",
-    roleLabel: "Passive Ores",
-    desc: "Collects bonus Copper, Cold Iron, and Quartz every 10s (scales with Mining level).",
-  },
-  {
-    id: "wilds",
-    name: "Bamboo & Hunt Warden",
-    roleLabel: "Passive Timber/Hides",
-    desc: "Gathers bonus Spirit Bamboo, Ironwood, Beast Hides, and Ink every 10s.",
-  },
-  {
     id: "workshop",
     name: "Forge & Scribe Steward",
     roleLabel: "+20% Speed & Quality",
-    desc: "Speeds up active gathering by 20% and boosts Forge Quality & Double-Craft odds.",
+    desc: "Speeds up gathering by 20% and boosts Forge Quality & Double-Craft odds. (Mining and wilds overseers now live on each gathering skill's screen.)",
   },
 ];
 
-// XP Curve: Level 1 at 0 XP, smoothly rising
+// XP curve (Phase 7): see src/data/skills/xp.ts and SKILL_TUNING.
 export function getIdleSkillLevel(xp: number): number {
-  let lvl = 1;
-  let threshold = 60;
-  let remaining = Math.max(0, xp);
-  while (remaining >= threshold && lvl < 99) {
-    remaining -= threshold;
-    lvl += 1;
-    threshold = Math.round(60 * Math.pow(1.22, lvl - 1));
-  }
-  return lvl;
+  return levelForXp(xp);
 }
 
 export function getIdleSkillProgress(xp: number): {
@@ -954,20 +819,8 @@ export function getIdleSkillProgress(xp: number): {
   nextXp: number;
   pct: number;
 } {
-  let level = 1;
-  let threshold = 60;
-  let remaining = Math.max(0, xp);
-  while (remaining >= threshold && level < 99) {
-    remaining -= threshold;
-    level += 1;
-    threshold = Math.round(60 * Math.pow(1.22, level - 1));
-  }
-  return {
-    level,
-    currentXp: Math.floor(remaining),
-    nextXp: threshold,
-    pct: level >= 99 ? 100 : Math.min(100, (remaining / threshold) * 100),
-  };
+  const p = levelProgress(xp);
+  return { level: p.level, currentXp: p.currentXp, nextXp: p.nextXp, pct: p.pct };
 }
 
 export const RARITY_MULT: Record<GearRarity, number> = {
@@ -1158,8 +1011,30 @@ export function computeCompanionGearStats(
   return { power, qiPerSecBonus, spoilsPct, favoredCount };
 }
 
+/** Compendium bonus targets: the original items only, so new Phase 7 items never lower an old save's bonus. */
+const LEGACY_FORGE_IDS = BASE_FORGE_RECIPES.map((r) => r.id);
+const LEGACY_SCROLL_KEYS = BASE_SCROLL_RECIPES.map((r) => r.key);
+const LEGACY_PILL_KEYS = ["qiPill", "breakPill", "demonPill", "meridianPill", "lotusIncense", "tribulationPill"];
+export const LEGACY_COMPENDIUM_IDS = new Set<string>([
+  ...LEGACY_RESOURCE_KEYS.map((k) => `res:${k}`),
+  ...LEGACY_FORGE_IDS.map((k) => `recipe:${k}`),
+  ...LEGACY_SCROLL_KEYS.map((k) => `scroll:${k}`),
+  ...LEGACY_PILL_KEYS.map((k) => `pill:${k}`),
+]);
 export const TOTAL_COMPENDIUM_TARGETS =
-  RESOURCE_LIST.length + FORGE_RECIPES.length + SCROLL_RECIPES.length + SECRET_GROVES.length + 6; // +6 pills
+  LEGACY_RESOURCE_KEYS.length + LEGACY_FORGE_IDS.length + LEGACY_SCROLL_KEYS.length + SECRET_GROVES.length + 6; // +6 pills
+
+/** Discoveries that count toward the Compendium bonus (the original item set + groves etc.).
+ *  Phase 7 items are tracked in the Journal's Life Skills collection instead. */
+export function compendiumCount(discoveredIds: string[]): number {
+  return (discoveredIds ?? []).filter((id) => {
+    const [prefix] = id.split(":");
+    if (prefix === "res" || prefix === "recipe" || prefix === "scroll" || prefix === "pill") {
+      return LEGACY_COMPENDIUM_IDS.has(id);
+    }
+    return prefix !== "tool" && prefix !== "dish" && prefix !== "pet";
+  }).length;
+}
 
 export function getCompendiumMilestones(discoveredCount: number): {
   pct: number;
@@ -1178,44 +1053,26 @@ export function getCompendiumMilestones(discoveredCount: number): {
 }
 
 export function createInitialResources(): Record<ResourceKey, number> {
-  return {
-    copper_ore: 0,
-    cold_iron: 0,
-    starsteel: 0,
-    heaven_jade: 0,
-    spirit_quartz: 0,
-    runic_sand: 0,
-    spirit_bamboo: 0,
-    ironwood: 0,
-    thunder_wood: 0,
-    immortal_wood: 0,
-    beast_hide: 0,
-    spirit_ink: 0,
-    beast_core: 0,
-    dragon_scale: 0,
-    demon_core: 0,
-    void_essence: 0,
-    refining_essence: 0,
-  };
+  return Object.fromEntries(Object.keys(RESOURCES).map((k) => [k, 0])) as Record<ResourceKey, number>;
 }
 
 export function createInitialScrolls(): Record<ScrollKey, number> {
-  return {
-    shieldTalisman: 0,
-    lightningScroll: 0,
-    bloodSeal: 0,
-    breakTalisman: 0,
-    spiritArrayScroll: 0,
-    companionManual: 0,
-  };
+  return Object.fromEntries(SCROLL_RECIPES.map((r) => [r.key, 0])) as Record<ScrollKey, number>;
 }
 
 export function createInitialSkillXp(): Record<IdleSkillId, number> {
   return {
+    meditation: 0,
+    tempering: 0,
+    rites: 0,
     mining: 0,
     logging: 0,
+    foraging: 0,
+    fishing: 0,
     hunting: 0,
+    alchemy: 0,
     forging: 0,
     scribing: 0,
+    cooking: 0,
   };
 }

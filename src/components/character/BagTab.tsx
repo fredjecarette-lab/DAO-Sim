@@ -109,6 +109,10 @@ const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: Jump
   Timber: { text: "Logged by gatherers at the Spirit Vein.", tab: "sect", sub: "gather", cta: "Go gathering" },
   Monster: { text: "Dropped by beasts in the Secret Groves.", tab: "expeditions", sub: "groves", cta: "Hunt in the Groves" },
   Arcane: { text: "Gathered or won from groves and campaigns.", tab: "sect", sub: "gather", cta: "Go gathering" },
+  Herb: { text: "Foraged in the wild (Herb Foraging).", tab: "character", sub: "life:foraging", cta: "Go foraging" },
+  Fish: { text: "Caught with Spirit Fishing.", tab: "character", sub: "life:fishing", cta: "Go fishing" },
+  Meat: { text: "Hunted with Beast Hunting.", tab: "character", sub: "life:hunting", cta: "Go hunting" },
+  Treasure: { text: "A rare find from gathering skills.", tab: "character", sub: "life", cta: "Open Life Skills" },
 };
 
 /** Character › Bag: one grid of everything owned, with a detail sheet per item. */

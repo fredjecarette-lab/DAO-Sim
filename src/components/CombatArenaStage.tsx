@@ -1,7 +1,9 @@
 import React from "react";
-import { AlertTriangle, Shield, Sparkles, Zap } from "lucide-react";
+import { AlertTriangle, Shield, Zap } from "lucide-react";
 import { CombatState, Companion } from "../types/game";
 import { DaoImg } from "./DaoImg";
+import { ProgressBar, Seal } from "./ui";
+import { Tag } from "./world/parts";
 
 /**
  * Pluggable Combat Sprite Registry.
@@ -348,90 +350,75 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
       ? "#a46a10"
       : "#1b7a58";
 
+  const floatNum = "anim-float-num inline-block font-extrabold tabular-nums [text-shadow:0_1px_0_rgba(255,250,240,0.9)]";
+
   return (
-    <div className="space-y-2.5">
-      {/* Miniature Character Battleground Stage */}
-      <div className="relative overflow-hidden rounded-xl border border-[#c9b99c] bg-gradient-to-b from-[#e9e2d2] via-[#f7f1e3] to-[#e6dcc6] px-3 py-4 shadow-inner">
-        {/* Ink-wash mountain ridge background + drifting mist */}
+    <div className="space-y-2">
+      {/* Arena stage: ink-wash ridge, fighters, floating numbers */}
+      <div
+        className="relative overflow-hidden rounded-lg border border-ink-2/20 px-2.5 pb-3 pt-2"
+        style={{ background: "linear-gradient(var(--paper-4), var(--paper-2) 58%, var(--paper-3))" }}
+      >
         <svg
           viewBox="0 0 400 120"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
           aria-hidden="true"
         >
-          <path d="M0 105 L70 54 L135 90 L215 36 L295 85 L350 48 L400 95 L400 120 L0 120 Z" fill="#8b7d65" />
-          <circle cx="320" cy="28" r="14" fill="#a46a10" opacity="0.45" />
+          <path d="M0 105 L70 54 L135 90 L215 36 L295 85 L350 48 L400 95 L400 120 L0 120 Z" fill="#5a4a38" />
+          <circle cx="320" cy="28" r="14" fill="#a8322a" opacity="0.55" />
           <g className="anim-mist">
-            <ellipse cx="110" cy="46" rx="54" ry="8" fill="#faf5ea" opacity="0.55" />
-            <ellipse cx="270" cy="38" rx="64" ry="9" fill="#faf5ea" opacity="0.45" />
+            <ellipse cx="110" cy="46" rx="54" ry="8" fill="#fbf4e3" opacity="0.6" />
+            <ellipse cx="270" cy="38" rx="64" ry="9" fill="#fbf4e3" opacity="0.5" />
           </g>
         </svg>
+        <div className="pointer-events-none absolute inset-x-4 bottom-[58px] h-px bg-ink-2/20" aria-hidden="true" />
 
-        {/* Ground Horizon Line */}
-        <div
-          className="pointer-events-none absolute inset-x-4 bottom-6 h-px bg-[#b8a789]/60"
-          aria-hidden="true"
-        />
-
-        {/* Arena Status Badges */}
-        <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-semibold">
-          <div className="flex flex-wrap items-center gap-1">
-            {combat.shielded && (
-              <span className="flex items-center gap-0.5 rounded border border-[#1b7a58]/40 bg-[#e4f2eb] px-1.5 py-0.5 text-[#145c42]">
-                <Shield className="h-2.5 w-2.5" />
-                Ward Active
-              </span>
-            )}
-            {combat.counterReady && (
-              <span className="flex items-center gap-0.5 rounded border border-[#a46a10]/50 bg-[#f9efdc] px-1.5 py-0.5 text-[#8a570b]">
-                <Zap className="h-2.5 w-2.5" />
-                Counter +35% Ready
-              </span>
-            )}
-          </div>
-
+        {/* Status badges */}
+        <div className="relative z-10 flex min-h-[22px] flex-wrap items-center gap-1">
+          {combat.shielded && (
+            <Tag tone="jade">
+              <Shield className="h-3 w-3" />
+              Ward
+            </Tag>
+          )}
+          {combat.counterReady && (
+            <Tag tone="gold">
+              <Zap className="h-3 w-3" />
+              Counter +35%
+            </Tag>
+          )}
           {combat.enemyTelegraph && combat.outcome === "ongoing" && (
-            <span className="anim-telegraph-pulse flex items-center gap-1 rounded border border-[#9e2433]/60 bg-[#fae9ec] px-2 py-0.5 text-[#851c29]">
-              <AlertTriangle className="h-2.5 w-2.5" />
-              Heavy Strike Incoming! (Dodge or Guard)
-            </span>
+            <Tag tone="vermilion" className="anim-telegraph-pulse ml-auto bg-vermilion/15">
+              <AlertTriangle className="h-3 w-3" />
+              Heavy strike! Dodge or Guard
+            </Tag>
           )}
         </div>
 
-        {/* Left / Center / Right Stage Fighters */}
-        <div className="relative z-10 grid grid-cols-12 items-end gap-1 pt-2">
-          {/* Left: Hero + Allies Sprite Cluster */}
-          <div className="col-span-5 flex flex-col items-center">
-            {/* Miniature Floating Numbers */}
+        {/* Fighters */}
+        <div className="relative z-10 grid grid-cols-12 items-end gap-1 pt-1">
+          {/* Hero + allies */}
+          <div className="col-span-5 flex min-w-0 flex-col items-center">
             <div className="relative h-6 w-full text-center">
               {didHeroDodge && (
-                <span
-                  key={`dodge-${stamp}`}
-                  className="anim-float-num inline-block rounded bg-[#e3edf6] px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#245a8a] shadow-sm"
-                >
-                  DODGE! +20 Spirit
+                <span key={`dodge-${stamp}`} className={`${floatNum} text-[12px] text-[#245a8a]`}>
+                  Dodge! +20 Spirit
                 </span>
               )}
               {!didHeroDodge && didHeroTakeHit && (
-                <span
-                  key={`ehit-${stamp}`}
-                  className="anim-float-num inline-block font-mono text-xs font-bold text-[#9e2433] drop-shadow"
-                >
+                <span key={`ehit-${stamp}`} className={`${floatNum} text-[15px] text-vermilion`}>
                   -{combat.lastEnemyDmg}
                 </span>
               )}
               {(combat.lastHealAmt ?? 0) > 0 && (
-                <span
-                  key={`hheal-${stamp}`}
-                  className="anim-float-num ml-1.5 inline-block font-mono text-[11px] font-bold text-[#145c42] drop-shadow"
-                >
-                  +{combat.lastHealAmt} HP
+                <span key={`hheal-${stamp}`} className={`${floatNum} ml-1.5 text-[13px] text-jade`}>
+                  +{combat.lastHealAmt}
                 </span>
               )}
             </div>
 
-            {/* Miniature Sprites Row */}
-            <div className="flex items-end justify-center gap-1">
+            <div className="flex items-end justify-center gap-0.5">
               {partyMembers.slice(0, 2).map((m) => {
                 const allyActing = combat.activeActorId === m.id;
                 const allySlot = COMBAT_SPRITE_SLOTS.companionByRole[m.combatRole];
@@ -445,163 +432,108 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                   </div>
                 );
               })}
-
               <div key={`hero-sprite-${stamp}`} className={heroAnimClass}>
-                <HeroMiniSprite
-                  slot={heroSlot}
-                  shielded={combat.shielded}
-                  counterReady={combat.counterReady}
-                />
+                <HeroMiniSprite slot={heroSlot} shielded={combat.shielded} counterReady={combat.counterReady} />
               </div>
             </div>
 
-            {/* Miniature Hero Name & Health Bar */}
-            <div className="mt-1 w-full max-w-[148px]">
-              <div className="flex items-center justify-between text-[10px] font-bold text-[#145c42]">
+            <div className="mt-1.5 w-full">
+              <div className="flex items-baseline justify-between gap-1 text-[11px] font-bold text-ink">
                 <span className="truncate">{protagonistName}</span>
-                <span className="font-mono tabular-nums">
+                <span className="shrink-0 tabular-nums text-jade">
                   {Math.max(0, combat.playerHp)}
+                  <span className="font-medium text-ink-3">/{combat.playerMaxHp}</span>
                 </span>
               </div>
-              <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border border-[#9ecdb9] bg-[#d8eee3]">
-                <div
-                  className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
-                  style={{ width: `${heroPct}%` }}
-                />
-              </div>
-              <div className="mt-0.5 flex items-center justify-between text-[9px] text-[#593b8b]">
+              <ProgressBar value={heroPct / 100} tone="jade" size="lg" label="Your health" className="mt-0.5" />
+              <ProgressBar value={spirit / 100} tone="violet" size="sm" label="Spirit" className="mt-1" />
+              <div className="mt-0.5 flex justify-between text-[10px] text-ink-3">
                 <span>Spirit</span>
-                <span className="font-mono tabular-nums">{spirit}/100</span>
+                <span className="tabular-nums">{spirit}/100</span>
               </div>
             </div>
           </div>
 
-          {/* Center: Clash / Slash / Dodge Exchange Visual */}
-          <div className="col-span-2 flex flex-col items-center justify-center pb-8">
+          {/* Clash */}
+          <div className="col-span-2 flex flex-col items-center justify-center pb-12">
             {combat.turn > 1 && combat.outcome === "ongoing" ? (
               didHeroDodge ? (
                 <div
                   key={`evade-${stamp}`}
-                  className="anim-slash-arc flex h-12 w-12 items-center justify-center rounded-full border border-[#245a8a]/40 bg-[#e3edf6]/90 text-[10px] font-bold text-[#245a8a]"
+                  className="anim-slash-arc grid h-11 w-11 place-items-center rounded-full bg-[#245a8a]/12 text-[10px] font-bold text-[#245a8a]"
                 >
-                  EVADE
+                  Evade
                 </div>
               ) : (
-                <div
-                  key={`arc-${stamp}`}
-                  className="anim-slash-arc flex h-14 w-14 items-center justify-center"
-                  aria-hidden="true"
-                >
+                <div key={`arc-${stamp}`} className="anim-slash-arc grid h-14 w-14 place-items-center" aria-hidden="true">
                   <svg viewBox="0 0 64 64" className="h-14 w-14">
-                    <path
-                      d="M12 50 C 24 18, 42 14, 54 12 C 44 26, 30 36, 16 54 Z"
-                      fill={slashColor}
-                      opacity="0.92"
-                    />
-                    <path
-                      d="M18 48 C 28 24, 40 20, 50 18"
-                      stroke="#faf5ea"
-                      strokeWidth="2.5"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
+                    <path d="M12 50 C 24 18, 42 14, 54 12 C 44 26, 30 36, 16 54 Z" fill={slashColor} opacity="0.92" />
+                    <path d="M18 48 C 28 24, 40 20, 50 18" stroke="#fbf4e3" strokeWidth="2.5" fill="none" strokeLinecap="round" />
                   </svg>
                 </div>
               )
             ) : (
-              <div
-                className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#d8ad4c] bg-[#faf5ea] text-xs font-bold text-[#9e2433] shadow-sm"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                鬥
-              </div>
+              <Seal glyph="鬥" size={34} />
             )}
           </div>
 
-          {/* Right: Enemy Sprite */}
-          <div className="col-span-5 flex flex-col items-center">
-            {/* Enemy Damage Popup */}
+          {/* Enemy */}
+          <div className="col-span-5 flex min-w-0 flex-col items-center">
             <div className="relative h-6 w-full text-center">
               {didEnemyTakeHit && (
                 <span
                   key={`edmg-${stamp}`}
-                  className={`anim-float-num inline-block font-mono font-bold drop-shadow ${
-                    combat.wasCrit
-                      ? "text-sm text-[#a46a10]"
-                      : "text-xs text-[#9e2433]"
-                  }`}
+                  className={`${floatNum} ${combat.wasCrit ? "text-[18px] text-gold" : "text-[15px] text-vermilion"}`}
                 >
-                  {combat.wasCrit ? "CRIT! " : ""}-{combat.lastHitDmg}
+                  {combat.wasCrit ? "Crit! " : ""}-{combat.lastHitDmg}
                 </span>
               )}
               {didHeroDodge && !didEnemyTakeHit && (
-                <span
-                  key={`emiss-${stamp}`}
-                  className="anim-float-num inline-block font-mono text-[11px] font-semibold text-[#5c5243]"
-                >
-                  MISS!
+                <span key={`emiss-${stamp}`} className={`${floatNum} text-[12px] text-ink-3`}>
+                  Miss
                 </span>
               )}
             </div>
 
             <div key={`enemy-sprite-${stamp}`} className={enemyAnimClass}>
-              <EnemyMiniSprite
-                slot={enemySlot}
-                kind={enemyKind}
-                telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"}
-              />
+              <EnemyMiniSprite slot={enemySlot} kind={enemyKind} telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"} />
             </div>
 
-            {/* Miniature Enemy Name & Health Bar */}
-            <div className="mt-1 w-full max-w-[148px]">
-              <div className="flex items-center justify-between text-[10px] font-bold text-[#851c29]">
+            <div className="mt-1.5 w-full">
+              <div className="flex items-baseline justify-between gap-1 text-[11px] font-bold text-ink">
                 <span className="truncate">{enemyName}</span>
-                <span className="font-mono tabular-nums">
+                <span className="shrink-0 tabular-nums text-vermilion">
                   {Math.max(0, combat.enemyHp)}
+                  <span className="font-medium text-ink-3">/{combat.enemyMaxHp}</span>
                 </span>
               </div>
-              <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border border-[#deb1b7] bg-[#edd2d6]">
-                <div
-                  className="h-full rounded-full bg-[#9e2433] transition-[width] duration-150 ease-out"
-                  style={{ width: `${enemyPct}%` }}
-                />
-              </div>
-              <div className="mt-0.5 flex items-center justify-between text-[9px] text-[#5c5243]">
+              <ProgressBar value={enemyPct / 100} tone="vermilion" size="lg" label="Enemy health" className="mt-0.5" />
+              <div className="mt-1.5 flex justify-between text-[10px] text-ink-3">
                 <span>{enemyKind === "guardian" ? "Guardian" : "Spirit Beast"}</span>
-                <span className="font-mono tabular-nums">ATK {enemyAtk}</span>
+                <span className="tabular-nums">ATK {enemyAtk}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Last Exchange Callout */}
         {combat.lastSkillText && (
-          <p className="relative z-10 mt-2.5 border-t border-[#d5c7ad] pt-2 text-center text-xs font-semibold text-[#a46a10]">
+          <p
+            key={`skill-${stamp}`}
+            className="anim-stagger relative z-10 mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-center text-[12px] font-semibold text-[#8a6418]"
+          >
             {combat.lastSkillText}
           </p>
         )}
       </div>
 
-      {/* Equipped Loadout & Technique Impact Strip */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-2.5 py-1.5 text-[10.5px] text-[#4a4033]">
-        <span className="flex items-center gap-1 font-semibold text-[#221d18]">
-          <Sparkles className="h-3 w-3 text-[#a46a10]" />
-          Loadout:
-        </span>
-        <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 py-0.5 font-medium text-[#1b7a58]">
-          {weaponName}
-        </span>
-        <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 py-0.5 font-medium text-[#593b8b]">
-          {techName} ({techElement} · Mv.{techMasteryLevel})
-        </span>
-        <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 py-0.5 font-mono tabular-nums">
-          Crit {critChancePct}%
-        </span>
-        {lifestealPct > 0 && (
-          <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 py-0.5 font-mono tabular-nums text-[#145c42]">
-            Leech {lifestealPct}%
-          </span>
-        )}
+      {/* Loadout */}
+      <div className="flex flex-wrap items-center gap-1">
+        <Tag tone="jade">{weaponName}</Tag>
+        <Tag tone="violet">
+          {techName} · {techElement} Mv.{techMasteryLevel}
+        </Tag>
+        <Tag>Crit {critChancePct}%</Tag>
+        {lifestealPct > 0 && <Tag tone="jade">Leech {lifestealPct}%</Tag>}
       </div>
     </div>
   );

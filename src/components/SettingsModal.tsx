@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { X, Copy, Check, Upload, RotateCcw, Download, GraduationCap } from "lucide-react";
+import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
+import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
+import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -25,8 +27,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     null
   );
   const [confirmReset, setConfirmReset] = useState(false);
-
-  if (!isOpen) return null;
 
   const handleCopy = async () => {
     try {
@@ -92,161 +92,154 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setFeedback({ type: "ok", msg: "Progress reset to Mortal Body." });
   };
 
+  const close = () => {
+    setConfirmReset(false);
+    setFeedback(null);
+    onClose();
+  };
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/72 p-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-title"
+    <ParchmentDialog
+      open={isOpen}
+      onClose={close}
+      title="Settings & Saves"
+      subtitle="Back up, restore or reset your progress"
+      leading={<Seal glyph="設" tone="ink" size={30} />}
+      closeLabel="Close settings"
     >
-      <div className="dao-scroll-panel anim-scroll-unroll w-full max-w-md rounded-2xl p-5 shadow-2xl">
-        <div className="flex items-center justify-between gap-2 border-b border-[#9b8056]/28 pb-3">
-          <h3
-            id="settings-title"
-            className="text-base font-semibold text-[#a46a10]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Dao Pavilion Settings
-          </h3>
-          <button
-            type="button"
-            onClick={() => {
-              setConfirmReset(false);
-              setFeedback(null);
-              onClose();
-            }}
-            aria-label="Close settings"
-            className="dao-paper-btn flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#5c5243] hover:text-[#221d18]"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        Progress auto-saves in this browser. Clearing browser data or switching phones loses it, so download a save
+        file now and then.
+      </p>
 
-        <p className="mt-3 text-xs leading-relaxed text-[#5c5243]">
-          Your progress auto-saves in this browser, with an automatic backup copy. Clearing browser data or switching phones loses it, so download a save file now and then.
+      {feedback && (
+        <p
+          role="status"
+          className={cx(
+            "anim-unroll mt-2.5 border-l-[3px] py-1 pl-2.5 text-[12.5px] font-semibold",
+            feedback.type === "ok" ? "border-jade text-jade" : "border-vermilion text-vermilion"
+          )}
+        >
+          {feedback.msg}
         </p>
+      )}
 
-        {feedback && (
-          <div
-            className={`mt-3 rounded-lg border px-3 py-2 text-xs ${
-              feedback.type === "ok"
-                ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-                : "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-            }`}
-          >
-            {feedback.msg}
-          </div>
-        )}
+      <section className="mt-3">
+        <ScrollHeader title="Save file" level={4} />
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button variant="gold" size="sm" onClick={handleDownload} icon={<Download className="h-4 w-4" />}>
+            Download
+          </Button>
+          <label className="pressable inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-md border-[1.5px] border-ink/35 px-3 text-[13px] font-bold text-ink hover:bg-paper-4/70">
+            <Upload className="h-4 w-4" />
+            Load file
+            <input
+              type="file"
+              accept="application/json,.json,text/plain"
+              className="hidden"
+              onChange={(e) => {
+                handleFile(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+      </section>
 
-        <div className="mt-4 space-y-4">
-          {/* Save file */}
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleDownload}
-              className="btn-amber-sheen flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-3 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              Download save file
-            </button>
-            <label className="dao-paper-btn flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold text-[#221d18]">
-              <Upload className="h-3.5 w-3.5" />
-              Load save file
-              <input
-                type="file"
-                accept="application/json,.json,text/plain"
-                className="hidden"
-                onChange={(e) => {
-                  handleFile(e.target.files?.[0]);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-          </div>
-
-          {/* Export */}
+      <details className="group mt-3 border-y border-[color:var(--hairline)]">
+        <summary className="pressable flex min-h-[48px] cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          Copy or paste save text
+          <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+        </summary>
+        <div className="space-y-2.5 pb-3">
           <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#221d18]">
-                Export Save Backup
-              </span>
-              <button
-                type="button"
+            <div className="mb-1 flex items-center justify-between gap-2">
+              <span className="text-[12px] font-semibold text-ink-2">Export backup</span>
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={handleCopy}
-                className="dao-paper-btn flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18]"
+                icon={copied ? <Check className="h-4 w-4 text-jade" /> : <Copy className="h-4 w-4" />}
               >
-                {copied ? <Check className="h-3.5 w-3.5 text-[#1b7a58]" /> : <Copy className="h-3.5 w-3.5" />}
-                <span>{copied ? "Copied" : "Copy Save"}</span>
-              </button>
+                {copied ? "Copied" : "Copy"}
+              </Button>
             </div>
             <textarea
               readOnly
               value={serializedSave}
               rows={2}
               onClick={(e) => e.currentTarget.select()}
-              className="dao-input w-full rounded-xl p-2.5 font-mono text-[11px] text-[#5c5243]"
+              aria-label="Save backup text"
+              className="w-full resize-none rounded-md border border-ink/20 bg-paper-4 p-2 text-[11px] tabular-nums text-ink-3 outline-none focus:border-gold"
             />
           </div>
-
-          {/* Import */}
           <div>
-            <label
-              htmlFor="import-save-box"
-              className="mb-1.5 block text-xs font-semibold text-[#221d18]"
-            >
-              Restore from Backup
+            <label htmlFor="import-save-box" className="mb-1 block text-[12px] font-semibold text-ink-2">
+              Restore from backup
             </label>
             <textarea
               id="import-save-box"
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
               rows={2}
-              placeholder="Paste exported save JSON here..."
-              className="dao-input w-full rounded-xl p-2.5 font-mono text-[11px] text-[#221d18] placeholder-[#8c7d68]"
+              placeholder="Paste exported save text here…"
+              className="w-full resize-none rounded-md border border-ink/20 bg-paper-4 p-2 text-[11px] text-ink outline-none placeholder:text-ink-3 focus:border-gold"
             />
-            <button
-              type="button"
+            <Button
+              variant="jade"
+              size="sm"
+              block
+              className="mt-1.5"
               disabled={!importText.trim()}
               onClick={handleImport}
-              className="btn-jade-sheen mt-2 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+              icon={<Upload className="h-4 w-4" />}
             >
-              <Upload className="h-3.5 w-3.5" />
-              <span>Load Backup</span>
-            </button>
-          </div>
-
-          {onReplayTutorial && (
-            <button
-              type="button"
-              onClick={onReplayTutorial}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-4 py-2 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0]"
-            >
-              <GraduationCap className="h-3.5 w-3.5" />
-              <span>Replay Story Initiation</span>
-            </button>
-          )}
-
-          {/* Reset */}
-          <div className="border-t border-[#e4dac4] pt-3">
-            <button
-              type="button"
-              onClick={handleReset}
-              className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
-                confirmReset
-                  ? "btn-martial-surge border-[#9e2433] bg-[#9e2433] text-[#fff5f7] hover:bg-[#801c28]"
-                  : "btn-cinnabar-sheen border-[#9e2433] bg-[#9e2433] text-[#fff5f7] hover:bg-[#801c28]"
-              }`}
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>
-                {confirmReset
-                  ? "Confirm Reset All Progress"
-                  : "Reset Progress"}
-              </span>
-            </button>
+              Load Backup
+            </Button>
           </div>
         </div>
-      </div>
-    </div>
+      </details>
+
+      {onReplayTutorial && (
+        <Button
+          variant="ghost"
+          size="sm"
+          block
+          className="mt-3"
+          onClick={onReplayTutorial}
+          icon={<InkIcon name="replay" size={18} />}
+        >
+          Replay Story Initiation
+        </Button>
+      )}
+
+      <section className="mt-4">
+        <ScrollHeader title="Danger" level={4} />
+        {confirmReset ? (
+          <div className="anim-unroll">
+            <p className="mb-2 text-[12.5px] font-semibold text-vermilion">
+              This wipes every realm, building and companion. Are you sure?
+            </p>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Button variant="ghost" size="sm" onClick={() => setConfirmReset(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" size="sm" onClick={handleReset} icon={<RotateCcw className="h-4 w-4" />}>
+                Confirm Reset
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="pressable inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md border-[1.5px] border-vermilion/50 px-3 text-[13px] font-bold text-vermilion hover:bg-vermilion/5"
+          >
+            <RotateCcw className="h-4 w-4" />
+            Reset Progress
+          </button>
+        )}
+      </section>
+    </ParchmentDialog>
   );
 };

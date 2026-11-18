@@ -1,0 +1,165 @@
+import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { DaoImg } from "../DaoImg";
+import { AnimatePresence, EASE_INK, InkIcon, motion } from "../ui";
+
+export interface LightboxPlate {
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  imageFilter?: string;
+}
+
+interface LightboxProps {
+  plates: LightboxPlate[] | null;
+  index: number;
+  onIndex: (index: number) => void;
+  onClose: () => void;
+}
+
+/**
+ * Full-screen artwork viewer (portalled above sheets). Swipe or use the arrows / keys to
+ * flip between plates; each flip slides the plate in from the side it came from.
+ */
+export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onClose }) => {
+  const open = Boolean(plates && plates[index]);
+  const count = plates?.length ?? 0;
+  const dir = useRef(0);
+  const startX = useRef<number | null>(null);
+  const swiped = useRef(false);
+  const shown = useRef<{ plates: LightboxPlate[]; index: number } | null>(null);
+  if (plates && plates[index]) shown.current = { plates, index };
+  const plate = shown.current ? shown.current.plates[shown.current.index] : null;
+
+  const go = (step: number) => {
+    if (count < 2) return;
+    dir.current = step;
+    onIndex((index + step + count) % count);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        // Close only the viewer, not a sheet underneath.
+        e.stopPropagation();
+        onClose();
+      } else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "ArrowRight") go(1);
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  });
+
+  return createPortal(
+    <AnimatePresence>
+      {open && plate && (
+        <motion.div
+          key="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={plate.title}
+          className="fixed inset-0 z-[60] flex flex-col bg-[#120e0b]/95"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, pointerEvents: "none" }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+        >
+          <div
+            className="flex shrink-0 items-center gap-3 px-4 pb-2"
+            style={{ paddingTop: "calc(10px + var(--safe-top, 0px))" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="min-w-0 flex-1">
+              <h4 className="truncate font-heading text-[16px] font-bold text-[#faf5ea]">{plate.title}</h4>
+              <p className="truncate text-[12px] text-[#cbbda2]">{plate.subtitle}</p>
+            </div>
+            {count > 1 && (
+              <span className="shrink-0 text-[12px] font-semibold tabular-nums text-gold-2">
+                {index + 1} / {count}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close artwork viewer"
+              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/40 text-[#faf5ea]"
+            >
+              <InkIcon name="close" size={18} />
+            </button>
+          </div>
+
+          <div
+            className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center overflow-hidden px-3 pb-6"
+            onPointerDown={(e) => {
+              startX.current = e.clientX;
+            }}
+            onPointerUp={(e) => {
+              if (startX.current == null) return;
+              const dx = e.clientX - startX.current;
+              startX.current = null;
+              swiped.current = Math.abs(dx) > 48;
+              if (swiped.current) go(dx < 0 ? 1 : -1);
+            }}
+            onClick={(e) => {
+              // A swipe ends in a click; don't let it close the viewer.
+              if (swiped.current) {
+                swiped.current = false;
+                e.stopPropagation();
+              }
+            }}
+          >
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.div
+                key={`${index}-${plate.imageUrl}`}
+                className="flex max-h-full max-w-full items-center justify-center"
+                initial={{ opacity: 0, x: dir.current * 60, scale: 0.98 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: dir.current * -60 }}
+                transition={{ duration: 0.26, ease: EASE_INK }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <DaoImg
+                  src={plate.imageUrl}
+                  alt={plate.title}
+                  draggable={false}
+                  style={plate.imageFilter ? { filter: plate.imageFilter } : undefined}
+                  className="max-h-[78dvh] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl"
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {count > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    go(-1);
+                  }}
+                  aria-label="Previous illustration"
+                  className="pressable absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#1e1813]/85 text-[#faf5ea]"
+                >
+                  <InkIcon name="back" size={20} />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    go(1);
+                  }}
+                  aria-label="Next illustration"
+                  className="pressable absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-gold-2/40 bg-[#1e1813]/85 text-[#faf5ea]"
+                >
+                  <InkIcon name="chevronRight" size={20} />
+                </button>
+              </>
+            )}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};

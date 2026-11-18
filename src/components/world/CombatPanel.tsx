@@ -1,0 +1,319 @@
+import React from "react";
+import type { CombatState, Companion, RealmTarget, ScrollKey, SecretGroveDef } from "../../types/game";
+import { CombatArenaStage } from "../CombatArenaStage";
+import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
+
+type CombatAction = "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat";
+type CombatItem = "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill";
+
+interface CombatPanelProps {
+  combat: CombatState;
+  target: RealmTarget | null;
+  grove: SecretGroveDef | null;
+  protagonistName: string;
+  costumeId: string;
+  weaponName: string;
+  techName: string;
+  techElement: string;
+  techMasteryLevel: number;
+  critChancePct: number;
+  lifestealPct: number;
+  partyMembers: Companion[];
+  scrolls: Record<ScrollKey, number>;
+  qiPillCount: number;
+  onCombatAction: (action: CombatAction) => void;
+  onUseCombatItem: (item: CombatItem) => void;
+  onToggleAutoBattle?: () => void;
+  onToggleCombatSpeed?: () => void;
+  onToggleAutoScrolls?: () => void;
+  onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
+  onResolveGroveVictory: () => void;
+  onHuntGroveAgain?: (groveId: string) => void;
+}
+
+/** Two-line skill button (label + cost/cooldown). */
+const SkillButton: React.FC<{
+  label: string;
+  sub: string;
+  variant: "primary" | "gold" | "jade" | "ghost";
+  disabled?: boolean;
+  alert?: boolean;
+  onClick: () => void;
+}> = ({ label, sub, variant, disabled, alert, onClick }) => (
+  <Button
+    variant={variant}
+    size="sm"
+    disabled={disabled}
+    onClick={onClick}
+    className={cx("min-h-[52px] flex-col !gap-0 px-1.5", alert && "btn-dodge-alert anim-telegraph-pulse")}
+  >
+    <span className="text-[13px]">{label}</span>
+    <span className="text-[10.5px] font-medium opacity-85">{sub}</span>
+  </Button>
+);
+
+const VERDICTS = [
+  { id: "help", glyph: "助", tone: "jade" },
+  { id: "takeover", glyph: "奪", tone: "gold" },
+  { id: "destroy", glyph: "滅", tone: "vermilion" },
+] as const;
+
+/** Live battle: arena, controls, skills, scroll belt and the victory/defeat outcome. */
+export const CombatPanel: React.FC<CombatPanelProps> = ({
+  combat,
+  target,
+  grove,
+  protagonistName,
+  costumeId,
+  weaponName,
+  techName,
+  techElement,
+  techMasteryLevel,
+  critChancePct,
+  lifestealPct,
+  partyMembers,
+  scrolls,
+  qiPillCount,
+  onCombatAction,
+  onUseCombatItem,
+  onToggleAutoBattle,
+  onToggleCombatSpeed,
+  onToggleAutoScrolls,
+  onResolveVictory,
+  onResolveGroveVictory,
+  onHuntGroveAgain,
+}) => {
+  const spirit = combat.heroSpirit ?? 25;
+  const palmCd = combat.palmCd ?? 0;
+  const guardCd = combat.guardCd ?? 0;
+  const dodgeCd = combat.dodgeCd ?? 0;
+  const isAuto = combat.autoBattle !== false;
+  const ongoing = combat.outcome === "ongoing";
+  const enemyAtk = target?.enemyAtk ?? grove?.enemyAtk ?? 12;
+  const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
+  const placeName = target?.name ?? grove?.name ?? "";
+  const weaken = Math.round((combat.enemyWeakenPct ?? 0) * 100);
+  const comboOk = Boolean(combat.comboReady) && partyMembers.length > 0;
+
+  const belt: { id: CombatItem; kind: "scroll" | "pill"; label: string; count: number }[] = [
+    { id: "shieldTalisman", kind: "scroll", label: "Shield", count: scrolls.shieldTalisman ?? 0 },
+    { id: "lightningScroll", kind: "scroll", label: "Lightning", count: scrolls.lightningScroll ?? 0 },
+    { id: "bloodSeal", kind: "scroll", label: "Siphon", count: scrolls.bloodSeal ?? 0 },
+    { id: "qiPill", kind: "pill", label: "Qi Pill", count: qiPillCount },
+  ];
+
+  return (
+    <Panel animate className="space-y-3">
+      {/* Header */}
+      <div className="flex items-start gap-2.5">
+        <Seal glyph={target ? "征" : "獵"} size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
+            {target ? "Realm invasion" : "Grove hunt"} · Round {combat.turn}
+            {weaken > 0 ? ` · Foe −${weaken}% ATK` : ""}
+          </div>
+          <h3 className="truncate font-heading text-[16px] font-extrabold leading-tight text-ink">{placeName}</h3>
+          <p className="truncate text-[12px] text-ink-3">vs. {target ? `${target.enemyName}, ${target.enemyTitle}` : enemyName}</p>
+        </div>
+      </div>
+
+      {ongoing && (
+        <div className="flex flex-wrap items-center gap-2">
+          {onToggleAutoBattle && (
+            <Button variant={isAuto ? "jade" : "ghost"} size="sm" onClick={onToggleAutoBattle} aria-pressed={isAuto}>
+              {isAuto ? "Auto battle" : "Manual"}
+            </Button>
+          )}
+          {onToggleCombatSpeed && isAuto && (
+            <Button variant="ghost" size="sm" onClick={onToggleCombatSpeed} aria-label="Battle speed" className="tabular-nums">
+              {combat.speed ?? 1}×
+            </Button>
+          )}
+          {onToggleAutoScrolls && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onToggleAutoScrolls}
+              aria-pressed={combat.autoUseScrolls !== false}
+            >
+              Auto-heal {combat.autoUseScrolls !== false ? "on" : "off"}
+            </Button>
+          )}
+        </div>
+      )}
+
+      <CombatArenaStage
+        combat={combat}
+        protagonistName={protagonistName}
+        costumeId={costumeId}
+        weaponName={weaponName}
+        enemyName={enemyName}
+        enemyKind={target ? "guardian" : "beast"}
+        enemyAtk={enemyAtk}
+        partyMembers={partyMembers}
+        techName={techName}
+        techElement={techElement}
+        techMasteryLevel={techMasteryLevel}
+        critChancePct={critChancePct}
+        lifestealPct={lifestealPct}
+      />
+
+      {ongoing && (
+        <>
+          <p className="text-[11.5px] leading-snug text-ink-3">
+            {isAuto
+              ? "Fights on by itself, even on other tabs. Tap a skill any time for +15% focus."
+              : "Dodge when a Heavy Strike is telegraphed for +20 Spirit and a +35% counter."}
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            <SkillButton label="Qi Slash" sub="+25 Spirit" variant="jade" onClick={() => onCombatAction("strike")} />
+            <SkillButton
+              label="Dodge"
+              sub={dodgeCd > 0 ? `CD ${dodgeCd}` : "Counter +35%"}
+              variant={combat.enemyTelegraph && dodgeCd <= 0 ? "primary" : "ghost"}
+              alert={Boolean(combat.enemyTelegraph) && dodgeCd <= 0}
+              disabled={dodgeCd > 0}
+              onClick={() => onCombatAction("dodge")}
+            />
+            <SkillButton
+              label="Lotus Palm"
+              sub={palmCd > 0 ? `CD ${palmCd}` : "50 Spirit"}
+              variant="gold"
+              disabled={spirit < 50 || palmCd > 0}
+              onClick={() => onCombatAction("palm")}
+            />
+            <SkillButton
+              label="Jade Guard"
+              sub={guardCd > 0 ? `CD ${guardCd}` : "40 · Heal"}
+              variant="ghost"
+              disabled={spirit < 40 || guardCd > 0}
+              onClick={() => onCombatAction("guard")}
+            />
+            <SkillButton
+              label="Combo"
+              sub={partyMembers.length === 0 ? "Needs ally" : combat.comboReady ? "Ready!" : "Charging"}
+              variant="primary"
+              disabled={!comboOk}
+              onClick={() => onCombatAction("combo")}
+            />
+            <Button variant="quiet" size="sm" onClick={() => onCombatAction("retreat")} className="min-h-[52px] text-ink-2">
+              Withdraw
+            </Button>
+          </div>
+
+          {/* Scroll & pill belt */}
+          <div className="grid grid-cols-4 gap-1.5">
+            {belt.map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                disabled={b.count <= 0}
+                onClick={() => onUseCombatItem(b.id)}
+                className="pressable flex min-h-[44px] flex-col items-center gap-0.5 rounded-lg bg-paper-4 px-1 py-1.5 disabled:opacity-40"
+              >
+                <ItemIcon kind={b.kind} itemKey={b.id} size={30} />
+                <span className="w-full truncate text-center text-[10.5px] font-semibold text-ink-2">
+                  {b.label} <span className="tabular-nums text-ink-3">{b.count}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* Battle log */}
+      <div className="smooth-scroll max-h-24 space-y-0.5 overflow-y-auto rounded-md bg-paper-4 px-2.5 py-2 text-[12px]">
+        {combat.battleLog.map((line, i) => (
+          <p key={i} className={i === 0 ? "font-semibold text-ink" : "text-ink-3"}>
+            {line}
+          </p>
+        ))}
+      </div>
+
+      {combat.outcome === "victory" && grove && (
+        <Reveal className="space-y-3 border-t border-[color:var(--hairline)] pt-3">
+          <div className="flex items-center gap-2.5">
+            <Seal glyph="勝" tone="jade" size={30} stamp />
+            <div className="min-w-0">
+              <div className="font-heading text-[15px] font-extrabold text-ink">Grove cleared!</div>
+              <div className="text-[12px] text-ink-3">Stones, cores, ores and a chance at gear.</div>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="ghost" onClick={onResolveGroveVictory}>
+              Claim
+            </Button>
+            {onHuntGroveAgain ? (
+              <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
+                Claim &amp; hunt again
+              </Button>
+            ) : null}
+          </div>
+        </Reveal>
+      )}
+
+      {combat.outcome === "victory" && target && (
+        <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
+          <div className="flex items-center gap-2.5">
+            <Seal glyph="勝" tone="jade" size={30} stamp />
+            <div className="min-w-0">
+              <div className="font-heading text-[15px] font-extrabold text-ink">Choose your verdict</div>
+              <div className="truncate text-[12px] text-ink-3">
+                {target.rulerName} · {target.rulerArchetype}
+              </div>
+            </div>
+          </div>
+          <p className="text-[12.5px] leading-relaxed text-ink-2">{target.miniStory}</p>
+          {VERDICTS.map((v) => {
+            const o = target.outcomes;
+            const title = v.id === "help" ? o.help.title : v.id === "takeover" ? o.takeover.title : o.destroy.title;
+            const summary = v.id === "help" ? o.help.summary : v.id === "takeover" ? o.takeover.summary : o.destroy.summary;
+            const reward =
+              v.id === "help"
+                ? `+${o.help.stones} Stones · +${o.help.fame} Renown · +${o.help.righteous} Immortal`
+                : v.id === "takeover"
+                ? `${o.takeover.persuadeNote} · +${o.takeover.stones} Stones · +${o.takeover.influence} Influence`
+                : `+${o.destroy.stones} Stones · +${o.destroy.herbs} Herbs · +${o.destroy.qiPct}% Qi · +${o.destroy.dread} Dread`;
+            const verb = v.id === "help" ? "Support" : v.id === "takeover" ? "Take over" : "Destroy";
+            return (
+              <button
+                key={v.id}
+                type="button"
+                onClick={() => onResolveVictory(v.id)}
+                className="pressable flex w-full items-start gap-2.5 rounded-lg border border-ink-2/20 bg-paper-4 p-3 text-left hover:border-gold"
+              >
+                <Seal glyph={v.glyph} tone={v.tone} size={28} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] font-bold text-ink">
+                    {verb}: {title}
+                  </span>
+                  <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">{summary}</span>
+                  <span
+                    className={cx(
+                      "mt-1 block text-[11.5px] font-semibold tabular-nums",
+                      v.tone === "jade" ? "text-jade" : v.tone === "gold" ? "text-[#8a6418]" : "text-vermilion"
+                    )}
+                  >
+                    {reward}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </Reveal>
+      )}
+
+      {combat.outcome === "defeat" && (
+        <Reveal className="flex items-center gap-3 border-t border-[color:var(--hairline)] pt-3">
+          <Seal glyph="敗" tone="muted" size={30} />
+          <p className="min-w-0 flex-1 text-[12.5px] text-ink-2">
+            Forced back. Temper your meridians or equip forged gear.
+          </p>
+          <Button variant="ghost" size="sm" onClick={() => onCombatAction("retreat")} className="shrink-0">
+            Return
+          </Button>
+        </Reveal>
+      )}
+    </Panel>
+  );
+};

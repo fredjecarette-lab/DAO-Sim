@@ -1,5 +1,5 @@
 import React from "react";
-import { Compass, ArrowRight, X } from "lucide-react";
+import { Button, InkIcon, Panel, ProgressBar } from "./ui";
 import { GameState, TabId } from "../types/game";
 import { DaoImg } from "./DaoImg";
 
@@ -106,73 +106,52 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
   const currentStep = steps.find((s) => !s.done) ?? steps[0];
 
   return (
-    <section
-      aria-label="Beginner Guided Tour"
-      className="overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea] shadow-sm"
-    >
-      <div className="flex flex-col sm:flex-row">
-        <div className="relative h-24 w-full shrink-0 overflow-hidden border-b border-[#d5c7ad] sm:h-auto sm:w-40 sm:border-b-0 sm:border-r">
+    <Panel padding="none" animate aria-label="Beginner Guided Tour" className="mb-3">
+      <div className="flex">
+        <div className="relative w-[84px] shrink-0 overflow-hidden bg-lacquer-2">
           <DaoImg
             src={currentStep.sceneUrl}
-            alt={currentStep.title}
-            className="h-full w-full object-cover object-center"
-            fallback={
-              <div className="h-full w-full bg-gradient-to-br from-[#382d22] to-[#1e1812]" />
-            }
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            fallback={<div className="ink-mountains absolute inset-0 opacity-30" />}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#19130d]/90 via-[#19130d]/35 to-transparent" />
-          <div className="absolute bottom-2 left-2.5 right-2.5">
-            <p className="text-[10px] font-semibold tracking-wide text-[#f2ca6b]">
-              {currentStep.scrollLabel} · {currentStep.num}/{steps.length}
-            </p>
-            <p className="truncate text-[11px] font-medium text-[#faf5ea]">
-              {currentStep.mentor}
-            </p>
-          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1c1410]/85 to-transparent" />
+          <span className="absolute bottom-2 left-0 right-0 text-center text-[10.5px] font-bold tabular-nums text-gold-2">
+            {completedCount}/{steps.length}
+          </span>
         </div>
-
-        <div className="min-w-0 flex-1 px-3.5 py-3">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#145c42]">
-                <Compass className="h-3.5 w-3.5 shrink-0" />
-                <span>Cloudpeak Initiation Path</span>
-              </div>
-              <h3
-                className="mt-0.5 text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {currentStep.title}
-              </h3>
+        <div className="min-w-0 flex-1 py-2.5 pl-3 pr-1.5">
+          <div className="flex items-start gap-1">
+            <div className="min-w-0 flex-1 pt-0.5">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-jade">
+                {currentStep.scrollLabel} · {currentStep.mentor}
+              </p>
+              <h3 className="font-heading text-[14.5px] font-bold leading-snug text-ink">{currentStep.title}</h3>
             </div>
             <button
               type="button"
               onClick={onDismiss}
               aria-label="Hide starter tour"
               title="Hide starter tour"
-              className="flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg text-[#5c5243] hover:bg-[#efe6d2] hover:text-[#221d18]"
+              className="pressable -mt-1 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-3 hover:bg-ink/5 hover:text-ink"
             >
-              <X className="h-4 w-4" />
+              <InkIcon name="close" size={16} />
             </button>
           </div>
-
-          <p className="mt-1 text-xs italic leading-relaxed text-[#5c5243]">
-            {currentStep.storyHint}
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#3a3126]">
-            {currentStep.whyItMatters}
-          </p>
-
-          <button
-            type="button"
+          <p className="mt-0.5 pr-2 text-[12px] leading-relaxed text-ink-2">{currentStep.whyItMatters}</p>
+          <div className="mt-2 pr-2">
+            <ProgressBar value={completedCount / steps.length} size="sm" tone="gold" label="Starter tour progress" />
+          </div>
+          <Button
+            variant="jade"
+            size="sm"
+            className="mt-2.5"
             onClick={() => onJump(currentStep.tab, currentStep.subTab)}
-            className="btn-jade-sheen mt-2.5 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#156146] sm:w-auto"
           >
-            <span>{currentStep.actionLabel}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+            {currentStep.actionLabel} ›
+          </Button>
         </div>
       </div>
-    </section>
+    </Panel>
   );
 };

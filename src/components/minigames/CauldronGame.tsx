@@ -137,7 +137,7 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 : "border-[#5c4b35] text-[#cbbda2]"
             }`}
           >
-            <span className="font-mono">{i + 1}.</span> <span>{ing.icon}</span> {ing.name}
+            <span className="tabular-nums">{i + 1}.</span> <span>{ing.icon}</span> {ing.name}
           </li>
         ))}
       </ol>

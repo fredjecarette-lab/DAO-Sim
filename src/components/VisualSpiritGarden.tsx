@@ -1,11 +1,10 @@
 import React, { useEffect, useId, useState } from "react";
-import { Droplets, Sparkles } from "lucide-react";
 import { CROPS } from "../data/gameData";
 import { CropKey, PlotState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
-import { DaoImg } from "./DaoImg";
-import { getCropIllustration } from "../data/itemIllustrations";
+import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "./ui";
+import { AboutNote, StoneCoin } from "./sect/SectParts";
 
 interface VisualSpiritGardenProps {
   /** "plots" = the garden field, "seeds" = the seed merchant. */
@@ -25,12 +24,6 @@ interface VisualSpiritGardenProps {
 }
 
 const CROP_KEYS: CropKey[] = ["grass", "lotus", "orchid"];
-
-const TERRACE_TIERS = [
-  { label: "Upper Cloud Terrace", indices: [0, 1, 2] },
-  { label: "Middle Jade Terrace", indices: [3, 4, 5] },
-  { label: "Lower Spring Terrace", indices: [6, 7, 8] },
-];
 
 /**
  * Botanical growth-stage art embedded directly inside each garden planter bed:
@@ -284,6 +277,19 @@ function HerbBotanicalEmblem({
   );
 }
 
+
+const GRADE_HELP =
+  "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
+
+const SOIL_BG = [
+  "linear-gradient(180deg,#86704f,#6d563b)",
+  "linear-gradient(180deg,#6f5c3f,#56452e)",
+  "linear-gradient(180deg,#5f5038,#4a3c28)",
+  "linear-gradient(180deg,#52634c,#3c4a39)",
+];
+
+const shortCropName = (key: CropKey) => CROPS[key].name.split(" ").pop() ?? CROPS[key].name;
+
 export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   section = "plots",
   herbTerraceLevel,
@@ -300,334 +306,184 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onBuySeed,
 }) => {
   const [now, setNow] = useState(() => Date.now());
-
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
   const readyCount = plots.filter((p) => p.crop && now >= p.endTime).length;
-  const unwateredCount = plots.filter(
-    (p) => p.crop && now < p.endTime && !p.watered
-  ).length;
+  const unwateredCount = plots.filter((p) => p.crop && now < p.endTime && !p.watered).length;
   // Tutorial spotlight: only the first empty plot.
   const firstEmptyPlot = plots.findIndex((p) => !p.crop);
 
+  if (section === "seeds") {
+    return (
+      <Panel animate>
+        <ScrollHeader
+          title="Seed merchant"
+          meta={
+            <span className="inline-flex items-center gap-1">
+              <StoneCoin size={14} />
+              {Math.floor(stones).toLocaleString()}
+            </span>
+          }
+        />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {CROP_KEYS.map((key) => {
+            const crop = CROPS[key];
+            const affordable = stones >= crop.cost;
+            return (
+              <li key={key} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                <ItemIcon kind="crop" itemKey={key} size={52} count={seeds[key]} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[14px] font-bold leading-tight text-ink">{crop.name}</div>
+                  <div className="text-[11.5px] tabular-nums text-ink-3">
+                    {formatDuration(crop.time * growTimeMult)} · {crop.affinity} · own {seeds[key]}
+                  </div>
+                  <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{crop.desc}</p>
+                </div>
+                <Button
+                  variant={affordable ? "jade" : "ghost"}
+                  size="sm"
+                  disabled={!affordable}
+                  onClick={() => onBuySeed(key)}
+                  icon={<StoneCoin size={16} />}
+                >
+                  <span className="tabular-nums">{crop.cost}</span>
+                </Button>
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
+    );
+  }
+
   return (
-    <div className="space-y-5">
-      {/* Garden Controls & Stepped Terrace Map */}
-      {section === "plots" && (
-        <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3
-                className="text-base font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Mystic Herb Terraces (Lv.{herbTerraceLevel})
-              </h3>
-              <p className="text-[11px] text-[#5c5243]">
-                Herbs feed pills in the Alchemy Hall, breakthroughs, Library studies and building upgrades.
-              </p>
-              <p className="text-xs text-[#5c5243]">
-                Grow Speed {Math.round(100 / growTimeMult)}% · Herbs: Grass{" "}
-                <span className="font-mono font-semibold tabular-nums">{herbs.grass}</span> · Lotus{" "}
-                <span className="font-mono font-semibold tabular-nums">{herbs.lotus}</span> · Orchid{" "}
-                <span className="font-mono font-semibold tabular-nums">{herbs.orchid}</span>
-              </p>
-            </div>
+    <Panel animate>
+      <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
 
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                disabled={unwateredCount === 0}
-                data-tutorial="garden-tend"
-                onClick={onWaterAll}
-                className="flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#e4f2eb] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:bg-[#d4ebe0] disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                <Droplets className="h-3.5 w-3.5" />
-                <span>Tend Garden ({unwateredCount})</span>
-              </button>
+      {/* Main actions: tend and harvest */}
+      <div className="grid grid-cols-2 gap-2">
+        <Button
+          variant={unwateredCount > 0 ? "jade" : "ghost"}
+          disabled={unwateredCount === 0}
+          data-tutorial="garden-tend"
+          onClick={onWaterAll}
+        >
+          Tend{unwateredCount > 0 ? ` · ${unwateredCount}` : ""}
+        </Button>
+        <Button variant={readyCount > 0 ? "gold" : "ghost"} disabled={readyCount === 0} onClick={onHarvestAll}>
+          Harvest{readyCount > 0 ? ` · ${readyCount}` : ""}
+        </Button>
+      </div>
 
-              <button
-                type="button"
-                disabled={readyCount === 0}
-                onClick={onHarvestAll}
-                className="flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Harvest Ready ({readyCount})</span>
-              </button>
-            </div>
-          </div>
+      {/* Seed to plant (also shows herbs in store) */}
+      <div role="radiogroup" aria-label="Seed to plant" className="mt-3 grid grid-cols-3 gap-2">
+        {CROP_KEYS.map((key) => {
+          const active = selectedSeed === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onSelectSeed(key)}
+              className={cx(
+                "pressable flex min-h-[48px] items-center gap-1.5 rounded-lg border p-1.5 text-left transition-colors",
+                active ? "border-jade bg-[#e3efe7] shadow-[0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60"
+              )}
+            >
+              <ItemIcon kind="seed" itemKey={key} size={34} />
+              <span className="min-w-0">
+                <span className={cx("block truncate text-[12px] font-semibold", active ? "text-jade" : "text-ink")}>
+                  {shortCropName(key)}
+                </span>
+                <span className="block text-[10.5px] tabular-nums text-ink-3">
+                  {seeds[key]} seed · {herbs[key]} herb
+                </span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-          {/* Seed Pouch */}
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {CROP_KEYS.map((key) => {
-              const crop = CROPS[key];
-              const active = selectedSeed === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onSelectSeed(key)}
-                  className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors ${
-                    active
-                      ? "border-[#1b7a58] bg-[#e4f2eb] text-[#145c42] ring-1 ring-[#1b7a58]/30"
-                      : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
-                  }`}
-                >
-                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#faf5ea]">
-                    <DaoImg
-                      src={getCropIllustration(key)}
-                      alt={crop.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-semibold">{crop.name}</div>
-                    <div className="mt-0.5 font-mono text-[11px] tabular-nums">
-                      Seeds: {seeds[key]}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Unified Terraced Garden Map — 3 Stone Tiers with 9 Dedicated Planter Beds */}
-          <div className="mt-3 overflow-hidden rounded-xl border border-[#b8aa8d] bg-gradient-to-b from-[#d8e3cf] via-[#cfd9c1] to-[#c2ceaf] shadow-sm">
-            {/* Scenic Springhead & Bamboo Aqueduct Banner */}
-            <div className="relative h-14 w-full overflow-hidden border-b border-[#8fa687]/60 bg-gradient-to-b from-[#dce7da] to-[#c6d6be] sm:h-16">
-              <svg
-                viewBox="0 0 800 90"
-                preserveAspectRatio="xMidYMid slice"
-                className="pointer-events-none h-full w-full"
-                aria-hidden="true"
-              >
-                {/* Distant misty hills */}
-                <path d="M0 70 Q140 15 290 55 Q460 12 640 50 Q740 25 800 45 L800 90 L0 90 Z" fill="#89a38c" opacity="0.45" />
-                <path d="M0 80 Q210 35 410 68 Q620 28 800 66 L800 90 L0 90 Z" fill="#68886e" opacity="0.38" />
-                {/* Mountain Spring Cascade */}
-                <path d="M385 18 Q400 45 395 88 L412 88 Q418 45 405 18 Z" fill="#77c3b5" opacity="0.85" />
-                <path d="M394 22 L398 84" stroke="#e9fff9" strokeWidth="2.5" strokeDasharray="6 6" opacity="0.8" />
-                {/* Bamboo Water Distribution Trough */}
-                <rect x="60" y="74" width="680" height="8" rx="4" fill="#6d8c54" stroke="#3c522c" strokeWidth="1.5" />
-                <line x1="210" y1="74" x2="210" y2="82" stroke="#3c522c" strokeWidth="1.6" />
-                <line x1="400" y1="74" x2="400" y2="82" stroke="#3c522c" strokeWidth="1.6" />
-                <line x1="590" y1="74" x2="590" y2="82" stroke="#3c522c" strokeWidth="1.6" />
-              </svg>
-              <div className="pointer-events-none absolute inset-x-3 bottom-1.5 flex items-center justify-between text-[10.5px] font-semibold text-[#244132]">
-                <span>Bamboo Spring Irrigation</span>
-                <span>Tap any plot bed to plant, tend, or harvest</span>
-              </div>
-            </div>
-
-            {/* 3 Stepped Garden Terraces */}
-            <div className="space-y-2.5 p-2.5 sm:space-y-3 sm:p-3.5">
-              {TERRACE_TIERS.map((tier, tierIdx) => (
-                <div
-                  key={tier.label}
-                  className="rounded-xl border border-[#9ba68a] bg-[#dfe5cf]/80 p-2 shadow-inner sm:p-2.5"
-                >
-                  {/* Terrace Header + Bamboo Irrigation Stream */}
-                  <div className="mb-2 flex items-center justify-between gap-2 px-1">
-                    <span className="text-[10.5px] font-semibold text-[#314736]">
-                      {tier.label}
+      {/* The plots */}
+      <Stagger className="mt-3 grid grid-cols-3 gap-2">
+        {plots.map((plot, index) => {
+          const crop = plot.crop ? CROPS[plot.crop] : null;
+          const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
+          const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
+          const ready = Boolean(plot.crop && remMs <= 0);
+          const frac = plot.crop ? (ready ? 1 : Math.min(0.98, Math.max(0.04, (totalMs - remMs) / totalMs))) : 0;
+          const stage = getGrowthStage(plot, now, totalMs);
+          const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
+          const soilLv = plot.level ?? 0;
+          const needsCare = Boolean(plot.crop && !ready && !plot.watered);
+          return (
+            <button
+              key={index}
+              type="button"
+              data-tutorial={index === firstEmptyPlot ? "garden-plot-empty" : undefined}
+              onClick={() => onTapPlot(index)}
+              aria-label={`Plot ${index + 1}: ${
+                !crop ? `empty, plant ${CROPS[selectedSeed].name}` : ready ? `${crop.name} ready to harvest` : `${crop.name}, ${stage}`
+              }`}
+              style={{ background: SOIL_BG[Math.min(3, soilLv)], touchAction: "manipulation" }}
+              className={cx(
+                "pressable relative flex min-h-[116px] flex-col overflow-hidden rounded-lg border-2 p-1.5 text-left",
+                ready
+                  ? "border-gold-2 shadow-[0_0_0_2px_rgba(217,180,101,0.45),0_0_14px_rgba(217,180,101,0.55)]"
+                  : plot.crop
+                  ? plot.watered
+                    ? "border-jade-2/80"
+                    : "border-[#c79a43]"
+                  : "border-dashed border-[#d6c3a0]/70"
+              )}
+            >
+              <span className="flex items-center justify-between gap-1 text-[10px] font-semibold text-[#f3e6c8]/85">
+                <span className="tabular-nums">
+                  {index + 1}
+                  {soilLv > 0 ? ` · S${soilLv}` : ""}
+                </span>
+                <span className="flex items-center gap-1">
+                  {needsCare && <Seal glyph="水" tone="gold" size={16} label="Needs tending" />}
+                  {grade && (
+                    <span
+                      title={`Expected quality: ${grade.grade}`}
+                      className="grid h-4 min-w-4 place-items-center rounded-[3px] px-1 text-[9.5px] font-bold text-white"
+                      style={{ background: grade.color }}
+                    >
+                      {grade.short}
                     </span>
-                    <div className="h-1.5 flex-1 rounded-full bg-gradient-to-r from-[#78b7a5]/70 via-[#9ad8c6]/80 to-[#78b7a5]/70" />
-                    <span className="font-mono text-[10px] text-[#465e4c]">
-                      Tier {tierIdx + 1}
-                    </span>
-                  </div>
+                  )}
+                </span>
+              </span>
+              <span className="flex flex-1 items-center justify-center">
+                <StageEmblem crop={plot.crop} stage={stage} previewCrop={selectedSeed} />
+              </span>
+              {plot.crop && (
+                <ProgressBar size="sm" tone={ready ? "gold" : "jade"} value={frac} className="mb-1" />
+              )}
+              <span
+                className={cx(
+                  "block truncate rounded-[4px] px-1 py-0.5 text-center text-[10.5px] font-bold leading-tight",
+                  ready ? "bg-gold text-[#fff8ea]" : "bg-paper-4/92 text-ink"
+                )}
+              >
+                {!crop ? `+ ${shortCropName(selectedSeed)}` : ready ? "Harvest" : formatDuration(remMs)}
+              </span>
+            </button>
+          );
+        })}
+      </Stagger>
 
-                  {/* 3 Framed Planter Soil Beds */}
-                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-                    {tier.indices.map((index) => {
-                      const plot = plots[index];
-                      if (!plot) return null;
-                      const crop = plot.crop ? CROPS[plot.crop] : null;
-                      const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
-                      const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
-                      const remSec = Math.ceil(remMs / 1000);
-                      const ready = Boolean(plot.crop && remSec <= 0);
-                      const progressPct = plot.crop
-                        ? ready
-                          ? 100
-                          : Math.min(98, Math.max(6, Math.round(((totalMs - remMs) / totalMs) * 100)))
-                        : 0;
-                      const stage = getGrowthStage(plot, now, totalMs);
-                      const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
-                      const soilLv = plot.level ?? 0;
-
-                      // Visual soil color deepens & gains jade luster with soil upgrades
-                      const soilBg =
-                        soilLv >= 3
-                          ? "from-[#4e5f4b] to-[#3c4a39]"
-                          : soilLv >= 1
-                          ? "from-[#6b593d] to-[#56452e]"
-                          : "from-[#82694a] to-[#6d563b]";
-
-                      return (
-                        <button
-                          key={index}
-                          type="button"
-                          data-tutorial={index === firstEmptyPlot ? "garden-plot-empty" : undefined}
-                          onClick={() => onTapPlot(index)}
-                          style={{ touchAction: "manipulation" }}
-                          className={`group relative flex min-h-[118px] cursor-pointer flex-col justify-between overflow-hidden rounded-xl border-2 bg-gradient-to-b p-1.5 text-left transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b7a58] active:scale-[0.98] sm:min-h-[132px] sm:p-2 ${soilBg} ${
-                            ready
-                              ? "border-[#f0ba4d] ring-2 ring-[#a46a10]/70"
-                              : plot.crop
-                              ? plot.watered
-                                ? "border-[#5eb591]"
-                                : "border-[#b59c72]"
-                              : "border-dashed border-[#bfa982] hover:border-[#faf5ea]"
-                          }`}
-                        >
-                          {/* Top Row: Plot index/soil & Care/Grade Indicators */}
-                          <div className="flex w-full items-center justify-between gap-1 text-[9.5px] font-semibold">
-                            <span className="font-mono text-[#efe4cf]/90">
-                              #{index + 1}
-                              {soilLv > 0 ? ` · S${soilLv}` : ""}
-                            </span>
-                            <div className="flex items-center gap-1">
-                              {plot.crop && !ready && (
-                                <span
-                                  title={plot.watered ? "Tended" : "Tap to tend"}
-                                  className={`flex h-4 w-4 items-center justify-center rounded-full ${
-                                    plot.watered
-                                      ? "bg-[#1b7a58] text-[#e7fff5]"
-                                      : "bg-[#d98c2b] text-[#fffaf0]"
-                                  }`}
-                                >
-                                  <Droplets className="h-2.5 w-2.5" />
-                                </span>
-                              )}
-                              {grade && (
-                                <span
-                                  title={`Expected quality: ${grade.grade}`}
-                                  className="flex h-4 min-w-[16px] items-center justify-center rounded px-1 text-[9px] font-bold text-white shadow-sm"
-                                  style={{ background: grade.color }}
-                                >
-                                  {grade.short}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Center: Herb Growth-Stage Illustration inside the Planter Bed */}
-                          <div className="my-0.5 flex flex-1 items-center justify-center">
-                            <StageEmblem
-                              crop={plot.crop}
-                              stage={stage}
-                              previewCrop={selectedSeed}
-                            />
-                          </div>
-
-                          {/* Bottom: Progress Strip + Action / Stage Plaque */}
-                          <div className="w-full space-y-1">
-                            {plot.crop && (
-                              <div className="h-1 w-full overflow-hidden rounded-full bg-[#2e2318]/45">
-                                <div
-                                  className={`h-full rounded-full transition-[width] duration-150 ease-out ${
-                                    ready ? "bg-[#f5ca5c]" : "bg-[#5ad2a1]"
-                                  }`}
-                                  style={{ width: `${progressPct}%` }}
-                                />
-                              </div>
-                            )}
-                            <div
-                              className={`w-full truncate rounded-md px-1.5 py-0.5 text-center text-[10px] font-bold leading-tight shadow-sm ${
-                                ready
-                                  ? "bg-[#a46a10] text-[#fffaf0]"
-                                  : plot.crop
-                                  ? "bg-[#faf5ea]/95 text-[#221d18]"
-                                  : "bg-[#faf5ea]/88 text-[#4b4135]"
-                              }`}
-                            >
-                              {!plot.crop
-                                ? `+ ${CROPS[selectedSeed].name.split(" ").pop()}`
-                                : ready
-                                ? "Harvest!"
-                                : `${stage} · ${formatDuration(remSec * 1000)}`}
-                            </div>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <PlotStatusList
-            plots={plots}
-            now={now}
-            growTimeMult={growTimeMult}
-            herbTerraceLevel={herbTerraceLevel}
-          />
-        </section>
-      )}
-
-      {/* Seed Merchant */}
-      {section === "seeds" && (
-        <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-          <h3
-            className="text-base font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Pavilion Seed Merchant
-          </h3>
-          <div className="mt-2 divide-y divide-[#e4dac4]">
-            {CROP_KEYS.map((key) => {
-              const crop = CROPS[key];
-              const affordable = stones >= crop.cost;
-              return (
-                <div
-                  key={key}
-                  className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea]">
-                      <DaoImg
-                        src={getCropIllustration(key)}
-                        alt={crop.name}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-sm font-semibold text-[#221d18]">
-                        {crop.name}
-                        <span className="ml-2 text-xs font-normal text-[#5c5243]">
-                          · {Math.round((crop.time * growTimeMult) / 1000)}s · {crop.affinity}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-[#5c5243]">{crop.desc}</p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    disabled={!affordable}
-                    onClick={() => onBuySeed(key)}
-                    className="min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3.5 py-2 font-mono text-xs font-semibold tabular-nums text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    Buy ({crop.cost})
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-    </div>
+      <AboutNote className="mt-2" label="Plot details">
+        <PlotStatusList plots={plots} now={now} growTimeMult={growTimeMult} herbTerraceLevel={herbTerraceLevel} />
+      </AboutNote>
+    </Panel>
   );
 };
-
-const GRADE_HELP =
-  "Quality: C Common · B Fine · A Superior · S Perfect. Tending well and better soil raise it.";
 
 /** Readable list of every plot: crop, growth stage, time left, expected quality and care. */
 function PlotStatusList({
@@ -642,14 +498,8 @@ function PlotStatusList({
   herbTerraceLevel: number;
 }) {
   return (
-    <div className="mt-3 rounded-xl border border-[#dcd0b6] bg-[#f4ede0] p-2.5">
-      <div className="flex items-baseline justify-between gap-2 px-1">
-        <span className="text-xs font-semibold text-[#221d18]">Plots</span>
-        <span className="text-[10px] text-[#5c5243]">
-          Seed → Sprout → Growing → Mature
-        </span>
-      </div>
-      <ul className="mt-1.5 grid grid-cols-1 gap-1">
+    <div className="-ml-5">
+      <ul className="divide-y divide-[color:var(--hairline)]">
         {plots.map((plot, i) => {
           const crop = plot.crop ? CROPS[plot.crop] : null;
           const totalMs = crop ? Math.max(1000, crop.time * growTimeMult) : 1;
@@ -657,50 +507,33 @@ function PlotStatusList({
           const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
           const remMs = plot.crop ? Math.max(0, plot.endTime - now) : 0;
           return (
-            <li
-              key={i}
-              className="flex items-center gap-2 rounded-lg bg-[#faf5ea] px-2 py-1.5 text-[11px]"
-            >
-              <span className="w-9 shrink-0 font-semibold text-[#5c5243]">
-                #{i + 1}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-[#221d18]">
+            <li key={i} className="flex items-center gap-2 py-1.5 text-[12px]">
+              <span className="w-5 shrink-0 font-semibold tabular-nums text-ink-3">{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate text-ink">
                 {crop ? (
                   <>
                     <span className="font-semibold">{crop.name}</span> · {stage}
                     {stage !== "Mature" && ` · ${formatDuration(remMs)}`}
+                    {!plot.watered && stage !== "Mature" ? " · needs care" : ""}
                   </>
                 ) : (
-                  <span className="text-[#8f826d]">Empty</span>
+                  <span className="text-ink-3">Empty</span>
                 )}
               </span>
-              <span className="shrink-0 text-[10px] text-[#5c5243]">
-                {plot.crop
-                  ? plot.watered
-                    ? "Tended"
-                    : stage === "Mature"
-                    ? ""
-                    : "Needs care"
-                  : ""}
-              </span>
-              <span className="shrink-0 font-mono text-[10px] text-[#8f826d]">
-                Soil {plot.level ?? 0}
-              </span>
-              {grade ? (
+              <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Soil {plot.level ?? 0}</span>
+              {grade && (
                 <span
-                  className="w-16 shrink-0 rounded px-1 py-0.5 text-center text-[10px] font-bold text-white"
+                  className="shrink-0 rounded-[3px] px-1.5 py-0.5 text-[10.5px] font-bold text-white"
                   style={{ background: grade.color }}
                 >
                   {grade.grade}
                 </span>
-              ) : (
-                <span className="w-16 shrink-0" />
               )}
             </li>
           );
         })}
       </ul>
-      <p className="mt-1.5 px-1 text-[10px] text-[#5c5243]">{GRADE_HELP}</p>
+      <p className="mt-1.5 text-[11px] leading-snug text-ink-3">{GRADE_HELP}</p>
     </div>
   );
 }

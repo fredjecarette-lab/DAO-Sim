@@ -1,8 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Compass, Footprints, Pause, Play, Sparkles } from "lucide-react";
+import { Footprints, Pause, Play } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { Companion, CostumeDef, ProtagonistPoseId, SpiritWalkEncounter } from "../types/game";
 import { DaoImg } from "./DaoImg";
+import { Button, InkIcon, Panel, Seal } from "./ui";
+import { ChoiceList } from "./cultivate/ChoiceList";
+
+const KIND_GLYPH: Record<SpiritWalkEncounter["kind"], string> = {
+  companion: "友",
+  stele: "碑",
+  forage: "草",
+  skirmish: "戰",
+  omen: "兆",
+};
 
 interface SpiritWalkPanelProps {
   walkSteps: number;
@@ -53,8 +63,8 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
     : null;
 
   return (
-    <div className="space-y-4">
-      <section className="dao-scroll-panel overflow-hidden rounded-2xl">
+    <div className="space-y-3">
+      <Panel padding="none" animate>
         {/* Animated Ink-Wash Moving Mountain Ridge Viewport */}
         <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f3ead8] via-[#e7dcc5] to-[#d6c6a6] sm:h-64">
           {/* Subtle Sun / Moon Halo + Drifting Cloud Wisps */}
@@ -145,32 +155,22 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             ))}
           </svg>
 
-          {/* Top Left Crest Status */}
-          <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-            <div className="dao-scroll-panel rounded-xl px-3 py-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#221d18]">
-                <Compass className="h-3.5 w-3.5 text-[#1b7a58]" />
-                <span>Cloudpeak Spirit Walk</span>
-              </div>
-              <p className="font-mono text-[11px] tabular-nums text-[#5c5243]">
-                Crest Distance: {walkSteps} li{" "}
-                {autoStroll && !activeEncounter ? "· Auto-Strolling" : ""}
-              </p>
-            </div>
-
-            {storyBeatTitle && (
-              <div className="dao-scroll-panel hidden max-w-[260px] rounded-xl px-3 py-1.5 text-right sm:block">
-                <p className="truncate text-[11px] font-semibold text-[#a46a10]">
-                  Thread: {storyBeatTitle}
-                </p>
-                {storyObjectiveLabel && (
-                  <p className="truncate text-[10px] text-[#5c5243]">
-                    {storyObjectiveLabel}
-                  </p>
-                )}
-              </div>
-            )}
+          {/* Distance plaque */}
+          <div className="absolute left-3 top-3 rounded-md bg-paper-2/90 px-2.5 py-1 shadow-[0_0_0_1px_var(--thread)]">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-ink-3">Cloudpeak ridge</p>
+            <p className="text-[13px] font-bold tabular-nums text-ink">
+              {walkSteps.toLocaleString()} li
+              {autoStroll && !activeEncounter && (
+                <span className="ml-1.5 text-[11px] font-semibold text-jade">· strolling</span>
+              )}
+            </p>
           </div>
+          {storyBeatTitle && (
+            <div className="absolute right-3 top-3 hidden max-w-[260px] rounded-md bg-paper-2/90 px-2.5 py-1 text-right shadow-[0_0_0_1px_var(--thread)] sm:block">
+              <p className="truncate text-[11px] font-semibold text-gold">Thread: {storyBeatTitle}</p>
+              {storyObjectiveLabel && <p className="truncate text-[10.5px] text-ink-3">{storyObjectiveLabel}</p>}
+            </div>
+          )}
 
           {/* Walking Cultivators on the Trail */}
           <div
@@ -213,110 +213,66 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
           </div>
         </div>
 
-        {/* Trail Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#9b8056]/24 p-4">
-          <p className="max-w-md text-xs leading-relaxed text-[#5c5243]">
-            Roam Cloudpeak's mist-veiled ridges to gather ambient Qi, unearth wild ore &amp; herbs, decipher ancient steles, and cross paths with traveling companions.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setAutoStroll((prev) => !prev)}
-              className={`flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                autoStroll
-                  ? "btn-fate-mystic border-[#593b8b] bg-[#593b8b] text-white hover:bg-[#472e70]"
-                  : "btn-amber-sheen dao-paper-btn text-[#221d18]"
-              }`}
-            >
-              {autoStroll ? (
-                <>
-                  <Pause className="h-3.5 w-3.5" />
-                  <span>Pause Auto-Stroll</span>
-                </>
-              ) : (
-                <>
-                  <Play className="h-3.5 w-3.5 text-[#593b8b]" />
-                  <span>Auto-Stroll Ridge</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              disabled={Boolean(activeEncounter)}
-              onClick={onStride}
-              className="btn-jade-sheen flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Stride Forward</span>
-            </button>
-          </div>
+        {/* Trail controls: one main action (Stride), auto-stroll toggle beside it */}
+        <div className="flex items-center gap-2.5 p-3.5">
+          <Button
+            variant="primary"
+            size="lg"
+            className="flex-1"
+            disabled={Boolean(activeEncounter)}
+            onClick={onStride}
+            icon={<Footprints className="h-[18px] w-[18px]" />}
+          >
+            Stride Forward
+          </Button>
+          <Button
+            variant={autoStroll ? "jade" : "ghost"}
+            size="lg"
+            aria-pressed={autoStroll}
+            onClick={() => setAutoStroll((prev) => !prev)}
+            icon={autoStroll ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          >
+            {autoStroll ? "Pause" : "Auto"}
+          </Button>
         </div>
-      </section>
+        <details className="group border-t border-[color:var(--hairline)] px-3.5 text-[12.5px] text-ink-2">
+          <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center justify-between font-semibold text-ink-2 [&::-webkit-details-marker]:hidden">
+            About the Spirit Walk
+            <InkIcon name="chevronRight" size={14} className="text-ink-3 transition-transform group-open:rotate-90" />
+          </summary>
+          <p className="pb-3 leading-relaxed text-ink-3">
+            Roam Cloudpeak&apos;s misty ridges to gather Qi, find wild ore and herbs, read ancient steles and meet
+            travelling companions. Auto strolls one stride every couple of seconds.
+          </p>
+        </details>
+      </Panel>
 
-      {/* Active Ridge Encounter Card */}
+      {/* Active ridge encounter */}
       {activeEncounter && (
-        <section className="anim-panel-enter dao-scroll-panel rounded-2xl p-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-            {encounterSpeaker && (
+        <Panel animate aria-label="Ridge encounter">
+          <div className="flex items-start gap-3">
+            {encounterSpeaker ? (
               <DaoImg
                 src={encounterSpeaker.portraitUrl}
                 alt={encounterSpeaker.name}
-                className="h-16 w-16 shrink-0 rounded-xl border border-[#c9b99c] object-cover object-top"
+                className="h-14 w-14 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
               />
+            ) : (
+              <Seal glyph={KIND_GLYPH[activeEncounter.kind] ?? "遇"} tone="ink" size={40} stamp />
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#593b8b]">
-                {activeEncounter.subtitle}
-              </p>
-              <h4
-                className="mt-0.5 text-base font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {activeEncounter.title}
-              </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#383028]">
-                {activeEncounter.text}
-              </p>
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">{activeEncounter.subtitle}</p>
+              <h3 className="font-heading text-[16px] font-bold leading-snug text-ink">{activeEncounter.title}</h3>
             </div>
           </div>
-
-          <div className="dao-scroll-inset mt-3 space-y-2 rounded-xl p-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a46a10]">
-              Choose Your Action on the Ridge:
-            </p>
-            {activeEncounter.choices.map((ch, idx) => {
-              const toneTag =
-                ch.tone === "right"
-                  ? { label: "Immortal", cls: "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]" }
-                  : ch.tone === "demon"
-                  ? { label: "Sovereign", cls: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" }
-                  : { label: "Pragmatic", cls: "border-[#d9b97e] bg-[#f9efdc] text-[#7c4d08]" };
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onResolveEncounter(idx)}
-                  className="dao-dialogue-choice group flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2 text-left text-xs font-semibold text-[#221d18]"
-                >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[11px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
-                      {idx + 1}
-                    </span>
-                    <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${toneTag.cls}`}>
-                      {toneTag.label}
-                    </span>
-                    <span className="leading-snug text-[#221d18]">{ch.label}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-sm font-bold text-[#a46a10] transition-transform group-hover:translate-x-0.5">
-                    ▸
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+          <p className="mt-2 text-[13px] leading-relaxed text-ink-2">{activeEncounter.text}</p>
+          <ChoiceList
+            className="mt-3"
+            rowAttr="data-walk-choice"
+            choices={activeEncounter.choices.map((c) => ({ label: c.label, tone: c.tone }))}
+            onChoose={onResolveEncounter}
+          />
+        </Panel>
       )}
     </div>
   );

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Clock, Sparkles, CheckCircle2 } from "lucide-react";
 import {
   ACTION_TUNING,
   JobStation,
@@ -8,6 +7,7 @@ import {
   formatDuration,
   jobProgress,
 } from "../data/timedActions";
+import { Button, Panel, ProgressBar, Seal } from "./ui";
 
 /** Re-renders every `ms` so progress bars and countdowns move. */
 export function useNow(ms = 500): number {
@@ -19,10 +19,20 @@ export function useNow(ms = 500): number {
   return now;
 }
 
+/** Seal glyph for each station (cauldron, artifact, talisman, works, books, martial). */
+export const STATION_GLYPH: Record<JobStation, string> = {
+  alchemy: "丹",
+  forge: "器",
+  scribe: "符",
+  build: "工",
+  library: "書",
+  training: "武",
+};
+
 interface JobProgressCardProps {
   station: JobStation;
   job: TimedJob | null;
-  /** Shown when the station is idle. */
+  /** Shown when the station is idle (empty string hides the idle card entirely). */
   idleHint: string;
   onFocus: (station: JobStation) => void;
   /** Jobs waiting behind the running one (crafting stations hold a small queue). */
@@ -33,7 +43,7 @@ interface JobProgressCardProps {
 
 /**
  * Progress for one station's timed action, with the optional "Focus" minigame
- * (active mode) that speeds up the remaining time once.
+ * (active mode) that speeds up the remaining time once, and the station's queue.
  */
 export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   station,
@@ -47,83 +57,83 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
 
   if (!job) {
+    if (!idleHint) return null;
     return (
-      <div className="dao-scroll-inset flex items-center gap-2 rounded-xl border-dashed border-[#9b8056]/45 px-4 py-3 text-xs text-[#5c5243]">
-        <Clock className="h-3.5 w-3.5 shrink-0 text-[#a46a10]" />
-        <span>
-          <strong className="text-[#221d18]">{STATION_LABELS[station]} idle.</strong> {idleHint}
-        </span>
-      </div>
+      <Panel padding="sm" className="flex items-center gap-3">
+        <Seal glyph={STATION_GLYPH[station]} tone="muted" size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="text-[13.5px] font-semibold text-ink">{STATION_LABELS[station]} idle</div>
+          <div className="text-[11.5px] leading-snug text-ink-3">{idleHint}</div>
+        </div>
+        {capacity > 1 && (
+          <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">0/{capacity}</span>
+        )}
+      </Panel>
     );
   }
 
-  const pct = jobProgress(job, now) * 100;
+  const pct = jobProgress(job, now);
   const remaining = job.endsAt - now;
 
   return (
-    <div data-tutorial={`job-${station}`} className="dao-scroll-panel rounded-xl border-[#cfa85f]/55 px-4 py-3.5">
-      <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
+    <Panel padding="sm" data-tutorial={`job-${station}`}>
+      <div className="flex items-center gap-3">
+        <Seal glyph={STATION_GLYPH[station]} tone="gold" size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">
             {STATION_LABELS[station]}
-          </p>
-          <p className="truncate text-sm font-semibold text-[#221d18]">{job.label}</p>
+          </div>
+          <div className="truncate text-[14px] font-bold leading-tight text-ink">{job.label}</div>
         </div>
-        <span className="flex shrink-0 items-center gap-1 font-mono text-xs font-semibold tabular-nums text-[#1b7a58]">
-          <Clock className="h-3.5 w-3.5" />
+        <span className="shrink-0 text-[15px] font-bold tabular-nums text-jade">
           {remaining > 0 ? formatDuration(remaining) : "Done"}
         </span>
       </div>
-      <div className="dao-progress-track mt-2.5 h-2 w-full overflow-hidden rounded-full">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#419e73] to-[#d39a32] transition-[width] duration-200 ease-out"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="text-[11px] text-[#5c5243]">
-          {job.focused ? "Focused bonus applied" : "Runs on its own, even offline"}
+      <ProgressBar className="mt-2.5" value={pct} label={`${job.label} progress`} />
+      <div className="mt-2 flex min-h-[44px] items-center justify-between gap-2">
+        <span className="min-w-0 text-[11.5px] text-ink-3">
+          {job.focused ? (
+            <span className="font-semibold text-jade">Focused · +{bonusPct}% speed</span>
+          ) : (
+            "Runs on its own, even offline"
+          )}
         </span>
-        {job.focused ? (
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#1b7a58]">
-            <CheckCircle2 className="h-3.5 w-3.5" /> +{bonusPct}% speed
-          </span>
-        ) : (
-          <button
-            type="button"
+        {!job.focused && (
+          <Button
+            variant="gold"
+            size="sm"
             disabled={remaining <= 1000}
             data-tutorial={`job-focus-${station}`}
             onClick={() => onFocus(station)}
-            className="btn-fate-mystic flex min-h-[36px] items-center gap-1 rounded-xl border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70] disabled:opacity-45"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            Focus (+{bonusPct}% speed)
-          </button>
+            Focus +{bonusPct}%
+          </Button>
         )}
       </div>
       {capacity > 1 && (
-        <div className="mt-2 border-t border-[#9b8056]/22 pt-2 text-[11px] text-[#5c5243]">
-          <div className="flex items-center justify-between">
-            <span className="font-semibold text-[#7c4d08]">
+        <div className="mt-1 border-t border-[color:var(--hairline)] pt-2">
+          <div className="flex items-center justify-between text-[11.5px]">
+            <span className="font-semibold text-ink-2">
               Queue {queued.length + 1}/{capacity}
             </span>
-            <span>
-              {queued.length + 1 < capacity
-                ? "Add more below: they start one after another"
-                : "Queue full"}
-            </span>
+            <span className="text-ink-3">{queued.length + 1 < capacity ? "Add more below" : "Queue full"}</span>
           </div>
-          {queued.map((q) => (
-            <div key={q.id} className="mt-1 flex items-center justify-between gap-2">
-              <span className="truncate">⏳ {q.label}</span>
-              <span className="shrink-0 font-mono tabular-nums">
-                ready in {formatDuration(q.endsAt - now)}
-              </span>
-            </div>
-          ))}
+          {queued.length > 0 && (
+            <ul className="mt-1 divide-y divide-[color:var(--hairline)]">
+              {queued.map((q, i) => (
+                <li key={q.id} className="anim-stagger flex items-center gap-2 py-1.5 text-[12px]" style={{ ["--i" as string]: i }}>
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper-4 text-[10.5px] font-bold tabular-nums text-ink-3">
+                    {i + 2}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-ink">{q.label}</span>
+                  <span className="shrink-0 tabular-nums text-ink-3">in {formatDuration(q.endsAt - now)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
-    </div>
+    </Panel>
   );
 };
 
@@ -146,7 +156,8 @@ export const ActiveJobsStrip: React.FC<{
             onClick={() => onOpen(job.station)}
             className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(60,40,15,0.12)]"
           >
-            <span className="w-[42%] shrink-0 truncate text-[12px] font-semibold text-ink">
+            <Seal glyph={STATION_GLYPH[job.station]} tone={job.startedAt > now ? "muted" : "gold"} size={22} />
+            <span className="w-[38%] shrink-0 truncate text-[12px] font-semibold text-ink">
               {job.startedAt > now ? `Queued · ${job.label}` : job.label}
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-2/15">

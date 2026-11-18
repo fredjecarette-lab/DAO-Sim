@@ -1,0 +1,944 @@
+import React, { useState } from "react";
+import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
+import {
+  COMPANION_GIFT_CATALOG,
+  CROPS,
+  REALM_TARGETS,
+  TailoredGiftKey,
+  getCompanionArrivalInfo,
+  getCompanionCourtingProfile,
+  getCompanionLine,
+  getCompanionMilestones,
+  getCompanionRecruitSteps,
+} from "../../data/gameData";
+import { MAIDEN_QUESTLINES } from "../../data/skillsAndQuests";
+import { getCompanionBondQuest } from "../../data/storyQuests";
+import { DAILY_GIFT_LIMIT } from "../../game/engine";
+import {
+  RESOURCES,
+  SCROLL_RECIPES,
+  computeCompanionGearStats,
+  getEffectiveGearStats,
+  isCompanionFavoredGear,
+} from "../../data/craftingData";
+import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
+import type {
+  AlignmentInfo,
+  Companion,
+  CropKey,
+  EquipSlot,
+  GameState,
+  MilestoneSceneDef,
+  ResourceKey,
+  ScrollKey,
+} from "../../types/game";
+import {
+  Button,
+  EmptyState,
+  FadeSwitch,
+  InkIcon,
+  ItemIcon,
+  Panel,
+  ProgressBar,
+  RibbonTabs,
+  ScrollHeader,
+  Seal,
+  Sheet,
+  Stagger,
+  StatTile,
+  cx,
+} from "../ui";
+import { rarityColor, wornByMap } from "../character/gear";
+import {
+  Collapse,
+  GiftTile,
+  InfoRow,
+  Portrait,
+  ReqChip,
+  getMilestoneGaps,
+  giftCount,
+  herbReqsMet,
+  isMilestoneMet,
+} from "./shared";
+
+export type CompanionPageTab = "stats" | "gifts" | "quests" | "gear" | "history";
+
+export interface CompanionPageProps {
+  c: Companion;
+  gameState: GameState;
+  alignment: AlignmentInfo;
+  compMap: Map<string, Companion>;
+  realmIndex: number;
+  stones: number;
+  herbs: Record<CropKey, number>;
+  playerPower: number;
+  qiPillCount: number;
+  incenseCount: number;
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  domainBenefitCooldowns: Record<string, number>;
+  maidenQuests: Record<string, number>;
+  now: number;
+  isActiveChat: boolean;
+  tab: CompanionPageTab;
+  onTab: (tab: CompanionPageTab) => void;
+  onBack: () => void;
+  onOpenChat: (companionId: string) => void;
+  onGiftPill: (companionId: string) => void;
+  onUseIncense: (companionId: string) => void;
+  onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
+  onKissCompanion: (companionId: string) => void;
+  onFadeToBlackTryst: (companionId: string) => void;
+  onAdvanceRecruitQuest: (companionId: string) => void;
+  onReapDomainBenefit: (realmId: string) => void;
+  onAdvanceMaidenQuest: (companionId: string) => void;
+  onAdvanceCompanionBondQuest?: (companionId: string) => void;
+  onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+  onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
+  onToggleFavoriteCompanion?: (companionId: string) => void;
+  onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
+}
+
+const COMP_SLOTS: EquipSlot[] = ["weapon", "armor", "treasure"];
+const COMP_SLOT_LABEL: Record<EquipSlot, string> = { weapon: "Weapon", armor: "Robe", treasure: "Relic" };
+const SLOT_ICON = { weapon: "weapon", armor: "robe", treasure: "treasure" } as const;
+
+/** A companion's own page: header with Talk, then Stats / Gifts / Quests / Gear / History tabs. */
+export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
+  const { c, gameState, alignment, compMap, realmStatus, stones, herbs, playerPower, qiPillCount, incenseCount } = p;
+  const [gearSlot, setGearSlot] = useState<EquipSlot | null>(null);
+
+  const court = getCompanionCourtingProfile(c, gameState);
+  const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
+  const rStatus = realmStatus[c.homeRealmId];
+  const domainOpen = rStatus === "allied" || rStatus === "dominated";
+  const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);
+  const canTalk = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && domainOpen);
+  const isFavorite = gameState.favoriteCompanionId === c.id;
+  const arrivalInfo = getCompanionArrivalInfo(c, gameState.buildings, p.realmIndex, realmStatus);
+  const affLabel = c.gender === "male" ? "Brotherhood" : "Affection";
+  const affShort = c.gender === "male" ? "Brotherhood" : "Aff";
+
+  /* ---------- recruitment (gate visitors) */
+  const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
+  const recruitStepIdx = gameState.recruitProgress[c.id] ?? 0;
+  const currentRecruitStep = recruitSteps[recruitStepIdx];
+  const recruitReqs: { label: string; met: boolean }[] = [];
+  if (currentRecruitStep) {
+    if (currentRecruitStep.reqStones)
+      recruitReqs.push({ label: `${currentRecruitStep.reqStones} Stones`, met: stones >= currentRecruitStep.reqStones });
+    if (currentRecruitStep.reqPower)
+      recruitReqs.push({ label: `${currentRecruitStep.reqPower} Power`, met: playerPower >= currentRecruitStep.reqPower });
+    if (currentRecruitStep.reqPills)
+      recruitReqs.push({ label: `${currentRecruitStep.reqPills} Qi Pill`, met: qiPillCount >= currentRecruitStep.reqPills });
+    (Object.entries(currentRecruitStep.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
+      recruitReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+    );
+  }
+  const canAdvanceRecruit = currentRecruitStep
+    ? (currentRecruitStep.reqStones === undefined || stones >= currentRecruitStep.reqStones) &&
+      (currentRecruitStep.reqPower === undefined || playerPower >= currentRecruitStep.reqPower) &&
+      (currentRecruitStep.reqPills === undefined || qiPillCount >= currentRecruitStep.reqPills) &&
+      herbReqsMet(currentRecruitStep.reqHerbs, herbs)
+    : false;
+
+  /* ---------- realm maiden questline */
+  const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);
+  const questStage = p.maidenQuests[c.id] ?? 0;
+  const activeQuestStep = questDef && questStage < 3 ? questDef.steps[questStage] : null;
+  const maidenReqs: { label: string; met: boolean }[] = [];
+  if (activeQuestStep) {
+    maidenReqs.push({ label: `Aff ${activeQuestStep.reqAffection}`, met: c.affection >= activeQuestStep.reqAffection });
+    if (activeQuestStep.reqStones)
+      maidenReqs.push({ label: `${activeQuestStep.reqStones} Stones`, met: stones >= activeQuestStep.reqStones });
+    if (activeQuestStep.reqIncense)
+      maidenReqs.push({ label: `${activeQuestStep.reqIncense} Incense`, met: incenseCount >= activeQuestStep.reqIncense });
+    if (activeQuestStep.reqPower)
+      maidenReqs.push({ label: `${activeQuestStep.reqPower} Power`, met: playerPower >= activeQuestStep.reqPower });
+    (Object.entries(activeQuestStep.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
+      maidenReqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+    );
+  }
+  const canAffordQuest = activeQuestStep
+    ? c.affection >= activeQuestStep.reqAffection &&
+      (activeQuestStep.reqStones === undefined || stones >= activeQuestStep.reqStones) &&
+      (activeQuestStep.reqIncense === undefined || incenseCount >= activeQuestStep.reqIncense) &&
+      (activeQuestStep.reqPower === undefined || playerPower >= activeQuestStep.reqPower) &&
+      herbReqsMet(activeQuestStep.reqHerbs, herbs)
+    : false;
+
+  /* ---------- personal bond questline */
+  const bondStage = gameState.companionQuests?.[c.id] ?? 0;
+  const personalBondQuest = c.recruited && !c.staysInDomain ? getCompanionBondQuest(c, gameState) : null;
+  const hasAnyQuest =
+    (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep)) ||
+    Boolean(c.staysInDomain && questDef) ||
+    Boolean(personalBondQuest && p.onAdvanceCompanionBondQuest && bondStage < personalBondQuest.steps.length);
+
+  /* ---------- bond scenes */
+  const milestones = getCompanionMilestones(c);
+  const done = milestones.filter((m) => (c.completedMilestones ?? []).includes(m.id));
+  const pending = milestones.filter(
+    (m) => !(c.completedMilestones ?? []).includes(m.id) && !(m.elevationRank && c.formalRank)
+  );
+  const nextScene = pending.find((m) => isMilestoneMet(m, c, gameState, alignment)) ?? pending[0] ?? null;
+  const milestoneReady = pending.some((m) => isMilestoneMet(m, c, gameState, alignment));
+
+  const showGearTab = c.recruited && !c.staysInDomain && Boolean(p.onEquipCompanionGear);
+
+  const tabs: { id: CompanionPageTab; label: string; badge?: boolean }[] = [
+    { id: "stats", label: "Stats" },
+    { id: "gifts", label: "Gifts" },
+    { id: "quests", label: "Quests", badge: hasAnyQuest },
+    ...(showGearTab ? [{ id: "gear" as const, label: "Gear" }] : []),
+    { id: "history", label: "History", badge: canTalk && milestoneReady },
+  ];
+  const tab = !showGearTab && p.tab === "gear" ? "stats" : p.tab;
+  const tabIndex = tabs.findIndex((t) => t.id === tab);
+
+  const likeNames = c.likes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const dislikeNames = c.dislikes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const sparkPartner = c.interRomance ? compMap.get(c.interRomance.partnerId)?.name : null;
+
+  /* ================================================================ tabs */
+
+  const notJoined = (
+    <Panel>
+      {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived ? (
+        <EmptyState glyph="待" title="Not arrived yet" body={arrivalInfo.requirementHint} />
+      ) : !c.recruited && !c.staysInDomain ? (
+        <EmptyState
+          glyph="緣"
+          title="Not recruited yet"
+          body={`Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
+          action={
+            <Button variant="primary" size="sm" onClick={() => p.onTab("quests")}>
+              Open quests
+            </Button>
+          }
+        />
+      ) : (
+        <EmptyState glyph="域" title="Domain not open" body={c.recruitHint} />
+      )}
+    </Panel>
+  );
+
+  const statsTab = !canTalk ? (
+    <Panel>
+      <EmptyState
+        glyph="緣"
+        title="No bond yet"
+        body={`${c.name}'s bond stats appear once ${c.gender === "male" ? "he joins" : "she joins"} your sect or you open ${
+          c.gender === "male" ? "his" : "her"
+        } domain.`}
+        action={
+          <Button variant="ghost" size="sm" onClick={() => p.onTab("quests")}>
+            See quests
+          </Button>
+        }
+      />
+    </Panel>
+  ) : (
+    <div className="space-y-3">
+      <Panel>
+        <ScrollHeader title="Bond" />
+        {c.gender === "male" && (
+          <p className="mb-3 text-[12.5px] text-ink-2">
+            Sworn skill: <span className="font-semibold text-ink">{c.signatureSkill}</span>
+          </p>
+        )}
+        <div>
+          <div className="mb-1.5 flex items-center justify-between gap-2 text-[11.5px]">
+            <span className="font-semibold text-jade">{c.gender === "male" ? "Honorable" : "Pure"}</span>
+            <span className="tabular-nums text-ink-2">
+              Alignment {c.corruption > 0 ? `+${c.corruption}` : c.corruption}
+            </span>
+            <span className="font-semibold text-vermilion">{c.gender === "male" ? "Ruthless" : "Corrupted"}</span>
+          </div>
+          <div className="relative h-2 rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold),var(--vermilion))] opacity-80">
+            <span
+              aria-hidden="true"
+              className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper-2 bg-ink shadow transition-[left] duration-300 ease-out"
+              style={{ left: `${Math.min(100, Math.max(0, ((c.corruption + 100) / 200) * 100))}%` }}
+            />
+          </div>
+        </div>
+
+        <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
+          {getCompanionLine(c, alignment.type)}
+        </blockquote>
+      </Panel>
+
+      <Panel>
+        <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />
+        <div className="flex items-center gap-2">
+          <Heart className="h-4 w-4 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
+          <ProgressBar value={court.hearts / 10} tone="vermilion" size="sm" label={`${court.hearts} of 10 hearts`} />
+          <span className="shrink-0 text-[12px] font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
+        </div>
+        <p className="mt-2.5 text-[12.5px] leading-relaxed text-ink-2">
+          <strong className="text-ink">
+            {court.archetypeLabel}: {court.dispositionStage}.
+          </strong>{" "}
+          {court.dispositionDesc}
+        </p>
+        <p className="mt-1.5 text-[12px] font-medium text-jade">{court.pacingHint}</p>
+        <ul className="mt-2.5 divide-y divide-[color:var(--hairline)] border-t border-[color:var(--hairline)]">
+          {court.activePerks.map((perk) => (
+            <li
+              key={perk.rank}
+              className={cx(
+                "flex items-center gap-2 py-1.5 text-[12px]",
+                perk.unlocked ? "font-semibold text-jade" : "text-ink-3"
+              )}
+            >
+              {perk.unlocked ? (
+                <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+              )}
+              <span>{perk.label}</span>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    </div>
+  );
+
+  const giftQuota = gameState.companionGiftQuota?.[c.id];
+  const giftsUsedToday = giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
+  const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
+  const mentorReady = p.realmIndex >= 2 || c.awe >= 40;
+  const cooldownSec = Math.max(0, Math.ceil(((p.domainBenefitCooldowns[c.homeRealmId] ?? 0) - p.now) / 1000));
+
+  const giftsTab =
+    !c.recruited && !(c.staysInDomain && domainOpen) ? (
+      notJoined
+    ) : (
+      <div className="space-y-3">
+        {p.onGiftItem && (
+          <Panel>
+            <ScrollHeader
+              title="Gifts"
+              meta={
+                <span className={giftLimitReached ? "text-vermilion" : "text-jade"}>
+                  Today {giftsUsedToday}/{DAILY_GIFT_LIMIT}
+                </span>
+              }
+            />
+            <p className="-mt-1 mb-2 truncate text-[12px] text-ink-3">
+              Loved: <span className="font-semibold text-vermilion">{court.lovedGiftNames.join(", ")}</span>
+            </p>
+            <Stagger className="grid grid-cols-4 gap-1.5">
+              {COMPANION_GIFT_CATALOG.map((item) => {
+                const count = giftCount(item.key, qiPillCount, incenseCount, herbs);
+                const loved = court.lovedGifts.includes(item.key);
+                return (
+                  <GiftTile
+                    key={item.key}
+                    giftKey={item.key}
+                    name={item.shortName}
+                    count={count}
+                    loved={loved}
+                    liked={!loved && court.likedGifts.includes(item.key)}
+                    disabled={count <= 0 || giftLimitReached}
+                    onGive={() => p.onGiftItem?.(c.id, item.key)}
+                  />
+                );
+              })}
+            </Stagger>
+          </Panel>
+        )}
+
+        <Panel>
+          <ScrollHeader title="Time together" />
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              variant="jade"
+              size="sm"
+              disabled={qiPillCount <= 0 || giftLimitReached}
+              onClick={() => p.onGiftPill(c.id)}
+              icon={<Gift className="h-4 w-4" />}
+            >
+              {giftLimitReached ? "Limit reached" : `Qi Pill ×${qiPillCount}`}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={incenseCount <= 0}
+              onClick={() => p.onUseIncense(c.id)}
+              icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
+            >
+              Incense ×{incenseCount}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!mentorReady}
+              onClick={() => p.onMentorCompanion(c.id, "train")}
+              icon={<Shield className="h-4 w-4 text-jade" />}
+            >
+              Train
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!mentorReady}
+              onClick={() => p.onMentorCompanion(c.id, "corrupt")}
+              icon={<Flame className="h-4 w-4 text-vermilion" />}
+            >
+              Corrupt
+            </Button>
+          </div>
+
+          {c.gender === "female" && (
+            <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={!court.kissUnlocked}
+                  title={court.intimacyGateReason}
+                  onClick={() => p.onKissCompanion(c.id)}
+                  icon={<Heart className="h-4 w-4 text-vermilion" />}
+                >
+                  {court.kissUnlocked ? "Kiss Her" : "Kiss (5♥ & Ch. II)"}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={!court.trystUnlocked}
+                  title={court.intimacyGateReason}
+                  onClick={() => p.onFadeToBlackTryst(c.id)}
+                  icon={<Moon className="h-4 w-4 text-[#593b8b]" />}
+                >
+                  {court.trystUnlocked ? "Tryst" : "Tryst (7♥ & Ch. III)"}
+                </Button>
+              </div>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">{court.intimacyGateReason}</p>
+            </div>
+          )}
+
+          {c.staysInDomain && domainOpen && (
+            <Button
+              variant="gold"
+              size="sm"
+              block
+              className="mt-3"
+              disabled={cooldownSec > 0}
+              onClick={() => p.onReapDomainBenefit(c.homeRealmId)}
+              icon={<Sparkles className="h-4 w-4" />}
+            >
+              {cooldownSec > 0 ? `Domain tribute in ${cooldownSec}s` : `Reap ${c.domainBenefitLabel}`}
+            </Button>
+          )}
+        </Panel>
+      </div>
+    );
+
+  const bondQuestPanel = (() => {
+    if (!(c.recruited && !c.staysInDomain && p.onAdvanceCompanionBondQuest)) return null;
+    const bondDef = getCompanionBondQuest(c, gameState);
+    const total = bondDef.steps.length;
+    const step = bondStage < total ? bondDef.steps[bondStage] : null;
+    if (!step) {
+      return (
+        <Panel>
+          <ScrollHeader title={bondDef.title} meta={`${total}/${total}`} />
+          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
+            <Check className="h-4 w-4" /> Personal saga complete
+          </p>
+        </Panel>
+      );
+    }
+    const forgedCount = Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear?.length ?? 0);
+    const reqs: { label: string; met: boolean }[] = [
+      { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
+    ];
+    if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
+    if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
+    if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
+    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Incense`, met: incenseCount >= step.reqIncense });
+    if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
+    if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
+    (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
+      reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+    );
+    (Object.entries(step.reqResources ?? {}) as [ResourceKey, number][]).forEach(([k, amt]) =>
+      reqs.push({ label: `${amt} ${RESOURCES[k].name}`, met: (gameState.resources?.[k] ?? 0) >= amt })
+    );
+    (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, amt]) => {
+      const sDef = SCROLL_RECIPES.find((sr) => sr.key === k);
+      reqs.push({ label: `${amt} ${sDef?.name ?? k}`, met: (gameState.scrolls?.[k] ?? 0) >= amt });
+    });
+    const canComplete = reqs.every((r) => r.met);
+    return (
+      <Panel>
+        <ScrollHeader title={bondDef.title} meta={`${bondStage}/${total}`} />
+        <ProgressBar value={bondStage / total} tone="gold" size="sm" label={`Chapter ${bondStage} of ${total}`} />
+        <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{step.title}</h4>
+        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{step.storyPrompt}</p>
+        <div className="mt-2 flex flex-wrap gap-1">
+          {reqs.map((r) => (
+            <ReqChip key={r.label} {...r} />
+          ))}
+        </div>
+        <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">
+          Reward: +{step.rewardInsight} Insight · +{step.rewardStones} Stones · +{step.affGain} {affShort} · +
+          {step.trustGain} Trust
+        </p>
+        <Button
+          variant="gold"
+          size="md"
+          block
+          className="mt-3"
+          disabled={!canComplete}
+          onClick={() => p.onAdvanceCompanionBondQuest?.(c.id)}
+        >
+          {canComplete ? `Complete Chapter ${bondStage + 1}/${total}` : "Requirements not met"}
+        </Button>
+      </Panel>
+    );
+  })();
+
+  const questsTab = (
+    <div className="space-y-3">
+      {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
+        <Panel>
+          <EmptyState glyph="待" title="Not arrived yet" body={arrivalInfo.requirementHint} />
+        </Panel>
+      )}
+
+      {!c.recruited && !c.staysInDomain && arrivalInfo.arrived && currentRecruitStep && (
+        <Panel animate>
+          <ScrollHeader title="Gate questline" meta={`Step ${recruitStepIdx + 1}/${recruitSteps.length}`} />
+          <ol className="space-y-0">
+            {recruitSteps.map((step, i) => {
+              const state = i < recruitStepIdx ? "done" : i === recruitStepIdx ? "current" : "todo";
+              return (
+                <li key={i} className="relative flex gap-3 pb-3 last:pb-0">
+                  {i < recruitSteps.length - 1 && (
+                    <span aria-hidden="true" className="absolute left-[13px] top-7 bottom-0 w-px bg-ink-2/25" />
+                  )}
+                  <Seal
+                    glyph={state === "done" ? "成" : String(i + 1)}
+                    tone={state === "done" ? "jade" : state === "current" ? "vermilion" : "muted"}
+                    size={27}
+                    className={state === "current" ? "" : "opacity-90"}
+                  />
+                  <div className="min-w-0 flex-1 pt-0.5">
+                    <div
+                      className={cx(
+                        "font-heading text-[14.5px] font-bold leading-snug",
+                        state === "current" ? "text-ink" : "text-ink-3"
+                      )}
+                    >
+                      {step.title}
+                    </div>
+                    {state === "current" && (
+                      <>
+                        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{step.desc}</p>
+                        {step.dialogueLine && (
+                          <p className="mt-2 border-l-2 border-gold/60 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
+                            {step.dialogueLine}
+                          </p>
+                        )}
+                        {recruitReqs.length > 0 && (
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            {recruitReqs.map((r) => (
+                              <ReqChip key={r.label} {...r} />
+                            ))}
+                          </div>
+                        )}
+                        <Button
+                          variant="primary"
+                          size="md"
+                          block
+                          className="mt-3"
+                          disabled={!canAdvanceRecruit}
+                          data-tutorial={`companion-recruit-${c.id}`}
+                          onClick={() => p.onAdvanceRecruitQuest(c.id)}
+                        >
+                          {recruitStepIdx + 1 >= recruitSteps.length ? "Seal Sect Oath & Recruit" : "Complete Step 1"}
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </Panel>
+      )}
+
+      {c.staysInDomain && questDef && (
+        <Panel>
+          <ScrollHeader title={questDef.title} meta={`${questStage}/3`} />
+          <ProgressBar value={questStage / 3} tone="violet" size="sm" label={`Stage ${questStage} of 3`} />
+          {!domainOpen ? (
+            <p className="mt-3 text-[12.5px] leading-relaxed text-ink-2">
+              Support or Dominate <strong className="text-ink">{homeRealm?.name}</strong> in Expeditions first to
+              unlock her 3-stage invitation questline.
+            </p>
+          ) : activeQuestStep ? (
+            <>
+              <h4 className="mt-3 font-heading text-[15px] font-bold text-ink">{activeQuestStep.title}</h4>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{activeQuestStep.desc}</p>
+              <div className="mt-2 flex flex-wrap gap-1">
+                {maidenReqs.map((r) => (
+                  <ReqChip key={r.label} {...r} />
+                ))}
+              </div>
+              <p className="mt-2 text-[11.5px] font-medium text-jade">Reward: {activeQuestStep.rewardText}</p>
+              <Button
+                variant="primary"
+                size="md"
+                block
+                className="mt-3"
+                disabled={!canAffordQuest}
+                onClick={() => p.onAdvanceMaidenQuest(c.id)}
+              >
+                {canAffordQuest ? `Complete Stage ${questStage + 1}/3` : "Requirements not met"}
+              </Button>
+            </>
+          ) : (
+            <p className="mt-3 flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
+              <Check className="h-4 w-4" /> Questline complete
+            </p>
+          )}
+        </Panel>
+      )}
+
+      {bondQuestPanel}
+
+      {!hasAnyQuest && (arrivalInfo.arrived || c.recruited || c.staysInDomain) && !(c.staysInDomain && questDef) && !bondQuestPanel && (
+        <Panel>
+          <EmptyState glyph="閒" title="No open quests" body={`No open quests with ${c.name} right now.`} />
+        </Panel>
+      )}
+    </div>
+  );
+
+  /* ---------- gear */
+  const worn = wornByMap(gameState);
+  const gearSlots = gameState.companionGear?.[c.id] ?? {};
+  const gearBonuses = computeCompanionGearStats(c, gameState.companionGear ?? {}, gameState.inventoryGear ?? []);
+  const gearTab = (
+    <Panel>
+      <ScrollHeader
+        title="Gear"
+        meta={
+          <span className="text-jade">
+            +{gearBonuses.power} Pwr{gearBonuses.favoredCount > 0 ? ` · ${gearBonuses.favoredCount} favored` : ""}
+          </span>
+        }
+      />
+      <div className="grid grid-cols-3 gap-2">
+        {COMP_SLOTS.map((slot) => {
+          const uid = gearSlots[slot];
+          const item = uid ? (gameState.inventoryGear ?? []).find((g) => g.uid === uid) ?? null : null;
+          const fav = item ? isCompanionFavoredGear(c, item) : false;
+          return (
+            <button
+              key={slot}
+              type="button"
+              onClick={() => setGearSlot(slot)}
+              aria-label={`${c.name} ${COMP_SLOT_LABEL[slot]}: ${item ? item.name : "empty"}`}
+              className={cx(
+                "pressable flex min-w-0 flex-col items-center rounded-lg p-1.5 text-center",
+                item ? "bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70"
+              )}
+            >
+              {item ? (
+                <ItemIcon
+                  kind="gear"
+                  itemKey={slot}
+                  edgeColor={rarityColor(item)}
+                  marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favored" /> : undefined}
+                />
+              ) : (
+                <span className="grid aspect-square w-full place-items-center">
+                  <InkIcon name={SLOT_ICON[slot]} size={26} className="text-ink-3" />
+                </span>
+              )}
+              <span className={cx("mt-1 w-full truncate text-[11px] font-semibold", item ? "text-ink" : "text-ink-3")}>
+                {item ? item.name : `+ ${COMP_SLOT_LABEL[slot]}`}
+              </span>
+              {item && (
+                <span className="text-[10.5px] font-semibold tabular-nums text-jade">
+                  +{getEffectiveGearStats(item).power} Pwr
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits her style: +15% bonus.</p>
+    </Panel>
+  );
+
+  const gearCandidates = gearSlot
+    ? (gameState.inventoryGear ?? [])
+        .filter((g) => g.slot === gearSlot)
+        .sort((a, b) => getEffectiveGearStats(b).power - getEffectiveGearStats(a).power)
+    : [];
+
+  /* ---------- history */
+  const historyTab = (
+    <div className="space-y-3">
+      <Panel>
+        <ScrollHeader title="Bond scenes" meta={`${done.length}/${milestones.length}`} />
+        {nextScene && canTalk && (
+          <div className="rounded-md bg-paper-4 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">
+              Next · Stage {nextScene.stageNum}/{milestones.length}
+            </div>
+            <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{nextScene.title}</div>
+            {isMilestoneMet(nextScene, c, gameState, alignment) ? (
+              p.onTriggerMilestone && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  block
+                  className="mt-2.5"
+                  onClick={() => p.onTriggerMilestone?.(c.id, nextScene)}
+                >
+                  {nextScene.elevationRank ? `View Scene & Crown ${nextScene.elevationRank}` : "View Scene"}
+                </Button>
+              )
+            ) : (
+              <div className="mt-2 flex flex-wrap gap-1">
+                {getMilestoneGaps(nextScene, c, gameState, alignment).map((g) => (
+                  <ReqChip key={g} label={g} met={false} />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        {done.length > 0 && (
+          <ul className="mt-1 divide-y divide-[color:var(--hairline)]">
+            {done.map((ms) => (
+              <li key={ms.id} className="flex items-center gap-2 py-1">
+                <Check className="h-4 w-4 shrink-0 text-jade" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">{ms.title}</span>
+                {p.onReplayMilestone && (
+                  <Button variant="quiet" size="sm" onClick={() => p.onReplayMilestone?.(c.id, ms)}>
+                    Replay
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {!nextScene && done.length === milestones.length && milestones.length > 0 && (
+          <p className="mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-jade">
+            <Crown className="h-4 w-4" /> Every bond scene unlocked.
+          </p>
+        )}
+        {done.length === 0 && !(nextScene && canTalk) && (
+          <p className="text-[12.5px] text-ink-3">Bond scenes unlock once you can talk with {c.name}.</p>
+        )}
+        <p className="mt-2 text-[11.5px] tabular-nums text-ink-3">
+          {(gameState.chatHistory[c.id] ?? []).length} messages exchanged
+        </p>
+      </Panel>
+
+      <Panel>
+        <Collapse title={`About ${c.name}`}>
+          <div className="divide-y divide-[color:var(--hairline)]">
+            <InfoRow label="Story">{c.bio}</InfoRow>
+            {c.personalityTags && c.personalityTags.length > 0 && (
+              <InfoRow label="Temperament" tone="text-[#593b8b]">
+                {c.personalityTags.join(" · ")}
+              </InfoRow>
+            )}
+            {c.backstory && <InfoRow label="Origin">{c.backstory}</InfoRow>}
+            {c.favoriteThings && c.favoriteThings.length > 0 && (
+              <InfoRow label="Favorites" tone="text-jade">
+                {c.favoriteThings.join(" · ")}
+              </InfoRow>
+            )}
+            {c.petPeeves && c.petPeeves.length > 0 && (
+              <InfoRow label="Pet peeves" tone="text-vermilion">
+                {c.petPeeves.join(" · ")}
+              </InfoRow>
+            )}
+            {c.spicyQuirk && (
+              <InfoRow label="Intimate quirk" tone="text-[#593b8b]">
+                <span className="italic">{c.spicyQuirk}</span>
+              </InfoRow>
+            )}
+            {likeNames && (
+              <InfoRow label="Allies" tone="text-jade">
+                {likeNames}
+              </InfoRow>
+            )}
+            {dislikeNames && (
+              <InfoRow label="Rivals" tone="text-vermilion">
+                {dislikeNames}
+              </InfoRow>
+            )}
+            {sparkPartner && c.interRomance && c.gender === "female" && (
+              <InfoRow label={`Pillow-sister bond · ${sparkPartner}`} tone="text-[#593b8b]">
+                {c.interRomance.note}
+              </InfoRow>
+            )}
+          </div>
+        </Collapse>
+      </Panel>
+    </div>
+  );
+
+  const body =
+    tab === "stats"
+      ? statsTab
+      : tab === "gifts"
+      ? giftsTab
+      : tab === "quests"
+      ? questsTab
+      : tab === "gear"
+      ? gearTab
+      : historyTab;
+
+  return (
+    <div className="space-y-3">
+      <Button variant="quiet" size="sm" onClick={p.onBack} className="-ml-1 text-ink-2" icon={<InkIcon name="back" size={18} />}>
+        All companions
+      </Button>
+
+      <Panel animate padding="none" className={cx(p.isActiveChat && "ring-2 ring-vermilion/55")}>
+        <div className="flex gap-3.5 p-3.5">
+          <Portrait
+            c={c}
+            src={art.portraitUrl}
+            alt={`${c.name} (${art.moodLabel})`}
+            className="h-[128px] w-[96px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_3px_10px_rgba(60,40,15,0.25)]"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start gap-1.5">
+              <h2 className="min-w-0 flex-1 font-heading text-[20px] font-extrabold leading-tight text-ink">{c.name}</h2>
+              {isFavorite && <Seal glyph="后" size={24} label="Crowned Favorite" stamp />}
+            </div>
+            <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
+            <p className="mt-0.5 truncate text-[11.5px] text-ink-3">
+              Lv.{c.level} · {c.combatRole}
+              {c.formalRank ? <span className="font-semibold text-jade"> · {c.formalRank}</span> : null}
+            </p>
+            <div className="mt-2 flex items-center gap-1.5">
+              <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
+              <ProgressBar value={court.hearts / 10} tone="vermilion" size="sm" label={`${court.hearts} of 10 hearts`} />
+              <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
+            </div>
+            <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-ink-2">
+              {court.archetypeLabel}: <span className="font-semibold text-ink">{court.dispositionStage}</span>
+            </p>
+          </div>
+        </div>
+
+        {canTalk && (
+          <>
+            <div className={cx("grid gap-1.5 px-3.5", c.gender === "female" ? "grid-cols-4" : "grid-cols-3")}>
+              <StatTile label={affLabel} value={c.affection} tone="vermilion" />
+              <StatTile label="Trust" value={c.trust} tone="jade" />
+              <StatTile label="Awe" value={c.awe} tone="gold" />
+              {c.gender === "female" && <StatTile label="Jealousy" value={c.jealousy} />}
+            </div>
+            <div className="flex gap-2 p-3.5">
+              <Button
+                variant="primary"
+                size="md"
+                className="flex-1"
+                data-tutorial={`companion-talk-${c.id}`}
+                onClick={() => p.onOpenChat(c.id)}
+                icon={<MessageSquare className="h-4 w-4" />}
+              >
+                {c.staysInDomain ? "Visit & Talk" : "Talk"}
+                {milestoneReady && (
+                  <span className="rounded-full bg-[#fff3e4] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
+                )}
+              </Button>
+              {c.gender === "female" && p.onToggleFavoriteCompanion && (
+                <Button
+                  variant={isFavorite ? "gold" : "ghost"}
+                  size="md"
+                  onClick={() => p.onToggleFavoriteCompanion?.(c.id)}
+                  title="Crown as your First Favorite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
+                  aria-pressed={isFavorite}
+                  icon={<Crown className="h-4 w-4" />}
+                >
+                  {isFavorite ? "Crowned" : "Crown"}
+                </Button>
+              )}
+            </div>
+          </>
+        )}
+        {!canTalk && <div className="h-0.5" />}
+      </Panel>
+
+      <RibbonTabs<CompanionPageTab>
+        tabs={tabs}
+        value={tab}
+        onChange={p.onTab}
+        label={`${c.name} pages`}
+      />
+
+      <FadeSwitch switchKey={tab} index={tabIndex}>
+        {body}
+      </FadeSwitch>
+
+      <Sheet
+        open={gearSlot !== null}
+        onClose={() => setGearSlot(null)}
+        title={gearSlot ? `${COMP_SLOT_LABEL[gearSlot]} for ${c.name}` : ""}
+        subtitle="Favored gear (愛) gives +15%"
+      >
+        {gearSlot &&
+          (gearCandidates.length === 0 ? (
+            <EmptyState
+              glyph="鍛"
+              title={`No ${COMP_SLOT_LABEL[gearSlot].toLowerCase()} yet`}
+              body="Forge gear at the Artifact Forge or win it in the Secret Groves."
+            />
+          ) : (
+            <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+              {gearCandidates.map((g) => {
+                const mine = gearSlots[gearSlot] === g.uid;
+                const holder = worn.get(g.uid);
+                const fav = isCompanionFavoredGear(c, g);
+                return (
+                  <li key={g.uid} className="flex items-center gap-2.5 py-2">
+                    <ItemIcon
+                      kind="gear"
+                      itemKey={g.slot}
+                      size={44}
+                      edgeColor={rarityColor(g)}
+                      marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favored" /> : undefined}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[13px] font-semibold text-ink">
+                        {g.name}
+                        {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
+                      </div>
+                      <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
+                        {g.rarity} · +{getEffectiveGearStats(g).power} Pwr
+                        {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
+                      </div>
+                    </div>
+                    {mine ? (
+                      <Button variant="ghost" size="sm" onClick={() => p.onEquipCompanionGear?.(c.id, gearSlot, null)}>
+                        Unequip
+                      </Button>
+                    ) : (
+                      <Button variant="jade" size="sm" onClick={() => p.onEquipCompanionGear?.(c.id, gearSlot, g.uid)}>
+                        Equip
+                      </Button>
+                    )}
+                  </li>
+                );
+              })}
+            </Stagger>
+          ))}
+      </Sheet>
+    </div>
+  );
+};

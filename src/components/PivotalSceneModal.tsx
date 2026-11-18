@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { X, Moon, Sparkles, Heart, Crown, Eye, EyeOff } from "lucide-react";
+import { Moon, Sparkles, Heart, Crown, Eye, EyeOff } from "lucide-react";
+import { Button, InkIcon } from "./ui";
+import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { PivotalSceneData } from "../data/companionIllustrations";
 import { DaoImg } from "./DaoImg";
 
@@ -18,23 +20,40 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
     setShowPortraits(true);
   }, [scene?.id]);
 
-  if (!scene) return null;
+  // Keep the last scene while the dialog animates out.
+  const lastRef = React.useRef<PivotalSceneData | null>(scene);
+  if (scene) lastRef.current = scene;
+  const sc = scene ?? lastRef.current;
+  if (!sc) return null;
+  return <PivotalSceneBody scene={sc} open={Boolean(scene)} onClose={onClose} showPortraits={showPortraits} setShowPortraits={setShowPortraits} />;
+};
 
+const PivotalSceneBody: React.FC<{
+  scene: PivotalSceneData;
+  open: boolean;
+  onClose: () => void;
+  showPortraits: boolean;
+  setShowPortraits: React.Dispatch<React.SetStateAction<boolean>>;
+}> = ({ scene, open, onClose, showPortraits, setShowPortraits }) => {
   const isEventCg = Boolean(scene.isFullEventCg);
   const hasPortraits = Boolean(scene.protagonistPortrait || scene.companionPortrait);
 
+  const KindIcon =
+    scene.kind === "tryst" ? Moon : scene.kind === "kiss" ? Heart : scene.kind === "elevation" ? Crown : Sparkles;
+
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-[#14100d]/90 p-3 sm:p-6"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="pivotal-scene-title"
-    >
-      <div className="anim-scroll-unroll relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#b69a68] bg-[#faf5ea] shadow-2xl">
-        {/* Top Illustrated Scenic Stage */}
+    <ParchmentDialog
+      open={open}
+      onClose={onClose}
+      placement="center"
+      width="lg"
+      z={60}
+      bare
+      title={scene.title}
+      hero={
         <div
           className={`relative w-full overflow-hidden bg-[#1e1813] ${
-            isEventCg ? "aspect-[16/9] max-h-[54dvh]" : "h-72 sm:h-96"
+            isEventCg ? "aspect-[16/9] max-h-[54dvh]" : "h-64 sm:h-96"
           }`}
         >
           <DaoImg
@@ -70,7 +89,7 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
             >
               {scene.protagonistPortrait && (
                 <div
-                  className={`relative overflow-hidden rounded-t-xl border-2 border-[#d4b475] bg-[#1e1813] shadow-2xl ${
+                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#1e1813] shadow-2xl ${
                     isEventCg
                       ? "h-28 w-20 opacity-95 sm:h-40 sm:w-28"
                       : "h-52 w-36 sm:h-68 sm:w-48"
@@ -94,7 +113,7 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
 
               {scene.companionPortrait && (
                 <div
-                  className={`relative overflow-hidden rounded-t-xl border-2 border-[#e0b86c] bg-[#1e1813] shadow-2xl ${
+                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#1e1813] shadow-2xl ${
                     isEventCg
                       ? "h-32 w-24 sm:h-44 sm:w-32"
                       : "h-56 w-40 sm:h-72 sm:w-52"
@@ -119,25 +138,25 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
           )}
 
           {/* Cinnabar Calligraphic Seal Stamp */}
-          <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-            <div className="rounded border-2 border-[#c23b4a] bg-[#9e2433]/90 px-2.5 py-1 text-xs font-bold tracking-wider text-[#fff5f7] shadow">
+          <div className="absolute left-3 right-28 top-3 flex flex-wrap items-center gap-1.5">
+            <span className="anim-seal-stamp relative rounded-[4px] bg-vermilion px-2 py-1 font-heading text-[12px] font-bold tracking-wider text-[#fbe9d6] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">
               {scene.sealText}
-            </div>
+            </span>
             {scene.sceneBadge && (
-              <div className="rounded border border-[#e0b86c]/55 bg-[#1a1410]/90 px-2.5 py-1 text-[11px] font-medium text-[#f5d58c]">
+              <span className="rounded-[4px] bg-[#1a1410]/85 px-2 py-1 text-[11px] font-semibold text-gold-2">
                 {scene.sceneBadge}
-              </div>
+              </span>
             )}
           </div>
 
-          <div className="absolute right-4 top-4 flex items-center gap-2">
+          <div className="absolute right-2 top-2 flex items-center gap-1">
             {hasPortraits && (
               <button
                 type="button"
                 onClick={() => setShowPortraits((v) => !v)}
                 aria-label={showPortraits ? "View pure event CG" : "Show character portraits"}
                 title={showPortraits ? "Hide portraits to admire full scene" : "Show portraits"}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#d5c7ad]/45 bg-[#1a1410]/90 px-2.5 text-[11px] font-semibold text-[#f5d58c] hover:bg-[#1a1410]"
+                className="pressable flex h-11 min-w-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#1a1410]/80 px-2.5 text-[11px] font-semibold text-gold-2 hover:bg-[#1a1410]"
               >
                 {showPortraits ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 <span className="hidden sm:inline">{showPortraits ? "Full CG" : "Portraits"}</span>
@@ -147,72 +166,41 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close pivotal scene illustration"
-              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#d5c7ad]/40 bg-[#1a1410]/75 text-[#faf5ea] hover:bg-[#1a1410]"
+              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#1a1410]/80 text-[#f3e6c8] hover:bg-[#1a1410]"
             >
-              <X className="h-4 w-4" />
+              <InkIcon name="close" size={18} />
             </button>
           </div>
 
-          {!isEventCg && (
-            <div className="pointer-events-none absolute bottom-3 left-5 right-5 hidden sm:block">
-              <p className="text-xs font-medium text-[#e8d5b0]">{scene.subtitle}</p>
-            </div>
-          )}
         </div>
 
-        {/* Rice-Paper Narrative Scroll */}
-        <div className="dao-scroll flex-1 overflow-y-auto p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
-              id="pivotal-scene-title"
-              className="text-lg font-semibold text-[#221d18] sm:text-xl"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {scene.title}
-            </h2>
-            <span className="flex items-center gap-1 text-xs font-semibold text-[#9e2433]">
-              {scene.kind === "tryst" ? (
-                <Moon className="h-3.5 w-3.5" />
-              ) : scene.kind === "kiss" ? (
-                <Heart className="h-3.5 w-3.5" />
-              ) : scene.kind === "elevation" ? (
-                <Crown className="h-3.5 w-3.5 text-[#a46a10]" />
-              ) : (
-                <Sparkles className="h-3.5 w-3.5 text-[#1b7a58]" />
-              )}
-              <span>{scene.subtitle}</span>
-            </span>
-          </div>
-
-          <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-[#2e261f]">
-            {scene.narrative}
-          </p>
-
-          {scene.innerThought && (
-            <div className="mt-3.5 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] px-4 py-2.5 text-xs italic text-[#593b8b]">
-              Inner Thought: &ldquo;{scene.innerThought}&rdquo;
-            </div>
+      }
+      footer={
+        <div className="flex items-center justify-between gap-3">
+          {scene.statLine ? (
+            <span className="min-w-0 text-[12px] font-semibold leading-snug tabular-nums text-jade">{scene.statLine}</span>
+          ) : (
+            <span />
           )}
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e2d6be] pt-3.5">
-            {scene.statLine ? (
-              <span className="font-mono text-xs font-medium tabular-nums text-[#1b7a58]">
-                {scene.statLine}
-              </span>
-            ) : (
-              <span />
-            )}
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn-amber-sheen min-h-[42px] rounded-lg border border-[#a46a10] bg-[#221d18] px-5 py-2 text-xs font-semibold text-[#faf5ea] transition-colors hover:bg-[#383028]"
-            >
-              Continue Chronicle
-            </button>
-          </div>
+          <Button variant="primary" size="md" className="shrink-0" onClick={onClose}>
+            Continue Chronicle
+          </Button>
         </div>
-      </div>
-    </div>
+      }
+    >
+      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
+        <KindIcon className="h-3.5 w-3.5 shrink-0" />
+        <span className="truncate">{scene.subtitle}</span>
+      </p>
+      <h2 id="pivotal-scene-title" className="mt-0.5 font-heading text-[19px] font-bold leading-snug text-ink">
+        {scene.title}
+      </h2>
+      <p className="mt-2 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-2">{scene.narrative}</p>
+      {scene.innerThought && (
+        <blockquote className="mt-3 border-l-[3px] border-gold pl-3 font-heading text-[13px] italic leading-relaxed text-[#593b8b]">
+          &ldquo;{scene.innerThought}&rdquo;
+        </blockquote>
+      )}
+    </ParchmentDialog>
   );
 };

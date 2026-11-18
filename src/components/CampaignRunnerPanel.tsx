@@ -1,14 +1,4 @@
-import React from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Shield,
-  Swords,
-  Sparkles,
-  Flag,
-  ArrowRight,
-  X,
-} from "lucide-react";
+import React, { useRef } from "react";
 import {
   CampaignChoiceOutcome,
   CampaignState,
@@ -17,153 +7,117 @@ import {
 } from "../types/game";
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
-import {
-  evaluateCampaignPrep,
-  getCampaignStages,
-} from "../data/worldData";
+import { evaluateCampaignPrep, getCampaignStages } from "../data/worldData";
+import { Button, InkIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
+import { ArtThumb, About, Tag } from "./world/parts";
+import { FRONTIER_ART } from "./world/art";
 
 interface CampaignPrepCardProps {
+  /** Sheet visibility; keep passing the last target while it animates closed. */
+  open: boolean;
   game: GameState;
-  target: RealmTarget;
+  target: RealmTarget | null;
   playerPower: number;
   onCancel: () => void;
   onEmbark: (targetId: string) => void;
 }
 
+/** Campaign preparation checklist, shown as a bottom sheet with one Embark action. */
 export const CampaignPrepCard: React.FC<CampaignPrepCardProps> = ({
+  open,
   game,
   target,
   playerPower,
   onCancel,
   onEmbark,
 }) => {
-  const report = evaluateCampaignPrep(game, target, playerPower);
+  const last = useRef<RealmTarget | null>(null);
+  if (target) last.current = target;
+  const t = target ?? last.current;
+  if (!t) return <Sheet open={false} onClose={onCancel} title="">{null}</Sheet>;
 
+  const report = evaluateCampaignPrep(game, t, playerPower);
+  const ruler = game.companions.find((c) => c.id === t.linkedCompanionId);
   const checks = [
     {
-      label: "Party Combat Power",
-      value: `${playerPower.toLocaleString()} / ${target.recommendedPower.toLocaleString()}`,
+      label: "Power",
+      value: `${playerPower.toLocaleString()} / ${t.recommendedPower.toLocaleString()}`,
       ok: report.powerOk,
-      tip: "Deploy companions, forge gear, or temper meridians.",
+      tip: "Bring allies, forge gear or temper meridians.",
     },
     {
-      label: "Crafted Gear Tier",
-      value:
-        report.highestGearTier > 0
-          ? `Tier ${report.highestGearTier} / Rec Tier ${report.spec.minGearTier}`
-          : `None / Rec Tier ${report.spec.minGearTier}`,
+      label: "Gear tier",
+      value: `${report.highestGearTier > 0 ? `T${report.highestGearTier}` : "None"} / T${report.spec.minGearTier}`,
       ok: report.gearOk,
-      tip: "Forge & equip higher-tier weapons, armor, or treasures.",
+      tip: "Forge and equip higher-tier gear.",
     },
     {
-      label: "Technique Mastery",
-      value: `Lv.${report.masteryLvl} / Rec Lv.${report.spec.minTechMastery}`,
+      label: "Technique mastery",
+      value: `Lv.${report.masteryLvl} / Lv.${report.spec.minTechMastery}`,
       ok: report.techOk,
-      tip: "Cultivate longer or study manuals in the Scripture Tower.",
+      tip: "Cultivate longer or study manuals.",
     },
     {
-      label: "Expedition Supplies",
-      value: `${report.pillsCount}/${report.spec.minPills} Pills · ${report.scrollsCount}/${report.spec.minScrolls} Scrolls`,
+      label: "Supplies",
+      value: `${report.pillsCount}/${report.spec.minPills} pills · ${report.scrollsCount}/${report.spec.minScrolls} scrolls`,
       ok: report.suppliesOk,
-      tip: "Brew Spirit Qi Pills and scribe combat talismans.",
+      tip: "Brew Qi Pills and scribe talismans.",
     },
   ];
+  const tone = report.unpreparedRisk ? "vermilion" : report.score < 4 ? "gold" : "jade";
 
   return (
-    <section className="dao-scroll-panel rounded-2xl p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
-            Expedition Preparation · {target.realmTier}
-          </p>
-          <h3
-            className="text-base font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Campaign for {target.name}
-          </h3>
-          <p className="mt-0.5 text-xs text-[#5c5243]">
-            Objective: Break <strong>{target.enemyName}</strong> ({target.enemyTitle}) &amp; reach{" "}
-            <strong>{target.rulerName}</strong> in 3 stages.
-          </p>
+    <Sheet
+      open={open}
+      onClose={onCancel}
+      title={t.name}
+      subtitle={`Campaign · ${t.realmTier}`}
+      leading={<ArtThumb src={ruler?.portraitUrl ?? FRONTIER_ART} alt="" className="h-11 w-11" imgClassName="object-top" />}
+      footer={
+        <div className="flex gap-2">
+          <Button variant="ghost" onClick={onCancel}>
+            Back
+          </Button>
+          <Button variant="primary" block onClick={() => onEmbark(t.id)} className="flex-1">
+            {report.unpreparedRisk ? "March unprepared" : "Embark"}
+          </Button>
         </div>
-        <button
-          type="button"
-          onClick={onCancel}
-          aria-label="Close preparation panel"
-          className="dao-paper-btn rounded-xl p-1.5 text-[#5c5243] hover:text-[#221d18]"
-        >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
+      }
+    >
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        Break <b className="text-ink">{t.enemyName}</b> ({t.enemyTitle}) and reach <b className="text-ink">{t.rulerName}</b> in
+        three stages.
+      </p>
 
-      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {checks.map((c) => (
-          <div
-            key={c.label}
-            className={`rounded-lg border p-2.5 text-xs ${
-              c.ok
-                ? "border-[#9ecdb9] bg-[#e4f2eb]"
-                : "border-[#deb1b7] bg-[#fae9ec]"
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2 font-semibold">
-              <span className="flex items-center gap-1.5 text-[#221d18]">
-                {c.ok ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#1b7a58]" />
-                ) : (
-                  <AlertTriangle className="h-3.5 w-3.5 text-[#9e2433]" />
-                )}
-                {c.label}
-              </span>
-              <span className="font-mono text-[11px] text-[#221d18]">{c.value}</span>
-            </div>
-            {!c.ok && <p className="mt-1 text-[10.5px] text-[#851c29]">{c.tip}</p>}
-          </div>
-        ))}
-      </div>
-
-      <div
-        className={`mt-3 rounded-lg border px-3 py-2.5 text-xs ${
-          report.unpreparedRisk
-            ? "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-            : report.score < 4
-            ? "border-[#d8c08a] bg-[#f9efdc] text-[#7a4b09]"
-            : "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-        }`}
-      >
-        <div className="font-semibold">
-          Readiness: {report.ratingLabel} ({report.score}/4 Checks Met)
-        </div>
-        <p className="mt-0.5 text-[11px]">{report.riskWarning}</p>
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="dao-paper-btn min-h-[40px] rounded-xl px-4 py-2 text-xs font-semibold text-[#5c5243] hover:text-[#221d18]"
-        >
-          Back
-        </button>
-        <button
-          type="button"
-          onClick={() => onEmbark(target.id)}
-          className={`flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold text-white ${
-            report.unpreparedRisk
-              ? "btn-martial-surge border-[#9e2433] bg-[#9e2433] hover:bg-[#7d1b27]"
-              : "btn-jade-sheen border-[#1b7a58] bg-[#1b7a58] hover:bg-[#156146]"
-          }`}
-        >
-          <Swords className="h-4 w-4" />
-          <span>
-            {report.unpreparedRisk
-              ? "March Unprepared (Ambush Risk!)"
-              : "Embark on Campaign"}
+      <div className="mt-3">
+        <div className="mb-1 flex items-baseline justify-between text-[12px]">
+          <span className={cx("font-bold", tone === "jade" ? "text-jade" : tone === "gold" ? "text-[#8a6418]" : "text-vermilion")}>
+            {report.ratingLabel}
           </span>
-        </button>
+          <span className="tabular-nums text-ink-3">{report.score}/4 ready</span>
+        </div>
+        <ProgressBar value={report.score / 4} tone={tone} label="Readiness" />
       </div>
-    </section>
+
+      <Stagger as="ul" className="mt-3 divide-y divide-[color:var(--hairline)]">
+        {checks.map((c) => (
+          <li key={c.label} className="flex items-start gap-2.5 py-2.5">
+            <Seal glyph={c.ok ? "備" : "缺"} tone={c.ok ? "jade" : "vermilion"} size={24} />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[13px] font-semibold text-ink">{c.label}</span>
+                <span className="text-right text-[12px] font-semibold tabular-nums text-ink-2">{c.value}</span>
+              </div>
+              {!c.ok && <p className="mt-0.5 text-[11.5px] text-vermilion">{c.tip}</p>}
+            </div>
+          </li>
+        ))}
+      </Stagger>
+
+      <p className={cx("mt-1 rounded-md px-3 py-2 text-[12px] leading-snug", report.unpreparedRisk ? "bg-vermilion/10 text-vermilion" : "bg-paper-4 text-ink-2")}>
+        {report.riskWarning}
+      </p>
+    </Sheet>
   );
 };
 
@@ -177,6 +131,13 @@ interface CampaignStageRunnerProps {
   onAbandonCampaign: () => void;
 }
 
+const STAGES = [
+  { glyph: "關", label: "Vanguard Pass" },
+  { glyph: "亂", label: "Inner Crisis" },
+  { glyph: "座", label: "Throne Duel" },
+];
+
+/** Running campaign: stage path of seals, modifiers, the current encounter and its choices. */
 export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
   game,
   campaign,
@@ -187,8 +148,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
   onAbandonCampaign,
 }) => {
   const [stage1, stage2] = getCampaignStages(target);
-  const currentStage =
-    campaign.stageIndex === 0 ? stage1 : campaign.stageIndex === 1 ? stage2 : null;
+  const currentStage = campaign.stageIndex === 0 ? stage1 : campaign.stageIndex === 1 ? stage2 : null;
 
   const canPickChoice = (ch: CampaignChoiceOutcome): { ok: boolean; reason?: string } => {
     if (ch.reqPill && (game.pills?.[ch.reqPill] ?? 0) <= 0) {
@@ -200,159 +160,123 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       return { ok: false, reason: `Needs 1 ${name}` };
     }
     if (ch.reqPowerRatio && playerPower < target.recommendedPower * ch.reqPowerRatio) {
-      return {
-        ok: false,
-        reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Power`,
-      };
+      return { ok: false, reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Power` };
     }
     return { ok: true };
   };
 
   return (
-    <section className="dao-scroll-panel rounded-2xl p-4">
-      {/* Header + 3-stage progress bar */}
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-[#9e2433]">
-            Active Expedition Campaign
-          </span>
-          <h3
-            className="text-base font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {target.name}
-          </h3>
+    <Panel animate>
+      {/* Header */}
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
+            Campaign · Stage {Math.min(3, campaign.stageIndex + 1)} of 3
+          </div>
+          <h3 className="truncate font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
         </div>
-        <button
-          type="button"
-          onClick={onAbandonCampaign}
-          className="dao-paper-btn rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#5c5243] hover:text-[#9e2433]"
-        >
+        <Button variant="quiet" size="sm" onClick={onAbandonCampaign} className="-mr-1 shrink-0 text-ink-3">
           Withdraw
-        </button>
+        </Button>
       </div>
 
-      {/* 3-Stage Stepper */}
-      <div className="mt-3 grid grid-cols-3 gap-1.5 text-[11px]">
-        {[
-          { idx: 0, label: "1. Vanguard Pass" },
-          { idx: 1, label: "2. Inner Crisis" },
-          { idx: 2, label: "3. Throne Duel" },
-        ].map((st) => {
-          const done = campaign.stageIndex > st.idx;
-          const active = campaign.stageIndex === st.idx;
+      {/* Path of seals */}
+      <ol className="mt-3 flex items-start" aria-label="Campaign stages">
+        {STAGES.map((st, idx) => {
+          const done = campaign.stageIndex > idx;
+          const active = campaign.stageIndex === idx;
           return (
-            <div
-              key={st.idx}
-              className={`rounded-lg border px-2 py-1.5 text-center font-semibold ${
-                active
-                  ? "border-[#a46a10] bg-[#f9efdc] text-[#a46a10]"
-                  : done
-                  ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-                  : "border-[#dcd0b6] bg-[#f1e9d7] text-[#736654]"
-              }`}
-            >
-              {done ? "✓ " : ""}
-              {st.label}
-            </div>
+            <li key={st.label} className="relative flex flex-1 flex-col items-center" aria-current={active ? "step" : undefined}>
+              {idx > 0 && (
+                <span aria-hidden="true" className="absolute right-1/2 top-[17px] mr-[20px] h-[3px] w-[calc(100%-40px)] overflow-hidden rounded-full bg-ink-2/15">
+                  <span
+                    className="block h-full origin-left rounded-full bg-jade transition-transform duration-500 ease-out"
+                    style={{ transform: `scaleX(${campaign.stageIndex >= idx ? 1 : 0})` }}
+                  />
+                </span>
+              )}
+              <span className={cx("relative transition-transform duration-300", active && "scale-110")}>
+                <Seal
+                  key={`${st.glyph}-${done ? "d" : active ? "a" : "f"}`}
+                  glyph={done ? "成" : st.glyph}
+                  tone={done ? "jade" : active ? "vermilion" : "muted"}
+                  size={36}
+                  stamp={active || done}
+                />
+              </span>
+              <span className={cx("mt-1.5 text-center text-[11px] leading-tight", active ? "font-bold text-ink" : "font-medium text-ink-3")}>
+                {st.label}
+              </span>
+            </li>
           );
         })}
+      </ol>
+
+      {/* Modifiers */}
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        <Tag tone={campaign.heroHpPct >= 60 ? "jade" : campaign.heroHpPct >= 30 ? "gold" : "vermilion"}>
+          Squad HP {campaign.heroHpPct}%
+        </Tag>
+        {campaign.heroAtkBuffPct > 0 && <Tag tone="jade">Morale +{campaign.heroAtkBuffPct}% ATK</Tag>}
+        {campaign.bossWeakenPct > 0 && <Tag tone="jade">Boss −{campaign.bossWeakenPct}%</Tag>}
+        {campaign.bossWeakenPct < 0 && <Tag tone="vermilion">Ambushed: boss +{Math.abs(campaign.bossWeakenPct)}%</Tag>}
+        {campaign.bonusStones > 0 && <Tag tone="gold">+{campaign.bonusStones} loot stones</Tag>}
       </div>
 
-      {/* Status Modifiers Strip */}
-      <div className="mt-2.5 flex flex-wrap gap-1.5 font-mono text-[10.5px]">
-        <span className="rounded border border-[#c9b99c] bg-[#f1e9d7] px-2 py-0.5 text-[#221d18]">
-          Squad HP: {campaign.heroHpPct}%
-        </span>
-        {campaign.heroAtkBuffPct > 0 && (
-          <span className="rounded border border-[#9ecdb9] bg-[#e4f2eb] px-2 py-0.5 text-[#145c42]">
-            +{campaign.heroAtkBuffPct}% Morale ATK
-          </span>
-        )}
-        {campaign.bossWeakenPct > 0 && (
-          <span className="rounded border border-[#9ecdb9] bg-[#e4f2eb] px-2 py-0.5 text-[#145c42]">
-            Boss Weakened -{campaign.bossWeakenPct}%
-          </span>
-        )}
-        {campaign.bossWeakenPct < 0 && (
-          <span className="rounded border border-[#deb1b7] bg-[#fae9ec] px-2 py-0.5 text-[#851c29]">
-            Unprepared Ambush! Boss +{Math.abs(campaign.bossWeakenPct)}%
-          </span>
-        )}
-        {campaign.bonusStones > 0 && (
-          <span className="rounded border border-[#d8c08a] bg-[#f9efdc] px-2 py-0.5 text-[#8a570b]">
-            +{campaign.bonusStones} Loot Stones
-          </span>
+      {/* Current encounter */}
+      <div key={campaign.stageIndex} className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
+        {currentStage ? (
+          <>
+            <h4 className="font-heading text-[15px] font-extrabold text-ink">{currentStage.title}</h4>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{currentStage.narrative}</p>
+            <Stagger className="mt-3 space-y-2">
+              {currentStage.choices.map((ch, idx) => {
+                const check = canPickChoice(ch);
+                return (
+                  <button
+                    key={ch.label}
+                    type="button"
+                    disabled={!check.ok}
+                    onClick={() => onResolveChoice(idx)}
+                    className="pressable flex min-h-[52px] w-full items-center gap-2.5 rounded-lg border border-ink-2/20 bg-paper-4 px-3 py-2.5 text-left hover:border-gold disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13px] font-bold text-ink">{ch.label}</span>
+                      <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
+                        {check.ok ? ch.hint : <><span className="font-semibold text-vermilion">{check.reason}</span> · {ch.hint}</>}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-gold">
+                      <InkIcon name="chevronRight" size={18} />
+                    </span>
+                  </button>
+                );
+              })}
+            </Stagger>
+          </>
+        ) : (
+          <>
+            <h4 className="font-heading text-[15px] font-extrabold text-ink">The Throne Hall</h4>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
+              <b className="text-ink">{target.enemyName}</b> waits at the centre of the hall while <b className="text-ink">{target.rulerName}</b>{" "}
+              watches from the dais. Defeat him to deliver your verdict.
+            </p>
+            <Button variant="primary" block className="btn-martial-surge mt-3" onClick={onLaunchBossDuel}>
+              Confront {target.enemyName}
+            </Button>
+          </>
         )}
       </div>
-
-      {/* Current Stage Event or Final Boss Launch */}
-      {currentStage ? (
-        <div className="dao-scroll-inset mt-3 rounded-xl p-3.5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#a46a10]">
-            <Flag className="h-3.5 w-3.5" />
-            <span>{currentStage.title}</span>
-          </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#221d18]">
-            {currentStage.narrative}
-          </p>
-
-          <div className="mt-3 space-y-2">
-            {currentStage.choices.map((ch, idx) => {
-              const check = canPickChoice(ch);
-              return (
-                <button
-                  key={ch.label}
-                  type="button"
-                  disabled={!check.ok}
-                  onClick={() => onResolveChoice(idx)}
-                  className="dao-dialogue-choice flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#221d18]">
-                      {ch.label}
-                    </div>
-                    <div className="mt-0.5 text-[11px] text-[#5c5243]">
-                      {check.ok ? ch.hint : `${check.reason} · ${ch.hint}`}
-                    </div>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#a46a10]" />
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ) : (
-        <div className="mt-3 rounded-xl border border-[#deb1b7] bg-[#fae9ec] p-3.5">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#851c29]">
-            <Shield className="h-4 w-4" />
-            <span>Stage 3 · Final Throne Confrontation</span>
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-[#221d18]">
-            The inner doors part before you. <strong>{target.enemyName}</strong> waits at the center of the hall, while <strong>{target.rulerName}</strong> watches your banner from the high dais. Defeat him to deliver your Sovereign Verdict!
-          </p>
-          <button
-            type="button"
-            onClick={onLaunchBossDuel}
-            className="btn-martial-surge mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7d1b27]"
-          >
-            <Swords className="h-4 w-4" />
-            <span>Confront {target.enemyName}</span>
-          </button>
-        </div>
-      )}
 
       {campaign.stageLog.length > 0 && (
-        <div className="mt-3 space-y-1 rounded-lg border border-[#e4dac4] bg-[#f7f0e1] p-2.5 text-[11px] text-[#5c5243]">
-          <div className="flex items-center gap-1 font-semibold text-[#221d18]">
-            <Sparkles className="h-3 w-3 text-[#a46a10]" />
-            Campaign Log
-          </div>
-          {campaign.stageLog.map((line, i) => (
-            <p key={i}>• {line}</p>
-          ))}
-        </div>
+        <About label={`Campaign log (${campaign.stageLog.length})`} className="mt-1">
+          <ul className="space-y-1">
+            {campaign.stageLog.map((line, i) => (
+              <li key={i}>· {line}</li>
+            ))}
+          </ul>
+        </About>
       )}
-    </section>
+    </Panel>
   );
 };

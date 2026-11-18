@@ -1,35 +1,11 @@
 import React, { useState } from "react";
 import {
-  Pickaxe,
-  Trees,
-  Crosshair,
-  Hammer,
-  ScrollText,
-  Sparkles,
-  Shield,
-  Sword,
-  Gem,
-  Trash2,
-  ArrowUpCircle,
-  BookOpenCheck,
-  RefreshCw,
-  Users,
-  Square,
-  Play,
-  Lock,
-} from "lucide-react";
-import {
   FORGE_RECIPES,
   GATHERING_NODES,
-  RARITY_STYLE,
   RESOURCES,
   RESOURCE_LIST,
   SCROLL_RECIPES,
   STEWARD_STATIONS,
-  TOTAL_COMPENDIUM_TARGETS,
-  getCompendiumMilestones,
-  getEffectiveGearStats,
-  getGearSalvageEssence,
   getIdleSkillProgress,
 } from "../data/craftingData";
 import { ActiveBondCommission } from "../data/storyQuests";
@@ -40,20 +16,64 @@ import {
   EquipSlot,
   GameState,
   GatheringSkillId,
-  GearInstance,
   IdleSkillId,
   ResourceKey,
   ScrollKey,
   StewardStationId,
 } from "../types/game";
-import { DaoImg } from "./DaoImg";
 import { LoreArchiveView } from "./LoreArchiveView";
 import { LoreCategoryId } from "../data/loreArchive";
 import {
-  getGearIllustration,
-  getResourceIllustration,
-  getScrollIllustration,
-} from "../data/itemIllustrations";
+  Button,
+  EmptyState,
+  FadeSwitch,
+  FilterChips,
+  InkIcon,
+  ItemIcon,
+  Panel,
+  ProgressBar,
+  ScrollHeader,
+  Seal,
+  Stagger,
+  cx,
+} from "./ui";
+import { CommissionsPanel, LockNote, NeedChip } from "./sect/SectParts";
+
+/** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
+const TIER_EDGE: Record<number, string> = {
+  1: "#b5a383",
+  2: "#2f7d62",
+  3: "#3d6fb0",
+  4: "#7a4fb0",
+  5: "#b0832b",
+};
+
+const SLOT_LABEL: Record<EquipSlot, string> = { weapon: "Weapon", armor: "Armor", treasure: "Treasure" };
+
+/** Skill level + XP bar shown at the top of a workshop. */
+const SkillStrip: React.FC<{
+  label: string;
+  prog: { level: number; currentXp: number; nextXp: number; pct: number };
+  tone?: "gold" | "violet" | "jade";
+  extra?: React.ReactNode;
+}> = ({ label, prog, tone = "gold", extra }) => (
+  <div>
+    <div className="flex items-baseline justify-between gap-2 text-[12px]">
+      <span className="font-semibold text-ink">
+        {label} <span className="tabular-nums text-gold">Lv.{prog.level}</span>
+      </span>
+      <span className="tabular-nums text-ink-3">
+        {prog.currentXp}/{prog.nextXp} XP
+      </span>
+    </div>
+    <ProgressBar className="mt-1" size="sm" tone={tone} value={prog.pct / 100} label={`${label} experience`} />
+    {extra && <div className="mt-1.5 text-[11.5px] text-ink-3">{extra}</div>}
+  </div>
+);
+
+// ---------------------------------------------------------------------------
+// Spirit Vein: gathering
+// ---------------------------------------------------------------------------
 
 interface GatherPanelProps {
   skillXp: Record<IdleSkillId, number>;
@@ -69,6 +89,12 @@ interface GatherPanelProps {
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
 }
 
+const SKILLS: { id: GatheringSkillId; label: string; glyph: string }[] = [
+  { id: "mining", label: "Mining", glyph: "礦" },
+  { id: "logging", label: "Logging", glyph: "木" },
+  { id: "hunting", label: "Hunting", glyph: "獵" },
+];
+
 export const GatherPanel: React.FC<GatherPanelProps> = ({
   skillXp,
   resources,
@@ -82,339 +108,173 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   onStopGather,
   onAssignSteward,
 }) => {
-  const [skillTab, setSkillTab] = useState<GatheringSkillId>("mining");
+  const activeNode = activeTask ? GATHERING_NODES.find((n) => n.id === activeTask.nodeId) ?? null : null;
+  const [skillTab, setSkillTab] = useState<GatheringSkillId>(activeNode?.skill ?? "mining");
+  const progOf = (id: GatheringSkillId) => getIdleSkillProgress(skillXp[id] ?? 0);
+  const currentProg = progOf(skillTab);
 
-  const miningProg = getIdleSkillProgress(skillXp.mining ?? 0);
-  const loggingProg = getIdleSkillProgress(skillXp.logging ?? 0);
-  const huntingProg = getIdleSkillProgress(skillXp.hunting ?? 0);
-
-  const currentProg =
-    skillTab === "mining"
-      ? miningProg
-      : skillTab === "logging"
-      ? loggingProg
-      : huntingProg;
-
-  const activeNode = activeTask
-    ? GATHERING_NODES.find((n) => n.id === activeTask.nodeId) ?? null
-    : null;
-  const effectiveDuration = activeNode
-    ? Math.max(800, Math.round(activeNode.durationMs / gatherSpeedMult))
-    : 1000;
-  const taskPct =
-    activeTask && activeNode
-      ? Math.min(100, (activeTask.progressMs / effectiveDuration) * 100)
-      : 0;
-
+  const effectiveDuration = activeNode ? Math.max(800, Math.round(activeNode.durationMs / gatherSpeedMult)) : 1000;
+  const taskFrac = activeTask && activeNode ? Math.min(1, activeTask.progressMs / effectiveDuration) : 0;
   const nodes = GATHERING_NODES.filter((n) => n.skill === skillTab);
 
   const availableStewardPool = companions.filter(
-    (c) =>
-      c.recruited &&
-      !c.staysInDomain &&
-      !partyIds.includes(c.id) &&
-      !activeMissionCompanionIds.includes(c.id)
+    (c) => c.recruited && !c.staysInDomain && !partyIds.includes(c.id) && !activeMissionCompanionIds.includes(c.id)
   );
+  const skillIndex = SKILLS.findIndex((s) => s.id === skillTab);
 
   return (
-    <div className="space-y-5">
-      {/* Active Gathering Runner Banner */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div>
-            <h3
-              className="text-sm font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Active Idle Gathering
-            </h3>
-            <p className="text-xs text-[#5c5243]">
-              {activeNode
-                ? `Harvesting ${activeNode.name} · Speed ${(gatherSpeedMult * 100).toFixed(0)}%`
-                : "Mine ore, chop timber, or hunt beasts continuously (even offline) to fuel the Artifact Forge & Scribe Workshop."}
-            </p>
+    <div className="space-y-3">
+      {/* Current gathering run */}
+      <Panel padding="sm" className="flex items-center gap-3">
+        {activeNode ? (
+          <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={44} />
+        ) : (
+          <Seal glyph="礦" tone="muted" size={30} />
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[13.5px] font-semibold text-ink">
+            {activeNode ? activeNode.name : "Not gathering"}
           </div>
-          {activeNode && (
-            <button
-              type="button"
-              onClick={onStopGather}
-              className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#deb1b7] bg-[#fae9ec] px-3 py-1.5 text-xs font-semibold text-[#851c29] hover:bg-[#f5d5dc]"
-            >
-              <Square className="h-3 w-3 fill-current" />
-              <span>Stop</span>
-            </button>
+          {activeNode ? (
+            <>
+              <ProgressBar className="mt-1" value={taskFrac} label={`${activeNode.name} progress`} />
+              <div className="mt-0.5 text-[11px] tabular-nums text-ink-3">
+                Speed {(gatherSpeedMult * 100).toFixed(0)}% · runs offline
+              </div>
+            </>
+          ) : (
+            <div className="text-[11.5px] text-ink-3">Pick a site below. Gathering continues offline.</div>
           )}
         </div>
+        {activeNode && (
+          <Button variant="ghost" size="sm" onClick={onStopGather}>
+            Stop
+          </Button>
+        )}
+      </Panel>
 
-        <div className="dao-progress-track mt-3 h-2.5 w-full overflow-hidden rounded-full">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2b9e74] to-[#a46a10] transition-[width] duration-150 ease-out"
-            style={{ width: `${taskPct}%` }}
-          />
-        </div>
-      </section>
-
-      {/* Gathering Skill Switcher */}
-      <div className="grid grid-cols-3 gap-2.5">
-        {[
-          {
-            id: "mining" as GatheringSkillId,
-            label: "Spirit Mining",
-            icon: Pickaxe,
-            lvl: miningProg.level,
-            accent: "text-[#4a6c7a]",
-          },
-          {
-            id: "logging" as GatheringSkillId,
-            label: "Spirit Logging",
-            icon: Trees,
-            lvl: loggingProg.level,
-            accent: "text-[#1b7a58]",
-          },
-          {
-            id: "hunting" as GatheringSkillId,
-            label: "Beast Hunting",
-            icon: Crosshair,
-            lvl: huntingProg.level,
-            accent: "text-[#9e2433]",
-          },
-        ].map((item) => {
-          const Icon = item.icon;
-          const active = skillTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSkillTab(item.id)}
-              className={`flex items-center justify-between gap-2 rounded-xl p-3.5 text-left transition-colors ${
-                active
-                  ? "dao-scroll-panel ring-1 ring-[#a46a10]/65"
-                  : "dao-paper-btn"
-              }`}
-            >
-              <div className="flex min-w-0 items-center gap-2">
-                <Icon className={`h-4 w-4 shrink-0 ${item.accent}`} />
-                <span className="truncate text-xs font-semibold text-[#221d18]">
-                  {item.label}
-                </span>
-              </div>
-              <span className="shrink-0 font-mono text-xs font-semibold text-[#a46a10]">
-                Lv.{item.lvl}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Selected Skill XP Progress & Nodes */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#221d18]">
-            Skill Mastery · Level {currentProg.level}
-          </span>
-          <span className="font-mono text-[11px] tabular-nums text-[#5c5243]">
-            XP {currentProg.currentXp} / {currentProg.nextXp}
-          </span>
-        </div>
-        <div className="dao-progress-track mb-4 h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#a46a10] to-[#d8a142] transition-[width] duration-150 ease-out"
-            style={{ width: `${currentProg.pct}%` }}
-          />
-        </div>
-
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          {nodes.map((node) => {
-            const unlocked = currentProg.level >= node.reqLevel;
-            const running = activeTask?.nodeId === node.id;
-            const cycleSec = (
-              Math.max(800, node.durationMs / gatherSpeedMult) / 1000
-            ).toFixed(1);
-            const pRes = RESOURCES[node.primaryDrop.key];
-            const bRes = node.bonusDrop ? RESOURCES[node.bonusDrop.key] : null;
-
-            return (
-              <div
-                key={node.id}
-                className={`flex flex-col justify-between rounded-xl p-3.5 ${
-                  running
-                    ? "border border-[#1b7a58] bg-[#e4f2eb]"
-                    : unlocked
-                    ? "dao-scroll-inset"
-                    : "dao-scroll-inset opacity-70"
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-sm font-semibold text-[#221d18]">
-                      {node.name}
-                    </h4>
-                    <span className="shrink-0 font-mono text-[11px] font-semibold text-[#a46a10]">
-                      Lv.{node.reqLevel} · {cycleSec}s
-                    </span>
+      {/* Gathering sites for the chosen skill */}
+      <Panel>
+        <FilterChips
+          label="Gathering skill"
+          value={skillTab}
+          onChange={setSkillTab}
+          options={SKILLS.map((s) => ({ id: s.id, label: `${s.label} ${progOf(s.id).level}` }))}
+        />
+        <FadeSwitch switchKey={skillTab} index={skillIndex}>
+          <SkillStrip label={SKILLS[skillIndex].label} prog={currentProg} />
+          <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
+            {nodes.map((node) => {
+              const unlocked = currentProg.level >= node.reqLevel;
+              const running = activeTask?.nodeId === node.id;
+              const cycleSec = (Math.max(800, node.durationMs / gatherSpeedMult) / 1000).toFixed(1);
+              const pRes = RESOURCES[node.primaryDrop.key];
+              const bRes = node.bonusDrop ? RESOURCES[node.bonusDrop.key] : null;
+              return (
+                <li key={node.id} className={cx("flex items-center gap-3 py-2.5 last:pb-0", !unlocked && "opacity-70")}>
+                  <ItemIcon
+                    kind="resource"
+                    itemKey={node.primaryDrop.key}
+                    size={46}
+                    edgeColor={running ? "var(--jade)" : undefined}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[13.5px] font-bold text-ink">{node.name}</div>
+                    <div className="truncate text-[11.5px] text-ink-3">
+                      {node.primaryDrop.min}–{node.primaryDrop.max} {pRes.name}
+                      {bRes && node.bonusDrop ? ` · ${Math.round(node.bonusDrop.chance * 100)}% ${bRes.name}` : ""}
+                    </div>
+                    <div className="text-[11px] font-semibold tabular-nums text-jade">
+                      {cycleSec}s · +{node.xp} XP
+                    </div>
                   </div>
-                  <p className="mt-1 text-xs text-[#5c5243]">{node.desc}</p>
-                  <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
-                    <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-2 py-0.5 font-medium text-[#221d18]">
-                      {node.primaryDrop.min}-{node.primaryDrop.max}x {pRes.name}
-                    </span>
-                    {bRes && node.bonusDrop && (
-                      <span className="rounded border border-[#c9b99c] bg-[#faf5ea] px-2 py-0.5 font-medium text-[#593b8b]">
-                        {Math.round(node.bonusDrop.chance * 100)}% {bRes.name}
-                      </span>
-                    )}
-                    <span className="font-mono text-[#1b7a58]">+{node.xp} XP</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  disabled={!unlocked || running}
-                  onClick={() => onStartGather(node.id)}
-                  className={`mt-3 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    running
-                      ? "border-[#1b7a58] bg-[#1b7a58] text-white"
-                      : unlocked
-                      ? "border-[#221d18] bg-[#221d18] text-[#faf5ea] hover:bg-[#3a3128]"
-                      : "cursor-not-allowed border-[#c9b99c] bg-[#e7dcc4] text-[#736654]"
-                  }`}
-                >
                   {running ? (
-                    <span>Gathering Active...</span>
+                    <span className="flex shrink-0 items-center gap-1.5 text-[12px] font-semibold text-jade">
+                      <Seal glyph="行" tone="jade" size={22} stamp /> Active
+                    </span>
                   ) : unlocked ? (
-                    <>
-                      <Play className="h-3.5 w-3.5" />
-                      <span>Start Gathering</span>
-                    </>
+                    <Button variant="jade" size="sm" onClick={() => onStartGather(node.id)}>
+                      Gather
+                    </Button>
                   ) : (
-                    <>
-                      <Lock className="h-3.5 w-3.5" />
-                      <span>Requires Skill Lv.{node.reqLevel}</span>
-                    </>
+                    <LockNote>Lv.{node.reqLevel}</LockNote>
                   )}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+                </li>
+              );
+            })}
+          </Stagger>
+        </FadeSwitch>
+      </Panel>
 
-      {/* Sect Stewards (Companion Idle Automation) */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="mb-2 flex items-center gap-2">
-          <Users className="h-4 w-4 text-[#a46a10]" />
-          <h4
-            className="text-sm font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Sect Stewards (Idle Companion Workers)
-          </h4>
-        </div>
-        <p className="mb-3.5 text-xs text-[#5c5243]">
-          Station idle recruited companions (not in your Raid Party or Training) to automate your garden, gather extra materials, or boost workshop quality.
+      {/* Stewards: idle companions automate stations */}
+      <Panel>
+        <ScrollHeader title="Stewards" meta={`${availableStewardPool.length} free`} />
+        <p className="mb-1 text-[12px] leading-snug text-ink-3">
+          Station companions who are not in your party or on a mission.
         </p>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="divide-y divide-[color:var(--hairline)]">
           {STEWARD_STATIONS.map((station) => {
             const assignedId = stewards[station.id] ?? "";
-            const assignedComp = companions.find((c) => c.id === assignedId) ?? null;
             const selectable = companions.filter(
               (c) =>
                 c.id === assignedId ||
                 (availableStewardPool.some((p) => p.id === c.id) &&
-                  !Object.entries(stewards).some(
-                    ([k, v]) => k !== station.id && v === c.id
-                  ))
+                  !Object.entries(stewards).some(([k, v]) => k !== station.id && v === c.id))
             );
-
             return (
-              <div
-                key={station.id}
-                className="dao-scroll-inset rounded-xl p-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#221d18]">
-                    {station.name}
-                  </span>
-                  <span className="rounded-lg bg-[#faf5ea]/80 px-1.5 py-0.5 text-[10px] font-semibold text-[#1b7a58]">
-                    {station.roleLabel}
-                  </span>
+              <li key={station.id} className="py-2.5 last:pb-0">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[13px] font-semibold text-ink">{station.name}</span>
+                  <span className="shrink-0 text-[11px] font-semibold text-jade">{station.roleLabel}</span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#5c5243]">{station.desc}</p>
-
+                <p className="text-[11.5px] leading-snug text-ink-3">{station.desc}</p>
                 <select
+                  aria-label={`${station.name} steward`}
                   value={assignedId}
-                  onChange={(e) =>
-                    onAssignSteward(
-                      station.id,
-                      e.target.value ? e.target.value : null
-                    )
-                  }
-                  className="dao-input mt-2.5 min-h-[38px] w-full rounded-xl px-2.5 text-xs font-medium text-[#221d18]"
+                  onChange={(e) => onAssignSteward(station.id, e.target.value ? e.target.value : null)}
+                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
                 >
-                  <option value="">-- Unassigned --</option>
+                  <option value="">Unassigned</option>
                   {selectable.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name} (Lv.{c.level} {c.combatRole})
                     </option>
                   ))}
                 </select>
-                {assignedComp && (
-                  <p className="mt-1 text-[11px] font-medium text-[#1b7a58]">
-                    {assignedComp.name} is tending this post.
-                  </p>
-                )}
-              </div>
+              </li>
             );
           })}
-        </div>
-      </section>
+        </ul>
+      </Panel>
 
-      {/* Resource Stockpile */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <h4
-          className="text-sm font-semibold text-[#221d18]"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Material Satchel
-        </h4>
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      {/* Material stockpile */}
+      <Panel>
+        <ScrollHeader title="Materials" meta={`${RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0).length} kinds`} />
+        <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">
           {RESOURCE_LIST.map((res) => {
             const count = resources[res.key] ?? 0;
             return (
-              <div
-                key={res.key}
-                className="dao-scroll-inset flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <DaoImg
-                    src={getResourceIllustration(res.key, res.category)}
-                    alt={res.name}
-                    className="h-9 w-9 shrink-0 rounded-md border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                  />
-                  <div className="min-w-0">
-                    <div className="truncate font-semibold text-[#221d18]">
-                      {res.name}
-                    </div>
-                    <div className="text-[10px] text-[#5c5243]">
-                      {res.category} · T{res.tier}
-                    </div>
-                  </div>
+              <div key={res.key} className={cx("min-w-0", count === 0 && "opacity-45")}>
+                <ItemIcon kind="resource" itemKey={res.key} />
+                <div className="mt-0.5 flex items-baseline justify-between gap-0.5">
+                  <span className="truncate text-[10px] text-ink-3">{res.name}</span>
                 </div>
-                <span className="shrink-0 font-mono font-bold tabular-nums text-[#a46a10]">
-                  {count}
-                </span>
+                <div className="text-[11.5px] font-bold leading-none tabular-nums text-ink">{count}</div>
               </div>
             );
           })}
-        </div>
-      </section>
+        </Stagger>
+      </Panel>
     </div>
   );
 };
 
+// ---------------------------------------------------------------------------
+// Forge
+// ---------------------------------------------------------------------------
+
 interface ForgePanelProps {
-  /** True while this station already has a timed job running. */
+  /** True while this station's queue is full. */
   busy?: boolean;
   stones: number;
   forgeBuildingLevel: number;
@@ -432,6 +292,28 @@ interface ForgePanelProps {
   onManageGear: () => void;
 }
 
+/** A recipe's stones + material inputs as NeedChips. */
+const InputChips: React.FC<{
+  stones: number;
+  stonesHave: number;
+  materials: Partial<Record<ResourceKey, number>>;
+  resources: Record<ResourceKey, number>;
+}> = ({ stones, stonesHave, materials, resources }) => (
+  <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+    {stones > 0 && <NeedChip stones label="Spirit Stones" have={stonesHave} need={stones} />}
+    {(Object.entries(materials) as [ResourceKey, number][]).map(([k, amt]) => (
+      <NeedChip
+        key={k}
+        kind="resource"
+        itemKey={k}
+        label={RESOURCES[k]?.name ?? k}
+        have={resources[k] ?? 0}
+        need={amt ?? 0}
+      />
+    ))}
+  </div>
+);
+
 export const ForgePanel: React.FC<ForgePanelProps> = ({
   busy = false,
   stones,
@@ -447,241 +329,123 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   onManageGear,
 }) => {
   const [slotFilter, setSlotFilter] = useState<"all" | EquipSlot>("all");
-
   const forgingProg = getIdleSkillProgress(skillXp.forging ?? 0);
-
-  const filteredRecipes = FORGE_RECIPES.filter(
-    (r) => slotFilter === "all" || r.slot === slotFilter
-  );
+  const filteredRecipes = FORGE_RECIPES.filter((r) => slotFilter === "all" || r.slot === slotFilter);
+  const filterIndex = ["all", "weapon", "armor", "treasure"].indexOf(slotFilter);
 
   return (
-    <div className="space-y-5">
-      {/* Forge Hall Banner */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex items-center gap-2.5">
-            <Hammer className="h-5 w-5 text-[#a46a10]" />
-            <div>
-              <h3
-                className="text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Celestial Artifact Forge (House Lv.{forgeBuildingLevel})
-              </h3>
-              <p className="text-xs text-[#5c5243]">
-                Forging Skill Lv.{forgingProg.level} ({forgingProg.currentXp}/
-                {forgingProg.nextXp} XP) · Refining Essence:{" "}
-                <span className="font-mono font-semibold text-[#a46a10]">
-                  {resources.refining_essence ?? 0}
-                </span>
-                {stewardActive ? " · Steward +Quality Active" : ""}
-              </p>
-            </div>
-          </div>
-          <span className="dao-scroll-inset rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
-            Upgrade the Forge (Upgrades tab) for Tiers 2–5
-          </span>
-        </div>
-        <p className="mt-2 text-xs text-[#5c5243]">
-          <strong className="text-[#a46a10]">Why forge:</strong> Forged swords, armor, and relics equip to you or companions for permanent Combat Power, Crit Chance, and Qi/s.
-        </p>
-
-        <div className="dao-progress-track mt-3 h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#a46a10] to-[#d8a142] transition-[width] duration-150 ease-out"
-            style={{ width: `${forgingProg.pct}%` }}
-          />
-        </div>
-      </section>
-
-      {commissions.length > 0 && (
-        <section className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] p-3.5 shadow-sm">
-          <div className="text-xs font-semibold text-[#a46a10]">
-            Companion Forge Commissions ({commissions.length})
-          </div>
-          <div className="mt-2 space-y-2">
-            {commissions.map((cm) => (
-              <div
-                key={cm.companionId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 py-2"
-              >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <DaoImg
-                    src={cm.portraitUrl}
-                    alt={cm.companionName}
-                    className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#221d18]">
-                      {cm.companionName} · {cm.stepTitle}
-                    </div>
-                    <p className="text-[11px] text-[#5c5243]">{cm.stepPrompt}</p>
-                  </div>
-                </div>
-                {onFulfillCommission && (
-                  <button
-                    type="button"
-                    disabled={!cm.canComplete}
-                    onClick={() => onFulfillCommission(cm.companionId)}
-                    className="min-h-[34px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    {cm.canComplete ? "Fulfill & Deliver" : "Pending"}
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
+    <div className="space-y-3">
+      {/* Gear lives in Character: a neat paper slip */}
       <button
         type="button"
         onClick={onManageGear}
-        className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg border-l-4 border-[#a8322a] bg-[#fbf4e3] px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+        className="pressable relative flex min-h-[52px] w-full items-center gap-3 overflow-hidden rounded-lg bg-paper-4 py-2 pl-4 pr-3 text-left shadow-[0_1px_0_rgba(90,74,56,0.12),0_2px_6px_-3px_rgba(60,40,15,0.35)] ring-1 ring-[color:var(--thread)]"
       >
-        <span className="min-w-0">
-          <span className="block text-[13px] font-bold text-[#231b14]">Manage gear in Character</span>
-          <span className="block truncate text-[11.5px] text-[#8a7760]">
-            {gearCount} piece{gearCount === 1 ? "" : "s"} owned · equip, temper and salvage
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-vermilion" />
+        <InkIcon name="character" size={20} className="shrink-0 text-ink-2" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-bold text-ink">Manage gear in Character</span>
+          <span className="block truncate text-[11.5px] text-ink-3">
+            {gearCount} piece{gearCount === 1 ? "" : "s"} · equip, temper, salvage
           </span>
         </span>
-        <span className="shrink-0 text-[13px] font-bold text-[#a8322a]">Open ›</span>
+        <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />
       </button>
 
-      {/* Forge Recipes */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4
-            className="text-sm font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Forge Blueprints
-          </h4>
-          <div className="flex gap-1.5">
-            {(["all", "weapon", "armor", "treasure"] as const).map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setSlotFilter(f)}
-                className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold capitalize transition-colors ${
-                  slotFilter === f
-                    ? "btn-amber-sheen border border-[#a46a10] bg-[#a46a10] text-white"
-                    : "dao-paper-btn text-[#5c5243]"
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
+      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
-        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          {filteredRecipes.map((recipe) => {
-            const blueprintCity = recipe.cityExclusive
-              ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
-              : null;
-            const blueprintUnlocked =
-              !recipe.cityExclusive || unlockedRecipes.includes(recipe.id);
-            const houseOk = forgeBuildingLevel >= recipe.minForgeLevel;
-            const skillOk = forgingProg.level >= recipe.reqSkillLevel;
-            const matsOk = Object.entries(recipe.materials).every(
-              ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-            );
-            const stonesOk = stones >= recipe.costStones;
-            const canCraft =
-              blueprintUnlocked && houseOk && skillOk && matsOk && stonesOk && !busy;
-
-            return (
-              <div
-                key={recipe.id}
-                className={`dao-scroll-inset flex flex-col justify-between rounded-xl p-3.5 ${
-                  blueprintUnlocked && houseOk && skillOk ? "" : "opacity-70"
-                }`}
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <DaoImg
-                        src={getGearIllustration(recipe.slot)}
-                        alt={recipe.name}
-                        className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                      />
-                      <div className="min-w-0">
-                        <span className="text-xs font-semibold text-[#221d18]">
-                          {recipe.name}
-                        </span>
-                        <div className="text-[11px] capitalize text-[#a46a10]">
-                          Tier {recipe.tier} {recipe.slot} · Base +{recipe.baseStats.power} Pwr
-                        </div>
+      <Panel>
+        <ScrollHeader title="Blueprints" meta={`Forge Lv.${forgeBuildingLevel}`} />
+        <SkillStrip
+          label="Forging"
+          prog={forgingProg}
+          extra={
+            <>
+              Refining essence <span className="font-semibold tabular-nums text-ink">{resources.refining_essence ?? 0}</span>
+              {stewardActive ? " · Steward +quality" : ""}
+            </>
+          }
+        />
+        <FilterChips
+          className="mt-2"
+          label="Gear slot"
+          value={slotFilter}
+          onChange={setSlotFilter}
+          options={[
+            { id: "all", label: "All" },
+            { id: "weapon", label: "Weapons" },
+            { id: "armor", label: "Armor" },
+            { id: "treasure", label: "Treasures" },
+          ]}
+        />
+        <FadeSwitch switchKey={slotFilter} index={filterIndex}>
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {filteredRecipes.map((recipe) => {
+              const blueprintCity = recipe.cityExclusive
+                ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
+                : null;
+              const blueprintUnlocked = !recipe.cityExclusive || unlockedRecipes.includes(recipe.id);
+              const houseOk = forgeBuildingLevel >= recipe.minForgeLevel;
+              const skillOk = forgingProg.level >= recipe.reqSkillLevel;
+              const matsOk = Object.entries(recipe.materials).every(
+                ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
+              );
+              const stonesOk = stones >= recipe.costStones;
+              const available = blueprintUnlocked && houseOk && skillOk;
+              const canCraft = available && matsOk && stonesOk && !busy;
+              const reason = !blueprintUnlocked && blueprintCity
+                ? `Sold in ${blueprintCity}`
+                : !houseOk
+                ? `Forge Lv.${recipe.minForgeLevel}`
+                : !skillOk
+                ? `Forging Lv.${recipe.reqSkillLevel}`
+                : null;
+              return (
+                <li key={recipe.id} className="py-3 last:pb-0">
+                  <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
+                    <ItemIcon kind="gear" itemKey={recipe.slot} size={50} edgeColor={TIER_EDGE[recipe.tier]} />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
+                      <div className="text-[11.5px] font-semibold text-gold">
+                        T{recipe.tier} {SLOT_LABEL[recipe.slot]} · +{recipe.baseStats.power} Power · +{recipe.xp} XP
                       </div>
+                      <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
                     </div>
-                    <span className="shrink-0 font-mono text-[11px] text-[#1b7a58]">
-                      +{recipe.xp} XP
-                    </span>
                   </div>
-                  <p className="mt-1.5 text-[11px] text-[#5c5243]">{recipe.desc}</p>
-
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
-                    <span
-                      className={`rounded border px-1.5 py-0.5 font-mono font-semibold ${
-                        stonesOk
-                          ? "border-[#c9b99c] bg-[#faf5ea] text-[#a46a10]"
-                          : "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                      }`}
+                  <div className="mt-2 flex items-center gap-2">
+                    <InputChips
+                      stones={recipe.costStones}
+                      stonesHave={stones}
+                      materials={recipe.materials}
+                      resources={resources}
+                    />
+                    <Button
+                      variant={canCraft ? "gold" : "ghost"}
+                      size="sm"
+                      disabled={!canCraft}
+                      data-tutorial={`forge-${recipe.id}`}
+                      onClick={() => onForgeItem(recipe.id)}
+                      icon={reason ? <InkIcon name="lock" size={14} /> : undefined}
                     >
-                      {recipe.costStones} Stones
-                    </span>
-                    {Object.entries(recipe.materials).map(([k, amt]) => {
-                      const have = resources[k as ResourceKey] ?? 0;
-                      const ok = have >= (amt ?? 0);
-                      return (
-                        <span
-                          key={k}
-                          className={`rounded border px-1.5 py-0.5 font-mono ${
-                            ok
-                              ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-                              : "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                          }`}
-                        >
-                          {RESOURCES[k as ResourceKey].name} {have}/{amt}
-                        </span>
-                      );
-                    })}
+                      {reason ?? (busy ? "Queue full" : "Forge")}
+                    </Button>
                   </div>
-                </div>
-
-                <button
-                  type="button"
-                  disabled={!canCraft}
-                  data-tutorial={`forge-${recipe.id}`}
-                  onClick={() => onForgeItem(recipe.id)}
-                  className="btn-amber-sheen mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-                >
-                  <Hammer className="h-3.5 w-3.5" />
-                  <span>
-                    {busy
-                      ? "Queue full"
-                      : !blueprintUnlocked && blueprintCity
-                      ? `Sold in ${blueprintCity}`
-                      : !houseOk
-                      ? `Needs Forge Hall Lv.${recipe.minForgeLevel}`
-                      : !skillOk
-                      ? `Needs Forging Lv.${recipe.reqSkillLevel}`
-                      : "Forge Artifact"}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
+                </li>
+              );
+            })}
+          </Stagger>
+        </FadeSwitch>
+      </Panel>
     </div>
   );
 };
 
+// ---------------------------------------------------------------------------
+// Talisman Workshop: scribing
+// ---------------------------------------------------------------------------
+
 interface ScrollsPanelProps {
-  /** True while this station already has a timed job running. */
+  /** True while this station's queue is full. */
   busy?: boolean;
   stones: number;
   workshopBuildingLevel: number;
@@ -694,6 +458,12 @@ interface ScrollsPanelProps {
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
 }
+
+const SCROLL_KIND_LABEL: Record<string, string> = {
+  combat: "Combat talisman",
+  companion: "Companion manual",
+  utility: "Utility talisman",
+};
 
 export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   busy = false,
@@ -715,217 +485,112 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const recruited = companions.filter((c) => c.recruited);
 
   return (
-    <div className="space-y-5">
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <ScrollText className="h-5 w-5 text-[#593b8b]" />
-            <div>
-              <h3
-                className="text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Scribe &amp; Talisman Workshop (House Lv.{workshopBuildingLevel})
-              </h3>
-              <p className="text-xs text-[#5c5243]">
-                Scribing Skill Lv.{scribingProg.level} ({scribingProg.currentXp}/
-                {scribingProg.nextXp} XP) · Ink Save Chance:{" "}
-                <span className="font-mono font-semibold text-[#593b8b]">
-                  {workshopBuildingLevel * 5}%
-                </span>
-              </p>
-            </div>
-          </div>
-          <span className="dao-scroll-inset rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
-            Usable mid-battle in Expeditions
-          </span>
-        </div>
-        <p className="mt-2 text-xs text-[#5c5243]">
-          <strong className="text-[#593b8b]">Why scribe:</strong> Craft one-time Combat Wards &amp; Lightning Nukes for tough bosses, Wealth Talismans for Stones, or Manuals to level up companions.
-        </p>
-        <div className="dao-progress-track mt-3 h-1.5 w-full overflow-hidden rounded-full">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#8f6ad1] transition-[width] duration-150 ease-out"
-            style={{ width: `${scribingProg.pct}%` }}
-          />
-        </div>
-      </section>
+    <div className="space-y-3">
+      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
-      {commissions.length > 0 && (
-        <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-4 shadow-sm">
-          <div className="text-xs font-semibold text-[#492f75]">
-            Companion Scribe Commissions ({commissions.length})
-          </div>
-          <div className="mt-2.5 space-y-2.5">
-            {commissions.map((cm) => (
-              <div
-                key={cm.companionId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#c8b5e3] bg-[#faf5ea] px-3.5 py-2.5"
-              >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <DaoImg
-                    src={cm.portraitUrl}
-                    alt={cm.companionName}
-                    className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#221d18]">
-                      {cm.companionName} · {cm.stepTitle}
+      <Panel>
+        <ScrollHeader title="Talismans" meta={`Workshop Lv.${workshopBuildingLevel}`} />
+        <SkillStrip
+          label="Scribing"
+          prog={scribingProg}
+          tone="violet"
+          extra={
+            <>
+              Ink save chance <span className="font-semibold tabular-nums text-ink">{workshopBuildingLevel * 5}%</span> ·
+              combat talismans work mid-battle
+            </>
+          }
+        />
+        <Stagger as="ul" className="mt-1 divide-y divide-[color:var(--hairline)]">
+          {SCROLL_RECIPES.map((recipe) => {
+            const houseOk = workshopBuildingLevel >= recipe.minWorkshopLevel;
+            const skillOk = scribingProg.level >= recipe.reqSkillLevel;
+            const matsOk = Object.entries(recipe.materials).every(
+              ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
+            );
+            const stonesOk = stones >= recipe.costStones;
+            const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
+            const count = scrolls[recipe.key] ?? 0;
+            const reason = !houseOk
+              ? `Workshop Lv.${recipe.minWorkshopLevel}`
+              : !skillOk
+              ? `Scribing Lv.${recipe.reqSkillLevel}`
+              : null;
+            const usable = recipe.kind !== "combat";
+            return (
+              <li key={recipe.key} className="py-3 last:pb-0">
+                <div className={cx("flex items-start gap-3", !(houseOk && skillOk) && "opacity-70")}>
+                  <ItemIcon kind="scroll" itemKey={recipe.key} size={50} count={count} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline gap-2">
+                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
+                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{count}</span>
                     </div>
-                    <p className="text-[11px] text-[#5c5243]">{cm.stepPrompt}</p>
+                    <div className="text-[11.5px] font-semibold text-[#593b8b]">
+                      {SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}
+                    </div>
+                    <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
                   </div>
                 </div>
-                {onFulfillCommission && (
-                  <button
-                    type="button"
-                    disabled={!cm.canComplete}
-                    onClick={() => onFulfillCommission(cm.companionId)}
-                    className="min-h-[34px] shrink-0 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#462c70] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    {cm.canComplete ? "Deliver Scroll" : "Pending"}
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        {SCROLL_RECIPES.map((recipe) => {
-          const houseOk = workshopBuildingLevel >= recipe.minWorkshopLevel;
-          const skillOk = scribingProg.level >= recipe.reqSkillLevel;
-          const matsOk = Object.entries(recipe.materials).every(
-            ([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0)
-          );
-          const stonesOk = stones >= recipe.costStones;
-          const canCraft = houseOk && skillOk && matsOk && stonesOk && !busy;
-          const count = scrolls[recipe.key] ?? 0;
-
-          return (
-            <div
-              key={recipe.key}
-              className={`dao-scroll-panel flex flex-col justify-between rounded-xl p-5 ${
-                houseOk && skillOk ? "" : "opacity-75"
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <DaoImg
-                      src={getScrollIllustration(recipe.key)}
-                      alt={recipe.name}
-                      className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                    />
-                    <div className="min-w-0">
-                      <h4 className="truncate text-sm font-semibold text-[#221d18]">
-                        {recipe.name}
-                      </h4>
-                      <span className="text-[11px] font-semibold uppercase text-[#593b8b]">
-                        {recipe.kind} Talisman
-                      </span>
-                    </div>
-                  </div>
-                  <span className="shrink-0 font-mono text-xs font-bold text-[#a46a10]">
-                    Owned: {count}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#5c5243]">
-                  {recipe.desc}
-                </p>
-
-                <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
-                  <span
-                    className={`rounded border px-1.5 py-0.5 font-mono font-semibold ${
-                      stonesOk
-                        ? "border-[#c9b99c] bg-[#f1e9d7] text-[#a46a10]"
-                        : "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                    }`}
-                  >
-                    {recipe.costStones} Stones
-                  </span>
-                  {Object.entries(recipe.materials).map(([k, amt]) => {
-                    const have = resources[k as ResourceKey] ?? 0;
-                    const ok = have >= (amt ?? 0);
-                    return (
-                      <span
-                        key={k}
-                        className={`rounded border px-1.5 py-0.5 font-mono ${
-                          ok
-                            ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
-                            : "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                        }`}
-                      >
-                        {RESOURCES[k as ResourceKey].name} {have}/{amt}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="mt-3 space-y-2">
                 {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
                   <select
+                    aria-label={`Companion for ${recipe.name}`}
                     value={targetCompanionId}
                     onChange={(e) => setTargetCompanionId(e.target.value)}
-                    className="dao-input min-h-[36px] w-full rounded-xl px-2.5 text-xs font-medium text-[#221d18]"
+                    className="mt-2 min-h-[44px] w-full rounded-lg border border-ink-2/25 bg-paper-4 px-2.5 text-[13px] font-medium text-ink"
                   >
                     {recruited.map((c) => (
                       <option key={c.id} value={c.id}>
-                        Bestow upon: {c.name} (Lv.{c.level})
+                        For {c.name} (Lv.{c.level})
                       </option>
                     ))}
                   </select>
                 )}
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    disabled={!canCraft}
-                    onClick={() => onScribeScroll(recipe.key)}
-                    className="btn-fate-mystic flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#462c70] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>
-                      {busy
-                        ? "Queue full"
-                        : !houseOk
-                        ? `Workshop Lv.${recipe.minWorkshopLevel}`
-                        : !skillOk
-                        ? `Scribing Lv.${recipe.reqSkillLevel}`
-                        : "Scribe"}
-                    </span>
-                  </button>
-
-                  {recipe.kind !== "combat" && (
-                    <button
-                      type="button"
-                      disabled={
-                        count <= 0 ||
-                        (recipe.kind === "companion" && recruited.length === 0)
-                      }
+                <div className="mt-2 flex items-center gap-2">
+                  <InputChips
+                    stones={recipe.costStones}
+                    stonesHave={stones}
+                    materials={recipe.materials}
+                    resources={resources}
+                  />
+                  {usable && count > 0 && (
+                    <Button
+                      variant="jade"
+                      size="sm"
+                      disabled={recipe.kind === "companion" && recruited.length === 0}
                       onClick={() =>
                         onUseUtilityScroll(
                           recipe.key,
-                          recipe.kind === "companion"
-                            ? targetCompanionId || recruited[0]?.id
-                            : undefined
+                          recipe.kind === "companion" ? targetCompanionId || recruited[0]?.id : undefined
                         )
                       }
-                      className="btn-jade-sheen min-h-[38px] rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       Use
-                    </button>
+                    </Button>
                   )}
+                  <Button
+                    variant={canCraft ? "primary" : "ghost"}
+                    size="sm"
+                    disabled={!canCraft}
+                    onClick={() => onScribeScroll(recipe.key)}
+                    icon={reason ? <InkIcon name="lock" size={14} /> : undefined}
+                  >
+                    {reason ?? (busy ? "Queue full" : "Scribe")}
+                  </Button>
                 </div>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+              </li>
+            );
+          })}
+        </Stagger>
+        {SCROLL_RECIPES.length === 0 && <EmptyState title="No talisman formulas yet" />}
+      </Panel>
     </div>
   );
 };
+
+// ---------------------------------------------------------------------------
+// Grand Archive (Compendium)
+// ---------------------------------------------------------------------------
 
 interface CompendiumPanelProps {
   game: GameState;
@@ -939,14 +604,11 @@ export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
   initialCategory,
   onOpenSamsara,
   onOpenCompanionChat,
-}) => {
-  return (
-    <LoreArchiveView
-      game={game}
-      initialCategory={initialCategory}
-      onOpenSamsara={onOpenSamsara}
-      onOpenCompanionChat={onOpenCompanionChat}
-    />
-  );
-};
-
+}) => (
+  <LoreArchiveView
+    game={game}
+    initialCategory={initialCategory}
+    onOpenSamsara={onOpenSamsara}
+    onOpenCompanionChat={onOpenCompanionChat}
+  />
+);

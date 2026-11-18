@@ -58,7 +58,7 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
     bonusDrop: b("runic_sand", 0.25),
   }),
   node("mining", 2, "mine_spirit_stone", "Spirit-Stone Vein", ["spirit_crystal", 1, 1], "A living vein of raw Spirit Stones. Pays the sect directly.", {
-    extraDrops: [{ kind: "stones", min: 3, max: 6, chance: 1 }],
+    extraDrops: [{ kind: "stones", min: 1, max: 2, chance: 0.5 }],
   }),
   node("mining", 3, "mine_starsteel", "Astral Starsteel Crater", ["starsteel", 1, 2], "Fallen star-metal crater bathed in midnight Qi.", {
     bonusDrop: b("spirit_crystal", 0.15),

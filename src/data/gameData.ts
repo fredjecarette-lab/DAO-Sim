@@ -616,7 +616,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     desc: "Permanently tempers 1 Meridian Rank (+Power & +Passive Qi).",
     recipe: { lotus: 1, orchid: 1, grass: 2 },
     minAlchemyLevel: 1,
-    reqSkillLevel: 5,
+    reqSkillLevel: 3,
     tone: "jade",
   },
   {
@@ -625,7 +625,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     desc: "Intoxicating aroma for a chosen companion: +12 Affection & +8 Corruption/Devotion.",
     recipe: { orchid: 2, lotus: 1 },
     minAlchemyLevel: 2,
-    reqSkillLevel: 10,
+    reqSkillLevel: 7,
     tone: "violet",
   },
   {
@@ -634,7 +634,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     desc: "Grants +50% Breakthrough chance and +20% Max Qi.",
     recipe: { lotus: 2, orchid: 1, grass: 2 },
     minAlchemyLevel: 3,
-    reqSkillLevel: 15,
+    reqSkillLevel: 12,
     tone: "gold",
   },
   // --- Phase 7: pills from wild herbs, fish and beast parts ---

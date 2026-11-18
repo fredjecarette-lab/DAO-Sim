@@ -8,7 +8,7 @@
 export const SKILL_TUNING = {
   // --- XP curve -------------------------------------------------------------
   /** XP needed to go from level L to L+1 = round(xpBase * L^xpPower * xpGrowth^L). */
-  xpBase: 50,
+  xpBase: 55,
   xpPower: 1.5,
   xpGrowth: 1.058,
   maxLevel: 99,

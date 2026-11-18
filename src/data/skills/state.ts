@@ -90,9 +90,9 @@ export function normalizeSkillsState(raw: unknown): SkillsState {
 
 /** Old pill gates (Alchemy Hall level) → the Alchemy skill level that now unlocks the same pills. */
 const LEGACY_PILL_HALL: { key: PillKey; hall: number; skill: number }[] = [
-  { key: "meridianPill", hall: 1, skill: 5 },
-  { key: "lotusIncense", hall: 2, skill: 10 },
-  { key: "tribulationPill", hall: 3, skill: 15 },
+  { key: "meridianPill", hall: 1, skill: 3 },
+  { key: "lotusIncense", hall: 2, skill: 7 },
+  { key: "tribulationPill", hall: 3, skill: 12 },
 ];
 
 /**

@@ -446,7 +446,7 @@ export const RewardFlyOverlay: React.FC = () => {
             return (
               <div
                 key={`${entry.kind}-${entry.pulseKey}`}
-                className={`anim-counter-pop flex items-center gap-1 rounded-lg border px-2 py-0.5 font-mono text-xs font-bold tabular-nums shadow-xs ${st.chipCls}`}
+                className={`anim-counter-pop flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold tabular-nums shadow-xs ${st.chipCls}`}
               >
                 {entry.kind === "stones" ? (
                   <Gem className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />

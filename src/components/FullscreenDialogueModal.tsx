@@ -1,14 +1,12 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   BookOpen,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   ChevronUp,
   Crown,
   Eye,
   EyeOff,
-  Flame,
   Gift,
   Heart,
   Lock,
@@ -41,7 +39,8 @@ import {
 import { DAILY_GIFT_LIMIT } from "../game/engine";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
-import { getGiftIllustration } from "../data/itemIllustrations";
+import { Button, Chip, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
+import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 
 export type CompanionChatMode = "scripted" | "ai";
 
@@ -153,6 +152,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const [selectedTone, setSelectedTone] = useState<DialogueTone>("charm");
   const [showThoughts, setShowThoughts] = useState(true);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [sceneExpanded, setSceneExpanded] = useState(false);
   const [draft, setDraft] = useState("");
   const feedRef = useRef<HTMLDivElement | null>(null);
   const detailsRef = useRef<HTMLDivElement | null>(null);
@@ -239,7 +239,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     if (aweDelta > 0) {
       chips.push({
         key: "awe",
-        label: `👑 +${aweDelta} Awe`,
+        label: `◆ +${aweDelta} Awe`,
         cls: "border-[#f4d58d]/85 bg-[#3d2b12]/92 text-[#fff0c2]",
       });
     }
@@ -415,18 +415,43 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     }
   }
 
-  return (
+  const headerShell =
+    "pressable shrink-0 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors";
+  const headerIdle = "border-gold-2/35 bg-[#1f1712]/72 text-[#f3e6c8]";
+  const headerBtn = `${headerShell} ${headerIdle} grid h-11 w-11`;
+  const segBtn = (active: boolean, dark: boolean) =>
+    `pressable flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors ${
+      active
+        ? dark
+          ? "bg-[#f3e6c8] text-[#1f1712]"
+          : "bg-ink text-paper-2"
+        : dark
+        ? "text-[#e9dcc0] hover:text-white"
+        : "text-ink-2 hover:text-ink"
+    }`;
+  const choiceCount = chatMode === "scripted" && dynamicBeat.episodeConcluded ? 0 : dynamicBeat.options.length;
+  const episodeDone = chatMode === "scripted" && dynamicBeat.episodeConcluded;
+  const affName = companion.gender === "male" ? "Brotherhood" : "Affection";
+
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex justify-center bg-[#120e0a]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="companion-chat-name"
     >
-      <div className="relative flex h-[100dvh] w-full max-w-2xl flex-col overflow-hidden bg-[#16110c]">
-        {/* ===== Prominent Fade-In Character Illustration ===== */}
+      <div
+        className="relative flex h-[100dvh] w-full max-w-2xl flex-col overflow-hidden"
+        style={{
+          backgroundColor: "var(--paper)",
+          backgroundImage:
+            "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #f7eedb 0%, var(--paper) 55%, #e4d3ae 100%)",
+        }}
+      >
+        {/* ===== Character illustration: ink-washed scene that fades into the paper below ===== */}
         <div
           key={`${art.portraitUrl}_${art.mood}`}
-          className="anim-panel-enter pointer-events-none absolute inset-x-0 top-0 h-[68dvh]"
+          className="anim-fade pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden"
           aria-hidden="true"
         >
           {!backdropFailed && (
@@ -434,7 +459,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               src={art.backdropUrl}
               alt=""
               onError={() => setBackdropFailed(true)}
-              className="absolute inset-0 h-full w-full object-cover opacity-45"
+              className="absolute inset-0 h-full w-full object-cover opacity-50"
               style={{ WebkitMaskImage: fadeMask, maskImage: fadeMask }}
             />
           )}
@@ -454,132 +479,116 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
             <div
               className="absolute inset-0 flex items-center justify-center"
               style={{
-                background: `radial-gradient(circle at 50% 35%, ${companion.bg} 0%, #16110c 75%)`,
+                background: `radial-gradient(circle at 50% 35%, ${companion.bg} 0%, transparent 72%)`,
+                WebkitMaskImage: fadeMask,
+                maskImage: fadeMask,
               }}
             >
-              <span
-                className="text-7xl font-semibold text-[#faf5ea]/70"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {companion.name.slice(0, 2)}
-              </span>
+              <span className="font-heading text-7xl font-bold text-[#faf5ea]/80">{companion.name.slice(0, 2)}</span>
             </div>
           )}
-          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/25 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/30 to-transparent" />
         </div>
 
-        {/* ===== Clean Top Header (Only Name & Affection + Compact Controls & Tab Switcher) ===== */}
-        <header className="relative z-10 px-3 pt-2.5 pb-1">
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close conversation"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#4a3d30] bg-[#16110d]/88 text-[#faf5ea] hover:border-[#e8b954]"
-            >
-              <ChevronLeft className="h-5 w-5" />
+        {/* ===== Header: back, name & affection, gift / crown / thoughts, Dialogue|About ===== */}
+        <header className="relative z-10 px-3 pb-1" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={onClose} aria-label="Close conversation" className={headerBtn}>
+              <InkIcon name="back" size={22} />
             </button>
 
             <div className="min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
-              <div className="flex items-center gap-2">
-                <h2
-                  id="companion-chat-name"
-                  className="truncate text-lg font-semibold leading-tight text-[#faf5ea]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {companion.name}
-                </h2>
-                <span
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e8b954]/45 bg-[#16110d]/88 px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums ${
-                    pulsingStats.affection
-                      ? "anim-counter-pop border-[#ff8fa6] bg-[#9e2433]/92 text-[#ffe4ea]"
-                      : "text-[#ff9fb4]"
-                  }`}
-                >
-                  <Heart className="h-3 w-3 fill-current" />
-                  <span>
-                    {companion.gender === "male" ? "Bond" : "Affection"} {companion.affection}
-                  </span>
+              <h2
+                id="companion-chat-name"
+                className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#fbf4e3]"
+              >
+                {companion.name}
+              </h2>
+              <span
+                className={`mt-0.5 inline-flex items-center gap-1 rounded-full border px-2 py-px text-[11.5px] font-semibold tabular-nums ${
+                  pulsingStats.affection
+                    ? "anim-counter-pop border-[#ff8fa6] bg-[#9e2433]/92 text-[#ffe4ea]"
+                    : "border-[#ff9fb4]/40 bg-[#1f1712]/70 text-[#ffb3c3]"
+                }`}
+              >
+                <Heart className="h-3 w-3 fill-current" />
+                <span>
+                  {companion.gender === "male" ? "Bond" : "Affection"} {companion.affection}
                 </span>
-              </div>
+              </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1">
-              {onGiftItem && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveChatTab("chat");
-                    setIsResponseOpen(false);
-                    setIsGiftDrawerOpen((v) => !v);
-                  }}
-                  aria-label={`Offer gift to ${companion.name}`}
-                  title={`Offer Spirit Herb, Qi Pill, or Lotus Incense (${totalOwnedGifts} owned)`}
-                  className={`flex h-9 items-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold transition-colors ${
-                    isGiftDrawerOpen
-                      ? "border-[#e8b954] bg-[#e8b954] text-[#1c140a]"
-                      : "border-[#4a3d30] bg-[#16110d]/88 text-[#f4d58d] hover:border-[#e8b954] hover:bg-[#16110d]/95"
-                  }`}
-                >
-                  <Gift className="h-3.5 w-3.5" />
-                  <span className="font-mono">{totalOwnedGifts}</span>
-                </button>
-              )}
-              {companion.gender === "female" &&
-                (companion.recruited || companion.staysInDomain) &&
-                onToggleFavorite && (
-                  <button
-                    type="button"
-                    onClick={() => onToggleFavorite(companion.id)}
-                    aria-label={
-                      gameState.favoriteCompanionId === companion.id
-                        ? "Uncrown Favorite Consort"
-                        : "Crown as Favorite Consort"
-                    }
-                    title={
-                      gameState.favoriteCompanionId === companion.id
-                        ? "Crowned Favorite Consort (+16% Qi, +85 Power)"
-                        : "Crown as Favorite Consort (+16% Qi, +85 Power)"
-                    }
-                    className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
-                      gameState.favoriteCompanionId === companion.id
-                        ? "border-[#f4d58d] bg-[#9e2433] text-[#f4d58d]"
-                        : "border-[#4a3d30] bg-[#16110d]/88 text-[#faf5ea] hover:bg-[#16110d]/95"
-                    }`}
-                  >
-                    <Crown className="h-4 w-4" />
-                  </button>
-                )}
+            {onGiftItem && (
               <button
                 type="button"
-                onClick={() => setShowThoughts((v) => !v)}
-                aria-label={showThoughts ? "Hide inner thoughts" : "Show inner thoughts"}
-                title={showThoughts ? "Hide inner thoughts" : "Show inner thoughts"}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#4a3d30] bg-[#16110d]/88 text-[#faf5ea] hover:border-[#e8b954]"
+                onClick={() => {
+                  setActiveChatTab("chat");
+                  setIsResponseOpen(false);
+                  setIsGiftDrawerOpen((v) => !v);
+                }}
+                aria-label={`Offer gift to ${companion.name}`}
+                aria-pressed={isGiftDrawerOpen}
+                title={`Offer Spirit Herb, Qi Pill, or Lotus Incense (${totalOwnedGifts} owned)`}
+                className={`${headerShell} flex h-11 gap-1 px-3 ${
+                  isGiftDrawerOpen ? "border-gold-2 bg-gold-2 text-[#1c140a]" : headerIdle
+                }`}
               >
-                {showThoughts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+                <Gift className="h-4 w-4" />
+                <span className="text-[12px] font-bold tabular-nums">{totalOwnedGifts}</span>
               </button>
-            </div>
+            )}
+            {companion.gender === "female" &&
+              (companion.recruited || companion.staysInDomain) &&
+              onToggleFavorite && (
+                <button
+                  type="button"
+                  onClick={() => onToggleFavorite(companion.id)}
+                  aria-label={
+                    gameState.favoriteCompanionId === companion.id
+                      ? "Uncrown Favorite Consort"
+                      : "Crown as Favorite Consort"
+                  }
+                  aria-pressed={gameState.favoriteCompanionId === companion.id}
+                  title={
+                    gameState.favoriteCompanionId === companion.id
+                      ? "Crowned Favorite Consort (+16% Qi, +85 Power)"
+                      : "Crown as Favorite Consort (+16% Qi, +85 Power)"
+                  }
+                  className={`${headerShell} grid h-11 w-11 ${
+                    gameState.favoriteCompanionId === companion.id
+                      ? "border-gold-2 bg-vermilion text-[#f4d58d]"
+                      : headerIdle
+                  }`}
+                >
+                  <Crown className="h-[18px] w-[18px]" />
+                </button>
+              )}
+            <button
+              type="button"
+              onClick={() => setShowThoughts((v) => !v)}
+              aria-label={showThoughts ? "Hide inner thoughts" : "Show inner thoughts"}
+              aria-pressed={showThoughts}
+              title={showThoughts ? "Hide inner thoughts" : "Show inner thoughts"}
+              className={headerBtn}
+            >
+              {showThoughts ? <Eye className="h-[18px] w-[18px]" /> : <EyeOff className="h-[18px] w-[18px]" />}
+            </button>
           </div>
 
-          {/* Slim Chat / Profile & Desires Tab Switcher */}
+          {/* Dialogue / About switcher */}
           <div
             role="tablist"
             aria-label="Companion conversation view"
-            className="mt-1.5 grid w-full max-w-[260px] grid-cols-2 gap-1 rounded-lg border border-[#4a3d30]/90 bg-[#16110d]/88 p-0.5"
+            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#1f1712]/72 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-[2px]"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeChatTab === "chat"}
               onClick={() => setActiveChatTab("chat")}
-              className={`flex min-h-[28px] items-center justify-center gap-1.5 rounded-md text-[11px] font-semibold transition-colors ${
-                activeChatTab === "chat"
-                  ? "bg-[#e8b954] text-[#1c140a]"
-                  : "text-[#e5d8bf] hover:text-white"
-              }`}
+              className={segBtn(activeChatTab === "chat", true)}
             >
-              <MessageSquare className="h-3 w-3" />
+              <MessageSquare className="h-3.5 w-3.5" />
               <span>Dialogue</span>
             </button>
             <button
@@ -591,33 +600,26 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 setIsResponseOpen(false);
                 setActiveChatTab("details");
               }}
-              className={`flex min-h-[28px] items-center justify-center gap-1.5 rounded-md text-[11px] font-semibold transition-colors ${
-                activeChatTab === "details"
-                  ? "bg-[#e8b954] text-[#1c140a]"
-                  : "text-[#e5d8bf] hover:text-white"
-              }`}
+              className={segBtn(activeChatTab === "details", true)}
             >
-              <BookOpen className="h-3 w-3" />
-              <span>State &amp; Desires</span>
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>About</span>
             </button>
           </div>
         </header>
 
-        {/* ===== Subtle Floating Stat Notification Overlay (Affection, Trust, Awe, Karma Tier) ===== */}
+        {/* ===== Floating stat notifications (Affection, Trust, Awe, Karma Tier) ===== */}
         {activeChatTab === "chat" && floatingStatBatches.length > 0 && (
           <div
-            className="pointer-events-none absolute inset-x-0 top-[92px] z-30 flex flex-col items-center gap-1.5 px-4"
+            className="pointer-events-none absolute inset-x-0 top-[124px] z-30 flex flex-col items-center gap-1.5 px-4"
             aria-live="polite"
           >
             {floatingStatBatches.map((batch) => (
-              <div
-                key={batch.id}
-                className="anim-stat-float-up flex flex-wrap items-center justify-center gap-1.5"
-              >
+              <div key={batch.id} className="anim-stat-float-up flex flex-wrap items-center justify-center gap-1.5">
                 {batch.chips.map((chip) => (
                   <span
                     key={chip.key}
-                    className={`rounded-full border px-2.5 py-1 font-mono text-xs font-bold shadow-[0_6px_18px_rgba(0,0,0,0.55)] ${chip.cls}`}
+                    className={`rounded-full border px-2.5 py-1 text-xs font-bold tabular-nums shadow-[0_6px_18px_rgba(0,0,0,0.45)] ${chip.cls}`}
                   >
                     {chip.label}
                   </span>
@@ -628,223 +630,189 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         )}
 
         {activeChatTab === "details" ? (
-          /* ===== Dedicated State, Description & Desires Tab ===== */
+          /* ===== About tab: state, background and desires ===== */
           <div
             key="details-tab"
             ref={detailsRef}
-            className="dao-scroll anim-panel-enter relative z-10 mt-2 flex-1 space-y-3 overflow-y-auto px-3 pb-6 pt-1"
+            className="smooth-scroll relative z-10 mt-2 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 pt-1"
+            style={{ paddingBottom: "calc(var(--safe-bottom) + 24px)" }}
           >
-            {/* Bond & Karma Tier Card */}
-            <section className="rounded-xl border border-[#4a3d30] bg-[#1b1510]/96 p-4 shadow-xl">
+            <Panel animate>
               <div className="flex items-start gap-3">
                 <DaoImg
                   src={art.portraitUrl}
                   alt={companion.name}
-                  className="h-20 w-16 shrink-0 rounded-xl border border-[#c9a565]/60 object-cover object-top"
+                  className="h-24 w-[72px] shrink-0 rounded-md border border-[color:var(--thread)] object-cover object-top shadow-[0_2px_8px_rgba(60,40,15,0.25)]"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <h3
-                      className="text-base font-semibold text-[#faf5ea]"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
+                  <div className="flex items-start gap-1.5">
+                    <h3 className="min-w-0 flex-1 font-heading text-[18px] font-extrabold leading-tight text-ink">
                       {companion.name}
                     </h3>
-                    {companion.formalRank && (
-                      <span className="rounded border border-[#e8b954]/60 bg-[#3a2416] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4d58d]">
-                        {companion.formalRank}
-                      </span>
-                    )}
                     {gameState.favoriteCompanionId === companion.id && (
-                      <span className="rounded bg-[#9e2433] px-1.5 py-0.5 text-[10px] font-semibold text-[#f4d58d]">
-                        ★ Crowned Favorite
-                      </span>
+                      <Seal glyph="后" size={22} label="Crowned Favorite" />
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-[#d5c4a1]">
+                  <p className="mt-0.5 text-[12px] font-semibold leading-snug text-gold">
                     {companion.title} · {companion.sectRole}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded border border-[#e8b954]/50 bg-[#2a1d0d] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#f4d58d]">
-                      Karma Tier {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
+                  {companion.formalRank && (
+                    <p className="text-[11.5px] font-semibold text-jade">{companion.formalRank}</p>
+                  )}
+                  <div className="mt-1.5 text-[11.5px] font-bold text-ink-2">
+                    Karma Tier {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
+                  </div>
+                  <div className="mt-1 flex items-center gap-1.5">
+                    <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
+                    <ProgressBar
+                      value={courtingProfile.hearts / 10}
+                      tone="vermilion"
+                      size="sm"
+                      label={`${courtingProfile.hearts} of 10 hearts`}
+                    />
+                    <span className="shrink-0 text-[11.5px] font-bold tabular-nums text-vermilion">
+                      {courtingProfile.hearts}/10
                     </span>
-                    <span className="font-mono text-xs text-[#ff8fa6]">
-                      {"♥".repeat(courtingProfile.hearts)}
-                      <span className="text-[#6d5d4b]">
-                        {"♡".repeat(Math.max(0, 10 - courtingProfile.hearts))}
-                      </span>{" "}
-                      <span className="text-[11px] font-semibold text-[#f4d58d]">
-                        {courtingProfile.hearts}/10
-                      </span>
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs font-medium text-[#f4e2bc]">
-                    {courtingProfile.archetypeLabel}:{" "}
-                    <strong className="text-[#fff5d6]">{courtingProfile.dispositionStage}</strong>
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-2.5 text-xs italic leading-relaxed text-[#cbbda2]">
-                {courtingProfile.dispositionDesc}
-              </p>
-              <p className="mt-1 text-[11px] font-medium text-[#e8b954]">
-                {courtingProfile.pacingHint}
-              </p>
-
-              {/* State Metrics Grid */}
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                <div className="rounded-lg border border-[#4a3d30] bg-[#140f0b] px-2.5 py-2">
-                  <div className="text-[10px] uppercase tracking-wide text-[#cbbda2]">
-                    {companion.gender === "male" ? "Brotherhood" : "Affection"}
-                  </div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#ff9fb4]">
-                    {companion.affection}/100
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[#4a3d30] bg-[#140f0b] px-2.5 py-2">
-                  <div className="text-[10px] uppercase tracking-wide text-[#cbbda2]">Trust</div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#7ee3bc]">
-                    {companion.trust}/100
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[#4a3d30] bg-[#140f0b] px-2.5 py-2">
-                  <div className="text-[10px] uppercase tracking-wide text-[#cbbda2]">Awe</div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#f4d58d]">
-                    {companion.awe}/100
-                  </div>
-                </div>
-                <div className="rounded-lg border border-[#4a3d30] bg-[#140f0b] px-2.5 py-2">
-                  <div className="text-[10px] uppercase tracking-wide text-[#cbbda2]">
-                    {companion.gender === "female" ? "Jealousy" : "Combat Rank"}
-                  </div>
-                  <div className="mt-0.5 font-mono text-sm font-bold tabular-nums text-[#d5b87c]">
-                    {companion.gender === "female"
-                      ? `${companion.jealousy}/100`
-                      : `Lv.${companion.level}`}
                   </div>
                 </div>
               </div>
 
-              {/* Active Mood & Atmosphere */}
-              <div className="mt-3 rounded-lg border border-[#4a3d30] bg-[#261d15] px-3 py-2 text-xs">
-                <div className="font-semibold text-[#f4d58d]">
-                  Current Mood: {art.sceneName} · {art.moodReason}
-                </div>
-                <p className="mt-0.5 text-[11px] text-[#d9ccb3]">{art.atmosphereNote}</p>
-              </div>
-            </section>
-
-            {/* Description & Chronicle */}
-            <section className="rounded-xl border border-[#4a3d30] bg-[#1b1510]/96 p-4 shadow-xl">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-[#e8b954]">
-                Description &amp; Background
-              </h4>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#ece2ce]">
-                {companion.bio}
+              <p className="mt-3 text-[12.5px] leading-relaxed text-ink-2">
+                <strong className="text-ink">
+                  {courtingProfile.archetypeLabel}: {courtingProfile.dispositionStage}.
+                </strong>{" "}
+                <span className="italic">{courtingProfile.dispositionDesc}</span>
               </p>
-              {companion.backstory && companion.backstory !== companion.bio && (
-                <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[#cbbda2]">
-                  {companion.backstory}
-                </p>
-              )}
-            </section>
+              <p className="mt-1 text-[12px] font-medium text-jade">{courtingProfile.pacingHint}</p>
 
-            {/* Desires, Quirks & Preferences */}
-            <section className="rounded-xl border border-[#4a3d30] bg-[#1b1510]/96 p-4 shadow-xl">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-[#e8b954]">
-                {companion.gender === "female"
-                  ? "Desires, Quirks & Preferences"
-                  : "Oath, Quirks & Preferences"}
-              </h4>
+              <div className="mt-3 grid grid-cols-4 gap-1.5">
+                <StatTile label={affName} value={companion.affection} tone="vermilion" />
+                <StatTile label="Trust" value={companion.trust} tone="jade" />
+                <StatTile label="Awe" value={companion.awe} tone="gold" />
+                <StatTile
+                  label={companion.gender === "female" ? "Jealousy" : "Rank"}
+                  value={companion.gender === "female" ? companion.jealousy : `Lv.${companion.level}`}
+                />
+              </div>
 
+              <div className="mt-3 rounded-md bg-paper-4 px-3 py-2">
+                <div className="text-[12px] font-semibold text-ink">
+                  Mood: {art.sceneName} · <span className="text-gold">{art.moodReason}</span>
+                </div>
+                <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-3">{art.atmosphereNote}</p>
+              </div>
+            </Panel>
+
+            <Panel>
+              <ScrollHeader
+                title={companion.gender === "female" ? "Desires & preferences" : "Oath & preferences"}
+              />
               {companion.spicyQuirk && (
-                <div className="mt-2 rounded-lg border border-[#9e2433]/55 bg-[#2d161c]/85 px-3 py-2 text-xs text-[#ffe3e8]">
-                  <span className="font-semibold text-[#ff9fb4]">
+                <div className="mb-1 rounded-md bg-vermilion/8 px-3 py-2 text-[12.5px] leading-relaxed text-[#611521]">
+                  <span className="font-bold text-vermilion">
                     {companion.gender === "female" ? "Private Desire: " : "Personal Code: "}
                   </span>
                   {companion.spicyQuirk}
                 </div>
               )}
-
-              <div className="mt-3 space-y-2 text-xs">
+              <div className="divide-y divide-[color:var(--hairline)]">
                 {companion.personalityTags && companion.personalityTags.length > 0 && (
-                  <p className="text-[#ece2ce]">
-                    <span className="font-semibold text-[#f4d58d]">Temperament: </span>
+                  <InfoRow label="Temperament" tone="text-[#593b8b]">
                     {companion.personalityTags.join(" · ")}
-                  </p>
+                  </InfoRow>
                 )}
                 {companion.favoriteThings && companion.favoriteThings.length > 0 && (
-                  <p className="text-[#d2faea]">
-                    <span className="font-semibold text-[#7ee3bc]">Treasures &amp; Pleasures: </span>
+                  <InfoRow label="Treasures & pleasures" tone="text-jade">
                     {companion.favoriteThings.join(" · ")}
-                  </p>
+                  </InfoRow>
                 )}
                 {companion.petPeeves && companion.petPeeves.length > 0 && (
-                  <p className="text-[#ffd6df]">
-                    <span className="font-semibold text-[#ff9fb4]">Dislikes &amp; Pet Peeves: </span>
+                  <InfoRow label="Dislikes & pet peeves" tone="text-vermilion">
                     {companion.petPeeves.join(" · ")}
-                  </p>
+                  </InfoRow>
                 )}
                 {companion.likes.length > 0 && (
-                  <p className="text-[#d5c4a1]">
-                    <span className="font-semibold text-[#f4d58d]">Inner Court Friends: </span>
+                  <InfoRow label="Inner Court friends" tone="text-gold">
                     {companion.likes
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}
-                  </p>
+                  </InfoRow>
                 )}
                 {companion.dislikes.length > 0 && (
-                  <p className="text-[#d5c4a1]">
-                    <span className="font-semibold text-[#ff9fb4]">Rivals: </span>
+                  <InfoRow label="Rivals" tone="text-vermilion">
                     {companion.dislikes
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}
-                  </p>
+                  </InfoRow>
                 )}
               </div>
+            </Panel>
 
-              <button
-                type="button"
-                onClick={() => onOpenProfile(companion.id)}
-                className="mt-4 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#e8b954]/70 bg-[#2a1d0d] px-3 py-2 text-xs font-semibold text-[#f4d58d] hover:bg-[#3a2812]"
-              >
-                <User className="h-3.5 w-3.5" />
-                <span>Open Full Roster Profile, Equipment &amp; Quests →</span>
-              </button>
-            </section>
+            <Panel padding="sm">
+              <Collapse title="Background">
+                <p className="text-[12.5px] leading-relaxed text-ink-2">{companion.bio}</p>
+                {companion.backstory && companion.backstory !== companion.bio && (
+                  <p className="mt-2 whitespace-pre-line text-[12.5px] leading-relaxed text-ink-3">
+                    {companion.backstory}
+                  </p>
+                )}
+              </Collapse>
+            </Panel>
+
+            <Button
+              variant="ghost"
+              size="md"
+              block
+              onClick={() => onOpenProfile(companion.id)}
+              icon={<User className="h-4 w-4" />}
+            >
+              Full profile, gear &amp; quests
+            </Button>
           </div>
         ) : (
-          /* ===== Chat Feed (Starts below character face & fades smoothly at top edge) ===== */
+          /* ===== Chat feed: starts below the face, fades softly at its top edge ===== */
           <div
             key="chat-tab"
             ref={feedRef}
-            className="dao-scroll relative z-10 mt-[26dvh] flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-3 pt-6"
+            className={`smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6 ${
+              isResponseOpen || isGiftDrawerOpen ? "mt-[8dvh]" : "mt-[26dvh]"
+            }`}
             style={{
               WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
               maskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
             }}
           >
             <div className="anim-chat-settle mt-auto space-y-3">
-              {/* Current Scene Context Card */}
-              <div className="anim-panel-enter rounded-xl border border-[#4a3d30]/90 bg-[#1e1711]/94 px-3.5 py-2.5 shadow-md">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-[#f4d58d]">
-                    <Flame className="h-3.5 w-3.5 text-[#e8b954]" />
-                    {dynamicBeat.sceneTitle}
+              {/* Current scene (tap to read it all) */}
+              <button
+                type="button"
+                onClick={() => setSceneExpanded((v) => !v)}
+                aria-expanded={sceneExpanded}
+                className="anim-panel-enter block w-full rounded-lg border border-[color:var(--thread)] bg-paper-2/94 px-3.5 py-2.5 text-left shadow-[0_3px_12px_rgba(40,25,10,0.22)]"
+              >
+                <span className="flex items-start gap-2">
+                  <Seal glyph="景" size={20} className="mt-px" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-vermilion">
+                      {dynamicBeat.sceneTitle}
+                    </span>
+                    <span className="block text-[11px] text-ink-3">{art.moodReason}</span>
                   </span>
-                  <span className="text-[10.5px] font-medium text-[#d5b87c]">
-                    {art.moodReason}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#ece2ce]">
+                  <ChevronDown
+                    className={`mt-0.5 h-4 w-4 shrink-0 text-ink-3 transition-transform ${sceneExpanded ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span
+                  className={`mt-1.5 block text-[12.5px] leading-relaxed text-ink-2 ${sceneExpanded ? "" : "line-clamp-3"}`}
+                >
                   {dynamicBeat.sceneNarrative}
-                </p>
-              </div>
+                </span>
+              </button>
 
-              {/* Chat Bubbles */}
+              {/* Chat bubbles */}
               {displayMessages.length === 0 ? (
                 <Bubble
                   speaker={companion.name}
@@ -859,12 +827,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   italic
                   isLastCompanionBubble={!isSendingChat}
                   isResponseOpen={isResponseOpen}
-                  choiceCount={
-                    chatMode === "scripted" && dynamicBeat.episodeConcluded
-                      ? 0
-                      : dynamicBeat.options.length
-                  }
-                  episodeConcluded={chatMode === "scripted" && dynamicBeat.episodeConcluded}
+                  choiceCount={choiceCount}
+                  episodeConcluded={episodeDone}
                   onToggleResponse={() => {
                     setIsGiftDrawerOpen(false);
                     setIsResponseOpen((v) => !v);
@@ -884,12 +848,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       isProactive={msg.isProactive}
                       isLastCompanionBubble={isLastCompanion}
                       isResponseOpen={isResponseOpen}
-                      choiceCount={
-                        chatMode === "scripted" && dynamicBeat.episodeConcluded
-                          ? 0
-                          : dynamicBeat.options.length
-                      }
-                      episodeConcluded={chatMode === "scripted" && dynamicBeat.episodeConcluded}
+                      choiceCount={choiceCount}
+                      episodeConcluded={episodeDone}
                       floatingBatch={
                         isLastCompanion && floatingStatBatches.length > 0
                           ? floatingStatBatches[floatingStatBatches.length - 1]
@@ -909,12 +869,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               )}
 
               {isSendingChat && (
-                <div className="anim-panel-enter w-fit rounded-2xl bg-[#faf5ea]/90 px-3.5 py-2 text-xs italic text-[#5c5243]">
-                  {companion.name} considers your words…
+                <div className="anim-panel-enter w-fit rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4/95 px-3.5 py-2 text-[12.5px] italic text-ink-3 shadow-[0_2px_8px_rgba(40,25,10,0.18)]">
+                  <span className="motion-safe:animate-pulse">{companion.name} considers your words…</span>
                 </div>
               )}
               {chatError && (
-                <div className="anim-panel-enter rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2 text-xs text-[#851c29]">
+                <div className="anim-panel-enter rounded-lg border border-vermilion/30 bg-[#f8e4e0] px-3 py-2 text-[12.5px] text-[#611521]">
                   {chatError}
                 </div>
               )}
@@ -922,13 +882,16 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           </div>
         )}
 
-        {/* ===== Collapsible Bottom Drawer (Only rendered in Chat tab when active) ===== */}
+        {/* ===== Bottom drawer (chat tab): heart event, gift pouch, reply choices / AI input ===== */}
         {activeChatTab === "chat" && (readyMilestones.length > 0 || isGiftDrawerOpen || isResponseOpen) && (
           <div
-            className="relative z-10 border-t border-[#3d3228] bg-[#1b1510]/97 px-3 pt-2.5"
-            style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)" }}
+            className="anim-sheet-up relative z-10 rounded-t-2xl border-t border-[color:var(--thread)] bg-paper-2 px-3 pt-2.5 shadow-[0_-10px_28px_rgba(40,25,10,0.22)]"
+            style={{
+              paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 10px)",
+              backgroundImage: "var(--paper-noise)",
+            }}
           >
-            {/* Ready Milestone / Heart Event Banner */}
+            {/* Ready milestone / heart event */}
             {readyMilestones.length > 0 && (
               <div className="mb-2 space-y-1.5">
                 {readyMilestones.slice(0, 1).map((m) => (
@@ -936,129 +899,89 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     key={m.id}
                     type="button"
                     onClick={() => onTriggerMilestone(companion.id, m)}
-                    className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl border-2 border-[#e8b954] bg-gradient-to-r from-[#4a202a] via-[#3a2416] to-[#2e1d3a] px-3.5 py-2 text-left text-xs font-semibold text-[#fff3d1] shadow-md transition-transform hover:scale-[1.005]"
+                    className="pressable flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg bg-[linear-gradient(#b23b30,#8f2a22)] px-3 py-2 text-left text-[13px] font-semibold text-[#fff3e4] shadow-[0_2px_0_#6c1e18,inset_0_0_0_1px_rgba(255,255,255,0.15)]"
                   >
                     <span className="flex min-w-0 items-center gap-2">
-                      <Crown className="h-4 w-4 shrink-0 text-[#f4d58d]" />
+                      <Crown className="h-4 w-4 shrink-0 text-gold-2" />
                       <span className="truncate">
                         {m.elevationRank
                           ? `Heart Event Ready — Claim as ${m.elevationRank}: ${m.title}`
                           : `Heart Event Unlocked: ${m.title}`}
                       </span>
                     </span>
-                    <span className="shrink-0 rounded bg-[#e8b954] px-2 py-0.5 text-[10.5px] font-bold text-[#1c140a]">
-                      Begin Scene ▸
+                    <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#1c140a]">
+                      Begin ▸
                     </span>
                   </button>
                 ))}
               </div>
             )}
 
-            {/* ===== Collapsible Gift Pouch Drawer ===== */}
+            {/* Gift pouch */}
             {isGiftDrawerOpen && onGiftItem && (
-              <div className="anim-panel-enter rounded-xl border border-[#4a3d30] bg-[#251d16] p-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#f4d58d]">
-                      <span>Offer Personal Gift to {companion.name}</span>
+              <div className="anim-panel-enter">
+                <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-heading text-[15px] font-extrabold text-ink">Offer a gift</span>
                       <span
-                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
-                          giftLimitReached
-                            ? "bg-[#9e2433]/40 text-[#ffb3be]"
-                            : "bg-[#1b7a58]/35 text-[#9ecdb9]"
+                        className={`text-[11.5px] font-bold tabular-nums ${
+                          giftLimitReached ? "text-vermilion" : "text-jade"
                         }`}
                       >
-                        Gifts Today: {giftsUsedToday}/{DAILY_GIFT_LIMIT}
+                        Today {giftsUsedToday}/{DAILY_GIFT_LIMIT}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-[10.5px] text-[#cbbda2]">
+                    <p className="text-[11.5px] leading-snug text-ink-3">
                       {giftLimitReached
                         ? `You have already given ${companion.name} ${DAILY_GIFT_LIMIT} gifts today. Return on a new Sect Day to offer more.`
-                        : `Loved gifts (★★) grant +3 ${companion.gender === "male" ? "Brotherhood" : "Affection"} & +2 Trust. Max ${DAILY_GIFT_LIMIT} gifts per day.`}
+                        : `Loved gifts grant +3 ${affName} & +2 Trust. Max ${DAILY_GIFT_LIMIT} gifts per day.`}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsGiftDrawerOpen(false)}
-                    className="text-[11px] font-semibold text-[#cbbda2] hover:text-white"
+                    aria-label="Close gifts"
+                    className="pressable -mr-1 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2"
                   >
-                    Close
+                    <InkIcon name="close" size={18} />
                   </button>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                   {COMPANION_GIFT_CATALOG.map((item) => {
                     const count = getOwnedGiftCount(item.key);
                     const isLoved = courtingProfile.lovedGifts.includes(item.key);
-                    const isLiked =
-                      !isLoved && courtingProfile.likedGifts.includes(item.key);
+                    const isLiked = !isLoved && courtingProfile.likedGifts.includes(item.key);
                     return (
-                      <button
+                      <GiftTile
                         key={item.key}
-                        type="button"
+                        giftKey={item.key}
+                        name={item.shortName}
+                        count={count}
+                        loved={isLoved}
+                        liked={isLiked}
                         disabled={count <= 0 || giftLimitReached}
-                        onClick={() => handleOfferGift(item.key)}
-                        className={`flex flex-col justify-between rounded-lg border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                          isLoved
-                            ? "border-[#e8b954] bg-[#3a2a14] hover:bg-[#4a361a]"
-                            : isLiked
-                            ? "border-[#9ecdb9]/50 bg-[#23302a] hover:bg-[#2c3d35]"
-                            : "border-[#3d3228] bg-[#1d1712] hover:border-[#6e5d49]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <DaoImg
-                            src={getGiftIllustration(item.key)}
-                            alt={item.shortName}
-                            className="h-8 w-8 shrink-0 rounded-md border border-[#6e5d49] bg-[#faf5ea] object-cover"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="truncate text-[11px] font-semibold text-[#faf5ea]">
-                                {item.shortName}
-                              </span>
-                              <span className="font-mono text-[10px] font-bold text-[#f4d58d]">
-                                ×{count}
-                              </span>
-                            </div>
-                            <div className="mt-0.5 flex items-center justify-between text-[10px]">
-                              <span
-                                className={
-                                  isLoved
-                                    ? "font-bold text-[#ff9aa8]"
-                                    : isLiked
-                                    ? "font-semibold text-[#9ecdb9]"
-                                    : "text-[#8f826d]"
-                                }
-                              >
-                                {isLoved ? "★★ Loved" : isLiked ? "★ Liked" : "Gift"}
-                              </span>
-                              <span className="text-[#cbbda2]">
-                                {giftLimitReached ? "Limit" : "Give ▸"}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </button>
+                        onGive={() => handleOfferGift(item.key)}
+                      />
                     );
                   })}
                 </div>
               </div>
             )}
 
-            {/* ===== Collapsible Dialogue Choice Wheel / Free AI Chat Drawer (Opened by clicking the last companion bubble) ===== */}
+            {/* Reply choices (scripted) or free AI chat — opened by tapping the last companion bubble */}
             {isResponseOpen && (
               <div className="anim-panel-enter space-y-2">
-                {/* Mode Switcher + New Topic + AI Wording + Clear */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
                   <div
-                    className="grid flex-1 grid-cols-2 gap-1 rounded-lg bg-[#2b231b] p-1"
+                    className="grid min-w-0 flex-1 grid-cols-2 gap-0.5 rounded-full border border-ink/20 bg-paper-4 p-0.5"
                     role="tablist"
                     aria-label="Conversation mode"
                   >
                     {(
                       [
-                        { id: "scripted", label: "Story Choices", Icon: MessageSquare },
-                        { id: "ai", label: "Free AI Chat", Icon: Sparkles },
+                        { id: "scripted", label: "Story choices", Icon: MessageSquare },
+                        { id: "ai", label: "AI chat", Icon: Sparkles },
                       ] as const
                     ).map(({ id, label, Icon }) => (
                       <button
@@ -1067,298 +990,262 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         role="tab"
                         aria-selected={chatMode === id}
                         onClick={() => onChangeChatMode(id)}
-                        className={`flex min-h-[32px] items-center justify-center gap-1.5 rounded-md text-xs font-semibold transition-colors ${
-                          chatMode === id ? "bg-[#e8b954] text-[#1c1610]" : "text-[#cbbda2]"
-                        }`}
+                        className={segBtn(chatMode === id, false)}
                       >
-                        <Icon className="h-3.5 w-3.5" />
-                        {label}
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{label}</span>
                       </button>
                     ))}
                   </div>
+                  {messages.length > 0 && !confirmClear && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmClear(true)}
+                      aria-label="Clear chat history"
+                      title="Clear chat history"
+                      className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-3 hover:text-ink"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  )}
+                  {messages.length > 0 && confirmClear && (
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        className="px-2.5"
+                        onClick={() => {
+                          setConfirmClear(false);
+                          onClearChat(companion.id);
+                        }}
+                      >
+                        Clear
+                      </Button>
+                      <Button variant="quiet" size="sm" className="text-ink-2" onClick={() => setConfirmClear(false)}>
+                        Cancel
+                      </Button>
+                    </div>
+                  )}
+                </div>
 
-                  <div className="flex items-center gap-1.5">
-                    {chatMode === "scripted" && (
-                      <>
-                        <span className="rounded-lg border border-[#4a3d30] bg-[#2b231b] px-2.5 py-1.5 font-mono text-[10.5px] font-semibold text-[#f4d58d]">
-                          {dynamicBeat.episodeConcluded
-                            ? "Scene Complete"
-                            : `Part ${dynamicBeat.beatNumber}/${dynamicBeat.totalBeats}`}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={onToggleAiFreshProse}
-                          title="Let the AI re-word scripted replies"
-                          className={`flex min-h-[34px] items-center gap-1 rounded-lg border px-2.5 text-[10.5px] font-semibold ${
+                {chatMode === "scripted" ? (
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="rounded-full bg-paper-3 px-2.5 py-1 text-[11px] font-bold tabular-nums text-ink-2">
+                        {dynamicBeat.episodeConcluded
+                          ? "Scene complete"
+                          : `Part ${dynamicBeat.beatNumber}/${dynamicBeat.totalBeats}`}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={onToggleAiFreshProse}
+                        aria-pressed={gameState.aiFreshProse}
+                        title="Let the AI re-word scripted replies"
+                        className="pressable inline-flex min-h-[36px] items-center"
+                      >
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                             gameState.aiFreshProse
-                              ? "border-[#c8b5e3] bg-[#c8b5e3]/15 text-[#ddd0f0]"
-                              : "border-[#4a3d30] bg-[#2b231b] text-[#8f826d]"
+                              ? "border-[#593b8b] bg-[#593b8b] text-white"
+                              : "border-ink/20 text-ink-3"
                           }`}
                         >
                           <Sparkles className="h-3 w-3" />
                           AI prose {gameState.aiFreshProse ? "on" : "off"}
-                        </button>
-                      </>
-                    )}
-                    {messages.length > 0 && !confirmClear && (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmClear(true)}
-                        aria-label="Clear chat history"
-                        title="Clear chat history"
-                        className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-lg border border-[#3d3228] bg-[#2b231b] text-[#cbbda2] hover:text-[#faf5ea]"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        </span>
                       </button>
-                    )}
-                    {messages.length > 0 && confirmClear && (
-                      <div className="flex shrink-0 items-center gap-1 rounded-lg border border-[#deb1b7]/40 bg-[#2b1a1c] p-0.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setConfirmClear(false);
-                            onClearChat(companion.id);
-                          }}
-                          className="min-h-[28px] rounded bg-[#9e2433] px-2 text-[10.5px] font-semibold text-white"
-                        >
-                          Clear
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmClear(false)}
-                          className="min-h-[28px] rounded px-1.5 text-[10.5px] font-medium text-[#cbbda2]"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-              {chatMode === "scripted" ? (
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[10.5px] text-[#d5b87c]">
-                    <span className="flex items-center gap-1 font-medium">
-                      <Heart className="h-3 w-3 text-[#e06c88]" />
-                      {dynamicBeat.nextGoalHint}
-                    </span>
-                  </div>
-
-                  {dynamicBeat.episodeConcluded ? (
-                    <div className="rounded-xl border border-[#4a3d30] bg-[#251d16] p-3 text-xs text-[#ece2ce]">
-                      <div className="font-semibold text-[#f4d58d]">
-                        Today&apos;s Story Scene Concluded
-                      </div>
-                      <p className="mt-1 leading-relaxed text-[#cbbda2]">
-                        {dynamicBeat.conclusionSummary}
-                      </p>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => onChangeChatMode("ai")}
-                          className="flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#c8b5e3]/60 bg-[#492f75] px-3 py-1.5 text-[11px] font-semibold text-[#faf5ea] hover:bg-[#593b8b]"
-                        >
-                          <Sparkles className="h-3.5 w-3.5" />
-                          <span>Free AI Chat</span>
-                        </button>
-                        {onGiftItem && !giftLimitReached && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setIsResponseOpen(false);
-                              setIsGiftDrawerOpen(true);
-                            }}
-                            className="flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#e8b954]/60 bg-[#3a2a14] px-3 py-1.5 text-[11px] font-semibold text-[#f4d58d] hover:bg-[#4a361a]"
-                          >
-                            <Gift className="h-3.5 w-3.5" />
-                            <span>Offer Gift ({giftsUsedToday}/{DAILY_GIFT_LIMIT})</span>
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => onOpenProfile(companion.id)}
-                          className="flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#4a3d30] bg-[#2b231b] px-3 py-1.5 text-[11px] font-semibold text-[#faf5ea] hover:border-[#e8b954]"
-                        >
-                          <User className="h-3.5 w-3.5" />
-                          <span>Profile &amp; Quests</span>
-                        </button>
-                      </div>
                     </div>
-                  ) : (
-                    <div className="dao-scroll-dark grid max-h-[34dvh] grid-cols-1 gap-2 overflow-y-auto pr-0.5">
-                      {dynamicBeat.options.map((opt, i) => {
-                        const badge = TONE_STYLE[opt.tone] ?? TONE_STYLE.charm;
-                        const check = checkOptionRequirements(opt.req, companion, gameState);
-                        return (
-                          <button
-                            key={opt.id ?? `${episodeBeatStep}_${i}`}
-                            type="button"
-                            disabled={isSendingChat || !check.met}
-                            onClick={() => handleSelectScripted(opt)}
-                            className="dao-dialogue-choice-dark group flex min-h-[48px] w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-45"
+                    <p className="flex items-start gap-1.5 text-[11.5px] leading-snug text-ink-2">
+                      <Heart className="mt-0.5 h-3 w-3 shrink-0 fill-vermilion text-vermilion" />
+                      <span className="line-clamp-2">{dynamicBeat.nextGoalHint}</span>
+                    </p>
+
+                    {dynamicBeat.episodeConcluded ? (
+                      <div className="rounded-lg bg-paper-4 p-3">
+                        <div className="font-heading text-[14.5px] font-bold text-ink">
+                          Today&apos;s Story Scene Concluded
+                        </div>
+                        <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
+                          {dynamicBeat.conclusionSummary}
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onChangeChatMode("ai")}
+                            icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
                           >
-                            <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/70 bg-[#e8b954]/20 font-mono text-xs font-bold text-[#f4d58d] group-hover:bg-[#e8b954] group-hover:text-[#1c140a]">
-                                {i + 1}
-                              </span>
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  <span
-                                    className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${badge.cls}`}
-                                  >
+                            AI chat
+                          </Button>
+                          {onGiftItem && !giftLimitReached && (
+                            <Button
+                              variant="gold"
+                              size="sm"
+                              onClick={() => {
+                                setIsResponseOpen(false);
+                                setIsGiftDrawerOpen(true);
+                              }}
+                              icon={<Gift className="h-4 w-4" />}
+                            >
+                              Gift ({giftsUsedToday}/{DAILY_GIFT_LIMIT})
+                            </Button>
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => onOpenProfile(companion.id)}
+                            icon={<User className="h-4 w-4" />}
+                          >
+                            Profile &amp; quests
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="smooth-scroll max-h-[32dvh] space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
+                        {dynamicBeat.options.map((opt, i) => {
+                          const badge = TONE_STYLE[opt.tone] ?? TONE_STYLE.charm;
+                          const check = checkOptionRequirements(opt.req, companion, gameState);
+                          return (
+                            <InkChoice
+                              key={opt.id ?? `${episodeBeatStep}_${i}`}
+                              index={i + 1}
+                              disabled={isSendingChat || !check.met}
+                              onClick={() => handleSelectScripted(opt)}
+                              className="anim-stagger"
+                              badge={
+                                <>
+                                  <span className={`rounded border px-1.5 py-px text-[10px] font-semibold ${badge.cls}`}>
                                     {badge.label}
                                   </span>
                                   {opt.isFadeToBlack && (
-                                    <span className="shrink-0 rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-0.5 text-[10px] font-semibold text-[#faf5ea]">
+                                    <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#faf5ea]">
                                       Bedchamber Tryst
                                     </span>
                                   )}
-                                  <span className="text-[13px] font-semibold leading-snug text-[#faf5ea] group-hover:text-[#ffe8b3]">
-                                    {opt.label}
-                                  </span>
-                                </div>
-                                {opt.prompt && (
-                                  <p className="mt-0.5 line-clamp-1 text-[11px] italic text-[#d5c4a1]">
-                                    “{opt.prompt.replace(/^\*|\*$/g, "")}”
-                                  </p>
-                                )}
-                                {!check.met && check.reason && (
-                                  <span className="mt-1 flex items-center gap-1 text-[10.5px] font-semibold text-[#ff9aa8]">
-                                    <Lock className="h-3 w-3" />
-                                    {check.reason}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/40 bg-[#e8b954]/10 text-[#f4d58d] transition-transform group-hover:translate-x-0.5 group-hover:border-[#e8b954] group-hover:bg-[#e8b954]/25">
-                              <ChevronRight className="h-4 w-4" />
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="space-y-2">
-                  {followUps.length > 0 && (
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#e8b954]">
-                        <MessageSquare className="h-3 w-3" />
-                        <span>Reactive AI Dialogue Choices</span>
+                                </>
+                              }
+                              label={opt.label}
+                              sub={
+                                <>
+                                  {opt.prompt && (
+                                    <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
+                                      “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                                    </span>
+                                  )}
+                                  {!check.met && check.reason && (
+                                    <span className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-vermilion">
+                                      <Lock className="h-3 w-3" />
+                                      {check.reason}
+                                    </span>
+                                  )}
+                                </>
+                              }
+                            />
+                          );
+                        })}
                       </div>
-                      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {followUps.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">
+                          Suggested replies
+                        </div>
                         {followUps.map((f, i) => {
                           const badge = TONE_STYLE[f.tone] ?? TONE_STYLE.charm;
                           return (
-                            <button
+                            <InkChoice
                               key={i}
-                              type="button"
+                              index={i + 1}
                               disabled={isSendingChat}
                               onClick={() => {
                                 setSelectedTone(f.tone);
                                 void sendFree(f.prompt, f.tone);
                               }}
-                              title={f.prompt}
-                              className="dao-dialogue-choice-dark group flex min-h-[40px] items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left disabled:opacity-50"
-                            >
-                              <span className="flex min-w-0 items-center gap-1.5">
-                                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/60 bg-[#e8b954]/15 font-mono text-[10px] font-bold text-[#f4d58d]">
-                                  {i + 1}
-                                </span>
-                                <span
-                                  className={`shrink-0 rounded border px-1 py-0.2 text-[9.5px] font-semibold ${badge.cls}`}
-                                >
+                              badge={
+                                <span className={`rounded border px-1.5 py-px text-[10px] font-semibold ${badge.cls}`}>
                                   {badge.label}
                                 </span>
-                                <span className="truncate text-xs font-semibold text-[#faf5ea]">
-                                  {f.label}
-                                </span>
-                              </span>
-                              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#e8b954]" />
-                            </button>
+                              }
+                              label={f.label}
+                            />
                           );
                         })}
                       </div>
-                    </div>
-                  )}
-                  <div className="flex items-center gap-1.5 overflow-x-auto">
-                    <span className="text-[10px] font-medium text-[#8f826d]">Tone:</span>
-                    {availableTones.map((tone) => {
-                      const active = selectedTone === tone;
-                      return (
-                        <button
+                    )}
+                    <div className="no-scrollbar smooth-scroll -mx-1 flex snap-x items-center gap-0.5 overflow-x-auto px-1">
+                      <span className="shrink-0 pr-1 text-[11px] font-semibold text-ink-3">Tone</span>
+                      {availableTones.map((tone) => (
+                        <Chip
                           key={tone}
-                          type="button"
+                          selected={selectedTone === tone}
                           onClick={() => {
                             setSelectedTone(tone);
                             setLastTurnMoodTone(tone);
                           }}
-                          className={`min-h-[26px] shrink-0 rounded-full border px-2.5 text-[10.5px] font-semibold transition-colors ${
-                            active
-                              ? "border-[#e8b954] bg-[#e8b954]/20 text-[#f4d58d]"
-                              : "border-[#3d3228] text-[#cbbda2]"
-                          }`}
                         >
                           {TONE_STYLE[tone].label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <form
-                    className="flex items-end gap-2"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      void sendFree(draft);
-                    }}
-                  >
-                    <textarea
-                      value={draft}
-                      onChange={(e) => setDraft(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && !e.shiftKey) {
-                          e.preventDefault();
-                          void sendFree(draft);
-                        }
+                        </Chip>
+                      ))}
+                    </div>
+                    <form
+                      className="flex items-end gap-2"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        void sendFree(draft);
                       }}
-                      rows={1}
-                      maxLength={400}
-                      placeholder={`Say something to ${companion.name}…`}
-                      aria-label={`Message ${companion.name}`}
-                      className="dao-input max-h-28 min-h-[44px] flex-1 resize-none rounded-2xl px-3.5 py-2.5 text-[16px] leading-snug text-[#221d18] placeholder:text-[#8f826d]"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isSendingChat || !draft.trim()}
-                      aria-label="Send"
-                      className="btn-amber-sheen flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-2xl bg-[#e8b954] text-[#1c1610] disabled:opacity-40"
                     >
-                      <Send className="h-4 w-4" />
-                    </button>
-                  </form>
-                  <p className="text-[10px] text-[#8f826d]">
-                    {aiStatChatsLeft > 0 ? (
-                      <>
-                        Free chat uses the AI and can shift{" "}
-                        {companion.gender === "male" ? "Brotherhood" : "Affection"}, Trust and Awe.{" "}
-                        <span className="font-semibold text-[#cbbda2]">
-                          Stat changes left today: {aiStatChatsLeft}/{aiStatChatsLimit}
+                      <textarea
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            void sendFree(draft);
+                          }
+                        }}
+                        rows={1}
+                        maxLength={400}
+                        placeholder={`Say something to ${companion.name}…`}
+                        aria-label={`Message ${companion.name}`}
+                        className="max-h-28 min-h-[48px] min-w-0 flex-1 resize-none rounded-xl border border-ink/25 bg-paper-4 px-3.5 py-3 text-[16px] leading-snug text-ink shadow-[inset_0_1px_3px_rgba(60,40,15,0.08)] placeholder:text-ink-3 focus:border-gold focus:outline-none"
+                      />
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="md"
+                        disabled={isSendingChat || !draft.trim()}
+                        aria-label="Send"
+                        className="w-12 shrink-0 px-0"
+                      >
+                        <Send className="h-[18px] w-[18px]" />
+                      </Button>
+                    </form>
+                    <p className="text-[11px] leading-snug text-ink-3">
+                      {aiStatChatsLeft > 0 ? (
+                        <>
+                          Free chat uses the AI and can shift {affName}, Trust and Awe.{" "}
+                          <span className="font-semibold tabular-nums text-ink-2">
+                            Stat changes left today: {aiStatChatsLeft}/{aiStatChatsLimit}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="font-semibold text-gold">
+                          Daily limit reached: chat freely, but stats won't change until tomorrow.
                         </span>
-                      </>
-                    ) : (
-                      <span className="font-semibold text-[#e8b954]">
-                        Daily limit reached: chat freely, but stats won't change until tomorrow.
-                      </span>
-                    )}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+                      )}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -1381,6 +1268,7 @@ interface BubbleProps {
   onToggleResponse?: () => void;
 }
 
+/** One chat message as a paper note (companion), jade-ink note (you) or crimson note (fade to black). */
 const Bubble: React.FC<BubbleProps> = ({
   speaker,
   tone,
@@ -1409,7 +1297,7 @@ const Bubble: React.FC<BubbleProps> = ({
           {floatingBatch.chips.map((chip) => (
             <span
               key={chip.key}
-              className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-bold shadow-md ${chip.cls}`}
+              className={`rounded-full border px-2 py-0.5 text-[11px] font-bold tabular-nums shadow-md ${chip.cls}`}
             >
               {chip.label}
             </span>
@@ -1419,6 +1307,7 @@ const Bubble: React.FC<BubbleProps> = ({
       <div
         role={clickable ? "button" : undefined}
         tabIndex={clickable ? 0 : undefined}
+        aria-expanded={clickable ? Boolean(isResponseOpen) : undefined}
         onClick={clickable ? onToggleResponse : undefined}
         onKeyDown={
           clickable
@@ -1430,67 +1319,59 @@ const Bubble: React.FC<BubbleProps> = ({
               }
             : undefined
         }
-        className={`max-w-[92%] rounded-2xl px-4 py-3 text-[14.5px] leading-relaxed shadow-md transition-colors ${
+        className={`relative max-w-[92%] rounded-lg border px-3.5 py-2.5 text-[14.5px] leading-relaxed shadow-[0_3px_12px_rgba(40,25,10,0.2)] transition-shadow ${
           tone === "fade"
-            ? "rounded-bl-md bg-[#fae9ec]/96 text-[#611521]"
+            ? "rounded-tl-sm border-vermilion/30 bg-[#f8e4e0]/96 text-[#611521]"
             : isUser
-            ? "rounded-br-md bg-[#e4f2eb]/96 text-[#114230]"
-            : "rounded-bl-md bg-[#faf5ea]/96 text-[#221d18]"
-        } ${
-          clickable
-            ? "cursor-pointer ring-2 ring-[#e8b954] hover:bg-[#fffaf0] hover:shadow-lg"
-            : ""
-        }`}
+            ? "rounded-tr-sm border-jade/30 bg-[#e6f0e6]/96 text-[#123d2d]"
+            : "rounded-tl-sm border-[color:var(--thread)] bg-paper-4/96 text-ink"
+        } ${clickable ? "pressable cursor-pointer ring-2 ring-gold/80 hover:shadow-[0_6px_18px_rgba(40,25,10,0.28)]" : ""}`}
       >
-        <div className="mb-1 flex items-center justify-between gap-2 text-[11px] font-semibold opacity-75">
-          <span>
+        <div className="mb-0.5 flex items-center justify-between gap-2">
+          <span
+            className={`truncate font-heading text-[12.5px] font-bold ${
+              isUser ? "text-jade" : tone === "fade" ? "text-vermilion" : "text-gold"
+            }`}
+          >
             {speaker}
-            {isProactive ? " · Sought You Out" : ""}
+            {isProactive ? <span className="font-body font-semibold text-ink-3"> · sought you out</span> : null}
           </span>
           {clickable && (
-            <span className="rounded-full bg-[#a46a10]/15 px-2 py-0.5 text-[10px] font-bold text-[#8a570b]">
-              {isResponseOpen
-                ? "Choices Open"
-                : episodeConcluded
-                ? "Scene Complete"
-                : "Awaiting Reply"}
+            <span className="shrink-0 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-[#7c5410]">
+              {isResponseOpen ? "Choices open" : episodeConcluded ? "Scene complete" : "Your turn"}
             </span>
           )}
         </div>
         {tone === "fade" && (
-          <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#9e2433]">
+          <div className="mb-1 flex items-center gap-1.5 text-[11.5px] font-semibold text-vermilion">
             <Moon className="h-3.5 w-3.5" /> Fade to Black
           </div>
         )}
         <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}>{text}</p>
         {thought && (
-          <p className="mt-2 border-t border-[#e5dac2] pt-1.5 text-xs italic text-[#593b8b]">
+          <p className="mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-[12.5px] italic leading-relaxed text-[#593b8b]">
             Inner thought: {thought}
           </p>
         )}
-        {stats && (
-          <p className="mt-1.5 font-mono text-[10.5px] font-semibold tabular-nums text-[#145c42]">
-            {stats}
-          </p>
-        )}
+        {stats && <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-jade">{stats}</p>}
 
-        {/* Interactive Click-on-Last-Bubble Response Trigger */}
+        {/* Tap the last companion note to open / close the reply drawer */}
         {clickable && (
-          <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3 py-1.5 text-xs font-semibold text-[#8a570b] transition-colors hover:bg-[#f3e3c3]">
-            <span className="flex items-center gap-1.5">
-              <MessageSquare className="h-3.5 w-3.5 text-[#a46a10]" />
-              <span>
+          <div className="mt-2.5 flex min-h-[40px] items-center justify-between gap-2 rounded-md bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-paper-2">
+            <span className="flex min-w-0 items-center gap-1.5">
+              <MessageSquare className="h-3.5 w-3.5 shrink-0 text-gold-2" />
+              <span className="truncate">
                 {isResponseOpen
-                  ? "Tap bubble to collapse choices & view portrait"
+                  ? "Hide choices"
                   : episodeConcluded
-                  ? "Story scene complete — Tap for AI Chat, Gifts & Quests"
-                  : `Response demanded — Tap bubble to choose reply (${choiceCount})`}
+                  ? "Scene complete · AI chat, gifts & quests"
+                  : `Choose your reply · ${choiceCount}`}
               </span>
             </span>
             {isResponseOpen ? (
-              <ChevronDown className="h-4 w-4 shrink-0 text-[#a46a10]" />
+              <ChevronDown className="h-4 w-4 shrink-0 text-gold-2" />
             ) : (
-              <ChevronUp className="h-4 w-4 shrink-0 text-[#a46a10]" />
+              <ChevronUp className="h-4 w-4 shrink-0 text-gold-2" />
             )}
           </div>
         )}

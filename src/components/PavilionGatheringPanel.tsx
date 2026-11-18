@@ -1,22 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  Sparkles,
-  X,
-  Heart,
-  Eye,
-  EyeOff,
-  Wine,
-  Waves,
-  Swords,
-  Moon,
-  Lock,
-  ChevronRight,
-  MessageSquare,
-} from "lucide-react";
-import {
-  checkOptionRequirements,
-  getPavilionGuidedChoices,
-} from "../data/guidedDialogue";
+import { Check, Eye, EyeOff, Heart, Lock, Moon, Sparkles, Swords, Waves, Wine } from "lucide-react";
+import { checkOptionRequirements, getPavilionGuidedChoices } from "../data/guidedDialogue";
 import {
   Companion,
   DialogueOption,
@@ -26,6 +10,8 @@ import {
   GatheringSession,
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
+import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
+import { InkChoice, Portrait } from "./companions/shared";
 
 interface PavilionGatheringPanelProps {
   availableCompanions: Companion[];
@@ -89,15 +75,17 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   onEndGathering,
   onToggleAiFreshProse,
 }) => {
-  const [selectedIds, setSelectedIds] = useState<string[]>(() =>
-    availableCompanions.slice(0, 3).map((c) => c.id)
-  );
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, 3).map((c) => c.id));
   const [occasion, setOccasion] = useState<GatheringOccasion>("banquet");
   const [showThoughts, setShowThoughts] = useState(true);
   const endRef = useRef<HTMLDivElement | null>(null);
+  const feedRef = useRef<HTMLDivElement | null>(null);
 
+  // Keep the newest beat in view inside the scene feed (without yanking the whole page).
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    const feed = feedRef.current;
+    if (!feed) return;
+    feed.scrollTo({ top: feed.scrollHeight, behavior: "smooth" });
   }, [gathering?.turns.length, isHosting]);
 
   const toggleGuest = (id: string) => {
@@ -108,16 +96,12 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
     });
   };
 
-  const selectedGuests = availableCompanions.filter((c) =>
-    selectedIds.includes(c.id)
-  );
+  const selectedGuests = availableCompanions.filter((c) => selectedIds.includes(c.id));
   const compMap = new Map(availableCompanions.map((c) => [c.id, c]));
 
   // Compute chemistry tags among selected guests
   const chemistryNotes: { text: string; tone: "ally" | "rival" | "spark" }[] = [];
-  const favGuest = selectedGuests.find(
-    (c) => c.id === gameState.favoriteCompanionId && c.gender === "female"
-  );
+  const favGuest = selectedGuests.find((c) => c.id === gameState.favoriteCompanionId && c.gender === "female");
   if (favGuest && selectedGuests.some((c) => c.id !== favGuest.id && c.gender === "female")) {
     chemistryNotes.push({
       text: `${favGuest.name}: Crowned Favorite Consort at Table`,
@@ -152,394 +136,322 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   }
 
   const trystEligible =
-    selectedGuests.length >= 2 &&
-    selectedGuests.every((c) => c.gender === "female" && c.affection >= 45);
+    selectedGuests.length >= 2 && selectedGuests.every((c) => c.gender === "female" && c.affection >= 45);
 
-  const invitedInSession = gathering
-    ? availableCompanions.filter((c) => gathering.invitedIds.includes(c.id))
-    : [];
-  const guidedChoices = gathering
-    ? getPavilionGuidedChoices(gathering.occasion, invitedInSession, gameState)
-    : [];
+  const invitedInSession = gathering ? availableCompanions.filter((c) => gathering.invitedIds.includes(c.id)) : [];
+  const guidedChoices = gathering ? getPavilionGuidedChoices(gathering.occasion, invitedInSession, gameState) : [];
   const leadGuest = invitedInSession[0] ?? availableCompanions[0];
 
-  return (
-    <div className="space-y-5">
-      {!gathering ? (
-        <>
-          <section className="dao-scroll-panel overflow-hidden rounded-xl">
-            <div className="relative h-36 w-full sm:h-40">
-              <DaoImg
-                src="/src/assets/images/pavilion_lantern_hall_1794843101470.webp"
-                alt="Crimson-Jade Inner Pavilion lit by warm golden lanterns"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
-                <div>
-                  <p className="text-xs text-[#e8d5b0]">
-                    Invite 2 to 4 Guests Together
-                  </p>
-                  <h3
-                    className="text-lg font-semibold text-[#faf5ea]"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    Crimson-Jade Inner Pavilion
-                  </h3>
-                </div>
-                <span className="dao-ink-plaque rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums text-[#f4d898]">
-                  {selectedIds.length}/4 invited
-                </span>
+  /* ------------------------------------------------------------ setup */
+  if (!gathering) {
+    return (
+      <div className="space-y-3">
+        <Panel animate padding="none">
+          <div className="relative h-36 w-full">
+            <DaoImg
+              src="/src/assets/images/pavilion_lantern_hall_1794843101470.webp"
+              alt="Crimson-Jade Inner Pavilion lit by warm golden lanterns"
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/35 to-transparent" />
+            <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-[11.5px] text-[#e8d5b0]">Invite 2–4 guests</p>
+                <h3 className="truncate font-heading text-[18px] font-bold text-[#faf5ea]">Crimson-Jade Pavilion</h3>
               </div>
+              <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#1c1712]/70 px-2.5 py-1 text-[12px] font-bold tabular-nums text-gold-2">
+                {selectedIds.length}/4
+              </span>
             </div>
-            <div className="p-4 pt-3">
-              <p className="text-xs text-[#5c5243]">
-                Host banquets, hot spring retreats, or war councils. Invited allies, rivals, and sworn brothers interact with each other dynamically.
-              </p>
+          </div>
 
-              <div className="dao-scroll mt-3 grid max-h-[260px] grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3">
+          <div className="p-3.5">
+            <ScrollHeader title="Guests" meta={`${selectedIds.length}/4 invited`} />
+            {availableCompanions.length === 0 ? (
+              <p className="text-[12.5px] text-ink-3">Recruit companions to invite them to the pavilion.</p>
+            ) : (
+              <Stagger className="grid grid-cols-2 gap-2">
                 {availableCompanions.map((c) => {
                   const chosen = selectedIds.includes(c.id);
                   return (
                     <button
                       key={c.id}
                       type="button"
+                      aria-pressed={chosen}
                       onClick={() => toggleGuest(c.id)}
-                      className={`flex items-center gap-2.5 rounded-xl p-2.5 text-left transition-colors ${
-                        chosen
-                          ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
-                          : "dao-scroll-inset hover:border-[#a46a10]"
-                      }`}
+                      className={cx(
+                        "pressable relative flex min-h-[52px] min-w-0 items-center gap-2 rounded-lg border p-1.5 text-left transition-colors",
+                        chosen ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                      )}
                     >
-                      <DaoImg
-                        src={c.portraitUrl}
-                        alt={c.name}
-                        className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                      />
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-[#221d18]">
-                          {c.name}
-                        </div>
-                        <div className="truncate text-[10px] text-[#5c5243]">
-                          {c.gender === "male" ? "Brother" : "Lady"} · Aff {c.affection}
-                        </div>
-                      </div>
+                      <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[12.5px] font-semibold text-ink">{c.name}</span>
+                        <span className="block truncate text-[11px] tabular-nums text-ink-3">
+                          {c.gender === "male" ? "Brother" : "Lady"} · ♥ {c.affection}
+                        </span>
+                      </span>
+                      {chosen && (
+                        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-vermilion text-white">
+                          <Check className="h-3 w-3" aria-hidden="true" />
+                        </span>
+                      )}
                     </button>
                   );
                 })}
-              </div>
+              </Stagger>
+            )}
 
-              {chemistryNotes.length > 0 && (
-                <div className="dao-scroll-inset mt-3 rounded-xl p-3">
-                  <p className="text-[11px] font-semibold text-[#a46a10]">
-                    Guest Chemistry Preview
-                  </p>
-                  <div className="mt-1.5 flex flex-wrap gap-2 text-xs font-medium">
-                    {chemistryNotes.map((n, i) => (
-                      <span
-                        key={i}
-                        className={
-                          n.tone === "spark"
-                            ? "text-[#9e2433]"
-                            : n.tone === "rival"
-                            ? "text-[#593b8b]"
-                            : "text-[#1b7a58]"
-                        }
-                      >
-                        · {n.text}
-                      </span>
-                    ))}
+            {chemistryNotes.length > 0 && (
+              <div className="mt-3 border-t border-[color:var(--hairline)] pt-2.5">
+                <div className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Chemistry</div>
+                <ul className="space-y-0.5 text-[12px] font-medium">
+                  {chemistryNotes.map((n, i) => (
+                    <li
+                      key={i}
+                      className={
+                        n.tone === "spark" ? "text-vermilion" : n.tone === "rival" ? "text-[#593b8b]" : "text-jade"
+                      }
+                    >
+                      · {n.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Panel>
+
+        <Panel>
+          <ScrollHeader title="Occasion" />
+          <div role="radiogroup" aria-label="Gathering occasion" className="space-y-1.5">
+            {OCCASIONS.map((occ) => {
+              const Icon = occ.icon;
+              const disabled = occ.id === "tryst" && !trystEligible;
+              const active = occasion === occ.id;
+              return (
+                <button
+                  key={occ.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  disabled={disabled}
+                  onClick={() => setOccasion(occ.id)}
+                  className={cx(
+                    "pressable flex min-h-[52px] w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+                    active ? "border-gold bg-[#f8ecd2] shadow-[inset_0_0_0_1px_var(--gold)]" : "border-ink/15 bg-paper-4/70"
+                  )}
+                >
+                  <span
+                    className={cx(
+                      "grid h-9 w-9 shrink-0 place-items-center rounded-full",
+                      active ? "bg-vermilion text-[#fff3e4]" : "bg-paper-3 text-gold"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
+                    <span className="block text-[11.5px] leading-snug text-ink-3">
+                      {disabled ? "Requires 2-4 invited ladies with Affection 45+." : occ.desc}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {gatheringError && (
+            <p className="mt-3 rounded-md bg-vermilion/10 px-3 py-2 text-[12px] text-vermilion">{gatheringError}</p>
+          )}
+
+          <Button
+            variant="primary"
+            size="lg"
+            block
+            className="mt-3.5"
+            disabled={selectedIds.length < 2 || isHosting}
+            onClick={() => void onStartGathering(selectedIds, occasion)}
+            icon={<Sparkles className="h-4 w-4" />}
+          >
+            {isHosting ? "Preparing the pavilion…" : `Host Gathering · ${selectedIds.length} guests`}
+          </Button>
+        </Panel>
+      </div>
+    );
+  }
+
+  /* ------------------------------------------------------------ live scene */
+  return (
+    <div className="space-y-3">
+      <Panel animate padding="none">
+        <div className="flex items-center gap-3 px-3.5 pb-2.5 pt-3.5">
+          <span className="flex shrink-0 -space-x-2.5">
+            {gathering.invitedIds.map((id) => {
+              const g = compMap.get(id);
+              return g ? <Portrait key={id} c={g} round className="h-9 w-9 border-2 border-paper-2 shadow-sm" /> : null;
+            })}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h4 className="truncate font-heading text-[15px] font-bold text-ink">
+              {OCCASIONS.find((o) => o.id === gathering.occasion)?.label ?? "Private Pavilion"}
+            </h4>
+            <p className="truncate text-[11.5px] text-ink-3">
+              {gathering.invitedIds.map((id) => compMap.get(id)?.name ?? id).join(", ")}
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1.5 border-b border-[color:var(--hairline)] px-3.5 pb-2.5">
+          <button
+            type="button"
+            onClick={onToggleAiFreshProse}
+            aria-pressed={gameState.aiFreshProse}
+            title="When ON, AI freshly re-voices your guided prebaked gathering beats"
+            className={cx(
+              "pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-1 text-[12px] font-semibold"
+            )}
+          >
+            <span
+              className={cx(
+                "inline-flex h-8 items-center gap-1.5 rounded-full border px-3",
+                gameState.aiFreshProse ? "border-[#593b8b] bg-[#593b8b] text-white" : "border-ink/25 bg-paper-4/60 text-ink-2"
+              )}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              {gameState.aiFreshProse ? "AI prose on" : "Prebaked"}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowThoughts((v) => !v)}
+            aria-pressed={showThoughts}
+            aria-label={showThoughts ? "Hide inner thoughts" : "Show inner thoughts"}
+            className="pressable grid h-11 w-11 place-items-center rounded-full text-ink-2"
+          >
+            {showThoughts ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+          </button>
+          <Button variant="ghost" size="sm" className="ml-auto" onClick={onEndGathering}>
+            Conclude
+          </Button>
+        </div>
+
+        {/* Multi-speaker scene feed */}
+        <div
+          ref={feedRef}
+          className="smooth-scroll max-h-[52dvh] space-y-3 overflow-y-auto overscroll-contain p-3.5"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 18px)",
+            maskImage: "linear-gradient(to bottom, transparent 0, #000 18px)",
+          }}
+        >
+          {gathering.turns.map((turn) => (
+            <div key={turn.id} className="anim-stagger space-y-2.5">
+              {turn.playerLine && (
+                <div className="flex justify-end">
+                  <div className="max-w-[86%] rounded-lg rounded-tr-sm border border-jade/25 bg-[#e3efe6] px-3 py-2 text-[13.5px] leading-relaxed text-[#123d2d] shadow-[0_1px_3px_rgba(60,40,15,0.1)]">
+                    {turn.playerLine}
                   </div>
                 </div>
               )}
-            </div>
-          </section>
 
-          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-            <h3
-              className="text-sm font-semibold text-[#a46a10]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Select Gathering Occasion
-            </h3>
-
-            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {OCCASIONS.map((occ) => {
-                const Icon = occ.icon;
-                const disabled = occ.id === "tryst" && !trystEligible;
-                const active = occasion === occ.id;
-                return (
-                  <button
-                    key={occ.id}
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => setOccasion(occ.id)}
-                    className={`flex items-start gap-3 rounded-xl p-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                      active
-                        ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
-                        : "dao-scroll-inset hover:border-[#a46a10]"
-                    }`}
-                  >
-                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#a46a10]" />
-                    <div>
-                      <div className="text-xs font-semibold text-[#221d18]">
-                        {occ.label}
-                      </div>
-                      <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                        {disabled
-                          ? "Requires 2-4 invited ladies with Affection 45+."
-                          : occ.desc}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {gatheringError && (
-              <div className="mt-3 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2 text-xs text-[#851c29]">
-                {gatheringError}
-              </div>
-            )}
-
-            <button
-              type="button"
-              disabled={selectedIds.length < 2 || isHosting}
-              onClick={() => void onStartGathering(selectedIds, occasion)}
-              className="btn-fate-mystic mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-xs font-semibold text-[#faf7ff] transition-colors hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
-            >
-              <Sparkles className="h-4 w-4" />
-              <span>
-                {isHosting
-                  ? "Preparing Jade Pavilion..."
-                  : `Host Gathering (${selectedIds.length} Guests)`}
-              </span>
-            </button>
-          </section>
-        </>
-      ) : (
-        <section className="dao-scroll-panel overflow-hidden rounded-xl">
-          {/* Active Gathering Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9b8056]/28 bg-[#efe5ce]/70 px-4 py-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex -space-x-2">
-                {gathering.invitedIds.map((id) => {
-                  const g = compMap.get(id);
-                  if (!g) return null;
-                  return (
-                    <DaoImg
-                      key={id}
-                      src={g.portraitUrl}
-                      alt={g.name}
-                      className="h-10 w-10 rounded-full border-2 border-[#faf5ea] object-cover object-top"
-                    />
-                  );
-                })}
-              </div>
-              <div className="min-w-0">
-                <h4
-                  className="truncate text-sm font-semibold text-[#a46a10]"
-                  style={{ fontFamily: "var(--font-display)" }}
+              {turn.narratorNote && (
+                <div
+                  className={cx(
+                    "rounded-md px-3 py-2 text-[12.5px] leading-relaxed",
+                    turn.isFadeToBlack ? "bg-vermilion/10 text-[#611521]" : "bg-paper-3/60 italic text-ink-2"
+                  )}
                 >
-                  {OCCASIONS.find((o) => o.id === gathering.occasion)?.label ??
-                    "Private Pavilion"}
-                </h4>
-                <p className="truncate text-xs text-[#5c5243]">
-                  Guests:{" "}
-                  {gathering.invitedIds
-                    .map((id) => compMap.get(id)?.name ?? id)
-                    .join(", ")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={onToggleAiFreshProse}
-                title="When ON, AI freshly re-voices your guided prebaked gathering beats"
-                className={`flex min-h-[38px] items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  gameState.aiFreshProse
-                    ? "border-[#c8b5e3] bg-[#efe9f7] text-[#492f75]"
-                    : "border-[#c9b99c] bg-[#faf5ea] text-[#5c5243] hover:text-[#221d18]"
-                }`}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{gameState.aiFreshProse ? "AI Fresh Prose: On" : "Prebaked Canon"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowThoughts((v) => !v)}
-                className="flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-1.5 text-xs text-[#5c5243] hover:text-[#221d18]"
-              >
-                {showThoughts ? (
-                  <Eye className="h-3.5 w-3.5" />
-                ) : (
-                  <EyeOff className="h-3.5 w-3.5" />
-                )}
-                <span className="hidden sm:inline">Thoughts</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onEndGathering}
-                className="flex min-h-[38px] items-center gap-1 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
-              >
-                <X className="h-3.5 w-3.5" />
-                <span>Conclude</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Multi-Speaker Scene Feed */}
-          <div className="dao-scroll max-h-[360px] space-y-4 overflow-y-auto bg-[#faf5ea] p-4">
-            {gathering.turns.map((turn) => (
-              <div key={turn.id} className="space-y-2.5">
-                {turn.playerLine && (
-                  <div className="flex justify-end">
-                    <div className="max-w-[88%] rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] px-3.5 py-2 text-sm text-[#145c42]">
-                      {turn.playerLine}
+                  {turn.isFadeToBlack && (
+                    <div className="mb-1 flex items-center gap-1.5 font-semibold not-italic text-vermilion">
+                      <Heart className="h-3.5 w-3.5" />
+                      <span>Silken Curtain · Fade to Black</span>
                     </div>
-                  </div>
-                )}
+                  )}
+                  {turn.narratorNote}
+                </div>
+              )}
 
-                {turn.narratorNote && (
-                  <div
-                    className={`rounded-xl border px-3.5 py-2.5 text-xs leading-relaxed ${
-                      turn.isFadeToBlack
-                        ? "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                        : "border-[#dcd0b6] bg-[#f1e9d7] italic text-[#4a4033]"
-                    }`}
-                  >
-                    {turn.isFadeToBlack && (
-                      <div className="mb-1 flex items-center gap-1.5 font-semibold text-[#9e2433]">
-                        <Heart className="h-3.5 w-3.5" />
-                        <span>Silken Curtain · Fade to Black</span>
-                      </div>
-                    )}
-                    {turn.narratorNote}
-                  </div>
-                )}
-
-                {turn.beats.map((beat) => {
-                  const guest = compMap.get(beat.speakerId);
-                  return (
-                    <div
-                      key={beat.id}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#dcd0b6] bg-[#f5efe2] p-3"
-                    >
-                      {guest && (
-                        <DaoImg
-                          src={guest.portraitUrl}
-                          alt={beat.speakerName}
-                          className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                        />
-                      )}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-baseline gap-2">
-                          <span className="text-xs font-semibold text-[#a46a10]">
-                            {beat.speakerName}
-                          </span>
-                          {beat.towardName && (
-                            <span className="text-[11px] text-[#736654]">
-                              → toward {beat.towardName}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#221d18]">
-                          {beat.text}
-                        </p>
-                        {showThoughts && beat.innerThought && (
-                          <p className="mt-1.5 border-t border-[#e4dac4] pt-1 text-xs italic text-[#593b8b]">
-                            Inner thought: {beat.innerThought}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-
-            {isHosting && (
-              <div className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] px-3.5 py-2.5 text-xs text-[#5c5243]">
-                Your guests exchange glances beneath the lantern glow...
-              </div>
-            )}
-            <div ref={endRef} />
-          </div>
-
-          {/* Guided Prebaked Pavilion Choices */}
-          <div className="border-t-2 border-[#c29d5e] bg-[#221b14] p-3.5">
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#e8b954]">
-                <MessageSquare className="h-3.5 w-3.5" />
-                Speak to the Pavilion · Choose Your Action
-              </p>
-              <span className="text-[11px] text-[#cbbda2]">
-                {gameState.aiFreshProse
-                  ? "Guided choices · AI varies guest reactions within canon"
-                  : "Prebaked canon · deterministic chemistry & intimacy"}
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {guidedChoices.map((opt: DialogueOption, idx: number) => {
-                const badge = TONE_BADGE[opt.tone] ?? TONE_BADGE.charm;
-                const check = leadGuest
-                  ? checkOptionRequirements(opt.req, leadGuest, gameState)
-                  : { met: true };
+              {turn.beats.map((beat) => {
+                const guest = compMap.get(beat.speakerId);
                 return (
-                  <button
-                    key={opt.id ?? idx}
-                    type="button"
-                    disabled={isHosting || !check.met}
-                    onClick={() => void onAdvanceGathering(opt)}
-                    className="dao-dialogue-choice-dark group flex min-h-[52px] items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/70 bg-[#e8b954]/20 font-mono text-xs font-bold text-[#f4d58d] group-hover:bg-[#e8b954] group-hover:text-[#1c140a]">
-                        {idx + 1}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span
-                            className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${badge.style}`}
-                          >
-                            {badge.label}
-                          </span>
-                          {opt.isFadeToBlack && (
-                            <span className="shrink-0 rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-0.5 text-[10px] font-semibold text-[#faf5ea]">
-                              Curtain Tryst
-                            </span>
-                          )}
-                          <span className="text-xs font-semibold text-[#faf5ea] group-hover:text-[#ffe8b3]">
-                            {opt.label}
-                          </span>
-                        </div>
-                        {opt.prompt && (
-                          <p className="mt-0.5 line-clamp-1 text-[10.5px] italic text-[#d5c4a1]">
-                            “{opt.prompt.replace(/^\*|\*$/g, "")}”
-                          </p>
-                        )}
-                        {!check.met && check.reason && (
-                          <div className="mt-1 flex items-center gap-1 text-[10px] font-medium text-[#ff9aa8]">
-                            <Lock className="h-3 w-3" />
-                            <span>{check.reason}</span>
-                          </div>
-                        )}
+                  <div key={beat.id} className="flex items-start gap-2">
+                    {guest && <Portrait c={guest} round className="mt-0.5 h-9 w-9 border border-gold/60" alt={beat.speakerName} />}
+                    <div className="min-w-0 flex-1 rounded-lg rounded-tl-sm border border-[color:var(--thread)] bg-paper-4 px-3 py-2 shadow-[0_1px_4px_rgba(60,40,15,0.1)]">
+                      <div className="flex flex-wrap items-baseline gap-x-1.5">
+                        <span className="font-heading text-[13px] font-bold text-gold">{beat.speakerName}</span>
+                        {beat.towardName && <span className="text-[11px] text-ink-3">→ {beat.towardName}</span>}
                       </div>
+                      <p className="mt-0.5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink">{beat.text}</p>
+                      {showThoughts && beat.innerThought && (
+                        <p className="mt-1.5 border-t border-[color:var(--hairline)] pt-1 text-[12px] italic text-[#593b8b]">
+                          Inner thought: {beat.innerThought}
+                        </p>
+                      )}
                     </div>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e8b954]/40 bg-[#e8b954]/10 text-[#f4d58d] transition-transform group-hover:translate-x-0.5 group-hover:border-[#e8b954] group-hover:bg-[#e8b954]/25">
-                      <ChevronRight className="h-4 w-4" />
-                    </span>
-                  </button>
+                  </div>
                 );
               })}
             </div>
-          </div>
-        </section>
-      )}
+          ))}
+
+          {isHosting && (
+            <p className="motion-safe:animate-pulse px-1 text-[12.5px] italic text-ink-3">
+              Your guests exchange glances beneath the lantern glow…
+            </p>
+          )}
+          <div ref={endRef} />
+        </div>
+      </Panel>
+
+      {/* Guided prebaked pavilion choices */}
+      <Panel>
+        <ScrollHeader
+          title="Your move"
+          meta={gameState.aiFreshProse ? "AI varies reactions" : "Prebaked canon"}
+        />
+        <div className="space-y-1.5">
+          {guidedChoices.map((opt: DialogueOption, idx: number) => {
+            const badge = TONE_BADGE[opt.tone] ?? TONE_BADGE.charm;
+            const check = leadGuest ? checkOptionRequirements(opt.req, leadGuest, gameState) : { met: true };
+            return (
+              <InkChoice
+                key={opt.id ?? idx}
+                index={idx + 1}
+                disabled={isHosting || !check.met}
+                onClick={() => void onAdvanceGathering(opt)}
+                badge={
+                  <>
+                    <span className={cx("rounded border px-1.5 py-px text-[10px] font-semibold", badge.style)}>
+                      {badge.label}
+                    </span>
+                    {opt.isFadeToBlack && (
+                      <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#faf5ea]">
+                        Curtain Tryst
+                      </span>
+                    )}
+                  </>
+                }
+                label={opt.label}
+                sub={
+                  <>
+                    {opt.prompt && (
+                      <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
+                        “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                      </span>
+                    )}
+                    {!check.met && "reason" in check && check.reason && (
+                      <span className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-vermilion">
+                        <Lock className="h-3 w-3" />
+                        {check.reason}
+                      </span>
+                    )}
+                  </>
+                }
+              />
+            );
+          })}
+        </div>
+      </Panel>
     </div>
   );
 };

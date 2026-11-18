@@ -1,0 +1,46 @@
+import { SCENE_BACKDROPS } from "../../data/companionIllustrations";
+import { ITEM_ART } from "../../data/itemIllustrations";
+import { CITIES } from "../../data/worldData";
+
+/** Sect panorama shown when the hero is at home. */
+export const SECT_ART = "/src/assets/images/sect_map_panorama_1794845936313.webp";
+/** Ink-wash dragon frontier (world map backdrop, realm fallback). */
+export const FRONTIER_ART = SCENE_BACKDROPS.dragon;
+
+/** Same backdrop order the Lore archive uses for cities, so art stays consistent. */
+const CITY_BACKDROPS = [
+  SCENE_BACKDROPS.village,
+  SCENE_BACKDROPS.pavilion,
+  SCENE_BACKDROPS.alchemy,
+  SCENE_BACKDROPS.arena,
+  SCENE_BACKDROPS.dragon,
+];
+
+export function cityArt(cityId: string): string {
+  const idx = Math.max(0, CITIES.findIndex((c) => c.id === cityId));
+  return CITY_BACKDROPS[idx % CITY_BACKDROPS.length];
+}
+
+/** Same art the Bestiary uses for each grove's alpha beast. */
+const GROVE_ART: Record<string, string> = {
+  grove_mist_den: SCENE_BACKDROPS.dragon,
+  grove_cold_cavern: ITEM_ART.ore,
+  grove_wyrm_trench: ITEM_ART.monster,
+  grove_immortal_ruins: ITEM_ART.arcane,
+};
+
+export function groveArt(groveId: string): string {
+  return GROVE_ART[groveId] ?? ITEM_ART.monster;
+}
+
+/** Short plaque names for the painted map (falls back to the first two words). */
+const SHORT_NAMES: Record<string, string> = {
+  qingyun_market: "Qingyun Market",
+  jade_harbor: "Jade Harbor",
+  cinnabar_valley: "Cinnabar Valley",
+  starfall_citadel: "Starfall Citadel",
+};
+
+export function cityShortName(cityId: string, name: string): string {
+  return SHORT_NAMES[cityId] ?? name.split(" ").slice(0, 2).join(" ");
+}

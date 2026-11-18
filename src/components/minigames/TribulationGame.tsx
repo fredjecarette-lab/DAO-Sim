@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { InkIcon } from "../ui";
 
 const GAP_MS = 650;
 const DRAIN_PER_SEC = 45;
@@ -177,15 +178,15 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
           }`}
         />
         {/* Placeholder cultivator */}
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#26211c] text-3xl">
-          🧘
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#2c2018] text-gold-2 shadow-[0_0_0_1px_rgba(176,131,43,0.55)]">
+          <InkIcon name="character" size={34} />
         </div>
       </div>
 
       <div className="w-full max-w-xs">
         <div className="mb-1 flex justify-between text-[11px] text-[#cbbda2]">
           <span>Qi Reserve</span>
-          <span>{Math.round(reserve)}%</span>
+          <span className="tabular-nums">{Math.round(reserve)}%</span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-[#14110d]">
           <div
@@ -193,7 +194,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
             style={{ width: `${reserve}%` }}
           />
         </div>
-        <p className="mt-3 text-center text-sm font-semibold text-[#faf5ea]">
+        <p className="mt-3 text-center font-heading text-[15px] font-bold text-[#faf5ea]">
           {shieldUp ? "Shield raised!" : "Hold anywhere as the ring closes"}
         </p>
       </div>

@@ -1,8 +1,14 @@
 import {createRoot} from 'react-dom/client';
+import {MotionConfig} from 'motion/react';
 import App from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+// Every motion/react animation becomes instant when the player prefers reduced motion.
+createRoot(document.getElementById('root')!).render(
+  <MotionConfig reducedMotion="user">
+    <App />
+  </MotionConfig>
+);
 
 // PWA: offline shell + one-time download of game art. Production only - in dev
 // (incl. the AI Studio preview on the Vite dev server) a service worker would

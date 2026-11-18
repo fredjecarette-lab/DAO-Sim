@@ -1,6 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ChevronRight, Hammer } from "lucide-react";
-import { BUILDINGS, CROPS, PILLS } from "../data/gameData";
+import { BUILDINGS } from "../data/gameData";
 import {
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
@@ -16,13 +15,13 @@ import {
   LibraryPanel,
   ShadowHallPanel,
   SoilUpgradesSection,
+  TierBadge,
   TrainingGroundsPanel,
 } from "./SectBuildingPanels";
 import { getActiveBondCommissions } from "../data/storyQuests";
 import {
   Companion,
   CropKey,
-  EquipSlot,
   GameState,
   PillKey,
   PlotState,
@@ -30,26 +29,29 @@ import {
   SectStyleId,
   StewardStationId,
 } from "../types/game";
-import {
-  InteractiveSectMap,
-  BuildingVectorIcon,
-} from "./InteractiveSectMap";
+import { InteractiveSectMap, BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
-import { JobProgressCard } from "./JobProgressCard";
+import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
-import {
-  CompendiumAndSamsaraPanel,
-  ForgePanel,
-  GatherPanel,
-  ScrollsPanel,
-} from "./CraftingAndGatheringView";
+import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { DaoImg } from "./DaoImg";
-import {
-  getCropIllustration,
-  getPillImageFilter,
-  getPillIllustration,
-} from "../data/itemIllustrations";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
+import {
+  Button,
+  EmptyState,
+  FadeSwitch,
+  InkIcon,
+  Panel,
+  RibbonTabs,
+  ScrollHeader,
+  Seal,
+  Sheet,
+  Stagger,
+  cx,
+} from "./ui";
+import type { SealTone } from "./ui";
+import { AlchemyPanel } from "./sect/AlchemyPanel";
+import { BuildFirstNotice } from "./sect/SectParts";
 
 /** Sect screens: "city" is the map; every other value is a building's own screen. */
 export type SectSubView =
@@ -94,16 +96,6 @@ export const BUILDING_SCREEN: Record<string, SectSubView> = {
   shadow_hall: "shadow",
 };
 
-/** Where each pill is needed (Phase 4 progression loop), shown on the brewing list. */
-const PILL_USES: Record<PillKey, string> = {
-  qiPill: "Breakthroughs (early realms) · Sparring drills · Expedition supplies · Battle heal · Gifts",
-  breakPill: "Required for every breakthrough from Foundation Establishment on",
-  demonPill: "Blood-Marrow drills · Forbidden Manual study · Expedition supplies",
-  meridianPill: "Breakthroughs (Golden Core, Nascent Soul) · Meridian Opening drills",
-  lotusIncense: "Companion bonding (gift in the Companions tab)",
-  tribulationPill: "Required for breakthroughs from Soul Transformation on",
-};
-
 /** Tabs inside each building screen: its activity first, Upgrades last. */
 const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   herb_terrace: [
@@ -115,14 +107,23 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   talisman_pavilion: [{ id: "scribe", label: "Scribe" }],
   scripture_tower: [
     { id: "study", label: "Study" },
-    { id: "codex", label: "Grand Archive" },
-    { id: "gallery", label: "Art Gallery" },
+    { id: "codex", label: "Archive" },
+    { id: "gallery", label: "Gallery" },
   ],
   martial_arena: [{ id: "train", label: "Train" }],
   spirit_vein: [{ id: "gather", label: "Gather" }],
   grand_gate: [{ id: "gate", label: "Gate" }],
   jade_pavilion: [{ id: "sanctuary", label: "Sanctuary" }],
   shadow_hall: [{ id: "network", label: "Network" }],
+};
+
+/** Station that runs inside each building (for the "working" state on the hall list). */
+const STATION_OF: Record<string, JobStation> = {
+  alchemy_hall: "alchemy",
+  artifact_forge: "forge",
+  talisman_pavilion: "scribe",
+  scripture_tower: "library",
+  martial_arena: "training",
 };
 
 interface SectAndAlchemyViewProps {
@@ -163,19 +164,13 @@ interface SectAndAlchemyViewProps {
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
   onForgeItem: (recipeId: string) => void;
-  onEquipProtagonist: (slot: EquipSlot, uid: string | null) => void;
-  onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
-  onTemperGear: (uid: string) => void;
-  onSalvageGear: (uid: string) => void;
+  /** Opens Character › Hero (equipment moved out of the Forge). */
+  onManageGear: () => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onOpenSamsara: () => void;
   onAdvanceCompanionBondQuest: (companionId: string) => void;
-  onAssignBuildingMaster?: (
-    buildingId: string,
-    companionId: string | null,
-    mode: "asked" | "ordered"
-  ) => void;
+  onAssignBuildingMaster?: (buildingId: string, companionId: string | null, mode: "asked" | "ordered") => void;
   onRequestHallPetition?: () => void;
   onResolveHallPetition?: (decision: "asked" | "ordered" | "dismiss") => void;
   onOpenPavilion?: () => void;
@@ -184,17 +179,14 @@ interface SectAndAlchemyViewProps {
   onOpenCompanionChat?: (companionId: string) => void;
 }
 
-function renderPillArtwork(pillKey: PillKey, name: string) {
-  return (
-    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea] shadow-sm">
-      <DaoImg
-        src={getPillIllustration(pillKey)}
-        alt={name}
-        style={{ filter: getPillImageFilter(pillKey) }}
-        className="h-full w-full object-cover"
-      />
-    </div>
-  );
+/** Whether each building's next level is affordable right now. */
+function upgradeReadyMap(game: GameState, buildings: Record<string, number>): Record<string, boolean> {
+  const out: Record<string, boolean> = {};
+  BUILDINGS.forEach((b) => {
+    const lvl = buildings[b.id] ?? 0;
+    out[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl));
+  });
+  return out;
 }
 
 export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => {
@@ -220,24 +212,31 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
     return () => window.cancelAnimationFrame(raf);
   }, [subView, tutorialActive]);
 
-  if (subView === "city") {
-    return <SectMapScreen {...props} onOpenBuilding={(id) => setSubView(BUILDING_SCREEN[id] ?? "city")} />;
-  }
-  const buildingId = SCREEN_BUILDING[subView] ?? "spirit_vein";
+  const screen =
+    subView === "city" ? (
+      <SectMapScreen {...props} onOpenBuilding={(id) => setSubView(BUILDING_SCREEN[id] ?? "city")} />
+    ) : (
+      <BuildingScreen
+        key={subView}
+        {...props}
+        buildingId={SCREEN_BUILDING[subView] ?? "spirit_vein"}
+        initialTab={subView === "compendium" ? "codex" : undefined}
+        onBack={() => setSubView("city")}
+      />
+    );
+  // Map ⇄ building: slide in from the right when entering, from the left when going back.
   return (
-    <BuildingScreen
-      key={subView}
-      {...props}
-      buildingId={buildingId}
-      initialTab={subView === "compendium" ? "codex" : undefined}
-      onBack={() => setSubView("city")}
-    />
+    <FadeSwitch switchKey={subView} index={subView === "city" ? 0 : 1}>
+      {screen}
+    </FadeSwitch>
   );
 };
 
 // ---------------------------------------------------------------------------
 // Sect map (home of the Sect tab)
 // ---------------------------------------------------------------------------
+
+type HallState = { glyph: string; tone: SealTone; label: string } | null;
 
 const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: string) => void }> = ({
   game,
@@ -253,20 +252,10 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   onRequestHallPetition,
   onResolveHallPetition,
 }) => {
+  const [styleOpen, setStyleOpen] = useState(false);
   const buildJob = jobs.find((j) => j.station === "build") ?? null;
-  const upgradeReady: Record<string, boolean> = {};
-  BUILDINGS.forEach((b) => {
-    const lvl = buildings[b.id] ?? 0;
-    upgradeReady[b.id] = lvl < b.maxLevel && canPay(game, getBuildingUpgradeCost(b.id, lvl));
-  });
+  const upgradeReady = upgradeReadyMap(game, buildings);
   const busyStations = new Set(jobs.map((j) => j.station));
-  const stationOf: Record<string, string> = {
-    alchemy_hall: "alchemy",
-    artifact_forge: "forge",
-    talisman_pavilion: "scribe",
-    scripture_tower: "library",
-    martial_arena: "training",
-  };
   const now = Date.now();
   const readyPlots = game.plots.filter((p) => p.crop && now >= p.endTime).length;
 
@@ -276,226 +265,225 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const hallBonuses = computeAllHallMasterBonuses(game);
   const recruitedCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
   const petition = game.activeHallPetition ?? null;
-  const petitionCompanion = petition
-    ? companions.find((c) => c.id === petition.companionId) ?? null
-    : null;
+  const petitionCompanion = petition ? companions.find((c) => c.id === petition.companionId) ?? null : null;
   const petitionFit =
-    petition && petitionCompanion
-      ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked")
-      : null;
+    petition && petitionCompanion ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked") : null;
+
+  const hallState = (id: string, lvl: number): HallState => {
+    const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(id);
+    const station = STATION_OF[id];
+    if (buildJob?.targetId === id) return { glyph: "工", tone: "gold", label: "Restoring" };
+    if (id === "herb_terrace" && readyPlots > 0) return { glyph: "收", tone: "jade", label: `${readyPlots} ready` };
+    if (station && busyStations.has(station)) return { glyph: STATION_GLYPH[station], tone: "gold", label: "Working" };
+    if (upgradeReady[id]) return lvl === 0 && !usable ? { glyph: "修", tone: "jade", label: "Restore" } : { glyph: "升", tone: "jade", label: "Upgrade" };
+    if (!usable) return { glyph: "廢", tone: "muted", label: "Ruins" };
+    return null;
+  };
 
   return (
-    <div className="anim-panel-enter space-y-4">
-      {/* Reincarnated Sovereign's Ruined Sect Restoration Header */}
-      <div className="dao-scroll-panel rounded-xl border-[#cfa85f]/60 px-5 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#a46a10]">
-              Reincarnated Sovereign · Ancient Cloudpeak Ruins
-            </div>
-            <div className="mt-0.5 text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
-              Restored Halls: {restoredCount}/{BUILDINGS.length} · Sect Reconstruction {totalLevels}/{maxTotalLevels}
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="dao-scroll-inset rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold text-[#145c42]">
-              Overseers: {hallBonuses.assignedCount} Active
-            </span>
-            {!petition && recruitedCompanions.length > 0 && onRequestHallPetition && (
-              <button
-                type="button"
-                onClick={onRequestHallPetition}
-                className="btn-amber-sheen min-h-[36px] rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-1.5 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
-              >
-                Hear Hall Petition
-              </button>
-            )}
-          </div>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#5c5243]">
-          Tap any hall on the map to enter it or assign a Companion Hall Master in its <strong>Upgrades</strong> tab. Each companion brings different tactical bonuses when asked kindly or ordered by decree.
-        </p>
-      </div>
-
-      {/* Active Companion Hall Petition Card */}
+    <div className="space-y-3">
+      {/* A companion asks to oversee a hall */}
       {petition && petitionCompanion && onResolveHallPetition && (
-        <section className="dao-scroll-panel rounded-xl border-2 border-[#a46a10]/70 p-5 shadow-md">
+        <Panel animate>
           <div className="flex items-start gap-3">
             <DaoImg
               src={petitionCompanion.portraitUrl}
               alt={petitionCompanion.name}
-              className="h-14 w-14 shrink-0 rounded-xl border-2 border-[#a46a10] object-cover object-top shadow-sm"
+              className="h-14 w-14 shrink-0 rounded-lg border-2 border-gold object-cover object-top"
             />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center justify-between gap-1">
-                <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#a46a10]">
-                  Companion Hall Petition · {BUILDING_SHORT_NAME[petition.buildingId] ?? petition.buildingId}
-                </span>
-                <span className="rounded-full border border-[#a46a10]/40 bg-[#f9efdc] px-2 py-0.5 font-mono text-[10.5px] font-bold text-[#8a570b]">
-                  Aptitude Tier {petitionFit?.tier ?? "A"} · +{petition.rewardStones} Stones · +{petition.rewardQiPct}% Qi
-                </span>
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">
+                Hall petition · {BUILDING_SHORT_NAME[petition.buildingId] ?? petition.buildingId}
               </div>
-              <h4
-                className="mt-0.5 text-base font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {petitionCompanion.name} requests the seal of {petitionFit?.specialtyTitle ?? "Hall Overseer"}
-              </h4>
-              <p className="mt-1 text-xs italic leading-relaxed text-[#2d251c]">
-                {petition.pitch}
-              </p>
-              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                <button
-                  type="button"
-                  onClick={() => onResolveHallPetition("asked")}
-                  className="dao-dialogue-choice dao-choice-noble flex min-h-[42px] items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold text-[#145c42]"
-                >
-                  [Ask Kindly] Grant Hall (+Affection &amp; Trust · +{petition.rewardStones} Stones)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onResolveHallPetition("ordered")}
-                  className="dao-dialogue-choice dao-choice-villain flex min-h-[42px] items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold text-[#851c29]"
-                >
-                  [Order by Decree] Command Hall (+Awe · +20% Hall Output)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onResolveHallPetition("dismiss")}
-                  className="flex min-h-[42px] items-center justify-center rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-2 text-xs font-semibold text-[#5c5243] hover:text-[#221d18]"
-                >
-                  Set Aside for Later
-                </button>
+              <h3 className="font-heading text-[15px] font-extrabold leading-snug text-ink">
+                {petitionCompanion.name} asks to be {petitionFit?.specialtyTitle ?? "Hall Overseer"}
+              </h3>
+              <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-ink-3">
+                <TierBadge tier={petitionFit?.tier ?? "A"} />
+                <span className="tabular-nums">
+                  +{petition.rewardStones} stones · +{petition.rewardQiPct}% Qi
+                </span>
               </div>
             </div>
           </div>
-        </section>
+          <p className="mt-2 text-[12.5px] italic leading-relaxed text-ink-2">{petition.pitch}</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button variant="jade" size="sm" onClick={() => onResolveHallPetition("asked")}>
+              Grant kindly
+            </Button>
+            <Button variant="primary" size="sm" onClick={() => onResolveHallPetition("ordered")}>
+              Command
+            </Button>
+          </div>
+          <p className="mt-1.5 text-[11px] leading-snug text-ink-3">
+            Kindly: +affection & trust, +{petition.rewardStones} stones. Command: +awe, +20% hall output.
+          </p>
+          <Button variant="quiet" size="sm" className="mt-0.5 text-ink-3" onClick={() => onResolveHallPetition("dismiss")}>
+            Set aside for later
+          </Button>
+        </Panel>
       )}
 
-      {buildJob && (
-        <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />
-      )}
-      <InteractiveSectMap
-        sectStyle={sectStyle}
-        buildings={buildings}
-        companions={companions}
-        arrivedVisitorsCount={arrivedVisitorsCount}
-        upgradeReady={upgradeReady}
-        constructingId={buildJob?.targetId ?? null}
-        onChangeStyle={onChangeSectStyle}
-        onVisitGate={onVisitGate}
-        onOpenBuilding={onOpenBuilding}
-      />
+      {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />}
 
-      {/* Same buildings as a list (easier to tap on small phones) */}
-      <section className="dao-scroll-panel overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
-          <span className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
-            Ancient Cloudpeak Halls &amp; Overseers
-          </span>
-          <span className="text-[11px] text-[#5c5243]">Tap a hall to manage or restore</span>
+      {/* The painted map */}
+      <Panel padding="none" animate>
+        <div className="px-3.5 pt-3">
+          <ScrollHeader
+            title="Cloudpeak Sect"
+            meta={`${restoredCount}/${BUILDINGS.length} halls · Lv ${totalLevels}/${maxTotalLevels}`}
+          />
         </div>
-        <div className="divide-y divide-[#9b8056]/20 border-t border-[#9b8056]/20">
+        <div className="border-t border-[color:var(--hairline)]">
+          <InteractiveSectMap
+            sectStyle={sectStyle}
+            buildings={buildings}
+            companions={companions}
+            arrivedVisitorsCount={arrivedVisitorsCount}
+            upgradeReady={upgradeReady}
+            constructingId={buildJob?.targetId ?? null}
+            onOpenBuilding={onOpenBuilding}
+            onOpenStyle={() => setStyleOpen(true)}
+          />
+        </div>
+        {arrivedVisitorsCount > 0 && (
+          <button
+            type="button"
+            onClick={onVisitGate}
+            className="pressable flex min-h-[52px] w-full items-center gap-3 border-t border-[color:var(--hairline)] px-3.5 py-2 text-left"
+          >
+            <Seal glyph="客" tone="vermilion" size={26} stamp />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-bold text-ink">
+                {arrivedVisitorsCount} visitor{arrivedVisitorsCount > 1 ? "s" : ""} at the gate
+              </span>
+              <span className="block truncate text-[11.5px] text-ink-3">Greet them to recruit companions</span>
+            </span>
+            <span className="shrink-0 text-[13px] font-bold text-vermilion">Greet ›</span>
+          </button>
+        )}
+      </Panel>
+
+      {/* Same halls as a clean list */}
+      <Panel>
+        <ScrollHeader
+          title="Halls"
+          meta={hallBonuses.assignedCount > 0 ? `${hallBonuses.assignedCount} overseen` : undefined}
+          right={
+            !petition && recruitedCompanions.length > 0 && onRequestHallPetition ? (
+              <Button variant="quiet" size="sm" onClick={onRequestHallPetition}>
+                Hear petition
+              </Button>
+            ) : undefined
+          }
+        />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {BUILDINGS.map((b) => {
             const lvl = buildings[b.id] ?? 0;
             const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
-            const station = stationOf[b.id];
-            const working = station ? busyStations.has(station as JobStation) : false;
             const masterSlot = game.buildingMasters?.[b.id];
             const masterComp = masterSlot
               ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null
               : null;
-            const masterFit =
-              masterComp && masterSlot
-                ? getCompanionHallFit(masterComp, b.id, masterSlot.mode)
-                : null;
-            const status =
-              buildJob?.targetId === b.id
-                ? "Restoring…"
-                : b.id === "herb_terrace" && readyPlots > 0
-                ? `${readyPlots} plot${readyPlots > 1 ? "s" : ""} ready`
-                : working
-                ? "Working…"
-                : upgradeReady[b.id]
-                ? lvl === 0 && !BUILDING_WORKS_UNBUILT.has(b.id)
-                  ? "Ready to Restore"
-                  : "Can Reconstruct"
-                : "";
+            const state = hallState(b.id, lvl);
             const stageArt = getBuildingStageArt(b.id, lvl);
             return (
-              <button
-                key={b.id}
-                type="button"
-                data-tutorial={`sect-row-${b.id}`}
-                onClick={() => onOpenBuilding(b.id)}
-                className="flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#f2e7cf]/65"
-              >
-                <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#efe7d6] shadow-xs">
-                  <DaoImg
-                    src={stageArt.imageUrl}
-                    alt={stageArt.stageLabel}
-                    style={{
-                      objectPosition: stageArt.objectPosition ?? "center",
-                      filter: stageArt.imageFilter,
-                    }}
-                    className="h-full w-full object-cover"
-                    fallback={
-                      <div className="flex h-full w-full items-center justify-center">
-                        <BuildingVectorIcon
-                          buildingId={b.id}
-                          dimmed={!usable}
-                          className="h-7 w-7"
-                        />
-                      </div>
-                    }
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="truncate text-sm font-semibold text-[#221d18]">
-                      {BUILDING_SHORT_NAME[b.id] ?? b.name}
+              <li key={b.id}>
+                <button
+                  type="button"
+                  data-tutorial={`sect-row-${b.id}`}
+                  onClick={() => onOpenBuilding(b.id)}
+                  className="pressable flex min-h-[60px] w-full items-center gap-3 py-2 text-left"
+                >
+                  <span className="relative shrink-0">
+                    <span className="block h-12 w-12 overflow-hidden rounded-lg border border-ink-2/25 bg-paper-4">
+                      <DaoImg
+                        src={stageArt.imageUrl}
+                        alt=""
+                        style={{ objectPosition: stageArt.objectPosition ?? "center", filter: stageArt.imageFilter }}
+                        className={cx("h-full w-full object-cover", !usable && "grayscale-[0.5]")}
+                        fallback={
+                          <span className="flex h-full w-full items-center justify-center">
+                            <BuildingVectorIcon buildingId={b.id} dimmed={!usable} className="h-8 w-8" />
+                          </span>
+                        }
+                      />
                     </span>
-                    {masterComp && masterFit ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#c9b99c] bg-[#f1e9d7] px-2 py-0.5 text-[10.5px] font-semibold text-[#221d18]">
-                        <DaoImg
-                          src={masterComp.portraitUrl}
-                          alt={masterComp.name}
-                          className="h-3.5 w-3.5 rounded-full object-cover object-top"
-                        />
-                        {masterComp.name} ({masterFit.tier})
-                      </span>
-                    ) : (
-                      <span className="rounded-full border border-dashed border-[#c9b99c] px-2 py-0.5 text-[10px] text-[#7a6f5d]">
-                        No Overseer
-                      </span>
+                    {masterComp && (
+                      <DaoImg
+                        src={masterComp.portraitUrl}
+                        alt={`Overseer ${masterComp.name}`}
+                        className="absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-paper-2 object-cover object-top"
+                      />
                     )}
-                  </div>
-                  <p className="truncate text-[11px] text-[#5c5243]">
-                    <span className="font-mono font-semibold text-[#a46a10]">
-                      {lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id) ? `Lv.${lvl}` : "In Ruins"}
-                    </span>
-                    {lvl > 0 ? ` · ${b.effectSummary(lvl)}` : " · Assign Overseer & Restore"}
-                    {lvl > 0 && masterFit ? ` · Overseer: ${masterFit.effectLabel}` : ""}
-                  </p>
-                </div>
-                {status && (
-                  <span
-                    className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                      status === "Can Reconstruct" || status === "Ready to Restore"
-                        ? "bg-[#e4f2eb] text-[#145c42]"
-                        : "bg-[#f9efdc] text-[#8a570b]"
-                    }`}
-                  >
-                    {status === "Restoring…" && <Hammer className="h-3 w-3" />}
-                    {status}
                   </span>
-                )}
-                <ChevronRight className="h-4 w-4 shrink-0 text-[#b5a383]" />
-              </button>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline gap-1.5">
+                      <span className="min-w-0 truncate font-heading text-[14.5px] font-bold text-ink">
+                        {BUILDING_SHORT_NAME[b.id] ?? b.name}
+                      </span>
+                      <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>
+                        Lv.{lvl}
+                      </span>
+                    </span>
+                    <span className="block truncate text-[11.5px] text-ink-3">
+                      {lvl > 0 ? b.effectSummary(lvl) : usable ? "Works before restoring" : "In ruins"}
+                    </span>
+                  </span>
+                  {state && (
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <Seal glyph={state.glyph} tone={state.tone} size={22} />
+                      <span
+                        className={cx(
+                          "text-[11.5px] font-semibold",
+                          state.tone === "jade" ? "text-jade" : state.tone === "gold" ? "text-gold" : "text-ink-3"
+                        )}
+                      >
+                        {state.label}
+                      </span>
+                    </span>
+                  )}
+                  <InkIcon name="chevronRight" size={16} className="shrink-0 text-ink-3" />
+                </button>
+              </li>
             );
           })}
-        </div>
-      </section>
+        </Stagger>
+      </Panel>
+
+      <Sheet open={styleOpen} onClose={() => setStyleOpen(false)} title="Sect style" subtitle="How your mountain is painted">
+        <ul className="divide-y divide-[color:var(--hairline)]">
+          {SECT_STYLE_OPTIONS.map((opt) => {
+            const active = opt.id === sectStyle;
+            return (
+              <li key={opt.id}>
+                <button
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    onChangeSectStyle(opt.id);
+                    setStyleOpen(false);
+                  }}
+                  className="pressable flex min-h-[56px] w-full items-center gap-3 py-2 text-left"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-9 w-14 shrink-0 overflow-hidden rounded-md border border-ink-2/25"
+                  >
+                    {opt.swatch.map((c) => (
+                      <span key={c} className="h-full flex-1" style={{ background: c }} />
+                    ))}
+                  </span>
+                  <span className={cx("min-w-0 flex-1 text-[14px] font-semibold", active ? "text-vermilion" : "text-ink")}>
+                    {opt.name}
+                  </span>
+                  {active && <Seal glyph="選" tone="vermilion" size={24} stamp label="Current style" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </Sheet>
     </div>
   );
 };
@@ -538,10 +526,7 @@ const BuildingScreen: React.FC<
   onStopGather,
   onAssignSteward,
   onForgeItem,
-  onEquipProtagonist,
-  onEquipCompanion,
-  onTemperGear,
-  onSalvageGear,
+  onManageGear,
   onScribeScroll,
   onUseUtilityScroll,
   onOpenSamsara,
@@ -555,126 +540,51 @@ const BuildingScreen: React.FC<
   initialTab,
   onBack,
 }) => {
-  const tabs = [
-    ...(SCREEN_TABS[buildingId] ?? []),
-    { id: "upgrades", label: "Overseer & Restore" },
-  ];
+  const level = buildings[buildingId] ?? 0;
+  const def = BUILDINGS.find((b) => b.id === buildingId);
+  const canUpgrade =
+    Boolean(def) &&
+    level < (def?.maxLevel ?? 0) &&
+    !jobs.some((j) => j.station === "build") &&
+    canPay(game, getBuildingUpgradeCost(buildingId, level));
+  const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
   const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
+  const tabIndex = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const prevTabRef = useRef(tab);
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       prevTabRef.current = tab;
-      if (window.scrollY > 140) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
+      if (window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [tab]);
-  const level = buildings[buildingId] ?? 0;
+
   const stageArt = getBuildingStageArt(buildingId, level);
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
-  const alchemyLevel = buildings.alchemy_hall ?? 0;
   const queueFor = (station: JobStation) => jobs.filter((j) => j.station === station);
-  const stationIsFull = (station: JobStation) =>
-    queueFor(station).length >= stationCapacity(station);
-  const alchemyBusy = stationIsFull("alchemy");
+  const stationIsFull = (station: JobStation) => queueFor(station).length >= stationCapacity(station);
   const allCommissions = getActiveBondCommissions(game, playerPower);
-  const alchemyCommissions = allCommissions.filter((c) => c.category === "alchemy");
-  const forgeCommissions = allCommissions.filter((c) => c.category === "forge");
-  const scrollCommissions = allCommissions.filter((c) => c.category === "scrolls");
+  const commissionsFor = (cat: string) => allCommissions.filter((c) => c.category === cat);
   const openUpgrades = () => setTab("upgrades");
 
+  const recruited = companions.filter((c) => c.recruited && !c.staysInDomain);
   const masterSlot = game.buildingMasters?.[buildingId] ?? null;
-  const masterComp = masterSlot
-    ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null
-    : null;
-  const masterFit =
-    masterComp && masterSlot
-      ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode)
-      : null;
+  const masterComp = masterSlot ? companions.find((c) => c.id === masterSlot.companionId && c.recruited) ?? null : null;
+  const masterFit = masterComp && masterSlot ? getCompanionHallFit(masterComp, buildingId, masterSlot.mode) : null;
 
-  return (
-    <div className="anim-panel-enter space-y-3">
-      <BuildingHeader
-        buildingId={buildingId}
-        level={level}
-        imageSrc={stageArt.imageUrl}
-        imagePos={stageArt.objectPosition}
-        imageFilter={stageArt.imageFilter}
-        stageLabel={stageArt.stageLabel}
-        onBack={onBack}
-      />
+  const stationCard = (station: JobStation, idleHint: string) => (
+    <JobProgressCard
+      station={station}
+      job={jobFor(station)}
+      queued={queueFor(station).slice(1)}
+      capacity={stationCapacity(station)}
+      idleHint={idleHint}
+      onFocus={onFocusJob}
+    />
+  );
 
-      {/* Quick Hall Overseer Status Bar */}
-      <div className="dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border-[#cfa85f]/60 px-4 py-3.5">
-        <div className="flex min-w-0 items-center gap-3">
-          {masterComp && masterFit ? (
-            <>
-              <DaoImg
-                src={masterComp.portraitUrl}
-                alt={masterComp.name}
-                className="h-10 w-10 shrink-0 rounded-lg border border-[#a46a10] object-cover object-top"
-              />
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#221d18]">
-                  <span>
-                    Overseer: {masterComp.name} ({masterFit.specialtyTitle})
-                  </span>
-                  <span className="rounded bg-[#a46a10]/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#8a570b]">
-                    Tier {masterFit.tier} · {masterSlot?.mode === "ordered" ? "Ordered by Decree" : "Asked Kindly"}
-                  </span>
-                </div>
-                <p className="truncate text-[11px] font-medium text-[#145c42]">
-                  Active Bonus: {masterFit.effectLabel}
-                </p>
-              </div>
-            </>
-          ) : (
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#851c29]">
-                No Companion Overseer Assigned
-              </div>
-              <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                Appoint a recruited companion as Hall Master to unlock restoration &amp; tactical hall bonuses.
-              </p>
-            </div>
-          )}
-        </div>
-        {tab !== "upgrades" && (
-          <button
-            type="button"
-            onClick={openUpgrades}
-            className="btn-amber-sheen min-h-[36px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-1.5 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
-          >
-            {masterComp ? "Swap Overseer / Restore ▸" : "Assign Overseer & Restore ▸"}
-          </button>
-        )}
-      </div>
-
-      {tabs.length > 1 && (
-        <div
-          role="tablist"
-          className="dao-tablist grid gap-1.5 rounded-xl p-1.5"
-          style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
-        >
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              data-tutorial={`building-tab-${buildingId}-${t.id}`}
-              aria-selected={tab === t.id}
-              onClick={() => setTab(t.id)}
-              className={`min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                tab === t.id ? "dao-tab-active text-[#9c610b]" : "text-[#3d3326] hover:text-[#1c1610]"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {tab === "upgrades" && (
+  const content = (() => {
+    if (tab === "upgrades") {
+      return (
         <BuildingUpgradesPanel
           buildingId={buildingId}
           game={game}
@@ -683,303 +593,115 @@ const BuildingScreen: React.FC<
           onFocusJob={onFocusJob}
           onAssignMaster={onAssignBuildingMaster}
         >
-          {buildingId === "herb_terrace" && (
-            <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />
-          )}
+          {buildingId === "herb_terrace" && <SoilUpgradesSection game={game} onUpgradeSoil={onUpgradeSoil} />}
         </BuildingUpgradesPanel>
-      )}
-
-      {buildingId === "herb_terrace" && (tab === "plots" || tab === "seeds") && (
-        <VisualSpiritGarden
-          section={tab === "seeds" ? "seeds" : "plots"}
-          herbTerraceLevel={buildings.herb_terrace ?? 0}
-          selectedSeed={selectedSeed}
-          seeds={seeds}
-          herbs={herbs}
-          stones={stones}
-          plots={plots}
-          growTimeMult={growTimeMult}
-          onSelectSeed={onSelectSeed}
-          onTapPlot={onTapPlot}
-          onWaterAll={onWaterAll}
-          onHarvestAll={onHarvestAll}
-          onBuySeed={onBuySeed}
-        />
-      )}
-
-      {buildingId === "alchemy_hall" && tab === "brew" && (
-        <div className="space-y-3">
-          <JobProgressCard
-            station="alchemy"
-            job={jobFor("alchemy")}
-            queued={queueFor("alchemy").slice(1)}
-            capacity={stationCapacity("alchemy")}
-            idleHint="Brew a pill below. Each brew takes time and finishes even while you're away."
-            onFocus={onFocusJob}
-          />
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3">
-            <div className="text-[11px] font-semibold text-[#5c5243]">Herbs from your Garden</div>
-            <div className="mt-1.5 grid grid-cols-3 gap-2">
-              {(Object.keys(CROPS) as CropKey[]).map((k) => (
-                <div
-                  key={k}
-                  className="flex items-center gap-2 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2"
-                >
-                  <DaoImg
-                    src={getCropIllustration(k)}
-                    alt={CROPS[k].name}
-                    className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                  />
-                  <div className="min-w-0">
-                    <div className="truncate text-[11px] font-medium text-[#5c5243]">
-                      {CROPS[k].name}
-                    </div>
-                    <div className="font-mono text-base font-semibold tabular-nums text-[#221d18]">
-                      {herbs[k]}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-          {alchemyCommissions.length > 0 && (
-            <section className="rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] p-3.5 shadow-sm">
-              <div className="text-xs font-semibold text-[#145c42]">
-                Companion Cauldron Commissions ({alchemyCommissions.length})
-              </div>
-              <div className="mt-2 space-y-2">
-                {alchemyCommissions.map((cm) => (
-                  <div
-                    key={cm.companionId}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#9ecdb9] bg-[#faf5ea] px-3 py-2"
-                  >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <DaoImg
-                        src={cm.portraitUrl}
-                        alt={cm.companionName}
-                        className="h-9 w-9 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                      />
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold text-[#221d18]">
-                          {cm.companionName} · {cm.stepTitle}
-                        </div>
-                        <p className="text-[11px] text-[#5c5243]">{cm.stepPrompt}</p>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!cm.canComplete}
-                      onClick={() => onAdvanceCompanionBondQuest(cm.companionId)}
-                      className={`min-h-[34px] shrink-0 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45 ${cm.canComplete ? "btn-jade-sheen" : ""}`}
-                    >
-                      {cm.canComplete ? "Deliver Elixir" : "Pending"}
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
-            <h3
-              className="text-base font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Elixir &amp; Incense Formulations
-            </h3>
-
-            <div className="mt-2 divide-y divide-[#e4dac4]">
-              {PILLS.map((pill) => {
-                const owned = pills[pill.key] ?? 0;
-                const unlocked = alchemyLevel >= pill.minAlchemyLevel;
-                const canBrew =
-                  unlocked &&
-                  !alchemyBusy &&
-                  (Object.entries(pill.recipe) as [CropKey, number][]).every(
-                    ([cropKey, req]) => herbs[cropKey] >= req
-                  );
-
-                const recipeText = (
-                  Object.entries(pill.recipe) as [CropKey, number][]
-                )
-                  .map(([k, count]) => `${count} ${CROPS[k].name}`)
-                  .join(" + ");
-
-                const toneButton =
-                  pill.tone === "jade"
-                    ? "btn-jade-sheen border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
-                    : pill.tone === "gold"
-                    ? "btn-amber-sheen border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
-                    : pill.tone === "violet"
-                    ? "btn-fate-mystic border-[#593b8b] text-[#faf7ff]"
-                    : "btn-cinnabar-sheen border-[#9e2433] bg-[#9e2433] text-[#fff5f7] hover:bg-[#801c28]";
-
-                return (
-                  <div
-                    key={pill.key}
-                    className="flex flex-col gap-3 py-3.5 first:pt-1 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      {renderPillArtwork(pill.key, pill.name)}
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-sm font-semibold text-[#221d18]">
-                            {pill.name}
-                          </span>
-                          <span className="font-mono text-xs tabular-nums text-[#5c5243]">
-                            Owned: {owned}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-[#5c5243]">
-                          {recipeText} · {pill.desc}
-                        </p>
-                        <p className="mt-0.5 text-[11px] font-medium text-[#593b8b]">
-                          Used for: {PILL_USES[pill.key]}
-                        </p>
-                        {!unlocked && (
-                          <p className="mt-1 text-[11px] font-medium text-[#a46a10]">
-                            Requires Alchemy Hall Lv.{pill.minAlchemyLevel}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button
-                        type="button"
-                        disabled={!canBrew}
-                        data-tutorial={`brew-${pill.key}`}
-                        onClick={() => onBrewPill(pill.key)}
-                        className={`min-h-[42px] whitespace-nowrap rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-4 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:bg-[#e7dcc4] disabled:cursor-not-allowed disabled:opacity-45 ${canBrew ? "btn-amber-sheen" : ""}`}
-                      >
-                        Brew
-                      </button>
-                      {pill.key !== "lotusIncense" && (
-                        <button
-                          type="button"
-                          disabled={owned <= 0}
-                          onClick={() => onConsumePill(pill.key)}
-                          className={`min-h-[42px] whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${owned > 0 ? toneButton : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654]"}`}
-                        >
-                          Consume
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {buildingId === "spirit_vein" && tab === "gather" && (
-        <GatherPanel
-          skillXp={game.skillXp}
-          resources={game.resources}
-          activeTask={game.activeTask}
-          gatherSpeedMult={gatherSpeedMult}
-          companions={companions}
-          partyIds={game.partyIds}
-          activeMissionCompanionIds={game.activeMissions.flatMap((m) => m.companionIds)}
-          stewards={game.stewards}
-          onStartGather={onStartGather}
-          onStopGather={onStopGather}
-          onAssignSteward={onAssignSteward}
-        />
-      )}
-
-      {buildingId === "artifact_forge" && tab === "forge" && (
-        <div className="space-y-3">
-          <JobProgressCard
-            station="forge"
-            job={jobFor("forge")}
-            queued={queueFor("forge").slice(1)}
-            capacity={stationCapacity("forge")}
-            idleHint="Choose a recipe below. Forging takes time and finishes even while you're away."
-            onFocus={onFocusJob}
-          />
-          <ForgePanel
-            busy={stationIsFull("forge")}
+      );
+    }
+    switch (buildingId) {
+      case "herb_terrace":
+        return (
+          <VisualSpiritGarden
+            section={tab === "seeds" ? "seeds" : "plots"}
+            herbTerraceLevel={buildings.herb_terrace ?? 0}
+            selectedSeed={selectedSeed}
+            seeds={seeds}
+            herbs={herbs}
             stones={stones}
-            forgeBuildingLevel={buildings.artifact_forge ?? 0}
+            plots={plots}
+            growTimeMult={growTimeMult}
+            onSelectSeed={onSelectSeed}
+            onTapPlot={onTapPlot}
+            onWaterAll={onWaterAll}
+            onHarvestAll={onHarvestAll}
+            onBuySeed={onBuySeed}
+          />
+        );
+      case "alchemy_hall":
+        return (
+          <div className="space-y-3">
+            {stationCard("alchemy", "Brew a pill below. It finishes while you're away.")}
+            <AlchemyPanel
+              pills={pills}
+              herbs={herbs}
+              alchemyLevel={buildings.alchemy_hall ?? 0}
+              busy={stationIsFull("alchemy")}
+              commissions={commissionsFor("alchemy")}
+              onBrewPill={onBrewPill}
+              onConsumePill={onConsumePill}
+              onDeliver={onAdvanceCompanionBondQuest}
+            />
+          </div>
+        );
+      case "spirit_vein":
+        return (
+          <GatherPanel
             skillXp={game.skillXp}
             resources={game.resources}
-            inventoryGear={game.inventoryGear}
-            protagonistGear={game.protagonistGear}
-            companionGear={game.companionGear}
+            activeTask={game.activeTask}
+            gatherSpeedMult={gatherSpeedMult}
             companions={companions}
-            protagonistName={game.protagonist.name}
-            stewardActive={Boolean(game.stewards.workshop)}
-            unlockedRecipes={game.unlockedRecipes}
-            commissions={forgeCommissions}
-            onFulfillCommission={onAdvanceCompanionBondQuest}
-            onUpgradeForgeHouse={openUpgrades}
-            onForgeItem={onForgeItem}
-            onEquipProtagonist={onEquipProtagonist}
-            onEquipCompanion={onEquipCompanion}
-            onTemperGear={onTemperGear}
-            onSalvageGear={onSalvageGear}
+            partyIds={game.partyIds}
+            activeMissionCompanionIds={game.activeMissions.flatMap((m) => m.companionIds)}
+            stewards={game.stewards}
+            onStartGather={onStartGather}
+            onStopGather={onStopGather}
+            onAssignSteward={onAssignSteward}
           />
-        </div>
-      )}
-
-      {buildingId === "talisman_pavilion" && tab === "scribe" && (
-        <div className="space-y-3">
-          <JobProgressCard
-            station="scribe"
-            job={jobFor("scribe")}
-            queued={queueFor("scribe").slice(1)}
-            capacity={stationCapacity("scribe")}
-            idleHint="Scribe a talisman below. Scribing takes time and finishes even while you're away."
-            onFocus={onFocusJob}
-          />
-          <ScrollsPanel
-            busy={stationIsFull("scribe")}
-            stones={stones}
-            workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
-            skillXp={game.skillXp}
-            resources={game.resources}
-            scrolls={game.scrolls}
-            companions={companions}
-            commissions={scrollCommissions}
-            onFulfillCommission={onAdvanceCompanionBondQuest}
-            onScribeScroll={onScribeScroll}
-            onUseUtilityScroll={onUseUtilityScroll}
-          />
-        </div>
-      )}
-
-      {buildingId === "scripture_tower" && tab === "study" && (
-        <LibraryPanel
-          game={game}
-          job={jobFor("library")}
-          onStartStudy={onStartStudy}
-          onFocusJob={onFocusJob}
-          onOpenUpgrades={openUpgrades}
-        />
-      )}
-
-      {buildingId === "scripture_tower" && (tab === "codex" || tab === "gallery") && (
-        level === 0 ? (
-          <section className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] p-5 shadow-sm">
-            <h3
-              className="text-base font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Archive Pavilion Still in Ruins
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#5c5243]">
-              Restore the <strong>Archive Pavilion</strong> to Lv.1 to unseal the Grand Compendium of Characters, Items, Enemies, Worlds, and the Complete Illustration Gallery.
-            </p>
-            <button
-              type="button"
-              onClick={openUpgrades}
-              className="mt-3 min-h-[40px] rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
-            >
-              Assign Overseer &amp; Restore Pavilion ▸
-            </button>
-          </section>
+        );
+      case "artifact_forge":
+        return (
+          <div className="space-y-3">
+            {stationCard("forge", "Choose a blueprint below. It finishes while you're away.")}
+            <ForgePanel
+              busy={stationIsFull("forge")}
+              stones={stones}
+              forgeBuildingLevel={buildings.artifact_forge ?? 0}
+              skillXp={game.skillXp}
+              resources={game.resources}
+              gearCount={game.inventoryGear.length}
+              stewardActive={Boolean(game.stewards.workshop)}
+              unlockedRecipes={game.unlockedRecipes}
+              commissions={commissionsFor("forge")}
+              onFulfillCommission={onAdvanceCompanionBondQuest}
+              onUpgradeForgeHouse={openUpgrades}
+              onForgeItem={onForgeItem}
+              onManageGear={onManageGear}
+            />
+          </div>
+        );
+      case "talisman_pavilion":
+        return (
+          <div className="space-y-3">
+            {stationCard("scribe", "Scribe a talisman below. It finishes while you're away.")}
+            <ScrollsPanel
+              busy={stationIsFull("scribe")}
+              stones={stones}
+              workshopBuildingLevel={buildings.talisman_pavilion ?? 0}
+              skillXp={game.skillXp}
+              resources={game.resources}
+              scrolls={game.scrolls}
+              companions={companions}
+              commissions={commissionsFor("scrolls")}
+              onFulfillCommission={onAdvanceCompanionBondQuest}
+              onScribeScroll={onScribeScroll}
+              onUseUtilityScroll={onUseUtilityScroll}
+            />
+          </div>
+        );
+      case "scripture_tower":
+        if (tab === "study") {
+          return (
+            <LibraryPanel
+              game={game}
+              job={jobFor("library")}
+              onStartStudy={onStartStudy}
+              onFocusJob={onFocusJob}
+              onOpenUpgrades={openUpgrades}
+            />
+          );
+        }
+        return level === 0 ? (
+          <BuildFirstNotice name="The Archive" onOpenUpgrades={openUpgrades} />
         ) : (
           <CompendiumAndSamsaraPanel
             key={tab}
@@ -988,56 +710,119 @@ const BuildingScreen: React.FC<
             onOpenSamsara={onOpenSamsara}
             onOpenCompanionChat={onOpenCompanionChat}
           />
-        )
-      )}
+        );
+      case "martial_arena":
+        return (
+          <TrainingGroundsPanel
+            game={game}
+            job={jobFor("training")}
+            onStartDrill={onStartDrill}
+            onFocusJob={onFocusJob}
+            onOpenUpgrades={openUpgrades}
+          />
+        );
+      case "grand_gate":
+        return (
+          <Panel animate>
+            <ScrollHeader title="Gate visitors" meta={arrivedVisitorsCount || undefined} />
+            {arrivedVisitorsCount > 0 ? (
+              <div className="flex items-center gap-3">
+                <Seal glyph="客" tone="vermilion" size={40} stamp />
+                <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
+                  <span className="font-bold text-ink">
+                    {arrivedVisitorsCount} traveller{arrivedVisitorsCount > 1 ? "s" : ""}
+                  </span>{" "}
+                  wait at your gate. Greet them to recruit companions.
+                </p>
+              </div>
+            ) : (
+              <EmptyState glyph="門" title="No visitors yet" body="Travellers arrive over time. Upgrade the gate for stronger realms and groves." />
+            )}
+            <Button
+              variant="primary"
+              block
+              className="mt-3"
+              disabled={arrivedVisitorsCount === 0}
+              onClick={onVisitGate}
+              icon={<InkIcon name="companions" size={18} />}
+            >
+              {arrivedVisitorsCount > 0
+                ? `Greet ${arrivedVisitorsCount} visitor${arrivedVisitorsCount > 1 ? "s" : ""}`
+                : "No visitors waiting"}
+            </Button>
+          </Panel>
+        );
+      case "jade_pavilion":
+        return <InnerPavilionPanel game={game} onOpenUpgrades={openUpgrades} onOpenPavilion={onOpenPavilion} />;
+      case "shadow_hall":
+        return (
+          <ShadowHallPanel
+            game={game}
+            onOpenUpgrades={openUpgrades}
+            onOpenExpeditions={onOpenExpeditions}
+            onSeekRumor={onSeekRumor}
+          />
+        );
+      default:
+        return null;
+    }
+  })();
 
-      {buildingId === "martial_arena" && tab === "train" && (
-        <TrainingGroundsPanel
-          game={game}
-          job={jobFor("training")}
-          onStartDrill={onStartDrill}
-          onFocusJob={onFocusJob}
-          onOpenUpgrades={openUpgrades}
-        />
-      )}
+  return (
+    <div className="space-y-3">
+      <BuildingHeader
+        buildingId={buildingId}
+        level={level}
+        imageSrc={stageArt.imageUrl}
+        imagePos={stageArt.objectPosition}
+        imageFilter={stageArt.imageFilter}
+        stageLabel={stageArt.stageLabel}
+        onBack={onBack}
+      >
+        {(masterComp || recruited.length > 0) && (
+          <div className="flex min-h-[52px] items-center gap-2.5 px-3.5 py-1.5">
+            {masterComp && masterFit ? (
+              <>
+                <DaoImg
+                  src={masterComp.portraitUrl}
+                  alt=""
+                  className="h-8 w-8 shrink-0 rounded-full border border-gold object-cover object-top"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                    <span className="truncate">{masterComp.name}</span>
+                    <TierBadge tier={masterFit.tier} />
+                  </span>
+                  <span className="block truncate text-[11.5px] text-jade">{masterFit.effectLabel}</span>
+                </span>
+              </>
+            ) : (
+              <>
+                <Seal glyph="監" tone="muted" size={26} />
+                <span className="min-w-0 flex-1 text-[12.5px] text-ink-3">No overseer</span>
+              </>
+            )}
+            {tab !== "upgrades" && (
+              <Button variant="quiet" size="sm" onClick={openUpgrades}>
+                {masterComp ? "Change" : "Assign"} ›
+              </Button>
+            )}
+          </div>
+        )}
+      </BuildingHeader>
 
-      {buildingId === "grand_gate" && tab === "gate" && (
-        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-          <h3 className="text-base font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
-            Gate Visitors
-          </h3>
-          <p className="mt-1 text-xs text-[#5c5243]">
-            Travellers who arrive at your gate can be recruited as companions. Upgrading the gate opens stronger realm raids and monster groves (see Upgrades).
-          </p>
-          <button
-            type="button"
-            disabled={arrivedVisitorsCount === 0}
-            onClick={onVisitGate}
-            className={`mt-3 flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-45 ${arrivedVisitorsCount > 0 ? "btn-cinnabar-sheen" : ""}`}
-          >
-            {arrivedVisitorsCount > 0
-              ? `Greet ${arrivedVisitorsCount} visitor${arrivedVisitorsCount > 1 ? "s" : ""}`
-              : "No visitors waiting"}
-          </button>
-        </section>
-      )}
+      <RibbonTabs
+        label={`${BUILDING_SHORT_NAME[buildingId] ?? buildingId} sections`}
+        tabs={tabs}
+        value={tab}
+        onChange={setTab}
+        tabTutorialPrefix={`building-tab-${buildingId}`}
+        className="!mb-0"
+      />
 
-      {buildingId === "jade_pavilion" && tab === "sanctuary" && (
-        <InnerPavilionPanel
-          game={game}
-          onOpenUpgrades={openUpgrades}
-          onOpenPavilion={onOpenPavilion}
-        />
-      )}
-
-      {buildingId === "shadow_hall" && tab === "network" && (
-        <ShadowHallPanel
-          game={game}
-          onOpenUpgrades={openUpgrades}
-          onOpenExpeditions={onOpenExpeditions}
-          onSeekRumor={onSeekRumor}
-        />
-      )}
+      <FadeSwitch switchKey={tab} index={tabIndex}>
+        {content}
+      </FadeSwitch>
     </div>
   );
 };

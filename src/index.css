@@ -1,23 +1,316 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/* =========================================================================
+ * "Scroll & Ink" design tokens
+ * Paper, ink, gold thread, jade Qi, vermilion seals and black lacquer.
+ * Use the CSS variables directly (var(--paper)) or the Tailwind colour names
+ * mapped below (bg-paper, text-ink-2, border-gold, bg-lacquer …).
+ * ========================================================================= */
+:root {
+  --paper: #efe3c8;
+  --paper-2: #f6edd9;
+  --paper-3: #e6d6b4;
+  --paper-4: #fbf4e3;
+  --ink: #231b14;
+  --ink-2: #5a4a38;
+  --ink-3: #8a7760;
+  --gold: #b0832b;
+  --gold-2: #d9b465;
+  --jade: #2f7d62;
+  --jade-2: #4fa584;
+  --vermilion: #a8322a;
+  --vermilion-2: #c4473c;
+  --lacquer: #241a14;
+  --lacquer-2: #3a2a1f;
+  --thread: rgba(176, 131, 43, 0.55);
+  --hairline: rgba(90, 74, 56, 0.18);
+
+  --font-heading: "Shippori Mincho", "Noto Serif", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-seal: "Ma Shan Zheng", "Shippori Mincho", serif;
+
+  /* Shell metrics (top bar / bottom nav) used by layout + tutorial spotlight. */
+  --topbar-h: 56px;
+  --qibar-h: 4px;
+  --nav-h: 62px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Rice-paper fibre noise (rasterised once, tiled). */
+  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  /* Hand-brushed underline used by ScrollHeader. */
+  --brush-line: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'><path d='M0 4 C40 1 80 7 120 3 S180 5 200 4' stroke='%23231b14' stroke-width='2' fill='none' opacity='.55'/></svg>");
+}
+
+@theme inline {
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
+  /* Numbers use the body font with tabular figures (no monospace in the UI). */
+  --font-mono: var(--font-body);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-paper-4: var(--paper-4);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-jade: var(--jade);
+  --color-jade-2: var(--jade-2);
+  --color-vermilion: var(--vermilion);
+  --color-lacquer: var(--lacquer);
+  --color-lacquer-2: var(--lacquer-2);
 }
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--paper);
+  }
   html,
   body {
-    font-family: var(--font-sans);
-    background-color: #dde0d4;
-    color: #201a14;
+    font-family: var(--font-body);
+    color: var(--ink);
     -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: var(--paper);
+    background-image:
+      var(--paper-noise),
+      radial-gradient(120% 60% at 50% 0%, #f7eedb 0%, var(--paper) 55%, #e4d3ae 100%);
+    background-attachment: scroll, fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
   }
 }
 
-.tabular-nums {
+.tabular-nums,
+.font-mono {
   font-variant-numeric: tabular-nums;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-seal {
+  font-family: var(--font-seal);
+}
+
+/* Hide scrollbars on horizontal ribbon/chip rows but keep them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Faint ink-wash mountains painted behind the top of the content column. */
+.ink-mountains {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'><path d='M0 160 L40 110 L70 130 L110 60 L150 120 L190 90 L230 140 L270 70 L310 120 L350 95 L400 140 L400 200 L0 200Z' fill='%23231b14'/><path d='M0 180 L60 140 L120 165 L180 130 L250 170 L320 140 L400 175 L400 200 L0 200Z' fill='%23231b14' opacity='.6'/></svg>") bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+/* Paper card with a gold inner thread (the ONLY card style: see ui/Panel). */
+.ui-panel {
+  position: relative;
+  background: linear-gradient(var(--paper-2), #f1e5cb);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 2px 6px rgba(60, 40, 15, 0.14);
+}
+.ui-panel::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--thread);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+/* Lacquered wood (top bar, bottom nav, sheet headers). */
+.ui-lacquer {
+  background: linear-gradient(#2c2018, #1f1712);
+  color: #f3e6c8;
+}
+
+/* Brush stroke after a section title. */
+.ui-brush::after {
+  content: "";
+  flex: 1;
+  min-width: 24px;
+  height: 8px;
+  background: var(--brush-line) center / 100% 100% no-repeat;
+}
+
+/* Wooden-roller story scroll. */
+.ui-scrollcard {
+  position: relative;
+  margin: 10px 6px;
+  background: linear-gradient(90deg, #efe0bd, #f8efda 12%, #f8efda 88%, #efe0bd);
+  box-shadow: 0 2px 8px rgba(60, 40, 15, 0.12);
+}
+.ui-scrollcard::before,
+.ui-scrollcard::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(#5a3b24, #2e1d12 60%, #5a3b24);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.ui-scrollcard::before {
+  top: -8px;
+}
+.ui-scrollcard::after {
+  bottom: -8px;
+}
+
+/* -------------------------------------------------------------------------
+ * Motion foundation (stage B: reuse these, see ui/index.ts)
+ *  .pressable      quick scale-down + ink darken on press, springs back
+ *  .smooth-scroll  smooth programmatic scrolling + momentum on touch
+ *  .anim-stagger   child fade-up; set --i on each child (Stagger does this)
+ * All transform/opacity based; disabled under prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
+.pressable {
+  transition:
+    transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    filter 140ms ease-out,
+    opacity 140ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.pressable:not(:disabled):active {
+  transform: scale(0.955);
+  filter: brightness(0.92);
+  transition-duration: 90ms;
+}
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+@keyframes uiStaggerUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-stagger {
+  animation: uiStaggerUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(min(var(--i, 0), 10) * 25ms);
+}
+/* Ink spreading out from a freshly stamped seal. */
+@keyframes uiInkSpread {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.anim-seal-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  background: radial-gradient(circle, rgba(168, 50, 42, 0.45) 0%, rgba(168, 50, 42, 0) 70%);
+  animation: uiInkSpread 520ms 180ms ease-out both;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .pressable:not(:disabled):active {
+    transition: none !important;
+    transform: none !important;
+  }
+  .smooth-scroll {
+    scroll-behavior: auto;
+  }
+  .anim-stagger,
+  .anim-seal-stamp::after {
+    animation: none !important;
+  }
+}
+
+/* Motion: scroll unroll entrance + seal stamp. */
+@keyframes uiUnroll {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scaleY(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes uiSealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.7) rotate(-14deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-4deg);
+  }
+}
+@keyframes uiSheetUp {
+  0% {
+    transform: translate3d(0, 24px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes uiFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.anim-unroll {
+  transform-origin: top center;
+  animation: uiUnroll 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-seal-stamp {
+  animation: uiSealStamp 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.anim-sheet-up {
+  animation: uiSheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-fade {
+  animation: uiFade 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-unroll,
+  .anim-seal-stamp,
+  .anim-sheet-up,
+  .anim-fade {
+    animation: none !important;
+  }
 }
 
 /* Warm parchment scrollbar */
@@ -63,13 +356,6 @@
 .dao-xuan-canvas {
   position: relative;
   overflow-x: clip;
-  background-color: #dce0d3;
-  /* Static lightweight vector mulberry-paper wisps + mineral cloud wash (no SVG filters) */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M6 12c9-2 16 1 25-1M37 22c8 1 15-2 22 0M10 38c10 1 17-2 27 0M34 52c9-1 16 1 24-1M18 4v11M48 31v10' stroke='%23594a34' stroke-opacity='0.075' stroke-width='0.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='26' r='0.7' fill='%23635036' fill-opacity='0.09'/%3E%3Ccircle cx='49' cy='11' r='0.65' fill='%23635036' fill-opacity='0.08'/%3E%3Ccircle cx='28' cy='57' r='0.65' fill='%23635036' fill-opacity='0.08'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 80% 42% at 15% 4%, rgba(102, 134, 120, 0.16) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 40% at 88% 8%, rgba(182, 148, 86, 0.14) 0%, transparent 62%),
-    linear-gradient(180deg, #e7e7dc 0%, #dcded2 46%, #d2d6c9 100%);
 }
 
 /* Sleek Dark Sumi-Timber & Brass Scroll Header */
@@ -83,25 +369,20 @@
 
 /* Framed Xuan Rice-Paper Scroll Panels with classical double-line inner margin */
 .dao-scroll-panel {
-  background-color: #faf6eb;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M5 14c7-1 14 1 21-1M31 28c7 1 13-1 19 0M9 44c8 1 15-1 23 0' stroke='%23786142' stroke-opacity='0.07' stroke-width='0.65' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='12' r='0.6' fill='%23786142' fill-opacity='0.08'/%3E%3Ccircle cx='19' cy='31' r='0.6' fill='%23786142' fill-opacity='0.07'/%3E%3C/svg%3E"),
-    linear-gradient(176deg, #fdfbf3 0%, #f7f0df 60%, #f1e6cf 100%);
-  border: 1px solid rgba(112, 86, 52, 0.42);
+  /* Legacy card (stage B screens): tuned to match ui/Panel. */
+  background-color: var(--paper-2);
+  background-image: linear-gradient(var(--paper-2), #f1e5cb);
+  border: 1px solid rgba(176, 131, 43, 0.38);
   box-shadow:
-    inset 0 0 0 3px rgba(253, 250, 242, 0.85),
-    inset 0 0 0 4px rgba(176, 136, 70, 0.24),
-    0 8px 20px -14px rgba(26, 20, 14, 0.26),
-    0 2px 5px rgba(26, 20, 14, 0.06);
+    inset 0 0 0 3px rgba(246, 237, 217, 0.9),
+    inset 0 0 0 4px rgba(176, 131, 43, 0.28),
+    0 2px 6px rgba(60, 40, 15, 0.12);
 }
 
 /* Recessed Stone-Wash Parchment Inset */
 .dao-scroll-inset {
-  background: linear-gradient(180deg, #ede4cf 0%, #e4d8be 100%);
-  border: 1px solid rgba(122, 96, 62, 0.34);
-  box-shadow:
-    inset 0 1px 2px rgba(42, 31, 18, 0.07),
-    0 1px 0 rgba(255, 252, 244, 0.72);
+  background: #f8f0de;
+  border: 1px solid rgba(90, 74, 56, 0.2);
 }
 
 /* Carved Cedar-Stone Tablist Strip */

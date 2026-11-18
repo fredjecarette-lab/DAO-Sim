@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Check, Crown, Lock, Maximize2, Minimize2, Minus, Plus, Scan, Sparkles, X } from "lucide-react";
+import { Check, Crown, Lock, Maximize2, Minimize2, Minus, Plus, Scan, Sparkles } from "lucide-react";
 import { DaoSkillDef } from "../types/game";
+import { createPortal } from "react-dom";
 import { DaoImg } from "./DaoImg";
+import { Button, Chip, InkIcon } from "./ui";
 
 /**
  * Visual Dao skill tree: connected nodes on a pannable / pinch-zoomable canvas.
@@ -258,7 +260,8 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [zoomAt]);
+    // The canvas element is re-created when fullscreen portals it to <body>.
+  }, [zoomAt, isFullscreen]);
 
   // ---- Drag to pan + two-finger pinch to zoom (pointer events) ----
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -356,67 +359,59 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
 
   const selected = selectedId ? nodeById.get(selectedId)?.skill : undefined;
 
-  return (
+  const ctrlBtn =
+    "pressable grid h-11 w-11 place-items-center rounded-lg bg-paper-2/95 text-ink-2 shadow-[0_0_0_1px_var(--thread),0_2px_6px_rgba(60,40,15,0.15)] hover:text-ink";
+
+  const content = (
     <div
       className={
         isFullscreen
-          ? "fixed inset-0 z-50 flex flex-col gap-2 bg-[#efe7d6] p-3"
+          ? "fixed inset-0 z-[60] flex flex-col gap-2 px-3 pt-3"
           : "space-y-2"
       }
+      role={isFullscreen ? "dialog" : undefined}
+      aria-modal={isFullscreen ? true : undefined}
+      aria-label={isFullscreen ? "Dao skill tree" : undefined}
+      data-tutorial-host={isFullscreen ? "" : undefined}
       style={
         isFullscreen
-          ? { paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }
+          ? {
+              paddingTop: "calc(var(--safe-top) + 12px)",
+              paddingBottom: "calc(var(--safe-bottom) + 12px)",
+              backgroundColor: "var(--paper)",
+              backgroundImage: "var(--paper-noise)",
+            }
           : undefined
       }
     >
-      {/* Branch jump chips + zoom & fullscreen controls */}
-      <div className="flex shrink-0 items-center gap-1.5">
-        <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
+      {/* Branch jump chips + fullscreen toggle */}
+      <div className="flex shrink-0 items-center gap-1">
+        <div role="group" aria-label="Jump to branch" className="no-scrollbar smooth-scroll flex min-w-0 flex-1 snap-x gap-0.5 overflow-x-auto">
           {BRANCH_ORDER.map((b) => (
-            <button
-              key={b}
-              type="button"
-              onClick={() => focusBranch(b)}
-              className="min-h-[34px] shrink-0 rounded-lg border px-2.5 text-[11px] font-semibold"
-              style={{ borderColor: BRANCH_META[b].color, color: BRANCH_META[b].color, background: BRANCH_META[b].soft }}
-            >
+            <Chip key={b} onClick={() => focusBranch(b)}>
+              <span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: BRANCH_META[b].color }} />
               {BRANCH_META[b].short}
-            </button>
+            </Chip>
           ))}
         </div>
-        <div className="flex shrink-0 gap-1">
-          <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(1 / 1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
-            <Minus className="h-4 w-4" />
-          </button>
-          <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(1.25)} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
-            <Plus className="h-4 w-4" />
-          </button>
-          <button type="button" aria-label="Fit whole tree" title="Fit whole tree" onClick={fitAll} className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#faf5ea] text-[#4a4033]">
-            <Scan className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            aria-label={isFullscreen ? "Exit fullscreen" : "Expand skill tree"}
-            title={isFullscreen ? "Exit fullscreen" : "Fullscreen view"}
-            onClick={() => setIsFullscreen((v) => !v)}
-            className="flex h-[34px] w-[34px] items-center justify-center rounded-lg border border-[#a46a10] bg-[#fffaf0] text-[#a46a10]"
-          >
-            {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={isFullscreen ? "Exit fullscreen" : "Expand skill tree"}
+          title={isFullscreen ? "Exit fullscreen" : "Fullscreen view"}
+          onClick={() => setIsFullscreen((v) => !v)}
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border-[1.5px] border-ink/25 text-ink-2 hover:text-ink"
+        >
+          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+        </button>
       </div>
 
-      {/* Legend + Insight hint */}
-      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-[#5c5243]">
+      {/* Legend + Insight */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 px-0.5 text-[11px] text-ink-3">
         <LegendDot state="locked" /> <LegendDot state="available" canAfford={insightPoints > 0} /> <LegendDot state="learned" /> <LegendDot state="maxed" />
         <span
-          className={`ml-auto font-mono text-[10.5px] font-semibold tabular-nums ${
-            insightPoints > 0 ? "text-[#1b7a58]" : "text-[#9e2433]"
-          }`}
+          className={`ml-auto text-[12px] font-bold tabular-nums ${insightPoints > 0 ? "text-jade" : "text-vermilion"}`}
         >
-          {insightPoints > 0
-            ? `${insightPoints} Insight ready`
-            : "0 Insight · refine above or copy slips"}
+          {insightPoints > 0 ? `${insightPoints} Insight ready` : "0 Insight"}
         </span>
       </div>
 
@@ -424,7 +419,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
       <div
         ref={containerRef}
         data-tutorial="skill-tree"
-        className={`relative select-none overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#f4ecdb] ${
+        className={`relative select-none overflow-hidden rounded-lg bg-[#f4ecdb] shadow-[inset_0_0_0_1px_var(--hairline)] ${
           isFullscreen ? "min-h-0 flex-1" : "h-[52dvh] min-h-[380px] max-h-[580px]"
         }`}
         style={{
@@ -504,8 +499,11 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
           </svg>
 
           {/* Nodes */}
-          {layout.nodes.map((n) => {
+          {layout.nodes.map((n, idx) => {
             const state = getSkillNodeState(n.skill, skills);
+            const firstAvailable =
+              state === "available" &&
+              layout.nodes.findIndex((m) => getSkillNodeState(m.skill, skills) === "available") === idx;
             const rank = skills[n.skill.id] ?? 0;
             const isSel = selectedId === n.skill.id;
             const canAfford = insightPoints >= 1;
@@ -515,6 +513,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                 key={n.skill.id}
                 type="button"
                 onClick={() => handleNodeClick(n.skill.id)}
+                data-tutorial={firstAvailable ? "skill-node-available" : undefined}
                 aria-label={`${n.skill.name}, ${STATE_LABEL[state]}, rank ${rank} of ${n.skill.maxRank}`}
                 className="absolute flex flex-col items-center"
                 style={{ left: n.x - COL_W / 2, top: n.y - NODE / 2, width: COL_W }}
@@ -541,6 +540,22 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
           })}
         </div>
 
+        {/* Map-style zoom controls */}
+        <div
+          className="absolute right-2 top-2 z-10 flex flex-col gap-1.5"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(1.25)} className={ctrlBtn}>
+            <Plus className="h-4 w-4" />
+          </button>
+          <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(1 / 1.25)} className={ctrlBtn}>
+            <Minus className="h-4 w-4" />
+          </button>
+          <button type="button" aria-label="Fit whole tree" title="Fit whole tree" onClick={fitAll} className={ctrlBtn}>
+            <Scan className="h-4 w-4" />
+          </button>
+        </div>
+
         {/* Tapped node detail panel */}
         {selected && (
           <SkillDetailPanel
@@ -555,6 +570,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
       </div>
     </div>
   );
+  return isFullscreen ? createPortal(content, document.body) : content;
 };
 
 const LegendDot: React.FC<{ state: SkillNodeState; canAfford?: boolean }> = ({ state, canAfford = true }) => (
@@ -629,7 +645,7 @@ const SkillNodeBadge: React.FC<SkillNodeBadgeProps> = ({
       )}
       {!mini && (
         <span
-          className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full border px-1.5 font-mono text-[10px] font-bold leading-[16px] tabular-nums"
+          className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full border px-1.5 text-[10px] font-bold leading-[16px] tabular-nums"
           style={{
             background: state === "locked" ? "#efe7d6" : "#fffaf0",
             borderColor: state === "locked" ? "#c9b99c" : color,
@@ -664,88 +680,79 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
 
   return (
     <div
-      className="anim-panel-enter absolute inset-x-2 bottom-2 z-10 rounded-xl border bg-[#fffaf0]/97 p-3 shadow-lg"
-      style={{ borderColor: color }}
+      className="anim-unroll absolute inset-x-2 bottom-2 z-20 rounded-lg bg-[linear-gradient(var(--paper-2),#f1e5cb)] p-3 shadow-[0_6px_18px_rgba(60,40,15,0.25)]"
       onPointerDown={(e) => e.stopPropagation()}
     >
-      <div className="flex items-start justify-between gap-2">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-1 rounded-[5px] border border-[color:var(--thread)]" />
+      <span aria-hidden="true" className="absolute inset-y-3 left-0 w-[3px] rounded-r" style={{ background: color }} />
+      <div className="relative flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="text-[10.5px] font-semibold" style={{ color }}>
-            {BRANCH_META[skill.branch].short} · {STATE_LABEL[state]} · Rank {rank}/{skill.maxRank}
+          <div className="text-[11px] font-bold uppercase tracking-[0.08em]" style={{ color }}>
+            {BRANCH_META[skill.branch].short} · {STATE_LABEL[state]} · <span className="tabular-nums">{rank}/{skill.maxRank}</span>
           </div>
-          <h4 className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
-            {skill.name}
-          </h4>
+          <h4 className="font-heading text-[16px] font-bold leading-tight text-ink">{skill.name}</h4>
         </div>
-        <button type="button" aria-label="Close" onClick={onClose} className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5c5243] hover:bg-[#efe7d6]">
-          <X className="h-4 w-4" />
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={onClose}
+          className="pressable -mr-1.5 -mt-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+        >
+          <InkIcon name="close" size={18} />
         </button>
       </div>
-      <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#4a4033]">{skill.desc}</p>
+      <p className="relative mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-2">{skill.desc}</p>
 
-      <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-[11px]">
-        <dt className="font-semibold text-[#5c5243]">Effect</dt>
-        <dd className="font-mono font-medium text-[#1b7a58]">{skill.effectPerRank}</dd>
-        <dt className="font-semibold text-[#5c5243]">Cost</dt>
-        <dd className="text-[#221d18]">
+      <dl className="relative mt-1.5 grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-0.5 text-[12px]">
+        <dt className="text-ink-3">Effect</dt>
+        <dd className="font-semibold tabular-nums text-jade">{skill.effectPerRank}</dd>
+        <dt className="text-ink-3">Cost</dt>
+        <dd className="text-ink">
           1 Insight / rank{" "}
-          <span className={insightPoints > 0 ? "text-[#1b7a58]" : "font-medium text-[#9e2433]"}>
-            (you have {insightPoints} Insight)
+          <span className={insightPoints > 0 ? "text-jade" : "font-semibold text-vermilion"}>
+            (have {insightPoints})
           </span>
         </dd>
-        <dt className="font-semibold text-[#5c5243]">Needs</dt>
-        <dd className={reqMet ? "text-[#145c42]" : "font-medium text-[#9e2433]"}>
+        <dt className="text-ink-3">Needs</dt>
+        <dd className={reqMet ? "text-jade" : "font-semibold text-vermilion"}>
           {reqDef && skill.requires
-            ? `${reqDef.name} Rank ${skill.requires.rank} (now ${reqRank})${reqMet ? " ✓" : ""}`
+            ? `${reqDef.name} rank ${skill.requires.rank} (now ${reqRank})${reqMet ? " ✓" : ""}`
             : "Nothing — root skill"}
         </dd>
         {unlocks.length > 0 && (
           <>
-            <dt className="font-semibold text-[#5c5243]">Opens</dt>
-            <dd className="text-[#4a4033]">{unlocks.map((u) => u.name).join(", ")}</dd>
+            <dt className="text-ink-3">Opens</dt>
+            <dd className="truncate text-ink-2">{unlocks.map((u) => u.name).join(", ")}</dd>
           </>
         )}
       </dl>
 
-      <button
-        type="button"
+      <Button
+        variant={canUpgrade ? "jade" : "ghost"}
+        size="sm"
+        block
         disabled={!canUpgrade}
+        data-tutorial="skill-learn"
         onClick={onUpgrade}
-        className={`mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed ${
-          canUpgrade
-            ? skill.branch === "qi"
-              ? "btn-jade-sheen"
-              : skill.branch === "guile"
-              ? "btn-fate-mystic"
-              : skill.branch === "craft"
-              ? "btn-cinnabar-sheen"
-              : "btn-amber-sheen"
-            : ""
-        }`}
-        style={
-          state === "maxed"
-            ? { borderColor: "#9ecdb9", background: "#e4f2eb", color: "#145c42" }
-            : canUpgrade
-            ? { borderColor: color, background: color, color: "#fffaf0" }
-            : { borderColor: "#d5c7ad", background: "#ede4d1", color: "#736654" }
+        className="relative mt-2.5"
+        icon={
+          state === "maxed" ? (
+            <Crown className="h-4 w-4" />
+          ) : !reqMet ? (
+            <Lock className="h-4 w-4" />
+          ) : canUpgrade ? (
+            <Sparkles className="h-4 w-4" />
+          ) : undefined
         }
       >
-        {state === "maxed" ? (
-          <>
-            <Crown className="h-3.5 w-3.5" /> Mastered
-          </>
-        ) : !reqMet ? (
-          <>
-            <Lock className="h-3.5 w-3.5" /> Locked
-          </>
-        ) : insightPoints < 1 ? (
-          "Need 1 Insight (0 available)"
-        ) : (
-          <>
-            <Sparkles className="h-3.5 w-3.5" /> {rank === 0 ? "Learn" : "Upgrade"} (1 Insight)
-          </>
-        )}
-      </button>
+        {state === "maxed"
+          ? "Mastered"
+          : !reqMet
+          ? "Locked"
+          : insightPoints < 1
+          ? "Need 1 Insight"
+          : `${rank === 0 ? "Learn" : "Upgrade"} · 1 Insight`}
+      </Button>
     </div>
   );
 };

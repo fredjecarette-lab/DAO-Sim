@@ -1,79 +1,24 @@
-import React from "react";
-import { Users, Lock, Hammer } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { BUILDINGS } from "../data/gameData";
 import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../data/sectBuildings";
 import { Companion, SectStyleId } from "../types/game";
 import { DaoImg } from "./DaoImg";
-
-export const BUILDING_ART: Record<
-  string,
-  { src: string; objectPos?: string; subtitle: string }
-> = {
-  spirit_vein: {
-    src: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
-    objectPos: "center",
-    subtitle: "Jade Vein Nexus",
-  },
-  herb_terrace: {
-    src: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
-    objectPos: "left center",
-    subtitle: "Spirit Flora Beds",
-  },
-  alchemy_hall: {
-    src: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
-    objectPos: "center",
-    subtitle: "Bronze Cauldron",
-  },
-  scripture_tower: {
-    src: "/src/assets/images/sect_map_panorama_1794845936313.webp",
-    objectPos: "64% 28%",
-    subtitle: "Dao Archives",
-  },
-  martial_arena: {
-    src: "/src/assets/images/sect_arena_hall_1794843100248.webp",
-    objectPos: "center",
-    subtitle: "Bagua Dueling Court",
-  },
-  jade_pavilion: {
-    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
-    objectPos: "center",
-    subtitle: "Lantern Sanctuary",
-  },
-  shadow_hall: {
-    src: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
-    objectPos: "center",
-    subtitle: "Mist Intelligence",
-  },
-  grand_gate: {
-    src: "/src/assets/images/sect_village_vista_1794841687084.webp",
-    objectPos: "center",
-    subtitle: "Mountain Portal",
-  },
-  artifact_forge: {
-    src: "/src/assets/images/sect_arena_hall_1794843100248.webp",
-    objectPos: "left center",
-    subtitle: "Spirit Anvil & Forge",
-  },
-  talisman_pavilion: {
-    src: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
-    objectPos: "right center",
-    subtitle: "Scroll & Talisman Desk",
-  },
-};
+import { InkIcon, cx } from "./ui";
 
 interface InteractiveSectMapProps {
   sectStyle: SectStyleId;
   buildings: Record<string, number>;
   companions: Companion[];
   arrivedVisitorsCount: number;
-  onChangeStyle: (style: SectStyleId) => void;
-  /** Buildings whose next upgrade is affordable (shows a "+" badge). */
+  /** Buildings whose next upgrade is affordable (jade 升 seal on the plaque). */
   upgradeReady: Record<string, boolean>;
-  /** Building currently under construction (shows a hammer badge). */
+  /** Building currently under construction (gold 工 seal on the plaque). */
   constructingId: string | null;
-  onVisitGate: () => void;
   /** Tapping a building opens its own screen. */
   onOpenBuilding: (buildingId: string) => void;
+  /** Opens the Sect style picker (small button on the map). */
+  onOpenStyle?: () => void;
 }
 
 interface StyleTheme {
@@ -193,6 +138,10 @@ const BUILDING_COORDS: Record<string, { xPct: number; yPct: number }> = {
 };
 
 const MOBILE_SHORT_LABEL: Record<string, string> = {
+  herb_terrace: "Garden",
+  spirit_vein: "Spirit Vein",
+  artifact_forge: "Forge",
+  shadow_hall: "Shadow Hall",
   martial_arena: "Training",
   talisman_pavilion: "Talismans",
   jade_pavilion: "Pavilion",
@@ -363,67 +312,271 @@ export const BuildingVectorIcon: React.FC<{
   }
 };
 
+
+/** Style choices for the Sect style picker (name + three swatch colours). */
+export const SECT_STYLE_OPTIONS: { id: SectStyleId; name: string; swatch: [string, string, string] }[] = (
+  Object.keys(STYLE_PRESETS) as SectStyleId[]
+).map((id) => ({
+  id,
+  name: STYLE_PRESETS[id].name,
+  swatch: [STYLE_PRESETS[id].skyTop, STYLE_PRESETS[id].midPeak, STYLE_PRESETS[id].roofAccent],
+}));
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 2.6;
+const ZOOM_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+type View = { s: number; x: number; y: number };
+type Pt = { x: number; y: number };
+
+/**
+ * Pan & zoom for the painted map: pinch (touch), ctrl/trackpad wheel, double-tap and
+ * the +/− buttons zoom; one finger drags once zoomed in. At 1× the page scrolls normally.
+ * A drag never counts as a tap on a building.
+ */
+function usePanZoom() {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [view, setView] = useState<View>({ s: 1, x: 0, y: 0 });
+  const [gesturing, setGesturing] = useState(false);
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const pointers = useRef(new Map<number, Pt>());
+  const gesture = useRef<{
+    mode: "none" | "pan" | "pinch";
+    start: Pt;
+    base: View;
+    dist: number;
+    moved: boolean;
+  }>({ mode: "none", start: { x: 0, y: 0 }, base: view, dist: 1, moved: false });
+  const suppressClick = useRef(false);
+
+  const clampView = useCallback((v: View): View => {
+    const el = ref.current;
+    const w = el?.clientWidth ?? 0;
+    const h = el?.clientHeight ?? 0;
+    const s = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, v.s));
+    return {
+      s,
+      x: Math.min(0, Math.max(w - w * s, v.x)),
+      y: Math.min(0, Math.max(h - h * s, v.y)),
+    };
+  }, []);
+
+  /** Zoom to `s` keeping the map point under (cx, cy) in place. */
+  const zoomAt = useCallback(
+    (s: number, c: Pt, base: View = viewRef.current): View => {
+      const target = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, s));
+      const k = target / base.s;
+      return clampView({ s: target, x: c.x - (c.x - base.x) * k, y: c.y - (c.y - base.y) * k });
+    },
+    [clampView]
+  );
+
+  const local = (e: { clientX: number; clientY: number }): Pt => {
+    const r = ref.current?.getBoundingClientRect();
+    return { x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) };
+  };
+  const center = (): Pt => ({ x: (ref.current?.clientWidth ?? 0) / 2, y: (ref.current?.clientHeight ?? 0) / 2 });
+
+  const beginPinch = () => {
+    const [a, b] = [...pointers.current.values()];
+    gesture.current = {
+      mode: "pinch",
+      start: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      base: viewRef.current,
+      dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)),
+      moved: true,
+    };
+    setGesturing(true);
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    pointers.current.set(e.pointerId, local(e));
+    if (pointers.current.size === 1) {
+      gesture.current = { mode: "pan", start: local(e), base: viewRef.current, dist: 1, moved: false };
+    } else if (pointers.current.size === 2) {
+      beginPinch();
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    const p = local(e);
+    pointers.current.set(e.pointerId, p);
+    const g = gesture.current;
+    if (g.mode === "pinch" && pointers.current.size >= 2) {
+      const [a, b] = [...pointers.current.values()];
+      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const s = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, g.base.s * (Math.hypot(a.x - b.x, a.y - b.y) / g.dist)));
+      // Keep the map point that was under the first midpoint under the current one.
+      const mx = (g.start.x - g.base.x) / g.base.s;
+      const my = (g.start.y - g.base.y) / g.base.s;
+      setView(clampView({ s, x: mid.x - mx * s, y: mid.y - my * s }));
+      return;
+    }
+    if (g.mode === "pan") {
+      const dx = p.x - g.start.x;
+      const dy = p.y - g.start.y;
+      if (!g.moved) {
+        // At 1× there is nothing to pan: let the page scroll instead.
+        if (g.base.s <= 1.001 || Math.hypot(dx, dy) < 6) return;
+        g.moved = true;
+        setGesturing(true);
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          /* ignore */
+        }
+      }
+      setView(clampView({ s: g.base.s, x: g.base.x + dx, y: g.base.y + dy }));
+    }
+  };
+
+  const onPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.delete(e.pointerId)) return;
+    const g = gesture.current;
+    if (g.moved) {
+      suppressClick.current = true;
+      window.setTimeout(() => (suppressClick.current = false), 60);
+    }
+    if (pointers.current.size === 1) {
+      const [rest] = [...pointers.current.values()];
+      gesture.current = { mode: "pan", start: rest, base: viewRef.current, dist: 1, moved: true };
+    } else if (pointers.current.size === 0) {
+      gesture.current = { ...g, mode: "none" };
+      setGesturing(false);
+    }
+  };
+
+  const onClickCapture = (e: React.MouseEvent) => {
+    if (suppressClick.current) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  };
+
+  const onDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    const v = viewRef.current;
+    setView(v.s > 1.5 ? clampView({ s: 1, x: 0, y: 0 }) : zoomAt(2, local(e)));
+  };
+
+  // Trackpad pinch / ctrl+wheel (needs a non-passive listener to stop page zoom).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const v = viewRef.current;
+      setView(zoomAt(v.s * Math.exp(-e.deltaY * 0.01), { x: e.clientX - r.left, y: e.clientY - r.top }, v));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [zoomAt]);
+
+  // Keep the view inside the frame when the phone rotates.
+  useEffect(() => {
+    const onResize = () => setView((v) => clampView(v));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [clampView]);
+
+  return {
+    ref,
+    view,
+    gesturing,
+    zoomIn: () => setView(zoomAt(viewRef.current.s * 1.45, center())),
+    zoomOut: () => setView(zoomAt(viewRef.current.s / 1.45, center())),
+    reset: () => setView({ s: 1, x: 0, y: 0 }),
+    handlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp: onPointerEnd,
+      onPointerCancel: onPointerEnd,
+      onClickCapture,
+      onDoubleClick,
+    },
+  };
+}
+
+/** Round lacquer button used for the map's zoom / style controls. */
+const MapControl: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>> = ({ className, children, ...rest }) => (
+  <button
+    type="button"
+    className={cx(
+      "pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2 disabled:opacity-35 [&>*]:pointer-events-none",
+      className
+    )}
+    {...rest}
+  >
+    <span className="grid h-8 w-8 place-items-center rounded-full border border-ink/25 bg-paper-4/70">{children}</span>
+  </button>
+);
+
+/** Small jade / gold seal pinned to a plaque corner. */
+const PlaqueSeal: React.FC<{ glyph: string; tone: "jade" | "gold"; pulse?: boolean; label: string }> = ({
+  glyph,
+  tone,
+  pulse,
+  label,
+}) => (
+  <motion.span
+    aria-label={label}
+    role="img"
+    className={cx(
+      "font-seal grid h-[18px] w-[18px] place-items-center rounded-[3px] text-[12px] leading-none text-[#fff6e0] shadow-[0_0_0_1px_rgba(255,246,224,0.7),0_2px_4px_rgba(20,12,6,0.4)]",
+      tone === "jade" ? "bg-jade" : "bg-gold"
+    )}
+    animate={pulse ? { scale: [1, 1.14, 1] } : undefined}
+    transition={pulse ? { duration: 1.8, repeat: Infinity, ease: "easeInOut" } : undefined}
+  >
+    {glyph}
+  </motion.span>
+);
+
 export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   sectStyle,
   buildings,
   companions,
   arrivedVisitorsCount,
-  onChangeStyle,
   upgradeReady,
   constructingId,
-  onVisitGate,
   onOpenBuilding,
+  onOpenStyle,
 }) => {
   const theme = STYLE_PRESETS[sectStyle] ?? STYLE_PRESETS.inkwash;
+  const { ref, view, gesturing, zoomIn, zoomOut, reset, handlers } = usePanZoom();
+  const zoomed = view.s > 1.01;
+  const transition = gesturing ? "none" : `transform 320ms ${ZOOM_EASE}`;
+  // Plaques grow more slowly than the map so they stay neat when zoomed.
+  const plaqueScale = 1 / Math.sqrt(view.s);
 
-  const strollingCompanions = companions
-    .filter((c) => c.recruited && !c.staysInDomain)
-    .slice(0, 6);
+  const strollingCompanions = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, 6);
 
   return (
-    <div className="space-y-4">
-      {/* Architecture Style Switcher */}
-      <div className="dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 sm:px-5">
-        <span className="text-xs font-semibold text-[#5c5243]">Sect Vista</span>
-        <div className="flex flex-wrap items-center gap-2">
-          {(Object.keys(STYLE_PRESETS) as SectStyleId[]).map((styleId) => {
-            const active = sectStyle === styleId;
-            return (
-              <button
-                key={styleId}
-                type="button"
-                onClick={() => onChangeStyle(styleId)}
-                className={`min-h-[34px] whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-semibold transition-colors ${
-                  active
-                    ? "btn-amber-sheen border border-[#a46a10] bg-[#a46a10] text-[#fffaf0] shadow-xs"
-                    : "dao-paper-btn text-[#4b4135]"
-                }`}
-              >
-                {STYLE_PRESETS[styleId].name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Visitors At Gate Alert */}
-      {arrivedVisitorsCount > 0 && (
-        <button
-          type="button"
-          onClick={onVisitGate}
-          className="btn-cinnabar-sheen flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-2 text-xs font-semibold text-[#fff5f7] shadow-sm transition-transform hover:scale-[1.01] active:scale-[0.99]"
-        >
-          <Users className="h-3.5 w-3.5" />
-          <span>
-            {arrivedVisitorsCount} Gate Visitor{arrivedVisitorsCount > 1 ? "s" : ""} Waiting — Visit Grand Gate
-          </span>
-        </button>
-      )}
-
-      {/* Unified Architectural Mountain Sanctuary Map (zero scroll-hijack, aligned foundations) */}
+    <div>
+    <div
+      ref={ref}
+      {...handlers}
+      data-sect-map=""
+      className="relative aspect-[1000/780] w-full select-none overflow-hidden"
+      style={{ background: theme.skyTop, touchAction: zoomed ? "none" : "pan-y" }}
+    >
       <div
-        className="relative aspect-[1000/780] w-full select-none overflow-hidden rounded-xl border border-[#9b8056]/45 shadow-[0_12px_30px_-14px_rgba(42,31,18,0.34)]"
-        style={{ background: theme.skyTop, touchAction: "pan-y" }}
+        className="absolute inset-0 origin-top-left"
+        style={{
+          transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.s})`,
+          transition,
+          willChange: "transform",
+        }}
       >
         <svg
           viewBox="0 0 1000 780"
@@ -439,7 +592,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
             </linearGradient>
           </defs>
 
-          {/* Sky & Mountain Peaks */}
+          {/* Sky & mountain peaks */}
           <rect width="1000" height="780" fill={`url(#sect-sky-${sectStyle})`} />
           <path
             d="M0 240 L120 110 L260 190 L420 72 L570 155 L740 85 L890 175 L1000 115 L1000 780 L0 780 Z"
@@ -452,23 +605,12 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
             opacity="0.28"
           />
 
-          {/* Three Stepped Mountain Terraces */}
-          <path
-            d="M0 245 Q240 205 500 205 Q760 205 1000 245 L1000 780 L0 780 Z"
-            fill={theme.valleySlope}
-          />
-          <path
-            d="M40 315 Q500 278 960 315 L985 525 Q500 555 15 525 Z"
-            fill={theme.terraceFill}
-            opacity="0.92"
-          />
-          <path
-            d="M15 535 Q500 560 985 535 L1000 780 L0 780 Z"
-            fill={theme.valleySlope}
-            opacity="0.95"
-          />
+          {/* Three stepped terraces */}
+          <path d="M0 245 Q240 205 500 205 Q760 205 1000 245 L1000 780 L0 780 Z" fill={theme.valleySlope} />
+          <path d="M40 315 Q500 278 960 315 L985 525 Q500 555 15 525 Z" fill={theme.terraceFill} opacity="0.92" />
+          <path d="M15 535 Q500 560 985 535 L1000 780 L0 780 Z" fill={theme.valleySlope} opacity="0.95" />
 
-          {/* Spirit River flowing from Spirit Vein Waterfall past Herb Terrace */}
+          {/* Spirit river from the vein past the garden */}
           <path
             d="M175 150 C165 230 95 275 110 345 C120 390 60 445 45 565"
             fill="none"
@@ -487,39 +629,29 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
             opacity="0.55"
           />
 
-          {/* Paved Mountain Paths connecting every single building terrace */}
+          {/* Paved paths between every terrace */}
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            {/* Base Stone Outer Shadows */}
-            <g stroke={theme.pathStroke} strokeWidth="26" opacity="0.65">
-              <path d="M500 755 L500 640" />
-              <path d="M200 632 L500 640 L800 632" />
-              <path d="M500 640 L500 500" />
-              <path d="M150 382 L380 374 L610 374 L840 382" />
-              <path d="M380 374 L500 500 L610 374" />
-              <path d="M200 632 L150 382" />
-              <path d="M800 632 L840 382" />
-              <path d="M500 374 L500 125" />
-              <path d="M180 148 L500 125 L820 148" />
-              <path d="M380 374 L180 148" />
-              <path d="M610 374 L820 148" />
-            </g>
-            {/* Inner Warm Flagstone Path */}
-            <g stroke={theme.pathHighlight} strokeWidth="14" strokeDasharray="16 6" opacity="0.88">
-              <path d="M500 755 L500 640" />
-              <path d="M200 632 L500 640 L800 632" />
-              <path d="M500 640 L500 500" />
-              <path d="M150 382 L380 374 L610 374 L840 382" />
-              <path d="M380 374 L500 500 L610 374" />
-              <path d="M200 632 L150 382" />
-              <path d="M800 632 L840 382" />
-              <path d="M500 374 L500 125" />
-              <path d="M180 148 L500 125 L820 148" />
-              <path d="M380 374 L180 148" />
-              <path d="M610 374 L820 148" />
-            </g>
+            {[
+              { stroke: theme.pathStroke, width: 26, opacity: 0.65, dash: undefined },
+              { stroke: theme.pathHighlight, width: 14, opacity: 0.88, dash: "16 6" },
+            ].map((layer, li) => (
+              <g key={li} stroke={layer.stroke} strokeWidth={layer.width} strokeDasharray={layer.dash} opacity={layer.opacity}>
+                <path d="M500 755 L500 640" />
+                <path d="M200 632 L500 640 L800 632" />
+                <path d="M500 640 L500 500" />
+                <path d="M150 382 L380 374 L610 374 L840 382" />
+                <path d="M380 374 L500 500 L610 374" />
+                <path d="M200 632 L150 382" />
+                <path d="M800 632 L840 382" />
+                <path d="M500 374 L500 125" />
+                <path d="M180 148 L500 125 L820 148" />
+                <path d="M380 374 L180 148" />
+                <path d="M610 374 L820 148" />
+              </g>
+            ))}
           </g>
 
-          {/* Pine & Bamboo Groves tucked cleanly in negative spaces */}
+          {/* Pine groves in the open spaces */}
           {[
             [62, 170],
             [335, 130],
@@ -538,13 +670,11 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
             </g>
           ))}
 
-          {/* Fixed Stone Foundation Plinths matching BUILDING_COORDS 1:1 */}
+          {/* Stone foundation plinths under each hall */}
           {Object.entries(BUILDING_COORDS).map(([id, pos]) => {
-            const cx = pos.xPct * 10;
-            const cy = pos.yPct * 7.8;
             const built = (buildings[id] ?? 0) > 0;
             return (
-              <g key={id} transform={`translate(${cx}, ${cy})`}>
+              <g key={id} transform={`translate(${pos.xPct * 10}, ${pos.yPct * 7.8})`}>
                 <ellipse
                   cx="0"
                   cy="16"
@@ -556,36 +686,23 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                   strokeDasharray={built ? undefined : "6 4"}
                   opacity={built ? 0.96 : 0.72}
                 />
-                <ellipse
-                  cx="0"
-                  cy="16"
-                  rx="43"
-                  ry="16"
-                  fill="none"
-                  stroke={theme.plinthRing}
-                  strokeWidth="1"
-                  opacity="0.35"
-                />
+                <ellipse cx="0" cy="16" rx="43" ry="16" fill="none" stroke={theme.plinthRing} strokeWidth="1" opacity="0.35" />
               </g>
             );
           })}
         </svg>
 
-        {/* Subtle Drifting Ink-Mist Ribbons (compositor-only, zero blur filter) */}
+        {/* Drifting ink-mist ribbons */}
         <div
           className="anim-mist pointer-events-none absolute inset-x-0 top-[27%] h-8 opacity-75"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)`,
-          }}
+          style={{ background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)` }}
         />
         <div
           className="anim-mist pointer-events-none absolute inset-x-0 top-[60%] h-9 opacity-75"
-          style={{
-            background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)`,
-          }}
+          style={{ background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)` }}
         />
 
-        {/* Strolling Recruited Companions along Courtyard Paths */}
+        {/* Recruited companions strolling the courtyards */}
         {strollingCompanions.map((comp, idx) => {
           const pt = STROLL_POSITIONS[idx % STROLL_POSITIONS.length];
           return (
@@ -593,99 +710,137 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
               key={comp.id}
               style={{ left: `${pt.xPct}%`, top: `${pt.yPct}%` }}
               className="anim-stroll pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
-              title={`${comp.name} strolling the sect`}
             >
-              <div className="h-6 w-6 overflow-hidden rounded-full border-2 border-[#faf5ea] shadow-md ring-1 ring-[#a46a10] sm:h-7 sm:w-7">
-                <DaoImg
-                  src={comp.portraitUrl}
-                  alt={comp.name}
-                  className="h-full w-full object-cover object-top"
-                />
+              <div className="h-6 w-6 overflow-hidden rounded-full border-2 border-paper-4 shadow-md ring-1 ring-gold sm:h-7 sm:w-7">
+                <DaoImg src={comp.portraitUrl} alt={comp.name} className="h-full w-full object-cover object-top" />
               </div>
             </div>
           );
         })}
 
-        {/* 10 Fixed-Position Architectural Building Compounds */}
+        {/* The ten halls: painted icon + lacquer name plaque */}
         {BUILDINGS.map((b) => {
           const pos = BUILDING_COORDS[b.id];
           if (!pos) return null;
           const lvl = buildings[b.id] ?? 0;
-          const affordable = Boolean(upgradeReady[b.id]);
           const constructing = constructingId === b.id;
-          const built = lvl > 0;
-          const usable = built || BUILDING_WORKS_UNBUILT.has(b.id);
-
+          const affordable = Boolean(upgradeReady[b.id]) && !constructing;
+          const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
+          const name = MOBILE_SHORT_LABEL[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name;
+          const visitors = b.id === "grand_gate" ? arrivedVisitorsCount : 0;
           return (
             <button
               key={b.id}
               type="button"
               onClick={() => onOpenBuilding(b.id)}
-              style={{
-                left: `${pos.xPct}%`,
-                top: `${pos.yPct}%`,
-                touchAction: "manipulation",
-              }}
-              aria-label={`${b.name} (${usable ? `Level ${lvl}` : "Not built"})`}
-              className="group absolute z-20 flex min-h-[48px] min-w-[54px] -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center rounded-xl p-1 transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a46a10] active:scale-95"
+              style={{ left: `${pos.xPct}%`, top: `${pos.yPct}%`, touchAction: zoomed ? "none" : "manipulation" }}
+              aria-label={`${b.name}, ${usable ? `level ${lvl}` : "in ruins"}${
+                constructing ? ", restoring" : affordable ? ", upgrade available" : ""
+              }`}
+              className="group absolute z-20 flex min-h-[48px] min-w-[56px] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              <div className="relative flex items-center justify-center">
+              <span className="relative block">
                 <BuildingVectorIcon
                   buildingId={b.id}
                   roofAccent={theme.roofAccent}
                   dimmed={!usable}
-                  className="h-10 w-10 drop-shadow-sm transition-transform duration-150 group-hover:-translate-y-0.5 sm:h-13 sm:w-13 md:h-14 md:w-14"
+                  className={cx(
+                    "h-10 w-10 drop-shadow-[0_3px_3px_rgba(30,20,10,0.3)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95 sm:h-13 sm:w-13",
+                    !usable && "grayscale-[0.6]"
+                  )}
                 />
-
-                {!usable && (
+                <span className="absolute -right-2.5 -top-1" style={{ transform: `scale(${plaqueScale})`, transition }}>
+                  {constructing ? (
+                    <PlaqueSeal glyph="工" tone="gold" label="Restoring" />
+                  ) : affordable ? (
+                    <PlaqueSeal glyph="升" tone="jade" pulse label="Upgrade available" />
+                  ) : null}
+                </span>
+                {visitors > 0 && (
                   <span
-                    aria-hidden="true"
-                    className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#faf5ea] bg-[#5c5243] text-[#faf5ea] shadow"
+                    className="absolute -left-2.5 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold tabular-nums text-white shadow-[0_0_0_1px_rgba(255,246,224,0.8)]"
+                    style={{ transform: `scale(${plaqueScale})`, transition }}
                   >
-                    <Lock className="h-2.5 w-2.5" />
+                    {visitors > 99 ? "99+" : visitors}
                   </span>
                 )}
-
-                {constructing && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#fffaf0] bg-[#a46a10] text-white shadow"
-                  >
-                    <Hammer className="h-2.5 w-2.5" />
-                  </span>
-                )}
-
-                {affordable && !constructing && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border border-[#fffaf0] bg-[#1b7a58] text-[9px] font-bold text-white shadow"
-                  >
-                    +
-                  </span>
-                )}
-              </div>
-
-              {/* Sumi-Ink Brush Name & Level Plaque (inspired by classical shanshui scrolls) */}
-              <div
-                className={`-mt-0.5 flex flex-col items-center whitespace-nowrap rounded-full px-2 py-0.5 text-center leading-tight sm:flex-row sm:gap-1.5 sm:px-2.5 ${
-                  built
-                    ? "dao-ink-plaque text-[#faf5ea]"
-                    : "dao-ink-plaque-unbuilt text-[#e6dac3]"
-                }`}
+              </span>
+              <span
+                className="-mt-1 block"
+                style={{ transform: `scale(${plaqueScale})`, transformOrigin: "top center", transition }}
               >
-                <span className="text-[9px] font-semibold tracking-wide sm:hidden">
-                  {MOBILE_SHORT_LABEL[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name}
+                <span
+                  className={cx(
+                    "relative flex flex-col items-center whitespace-nowrap rounded-[5px] px-2 pb-[3px] pt-[3px] leading-none transition-transform duration-150 group-active:scale-95",
+                    usable ? "text-[#f8ead0]" : "text-[#e3d8c6]"
+                  )}
+                  style={{
+                    background: usable
+                      ? "linear-gradient(180deg, #44301f 0%, #2a1d14 100%)"
+                      : "linear-gradient(180deg, #6e655b 0%, #4c443d 100%)",
+                    boxShadow: usable
+                      ? "0 0 0 1px #d9b465, inset 0 0 0 2px #2a1d14, inset 0 0 0 3px rgba(217,180,101,0.38), 0 3px 6px -2px rgba(20,12,6,0.55)"
+                      : "0 0 0 1px #b3a690, inset 0 0 0 2px #4c443d, inset 0 0 0 3px rgba(227,216,198,0.22), 0 3px 6px -2px rgba(20,12,6,0.45)",
+                  }}
+                >
+                  <span className="font-heading text-[10.5px] font-bold tracking-[0.02em] sm:text-[12px]">{name}</span>
+                  <span
+                    className={cx(
+                      "mt-[2px] flex items-center gap-0.5 text-[9px] font-bold tabular-nums sm:text-[10px]",
+                      usable ? "text-gold-2" : "text-[#cfc3ae]"
+                    )}
+                  >
+                    {usable ? (
+                      `Lv.${lvl}`
+                    ) : (
+                      <>
+                        <InkIcon name="lock" size={9} />
+                        Ruins
+                      </>
+                    )}
+                  </span>
                 </span>
-                <span className="hidden text-[10.5px] font-semibold tracking-wide sm:inline">
-                  {BUILDING_SHORT_NAME[b.id] ?? b.name}
-                </span>
-                <span className="font-mono text-[8px] font-semibold text-[#f1cb72] sm:text-[9.5px]">
-                  {usable ? `Lv.${lvl}` : "New"}
-                </span>
-              </div>
+              </span>
             </button>
           );
         })}
+      </div>
+
+    </div>
+
+      {/* Toolbar under the painting: style, hint, zoom */}
+      <div className="flex items-center gap-1.5 px-2 py-0.5">
+        {onOpenStyle && (
+          <button
+            type="button"
+            onClick={onOpenStyle}
+            aria-label="Sect style"
+            className="pressable flex min-h-[44px] shrink-0 items-center px-1"
+          >
+            <span className="flex h-8 items-center gap-1.5 rounded-full border border-ink/25 bg-paper-4/70 px-2.5 text-[12px] font-semibold text-ink-2">
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-ink/25"
+                style={{ background: `linear-gradient(135deg, ${theme.skyTop} 0 45%, ${theme.roofAccent} 45% 100%)` }}
+              />
+              Style
+            </span>
+          </button>
+        )}
+        <span className="min-w-0 flex-1 truncate text-center text-[11px] text-ink-3">
+          {zoomed ? "Drag to look around" : "Pinch or + to zoom"}
+        </span>
+        {zoomed && (
+          <MapControl aria-label="Fit map" onClick={reset}>
+            <InkIcon name="replay" size={16} />
+          </MapControl>
+        )}
+        <MapControl aria-label="Zoom out" onClick={zoomOut} disabled={!zoomed}>
+          <span aria-hidden="true" className="block h-[2px] w-3 rounded-full bg-current" />
+        </MapControl>
+        <MapControl aria-label="Zoom in" onClick={zoomIn} disabled={view.s >= MAX_ZOOM - 0.01}>
+          <InkIcon name="plus" size={16} />
+        </MapControl>
       </div>
     </div>
   );

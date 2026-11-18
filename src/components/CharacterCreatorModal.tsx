@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { X, Check, Lock, Sparkles, UserCheck } from "lucide-react";
+import { Check, Lock, Sparkles } from "lucide-react";
+import { Button, FadeSwitch, RibbonTabs, ScrollHeader, Seal, Stagger, cx } from "./ui";
+import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import {
   COSTUMES,
   ORIGINS,
@@ -45,8 +47,6 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
     game.protagonist.customized,
   ]);
 
-  if (!isOpen) return null;
-
   const isOpeningCreation = !game.protagonist.customized;
 
   const equippedCostume =
@@ -71,344 +71,220 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
     }
   };
 
+  const optionRow = (
+    key: string,
+    active: boolean,
+    onPick: () => void,
+    name: string,
+    desc: string,
+    bonus?: string
+  ) => (
+    <li key={key}>
+      <button
+        type="button"
+        role="radio"
+        aria-checked={active}
+        onClick={onPick}
+        className="pressable flex min-h-[52px] w-full items-start gap-3 py-2.5 text-left"
+      >
+        <span
+          aria-hidden="true"
+          className={cx(
+            "mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-[1.5px] transition-colors",
+            active ? "border-vermilion bg-vermilion text-white" : "border-ink/30 bg-paper-4"
+          )}
+        >
+          {active && <Check className="h-3 w-3" strokeWidth={3} />}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className={cx("block text-[13.5px] font-bold", active ? "text-vermilion" : "text-ink")}>{name}</span>
+          <span className="block text-[12px] leading-snug text-ink-2">{desc}</span>
+          {bonus && <span className="mt-0.5 block text-[11.5px] font-semibold tabular-nums text-[#593b8b]">{bonus}</span>}
+        </span>
+      </button>
+    </li>
+  );
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/72 p-3 sm:p-5"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="creator-title"
+    <ParchmentDialog
+      open={isOpen}
+      onClose={onClose}
+      width="lg"
+      closeLabel="Close character creator"
+      title={isOpeningCreation ? "Reincarnation of the Fallen Sovereign" : "Identity & Wardrobe"}
+      subtitle={isOpeningCreation ? "Shape the vessel your soul awakens in" : "Name, bloodline, attire and pose"}
+      leading={<Seal glyph="魂" tone="vermilion" size={30} />}
+      footer={
+        tab === "identity" ? (
+          <div className="flex items-center gap-3">
+            <span className={cx("min-w-0 flex-1 text-[12px] leading-snug", savedNotice ? "font-semibold text-jade" : "text-ink-3")}>
+              {savedNotice ? "Identity updated across the sect." : "Companions will address you by this name."}
+            </span>
+            <Button variant="primary" size="md" className="shrink-0" onClick={handleApplyIdentity}>
+              {isOpeningCreation ? "Begin Story" : "Save Identity"}
+            </Button>
+          </div>
+        ) : undefined
+      }
     >
-      <div className="dao-scroll-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl shadow-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#9b8056]/28 bg-[#efe5ce]/70 px-5 py-3.5">
-          <div>
-            <h3
-              id="creator-title"
-              className="text-base font-semibold text-[#a46a10] sm:text-lg"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {isOpeningCreation
-                ? "Reincarnation of the Fallen Sovereign"
-                : "Protagonist Identity & Costume Wardrobe"}
-            </h3>
-            <p className="text-xs text-[#5c5243]">
-              {isOpeningCreation
-                ? "Your immortal soul awakens in a mortal vessel before the moss-choked ruins of ancient Cloudpeak Sect. Claim its broken plaque, appoint companions as Hall Masters, and restore the sect under your name."
-                : "Shape your reincarnated Dao persona, bloodline origin, and unlockable vestments."}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close character creator"
-            className="dao-paper-btn flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#5c5243] hover:text-[#221d18]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+      {isOpeningCreation && (
+        <p className="mb-3 text-[12.5px] leading-relaxed text-ink-2">
+          Your immortal soul wakes in a mortal body before the ruins of Cloudpeak Sect. Claim its broken plaque and
+          restore the sect under your name.
+        </p>
+      )}
+
+      {/* Live preview */}
+      <div className="flex gap-3">
+        <div
+          className="relative h-[150px] w-[112px] shrink-0 overflow-hidden rounded-md bg-lacquer-2 shadow-[0_0_0_1.5px_var(--thread),0_6px_14px_rgba(40,25,10,0.25)]"
+          style={{ boxShadow: equippedCostume.accentColor ? `0 0 0 1.5px ${equippedCostume.accentColor}, 0 6px 14px rgba(40,25,10,0.25)` : undefined }}
+        >
+          <DaoImg
+            src={livePortraitUrl}
+            alt={`${equippedCostume.name} — ${activePoseMeta.name}`}
+            className="h-full w-full object-cover object-top"
+          />
         </div>
-
-        {/* Body */}
-        <div className="dao-scroll grid flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 md:grid-cols-12">
-          {/* Left Portrait Preview & Pose Selector */}
-          <div className="space-y-3 md:col-span-5">
-            <div
-              className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border-2 bg-[#efe6d2]"
-              style={{ borderColor: equippedCostume.accentColor ?? "#c9b99c" }}
-            >
-              <DaoImg
-                src={livePortraitUrl}
-                alt={`${equippedCostume.name} — ${activePoseMeta.name}`}
-                className="h-full w-full object-cover object-top"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-3.5 right-3.5">
-                <p className="text-xs font-semibold text-[#f4d898]">
-                  {equippedCostume.name} · {activePoseMeta.name}
-                </p>
-                <h4
-                  className="text-lg font-semibold text-[#faf5ea]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {nameDraft.trim() || game.protagonist.name}
-                </h4>
-                <p className="text-xs text-[#e8d5b0]">{selectedOrigin.name}</p>
-              </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-heading text-[18px] font-bold leading-tight text-ink">
+            {nameDraft.trim() || game.protagonist.name}
+          </p>
+          <p className="truncate text-[12px] text-ink-3">{selectedOrigin.name}</p>
+          <p className="mt-0.5 truncate text-[11.5px] font-semibold text-gold">
+            {equippedCostume.name} · {activePoseMeta.name}
+          </p>
+          <dl className="mt-2 space-y-1 text-[11.5px] leading-snug">
+            <div>
+              <dt className="text-ink-3">Attire</dt>
+              <dd className="font-semibold tabular-nums text-jade">{equippedCostume.bonusLabel}</dd>
             </div>
-
-            {/* Stance / Pose Picker */}
-            <div className="dao-scroll-inset rounded-xl p-2.5">
-              <div className="mb-1.5 flex items-center justify-between text-[11px]">
-                <span className="font-semibold text-[#221d18]">Portrait Stance</span>
-                <span className="text-[#5c5243]">{activePoseMeta.name}</span>
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                {PROTAGONIST_POSES.map((pose) => {
-                  const selected = activePose === pose.id;
-                  const thumbUrl = getProtagonistPortraitUrl(equippedCostume.id, pose.id);
-                  return (
-                    <button
-                      key={pose.id}
-                      type="button"
-                      onClick={() => onSelectPose(pose.id)}
-                      title={pose.desc}
-                      className={`flex flex-col items-center gap-1 rounded-xl p-1.5 text-center transition-colors ${
-                        selected
-                          ? "dao-tab-active border border-[#a46a10]/70"
-                          : "dao-paper-btn"
-                      }`}
-                    >
-                      <DaoImg
-                        src={thumbUrl}
-                        alt={pose.name}
-                        className="h-12 w-9 rounded border border-[#c9b99c] object-cover object-top"
-                      />
-                      <span
-                        className={`text-[10.5px] font-semibold leading-tight ${
-                          selected ? "text-[#a46a10]" : "text-[#5c5243]"
-                        }`}
-                      >
-                        {pose.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div>
+              <dt className="text-ink-3">Bloodline</dt>
+              <dd className="font-semibold tabular-nums text-[#593b8b]">{selectedOrigin.bonusLabel}</dd>
             </div>
-
-            <div className="dao-scroll-inset rounded-xl p-3 text-xs">
-              <div className="font-semibold text-[#221d18]">
-                Active Attire Bonus
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] font-medium text-[#1b7a58]">
-                {equippedCostume.bonusLabel}
-              </p>
-              <div className="mt-2 font-semibold text-[#221d18]">
-                Bloodline Passive
-              </div>
-              <p className="mt-0.5 font-mono text-[11px] font-medium text-[#593b8b]">
-                {selectedOrigin.bonusLabel}
-              </p>
-            </div>
-          </div>
-
-          {/* Right Controls */}
-          <div className="flex flex-col md:col-span-7">
-            <div className="dao-tablist grid grid-cols-2 gap-1 rounded-2xl p-1">
-              <button
-                type="button"
-                onClick={() => setTab("identity")}
-                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  tab === "identity"
-                    ? "dao-tab-active text-[#9c610b]"
-                    : "text-[#3d3326] hover:text-[#1c1610]"
-                }`}
-              >
-                Identity &amp; Bloodline
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab("wardrobe")}
-                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  tab === "wardrobe"
-                    ? "dao-tab-active text-[#9c610b]"
-                    : "text-[#3d3326] hover:text-[#1c1610]"
-                }`}
-              >
-                Costume Wardrobe ({game.protagonist.unlockedCostumes.length}/
-                {COSTUMES.length})
-              </button>
-            </div>
-
-            {tab === "identity" ? (
-              <div className="mt-4 space-y-4">
-                <div>
-                  <label
-                    htmlFor="dao-name-input"
-                    className="mb-1.5 block text-xs font-semibold text-[#221d18]"
-                  >
-                    Dao Name
-                  </label>
-                  <input
-                    id="dao-name-input"
-                    type="text"
-                    maxLength={28}
-                    value={nameDraft}
-                    onChange={(e) => setNameDraft(e.target.value)}
-                    placeholder="Enter your cultivator name..."
-                    className="dao-input min-h-[44px] w-full rounded-xl px-3.5 text-sm text-[#221d18] placeholder-[#8c7d68]"
-                  />
-                </div>
-
-                <div>
-                  <p className="mb-2 text-xs font-semibold text-[#221d18]">
-                    Bloodline Origin
-                  </p>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {ORIGINS.map((origin) => {
-                      const active = originDraft === origin.id;
-                      return (
-                        <button
-                          key={origin.id}
-                          type="button"
-                          onClick={() => setOriginDraft(origin.id)}
-                          className={`rounded-xl p-3 text-left transition-colors ${
-                            active
-                              ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
-                              : "dao-scroll-inset hover:border-[#a46a10]"
-                          }`}
-                        >
-                          <div className="text-xs font-semibold text-[#221d18]">
-                            {origin.name}
-                          </div>
-                          <p className="mt-1 text-[11px] leading-relaxed text-[#5c5243]">
-                            {origin.desc}
-                          </p>
-                          <p className="mt-1.5 font-mono text-[10px] font-medium text-[#593b8b]">
-                            {origin.bonusLabel}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="mb-2 text-xs font-semibold text-[#221d18]">
-                    Temperament Trait
-                  </p>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {TRAITS.map((trait) => {
-                      const active = traitDraft === trait.id;
-                      return (
-                        <button
-                          key={trait.id}
-                          type="button"
-                          onClick={() => setTraitDraft(trait.id)}
-                          className={`rounded-xl p-2.5 text-left transition-colors ${
-                            active
-                              ? "border border-[#1b7a58] bg-[#e4f2eb] shadow-sm"
-                              : "dao-scroll-inset hover:border-[#1b7a58]"
-                          }`}
-                        >
-                          <div className="text-xs font-semibold text-[#221d18]">
-                            {trait.name}
-                          </div>
-                          <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                            {trait.desc}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  {savedNotice ? (
-                    <span className="text-xs font-semibold text-[#1b7a58]">
-                      Identity updated across the sect.
-                    </span>
-                  ) : (
-                    <span className="text-xs text-[#5c5243]">
-                      Companions will address you by this name.
-                    </span>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={handleApplyIdentity}
-                    className="btn-amber-sheen flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-5 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
-                  >
-                    <UserCheck className="h-4 w-4" />
-                    <span>
-                      {isOpeningCreation ? "Inscribe Dao & Begin Story" : "Save Identity"}
-                    </span>
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-4 space-y-2.5">
-                {COSTUMES.map((costume) => {
-                  const unlocked = game.protagonist.unlockedCostumes.includes(
-                    costume.id
-                  );
-                  const eligible = isCostumeEligible(costume.id, game);
-                  const equipped =
-                    game.protagonist.equippedCostumeId === costume.id;
-
-                  return (
-                    <div
-                      key={costume.id}
-                      className={`flex items-center justify-between gap-3 rounded-xl p-3 ${
-                        equipped
-                          ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
-                          : "dao-scroll-inset"
-                      }`}
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <DaoImg
-                          src={getProtagonistPortraitUrl(costume.id, activePose)}
-                          alt={costume.name}
-                          className="h-16 w-12 shrink-0 rounded-lg border border-[#c9b99c] object-cover object-top"
-                        />
-                        <div className="min-w-0">
-                          <div className="text-sm font-semibold text-[#221d18]">
-                            {costume.name}
-                          </div>
-                          <div className="text-[11px] font-medium text-[#a46a10]">
-                            {costume.subtitle}
-                          </div>
-                          <p className="mt-0.5 font-mono text-[11px] font-medium text-[#1b7a58]">
-                            {costume.bonusLabel}
-                          </p>
-                          {!unlocked && (
-                            <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                              Unlock: {costume.unlockHint}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={equipped || (!unlocked && !eligible)}
-                        onClick={() => onEquipCostume(costume.id)}
-                        className={`flex min-h-[42px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                          equipped
-                            ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
-                            : unlocked
-                            ? "border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
-                            : eligible
-                            ? "border-[#593b8b] bg-[#593b8b] text-[#faf7ff] hover:bg-[#472e70]"
-                            : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-70"
-                        }`}
-                      >
-                        {equipped ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Equipped</span>
-                          </>
-                        ) : unlocked ? (
-                          <span>Equip</span>
-                        ) : eligible ? (
-                          <>
-                            <Sparkles className="h-3.5 w-3.5" />
-                            <span>Unlock &amp; Equip</span>
-                          </>
-                        ) : (
-                          <>
-                            <Lock className="h-3.5 w-3.5" />
-                            <span>Locked</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+          </dl>
         </div>
       </div>
-    </div>
+
+      {/* Stance */}
+      <div role="radiogroup" aria-label="Portrait stance" className="mt-3 grid grid-cols-3 gap-2">
+        {PROTAGONIST_POSES.map((pose) => {
+          const selected = activePose === pose.id;
+          return (
+            <button
+              key={pose.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onSelectPose(pose.id)}
+              title={pose.desc}
+              className={cx(
+                "pressable flex min-h-[44px] flex-col items-center gap-1 rounded-lg border-[1.5px] p-1.5 text-center",
+                selected ? "border-vermilion bg-paper-4" : "border-ink/15 bg-paper-4/50"
+              )}
+            >
+              <DaoImg
+                src={getProtagonistPortraitUrl(equippedCostume.id, pose.id)}
+                alt=""
+                className="h-12 w-9 rounded-sm object-cover object-top"
+              />
+              <span className={cx("text-[11px] font-semibold leading-tight", selected ? "text-vermilion" : "text-ink-2")}>
+                {pose.name}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <RibbonTabs<"identity" | "wardrobe">
+        label="Creator sections"
+        className="mt-3"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: "identity", label: "Identity" },
+          { id: "wardrobe", label: `Wardrobe ${game.protagonist.unlockedCostumes.length}/${COSTUMES.length}` },
+        ]}
+      />
+
+      <FadeSwitch switchKey={tab} index={tab === "identity" ? 0 : 1}>
+        {tab === "identity" ? (
+          <div className="space-y-3">
+            <div>
+              <label htmlFor="dao-name-input" className="mb-1 block text-[12px] font-semibold text-ink-2">
+                Dao name
+              </label>
+              <input
+                id="dao-name-input"
+                type="text"
+                maxLength={28}
+                value={nameDraft}
+                onChange={(e) => setNameDraft(e.target.value)}
+                placeholder="Your cultivator name…"
+                className="min-h-[44px] w-full rounded-md border-[1.5px] border-ink/25 bg-paper-4 px-3 text-[15px] text-ink outline-none placeholder:text-ink-3 focus:border-gold"
+              />
+            </div>
+            <section>
+              <ScrollHeader title="Bloodline origin" level={4} className="mb-0" />
+              <ul role="radiogroup" aria-label="Bloodline origin" className="divide-y divide-[color:var(--hairline)]">
+                {ORIGINS.map((o) => optionRow(o.id, originDraft === o.id, () => setOriginDraft(o.id), o.name, o.desc, o.bonusLabel))}
+              </ul>
+            </section>
+            <section>
+              <ScrollHeader title="Temperament" level={4} className="mb-0" />
+              <ul role="radiogroup" aria-label="Temperament trait" className="divide-y divide-[color:var(--hairline)]">
+                {TRAITS.map((t) => optionRow(t.id, traitDraft === t.id, () => setTraitDraft(t.id), t.name, t.desc))}
+              </ul>
+            </section>
+          </div>
+        ) : (
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {COSTUMES.map((costume) => {
+              const unlocked = game.protagonist.unlockedCostumes.includes(costume.id);
+              const eligible = isCostumeEligible(costume.id, game);
+              const equipped = game.protagonist.equippedCostumeId === costume.id;
+              return (
+                <li key={costume.id} className="flex gap-3 py-2.5">
+                  <DaoImg
+                    src={getProtagonistPortraitUrl(costume.id, activePose)}
+                    alt={costume.name}
+                    className={cx(
+                      "h-[72px] w-[54px] shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]",
+                      !unlocked && !eligible && "opacity-60 grayscale"
+                    )}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13.5px] font-bold leading-tight text-ink">{costume.name}</p>
+                    <p className="text-[11.5px] font-semibold text-gold">{costume.subtitle}</p>
+                    <p className="mt-0.5 text-[11.5px] font-semibold tabular-nums text-jade">{costume.bonusLabel}</p>
+                    {!unlocked && <p className="mt-0.5 text-[11.5px] text-ink-3">Unlock: {costume.unlockHint}</p>}
+                    <div className="mt-1.5">
+                      {equipped ? (
+                        <span className="inline-flex min-h-[32px] items-center gap-1.5 text-[12.5px] font-bold text-jade">
+                          <Check className="h-4 w-4" /> Equipped
+                        </span>
+                      ) : unlocked ? (
+                        <Button variant="jade" size="sm" onClick={() => onEquipCostume(costume.id)}>
+                          Equip
+                        </Button>
+                      ) : eligible ? (
+                        <Button variant="gold" size="sm" onClick={() => onEquipCostume(costume.id)} icon={<Sparkles className="h-4 w-4" />}>
+                          Unlock &amp; Equip
+                        </Button>
+                      ) : (
+                        <span className="inline-flex min-h-[32px] items-center gap-1.5 text-[12px] font-semibold text-ink-3">
+                          <Lock className="h-3.5 w-3.5" /> Locked
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </Stagger>
+        )}
+      </FadeSwitch>
+    </ParchmentDialog>
   );
 };

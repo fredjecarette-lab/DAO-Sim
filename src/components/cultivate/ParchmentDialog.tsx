@@ -1,0 +1,159 @@
+import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
+
+export interface ParchmentDialogProps {
+  open: boolean;
+  onClose: () => void;
+  /** Title in the header (also the accessible name). */
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  /** Optional element left of the title (seal, portrait). */
+  leading?: React.ReactNode;
+  /** Accessible label of the ✕ button (kept stable for tests and screen readers). */
+  closeLabel?: string;
+  /** Edge-to-edge art above the header (scene illustration). Rendered inside the scroll body. */
+  hero?: React.ReactNode;
+  /** Hide the text header (the hero carries the title + its own close button). */
+  bare?: boolean;
+  /** Sticky footer (action buttons). */
+  footer?: React.ReactNode;
+  /** `sheet`: bottom sheet on phones (default). `center`: centred card on every width. */
+  placement?: "sheet" | "center";
+  /** Max width of the card. */
+  width?: "md" | "lg";
+  /** Stack above other dialogs (e.g. a scene that opens over the Journal). */
+  z?: number;
+  className?: string;
+  bodyClassName?: string;
+  children: React.ReactNode;
+}
+
+/**
+ * Paper/scroll dialog shared by the Cultivate-area modals (settings, guide, creator,
+ * dispatch, pivotal scene, Samsara). Same look and motion as the ui Sheet, plus a
+ * configurable close label, an optional hero illustration and a centred placement.
+ * Portalled to <body>; closes on backdrop tap, ✕ or Escape.
+ */
+export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
+  open,
+  onClose,
+  title,
+  subtitle,
+  leading,
+  closeLabel = "Close",
+  hero,
+  bare = false,
+  footer,
+  placement = "sheet",
+  width = "md",
+  z = 50,
+  className,
+  bodyClassName,
+  children,
+}) => {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const titleId = useRef(`pd-${Math.random().toString(36).slice(2, 8)}`).current;
+  const center = placement === "center";
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="pd"
+          className={cx(
+            "fixed inset-0 flex justify-center",
+            center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
+          )}
+          style={{ zIndex: z }}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 1, pointerEvents: "none" }}
+        >
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#140e09]/60"
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className={cx(
+              "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(20,12,6,0.35)]",
+              center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
+              width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
+              className
+            )}
+            style={{ backgroundImage: "var(--paper-noise)" }}
+            initial={center ? { opacity: 0, scale: 0.96, y: 12 } : { y: 56, opacity: 0 }}
+            animate={center ? { opacity: 1, scale: 1, y: 0 } : { y: 0, opacity: 1 }}
+            exit={center ? { opacity: 0, scale: 0.97, y: 8 } : { y: 56, opacity: 0 }}
+            transition={{ duration: 0.26, ease: EASE_INK }}
+          >
+            {!center && !hero && (
+              <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
+            )}
+            {!bare && (
+              <div
+                className={cx(
+                  "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
+                  !center && !hero ? "pt-2" : "pt-2.5"
+                )}
+              >
+                {leading}
+                <div className="min-w-0 flex-1">
+                  <h2 id={titleId} className="font-heading text-[17px] font-extrabold leading-tight text-ink">
+                    {title}
+                  </h2>
+                  {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={closeLabel}
+                  className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+                >
+                  <InkIcon name="close" size={20} />
+                </button>
+              </div>
+            )}
+            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+              {hero}
+              {bare && (
+                <h2 id={titleId} className="sr-only">
+                  {title}
+                </h2>
+              )}
+              <div className={cx("px-4 py-3", bodyClassName)}>{children}</div>
+            </div>
+            {footer ? (
+              <div
+                className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
+                style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom))" }}
+              >
+                {footer}
+              </div>
+            ) : (
+              !center && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};

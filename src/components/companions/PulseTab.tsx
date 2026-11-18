@@ -1,0 +1,105 @@
+import React from "react";
+import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
+import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
+import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
+import { Collapse, PortraitPair, PulseEventView } from "./shared";
+
+export interface CourtPair {
+  a: Companion;
+  b: Companion;
+  note: string;
+  status: string;
+}
+
+interface PulseTabProps {
+  gameState: GameState;
+  events: SectPulseEvent[];
+  pairs: CourtPair[];
+  compMap: Map<string, Companion>;
+  onGenerate: () => void;
+  onResolve: (eventId: string, choice: SectPulseChoice) => void;
+}
+
+const PAIR_TONE: Record<string, string> = {
+  "Pillow-Sisters": "text-[#593b8b]",
+  "Harem Rivals": "text-vermilion",
+  "Court Sisters": "text-jade",
+};
+
+/** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
+export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve }) => {
+  const waiting = events.filter((e) => !e.resolved).length;
+  return (
+    <div className="space-y-3">
+      <Panel animate>
+        <ScrollHeader
+          title="Living Pulse"
+          meta={waiting > 0 ? `${waiting} waiting` : undefined}
+          right={
+            <Button variant="primary" size="sm" onClick={onGenerate}>
+              Observe
+            </Button>
+          }
+        />
+        {events.length === 0 ? (
+          <EmptyState
+            glyph="靜"
+            title="The courtyard is quiet"
+            body="Recruit companions, then tap Observe to see them mingle, spar and scheme on their own."
+          />
+        ) : (
+          <div className="divide-y divide-[color:var(--hairline)]">
+            {events.map((ev) => (
+              <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
+            ))}
+          </div>
+        )}
+      </Panel>
+
+      <Panel>
+        <ScrollHeader title="Court bonds" meta={pairs.length || undefined} />
+        {pairs.length === 0 ? (
+          <p className="text-[12.5px] text-ink-3">
+            Sisterhoods and rivalries form as more ladies join your Inner Court.
+          </p>
+        ) : (
+          <ul className="divide-y divide-[color:var(--hairline)]">
+            {pairs.map((pair, i) => (
+              <li key={i} className="flex items-start gap-3 py-2.5 first:pt-0 last:pb-0">
+                <PortraitPair a={pair.a} b={pair.b} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[13px] font-semibold leading-snug text-ink">
+                    {pair.a.name} &amp; {pair.b.name}
+                  </div>
+                  <div className={`text-[11px] font-bold ${PAIR_TONE[pair.status] ?? "text-ink-2"}`}>{pair.status}</div>
+                  <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{pair.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
+
+      <Panel padding="sm">
+        <Collapse title="Story flags" meta={gameState.storyFlags.length}>
+          {gameState.storyFlags.length === 0 ? (
+            <p className="text-[12.5px] leading-relaxed text-ink-3">
+              No major story flags yet. Choices in encounters, conquests and companion chambers are recorded here.
+            </p>
+          ) : (
+            <ul className="divide-y divide-[color:var(--hairline)]">
+              {gameState.storyFlags.map((flag) => (
+                <li key={flag} className="py-2">
+                  <div className="text-[13px] font-semibold text-ink">{getFlagDisplayName(flag)}</div>
+                  {STORY_FLAG_META[flag]?.desc && (
+                    <p className="mt-0.5 text-[12px] leading-relaxed text-ink-3">{STORY_FLAG_META[flag].desc}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </Collapse>
+      </Panel>
+    </div>
+  );
+};

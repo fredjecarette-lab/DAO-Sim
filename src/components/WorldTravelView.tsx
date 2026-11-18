@@ -1,20 +1,4 @@
-import React, { useState } from "react";
-import {
-  MapPin,
-  Navigation,
-  ShoppingBag,
-  BookOpen,
-  Users,
-  Hammer,
-  Sparkles,
-  CheckCircle2,
-  Pickaxe,
-  Lock,
-  Home,
-  Compass,
-  Clock,
-  MessageCircle,
-} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CityDef,
   CropKey,
@@ -34,6 +18,24 @@ import {
   getLocationDisplayName,
 } from "../data/worldData";
 import { formatDuration } from "../data/timedActions";
+import { DaoImg } from "./DaoImg";
+import {
+  Button,
+  EmptyState,
+  FadeSwitch,
+  InkIcon,
+  ItemIcon,
+  Panel,
+  ProgressBar,
+  RibbonTabs,
+  ScrollHeader,
+  Seal,
+  Stagger,
+  cx,
+} from "./ui";
+import type { ItemKind } from "./ui";
+import { About, ArtThumb, LockedList, Tag } from "./world/parts";
+import { FRONTIER_ART, SECT_ART, cityArt, cityShortName } from "./world/art";
 
 interface WorldTravelViewProps {
   game: GameState;
@@ -48,6 +50,45 @@ interface WorldTravelViewProps {
   onVisitDomain: (companionId: string) => void;
 }
 
+type CityTab = "merchant" | "guild" | "npcs";
+type RealmTab = "outpost" | "merchant" | "npcs";
+const CITY_TABS: CityTab[] = ["merchant", "guild", "npcs"];
+const REALM_TABS: RealmTab[] = ["outpost", "merchant", "npcs"];
+
+/** Plaque positions on the painted map (percent of the map box). */
+const PLAQUE_POS: Record<string, { x: number; y: number }> = {
+  sect: { x: 22, y: 74 },
+  qingyun_market: { x: 50, y: 56 },
+  jade_harbor: { x: 76, y: 76 },
+  cinnabar_valley: { x: 28, y: 34 },
+  starfall_citadel: { x: 70, y: 22 },
+};
+
+const MERCHANT_KIND: Record<MerchantStockItem["kind"], ItemKind> = {
+  resource: "resource",
+  herb: "crop",
+  seed: "seed",
+  pill: "pill",
+  scroll: "scroll",
+};
+
+/** Gold travel bar that glides between the 1s ticks. */
+const TravelBar: React.FC<{ pct: number; label: string }> = ({ pct, label }) => (
+  <div
+    role="progressbar"
+    aria-label={label}
+    aria-valuemin={0}
+    aria-valuemax={100}
+    aria-valuenow={Math.round(pct)}
+    className="h-2 w-full overflow-hidden rounded-full bg-ink-2/15"
+  >
+    <div
+      className="h-full rounded-full bg-[linear-gradient(90deg,var(--gold),var(--gold-2))] transition-[width] duration-1000 ease-linear"
+      style={{ width: `${pct}%` }}
+    />
+  </div>
+);
+
 export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   game,
   now,
@@ -60,34 +101,52 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   onToggleRealmOutpost,
   onVisitDomain,
 }) => {
-  const [cityTab, setCityTab] = useState<"merchant" | "guild" | "npcs">("merchant");
-  const [realmTab, setRealmTab] = useState<"outpost" | "merchant" | "npcs">("outpost");
+  const [inside, setInside] = useState(false);
+  const [cityTab, setCityTab] = useState<CityTab>("merchant");
+  const [realmTab, setRealmTab] = useState<RealmTab>("outpost");
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const cardRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const activeTravel = game.activeTravel;
   const travelRemMs = activeTravel ? Math.max(0, activeTravel.endsAt - now) : 0;
-  const travelTotalMs = activeTravel
-    ? Math.max(1000, activeTravel.endsAt - activeTravel.startedAt)
-    : 1000;
+  const travelTotalMs = activeTravel ? Math.max(1000, activeTravel.endsAt - activeTravel.startedAt) : 1000;
+  // Aim one tick ahead so the 1s linear transition lands on time.
   const travelPct = activeTravel
-    ? Math.min(100, ((travelTotalMs - travelRemMs) / travelTotalMs) * 100)
+    ? Math.min(100, ((travelTotalMs - Math.max(0, travelRemMs - 1000)) / travelTotalMs) * 100)
     : 0;
 
-  const currentCity = CITIES.find((c) => c.id === game.currentLocationId) ?? null;
-  const currentRealm =
-    REALM_TARGETS.find((r) => r.id === game.currentLocationId) ?? null;
-  const currentRealmOutpost = currentRealm
-    ? REALM_OUTPOSTS[currentRealm.id] ?? null
-    : null;
+  const here = game.currentLocationId || "sect";
+  const currentCity = CITIES.find((c) => c.id === here) ?? null;
+  const currentRealm = REALM_TARGETS.find((r) => r.id === here) ?? null;
+  const currentRealmOutpost = currentRealm ? REALM_OUTPOSTS[currentRealm.id] ?? null : null;
+  const canEnter = Boolean(currentCity || (currentRealm && currentRealmOutpost));
+  const showInterior = inside && canEnter;
 
-  const activeOutpostCount = Object.values(game.realmOutposts ?? {}).filter(
-    (o) => o?.active
-  ).length;
+  // Leaving (or arriving somewhere new) always returns to the map.
+  useEffect(() => {
+    setInside(false);
+  }, [here]);
 
+  useEffect(() => {
+    if (!focusId) return;
+    const el = cardRefs.current[focusId];
+    el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const t = window.setTimeout(() => setFocusId(null), 1600);
+    return () => window.clearTimeout(t);
+  }, [focusId]);
+
+  const activeOutpostCount = Object.values(game.realmOutposts ?? {}).filter((o) => o?.active).length;
   const completedRealms = REALM_TARGETS.filter(
-    (t) =>
-      game.conqueredRealms.includes(t.id) ||
-      Boolean(game.realmStatus?.[t.id])
+    (t) => game.conqueredRealms.includes(t.id) || Boolean(game.realmStatus?.[t.id])
   );
+  const openCities = CITIES.filter((c) => grandGateLevel >= c.minGateLevel);
+  const lockedCities = CITIES.filter((c) => grandGateLevel < c.minGateLevel);
+
+  const locationArt = currentCity
+    ? cityArt(currentCity.id)
+    : currentRealm
+    ? game.companions.find((c) => c.id === currentRealm.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART
+    : SECT_ART;
 
   const canPayQuest = (quest: NonNullable<WorldNpcDef["quest"]>): boolean => {
     if (game.completedSideQuests.includes(quest.id)) return false;
@@ -110,144 +169,142 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     return true;
   };
 
-  const renderMerchantCard = (
-    merchantName: string,
-    greeting: string,
-    stock: MerchantStockItem[]
-  ) => (
-    <div className="space-y-2.5">
-      <div className="dao-scroll-inset rounded-xl px-3 py-2 text-xs">
-        <span className="font-semibold text-[#a46a10]">{merchantName}:</span>{" "}
-        <span className="italic text-[#5c5243]">&ldquo;{greeting}&rdquo;</span>
-      </div>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+  const homeButton = (
+    <Button
+      variant="ghost"
+      size="sm"
+      disabled={Boolean(activeTravel)}
+      onClick={() => onStartTravel("sect", "sect")}
+      icon={<InkIcon name="sect" size={16} />}
+    >
+      Home · {SECT_HOME_TRAVEL_SEC}s
+    </Button>
+  );
+
+  // ---------------------------------------------------------------------------
+  // Shared interior blocks
+  // ---------------------------------------------------------------------------
+
+  const renderMerchant = (merchantName: string, greeting: string, stock: MerchantStockItem[]) => (
+    <Panel>
+      <ScrollHeader title={merchantName} meta={`${stock.length} wares`} />
+      <p className="-mt-1 mb-2 text-[12px] italic leading-snug text-ink-3">&ldquo;{greeting}&rdquo;</p>
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {stock.map((item) => {
           const canAfford = game.stones >= item.costStones;
           return (
-            <div
-              key={item.id}
-              className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#221d18]">
-                    {item.qty}x {item.name}
-                  </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#a46a10]">
-                    {item.costStones} Stones
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-[#5c5243]">{item.desc}</p>
+            <li key={item.id} className="flex items-center gap-3 py-2.5 last:pb-0">
+              <ItemIcon kind={MERCHANT_KIND[item.kind]} itemKey={item.itemKey} size={44} count={item.qty} />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[13px] font-semibold text-ink">{item.name}</div>
+                <div className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{item.desc}</div>
               </div>
-              <button
-                type="button"
+              <Button
+                variant="gold"
+                size="sm"
                 disabled={!canAfford}
                 onClick={() => onBuyMerchantItem(item)}
-                className="btn-jade-sheen mt-2.5 flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                aria-label={`Buy ${item.qty}× ${item.name} for ${item.costStones} stones`}
+                className="shrink-0 tabular-nums"
+                icon={<InkIcon name="stones" size={14} />}
               >
-                <ShoppingBag className="h-3.5 w-3.5" />
-                <span>{canAfford ? "Purchase" : "Not Enough Stones"}</span>
-              </button>
-            </div>
+                {item.costStones}
+              </Button>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </Stagger>
+    </Panel>
   );
 
-  const renderNpcList = (npcs: WorldNpcDef[]) => (
-    <div className="space-y-3">
-      {npcs.map((npc) => {
-        const q = npc.quest;
-        const questDone = q ? game.completedSideQuests.includes(q.id) : false;
-        const questReady = q ? canPayQuest(q) : false;
-        return (
-          <div
-            key={npc.id}
-            className="dao-scroll-inset rounded-xl p-3.5"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-1">
-              <div className="flex items-center gap-1.5">
-                <MessageCircle className="h-3.5 w-3.5 text-[#a46a10]" />
-                <span className="text-xs font-semibold text-[#221d18]">
-                  {npc.name}
-                </span>
-                <span className="text-[11px] text-[#5c5243]">· {npc.title}</span>
+  const renderPeople = (npcs: WorldNpcDef[]) => (
+    <Panel>
+      <ScrollHeader title="People" meta={`${npcs.length}`} />
+      <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+        {npcs.map((npc) => {
+          const q = npc.quest;
+          const questDone = q ? game.completedSideQuests.includes(q.id) : false;
+          const questReady = q ? canPayQuest(q) : false;
+          return (
+            <li key={npc.id} className="py-3 first:pt-0 last:pb-0">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-heading text-[14.5px] font-extrabold text-ink">{npc.name}</span>
+                <span className="truncate text-[11.5px] text-ink-3">{npc.title}</span>
               </div>
-            </div>
-            <p className="mt-1.5 text-xs italic text-[#221d18]">
-              &ldquo;{npc.greeting}&rdquo;
-            </p>
-            <p className="mt-1.5 text-[11px] text-[#5c5243]">
-              <strong className="text-[#221d18]">Local Lore:</strong> {npc.lore}
-            </p>
-            <p className="mt-1 rounded-md border border-[#d8c08a] bg-[#f9efdc] px-2.5 py-1.5 text-[11px] text-[#7a4b09]">
-              <strong>Expedition Rumor:</strong> {npc.rumor}
-            </p>
-
-            {q && (
-              <div className="mt-2.5 rounded-lg border border-[#c9b99c] bg-[#faf5ea] p-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#1b7a58]">
-                    Side Quest: {q.title}
-                  </span>
-                  {questDone && (
-                    <span className="flex items-center gap-1 text-[11px] font-semibold text-[#145c42]">
-                      <CheckCircle2 className="h-3.5 w-3.5" /> Completed
-                    </span>
+              <p className="mt-0.5 text-[12.5px] italic leading-snug text-ink-2">&ldquo;{npc.greeting}&rdquo;</p>
+              <About label="Lore & rumour">
+                <p>{npc.lore}</p>
+                <p className="mt-1 text-[#8a6418]">
+                  <b>Rumour:</b> {npc.rumor}
+                </p>
+              </About>
+              {q && (
+                <div className="mt-1 rounded-md bg-paper-4 p-2.5">
+                  <div className="flex items-center gap-2">
+                    <Seal glyph={questDone ? "成" : "任"} tone={questDone ? "jade" : "gold"} size={22} />
+                    <span className="min-w-0 flex-1 text-[13px] font-semibold text-ink">{q.title}</span>
+                  </div>
+                  <p className="mt-1 text-[12px] leading-snug text-ink-2">{q.prompt}</p>
+                  <div className="mt-1.5 flex flex-wrap gap-1">
+                    {q.rewardStones ? <Tag tone="gold">+{q.rewardStones} Stones</Tag> : null}
+                    {q.rewardInsight ? <Tag tone="jade">+{q.rewardInsight} Insight</Tag> : null}
+                    {q.rewardRenown ? <Tag tone="jade">+{q.rewardRenown} Renown</Tag> : null}
+                    {q.rewardInfluence ? <Tag tone="violet">+{q.rewardInfluence} Influence</Tag> : null}
+                    {q.rewardResources &&
+                      Object.entries(q.rewardResources).map(([rk, rv]) => (
+                        <Tag key={rk}>
+                          +{rv} {RESOURCES[rk as ResourceKey]?.name ?? rk}
+                        </Tag>
+                      ))}
+                  </div>
+                  {questDone ? (
+                    <p className="mt-1.5 text-[12px] italic text-jade">{q.completionLine}</p>
+                  ) : (
+                    <Button
+                      variant="gold"
+                      size="sm"
+                      block
+                      className="mt-2"
+                      disabled={!questReady}
+                      onClick={() => onCompleteSideQuest(q.id)}
+                    >
+                      {questReady ? "Deliver & claim" : "Gather the items"}
+                    </Button>
                   )}
                 </div>
-                <p className="mt-1 text-[11px] text-[#5c5243]">{q.prompt}</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5 font-mono text-[10px] text-[#221d18]">
-                  {q.rewardStones ? (
-                    <span className="rounded bg-[#f1e9d7] px-1.5 py-0.5">
-                      +{q.rewardStones} Stones
-                    </span>
-                  ) : null}
-                  {q.rewardInsight ? (
-                    <span className="rounded bg-[#e4f2eb] px-1.5 py-0.5 text-[#145c42]">
-                      +{q.rewardInsight} Dao Insight
-                    </span>
-                  ) : null}
-                  {q.rewardRenown ? (
-                    <span className="rounded bg-[#e4f2eb] px-1.5 py-0.5 text-[#145c42]">
-                      +{q.rewardRenown} Renown
-                    </span>
-                  ) : null}
-                  {q.rewardInfluence ? (
-                    <span className="rounded bg-[#efe9f7] px-1.5 py-0.5 text-[#492f75]">
-                      +{q.rewardInfluence} Influence
-                    </span>
-                  ) : null}
-                  {q.rewardResources &&
-                    Object.entries(q.rewardResources).map(([rk, rv]) => (
-                      <span
-                        key={rk}
-                        className="rounded bg-[#f9efdc] px-1.5 py-0.5 text-[#8a570b]"
-                      >
-                        +{rv} {RESOURCES[rk as ResourceKey]?.name ?? rk}
-                      </span>
-                    ))}
-                </div>
-                {!questDone ? (
-                  <button
-                    type="button"
-                    disabled={!questReady}
-                    onClick={() => onCompleteSideQuest(q.id)}
-                    className="btn-amber-sheen mt-2 min-h-[36px] w-full rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    {questReady ? "Deliver & Claim Reward" : "Gather Required Items"}
-                  </button>
-                ) : (
-                  <p className="mt-1.5 text-[11px] italic text-[#145c42]">
-                    {q.completionLine}
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        );
-      })}
+              )}
+            </li>
+          );
+        })}
+      </Stagger>
+    </Panel>
+  );
+
+  const interiorHeader = (title: string, subtitle: string, art: string, artClass?: string) => (
+    <Panel padding="none" animate>
+      <div className="relative h-36 w-full">
+        <DaoImg
+          src={art}
+          alt=""
+          className={cx("h-full w-full object-cover", artClass)}
+          fallback={<div className="h-full w-full bg-paper-3" />}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/35 to-transparent" />
+        <div className="absolute inset-x-3.5 bottom-3">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-gold-2">You are in</div>
+          <h3 className="font-heading text-[20px] font-extrabold leading-tight text-[#faf5ea]">{title}</h3>
+          <p className="truncate text-[11.5px] text-[#e8d5b0]">{subtitle}</p>
+        </div>
+      </div>
+    </Panel>
+  );
+
+  const backRow = (
+    <div className="flex items-center justify-between gap-2">
+      <Button variant="quiet" size="sm" onClick={() => setInside(false)} icon={<InkIcon name="back" size={16} />} className="-ml-1 text-ink-2">
+        World map
+      </Button>
+      {homeButton}
     </div>
   );
 
@@ -256,150 +313,99 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const cityTech = TECHNIQUES.find((t) => t.id === city.exclusiveTechniqueId);
     const hasRecipe = game.unlockedRecipes.includes(city.exclusiveRecipeId);
     const hasTech = game.unlockedTechniques.includes(city.exclusiveTechniqueId);
-
     return (
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1b7a58]">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Currently Visiting</span>
-            </div>
-            <h3
-              className="mt-0.5 text-base font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {city.name}
-            </h3>
-            <p className="text-[11px] text-[#5c5243]">{city.subtitle}</p>
-          </div>
-
-          <button
-            type="button"
-            disabled={Boolean(activeTravel)}
-            onClick={() => onStartTravel("sect", "sect")}
-            className="dao-paper-btn flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18] disabled:opacity-45"
-          >
-            <Home className="h-3.5 w-3.5 text-[#a46a10]" />
-            <span>Return to Sect ({SECT_HOME_TRAVEL_SEC}s)</span>
-          </button>
-        </div>
-
-        <p className="mt-2.5 text-xs text-[#5c5243]">{city.desc}</p>
-
-        <div className="dao-tablist mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
-          {[
-            { id: "merchant" as const, label: "Merchant" },
-            { id: "guild" as const, label: "Exclusive Arts" },
-            { id: "npcs" as const, label: `NPCs (${city.npcs.length})` },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setCityTab(t.id)}
-              className={`min-h-[36px] rounded-lg px-2 py-1 text-xs font-semibold transition-colors ${
-                cityTab === t.id
-                  ? "dao-tab-active text-[#a46a10]"
-                  : "text-[#3d3326] hover:text-[#1c1610]"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3">
-          {cityTab === "merchant" &&
-            renderMerchantCard(city.merchantName, city.merchantGreeting, city.merchantStock)}
-
+      <div className="space-y-3">
+        {backRow}
+        {interiorHeader(city.name, city.subtitle, cityArt(city.id))}
+        <p className="px-0.5 text-[12.5px] leading-relaxed text-ink-2">{city.desc}</p>
+        <RibbonTabs<CityTab>
+          label="City quarters"
+          value={cityTab}
+          onChange={setCityTab}
+          tabs={[
+            { id: "merchant", label: "Merchant" },
+            { id: "guild", label: "Arts" },
+            { id: "npcs", label: `People` },
+          ]}
+        />
+        <FadeSwitch switchKey={cityTab} index={CITY_TABS.indexOf(cityTab)}>
+          {cityTab === "merchant" && renderMerchant(city.merchantName, city.merchantGreeting, city.merchantStock)}
           {cityTab === "guild" && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {cityRecipe && (
-                <div className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#a46a10]">
-                      <Hammer className="h-3.5 w-3.5" />
-                      <span>City Forge Blueprint</span>
+            <Panel>
+              <ScrollHeader title="Exclusive arts" />
+              <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+                {cityRecipe && (
+                  <li className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex gap-3">
+                      <ItemIcon kind="gear" itemKey={cityRecipe.slot} size={48} />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Forge blueprint</div>
+                        <div className="font-heading text-[14.5px] font-extrabold leading-snug text-ink">{cityRecipe.name}</div>
+                        <div className="text-[11.5px] tabular-nums text-jade">
+                          T{cityRecipe.tier} {cityRecipe.slot} · +{cityRecipe.baseStats.power} Power · +{cityRecipe.baseStats.qiPerSecBonus} Qi/s
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink-3">{cityRecipe.desc}</p>
+                      </div>
                     </div>
-                    <h4 className="mt-1 text-sm font-semibold text-[#221d18]">
-                      {cityRecipe.name}
-                    </h4>
-                    <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                      Tier {cityRecipe.tier} {cityRecipe.slot} · +{cityRecipe.baseStats.power} Base Power · +{cityRecipe.baseStats.qiPerSecBonus} Qi/s
-                    </p>
-                    <p className="mt-1 text-[11px] text-[#5c5243]">{cityRecipe.desc}</p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={hasRecipe || game.stones < city.exclusiveRecipeCost}
-                    onClick={() => onBuyCityRecipe(city.id)}
-                    className="btn-amber-sheen mt-3 min-h-[38px] w-full rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    {hasRecipe
-                      ? "Blueprint Learned (Craft in Sect Forge)"
-                      : `Buy Blueprint (${city.exclusiveRecipeCost} Stones)`}
-                  </button>
-                </div>
-              )}
-
-              {cityTech && (
-                <div className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#593b8b]">
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>City Hall Technique</span>
+                    <Button
+                      variant="gold"
+                      size="sm"
+                      block
+                      className="mt-2 tabular-nums"
+                      disabled={hasRecipe || game.stones < city.exclusiveRecipeCost}
+                      onClick={() => onBuyCityRecipe(city.id)}
+                    >
+                      {hasRecipe ? "Learned · craft in the Forge" : `Buy blueprint · ${city.exclusiveRecipeCost.toLocaleString()} ◆`}
+                    </Button>
+                  </li>
+                )}
+                {cityTech && (
+                  <li className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex gap-3">
+                      <Seal glyph="法" tone="ink" size={48} />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#593b8b]">Technique</div>
+                        <div className="font-heading text-[14.5px] font-extrabold leading-snug text-ink">{cityTech.name}</div>
+                        <div className="text-[11.5px] tabular-nums text-jade">
+                          {cityTech.element ?? "Earth"} · {cityTech.qiPerSecMult}× Qi · +{cityTech.powerBonus} Power · +{cityTech.breakBonus}% Break
+                        </div>
+                        <p className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-ink-3">{cityTech.desc}</p>
+                      </div>
                     </div>
-                    <h4 className="mt-1 text-sm font-semibold text-[#221d18]">
-                      {cityTech.name}
-                    </h4>
-                    <p className="mt-0.5 text-[11px] text-[#5c5243]">
-                      {cityTech.element ?? "Earth"} · {cityTech.qiPerSecMult}x Idle Qi · +{cityTech.powerBonus} Power · +{cityTech.breakBonus}% Breakthru
-                    </p>
-                    <p className="mt-1 text-[11px] text-[#5c5243]">{cityTech.desc}</p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={
-                      hasTech ||
-                      game.realmIndex < cityTech.unlockRealm ||
-                      game.stones < city.exclusiveTechniqueCost
-                    }
-                    onClick={() => onLearnCityTechnique(city.id)}
-                    className="btn-fate-mystic mt-3 min-h-[38px] w-full rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
-                  >
-                    {hasTech
-                      ? "Technique Learned (Select in Character)"
-                      : game.realmIndex < cityTech.unlockRealm
-                      ? `Requires Realm Tier ${cityTech.unlockRealm + 1}`
-                      : `Study Sutra (${city.exclusiveTechniqueCost} Stones)`}
-                  </button>
-                </div>
-              )}
-            </div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      block
+                      className="mt-2 tabular-nums"
+                      disabled={hasTech || game.realmIndex < cityTech.unlockRealm || game.stones < city.exclusiveTechniqueCost}
+                      onClick={() => onLearnCityTechnique(city.id)}
+                    >
+                      {hasTech
+                        ? "Learned · select in Character"
+                        : game.realmIndex < cityTech.unlockRealm
+                        ? `Needs realm tier ${cityTech.unlockRealm + 1}`
+                        : `Study sutra · ${city.exclusiveTechniqueCost.toLocaleString()} ◆`}
+                    </Button>
+                  </li>
+                )}
+              </Stagger>
+            </Panel>
           )}
-
-          {cityTab === "npcs" && renderNpcList(city.npcs)}
-        </div>
-      </section>
+          {cityTab === "npcs" && renderPeople(city.npcs)}
+        </FadeSwitch>
+      </div>
     );
   };
 
   const renderRealmInterior = () => {
     if (!currentRealm || !currentRealmOutpost) return null;
     const status = game.realmStatus?.[currentRealm.id] ?? "allied";
-    const outpostProgress = game.realmOutposts?.[currentRealm.id] ?? {
-      active: false,
-      progressMs: 0,
-      totalCycles: 0,
-    };
+    const progress = game.realmOutposts?.[currentRealm.id] ?? { active: false, progressMs: 0, totalCycles: 0 };
     const isDestroyed = status === "destroyed";
     const effCycleSec = isDestroyed
       ? Math.round(currentRealmOutpost.gatherCycleSec * 1.8)
       : currentRealmOutpost.gatherCycleSec;
-    const cyclePct = Math.min(
-      100,
-      (outpostProgress.progressMs / (effCycleSec * 1000)) * 100
-    );
+    const cyclePct = Math.min(100, (progress.progressMs / (effCycleSec * 1000)) * 100);
     const primaryRes = RESOURCES[currentRealmOutpost.primaryDrop.key];
     const secDrop = currentRealmOutpost.secondaryDrop;
     const secLabel = secDrop
@@ -407,410 +413,334 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         ? CROPS[secDrop.key as CropKey]?.name ?? secDrop.key
         : RESOURCES[secDrop.key as ResourceKey]?.name ?? secDrop.key
       : null;
-
-    const rulerComp = game.companions.find(
-      (c) => c.id === currentRealm.linkedCompanionId
-    );
+    const rulerComp = game.companions.find((c) => c.id === currentRealm.linkedCompanionId);
+    const statusLabel = status === "dominated" ? "Dominated vassal" : status === "destroyed" ? "Scavenged ruins" : "Allied domain";
+    const atMax = !progress.active && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS;
 
     return (
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#593b8b]">
-              <Compass className="h-3.5 w-3.5" />
-              <span>
-                Completed Realm Destination ·{" "}
-                {status === "dominated"
-                  ? "Dominated Vassal"
-                  : status === "destroyed"
-                  ? "Scavenged Ruins"
-                  : "Allied Domain"}
-              </span>
-            </div>
-            <h3
-              className="mt-0.5 text-base font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {currentRealm.name}
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            disabled={Boolean(activeTravel)}
-            onClick={() => onStartTravel("sect", "sect")}
-            className="dao-paper-btn flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18] disabled:opacity-45"
-          >
-            <Home className="h-3.5 w-3.5 text-[#a46a10]" />
-            <span>Return to Sect ({SECT_HOME_TRAVEL_SEC}s)</span>
-          </button>
-        </div>
-
-        <div className="dao-tablist mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
-          {[
-            { id: "outpost" as const, label: "Idle Outpost" },
-            { id: "merchant" as const, label: "Realm Trader" },
-            { id: "npcs" as const, label: `NPCs (${currentRealmOutpost.npcs.length})` },
-          ].map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setRealmTab(t.id)}
-              className={`min-h-[36px] rounded-lg px-2 py-1 text-xs font-semibold transition-colors ${
-                realmTab === t.id
-                  ? "dao-tab-active text-[#a46a10]"
-                  : "text-[#3d3326] hover:text-[#1c1610]"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-3">
+      <div className="space-y-3">
+        {backRow}
+        {interiorHeader(currentRealm.name, statusLabel, rulerComp?.portraitUrl ?? FRONTIER_ART, "object-[50%_20%]")}
+        <RibbonTabs<RealmTab>
+          label="Realm quarters"
+          value={realmTab}
+          onChange={setRealmTab}
+          tabs={[
+            { id: "outpost", label: "Outpost" },
+            { id: "merchant", label: "Trader" },
+            { id: "npcs", label: "People" },
+          ]}
+        />
+        <FadeSwitch switchKey={realmTab} index={REALM_TABS.indexOf(realmTab)}>
           {realmTab === "outpost" && (
-            <div className="space-y-3">
-              <div className="dao-scroll-inset rounded-xl p-3.5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1b7a58]">
-                      <Pickaxe className="h-3.5 w-3.5" />
-                      <span>{currentRealmOutpost.outpostName}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-[#5c5243]">
-                      Specialty Yield every {effCycleSec}s:{" "}
-                      <strong className="text-[#221d18]">
-                        +{currentRealmOutpost.primaryDrop.qty} {primaryRes.name}
-                      </strong>
-                      {secDrop && secLabel
-                        ? ` · ${Math.round(secDrop.chance * 100)}% chance +${secDrop.qty} ${secLabel}`
-                        : ""}
-                      {isDestroyed ? " (Slower on pillaged ruins)" : ""}
-                    </p>
-                  </div>
-                  <span className="font-mono text-[11px] font-semibold text-[#a46a10]">
-                    {activeOutpostCount}/{MAX_ACTIVE_OUTPOSTS} Active Outposts
-                  </span>
-                </div>
-
-                {outpostProgress.active && (
-                  <div className="mt-2.5">
-                    <div className="flex items-center justify-between text-[11px] text-[#145c42]">
-                      <span>Outpost Collectors Active (runs even offline)</span>
-                      <span className="font-mono">
-                        Collected {outpostProgress.totalCycles}x
-                      </span>
-                    </div>
-                    <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
-                      <div
-                        className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
-                        style={{ width: `${cyclePct}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    disabled={
-                      !outpostProgress.active &&
-                      activeOutpostCount >= MAX_ACTIVE_OUTPOSTS
-                    }
-                    onClick={() => onToggleRealmOutpost(currentRealm.id)}
-                    className={`min-h-[38px] flex-1 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                      outpostProgress.active
-                        ? "border-[#deb1b7] bg-[#fae9ec] text-[#851c29] hover:bg-[#f4d7dd]"
-                        : "border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-                    }`}
-                  >
-                    {outpostProgress.active
-                      ? "Pause Realm Outpost"
-                      : activeOutpostCount >= MAX_ACTIVE_OUTPOSTS
-                      ? `Max ${MAX_ACTIVE_OUTPOSTS} Outposts Active`
-                      : "Activate Idle Resource Outpost"}
-                  </button>
-
-                  {!isDestroyed && rulerComp && (
-                    <button
-                      type="button"
-                      onClick={() => onVisitDomain(rulerComp.id)}
-                      className="min-h-[38px] rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-3 py-1.5 text-xs font-semibold text-[#492f75] hover:bg-[#e5dbf3]"
-                    >
-                      Visit {currentRealm.rulerName}
-                    </button>
-                  )}
-                </div>
+            <Panel>
+              <ScrollHeader title={currentRealmOutpost.outpostName} meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} />
+              <div className="flex items-center gap-3">
+                <ItemIcon kind="resource" itemKey={currentRealmOutpost.primaryDrop.key} size={48} count={currentRealmOutpost.primaryDrop.qty} />
+                <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
+                  <b className="text-ink">
+                    +{currentRealmOutpost.primaryDrop.qty} {primaryRes.name}
+                  </b>{" "}
+                  every {effCycleSec}s
+                  {secDrop && secLabel ? ` · ${Math.round(secDrop.chance * 100)}% +${secDrop.qty} ${secLabel}` : ""}
+                  {isDestroyed ? " (slower on ruins)" : ""}
+                </p>
               </div>
-            </div>
+              {progress.active && (
+                <div className="mt-3">
+                  <div className="mb-1 flex justify-between text-[11.5px] text-ink-3">
+                    <span>Gathering, even offline</span>
+                    <span className="tabular-nums">{progress.totalCycles}× collected</span>
+                  </div>
+                  <ProgressBar value={cyclePct / 100} label="Outpost cycle" />
+                </div>
+              )}
+              <div className="mt-3 flex gap-2">
+                <Button
+                  variant={progress.active ? "ghost" : "jade"}
+                  size="sm"
+                  className="flex-1"
+                  disabled={atMax}
+                  onClick={() => onToggleRealmOutpost(currentRealm.id)}
+                >
+                  {progress.active ? "Pause outpost" : atMax ? `Max ${MAX_ACTIVE_OUTPOSTS} active` : "Start outpost"}
+                </Button>
+                {!isDestroyed && rulerComp && (
+                  <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
+                    Visit {currentRealm.rulerName.split(" ").pop()}
+                  </Button>
+                )}
+              </div>
+            </Panel>
           )}
-
           {realmTab === "merchant" &&
             (isDestroyed ? (
-              <p className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs text-[#5c5243]">
-                This realm&apos;s spirit veins were pillaged, scattering its guild merchants. Only scavenged outpost mining remains here.
-              </p>
+              <Panel>
+                <EmptyState glyph="廢" title="No traders remain" body="The spirit veins were pillaged and the merchants scattered." />
+              </Panel>
             ) : (
-              renderMerchantCard(
+              renderMerchant(
                 currentRealmOutpost.merchantName,
-                `Allied discount wares from ${currentRealm.name}, Sect Master!`,
+                `Allied wares from ${currentRealm.name}, Sect Master!`,
                 currentRealmOutpost.merchantStock
               )
             ))}
-
           {realmTab === "npcs" &&
             (isDestroyed ? (
-              <p className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs text-[#5c5243]">
-                The realm&apos;s court fled after the plunder. Only silent ruins remain.
-              </p>
+              <Panel>
+                <EmptyState glyph="廢" title="Silent ruins" body="The realm's court fled after the plunder." />
+              </Panel>
             ) : (
-              renderNpcList(currentRealmOutpost.npcs)
+              renderPeople(currentRealmOutpost.npcs)
             ))}
-        </div>
-      </section>
+        </FadeSwitch>
+      </div>
     );
   };
 
+  if (showInterior) {
+    return (
+      <FadeSwitch switchKey={`inside-${here}`} index={1}>
+        {currentCity ? renderCityInterior(currentCity) : renderRealmInterior()}
+      </FadeSwitch>
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Map view
+  // ---------------------------------------------------------------------------
+
+  const plaques = [
+    { id: "sect", label: "Your Sect", locked: false },
+    ...CITIES.filter((c) => PLAQUE_POS[c.id]).map((c) => ({
+      id: c.id,
+      label: cityShortName(c.id, c.name),
+      locked: grandGateLevel < c.minGateLevel,
+    })),
+  ];
+
+  const tapPlaque = (id: string) => {
+    if (id === here && canEnter) setInside(true);
+    else setFocusId(id);
+  };
+
   return (
-    <div className="space-y-5">
-      {/* Location & Active Travel Strip */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Navigation className="h-4 w-4 text-[#a46a10]" />
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-[#5c5243]">
-                Current Location
-              </div>
-              <div
-                className="text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {getLocationDisplayName(game.currentLocationId)}
-              </div>
-            </div>
-          </div>
-
-          {game.currentLocationId !== "sect" && !activeTravel && (
-            <button
-              type="button"
-              onClick={() => onStartTravel("sect", "sect")}
-              className="btn-amber-sheen flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b]"
-            >
-              <Home className="h-3.5 w-3.5" />
-              <span>Travel Home ({SECT_HOME_TRAVEL_SEC}s)</span>
-            </button>
-          )}
-        </div>
-
-        {activeTravel && (
-          <div className="mt-3 rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] p-3">
-            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#145c42]">
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5" />
-                En route to {getLocationDisplayName(activeTravel.targetId)}...
-              </span>
-              <span className="flex items-center gap-1 font-mono tabular-nums">
-                <Clock className="h-3.5 w-3.5" />
-                {formatDuration(travelRemMs)}
-              </span>
-            </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#c9e3d5]">
-              <div
-                className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
-                style={{ width: `${travelPct}%` }}
-              />
-            </div>
-            <p className="mt-1 text-[11px] text-[#145c42]">
-              Travel continues smoothly across all tabs and offline.
-            </p>
-          </div>
-        )}
-      </section>
-
-      {/* Active Destination Interior */}
-      {currentCity && renderCityInterior(currentCity)}
-      {currentRealm && renderRealmInterior()}
-
-      {/* Cities Directory */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#a46a10]" />
-            <h3
-              className="text-sm font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Nine Provinces Cities &amp; Trade Hubs
-            </h3>
-          </div>
-          <span className="text-[11px] text-[#5c5243]">
-            Unique merchants, recipes &amp; sutras
-          </span>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          {CITIES.map((city) => {
-            const unlocked = grandGateLevel >= city.minGateLevel;
-            const here = game.currentLocationId === city.id;
-            const travelingHere = activeTravel?.targetId === city.id;
-            const disabled = !unlocked || here || Boolean(activeTravel);
-
+    <div className="space-y-3">
+      {/* Painted map + current location */}
+      <Panel padding="none">
+        <div className="relative h-[200px] w-full">
+          <DaoImg
+            src={FRONTIER_ART}
+            alt="Map of the Nine Provinces"
+            className="h-full w-full object-cover"
+            fallback={<div className="h-full w-full bg-paper-3" />}
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,23,18,0.05),rgba(28,23,18,0.15)_55%,rgba(28,23,18,0.55))]" />
+          {plaques.map((p) => {
+            const pos = PLAQUE_POS[p.id];
+            const isHere = p.id === here;
+            const isDest = activeTravel?.targetId === p.id;
             return (
-              <div
-                key={city.id}
-                className={`flex flex-col justify-between rounded-xl p-3.5 ${
-                  here
-                    ? "border border-[#1b7a58] bg-[#e4f2eb]"
-                    : unlocked
-                    ? "dao-scroll-inset"
-                    : "dao-scroll-inset opacity-70"
-                }`}
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => tapPlaque(p.id)}
+                aria-label={`${p.label}${isHere ? " (you are here)" : isDest ? " (travelling)" : p.locked ? " (locked)" : ""}`}
+                className="pressable absolute flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 items-center px-1"
+                style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h4 className="text-xs font-semibold text-[#221d18]">
-                        {city.name}
-                      </h4>
-                      <p className="text-[10.5px] font-medium text-[#a46a10]">
-                        {city.subtitle}
-                      </p>
-                    </div>
-                    <span className="shrink-0 font-mono text-[11px] text-[#5c5243]">
-                      {city.travelSec}s
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-[11px] leading-snug text-[#5c5243]">
-                    {city.desc}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  disabled={disabled}
-                  onClick={() => onStartTravel(city.id, "city")}
-                  className={`mt-3 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                    here
-                      ? "border-[#1b7a58] bg-[#1b7a58] text-white"
-                      : unlocked
-                      ? "btn-amber-sheen border-[#221d18] bg-[#221d18] text-[#faf5ea] hover:bg-[#3a3128] disabled:opacity-45"
-                      : "cursor-not-allowed border-[#c9b99c] bg-[#e7dcc4] text-[#736654]"
-                  }`}
-                >
-                  {here ? (
-                    <span>Currently Here</span>
-                  ) : travelingHere ? (
-                    <span>Traveling...</span>
-                  ) : unlocked ? (
-                    <>
-                      <Navigation className="h-3.5 w-3.5" />
-                      <span>Travel ({city.travelSec}s)</span>
-                    </>
-                  ) : (
-                    <>
-                      <Lock className="h-3.5 w-3.5" />
-                      <span>Requires Mountain Gate Lv.{city.minGateLevel}</span>
-                    </>
+                <span
+                  className={cx(
+                    "flex max-w-[112px] items-center gap-1 rounded-md border px-1.5 py-[3px] text-[10.5px] font-bold leading-tight shadow-[0_2px_6px_rgba(20,12,6,0.35)]",
+                    isHere
+                      ? "border-[#6c1e18] bg-vermilion text-[#fff3e4]"
+                      : isDest
+                      ? "anim-telegraph-pulse border-gold bg-paper-2 text-ink"
+                      : p.locked
+                      ? "border-ink-2/30 bg-paper-3/90 text-ink-3"
+                      : "border-gold/70 bg-paper-2/95 text-ink"
                   )}
-                </button>
-              </div>
+                >
+                  {p.locked ? (
+                    <InkIcon name="lock" size={11} />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cx("h-1.5 w-1.5 shrink-0 rounded-full", isHere ? "bg-[#fff3e4]" : "bg-vermilion")}
+                    />
+                  )}
+                  <span className="truncate">{p.label}</span>
+                </span>
+              </button>
             );
           })}
         </div>
-      </section>
 
-      {/* Completed Realms Destinations & Outposts */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Pickaxe className="h-4 w-4 text-[#1b7a58]" />
-            <h3
-              className="text-sm font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Completed Realms &amp; Idle Outposts
-            </h3>
+        <div className="flex items-center gap-3 p-3">
+          <ArtThumb src={locationArt} alt="" className="h-11 w-11" imgClassName="object-top" />
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
+              {activeTravel ? "Travelling to" : "You are at"}
+            </div>
+            <div className="truncate font-heading text-[15.5px] font-extrabold leading-tight text-ink">
+              {getLocationDisplayName(activeTravel ? activeTravel.targetId : here)}
+            </div>
           </div>
-          <span className="font-mono text-[11px] font-semibold text-[#1b7a58]">
-            {activeOutpostCount}/{MAX_ACTIVE_OUTPOSTS} Outposts Active
-          </span>
+          {activeTravel ? (
+            <span className="shrink-0 text-[13px] font-bold tabular-nums text-[#8a6418]">{formatDuration(travelRemMs)}</span>
+          ) : canEnter ? (
+            <Button variant="primary" size="sm" onClick={() => setInside(true)} className="shrink-0">
+              Enter
+            </Button>
+          ) : null}
         </div>
-
-        {completedRealms.length === 0 ? (
-          <p className="mt-2.5 text-xs text-[#5c5243]">
-            Complete a Realm Campaign first. Allied or conquered realms open as permanent travel destinations with local traders and idle resource outposts!
-          </p>
-        ) : (
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {completedRealms.map((realm) => {
-              const outpost = REALM_OUTPOSTS[realm.id];
-              const progress = game.realmOutposts?.[realm.id];
-              const isOutpostActive = Boolean(progress?.active);
-              const here = game.currentLocationId === realm.id;
-              const status = game.realmStatus?.[realm.id] ?? "allied";
-              const resDef = outpost ? RESOURCES[outpost.primaryDrop.key] : null;
-
-              return (
-                <div
-                  key={realm.id}
-                  className={`flex flex-col justify-between rounded-xl p-3.5 ${
-                    here
-                      ? "border border-[#593b8b] bg-[#efe9f7]"
-                      : "dao-scroll-inset"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h4 className="text-xs font-semibold text-[#221d18]">
-                          {realm.name}
-                        </h4>
-                        <span className="text-[10.5px] font-semibold capitalize text-[#593b8b]">
-                          {status} · {outpost?.travelSec ?? 20}s travel
-                        </span>
-                      </div>
-                      {isOutpostActive && (
-                        <span className="rounded border border-[#9ecdb9] bg-[#e4f2eb] px-1.5 py-0.5 text-[10px] font-semibold text-[#145c42]">
-                          Gathering
-                        </span>
-                      )}
-                    </div>
-                    {outpost && resDef && (
-                      <p className="mt-1.5 text-[11px] text-[#5c5243]">
-                        Outpost: <strong>{outpost.outpostName}</strong> ({resDef.name})
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-3 flex gap-2">
-                    <button
-                      type="button"
-                      disabled={here || Boolean(activeTravel)}
-                      onClick={() => onStartTravel(realm.id, "realm")}
-                      className="btn-fate-mystic min-h-[36px] flex-1 rounded-lg border border-[#593b8b] bg-[#593b8b] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
-                    >
-                      {here ? "Visiting" : "Visit Realm"}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!isOutpostActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
-                      onClick={() => onToggleRealmOutpost(realm.id)}
-                      className={`min-h-[36px] rounded-lg border px-2.5 py-1 text-xs font-semibold ${
-                        isOutpostActive
-                          ? "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]"
-                          : "btn-jade-sheen border-[#1b7a58] bg-[#1b7a58] text-white disabled:opacity-45"
-                      }`}
-                    >
-                      {isOutpostActive ? "Pause" : "Deploy"}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+        {activeTravel && (
+          <div className="px-3 pb-3.5">
+            <TravelBar pct={travelPct} label="Travel progress" />
+            <p className="mt-1 text-[11px] text-ink-3">Keeps going on other tabs and offline.</p>
           </div>
         )}
-      </section>
+        {!activeTravel && here !== "sect" && <div className="-mt-1 px-3 pb-3">{homeButton}</div>}
+      </Panel>
+
+      {/* Cities */}
+      <ScrollHeader title="Cities" meta="Merchants, blueprints & sutras" className="mb-0 mt-1" />
+      <Stagger className="space-y-3">
+        {openCities.map((city) => {
+          const isHere = here === city.id;
+          const travelingHere = activeTravel?.targetId === city.id;
+          return (
+            <div
+              key={city.id}
+              ref={(el) => {
+                cardRefs.current[city.id] = el;
+              }}
+            >
+            <Panel
+              padding="none"
+              className={cx(
+                "flex transition-shadow duration-300",
+                focusId === city.id && "shadow-[0_0_0_2px_var(--gold),0_2px_6px_rgba(60,40,15,0.14)]"
+              )}
+            >
+              <ArtThumb src={cityArt(city.id)} alt="" className="w-[88px] self-stretch rounded-none border-0 border-r" />
+              <div className="min-w-0 flex-1 p-3">
+                <div className="flex items-start gap-2">
+                  <h4 className="min-w-0 flex-1 font-heading text-[15px] font-extrabold leading-snug text-ink">{city.name}</h4>
+                  {isHere && <Tag tone="vermilion">Here</Tag>}
+                </div>
+                <p className="truncate text-[11.5px] font-medium text-[#8a6418]">{city.subtitle}</p>
+                <div className="mt-2">
+                  {isHere ? (
+                    <Button variant="primary" size="sm" block onClick={() => setInside(true)}>
+                      Enter city
+                    </Button>
+                  ) : travelingHere ? (
+                    <div className="flex min-h-[44px] flex-col justify-center gap-1">
+                      <div className="flex justify-between text-[11.5px] font-semibold text-[#8a6418]">
+                        <span>On the road</span>
+                        <span className="tabular-nums">{formatDuration(travelRemMs)}</span>
+                      </div>
+                      <TravelBar pct={travelPct} label={`Travel to ${city.name}`} />
+                    </div>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      block
+                      disabled={Boolean(activeTravel)}
+                      onClick={() => onStartTravel(city.id, "city")}
+                      className="tabular-nums"
+                    >
+                      Travel here · {city.travelSec}s
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </Panel>
+            </div>
+          );
+        })}
+      </Stagger>
+      {lockedCities.length > 0 && (
+        <LockedList
+          title="Locked cities"
+          rows={lockedCities.map((c) => ({
+            id: c.id,
+            name: c.name,
+            sub: c.subtitle,
+            req: `Gate Lv.${c.minGateLevel}`,
+          }))}
+        />
+      )}
+
+      {/* Realm outposts */}
+      <ScrollHeader title="Realm outposts" meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} className="mb-0 mt-1" />
+      <Panel>
+        {completedRealms.length === 0 ? (
+          <EmptyState
+            glyph="域"
+            title="No realms yet"
+            body="Win a realm campaign to open its traders and an idle resource outpost."
+            className="py-3"
+          />
+        ) : (
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {completedRealms.map((realm) => {
+              const outpost = REALM_OUTPOSTS[realm.id];
+              const isActive = Boolean(game.realmOutposts?.[realm.id]?.active);
+              const isHere = here === realm.id;
+              const status = game.realmStatus?.[realm.id] ?? "allied";
+              const travelingHere = activeTravel?.targetId === realm.id;
+              return (
+                <li key={realm.id} className="py-3 first:pt-0 last:pb-0">
+                  <div className="flex items-center gap-3">
+                    {outpost ? (
+                      <ItemIcon kind="resource" itemKey={outpost.primaryDrop.key} size={44} />
+                    ) : (
+                      <Seal glyph="域" tone="muted" size={44} />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[13.5px] font-semibold text-ink">{realm.name}</div>
+                      <div className="flex flex-wrap items-center gap-1 text-[11.5px] text-ink-3">
+                        <span className="capitalize">{status}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">{outpost?.travelSec ?? 20}s</span>
+                        {isActive && <Tag tone="jade">Gathering</Tag>}
+                        {isHere && <Tag tone="vermilion">Here</Tag>}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {isHere ? (
+                      <Button variant="primary" size="sm" onClick={() => setInside(true)}>
+                        Enter
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={Boolean(activeTravel)}
+                        onClick={() => onStartTravel(realm.id, "realm")}
+                      >
+                        {travelingHere ? "On the road" : "Travel here"}
+                      </Button>
+                    )}
+                    <Button
+                      variant={isActive ? "ghost" : "jade"}
+                      size="sm"
+                      disabled={!isActive && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS}
+                      onClick={() => onToggleRealmOutpost(realm.id)}
+                    >
+                      {isActive ? "Pause outpost" : "Deploy outpost"}
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
+          </Stagger>
+        )}
+      </Panel>
     </div>
   );
 };

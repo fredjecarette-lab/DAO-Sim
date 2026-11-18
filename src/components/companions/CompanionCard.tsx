@@ -1,0 +1,119 @@
+import React from "react";
+import { Heart, MessageSquare } from "lucide-react";
+import type { Companion, GameState } from "../../types/game";
+import { getCompanionCourtingProfile } from "../../data/gameData";
+import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
+import { Button, InkIcon, Panel, Seal, cx } from "../ui";
+import { Portrait, StatChip } from "./shared";
+
+export interface CompanionCardProps {
+  c: Companion;
+  gameState: GameState;
+  isActiveChat: boolean;
+  isFavorite: boolean;
+  unread: boolean;
+  milestoneReady: boolean;
+  canTalk: boolean;
+  /** Arrived at the gate (or recruited / a realm sovereign). */
+  arrived: boolean;
+  /** An open recruit / maiden / bond quest step exists. */
+  hasQuest: boolean;
+  onTalk: () => void;
+  onOpen: () => void;
+}
+
+/** Roster card: portrait, name/title, hearts, compact stats and two actions (Talk, Profile). */
+export const CompanionCard: React.FC<CompanionCardProps> = ({
+  c,
+  gameState,
+  isActiveChat,
+  isFavorite,
+  unread,
+  milestoneReady,
+  canTalk,
+  arrived,
+  hasQuest,
+  onTalk,
+  onOpen,
+}) => {
+  const court = getCompanionCourtingProfile(c, gameState);
+  const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
+  const showStats = canTalk;
+  const status = unread
+    ? "Reached out to you"
+    : milestoneReady
+    ? "New heart event ready"
+    : !c.recruited && !c.staysInDomain && arrived
+    ? "Waiting at your gate"
+    : null;
+
+  return (
+    <Panel as="article" padding="sm" className={cx(isActiveChat && "ring-2 ring-vermilion/55")}>
+      <div className="flex cursor-pointer gap-3" onClick={onOpen}>
+        <div className="relative shrink-0">
+          <Portrait
+            c={c}
+            src={art.portraitUrl}
+            alt={`${c.name} (${art.moodLabel})`}
+            className="h-[92px] w-[70px] border border-[color:var(--thread)] bg-paper-4 shadow-[0_2px_6px_rgba(60,40,15,0.18)]"
+          />
+          {unread && (
+            <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-paper-2 bg-vermilion" aria-label="New message" />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start gap-1.5">
+            <h3 className="min-w-0 flex-1 truncate font-heading text-[16.5px] font-extrabold leading-tight text-ink">
+              {c.name}
+            </h3>
+            {isFavorite && <Seal glyph="后" tone="vermilion" size={20} label="Crowned Favorite" />}
+            <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{c.level}</span>
+          </div>
+          <p className="mt-0.5 truncate text-[12px] font-semibold text-gold">
+            {c.title}
+            {c.formalRank ? <span className="text-jade"> · {c.formalRank}</span> : null}
+          </p>
+          <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
+            <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
+            <span className="shrink-0 font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
+            <span className="truncate text-ink-3">· {court.dispositionStage}</span>
+          </div>
+          {status && <p className="mt-0.5 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
+          {showStats && (
+            <div className="mt-1.5 flex flex-wrap gap-1">
+              <StatChip label={c.gender === "male" ? "Bond" : "♥"} value={c.affection} tone="vermilion" />
+              <StatChip label="Trust" value={c.trust} tone="jade" />
+              <StatChip label="Awe" value={c.awe} tone="gold" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {canTalk ? (
+          <Button
+            variant="gold"
+            size="sm"
+            data-tutorial={`companion-talk-${c.id}`}
+            onClick={onTalk}
+            icon={<MessageSquare className="h-4 w-4" />}
+          >
+            {c.staysInDomain ? "Visit" : "Talk"}
+          </Button>
+        ) : arrived && hasQuest ? (
+          <Button variant="primary" size="sm" onClick={onOpen}>
+            Recruit
+          </Button>
+        ) : (
+          <div className="flex min-h-[44px] items-center justify-center rounded-md bg-paper-4 px-2 text-center text-[12px] font-medium leading-tight text-ink-3">
+            {!arrived && !c.staysInDomain ? "Not arrived yet" : "Locked"}
+          </div>
+        )}
+        <Button variant="ghost" size="sm" data-tutorial={`companion-open-${c.id}`} onClick={onOpen}>
+          Profile
+          <InkIcon name="chevronRight" size={16} />
+        </Button>
+      </div>
+    </Panel>
+  );
+};

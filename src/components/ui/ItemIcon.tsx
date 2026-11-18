@@ -1,0 +1,133 @@
+import React from "react";
+import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
+import { CROPS, PILLS } from "../../data/gameData";
+import {
+  getCropIllustration,
+  getGearIllustration,
+  getPillIllustration,
+  getPillImageFilter,
+  getResourceIllustration,
+  getScrollIllustration,
+} from "../../data/itemIllustrations";
+import type { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey } from "../../types/game";
+import { DaoImg } from "../DaoImg";
+import { cx } from "./cx";
+
+export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear";
+
+/** Item art lookup: always goes through src/data/itemIllustrations.ts. */
+export function resolveItemArt(kind: ItemKind, key: string): { src?: string; filter?: string } {
+  try {
+    switch (kind) {
+      case "crop":
+      case "seed":
+        return { src: getCropIllustration(key as CropKey) };
+      case "pill":
+        return { src: getPillIllustration(key as PillKey), filter: getPillImageFilter(key as PillKey) };
+      case "resource": {
+        const def = RESOURCES[key as ResourceKey];
+        return { src: getResourceIllustration(key as ResourceKey, def?.category) };
+      }
+      case "scroll":
+        return { src: getScrollIllustration(key as ScrollKey) };
+      case "gear":
+        return { src: getGearIllustration(key as EquipSlot) };
+    }
+  } catch {
+    // fall through to the placeholder
+  }
+  return {};
+}
+
+const KIND_GLYPH: Record<ItemKind, string> = {
+  crop: "草",
+  seed: "種",
+  pill: "丹",
+  resource: "材",
+  scroll: "符",
+  gear: "器",
+};
+
+function itemName(kind: ItemKind, key: string): string {
+  if (kind === "crop" || kind === "seed") return CROPS[key as CropKey]?.name ?? key;
+  if (kind === "pill") return PILLS.find((p) => p.key === key)?.name ?? key;
+  if (kind === "resource") return RESOURCES[key as ResourceKey]?.name ?? key;
+  if (kind === "scroll") return SCROLL_RECIPES.find((s) => s.key === key)?.name ?? key;
+  return key;
+}
+
+export interface ItemIconProps {
+  kind: ItemKind;
+  /** Crop / pill / resource / scroll key, or the equip slot for gear. */
+  itemKey: string;
+  /** Edge length in px; omit to fill the parent (square via aspect-ratio). */
+  size?: number;
+  /** Rarity / tier colour: border + inset bottom edge. */
+  edgeColor?: string;
+  /** Stack count badge (shown when > 1). */
+  count?: number;
+  /** Small corner marker, e.g. equipped (裝). */
+  marker?: React.ReactNode;
+  /** Explicit placeholder glyph (defaults to a kind glyph like 丹 / 符). */
+  glyph?: string;
+  className?: string;
+}
+
+/**
+ * The one item tile used everywhere (Bag, detail sheets, equipment slots, pickers).
+ * Shows the illustration from itemIllustrations.ts when there is one, otherwise a
+ * parchment tile with an ink glyph — same frame, size and corners either way, so new
+ * art dropped into itemIllustrations.ts appears with no layout change.
+ */
+export const ItemIcon: React.FC<ItemIconProps> = ({
+  kind,
+  itemKey,
+  size,
+  edgeColor,
+  count,
+  marker,
+  glyph,
+  className,
+}) => {
+  const art = resolveItemArt(kind, itemKey);
+  const placeholder = (
+    <span className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]">
+      <span className="font-seal leading-none text-ink-2/80" style={{ fontSize: size ? Math.round(size * 0.46) : "1.6em" }}>
+        {glyph ?? KIND_GLYPH[kind]}
+      </span>
+    </span>
+  );
+  return (
+    <span
+      title={itemName(kind, itemKey)}
+      className={cx(
+        "relative block shrink-0 overflow-hidden rounded-lg border bg-paper-4",
+        !size && "aspect-square w-full",
+        !edgeColor && "border-ink-2/25",
+        className
+      )}
+      style={{
+        ...(size ? { width: size, height: size } : null),
+        ...(edgeColor ? { borderColor: edgeColor, boxShadow: `inset 0 -3px 0 ${edgeColor}` } : null),
+      }}
+    >
+      {art.src ? (
+        <DaoImg
+          src={art.src}
+          alt=""
+          style={art.filter ? { filter: art.filter } : undefined}
+          className={cx("h-full w-full object-cover", kind === "seed" && "scale-75 rounded-full opacity-90")}
+          fallback={placeholder}
+        />
+      ) : (
+        placeholder
+      )}
+      {count != null && count > 1 && (
+        <span className="absolute bottom-0.5 right-0.5 rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink">
+          {count}
+        </span>
+      )}
+      {marker && <span className="absolute left-0.5 top-0.5">{marker}</span>}
+    </span>
+  );
+};

@@ -161,7 +161,7 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
           </div>
         ))}
       </div>
-      <p className="font-mono text-xs text-[#cbbda2]">Tended: {score}</p>
+      <p className="text-xs tabular-nums text-[#cbbda2]">Tended: {score}</p>
     </div>
   );
 };

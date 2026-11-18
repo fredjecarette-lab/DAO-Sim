@@ -1,0 +1,153 @@
+// Alchemy Hall › Brew: pill formulas as clean rows (inputs as item icons), detail sheet per pill.
+import React, { useState } from "react";
+import { CROPS, PILLS } from "../../data/gameData";
+import type { ActiveBondCommission } from "../../data/storyQuests";
+import type { CropKey, PillKey } from "../../types/game";
+import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
+import { CommissionsPanel, LockNote, NeedChip, SubHeading } from "./SectParts";
+
+/** Where each pill is needed (progression loop), shown in the pill's detail sheet. */
+const PILL_USES: Record<PillKey, string> = {
+  qiPill: "Breakthroughs (early realms) · Sparring drills · Expedition supplies · Battle heal · Gifts",
+  breakPill: "Required for every breakthrough from Foundation Establishment on",
+  demonPill: "Blood-Marrow drills · Forbidden Manual study · Expedition supplies",
+  meridianPill: "Breakthroughs (Golden Core, Nascent Soul) · Meridian Opening drills",
+  lotusIncense: "Companion bonding (gift in the Companions tab)",
+  tribulationPill: "Required for breakthroughs from Soul Transformation on",
+};
+
+const CROP_KEYS: CropKey[] = ["grass", "lotus", "orchid"];
+
+interface AlchemyPanelProps {
+  pills: Record<PillKey, number>;
+  herbs: Record<CropKey, number>;
+  alchemyLevel: number;
+  /** Station queue is full. */
+  busy: boolean;
+  commissions: ActiveBondCommission[];
+  onBrewPill: (key: PillKey) => void;
+  onConsumePill: (key: PillKey) => void;
+  onDeliver: (companionId: string) => void;
+}
+
+export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
+  pills,
+  herbs,
+  alchemyLevel,
+  busy,
+  commissions,
+  onBrewPill,
+  onConsumePill,
+  onDeliver,
+}) => {
+  const [detail, setDetail] = useState<PillKey | null>(null);
+  const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
+
+  return (
+    <div className="space-y-3">
+      <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onDeliver} />
+
+      <Panel>
+        <ScrollHeader title="Formulas" meta={`Hall Lv.${alchemyLevel}`} />
+        <SubHeading
+          right={
+            <span className="flex items-center gap-2">
+              {CROP_KEYS.map((k) => (
+                <span key={k} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink" title={CROPS[k].name}>
+                  <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
+                  {herbs[k] ?? 0}
+                </span>
+              ))}
+            </span>
+          }
+        >
+          Herbs
+        </SubHeading>
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {PILLS.map((pill) => {
+            const owned = pills[pill.key] ?? 0;
+            const unlocked = alchemyLevel >= pill.minAlchemyLevel;
+            const recipe = Object.entries(pill.recipe) as [CropKey, number][];
+            const hasHerbs = recipe.every(([k, n]) => (herbs[k] ?? 0) >= n);
+            const canBrew = unlocked && !busy && hasHerbs;
+            return (
+              <li key={pill.key} className="py-3 last:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setDetail(pill.key)}
+                  className={cx("pressable flex w-full items-start gap-3 text-left", !unlocked && "opacity-70")}
+                  aria-label={`${pill.name} details`}
+                >
+                  <ItemIcon kind="pill" itemKey={pill.key} size={50} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline gap-2">
+                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{pill.name}</span>
+                      <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{owned}</span>
+                    </span>
+                    <span className="line-clamp-2 block text-[11.5px] leading-snug text-ink-3">{pill.desc}</span>
+                  </span>
+                </button>
+                <div className="mt-2 flex items-center gap-2">
+                  <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+                    {recipe.map(([k, n]) => (
+                      <NeedChip key={k} kind="crop" itemKey={k} label={CROPS[k].name} have={herbs[k] ?? 0} need={n} />
+                    ))}
+                  </div>
+                  {pill.key !== "lotusIncense" && owned > 0 && (
+                    <Button variant="ghost" size="sm" onClick={() => onConsumePill(pill.key)}>
+                      Use
+                    </Button>
+                  )}
+                  {unlocked ? (
+                    <Button
+                      variant={canBrew ? "primary" : "ghost"}
+                      size="sm"
+                      disabled={!canBrew}
+                      data-tutorial={`brew-${pill.key}`}
+                      onClick={() => onBrewPill(pill.key)}
+                    >
+                      {busy ? "Queue full" : "Brew"}
+                    </Button>
+                  ) : (
+                    <LockNote>Hall Lv.{pill.minAlchemyLevel}</LockNote>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
+
+      <Sheet
+        open={Boolean(detailPill)}
+        onClose={() => setDetail(null)}
+        title={detailPill?.name ?? ""}
+        subtitle={detailPill ? `Owned ${pills[detailPill.key] ?? 0}` : undefined}
+        leading={detailPill ? <ItemIcon kind="pill" itemKey={detailPill.key} size={44} /> : undefined}
+      >
+        {detailPill && (
+          <div className="space-y-3 text-[13px] leading-relaxed text-ink-2">
+            <p>{detailPill.desc}</p>
+            <div>
+              <SubHeading>Used for</SubHeading>
+              <p className="text-[12.5px] text-ink">{PILL_USES[detailPill.key]}</p>
+            </div>
+            <div>
+              <SubHeading>Formula</SubHeading>
+              <div className="flex flex-wrap gap-1">
+                {(Object.entries(detailPill.recipe) as [CropKey, number][]).map(([k, n]) => (
+                  <NeedChip key={k} kind="crop" itemKey={k} label={CROPS[k].name} have={herbs[k] ?? 0} need={n} showName />
+                ))}
+              </div>
+              {alchemyLevel < detailPill.minAlchemyLevel && (
+                <p className="mt-1.5 text-[12px] font-semibold text-gold">
+                  Needs Alchemy Hall Lv.{detailPill.minAlchemyLevel}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+      </Sheet>
+    </div>
+  );
+};

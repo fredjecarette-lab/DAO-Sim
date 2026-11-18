@@ -507,11 +507,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "yunxi",
     realmId: "azure_mist_valley",
-    title: "Mist-Veiled Promise",
+    title: "The Guardian of the Mist",
     steps: [
       {
-        title: "I. Misted Tea Audience",
-        desc: "Visit Fairy Yun Xi's valley terrace bearing Spirit Stones to rebuild the shattered lotus pavilion.",
+        title: "I. Tea Beneath the Broken Pavilion",
+        desc: "Bandit-disciples smashed Fairy Yun Xi's lotus pavilion. Bring Spirit Stones to rebuild it, and let a guardian who has served the valley for a century be served tea for once.",
         reqAffection: 28,
         reqStones: 80,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -520,8 +520,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. Purify the Stolen Lotus",
-        desc: "Bring fresh Jade Lotuses to restore the corrupted spring vein Lin Feng once hoarded.",
+        title: "II. The Spring Lin Feng Drained",
+        desc: "On the advice of the voice in his ring, Lin Feng drained the valley's lotus spring for his breakthroughs. Bring Jade Lotuses to revive it; Yun Xi watches you work and asks, quietly, what you see in her ward's fate.",
         reqAffection: 42,
         reqHerbs: { lotus: 2 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -530,11 +530,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. Oath Beneath the Mist",
-        desc: "With her heart warmed, invite Fairy Yun Xi to leave her secluded valley and walk beside your party.",
+        title: "III. The Guardian Leaves Her Valley",
+        desc: "The Script has tied her to Lin Feng as a destined bride; she refuses it. Fund wards for Azure Mist so it can stand without her, and invite Fairy Yun Xi to leave her valley for the first time in a hundred years.",
         reqAffection: 58,
         reqStones: 160,
-        rewardText: "Fairy Yun Xi joins your Sect Party! +12 Affection · +2 Dao Insight",
+        rewardText: "Fairy Yun Xi joins your Sect Party! +12 Affection · +10 Trust · +2 Dao Insight",
         affGain: 12,
         trustGain: 10,
         insightGain: 2,
@@ -544,11 +544,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "chilian",
     realmId: "crimson_lotus_gorge",
-    title: "Crimson Silk Pact",
+    title: "The Demoness Who Would Not Be Tamed",
     steps: [
       {
-        title: "I. Hot Spring Goblet",
-        desc: "Share a private evening in Demoness Chi Lian's crimson spring, funding her gorge guards.",
+        title: "I. A Goblet in the Crimson Spring",
+        desc: "Demoness Chi Lian invites you into her steaming spring for her favourite game: whoever looks away first pours the wine. Fund her gorge guards as the price of admission.",
         reqAffection: 32,
         reqStones: 140,
         rewardText: "+8 Affection · +6 Corruption · +1 Dao Insight",
@@ -557,8 +557,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. Silence the Gorge Mutineers",
-        desc: "Demonstrate overwhelming martial supremacy to crush the last whispers challenging her rule.",
+        title: "II. Peach Blossoms in the Ranks",
+        desc: "Chu Tianming's peach-blossom luck has turned half her guards into lovesick mutineers who want the 'fated hero' on her throne. Show overwhelming power and break the mutiny before she has to boil anyone.",
         reqAffection: 48,
         reqPower: 340,
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -567,11 +567,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. Silk Ribbon Surrender",
-        desc: "Light Velvet Lotus Incense in her crimson chamber and claim Chi Lian as an active Sect Companion.",
+        title: "III. Whose Wrist the Ribbon Binds",
+        desc: "Light Velvet Lotus Incense in her crimson chamber. She means to tie a silk ribbon around your wrist; the Script meant one for hers. Whoever ends up wearing it, Chi Lian leaves her throne to join your sect.",
         reqAffection: 62,
         reqIncense: 1,
-        rewardText: "Demoness Chi Lian joins your Sect Party! +14 Affection · +2 Dao Insight",
+        rewardText: "Demoness Chi Lian joins your Sect Party! +14 Affection · +10 Corruption · +2 Dao Insight",
         affGain: 14,
         corruptionGain: 10,
         insightGain: 2,

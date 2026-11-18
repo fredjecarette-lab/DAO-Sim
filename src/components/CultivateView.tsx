@@ -4,7 +4,7 @@ import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
 import { CostumeDef, Encounter, GameState, Realm } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, TickNumber, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -368,12 +368,6 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <div className="flex items-center justify-between gap-3 py-1.5">
                       <dt className="text-ink-3">Next realm</dt>
                       <dd className="truncate font-bold text-ink">{nextRealm?.name ?? "—"}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 py-1.5">
-                      <dt className="text-ink-3">Qi</dt>
-                      <dd className="font-semibold tabular-nums text-ink">
-                        <TickNumber value={Math.min(qi, realm.maxQi)} /> / {realm.maxQi.toLocaleString()}
-                      </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 py-1.5">
                       <dt className="text-ink-3">Requirements</dt>

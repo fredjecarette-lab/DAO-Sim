@@ -189,7 +189,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
       </section>
 
       <section className="mt-4">
-        <ScrollHeader title="Heirloom" level={4} meta={`carry 1 of ${sortedGear.length}`} />
+        <ScrollHeader title="Heirloom" level={4} meta={sortedGear.length > 0 ? "carry one" : undefined} />
         {sortedGear.length === 0 ? (
           <p className="text-[12.5px] text-ink-3">
             No gear yet. Forge weapons, armor or treasures before rebirth to carry one into Cycle {nextCycle}.

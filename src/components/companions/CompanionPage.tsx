@@ -271,12 +271,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
       <Panel>
         <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />
-        <div className="flex items-center gap-2">
-          <Heart className="h-4 w-4 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
-          <ProgressBar value={court.hearts / 10} tone="vermilion" size="sm" label={`${court.hearts} of 10 hearts`} />
-          <span className="shrink-0 text-[12px] font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
-        </div>
-        <p className="mt-2.5 text-[12.5px] leading-relaxed text-ink-2">
+        <p className="text-[12.5px] leading-relaxed text-ink-2">
           <strong className="text-ink">
             {court.archetypeLabel}: {court.dispositionStage}.
           </strong>{" "}
@@ -673,7 +668,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           );
         })}
       </div>
-      <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits her style: +15% bonus.</p>
+      <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits {c.name}: +15% bonus.</p>
     </Panel>
   );
 

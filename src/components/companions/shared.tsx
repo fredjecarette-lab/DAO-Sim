@@ -201,6 +201,7 @@ export const InkChoice: React.FC<{
 }> = ({ index, label, sub, badge, aside, disabled, onClick, className }) => (
   <button
     type="button"
+    data-choice=""
     disabled={disabled}
     onClick={onClick}
     className={cx(

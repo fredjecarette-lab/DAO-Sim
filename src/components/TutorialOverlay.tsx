@@ -487,7 +487,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           <div className="absolute left-3 right-3 top-2 flex items-center justify-between gap-2">
             <span className="truncate text-[11px] font-semibold tracking-wide text-[#f2ca6b]">
               {step.chapterLabel} ·{" "}
-              <span className="font-mono tabular-nums text-[#faf5ea]">
+              <span className="tabular-nums text-[#faf5ea]">
                 {stepIdx + 1}/{TUTORIAL_STEPS.length}
               </span>
             </span>

@@ -4,8 +4,12 @@
 
 import type { GameState } from "../types/game";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC } from "./worldData";
+import { mapDistance } from "../components/world/inkWorldMapGeometry";
 
 export const TRAVEL_TUNING = {
+  /** Walking seconds per unit of road on the ink travel map (sect → nearest city ≈ 1 min). */
+  secPerMapUnit: 0.17,
+  minSeconds: 30,
   /** Walking time = the location's base distance × this (base data is 8–35). */
   timeMult: 6,
   /** Between two places away from home: the longer leg × this. */
@@ -34,6 +38,9 @@ export function baseDistance(id: string): number {
 /** Walking seconds from `from` to `to` (before Sword Flight). */
 export function walkSeconds(from: string, to: string): number {
   if (from === to) return 0;
+  // Roads on the travel map decide the distance; fall back to the old per-place data.
+  const road = mapDistance(from, to);
+  if (road > 0) return Math.max(TRAVEL_TUNING.minSeconds, Math.round(road * TRAVEL_TUNING.secPerMapUnit));
   const a = baseDistance(from);
   const b = baseDistance(to);
   const raw = from === "sect" || to === "sect" ? Math.max(a, b, SECT_HOME_TRAVEL_SEC) : Math.max(a, b) * TRAVEL_TUNING.crossMult;

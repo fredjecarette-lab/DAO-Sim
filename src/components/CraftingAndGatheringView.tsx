@@ -71,6 +71,14 @@ const SkillStrip: React.FC<{
   </div>
 );
 
+/** Requirement line under a locked recipe (needs a higher level, or a city blueprint). */
+const ReasonLine: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
+    <InkIcon name="lock" size={12} />
+    Needs {children}
+  </span>
+);
+
 // ---------------------------------------------------------------------------
 // Spirit Vein: gathering
 // ---------------------------------------------------------------------------
@@ -394,7 +402,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               const available = blueprintUnlocked && houseOk && skillOk;
               const canCraft = available && matsOk && stonesOk && !busy;
               const reason = !blueprintUnlocked && blueprintCity
-                ? `Sold in ${blueprintCity}`
+                ? `blueprint from ${blueprintCity}`
                 : !houseOk
                 ? `Forge Lv.${recipe.minForgeLevel}`
                 : !skillOk
@@ -410,6 +418,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                         T{recipe.tier} {SLOT_LABEL[recipe.slot]} · +{recipe.baseStats.power} Power · +{recipe.xp} XP
                       </div>
                       <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
+                      {reason && <ReasonLine>{reason}</ReasonLine>}
                     </div>
                   </div>
                   <div className="mt-2 flex items-center gap-2">
@@ -425,9 +434,8 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                       disabled={!canCraft}
                       data-tutorial={`forge-${recipe.id}`}
                       onClick={() => onForgeItem(recipe.id)}
-                      icon={reason ? <InkIcon name="lock" size={14} /> : undefined}
                     >
-                      {reason ?? (busy ? "Queue full" : "Forge")}
+                      {busy && !reason ? "Queue full" : "Forge"}
                     </Button>
                   </div>
                 </li>
@@ -530,6 +538,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                       {SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}
                     </div>
                     <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
+                    {reason && <ReasonLine>{reason}</ReasonLine>}
                   </div>
                 </div>
                 {recipe.kind === "companion" && recruited.length > 0 && count > 0 && (
@@ -573,9 +582,8 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                     size="sm"
                     disabled={!canCraft}
                     onClick={() => onScribeScroll(recipe.key)}
-                    icon={reason ? <InkIcon name="lock" size={14} /> : undefined}
                   >
-                    {reason ?? (busy ? "Queue full" : "Scribe")}
+                    {busy && !reason ? "Queue full" : "Scribe"}
                   </Button>
                 </div>
               </li>

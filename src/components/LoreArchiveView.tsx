@@ -324,7 +324,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             <div className="absolute inset-x-3.5 bottom-3 flex items-end gap-2">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[11px] text-[#e8d5b0]">{categoryMeta.subtitle}</p>
-                <h3 className="truncate font-heading text-[19px] font-extrabold leading-tight text-[#faf5ea]">{categoryMeta.label}</h3>
+                <h3 className="line-clamp-2 font-heading text-[19px] font-extrabold leading-tight text-[#faf5ea]">{categoryMeta.label}</h3>
               </div>
               <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#1c1712]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
                 {activeCategory === "art_gallery"

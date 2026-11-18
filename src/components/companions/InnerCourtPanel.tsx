@@ -47,7 +47,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
           <>
             <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Crowned Favorite</div>
             <div className="truncate font-heading text-[15px] font-bold text-ink">{favorite.name}</div>
-            <div className="truncate text-[11.5px] font-semibold tabular-nums text-jade">
+            <div className="text-[11.5px] font-semibold leading-snug tabular-nums text-jade">
               +16% Qi · +85 Power · +0.8 Stones/s
             </div>
           </>

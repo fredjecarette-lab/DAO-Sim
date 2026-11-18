@@ -334,7 +334,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             meta={`${restoredCount}/${BUILDINGS.length} halls · Lv ${totalLevels}/${maxTotalLevels}`}
           />
         </div>
-        <div className="border-y border-[color:var(--hairline)]">
+        <div className="border-t border-[color:var(--hairline)]">
           <InteractiveSectMap
             sectStyle={sectStyle}
             buildings={buildings}
@@ -346,11 +346,11 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             onOpenStyle={() => setStyleOpen(true)}
           />
         </div>
-        {arrivedVisitorsCount > 0 ? (
+        {arrivedVisitorsCount > 0 && (
           <button
             type="button"
             onClick={onVisitGate}
-            className="pressable flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left"
+            className="pressable flex min-h-[52px] w-full items-center gap-3 border-t border-[color:var(--hairline)] px-3.5 py-2 text-left"
           >
             <Seal glyph="客" tone="vermilion" size={26} stamp />
             <span className="min-w-0 flex-1">
@@ -361,8 +361,6 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             </span>
             <span className="shrink-0 text-[13px] font-bold text-vermilion">Greet ›</span>
           </button>
-        ) : (
-          <p className="px-3.5 py-2.5 text-[11.5px] text-ink-3">Tap a hall to enter. Jade 升 seals mark upgrades you can afford.</p>
         )}
       </Panel>
 
@@ -545,7 +543,10 @@ const BuildingScreen: React.FC<
   const level = buildings[buildingId] ?? 0;
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const canUpgrade =
-    Boolean(def) && level < (def?.maxLevel ?? 0) && canPay(game, getBuildingUpgradeCost(buildingId, level));
+    Boolean(def) &&
+    level < (def?.maxLevel ?? 0) &&
+    !jobs.some((j) => j.station === "build") &&
+    canPay(game, getBuildingUpgradeCost(buildingId, level));
   const tabs = [...(SCREEN_TABS[buildingId] ?? []), { id: "upgrades", label: "Upgrades", badge: canUpgrade }];
   const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
   const tabIndex = Math.max(0, tabs.findIndex((t) => t.id === tab));

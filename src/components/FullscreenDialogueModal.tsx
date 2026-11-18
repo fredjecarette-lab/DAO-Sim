@@ -451,7 +451,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         {/* ===== Character illustration: ink-washed scene that fades into the paper below ===== */}
         <div
           key={`${art.portraitUrl}_${art.mood}`}
-          className="anim-fade pointer-events-none absolute inset-x-0 top-0 h-[68dvh]"
+          className="anim-fade pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden"
           aria-hidden="true"
         >
           {!backdropFailed && (
@@ -776,7 +776,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div
             key="chat-tab"
             ref={feedRef}
-            className="smooth-scroll relative z-10 mt-[26dvh] flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6"
+            className={`smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6 ${
+              isResponseOpen || isGiftDrawerOpen ? "mt-[8dvh]" : "mt-[26dvh]"
+            }`}
             style={{
               WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
               maskImage: "linear-gradient(to bottom, transparent 0, #000 42px)",
@@ -1055,7 +1057,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     </div>
                     <p className="flex items-start gap-1.5 text-[11.5px] leading-snug text-ink-2">
                       <Heart className="mt-0.5 h-3 w-3 shrink-0 fill-vermilion text-vermilion" />
-                      <span>{dynamicBeat.nextGoalHint}</span>
+                      <span className="line-clamp-2">{dynamicBeat.nextGoalHint}</span>
                     </p>
 
                     {dynamicBeat.episodeConcluded ? (
@@ -1099,7 +1101,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         </div>
                       </div>
                     ) : (
-                      <div className="smooth-scroll max-h-[34dvh] space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
+                      <div className="smooth-scroll max-h-[32dvh] space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
                         {dynamicBeat.options.map((opt, i) => {
                           const badge = TONE_STYLE[opt.tone] ?? TONE_STYLE.charm;
                           const check = checkOptionRequirements(opt.req, companion, gameState);

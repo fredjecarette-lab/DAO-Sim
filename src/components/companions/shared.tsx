@@ -138,26 +138,6 @@ export const StatChip: React.FC<{ label: string; value: React.ReactNode; tone?: 
   </span>
 );
 
-/** Label + value/100 + thin progress bar (used for bond stats). */
-export const StatBar: React.FC<{
-  label: string;
-  value: number;
-  fill: string;
-}> = ({ label, value, fill }) => (
-  <div>
-    <div className="mb-1 flex items-center justify-between text-[12px]">
-      <span className="text-ink-2">{label}</span>
-      <span className="font-bold tabular-nums text-ink">{value}</span>
-    </div>
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink-2/15" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-      <div
-        className="h-full rounded-full transition-[width] duration-300 ease-out"
-        style={{ width: `${Math.min(100, Math.max(0, value))}%`, background: fill }}
-      />
-    </div>
-  </div>
-);
-
 /** details/summary with a rotating chevron; content unrolls when opened. */
 export const Collapse: React.FC<{
   title: React.ReactNode;

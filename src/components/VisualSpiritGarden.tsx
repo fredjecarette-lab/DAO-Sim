@@ -378,7 +378,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         </Button>
       </div>
 
-      {/* Seed to plant (also shows herbs in store) */}
+      {/* Seed to plant */}
       <div role="radiogroup" aria-label="Seed to plant" className="mt-3 grid grid-cols-3 gap-2">
         {CROP_KEYS.map((key) => {
           const active = selectedSeed === key;
@@ -399,8 +399,8 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                 <span className={cx("block truncate text-[12px] font-semibold", active ? "text-jade" : "text-ink")}>
                   {shortCropName(key)}
                 </span>
-                <span className="block text-[10.5px] tabular-nums text-ink-3">
-                  {seeds[key]} seed · {herbs[key]} herb
+                <span className="block whitespace-nowrap text-[10.5px] tabular-nums text-ink-3">
+                  {seeds[key]} seed{seeds[key] === 1 ? "" : "s"}
                 </span>
               </span>
             </button>
@@ -478,7 +478,19 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         })}
       </Stagger>
 
-      <AboutNote className="mt-2" label="Plot details">
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Herb store</span>
+        <span className="flex items-center gap-2.5">
+          {CROP_KEYS.map((k) => (
+            <span key={k} title={CROPS[k].name} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink">
+              <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
+              {herbs[k] ?? 0}
+            </span>
+          ))}
+        </span>
+      </div>
+
+      <AboutNote className="mt-1" label="Plot details">
         <PlotStatusList plots={plots} now={now} growTimeMult={growTimeMult} herbTerraceLevel={herbTerraceLevel} />
       </AboutNote>
     </Panel>

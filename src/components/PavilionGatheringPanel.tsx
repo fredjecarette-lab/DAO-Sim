@@ -336,7 +336,14 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
         </div>
 
         {/* Multi-speaker scene feed */}
-        <div ref={feedRef} className="smooth-scroll max-h-[52dvh] space-y-3 overflow-y-auto overscroll-contain p-3.5">
+        <div
+          ref={feedRef}
+          className="smooth-scroll max-h-[52dvh] space-y-3 overflow-y-auto overscroll-contain p-3.5"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 18px)",
+            maskImage: "linear-gradient(to bottom, transparent 0, #000 18px)",
+          }}
+        >
           {gathering.turns.map((turn) => (
             <div key={turn.id} className="anim-stagger space-y-2.5">
               {turn.playerLine && (

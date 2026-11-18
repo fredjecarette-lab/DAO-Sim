@@ -263,11 +263,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         </div>
 
         <Button
-          variant="primary"
+          variant={playerPower >= target.recommendedPower ? "primary" : "ghost"}
           block
           size="sm"
           className="mt-2.5"
-          disabled={Boolean(activeCombat)}
           onClick={() => setPrepTargetId(target.id)}
         >
           {conquered ? "Plan return campaign" : "Plan campaign"}
@@ -398,7 +397,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               );
             })()}
 
-            {subView === "raids" && !gameState.activeCampaign && (
+            {subView === "raids" && !gameState.activeCampaign && !activeCombat && (
               <>
                 {domainBonuses && domainBonuses.activeCount > 0 && (
                   <Panel padding="sm">
@@ -426,7 +425,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </>
             )}
 
-            {subView === "groves" && (
+            {subView === "groves" && !activeCombat && (
               <>
                 <ScrollHeader title="Secret groves" meta="Repeatable hunts" className="mb-0 mt-1" />
                 <Stagger className="space-y-3">
@@ -456,11 +455,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         size="sm"
                         block
                         className="mt-2.5"
-                        disabled={Boolean(activeCombat)}
                         data-tutorial={`grove-hunt-${grove.id}`}
                         onClick={() => onStartGroveCombat(grove.id)}
                       >
-                        {activeCombat ? "In battle" : "Hunt"}
+                        Hunt
                       </Button>
                     </Panel>
                   ))}

@@ -512,12 +512,12 @@ const MapControl: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>> = ({ c
   <button
     type="button"
     className={cx(
-      "pressable grid h-11 w-11 place-items-center rounded-full bg-[linear-gradient(#3b2a1e,#241a14)] text-[17px] font-bold leading-none text-[#f3e6c8] shadow-[0_0_0_1px_#d9b465,0_3px_8px_-2px_rgba(20,12,6,0.55)] disabled:opacity-40",
+      "pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-2 disabled:opacity-35 [&>*]:pointer-events-none",
       className
     )}
     {...rest}
   >
-    {children}
+    <span className="grid h-8 w-8 place-items-center rounded-full border border-ink/25 bg-paper-4/70">{children}</span>
   </button>
 );
 
@@ -532,7 +532,7 @@ const PlaqueSeal: React.FC<{ glyph: string; tone: "jade" | "gold"; pulse?: boole
     aria-label={label}
     role="img"
     className={cx(
-      "font-seal absolute -right-2 -top-2 grid h-[18px] w-[18px] place-items-center rounded-[3px] text-[12px] leading-none text-[#fff6e0] shadow-[0_0_0_1px_rgba(255,246,224,0.7),0_2px_4px_rgba(20,12,6,0.4)]",
+      "font-seal grid h-[18px] w-[18px] place-items-center rounded-[3px] text-[12px] leading-none text-[#fff6e0] shadow-[0_0_0_1px_rgba(255,246,224,0.7),0_2px_4px_rgba(20,12,6,0.4)]",
       tone === "jade" ? "bg-jade" : "bg-gold"
     )}
     animate={pulse ? { scale: [1, 1.14, 1] } : undefined}
@@ -562,9 +562,11 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
   const strollingCompanions = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, 6);
 
   return (
+    <div>
     <div
       ref={ref}
       {...handlers}
+      data-sect-map=""
       className="relative aspect-[1000/780] w-full select-none overflow-hidden"
       style={{ background: theme.skyTop, touchAction: zoomed ? "none" : "pan-y" }}
     >
@@ -737,15 +739,32 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
               }`}
               className="group absolute z-20 flex min-h-[48px] min-w-[56px] -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
-              <BuildingVectorIcon
-                buildingId={b.id}
-                roofAccent={theme.roofAccent}
-                dimmed={!usable}
-                className={cx(
-                  "h-10 w-10 drop-shadow-[0_3px_3px_rgba(30,20,10,0.3)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95 sm:h-13 sm:w-13",
-                  !usable && "grayscale-[0.6]"
+              <span className="relative block">
+                <BuildingVectorIcon
+                  buildingId={b.id}
+                  roofAccent={theme.roofAccent}
+                  dimmed={!usable}
+                  className={cx(
+                    "h-10 w-10 drop-shadow-[0_3px_3px_rgba(30,20,10,0.3)] transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95 sm:h-13 sm:w-13",
+                    !usable && "grayscale-[0.6]"
+                  )}
+                />
+                <span className="absolute -right-2.5 -top-1" style={{ transform: `scale(${plaqueScale})`, transition }}>
+                  {constructing ? (
+                    <PlaqueSeal glyph="工" tone="gold" label="Restoring" />
+                  ) : affordable ? (
+                    <PlaqueSeal glyph="升" tone="jade" pulse label="Upgrade available" />
+                  ) : null}
+                </span>
+                {visitors > 0 && (
+                  <span
+                    className="absolute -left-2.5 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold tabular-nums text-white shadow-[0_0_0_1px_rgba(255,246,224,0.8)]"
+                    style={{ transform: `scale(${plaqueScale})`, transition }}
+                  >
+                    {visitors > 99 ? "99+" : visitors}
+                  </span>
                 )}
-              />
+              </span>
               <span
                 className="-mt-1 block"
                 style={{ transform: `scale(${plaqueScale})`, transformOrigin: "top center", transition }}
@@ -780,16 +799,6 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                       </>
                     )}
                   </span>
-                  {constructing ? (
-                    <PlaqueSeal glyph="工" tone="gold" label="Restoring" />
-                  ) : affordable ? (
-                    <PlaqueSeal glyph="升" tone="jade" pulse label="Upgrade available" />
-                  ) : null}
-                  {visitors > 0 && (
-                    <span className="absolute -left-2 -top-2 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold tabular-nums text-white shadow-[0_0_0_1px_rgba(255,246,224,0.8)]">
-                      {visitors > 99 ? "99+" : visitors}
-                    </span>
-                  )}
                 </span>
               </span>
             </button>
@@ -797,47 +806,42 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
         })}
       </div>
 
-      {/* Controls (outside the zoomed layer) */}
-      {onOpenStyle && (
-        <button
-          type="button"
-          onClick={onOpenStyle}
-          className="pressable absolute left-2 top-2 z-30 flex min-h-[44px] items-center px-0.5"
-          aria-label="Sect style"
-        >
-          <span className="flex h-8 items-center gap-1.5 rounded-full bg-[linear-gradient(#3b2a1e,#241a14)] px-3 text-[12px] font-semibold text-[#f3e6c8] shadow-[0_0_0_1px_#d9b465,0_3px_8px_-2px_rgba(20,12,6,0.55)]">
-            <span
-              aria-hidden="true"
-              className="h-3 w-3 rounded-full ring-1 ring-[#f3e6c8]/60"
-              style={{ background: `linear-gradient(135deg, ${theme.skyTop} 0 45%, ${theme.roofAccent} 45% 100%)` }}
-            />
-            Style
-          </span>
-        </button>
-      )}
-      <div className="absolute bottom-2 right-2 z-30 flex flex-col gap-1.5">
-        <MapControl aria-label="Zoom in" onClick={zoomIn} disabled={view.s >= MAX_ZOOM - 0.01}>
-          <InkIcon name="plus" size={18} />
-        </MapControl>
+    </div>
+
+      {/* Toolbar under the painting: style, hint, zoom */}
+      <div className="flex items-center gap-1.5 px-2 py-0.5">
+        {onOpenStyle && (
+          <button
+            type="button"
+            onClick={onOpenStyle}
+            aria-label="Sect style"
+            className="pressable flex min-h-[44px] shrink-0 items-center px-1"
+          >
+            <span className="flex h-8 items-center gap-1.5 rounded-full border border-ink/25 bg-paper-4/70 px-2.5 text-[12px] font-semibold text-ink-2">
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-3.5 rounded-full ring-1 ring-ink/25"
+                style={{ background: `linear-gradient(135deg, ${theme.skyTop} 0 45%, ${theme.roofAccent} 45% 100%)` }}
+              />
+              Style
+            </span>
+          </button>
+        )}
+        <span className="min-w-0 flex-1 truncate text-center text-[11px] text-ink-3">
+          {zoomed ? "Drag to look around" : "Pinch or + to zoom"}
+        </span>
+        {zoomed && (
+          <MapControl aria-label="Fit map" onClick={reset}>
+            <InkIcon name="replay" size={16} />
+          </MapControl>
+        )}
         <MapControl aria-label="Zoom out" onClick={zoomOut} disabled={!zoomed}>
-          <span aria-hidden="true" className="block h-[2px] w-3.5 rounded-full bg-current" />
+          <span aria-hidden="true" className="block h-[2px] w-3 rounded-full bg-current" />
+        </MapControl>
+        <MapControl aria-label="Zoom in" onClick={zoomIn} disabled={view.s >= MAX_ZOOM - 0.01}>
+          <InkIcon name="plus" size={16} />
         </MapControl>
       </div>
-      {zoomed ? (
-        <button
-          type="button"
-          onClick={reset}
-          className="pressable absolute bottom-2 left-2 z-30 flex min-h-[44px] items-center px-0.5"
-        >
-          <span className="flex h-8 items-center gap-1 rounded-full bg-[#241a14]/80 px-3 text-[11.5px] font-semibold text-[#f3e6c8]">
-            <InkIcon name="replay" size={13} /> Fit map
-          </span>
-        </button>
-      ) : (
-        <span className="pointer-events-none absolute bottom-3 left-3 z-30 rounded-full bg-[#241a14]/55 px-2.5 py-1 text-[10.5px] font-medium text-[#f3e6c8]/90">
-          Pinch or + to zoom
-        </span>
-      )}
     </div>
   );
 };

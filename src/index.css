@@ -37,7 +37,9 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
   /* Rice-paper fibre noise (rasterised once, tiled). */
-  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .24  0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .24  0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  /* Soft ink-wash clouds (large tiled turbulence), like mist in a shan-shui painting. */
+  --ink-mist: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='720' height='720'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .27  0 0 0 0 .28  0 0 0 0 .32  0 0 0 -1.6 1.05'/></filter><rect width='100%25' height='100%25' filter='url(%23m)' opacity='.5'/></svg>");
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */
   --stardust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23c9a85a'><circle cx='12' cy='20' r='.9' opacity='.55'/><circle cx='70' cy='44' r='.6' opacity='.45'/><circle cx='131' cy='15' r='1.1' opacity='.5'/><circle cx='160' cy='92' r='.7' opacity='.4'/><circle cx='96' cy='120' r='.9' opacity='.5'/><circle cx='34' cy='150' r='.6' opacity='.45'/><circle cx='142' cy='160' r='.8' opacity='.35'/><circle cx='52' cy='86' r='.5' opacity='.4'/></g></svg>");
   /* Hand-brushed underline used by ScrollHeader. */
@@ -82,12 +84,18 @@
     min-height: 100dvh;
     overflow-x: hidden;
     background-color: var(--paper);
-    /* White rice paper, faint gold stardust and a cool ink mist at the edges. */
+    /* Textured rice paper in a misty ink-wash painting: fibre, drifting grey clouds,
+       faint gold stardust and darker ink at the edges (like the dragon painting). */
     background-image:
       var(--paper-noise),
       var(--stardust),
-      radial-gradient(120% 60% at 50% 0%, #fbfaf6 0%, var(--paper) 55%, #dcdad3 100%);
-    background-attachment: scroll, scroll, fixed;
+      var(--ink-mist),
+      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.24) 0%, rgba(110, 114, 126, 0) 70%),
+      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.22) 0%, rgba(100, 104, 116, 0) 70%),
+      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(36, 38, 48, 0.28) 100%),
+      linear-gradient(180deg, #e9e8e3 0%, #f4f2ec 30%, var(--paper) 70%, #dcdad3 100%);
+    background-size: 240px 240px, 180px 180px, 720px 720px, auto, auto, auto, auto;
+    background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
@@ -124,7 +132,8 @@
 /* Paper card with a gold inner thread (the ONLY card style: see ui/Panel). */
 .ui-panel {
   position: relative;
-  background: linear-gradient(var(--paper-2), #efede6);
+  /* Rice paper with visible fibre and a faint grey wash toward the bottom. */
+  background: var(--paper-noise), linear-gradient(var(--paper-2), #eeece5);
   border-radius: 8px;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.7) inset,
@@ -148,11 +157,15 @@
 
 /* Brush stroke after a section title. */
 .ui-brush::after {
+  /* A small gold diamond and a hairline that fades out (quiet, clean section divider). */
   content: "";
   flex: 1;
-  min-width: 24px;
-  height: 8px;
-  background: var(--brush-line) center / 100% 100% no-repeat;
+  min-width: 16px;
+  max-width: 120px;
+  height: 6px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><rect x='1.5' y='1.5' width='3' height='3' transform='rotate(45 3 3)' fill='%23b8954a'/></svg>") left center / 6px 6px no-repeat,
+    linear-gradient(90deg, rgba(184, 149, 74, 0.6), rgba(184, 149, 74, 0)) 9px center / calc(100% - 9px) 1px no-repeat;
 }
 
 /* Wooden-roller story scroll. */

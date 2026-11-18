@@ -1,3 +1,4 @@
+import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
 import {
   CROPS,
   PILLS,
@@ -536,6 +537,10 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   for (const realmTarget of REALM_TARGETS) {
     const status = state.realmStatus?.[realmTarget.id];
     const ruler = state.companions.find((c) => c.id === realmTarget.linkedCompanionId);
+    const court = getDomainCourt(realmTarget.id);
+    const courtP = courtProgress(state, realmTarget.id);
+    const courtStage = domainStage(state, realmTarget.id);
+    const chronicle = court ? court.news.filter((n) => courtP.newsRead.includes(n.id)) : [];
     entries.push({
       id: `world_realm_${realmTarget.id}`,
       category: "world",
@@ -549,12 +554,28 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: true,
       unlockHint: "Known across the Nine Provinces",
       summary: realmTarget.desc,
-      loreText: `${realmTarget.miniStory}\n\nWhether you Ally with ${
-        ruler?.name ?? realmTarget.rulerName
-      }, win her trust as a better player than Heaven, or burn the domain for its spoils shapes what flows back to Cloudpeak, and what becomes of the luck its hero leaves behind.`,
+      loreText: [
+        realmTarget.miniStory,
+        court ? `${court.courtName}. ${court.courtDesc}` : "",
+        `Whether you Ally with ${
+          ruler?.name ?? realmTarget.rulerName
+        }, win her trust as a better player than Heaven, or burn the domain for its spoils shapes what flows back to Cloudpeak, and what becomes of the luck its hero leaves behind.`,
+        chronicle.length > 0
+          ? `Chronicle of the realm, as heard at her court:\n${chronicle.map((n) => `· ${n.title}: ${n.text}`).join("\n")}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
       traitsOrSpecs: [
         `Domain Sovereign: ${ruler?.name ?? realmTarget.rulerName}`,
         `Current Allegiance: ${status ? status.toUpperCase() : "Unconquered"}`,
+        ...(court
+          ? [
+              `Her court: ${court.courtName}`,
+              `Your bond: ${courtStage ? DOMAIN_STAGE_LABEL[courtStage] : "not yet aligned"}${courtP.wed ? ` · you rule as ${court.playerTitle}` : ""}`,
+              `Court visits: ${courtP.visits} · Chronicle ${courtP.newsRead.length}/${court.news.length}`,
+            ]
+          : []),
         `Tribute Pact: ${realmTarget.domainBenefitDesc ?? `+${realmTarget.tributePerSec} Stones/s`}`,
       ],
       spoilsOrEffects: `${realmTarget.domainBenefitDesc ?? "Domain Tribute"} · +${realmTarget.rewardStones.toLocaleString()} Conquest Stones`,

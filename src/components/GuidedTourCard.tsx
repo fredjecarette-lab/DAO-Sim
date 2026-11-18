@@ -37,9 +37,9 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
     {
       num: 1,
       scrollLabel: "Scroll I",
-      mentor: "Elder Shen Lian",
+      mentor: "Fate Sight",
       title: "Cultivate Qi & Reach Your First Breakthrough",
-      storyHint: "“Sit beneath the stone vault, gather the morning mist, and shatter your mortal shell.”",
+      storyHint: "“This body is mortal and weak. Gather the mist, break its shackle, and the Script will start to notice you.”",
       whyItMatters:
         "Meditating fills your Qi bar. Breaking through raises your Realm, Base Power, and awards +2 Dao Insight for your Skill Tree.",
       actionLabel: "Meditate in Abode",
@@ -51,9 +51,9 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
     {
       num: 2,
       scrollLabel: "Scroll II",
-      mentor: "Elder Gu Qingcheng",
+      mentor: "Fate Sight",
       title: "Construct Your Sect & Start Gathering",
-      storyHint: "“An empty mountain cannot shelter immortals—raise the halls and draw seekers to the gate.”",
+      storyHint: "“Cloudpeak burned once because you defied Heaven. Raise its halls again—people will climb to a lit gate.”",
       whyItMatters:
         "Sect buildings generate passive Spirit Stones/sec and draw Gate Visitors. Gathering mines Ore & Wood—even while offline.",
       actionLabel: "Open Sect Map",
@@ -68,9 +68,9 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
     {
       num: 3,
       scrollLabel: "Scroll III",
-      mentor: "Master Yan Ming",
+      mentor: "Fate Sight",
       title: "Brew a Pill or Forge Your First Weapon",
-      storyHint: "“Every legend relies on furnace and cauldron—temper steel for the ridge and pills for your meridian.”",
+      storyHint: "“Your first life carried a sword the Heavens feared. Start with a cauldron and an anvil.”",
       whyItMatters:
         "Pills heal you in battle and raise Companion Affection. Forged Weapons & Armor permanently raise your Combat Power.",
       actionLabel: "Visit Artifact Forge",
@@ -87,7 +87,7 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
       scrollLabel: "Scroll IV",
       mentor: "Lin Yue",
       title: "Recruit a Companion & Battle a Secret Grove",
-      storyHint: "“The wilds test more than posture—bring a sworn ally and prove Cloudpeak's blade.”",
+      storyHint: "“I can set bones afterwards. Just… take someone with you into the groves, Sovereign.”",
       whyItMatters:
         "Recruited allies fight alongside you in real-time Auto-Battle and unlock personal stories. Groves drop rare forging materials.",
       actionLabel: "Enter Battle Arena",

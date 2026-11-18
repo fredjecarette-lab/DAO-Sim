@@ -5,7 +5,6 @@ import {
   EncounterChoice,
   GameState,
   MainStoryBeatDef,
-  MainStoryChapterDef,
   StoryDispatchEvent,
 } from "../types/game";
 import { getIdleSkillLevel } from "./craftingData";
@@ -13,751 +12,8 @@ import { getCompanionPack } from "./companions";
 import { layerOf } from "./cultivation/layers";
 import { levelForXp } from "./skills/xp";
 
-export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
-  {
-    id: "ch1_awakening",
-    chapterNum: 1,
-    title: "Chapter I · The Reincarnated Sovereign's Ruined Sect",
-    realmTheme: "Mortal Body · Reclaiming Forgotten Cloudpeak",
-    unlockSummary: "Unlocks first Gate Companions, Ruined Hall Restoration, and Hall Masters",
-    beats: [
-      {
-        id: "ch1_b1",
-        title: "Soul Return in the Mossy Ruins",
-        narrator:
-          "Wandering in a newly reincarnated mortal vessel, you discover the shattered gates and collapsed pavilions of ancient Cloudpeak Sect. Beneath the cracked flagstones, a dormant Spirit Vein still hums in recognition of your past-life Dao.",
-        objectiveLabel: "Meditate 5 times inside your ruined Cave Abode",
-        objectiveType: "meditates",
-        target: 5,
-        rewardInsight: 1,
-        rewardStones: 40,
-        rewardSeeds: { grass: 2 },
-      },
-      {
-        id: "ch1_b2",
-        title: "Clearing the Ruined Herb Terrace",
-        narrator:
-          "Even a reincarnated Sovereign cannot restore ten ruined halls on empty pockets. Clear the weeds from the collapsed Mystic Herb Terrace on the Sect Map and harvest your first spirit herbs.",
-        objectiveLabel: "Restore Mystic Herb Terrace Lv.1 & Harvest 2 Herbs",
-        objectiveType: "harvested",
-        target: 2,
-        rewardInsight: 1,
-        rewardStones: 55,
-        rewardResources: { copper_ore: 12, spirit_bamboo: 10 },
-      },
-      {
-        id: "ch1_b3",
-        title: "First Hall Masters at the Broken Gate",
-        narrator:
-          "To restore the sect's ruined halls back to their former glory under your name, you need capable companions running each hall. Lin Yue and Ye Wan'er arrive at the broken mountain arch—ready to be asked kindly or ordered by Sovereign decree.",
-        objectiveLabel: "Recruit 1 Companion from Gate Visitors to serve as a Hall Master",
-        objectiveType: "recruited",
-        target: 1,
-        rewardInsight: 1,
-        rewardStones: 80,
-        rewardPills: { qiPill: 1 },
-        choices: [
-          {
-            label: "[Immortal] Ask companions kindly to help rebuild Cloudpeak in harmony",
-            type: "right",
-            r: 8,
-            d: 0,
-            fame: 10,
-            setFlag: "vowed_orthodox_pillar",
-            outcomeText:
-              "Disciples and heroines alike pledge their hearts to help restore your ancient halls.",
-          },
-          {
-            label: "[Fated Villain] Smile warmly while binding Hall Masters to your decree",
-            type: "demon",
-            r: 3,
-            d: 8,
-            infamy: 8,
-            influence: 8,
-            setFlag: "embraced_fated_villain",
-            outcomeText:
-              "Ye Wan'er laughs behind her silk fan as you turn the ruined sect into a gilded web.",
-          },
-          {
-            label: "[Pragmatic] Assign each hall strictly by aptitude and Spirit Stone yield",
-            type: "neutral",
-            r: 4,
-            d: 3,
-            fame: 4,
-            outcomeText:
-              "Every ruined hall is matched to its sharpest overseer as Cloudpeak rises brick by brick.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch2_anvil_cauldron",
-    chapterNum: 2,
-    title: "Chapter II · Restoring the Workshops of Old",
-    realmTheme: "Qi Condensation I · Hall Masters & Reconstruction",
-    unlockSummary: "Unlocks Artifact Forging, Scroll Scribing & First Realm Ascension",
-    beats: [
-      {
-        id: "ch2_b1",
-        title: "Relighting the Collapsed Forge",
-        narrator:
-          "Assign a companion Hall Master to oversee the ruined Celestial Artifact Forge, clear the cold slag, and hammer out your first true spirit weapon.",
-        objectiveLabel: "Forge 1 Artifact in the Celestial Artifact Forge",
-        objectiveType: "forged",
-        target: 1,
-        rewardInsight: 1,
-        rewardStones: 75,
-        rewardResources: { spirit_ink: 8, beast_hide: 8 },
-      },
-      {
-        id: "ch2_b2",
-        title: "Unsealing the Talisman Pavilion",
-        narrator:
-          "Appoint an overseer to restore the Scribe & Talisman Pavilion and pen your first combat or utility talisman.",
-        objectiveLabel: "Scribe 1 Scroll or Talisman",
-        objectiveType: "scribed",
-        target: 1,
-        rewardInsight: 1,
-        rewardStones: 90,
-        rewardScrolls: { shieldTalisman: 1 },
-      },
-      {
-        id: "ch2_b3",
-        title: "Shattering the Mortal Vessel",
-        narrator:
-          "Ambient Qi circles your dantian like a coiled dragon. Break into Qi Condensation I—just as Lin Feng arrives outside the hall claiming you stole outer-sect resources.",
-        objectiveLabel: "Break through to Qi Condensation I",
-        objectiveType: "realm",
-        target: 1,
-        rewardInsight: 2,
-        rewardStones: 130,
-        rewardSeeds: { lotus: 1 },
-        choices: [
-          {
-            label: "[Immortal] Best Lin Feng cleanly in front of the watching elders",
-            type: "right",
-            r: 10,
-            d: 0,
-            fame: 12,
-            setFlag: "spared_lin_feng",
-            outcomeText:
-              "Your restrained sword aura leaves Lin Feng speechless while elders nod in approval.",
-          },
-          {
-            label: "[Fated Villain] Plant stolen treasury slips in his sleeve & weep for him",
-            type: "demon",
-            r: 3,
-            d: 12,
-            fame: 6,
-            infamy: 10,
-            influence: 10,
-            setFlag: "framed_lin_feng",
-            outcomeText:
-              "Elders praise your 'mercy' as Lin Feng is dragged away cursing your innocent smile.",
-          },
-          {
-            label: "[Neutral] Buy off the hall steward & walk away undisturbed",
-            type: "neutral",
-            r: 3,
-            d: 4,
-            influence: 6,
-            outcomeText:
-              "A quiet bribe settles the hall before tea even cools.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch3_inner_courtyard",
-    chapterNum: 3,
-    title: "Chapter III · Lanterns & Mist Border",
-    realmTheme: "Qi Condensation II · Companionship & First Expedition",
-    unlockSummary: "Unlocks Inner Pavilion Gatherings, Secret Groves & Azure Mist Valley",
-    beats: [
-      {
-        id: "ch3_b1",
-        title: "Confidences After Dusk",
-        narrator:
-          "True power in the Nine Provinces binds hearts as tightly as blades. Step into your companions' chambers for private Fullscreen audiences.",
-        objectiveLabel: "Hold 3 Companion Conversations (Talk Fullscreen)",
-        objectiveType: "chats",
-        target: 3,
-        rewardInsight: 1,
-        rewardStones: 110,
-        rewardPills: { lotusIncense: 1 },
-      },
-      {
-        id: "ch3_b2",
-        title: "Mist Over Azure Valley",
-        narrator:
-          "Across the border, arrogant bandit-disciples besiege Fairy Yun Xi's misted terraces. Form your expedition party and resolve the crisis in Azure Mist Valley.",
-        objectiveLabel: "Ally, Dominate, or Plunder 1 Realm",
-        objectiveType: "conquered",
-        target: 1,
-        rewardInsight: 2,
-        rewardStones: 165,
-        rewardResources: { cold_iron: 12, beast_core: 4 },
-      },
-      {
-        id: "ch3_b3",
-        title: "Lanterns of the Crimson-Jade Pavilion",
-        narrator:
-          "With your first valley secured, raise the Crimson-Jade Inner Pavilion and deepen your bond with a favored companion.",
-        objectiveLabel: "Build Inner Pavilion Lv.1 & Reach 35 Affection with a Companion",
-        objectiveType: "affection",
-        target: 35,
-        rewardInsight: 2,
-        rewardStones: 150,
-        choices: [
-          {
-            label: "[Immortal] Promise harmony & equal respect across your inner court",
-            type: "right",
-            r: 8,
-            d: 0,
-            fame: 10,
-            setFlag: "secret_pavilion_pact",
-            outcomeText:
-              "Lantern light warms the courtyard; even rivals lower their blades for tonight.",
-          },
-          {
-            label: "[Fated Villain] Let your companions vie sweetly for your sole favor",
-            type: "demon",
-            r: 2,
-            d: 10,
-            influence: 10,
-            setFlag: "secret_pavilion_pact",
-            outcomeText:
-              "Sharp glances and silk whispers turn every evening tea into intoxicating intrigue.",
-          },
-          {
-            label: "[Neutral] Keep private rooms strictly separate & peaceful",
-            type: "neutral",
-            r: 4,
-            d: 2,
-            outcomeText:
-              "Quiet discipline keeps pavilion quarrels mild and productivity high.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch4_crimson_gorge",
-    chapterNum: 4,
-    title: "Chapter IV · Crimson Gorge & Secret Groves",
-    realmTheme: "Qi Condensation III · Forge & Gorge Intrigue",
-    unlockSummary: "Unlocks Tier 2 Recipes, Secret Grove Farming & Crimson Lotus Gorge",
-    beats: [
-      {
-        id: "ch4_b1",
-        title: "Treasures Beneath the Bamboo Grotto",
-        narrator:
-          "Sect scouts report shifting mist inside the repeatable Secret Groves. Raid the grottos for Cold Iron, Spirit Ink, and ancient gear drops.",
-        objectiveLabel: "Clear 2 Secret Grove Expeditions",
-        objectiveType: "groves",
-        target: 2,
-        rewardInsight: 1,
-        rewardStones: 185,
-        rewardResources: { starsteel: 8, spirit_quartz: 8 },
-      },
-      {
-        id: "ch4_b2",
-        title: "Heat of the Nine-Tripod Flame",
-        narrator:
-          "Upgrading your Alchemy Hall and refining potent elixirs prepares both your body and your allies for deeper tribulations.",
-        objectiveLabel: "Brew 4 Alchemy Pills & Reach Gathering Skill Lv.3",
-        objectiveType: "brewed",
-        target: 4,
-        rewardInsight: 1,
-        rewardStones: 210,
-        rewardHerbs: { orchid: 2, lotus: 2 },
-      },
-      {
-        id: "ch4_b3",
-        title: "Crimson Lotus Gorge",
-        narrator:
-          "Blood-Moon elders threaten Demoness Chi Lian's hot-spring gorge. Ascend to Qi Condensation III and bend Crimson Lotus Gorge to your will.",
-        objectiveLabel: "Reach Qi Condensation III & Resolve 2 Realms",
-        objectiveType: "conquered",
-        target: 2,
-        rewardInsight: 2,
-        rewardStones: 270,
-        choices: [
-          {
-            label: "[Immortal] Cleanse the gorge's blood-altars & protect its springs",
-            type: "right",
-            r: 12,
-            d: 0,
-            fame: 16,
-            outcomeText:
-              "Even Chi Lian admits your righteous banner carries an unexpected warmth.",
-          },
-          {
-            label: "[Fated Villain] Claim Chi Lian's gorge throne over hot-spring wine",
-            type: "demon",
-            r: 2,
-            d: 14,
-            infamy: 12,
-            influence: 14,
-            outcomeText:
-              "Crimson silk wraps your wrist as Chi Lian kneels smiling beside the steam.",
-          },
-          {
-            label: "[Neutral] Secure exclusive herb tribute from the gorge guilds",
-            type: "neutral",
-            r: 5,
-            d: 5,
-            influence: 8,
-            outcomeText:
-              "Crates of Blood Orchids flow steadily toward your sect storehouse.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch5_foundation_sect",
-    chapterNum: 5,
-    title: "Chapter V · Pillar of Foundation",
-    realmTheme: "Foundation Establishment · Expanding the Roster",
-    unlockSummary: "Unlocks Elite Techniques, Tier 3 Artifacts & Jade Metropolis",
-    beats: [
-      {
-        id: "ch5_b1",
-        title: "A Banner Worth Following",
-        narrator:
-          "Word of Cloudpeak's workshops and warm inner pavilion spreads. Gather an active roster of skilled companions and equip them from your Forge.",
-        objectiveLabel: "Recruit 4 Active Sect Companions",
-        objectiveType: "recruited",
-        target: 4,
-        rewardInsight: 2,
-        rewardStones: 300,
-        rewardScrolls: { companionManual: 1 },
-      },
-      {
-        id: "ch5_b2",
-        title: "Shattering into Foundation",
-        narrator:
-          "Gaseous Qi condenses into liquid jade inside your dantian. Temper your meridians, swallow Breakthrough Elixirs if needed, and establish your Foundation.",
-        objectiveLabel: "Break through to Foundation Establishment",
-        objectiveType: "realm",
-        target: 4,
-        rewardInsight: 2,
-        rewardStones: 380,
-        rewardResources: { heaven_jade: 8, runic_sand: 10 },
-      },
-      {
-        id: "ch5_b3",
-        title: "Vaults of Jade Metropolis",
-        narrator:
-          "Princess Feng Zhi's gilded spires control half the merchant guilds. Resolve Jade Merchant City and weave your influence through its auction houses.",
-        objectiveLabel: "Resolve 3 Realms & Reach 550 Party Power",
-        objectiveType: "power",
-        target: 550,
-        rewardInsight: 2,
-        rewardStones: 450,
-        choices: [
-          {
-            label: "[Immortal] Expose the crooked guild magistrates before Princess Feng Zhi",
-            type: "right",
-            r: 14,
-            d: 0,
-            fame: 20,
-            setFlag: "pill_vault_monopoly",
-            outcomeText:
-              "Honest merchant houses flock beneath Cloudpeak's golden seal.",
-          },
-          {
-            label: "[Fated Villain] Buy the auction houses' debts & whisper in Feng Zhi's ear",
-            type: "demon",
-            r: 4,
-            d: 14,
-            influence: 18,
-            setFlag: "pill_vault_monopoly",
-            outcomeText:
-              "Every caravan stamp in Jade Metropolis now answers first to your Shadow Hall.",
-          },
-          {
-            label: "[Neutral] Take a silent 30% trade cut & depart cleanly",
-            type: "neutral",
-            r: 5,
-            d: 5,
-            outcomeText:
-              "Carriages of Spirit Stones roll smoothly up Cloudpeak Mountain.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch6_golden_core",
-    chapterNum: 6,
-    title: "Chapter VI · Sanctuary & Golden Core",
-    realmTheme: "Golden Core · Masterwork Crafting & Emerald Borders",
-    unlockSummary: "Unlocks Tier 4 Forging, Upper Realms & Golden Core Authority",
-    beats: [
-      {
-        id: "ch6_b1",
-        title: "Masterwork Upon the Celestial Anvil",
-        narrator:
-          "Rival patriarchs wield Earth-grade blades. Temper your smithing skill, gather high-tier cores, and forge an arsenal worthy of a Golden Core master.",
-        objectiveLabel: "Forge 5 Artifacts & Reach Artifact Forge Lv.2+",
-        objectiveType: "forged",
-        target: 5,
-        rewardInsight: 2,
-        rewardStones: 520,
-        rewardResources: { dragon_scale: 6, thunder_wood: 8 },
-      },
-      {
-        id: "ch6_b2",
-        title: "The Emerald Bamboo Accord",
-        narrator:
-          "March into Emerald Bamboo Sanctuary to aid Matron Xuan Ji—or bend the ancient formation valleys under your command.",
-        objectiveLabel: "Resolve 4 Realms Across the Nine Provinces",
-        objectiveType: "conquered",
-        target: 4,
-        rewardInsight: 2,
-        rewardStones: 620,
-        rewardPills: { tribulationPill: 1 },
-      },
-      {
-        id: "ch6_b3",
-        title: "Condensing the Golden Core",
-        narrator:
-          "Thunder clouds gather above Cloudpeak as your liquid Qi spins into an immortal golden sphere.",
-        objectiveLabel: "Break through to Golden Core",
-        objectiveType: "realm",
-        target: 5,
-        rewardInsight: 3,
-        rewardStones: 760,
-        choices: [
-          {
-            label: "[Immortal] Scatter the lightning tribulation with pure sword clarity",
-            type: "right",
-            r: 16,
-            d: 0,
-            fame: 24,
-            outcomeText:
-              "Nine-colored clouds part into dawn; your Golden Core hums without blemish.",
-          },
-          {
-            label: "[Fated Villain] Swallow the tribulation lightning to temper a Tyrant Core",
-            type: "demon",
-            r: 4,
-            d: 18,
-            infamy: 18,
-            influence: 14,
-            outcomeText:
-              "Violet sparks dance along your obsidian cloak as elders bow in awe and dread.",
-          },
-          {
-            label: "[Neutral] Channel the storm smoothly into your Spirit Veins",
-            type: "neutral",
-            r: 6,
-            d: 6,
-            outcomeText:
-              "A balanced, unshakable Golden Core settles inside your dantian.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch7_glacial_ashen",
-    chapterNum: 7,
-    title: "Chapter VII · Frostveil & Ashen War",
-    realmTheme: "Nascent Soul · Twin Frontiers of Ice & Flame",
-    unlockSummary: "Unlocks Nascent Soul Sovereignty & War-Queen / Snow-Queen Bonds",
-    beats: [
-      {
-        id: "ch7_b1",
-        title: "Thawing the Frozen Crown",
-        narrator:
-          "Northern glaciers groan beneath ancient star-beasts. Break the siege of Frostveil Domain and decide Queen Leng Shuang's fate.",
-        objectiveLabel: "Resolve 5 Realms & Forge 7 Total Artifacts",
-        objectiveType: "conquered",
-        target: 5,
-        rewardInsight: 2,
-        rewardStones: 920,
-        rewardResources: { heaven_jade: 10, demon_core: 6 },
-      },
-      {
-        id: "ch7_b2",
-        title: "Volcanic War-Banners",
-        narrator:
-          "Raise your party's might with tempered gear, 3+ Vanguard slots via Dao Keystones, and favored companion weapons before confronting the Ashen Wastes.",
-        objectiveLabel: "Reach 1,600 Party Power",
-        objectiveType: "power",
-        target: 1600,
-        rewardInsight: 2,
-        rewardStones: 1100,
-        rewardScrolls: { lightningScroll: 2, bloodSeal: 2 },
-      },
-      {
-        id: "ch7_b3",
-        title: "Birth of the Nascent Soul",
-        narrator:
-          "Crack open your Golden Core to give birth to an immortal Nascent Soul—the threshold where mortals truly step out of destiny's cage.",
-        objectiveLabel: "Break through to Nascent Soul",
-        objectiveType: "realm",
-        target: 6,
-        rewardInsight: 3,
-        rewardStones: 1350,
-        choices: [
-          {
-            label: "[Immortal] Share your Nascent Soul enlightenment with your sect assembly",
-            type: "right",
-            r: 18,
-            d: 0,
-            fame: 30,
-            outcomeText:
-              "Companions and disciples alike break bottlenecks under your radiant aura.",
-          },
-          {
-            label: "[Fated Villain] Bind your Nascent Soul to the fates of Nine Provinces",
-            type: "demon",
-            r: 5,
-            d: 20,
-            infamy: 24,
-            influence: 20,
-            outcomeText:
-              "A phantom sovereign crown floats briefly behind your brow before vanishing.",
-          },
-          {
-            label: "[Neutral] Seal your soul aura silently to conceal your true depth",
-            type: "neutral",
-            r: 8,
-            d: 8,
-            outcomeText:
-              "Let rivals think you are weak until the instant your blade lands.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch8_abyss_heavens",
-    chapterNum: 8,
-    title: "Chapter VIII · Velvet Abyss & Upper Tribunal",
-    realmTheme: "Soul Transformation · Sovereigns Kneel",
-    unlockSummary: "Unlocks Soul Transformation, Samsara Awakening & Upper Court",
-    beats: [
-      {
-        id: "ch8_b1",
-        title: "Velvet Throne of the Abyss",
-        narrator:
-          "Empress Ye Mo's obsidian palace awaits an equal—or a master. Deepen a companion bond to 65+ Affection and assert your dominance over the deeper realms.",
-        objectiveLabel: "Reach 65 Affection with any Companion",
-        objectiveType: "affection",
-        target: 65,
-        rewardInsight: 2,
-        rewardStones: 1600,
-        rewardPills: { lotusIncense: 2 },
-      },
-      {
-        id: "ch8_b2",
-        title: "Breaking the Upper Citadel",
-        narrator:
-          "Patriarch Cang's heavenly tribunal looks down upon the lower provinces. Shatter his false decrees and claim the Upper Citadel's awe.",
-        objectiveLabel: "Resolve 7 Realms Across the Nine Provinces",
-        objectiveType: "conquered",
-        target: 7,
-        rewardInsight: 3,
-        rewardStones: 1950,
-        rewardResources: { immortal_wood: 8, void_essence: 6 },
-      },
-      {
-        id: "ch8_b3",
-        title: "Soul Transformation Horizon",
-        narrator:
-          "Your spirit detaches from flesh to command heaven-and-earth aura directly. Ascend to Soul Transformation (and unlock Samsara Reincarnation if desired!).",
-        objectiveLabel: "Break through to Soul Transformation",
-        objectiveType: "realm",
-        target: 7,
-        rewardInsight: 3,
-        rewardStones: 2300,
-        choices: [
-          {
-            label: "[Immortal] Reconstruct the Upper Court's broken covenant",
-            type: "right",
-            r: 22,
-            d: 0,
-            fame: 35,
-            outcomeText:
-              "Your sect name is carved upon the Jade Stele of the Upper Heavens.",
-          },
-          {
-            label: "[Fated Villain] Replace the old immortals while smiling in white robes",
-            type: "demon",
-            r: 6,
-            d: 24,
-            infamy: 30,
-            influence: 28,
-            outcomeText:
-              "Every Upper-Realm emissary now begs an audience at Cloudpeak's gate.",
-          },
-          {
-            label: "[Neutral] Stand aloof above both orthodox and demonic courts",
-            type: "neutral",
-            r: 10,
-            d: 10,
-            outcomeText:
-              "Sovereign independence—neither court dares summon you lightly.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch9_starfall_eclipse",
-    chapterNum: 9,
-    title: "Chapter IX · Starfall & Crimson Eclipse",
-    realmTheme: "Void Tribulation → Dao Sovereign",
-    unlockSummary: "Unlocks Immortal-Tier Forging & Apex Realm Conquests",
-    beats: [
-      {
-        id: "ch9_b1",
-        title: "Astrolabe of Starfall",
-        narrator:
-          "Star-Lord Xuan's stolen destiny halo trembles before your banner. Gather Immortal Timber & Void Essence, forge 10 Artifacts, and march into the stars.",
-        objectiveLabel: "Forge 10 Total Artifacts & Clear 5 Secret Groves",
-        objectiveType: "forged",
-        target: 10,
-        rewardInsight: 3,
-        rewardStones: 2800,
-        rewardResources: { void_essence: 10, dragon_scale: 10 },
-      },
-      {
-        id: "ch9_b2",
-        title: "Sovereign of All Nine Realms",
-        narrator:
-          "From Azure Mist to the Crimson Eclipse Abyss, bend the final frontiers into alliance or vassalage.",
-        objectiveLabel: "Resolve All 9 Realms in Expeditions",
-        objectiveType: "conquered",
-        target: 9,
-        rewardInsight: 3,
-        rewardStones: 3400,
-        rewardScrolls: { breakTalisman: 2 },
-      },
-      {
-        id: "ch9_b3",
-        title: "Ascension to Dao Sovereign",
-        narrator:
-          "Survive Void Tribulation and take your rightful throne as a Dao Sovereign.",
-        objectiveLabel: "Reach Dao Sovereign (Realm 10)",
-        objectiveType: "realm",
-        target: 9,
-        rewardInsight: 4,
-        rewardStones: 4200,
-        choices: [
-          {
-            label: "[Immortal] Crown your Dao with every loyal companion beside you",
-            type: "right",
-            r: 25,
-            d: 0,
-            fame: 45,
-            outcomeText:
-              "Starlight rains over Cloudpeak as your covenant echoes into eternity.",
-          },
-          {
-            label: "[Fated Villain] Declare your word the sole law of the Nine Provinces",
-            type: "demon",
-            r: 8,
-            d: 28,
-            infamy: 40,
-            influence: 40,
-            outcomeText:
-              "Old patriarchs kneel before dawn; your legend becomes inescapable fate.",
-          },
-          {
-            label: "[Neutral] Walk unburdened toward the Immortal Gate",
-            type: "neutral",
-            r: 12,
-            d: 12,
-            outcomeText:
-              "Nothing mortal remains capable of holding you back.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "ch10_eternal_monarch",
-    chapterNum: 10,
-    title: "Chapter X · Crown of the Eternal Dao",
-    realmTheme: "Mahayana → Eternal Dao Monarch",
-    unlockSummary: "Final Ascension & Eternal Samsara Legacy",
-    beats: [
-      {
-        id: "ch10_b1",
-        title: "The Unrivaled Host",
-        narrator:
-          "Temper your vanguard and artifacts until your combined Sect Power shakes the astral heavens.",
-        objectiveLabel: "Reach 8,500 Party Power",
-        objectiveType: "power",
-        target: 8500,
-        rewardInsight: 4,
-        rewardStones: 5500,
-      },
-      {
-        id: "ch10_b2",
-        title: "Crossing the Immortal Gate",
-        narrator:
-          "Shatter mortal samsara limits and refine an unblemished True Immortal vessel.",
-        objectiveLabel: "Reach True Immortal (Realm 13)",
-        objectiveType: "realm",
-        target: 12,
-        rewardInsight: 4,
-        rewardStones: 7200,
-      },
-      {
-        id: "ch10_b3",
-        title: "Eternal Dao Monarch",
-        narrator:
-          "At the summit of all realms, those who stood beside your lantern nights watch you step onto the eternal throne.",
-        objectiveLabel: "Reach Eternal Dao Monarch (Realm 14)",
-        objectiveType: "realm",
-        target: 13,
-        rewardInsight: 6,
-        rewardStones: 12000,
-        choices: [
-          {
-            label: "[Immortal] Ascend hand-in-hand with your beloved Dao Companions",
-            type: "right",
-            r: 40,
-            d: 0,
-            fame: 100,
-            setFlag: "eternal_dao_crowned",
-            outcomeText:
-              "Across ten thousand worlds, songs remember the Sovereign who ascended without abandoning a single vow.",
-          },
-          {
-            label: "[Fated Villain] Reclaim every Samsara cycle beneath your smiling shadow",
-            type: "demon",
-            r: 15,
-            d: 40,
-            infamy: 80,
-            influence: 80,
-            setFlag: "eternal_dao_crowned",
-            outcomeText:
-              "Fate itself kneels at your threshold, offering eternity on a velvet platter.",
-          },
-          {
-            label: "[Neutral] Transcend all cycles as the Silent Origin",
-            type: "neutral",
-            r: 20,
-            d: 20,
-            setFlag: "eternal_dao_crowned",
-            outcomeText:
-              "Clouds part forever; you stand timeless above the Nine Provinces.",
-          },
-        ],
-      },
-    ],
-  },
-];
+// The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
+export { MAIN_STORY_CHAPTERS } from "./mainStory";
 
 export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
   {
@@ -2576,37 +1832,75 @@ export const REALM_UNLOCK_ROADMAP: {
   {
     realmIndex: 1,
     title: "Qi Condensation I",
-    unlocks: "Azure Sword & Nine-Nether Techniques · Ye Wan'er & Su Qingxue Gate Arrivals · Crimson Marshal Wardrobe",
+    unlocks:
+      "Chapter II · The Exiled Genius · Azure Sword & Nine-Nether Techniques · Closed-door Seclusion · Spleen & Large Intestine Meridians · Crimson Marshal Wardrobe",
   },
   {
     realmIndex: 2,
     title: "Qi Condensation II",
-    unlocks: "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Traveling Comet Events",
+    unlocks:
+      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Traveling Comet Events · Small Intestine & Bladder Meridians",
   },
   {
     realmIndex: 3,
     title: "Qi Condensation III",
-    unlocks: "Myriad Illusion Sovereign Mask · Crimson Lotus Gorge Campaign · Tier 3 Gathering Nodes",
+    unlocks:
+      "Chapter III · Lotus and Lantern · Myriad Illusion Sovereign Mask · Crimson Lotus Gorge Campaign · Tier 3 Gathering Nodes · Kidney & Pericardium Meridians",
   },
   {
     realmIndex: 4,
     title: "Foundation Establishment",
-    unlocks: "Taiyi Dual-Harmony Method · Nine-Heavens Imperial Wardrobe · Tier 3–4 Forge & Scrolls",
+    unlocks:
+      "Chapters IV–V · The Golden Ledger · First Heart Demon at the threshold · Taiyi Dual-Harmony Method · Nine-Heavens Imperial Wardrobe · Tier 3–4 Forge & Scrolls · Conception & Governing Vessels",
   },
   {
     realmIndex: 5,
     title: "Golden Core",
-    unlocks: "Frostveil & Ashen Wastes Campaigns · Dragon Scale / Starsteel Mastery",
+    unlocks:
+      "Chapter VI · The Frost Crown · Golden Core grade · Frostveil & Ashen Wastes Campaigns · Dragon Scale / Starsteel Mastery · Liver Meridian",
   },
   {
     realmIndex: 6,
     title: "Nascent Soul",
-    unlocks: "Sovereign Title Evolution · Velvet Abyss & Upper Citadel Domains",
+    unlocks:
+      "Chapter VII · Ash and Iron · Sovereign Title Evolution · Velvet Abyss & Upper Citadel Domains · Thrusting & Girdle Vessels",
   },
   {
     realmIndex: 7,
     title: "Soul Transformation",
-    unlocks: "Samsara Reincarnation Cycle (Dao Marks Prestige) · Void Essence Gathering",
+    unlocks:
+      "Chapter VIII · The Velvet Throne · Samsara Reincarnation Cycle (Dao Marks Prestige) · Void Essence Gathering",
+  },
+  {
+    realmIndex: 8,
+    title: "Void Tribulation",
+    unlocks: "Chapter IX · The Upper Tribunal · A Heart Demon guards the breakthrough · Yin & Yang Linking Vessels",
+  },
+  {
+    realmIndex: 9,
+    title: "Dao Sovereign",
+    unlocks: "Chapter X · The Starfall Oracle · The truth of your erased past life",
+  },
+  {
+    realmIndex: 10,
+    title: "Mahayana Ascension",
+    unlocks:
+      "Chapter XI · Crimson Eclipse · A Heart Demon guards the breakthrough · Yin & Yang Heel Vessels (all 60 acupoints)",
+  },
+  {
+    realmIndex: 11,
+    title: "Half-Step Immortal",
+    unlocks: "The last mortal threshold · The Echoes of the Sons of Destiny gather",
+  },
+  {
+    realmIndex: 12,
+    title: "True Immortal",
+    unlocks: "Chapter XII · The Pen of Heaven · A Heart Demon guards the breakthrough · The library beyond the sky",
+  },
+  {
+    realmIndex: 13,
+    title: "Eternal Dao Monarch",
+    unlocks: "The final Heart Demon · Choose your ending · The final realm: its 9 layers are the endgame",
   },
 ];
 

@@ -571,6 +571,10 @@ export default function App() {
     game.realmStatus,
     game.inventoryGear.length,
     game.skillXp,
+    // Phase 8 story objectives: layers (qi), acupoints & heart demons (cultivation), flags.
+    game.qi,
+    game.cultivation,
+    game.storyFlags,
     economy.playerPower,
   ]);
 
@@ -2817,6 +2821,7 @@ export default function App() {
     const chosen =
       beat.choices && choiceIndex !== undefined ? beat.choices[choiceIndex] : undefined;
     if (beat.choices && !chosen) return;
+    const isChapterEnd = game.storyBeatIndex >= chapter.beats.length - 1;
 
     sound.breakthrough();
 
@@ -2903,7 +2908,7 @@ export default function App() {
       setPivotalScene({
         id: `story_${beat.id}_${Date.now()}`,
         kind: "breakthrough",
-        title: `${chapter.title} Complete`,
+        title: isChapterEnd ? `${chapter.title} Complete` : chapter.title,
         subtitle: beat.title,
         backdropUrl: SCENE_BACKDROPS.dragon,
         protagonistPortrait: protagonistPortraitUrl,
@@ -2913,7 +2918,9 @@ export default function App() {
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
           chosen.setFlag ? ` · Flag: ${getFlagDisplayName(chosen.setFlag)}` : ""
         }`,
-        sealText: `Chapter ${chapter.chapterNum} Complete`,
+        sealText: isChapterEnd
+          ? `Chapter ${chapter.chapterNum} Complete`
+          : `Chapter ${chapter.chapterNum} · Stage ${game.storyBeatIndex + 1}`,
       });
     }
   };

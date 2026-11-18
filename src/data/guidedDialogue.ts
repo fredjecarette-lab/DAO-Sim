@@ -11,8 +11,10 @@ import {
 import { getCompanionBondQuest } from "./storyQuests";
 import { COMPANION_TALKS, getCompanionPack } from "./companions";
 import type { CompanionTalk } from "../types/companionStory";
+import { MAIN_STORY_FLAG_META } from "./mainStory";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
+  ...MAIN_STORY_FLAG_META,
   framed_lin_feng: {
     label: "Framed the 'Chosen One'",
     desc: "You smiled like a saint while framing Lin Feng for sect theft—turning Cloudpeak elders to your side.",

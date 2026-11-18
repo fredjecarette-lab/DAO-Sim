@@ -134,8 +134,11 @@ export function useCompanionActions(
           if (c.id !== ev.actorId && c.id !== ev.targetId) return c;
           const isActor = c.id === ev.actorId;
           let nextInter = c.gender === "female" ? c.interRomance : undefined;
-          if (choice.breakInterRomance || !bothFemale) nextInter = undefined;
-          if (choice.deepenInterRomance && nextInter && bothFemale) {
+          // Only a scene between the two partners can break or deepen their romance.
+          const otherId = isActor ? ev.targetId : ev.actorId;
+          const withPartner = bothFemale && nextInter?.partnerId === otherId;
+          if (choice.breakInterRomance && withPartner) nextInter = undefined;
+          if (choice.deepenInterRomance && nextInter && withPartner) {
             nextInter = {
               ...nextInter,
               status: nextInter.status === "secret_crush" ? "courting" : "bonded",

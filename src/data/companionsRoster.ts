@@ -77,7 +77,8 @@ function applyStoryPack(c: Companion): Companion {
     spicyQuirk: p.spicyQuirk ?? c.spicyQuirk,
     likes: p.likes,
     dislikes: p.dislikes,
-    interRomance: c.gender === "female" ? p.interRomance ?? c.interRomance : undefined,
+    // The pack decides companion-to-companion romances (only the bible's pairs).
+    interRomance: c.gender === "female" ? p.interRomance : undefined,
     recruitSteps: p.recruitSteps ?? c.recruitSteps,
   };
 }
@@ -1215,7 +1216,7 @@ function baseCompanionRoster(): Companion[] {
     },
     {
       id: "fengling",
-      name: "Demoness Feng Ling",
+      name: "War-Queen Feng Ling",
       title: "Ashen Wastes War-Queen",
       sectRole: "Domain Warlord",
       gender: "female",

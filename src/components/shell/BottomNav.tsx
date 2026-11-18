@@ -36,7 +36,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             onClick={() => onSelect(item.id)}
             aria-current={active ? "page" : undefined}
             className={cx(
-              "relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
+              "pressable relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
               active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f3e6c8]"
             )}
           >

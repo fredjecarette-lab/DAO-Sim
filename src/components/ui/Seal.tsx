@@ -38,7 +38,7 @@ export const Seal: React.FC<SealProps> = ({
     aria-label={label}
     aria-hidden={label ? undefined : true}
     className={cx(
-      "font-seal inline-grid shrink-0 place-items-center rounded-[4px] leading-none shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]",
+      "font-seal relative inline-grid shrink-0 place-items-center rounded-[4px] leading-none shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]",
       TONE[tone],
       stamp && "anim-seal-stamp",
       className

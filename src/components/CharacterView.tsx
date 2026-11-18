@@ -19,7 +19,9 @@ import type {
 import { DAO_KEYSTONES, DAO_SKILLS, getInsightRefineCost } from "../data/skillsAndQuests";
 import { CITIES } from "../data/worldData";
 import { SkillTreeCanvas } from "./SkillTreeCanvas";
-import { Button, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, cx } from "./ui";
+import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
+
+const SUB_ORDER = ["hero", "bag", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
 import { BagTab } from "./character/BagTab";
 
@@ -103,6 +105,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           { id: "arts", label: "Arts" },
         ]}
       />
+      <FadeSwitch switchKey={subView} index={SUB_ORDER.indexOf(subView)}>
       {subView === "hero" && (
         <HeroTab
           game={game}
@@ -131,6 +134,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
       )}
       {subView === "skills" && <SkillsTab {...props} />}
       {subView === "arts" && <ArtsTab {...props} />}
+      </FadeSwitch>
     </div>
   );
 };
@@ -173,7 +177,7 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
       </Panel>
       <Panel>
         <ScrollHeader title="Keystones" meta={`${totalRanks} ranks invested`} />
-        <ul className="divide-y divide-[color:var(--hairline)]">
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {DAO_KEYSTONES.map((ks) => {
             const unlocked = totalRanks >= ks.reqRanks;
             return (
@@ -192,7 +196,7 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
               </li>
             );
           })}
-        </ul>
+        </Stagger>
       </Panel>
     </div>
   );
@@ -223,7 +227,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onTemp
 
       <Panel>
         <ScrollHeader title="Cultivation Arts" meta={`Archive Lv.${towerLevel}`} />
-        <ul className="divide-y divide-[color:var(--hairline)]">
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {TECHNIQUES.map((tech) => {
             const isActive = tech.id === game.activeTechniqueId;
             const cityName = tech.cityExclusive
@@ -293,7 +297,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onTemp
               </li>
             );
           })}
-        </ul>
+        </Stagger>
       </Panel>
     </div>
   );

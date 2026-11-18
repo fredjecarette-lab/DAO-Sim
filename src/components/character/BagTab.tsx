@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
 import {
@@ -21,7 +21,7 @@ import type {
   ScrollKey,
 } from "../../types/game";
 import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, FilterChips, Panel, ScrollHeader, Sheet, cx } from "../ui";
+import { Button, EmptyState, FilterChips, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
 import { SLOT_LABEL, gearStatLine, rarityColor, temperCost, wornByMap } from "./gear";
 
 type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls";
@@ -140,6 +140,10 @@ export const BagTab: React.FC<BagTabProps> = ({
   const shown = filter === "all" ? items : items.filter((i) => FILTER_OF[i.kind] === filter);
   const count = (f: Exclude<BagFilter, "all">) => items.filter((i) => FILTER_OF[i.kind] === f).length;
   const selected = items.find((i) => `${i.kind}:${i.key}` === selKey) ?? null;
+  // Keep showing the last item while the sheet animates closed.
+  const lastSelected = useRef<BagItem | null>(null);
+  if (selected) lastSelected.current = selected;
+  const sheetItem = selected ?? lastSelected.current;
   const companions = game.companions.filter((c) => c.recruited && !c.staysInDomain);
 
   const open = (i: BagItem) => {
@@ -370,7 +374,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           body="Harvest herbs, brew pills, gather materials and forge gear in your Sect."
         />
       ) : (
-        <ul className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5" data-bag-grid="">
+        <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
           {shown.map((it) => {
             const edge = it.kind === "gear" ? rarityColor(it.gear) : undefined;
             const isWorn = it.kind === "gear" && worn.has(it.gear.uid);
@@ -381,7 +385,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   onClick={() => open(it)}
                   data-bag-item={it.kind}
                   aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${isWorn ? ", equipped" : ""}`}
-                  className="block w-full text-center"
+                  className="pressable block w-full text-center"
                 >
                   <span
                     className={cx(
@@ -412,27 +416,27 @@ export const BagTab: React.FC<BagTabProps> = ({
               </li>
             );
           })}
-        </ul>
+        </Stagger>
       )}
     </Panel>
 
       <Sheet
         open={Boolean(selected)}
         onClose={close}
-        title={selected?.name ?? ""}
-        subtitle={selected ? kindLabel(selected) : undefined}
+        title={sheetItem?.name ?? ""}
+        subtitle={sheetItem ? kindLabel(sheetItem) : undefined}
         leading={
-          selected ? (
+          sheetItem ? (
             <DaoImg
-              src={selected.image}
+              src={sheetItem.image}
               alt=""
-              style={selected.kind === "pill" ? { filter: selected.filter } : undefined}
+              style={sheetItem.kind === "pill" ? { filter: sheetItem.filter } : undefined}
               className="h-12 w-12 shrink-0 rounded-lg border-[1.5px] object-cover"
             />
           ) : undefined
         }
       >
-        {selected && renderDetail(selected)}
+        {sheetItem && renderDetail(sheetItem)}
       </Sheet>
     </>
   );

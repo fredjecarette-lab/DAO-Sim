@@ -135,29 +135,27 @@ export const ActiveJobsStrip: React.FC<{
   const now = useNow(1000);
   if (jobs.length === 0) return null;
   return (
-    <section
-      aria-label="Work in progress"
-      className="dao-scroll-panel space-y-2 rounded-xl px-4 py-3"
-    >
+    <section aria-label="Work in progress" className="mb-3 space-y-1">
       {jobs.map((job) => {
         const pct = jobProgress(job, now) * 100;
         return (
           <button
             key={job.id}
             type="button"
+            data-tutorial={`jobstrip-${job.station}`}
             onClick={() => onOpen(job.station)}
-            className="flex w-full items-center gap-2 text-left"
+            className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(60,40,15,0.12)]"
           >
-            <span className="w-28 shrink-0 truncate text-[11px] font-semibold text-[#221d18]">
-              {job.startedAt > now ? `⏳ ${job.label}` : job.label}
+            <span className="w-[42%] shrink-0 truncate text-[12px] font-semibold text-ink">
+              {job.startedAt > now ? `Queued · ${job.label}` : job.label}
             </span>
-            <span className="dao-progress-track h-1.5 flex-1 overflow-hidden rounded-full">
+            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-2/15">
               <span
-                className="block h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#c98f29]"
+                className="block h-full rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold-2))] transition-[width] duration-700 ease-linear"
                 style={{ width: `${pct}%` }}
               />
             </span>
-            <span className="w-14 shrink-0 text-right font-mono text-[11px] tabular-nums text-[#5c5243]">
+            <span className="w-14 shrink-0 text-right text-[11.5px] tabular-nums text-ink-3">
               {formatDuration(job.endsAt - now)}
             </span>
           </button>

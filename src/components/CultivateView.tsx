@@ -3,7 +3,7 @@ import { Compass, Sparkles, Zap, Flame, MessageSquare } from "lucide-react";
 import { TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { CostumeDef, Encounter, GameState, Realm } from "../types/game";
-import { RibbonTabs } from "./ui";
+import { FadeSwitch, RibbonTabs } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -129,6 +129,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       />
       {header}
 
+      <FadeSwitch switchKey={subView} index={subView === "abode" ? 0 : 1}>
       {subView === "abode" && (
         <div className="anim-panel-enter space-y-5">
           {activeEvent && (
@@ -427,7 +428,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           onResolveEncounter={onResolveWalkEncounter}
         />
       )}
-
+      </FadeSwitch>
     </div>
   );
 };

@@ -24,7 +24,7 @@ const Row: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="flex min-h-[56px] w-full items-center gap-3 border-b border-[color:var(--hairline)] py-2 text-left last:border-b-0"
+    className="pressable flex min-h-[56px] w-full items-center gap-3 border-b border-[color:var(--hairline)] py-2 text-left last:border-b-0"
   >
     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-paper-4 text-ink-2">
       <InkIcon name={icon} size={21} />

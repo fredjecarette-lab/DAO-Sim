@@ -4,7 +4,7 @@ import { REALM_UNLOCK_ROADMAP } from "../../data/storyQuests";
 import type { GameState, JumpTarget, StoryDispatchEvent } from "../../types/game";
 import { ChroniclePanel } from "../ChroniclePanel";
 import { LoreArchiveView } from "../LoreArchiveView";
-import { Button, EmptyState, FullScreenPage, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal } from "../ui";
+import { Button, EmptyState, FadeSwitch, FullScreenPage, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger } from "../ui";
 import { getJournalCounts } from "../shell/nextStep";
 import { DaoPathTab } from "./DaoPathTab";
 import { MandatesTab } from "./MandatesTab";
@@ -110,6 +110,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
         />
       }
     >
+      <FadeSwitch switchKey={tab} index={JOURNAL_TABS.indexOf(tab)}>
       {tab === "path" && (
         <DaoPathTab
           game={game}
@@ -157,7 +158,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
       {tab === "unlocks" && (
         <Panel>
           <ScrollHeader title="Realm Unlocks" />
-          <ol className="divide-y divide-[color:var(--hairline)]">
+          <Stagger as="ol" className="divide-y divide-[color:var(--hairline)]">
             {REALM_UNLOCK_ROADMAP.map((entry) => {
               const reached = game.realmIndex >= entry.realmIndex;
               return (
@@ -172,10 +173,11 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
                 </li>
               );
             })}
-          </ol>
+          </Stagger>
         </Panel>
       )}
       {tab === "chronicle" && <ChroniclePanel logs={game.log} />}
+      </FadeSwitch>
     </FullScreenPage>
   );
 };

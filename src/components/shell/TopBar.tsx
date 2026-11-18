@@ -54,7 +54,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={onOpenCharacter}
           aria-label={`${name}: open Character`}
-          className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left"
+          className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left"
         >
           <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
             <DaoImg
@@ -93,7 +93,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={onOpenJournal}
           data-tutorial="journal-button"
           aria-label={journalCount > 0 ? `Dao Journal, ${journalCount} waiting` : "Dao Journal"}
-          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+          className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
         >
           <InkIcon name="journal" size={21} />
           {journalCount > 0 && (
@@ -106,7 +106,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           type="button"
           onClick={onOpenMenu}
           aria-label="Menu"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+          className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
         >
           <InkIcon name="menu" size={21} />
         </button>

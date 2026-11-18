@@ -50,7 +50,7 @@ export const Button: React.FC<ButtonProps> = ({
   <button
     type={type}
     className={cx(
-      "inline-flex items-center justify-center gap-2 font-bold leading-tight transition-[filter,background-color] disabled:cursor-not-allowed disabled:opacity-45",
+      "pressable inline-flex items-center justify-center gap-2 font-bold leading-tight disabled:cursor-not-allowed disabled:opacity-45",
       VARIANT[variant],
       SIZE[size],
       variant === "quiet" && "px-1",

@@ -3,7 +3,7 @@ import { getEffectiveGearStats } from "../../data/craftingData";
 import { getGearIllustration } from "../../data/itemIllustrations";
 import type { AlignmentInfo, EquipSlot, GameState } from "../../types/game";
 import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, InkIcon, Panel, ProgressBar, ScrollHeader, StatTile, cx } from "../ui";
+import { Button, EmptyState, InkIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { EQUIP_SLOTS, SLOT_LABEL, gearStatLine, rarityColor, wornByMap } from "./gear";
 
 export interface HeroStats {
@@ -59,7 +59,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
         aria-label={`${SLOT_LABEL[slot]}: ${item ? item.name : "empty"}`}
         data-tutorial={!item && firstUnworn?.slot === slot ? "gear-slot" : undefined}
         className={cx(
-          "relative flex h-[92px] w-full flex-col items-center justify-center overflow-hidden rounded-lg text-center transition-shadow",
+          "pressable relative flex h-[92px] w-full flex-col items-center justify-center overflow-hidden rounded-lg text-center",
           item ? "border-[1.5px] bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70",
           active && "ring-2 ring-vermilion ring-offset-1 ring-offset-paper-2"
         )}
@@ -117,7 +117,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
               type="button"
               onClick={onOpenWardrobe}
               aria-label={`Wardrobe: ${costumeName}`}
-              className="flex h-[92px] w-full flex-col items-center justify-center rounded-lg border-[1.5px] border-gold/60 bg-paper-4 text-center"
+              className="pressable flex h-[92px] w-full flex-col items-center justify-center rounded-lg border-[1.5px] border-gold/60 bg-paper-4 text-center"
             >
               <InkIcon name="robe" size={24} className="text-gold" />
               <span className="mt-1 text-[10.5px] font-semibold text-ink-2">Wardrobe</span>
@@ -150,7 +150,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                 }
               />
             ) : (
-              <ul className="divide-y divide-[color:var(--hairline)]">
+              <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
                 {pickerItems.map((g) => {
                   const holder = worn.get(g.uid);
                   const mine = game.protagonistGear[openSlot] === g.uid;
@@ -190,13 +190,13 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                     </li>
                   );
                 })}
-              </ul>
+              </Stagger>
             )}
           </div>
         )}
 
         <div className="mt-3 grid grid-cols-4 gap-1.5">
-          <StatTile label="Power" value={stats.power.toLocaleString()} />
+          <StatTile label="Power" value={<TickNumber value={stats.power} />} />
           <StatTile label="Qi/s" value={stats.qiPerSec.toFixed(1)} tone="jade" />
           <StatTile label="Crit" value={`${stats.critPct}%`} />
           <StatTile label="Break" value={`+${stats.breakBonus}%`} tone="gold" />

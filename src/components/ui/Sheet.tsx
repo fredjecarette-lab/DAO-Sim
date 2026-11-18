@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
+import { EASE_INK } from "./Motion";
 
 function useEscape(open: boolean, onClose: () => void) {
   const ref = useRef(onClose);
@@ -46,50 +48,71 @@ export const Sheet: React.FC<SheetProps> = ({
 }) => {
   useEscape(open, onClose);
   const titleId = useRef(`sheet-${Math.random().toString(36).slice(2, 8)}`).current;
-  if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-      <div aria-hidden="true" className="anim-fade absolute inset-0 bg-[#140e09]/55" onClick={onClose} />
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className={cx(
-          "anim-sheet-up relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl bg-paper-2 shadow-[0_-8px_30px_rgba(20,12,6,0.35)] sm:rounded-2xl",
-          className
-        )}
-        style={{ backgroundImage: "var(--paper-noise)" }}
-      >
-        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
-        <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-3 pt-2.5">
-          {leading}
-          <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="truncate font-heading text-[17px] font-extrabold text-ink">
-              {title}
-            </h2>
-            {subtitle && <p className="truncate text-[12px] text-ink-3">{subtitle}</p>}
-          </div>
-          <button
-            type="button"
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="sheet"
+          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 1, pointerEvents: "none" }}
+        >
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#140e09]/55"
             onClick={onClose}
-            aria-label="Close"
-            className="-mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+          />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className={cx(
+              "relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl bg-paper-2 shadow-[0_-8px_30px_rgba(20,12,6,0.35)] sm:rounded-2xl",
+              className
+            )}
+            style={{ backgroundImage: "var(--paper-noise)" }}
+            initial={{ y: 56, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 56, opacity: 0 }}
+            transition={{ duration: 0.26, ease: EASE_INK }}
           >
-            <InkIcon name="close" size={20} />
-          </button>
-        </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">{children}</div>
-        {footer && (
-          <div
-            className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
-            style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
-          >
-            {footer}
-          </div>
-        )}
-        {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
-      </div>
-    </div>
+            <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
+            <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-3 pt-2.5">
+              {leading}
+              <div className="min-w-0 flex-1">
+                <h2 id={titleId} className="truncate font-heading text-[17px] font-extrabold text-ink">
+                  {title}
+                </h2>
+                {subtitle && <p className="truncate text-[12px] text-ink-3">{subtitle}</p>}
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close"
+                className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+              >
+                <InkIcon name="close" size={20} />
+              </button>
+            </div>
+            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">{children}</div>
+            {footer && (
+              <div
+                className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
+                style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
+              >
+                {footer}
+              </div>
+            )}
+            {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
@@ -122,14 +145,20 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   bodyRef,
 }) => {
   useEscape(open, onClose);
-  if (!open) return null;
   return (
-    <div
+    <AnimatePresence>
+    {open && (
+    <motion.div
+      key="page"
       role="dialog"
       aria-modal="true"
       aria-label={typeof title === "string" ? title : undefined}
       data-tutorial-host={tutorialHost ? "" : undefined}
-      className="anim-fade fixed inset-0 z-40 flex flex-col"
+      className="fixed inset-0 z-40 flex flex-col"
+      initial={{ opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 28, pointerEvents: "none" }}
+      transition={{ duration: 0.26, ease: EASE_INK }}
       style={{
         backgroundColor: "var(--paper)",
         backgroundImage:
@@ -146,7 +175,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Back"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#f3e6c8] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#f3e6c8] hover:bg-white/5"
           >
             <InkIcon name="back" size={22} />
           </button>
@@ -158,13 +187,13 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/45 text-[#f3e6c8] hover:bg-white/5"
           >
             <InkIcon name="close" size={18} />
           </button>
         </div>
       </header>
-      <div ref={bodyRef} className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+      <div ref={bodyRef} className="smooth-scroll relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
         <div aria-hidden="true" className="ink-mountains pointer-events-none absolute inset-x-0 top-0 h-56 opacity-[0.12]" />
         <div
           className="relative mx-auto w-full max-w-3xl px-4 pt-3"
@@ -174,6 +203,8 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
           {children}
         </div>
       </div>
-    </div>
+    </motion.div>
+    )}
+    </AnimatePresence>
   );
 };

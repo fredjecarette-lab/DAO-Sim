@@ -34,7 +34,9 @@ import { MenuSheet } from "./components/shell/MenuSheet";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
-import { InkIcon, Seal } from "./components/ui";
+import { FadeSwitch, InkIcon, Seal } from "./components/ui";
+
+const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "companions", "character"];
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance } from "./data/breakthrough";
@@ -3090,7 +3092,7 @@ export default function App() {
     <button
       type="button"
       onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
-      className="mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+      className="pressable mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
     >
       <Seal glyph="戰" tone="vermilion" size={26} />
       <span className="min-w-0 flex-1">
@@ -3228,6 +3230,7 @@ export default function App() {
 
         {currentTab !== "cultivate" && notices}
 
+        <FadeSwitch switchKey={currentTab} index={TAB_ORDER.indexOf(currentTab)}>
         {currentTab === "cultivate" && (
           <CultivateView
             header={cultivateHeader}
@@ -3473,6 +3476,7 @@ export default function App() {
             onGiftItem={handleGiftTailoredItem}
           />
         )}
+        </FadeSwitch>
       </main>
 
       <BottomNav

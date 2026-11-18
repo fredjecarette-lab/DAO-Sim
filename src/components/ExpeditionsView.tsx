@@ -36,7 +36,9 @@ import {
 import { costLines } from "../data/sectBuildings";
 import { CostChips } from "./SectBuildingPanels";
 import { DaoImg } from "./DaoImg";
-import { RibbonTabs } from "./ui";
+import { FadeSwitch, RibbonTabs } from "./ui";
+
+const EXP_ORDER: ExpSubView[] = ["world", "raids", "groves", "training"];
 
 const EXPEDITION_DRAGON_IMAGE =
   "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp";
@@ -234,7 +236,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     : "";
 
   return (
-    <div className="space-y-4">
+    <div>
       <RibbonTabs<ExpSubView>
         label="World sections"
         tutorialId="exp-tabs"
@@ -248,6 +250,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         ]}
       />
 
+      <FadeSwitch switchKey={subView} index={EXP_ORDER.indexOf(subView)} className="space-y-4">
       {subView === "world" && (
         <WorldTravelView
           game={gameState}
@@ -1268,6 +1271,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         </div>
       )}
 
+      </FadeSwitch>
     </div>
   );
 };

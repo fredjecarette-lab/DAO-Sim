@@ -33,3 +33,23 @@ export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
 export type { InkIconName } from "./InkIcons";
 export { cx } from "./cx";
+
+/*
+ * Motion helpers (smooth clicking, flipping and scrolling — all honour reduced motion):
+ *
+ *  .pressable (CSS class)  quick scale-down + ink darken on press, springs back.
+ *                          Already on Button, Chip, RibbonTabs, nav, slots, rows.
+ *  .smooth-scroll (CSS)    smooth programmatic scroll + touch momentum.
+ *  .anim-unroll (CSS)      scroll-unroll entrance (Panel animate prop uses it).
+ *  .anim-seal-stamp (CSS)  stamp-in with ink spread (Seal stamp prop uses it).
+ *  .anim-stagger + --i     staggered fade-up per child (see Stagger).
+ *  <FadeSwitch switchKey index>  page-flip cross-fade/slide when the key changes
+ *                          (wrap tab content; pass the tab's index for direction).
+ *  <Reveal>                motion-based scroll-unroll for any block on mount.
+ *  <Stagger as="ul">       staggers its direct children (25ms apart, ≤250ms).
+ *  <TickNumber value>      number that ticks to its new value.
+ *  RibbonTabs              sliding vermilion indicator (motion layoutId).
+ *  Sheet / FullScreenPage  slide up + backdrop fade, animated close (AnimatePresence).
+ *  App root is wrapped in <MotionConfig reducedMotion="user">.
+ */
+export { FadeSwitch, Reveal, Stagger, TickNumber, EASE_INK, AnimatePresence, motion } from "./Motion";

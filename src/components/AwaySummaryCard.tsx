@@ -1,5 +1,5 @@
 import React from "react";
-import { Moon, X, Sprout, Swords } from "lucide-react";
+import { Button, InkIcon, Panel, Seal } from "./ui";
 import { AwaySummary } from "../data/awaySummary";
 
 interface AwaySummaryCardProps {
@@ -28,57 +28,43 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
   if (summary.injuryHealed) lines.push("Your breakthrough injury has healed");
 
   return (
-    <section
-      aria-label="While you were away"
-      className="anim-panel-enter mb-5 rounded-xl border border-[#9ecdb9]/85 bg-[#e4f2eb]/96 px-5 py-4 text-xs text-[#145c42] shadow-sm"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#1b7a58]">
-          <Moon className="h-4 w-4" />
-          While you were away · {summary.elapsedText}
-        </h3>
+    <Panel aria-label="While you were away" className="mb-3" animate>
+      <div className="flex items-start gap-2.5">
+        <Seal glyph="月" tone="jade" size={28} />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-[15px] font-bold text-ink">While you were away</h3>
+          <p className="text-[11.5px] text-ink-3">{summary.elapsedText} of quiet cultivation</p>
+        </div>
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss summary"
-          className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg text-[#1b7a58] hover:bg-[#d2eadd]"
+          className="pressable -mr-2 -mt-2 grid h-11 w-11 shrink-0 place-items-center text-ink-3"
         >
-          <X className="h-4 w-4" />
+          <InkIcon name="close" size={16} />
         </button>
       </div>
       {lines.length > 0 && (
-        <ul className="mt-1.5 grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2">
+        <ul className="mt-2 space-y-0.5 text-[12.5px] tabular-nums text-ink-2">
           {lines.map((l) => (
-            <li key={l} className="text-[#221d18]">
-              • {l}
-            </li>
+            <li key={l}>· {l}</li>
           ))}
         </ul>
       )}
       {(summary.readyHerbs > 0 || summary.readyMissions > 0) && (
         <div className="mt-2.5 flex flex-wrap gap-2">
           {summary.readyHerbs > 0 && (
-            <button
-              type="button"
-              onClick={onHarvest}
-              className="flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1 text-xs font-semibold text-white"
-            >
-              <Sprout className="h-3.5 w-3.5" />
-              Harvest {summary.readyHerbs} herb plot{summary.readyHerbs > 1 ? "s" : ""}
-            </button>
+            <Button variant="jade" size="sm" onClick={onHarvest}>
+              Harvest {summary.readyHerbs} plot{summary.readyHerbs > 1 ? "s" : ""}
+            </Button>
           )}
           {summary.readyMissions > 0 && (
-            <button
-              type="button"
-              onClick={onCollectMissions}
-              className="flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1 text-xs font-semibold text-white"
-            >
-              <Swords className="h-3.5 w-3.5" />
-              Collect {summary.readyMissions} training mission{summary.readyMissions > 1 ? "s" : ""}
-            </button>
+            <Button variant="gold" size="sm" onClick={onCollectMissions}>
+              Collect {summary.readyMissions} mission{summary.readyMissions > 1 ? "s" : ""}
+            </Button>
           )}
         </div>
       )}
-    </section>
+    </Panel>
   );
 };

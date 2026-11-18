@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
+import { motion } from "motion/react";
 import { cx } from "./cx";
 
 export interface RibbonTab<T extends string> {
@@ -24,7 +25,8 @@ export interface RibbonTabsProps<T extends string> {
 /**
  * Silk-ribbon tab bar. Tabs share the width evenly; when labels do not fit they keep
  * their natural width and the row scrolls horizontally with snap (text never squashes).
- * Active tab: vermilion label + vermilion underline.
+ * Active tab: vermilion label; the vermilion underline slides between tabs (motion layoutId).
+ * Pair with <FadeSwitch switchKey={value} index={…}> around the content for the page-flip.
  */
 export function RibbonTabs<T extends string>({
   tabs,
@@ -36,6 +38,7 @@ export function RibbonTabs<T extends string>({
   tabTutorialPrefix,
 }: RibbonTabsProps<T>) {
   const rowRef = useRef<HTMLDivElement | null>(null);
+  const indicatorId = `ribbon-${useId()}`;
 
   // Keep the active ribbon in view without scrolling the page vertically.
   useEffect(() => {
@@ -54,7 +57,7 @@ export function RibbonTabs<T extends string>({
       aria-label={label}
       data-tutorial={tutorialId}
       className={cx(
-        "no-scrollbar -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
+        "no-scrollbar smooth-scroll -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
         className
       )}
     >
@@ -71,7 +74,7 @@ export function RibbonTabs<T extends string>({
             data-tutorial={tabTutorialPrefix ? `${tabTutorialPrefix}-${tab.id}` : undefined}
             onClick={() => onChange(tab.id)}
             className={cx(
-              "relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-3 pb-1.5 pt-2 text-[13px] transition-colors",
+              "pressable relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-3 pb-1.5 pt-2 text-[13px] transition-colors",
               active
                 ? "font-bold text-vermilion"
                 : "font-semibold text-ink-2 hover:text-ink"
@@ -89,13 +92,15 @@ export function RibbonTabs<T extends string>({
                 {badge}
               </span>
             )}
-            <span
-              aria-hidden="true"
-              className={cx(
-                "absolute inset-x-0 bottom-0 rounded-full",
-                active ? "h-[3px] bg-vermilion" : "h-[2px] bg-ink-2/20"
-              )}
-            />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink-2/20" />
+            {active && (
+              <motion.span
+                aria-hidden="true"
+                layoutId={indicatorId}
+                transition={{ type: "spring", stiffness: 520, damping: 40, mass: 0.8 }}
+                className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-vermilion"
+              />
+            )}
           </button>
         );
       })}

@@ -13,7 +13,7 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, count, className, 
     type={type}
     aria-pressed={selected}
     className={cx(
-      "relative inline-flex min-h-[44px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap px-0.5 text-[12.5px] font-semibold",
+      "pressable relative inline-flex min-h-[44px] shrink-0 snap-start items-center gap-1.5 whitespace-nowrap px-0.5 text-[12.5px] font-semibold",
       className
     )}
     {...rest}
@@ -44,7 +44,7 @@ export function FilterChips<T extends string>({ options, value, onChange, label,
     <div
       role="group"
       aria-label={label}
-      className={cx("no-scrollbar -mx-1 mb-2 flex snap-x gap-1 overflow-x-auto px-1", className)}
+      className={cx("no-scrollbar smooth-scroll -mx-1 mb-2 flex snap-x gap-1 overflow-x-auto px-1", className)}
     >
       {options.map((o) => (
         <Chip key={o.id} selected={o.id === value} count={o.count} onClick={() => onChange(o.id)}>

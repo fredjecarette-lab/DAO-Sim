@@ -16,6 +16,7 @@ import {
   getDomainCourt,
   maidenQuestDone,
   petitionOptionVisible,
+  shortName,
 } from "../../data/domains";
 import { Button, EmptyState, Panel, ScrollHeader, Seal, cx } from "../ui";
 import { Collapse, ReqChip } from "../companions/shared";
@@ -71,7 +72,7 @@ export const DomainCourtPanel: React.FC<{
     );
   }
   const p = courtProgress(game, realmId);
-  const short = her.name.split(" ").pop();
+  const short = shortName(her.name);
   const readyIn = courtReadyIn(game, realmId, now);
   const tribute = courtTribute(game, realmId, now);
   const petition = p.openPetition ? court.petitions.find((x) => x.id === p.openPetition) : undefined;

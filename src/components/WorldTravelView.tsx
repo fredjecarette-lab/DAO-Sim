@@ -47,7 +47,7 @@ import { InkWorldMap, WorldMapNode } from "./world/InkWorldMap";
 import { PlaceSheet, REALM_SHORT } from "./world/PlaceSheet";
 import { DomainCourtPanel } from "./world/DomainCourtPanel";
 import type { DomainActions } from "./world/DomainCourtPanel";
-import { getDomainCourt } from "../data/domains";
+import { getDomainCourt, shortName } from "../data/domains";
 
 interface WorldTravelViewProps {
   game: GameState;
@@ -495,7 +495,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 </Button>
                 {!isDestroyed && rulerComp && (
                   <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                    Visit {currentRealm.rulerName.split(" ").pop()}
+                    Talk to {shortName(rulerComp.name)}
                   </Button>
                 )}
               </div>

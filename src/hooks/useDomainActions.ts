@@ -15,6 +15,7 @@ import {
   nextDomainPetition,
   petitionOptionVisible,
   pick,
+  shortName,
 } from "../data/domains";
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
@@ -60,7 +61,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
         `Tribute laid before you: +${tribute.stones} Spirit Stones${tribute.resourceKey && tribute.resourceQty > 0 ? ` and ${tribute.resourceQty} realm goods` : ""}.`,
       ];
       if (news) parts.push(`News of the realm — ${news.title}: ${news.text}`);
-      if (missedYou) parts.push(`${her.name.split(" ").pop()} missed you (+${DOMAIN_TUNING.missedYouAffection} Affection).`);
+      if (missedYou) parts.push(`${shortName(her.name)} missed you (+${DOMAIN_TUNING.missedYouAffection} Affection).`);
 
       queueRewardBurst("stones", tribute.stones, 0);
       const resources = { ...prev.resources };

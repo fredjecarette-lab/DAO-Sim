@@ -161,3 +161,9 @@ export function pick<T>(arr: T[], seed: number): T | undefined {
   if (arr.length === 0) return undefined;
   return arr[Math.abs(Math.floor(seed)) % arr.length];
 }
+
+/** "Empress Ye Mo" → "Ye Mo", "Fairy Yun Xi" → "Yun Xi", "Lin Yue" → "Lin Yue". */
+export function shortName(name: string): string {
+  const w = name.trim().split(/\s+/);
+  return w.length >= 3 ? w.slice(-2).join(" ") : name;
+}

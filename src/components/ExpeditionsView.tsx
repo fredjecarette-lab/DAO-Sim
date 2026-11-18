@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
 import { CampaignPrepCard, CampaignStageRunner } from "./CampaignRunnerPanel";
@@ -295,7 +296,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                {questDef && questStage < 3 ? `Visit · quest ${questStage}/3` : `Visit ${rulerComp.name.split(" ").pop()}`}
+                {questDef && questStage < 3 ? `Talk · quest ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
               </Button>
               <Button
                 variant="jade"

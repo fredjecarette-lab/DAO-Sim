@@ -32,7 +32,8 @@ import {
   SectStyleId,
   StewardStationId,
 } from "../types/game";
-import { InteractiveSectMap, BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
+import { BuildingVectorIcon, SECT_STYLE_OPTIONS } from "./InteractiveSectMap";
+import { MountainSectMap } from "./sect/MountainSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
@@ -347,7 +348,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           />
         </div>
         <div className="border-t border-[color:var(--hairline)]">
-          <InteractiveSectMap
+          <MountainSectMap
             sectStyle={sectStyle}
             buildings={buildings}
             companions={companions}

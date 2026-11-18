@@ -14,8 +14,16 @@ import type {
 } from "../../types/game";
 import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Sheet, Stagger } from "../ui";
 import { SLOT_LABEL, gearStatLine, rarityColor, temperCost, wornByMap } from "./gear";
+import { GATHERING_NODES } from "../../data/craftingData";
+import { RARE_FIND } from "../../data/skills/nodes";
+import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
+import { DISHES, DishDef } from "../../data/skills/recipes";
+import { TOOLS, ToolDef } from "../../data/skills/tools";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import { itemSellPrice } from "../../game/skillsEngine";
+import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 
-type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls";
+type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls" | "dishes";
 
 type BagItem =
   | { kind: "gear"; key: string; name: string; count: 1; gear: GearInstance }
@@ -23,7 +31,9 @@ type BagItem =
   | { kind: "herb"; key: CropKey; name: string; count: number; desc: string }
   | { kind: "seed"; key: CropKey; name: string; count: number; desc: string }
   | { kind: "material"; key: string; name: string; count: number; res: ResourceDef }
-  | { kind: "scroll"; key: ScrollKey; name: string; count: number; def: ScrollDef };
+  | { kind: "scroll"; key: ScrollKey; name: string; count: number; def: ScrollDef }
+  | { kind: "dish"; key: string; name: string; count: number; dish: DishDef }
+  | { kind: "tool"; key: string; name: string; count: 1; tool: ToolDef };
 
 const FILTER_OF: Record<BagItem["kind"], Exclude<BagFilter, "all">> = {
   gear: "gear",
@@ -32,10 +42,30 @@ const FILTER_OF: Record<BagItem["kind"], Exclude<BagFilter, "all">> = {
   seed: "herbs",
   material: "materials",
   scroll: "scrolls",
+  dish: "dishes",
+  tool: "gear",
 };
 
 /** Pills the hero can swallow directly from the bag. */
-const SELF_USE_PILLS: PillKey[] = ["qiPill", "breakPill", "demonPill", "meridianPill", "tribulationPill"];
+const SELF_USE_PILLS: PillKey[] = [
+  "qiPill",
+  "breakPill",
+  "demonPill",
+  "meridianPill",
+  "tribulationPill",
+  ...PILLS.filter((p) => p.effect).map((p) => p.key),
+];
+
+/** Where a material can be gathered (gathering locations that drop it). */
+function gatherSourcesOf(key: string) {
+  return GATHERING_NODES.filter(
+    (n) =>
+      n.primaryDrop.key === key ||
+      n.bonusDrop?.key === key ||
+      n.extraDrops?.some((d) => d.key === key) ||
+      RARE_FIND[n.skill].key === key
+  );
+}
 
 interface BagTabProps {
   game: GameState;
@@ -46,6 +76,8 @@ interface BagTabProps {
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
+  /** Phase 7: dishes and tools. */
+  lifeActions?: LifeSkillActions;
 }
 
 function buildItems(game: GameState): BagItem[] {
@@ -92,6 +124,13 @@ function buildItems(game: GameState): BagItem[] {
     if (n > 0)
       items.push({ kind: "material", key: r.key, name: r.name, count: n, res: r });
   });
+  DISHES.forEach((d) => {
+    const n = game.lifeSkills?.dishes?.[d.id] ?? 0;
+    if (n > 0) items.push({ kind: "dish", key: d.id, name: d.name, count: n, dish: d });
+  });
+  TOOLS.forEach((t) => {
+    if (game.lifeSkills?.toolsOwned?.includes(t.id)) items.push({ kind: "tool", key: t.id, name: t.name, count: 1, tool: t });
+  });
   SCROLL_RECIPES.forEach((s) => {
     const n = game.scrolls?.[s.key] ?? 0;
     if (n > 0) items.push({ kind: "scroll", key: s.key, name: s.name, count: n, def: s });
@@ -125,6 +164,7 @@ export const BagTab: React.FC<BagTabProps> = ({
   onConsumePill,
   onUseScroll,
   onJump,
+  lifeActions,
 }) => {
   const [filter, setFilter] = useState<BagFilter>("all");
   const [selKey, setSelKey] = useState<string | null>(null);
@@ -274,17 +314,27 @@ export const BagTab: React.FC<BagTabProps> = ({
           it.res.key === "refining_essence"
             ? { text: "Salvaging gear you no longer need.", tab: "character" as JumpTarget, sub: "bag", cta: "" }
             : MATERIAL_SOURCE[it.res.category];
+        const nodes = gatherSourcesOf(it.key);
+        const uses = NEW_RESOURCE_DEFS[it.key as keyof typeof NEW_RESOURCE_DEFS]?.uses ?? "Forging, scribing and Sect upgrades";
+        const skill = nodes[0]?.skill;
         return (
           <>
             <p className="text-[13px] leading-relaxed text-ink-2">{it.res.desc}</p>
             <p className="mt-1 text-[12px] text-ink-3">
-              {it.res.category} · Tier {it.res.tier} · used for forging and scribing
+              {it.res.category} · Tier {it.res.tier} · Used for: {uses}
+            </p>
+            <p className="mt-1 text-[12px] text-ink-3">
+              Also: offer it at the Ancestral Shrine (Dao Rites) or sell it to a city merchant for {itemSellPrice("resource", it.key)} stones each.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button variant="ghost" size="sm" onClick={() => go("sect", "forge")}>
-                Forge with it ›
+              <Button variant="ghost" size="sm" onClick={() => go("character", "life:rites")}>
+                Offer it ›
               </Button>
-              {src.cta ? (
+              {skill ? (
+                <Button variant="ghost" size="sm" onClick={() => go("character", `life:${skill}`)}>
+                  Gather more ›
+                </Button>
+              ) : src.cta ? (
                 <Button variant="ghost" size="sm" onClick={() => go(src.tab, src.sub)}>
                   {src.cta} ›
                 </Button>
@@ -292,7 +342,55 @@ export const BagTab: React.FC<BagTabProps> = ({
                 <span />
               )}
             </div>
-            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: {src.text}</p>
+            <p className="mt-2 text-[11.5px] text-ink-3">
+              Comes from: {nodes.length ? nodes.map((n) => `${n.name} (${SKILL_DEFS[n.skill].name})`).join(", ") : src.text}
+            </p>
+          </>
+        );
+      }
+      case "dish": {
+        const d = it.dish;
+        const isProvision = game.lifeSkills?.provisionDishId === d.id;
+        return (
+          <>
+            <p className="text-[13px] leading-relaxed text-ink-2">{d.desc}</p>
+            <p className="mt-1 text-[12px] font-semibold text-jade">
+              Heals {Math.round(d.heal * 100)}% in battle
+              {d.effect?.buff ? ` · eat for a ${d.effect.buff.minutes}-minute buff` : ""}
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {d.effect ? (
+                <Button variant="jade" size="sm" onClick={() => lifeActions?.eatDish(d.id)}>
+                  Eat · {it.count} left
+                </Button>
+              ) : (
+                <span />
+              )}
+              <Button variant={isProvision ? "gold" : "ghost"} size="sm" onClick={() => lifeActions?.setProvision(isProvision ? null : d.id)}>
+                {isProvision ? "Provisions ✓" : "Use as provisions"}
+              </Button>
+            </div>
+            <p className="mt-2 text-[11.5px] text-ink-3">Comes from: Cooking (Spirit Kitchen). Sells for {d.sellPrice} stones.</p>
+          </>
+        );
+      }
+      case "tool": {
+        const t = it.tool;
+        const equipped = game.lifeSkills?.equippedTools?.[t.skill] === t.id;
+        return (
+          <>
+            <p className="text-[13px] leading-relaxed text-ink-2">
+              {SKILL_DEFS[t.skill].name} tool: +{Math.round(t.speed * 100)}% speed
+              {t.doubleChance ? `, +${Math.round(t.doubleChance * 100)}% double drops` : ""}. Wield at Lv.{t.reqSkill}.
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Button variant="jade" size="sm" disabled={equipped} onClick={() => lifeActions?.equipTool(t.id)}>
+                {equipped ? "Equipped" : "Equip"}
+              </Button>
+              <Button variant="ghost" size="sm" onClick={() => go("character", `life:${t.skill}`)}>
+                {SKILL_DEFS[t.skill].name} ›
+              </Button>
+            </div>
           </>
         );
       }
@@ -344,6 +442,10 @@ export const BagTab: React.FC<BagTabProps> = ({
       ? "Seed"
       : it.kind === "material"
       ? "Material"
+      : it.kind === "dish"
+      ? "Spirit dish"
+      : it.kind === "tool"
+      ? "Gathering tool"
       : "Scroll";
 
   return (
@@ -361,6 +463,7 @@ export const BagTab: React.FC<BagTabProps> = ({
           { id: "herbs", label: "Herbs", count: count("herbs") },
           { id: "materials", label: "Materials", count: count("materials") },
           { id: "scrolls", label: "Scrolls", count: count("scrolls") },
+          { id: "dishes", label: "Dishes", count: count("dishes") },
         ]}
       />
       {shown.length === 0 ? (

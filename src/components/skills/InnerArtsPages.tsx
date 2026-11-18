@@ -1,0 +1,246 @@
+// Inner Arts screens: Meditation (spots) and Dao Rites (offerings + blessings).
+
+import React, { useMemo, useState } from "react";
+import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
+import { CROPS, PILLS, REALMS } from "../../data/gameData";
+import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
+import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
+import { DISHES } from "../../data/skills/recipes";
+import { SKILL_TUNING } from "../../data/skills/tuning";
+import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
+import type { OfferKind } from "../../game/skillsEngine";
+import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
+import { Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, StatTile, cx } from "../ui";
+import type { ItemKind } from "../ui";
+import { fmtNum } from "./skillUi";
+
+// --- Meditation ------------------------------------------------------------------------
+
+export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActions; onMeditate: () => void }> = ({
+  game,
+  actions,
+  onMeditate,
+}) => {
+  const lvl = skillLevel(game, "meditation");
+  const current = getMeditationSpot(game.lifeSkills.meditationSpot);
+  return (
+    <div className="space-y-3">
+      <Panel animate>
+        <ScrollHeader title="Your meditation" meta={current.name} />
+        <div className="grid grid-cols-2 gap-1.5">
+          <StatTile label="Idle Qi" value={`+${((lvl - 1) * SKILL_TUNING.meditationQiPerLevel * 100).toFixed(1)}%`} tone="jade" />
+          <StatTile label="Meditate Qi" value={`+${((lvl - 1) * SKILL_TUNING.meditationTapPerLevel * 100).toFixed(1)}%`} tone="gold" />
+        </div>
+        <p className="mt-2 text-[12px] leading-snug text-ink-3">
+          Meditation grows on its own while you cultivate (also offline) at {current.xpPerSec} XP/s. Every Meditate tap adds
+          extra XP, more when you win the Qi minigame.
+        </p>
+        <Button variant="primary" block className="mt-2" onClick={onMeditate}>
+          Meditate now
+        </Button>
+      </Panel>
+      <Panel>
+        <ScrollHeader title="Meditation spots" meta={`${MEDITATION_SPOTS.filter((s) => lvl >= s.reqLevel && game.realmIndex >= s.reqRealm).length}/${MEDITATION_SPOTS.length}`} />
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {MEDITATION_SPOTS.map((s) => {
+            const open = lvl >= s.reqLevel && game.realmIndex >= s.reqRealm;
+            const isHere = current.id === s.id;
+            return (
+              <li key={s.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
+                <Seal glyph={s.glyph} tone={isHere ? "jade" : open ? "ink" : "muted"} size={36} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-[14px] font-bold leading-tight text-ink">{s.name}</div>
+                  <div className="text-[11.5px] font-semibold text-gold">
+                    {s.xpPerSec} XP/s · {s.effectText}
+                  </div>
+                  <p className="text-[11.5px] leading-snug text-ink-3">{s.desc}</p>
+                  {!open && (
+                    <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
+                      <InkIcon name="lock" size={12} />
+                      Needs Meditation Lv.{s.reqLevel}
+                      {game.realmIndex < s.reqRealm ? ` and ${REALMS[s.reqRealm]?.name}` : ""}
+                    </p>
+                  )}
+                </div>
+                {isHere ? (
+                  <span className="shrink-0 pt-1 text-[11.5px] font-bold text-jade">Here</span>
+                ) : (
+                  <Button variant="jade" size="sm" disabled={!open} onClick={() => actions.chooseSpot(s.id)}>
+                    Sit here
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </Stagger>
+      </Panel>
+    </div>
+  );
+};
+
+// --- Dao Rites --------------------------------------------------------------------------
+
+type OfferFilter = "materials" | "herbs" | "pills" | "talismans" | "dishes";
+
+interface OfferRow {
+  kind: OfferKind;
+  icon: ItemKind;
+  key: string;
+  name: string;
+  have: number;
+  value: number;
+}
+
+export function offerableRows(game: GameState, filter: OfferFilter): OfferRow[] {
+  const rows: OfferRow[] = [];
+  if (filter === "materials") {
+    (Object.keys(game.resources) as ResourceKey[]).forEach((k) => {
+      const n = game.resources[k] ?? 0;
+      if (n > 0 && RESOURCES[k]) rows.push({ kind: "resource", icon: "resource", key: k, name: RESOURCES[k].name, have: n, value: itemOfferValue("resource", k) });
+    });
+  } else if (filter === "herbs") {
+    (Object.keys(CROPS) as CropKey[]).forEach((k) => {
+      const n = game.herbs[k] ?? 0;
+      if (n > 0) rows.push({ kind: "herb", icon: "crop", key: k, name: CROPS[k].name, have: n, value: itemOfferValue("herb", k) });
+    });
+  } else if (filter === "pills") {
+    PILLS.forEach((p) => {
+      const n = game.pills[p.key as PillKey] ?? 0;
+      if (n > 0) rows.push({ kind: "pill", icon: "pill", key: p.key, name: p.name, have: n, value: itemOfferValue("pill", p.key) });
+    });
+  } else if (filter === "talismans") {
+    SCROLL_RECIPES.forEach((s) => {
+      const n = game.scrolls[s.key as ScrollKey] ?? 0;
+      if (n > 0) rows.push({ kind: "scroll", icon: "scroll", key: s.key, name: s.name, have: n, value: itemOfferValue("scroll", s.key) });
+    });
+  } else {
+    DISHES.forEach((d) => {
+      const n = game.lifeSkills.dishes[d.id] ?? 0;
+      if (n > 0) rows.push({ kind: "dish", icon: "dish", key: d.id, name: d.name, have: n, value: itemOfferValue("dish", d.id) });
+    });
+  }
+  return rows.sort((a, b) => b.value * b.have - a.value * a.have);
+}
+
+export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; actions: LifeSkillActions }> = ({ game, tab, actions }) => {
+  const lvl = skillLevel(game, "rites");
+  const devotion = game.lifeSkills.devotion;
+  const slots = blessingSlots(game);
+  const active = game.lifeSkills.activeBlessings;
+  const drain = active.reduce((s, id) => s + (BLESSINGS.find((b) => b.id === id)?.costPerMin ?? 0), 0);
+  const [filter, setFilter] = useState<OfferFilter>("materials");
+  const rows = useMemo(() => offerableRows(game, filter), [game, filter]);
+
+  const header = (
+    <Panel animate>
+      <ScrollHeader title="Ancestral Shrine" meta={`${slots} blessing slot${slots > 1 ? "s" : ""}`} />
+      <div className="flex items-baseline justify-between text-[12px]">
+        <span className="font-semibold text-ink">
+          Devotion <span className="tabular-nums text-gold">{fmtNum(devotion)}</span>
+        </span>
+        <span className="tabular-nums text-ink-3">
+          {drain > 0 ? `−${drain}/min · lasts ${Math.floor(devotion / drain / 60)}h ${Math.floor((devotion / drain) % 60)}m` : `max ${fmtNum(SKILL_TUNING.devotionCap)}`}
+        </span>
+      </div>
+      <ProgressBar className="mt-1" tone="gold" value={devotion / SKILL_TUNING.devotionCap} label="Devotion" />
+      <p className="mt-2 text-[12px] leading-snug text-ink-3">
+        Offer items for Dao Rites XP and Devotion. Active blessings use Devotion every minute (also offline) and fade when it runs out.
+      </p>
+    </Panel>
+  );
+
+  if (tab === "blessings") {
+    return (
+      <div className="space-y-3">
+        {header}
+        <Panel>
+          <ScrollHeader title="Blessings" meta={`${active.length}/${slots} active`} />
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {BLESSINGS.map((b) => {
+              const open = lvl >= b.reqLevel && game.realmIndex >= b.reqRealm;
+              const on = active.includes(b.id);
+              const full = !on && active.length >= slots;
+              return (
+                <li key={b.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
+                  <Seal glyph={b.glyph} tone={on ? "gold" : open ? "ink" : "muted"} size={36} stamp={on} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-[14px] font-bold leading-tight text-ink">{b.name}</div>
+                    <div className="text-[11.5px] font-semibold text-jade">{b.effectText}</div>
+                    <div className="text-[11.5px] text-ink-3">{b.costPerMin} Devotion / min</div>
+                    {!open && (
+                      <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
+                        <InkIcon name="lock" size={12} />
+                        Needs Dao Rites Lv.{b.reqLevel}
+                        {game.realmIndex < b.reqRealm ? ` and ${REALMS[b.reqRealm]?.name}` : ""}
+                      </p>
+                    )}
+                  </div>
+                  <Button
+                    variant={on ? "gold" : "jade"}
+                    size="sm"
+                    disabled={!open || (!on && (full || devotion < 1))}
+                    onClick={() => actions.toggleBlessing(b.id)}
+                  >
+                    {on ? "End" : full ? "Slots full" : "Invoke"}
+                  </Button>
+                </li>
+              );
+            })}
+          </Stagger>
+          <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] text-ink-3">
+            More slots at Dao Rites Lv.{SKILL_TUNING.blessingSlotLevels.join(", ")}.
+          </p>
+        </Panel>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      {header}
+      <Panel>
+        <ScrollHeader title="Make an offering" />
+        <FilterChips<OfferFilter>
+          label="Offering type"
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { id: "materials", label: "Materials" },
+            { id: "herbs", label: "Herbs" },
+            { id: "pills", label: "Pills" },
+            { id: "talismans", label: "Talismans" },
+            { id: "dishes", label: "Dishes" },
+          ]}
+        />
+        {rows.length === 0 ? (
+          <p className="py-3 text-center text-[12.5px] text-ink-3">Nothing of this kind to offer yet.</p>
+        ) : (
+          <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+            {rows.map((r) => (
+              <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
+                <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[13px] font-semibold text-ink">{r.name}</div>
+                  <div className="text-[11px] tabular-nums text-ink-3">
+                    ×{fmtNum(r.have)} · {r.value} each
+                  </div>
+                </div>
+                <Button variant="ghost" size="sm" onClick={() => actions.offer(r.kind, r.key, 1)} aria-label={`Offer one ${r.name}`}>
+                  1
+                </Button>
+                {r.have >= 10 && (
+                  <Button variant="ghost" size="sm" onClick={() => actions.offer(r.kind, r.key, 10)} aria-label={`Offer ten ${r.name}`}>
+                    10
+                  </Button>
+                )}
+                <Button variant="gold" size="sm" onClick={() => actions.offer(r.kind, r.key, r.have)} aria-label={`Offer all ${r.name}`}>
+                  All
+                </Button>
+              </li>
+            ))}
+          </Stagger>
+        )}
+      </Panel>
+    </div>
+  );
+};

@@ -545,6 +545,17 @@ export const BUILDINGS: BuildingDef[] = [
     costMult: 1.75,
     maxLevel: 10,
   },
+  {
+    id: "spirit_kitchen",
+    name: "Spirit Kitchen & Koi Pond",
+    category: "Resource",
+    desc: "A smoke-blackened kitchen beside the old koi pond. Restoring it speeds Cooking and Spirit Fishing and lets you queue more dishes.",
+    effectSummary: (lvl) =>
+      lvl === 0 ? "Cold Hearth (Lv.0)" : `Cooking ${Math.min(50, lvl * 4)}% faster · Fishing +${lvl * 3}%`,
+    baseCostStones: 35,
+    costMult: 1.7,
+    maxLevel: 10,
+  },
 ];
 
 export const CROPS: Record<CropKey, CropDef> = {

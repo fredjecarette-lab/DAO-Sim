@@ -31,6 +31,30 @@ const BUILDING_STAGE_ART: Record<
       imageUrl: "/src/assets/images/bldg_vein_grand_1794998411478.jpg",
     },
   ],
+  // Placeholder art for the Spirit Kitchen (reuses existing scenes with an ink tint; replace with real art later).
+  spirit_kitchen: [
+    {
+      stageIndex: 0,
+      stageLabel: "Cold Hearth by the Pond",
+      reqDesc: "Lv.0 (Cold)",
+      imageUrl: "/src/assets/images/bldg_herb_ruins_1794998413753.jpg",
+      imageFilter: "sepia(0.35) hue-rotate(-12deg) saturate(0.9)",
+    },
+    {
+      stageIndex: 1,
+      stageLabel: "Smoke-Warm Spirit Kitchen",
+      reqDesc: "Lv.1–3",
+      imageUrl: "/src/assets/images/sect_village_vista_1794841687084.webp",
+      imageFilter: "sepia(0.2) saturate(1.1)",
+    },
+    {
+      stageIndex: 2,
+      stageLabel: "Koi-Pond Banquet Hall",
+      reqDesc: "Lv.4+",
+      imageUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
+      imageFilter: "sepia(0.2) saturate(1.1)",
+    },
+  ],
   herb_terrace: [
     {
       stageIndex: 0,

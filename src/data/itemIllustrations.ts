@@ -24,6 +24,35 @@ export const ITEM_ART = {
   talisman: "/src/assets/images/item_talisman_relic_1794997000052.jpg",
 } as const;
 
+/**
+ * Phase 7 items (life-skill materials, new pills/talismans, dishes, tools, spirit pets).
+ * They show a parchment glyph tile until art exists: drop an image path here, e.g.
+ *   "res:dew_grass": "/src/assets/images/item_dew_grass.jpg",
+ *   "dish:jade_carp_soup": "...", "tool:tool_mining_1": "...", "pet:pet_mining": "..."
+ * and it appears everywhere with no other change.
+ */
+export const NEW_ITEM_ART: Record<string, string> = {};
+
+/** Original items that keep their illustrated art (everything else uses NEW_ITEM_ART / placeholders). */
+const LEGACY_PILLS = new Set(["qiPill", "breakPill", "demonPill", "meridianPill", "lotusIncense", "tribulationPill"]);
+const LEGACY_SCROLLS = new Set(["shieldTalisman", "lightningScroll", "bloodSeal", "breakTalisman", "spiritArrayScroll", "companionManual"]);
+const LEGACY_RESOURCES = new Set([
+  "copper_ore", "cold_iron", "starsteel", "heaven_jade", "spirit_quartz", "runic_sand", "spirit_bamboo", "ironwood",
+  "thunder_wood", "immortal_wood", "beast_hide", "spirit_ink", "beast_core", "dragon_scale", "demon_core",
+  "void_essence", "refining_essence",
+]);
+
+/** Art for an item id like "res:dew_grass", or undefined → placeholder tile. */
+export function getNewItemArt(prefix: "res" | "pill" | "scroll" | "dish" | "tool" | "pet", key: string): string | undefined {
+  return NEW_ITEM_ART[`${prefix}:${key}`];
+}
+
+export function isLegacyItem(prefix: "res" | "pill" | "scroll", key: string): boolean {
+  if (prefix === "res") return LEGACY_RESOURCES.has(key);
+  if (prefix === "pill") return LEGACY_PILLS.has(key);
+  return LEGACY_SCROLLS.has(key);
+}
+
 export function getCropIllustration(key: CropKey): string {
   switch (key) {
     case "lotus":

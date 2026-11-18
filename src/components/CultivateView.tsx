@@ -3,7 +3,7 @@ import { Check, Compass, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
-import { CostumeDef, Encounter, GameState, Realm } from "../types/game";
+import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
 import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
@@ -45,6 +45,14 @@ interface CultivateViewProps {
   domainPowerBonus?: number;
   onMeditate: () => void;
   onBreakthrough: () => void;
+  /** Phase 7: Meditation skill strip + running gathering action. */
+  lifeStrip?: {
+    meditationLevel: number;
+    meditationPct: number;
+    spotName: string;
+    activity: { skill: IdleSkillId; glyph: string; label: string } | null;
+    onOpen: (skill: IdleSkillId) => void;
+  };
   onSeekFate: () => void;
   onWeaveDynamicFate: () => void;
   onResolveChoice: (index: number) => void;
@@ -91,6 +99,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   domainPowerBonus = 0,
   onMeditate,
   onBreakthrough,
+  lifeStrip,
   onSeekFate,
   onWeaveDynamicFate,
   onResolveChoice,
@@ -292,6 +301,41 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     label={`Qi ${Math.floor(qi).toLocaleString()} of ${realm.maxQi.toLocaleString()}`}
                   />
                 </div>
+
+                {/* Phase 7: Meditation skill + the running gathering action */}
+                {lifeStrip && (
+                  <div className="mt-2.5 space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={() => lifeStrip.onOpen("meditation")}
+                      data-tutorial="meditation-strip"
+                      className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
+                    >
+                      <Seal glyph="靜" tone="jade" size={26} />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline justify-between gap-2 text-[12px]">
+                          <span className="truncate font-semibold text-ink">
+                            Meditation <span className="tabular-nums text-gold">Lv.{lifeStrip.meditationLevel}</span>
+                          </span>
+                          <span className="truncate text-[11px] text-ink-3">{lifeStrip.spotName}</span>
+                        </span>
+                        <ProgressBar className="mt-1" size="sm" value={lifeStrip.meditationPct} label="Meditation experience" />
+                      </span>
+                      <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+                    </button>
+                    {lifeStrip.activity && (
+                      <button
+                        type="button"
+                        onClick={() => lifeStrip.activity && lifeStrip.onOpen(lifeStrip.activity.skill)}
+                        className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
+                      >
+                        <Seal glyph={lifeStrip.activity.glyph} tone="ink" size={26} />
+                        <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-jade">{lifeStrip.activity.label}</span>
+                        <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-3.5 space-y-2.5">
                   {canBreak && (

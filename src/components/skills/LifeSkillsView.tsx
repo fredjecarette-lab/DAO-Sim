@@ -1,0 +1,270 @@
+// Character › Life: the skill grid (all 12 skills) and each skill's own screen.
+
+import React, { useEffect, useState } from "react";
+import type { GameState, GatheringSkillId, IdleSkillId, PillKey, ScrollKey } from "../../types/game";
+import type { JobStation } from "../../data/timedActions";
+import { GATHERING_NODES } from "../../data/craftingData";
+import { GROUP_LABEL, SKILL_DEFS, SKILL_ORDER, SkillGroup, isGatheringSkill } from "../../data/skills/skillDefs";
+import { SPIRIT_PETS } from "../../data/skills/milestones";
+import { SKILL_TUNING } from "../../data/skills/tuning";
+import { levelProgress } from "../../data/skills/xp";
+import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
+import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, Stagger, cx } from "../ui";
+import { GatheringSkillPage, GatherTab } from "./GatheringSkillPage";
+import { MeditationPage, RitesPage } from "./InnerArtsPages";
+import { MilestonesList } from "./MilestonesList";
+import { ProductionStation } from "./ProductionStation";
+import { SkillSeal, SkillXpStrip, fmtNum } from "./skillUi";
+
+export interface LifeSkillsViewProps {
+  game: GameState;
+  playerPower: number;
+  actions: LifeSkillActions;
+  openSkill: IdleSkillId | null;
+  onOpenSkill: (skill: IdleSkillId | null) => void;
+  onPlayLive: (skill: GatheringSkillId) => void;
+  onMeditate: () => void;
+  onFocusJob: (station: JobStation) => void;
+  onConsumePill: (key: PillKey) => void;
+  onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
+  onDeliverCommission: (companionId: string) => void;
+  onManageGear: () => void;
+}
+
+export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
+  alchemy: "alchemy",
+  forging: "forge",
+  scribing: "scribe",
+  cooking: "cooking",
+  tempering: "tempering",
+};
+
+const GROUPS: SkillGroup[] = ["inner", "gathering", "production"];
+
+export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
+  const { game, openSkill, onOpenSkill } = props;
+  // Scroll to the top when a skill screen opens/closes (not during the tutorial).
+  useEffect(() => {
+    if (game.tutorial?.status === "active") return;
+    if (window.scrollY > 120) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSkill]);
+
+  return (
+    <FadeSwitch switchKey={openSkill ?? "grid"} index={openSkill ? 1 : 0}>
+      {openSkill ? <SkillScreen {...props} skill={openSkill} /> : <SkillGrid game={game} onOpenSkill={onOpenSkill} />}
+    </FadeSwitch>
+  );
+};
+
+// --- Grid ---------------------------------------------------------------------------------
+
+const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => void }> = ({ game, onOpenSkill }) => {
+  const total = totalSkillLevel(game);
+  const maxTotal = SKILL_ORDER.length * SKILL_TUNING.maxLevel;
+  const seals = SKILL_ORDER.filter((s) => skillLevel(game, s) >= SKILL_TUNING.maxLevel).length;
+  const pets = SPIRIT_PETS.filter((p) => game.lifeSkills.pets.includes(p.id));
+  const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId) : null;
+
+  return (
+    <div className="space-y-3" data-tutorial="life-grid">
+      <Panel animate>
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold">Total skill level</div>
+            <div className="font-heading text-[26px] font-extrabold leading-none text-ink tabular-nums">
+              {total}
+              <span className="text-[14px] font-semibold text-ink-3">/{maxTotal}</span>
+            </div>
+          </div>
+          <div className="text-right text-[12px] leading-snug text-ink-2">
+            <div>
+              Dao Seals <b className="tabular-nums text-ink">{seals}</b>/{SKILL_ORDER.length}
+            </div>
+            <div>
+              Spirit pets <b className="tabular-nums text-ink">{pets.length}</b>/{SPIRIT_PETS.length}
+            </div>
+          </div>
+        </div>
+        {pets.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {pets.map((p) => (
+              <span key={p.id} className="flex items-center gap-1.5 rounded-full bg-paper-4 py-0.5 pl-0.5 pr-2 text-[11.5px] font-semibold text-ink-2">
+                <ItemIcon kind="pet" itemKey={p.id} size={24} className="rounded-full" />
+                {p.name}
+              </span>
+            ))}
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={() => activeNode && onOpenSkill(activeNode.skill)}
+          disabled={!activeNode}
+          className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2 rounded-lg bg-paper-4 px-3 text-left"
+        >
+          <InkIcon name="wheel" size={18} className={cx("shrink-0", activeNode ? "text-jade" : "text-ink-3")} />
+          <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink">
+            {activeNode ? `${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}` : "No gathering action running"}
+          </span>
+          {activeNode && <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />}
+        </button>
+      </Panel>
+
+      {GROUPS.map((group) => (
+        <section key={group} aria-label={GROUP_LABEL[group]}>
+          <h3 className="mb-1.5 mt-1 flex items-center gap-2 px-0.5 font-heading text-[15px] font-bold text-ink">
+            {GROUP_LABEL[group]}
+            <span className="h-px flex-1 bg-[color:var(--hairline)]" />
+          </h3>
+          <Stagger className="grid grid-cols-2 gap-2">
+            {SKILL_ORDER.filter((s) => SKILL_DEFS[s].group === group).map((s) => (
+              <SkillCard key={s} game={game} skill={s} onOpen={() => onOpenSkill(s)} />
+            ))}
+          </Stagger>
+        </section>
+      ))}
+    </div>
+  );
+};
+
+const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => void }> = ({ game, skill, onOpen }) => {
+  const def = SKILL_DEFS[skill];
+  const p = levelProgress(game.skillXp[skill] ?? 0);
+  const activity = currentActivity(game, skill);
+  const max = p.level >= SKILL_TUNING.maxLevel;
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      data-tutorial={`life-card-${skill}`}
+      aria-label={`${def.name}, level ${p.level}`}
+      className="ui-panel pressable flex min-h-[112px] w-full min-w-0 flex-col p-2.5 text-left"
+    >
+      <span className="flex w-full items-center gap-2">
+        <SkillSeal skill={skill} size={34} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13px] font-bold leading-tight text-ink">{def.name}</span>
+          <span className="block text-[12px] font-bold tabular-nums text-gold">
+            Lv.{p.level}
+            {max && <span className="ml-1 text-vermilion">印</span>}
+          </span>
+        </span>
+      </span>
+      <ProgressBar className="mt-2 w-full" size="sm" tone={max ? "gold" : "jade"} value={p.pct / 100} label={`${def.name} XP`} />
+      <span className="mt-1 block w-full truncate text-[10.5px] tabular-nums text-ink-3">
+        {max ? "Dao Seal earned" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}
+      </span>
+      <span className={cx("mt-0.5 block w-full truncate text-[11px] font-semibold", activity ? "text-jade" : "text-ink-3")}>
+        {activity ?? "Idle"}
+      </span>
+    </button>
+  );
+};
+
+// --- One skill --------------------------------------------------------------------------------
+
+type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestones";
+
+function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
+  if (isGatheringSkill(skill))
+    return [
+      { id: "locations", label: "Locations" },
+      { id: "tools", label: "Tools" },
+      { id: "overseer", label: "Overseer" },
+      { id: "milestones", label: "Milestones" },
+    ];
+  if (skill === "meditation") return [{ id: "spots", label: "Spots" }, { id: "milestones", label: "Milestones" }];
+  if (skill === "rites")
+    return [
+      { id: "offer", label: "Offer" },
+      { id: "blessings", label: "Blessings" },
+      { id: "milestones", label: "Milestones" },
+    ];
+  return [{ id: "craft", label: SKILL_DEFS[skill].verb }, { id: "milestones", label: "Milestones" }];
+}
+
+const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (props) => {
+  const { game, skill, onOpenSkill } = props;
+  const def = SKILL_DEFS[skill];
+  const tabs = tabsFor(skill);
+  const [tab, setTab] = useState<AnyTab>(tabs[0].id);
+  // Reset to the first tab when switching skills.
+  useEffect(() => setTab(tabsFor(skill)[0].id), [skill]);
+  const current = tabs.some((t) => t.id === tab) ? tab : tabs[0].id;
+  const activity = currentActivity(game, skill);
+  const station = SKILL_STATION[skill];
+
+  let content: React.ReactNode = null;
+  if (current === "milestones") content = <MilestonesList game={game} skill={skill} />;
+  else if (isGatheringSkill(skill))
+    content = (
+      <GatheringSkillPage
+        game={game}
+        skill={skill}
+        tab={current as GatherTab}
+        actions={props.actions}
+        onPlayLive={props.onPlayLive}
+        onOpenSkill={(s) => onOpenSkill(s)}
+      />
+    );
+  else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
+  else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
+  else if (station)
+    content = (
+      <ProductionStation
+        game={game}
+        station={station}
+        playerPower={props.playerPower}
+        actions={props.actions}
+        onFocusJob={props.onFocusJob}
+        onConsumePill={props.onConsumePill}
+        onUseUtilityScroll={props.onUseUtilityScroll}
+        onDeliverCommission={props.onDeliverCommission}
+        onManageGear={props.onManageGear}
+      />
+    );
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <Button
+          variant="quiet"
+          size="sm"
+          onClick={() => onOpenSkill(null)}
+          icon={<InkIcon name="back" size={16} />}
+          className="-ml-1 text-ink-2"
+          data-tutorial="life-back"
+        >
+          All skills
+        </Button>
+      </div>
+      <Panel animate>
+        <div className="flex items-start gap-3">
+          <SkillSeal skill={skill} size={48} />
+          <div className="min-w-0 flex-1">
+            <h2 className="font-heading text-[20px] font-extrabold leading-tight text-ink">{def.name}</h2>
+            <p className="text-[12px] leading-snug text-ink-2">{def.blurb}</p>
+          </div>
+        </div>
+        <SkillXpStrip className="mt-2.5" xp={game.skillXp[skill] ?? 0} />
+        {activity && (
+          <p className="mt-1.5 truncate text-[12px] font-semibold text-jade">
+            {def.verb}: {activity}
+          </p>
+        )}
+      </Panel>
+      <RibbonTabs<AnyTab>
+        label={`${def.name} sections`}
+        tabs={tabs}
+        value={current}
+        onChange={setTab}
+        tabTutorialPrefix={`life-tab-${skill}`}
+        className="!mb-0"
+      />
+      <FadeSwitch switchKey={`${skill}-${current}`} index={tabs.findIndex((t) => t.id === current)}>
+        {content}
+      </FadeSwitch>
+    </div>
+  );
+};

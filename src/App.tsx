@@ -56,6 +56,11 @@ import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { autoEatProvision, meditationTapXp } from "./game/skillsEngine";
 import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
+import { SKILL_DEFS } from "./data/skills/skillDefs";
+import { levelForXp, levelProgress } from "./data/skills/xp";
+import { getMeditationSpot } from "./data/skills/inner";
+import { LevelUpToast } from "./components/skills/LevelUpToast";
+import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 
 export default function App() {
@@ -112,6 +117,8 @@ export default function App() {
     handleImportSave,
     handleSelectPose,
   } = useMiscActions(game, setGame);
+  // Phase 7: Life Skills & Inner Arts
+  const lifeActions = useLifeSkillActions(setGame);
   const {
     handleTogglePartyMember,
     handleStartCombat,
@@ -153,6 +160,8 @@ export default function App() {
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
   const [characterSubView, setCharacterSubView] =
     useState<CharacterSubView>("hero");
+  /** Character › Life: which skill screen is open (null = the skill grid). */
+  const [lifeSkillOpen, setLifeSkillOpen] = useState<IdleSkillId | null>(null);
   // Dao Journal (full-screen page) and the ☰ menu sheet: UI-only state.
   const [journalOpen, setJournalOpen] = useState(false);
   const [journalTab, setJournalTab] = useState<JournalTab>("path");
@@ -586,6 +595,10 @@ export default function App() {
     } else if (tab === "character" && sub) {
       const view = normalizeCharacterSubView(sub);
       if (view) setCharacterSubView(view);
+      if (view === "life") {
+        const skill = sub.startsWith("life:") ? (sub.slice(5) as IdleSkillId) : null;
+        setLifeSkillOpen(skill && SKILL_DEFS[skill] ? skill : null);
+      }
     } else if (tab === "sect" && sub) {
       setSectSubView(sub as SectSubView);
     } else if (tab === "expeditions" && sub) {
@@ -651,6 +664,23 @@ export default function App() {
         applyMeditation(mult);
         // Phase 7: every meditation also trains the Meditation skill.
         setGame((prev) => meditationTapXp(prev, result.success, result.quality));
+      },
+    });
+  };
+
+  /** Live gathering: a short minigame for the running gathering action. */
+  const openLiveGather = (skill: GatheringSkillId) => {
+    if (minigame) return;
+    const def = SKILL_DEFS[skill];
+    const id = (def.minigame ?? "mine") as MinigameId;
+    const lvl = levelForXp(game.skillXp[skill] ?? 0);
+    setMinigame({
+      id,
+      title: `${def.verb}: live`,
+      bonusLabel: "an instant haul of materials and XP",
+      params: { difficulty: Math.min(0.7, 0.15 + lvl / 200) },
+      onDone: (result) => {
+        if (result.success) lifeActions.liveGather(result.quality);
       },
     });
   };
@@ -3275,6 +3305,19 @@ export default function App() {
             onChangeSubView={setCultivateSubView}
             onMeditate={handleMeditate}
             onBreakthrough={handleBreakthrough}
+            lifeStrip={(() => {
+              const mp = levelProgress(game.skillXp.meditation ?? 0);
+              const node = game.activeTask ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId) : null;
+              return {
+                meditationLevel: mp.level,
+                meditationPct: mp.pct / 100,
+                spotName: getMeditationSpot(game.lifeSkills.meditationSpot).name,
+                activity: node
+                  ? { skill: node.skill, glyph: SKILL_DEFS[node.skill].glyph, label: `${SKILL_DEFS[node.skill].verb}: ${node.name}` }
+                  : null,
+                onOpen: (skill: IdleSkillId) => handleActionJump("character", `life:${skill}`),
+              };
+            })()}
             onSeekFate={handleSeekFate}
             onWeaveDynamicFate={handleWeaveDynamicFate}
             onResolveChoice={handleResolveChoice}
@@ -3314,6 +3357,20 @@ export default function App() {
             onTemperMeridian={handleTemperMeridian}
             onUpgradeSkill={handleUpgradeSkill}
             onRefineInsight={handleRefineInsight}
+            life={{
+              game,
+              playerPower: economy.playerPower,
+              actions: lifeActions,
+              openSkill: lifeSkillOpen,
+              onOpenSkill: setLifeSkillOpen,
+              onPlayLive: openLiveGather,
+              onMeditate: handleMeditate,
+              onFocusJob: openStationFocus,
+              onConsumePill: handleConsumePill,
+              onUseUtilityScroll: handleUseUtilityScroll,
+              onDeliverCommission: handleAdvanceCompanionBondQuest,
+              onManageGear: () => handleActionJump("character", "hero"),
+            }}
           />
         )}
 
@@ -3366,6 +3423,8 @@ export default function App() {
             onOpenPavilion={() => handleActionJump("companions", "pavilion")}
             onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
             onSeekRumor={handleTriggerManualDispatch}
+            lifeActions={lifeActions}
+            onOpenLifeSkill={(skill) => handleActionJump("character", `life:${skill}`)}
           />
         )}
 
@@ -3676,6 +3735,9 @@ export default function App() {
       />
 
       <RewardFlyOverlay />
+      {game.tutorial?.status !== "active" && (
+        <LevelUpToast game={game} onOpen={(skill) => handleActionJump("character", `life:${skill}`)} />
+      )}
     </div>
   );
 }

@@ -22,6 +22,9 @@ import {
   StewardStationId,
 } from "../types/game";
 import { LoreArchiveView } from "./LoreArchiveView";
+import { TOOLS } from "../data/skills/tools";
+import { GATHERING_SKILLS, SKILL_DEFS } from "../data/skills/skillDefs";
+import { currentActivity } from "../game/skillsEngine";
 import { LoreCategoryId } from "../data/loreArchive";
 import {
   Button,
@@ -95,6 +98,9 @@ interface GatherPanelProps {
   onStartGather: (nodeId: string) => void;
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
+  /** Opens a gathering skill in Character › Life. */
+  onOpenSkill?: (skill: GatheringSkillId) => void;
+  game?: GameState;
 }
 
 const SKILLS: { id: GatheringSkillId; label: string; glyph: string }[] = [
@@ -115,103 +121,55 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   onStartGather,
   onStopGather,
   onAssignSteward,
+  onOpenSkill,
+  game,
 }) => {
-  const activeNode = activeTask ? GATHERING_NODES.find((n) => n.id === activeTask.nodeId) ?? null : null;
-  const [skillTab, setSkillTab] = useState<GatheringSkillId>(activeNode?.skill ?? "mining");
-  const progOf = (id: GatheringSkillId) => getIdleSkillProgress(skillXp[id] ?? 0);
-  const currentProg = progOf(skillTab);
-
-  const effectiveDuration = activeNode ? Math.max(800, Math.round(activeNode.durationMs / gatherSpeedMult)) : 1000;
-  const taskFrac = activeTask && activeNode ? Math.min(1, activeTask.progressMs / effectiveDuration) : 0;
-  const nodes = GATHERING_NODES.filter((n) => n.skill === skillTab);
-
   const availableStewardPool = companions.filter(
     (c) => c.recruited && !c.staysInDomain && !partyIds.includes(c.id) && !activeMissionCompanionIds.includes(c.id)
   );
-  const skillIndex = SKILLS.findIndex((s) => s.id === skillTab);
+  void activeTask;
+  void gatherSpeedMult;
+  void onStartGather;
+  void onStopGather;
+  const owned = RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0);
 
   return (
     <div className="space-y-3">
-      {/* Current gathering run */}
-      <Panel padding="sm" className="flex items-center gap-3">
-        {activeNode ? (
-          <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={44} />
-        ) : (
-          <Seal glyph="礦" tone="muted" size={30} />
-        )}
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[13.5px] font-semibold text-ink">
-            {activeNode ? activeNode.name : "Not gathering"}
-          </div>
-          {activeNode ? (
-            <>
-              <ProgressBar className="mt-1" value={taskFrac} label={`${activeNode.name} progress`} />
-              <div className="mt-0.5 text-[11px] tabular-nums text-ink-3">
-                Speed {(gatherSpeedMult * 100).toFixed(0)}% · runs offline
-              </div>
-            </>
-          ) : (
-            <div className="text-[11.5px] text-ink-3">Pick a site below. Gathering continues offline.</div>
-          )}
-        </div>
-        {activeNode && (
-          <Button variant="ghost" size="sm" onClick={onStopGather}>
-            Stop
-          </Button>
-        )}
-      </Panel>
-
-      {/* Gathering sites for the chosen skill */}
-      <Panel>
-        <FilterChips
-          label="Gathering skill"
-          value={skillTab}
-          onChange={setSkillTab}
-          options={SKILLS.map((s) => ({ id: s.id, label: `${s.label} ${progOf(s.id).level}` }))}
-        />
-        <FadeSwitch switchKey={skillTab} index={skillIndex}>
-          <SkillStrip label={SKILLS[skillIndex].label} prog={currentProg} />
-          <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
-            {nodes.map((node) => {
-              const unlocked = currentProg.level >= node.reqLevel;
-              const running = activeTask?.nodeId === node.id;
-              const cycleSec = (Math.max(800, node.durationMs / gatherSpeedMult) / 1000).toFixed(1);
-              const pRes = RESOURCES[node.primaryDrop.key];
-              const bRes = node.bonusDrop ? RESOURCES[node.bonusDrop.key] : null;
-              return (
-                <li key={node.id} className={cx("flex items-center gap-3 py-2.5 last:pb-0", !unlocked && "opacity-70")}>
-                  <ItemIcon
-                    kind="resource"
-                    itemKey={node.primaryDrop.key}
-                    size={46}
-                    edgeColor={running ? "var(--jade)" : undefined}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13.5px] font-bold text-ink">{node.name}</div>
-                    <div className="truncate text-[11.5px] text-ink-3">
-                      {node.primaryDrop.min}–{node.primaryDrop.max} {pRes.name}
-                      {bRes && node.bonusDrop ? ` · ${Math.round(node.bonusDrop.chance * 100)}% ${bRes.name}` : ""}
-                    </div>
-                    <div className="text-[11px] font-semibold tabular-nums text-jade">
-                      {cycleSec}s · +{node.xp} XP
-                    </div>
-                  </div>
-                  {running ? (
-                    <span className="flex shrink-0 items-center gap-1.5 text-[12px] font-semibold text-jade">
-                      <Seal glyph="行" tone="jade" size={22} stamp /> Active
+      {/* Gathering now lives in Character › Life: one row per gathering skill */}
+      <Panel animate>
+        <ScrollHeader title="Gathering skills" meta="Character › Life" />
+        <p className="mb-1 text-[12px] leading-snug text-ink-3">
+          Mining, Woodcutting, Foraging, Fishing and Hunting each level 1–99. Run one gathering action at a time (also offline) and
+          play it live for bonus hauls. This hall's level makes Mining and Woodcutting faster.
+        </p>
+        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+          {GATHERING_SKILLS.map((id) => {
+            const prog = getIdleSkillProgress(skillXp[id] ?? 0);
+            const activity = game ? currentActivity(game, id) : null;
+            return (
+              <li key={id}>
+                <button
+                  type="button"
+                  onClick={() => onOpenSkill?.(id)}
+                  data-tutorial={`vein-skill-${id}`}
+                  className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
+                >
+                  <Seal glyph={SKILL_DEFS[id].glyph} tone={SKILL_DEFS[id].tone} size={32} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline gap-2">
+                      <span className="truncate text-[13.5px] font-bold text-ink">{SKILL_DEFS[id].name}</span>
+                      <span className="shrink-0 text-[12px] font-bold tabular-nums text-gold">Lv.{prog.level}</span>
                     </span>
-                  ) : unlocked ? (
-                    <Button variant="jade" size="sm" onClick={() => onStartGather(node.id)}>
-                      Gather
-                    </Button>
-                  ) : (
-                    <LockNote>Lv.{node.reqLevel}</LockNote>
-                  )}
-                </li>
-              );
-            })}
-          </Stagger>
-        </FadeSwitch>
+                    <span className={cx("block truncate text-[11.5px]", activity ? "font-semibold text-jade" : "text-ink-3")}>
+                      {activity ?? "Idle"}
+                    </span>
+                  </span>
+                  <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />
+                </button>
+              </li>
+            );
+          })}
+        </Stagger>
       </Panel>
 
       {/* Stewards: idle companions automate stations */}
@@ -257,9 +215,10 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
 
       {/* Material stockpile */}
       <Panel>
-        <ScrollHeader title="Materials" meta={`${RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0).length} kinds`} />
+        <ScrollHeader title="Materials" meta={`${owned.length} kinds`} />
+        {owned.length === 0 && <p className="text-[12px] text-ink-3">Nothing gathered yet.</p>}
         <Stagger className="grid grid-cols-5 gap-x-1.5 gap-y-2">
-          {RESOURCE_LIST.map((res) => {
+          {owned.map((res) => {
             const count = resources[res.key] ?? 0;
             return (
               <div key={res.key} className={cx("min-w-0", count === 0 && "opacity-45")}>
@@ -296,6 +255,8 @@ interface ForgePanelProps {
   onFulfillCommission?: (companionId: string) => void;
   onUpgradeForgeHouse: () => void;
   onForgeItem: (recipeId: string) => void;
+  /** Gathering tools already owned (Tools filter). */
+  toolsOwned?: string[];
   /** Equipment, tempering and salvage live in Character › Hero / Bag. */
   onManageGear: () => void;
 }
@@ -335,11 +296,13 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   onFulfillCommission,
   onForgeItem,
   onManageGear,
+  toolsOwned = [],
 }) => {
-  const [slotFilter, setSlotFilter] = useState<"all" | EquipSlot>("all");
+  const [slotFilter, setSlotFilter] = useState<"all" | EquipSlot | "tools">("all");
   const forgingProg = getIdleSkillProgress(skillXp.forging ?? 0);
-  const filteredRecipes = FORGE_RECIPES.filter((r) => slotFilter === "all" || r.slot === slotFilter);
-  const filterIndex = ["all", "weapon", "armor", "treasure"].indexOf(slotFilter);
+  const filteredRecipes =
+    slotFilter === "tools" ? [] : FORGE_RECIPES.filter((r) => slotFilter === "all" || r.slot === slotFilter);
+  const filterIndex = ["all", "weapon", "armor", "treasure", "tools"].indexOf(slotFilter);
 
   return (
     <div className="space-y-3">
@@ -384,9 +347,20 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             { id: "weapon", label: "Weapons" },
             { id: "armor", label: "Armor" },
             { id: "treasure", label: "Treasures" },
+            { id: "tools", label: "Tools" },
           ]}
         />
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
+          {slotFilter === "tools" && (
+            <ToolRecipeList
+              forgingLevel={forgingProg.level}
+              stones={stones}
+              resources={resources}
+              toolsOwned={toolsOwned}
+              busy={busy}
+              onForge={onForgeItem}
+            />
+          )}
           <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
             {filteredRecipes.map((recipe) => {
               const blueprintCity = recipe.cityExclusive
@@ -447,6 +421,47 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     </div>
   );
 };
+
+/** Forge › Tools: pickaxes, hatchets, sickles, rods and bows for the gathering skills. */
+const ToolRecipeList: React.FC<{
+  forgingLevel: number;
+  stones: number;
+  resources: Record<ResourceKey, number>;
+  toolsOwned: string[];
+  busy: boolean;
+  onForge: (toolId: string) => void;
+}> = ({ forgingLevel, stones, resources, toolsOwned, busy, onForge }) => (
+  <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
+    {TOOLS.map((tool) => {
+      const owned = toolsOwned.includes(tool.id);
+      const skillOk = forgingLevel >= tool.reqForging;
+      const matsOk = Object.entries(tool.materials).every(([k, amt]) => (resources[k as ResourceKey] ?? 0) >= (amt ?? 0));
+      const canCraft = !owned && skillOk && matsOk && stones >= tool.stones && !busy;
+      return (
+        <li key={tool.id} className="py-3 last:pb-0">
+          <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
+            <ItemIcon kind="tool" itemKey={tool.id} size={50} edgeColor={TIER_EDGE[Math.min(5, tool.tier)]} />
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
+              <div className="text-[11.5px] font-semibold text-gold">
+                {SKILL_DEFS[tool.skill].name} · +{Math.round(tool.speed * 100)}% speed
+                {tool.doubleChance ? ` · +${Math.round(tool.doubleChance * 100)}% double` : ""} · +{tool.xp} XP
+              </div>
+              <p className="text-[11.5px] leading-snug text-ink-3">Wield at {SKILL_DEFS[tool.skill].name} Lv.{tool.reqSkill}</p>
+              {!skillOk && <ReasonLine>Forging Lv.{tool.reqForging}</ReasonLine>}
+            </div>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <InputChips stones={tool.stones} stonesHave={stones} materials={tool.materials} resources={resources} />
+            <Button variant={canCraft ? "gold" : "ghost"} size="sm" disabled={!canCraft} onClick={() => onForge(tool.id)}>
+              {owned ? "Owned" : busy && skillOk ? "Queue full" : "Forge"}
+            </Button>
+          </div>
+        </li>
+      );
+    })}
+  </Stagger>
+);
 
 // ---------------------------------------------------------------------------
 // Talisman Workshop: scribing

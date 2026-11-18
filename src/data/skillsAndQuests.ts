@@ -511,7 +511,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     steps: [
       {
         title: "I. Tea Beneath the Broken Pavilion",
-        desc: "Bandit-disciples smashed Fairy Yun Xi's lotus pavilion. Bring Spirit Stones to rebuild it, and let a guardian who has served the valley for a century be served tea for once.",
+        desc: "Lin Feng's followers smashed the Lotus Pavilion where Fairy Yun Xi has held court for a century. Fund its rebuilding so Azure Mist has a court again, and let a guardian who has served the valley for a hundred years be served tea for once.",
         reqAffection: 28,
         reqStones: 80,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -520,8 +520,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. The Spring Lin Feng Drained",
-        desc: "On the advice of the voice in his ring, Lin Feng drained the valley's lotus spring for his breakthroughs. Bring Jade Lotuses to revive it; Yun Xi watches you work and asks, quietly, what you see in her ward's fate.",
+        title: "II. The Drained Spring",
+        desc: "On the advice of the voice in his ring, Lin Feng drained the valley's lotus spring for his breakthroughs. Bring Jade Lotuses to revive it. Yun Xi kneels beside you in the mud of the hundred and eight terraces and asks, quietly, what you see in her ward's fate, and in hers.",
         reqAffection: 42,
         reqHerbs: { lotus: 2 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -530,11 +530,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Guardian Leaves Her Valley",
-        desc: "The Script has tied her to Lin Feng as a destined bride; she refuses it. Fund wards for Azure Mist so it can stand without her, and invite Fairy Yun Xi to leave her valley for the first time in a hundred years.",
+        title: "III. The Thread She Cut Herself",
+        desc: "The Script has tied a red thread from Yun Xi to Lin Feng: a bride's fate, for a boy she once bandaged. Fund new mist-wards across the terraces, then stand beside her in the Lotus Pavilion while she cuts that thread with her own hand and swears herself to you. She stays Azure Mist's guardian, now keeping it in your name.",
         reqAffection: 58,
         reqStones: 160,
-        rewardText: "Fairy Yun Xi joins your Sect Party! +12 Affection · +10 Trust · +2 Dao Insight",
+        rewardText: "Sworn to you! Yun Xi keeps Azure Mist in your name · +12 Affection · +10 Trust · +2 Dao Insight",
         affGain: 12,
         trustGain: 10,
         insightGain: 2,
@@ -548,7 +548,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     steps: [
       {
         title: "I. A Goblet in the Crimson Spring",
-        desc: "Demoness Chi Lian invites you into her steaming spring for her favourite game: whoever looks away first pours the wine. Fund her gorge guards as the price of admission.",
+        desc: "Demoness Chi Lian receives you waist-deep in the steam of her throne-spring for her favourite game: whoever looks away first pours the wine. Fund her Crimson Guard as the price of admission, and don't you dare blink.",
         reqAffection: 32,
         reqStones: 140,
         rewardText: "+8 Affection · +6 Corruption · +1 Dao Insight",
@@ -558,7 +558,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Peach Blossoms in the Ranks",
-        desc: "Chu Tianming's peach-blossom luck has turned half her guards into lovesick mutineers who want the 'fated hero' on her throne. Show overwhelming power and break the mutiny before she has to boil anyone.",
+        desc: "Chu Tianming's peach-blossom luck has turned half her guards into lovesick mutineers who want the 'fated hero' on her lotus-stone throne. Show overwhelming power and break the mutiny before she has to boil anyone. What becomes of the mutineers is for her court to judge.",
         reqAffection: 48,
         reqPower: 340,
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -568,10 +568,10 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "III. Whose Wrist the Ribbon Binds",
-        desc: "Light Velvet Lotus Incense in her crimson chamber. She means to tie a silk ribbon around your wrist; the Script meant one for hers. Whoever ends up wearing it, Chi Lian leaves her throne to join your sect.",
+        desc: "Light Velvet Lotus Incense in her crimson chamber. The Script wrote a silk ribbon for her wrist, to be tied by a fated hero; she means to tie one round yours instead. Whoever ends up wearing it, Chi Lian swears herself to you from her own throne, and keeps the Gorge in both your names.",
         reqAffection: 62,
         reqIncense: 1,
-        rewardText: "Demoness Chi Lian joins your Sect Party! +14 Affection · +10 Corruption · +2 Dao Insight",
+        rewardText: "Sworn to you! Chi Lian rules the Gorge in your name · +14 Affection · +10 Corruption · +2 Dao Insight",
         affGain: 14,
         corruptionGain: 10,
         insightGain: 2,
@@ -585,7 +585,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     steps: [
       {
         title: "I. An Audience Bought in Gold",
-        desc: "Princess Feng Zhi receives no one twice. Fund her harbour courts so the second audience is hers to request—and answer her weiqi question honestly.",
+        desc: "Princess Feng Zhi receives no one twice. Fund her harbour courts so the second audience is hers to request, climb the Emerald Spire's ninety-nine stairs, and answer her weiqi question honestly.",
         reqAffection: 32,
         reqStones: 180,
         rewardText: "+8 Affection · +8 Awe · +1 Dao Insight",
@@ -595,7 +595,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Lantern Festival, Rewritten",
-        desc: "The Script says Fang Yi will 'rescue' her at the Lantern Festival. Prove your strength (600+ Power) so the knives meet you first—and let the hero arrive to find the princess already pouring you tea.",
+        desc: "The Script says Fang Yi will 'rescue' her at the Lantern Festival from assassins she hired herself. Prove your strength (600+ Power) so the knives meet you first, and let the hero arrive to find the princess already pouring you tea.",
         reqAffection: 48,
         reqPower: 600,
         rewardText: "+10 Affection · +10 Trust · +1 Dao Insight",
@@ -604,11 +604,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. Down From the Emerald Spire",
-        desc: "Burn Velvet Lotus Incense in her observatory and ask the exiled princess to leave her gilded throne and walk the Nine Provinces beside you—by her own decree.",
+        title: "III. By Our Own Decree",
+        desc: "Burn Velvet Lotus Incense in her observatory above the harbour. She will not be rescued and will not be ruled; she will choose. Watch the exiled princess write the only decree she has ever signed with 'I': her oath to you. She keeps the Metropolis, and now keeps it in your name.",
         reqAffection: 62,
         reqIncense: 1,
-        rewardText: "Princess Feng Zhi joins your Sect Party! +14 Affection · +2 Dao Insight",
+        rewardText: "Sworn to you! Feng Zhi rules the Metropolis in your name · +14 Affection · +8 Trust · +4 Corruption · +2 Dao Insight",
         affGain: 14,
         trustGain: 8,
         corruptionGain: 4,
@@ -623,7 +623,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     steps: [
       {
         title: "I. Tea at the Sunken Springs",
-        desc: "Matron Xuan Ji pours tea for every guest and keeps the Sanctuary's springs alive for a thousand mouths. Fund the spring channels—and let her guess your age.",
+        desc: "Matron Xuan Ji pours tea for every petitioner and keeps the Sanctuary's springs alive for a thousand mouths. Fund the channels the cauldron left bitter, sit in her pavilion, and let her guess your age.",
         reqAffection: 32,
         reqStones: 200,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -633,7 +633,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Lotus for the Spring Heart",
-        desc: "Mu Qingyang has begun asking after the Spring Heart. Bring Jade Lotuses to strengthen the vein so she can refuse him without the Sanctuary suffering for it.",
+        desc: "Mu Qingyang has begun asking after the Spring Heart, the living vein beneath her pavilion. Bring Jade Lotuses to strengthen it, so that for the first time in two hundred years she can refuse a guest without the Sanctuary suffering for it.",
         reqAffection: 48,
         reqHerbs: { lotus: 3 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -642,11 +642,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Matron Walks Out",
-        desc: "Light Velvet Lotus Incense by the springs at dusk and ask the woman who has always stayed behind to come with you—for once in two hundred years, for herself.",
+        title: "III. The Matron Keeps Something",
+        desc: "Light Velvet Lotus Incense by the springs at dusk. For two centuries she has given everything away: her water, her years, her husband to the Alliance's judges. Tonight she pours two cups and swears herself to you over them, the first thing she has ever kept for herself. She remains the Sanctuary's Matron, now in your name.",
         reqAffection: 64,
         reqIncense: 1,
-        rewardText: "Matron Xuan Ji joins your Sect Party! +14 Affection · +2 Dao Insight",
+        rewardText: "Sworn to you! Xuan Ji keeps the Sanctuary in your name · +14 Affection · +10 Trust · +2 Dao Insight",
         affGain: 14,
         trustGain: 10,
         insightGain: 2,
@@ -660,7 +660,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     steps: [
       {
         title: "I. Embers for the Astral Wall",
-        desc: "Star-beasts press against Frostveil's shattered barriers. Fund the astral wall—and endure an hour of the Snow Queen's silence without breaking it.",
+        desc: "Star-beasts press against Frostveil's shattered barriers. Fund the astral wall, then stand in the Frozen Citadel's throne room and endure an hour of the Snow Queen's silence without breaking it.",
         reqAffection: 32,
         reqStones: 260,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -670,7 +670,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Destined Duel",
-        desc: "Before Qin Haoran's 'destined' duel, prove your stature (1,050+ Power) on the midnight ice terrace and tell the Queen where his luck will strike. At dawn she freezes it mid-swing—and the hero kneels instead.",
+        desc: "The stars have scheduled Qin Haoran's 'destined' duel for the ninth snowfall. Prove your stature (1,050+ Power) on the midnight ice terrace and tell the Queen where his luck will strike. At dawn she freezes it mid-swing, and the hero kneels instead.",
         reqAffection: 48,
         reqPower: 1050,
         rewardText: "+10 Affection · +12 Awe · +1 Dao Insight",
@@ -679,11 +679,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Queen Steps Down From the Ice",
-        desc: "Bring Jade Lotuses and a Blood Orchid for the hearth-rite in her hidden warm room, and ask the Snow Queen—not command her—to leave her throne and fight at your side.",
+        title: "III. The Hearth-Rite",
+        desc: "Bring Jade Lotuses and a Blood Orchid for the hearth-rite in her hidden warm room. Ask; do not command. If she answers, she will take off one gauntlet and swear herself to you bare-handed, and remain Frostveil's Queen in your name.",
         reqAffection: 65,
         reqHerbs: { lotus: 2, orchid: 1 },
-        rewardText: "Queen Leng Shuang joins your Sect Party! +14 Affection · +2 Dao Insight",
+        rewardText: "Sworn to you! Leng Shuang rules Frostveil in your name · +14 Affection · +10 Trust · +2 Dao Insight",
         affGain: 14,
         trustGain: 10,
         insightGain: 2,

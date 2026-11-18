@@ -33,6 +33,7 @@ import {
   getScrollIllustration,
 } from "./itemIllustrations";
 import { BUILDING_GALLERY_PLATES } from "./buildingIllustrations";
+import { CULTIVATION_TUNING } from "./cultivation/tuning";
 
 export type LoreCategoryId =
   | "art_gallery"
@@ -696,12 +697,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       regionOrOrigin: "Nine-Tripod Alchemy Cauldron",
       threatOrTier: `Recipe: ${recipeText} · Owned: ${state.pills[pill.key] ?? 0}`,
       unlocked: isUnlocked || pill.minAlchemyLevel <= 1,
-      unlockHint: `Brew in Alchemy Hall (Lv.${pill.minAlchemyLevel})`,
+      unlockHint: `Learn it at Alchemy Lv.${pill.reqSkillLevel}`,
       summary: pill.desc,
       loreText: `Refined over earth-fire in the Nine-Tripod Cauldron Hall using ${recipeText}, ${pill.name} condenses volatile herb essences into a fragrant, shelf-stable immortal elixir.`,
       traitsOrSpecs: [
         `Reagents: ${recipeText}`,
-        `Required Alchemy Hall: Lv.${pill.minAlchemyLevel}`,
+        `Alchemy skill: Lv.${pill.reqSkillLevel}`,
+        `Pill toxicity: ${CULTIVATION_TUNING.pillToxicity[pill.key] ?? 6}`,
       ],
       spoilsOrEffects: pill.desc,
       imageUrl: getPillIllustration(pill.key),

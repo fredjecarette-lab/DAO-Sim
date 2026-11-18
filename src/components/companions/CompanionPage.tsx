@@ -32,6 +32,7 @@ import type {
   ResourceKey,
   ScrollKey,
 } from "../../types/game";
+import { getCompanionPack } from "../../data/companions";
 import {
   Button,
   EmptyState,
@@ -115,7 +116,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);
   const canTalk = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && domainOpen);
   const isFavorite = gameState.favoriteCompanionId === c.id;
-  const arrivalInfo = getCompanionArrivalInfo(c, gameState.buildings, p.realmIndex, realmStatus);
+  const arrivalInfo = getCompanionArrivalInfo(c, gameState.buildings, p.realmIndex, realmStatus, gameState.gateArrivals ?? {});
   const affLabel = c.gender === "male" ? "Brotherhood" : "Affection";
   const affShort = c.gender === "male" ? "Brotherhood" : "Aff";
 
@@ -196,6 +197,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tab = !showGearTab && p.tab === "gear" ? "stats" : p.tab;
   const tabIndex = tabs.findIndex((t) => t.id === tab);
 
+  const pack = getCompanionPack(c.id);
   const likeNames = c.likes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
   const dislikeNames = c.dislikes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
   const sparkPartner = c.interRomance ? compMap.get(c.interRomance.partnerId)?.name : null;
@@ -209,8 +211,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       ) : !c.recruited && !c.staysInDomain ? (
         <EmptyState
           glyph="緣"
-          title="Not recruited yet"
-          body={`Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
+          title="Waiting at your gate"
+          body={pack?.arrivalScene ?? `Complete the Gate questline to induct ${c.name} into Cloudpeak Sect.`}
           action={
             <Button variant="primary" size="sm" onClick={() => p.onTab("quests")}>
               Open quests
@@ -741,6 +743,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       <Panel>
         <Collapse title={`About ${c.name}`}>
           <div className="divide-y divide-[color:var(--hairline)]">
+            {pack && (
+              <InfoRow label="Age" tone="text-ink-3">
+                {pack.ageText}
+              </InfoRow>
+            )}
             <InfoRow label="Story">{c.bio}</InfoRow>
             {c.personalityTags && c.personalityTags.length > 0 && (
               <InfoRow label="Temperament" tone="text-[#593b8b]">
@@ -763,12 +770,23 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 <span className="italic">{c.spicyQuirk}</span>
               </InfoRow>
             )}
-            {likeNames && (
+            {pack && pack.relations.length > 0 && (
+              <InfoRow label="Bonds & rivalries" tone="text-jade">
+                <ul className="space-y-0.5">
+                  {pack.relations.map((r) => (
+                    <li key={r.id}>
+                      <b className="text-ink">{compMap.get(r.id)?.name ?? r.id}</b> · {r.note}
+                    </li>
+                  ))}
+                </ul>
+              </InfoRow>
+            )}
+            {!pack && likeNames && (
               <InfoRow label="Allies" tone="text-jade">
                 {likeNames}
               </InfoRow>
             )}
-            {dislikeNames && (
+            {!pack && dislikeNames && (
               <InfoRow label="Rivals" tone="text-vermilion">
                 {dislikeNames}
               </InfoRow>

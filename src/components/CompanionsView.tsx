@@ -137,7 +137,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const setSubTab = onChangeSubTab ?? setInternalSubTab;
 
   const arrivedInitial = companions.some(
-    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const [internalFilter, setInternalFilter] = useState<RosterFilter>(
     companions.some((c) => c.recruited && !c.staysInDomain) ? "active" : arrivedInitial ? "visitors" : "upcoming"
@@ -165,14 +165,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   };
 
   const arrivedCompanions = companions.filter(
-    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const activeCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
   const upcomingCompanions = companions.filter(
     (c) =>
       !c.recruited &&
       !c.staysInDomain &&
-      !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+      !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain));
 
@@ -184,14 +184,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     if (realmFilter !== "all" && c.homeRealmId !== realmFilter) return false;
     if (genderFilter !== "all" && c.gender !== genderFilter) return false;
     if (filter === "visitors") {
-      return getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived;
+      return getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
     }
     if (filter === "active") return c.recruited && !c.staysInDomain;
     if (filter === "upcoming") {
       return (
         !c.recruited &&
         !c.staysInDomain &&
-        !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+        !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
       );
     }
     if (filter === "domains") return Boolean(c.staysInDomain);
@@ -288,7 +288,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   /** Per-card summary (quest available, milestone ready, talkable). */
   const cardInfo = (c: Companion) => {
     const domainOpen = isRealmDomainOpen(c.homeRealmId);
-    const arrived = getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived;
+    const arrived = getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
     const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
     const currentRecruitStep = recruitSteps[gameState.recruitProgress[c.id] ?? 0];
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);

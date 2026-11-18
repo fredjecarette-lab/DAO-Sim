@@ -1,0 +1,80 @@
+// Per-companion story packs: everything that makes one companion unique (age, origin, voice,
+// relationships, arrival scene, recruit steps, personal bond quest, milestone scenes, idle thoughts).
+// Written to match docs/STORY_BIBLE.md. Packs live in src/data/companions/*.ts and override the
+// generic text in companionsRoster.ts / guidedDialogue.ts / storyQuests.ts.
+
+import type {
+  CompanionBondQuestDef,
+  InterRomanceLink,
+  MilestoneSceneDef,
+  RecruitQuestStep,
+  SectPulseChoice,
+  SectPulseDialogueLine,
+  SectPulseEvent,
+} from "./game";
+
+export type CompanionMaturity = "young" | "prime" | "mature" | "ancient";
+export type CompanionNature = "pure" | "grey" | "wicked";
+export type RelationKind = "sister" | "friend" | "rival" | "enemy" | "mentor" | "disciple" | "kin" | "liege" | "sworn" | "lover";
+
+export interface CompanionRelation {
+  id: string;
+  kind: RelationKind;
+  /** One line shown in her profile, e.g. "Taught her every pill she knows." */
+  note: string;
+}
+
+export interface CompanionStoryPack {
+  id: string;
+  /** Real age in years (all romanceable companions are adults). */
+  age: number;
+  /** Shown in the profile, e.g. "19", "Looks 35 · 230 years", "Ancient · 30,000 years". */
+  ageText: string;
+  maturity: CompanionMaturity;
+  nature: CompanionNature;
+  /** Story chapter (1–12) in which she or he first arrives / appears. */
+  chapter: number;
+
+  // --- Profile text (overrides the roster) ---
+  title?: string;
+  sectRole?: string;
+  bio: string;
+  backstory: string;
+  personalityTags: string[];
+  favoriteThings: string[];
+  petPeeves: string[];
+  /** Flirtatious or endearing habit (tasteful, never explicit). */
+  spicyQuirk?: string;
+  likes: string[];
+  dislikes: string[];
+  relations: CompanionRelation[];
+  interRomance?: InterRomanceLink;
+  /** Writing note for her voice (not shown in game). */
+  voice: string;
+
+  // --- Story ---
+  /** Scene shown when she arrives at the Mountain Gate (2–4 sentences). */
+  arrivalScene: string;
+  /** Recruitment steps (same requirement fields as the roster). Omit for domain sovereigns. */
+  recruitSteps?: RecruitQuestStep[];
+  /** Personal story quest, 3–5 steps, unlocked after recruiting (or courting a sovereign). */
+  bondQuest: CompanionBondQuestDef;
+  /** Five unique milestone scenes (stageNum 1–5). Female: romance arc; male: brotherhood arc. */
+  milestones: MilestoneSceneDef[];
+  /** Short private thoughts shown on her card over time (6–10). */
+  idleThoughts: string[];
+}
+
+/** An authored Inner Court scene between two specific companions. */
+export interface CourtScene {
+  id: string;
+  actorId: string;
+  targetId: string;
+  kind: SectPulseEvent["kind"];
+  title: string;
+  summary: string;
+  lines: SectPulseDialogueLine[];
+  choices: SectPulseChoice[];
+  /** Optional: only after this main-story chapter (1–12). */
+  minChapter?: number;
+}

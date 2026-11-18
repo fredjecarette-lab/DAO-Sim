@@ -1872,7 +1872,7 @@ export function defaultState(): GameState {
       influence: 5,
     },
     protagonist: {
-      name: "Gu Changge",
+      name: "Mo Xuanye",
       originId: "fallen_noble",
       traitId: "velvet_schemer",
       equippedCostumeId: "novice_jade",
@@ -2237,6 +2237,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
         ? parsed.activeHallPetition
         : null,
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
+    gateArrivals: sanitizeNumberRecord(parsed.gateArrivals),
   };
 }
 

@@ -9,6 +9,7 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
+import { getCompanionPack } from "./companions";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
   framed_lin_feng: {
@@ -3012,6 +3013,13 @@ export function getDynamicConversationBeat(
 }
 
 export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {
+  // Authored milestone scenes from the companion's story pack come first.
+  const authored = getCompanionPack(c.id)?.milestones;
+  if (authored && authored.length > 0) return authored;
+  return genericMilestones(c);
+}
+
+function genericMilestones(c: Companion): MilestoneSceneDef[] {
   const fav = c.favoriteThings?.[0] ?? "spirit tea";
   const quirk =
     c.spicyQuirk ??

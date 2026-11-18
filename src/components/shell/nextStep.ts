@@ -100,7 +100,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
     });
   }
   const visitors = game.companions.filter(
-    (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus).arrived
+    (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived
   ).length;
   if (visitors > 0) {
     out.push({

@@ -828,7 +828,18 @@ export type StoryObjectiveType =
   | "conquered"
   | "groves"
   | "gather_level"
-  | "affection";
+  | "affection"
+  /** Phase 8: total layers climbed = realmIndex × 9 + layer (e.g. Golden Core layer 5 = 5×9+5 = 50). */
+  | "layer"
+  | "acupoints"
+  /** Sum of all twelve life-skill levels. */
+  | "life_total"
+  /** Heart Demon trials passed. */
+  | "heart_demons"
+  /** Affection with one companion (targetId = companion id). */
+  | "bond"
+  /** A story flag is set (targetId = flag); target 1. */
+  | "flag";
 
 export interface MainStoryChoice {
   label: string;
@@ -858,6 +869,8 @@ export interface MainStoryBeatDef {
   rewardScrolls?: Partial<Record<ScrollKey, number>>;
   rewardPills?: Partial<Record<PillKey, number>>;
   choices?: MainStoryChoice[];
+  /** Extra conditions that must also be met (shown as part of the objective label). */
+  also?: { objectiveType: StoryObjectiveType; target: number; targetId?: string }[];
 }
 
 export interface MainStoryChapterDef {
@@ -1045,6 +1058,8 @@ export interface GameState {
   realmOutposts: Record<string, RealmOutpostProgress>;
   /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
   lifeSkills: import("./skills").SkillsState;
+  /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */
+  gateArrivals?: Record<string, number>;
   /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */
   cultivation: import("./cultivation").CultivationState;
   /** Assigned Companion Hall Masters overseeing each restored Sect Hall */

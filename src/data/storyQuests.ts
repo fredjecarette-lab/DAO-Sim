@@ -9,6 +9,9 @@ import {
   StoryDispatchEvent,
 } from "../types/game";
 import { getIdleSkillLevel } from "./craftingData";
+import { getCompanionPack } from "./companions";
+import { layerOf } from "./cultivation/layers";
+import { levelForXp } from "./skills/xp";
 
 export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
   {
@@ -2607,11 +2610,13 @@ export const REALM_UNLOCK_ROADMAP: {
   },
 ];
 
-export function evaluateStoryObjective(
-  beat: MainStoryBeatDef,
+/** Current progress for one objective type (shared by main beats and their extra conditions). */
+export function storyObjectiveProgress(
+  type: MainStoryBeatDef["objectiveType"],
+  targetId: string | undefined,
   state: GameState,
   playerPower: number
-): { current: number; target: number; met: boolean } {
+): number {
   const counters = state.counters ?? {
     meditates: 0,
     forged: 0,
@@ -2621,83 +2626,64 @@ export function evaluateStoryObjective(
     chats: 0,
     groves: 0,
   };
-  let current = 0;
-
-  switch (beat.objectiveType) {
+  switch (type) {
     case "meditates":
-      current = counters.meditates;
-      break;
+      return counters.meditates;
     case "harvested":
-      current = counters.harvested;
-      break;
+      return counters.harvested;
     case "forged":
-      current = Math.max(counters.forged, (state.inventoryGear ?? []).length);
-      break;
+      return Math.max(counters.forged, (state.inventoryGear ?? []).length);
     case "scribed":
-      current = counters.scribed;
-      break;
+      return counters.scribed;
     case "brewed":
-      current = counters.brewed;
-      break;
+      return counters.brewed;
     case "chats":
-      current = counters.chats;
-      break;
+      return counters.chats;
     case "groves":
-      current = counters.groves;
-      break;
+      return counters.groves;
     case "realm":
-      current = state.realmIndex;
-      break;
+      return state.realmIndex;
     case "power":
-      current = playerPower;
-      break;
+      return playerPower;
     case "building":
-      current = beat.targetId ? state.buildings[beat.targetId] ?? 0 : 0;
-      break;
+      return targetId ? state.buildings[targetId] ?? 0 : 0;
     case "recruited":
-      current = state.companions.filter((c) => c.recruited && !c.staysInDomain).length;
-      break;
+      return state.companions.filter((c) => c.recruited && !c.staysInDomain).length;
     case "conquered":
-      current = Object.keys(state.realmStatus ?? {}).length;
-      break;
+      return Object.keys(state.realmStatus ?? {}).length;
     case "gather_level":
-      current = Math.max(
+      return Math.max(
         getIdleSkillLevel(state.skillXp?.mining ?? 0),
         getIdleSkillLevel(state.skillXp?.logging ?? 0),
         getIdleSkillLevel(state.skillXp?.hunting ?? 0)
       );
-      break;
     case "affection":
-      current = state.companions
-        .filter((c) => c.recruited)
-        .reduce((max, c) => Math.max(max, c.affection), 0);
-      break;
+      return state.companions.filter((c) => c.recruited).reduce((max, c) => Math.max(max, c.affection), 0);
+    case "layer":
+      return state.realmIndex * 9 + layerOf(state.realmIndex, state.qi);
+    case "acupoints":
+      return state.cultivation?.acupoints.length ?? 0;
+    case "life_total":
+      return Object.values(state.skillXp ?? {}).reduce((sum, xp) => sum + levelForXp(xp ?? 0), 0);
+    case "heart_demons":
+      return state.cultivation?.heartDemonsPassed.length ?? 0;
+    case "bond":
+      return state.companions.find((c) => c.id === targetId)?.affection ?? 0;
+    case "flag":
+      return targetId && state.storyFlags.includes(targetId) ? 1 : 0;
   }
+  return 0;
+}
 
-  // Extra chapter-specific polish guards
-  let extraMet = true;
-  if (beat.id === "ch1_b2") {
-    extraMet = (state.buildings.herb_terrace ?? 0) >= 1;
-  } else if (beat.id === "ch3_b3") {
-    extraMet = (state.buildings.jade_pavilion ?? 0) >= 1;
-  } else if (beat.id === "ch4_b2") {
-    const gatherLvl = Math.max(
-      getIdleSkillLevel(state.skillXp?.mining ?? 0),
-      getIdleSkillLevel(state.skillXp?.logging ?? 0),
-      getIdleSkillLevel(state.skillXp?.hunting ?? 0)
-    );
-    extraMet = gatherLvl >= 3 || (state.buildings.alchemy_hall ?? 0) >= 2;
-  } else if (beat.id === "ch5_b3") {
-    extraMet = Object.keys(state.realmStatus ?? {}).length >= 3;
-  } else if (beat.id === "ch6_b1") {
-    extraMet = (state.buildings.artifact_forge ?? 0) >= 2;
-  } else if (beat.id === "ch7_b1") {
-    extraMet =
-      Math.max(counters.forged, (state.inventoryGear ?? []).length) >= 7;
-  } else if (beat.id === "ch9_b1") {
-    extraMet = counters.groves >= 5;
-  }
-
+export function evaluateStoryObjective(
+  beat: MainStoryBeatDef,
+  state: GameState,
+  playerPower: number
+): { current: number; target: number; met: boolean } {
+  const current = storyObjectiveProgress(beat.objectiveType, beat.targetId, state, playerPower);
+  const extraMet = (beat.also ?? []).every(
+    (c) => storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower) >= c.target
+  );
   return {
     current: Math.min(beat.target, current),
     target: beat.target,
@@ -2778,6 +2764,9 @@ export function getCompanionBondQuest(
   companion: Companion,
   state?: GameState
 ): CompanionBondQuestDef {
+  // Authored personal quest from the companion's story pack comes first.
+  const packQuest = getCompanionPack(companion.id)?.bondQuest;
+  if (packQuest && packQuest.steps.length > 0) return packQuest;
   const baseDef = COMPANION_BOND_QUESTS.find((q) => q.companionId === companion.id);
   const isMale = companion.gender === "male";
   const fav = companion.favoriteThings?.[0] ?? "spirit tea";

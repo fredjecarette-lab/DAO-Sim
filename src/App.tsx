@@ -61,6 +61,7 @@ import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { LevelUpToast } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
+import { stepGateVisitors } from "./game/engine";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
@@ -324,7 +325,7 @@ export default function App() {
             next = runCombatRound(next, undefined, true);
           }
         }
-        const finalState = stepTravel(completeFinishedJobs(next, now), now);
+        const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
         if (elapsedSec >= 60 || combatSummary) {
           awaySummaryRef.current = buildAwaySummary(prev, finalState, elapsedText, now, combatSummary);
         }
@@ -356,7 +357,7 @@ export default function App() {
         // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
         return stepTravel(
           completeFinishedJobs(
-            stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow),
+            stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
             tickNow
           ),
           tickNow
@@ -383,7 +384,8 @@ export default function App() {
         const ev = generateSectPulseEvent(
           prev.companions,
           prev.day,
-          prev.favoriteCompanionId
+          prev.favoriteCompanionId,
+          prev.storyChapterIndex + 1
         );
         if (!ev) return prev;
         return {
@@ -653,10 +655,11 @@ export default function App() {
             c,
             game.buildings,
             game.realmIndex,
-            game.realmStatus
+            game.realmStatus,
+            game.gateArrivals ?? {}
           ).arrived
       ).length,
-    [game.companions, game.buildings, game.realmIndex, game.realmStatus]
+    [game.companions, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals]
   );
 
   // --- Cultivation Actions & Spirit Walk ---
@@ -1737,7 +1740,8 @@ export default function App() {
       comp,
       game.buildings,
       game.realmIndex,
-      game.realmStatus
+      game.realmStatus,
+      game.gateArrivals ?? {}
     );
     if (!arrival.arrived) return;
 
@@ -2713,7 +2717,7 @@ export default function App() {
   };
 
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
-    const cleanName = name.trim().slice(0, 28) || "Gu Changge";
+    const cleanName = name.trim().slice(0, 28) || "Mo Xuanye";
     const origin = ORIGINS.find((o) => o.id === originId) ?? ORIGINS[0];
     const trait = TRAITS.find((t) => t.id === traitId) ?? TRAITS[0];
     const isOpeningCreation = !game.protagonist.customized;

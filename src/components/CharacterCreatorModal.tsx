@@ -63,7 +63,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
     ORIGINS.find((o) => o.id === originDraft) ?? ORIGINS[0];
 
   const handleApplyIdentity = () => {
-    const cleanName = nameDraft.trim() || "Gu Changge";
+    const cleanName = nameDraft.trim() || "Mo Xuanye";
     onSaveProfile(cleanName, originDraft, traitDraft);
     if (!isOpeningCreation) {
       setSavedNotice(true);

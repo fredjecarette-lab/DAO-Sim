@@ -103,7 +103,8 @@ export function useCompanionActions(
       const ev = generateSectPulseEvent(
         prev.companions,
         prev.day,
-        prev.favoriteCompanionId
+        prev.favoriteCompanionId,
+        prev.storyChapterIndex + 1
       );
       if (!ev) return prev;
       return {

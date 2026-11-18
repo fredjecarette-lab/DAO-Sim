@@ -7,6 +7,7 @@ import {
   GatheringTurn,
   SectPulseEvent,
 } from "../types/game";
+import { COURT_SCENES, getCompanionPack } from "./companions";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -56,7 +57,32 @@ const IMG = {
   moqing: "/src/assets/images/char_moqing_oracle_1794843255126.webp",
 };
 
+/** The roster with each companion's story pack applied (unique bios, ages, relations, recruit steps). */
 export function createFullCompanionRoster(): Companion[] {
+  return baseCompanionRoster().map(applyStoryPack);
+}
+
+function applyStoryPack(c: Companion): Companion {
+  const p = getCompanionPack(c.id);
+  if (!p) return c;
+  return {
+    ...c,
+    title: p.title ?? c.title,
+    sectRole: p.sectRole ?? c.sectRole,
+    bio: p.bio,
+    backstory: p.backstory,
+    personalityTags: p.personalityTags,
+    favoriteThings: p.favoriteThings,
+    petPeeves: p.petPeeves,
+    spicyQuirk: p.spicyQuirk ?? c.spicyQuirk,
+    likes: p.likes,
+    dislikes: p.dislikes,
+    interRomance: c.gender === "female" ? p.interRomance ?? c.interRomance : undefined,
+    recruitSteps: p.recruitSteps ?? c.recruitSteps,
+  };
+}
+
+function baseCompanionRoster(): Companion[] {
   return [
     // =========================================================
     // 6 EARLY GATE VISITORS (Start unrecruited — arrive as Sect & Realm grow)
@@ -1631,7 +1657,9 @@ export function computePartySynergy(party: Companion[]): {
 export function generateSectPulseEvent(
   companions: Companion[],
   day: number,
-  favoriteCompanionId?: string | null
+  favoriteCompanionId?: string | null,
+  /** Main-story chapter (1-based) for authored court scenes. */
+  storyChapter?: number
 ): SectPulseEvent | null {
   const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
   // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
@@ -1713,6 +1741,26 @@ export function generateSectPulseEvent(
         shuffled[0].gender === "female" && shuffled[1].gender === "female"
           ? "harem"
           : "spar",
+    };
+  }
+
+  // Authored scenes between these two specific companions come first (most of the time).
+  const authored = COURT_SCENES.filter(
+    (sc) => activeMap.has(sc.actorId) && activeMap.has(sc.targetId) && (sc.minChapter ?? 0) <= (storyChapter ?? 99)
+  );
+  if (authored.length > 0 && Math.random() < 0.65) {
+    const sc = authored[Math.floor(Math.random() * authored.length)];
+    return {
+      id: `court_${sc.id}_${Date.now()}`,
+      actorId: sc.actorId,
+      targetId: sc.targetId,
+      kind: sc.kind,
+      title: sc.title,
+      summary: sc.summary,
+      dialogueLines: sc.lines,
+      day,
+      resolved: false,
+      choices: sc.choices,
     };
   }
 
@@ -2459,14 +2507,45 @@ const REALM_GATE_MAP: Record<string, { gate: number; realmName: string }> = {
   crimson_eclipse_abyss: { gate: 7, realmName: "Crimson Eclipse Abyss" },
 };
 
+/**
+ * Gate pacing: visitors arrive one at a time, in story order (pack chapter), with a gap between
+ * arrivals. `gateArrivals` (id → arrival time) lives in the save; see admitGateVisitors.
+ */
+export const GATE_TUNING = {
+  /** The first few visitors come quickly (tutorial); then one about every `gapHours`. */
+  earlyCount: 3,
+  earlyGapMinutes: 2,
+  gapHours: 6,
+};
+
 export function getCompanionArrivalInfo(
   c: Companion,
   buildings: Record<string, number>,
   realmIndex: number,
-  realmStatus: Record<string, "allied" | "dominated" | "destroyed">
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
+  gateArrivals?: Record<string, number>
+): { arrived: boolean; requirementHint: string } {
+  const base = companionGateReady(c, buildings, realmIndex, realmStatus);
+  if (!gateArrivals || !base.arrived) return base;
+  return gateArrivals[c.id] != null
+    ? base
+    : { arrived: false, requirementHint: "On the road to Cloudpeak — visitors arrive one at a time" };
+}
+
+/** Is this companion's arrival condition met (building / realm / gate level / story chapter)? */
+export function companionGateReady(
+  c: Companion,
+  buildings: Record<string, number>,
+  realmIndex: number,
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
+  storyChapter?: number
 ): { arrived: boolean; requirementHint: string } {
   if (c.recruited || c.staysInDomain) {
     return { arrived: false, requirementHint: c.recruitHint };
+  }
+  const chapter = getCompanionPack(c.id)?.chapter;
+  if (storyChapter !== undefined && chapter !== undefined && storyChapter < chapter) {
+    return { arrived: false, requirementHint: `Appears in Chapter ${chapter} of the main story` };
   }
 
   // Custom early-sect arrivals (Lin Yue, Wan'er, Qingxue, Shen Lian, Ruoxi, Qingcheng)
@@ -2568,3 +2647,28 @@ export function getCompanionRecruitSteps(
   ];
 }
 
+
+/** Admits the next waiting visitor to the Mountain Gate when the gap since the last arrival has passed. */
+export function admitGateVisitors<T extends {
+  companions: Companion[];
+  buildings: Record<string, number>;
+  realmIndex: number;
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  storyChapterIndex: number;
+  gateArrivals?: Record<string, number>;
+}>(state: T, now = Date.now()): T {
+  const arrivals = state.gateArrivals ?? {};
+  const times = Object.values(arrivals);
+  const count = times.length;
+  const last = times.length ? Math.max(...times) : 0;
+  const gapMs = count < GATE_TUNING.earlyCount ? GATE_TUNING.earlyGapMinutes * 60_000 : GATE_TUNING.gapHours * 3600_000;
+  if (count > 0 && now - last < gapMs) return state;
+  const chapter = state.storyChapterIndex + 1;
+  const order = (c: Companion) => getCompanionPack(c.id)?.chapter ?? 99;
+  const next = state.companions
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
+    .sort((a, b) => order(a.c) - order(b.c) || a.i - b.i)[0];
+  if (!next) return state;
+  return { ...state, gateArrivals: { ...arrivals, [next.c.id]: now } };
+}

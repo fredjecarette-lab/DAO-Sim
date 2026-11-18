@@ -99,7 +99,7 @@ function brushMask(seed: number): string {
 }
 
 const STATUS_SEAL =
-  "font-seal grid h-[19px] w-[19px] place-items-center rounded-[3px] text-[12.5px] leading-none text-[#fffaf0] shadow-[0_0_0_1.5px_rgba(252,251,248,0.9),0_2px_4px_rgba(10,10,14,0.35)]";
+  "font-seal grid h-[19px] w-[19px] place-items-center rounded-[3px] text-[12.5px] leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.9),0_2px_4px_rgba(10,10,14,0.35)]";
 
 /** Brush ring around the medallion: dashed for ruins, ensō for restored, gold for grand. */
 const MedalRing: React.FC<{ tier: Tier; ink: string }> = ({ tier, ink }) => (
@@ -314,7 +314,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = ({
                     role="img"
                     data-badge=""
                     aria-label="Max level"
-                    className="font-seal absolute left-1/2 top-0 grid h-[18px] w-[18px] -translate-x-1/2 -translate-y-[28%] place-items-center rounded-[3px] text-[12px] leading-none text-[#fffaf0] shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_0_8px_rgba(214,188,124,0.9)]"
+                    className="font-seal absolute left-1/2 top-0 grid h-[18px] w-[18px] -translate-x-1/2 -translate-y-[28%] place-items-center rounded-[3px] text-[12px] leading-none text-[#fffdf8] shadow-[0_0_0_1.5px_rgba(252,251,248,0.95),0_0_8px_rgba(214,188,124,0.9)]"
                     style={{ background: "linear-gradient(160deg, var(--gold-2, #d6bc7c), var(--gold, #a8853a))" }}
                   >
                     極

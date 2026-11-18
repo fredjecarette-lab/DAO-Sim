@@ -1,7 +1,7 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
-import { DAO_SKILLS, MAIDEN_QUESTLINES, getInsightRefineCost } from "../data/skillsAndQuests";
+import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { pickEligibleDispatch } from "../data/storyQuests";
@@ -124,17 +124,19 @@ export function useCultivationActions(
     const def = DAO_SKILLS.find((s) => s.id === skillId);
     if (!def) return;
     setGame((prev) => {
-      if (prev.insightPoints < 1) return prev;
       const curRank = prev.skills[skillId] ?? 0;
       if (curRank >= def.maxRank) return prev;
       if (def.requires && (prev.skills[def.requires.skillId] ?? 0) < def.requires.rank) {
         return prev;
       }
+      // Phase 8: deeper ranks cost more Insight and deeper nodes open at later realms.
+      const cost = daoRankCost(def, curRank + 1);
+      if (prev.insightPoints < cost || prev.realmIndex < daoSkillReqRealm(def)) return prev;
       sound.breakthrough();
       const nextRank = curRank + 1;
       return {
         ...prev,
-        insightPoints: prev.insightPoints - 1,
+        insightPoints: prev.insightPoints - cost,
         skills: {
           ...prev.skills,
           [skillId]: nextRank,

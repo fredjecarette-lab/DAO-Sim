@@ -289,12 +289,12 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Raw Qi fades without scripture to shape it. Inscribe your breakthrough insight upon our Starlight Manual, Sovereign.\"",
     body:
-      "Breakthroughs award Dao Insight. Spend Insight on permanent passives across Qi, Guile, Martial, and Craft branches.",
+      "Layers 3, 6 and 9 and every breakthrough award Dao Insight. Spend it on permanent passives in five branches; deeper ranks cost more and open at higher realms.",
     nav: { tab: "character", sub: "skills" },
     targets: [
       { id: "skill-learn", hint: "Tap Learn to inscribe this constellation." },
-      { id: "skill-node-available", hint: "Tap the glowing constellation node." },
-      { id: "skill-tree", hint: "Tap a glowing constellation node, then tap Learn." },
+      { id: "skill-node-available", hint: "Tap Learn on the glowing node." },
+      { id: "skill-tree", hint: "Pick a branch, then tap Learn on a glowing node." },
     ],
     grant: (g) => new Gift(g).insight(1).done(),
     measure: (g) => sum(g.skills),

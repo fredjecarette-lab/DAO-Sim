@@ -567,12 +567,16 @@ export interface FameState {
 
 export interface DaoSkillDef {
   id: string;
-  branch: "qi" | "guile" | "martial" | "craft";
+  branch: "qi" | "guile" | "martial" | "craft" | "inner";
   name: string;
   desc: string;
   effectPerRank: string;
   maxRank: number;
   requires?: { skillId: string; rank: number };
+  /** Phase 8: realm index needed to learn it (defaults by tier, see daoSkillReqRealm). */
+  reqRealm?: number;
+  /** Placeholder seal glyph until node art exists. */
+  glyph?: string;
 }
 
 export interface DaoKeystoneDef {

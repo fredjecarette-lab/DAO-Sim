@@ -9,6 +9,7 @@ import {
   getCompanionArrivalInfo,
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
+import { daoAffordableCount } from "../../data/skillsAndQuests";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -151,13 +152,14 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "expeditions", sub: "raids" },
     });
   }
-  if (game.insightPoints > 0) {
+  const learnable = daoAffordableCount(game);
+  if (learnable > 0) {
     out.push({
       id: "insight",
       glyph: "悟",
       tone: "jade",
-      title: `${game.insightPoints} Dao Insight unspent`,
-      sub: "Learn a constellation in the Skill Tree",
+      title: `${game.insightPoints} Dao Insight to spend`,
+      sub: `${learnable} Dao Tree node${learnable > 1 ? "s" : ""} ready to learn`,
       cta: "Learn",
       action: { kind: "jump", tab: "character", sub: "skills" },
     });

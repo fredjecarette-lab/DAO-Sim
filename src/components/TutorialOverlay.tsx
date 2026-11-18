@@ -54,6 +54,20 @@ function headerBottom(): number {
   return bottom || 60;
 }
 /** Height of the fixed bottom nav (0 while a full-screen page covers it). */
+/**
+ * Scrolls a target so the tutorial card fits beside it: centred when there is room,
+ * otherwise high on the screen so the card can sit below (tall cards on small phones).
+ */
+function scrollTargetIntoRoom(el: HTMLElement, cardHeight: number) {
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight;
+  let desiredTop = (vh - r.height) / 2;
+  if (vh - (desiredTop + r.height) - 16 < cardHeight + 8) {
+    desiredTop = Math.max(headerBottom() + 12, vh - cardHeight - r.height - 28);
+  }
+  window.scrollBy({ top: r.top - desiredTop, behavior: "smooth" });
+}
+
 function navHeight(): number {
   if (document.querySelector("[data-tutorial-host]")) return 0;
   const nav = document.querySelector<HTMLElement>("[data-app-bottomnav]");
@@ -176,6 +190,8 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
   const [confirmSkip, setConfirmSkip] = useState(false);
   const [missing, setMissing] = useState(false);
   const [cardH, setCardH] = useState(310);
+  const cardHRef = useRef(310);
+  cardHRef.current = cardH;
   const [vp, setVp] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
   const cardRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef(onNavigate);
@@ -255,7 +271,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           scrolledKey = key;
           const vh = window.innerHeight;
           if (r.top < headerBottom() + 8 || r.bottom > vh - navHeight() - 8) {
-            found.el.scrollIntoView({ block: "center", behavior: "smooth" });
+            scrollTargetIntoRoom(found.el as HTMLElement, cardHRef.current);
           }
         }
         missingSince = null;
@@ -625,7 +641,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                     <button
                       type="button"
                       onClick={() =>
-                        findTarget(step)?.el.scrollIntoView({ block: "center", behavior: "smooth" })
+                        {
+                          const t = findTarget(step);
+                          if (t) scrollTargetIntoRoom(t.el as HTMLElement, cardH);
+                        }
                       }
                       className="min-h-[44px] flex-1 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 text-sm font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
                     >

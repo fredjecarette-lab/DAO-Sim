@@ -25,7 +25,7 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
   const ownedWards = T.wardItems.filter((w) => (game.scrolls[w.key as ScrollKey] ?? 0) > 0);
   const risk = useMemo(() => seclusionRisk(game, hours, guardId, wards), [game, hours, guardId, wards]);
   const rates = calculateEconomyRates(game);
-  const mult = seclusionMult(hours);
+  const mult = seclusionMult(hours, game);
   const estQi = rates.qiPerSec * hours * 3600 * mult;
   const block = seclusionBlock(game);
   const toggleWard = (k: string) => setWards((w) => (w.includes(k) ? w.filter((x) => x !== k) : [...w, k]));
@@ -40,6 +40,7 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
       ["Meridians", risk.parts.channels],
       ["Wards", risk.parts.wards],
       ["Guard", risk.parts.guard],
+      ["Dao Tree", risk.parts.daoTree],
     ] as [string, number][]
   ).filter(([, v]) => Math.abs(v) >= 0.001);
 

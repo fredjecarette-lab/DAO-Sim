@@ -13,6 +13,7 @@ import { levelForXp, masteryLevel } from "./xp";
 import { channelBonuses } from "../cultivation/meridians";
 import { rootSkillSpeed } from "../cultivation/roots";
 import { CULTIVATION_TUNING } from "../cultivation/tuning";
+import { computeSkillBonuses } from "../skillsAndQuests";
 
 export type LifeBonuses = Required<Omit<BuffEffects, never>> & {
   /** Combat max-health multiplier. */
@@ -77,6 +78,11 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   out.gatherSpeed += realmSpeed + ch.gatherSpeed;
   out.craftSpeed += realmSpeed + ch.craftSpeed;
   out.skillXp += ch.skillXp;
+  // Dao Tree: Hundred Arts Accord and Keystone VII.
+  const tree = computeSkillBonuses(state.skills ?? {}, 0);
+  out.gatherSpeed += tree.lifeSkillBonus;
+  out.craftSpeed += tree.lifeSkillBonus;
+  out.skillXp += tree.lifeSkillXpBonus;
 
   const temp = skillLevelOf(state, "tempering");
   out.powerMult += (temp - 1) * T.temperingPowerPerLevel;

@@ -7,7 +7,7 @@ import { CULTIVATION_TUNING as T } from "../data/cultivation/tuning";
 import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart } from "../data/cultivation/layers";
 import { ACUPOINT_COUNT, CHANNELS, acupointCost, acupointId, nextFreeAcupoints, parseAcupoint } from "../data/cultivation/meridians";
 import { ELEMENTS, MAX_PURITY, PURITY_NAMES, purifyCost } from "../data/cultivation/roots";
-import { effectiveDaoHeart, foundationGrade, foundationScore, pillEffectiveness } from "../data/cultivation/bonuses";
+import { daoTreeCultivation, effectiveDaoHeart, foundationGrade, foundationScore, pillEffectiveness } from "../data/cultivation/bonuses";
 import { MEDITATION_SPOTS } from "../data/skills/inner";
 import { spotLock } from "../data/cultivation/spots";
 import { collectLifeBonuses } from "../data/skills/bonuses";
@@ -53,7 +53,18 @@ export function settleLayers(state: GameState, now = Date.now()): GameState {
   if (gained > 0) {
     next = addSkillXp(next, "meditation", gained * T.layerMeditationXp * (state.realmIndex + 1), now);
     const layer = layerOf(state.realmIndex, state.qi);
-    next = { ...next, log: log(next.log, next.day, `Cultivation deepened: ${REALMS[state.realmIndex]?.name} ${layerLabel(layer)}.`) };
+    // Layers 3, 6 and 9 of every realm grant Dao Insight.
+    const from = layer - gained + 1;
+    const insight = T.layerInsightLayers.filter((l) => l >= from && l <= layer).length;
+    next = {
+      ...next,
+      insightPoints: next.insightPoints + insight,
+      log: log(
+        next.log,
+        next.day,
+        `Cultivation deepened: ${REALMS[state.realmIndex]?.name} ${layerLabel(layer)}${insight ? ` (+${insight} Dao Insight)` : ""}.`
+      ),
+    };
   }
   return next;
 }
@@ -177,8 +188,10 @@ export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shak
 // Closed-door Seclusion
 // -----------------------------------------------------------------------------
 
-export function seclusionMult(hours: number): number {
-  return T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1);
+/** Seclusion Qi multiplier for `hours` (the Dao Tree's Closed-Door Patience raises it). */
+export function seclusionMult(hours: number, state?: GameState): number {
+  const base = T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1);
+  return base * (1 + (state ? daoTreeCultivation(state).seclusionBonus : 0));
 }
 
 export function seclusionRisk(state: GameState, hours: number, guardId: string | undefined, wards: string[]) {
@@ -194,6 +207,7 @@ export function seclusionRisk(state: GameState, hours: number, guardId: string |
     channels: -channelDeviation(state),
     wards: -T.wardItems.filter((w) => wards.includes(w.key)).reduce((s, w) => s + w.risk, 0),
     guard: guard ? -(T.guardRisk + guard.affection * T.guardRiskPerAffection) : 0,
+    daoTree: -daoTreeCultivation(state).deviationReduce,
   };
   const total = Math.max(T.riskMin, Object.values(parts).reduce((s, v) => s + v, 0));
   return { total, parts };
@@ -251,7 +265,7 @@ export function startSeclusion(
       startedAt: now,
       endsAt: now + h * 3600_000,
       hours: h,
-      mult: seclusionMult(h),
+      mult: seclusionMult(h, state),
       risk,
       guardId,
       wards: usable,
@@ -266,7 +280,7 @@ export function startSeclusion(
     log: log(
       next.log,
       next.day,
-      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h).toFixed(1)} Qi).`
+      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h, state).toFixed(1)} Qi).`
     ),
   };
 }

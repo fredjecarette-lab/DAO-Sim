@@ -40,6 +40,8 @@ export const CULTIVATION_TUNING = {
   layerQiPerLayer: 0.03,
   /** Each layer above 1: realm base power +X. */
   layerPowerPerLayer: 0.025,
+  /** Dao Insight for reaching these layers of every realm (the Dao Tree's steady income). */
+  layerInsightLayers: [3, 6, 9],
   /** Meditation XP for every layer-up (× (realm + 1)). */
   layerMeditationXp: 25,
   /** A failed breakthrough drops you back to the start of this layer (layer 7 ≈ 60% of the realm). */

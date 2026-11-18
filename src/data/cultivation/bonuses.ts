@@ -10,6 +10,12 @@ import { elementOf, rootBonuses, rootPower } from "./roots";
 import { spotDensity } from "./spots";
 import { masteryTierEffects, pathResonance } from "./techniques";
 import { CULTIVATION_TUNING as T } from "./tuning";
+import { computeSkillBonuses } from "../skillsAndQuests";
+
+/** Dao Tree (Inner Arts branch + late keystones) effects on cultivation. */
+export function daoTreeCultivation(state: GameState) {
+  return computeSkillBonuses(state.skills ?? {}, 0);
+}
 
 export interface TechniqueContext {
   element?: string;
@@ -29,7 +35,8 @@ export function foundationScore(state: GameState): number {
         Math.min(T.foundationAcupointMax, c.acupoints.length * T.foundationPerAcupoint) +
         Math.min(T.foundationMeditationMax, c.perfectMeditations * T.foundationPerPerfectMeditation) +
         c.foundationEvents +
-        ch.foundation
+        ch.foundation +
+        daoTreeCultivation(state).foundationBonus
     )
   );
 }
@@ -46,7 +53,7 @@ export function foundationGrade(score: number) {
 export function effectiveDaoHeart(state: GameState): number {
   const c = state.cultivation;
   if (!c) return T.daoHeartStart;
-  return Math.max(0, Math.min(100, c.daoHeart + channelBonuses(c.acupoints).daoHeart));
+  return Math.max(0, Math.min(100, c.daoHeart + channelBonuses(c.acupoints).daoHeart + daoTreeCultivation(state).daoHeartBonus));
 }
 
 export function effectiveComprehension(state: GameState): number {
@@ -159,8 +166,8 @@ export function collectCultivationBonuses(
     skillXp: ch.skillXp,
     toxicityDecayMult: 1 + ch.toxicityDecay + rb.toxicityDecay,
     pillPotency: rb.pillPotency,
-    pillToxicityMult: tier.toxicityMult,
-    reserveCap: realmQi * (T.reserveBase + opened * T.reservePerAcupoint + ch.reserve),
+    pillToxicityMult: tier.toxicityMult * (1 - daoTreeCultivation(state).toxicityReduce),
+    reserveCap: realmQi * (T.reserveBase + opened * T.reservePerAcupoint + ch.reserve + daoTreeCultivation(state).reserveBonus),
     foundation,
     daoHeart,
     comprehension: effectiveComprehension(state),

@@ -2,7 +2,6 @@
 import React from "react";
 import type { GameState, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
-import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
 import { DISHES } from "../../data/skills/recipes";
 import { TOOLS } from "../../data/skills/tools";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
@@ -35,7 +34,7 @@ const Grid: React.FC<{ title: string; entries: Entry[]; found: Set<string> }> = 
                 <span className="grid aspect-square w-full place-items-center rounded-lg border border-dashed border-ink-2/35 font-seal text-[22px] text-ink-3">?</span>
               )}
               <span className={cx("mt-1 block truncate text-[10.5px] leading-tight", ok ? "font-medium text-ink-2" : "text-ink-3")}>
-                {ok ? e.name : "Undiscovered"}
+                {ok ? e.name : "Unknown"}
               </span>
             </li>
           );
@@ -58,7 +57,7 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
     });
     keys.add(RARE_FIND[skill].key);
     return Array.from(keys)
-      .filter((k) => NEW_RESOURCE_DEFS[k])
+      .filter((k) => RESOURCES[k])
       .map((k) => ({ id: `res:${k}`, kind: "resource" as const, key: k, name: RESOURCES[k]?.name ?? k }));
   };
   const sections: { title: string; entries: Entry[] }[] = [

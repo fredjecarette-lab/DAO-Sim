@@ -163,3 +163,102 @@ export interface JointScene {
   /** Optional: a previous joint scene that must have happened. */
   afterScene?: string;
 }
+
+/* ------------------------------------------------------------------ Domain courts */
+
+/**
+ * How far the Sovereign has come with a domain maiden:
+ * aligned = her realm is allied/dominated · sworn = her maiden questline is done ·
+ * pact = a sworn pact binds her realm to you · wed = married, you rule her domain beside her.
+ */
+export type DomainStage = "aligned" | "sworn" | "pact" | "wed";
+
+/** News and lore you hear when you hold court in her realm (one new item per visit, in order). */
+export interface DomainNews {
+  id: string;
+  title: string;
+  /** 2–4 sentences: what changed in the realm, a rumour, a piece of history, her people's customs. */
+  text: string;
+  minStage?: DomainStage;
+  minChapter?: number;
+}
+
+export interface DomainPetitionOption {
+  label: string;
+  /** What happens (2–3 sentences, may include her reaction). */
+  outcome: string;
+  affection?: number;
+  trust?: number;
+  awe?: number;
+  corruption?: number;
+  righteous?: number;
+  demon?: number;
+  stones?: number;
+  /** Lasting consequence (story flag) other content can react to. */
+  setFlag?: string;
+  /** Hidden option: only shown when met (like a skill check). */
+  req?: { minAffection?: number; minCorruption?: number; minAwe?: number; flag?: string };
+}
+
+/** A matter brought before you and her when you hold court (RPG-style judgement). */
+export interface DomainPetition {
+  id: string;
+  title: string;
+  /** The case (2–4 sentences) and her view of it. */
+  text: string;
+  minStage?: DomainStage;
+  minChapter?: number;
+  /** Optional: only after another petition's flag. */
+  flag?: string;
+  options: DomainPetitionOption[];
+}
+
+export interface DomainCourtDef {
+  realmId: string;
+  companionId: string;
+  /** Her seat, e.g. "The Lotus Pavilion of Azure Mist". */
+  courtName: string;
+  /** 2–3 sentences describing her court and people. */
+  courtDesc: string;
+  /** Your title once you wed her, e.g. "Lord-Consort of the Azure Mist". */
+  playerTitle: string;
+  /** Her title once wed, e.g. "Mist Queen of the Sovereign". */
+  consortTitle: string;
+  /** How she greets you when you arrive, by stage (2–3 each, *actions* allowed). */
+  greetings: Record<DomainStage, string[]>;
+  /** Her goodbye when you leave (3–4). */
+  farewells: string[];
+  /** 8–10 news/lore items, unlocked one per visit. */
+  news: DomainNews[];
+  /** 5–6 petitions. */
+  petitions: DomainPetition[];
+  pact: {
+    name: string;
+    /** What the pact means (1–2 sentences). */
+    desc: string;
+    req: { affection: number; trust: number; stones: number; resources?: Partial<Record<import("./game").ResourceKey, number>> };
+    /** The swearing scene (4–6 sentences). */
+    scene: string;
+    /** Her vow, one line. */
+    vowLine: string;
+  };
+  wedding: {
+    name: string;
+    desc: string;
+    req: {
+      affection: number;
+      trust: number;
+      stones: number;
+      resources?: Partial<Record<import("./game").ResourceKey, number>>;
+      pills?: Partial<Record<import("./game").PillKey, number>>;
+    };
+    /** The ceremony (4–6 sentences). */
+    ceremony: string;
+    /** The wedding night (4–6 sentences, steamy, cut away at the explicit moment). */
+    night: string;
+    /** Her line if you choose to rule beside her in her domain. */
+    stayLine: string;
+    /** Her line if you bring her home to Cloudpeak. */
+    comeHomeLine: string;
+  };
+}

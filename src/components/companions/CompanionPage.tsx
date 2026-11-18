@@ -171,7 +171,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   /* ---------- personal bond questline */
   const bondStage = gameState.companionQuests?.[c.id] ?? 0;
-  const personalBondQuest = c.recruited && !c.staysInDomain ? getCompanionBondQuest(c, gameState) : null;
+  const personalBondQuest = c.recruited ? getCompanionBondQuest(c, gameState) : null;
   const hasAnyQuest =
     (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep)) ||
     Boolean(c.staysInDomain && questDef) ||
@@ -435,7 +435,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     );
 
   const bondQuestPanel = (() => {
-    if (!(c.recruited && !c.staysInDomain && p.onAdvanceCompanionBondQuest)) return null;
+    if (!(c.recruited && p.onAdvanceCompanionBondQuest)) return null;
     const bondDef = getCompanionBondQuest(c, gameState);
     const total = bondDef.steps.length;
     const step = bondStage < total ? bondDef.steps[bondStage] : null;
@@ -602,7 +602,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             </>
           ) : (
             <p className="mt-3 flex items-center gap-1.5 text-[12.5px] font-semibold text-jade">
-              <Check className="h-4 w-4" /> Questline complete
+              <Check className="h-4 w-4" /> Questline complete · travel to {homeRealm?.name} and open “Her Court” to swear a pact
             </p>
           )}
         </Panel>

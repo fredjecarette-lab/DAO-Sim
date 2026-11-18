@@ -52,6 +52,7 @@ import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, in
 import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
+import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { autoEatProvision, meditationTapXp } from "./game/skillsEngine";
@@ -148,6 +149,7 @@ export default function App() {
     handleClaimMission,
     handleReapDomainBenefit,
   } = useWorldActions(game, setGame);
+  const domainActions = useDomainActions(game, setGame);
   const {
     handleUseIncense,
     handleMentorCompanion,
@@ -2928,7 +2930,7 @@ export default function App() {
 
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || !comp.recruited || comp.staysInDomain) return;
+    if (!comp || !comp.recruited) return;
     const questDef = getCompanionBondQuest(comp, game);
     const totalStages = questDef.steps.length;
 
@@ -3626,6 +3628,7 @@ export default function App() {
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
+            domainActions={domainActions}
             onReapDomainBenefit={handleReapDomainBenefit}
             gameState={game}
             onStartTravel={handleStartTravel}

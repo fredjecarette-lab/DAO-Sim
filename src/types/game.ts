@@ -1063,6 +1063,8 @@ export interface GameState {
   realmOutposts: Record<string, RealmOutpostProgress>;
   /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
   lifeSkills: import("./skills").SkillsState;
+  /** Domain courts you have visited / sworn / married into (realm id → progress). */
+  domainCourts?: Record<string, DomainCourtProgress>;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */
   gateArrivals?: Record<string, number>;
   /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */
@@ -1072,6 +1074,19 @@ export interface GameState {
   /** Active petition from a Companion requesting to oversee a specific Sect Hall */
   activeHallPetition?: HallPetition | null;
   lastTickAt: number;
+}
+
+export interface DomainCourtProgress {
+  visits: number;
+  lastVisitAt: number;
+  pact: boolean;
+  wed: boolean;
+  newsRead: string[];
+  /** Petition currently before the court (id), shown after holding court. */
+  openPetition?: string | null;
+  resolvedPetitions: string[];
+  /** Last scene played at court (greeting + report, pact, wedding…), shown until the next one. */
+  lastScene?: { title: string; text: string } | null;
 }
 
 export interface HallMasterAssignment {

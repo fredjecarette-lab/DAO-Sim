@@ -45,6 +45,9 @@ import { About, ArtThumb, LockedList, Tag } from "./world/parts";
 import { FRONTIER_ART, SECT_ART, cityArt, cityShortName } from "./world/art";
 import { InkWorldMap, WorldMapNode } from "./world/InkWorldMap";
 import { PlaceSheet, REALM_SHORT } from "./world/PlaceSheet";
+import { DomainCourtPanel } from "./world/DomainCourtPanel";
+import type { DomainActions } from "./world/DomainCourtPanel";
+import { getDomainCourt } from "../data/domains";
 
 interface WorldTravelViewProps {
   game: GameState;
@@ -58,14 +61,16 @@ interface WorldTravelViewProps {
   onCompleteSideQuest: (questId: string) => void;
   onToggleRealmOutpost: (realmId: string) => void;
   onVisitDomain: (companionId: string) => void;
+  /** Domain courts (hold court, petitions, pact, wedding). */
+  domainActions?: DomainActions;
   /** Phase 7: sell surplus items to the city merchant. */
   onSellItem?: (kind: OfferKind, key: string, qty: number) => void;
 }
 
 type CityTab = "merchant" | "sell" | "guild" | "npcs";
-type RealmTab = "outpost" | "merchant" | "npcs";
+type RealmTab = "court" | "outpost" | "merchant" | "npcs";
 const CITY_TABS: CityTab[] = ["merchant", "sell", "guild", "npcs"];
-const REALM_TABS: RealmTab[] = ["outpost", "merchant", "npcs"];
+const REALM_TABS: RealmTab[] = ["court", "outpost", "merchant", "npcs"];
 
 
 const MERCHANT_KIND: Record<MerchantStockItem["kind"], ItemKind> = {
@@ -106,10 +111,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   onCompleteSideQuest,
   onToggleRealmOutpost,
   onVisitDomain,
+  domainActions,
 }) => {
   const [inside, setInside] = useState(false);
   const [cityTab, setCityTab] = useState<CityTab>("merchant");
-  const [realmTab, setRealmTab] = useState<RealmTab>("outpost");
+  const [realmTab, setRealmTab] = useState<RealmTab>("court");
   const [focusId, setFocusId] = useState<string | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const cardRefs = useRef<Record<string, HTMLElement | null>>({});
@@ -432,6 +438,8 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const rulerComp = game.companions.find((c) => c.id === currentRealm.linkedCompanionId);
     const statusLabel = status === "dominated" ? "Dominated vassal" : status === "destroyed" ? "Scavenged ruins" : "Allied domain";
     const atMax = !progress.active && activeOutpostCount >= MAX_ACTIVE_OUTPOSTS;
+    const hasCourt = Boolean(domainActions && getDomainCourt(currentRealm.id) && !isDestroyed);
+    const tabNow: RealmTab = realmTab === "court" && !hasCourt ? "outpost" : realmTab;
 
     return (
       <div className="space-y-3">
@@ -439,16 +447,20 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         {interiorHeader(currentRealm.name, statusLabel, rulerComp?.portraitUrl ?? FRONTIER_ART, "object-[50%_20%]")}
         <RibbonTabs<RealmTab>
           label="Realm quarters"
-          value={realmTab}
+          value={tabNow}
           onChange={setRealmTab}
           tabs={[
+            ...(hasCourt ? [{ id: "court" as const, label: "Her Court" }] : []),
             { id: "outpost", label: "Outpost" },
             { id: "merchant", label: "Trader" },
             { id: "npcs", label: "People" },
           ]}
         />
-        <FadeSwitch switchKey={realmTab} index={REALM_TABS.indexOf(realmTab)}>
-          {realmTab === "outpost" && (
+        <FadeSwitch switchKey={tabNow} index={REALM_TABS.indexOf(tabNow)}>
+          {tabNow === "court" && domainActions && (
+            <DomainCourtPanel game={game} realmId={currentRealm.id} now={now} actions={domainActions} onTalk={onVisitDomain} />
+          )}
+          {tabNow === "outpost" && (
             <Panel>
               <ScrollHeader title={currentRealmOutpost.outpostName} meta={`${activeOutpostCount}/${MAX_ACTIVE_OUTPOSTS} active`} />
               <div className="flex items-center gap-3">
@@ -489,7 +501,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               </div>
             </Panel>
           )}
-          {realmTab === "merchant" &&
+          {tabNow === "merchant" &&
             (isDestroyed ? (
               <Panel>
                 <EmptyState glyph="廢" title="No traders remain" body="The spirit veins were pillaged and the merchants scattered." />
@@ -501,7 +513,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 currentRealmOutpost.merchantStock
               )
             ))}
-          {realmTab === "npcs" &&
+          {tabNow === "npcs" &&
             (isDestroyed ? (
               <Panel>
                 <EmptyState glyph="廢" title="Silent ruins" body="The realm's court fled after the plunder." />

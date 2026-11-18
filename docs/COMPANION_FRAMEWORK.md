@@ -65,13 +65,33 @@ Only the Sovereign forms romances with men. **Women can bond with each other.**
 
   Then one of them may invite you to spend the night with them both. Accept for the scene, or decline gently. Each invitation happens once, and some only follow an earlier one (`afterScene`). Men never take part.
 
-## 5. Things that come to you
+## 5. Domain maidens and their courts
+
+Ten maidens rule realms of their own (`staysInDomain`). Their path runs alongside the sect's:
+
+```
+Win her realm (World › campaign: ally or subdue)
+  └─► Travel there › "Her Court" tab
+        ├─ Hold court (once an hour): tribute that piles up while you're away (max 24h),
+        │   one new piece of realm news / lore per visit, and a petition to judge beside her
+        ├─ Maiden questline (3 steps) ─► she is Sworn to you (joins your roster, still rules her realm)
+        ├─ Her personal quest + daily talks unlock
+        ├─ Pact ─► more tribute, flag pact_<id>
+        └─ Wedding ─► you rule the domain (title), much more tribute, flag wed_<id>
+              └─ choose: she keeps her court, or comes home to Cloudpeak (change it on any visit)
+```
+
+- Content: `src/data/domains/courtsA.ts` and `courtsB.ts`. Each court has greetings for each stage, farewells, 8–10 news items, 5–6 petitions, a pact and a wedding.
+- Rules and tuning: `src/data/domains/index.ts` (`DOMAIN_TUNING`).
+- Petitions are small RPG judgements. Hidden options (marked ✦) appear when her affection, corruption or awe is high enough, or when a flag is set. Choices move her approval, your Righteous and Demonic standing, and story flags.
+
+## 6. Things that come to you
 
 - **Reach-outs** (`reachOuts.ts`) are messages a companion sends on her own. Each companion has a set, from shy early notes to intimate late ones. They mention her friends, rivals and the plot. If a companion has no authored notes, generic ones are used instead.
 - **Dispatches** (`DISPATCH_TEMPLATES` in `storyQuests.ts`, 50 of them) are sect missions you send companions on. They come back with stories and loot.
 - **Inner Court pulse:** about every few minutes of play, something happens between two companions present in the court. It can be a court scene, an invitation or a generic event.
 
-## 6. Where to see it in the game
+## 7. Where to see it in the game
 
 - **Companion page, Quests tab, "Your journey":**
   - how many talks you've heard and what unlocks the next one;
@@ -80,8 +100,9 @@ Only the Sovereign forms romances with men. **Women can bond with each other.**
   - how many shared nights there are.
 - **Story panel / Dao Path:** main-story chapter and beat, with progress.
 - **Inner Court:** court scenes, invitations and reach-outs.
+- **World › travel to a realm › Her Court:** holding court, petitions, pact and wedding.
 
-## 7. Pacing targets
+## 8. Pacing targets
 
 | Layer | Amount | Rough play time |
 |---|---|---|
@@ -92,7 +113,7 @@ Only the Sovereign forms romances with men. **Women can bond with each other.**
 | Invitations | One-time, need two bonded women | Late game |
 | Reach-outs | 6–8 per companion | Random, by affection |
 
-## 8. Adding content
+## 9. Adding content
 
 - **New companion:**
   - add a pack in `packA/B/C.ts`, following the `CompanionStoryPack` type;

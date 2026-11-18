@@ -10,6 +10,7 @@ import { isTalkUnlocked } from "../../data/guidedDialogue";
 import { MAIN_STORY_CHAPTERS } from "../../data/mainStory";
 import { Panel, ProgressBar, ScrollHeader } from "../ui";
 import { InfoRow } from "./shared";
+import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourtByCompanion } from "../../data/domains";
 
 const RELATION_LABEL: Record<string, string> = {
   sister: "Sister",
@@ -52,6 +53,10 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
   const jointsDone = joints.filter((j) => gameState.storyFlags.includes(`joint_${j.id}`)).length;
   const romance = c.gender === "female" ? c.interRomance : undefined;
 
+  const court = getDomainCourtByCompanion(c.id);
+  const courtStage = court ? domainStage(gameState, court.realmId) : null;
+  const courtVisits = court ? courtProgress(gameState, court.realmId).visits : 0;
+
   if (!pack && talks.length === 0) return null;
 
   return (
@@ -67,6 +72,18 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
               ? <>Ready: <b className="text-ink">{next.title}</b>. Talk to {c.gender === "male" ? "him" : "her"} today.</>
               : <>Next talk unlocks {lockHint(next, c, gameState, done)}.</>}
             <span className="mt-0.5 block text-[11px] text-ink-3">One new conversation per day.</span>
+          </InfoRow>
+        )}
+        {court && (
+          <InfoRow label="Her domain" tone="text-vermilion">
+            <b className="text-ink">{court.courtName}</b>
+            {" · "}
+            {courtStage ? `${DOMAIN_STAGE_LABEL[courtStage]} · ${courtVisits} visits` : "not yet aligned with you"}
+            <span className="mt-0.5 block text-[11px] text-ink-3">
+              {courtStage
+                ? "Travel there (World) and open “Her Court” to hold court, swear a pact or wed her."
+                : "Ally with or subdue her realm through a World campaign first."}
+            </span>
           </InfoRow>
         )}
         {romance && (

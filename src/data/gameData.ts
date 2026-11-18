@@ -1,3 +1,4 @@
+import { domainRuleStonesPerSec } from "./domains";
 import {
   AlignmentInfo,
   BuildingDef,
@@ -2238,6 +2239,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
         : null,
     lastTickAt: typeof parsed.lastTickAt === "number" ? parsed.lastTickAt : Date.now(),
     gateArrivals: sanitizeNumberRecord(parsed.gateArrivals),
+    domainCourts: parsed.domainCourts && typeof parsed.domainCourts === "object" ? parsed.domainCourts : {},
   };
 }
 
@@ -2482,6 +2484,7 @@ export function calculateEconomyRates(state: GameState) {
   const stonesPerSec =
     (spiritVeinLvl * 0.45 +
       realmTributePerSec +
+      domainRuleStonesPerSec(state) +
       formalStonesPerSec +
       favoriteStonesPerSec +
       hallMasterBonuses.stonesPerSec) *

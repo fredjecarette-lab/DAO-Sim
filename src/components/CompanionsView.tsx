@@ -293,7 +293,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const currentRecruitStep = recruitSteps[gameState.recruitProgress[c.id] ?? 0];
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);
     const bondStage = gameState.companionQuests?.[c.id] ?? 0;
-    const personalBondQuest = c.recruited && !c.staysInDomain ? getCompanionBondQuest(c, gameState) : null;
+    const personalBondQuest = c.recruited ? getCompanionBondQuest(c, gameState) : null;
     const hasQuest =
       (!c.recruited && !c.staysInDomain && arrived && Boolean(currentRecruitStep)) ||
       Boolean(c.staysInDomain && questDef) ||

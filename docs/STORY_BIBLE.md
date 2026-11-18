@@ -59,6 +59,37 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).
 
+
+## 2b. Genre dynamics the owner expects (villain-protagonist xianxia)
+
+These are the *dynamics* of the genre this game is inspired by — use them; do not copy any
+existing story's names or plot.
+
+- **The Sovereign is the smartest person in every room.** Calm, elegant, courteous in
+  public — a "gentle jade-like young master" — and always several moves ahead. He rarely
+  raises his voice; his menace is in what he already knows. Narration should let the player
+  enjoy being underestimated.
+- **Trope-aware.** Fate Sight + the Script let him recognise the clichés coming: the
+  "exiled genius with a grandpa in his ring", the "trash young master who rises", the
+  "hidden bloodline", the engagement-cancelling scene, the auction where the hero buys the
+  hidden treasure, the face-slapping tournament. He uses that knowledge against them.
+- **Dramatic irony & reversed face-slapping.** Sons of Destiny arrive arrogant, certain
+  that the villain will be humiliated by them on schedule. Instead the scenes they "wrote"
+  for themselves backfire. This is a main source of fun and comedy.
+- **Farming fortune ("letting the leeks grow").** He often spares a Son of Destiny, even
+  helps him rise, so there is more destiny to harvest later — then reaps it at the peak.
+  Fate Harvest grants the sect leaps of fortune (insight, treasures, breakthroughs).
+- **Heroines are never killed off.** The women the Script wrote as the Sons' love interests
+  find their own way to him: some fall for the gentle mask, some see the predator beneath
+  and love him *because* of it, some begin as enemies or assassins. Male rivals are
+  outwitted, exploited, redeemed or eliminated.
+- **Loyal, slightly terrifying followers.** Companions who know his true nature become his
+  most devoted (and possessive) allies; the court is full of schemers who adore him.
+- **Escalation upward.** Each arc's Son of Destiny is stronger and closer to Heaven itself,
+  until the Script's author is the last opponent.
+- On the Immortal path the same intelligence protects people; on the Demon path it devours;
+  on the Fated Villain path it smiles and plays everyone. The core dynamics stay the same.
+
 ## 3. World
 
 **The Nine Provinces** lie beneath the **Upper Realm** (the floating Citadel). Above that

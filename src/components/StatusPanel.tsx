@@ -80,13 +80,13 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
 
   if (compact) {
     return (
-      <section data-tutorial="status-bar" className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2 shadow-sm">
-        <div className="flex items-center gap-2.5">
+      <section data-tutorial="status-bar" className="dao-scroll-panel rounded-xl px-4 py-3.5 sm:px-5 sm:py-4">
+        <div className="flex items-center gap-3.5">
           <button
             type="button"
             onClick={onOpenCreator}
             title="Customize Protagonist & Wardrobe"
-            className="relative block h-10 w-8 shrink-0 overflow-hidden rounded-lg border-2 bg-[#f1e9d7]"
+            className="relative block h-11 w-9 shrink-0 overflow-hidden rounded-lg border-2 bg-[#efe7d3] shadow-xs"
             style={{ borderColor: costume.accentColor || "#a46a10" }}
           >
             <DaoImg
@@ -104,7 +104,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             />
           </button>
           <div className="min-w-0 flex-1">
-            <div className="flex items-baseline justify-between gap-2 text-xs">
+            <div className="flex items-baseline justify-between gap-3 text-xs">
               <span className="min-w-0 truncate">
                 <span className="font-semibold text-[#221d18]">{protagonistName}</span>
                 <span className="font-medium text-[#a46a10]"> · {realm.name}</span>
@@ -117,14 +117,14 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
                 </span>
               </span>
             </div>
-            <div data-reward-target="qi" className="mt-1 flex items-center gap-2 rounded-md">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#dfd5be]">
+            <div data-reward-target="qi" className="mt-2 flex items-center gap-2.5 rounded-md">
+              <div className="dao-progress-track h-2 flex-1 overflow-hidden rounded-full">
                 <div
-                  className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
+                  className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2ea077] to-[#6ad2a6] transition-[width] duration-150 ease-out"
                   style={{ width: `${qiPct}%` }}
                 />
               </div>
-              <span className="shrink-0 font-mono text-[10px] tabular-nums text-[#5c5243]">
+              <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[#5c5243]">
                 {displayQi.toLocaleString()}/{realm.maxQi.toLocaleString()} Qi (+
                 {qiPerSec.toFixed(1)}/s)
               </span>
@@ -137,20 +137,20 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
   }
 
   return (
-    <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3.5">
+    <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           <button
             type="button"
             onClick={onOpenCreator}
             title="Customize Protagonist & Wardrobe"
-            className="group relative block h-16 w-12 shrink-0 overflow-hidden rounded-xl border-2 bg-[#f1e9d7] transition-transform hover:scale-[1.03]"
+            className="group relative block h-16 w-12 shrink-0 overflow-hidden rounded-lg border-2 bg-[#f1e9d7] transition-transform hover:scale-[1.03]"
             style={{ borderColor: costume.accentColor || "#a46a10" }}
           >
             <DaoImg
               src={portraitUrl}
               alt={protagonistName}
-              className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-105"
+              className="h-full w-full object-cover object-top transition-transform duration-150 group-hover:scale-105"
               fallback={
                 <span
                   className="flex h-full w-full items-center justify-center bg-[#26211c] text-base font-bold text-[#e8b954]"
@@ -167,12 +167,12 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               {protagonistName} · {origin.name}
             </p>
             <h2
-              className="mt-0.5 truncate text-lg font-semibold text-[#221d18]"
+              className="mt-1 truncate text-lg font-semibold text-[#221d18]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {realm.name}
             </h2>
-            <p className="truncate text-xs text-[#5c5243]">
+            <p className="mt-0.5 truncate text-xs text-[#5c5243]">
               Realm {realmIndex + 1}/{totalRealms} · Day{" "}
               <span className="font-mono font-medium tabular-nums text-[#221d18]">
                 {day}
@@ -182,7 +182,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-right">
+        <div className="flex flex-wrap items-center gap-4 text-right">
           <div>
             <p className="text-[11px] text-[#5c5243]">Combat Power</p>
             <p className="font-mono text-sm font-semibold tabular-nums text-[#221d18]">
@@ -200,12 +200,12 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               )}
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             {onOpenForge && (
               <button
                 type="button"
                 onClick={onOpenForge}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2.5 py-1.5 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10] hover:bg-[#e7dcc4]"
+                className="dao-paper-btn flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#221d18]"
               >
                 <Hammer className="h-3.5 w-3.5 text-[#a46a10]" />
                 <span>Armory</span>
@@ -214,7 +214,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             <button
               type="button"
               onClick={onOpenCreator}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2.5 py-1.5 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10] hover:bg-[#e7dcc4]"
+              className="dao-paper-btn flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#221d18]"
             >
               <Shirt className="h-3.5 w-3.5" />
               <span>Wardrobe</span>
@@ -224,8 +224,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
       </div>
 
       {/* Spirit Qi Meter */}
-      <div data-reward-target="qi" className="mt-3.5 rounded-lg">
-        <div className="mb-1 flex items-center justify-between text-xs">
+      <div data-reward-target="qi" className="mt-5 rounded-lg">
+        <div className="mb-1.5 flex items-center justify-between text-xs">
           <span className="text-[#5c5243]">
             Spirit Qi{" "}
             <span className="font-mono text-[11px] font-medium tabular-nums text-[#1b7a58]">
@@ -236,48 +236,48 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             {displayQi.toLocaleString()} / {realm.maxQi.toLocaleString()}
           </span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full border border-[#d5c7ad] bg-[#dfd5be]">
+        <div className="dao-progress-track h-2.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#36a67d] transition-all duration-200"
+            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2fa379] to-[#74d6af] transition-[width] duration-150 ease-out"
             style={{ width: `${qiPct}%` }}
           />
         </div>
       </div>
 
       {/* Immortal vs Heavenly Demon Duality */}
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-4">
         <div>
-          <div className="mb-1 flex items-center justify-between text-xs">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="text-[#5c5243]">Immortal</span>
             <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
               {righteous}
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+          <div className="dao-progress-track h-2 w-full overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#a46a10] transition-all duration-200"
+              className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#b57a1c] transition-[width] duration-150 ease-out"
               style={{ width: `${rightPct}%` }}
             />
           </div>
         </div>
 
         <div>
-          <div className="mb-1 flex items-center justify-between text-xs">
+          <div className="mb-1.5 flex items-center justify-between text-xs">
             <span className="text-[#5c5243]">Heavenly Demon</span>
             <span className="font-mono font-semibold tabular-nums text-[#9e2433]">
               {demon}
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+          <div className="dao-progress-track h-2 w-full overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#9e2433] transition-all duration-200"
+              className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#9e2433] transition-[width] duration-150 ease-out"
               style={{ width: `${demonPct}%` }}
             />
           </div>
         </div>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e4dac4] pt-2 text-xs text-[#5c5243]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#9b8056]/25 pt-3 text-xs text-[#5c5243]">
         <span>
           Path: <span className={`font-semibold ${alignmentColor}`}>{alignment.label}</span>
         </span>

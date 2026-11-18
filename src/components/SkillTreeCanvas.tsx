@@ -664,7 +664,7 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
 
   return (
     <div
-      className="anim-panel-enter absolute inset-x-2 bottom-2 z-10 rounded-xl border bg-[#fffaf0]/95 p-2.5 shadow-lg backdrop-blur-sm"
+      className="anim-panel-enter absolute inset-x-2 bottom-2 z-10 rounded-xl border bg-[#fffaf0]/97 p-3 shadow-lg"
       style={{ borderColor: color }}
       onPointerDown={(e) => e.stopPropagation()}
     >

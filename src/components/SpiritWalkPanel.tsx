@@ -54,7 +54,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
+      <section className="dao-scroll-panel overflow-hidden rounded-2xl">
         {/* Animated Ink-Wash Moving Mountain Ridge Viewport */}
         <div className="relative h-56 w-full overflow-hidden bg-gradient-to-b from-[#f3ead8] via-[#e7dcc5] to-[#d6c6a6] sm:h-64">
           {/* Subtle Sun / Moon Halo + Drifting Cloud Wisps */}
@@ -147,7 +147,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
 
           {/* Top Left Crest Status */}
           <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-            <div className="rounded-lg border border-[#c9b99c]/80 bg-[#faf5ea]/90 px-3 py-1.5 backdrop-blur-sm">
+            <div className="dao-scroll-panel rounded-xl px-3 py-1.5">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#221d18]">
                 <Compass className="h-3.5 w-3.5 text-[#1b7a58]" />
                 <span>Cloudpeak Spirit Walk</span>
@@ -159,7 +159,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             </div>
 
             {storyBeatTitle && (
-              <div className="hidden max-w-[260px] rounded-lg border border-[#c9b99c]/80 bg-[#faf5ea]/90 px-3 py-1.5 text-right backdrop-blur-sm sm:block">
+              <div className="dao-scroll-panel hidden max-w-[260px] rounded-xl px-3 py-1.5 text-right sm:block">
                 <p className="truncate text-[11px] font-semibold text-[#a46a10]">
                   Thread: {storyBeatTitle}
                 </p>
@@ -186,7 +186,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                   alt={comp.name}
                   className="h-10 w-10 rounded-full border-2 border-[#e4dac4] object-cover object-top shadow-md"
                 />
-                <span className="mt-0.5 rounded bg-[#1f1a15]/80 px-1.5 py-0.5 text-[9px] font-semibold text-[#faf5ea]">
+                <span className="dao-ink-plaque mt-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold text-[#faf5ea]">
                   {comp.name}
                 </span>
               </div>
@@ -206,7 +206,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
                   <Footprints className="h-3 w-3" />
                 </span>
               </div>
-              <span className="mt-1 rounded bg-[#221d18]/90 px-2 py-0.5 text-[10px] font-semibold text-[#f9efdc]">
+              <span className="dao-ink-plaque mt-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-[#f9efdc]">
                 {protagonistName}
               </span>
             </div>
@@ -214,7 +214,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
         </div>
 
         {/* Trail Controls Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e4dac4] bg-[#faf5ea] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#9b8056]/24 p-4">
           <p className="max-w-md text-xs leading-relaxed text-[#5c5243]">
             Roam Cloudpeak's mist-veiled ridges to gather ambient Qi, unearth wild ore &amp; herbs, decipher ancient steles, and cross paths with traveling companions.
           </p>
@@ -223,10 +223,10 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             <button
               type="button"
               onClick={() => setAutoStroll((prev) => !prev)}
-              className={`flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                 autoStroll
                   ? "btn-fate-mystic border-[#593b8b] bg-[#593b8b] text-white hover:bg-[#472e70]"
-                  : "btn-amber-sheen border-[#c9b99c] bg-[#f1e9d7] text-[#221d18] hover:border-[#a46a10]"
+                  : "btn-amber-sheen dao-paper-btn text-[#221d18]"
               }`}
             >
               {autoStroll ? (
@@ -246,7 +246,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
               type="button"
               disabled={Boolean(activeEncounter)}
               onClick={onStride}
-              className="btn-jade-sheen flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-jade-sheen flex min-h-[42px] items-center gap-1.5 whitespace-nowrap rounded-xl border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>Stride Forward</span>
@@ -257,7 +257,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
 
       {/* Active Ridge Encounter Card */}
       {activeEncounter && (
-        <section className="anim-panel-enter rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="anim-panel-enter dao-scroll-panel rounded-2xl p-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
             {encounterSpeaker && (
               <DaoImg
@@ -282,7 +282,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
             </div>
           </div>
 
-          <div className="mt-3 space-y-2 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+          <div className="dao-scroll-inset mt-3 space-y-2 rounded-xl p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#a46a10]">
               Choose Your Action on the Ridge:
             </p>

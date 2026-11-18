@@ -465,7 +465,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
               </div>
               <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border border-[#9ecdb9] bg-[#d8eee3]">
                 <div
-                  className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
+                  className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
                   style={{ width: `${heroPct}%` }}
                 />
               </div>
@@ -562,7 +562,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
               </div>
               <div className="mt-0.5 h-2 w-full overflow-hidden rounded-full border border-[#deb1b7] bg-[#edd2d6]">
                 <div
-                  className="h-full rounded-full bg-[#9e2433] transition-all duration-200"
+                  className="h-full rounded-full bg-[#9e2433] transition-[width] duration-150 ease-out"
                   style={{ width: `${enemyPct}%` }}
                 />
               </div>

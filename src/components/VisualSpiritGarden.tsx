@@ -4,6 +4,8 @@ import { CROPS } from "../data/gameData";
 import { CropKey, PlotState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
+import { DaoImg } from "./DaoImg";
+import { getCropIllustration } from "../data/itemIllustrations";
 
 interface VisualSpiritGardenProps {
   /** "plots" = the garden field, "seeds" = the seed merchant. */
@@ -312,10 +314,10 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   const firstEmptyPlot = plots.findIndex((p) => !p.crop);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Garden Controls & Stepped Terrace Map */}
       {section === "plots" && (
-        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3
@@ -375,8 +377,12 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                       : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
                   }`}
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c9b99c] bg-[#faf5ea]">
-                    <HerbBotanicalEmblem crop={key} />
+                  <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#faf5ea]">
+                    <DaoImg
+                      src={getCropIllustration(key)}
+                      alt={crop.name}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                   <div className="min-w-0">
                     <div className="truncate text-xs font-semibold">{crop.name}</div>
@@ -524,7 +530,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                             {plot.crop && (
                               <div className="h-1 w-full overflow-hidden rounded-full bg-[#2e2318]/45">
                                 <div
-                                  className={`h-full rounded-full transition-all duration-300 ${
+                                  className={`h-full rounded-full transition-[width] duration-150 ease-out ${
                                     ready ? "bg-[#f5ca5c]" : "bg-[#5ad2a1]"
                                   }`}
                                   style={{ width: `${progressPct}%` }}
@@ -567,7 +573,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
 
       {/* Seed Merchant */}
       {section === "seeds" && (
-        <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
           <h3
             className="text-base font-semibold text-[#221d18]"
             style={{ fontFamily: "var(--font-display)" }}
@@ -584,8 +590,12 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                   className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d5c7ad] bg-[#f1e9d7]">
-                      <HerbBotanicalEmblem crop={key} />
+                    <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea]">
+                      <DaoImg
+                        src={getCropIllustration(key)}
+                        alt={crop.name}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-[#221d18]">

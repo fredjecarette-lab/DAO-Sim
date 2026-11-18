@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronRight, Hammer } from "lucide-react";
 import { BUILDINGS, CROPS, PILLS } from "../data/gameData";
 import {
@@ -32,7 +32,6 @@ import {
 } from "../types/game";
 import {
   InteractiveSectMap,
-  BUILDING_ART,
   BuildingVectorIcon,
 } from "./InteractiveSectMap";
 import { VisualSpiritGarden } from "./VisualSpiritGarden";
@@ -45,6 +44,12 @@ import {
   ScrollsPanel,
 } from "./CraftingAndGatheringView";
 import { DaoImg } from "./DaoImg";
+import {
+  getCropIllustration,
+  getPillImageFilter,
+  getPillIllustration,
+} from "../data/itemIllustrations";
+import { getBuildingStageArt } from "../data/buildingIllustrations";
 
 /** Sect screens: "city" is the map; every other value is a building's own screen. */
 export type SectSubView =
@@ -110,7 +115,8 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   talisman_pavilion: [{ id: "scribe", label: "Scribe" }],
   scripture_tower: [
     { id: "study", label: "Study" },
-    { id: "codex", label: "Codex" },
+    { id: "codex", label: "Grand Archive" },
+    { id: "gallery", label: "Art Gallery" },
   ],
   martial_arena: [{ id: "train", label: "Train" }],
   spirit_vein: [{ id: "gather", label: "Gather" }],
@@ -175,37 +181,18 @@ interface SectAndAlchemyViewProps {
   onOpenPavilion?: () => void;
   onOpenExpeditions?: (view: "raids" | "fame") => void;
   onSeekRumor?: () => void;
+  onOpenCompanionChat?: (companionId: string) => void;
 }
 
-function renderElixirEmblem(tone: "jade" | "gold" | "demon" | "violet") {
-  const glow =
-    tone === "jade"
-      ? "#1b7a58"
-      : tone === "gold"
-      ? "#a46a10"
-      : tone === "violet"
-      ? "#593b8b"
-      : "#9e2433";
-  const body =
-    tone === "jade"
-      ? "#d8eee3"
-      : tone === "gold"
-      ? "#f6e7c8"
-      : tone === "violet"
-      ? "#e8dff5"
-      : "#f5dbe0";
-
+function renderPillArtwork(pillKey: PillKey, name: string) {
   return (
-    <div
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#d5c7ad] bg-[#f1e9d7]"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 36 36" className="h-8 w-8">
-        <circle cx="18" cy="20" r="10" fill={body} stroke={glow} strokeWidth="1.8" />
-        <rect x="14" y="5" width="8" height="4" rx="1.5" fill="#8b6b3e" />
-        <path d="M15 9 L21 9 L20 12 L16 12 Z" fill={glow} opacity="0.85" />
-        <circle cx="15" cy="18" r="2.2" fill="#ffffff" opacity="0.7" />
-      </svg>
+    <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea] shadow-sm">
+      <DaoImg
+        src={getPillIllustration(pillKey)}
+        alt={name}
+        style={{ filter: getPillImageFilter(pillKey) }}
+        className="h-full w-full object-cover"
+      />
     </div>
   );
 }
@@ -215,6 +202,23 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
   const [internalSubView, setInternalSubView] = useState<SectSubView>("city");
   const subView = controlledSubView ?? internalSubView;
   const setSubView = onChangeSubView ?? setInternalSubView;
+  const tutorialActive = props.game.tutorial?.status === "active";
+
+  const prevSubViewRef = useRef<SectSubView>(subView);
+
+  useLayoutEffect(() => {
+    if (prevSubViewRef.current === subView) return;
+    prevSubViewRef.current = subView;
+    if (tutorialActive) return;
+    const resetTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    resetTop();
+    const raf = window.requestAnimationFrame(resetTop);
+    return () => window.cancelAnimationFrame(raf);
+  }, [subView, tutorialActive]);
 
   if (subView === "city") {
     return <SectMapScreen {...props} onOpenBuilding={(id) => setSubView(BUILDING_SCREEN[id] ?? "city")} />;
@@ -281,41 +285,41 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
       : null;
 
   return (
-    <div className="anim-panel-enter space-y-3">
+    <div className="anim-panel-enter space-y-4">
       {/* Reincarnated Sovereign's Ruined Sect Restoration Header */}
-      <div className="rounded-xl border border-[#d8c08a] bg-gradient-to-r from-[#f9efdc] via-[#faf5ea] to-[#f3e6cc] px-4 py-3 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="dao-scroll-panel rounded-xl border-[#cfa85f]/60 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-[10.5px] font-bold uppercase tracking-wider text-[#a46a10]">
               Reincarnated Sovereign · Ancient Cloudpeak Ruins
             </div>
-            <div className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
+            <div className="mt-0.5 text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
               Restored Halls: {restoredCount}/{BUILDINGS.length} · Sect Reconstruction {totalLevels}/{maxTotalLevels}
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#145c42]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="dao-scroll-inset rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold text-[#145c42]">
               Overseers: {hallBonuses.assignedCount} Active
             </span>
             {!petition && recruitedCompanions.length > 0 && onRequestHallPetition && (
               <button
                 type="button"
                 onClick={onRequestHallPetition}
-                className="min-h-[34px] rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
+                className="btn-amber-sheen min-h-[36px] rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-1.5 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
               >
                 Hear Hall Petition
               </button>
             )}
           </div>
         </div>
-        <p className="mt-1 text-xs text-[#5c5243]">
+        <p className="mt-2 text-xs leading-relaxed text-[#5c5243]">
           Tap any hall on the map to enter it or assign a Companion Hall Master in its <strong>Upgrades</strong> tab. Each companion brings different tactical bonuses when asked kindly or ordered by decree.
         </p>
       </div>
 
       {/* Active Companion Hall Petition Card */}
       {petition && petitionCompanion && onResolveHallPetition && (
-        <section className="rounded-xl border-2 border-[#a46a10] bg-[#faf5ea] p-4 shadow-md">
+        <section className="dao-scroll-panel rounded-xl border-2 border-[#a46a10]/70 p-5 shadow-md">
           <div className="flex items-start gap-3">
             <DaoImg
               src={petitionCompanion.portraitUrl}
@@ -384,12 +388,14 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
       />
 
       {/* Same buildings as a list (easier to tap on small phones) */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
-        <div className="flex items-center justify-between px-4 pt-3">
-          <span className="text-sm font-semibold text-[#221d18]">Ancient Cloudpeak Halls &amp; Overseers</span>
+      <section className="dao-scroll-panel overflow-hidden rounded-2xl">
+        <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
+          <span className="text-sm font-semibold text-[#221d18]" style={{ fontFamily: "var(--font-display)" }}>
+            Ancient Cloudpeak Halls &amp; Overseers
+          </span>
           <span className="text-[11px] text-[#5c5243]">Tap a hall to manage or restore</span>
         </div>
-        <div className="mt-1 divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
+        <div className="divide-y divide-[#9b8056]/20 border-t border-[#9b8056]/20">
           {BUILDINGS.map((b) => {
             const lvl = buildings[b.id] ?? 0;
             const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(b.id);
@@ -415,19 +421,33 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                   ? "Ready to Restore"
                   : "Can Reconstruct"
                 : "";
+            const stageArt = getBuildingStageArt(b.id, lvl);
             return (
               <button
                 key={b.id}
                 type="button"
                 data-tutorial={`sect-row-${b.id}`}
                 onClick={() => onOpenBuilding(b.id)}
-                className="flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-[#f4ecdb]"
+                className="flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[#f2e7cf]/65"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#c9b99c] bg-[#efe7d6]">
-                  <BuildingVectorIcon
-                    buildingId={b.id}
-                    dimmed={!usable}
-                    className="h-8 w-8"
+                <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg border border-[#c9b99c] bg-[#efe7d6] shadow-xs">
+                  <DaoImg
+                    src={stageArt.imageUrl}
+                    alt={stageArt.stageLabel}
+                    style={{
+                      objectPosition: stageArt.objectPosition ?? "center",
+                      filter: stageArt.imageFilter,
+                    }}
+                    className="h-full w-full object-cover"
+                    fallback={
+                      <div className="flex h-full w-full items-center justify-center">
+                        <BuildingVectorIcon
+                          buildingId={b.id}
+                          dimmed={!usable}
+                          className="h-7 w-7"
+                        />
+                      </div>
+                    }
                   />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -530,6 +550,7 @@ const BuildingScreen: React.FC<
   onOpenPavilion,
   onOpenExpeditions,
   onSeekRumor,
+  onOpenCompanionChat,
   buildingId,
   initialTab,
   onBack,
@@ -539,8 +560,17 @@ const BuildingScreen: React.FC<
     { id: "upgrades", label: "Overseer & Restore" },
   ];
   const [tab, setTab] = useState<string>(initialTab ?? tabs[0].id);
+  const prevTabRef = useRef(tab);
+  useEffect(() => {
+    if (prevTabRef.current !== tab) {
+      prevTabRef.current = tab;
+      if (window.scrollY > 140) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+  }, [tab]);
   const level = buildings[buildingId] ?? 0;
-  const art = BUILDING_ART[buildingId];
+  const stageArt = getBuildingStageArt(buildingId, level);
   const jobFor = (station: JobStation) => jobs.find((j) => j.station === station) ?? null;
   const alchemyLevel = buildings.alchemy_hall ?? 0;
   const queueFor = (station: JobStation) => jobs.filter((j) => j.station === station);
@@ -567,20 +597,22 @@ const BuildingScreen: React.FC<
       <BuildingHeader
         buildingId={buildingId}
         level={level}
-        imageSrc={art?.src}
-        imagePos={art?.objectPos}
+        imageSrc={stageArt.imageUrl}
+        imagePos={stageArt.objectPosition}
+        imageFilter={stageArt.imageFilter}
+        stageLabel={stageArt.stageLabel}
         onBack={onBack}
       />
 
       {/* Quick Hall Overseer Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2.5">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border-[#cfa85f]/60 px-4 py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
           {masterComp && masterFit ? (
             <>
               <DaoImg
                 src={masterComp.portraitUrl}
                 alt={masterComp.name}
-                className="h-9 w-9 shrink-0 rounded-lg border border-[#a46a10] object-cover object-top"
+                className="h-10 w-10 shrink-0 rounded-lg border border-[#a46a10] object-cover object-top"
               />
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#221d18]">
@@ -601,7 +633,7 @@ const BuildingScreen: React.FC<
               <div className="text-xs font-semibold text-[#851c29]">
                 No Companion Overseer Assigned
               </div>
-              <p className="text-[11px] text-[#5c5243]">
+              <p className="mt-0.5 text-[11px] text-[#5c5243]">
                 Appoint a recruited companion as Hall Master to unlock restoration &amp; tactical hall bonuses.
               </p>
             </div>
@@ -611,7 +643,7 @@ const BuildingScreen: React.FC<
           <button
             type="button"
             onClick={openUpgrades}
-            className="min-h-[34px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
+            className="btn-amber-sheen min-h-[36px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3.5 py-1.5 text-xs font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
           >
             {masterComp ? "Swap Overseer / Restore ▸" : "Assign Overseer & Restore ▸"}
           </button>
@@ -621,7 +653,7 @@ const BuildingScreen: React.FC<
       {tabs.length > 1 && (
         <div
           role="tablist"
-          className="grid gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1"
+          className="dao-tablist grid gap-1.5 rounded-xl p-1.5"
           style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
         >
           {tabs.map((t) => (
@@ -632,8 +664,8 @@ const BuildingScreen: React.FC<
               data-tutorial={`building-tab-${buildingId}-${t.id}`}
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`min-h-[40px] rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
-                tab === t.id ? "bg-[#faf5ea] text-[#a46a10] shadow-sm" : "text-[#5c5243] hover:text-[#221d18]"
+              className={`min-h-[40px] rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                tab === t.id ? "dao-tab-active text-[#9c610b]" : "text-[#3d3326] hover:text-[#1c1610]"
               }`}
             >
               {t.label}
@@ -689,9 +721,23 @@ const BuildingScreen: React.FC<
             <div className="text-[11px] font-semibold text-[#5c5243]">Herbs from your Garden</div>
             <div className="mt-1.5 grid grid-cols-3 gap-2">
               {(Object.keys(CROPS) as CropKey[]).map((k) => (
-                <div key={k} className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2 text-center">
-                  <div className="truncate text-[11px] font-medium text-[#5c5243]">{CROPS[k].name}</div>
-                  <div className="font-mono text-lg font-semibold tabular-nums text-[#221d18]">{herbs[k]}</div>
+                <div
+                  key={k}
+                  className="flex items-center gap-2 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2"
+                >
+                  <DaoImg
+                    src={getCropIllustration(k)}
+                    alt={CROPS[k].name}
+                    className="h-10 w-10 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                  />
+                  <div className="min-w-0">
+                    <div className="truncate text-[11px] font-medium text-[#5c5243]">
+                      {CROPS[k].name}
+                    </div>
+                    <div className="font-mono text-base font-semibold tabular-nums text-[#221d18]">
+                      {herbs[k]}
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -774,7 +820,7 @@ const BuildingScreen: React.FC<
                     className="flex flex-col gap-3 py-3.5 first:pt-1 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      {renderElixirEmblem(pill.tone)}
+                      {renderPillArtwork(pill.key, pill.name)}
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-2">
                           <span className="text-sm font-semibold text-[#221d18]">
@@ -914,8 +960,35 @@ const BuildingScreen: React.FC<
         />
       )}
 
-      {buildingId === "scripture_tower" && tab === "codex" && (
-        <CompendiumAndSamsaraPanel game={game} onOpenSamsara={onOpenSamsara} />
+      {buildingId === "scripture_tower" && (tab === "codex" || tab === "gallery") && (
+        level === 0 ? (
+          <section className="rounded-xl border border-[#d8c08a] bg-[#f9efdc] p-5 shadow-sm">
+            <h3
+              className="text-base font-semibold text-[#221d18]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Archive Pavilion Still in Ruins
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#5c5243]">
+              Restore the <strong>Archive Pavilion</strong> to Lv.1 to unseal the Grand Compendium of Characters, Items, Enemies, Worlds, and the Complete Illustration Gallery.
+            </p>
+            <button
+              type="button"
+              onClick={openUpgrades}
+              className="mt-3 min-h-[40px] rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
+            >
+              Assign Overseer &amp; Restore Pavilion ▸
+            </button>
+          </section>
+        ) : (
+          <CompendiumAndSamsaraPanel
+            key={tab}
+            game={game}
+            initialCategory={tab === "gallery" ? "art_gallery" : undefined}
+            onOpenSamsara={onOpenSamsara}
+            onOpenCompanionChat={onOpenCompanionChat}
+          />
+        )
       )}
 
       {buildingId === "martial_arena" && tab === "train" && (

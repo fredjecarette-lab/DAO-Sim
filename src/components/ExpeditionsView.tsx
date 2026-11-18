@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Swords,
   Shield,
@@ -188,6 +188,18 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   };
   const [now, setNow] = useState(() => Date.now());
   const [prepTargetId, setPrepTargetId] = useState<string | null>(null);
+  const prevSubViewRef = useRef(subView);
+
+  useLayoutEffect(() => {
+    if (prevSubViewRef.current === subView) return;
+    prevSubViewRef.current = subView;
+    if (gameState.tutorial?.status === "active") return;
+    if (window.scrollY > 120) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, [subView, gameState.tutorial?.status]);
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -226,8 +238,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     : "";
 
   return (
-    <div className="space-y-4">
-      <div data-tutorial="exp-tabs" className="grid grid-cols-5 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+    <div className="space-y-5">
+      <div data-tutorial="exp-tabs" className="dao-tablist grid grid-cols-5 gap-1.5 rounded-xl p-1.5">
         {(
           [
             {
@@ -247,10 +259,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setSubView(tab.id)}
-            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1 py-1.5 text-[11px] font-semibold transition-colors sm:px-1.5 sm:text-xs ${
+            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors sm:px-2 sm:text-xs ${
               subView === tab.id
-                ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                : "text-[#5c5243] hover:text-[#221d18]"
+                ? "dao-tab-active text-[#a46a10]"
+                : "text-[#3d3326] hover:text-[#1c1610]"
             }`}
           >
             {tab.label}
@@ -277,7 +289,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         <>
           {/* Compact Deployed Fighter Bar when in battle; Full Squad Selector otherwise */}
           {activeCombat ? (
-            <section className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-4 py-2.5 text-xs shadow-sm">
+            <section className="dao-scroll-panel flex flex-wrap items-center justify-between gap-2 rounded-xl px-5 py-3.5 text-xs">
               <div className="flex items-center gap-2 font-semibold text-[#221d18]">
                 <Swords className="h-4 w-4 text-[#9e2433]" />
                 <span>
@@ -292,7 +304,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </span>
             </section>
           ) : (
-            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+            <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-[#a46a10]" />
@@ -321,7 +333,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </p>
 
               {sectFighters.length === 0 ? (
-                <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs leading-relaxed text-[#5c5243]">
+                <div className="dao-scroll-inset mt-3 rounded-xl p-3 text-xs leading-relaxed text-[#5c5243]">
                   No companions recruited yet—you fight solo right away! Start with{" "}
                   <strong className="text-[#221d18]">{REALM_TARGETS[0]?.name ?? "the first realm"}</strong> (Campaigns tab) or{" "}
                   <strong className="text-[#1b7a58]">{SECRET_GROVES[0]?.name ?? "the first grove"}</strong> (Groves tab) to earn Stones, ore, and gear.
@@ -337,10 +349,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         type="button"
                         disabled={busy}
                         onClick={() => onTogglePartyMember(c.id)}
-                        className={`flex items-center gap-2.5 rounded-lg border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                        className={`flex items-center gap-2.5 rounded-xl p-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                           selected
-                            ? "border-[#a46a10] bg-[#f9efdc]"
-                            : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
+                            ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                            : "dao-scroll-inset hover:border-[#a46a10]"
                         }`}
                       >
                         <DaoImg
@@ -384,7 +396,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             const enemyKind: "guardian" | "beast" = activeTarget ? "guardian" : "beast";
 
             return (
-              <section className="rounded-xl border-2 border-[#deb1b7] bg-[#faf5ea] p-4 shadow-md">
+              <section className="dao-scroll-panel rounded-xl border-2 border-[#deb1b7] p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-semibold text-[#9e2433]">
@@ -494,7 +506,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#c9e5d7]">
                       <div
-                        className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
+                        className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
                         style={{
                           width: `${Math.max(
                             0,
@@ -516,7 +528,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     </div>
                     <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#edd2d6]">
                       <div
-                        className="h-full rounded-full bg-[#9e2433] transition-all duration-200"
+                        className="h-full rounded-full bg-[#9e2433] transition-[width] duration-150 ease-out"
                         style={{
                           width: `${Math.max(
                             0,
@@ -529,7 +541,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 </div>
 
                 {/* Combat Log */}
-                <div className="dao-scroll mt-3 max-h-24 space-y-1 overflow-y-auto rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5 text-xs">
+                <div className="dao-scroll-inset dao-scroll mt-3 max-h-24 space-y-1 overflow-y-auto rounded-xl p-2.5 text-xs">
                   {activeCombat.battleLog.map((line, i) => (
                     <p
                       key={i}
@@ -631,14 +643,14 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onCombatAction("retreat")}
-                        className="min-h-[44px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4]"
+                        className="dao-paper-btn min-h-[44px] rounded-xl px-3 py-2 text-xs font-semibold text-[#221d18]"
                       >
                         Withdraw
                       </button>
                     </div>
 
                     {/* Tactical Scroll & Pill Belt */}
-                    <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2">
+                    <div className="dao-scroll-inset flex flex-wrap items-center gap-1.5 rounded-xl p-2">
                       <span className="flex items-center gap-1 px-1 text-[11px] font-semibold text-[#5c5243]">
                         <ScrollText className="h-3.5 w-3.5 text-[#593b8b]" />
                         Scroll Belt:
@@ -824,7 +836,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           })()}
 
           {subView === "raids" && !activeCombat && !gameState.activeCampaign && (
-            <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
+            <section className="dao-scroll-panel overflow-hidden rounded-xl">
               <div className="relative h-32 w-full sm:h-40">
                 <DaoImg
                   src={EXPEDITION_DRAGON_IMAGE}
@@ -863,7 +875,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
           {/* Realm Invasion Targets: open realms as full cards, locked ones folded away */}
           {subView === "raids" && !gameState.activeCampaign && (
-          <section className="space-y-3">
+          <section className="space-y-4">
             {REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel).map((target) => {
               const unlocked = grandGateLevel >= target.minGateLevel;
               const recruited = recruitedRulers.includes(target.id);
@@ -890,7 +902,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               return (
                 <article
                   key={target.id}
-                  className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm"
+                  className="dao-scroll-panel rounded-xl p-5 sm:p-6"
                 >
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div className="flex min-w-0 gap-3">
@@ -960,7 +972,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   </div>
 
                   {domainActive && rulerComp && (
-                    <div className="mt-3 flex flex-col justify-between gap-2.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 sm:flex-row sm:items-center">
+                    <div className="dao-scroll-inset mt-3 flex flex-col justify-between gap-2.5 rounded-xl p-3 sm:flex-row sm:items-center">
                       <div className="min-w-0">
                         <div className="text-xs font-semibold text-[#a46a10]">
                           {rulerComp.name}&apos;s Domain Sanctuary ({rStatus === "dominated" ? "Dominated" : "Supported"})
@@ -1008,8 +1020,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               );
             })}
             {REALM_TARGETS.some((t) => grandGateLevel < t.minGateLevel) && (
-              <details className="group rounded-xl border border-[#d5c7ad] bg-[#faf5ea]">
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between px-4 py-2.5 text-sm font-semibold text-[#221d18]">
+              <details className="dao-scroll-panel group rounded-xl">
+                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between px-5 py-3 text-sm font-semibold text-[#221d18]">
                   <span>
                     Locked Realms (
                     {REALM_TARGETS.filter((t) => grandGateLevel < t.minGateLevel).length})
@@ -1021,9 +1033,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                     Hide
                   </span>
                 </summary>
-                <div className="divide-y divide-[#e4dac4] border-t border-[#e4dac4]">
+                <div className="divide-y divide-[#9b8056]/25 border-t border-[#9b8056]/25">
                   {REALM_TARGETS.filter((t) => grandGateLevel < t.minGateLevel).map((t) => (
-                    <div key={t.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
+                    <div key={t.id} className="flex items-center justify-between gap-3 px-5 py-3">
                       <div className="min-w-0">
                         <div className="truncate text-xs font-semibold text-[#221d18]">
                           {t.name}
@@ -1032,7 +1044,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           {t.realmTier} · Rec. Power {t.recommendedPower.toLocaleString()}
                         </div>
                       </div>
-                      <span className="shrink-0 rounded-md border border-[#d5c7ad] bg-[#f1e9d7] px-2 py-1 font-mono text-[11px] text-[#5c5243]">
+                      <span className="dao-scroll-inset shrink-0 rounded-lg px-2 py-1 font-mono text-[11px] text-[#5c5243]">
                         Gate Lv.{t.minGateLevel}
                       </span>
                     </div>
@@ -1045,7 +1057,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
           {/* Repeatable Secret Groves (Crafting Loot Dungeons) */}
           {subView === "groves" && (
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex items-center gap-2">
               <Compass className="h-4 w-4 text-[#1b7a58]" />
               <h4
@@ -1059,14 +1071,14 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               Repeatable hunts to train your party and farm forging ores, dragon scales, void essence and rare gear drops.
             </p>
 
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {SECRET_GROVES.map((grove) => {
                 const unlocked = grandGateLevel >= grove.minGateLevel;
                 const disabled = !unlocked || Boolean(activeCombat);
                 return (
                   <div
                     key={grove.id}
-                    className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5"
+                    className="dao-scroll-inset flex flex-col justify-between rounded-xl p-4"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
@@ -1119,16 +1131,16 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       )}
 
       {subView === "training" && (
-        <div className="anim-panel-enter space-y-4">
+        <div className="anim-panel-enter space-y-5">
           {activeMissions.length > 0 && (
-            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+            <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
               <h3
                 className="text-sm font-semibold text-[#a46a10]"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Dispatched Expeditions
               </h3>
-              <div className="mt-3 space-y-2.5">
+              <div className="mt-3.5 space-y-3">
                 {activeMissions.map((m, idx) => {
                   const def = TRAINING_MISSIONS.find((d) => d.id === m.missionId);
                   if (!def) return null;
@@ -1141,7 +1153,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   return (
                     <div
                       key={`${m.missionId}_${idx}`}
-                      className="flex items-center justify-between gap-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                      className="dao-scroll-inset flex items-center justify-between gap-3 rounded-xl p-4"
                     >
                       <div>
                         <div className="text-sm font-semibold text-[#221d18]">
@@ -1151,9 +1163,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           Assigned: {names}
                         </p>
                         {!done && (
-                          <div className="mt-1.5 h-1.5 w-40 max-w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                          <div className="dao-progress-track mt-1.5 h-1.5 w-40 max-w-full overflow-hidden rounded-full">
                             <div
-                              className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-500"
+                              className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-200 ease-out"
                               style={{
                                 width: `${Math.min(
                                   100,
@@ -1172,7 +1184,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <button
                           type="button"
                           onClick={() => onClaimMission(idx)}
-                          className="btn-amber-sheen flex min-h-[42px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
+                          className="btn-amber-sheen flex min-h-[42px] items-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           <span>Collect Spoils</span>
@@ -1190,7 +1202,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </section>
           )}
 
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h3
                 className="text-base font-semibold text-[#a46a10]"
@@ -1206,7 +1218,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               <strong>Why use this:</strong> Reserve companions (not fighting alongside you in Realms) can patrol timed routes to bring back Spirit Stones and alchemy herbs automatically.
             </p>
 
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-4 space-y-3">
               {TRAINING_MISSIONS.map((mission) => {
                 const dur = Math.round(mission.durationSec * missionTimeMult);
                 const supplyLines = costLines(
@@ -1228,7 +1240,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 return (
                   <div
                     key={mission.id}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5 sm:flex-row sm:items-center"
+                    className="dao-scroll-inset flex flex-col justify-between gap-3 rounded-xl p-4 sm:flex-row sm:items-center"
                   >
                     <div className="min-w-0">
                       <div className="flex items-baseline gap-2">
@@ -1260,7 +1272,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       type="button"
                       disabled={!canDispatch}
                       onClick={() => onStartMission(mission.id)}
-                      className="btn-jade-sheen min-h-[42px] shrink-0 whitespace-nowrap rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                      className="btn-jade-sheen min-h-[42px] shrink-0 whitespace-nowrap rounded-xl border border-[#1b7a58] bg-[#1b7a58] px-4 py-2 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
                     >
                       {playerPower < mission.minPower
                         ? `Need ${mission.minPower} Power`
@@ -1279,7 +1291,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       )}
 
       {subView === "fame" && (
-        <section className="anim-panel-enter rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+        <section className="dao-scroll-panel anim-panel-enter rounded-xl p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <Crown className="h-4 w-4 text-[#a46a10]" />
             <h3
@@ -1290,7 +1302,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </h3>
           </div>
 
-          <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3.5">
+          <div className="dao-scroll-inset mt-3 rounded-xl p-3.5">
             <p className="text-xs text-[#5c5243]">Current Public Title</p>
             <p
               className="mt-0.5 text-lg font-semibold text-[#221d18]"
@@ -1301,7 +1313,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           </div>
 
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+            <div className="dao-scroll-inset rounded-xl p-3">
               <div className="text-xs font-semibold text-[#1b7a58]">
                 Righteous Renown
               </div>
@@ -1313,7 +1325,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+            <div className="dao-scroll-inset rounded-xl p-3">
               <div className="text-xs font-semibold text-[#9e2433]">
                 Demonic Dread
               </div>
@@ -1325,7 +1337,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               </p>
             </div>
 
-            <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+            <div className="dao-scroll-inset rounded-xl p-3">
               <div className="text-xs font-semibold text-[#593b8b]">
                 Court Influence
               </div>

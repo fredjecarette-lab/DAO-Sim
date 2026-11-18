@@ -116,7 +116,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     stock: MerchantStockItem[]
   ) => (
     <div className="space-y-2.5">
-      <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2 text-xs">
+      <div className="dao-scroll-inset rounded-xl px-3 py-2 text-xs">
         <span className="font-semibold text-[#a46a10]">{merchantName}:</span>{" "}
         <span className="italic text-[#5c5243]">&ldquo;{greeting}&rdquo;</span>
       </div>
@@ -126,7 +126,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           return (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+              className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -164,7 +164,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         return (
           <div
             key={npc.id}
-            className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5"
+            className="dao-scroll-inset rounded-xl p-3.5"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-1">
               <div className="flex items-center gap-1.5">
@@ -258,7 +258,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const hasTech = game.unlockedTechniques.includes(city.exclusiveTechniqueId);
 
     return (
-      <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1b7a58]">
@@ -278,16 +278,16 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             type="button"
             disabled={Boolean(activeTravel)}
             onClick={() => onStartTravel("sect", "sect")}
-            className="flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10] disabled:opacity-45"
+            className="dao-paper-btn flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18] disabled:opacity-45"
           >
             <Home className="h-3.5 w-3.5 text-[#a46a10]" />
             <span>Return to Sect ({SECT_HOME_TRAVEL_SEC}s)</span>
           </button>
         </div>
 
-        <p className="mt-2 text-xs text-[#5c5243]">{city.desc}</p>
+        <p className="mt-2.5 text-xs text-[#5c5243]">{city.desc}</p>
 
-        <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+        <div className="dao-tablist mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
           {[
             { id: "merchant" as const, label: "Merchant" },
             { id: "guild" as const, label: "Exclusive Arts" },
@@ -297,10 +297,10 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               key={t.id}
               type="button"
               onClick={() => setCityTab(t.id)}
-              className={`min-h-[36px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-lg px-2 py-1 text-xs font-semibold transition-colors ${
                 cityTab === t.id
-                  ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                  : "text-[#5c5243] hover:text-[#221d18]"
+                  ? "dao-tab-active text-[#a46a10]"
+                  : "text-[#3d3326] hover:text-[#1c1610]"
               }`}
             >
               {t.label}
@@ -413,7 +413,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     );
 
     return (
-      <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#593b8b]">
@@ -439,14 +439,14 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             type="button"
             disabled={Boolean(activeTravel)}
             onClick={() => onStartTravel("sect", "sect")}
-            className="flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10] disabled:opacity-45"
+            className="dao-paper-btn flex min-h-[36px] items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18] disabled:opacity-45"
           >
             <Home className="h-3.5 w-3.5 text-[#a46a10]" />
             <span>Return to Sect ({SECT_HOME_TRAVEL_SEC}s)</span>
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+        <div className="dao-tablist mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
           {[
             { id: "outpost" as const, label: "Idle Outpost" },
             { id: "merchant" as const, label: "Realm Trader" },
@@ -456,10 +456,10 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               key={t.id}
               type="button"
               onClick={() => setRealmTab(t.id)}
-              className={`min-h-[36px] rounded-md px-2 py-1 text-xs font-semibold transition-colors ${
+              className={`min-h-[36px] rounded-lg px-2 py-1 text-xs font-semibold transition-colors ${
                 realmTab === t.id
-                  ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                  : "text-[#5c5243] hover:text-[#221d18]"
+                  ? "dao-tab-active text-[#a46a10]"
+                  : "text-[#3d3326] hover:text-[#1c1610]"
               }`}
             >
               {t.label}
@@ -470,7 +470,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         <div className="mt-3">
           {realmTab === "outpost" && (
             <div className="space-y-3">
-              <div className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3.5">
+              <div className="dao-scroll-inset rounded-xl p-3.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1b7a58]">
@@ -503,7 +503,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                     </div>
                     <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
                       <div
-                        className="h-full rounded-full bg-[#1b7a58] transition-all duration-300"
+                        className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
                         style={{ width: `${cyclePct}%` }}
                       />
                     </div>
@@ -572,9 +572,9 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Location & Active Travel Strip */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Navigation className="h-4 w-4 text-[#a46a10]" />
@@ -595,7 +595,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             <button
               type="button"
               onClick={() => onStartTravel("sect", "sect")}
-              className="btn-amber-sheen flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b]"
+              className="btn-amber-sheen flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8a570b]"
             >
               <Home className="h-3.5 w-3.5" />
               <span>Travel Home ({SECT_HOME_TRAVEL_SEC}s)</span>
@@ -604,7 +604,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         </div>
 
         {activeTravel && (
-          <div className="mt-3 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] p-3">
+          <div className="mt-3 rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] p-3">
             <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#145c42]">
               <span className="flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
@@ -617,7 +617,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             </div>
             <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#c9e3d5]">
               <div
-                className="h-full rounded-full bg-[#1b7a58] transition-all duration-300"
+                className="h-full rounded-full bg-[#1b7a58] transition-[width] duration-150 ease-out"
                 style={{ width: `${travelPct}%` }}
               />
             </div>
@@ -633,7 +633,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       {currentRealm && renderRealmInterior()}
 
       {/* Cities Directory */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-[#a46a10]" />
@@ -649,7 +649,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           </span>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {CITIES.map((city) => {
             const unlocked = grandGateLevel >= city.minGateLevel;
             const here = game.currentLocationId === city.id;
@@ -659,12 +659,12 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             return (
               <div
                 key={city.id}
-                className={`flex flex-col justify-between rounded-xl border p-3.5 ${
+                className={`flex flex-col justify-between rounded-xl p-3.5 ${
                   here
-                    ? "border-[#1b7a58] bg-[#e4f2eb]"
+                    ? "border border-[#1b7a58] bg-[#e4f2eb]"
                     : unlocked
-                    ? "border-[#dcd0b6] bg-[#f1e9d7]"
-                    : "border-[#dfd5be] bg-[#ede4d1] opacity-75"
+                    ? "dao-scroll-inset"
+                    : "dao-scroll-inset opacity-70"
                 }`}
               >
                 <div>
@@ -721,7 +721,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       </section>
 
       {/* Completed Realms Destinations & Outposts */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Pickaxe className="h-4 w-4 text-[#1b7a58]" />
@@ -738,11 +738,11 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
         </div>
 
         {completedRealms.length === 0 ? (
-          <p className="mt-2 text-xs text-[#5c5243]">
+          <p className="mt-2.5 text-xs text-[#5c5243]">
             Complete a Realm Campaign first. Allied or conquered realms open as permanent travel destinations with local traders and idle resource outposts!
           </p>
         ) : (
-          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {completedRealms.map((realm) => {
               const outpost = REALM_OUTPOSTS[realm.id];
               const progress = game.realmOutposts?.[realm.id];
@@ -754,10 +754,10 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
               return (
                 <div
                   key={realm.id}
-                  className={`flex flex-col justify-between rounded-xl border p-3.5 ${
+                  className={`flex flex-col justify-between rounded-xl p-3.5 ${
                     here
-                      ? "border-[#593b8b] bg-[#efe9f7]"
-                      : "border-[#dcd0b6] bg-[#f1e9d7]"
+                      ? "border border-[#593b8b] bg-[#efe9f7]"
+                      : "dao-scroll-inset"
                   }`}
                 >
                   <div>

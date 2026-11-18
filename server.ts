@@ -1,7 +1,8 @@
 import express from "express";
+import http from "http";
 import path from "path";
 import { fileURLToPath } from "url";
-import { createServer as createViteServer } from "vite";
+import { createServer as createViteServer, type ViteDevServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 
@@ -144,6 +145,35 @@ The player selected a guided prebaked option.
 - Stay strictly faithful to that outcome, tone, active story flags, and her/his current Trust/Affection level. Write fresh, vivid wording instead of repeating verbatim, without escalating beyond what the canonical beat allows.`
         : "";
 
+      const questStage = Number(gameState?.questStage ?? 0);
+      const rawAff = Number(companion.affection ?? 0);
+      const rawTrust = Number(companion.trust ?? 0);
+      const rawAwe = Number(companion.awe ?? 0);
+      const weightedBond = Math.round(rawAff * 0.58 + rawTrust * 0.28 + rawAwe * 0.14);
+      const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
+      const questHeartCap =
+        questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
+      const hearts = Math.min(rawHearts, questHeartCap);
+      const flirtUnlocked = hearts >= 3 && rawTrust >= 24 && questStage >= 1;
+      const kissUnlocked = !isMale && hearts >= 5 && rawAff >= 48 && rawTrust >= 38 && questStage >= 2;
+      const trystUnlocked =
+        !isMale &&
+        hearts >= 7 &&
+        rawAff >= 68 &&
+        rawTrust >= 52 &&
+        questStage >= 3 &&
+        Number(companion.kissCount ?? 0) > 0;
+
+      const intimacyBoundaryRule = isMale
+        ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—NEVER express romantic interest in the protagonist or in any female companions."
+        : !flirtUnlocked
+        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — PLATONIC / GUARDED): You have NOT fallen for the protagonist yet! You do NOT accept kissing, romantic touching, or bedchamber invitations at this stage. If the player asks to kiss you, hold you intimately, or sleep together ("kiss me", etc.), you MUST refuse, pull back, deflect, or scold/tease him firmly in-character (telling him he must earn your trust and help you first) and set affectionDelta to -1 or 0.`
+        : !kissUnlocked
+        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — EARLY FLIRTING ONLY): Warmth and subtle flirting are welcome, and you may blush at compliments, BUT kissing and bedchamber intimacy are NOT earned yet (requires 5+ Hearts and Personal Quest Ch. II). If the player demands a kiss or tries to take you to bed, stop him softly or playfully block his lips, telling him to prove his devotion first, and set affectionDelta to 0.`
+        : !trystUnlocked
+        ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (requires 7+ Hearts and Personal Quest Ch. III)—tease him that deeper intimacy must still wait.`
+        : `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — FULL DEVOTION EARNED): You are deeply in love and devoted. Passionate kisses and sensual fade-to-black intimacy behind crimson silk curtains are welcome (never explicit pornography).`;
+
       const systemInstruction = `${dynamicGuide}
 
 World & Player Context:
@@ -157,7 +187,7 @@ World & Player Context:
 - Righteous Score: ${gameState?.righteous ?? 0} | Heavenly Demon Score: ${gameState?.demon ?? 0}
 - Dialogue Tone Selected by Player: ${tone ?? "charm"}
 - Relationship Stats with Player:
-  Stage: ${companion.romanceStage ?? "Acquaintance"}${companion.formalRank ? ` · Crowned Harem Rank: ${companion.formalRank}` : ""}${isFavorite ? " · CROWNED FAVORITE CONSORT OF THE INNER COURT" : ""}
+  Stage: ${companion.romanceStage ?? "Acquaintance"} (${hearts}/10 Hearts · Personal Quest Chapter ${questStage}/5)${companion.formalRank ? ` · Crowned Harem Rank: ${companion.formalRank}` : ""}${isFavorite ? " · CROWNED FAVORITE CONSORT OF THE INNER COURT" : ""}
   ${!isMale && favoriteCompanionName && !isFavorite ? `Current Crowned Favorite Consort: ${favoriteCompanionName} (you may feel pride, sisterly alliance, or competitive envy toward her)` : ""}
   ${isMale ? "Brotherhood Warmth" : "Affection"}: ${companion.affection}/100 | Trust: ${companion.trust}/100 | Awe: ${companion.awe}/100
   ${isMale ? "" : `Jealousy: ${companion.jealousy}/100 | `}Corruption/Devotion (-100 Pure to +100 Corrupted): ${companion.corruption ?? 0}
@@ -168,14 +198,11 @@ World & Player Context:
 
 Instructions:
 1. Stay completely in character inside a mature, atmospheric Xianxia intrigue & harem romance story set in Cloudpeak Sect and the Nine Provinces.
-2. ${
-        isMale
-          ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—NEVER express romantic interest in the protagonist or in any female companions."
-          : "CRITICAL RULE: As a female companion, you are ONLY romanceable by the protagonist. You NEVER hold romantic feelings, crushes, or flirtation toward any other male character. Respond with rich 3-dimensional personality to romance, teasing, harem rivalries, concubine politics, whether you are his Crowned Favorite Consort, or his Fated Villain aura. Keep intimate moments classy and sensual—passionate kisses and teasing are welcome, and anything beyond kissing fades to black behind crimson silk curtains (never explicit pornography)."
-      }
-3. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.
-4. Provide a 1-sentence unspoken "innerThought".
-5. Score subtle relationship shifts only within tight guardrails: affectionDelta (-2..+6), trustDelta (-2..+6), aweDelta (-2..+5), jealousyDelta (-4..+5), corruptionDelta (-4..+5).`;
+2. ${intimacyBoundaryRule}
+3. Never express romantic feelings toward any other male character—female companions are strictly loyal to the protagonist alone.
+4. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.
+5. Provide a 1-sentence unspoken "innerThought".
+6. Score very subtle relationship shifts ONLY within tight slow-burn guardrails: affectionDelta (-2..+2), trustDelta (-2..+2), aweDelta (-1..+2), jealousyDelta (-2..+2), corruptionDelta (-2..+2).`;
 
       const formattedHistory = Array.isArray(history)
         ? history
@@ -258,11 +285,11 @@ Instructions:
             : "A quiet pause settles beneath the lantern light.",
         innerThought: typeof parsed.innerThought === "string" ? parsed.innerThought.trim() : "",
         deltas: {
-          affection: clampDelta(parsed.affectionDelta, -4, 7),
-          trust: clampDelta(parsed.trustDelta, -4, 7),
-          awe: clampDelta(parsed.aweDelta, -3, 7),
-          jealousy: clampDelta(parsed.jealousyDelta, -6, 7),
-          corruption: clampDelta(parsed.corruptionDelta, -6, 8),
+          affection: clampDelta(parsed.affectionDelta, -2, 2),
+          trust: clampDelta(parsed.trustDelta, -2, 2),
+          awe: clampDelta(parsed.aweDelta, -1, 2),
+          jealousy: clampDelta(parsed.jealousyDelta, -2, 2),
+          corruption: clampDelta(parsed.corruptionDelta, -2, 2),
         },
         followUpChoices,
       });
@@ -541,6 +568,10 @@ Do not use emojis.`,
     }
   });
 
+  app.get("/api/health", (_req, res) => {
+    res.json({ ok: true });
+  });
+
   app.use(
     "/src/assets",
     express.static(path.resolve(__dirname, "src/assets"), {
@@ -548,12 +579,27 @@ Do not use emojis.`,
     })
   );
 
+  let viteInstance: ViteDevServer | null = null;
+
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
+    const vitePromise = createViteServer({
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: "spa",
+    }).then((vite) => {
+      viteInstance = vite;
+      return vite;
     });
-    app.use(vite.middlewares);
+    vitePromise.catch((err) => {
+      console.error("Vite dev server initialization error:", err);
+    });
+    app.use(async (req, res, next) => {
+      try {
+        const vite = await vitePromise;
+        vite.middlewares(req, res, next);
+      } catch (err) {
+        next(err);
+      }
+    });
   } else {
     const distPath = path.resolve(__dirname, "dist");
     app.use(
@@ -571,9 +617,52 @@ Do not use emojis.`,
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  const httpServer = http.createServer(app);
+  let listenAttempts = 0;
+  const maxListenAttempts = 10;
+
+  httpServer.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code === "EADDRINUSE" && listenAttempts < maxListenAttempts) {
+      listenAttempts += 1;
+      console.warn(`Port ${PORT} busy during restart, retrying (${listenAttempts}/${maxListenAttempts})...`);
+      setTimeout(() => {
+        httpServer.listen(PORT, "0.0.0.0");
+      }, 300);
+      return;
+    }
+    console.error("Server listen error:", err);
+    process.exit(1);
+  });
+
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`Sovereign of the Fated Dao running on http://0.0.0.0:${PORT}`);
   });
+
+  let shuttingDown = false;
+  const shutdown = async (signal: string) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    const forceTimer = setTimeout(() => process.exit(0), 1000);
+    forceTimer.unref();
+    try {
+      if (viteInstance) {
+        await viteInstance.close();
+      }
+      httpServer.closeAllConnections?.();
+      httpServer.close(() => {
+        process.exit(0);
+      });
+    } catch (err) {
+      console.error(`Error during ${signal} shutdown:`, err);
+      process.exit(1);
+    }
+  };
+
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
 }
 
-startServer();
+startServer().catch((err) => {
+  console.error("Fatal server startup error:", err);
+  process.exit(1);
+});

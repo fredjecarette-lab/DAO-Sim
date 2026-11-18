@@ -13,7 +13,7 @@ import { ChatMessage, CropKey, SectPulseChoice } from "../types/game";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
-import { clampStat, appendLog, advanceQuestProgress } from "../game/engine";
+import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress } from "../game/engine";
 
 export function useCompanionActions(
   game: GameState,
@@ -26,15 +26,15 @@ export function useCompanionActions(
       const target = prev.companions.find((c) => c.id === companionId);
       if (!target) return prev;
       sound.message();
-      const rates = calculateEconomyRates(prev);
-      const affGain = Math.round(12 * rates.skillBonuses.affectionMult);
+      const affGain = 4;
 
       const nextCompanions = prev.companions.map((c) => {
         if (c.id !== companionId) return c;
         const next = {
           ...c,
           affection: clampStat(c.affection + affGain),
-          corruption: clampStat(c.corruption + 8, -100, 100),
+          trust: clampStat(c.trust + 2),
+          corruption: clampStat(c.corruption + 5, -100, 100),
         };
         next.romanceStage = computeRomanceStage(next);
         return next;
@@ -46,7 +46,7 @@ export function useCompanionActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Lit Velvet Lotus Incense with ${target.name} in the Inner Pavilion.`
+          `Lit Velvet Lotus Incense with ${target.name} (+${affGain} Affection, +2 Trust).`
         ),
       };
     });
@@ -57,8 +57,7 @@ export function useCompanionActions(
     setGame((prev) => {
       const target = prev.companions.find((c) => c.id === companionId);
       if (!target) return prev;
-      const rates = calculateEconomyRates(prev);
-      const affGain = Math.round(5 * rates.skillBonuses.affectionMult);
+      const affGain = 2;
 
       const nextCompanions = prev.companions.map((c) => {
         if (c.id !== companionId) return c;
@@ -67,16 +66,16 @@ export function useCompanionActions(
             ? {
                 ...c,
                 level: c.level + 1,
-                trust: clampStat(c.trust + 6),
-                awe: clampStat(c.awe + 5),
-                corruption: clampStat(c.corruption - 8, -100, 100),
+                trust: clampStat(c.trust + 2),
+                awe: clampStat(c.awe + 2),
+                corruption: clampStat(c.corruption - 5, -100, 100),
               }
             : {
                 ...c,
                 level: c.level + 1,
                 affection: clampStat(c.affection + affGain),
-                awe: clampStat(c.awe + 6),
-                corruption: clampStat(c.corruption + 12, -100, 100),
+                awe: clampStat(c.awe + 2),
+                corruption: clampStat(c.corruption + 7, -100, 100),
               };
         next.romanceStage = computeRomanceStage(next);
         return next;
@@ -91,8 +90,8 @@ export function useCompanionActions(
           prev.log,
           prev.day,
           mode === "train"
-            ? `Guided ${target.name}'s martial path (+Level, +Trust, +Immortal).`
-            : `Whispered forbidden truths to ${target.name} (+Level, +Corruption, +Demon).`
+            ? `Guided ${target.name}'s martial path (+Level, +2 Trust, +2 Awe).`
+            : `Whispered forbidden truths to ${target.name} (+Level, +2 Affection, +Corruption).`
         ),
       };
     });
@@ -109,6 +108,7 @@ export function useCompanionActions(
       if (!ev) return prev;
       return {
         ...prev,
+        lastPulseAt: Date.now(),
         livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
       };
     });
@@ -159,6 +159,7 @@ export function useCompanionActions(
           next.romanceStage = computeRomanceStage(next);
           return next;
         }),
+        lastPulseAt: Date.now(),
         livingEvents: prev.livingEvents.map((e) =>
           e.id === eventId
             ? { ...e, resolved: true, resolutionText: choice.outcomeText }
@@ -228,6 +229,10 @@ export function useCompanionActions(
       const itemDef = COMPANION_GIFT_CATALOG.find((g) => g.key === giftKey);
       if (!itemDef) return prev;
 
+      const giftQuota = prev.companionGiftQuota?.[companionId];
+      const usedToday = giftQuota && giftQuota.day === prev.day ? giftQuota.count : 0;
+      if (usedToday >= DAILY_GIFT_LIMIT) return prev;
+
       if (giftKey === "qiPill" && (prev.pills.qiPill ?? 0) <= 0) return prev;
       if (giftKey === "lotusIncense" && (prev.pills.lotusIncense ?? 0) <= 0) return prev;
       if (itemDef.category === "herb") {
@@ -236,12 +241,8 @@ export function useCompanionActions(
       }
 
       sound.harvest();
-      const rates = calculateEconomyRates(prev);
       const result = evaluateTailoredGift(target, giftKey, prev);
-      const affGain = Math.max(
-        2,
-        Math.round(result.affGain * rates.skillBonuses.affectionMult)
-      );
+      const affGain = result.affGain;
       const affLabel = target.gender === "male" ? "Brotherhood" : "Affection";
 
       const now = Date.now();
@@ -258,7 +259,7 @@ export function useCompanionActions(
         text: result.replyText,
         innerThought: result.innerThought,
         timestamp: now + 1,
-        statSummary: `${result.tasteLabel} · +${affGain} ${affLabel} · +${result.trustGain} Trust · +${result.aweGain} Awe`,
+        statSummary: `${result.tasteLabel} · +${affGain} ${affLabel} · +${result.trustGain} Trust${result.aweGain ? ` · +${result.aweGain} Awe` : ""}`,
       };
 
       const nextPills = { ...prev.pills };
@@ -276,6 +277,10 @@ export function useCompanionActions(
         ...prev,
         pills: nextPills,
         herbs: nextHerbs,
+        companionGiftQuota: {
+          ...(prev.companionGiftQuota ?? {}),
+          [companionId]: { day: prev.day, count: usedToday + 1 },
+        },
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {
@@ -301,7 +306,7 @@ export function useCompanionActions(
         log: appendLog(
           prev.log,
           prev.day,
-          `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: +${affGain} ${affLabel}, +${result.trustGain} Trust).`
+          `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: +${affGain} ${affLabel}, +${result.trustGain} Trust · ${usedToday + 1}/${DAILY_GIFT_LIMIT} gifts today).`
         ),
       };
     });

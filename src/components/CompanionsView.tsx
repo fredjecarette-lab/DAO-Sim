@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Gift,
   MessageSquare,
@@ -33,7 +33,8 @@ import {
   getFlagDisplayName,
 } from "../data/gameData";
 import { MAIDEN_QUESTLINES } from "../data/skillsAndQuests";
-import { COMPANION_BOND_QUESTS } from "../data/storyQuests";
+import { getCompanionBondQuest } from "../data/storyQuests";
+import { DAILY_GIFT_LIMIT } from "../game/engine";
 import {
   RESOURCES,
   SCROLL_RECIPES,
@@ -57,7 +58,8 @@ import {
   SectPulseEvent,
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
-import { COMPANION_ART_SETS } from "../data/companionIllustrations";
+import { getDynamicCompanionOverviewArt } from "../data/companionIllustrations";
+import { getGiftIllustration } from "../data/itemIllustrations";
 import { DaoImg } from "./DaoImg";
 
 export type CompSubTab = "roster" | "pavilion" | "pulse";
@@ -184,7 +186,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const [realmFilter, setRealmFilter] = useState<string>("all");
   const [genderFilter, setGenderFilter] = useState<"all" | "female" | "male">("all");
   const [showFilters, setShowFilters] = useState(false);
-  const [poseToggleIdx, setPoseToggleIdx] = useState<Record<string, number>>({});
   const [now, setNow] = useState(() => Date.now());
 
   const livingEvents: SectPulseEvent[] = gameState.livingEvents;
@@ -249,20 +250,54 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const openCompanion = openId ? compMap.get(openId) ?? null : null;
 
-  // Each time a companion page opens, start on the most useful tab.
+  const prevOpenIdRef = useRef(openId);
+  const prevSubTabRef = useRef(subTab);
+  const prevPageTabRef = useRef(pageTab);
+
+  // Each time a companion page opens, start on the most useful tab and reset scroll to page top.
   useEffect(() => {
     if (!openId) return;
     const c = compMap.get(openId);
     if (!c) return;
     const talkable = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
     setPageTab(talkable ? "stats" : "quests");
-    requestAnimationFrame(() => pageTopRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openId]);
+
+  useLayoutEffect(() => {
+    const openChanged = prevOpenIdRef.current !== openId;
+    const subChanged = prevSubTabRef.current !== subTab;
+    prevOpenIdRef.current = openId;
+    prevSubTabRef.current = subTab;
+    if (!openChanged && !subChanged) return;
+    if (gameState.tutorial?.status === "active") return;
+    const resetTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    resetTop();
+    const raf = window.requestAnimationFrame(resetTop);
+    return () => window.cancelAnimationFrame(raf);
+  }, [openId, subTab, gameState.tutorial?.status]);
+
+  useEffect(() => {
+    if (prevPageTabRef.current === pageTab) return;
+    prevPageTabRef.current = pageTab;
+    if (window.scrollY > 180) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [pageTab]);
 
   const isMilestoneMet = (m: MilestoneSceneDef, c: Companion): boolean => {
     if (c.affection < m.reqAffection) return false;
     if (c.trust < m.reqTrust) return false;
+    if (
+      m.reqQuestStage !== undefined &&
+      (gameState.companionQuests?.[c.id] ?? 0) < m.reqQuestStage
+    ) {
+      return false;
+    }
     if (m.reqAwe !== undefined && c.awe < m.reqAwe) return false;
     if (m.reqRenown !== undefined && gameState.fame.renown < m.reqRenown)
       return false;
@@ -337,9 +372,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           {value}/100
         </span>
       </div>
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+      <div className="dao-progress-track h-1.5 w-full overflow-hidden rounded-full">
         <div
-          className={`h-full rounded-full transition-all duration-300 ${accentClass}`}
+          className={`h-full rounded-full transition-[width] duration-150 ease-out ${accentClass}`}
           style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
         />
       </div>
@@ -351,6 +386,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const affLabel = c.gender === "male" ? "Brotherhood" : "Affection";
     if (c.affection < m.reqAffection) gaps.push(`${affLabel} ${c.affection}/${m.reqAffection}`);
     if (c.trust < m.reqTrust) gaps.push(`Trust ${c.trust}/${m.reqTrust}`);
+    if (
+      m.reqQuestStage !== undefined &&
+      (gameState.companionQuests?.[c.id] ?? 0) < m.reqQuestStage
+    ) {
+      gaps.push(`Quest Ch. ${m.reqQuestStage}`);
+    }
     if (m.reqAwe !== undefined && c.awe < m.reqAwe) gaps.push(`Awe ${c.awe}/${m.reqAwe}`);
     if (m.reqRenown !== undefined && gameState.fame.renown < m.reqRenown)
       gaps.push(`Renown ${gameState.fame.renown}/${m.reqRenown}`);
@@ -437,16 +478,16 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Top Sub-Navigation */}
-      <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+      <div className="dao-tablist grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
         <button
           type="button"
           onClick={() => setSubTab("roster")}
           className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
             subTab === "roster"
-              ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
+              ? "dao-tab-active text-[#a46a10]"
+              : "text-[#3d3326] hover:text-[#1c1610]"
           }`}
         >
           <MessageSquare className="h-3.5 w-3.5 shrink-0" />
@@ -457,8 +498,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           onClick={() => setSubTab("pavilion")}
           className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
             subTab === "pavilion"
-              ? "bg-[#faf5ea] text-[#9e2433] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
+              ? "dao-tab-active text-[#9e2433]"
+              : "text-[#3d3326] hover:text-[#1c1610]"
           }`}
         >
           <Users className="h-3.5 w-3.5 shrink-0" />
@@ -469,8 +510,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           onClick={() => setSubTab("pulse")}
           className={`flex min-h-[40px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
             subTab === "pulse"
-              ? "bg-[#faf5ea] text-[#593b8b] shadow-sm"
-              : "text-[#5c5243] hover:text-[#221d18]"
+              ? "dao-tab-active text-[#593b8b]"
+              : "text-[#3d3326] hover:text-[#1c1610]"
           }`}
         >
           <Activity className="h-3.5 w-3.5 shrink-0" />
@@ -487,7 +528,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               ref={pageTopRef}
               type="button"
               onClick={() => setOpenId(null)}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#d5c7ad] bg-[#faf5ea] px-3 text-xs font-semibold text-[#4a4033] hover:text-[#221d18]"
+              className="dao-paper-btn flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold text-[#4a4033] hover:text-[#221d18]"
             >
               <ChevronLeft className="h-4 w-4" />
               <span>All companions</span>
@@ -495,7 +536,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           )}
 
           {!openCompanion && (recruitedLadies.length > 0 || unreadIds.length > 0) && (
-            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3.5 shadow-sm">
+            <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3">
                   {favoriteComp ? (
@@ -557,8 +598,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
               {/* Active Overheard Concubine Mini-Event & Conversation right in the Inner Court Card */}
               {(() => {
-                const activeConcubineEvent =
-                  livingEvents.find((e) => !e.resolved) ?? livingEvents[0];
+                const activeConcubineEvent = livingEvents[0] ?? null;
                 if (!activeConcubineEvent) return null;
                 const actorComp = compMap.get(activeConcubineEvent.actorId);
                 const targetComp = compMap.get(activeConcubineEvent.targetId);
@@ -654,7 +694,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           onClick={onGeneratePulse}
                           className="rounded-lg border border-[#593b8b] bg-[#faf5ea] px-2.5 py-1 text-[11px] font-semibold text-[#593b8b] hover:bg-[#e6dcf5]"
                         >
-                          Listen for Next Scene ▸
+                          Listen In Again ▸
                         </button>
                       </div>
                     ) : (
@@ -721,9 +761,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
           {/* Roster Filters */}
           {!openCompanion && (
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-3.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5">
+          <section className="dao-scroll-panel rounded-xl p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {(
                   [
                     {
@@ -748,12 +788,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setFilter(item.id)}
-                    className={`min-h-[36px] whitespace-nowrap rounded-lg border px-3 py-1 text-xs font-semibold transition-colors ${
+                    className={`min-h-[36px] whitespace-nowrap rounded-xl px-3 py-1 text-xs font-semibold transition-colors ${
                       filter === item.id
                         ? item.id === "visitors" && arrivedCompanions.length > 0
-                          ? "border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
-                          : "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
-                        : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#b39c74]"
+                          ? "btn-cinnabar-sheen border border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
+                          : "btn-amber-sheen border border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
+                        : "dao-paper-btn text-[#4a4033]"
                     }`}
                   >
                     {item.label}
@@ -765,7 +805,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowFilters((prev) => !prev)}
-                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs font-semibold text-[#5c5243] hover:border-[#a46a10] hover:text-[#221d18]"
+                  className="dao-paper-btn min-h-[36px] rounded-xl px-2.5 text-xs font-semibold text-[#5c5243] hover:text-[#221d18]"
                 >
                   {showFilters ? "Hide Filters" : "Filter"}
                 </button>
@@ -773,14 +813,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             </div>
 
             {showFilters && (
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[#e4dac4] pt-2.5">
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[#9b8056]/25 pt-2.5">
                 <select
                   value={genderFilter}
                   onChange={(e) =>
                     setGenderFilter(e.target.value as "all" | "female" | "male")
                   }
                   aria-label="Filter by gender"
-                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs text-[#221d18] focus:border-[#a46a10] focus:outline-none"
+                  className="dao-input min-h-[36px] rounded-xl px-2.5 text-xs text-[#221d18]"
                 >
                   <option value="all">All Companions</option>
                   <option value="female">Ladies Only</option>
@@ -791,7 +831,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                   value={realmFilter}
                   onChange={(e) => setRealmFilter(e.target.value)}
                   aria-label="Filter by Home Realm"
-                  className="min-h-[36px] rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 text-xs text-[#221d18] focus:border-[#a46a10] focus:outline-none"
+                  className="dao-input min-h-[36px] rounded-xl px-2.5 text-xs text-[#221d18]"
                 >
                   <option value="all">All 10 Realms</option>
                   {REALM_TARGETS.map((r) => (
@@ -806,7 +846,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
           )}
 
           {!openCompanion && filteredCompanions.length === 0 ? (
-            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-6 text-center text-xs text-[#5c5243]">
+            <section className="dao-scroll-panel rounded-xl p-6 sm:p-8 text-center text-xs text-[#5c5243]">
               {filter === "active" && activeCompanions.length === 0 ? (
                 <>
                   Your sect begins with zero recruited companions. Build halls on the Sect Map or ascend Realms to draw travelers to your{" "}
@@ -950,71 +990,54 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 const canTalk =
                   (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && domainOpen);
                 const bondStageForCard = gameState.companionQuests?.[c.id] ?? 0;
+                const personalBondQuest =
+                  c.recruited && !c.staysInDomain
+                    ? getCompanionBondQuest(c, gameState)
+                    : null;
                 const hasAnyQuest =
                   (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep)) ||
                   Boolean(c.staysInDomain && questDef) ||
                   Boolean(
-                    c.recruited &&
-                      !c.staysInDomain &&
+                    personalBondQuest &&
                       onAdvanceCompanionBondQuest &&
-                      COMPANION_BOND_QUESTS.some((q) => q.companionId === c.id) &&
-                      bondStageForCard <= 3
+                      bondStageForCard < personalBondQuest.steps.length
                   );
 
                 return (
                   <article
                     key={c.id}
-                    className={`flex flex-col justify-between overflow-hidden rounded-xl border transition-colors ${
-                      isActiveChat
-                        ? "border-[#9e2433] bg-[#fffdf7] shadow-md"
-                        : "border-[#d5c7ad] bg-[#faf5ea]"
+                    className={`dao-scroll-panel flex flex-col justify-between overflow-hidden rounded-xl transition-colors ${
+                      isActiveChat ? "ring-2 ring-[#9e2433]/65" : ""
                     }`}
                   >
                     <div>
                       <div
-                        className={`flex gap-3.5 p-4 pb-3 ${isOpen ? "" : "cursor-pointer"}`}
+                        className={`flex gap-4 p-5 pb-4 ${isOpen ? "" : "cursor-pointer"}`}
                         onClick={isOpen ? undefined : () => setOpenId(c.id)}
                       >
                         <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl border border-[#c9b99c] bg-[#f1e9d7]">
                           {(() => {
-                            const artList = COMPANION_ART_SETS[c.id] ?? [c.portraitUrl];
-                            const idx = (poseToggleIdx[c.id] ?? 0) % artList.length;
-                            const activePortrait = artList[idx] ?? c.portraitUrl;
+                            const dynamicArt = getDynamicCompanionOverviewArt(
+                              c,
+                              gameState.chatHistory?.[c.id] ?? []
+                            );
                             return (
-                              <>
-                                <DaoImg
-                                  src={activePortrait}
-                                  alt={c.name}
-                                  className="h-full w-full object-cover object-top"
-                                  fallback={
-                                    <div
-                                      className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#faf5ea]"
-                                      style={{
-                                        backgroundColor: c.bg,
-                                        fontFamily: "var(--font-display)",
-                                      }}
-                                    >
-                                      {c.name.slice(0, 2)}
-                                    </div>
-                                  }
-                                />
-                                {isOpen && artList.length > 1 && (
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setPoseToggleIdx((prev) => ({
-                                        ...prev,
-                                        [c.id]: (prev[c.id] ?? 0) + 1,
-                                      }));
+                              <DaoImg
+                                src={dynamicArt.portraitUrl}
+                                alt={`${c.name} (${dynamicArt.moodLabel})`}
+                                className="h-full w-full object-cover object-top"
+                                fallback={
+                                  <div
+                                    className="flex h-full w-full items-center justify-center text-lg font-semibold text-[#faf5ea]"
+                                    style={{
+                                      backgroundColor: c.bg,
+                                      fontFamily: "var(--font-display)",
                                     }}
-                                    title="Flip companion look / pose"
-                                    className="absolute bottom-1 right-1 rounded bg-black/65 px-1.5 py-0.5 text-[9.5px] font-semibold text-[#f4d898] backdrop-blur-sm hover:bg-black/85"
                                   >
-                                    {idx + 1}/{artList.length}
-                                  </button>
-                                )}
-                              </>
+                                    {c.name.slice(0, 2)}
+                                  </div>
+                                }
+                              />
                             );
                           })()}
                         </div>
@@ -1117,14 +1140,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
                       {/* Companion page: Talk + Crowned Favorite + info tabs */}
                       {isOpen && (
-                        <div className="space-y-3 px-4 pb-3">
+                        <div className="space-y-3.5 px-5 pb-4">
                           {canTalk && (
-                            <div className="flex flex-wrap gap-2">
+                            <div className="flex flex-wrap gap-2.5">
                               <button
                                 type="button"
                                 data-tutorial={`companion-talk-${c.id}`}
                                 onClick={() => onOpenChat(c.id)}
-                                className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
+                                className="btn-amber-sheen flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 text-sm font-semibold text-[#fffaf0] shadow-sm transition-colors hover:bg-[#8a570b]"
                               >
                                 <MessageSquare className="h-4 w-4" />
                                 <span>{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
@@ -1140,10 +1163,10 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                                   type="button"
                                   onClick={() => onToggleFavoriteCompanion(c.id)}
                                   title="Crown as your First Favorite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
-                                  className={`flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                                  className={`flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-xs font-semibold transition-colors ${
                                     gameState.favoriteCompanionId === c.id
-                                      ? "border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
-                                      : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4a4033] hover:border-[#a46a10]"
+                                      ? "btn-cinnabar-sheen border border-[#9e2433] bg-[#9e2433] text-[#fff5f7]"
+                                      : "dao-paper-btn text-[#4a4033]"
                                   }`}
                                 >
                                   <Crown className="h-4 w-4" />
@@ -1156,7 +1179,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               )}
                             </div>
                           )}
-                          <div className="grid grid-cols-4 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+                          <div className="dao-tablist grid grid-cols-4 gap-1.5 rounded-xl p-1.5">
                             {(
                               [
                                 { id: "stats", label: "Stats" },
@@ -1171,8 +1194,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                                 onClick={() => setPageTab(t.id)}
                                 className={`min-h-[38px] rounded-lg text-xs font-semibold transition-colors ${
                                   pageTab === t.id
-                                    ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                                    : "text-[#5c5243] hover:text-[#221d18]"
+                                    ? "dao-tab-active text-[#a46a10]"
+                                    : "text-[#3d3326] hover:text-[#1c1610]"
                                 }`}
                               >
                                 {t.label}
@@ -1199,7 +1222,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           <h4 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#5c5243]">
                             Background, Likes &amp; Secrets
                           </h4>
-                          <div className="space-y-1.5 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-[11px] leading-relaxed text-[#383028]">
+                          <div className="dao-scroll-inset space-y-1.5 rounded-xl p-3 text-[11px] leading-relaxed text-[#383028]">
                             {c.backstory && (
                               <p>
                                 <span className="font-semibold text-[#a46a10]">
@@ -1401,21 +1424,21 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </div>
                       )}
 
-                      {/* Companion Personal Bond Questline */}
+                      {/* Companion Personal 5-Stage Bond Questline */}
                       {isOpen && pageTab === "quests" && c.recruited && !c.staysInDomain && onAdvanceCompanionBondQuest && (() => {
-                        const bondDef = COMPANION_BOND_QUESTS.find(
-                          (q) => q.companionId === c.id
-                        );
-                        if (!bondDef) return null;
+                        const bondDef = getCompanionBondQuest(c, gameState);
+                        const totalBondStages = bondDef.steps.length;
                         const bondStage = gameState.companionQuests?.[c.id] ?? 0;
-                        const bondStep = bondStage < 3 ? bondDef.steps[bondStage] : null;
+                        const bondStep = bondStage < totalBondStages ? bondDef.steps[bondStage] : null;
                         if (!bondStep) {
                           return (
                             <div className="mx-4 mb-3 flex items-center justify-between rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-3 py-2 text-[11px]">
                               <span className="font-semibold text-[#145c42]">
-                                Bond Saga Complete: {bondDef.title}
+                                Personal Saga Complete: {bondDef.title}
                               </span>
-                              <span className="font-mono font-semibold text-[#1b7a58]">3/3</span>
+                              <span className="font-mono font-semibold text-[#1b7a58]">
+                                {totalBondStages}/{totalBondStages}
+                              </span>
                             </div>
                           );
                         }
@@ -1445,7 +1468,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               ([k, amt]) => (gameState.scrolls?.[k] ?? 0) >= amt
                             ));
 
-                        const reqChips: string[] = [`Aff ${bondStep.reqAffection}`];
+                        const reqChips: string[] = [
+                          `${c.gender === "male" ? "Brotherhood" : "Aff"} ${bondStep.reqAffection}`,
+                        ];
                         if (bondStep.reqTrust) reqChips.push(`Trust ${bondStep.reqTrust}`);
                         if (bondStep.reqStones) reqChips.push(`${bondStep.reqStones} Stones`);
                         if (bondStep.reqPills) reqChips.push(`${bondStep.reqPills} Qi Pill`);
@@ -1479,10 +1504,10 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           <div className="mx-4 mb-3 rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-3">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-xs font-semibold text-[#7c4d08]">
-                                Bond Quest: {bondStep.title}
+                                {bondStep.title}
                               </span>
                               <span className="font-mono text-[11px] font-semibold tabular-nums text-[#9e2433]">
-                                {bondStage}/3
+                                {bondStage}/{totalBondStages}
                               </span>
                             </div>
                             <p className="mt-1 text-[11px] leading-relaxed text-[#383028]">
@@ -1493,7 +1518,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                             </p>
                             <p className="mt-0.5 text-[11px] font-medium text-[#1b7a58]">
                               +{bondStep.rewardInsight} Dao Insight · +{bondStep.rewardStones} Stones · +
-                              {bondStep.affGain} Aff
+                              {bondStep.affGain} {c.gender === "male" ? "Brotherhood" : "Aff"} · +{bondStep.trustGain} Trust
                             </p>
                             <button
                               type="button"
@@ -1502,7 +1527,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               className="mt-2 min-h-[34px] w-full rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 py-1.5 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b] disabled:cursor-not-allowed disabled:opacity-45"
                             >
                               {canCompleteBond
-                                ? `Complete Bond Stage ${bondStage + 1}/3`
+                                ? `Complete Chapter ${bondStage + 1}/${totalBondStages}`
                                 : "Requirements Not Met"}
                             </button>
                           </div>
@@ -1516,8 +1541,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </p>
                       )}
                       {isOpen && pageTab === "stats" && (c.recruited || (c.staysInDomain && domainOpen)) && (
-                        <div className="px-4">
-                          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+                        <div className="px-5 pb-5">
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                             {renderStatRow(
                               c.gender === "male" ? "Brotherhood" : "Affection",
                               c.affection,
@@ -1537,7 +1562,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                             )}
                           </div>
 
-                          <div className="mt-3">
+                          <div className="mt-3.5">
                             <div className="mb-1 flex justify-between text-[11px] text-[#5c5243]">
                               <span className="font-medium text-[#1b7a58]">
                                 {c.gender === "male" ? "Honorable" : "Pure Disciple"}
@@ -1549,9 +1574,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                                 {c.gender === "male" ? "Ruthless" : "Corrupted"}
                               </span>
                             </div>
-                            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                            <div className="dao-progress-track h-1.5 w-full overflow-hidden rounded-full">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#9e2433] transition-all duration-300"
+                                className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#9e2433] transition-[width] duration-150 ease-out"
                                 style={{
                                   width: `${Math.min(100, Math.max(4, corruptionPct))}%`,
                                 }}
@@ -1559,7 +1584,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                             </div>
                           </div>
 
-                          <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5 text-xs italic leading-relaxed text-[#383028]">
+                          <div className="dao-scroll-inset mt-3 rounded-xl p-2.5 text-xs italic leading-relaxed text-[#383028]">
                             {getCompanionLine(c, alignment.type)}
                           </div>
 
@@ -1606,7 +1631,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           })()}
 
                           {c.recruited && !c.staysInDomain && onEquipCompanionGear && (
-                            <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5">
+                            <div className="dao-scroll-inset mt-3 rounded-xl p-2.5">
                               {(() => {
                                 const gearBonuses = computeCompanionGearStats(
                                   c,
@@ -1646,7 +1671,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                                                   e.target.value || null
                                                 )
                                               }
-                                              className="min-h-[32px] w-full rounded border border-[#c9b99c] bg-[#faf5ea] px-1.5 text-[10px] font-medium text-[#221d18]"
+                                              className="dao-input min-h-[34px] w-full rounded-lg px-1.5 text-[10px] font-medium text-[#221d18]"
                                             >
                                               <option value="">
                                                 {slot === "weapon"
@@ -1681,19 +1706,19 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
                     {/* Roster card footer (list mode): Talk + open page */}
                     {!isOpen && (
-                      <div className="grid grid-cols-2 gap-2 p-4 pt-1">
+                      <div className="grid grid-cols-2 gap-2.5 p-5 pt-1">
                         {canTalk ? (
                           <button
                             type="button"
                             data-tutorial={`companion-talk-${c.id}`}
                             onClick={() => onOpenChat(c.id)}
-                            className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
+                            className="btn-amber-sheen flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-2.5 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
                           >
                             <MessageSquare className="h-3.5 w-3.5 shrink-0" />
                             <span className="truncate">{c.staysInDomain ? "Visit & Talk" : "Talk"}</span>
                           </button>
                         ) : (
-                          <div className="flex min-h-[40px] items-center rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-2.5 text-[11px] leading-tight text-[#5c5243]">
+                          <div className="dao-scroll-inset flex min-h-[40px] items-center rounded-xl px-3 text-[11px] leading-tight text-[#5c5243]">
                             {!arrivalInfo.arrived && !c.staysInDomain ? "Not arrived yet" : hasAnyQuest ? "Quest available" : "Locked"}
                           </div>
                         )}
@@ -1701,7 +1726,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                           type="button"
                           data-tutorial={`companion-open-${c.id}`}
                           onClick={() => setOpenId(c.id)}
-                          className="flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-2 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10]"
+                          className="dao-paper-btn flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold text-[#221d18]"
                         >
                           <span>Profile &amp; Gifts</span>
                           <ChevronRight className="h-3.5 w-3.5" />
@@ -1711,7 +1736,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
                     {/* GIFTS TAB: gifts, training & intimacy actions */}
                     {isOpen && pageTab === "gifts" && (
-                    <div className="mt-1 space-y-2 p-4 pt-0">
+                    <div className="mt-1 space-y-2.5 p-5 pt-0">
                       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived ? (
                         <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2.5 text-xs text-[#4a4033]">
                           <Clock className="mr-1.5 inline h-3.5 w-3.5 text-[#a46a10]" />
@@ -1731,144 +1756,178 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                         </div>
                       ) : (
                         <>
-                          {/* Stardew-Style Tailored Gift Tastes Grid */}
-                          {onGiftItem && (() => {
+                          {/* Stardew-Style Tailored Gift Tastes Grid & Daily Quota */}
+                          {(() => {
                             const court = getCompanionCourtingProfile(c, gameState);
+                            const giftQuota = gameState.companionGiftQuota?.[c.id];
+                            const giftsUsedToday =
+                              giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
+                            const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
                             const getCount = (k: TailoredGiftKey) => {
                               if (k === "qiPill") return qiPillCount;
                               if (k === "lotusIncense") return incenseCount;
                               return herbs[k as CropKey] ?? 0;
                             };
                             return (
-                              <div className="rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-2.5">
-                                <div className="flex items-center justify-between gap-1 text-[11px]">
-                                  <span className="font-semibold text-[#7c4d08]">
-                                    Personal Gift Tastes (Loved: {court.lovedGiftNames.join(", ")})
-                                  </span>
-                                  <span className="text-[10px] text-[#5c5243]">
-                                    ★★ Loved = 2× Bond
-                                  </span>
-                                </div>
-                                <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-                                  {COMPANION_GIFT_CATALOG.map((item) => {
-                                    const count = getCount(item.key);
-                                    const isLoved = court.lovedGifts.includes(item.key);
-                                    const isLiked = !isLoved && court.likedGifts.includes(item.key);
-                                    return (
-                                      <button
-                                        key={item.key}
-                                        type="button"
-                                        disabled={count <= 0}
-                                        onClick={() => onGiftItem(c.id, item.key)}
-                                        className={`flex flex-col justify-between rounded-lg border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                                          isLoved
-                                            ? "border-[#a46a10] bg-[#faf5ea] shadow-sm hover:bg-[#fffdf7]"
-                                            : isLiked
-                                            ? "border-[#9ecdb9] bg-[#e4f2eb]/70 hover:bg-[#e4f2eb]"
-                                            : "border-[#dcd0b6] bg-[#f1e9d7] hover:bg-[#faf5ea]"
+                              <>
+                                {onGiftItem && (
+                                  <div className="rounded-lg border border-[#d8c08a] bg-[#f9efdc] p-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">
+                                      <span className="font-semibold text-[#7c4d08]">
+                                        Personal Gift Tastes (Loved: {court.lovedGiftNames.join(", ")})
+                                      </span>
+                                      <span
+                                        className={`font-mono text-[10px] font-semibold ${
+                                          giftLimitReached ? "text-[#9e2433]" : "text-[#145c42]"
                                         }`}
                                       >
-                                        <div className="flex items-center justify-between gap-1">
-                                          <span className="truncate text-[11px] font-semibold text-[#221d18]">
-                                            {item.shortName}
-                                          </span>
-                                          <span className="font-mono text-[10px] font-bold text-[#a46a10]">
-                                            ×{count}
-                                          </span>
-                                        </div>
-                                        <div className="mt-1 flex items-center justify-between text-[10px]">
-                                          <span
-                                            className={
+                                        Gifts Today: {giftsUsedToday}/{DAILY_GIFT_LIMIT}
+                                      </span>
+                                    </div>
+                                    <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+                                      {COMPANION_GIFT_CATALOG.map((item) => {
+                                        const count = getCount(item.key);
+                                        const isLoved = court.lovedGifts.includes(item.key);
+                                        const isLiked = !isLoved && court.likedGifts.includes(item.key);
+                                        return (
+                                          <button
+                                            key={item.key}
+                                            type="button"
+                                            disabled={count <= 0 || giftLimitReached}
+                                            onClick={() => onGiftItem(c.id, item.key)}
+                                            className={`flex flex-col justify-between rounded-lg border p-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                                               isLoved
-                                                ? "font-bold text-[#9e2433]"
+                                                ? "border-[#a46a10] bg-[#faf5ea] shadow-sm hover:bg-[#fffdf7]"
                                                 : isLiked
-                                                ? "font-semibold text-[#145c42]"
-                                                : "text-[#5c5243]"
-                                            }
+                                                ? "border-[#9ecdb9] bg-[#e4f2eb]/70 hover:bg-[#e4f2eb]"
+                                                : "border-[#dcd0b6] bg-[#f1e9d7] hover:bg-[#faf5ea]"
+                                            }`}
                                           >
-                                            {isLoved ? "★★ Loved" : isLiked ? "★ Liked" : "Gift"}
-                                          </span>
-                                          <span className="font-semibold text-[#7c4d08]">Give ▸</span>
-                                        </div>
-                                      </button>
-                                    );
-                                  })}
+                                            <div className="flex items-center gap-2">
+                                              <DaoImg
+                                                src={getGiftIllustration(item.key)}
+                                                alt={item.shortName}
+                                                className="h-8 w-8 shrink-0 rounded-md border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                                              />
+                                              <div className="min-w-0 flex-1">
+                                                <div className="flex items-center justify-between gap-1">
+                                                  <span className="truncate text-[11px] font-semibold text-[#221d18]">
+                                                    {item.shortName}
+                                                  </span>
+                                                  <span className="font-mono text-[10px] font-bold text-[#a46a10]">
+                                                    ×{count}
+                                                  </span>
+                                                </div>
+                                                <div className="mt-0.5 flex items-center justify-between text-[10px]">
+                                                  <span
+                                                    className={
+                                                      isLoved
+                                                        ? "font-bold text-[#9e2433]"
+                                                        : isLiked
+                                                        ? "font-semibold text-[#145c42]"
+                                                        : "text-[#5c5243]"
+                                                    }
+                                                  >
+                                                    {isLoved ? "★★ Loved" : isLiked ? "★ Liked" : "Gift"}
+                                                  </span>
+                                                  <span className="font-semibold text-[#7c4d08]">
+                                                    {giftLimitReached ? "Limit" : "Give ▸"}
+                                                  </span>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+
+                                <button
+                                  type="button"
+                                  disabled={qiPillCount <= 0 || giftLimitReached}
+                                  onClick={() => onGiftPill(c.id)}
+                                  className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
+                                >
+                                  <Gift className="h-3.5 w-3.5 shrink-0" />
+                                  <span className="truncate">
+                                    {giftLimitReached
+                                      ? `Daily Gift Limit Reached (${DAILY_GIFT_LIMIT}/${DAILY_GIFT_LIMIT})`
+                                      : `Gift Qi Pill (${qiPillCount})`}
+                                  </span>
+                                </button>
+
+                                <div className="grid grid-cols-3 gap-1.5">
+                                  <button
+                                    type="button"
+                                    disabled={!mentorReady}
+                                    onClick={() => onMentorCompanion(c.id, "train")}
+                                    className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-2 py-1.5 text-[11px] font-semibold text-[#145c42] hover:bg-[#d5ebe0] disabled:cursor-not-allowed disabled:opacity-45"
+                                  >
+                                    <Shield className="h-3 w-3 shrink-0" />
+                                    <span>Train</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    disabled={!mentorReady}
+                                    onClick={() => onMentorCompanion(c.id, "corrupt")}
+                                    className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
+                                  >
+                                    <Flame className="h-3 w-3 shrink-0" />
+                                    <span>Corrupt</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    disabled={incenseCount <= 0}
+                                    onClick={() => onUseIncense(c.id)}
+                                    className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
+                                  >
+                                    <Sparkles className="h-3 w-3 shrink-0" />
+                                    <span>Incense ({incenseCount})</span>
+                                  </button>
                                 </div>
-                              </div>
+
+                                {c.gender === "female" && (
+                                  <div className="space-y-1">
+                                    <div className="grid grid-cols-2 gap-1.5">
+                                      <button
+                                        type="button"
+                                        disabled={!court.kissUnlocked}
+                                        title={court.intimacyGateReason}
+                                        onClick={() => onKissCompanion(c.id)}
+                                        className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
+                                      >
+                                        <Heart className="h-3 w-3 shrink-0" />
+                                        <span>
+                                          {court.kissUnlocked ? "Kiss Her" : "Kiss (5♥ & Ch. II)"}
+                                        </span>
+                                      </button>
+
+                                      <button
+                                        type="button"
+                                        disabled={!court.trystUnlocked}
+                                        title={court.intimacyGateReason}
+                                        onClick={() => onFadeToBlackTryst(c.id)}
+                                        className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
+                                      >
+                                        <Moon className="h-3 w-3 shrink-0" />
+                                        <span>
+                                          {court.trystUnlocked
+                                            ? "Tryst (Fade to Black)"
+                                            : "Tryst (7♥ & Ch. III)"}
+                                        </span>
+                                      </button>
+                                    </div>
+                                    <p className="text-[10px] text-[#5c5243]">
+                                      {court.intimacyGateReason}
+                                    </p>
+                                  </div>
+                                )}
+                              </>
                             );
                           })()}
-
-                          <button
-                            type="button"
-                            disabled={qiPillCount <= 0}
-                            onClick={() => onGiftPill(c.id)}
-                            className="flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-45"
-                          >
-                            <Gift className="h-3.5 w-3.5 shrink-0" />
-                            <span className="truncate">Gift Qi Pill ({qiPillCount})</span>
-                          </button>
-
-                          <div className="grid grid-cols-3 gap-1.5">
-                            <button
-                              type="button"
-                              disabled={!mentorReady}
-                              onClick={() => onMentorCompanion(c.id, "train")}
-                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-2 py-1.5 text-[11px] font-semibold text-[#145c42] hover:bg-[#d5ebe0] disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <Shield className="h-3 w-3 shrink-0" />
-                              <span>Train</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              disabled={!mentorReady}
-                              onClick={() => onMentorCompanion(c.id, "corrupt")}
-                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <Flame className="h-3 w-3 shrink-0" />
-                              <span>Corrupt</span>
-                            </button>
-
-                            <button
-                              type="button"
-                              disabled={incenseCount <= 0}
-                              onClick={() => onUseIncense(c.id)}
-                              className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
-                            >
-                              <Sparkles className="h-3 w-3 shrink-0" />
-                              <span>Incense ({incenseCount})</span>
-                            </button>
-                          </div>
-
-                          {c.gender === "female" && (
-                            <div className="grid grid-cols-2 gap-1.5">
-                              <button
-                                type="button"
-                                disabled={c.affection < 45}
-                                onClick={() => onKissCompanion(c.id)}
-                                className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f4d6dc] disabled:cursor-not-allowed disabled:opacity-45"
-                              >
-                                <Heart className="h-3 w-3 shrink-0" />
-                                <span>
-                                  {c.affection >= 45 ? "Kiss Her" : "Kiss (Aff 45)"}
-                                </span>
-                              </button>
-
-                              <button
-                                type="button"
-                                disabled={c.affection < 65}
-                                onClick={() => onFadeToBlackTryst(c.id)}
-                                className="flex min-h-[36px] items-center justify-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-1.5 text-[11px] font-semibold text-[#492f75] hover:bg-[#e3d7f2] disabled:cursor-not-allowed disabled:opacity-45"
-                              >
-                                <Moon className="h-3 w-3 shrink-0" />
-                                <span>
-                                  {c.affection >= 65
-                                    ? "Tryst (Fade to Black)"
-                                    : "Tryst (Aff 65)"}
-                                </span>
-                              </button>
-                            </div>
-                          )}
 
                           {c.staysInDomain && domainOpen && (
                             <button
@@ -1912,8 +1971,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       )}
 
       {subTab === "pulse" && (
-        <div className="space-y-4">
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+        <div className="space-y-5">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3
@@ -1929,7 +1988,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               <button
                 type="button"
                 onClick={onGeneratePulse}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3.5 py-2 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70]"
+                className="btn-fate-mystic flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#593b8b] bg-[#593b8b] px-3.5 py-2 text-xs font-semibold text-[#faf7ff] hover:bg-[#472e70]"
               >
                 <Activity className="h-3.5 w-3.5" />
                 <span>Observe Sect Courtyard</span>
@@ -1950,8 +2009,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       key={ev.id}
                       className={`rounded-xl border p-3.5 ${
                         ev.resolved
-                          ? "border-[#dcd0b6] bg-[#f1e9d7] opacity-85"
-                          : "border-[#c8b5e3] bg-[#efe9f7]"
+                          ? "dao-scroll-inset opacity-85"
+                          : "border-[#c8b5e3] bg-[#efe9f7]/85"
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2032,7 +2091,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                       )}
 
                       {ev.resolved ? (
-                        <p className="mt-2 border-t border-[#dcd0b6] pt-2 text-xs font-medium italic text-[#1b7a58]">
+                        <p className="mt-2 border-t border-[#9b8056]/25 pt-2 text-xs font-medium italic text-[#1b7a58]">
                           {ev.resolutionText}
                         </p>
                       ) : (
@@ -2045,7 +2104,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                               key={i}
                               type="button"
                               onClick={() => onResolvePulse(ev.id, ch)}
-                              className="dao-dialogue-choice group flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-semibold text-[#221d18]"
+                              className="dao-dialogue-choice group flex min-h-[42px] w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-[#221d18]"
                             >
                               <span className="flex min-w-0 items-center gap-2">
                                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[10px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
@@ -2070,7 +2129,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             )}
           </section>
 
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <h3
               className="text-sm font-semibold text-[#221d18]"
               style={{ fontFamily: "var(--font-display)" }}
@@ -2080,11 +2139,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             <p className="mt-0.5 text-xs text-[#5c5243]">
               Every lady in the Crimson-Jade Inner Pavilion is devoted exclusively to you—yet their sisterly alliances and rivalries over your Crowned Favorite decree shape court life.
             </p>
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-3.5 space-y-3">
               {interRomancePairs.map((pair, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                  className="dao-scroll-inset flex items-start gap-3 rounded-xl p-3.5"
                 >
                   <div className="flex shrink-0 -space-x-2">
                     <DaoImg
@@ -2112,7 +2171,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex items-center gap-2">
               <Bookmark className="h-4 w-4 text-[#a46a10]" />
               <h3
@@ -2131,7 +2190,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 {gameState.storyFlags.map((flag) => (
                   <div
                     key={flag}
-                    className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-2.5"
+                    className="dao-scroll-inset rounded-xl p-2.5"
                   >
                     <div className="text-xs font-semibold text-[#221d18]">
                       {getFlagDisplayName(flag)}

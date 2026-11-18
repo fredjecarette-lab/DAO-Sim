@@ -48,6 +48,12 @@ import {
 } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { LoreArchiveView } from "./LoreArchiveView";
+import { LoreCategoryId } from "../data/loreArchive";
+import {
+  getGearIllustration,
+  getResourceIllustration,
+  getScrollIllustration,
+} from "../data/itemIllustrations";
 
 interface GatherPanelProps {
   skillXp: Record<IdleSkillId, number>;
@@ -111,10 +117,10 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Active Gathering Runner Banner */}
-      <section className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div>
             <h3
               className="text-sm font-semibold text-[#221d18]"
@@ -132,7 +138,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             <button
               type="button"
               onClick={onStopGather}
-              className="flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-1.5 text-xs font-semibold text-[#851c29] hover:bg-[#f5d5dc]"
+              className="flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#deb1b7] bg-[#fae9ec] px-3 py-1.5 text-xs font-semibold text-[#851c29] hover:bg-[#f5d5dc]"
             >
               <Square className="h-3 w-3 fill-current" />
               <span>Stop</span>
@@ -140,16 +146,16 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
           )}
         </div>
 
-        <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full border border-[#d5c7ad] bg-[#dfd5be]">
+        <div className="dao-progress-track mt-3 h-2.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2b9e74] to-[#a46a10] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2b9e74] to-[#a46a10] transition-[width] duration-150 ease-out"
             style={{ width: `${taskPct}%` }}
           />
         </div>
       </section>
 
       {/* Gathering Skill Switcher */}
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2.5">
         {[
           {
             id: "mining" as GatheringSkillId,
@@ -180,10 +186,10 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
               key={item.id}
               type="button"
               onClick={() => setSkillTab(item.id)}
-              className={`flex items-center justify-between gap-2 rounded-xl border p-3 text-left transition-colors ${
+              className={`flex items-center justify-between gap-2 rounded-xl p-3.5 text-left transition-colors ${
                 active
-                  ? "border-[#a46a10] bg-[#faf5ea] shadow-sm"
-                  : "border-[#d5c7ad] bg-[#f1e9d7] hover:bg-[#faf5ea]"
+                  ? "dao-scroll-panel ring-1 ring-[#a46a10]/65"
+                  : "dao-paper-btn"
               }`}
             >
               <div className="flex min-w-0 items-center gap-2">
@@ -201,7 +207,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
       </div>
 
       {/* Selected Skill XP Progress & Nodes */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs font-semibold text-[#221d18]">
             Skill Mastery · Level {currentProg.level}
@@ -210,14 +216,14 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             XP {currentProg.currentXp} / {currentProg.nextXp}
           </span>
         </div>
-        <div className="mb-4 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+        <div className="dao-progress-track mb-4 h-1.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-[#a46a10] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#a46a10] to-[#d8a142] transition-[width] duration-150 ease-out"
             style={{ width: `${currentProg.pct}%` }}
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {nodes.map((node) => {
             const unlocked = currentProg.level >= node.reqLevel;
             const running = activeTask?.nodeId === node.id;
@@ -230,12 +236,12 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             return (
               <div
                 key={node.id}
-                className={`flex flex-col justify-between rounded-xl border p-3.5 ${
+                className={`flex flex-col justify-between rounded-xl p-3.5 ${
                   running
-                    ? "border-[#1b7a58] bg-[#e4f2eb]"
+                    ? "border border-[#1b7a58] bg-[#e4f2eb]"
                     : unlocked
-                    ? "border-[#d5c7ad] bg-[#f1e9d7]"
-                    : "border-[#dfd5be] bg-[#ede4d1] opacity-75"
+                    ? "dao-scroll-inset"
+                    : "dao-scroll-inset opacity-70"
                 }`}
               >
                 <div>
@@ -294,7 +300,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
       </section>
 
       {/* Sect Stewards (Companion Idle Automation) */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="mb-2 flex items-center gap-2">
           <Users className="h-4 w-4 text-[#a46a10]" />
           <h4
@@ -304,11 +310,11 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             Sect Stewards (Idle Companion Workers)
           </h4>
         </div>
-        <p className="mb-3 text-xs text-[#5c5243]">
+        <p className="mb-3.5 text-xs text-[#5c5243]">
           Station idle recruited companions (not in your Raid Party or Training) to automate your garden, gather extra materials, or boost workshop quality.
         </p>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {STEWARD_STATIONS.map((station) => {
             const assignedId = stewards[station.id] ?? "";
             const assignedComp = companions.find((c) => c.id === assignedId) ?? null;
@@ -324,13 +330,13 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             return (
               <div
                 key={station.id}
-                className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                className="dao-scroll-inset rounded-xl p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#221d18]">
                     {station.name}
                   </span>
-                  <span className="rounded bg-[#faf5ea] px-1.5 py-0.5 text-[10px] font-semibold text-[#1b7a58]">
+                  <span className="rounded-lg bg-[#faf5ea]/80 px-1.5 py-0.5 text-[10px] font-semibold text-[#1b7a58]">
                     {station.roleLabel}
                   </span>
                 </div>
@@ -344,7 +350,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                       e.target.value ? e.target.value : null
                     )
                   }
-                  className="mt-2.5 min-h-[38px] w-full rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 text-xs font-medium text-[#221d18] focus:border-[#a46a10] focus:outline-none"
+                  className="dao-input mt-2.5 min-h-[38px] w-full rounded-xl px-2.5 text-xs font-medium text-[#221d18]"
                 >
                   <option value="">-- Unassigned --</option>
                   {selectable.map((c) => (
@@ -365,27 +371,34 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
       </section>
 
       {/* Resource Stockpile */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <h4
           className="text-sm font-semibold text-[#221d18]"
           style={{ fontFamily: "var(--font-display)" }}
         >
           Material Satchel
         </h4>
-        <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {RESOURCE_LIST.map((res) => {
             const count = resources[res.key] ?? 0;
             return (
               <div
                 key={res.key}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-2.5 py-2 text-xs"
+                className="dao-scroll-inset flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-xs"
               >
-                <div className="min-w-0">
-                  <div className="truncate font-semibold text-[#221d18]">
-                    {res.name}
-                  </div>
-                  <div className="text-[10px] text-[#5c5243]">
-                    {res.category} · T{res.tier}
+                <div className="flex min-w-0 items-center gap-2">
+                  <DaoImg
+                    src={getResourceIllustration(res.key, res.category)}
+                    alt={res.name}
+                    className="h-9 w-9 shrink-0 rounded-md border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                  />
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold text-[#221d18]">
+                      {res.name}
+                    </div>
+                    <div className="text-[10px] text-[#5c5243]">
+                      {res.category} · T{res.tier}
+                    </div>
                   </div>
                 </div>
                 <span className="shrink-0 font-mono font-bold tabular-nums text-[#a46a10]">
@@ -484,10 +497,10 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
     slot === "weapon" ? Sword : slot === "armor" ? Shield : Gem;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Forge Hall Banner */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
             <Hammer className="h-5 w-5 text-[#a46a10]" />
             <div>
@@ -507,7 +520,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               </p>
             </div>
           </div>
-          <span className="rounded border border-[#c9b99c] bg-[#f1e9d7] px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
+          <span className="dao-scroll-inset rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
             Upgrade the Forge (Upgrades tab) for Tiers 2–5
           </span>
         </div>
@@ -515,9 +528,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           <strong className="text-[#a46a10]">Why forge:</strong> Forged swords, armor, and relics equip to you or companions for permanent Combat Power, Crit Chance, and Qi/s.
         </p>
 
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+        <div className="dao-progress-track mt-3 h-1.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-[#a46a10] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#a46a10] to-[#d8a142] transition-[width] duration-150 ease-out"
             style={{ width: `${forgingProg.pct}%` }}
           />
         </div>
@@ -564,7 +577,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
       )}
 
       {/* Active Loadout Paper-Doll Switcher */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4
             className="text-sm font-semibold text-[#221d18]"
@@ -575,7 +588,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           <select
             value={equipTarget}
             onChange={(e) => setEquipTarget(e.target.value)}
-            className="min-h-[36px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 text-xs font-semibold text-[#221d18]"
+            className="dao-input min-h-[36px] rounded-xl px-3 text-xs font-semibold text-[#221d18]"
           >
             <option value="protagonist">Protagonist: {protagonistName}</option>
             {recruitedCompanions.map((c) => (
@@ -586,7 +599,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           </select>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {(["weapon", "armor", "treasure"] as EquipSlot[]).map((slot) => {
             const Icon = slotIcon(slot);
             const uid = targetSlots[slot];
@@ -597,7 +610,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             return (
               <div
                 key={slot}
-                className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#5c5243]">
@@ -615,16 +628,30 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                     )}
                   </div>
                   {item && eff ? (
-                    <div className="mt-1.5">
-                      <div className="text-xs font-semibold text-[#221d18]">
-                        {item.name}
-                      </div>
-                      <div className="mt-0.5 font-mono text-[11px] text-[#1b7a58]">
-                        +{eff.power} Pwr · +{eff.qiPerSecBonus} Qi/s
+                    <div className="mt-2 flex items-center gap-2.5">
+                      <DaoImg
+                        src={getGearIllustration(slot)}
+                        alt={item.name}
+                        className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                      />
+                      <div className="min-w-0">
+                        <div className="truncate text-xs font-semibold text-[#221d18]">
+                          {item.name}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] text-[#1b7a58]">
+                          +{eff.power} Pwr · +{eff.qiPerSecBonus} Qi/s
+                        </div>
                       </div>
                     </div>
                   ) : (
-                    <p className="mt-2 text-xs italic text-[#736654]">Empty slot</p>
+                    <div className="mt-2 flex items-center gap-2.5">
+                      <DaoImg
+                        src={getGearIllustration(slot)}
+                        alt={slot}
+                        className="h-10 w-10 shrink-0 rounded-lg border border-dashed border-[#c9b99c] bg-[#faf5ea] object-cover opacity-40 grayscale"
+                      />
+                      <p className="text-xs italic text-[#736654]">Empty slot</p>
+                    </div>
                   )}
                 </div>
                 {item && (
@@ -647,7 +674,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
       </section>
 
       {/* Forge Recipes */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h4
             className="text-sm font-semibold text-[#221d18]"
@@ -655,16 +682,16 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           >
             Forge Blueprints
           </h4>
-          <div className="flex gap-1">
+          <div className="flex gap-1.5">
             {(["all", "weapon", "armor", "treasure"] as const).map((f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setSlotFilter(f)}
-                className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold capitalize ${
+                className={`rounded-xl px-2.5 py-1 text-[11px] font-semibold capitalize transition-colors ${
                   slotFilter === f
-                    ? "border-[#a46a10] bg-[#a46a10] text-white"
-                    : "border-[#c9b99c] bg-[#f1e9d7] text-[#5c5243]"
+                    ? "btn-amber-sheen border border-[#a46a10] bg-[#a46a10] text-white"
+                    : "dao-paper-btn text-[#5c5243]"
                 }`}
               >
                 {f}
@@ -673,7 +700,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
           </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           {filteredRecipes.map((recipe) => {
             const blueprintCity = recipe.cityExclusive
               ? CITIES.find((c) => c.id === recipe.cityExclusive)?.name ?? "City Guild"
@@ -692,27 +719,32 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
             return (
               <div
                 key={recipe.id}
-                className={`flex flex-col justify-between rounded-xl border p-3.5 ${
-                  blueprintUnlocked && houseOk && skillOk
-                    ? "border-[#dcd0b6] bg-[#f1e9d7]"
-                    : "border-[#e2d6be] bg-[#ede4d1] opacity-75"
+                className={`dao-scroll-inset flex flex-col justify-between rounded-xl p-3.5 ${
+                  blueprintUnlocked && houseOk && skillOk ? "" : "opacity-70"
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <span className="text-xs font-semibold text-[#221d18]">
-                        {recipe.name}
-                      </span>
-                      <div className="text-[11px] capitalize text-[#a46a10]">
-                        Tier {recipe.tier} {recipe.slot} · Base +{recipe.baseStats.power} Pwr
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <DaoImg
+                        src={getGearIllustration(recipe.slot)}
+                        alt={recipe.name}
+                        className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                      />
+                      <div className="min-w-0">
+                        <span className="text-xs font-semibold text-[#221d18]">
+                          {recipe.name}
+                        </span>
+                        <div className="text-[11px] capitalize text-[#a46a10]">
+                          Tier {recipe.tier} {recipe.slot} · Base +{recipe.baseStats.power} Pwr
+                        </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[11px] text-[#1b7a58]">
+                    <span className="shrink-0 font-mono text-[11px] text-[#1b7a58]">
                       +{recipe.xp} XP
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-[#5c5243]">{recipe.desc}</p>
+                  <p className="mt-1.5 text-[11px] text-[#5c5243]">{recipe.desc}</p>
 
                   <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
                     <span
@@ -770,7 +802,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
       </section>
 
       {/* Armory Inventory Vault */}
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2">
           <h4
             className="text-sm font-semibold text-[#221d18]"
@@ -804,18 +836,25 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               return (
                 <div
                   key={item.uid}
-                  className="flex flex-col justify-between rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3"
+                  className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="text-xs font-semibold text-[#221d18]">
-                          {item.name}
-                          {item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}
-                        </div>
-                        <div className="text-[10px] capitalize text-[#5c5243]">
-                          T{item.tier} {item.slot}
-                          {equippedHolder ? ` · Equipped: ${equippedHolder}` : ""}
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <DaoImg
+                          src={getGearIllustration(item.slot)}
+                          alt={item.name}
+                          className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                        />
+                        <div className="min-w-0">
+                          <div className="truncate text-xs font-semibold text-[#221d18]">
+                            {item.name}
+                            {item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}
+                          </div>
+                          <div className="text-[10px] capitalize text-[#5c5243]">
+                            T{item.tier} {item.slot}
+                            {equippedHolder ? ` · Equipped: ${equippedHolder}` : ""}
+                          </div>
                         </div>
                       </div>
                       <span
@@ -913,8 +952,8 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const recruited = companions.filter((c) => c.recruited);
 
   return (
-    <div className="space-y-4">
-      <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+    <div className="space-y-5">
+      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <ScrollText className="h-5 w-5 text-[#593b8b]" />
@@ -934,31 +973,31 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
               </p>
             </div>
           </div>
-          <span className="rounded border border-[#c9b99c] bg-[#f1e9d7] px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
+          <span className="dao-scroll-inset rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#5c5243]">
             Usable mid-battle in Expeditions
           </span>
         </div>
         <p className="mt-2 text-xs text-[#5c5243]">
           <strong className="text-[#593b8b]">Why scribe:</strong> Craft one-time Combat Wards &amp; Lightning Nukes for tough bosses, Wealth Talismans for Stones, or Manuals to level up companions.
         </p>
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+        <div className="dao-progress-track mt-3 h-1.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-[#593b8b] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#8f6ad1] transition-[width] duration-150 ease-out"
             style={{ width: `${scribingProg.pct}%` }}
           />
         </div>
       </section>
 
       {commissions.length > 0 && (
-        <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-3.5 shadow-sm">
+        <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-4 shadow-sm">
           <div className="text-xs font-semibold text-[#492f75]">
             Companion Scribe Commissions ({commissions.length})
           </div>
-          <div className="mt-2 space-y-2">
+          <div className="mt-2.5 space-y-2.5">
             {commissions.map((cm) => (
               <div
                 key={cm.companionId}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#c8b5e3] bg-[#faf5ea] px-3 py-2"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#c8b5e3] bg-[#faf5ea] px-3.5 py-2.5"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <DaoImg
@@ -989,7 +1028,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
         </section>
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
         {SCROLL_RECIPES.map((recipe) => {
           const houseOk = workshopBuildingLevel >= recipe.minWorkshopLevel;
           const skillOk = scribingProg.level >= recipe.reqSkillLevel;
@@ -1003,23 +1042,28 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
           return (
             <div
               key={recipe.key}
-              className={`flex flex-col justify-between rounded-xl border p-4 ${
-                houseOk && skillOk
-                  ? "border-[#d5c7ad] bg-[#faf5ea]"
-                  : "border-[#e2d6be] bg-[#ede4d1] opacity-75"
+              className={`dao-scroll-panel flex flex-col justify-between rounded-xl p-5 ${
+                houseOk && skillOk ? "" : "opacity-75"
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h4 className="text-sm font-semibold text-[#221d18]">
-                      {recipe.name}
-                    </h4>
-                    <span className="text-[11px] font-semibold uppercase text-[#593b8b]">
-                      {recipe.kind} Talisman
-                    </span>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <DaoImg
+                      src={getScrollIllustration(recipe.key)}
+                      alt={recipe.name}
+                      className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="truncate text-sm font-semibold text-[#221d18]">
+                        {recipe.name}
+                      </h4>
+                      <span className="text-[11px] font-semibold uppercase text-[#593b8b]">
+                        {recipe.kind} Talisman
+                      </span>
+                    </div>
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#a46a10]">
+                  <span className="shrink-0 font-mono text-xs font-bold text-[#a46a10]">
                     Owned: {count}
                   </span>
                 </div>
@@ -1061,7 +1105,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   <select
                     value={targetCompanionId}
                     onChange={(e) => setTargetCompanionId(e.target.value)}
-                    className="min-h-[36px] w-full rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2.5 text-xs font-medium text-[#221d18]"
+                    className="dao-input min-h-[36px] w-full rounded-xl px-2.5 text-xs font-medium text-[#221d18]"
                   >
                     {recruited.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1122,13 +1166,24 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
 
 interface CompendiumPanelProps {
   game: GameState;
+  initialCategory?: LoreCategoryId;
   onOpenSamsara: () => void;
+  onOpenCompanionChat?: (companionId: string) => void;
 }
 
 export const CompendiumAndSamsaraPanel: React.FC<CompendiumPanelProps> = ({
   game,
+  initialCategory,
   onOpenSamsara,
+  onOpenCompanionChat,
 }) => {
-  return <LoreArchiveView game={game} onOpenSamsara={onOpenSamsara} />;
+  return (
+    <LoreArchiveView
+      game={game}
+      initialCategory={initialCategory}
+      onOpenSamsara={onOpenSamsara}
+      onOpenCompanionChat={onOpenCompanionChat}
+    />
+  );
 };
 

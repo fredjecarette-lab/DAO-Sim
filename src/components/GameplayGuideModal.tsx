@@ -61,7 +61,7 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c1712]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c1712]/82 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-modal-title"

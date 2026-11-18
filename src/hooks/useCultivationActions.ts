@@ -261,13 +261,18 @@ export function useCultivationActions(
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
         }
       }
-      if (nextState.livingEvents.filter((e) => !e.resolved).length < 2) {
+      if (
+        nextState.livingEvents.filter((e) => !e.resolved).length === 0 &&
+        (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 180_000) &&
+        Math.random() < 0.45
+      ) {
         const pulse = generateSectPulseEvent(
           nextState.companions,
           nextDay,
           nextState.favoriteCompanionId
         );
         if (pulse) {
+          nextState.lastPulseAt = Date.now();
           nextState.livingEvents = [pulse, ...nextState.livingEvents].slice(0, 10);
         }
       }

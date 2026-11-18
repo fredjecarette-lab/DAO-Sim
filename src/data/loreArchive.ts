@@ -15,13 +15,39 @@ import {
 } from "./craftingData";
 import { CITIES } from "./worldData";
 import { Companion, CropKey, GameState } from "../types/game";
+import {
+  COMPANION_ART_SETS,
+  MILESTONE_CG_GALLERY,
+  SCENE_BACKDROPS,
+  SCENE_BACKDROP_GALLERY,
+  getCompanionLookLabel,
+} from "./companionIllustrations";
+import {
+  ITEM_ART,
+  ITEM_GALLERY_PLATES,
+  getCropIllustration,
+  getGearIllustration,
+  getPillImageFilter,
+  getPillIllustration,
+  getResourceIllustration,
+  getScrollIllustration,
+} from "./itemIllustrations";
+import { BUILDING_GALLERY_PLATES } from "./buildingIllustrations";
 
 export type LoreCategoryId =
-  | "bestiary"
-  | "world"
+  | "art_gallery"
   | "companions"
   | "alchemy_relics"
+  | "bestiary"
+  | "world"
   | "chronicles";
+
+export interface LoreGalleryPlate {
+  label: string;
+  imageUrl: string;
+  caption?: string;
+  imageFilter?: string;
+}
 
 export interface LoreArchiveEntry {
   id: string;
@@ -38,6 +64,8 @@ export interface LoreArchiveEntry {
   traitsOrSpecs: string[];
   spoilsOrEffects: string;
   imageUrl?: string;
+  imageFilter?: string;
+  galleryImages?: LoreGalleryPlate[];
   accentColor?: "jade" | "amber" | "crimson" | "amethyst";
   companionRef?: Companion;
 }
@@ -80,7 +108,7 @@ export const LORE_CATEGORY_META: {
   {
     id: "alchemy_relics",
     label: "Herbs, Elixirs & Relics",
-    shortLabel: "Alchemy & Relics",
+    shortLabel: "Items & Relics",
     subtitle: "Spirit Flora, Nine-Tripod Pills, Forged Artifacts & Talismans",
     bannerUrl: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
     loreIntro:
@@ -89,11 +117,20 @@ export const LORE_CATEGORY_META: {
   {
     id: "chronicles",
     label: "Heavenly Laws & Canon",
-    shortLabel: "Heavenly Laws",
+    shortLabel: "Chronicles",
     subtitle: "Fourteen Realms, Cultivation Manuals, Samsara & Recorded Decisions",
     bannerUrl: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
     loreIntro:
       "To ascend from a Mortal Vessel to a Dao Ancestor requires mastering the Five Elements, walking the razor edge between Righteous Immortal and Heavenly Demon, and etching your choices into the Wheel of Samsara.",
+  },
+  {
+    id: "art_gallery",
+    label: "Archive Illustration Gallery",
+    shortLabel: "Art Gallery",
+    subtitle: "Companion Portraits, Milestone CGs, Sect Vistas & Illustrated Relics",
+    bannerUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
+    loreIntro:
+      "Every commissioned silk scroll, companion portrait variation, candlelit milestone painting, mountain panorama, and alchemical relic plate cataloged inside Cloudpeak's Archive Pavilion.",
   },
 ];
 
@@ -168,6 +205,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Considered an auspicious omen by Cloudpeak herb-disciples. Though incapable of true martial combat, a Silver-Plumed Kit can smell unharvested spirit springs three miles away and often guides kind-hearted cultivators to hidden moss hollows.",
     traitsOrSpecs: ["Keen Spirit-Herb Scent", "Illusion-Puff Escape", "Fond of Honeyed Spirit Fruit"],
     spoilsOrEffects: "Leads disciples to untouched Spirit Grass & River Spirit Stones",
+    imageUrl: SCENE_BACKDROPS.garden,
     accentColor: "jade",
   },
   {
@@ -185,6 +223,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Hunted only with restraint by Cloudpeak's outer stewards. Every autumn, Jade-Antlered Stags shed their crystallized horn-tips near spirit cedar groves, providing prime reagent powder for talisman ink and bow-string reinforcement.",
     traitsOrSpecs: ["Wood-Qi Aura", "Bounding Mist Leap", "Sheds Jade Antler Velvet"],
     spoilsOrEffects: "Beast Hides · Spirit Ink · Beast Cores",
+    imageUrl: ITEM_ART.timber,
     accentColor: "jade",
   },
   {
@@ -202,9 +241,17 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Originally bred as scout familiars by the Crimson Demon Cult. Their third eye records the last breath of fallen swordsmen, and their tail-plumes are prized by talisman scribes for holding volatile fire-runes.",
     traitsOrSpecs: ["Soul-Noise Shriek", "Demonic Qi Tracking", "Fire-Resistant Plumage"],
     spoilsOrEffects: "Spirit Ink · Demon Cores · Crimson Plumes",
+    imageUrl: ITEM_ART.monster,
     accentColor: "crimson",
   },
 ];
+
+const GROVE_ART_MAP: Record<string, string> = {
+  grove_mist_den: SCENE_BACKDROPS.dragon,
+  grove_cold_cavern: ITEM_ART.ore,
+  grove_wyrm_trench: ITEM_ART.monster,
+  grove_immortal_ruins: ITEM_ART.arcane,
+};
 
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   const discovered = new Set(state.discoveredIds ?? []);
@@ -246,6 +293,19 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Elemental Weakness: ${eco?.weakness ?? "Overwhelming Martial Power"}`,
       ],
       spoilsOrEffects: `+${grove.rewardStones} Spirit Stones · ${dropSummary}`,
+      imageUrl: GROVE_ART_MAP[grove.id] ?? ITEM_ART.monster,
+      galleryImages: [
+        {
+          label: grove.enemyName,
+          imageUrl: GROVE_ART_MAP[grove.id] ?? ITEM_ART.monster,
+          caption: eco?.habitat ?? grove.name,
+        },
+        {
+          label: "Beast Core & Spoils",
+          imageUrl: ITEM_ART.monster,
+          caption: dropSummary,
+        },
+      ],
       accentColor: "amber",
     });
   }
@@ -287,6 +347,23 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Recommended Vanguard Power: ${target.recommendedPower.toLocaleString()}`,
       ],
       spoilsOrEffects: `Victory Spoils: +${target.rewardStones.toLocaleString()} Spirit Stones · Domain Pact: ${target.domainBenefitDesc ?? "Realm Tribute"}`,
+      imageUrl: SCENE_BACKDROPS.arena,
+      galleryImages: [
+        {
+          label: `${target.name} Frontier`,
+          imageUrl: SCENE_BACKDROPS.dragon,
+          caption: `${target.enemyName} · ${target.recommendedPower.toLocaleString()} Power`,
+        },
+        ...(rulerComp?.portraitUrl
+          ? [
+              {
+                label: `Ruler · ${rulerComp.name}`,
+                imageUrl: rulerComp.portraitUrl,
+                caption: `${target.rulerName} · ${target.rulerArchetype}`,
+              },
+            ]
+          : []),
+      ],
       accentColor: "crimson",
     });
   }
@@ -315,13 +392,26 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     ],
     spoilsOrEffects:
       "Generates passive Spirit Qi, Spirit Stones, Herb harvests, and Crowned Favorite Consort resonance.",
-    imageUrl: "/src/assets/images/sect_village_vista_1794841687084.webp",
+    imageUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
+    galleryImages: SCENE_BACKDROP_GALLERY.map((plate) => ({
+      label: plate.title,
+      imageUrl: plate.imageUrl,
+      caption: plate.subtitle,
+    })),
     accentColor: "jade",
   });
 
-  for (const city of CITIES) {
+  const cityBackdrops = [
+    SCENE_BACKDROPS.village,
+    SCENE_BACKDROPS.pavilion,
+    SCENE_BACKDROPS.alchemy,
+    SCENE_BACKDROPS.arena,
+    SCENE_BACKDROPS.dragon,
+  ];
+  CITIES.forEach((city, cityIdx) => {
     const minRealm = city.minRealmIndex ?? 0;
     const unlocked = state.realmIndex >= minRealm;
+    const cityImg = cityBackdrops[cityIdx % cityBackdrops.length];
     entries.push({
       id: `world_city_${city.id}`,
       category: "world",
@@ -342,9 +432,10 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Exclusive Manual: ${TECHNIQUES.find((t) => t.id === city.exclusiveTechniqueId)?.name ?? city.exclusiveTechniqueId}`,
       ],
       spoilsOrEffects: `Blueprint, Secret Technique Manual & ${city.npcs.length} Local Encounters`,
+      imageUrl: cityImg,
       accentColor: "amber",
     });
-  }
+  });
 
   for (const realmTarget of REALM_TARGETS) {
     const status = state.realmStatus?.[realmTarget.id];
@@ -371,6 +462,23 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Tribute Pact: ${realmTarget.domainBenefitDesc ?? `+${realmTarget.tributePerSec} Stones/s`}`,
       ],
       spoilsOrEffects: `${realmTarget.domainBenefitDesc ?? "Domain Tribute"} · +${realmTarget.rewardStones.toLocaleString()} Conquest Stones`,
+      imageUrl: ruler?.portraitUrl ?? SCENE_BACKDROPS.dragon,
+      galleryImages: [
+        {
+          label: `${realmTarget.name} Vista`,
+          imageUrl: SCENE_BACKDROPS.dragon,
+          caption: realmTarget.realmTier,
+        },
+        ...(ruler?.portraitUrl
+          ? [
+              {
+                label: ruler.name,
+                imageUrl: ruler.portraitUrl,
+                caption: `${ruler.title} · Domain Sovereign`,
+              },
+            ]
+          : []),
+      ],
       accentColor: status === "allied" ? "jade" : status === "dominated" ? "crimson" : "amethyst",
     });
   }
@@ -394,6 +502,18 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       .map((id) => state.companions.find((x) => x.id === id)?.name)
       .filter(Boolean)
       .join(", ");
+
+    const artSet = COMPANION_ART_SETS[comp.id];
+    const galleryImages: LoreGalleryPlate[] | undefined =
+      artSet && artSet.length > 0
+        ? artSet.map((url, idx) => ({
+            label: getCompanionLookLabel(idx, artSet.length),
+            imageUrl: url,
+            caption: `${comp.name} · ${getCompanionLookLabel(idx, artSet.length)}`,
+          }))
+        : comp.portraitUrl
+        ? [{ label: "Portrait", imageUrl: comp.portraitUrl, caption: comp.title }]
+        : undefined;
 
     entries.push({
       id: `comp_${comp.id}`,
@@ -433,6 +553,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         ? `Trust ${comp.trust}/100 · Awe ${comp.awe}/100 · Milestones ${(comp.completedMilestones ?? []).length}/5`
         : "Awaiting deeper acquaintance in the Inner Pavilion",
       imageUrl: comp.portraitUrl,
+      galleryImages,
       accentColor: isFav ? "crimson" : comp.gender === "female" ? "amethyst" : "jade",
       companionRef: comp,
     });
@@ -461,6 +582,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Current Harvest Stock: ${state.herbs[cropKey] ?? 0}`,
       ],
       spoilsOrEffects: "Primary reagent for Nine-Tripod Alchemy & Gate Recruitment Gifts",
+      imageUrl: getCropIllustration(cropKey),
       accentColor: "jade",
     });
   }
@@ -487,6 +609,8 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Required Alchemy Hall: Lv.${pill.minAlchemyLevel}`,
       ],
       spoilsOrEffects: pill.desc,
+      imageUrl: getPillIllustration(pill.key),
+      imageFilter: getPillImageFilter(pill.key),
       accentColor: pill.key === "lotusIncense" ? "amethyst" : "amber",
     });
   }
@@ -508,6 +632,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       loreText: `${res.desc} Harvested across the mountain veins and stored in the Cloudpeak Vault for Artifact Forging and Talisman Scribing.`,
       traitsOrSpecs: [`Material Tier: T${res.tier}`, `Vault Stock: ${state.resources?.[res.key] ?? 0}`],
       spoilsOrEffects: "Used in Artifact Forge & Scribe Workshop recipes",
+      imageUrl: getResourceIllustration(res.key, res.category),
       accentColor: "amber",
     });
   }
@@ -537,6 +662,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         ...(bs.breakBonus ? [`Breakthrough Bonus: +${bs.breakBonus}%`] : []),
       ],
       spoilsOrEffects: `+${bs.power} Base Power · +${bs.qiPerSecBonus} Qi/s (scales with Rarity & Tempering)`,
+      imageUrl: getGearIllustration(recipe.slot),
       accentColor: "crimson",
     });
   }
@@ -558,6 +684,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       loreText: `Inscribed with vermilion beast-blood ink on spirit-cedar paper, ${scroll.name} releases its sealed Dao law the instant Qi is channeled into its crest.`,
       traitsOrSpecs: [`Scroll Type: ${scroll.kind}`, `Cost: ${scroll.costStones} Stones`],
       spoilsOrEffects: scroll.desc,
+      imageUrl: getScrollIllustration(scroll.key),
       accentColor: "amethyst",
     });
   }
@@ -591,6 +718,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       `Samsara Cycles Completed: ${state.samsaraCount}`,
     ],
     spoilsOrEffects: "Each realm breakthrough multiplies base Qi flow, unlocks higher tiers, and deepens longevity.",
+    imageUrl: SCENE_BACKDROPS.abode,
     accentColor: "jade",
   });
 
@@ -598,6 +726,16 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     const unlocked =
       state.realmIndex >= tech.unlockRealm &&
       (!tech.cityExclusive || (state.unlockedTechniques ?? []).includes(tech.id));
+    const techArt =
+      tech.element === "Wood"
+        ? ITEM_ART.lotus
+        : tech.element === "Fire"
+        ? ITEM_ART.demonPill
+        : tech.element === "Metal"
+        ? ITEM_ART.weapon
+        : tech.element === "Water"
+        ? SCENE_BACKDROPS.garden
+        : ITEM_ART.talisman;
     entries.push({
       id: `tech_${tech.id}`,
       category: "chronicles",
@@ -606,10 +744,10 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: `${tech.element ?? "Earth"} Element · ${tech.path.toUpperCase()} Path`,
       regionOrOrigin: tech.cityExclusive
         ? `Preserved in ${CITIES.find((c) => c.id === tech.cityExclusive)?.name ?? "City Hall"}`
-        : "Cloudpeak Scripture Tower",
+        : "Cloudpeak Archive Pavilion",
       threatOrTier: `${tech.qiPerSecMult}x Idle Qi · +${tech.powerBonus} Power`,
       unlocked,
-      unlockHint: `Requires ${REALMS[tech.unlockRealm]?.name ?? "higher realm"} & Tower Lv.${tech.unlockTowerLevel}`,
+      unlockHint: `Requires ${REALMS[tech.unlockRealm]?.name ?? "higher realm"} & Archive Lv.${tech.unlockTowerLevel}`,
       summary: tech.desc,
       loreText: `${tech.desc} Practicing this breathing cadence attunes your dantian to the ${
         tech.element ?? "Earth"
@@ -621,6 +759,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Combat Power Bonus: +${tech.powerBonus}`,
       ],
       spoilsOrEffects: `+${tech.powerBonus} Power · +${tech.breakBonus}% Breakthrough Chance`,
+      imageUrl: techArt,
       accentColor: "amber",
     });
   }
@@ -645,9 +784,130 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         recorded ? "Active in Companion & World Dialogue" : "Locked Fate Branch",
       ],
       spoilsOrEffects: "Unlocks bespoke story reactivity and inner-court dialogue branches",
+      imageUrl: SCENE_BACKDROPS.pavilion,
       accentColor: recorded ? "amethyst" : "amber",
+    });
+  }
+
+  // =========================================================================
+  // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
+  // =========================================================================
+  for (const comp of state.companions) {
+    const artSet = COMPANION_ART_SETS[comp.id];
+    const poses = artSet && artSet.length > 0 ? artSet : [comp.portraitUrl];
+    const galleryImages: LoreGalleryPlate[] = poses.map((url, idx) => ({
+      label: getCompanionLookLabel(idx, poses.length),
+      imageUrl: url,
+      caption: `${comp.name} · ${comp.title} (${getCompanionLookLabel(idx, poses.length)})`,
+    }));
+
+    entries.push({
+      id: `art_comp_${comp.id}`,
+      category: "art_gallery",
+      subCategory: "Companion Portraits & Attire",
+      title: comp.name,
+      subtitle: `${comp.title} · ${poses.length} Illustration${poses.length > 1 ? "s" : ""}`,
+      regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
+      threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
+      unlocked: true,
+      unlockHint: "Cataloged in the Archive Pavilion",
+      summary: comp.bio,
+      loreText: comp.backstory ?? comp.bio,
+      traitsOrSpecs: poses.map(
+        (_, idx) => `Plate ${idx + 1}: ${getCompanionLookLabel(idx, poses.length)}`
+      ),
+      spoilsOrEffects: `${poses.length} curated character plate${poses.length > 1 ? "s" : ""}`,
+      imageUrl: comp.portraitUrl,
+      galleryImages,
+      accentColor: comp.gender === "female" ? "amethyst" : "jade",
+      companionRef: comp,
+    });
+  }
+
+  for (const cg of MILESTONE_CG_GALLERY) {
+    entries.push({
+      id: `art_${cg.id}`,
+      category: "art_gallery",
+      subCategory: "Milestone Event Scenes",
+      title: cg.title,
+      subtitle: cg.subtitle,
+      regionOrOrigin: "Inner Court & Brotherhood Chronicles",
+      threatOrTier: "16:9 Event CG Plate",
+      unlocked: true,
+      unlockHint: "Unlocked in Archive Pavilion",
+      summary: `${cg.subtitle} — full-scene milestone painting from your companionship journey.`,
+      loreText: `${cg.title} (${cg.subtitle}). Rendered in classic gufeng ink-and-silk color for pivotal heart milestones.`,
+      traitsOrSpecs: [cg.subtitle],
+      spoilsOrEffects: "Milestone Event CG Illustration",
+      imageUrl: cg.imageUrl,
+      galleryImages: [{ label: cg.title, imageUrl: cg.imageUrl, caption: cg.subtitle }],
+      accentColor: "crimson",
+    });
+  }
+
+  for (const scene of SCENE_BACKDROP_GALLERY) {
+    entries.push({
+      id: `art_${scene.id}`,
+      category: "art_gallery",
+      subCategory: "Sect & Nine Provinces Vistas",
+      title: scene.title,
+      subtitle: scene.subtitle,
+      regionOrOrigin: "Cloudpeak Sanctuary & Frontier",
+      threatOrTier: "Atmospheric Backdrop",
+      unlocked: true,
+      unlockHint: "Unlocked in Archive Pavilion",
+      summary: `${scene.subtitle} — environmental backdrop displayed during cultivation, sect life, and dialogues.`,
+      loreText: `${scene.title} captures ${scene.subtitle.toLowerCase()} across shifting mists and lantern light.`,
+      traitsOrSpecs: [scene.subtitle],
+      spoilsOrEffects: "Environmental Scenic Illustration",
+      imageUrl: scene.imageUrl,
+      galleryImages: [{ label: scene.title, imageUrl: scene.imageUrl, caption: scene.subtitle }],
+      accentColor: "jade",
+    });
+  }
+
+  for (const itemPlate of ITEM_GALLERY_PLATES) {
+    entries.push({
+      id: itemPlate.id,
+      category: "art_gallery",
+      subCategory: "Items, Alchemy & Relics",
+      title: itemPlate.title,
+      subtitle: itemPlate.subtitle,
+      regionOrOrigin: "Treasury & Workshop Specimen",
+      threatOrTier: "Cataloged Item Plate",
+      unlocked: true,
+      unlockHint: "Unlocked in Archive Pavilion",
+      summary: `${itemPlate.subtitle} — illustrated specimen from Cloudpeak's herb terraces, cauldrons, and anvils.`,
+      loreText: `${itemPlate.title} (${itemPlate.subtitle}). Documented in the Archive Pavilion's material ledger.`,
+      traitsOrSpecs: [itemPlate.subtitle],
+      spoilsOrEffects: "Illustrated Material & Artifact Plate",
+      imageUrl: itemPlate.imageUrl,
+      galleryImages: [{ label: itemPlate.title, imageUrl: itemPlate.imageUrl, caption: itemPlate.subtitle }],
+      accentColor: "amber",
+    });
+  }
+
+  for (const bldgPlate of BUILDING_GALLERY_PLATES) {
+    entries.push({
+      id: bldgPlate.id,
+      category: "art_gallery",
+      subCategory: "Sect Architecture & Restoration",
+      title: bldgPlate.title,
+      subtitle: bldgPlate.subtitle,
+      regionOrOrigin: "Ancient Cloudpeak Mountain",
+      threatOrTier: "Architectural Plate",
+      unlocked: true,
+      unlockHint: "Cataloged in the Archive Pavilion",
+      summary: `${bldgPlate.subtitle} — architectural plate recording Cloudpeak Sect's ruins, restorations, and imperial sanctums.`,
+      loreText: `${bldgPlate.title} (${bldgPlate.subtitle}). Architectural study preserved inside the Archive Pavilion.`,
+      traitsOrSpecs: [bldgPlate.subtitle],
+      spoilsOrEffects: "Sect Architecture Progression Plate",
+      imageUrl: bldgPlate.imageUrl,
+      galleryImages: [{ label: bldgPlate.title, imageUrl: bldgPlate.imageUrl, caption: bldgPlate.subtitle }],
+      accentColor: "jade",
     });
   }
 
   return entries;
 }
+

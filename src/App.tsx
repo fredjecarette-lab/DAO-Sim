@@ -1,9 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Flame, Castle, Swords, HeartHandshake, Settings, Volume2, VolumeX, BookOpen, UserRound, Gem } from "lucide-react";
 import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
-import { COMPANION_BOND_QUESTS, MAIN_STORY_CHAPTERS, evaluateStoryObjective, pickEligibleDispatch } from "./data/storyQuests";
-import { SCENE_BACKDROPS, PivotalSceneData } from "./data/companionIllustrations";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch } from "./data/storyQuests";
+import {
+  SCENE_BACKDROPS,
+  MILESTONE_SCENE_CGS,
+  PivotalSceneData,
+  getCompanionArtByStage,
+  resolveMilestoneIllustration,
+} from "./data/companionIllustrations";
 import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, EquipSlot, GameState, GatheringOccasion, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
@@ -126,6 +132,15 @@ export default function App() {
     handleGiftTailoredItem,
   } = useCompanionActions(game, setGame);
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
+  const prevMainTabRef = useRef<TabId>(currentTab);
+  useLayoutEffect(() => {
+    if (prevMainTabRef.current === currentTab) return;
+    prevMainTabRef.current = currentTab;
+    if (game.tutorial?.status === "active") return;
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [currentTab, game.tutorial?.status]);
   const [cultivateSubView, setCultivateSubView] =
     useState<CultivateSubView>("abode");
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
@@ -319,12 +334,16 @@ export default function App() {
     saveState(game);
   }, [game]);
 
-  // Autonomous Living Sect Pulse events every 45s
+  // Occasional Spontaneous Living Sect / Inner Court Pulse events (checked every 2 min, 4-minute minimum cooldown, max 1 waiting)
   useEffect(() => {
     const id = window.setInterval(() => {
       setGame((prev) => {
+        if (!prev.protagonist.customized) return prev;
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
-        if (unresolved >= 2) return prev;
+        if (unresolved > 0) return prev;
+        const now = Date.now();
+        if (prev.lastPulseAt && now - prev.lastPulseAt < 240_000) return prev;
+        if (Math.random() > 0.4) return prev;
         const ev = generateSectPulseEvent(
           prev.companions,
           prev.day,
@@ -333,10 +352,11 @@ export default function App() {
         if (!ev) return prev;
         return {
           ...prev,
+          lastPulseAt: now,
           livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
         };
       });
-    }, 45000);
+    }, 120000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -1666,11 +1686,13 @@ export default function App() {
 
   const handleKissCompanion = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || comp.gender !== "female" || comp.affection < 45) return;
+    if (!comp || comp.gender !== "female") return;
+    const court = getCompanionCourtingProfile(comp, game);
+    if (!court.kissUnlocked) return;
     sound.message();
 
-    const kissNarrative = `*Before she can finish her next sharp remark, you step inside her guard and capture her lips in a slow, lingering kiss. When you finally part, ${comp.name}'s lashes tremble and her palm rests flush against your chest.* "You—shameless as ever..."`;
-    const kissThought = "My knees nearly gave out just from that...";
+    const kissNarrative = `*After every quiet talk, shared tea, and hard-won step together, you step close and cup ${comp.name}'s cheek before capturing her lips in a slow, lingering kiss. When you finally part, her lashes tremble and her palm rests flush against your chest.* "You—shameless as ever..."`;
+    const kissThought = "You earned every beat of my heart...";
 
     const msg: ChatMessage = {
       id: `kiss_${Date.now()}`,
@@ -1678,7 +1700,7 @@ export default function App() {
       text: kissNarrative,
       innerThought: kissThought,
       timestamp: Date.now(),
-      statSummary: "+4 Affection · +2 Trust · -3 Jealousy",
+      statSummary: "+2 Affection · +1 Trust · -3 Jealousy",
     };
 
     setGame((prev) => ({
@@ -1687,8 +1709,8 @@ export default function App() {
         if (c.id !== companionId) return c;
         const next = {
           ...c,
-          affection: clampStat(c.affection + 4),
-          trust: clampStat(c.trust + 2),
+          affection: clampStat(c.affection + 2),
+          trust: clampStat(c.trust + 1),
           jealousy: clampStat(c.jealousy - 3),
           kissCount: (c.kissCount ?? 0) + 1,
         };
@@ -1707,23 +1729,27 @@ export default function App() {
       kind: "kiss",
       title: `Beneath the Lanterns with ${comp.name}`,
       subtitle: `${comp.title} · Lingering Kiss`,
-      backdropUrl: SCENE_BACKDROPS.pavilion,
+      backdropUrl: MILESTONE_SCENE_CGS.moonlitKiss,
+      isFullEventCg: true,
+      sceneBadge: "Cherry-Mist Bridge",
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: comp.portraitUrl,
+      companionPortrait: getCompanionArtByStage(comp, 3),
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: kissNarrative,
       innerThought: kissThought,
-      statLine: "+4 Affection · +2 Trust · -3 Jealousy",
+      statLine: "+2 Affection · +1 Trust · -3 Jealousy",
       sealText: "Stolen Kiss",
     });
   };
 
   const handleFadeToBlackTryst = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || comp.gender !== "female" || comp.affection < 65) return;
+    if (!comp || comp.gender !== "female") return;
+    const court = getCompanionCourtingProfile(comp, game);
+    if (!court.trystUnlocked) return;
     sound.message();
 
     const trystNarrative = `*${comp.name} exhales softly as you untie the crimson silk canopy and draw the curtains shut against the moonlight. Heated kisses trail from her lips down to her bare shoulder while the lotus candles flicker low... Outside, night drifts peacefully across the eaves until dawn warms the chamber.*\n\n(Tryst Concluded — Fade to Black)`;
@@ -1736,7 +1762,7 @@ export default function App() {
       text: trystNarrative,
       innerThought: trystThought,
       timestamp: Date.now(),
-      statSummary: "+8 Affection · +4 Trust · -6 Jealousy",
+      statSummary: "+3 Affection · +2 Trust · -5 Jealousy",
     };
 
     setGame((prev) => ({
@@ -1745,9 +1771,9 @@ export default function App() {
         if (c.id !== companionId) return c;
         const next = {
           ...c,
-          affection: clampStat(c.affection + 8),
-          trust: clampStat(c.trust + 4),
-          jealousy: clampStat(c.jealousy - 6),
+          affection: clampStat(c.affection + 3),
+          trust: clampStat(c.trust + 2),
+          jealousy: clampStat(c.jealousy - 5),
           trystCount: (c.trystCount ?? 0) + 1,
         };
         next.romanceStage = computeRomanceStage(next);
@@ -1768,18 +1794,20 @@ export default function App() {
       id: `tryst_${comp.id}_${Date.now()}`,
       kind: "tryst",
       title: `Velvet Night with ${comp.name}`,
-      subtitle: `${comp.title} · Fade to Black`,
-      backdropUrl: SCENE_BACKDROPS.pavilion,
+      subtitle: `${comp.title} · Behind Crimson Curtains`,
+      backdropUrl: MILESTONE_SCENE_CGS.crimsonCanopy,
+      isFullEventCg: true,
+      sceneBadge: "Behind the Crimson Canopy",
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: comp.portraitUrl,
+      companionPortrait: getCompanionArtByStage(comp, 4),
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: trystNarrative,
       innerThought: trystThought,
-      statLine: "+8 Affection · +4 Trust · -6 Jealousy",
-      sealText: "Crimson Curtain",
+      statLine: "+3 Affection · +2 Trust · -5 Jealousy",
+      sealText: "Crimson Canopy",
       isFadeToBlack: true,
     });
   };
@@ -2011,7 +2039,8 @@ export default function App() {
 
   const handleSelectDialogueOption = async (
     companionId: string,
-    option: DialogueOption
+    option: DialogueOption,
+    episodeMeta?: { episodeId: string; isFinalBeat: boolean }
   ) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || isSendingChat) return;
@@ -2101,6 +2130,7 @@ export default function App() {
               originName: economy.origin.name,
               costumeName: economy.costume.name,
               day: game.day,
+              questStage: game.companionQuests?.[companionId] ?? 0,
               righteous: game.righteous,
               demon: game.demon,
               renown: game.fame.renown,
@@ -2149,11 +2179,28 @@ export default function App() {
         option.setFlag && !prev.storyFlags.includes(option.setFlag)
           ? [...prev.storyFlags, option.setFlag]
           : prev.storyFlags;
+      const prevProg = prev.companionStoryProgress?.[companionId] ?? {
+        lastCompletedEpisodeDay: 0,
+        completedEpisodes: [],
+      };
+      const nextStoryProgress = episodeMeta?.isFinalBeat
+        ? {
+            ...(prev.companionStoryProgress ?? {}),
+            [companionId]: {
+              lastCompletedEpisodeDay: prev.day,
+              completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
+                ? prevProg.completedEpisodes
+                : [...prevProg.completedEpisodes, episodeMeta.episodeId],
+            },
+          }
+        : prev.companionStoryProgress;
+
       return {
         ...prev,
         righteous: prev.righteous + (deltas.righteous ?? 0),
         demon: prev.demon + (deltas.demon ?? 0),
         storyFlags: nextFlags,
+        companionStoryProgress: nextStoryProgress,
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next = {
@@ -2194,6 +2241,12 @@ export default function App() {
     if ((comp.completedMilestones ?? []).includes(milestone.id)) return;
     if (milestone.elevationRank && comp.formalRank) return;
     if (comp.affection < milestone.reqAffection || comp.trust < milestone.reqTrust) {
+      return;
+    }
+    if (
+      milestone.reqQuestStage !== undefined &&
+      (game.companionQuests?.[companionId] ?? 0) < milestone.reqQuestStage
+    ) {
       return;
     }
 
@@ -2254,6 +2307,8 @@ export default function App() {
       log: appendLog(prev.log, prev.day, logMsg),
     }));
 
+    const resolvedVisual = resolveMilestoneIllustration(comp, milestone);
+
     setPivotalScene({
       id: `ms_${comp.id}_${milestone.id}_${Date.now()}`,
       kind: milestone.elevationRank
@@ -2265,14 +2320,12 @@ export default function App() {
         : "recruit",
       title: milestone.title,
       subtitle: `${comp.name} · ${milestone.subtitle}`,
-      backdropUrl: milestone.isFadeToBlack
-        ? SCENE_BACKDROPS.pavilion
-        : milestone.elevationRank
-        ? SCENE_BACKDROPS.village
-        : SCENE_BACKDROPS.pavilion,
+      backdropUrl: resolvedVisual.backdropUrl,
+      isFullEventCg: resolvedVisual.isFullEventCg,
+      sceneBadge: resolvedVisual.sceneBadge,
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: comp.portraitUrl,
+      companionPortrait: resolvedVisual.companionPortrait,
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
@@ -2296,6 +2349,7 @@ export default function App() {
   ) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp) return;
+    const resolvedVisual = resolveMilestoneIllustration(comp, milestone);
     setPivotalScene({
       id: `replay_${comp.id}_${milestone.id}_${Date.now()}`,
       kind: milestone.elevationRank
@@ -2307,12 +2361,12 @@ export default function App() {
         : "recruit",
       title: milestone.title,
       subtitle: `${comp.name} · Memory Scroll`,
-      backdropUrl: milestone.isFadeToBlack
-        ? SCENE_BACKDROPS.pavilion
-        : SCENE_BACKDROPS.village,
+      backdropUrl: resolvedVisual.backdropUrl,
+      isFullEventCg: resolvedVisual.isFullEventCg,
+      sceneBadge: resolvedVisual.sceneBadge,
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: comp.portraitUrl,
+      companionPortrait: resolvedVisual.companionPortrait,
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
@@ -2354,58 +2408,62 @@ export default function App() {
           companion: comp,
           otherCompanions: game.companions.filter((c) => c.id !== companionId),
           tone,
-          gameState: {
-            realmName: realm.name,
-            publicTitle,
-            protagonistName: game.protagonist.name,
-            originName: economy.origin.name,
-            costumeName: economy.costume.name,
-            day: game.day,
-            righteous: game.righteous,
-            demon: game.demon,
-            renown: game.fame.renown,
-            dread: game.fame.dread,
-            influence: game.fame.influence,
-            storyFlags: game.storyFlags,
-            alignmentLabel: alignment.label,
-            recentLogs: game.log.slice(0, 5),
-            favoriteCompanionId: game.favoriteCompanionId,
-            favoriteCompanionName: economy.favoriteCompanion?.name,
-          },
-          history: (game.chatHistory[companionId] ?? []).slice(-8),
-          message,
-        }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || typeof data.reply !== "string") {
-        const reason = typeof data.error === "string" ? data.error : `HTTP ${response.status}`;
-        setChatError(`AI chat is unavailable right now (${reason}). Try Scripted mode.`);
-        return false;
-      }
+            gameState: {
+              realmName: realm.name,
+              publicTitle,
+              protagonistName: game.protagonist.name,
+              originName: economy.origin.name,
+              costumeName: economy.costume.name,
+              day: game.day,
+              questStage: game.companionQuests?.[companionId] ?? 0,
+              righteous: game.righteous,
+              demon: game.demon,
+              renown: game.fame.renown,
+              dread: game.fame.dread,
+              influence: game.fame.influence,
+              storyFlags: game.storyFlags,
+              alignmentLabel: alignment.label,
+              recentLogs: game.log.slice(0, 5),
+              favoriteCompanionId: game.favoriteCompanionId,
+              favoriteCompanionName: economy.favoriteCompanion?.name,
+            },
+            history: (game.chatHistory[companionId] ?? []).slice(-8),
+            message,
+          }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || typeof data.reply !== "string") {
+          const reason = typeof data.error === "string" ? data.error : `HTTP ${response.status}`;
+          setChatError(`AI chat is unavailable right now (${reason}). Try Scripted mode.`);
+          return false;
+        }
 
-      // Daily limit: only the first AI_CHAT_STAT_LIMIT messages per companion per day change stats.
-      const day = todayKey();
-      const quota = game.aiChatStatQuota?.[companionId];
-      const usedToday = quota && quota.date === day ? quota.count : 0;
-      const statsAllowed = usedToday < AI_CHAT_STAT_LIMIT;
-      const d = (statsAllowed ? data.deltas ?? {} : {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
-      const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : 0);
-      const isFemale = comp.gender === "female";
-      const rawAff = num(d.affection);
-      const rawJeal = isFemale ? num(d.jealousy) : 0;
-      const deltas = {
-        affection:
-          rawAff > 0 && isFemale
-            ? Math.max(1, Math.round(rawAff * economy.skillBonuses.affectionMult))
-            : rawAff,
-        trust: num(d.trust),
-        awe: num(d.awe),
-        jealousy:
-          rawJeal > 0 && isFemale
-            ? Math.max(1, Math.round(rawJeal * economy.skillBonuses.jealousyMult))
-            : rawJeal,
-        corruption: num(d.corruption),
-      };
+        // Daily limit: only the first AI_CHAT_STAT_LIMIT messages per companion per day change stats.
+        const day = todayKey();
+        const quota = game.aiChatStatQuota?.[companionId];
+        const usedToday = quota && quota.date === day ? quota.count : 0;
+        const statsAllowed = usedToday < AI_CHAT_STAT_LIMIT;
+        const d = (statsAllowed ? data.deltas ?? {} : {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
+        const num = (v: unknown, min = -2, max = 2) =>
+          typeof v === "number" && Number.isFinite(v)
+            ? Math.max(min, Math.min(max, Math.round(v)))
+            : 0;
+        const isFemale = comp.gender === "female";
+        const rawAff = num(d.affection, -2, 2);
+        const rawJeal = isFemale ? num(d.jealousy, -2, 2) : 0;
+        const deltas = {
+          affection:
+            rawAff > 0 && isFemale
+              ? Math.max(1, Math.min(2, Math.round(rawAff * economy.skillBonuses.affectionMult)))
+              : rawAff,
+          trust: num(d.trust, -2, 2),
+          awe: num(d.awe, -1, 2),
+          jealousy:
+            rawJeal > 0 && isFemale
+              ? Math.max(1, Math.min(2, Math.round(rawJeal * economy.skillBonuses.jealousyMult)))
+              : rawJeal,
+          corruption: num(d.corruption, -2, 2),
+        };
       const affLabel = comp.gender === "male" ? "Brotherhood" : "Affection";
       const statParts: string[] = [];
       const fmt = (v: number, label: string) => {
@@ -2677,12 +2735,13 @@ export default function App() {
   };
 
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
-    const questDef = COMPANION_BOND_QUESTS.find((q) => q.companionId === companionId);
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!questDef || !comp || !comp.recruited || comp.staysInDomain) return;
+    if (!comp || !comp.recruited || comp.staysInDomain) return;
+    const questDef = getCompanionBondQuest(comp, game);
+    const totalStages = questDef.steps.length;
 
     const stage = game.companionQuests?.[companionId] ?? 0;
-    if (stage >= 3) return;
+    if (stage >= totalStages) return;
     const step = questDef.steps[stage];
     if (!step) return;
 
@@ -2731,7 +2790,7 @@ export default function App() {
       text: step.completionReply,
       innerThought: step.innerThought,
       timestamp: Date.now(),
-      statSummary: `Bond Stage ${nextStage}/3 · +${step.affGain} Affection · +${step.trustGain} Trust · +${step.rewardInsight} Dao Insight`,
+      statSummary: `Bond Stage ${nextStage}/${totalStages} · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"} · +${step.trustGain} Trust · +${step.rewardInsight} Dao Insight`,
     };
 
     setGame((prev) => {
@@ -2806,27 +2865,31 @@ export default function App() {
         log: appendLog(
           prev.log,
           prev.day,
-          `${comp.name} Bond Quest (${nextStage}/3) "${step.title}" completed (+${step.rewardInsight} Dao Insight, +${stonesReward} Stones)!`
+          `${comp.name} Bond Quest (${nextStage}/${totalStages}) "${step.title}" completed (+${step.rewardInsight} Dao Insight, +${stonesReward} Stones)!`
         ),
       };
     });
 
     setPivotalScene({
       id: `bond_scene_${companionId}_${Date.now()}`,
-      kind: nextStage >= 3 ? "elevation" : "recruit",
+      kind: nextStage >= totalStages ? "elevation" : "recruit",
       title: `${comp.name} · ${step.title}`,
-      subtitle: `${questDef.title} (${nextStage}/3)`,
-      backdropUrl: SCENE_BACKDROPS.pavilion,
+      subtitle: `${questDef.title} (${nextStage}/${totalStages})`,
+      backdropUrl:
+        nextStage >= 4 && comp.gender === "female"
+          ? MILESTONE_SCENE_CGS.lanternTerrace
+          : SCENE_BACKDROPS.pavilion,
+      isFullEventCg: nextStage >= 4 && comp.gender === "female",
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: comp.portraitUrl,
+      companionPortrait: getCompanionArtByStage(comp, Math.min(4, Math.max(0, nextStage - 1))),
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,
       narrative: step.completionReply,
       innerThought: step.innerThought,
-      statLine: `+${step.rewardInsight} Dao Insight · +${stonesReward} Stones · +${step.affGain} Affection`,
-      sealText: nextStage >= 3 ? "Bond Fulfilled" : `Bond Stage ${nextStage}/3`,
+      statLine: `+${step.rewardInsight} Dao Insight · +${stonesReward} Stones · +${step.affGain} ${comp.gender === "male" ? "Brotherhood" : "Affection"}`,
+      sealText: nextStage >= totalStages ? "Covenant Fulfilled" : `Chapter ${nextStage}/${totalStages}`,
     });
   };
 
@@ -2999,13 +3062,46 @@ export default function App() {
     game.companions.find((c) => c.id === activeChatId) ?? null;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#efe7d6] text-[#221d18]">
-      {/* Top Bar: 3-Zone Header Contract */}
-      <header className="sticky top-0 z-30 h-[52px] border-b border-[#d5c7ad] bg-[#faf5ea]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+    <div className="dao-xuan-canvas flex min-h-dvh flex-col text-[#201a14]">
+      {/* Lightweight Shanshui Ink-Wash Mountain Horizon (static SVG, 60fps GPU-friendly) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[54px] z-0 h-[360px] overflow-hidden opacity-35"
+      >
+        <svg
+          viewBox="0 0 1440 360"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="shanshui-mist-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#6c756b" stopOpacity="0.48" />
+              <stop offset="55%" stopColor="#8b9285" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#dce0d3" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="shanshui-front-fade" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#3e463f" stopOpacity="0.34" />
+              <stop offset="65%" stopColor="#656d63" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#dce0d3" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 190 L130 92 L245 148 L390 54 L535 134 L710 68 L875 142 L1045 48 L1210 128 L1340 76 L1440 124 L1440 360 L0 360 Z"
+            fill="url(#shanshui-mist-fade)"
+          />
+          <path
+            d="M0 245 Q175 145 330 212 Q495 110 675 208 Q860 125 1030 218 Q1210 138 1440 205 L1440 360 L0 360 Z"
+            fill="url(#shanshui-front-fade)"
+          />
+        </svg>
+      </div>
+
+      {/* Top Bar: Dark Sumi-Timber & Brass Scroll Header */}
+      <header className="dao-brush-header sticky top-0 z-30 h-[56px]">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+          <div className="flex min-w-0 items-center gap-3">
             <span
-              className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#221d18] sm:text-lg"
+              className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#f7f0df] sm:text-lg"
               style={{ fontFamily: "var(--font-display)" }}
             >
               <span className="sm:hidden">Fated Dao</span>
@@ -3015,7 +3111,7 @@ export default function App() {
             <div id="reward-hud-slot" className="flex min-h-[34px] items-center" />
           </div>
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
             {navItems.map((item) => {
               const active = currentTab === item.id;
               return (
@@ -3023,49 +3119,55 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setCurrentTab(item.id)}
-                  className={`shrink-0 whitespace-nowrap border-b-2 py-3 text-sm font-semibold transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap py-3.5 text-sm font-semibold transition-colors ${
                     active
-                      ? "border-[#a46a10] text-[#a46a10]"
-                      : "border-transparent text-[#5c5243] hover:text-[#221d18]"
+                      ? "text-[#f4cd74]"
+                      : "text-[#cfc1a8] hover:text-[#faf5ea]"
                   }`}
                 >
                   {item.label}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-[#d43b49] via-[#f2c86b] to-[#d43b49]"
+                    />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2.5">
             <span
               data-reward-target="stones"
               title="Spirit Stones"
-              className="flex min-h-[38px] items-center gap-1 rounded-lg border border-[#e2cfa3] bg-[#f9efdc] px-2.5 font-mono text-xs font-semibold tabular-nums text-[#a46a10]"
+              className="flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#d6ad5e]/45 bg-[#2e261d] px-3 font-mono text-xs font-semibold tabular-nums text-[#f2ca72]"
             >
-              <Gem className="h-3.5 w-3.5" />
+              <Gem className="h-3.5 w-3.5 text-[#f2ca72]" />
               {animatedHeaderStones.toLocaleString()}
             </span>
             <button
               type="button"
               onClick={() => setGuideOpen(true)}
-              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-2.5 py-1.5 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10] hover:bg-[#e7dcc4]"
+              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#7c694c]/55 bg-[#2c241c] px-3 py-1.5 text-xs font-semibold text-[#f3ead8] hover:border-[#d6ad5e]/75 hover:bg-[#382e23]"
             >
-              <BookOpen className="h-3.5 w-3.5 text-[#1b7a58]" />
+              <BookOpen className="h-3.5 w-3.5 text-[#66d1a4]" />
               <span className="hidden sm:inline">Guide</span>
             </button>
             <button
               type="button"
               onClick={toggleSound}
               aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
-              className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] text-[#5c5243] transition-colors hover:border-[#a46a10] hover:text-[#221d18]"
+              className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[#7c694c]/55 bg-[#2c241c] text-[#d6c8ae] hover:border-[#d6ad5e]/75 hover:text-[#faf5ea]"
             >
               {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
             </button>
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#d5c7ad] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] transition-colors hover:border-[#a46a10] hover:bg-[#e7dcc4]"
+              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#7c694c]/55 bg-[#2c241c] px-3 py-1.5 text-xs font-semibold text-[#f3ead8] hover:border-[#d6ad5e]/75 hover:bg-[#382e23]"
             >
-              <Settings className="h-3.5 w-3.5" />
+              <Settings className="h-3.5 w-3.5 text-[#e6be6c]" />
               <span className="hidden sm:inline">Settings</span>
             </button>
           </div>
@@ -3073,7 +3175,7 @@ export default function App() {
       </header>
 
       {/* Main Responsive Workspace */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 pt-4 sm:px-6 md:pb-8 lg:pt-6">
+      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-8 sm:pt-8 md:pb-12">
         {offlineGainNotice && (
           <AwaySummaryCard
             summary={offlineGainNotice}
@@ -3089,16 +3191,16 @@ export default function App() {
           />
         )}
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
           {/* Primary Game Column */}
-          <div className="space-y-4 lg:col-span-8">
+          <div className="space-y-5 sm:space-y-6 lg:col-span-8">
             {/* Character status: compact strip on action screens, full card lives in Character > Profile.
                 Not shown on Sect & Garden (Phase 1 declutter). */}
             {statusShown &&
               renderStatusPanel(true, compassVisible ? renderCompass(true) : null)}
 
             {currentTab !== "expeditions" && game.activeCombat && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#deb1b7] bg-[#fae9ec] px-3.5 py-2 text-xs shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b96b75]/65 bg-[#faeaed] px-4 py-3 text-xs shadow-sm">
                 <div className="flex items-center gap-2 text-[#851c29]">
                   <Swords className="h-4 w-4 shrink-0 text-[#9e2433]" />
                   <span>
@@ -3136,7 +3238,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
-                  className="rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#7d1b27]"
+                  className="btn-cinnabar-sheen rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#7d1b27]"
                 >
                   {game.activeCombat.outcome === "ongoing" ? "Watch Duel" : "Resolve"}
                 </button>
@@ -3177,16 +3279,16 @@ export default function App() {
             {!statusShown && compassVisible && renderCompass(false)}
 
             {storyFlash && (
-              <section className="anim-panel-enter flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-4 py-3 shadow-sm">
+              <section className="anim-panel-enter dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border-[#cfa85f]/65 px-5 py-4">
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
                     Chronicle Blossomed · {storyFlash.chapterTitle}
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#221d18]">
+                  <p className="mt-1 text-xs font-semibold text-[#221d18]">
                     {storyFlash.title} —{" "}
                     <span className="font-normal text-[#4a4033]">{storyFlash.text}</span>
                   </p>
-                  <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#1b7a58]">
+                  <p className="mt-1 font-mono text-[11px] font-semibold text-[#1b7a58]">
                     {storyFlash.rewardLine}
                   </p>
                 </div>
@@ -3194,7 +3296,7 @@ export default function App() {
                   type="button"
                   onClick={() => setStoryFlash(null)}
                   aria-label="Dismiss chronicle blossom notice"
-                  className="shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-1 text-[11px] font-semibold text-[#5c5243] hover:text-[#221d18]"
+                  className="dao-paper-btn shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#5c5243] hover:text-[#221d18]"
                 >
                   Dismiss
                 </button>
@@ -3272,6 +3374,11 @@ export default function App() {
                 onOpenCompanionChat={(cid) => {
                   setChatError(null);
                   setActiveChatId(cid);
+                  setCurrentTab("companions");
+                }}
+                onOpenSectLibrary={() => {
+                  setSectSubView("compendium");
+                  setCurrentTab("sect");
                 }}
                 onSelectTechnique={handleSelectTechnique}
                 onTemperMeridian={handleTemperMeridian}
@@ -3324,6 +3431,11 @@ export default function App() {
                 onScribeScroll={handleScribeScroll}
                 onUseUtilityScroll={handleUseUtilityScroll}
                 onOpenSamsara={() => setSamsaraOpen(true)}
+                onOpenCompanionChat={(cid) => {
+                  setChatError(null);
+                  setActiveChatId(cid);
+                  setCurrentTab("companions");
+                }}
                 onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
                 onAssignBuildingMaster={handleAssignBuildingMaster}
                 onRequestHallPetition={handleRequestHallPetition}
@@ -3487,38 +3599,41 @@ export default function App() {
           </div>
 
           {/* Desktop Sidebar: Dao Chronicle & Satchel Overview */}
-          <aside className="hidden space-y-4 lg:col-span-4 lg:block">
+          <aside className="hidden space-y-5 sm:space-y-6 lg:col-span-4 lg:block">
             <ChroniclePanel logs={game.log} />
 
-            <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4">
-              <h3
-                className="text-sm font-semibold text-[#221d18]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Satchel &amp; Cultivation Summary
-              </h3>
-              <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
-                <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+            <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-[#9b8056]/25 pb-2.5">
+                <h3
+                  className="text-sm font-semibold text-[#221d18]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Satchel &amp; Cultivation Summary
+                </h3>
+                <span className="h-2 w-2 rounded-xs bg-[#9e2433]/80" aria-hidden="true" />
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
                   <span className="text-[#5c5243]">Qi Pills</span>
-                  <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
+                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
                     {game.pills.qiPill ?? 0}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
                   <span className="text-[#5c5243]">Lotus Incense</span>
-                  <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
+                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
                     {game.pills.lotusIncense ?? 0}
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
                   <span className="text-[#5c5243]">Break Bonus</span>
-                  <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
+                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
                     +{game.breakBonus + economy.costume.breakBonus}%
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
                   <span className="text-[#5c5243]">Meridian Rank</span>
-                  <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#a46a10]">
+                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#a46a10]">
                     {game.meridianLevel}
                   </div>
                 </div>
@@ -3528,13 +3643,13 @@ export default function App() {
         </div>
       </main>
 
-      {/* Mobile Fixed Bottom Navigation (Deep Sumi-Wood Bar) */}
+      {/* Mobile Fixed Bottom Navigation (Sumi-Ink Medallion Dock) */}
       <nav
         aria-label="Mobile Navigation"
-        className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#3d3228] bg-[#26211c] md:hidden"
+        className="dao-mobile-dock fixed bottom-0 left-0 right-0 z-30 md:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >
-        <div className="grid h-[58px] grid-cols-5 items-center">
+        <div className="grid h-[62px] grid-cols-5 items-center px-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentTab === item.id;
@@ -3544,17 +3659,19 @@ export default function App() {
                 type="button"
                 onClick={() => setCurrentTab(item.id)}
                 className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
-                  active ? "text-[#e8b954]" : "text-[#cbbda2]"
+                  active ? "text-[#f2cc72]" : "text-[#cbbda2]/85 hover:text-[#faf5ea]"
                 }`}
               >
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 h-0.5 w-8 rounded-full bg-[#e8b954]"
-                  />
-                )}
-                <Icon className="h-[19px] w-[19px]" />
-                <span className="text-[10.5px] font-medium leading-tight tracking-tight">
+                <span
+                  className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
+                    active
+                      ? "border-[#e8b954]/75 bg-gradient-to-b from-[#3d3022] to-[#261d14] shadow-[0_0_12px_rgba(232,185,84,0.34)]"
+                      : "border-[#564838]/55 bg-[#2a221a]/75"
+                  }`}
+                >
+                  <Icon className="h-[15px] w-[15px]" />
+                </span>
+                <span className="text-[10px] font-semibold leading-tight tracking-tight">
                   {item.id === "sect" ? "Sect" : item.label}
                 </span>
               </button>

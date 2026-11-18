@@ -197,6 +197,7 @@ const MOBILE_SHORT_LABEL: Record<string, string> = {
   talisman_pavilion: "Talismans",
   jade_pavilion: "Pavilion",
   alchemy_hall: "Alchemy",
+  scripture_tower: "Archive",
   grand_gate: "Gate",
 };
 
@@ -380,11 +381,11 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
     .slice(0, 6);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Architecture Style Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2.5">
+      <div className="dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 sm:px-5">
         <span className="text-xs font-semibold text-[#5c5243]">Sect Vista</span>
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           {(Object.keys(STYLE_PRESETS) as SectStyleId[]).map((styleId) => {
             const active = sectStyle === styleId;
             return (
@@ -392,10 +393,10 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                 key={styleId}
                 type="button"
                 onClick={() => onChangeStyle(styleId)}
-                className={`min-h-[34px] whitespace-nowrap rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`min-h-[34px] whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-semibold transition-colors ${
                   active
-                    ? "border-[#a46a10] bg-[#a46a10] text-[#fffaf0]"
-                    : "border-[#d5c7ad] bg-[#f1e9d7] text-[#4b4135] hover:border-[#b39c74]"
+                    ? "btn-amber-sheen border border-[#a46a10] bg-[#a46a10] text-[#fffaf0] shadow-xs"
+                    : "dao-paper-btn text-[#4b4135]"
                 }`}
               >
                 {STYLE_PRESETS[styleId].name}
@@ -410,7 +411,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
         <button
           type="button"
           onClick={onVisitGate}
-          className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-2 text-xs font-semibold text-[#fff5f7] shadow-sm transition-transform hover:scale-[1.01] active:scale-[0.99]"
+          className="btn-cinnabar-sheen flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-2 text-xs font-semibold text-[#fff5f7] shadow-sm transition-transform hover:scale-[1.01] active:scale-[0.99]"
         >
           <Users className="h-3.5 w-3.5" />
           <span>
@@ -421,7 +422,7 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
 
       {/* Unified Architectural Mountain Sanctuary Map (zero scroll-hijack, aligned foundations) */}
       <div
-        className="relative aspect-[1000/780] w-full select-none overflow-hidden rounded-xl border border-[#c9b99c] shadow-sm"
+        className="relative aspect-[1000/780] w-full select-none overflow-hidden rounded-xl border border-[#9b8056]/45 shadow-[0_12px_30px_-14px_rgba(42,31,18,0.34)]"
         style={{ background: theme.skyTop, touchAction: "pan-y" }}
       >
         <svg
@@ -570,15 +571,15 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
           })}
         </svg>
 
-        {/* Subtle Drifting Ink-Mist Ribbons */}
+        {/* Subtle Drifting Ink-Mist Ribbons (compositor-only, zero blur filter) */}
         <div
-          className="anim-mist pointer-events-none absolute inset-x-0 top-[27%] h-8 blur-md"
+          className="anim-mist pointer-events-none absolute inset-x-0 top-[27%] h-8 opacity-75"
           style={{
             background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)`,
           }}
         />
         <div
-          className="anim-mist pointer-events-none absolute inset-x-0 top-[60%] h-9 blur-md"
+          className="anim-mist pointer-events-none absolute inset-x-0 top-[60%] h-9 opacity-75"
           style={{
             background: `linear-gradient(90deg, transparent, ${theme.mistTint}, transparent)`,
           }}
@@ -664,21 +665,21 @@ export const InteractiveSectMap: React.FC<InteractiveSectMapProps> = ({
                 )}
               </div>
 
-              {/* Crisp Name & Level Plaque */}
+              {/* Sumi-Ink Brush Name & Level Plaque (inspired by classical shanshui scrolls) */}
               <div
-                className={`-mt-0.5 flex flex-col items-center whitespace-nowrap rounded border px-1.5 py-0.5 text-center leading-tight shadow-sm sm:flex-row sm:gap-1 sm:px-2 ${
+                className={`-mt-0.5 flex flex-col items-center whitespace-nowrap rounded-full px-2 py-0.5 text-center leading-tight sm:flex-row sm:gap-1.5 sm:px-2.5 ${
                   built
-                    ? "border-[#8b7654] bg-[#faf5ea]/95 text-[#221d18]"
-                    : "border-[#b5a383] bg-[#efe7d6]/95 text-[#5c5243]"
+                    ? "dao-ink-plaque text-[#faf5ea]"
+                    : "dao-ink-plaque-unbuilt text-[#e6dac3]"
                 }`}
               >
-                <span className="text-[9px] font-bold sm:hidden">
+                <span className="text-[9px] font-semibold tracking-wide sm:hidden">
                   {MOBILE_SHORT_LABEL[b.id] ?? BUILDING_SHORT_NAME[b.id] ?? b.name}
                 </span>
-                <span className="hidden text-[10.5px] font-bold sm:inline">
+                <span className="hidden text-[10.5px] font-semibold tracking-wide sm:inline">
                   {BUILDING_SHORT_NAME[b.id] ?? b.name}
                 </span>
-                <span className="font-mono text-[8px] font-semibold text-[#a46a10] sm:text-[9.5px]">
+                <span className="font-mono text-[8px] font-semibold text-[#f1cb72] sm:text-[9.5px]">
                   {usable ? `Lv.${lvl}` : "New"}
                 </span>
               </div>

@@ -48,7 +48,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
 
   if (!job) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-dashed border-[#c9b99c] bg-[#faf5ea] px-3.5 py-2.5 text-xs text-[#5c5243]">
+      <div className="dao-scroll-inset flex items-center gap-2 rounded-xl border-dashed border-[#9b8056]/45 px-4 py-3 text-xs text-[#5c5243]">
         <Clock className="h-3.5 w-3.5 shrink-0 text-[#a46a10]" />
         <span>
           <strong className="text-[#221d18]">{STATION_LABELS[station]} idle.</strong> {idleHint}
@@ -61,7 +61,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   const remaining = job.endsAt - now;
 
   return (
-    <div data-tutorial={`job-${station}`} className="rounded-xl border border-[#d9b97e] bg-[#f9efdc] px-3.5 py-3 shadow-sm">
+    <div data-tutorial={`job-${station}`} className="dao-scroll-panel rounded-xl border-[#cfa85f]/55 px-4 py-3.5">
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
@@ -74,9 +74,9 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
           {remaining > 0 ? formatDuration(remaining) : "Done"}
         </span>
       </div>
-      <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+      <div className="dao-progress-track mt-2.5 h-2 w-full overflow-hidden rounded-full">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#a46a10] transition-[width] duration-500"
+          className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#419e73] to-[#d39a32] transition-[width] duration-200 ease-out"
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -94,7 +94,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             disabled={remaining <= 1000}
             data-tutorial={`job-focus-${station}`}
             onClick={() => onFocus(station)}
-            className="flex min-h-[36px] items-center gap-1 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70] disabled:opacity-45"
+            className="btn-fate-mystic flex min-h-[36px] items-center gap-1 rounded-xl border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70] disabled:opacity-45"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Focus (+{bonusPct}% speed)
@@ -102,7 +102,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
         )}
       </div>
       {capacity > 1 && (
-        <div className="mt-2 border-t border-[#e4cf9f] pt-2 text-[11px] text-[#5c5243]">
+        <div className="mt-2 border-t border-[#9b8056]/22 pt-2 text-[11px] text-[#5c5243]">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-[#7c4d08]">
               Queue {queued.length + 1}/{capacity}
@@ -137,7 +137,7 @@ export const ActiveJobsStrip: React.FC<{
   return (
     <section
       aria-label="Work in progress"
-      className="space-y-1.5 rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2.5"
+      className="dao-scroll-panel space-y-2 rounded-xl px-4 py-3"
     >
       {jobs.map((job) => {
         const pct = jobProgress(job, now) * 100;
@@ -151,9 +151,9 @@ export const ActiveJobsStrip: React.FC<{
             <span className="w-28 shrink-0 truncate text-[11px] font-semibold text-[#221d18]">
               {job.startedAt > now ? `⏳ ${job.label}` : job.label}
             </span>
-            <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#dfd5be]">
+            <span className="dao-progress-track h-1.5 flex-1 overflow-hidden rounded-full">
               <span
-                className="block h-full rounded-full bg-[#1b7a58]"
+                className="block h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#c98f29]"
                 style={{ width: `${pct}%` }}
               />
             </span>

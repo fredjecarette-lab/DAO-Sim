@@ -51,7 +51,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/84 p-3"
     >
       <div className="relative flex max-h-[95dvh] w-full max-w-sm flex-col overflow-y-auto rounded-2xl border border-[#5c4b35] bg-[#1c1712] p-4 text-[#faf5ea] shadow-2xl">
         <div className="mb-3 flex items-start justify-between gap-2">

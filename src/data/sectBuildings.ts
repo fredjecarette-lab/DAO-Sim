@@ -123,7 +123,7 @@ export const BUILDING_SHORT_NAME: Record<string, string> = {
   herb_terrace: "Garden",
   alchemy_hall: "Alchemy Hall",
   artifact_forge: "Forge",
-  scripture_tower: "Library",
+  scripture_tower: "Archive Pavilion",
   martial_arena: "Training Grounds",
   talisman_pavilion: "Talisman Workshop",
   spirit_vein: "Spirit Vein",
@@ -147,7 +147,8 @@ export const BUILDING_ACTIVITY: Record<string, string> = {
   herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",
   alchemy_hall: "Brew garden herbs into pills for breakthroughs, combat and companions.",
   artifact_forge: "Forge weapons, armor and treasures from gathered ore and timber.",
-  scripture_tower: "Study manuals for Dao Insight, technique mastery and crafting skill.",
+  scripture_tower:
+    "Study cultivation canons and open the Grand Archive of Characters, Items, Enemies, Worlds & Artwork.",
   martial_arena: "Train companions with pills to raise their level and combat power.",
   talisman_pavilion: "Scribe talismans: combat scrolls and breakthrough wards.",
   spirit_vein: "Gather ore, timber and beast materials (also while offline).",
@@ -386,6 +387,7 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       break;
     case "scripture_tower":
       perLevel.push(SPEED_LINE, "Each level: +10% Qi from meditation");
+      add(1, "Grand Archive & Art Gallery (Characters, Items, Enemies, Worlds, All Art)");
       LIBRARY_STUDIES.forEach((s) => add(s.minLevel, `Study: ${s.name}`));
       TECHNIQUES.filter((t) => t.unlockTowerLevel > 0).forEach((t) =>
         add(

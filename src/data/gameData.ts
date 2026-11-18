@@ -1765,6 +1765,7 @@ export function defaultState(): GameState {
     favoriteCompanionId: null,
     unreadCompanionIds: [],
     lastReachOutAt: 0,
+    lastPulseAt: 0,
     currentLocationId: "sect",
     activeTravel: null,
     unlockedRecipes: [],
@@ -2030,6 +2031,7 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
         )
       : [],
     lastReachOutAt: typeof parsed.lastReachOutAt === "number" ? parsed.lastReachOutAt : 0,
+    lastPulseAt: typeof parsed.lastPulseAt === "number" ? parsed.lastPulseAt : 0,
     currentLocationId:
       typeof parsed.currentLocationId === "string" && parsed.currentLocationId
         ? parsed.currentLocationId

@@ -170,7 +170,7 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
         )}
         {/* Shield */}
         <div
-          className={`absolute h-[38%] w-[38%] rounded-full border-4 transition-all duration-100 ${
+          className={`absolute h-[38%] w-[38%] rounded-full border-4 transition-colors duration-100 ${
             shieldUp
               ? "border-[#e8b954] bg-[#e8b954]/25 shadow-[0_0_40px_rgba(232,185,84,0.8)]"
               : "border-transparent"

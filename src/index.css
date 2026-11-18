@@ -10,8 +10,8 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #efe7d6;
-    color: #221d18;
+    background-color: #dde0d4;
+    color: #201a14;
     -webkit-tap-highlight-color: transparent;
   }
 }
@@ -30,12 +30,12 @@
 }
 
 .dao-scroll::-webkit-scrollbar-thumb {
-  background: #cbbda2;
+  background: rgba(132, 106, 68, 0.55);
   border-radius: 9999px;
 }
 
 .dao-scroll::-webkit-scrollbar-thumb:hover {
-  background: #b19f7d;
+  background: rgba(164, 106, 16, 0.8);
 }
 
 /* Dark lacquer scrollbar for Samsara / Breakthrough screens */
@@ -57,6 +57,151 @@
 }
 
 /* -------------------------------------------------------------------------
+ * Xuan Rice-Paper & Shanshui Ink-Wash Design System (60fps GPU-friendly)
+ * Zero feTurbulence filters, zero backdrop-blur passes, zero fixed-bg repaint.
+ * ------------------------------------------------------------------------- */
+.dao-xuan-canvas {
+  position: relative;
+  overflow-x: clip;
+  background-color: #dce0d3;
+  /* Static lightweight vector mulberry-paper wisps + mineral cloud wash (no SVG filters) */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M6 12c9-2 16 1 25-1M37 22c8 1 15-2 22 0M10 38c10 1 17-2 27 0M34 52c9-1 16 1 24-1M18 4v11M48 31v10' stroke='%23594a34' stroke-opacity='0.075' stroke-width='0.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='14' cy='26' r='0.7' fill='%23635036' fill-opacity='0.09'/%3E%3Ccircle cx='49' cy='11' r='0.65' fill='%23635036' fill-opacity='0.08'/%3E%3Ccircle cx='28' cy='57' r='0.65' fill='%23635036' fill-opacity='0.08'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 42% at 15% 4%, rgba(102, 134, 120, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 40% at 88% 8%, rgba(182, 148, 86, 0.14) 0%, transparent 62%),
+    linear-gradient(180deg, #e7e7dc 0%, #dcded2 46%, #d2d6c9 100%);
+}
+
+/* Sleek Dark Sumi-Timber & Brass Scroll Header */
+.dao-brush-header {
+  background: linear-gradient(180deg, #1b1612 0%, #262019 100%);
+  border-bottom: 1.5px solid rgba(214, 173, 94, 0.45);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 240, 200, 0.08),
+    0 6px 18px -10px rgba(15, 11, 8, 0.55);
+}
+
+/* Framed Xuan Rice-Paper Scroll Panels with classical double-line inner margin */
+.dao-scroll-panel {
+  background-color: #faf6eb;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M5 14c7-1 14 1 21-1M31 28c7 1 13-1 19 0M9 44c8 1 15-1 23 0' stroke='%23786142' stroke-opacity='0.07' stroke-width='0.65' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='12' r='0.6' fill='%23786142' fill-opacity='0.08'/%3E%3Ccircle cx='19' cy='31' r='0.6' fill='%23786142' fill-opacity='0.07'/%3E%3C/svg%3E"),
+    linear-gradient(176deg, #fdfbf3 0%, #f7f0df 60%, #f1e6cf 100%);
+  border: 1px solid rgba(112, 86, 52, 0.42);
+  box-shadow:
+    inset 0 0 0 3px rgba(253, 250, 242, 0.85),
+    inset 0 0 0 4px rgba(176, 136, 70, 0.24),
+    0 8px 20px -14px rgba(26, 20, 14, 0.26),
+    0 2px 5px rgba(26, 20, 14, 0.06);
+}
+
+/* Recessed Stone-Wash Parchment Inset */
+.dao-scroll-inset {
+  background: linear-gradient(180deg, #ede4cf 0%, #e4d8be 100%);
+  border: 1px solid rgba(122, 96, 62, 0.34);
+  box-shadow:
+    inset 0 1px 2px rgba(42, 31, 18, 0.07),
+    0 1px 0 rgba(255, 252, 244, 0.72);
+}
+
+/* Carved Cedar-Stone Tablist Strip */
+.dao-tablist {
+  background: linear-gradient(180deg, #d7cbb1 0%, #cabba0 100%);
+  border: 1px solid rgba(108, 84, 52, 0.42);
+  box-shadow:
+    inset 0 1px 3px rgba(36, 26, 16, 0.12),
+    0 1px 0 rgba(255, 252, 244, 0.55);
+}
+
+.dao-tablist > button:not(.dao-tab-active) {
+  color: #3d3326;
+}
+
+.dao-tablist > button:not(.dao-tab-active):hover {
+  color: #1c1610;
+  background-color: rgba(253, 249, 239, 0.38);
+}
+
+.dao-tab-active {
+  background: linear-gradient(180deg, #fefcf5 0%, #f6ecd7 100%);
+  border: 1px solid rgba(146, 108, 52, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2.5px 0 rgba(158, 36, 51, 0.85),
+    0 2px 6px -2px rgba(30, 22, 14, 0.22);
+}
+
+/* Sculpted Xuan-Paper Seal Button */
+.dao-paper-btn {
+  background: linear-gradient(180deg, #fefcf6 0%, #efe4cc 100%);
+  border: 1px solid rgba(124, 96, 60, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 254, 249, 0.92),
+    0 2px 0 rgba(102, 78, 48, 0.22),
+    0 3px 8px -4px rgba(28, 22, 14, 0.18);
+}
+
+.dao-paper-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f6ebd3 100%);
+  border-color: rgba(164, 106, 16, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 2px 0 rgba(146, 98, 24, 0.28),
+    0 4px 10px -4px rgba(146, 98, 24, 0.25);
+}
+
+.dao-paper-btn:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgba(42, 31, 18, 0.14);
+}
+
+.dao-input {
+  background: #fdfaf2;
+  border: 1px solid rgba(124, 96, 60, 0.46);
+  box-shadow:
+    inset 0 1px 2px rgba(42, 31, 18, 0.07),
+    0 1px 0 rgba(255, 252, 244, 0.7);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.dao-input:focus {
+  outline: none;
+  background: #fffefb;
+  border-color: #a46a10;
+  box-shadow:
+    inset 0 1px 2px rgba(42, 31, 18, 0.04),
+    0 0 0 3px rgba(220, 174, 78, 0.24);
+}
+
+/* Sumi-Ink Building Plaques (zero backdrop-blur for fast map rendering) */
+.dao-ink-plaque {
+  background: linear-gradient(95deg, rgba(24, 19, 15, 0.94) 0%, rgba(38, 31, 24, 0.9) 100%);
+  border: 1px solid rgba(224, 186, 104, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 244, 212, 0.14),
+    0 3px 8px -2px rgba(16, 12, 8, 0.42);
+}
+
+.dao-ink-plaque-unbuilt {
+  background: linear-gradient(95deg, rgba(48, 41, 34, 0.9) 0%, rgba(62, 53, 44, 0.86) 100%);
+  border: 1px solid rgba(208, 190, 154, 0.4);
+  box-shadow: 0 2px 6px -2px rgba(16, 12, 8, 0.34);
+}
+
+.dao-mobile-dock {
+  background: linear-gradient(180deg, #211b15 0%, #16120e 100%);
+  border-top: 1.5px solid rgba(220, 178, 92, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 204, 0.08),
+    0 -6px 18px -8px rgba(15, 11, 8, 0.48);
+}
+
+.dao-progress-track {
+  background: rgba(168, 150, 118, 0.36);
+  border: 1px solid rgba(124, 96, 60, 0.3);
+  box-shadow: inset 0 1px 2px rgba(42, 31, 18, 0.12);
+}
+
+/* -------------------------------------------------------------------------
  * Shared Xianxia Temple / Scroll Surfaces & Entrances
  * ------------------------------------------------------------------------- */
 .dao-lacquer-backdrop {
@@ -68,22 +213,22 @@
 }
 
 .dao-lacquer-card {
-  background: linear-gradient(180deg, rgba(33, 25, 48, 0.88) 0%, rgba(22, 17, 33, 0.92) 100%);
-  border: 1px solid rgba(216, 173, 76, 0.28);
+  background: linear-gradient(180deg, rgba(33, 25, 48, 0.94) 0%, rgba(22, 17, 33, 0.96) 100%);
+  border: 1px solid rgba(216, 173, 76, 0.32);
   box-shadow:
     inset 0 1px 0 rgba(255, 240, 200, 0.08),
     0 10px 28px -12px rgba(0, 0, 0, 0.65);
 }
 
 .dao-lacquer-inset {
-  background: rgba(13, 10, 20, 0.52);
-  border: 1px solid rgba(216, 173, 76, 0.18);
+  background: rgba(13, 10, 20, 0.58);
+  border: 1px solid rgba(216, 173, 76, 0.22);
 }
 
 @keyframes daoScrollUnroll {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.98);
+    transform: translate3d(0, 8px, 0) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -94,7 +239,7 @@
 @keyframes daoPanelEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 6px, 0);
+    transform: translate3d(0, 5px, 0);
   }
   100% {
     opacity: 1;
@@ -124,16 +269,31 @@
   }
 }
 
+@keyframes daoChatSettle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .anim-scroll-unroll {
-  animation: daoScrollUnroll 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoScrollUnroll 190ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-panel-enter {
-  animation: daoPanelEnter 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoPanelEnter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-chat-settle {
+  animation: daoChatSettle 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .anim-tap-ripple {
-  animation: daoTapRipple 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: daoTapRipple 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .anim-lotus-pulse {
@@ -145,12 +305,10 @@
  * ------------------------------------------------------------------------- */
 @keyframes daoMistDrift {
   0%, 100% {
-    transform: translate3d(-12px, 0, 0);
-    opacity: 0.65;
+    transform: translate3d(-10px, 0, 0);
   }
   50% {
-    transform: translate3d(14px, 0, 0);
-    opacity: 0.9;
+    transform: translate3d(10px, 0, 0);
   }
 }
 
@@ -159,16 +317,16 @@
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -5px, 0);
+    transform: translate3d(0, -4px, 0);
   }
 }
 
 @keyframes daoLeafSway {
   0%, 100% {
-    transform: rotate(-2.5deg);
+    transform: rotate(-2deg);
   }
   50% {
-    transform: rotate(2.5deg);
+    transform: rotate(2deg);
   }
 }
 
@@ -192,15 +350,16 @@
 
 @keyframes daoWalkCycle {
   0%, 100% {
-    transform: translate3d(-8px, 0, 0);
+    transform: translate3d(-6px, 0, 0);
   }
   50% {
-    transform: translate3d(8px, -2px, 0);
+    transform: translate3d(6px, -2px, 0);
   }
 }
 
 .anim-mist {
-  animation: daoMistDrift 14s ease-in-out infinite;
+  animation: daoMistDrift 16s ease-in-out infinite;
+  will-change: transform;
 }
 
 .anim-float {
@@ -223,7 +382,7 @@
 }
 
 .anim-stroll {
-  animation: daoWalkCycle 7s ease-in-out infinite;
+  animation: daoWalkCycle 8s ease-in-out infinite;
 }
 
 /* -------------------------------------------------------------------------
@@ -261,23 +420,23 @@
 }
 
 .anim-lunge-right {
-  animation: daoLungeRight 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoLungeRight 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-lunge-left {
-  animation: daoLungeLeft 360ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoLungeLeft 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-hit-shake {
-  animation: daoHitShake 320ms ease-out;
+  animation: daoHitShake 280ms ease-out;
 }
 
 .anim-slash-arc {
-  animation: daoSlashArc 420ms ease-out forwards;
+  animation: daoSlashArc 380ms ease-out forwards;
 }
 
 .anim-float-num {
-  animation: daoFloatNum 780ms ease-out forwards;
+  animation: daoFloatNum 700ms ease-out forwards;
 }
 
 @keyframes daoDashRight {
@@ -306,19 +465,19 @@
 
 @keyframes daoTelegraphPulse {
   0%, 100% { transform: scale(1); opacity: 0.78; }
-  50% { transform: scale(1.08); opacity: 1; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 
 .anim-dash-right {
-  animation: daoDashRight 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoDashRight 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-dash-left {
-  animation: daoDashLeft 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoDashLeft 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-dodge-back {
-  animation: daoDodgeBack 460ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoDodgeBack 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-idle-stance {
@@ -331,34 +490,34 @@
 
 @keyframes daoSkillLearnBurst {
   0% {
-    transform: scale(0.92);
-    box-shadow: 0 0 0 0 rgba(232, 185, 84, 0.85);
+    transform: scale(0.94);
+    opacity: 0.7;
   }
-  45% {
-    transform: scale(1.16);
-    box-shadow: 0 0 0 14px rgba(232, 185, 84, 0);
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(232, 185, 84, 0);
+    opacity: 1;
   }
 }
 
 .anim-skill-learn {
-  animation: daoSkillLearnBurst 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoSkillLearnBurst 450ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* -------------------------------------------------------------------------
- * Tactile Press & Unified Xianxia Seal Button Language
+ * Snappy Tactile Press & Seal Button Language (No idle box-shadow loops!)
  * ------------------------------------------------------------------------- */
 button:not(:disabled) {
-  transition-property: transform, box-shadow, background-color, border-color, color, opacity, filter;
-  transition-duration: 160ms;
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 140ms;
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 button:not(:disabled):active {
-  transform: scale(0.985);
+  transform: translate3d(0, 1px, 0) scale(0.985);
 }
 
 .btn-cosmic-samsara,
@@ -375,135 +534,19 @@ button:not(:disabled):active {
   isolation: isolate;
 }
 
-@keyframes daoSheenSweep {
-  0% {
-    transform: translate3d(-140%, 0, 0) skewX(-22deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.75;
-  }
-  55% {
-    transform: translate3d(240%, 0, 0) skewX(-22deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(240%, 0, 0) skewX(-22deg);
-    opacity: 0;
-  }
-}
-
-@keyframes daoCosmicAura {
-  0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 240, 198, 0.16),
-      0 0 0 1px rgba(216, 173, 76, 0.45),
-      0 4px 16px -3px rgba(34, 24, 58, 0.55),
-      0 0 18px rgba(216, 173, 76, 0.18);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 240, 198, 0.28),
-      0 0 0 1px rgba(232, 185, 84, 0.8),
-      0 6px 22px -2px rgba(48, 32, 82, 0.65),
-      0 0 26px rgba(232, 185, 84, 0.32);
-  }
-}
-
-@keyframes daoCosmicGoldAura {
-  0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 250, 232, 0.55),
-      0 0 0 1px rgba(232, 185, 84, 0.72),
-      0 4px 16px rgba(164, 106, 16, 0.36);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 252, 240, 0.8),
-      0 0 0 1px rgba(255, 232, 166, 0.95),
-      0 6px 24px rgba(232, 185, 84, 0.56);
-  }
-}
-
-@keyframes daoBreakthroughPulse {
-  0%, 100% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 242, 200, 0.28),
-      0 2px 10px rgba(164, 106, 16, 0.3),
-      0 0 14px rgba(232, 185, 84, 0.22);
-  }
-  50% {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 248, 220, 0.45),
-      0 4px 18px rgba(164, 106, 16, 0.48),
-      0 0 24px rgba(232, 185, 84, 0.44);
-  }
-}
-
-@keyframes daoJadeBreath {
-  0%, 100% {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 10px rgba(27, 122, 88, 0.24);
-  }
-  50% {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 18px rgba(54, 166, 125, 0.38);
-  }
-}
-
-@keyframes daoMartialSurge {
-  0%, 100% {
-    box-shadow: inset 0 1px 0 rgba(255, 225, 228, 0.2), 0 2px 10px rgba(158, 36, 51, 0.28);
-  }
-  50% {
-    box-shadow: inset 0 1px 0 rgba(255, 232, 235, 0.34), 0 4px 18px rgba(158, 36, 51, 0.48), 0 0 14px rgba(232, 185, 84, 0.22);
-  }
-}
-
-@keyframes daoDodgeAlert {
-  0%, 100% {
-    box-shadow: 0 0 0 2px rgba(232, 185, 84, 0.55), 0 2px 10px rgba(36, 90, 138, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 3px rgba(232, 185, 84, 0.92), 0 4px 16px rgba(36, 90, 138, 0.55);
-  }
-}
-
 /* Wheel of Samsara trigger button (temple lacquer + astral gold filigree) */
 .btn-cosmic-samsara {
-  background-image:
-    radial-gradient(circle at 16% 24%, rgba(255, 238, 192, 0.55) 0, rgba(255, 238, 192, 0) 2px),
-    radial-gradient(circle at 84% 26%, rgba(232, 185, 84, 0.65) 0, rgba(232, 185, 84, 0) 2px),
-    radial-gradient(circle at 66% 78%, rgba(126, 227, 188, 0.45) 0, rgba(126, 227, 188, 0) 1.5px),
-    radial-gradient(circle at 30% 74%, rgba(216, 198, 255, 0.5) 0, rgba(216, 198, 255, 0) 1.5px),
-    linear-gradient(135deg, #171124 0%, #271b3d 52%, #191329 100%);
+  background-image: linear-gradient(135deg, #171124 0%, #271b3d 52%, #191329 100%);
   border-color: #c99a3c !important;
   color: #faf5ea !important;
-  animation: daoCosmicAura 3.6s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 198, 0.2),
+    0 4px 14px -4px rgba(34, 24, 58, 0.55);
 }
 
 .btn-cosmic-samsara:hover:not(:disabled) {
-  background-image:
-    radial-gradient(circle at 16% 24%, rgba(255, 238, 192, 0.78) 0, rgba(255, 238, 192, 0) 2px),
-    radial-gradient(circle at 84% 26%, rgba(232, 185, 84, 0.85) 0, rgba(232, 185, 84, 0) 2px),
-    radial-gradient(circle at 66% 78%, rgba(126, 227, 188, 0.62) 0, rgba(126, 227, 188, 0) 1.5px),
-    radial-gradient(circle at 30% 74%, rgba(216, 198, 255, 0.7) 0, rgba(216, 198, 255, 0) 1.5px),
-    linear-gradient(135deg, #201733 0%, #342352 52%, #221938 100%);
-  transform: translateY(-1px);
-}
-
-.btn-cosmic-samsara::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(232, 185, 84, 0.24),
-    rgba(255, 244, 210, 0.22),
-    transparent
-  );
-  pointer-events: none;
-  animation: daoSheenSweep 5s ease-in-out infinite;
+  background-image: linear-gradient(135deg, #201733 0%, #342352 52%, #221938 100%);
+  transform: translate3d(0, -1px, 0);
 }
 
 /* Imperial Gold Rebirth commit button */
@@ -511,72 +554,41 @@ button:not(:disabled):active {
   background-image: linear-gradient(135deg, #cf9427 0%, #edc159 50%, #d89b2e 100%);
   border-color: #f3d689 !important;
   color: #1c140a !important;
-  animation: daoCosmicGoldAura 3.2s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.58),
+    0 4px 12px -2px rgba(164, 106, 16, 0.38);
 }
 
 .btn-cosmic-gold:hover:not(:disabled) {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-}
-
-.btn-cosmic-gold::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 42%;
-  background: linear-gradient(90deg, transparent, rgba(255, 250, 232, 0.48), transparent);
-  pointer-events: none;
-  animation: daoSheenSweep 4.2s ease-in-out infinite;
+  transform: translate3d(0, -1px, 0);
 }
 
 /* Breakthrough ascension surge */
 .btn-breakthrough-ascend {
   background-image: linear-gradient(135deg, #985f0b 0%, #c07f18 52%, #a46a10 100%);
-  animation: daoBreakthroughPulse 2.6s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 200, 0.32),
+    0 3px 10px -2px rgba(164, 106, 16, 0.35);
 }
 
 .btn-breakthrough-ascend:hover:not(:disabled) {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+  transform: translate3d(0, -1px, 0);
 }
 
-.btn-breakthrough-ascend::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 246, 209, 0.35), transparent);
-  pointer-events: none;
-  animation: daoSheenSweep 3.8s ease-in-out infinite;
-}
-
-/* Calm Jade Spirit-Qi cultivation pulse */
+/* Calm Jade Spirit-Qi cultivation seal */
 .btn-meditate-qi {
-  animation: daoJadeBreath 3.2s ease-in-out infinite;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 3px 10px -2px rgba(27, 122, 88, 0.28);
 }
 
 .btn-meditate-qi:hover:not(:disabled),
 .btn-jade-sheen:hover:not(:disabled),
 .btn-amber-sheen:hover:not(:disabled),
 .btn-cinnabar-sheen:hover:not(:disabled),
-.btn-fate-mystic:hover:not(:disabled) {
-  transform: translateY(-1px);
-}
-
-.btn-jade-sheen:hover:not(:disabled) {
-  box-shadow: 0 3px 12px rgba(27, 122, 88, 0.24);
-}
-
-.btn-amber-sheen:hover:not(:disabled) {
-  box-shadow: 0 3px 12px rgba(164, 106, 16, 0.24);
-}
-
-.btn-cinnabar-sheen:hover:not(:disabled) {
-  box-shadow: 0 3px 12px rgba(158, 36, 51, 0.26);
-}
-
-.btn-fate-mystic:hover:not(:disabled) {
-  box-shadow: 0 3px 12px rgba(89, 59, 139, 0.24);
+.btn-fate-mystic:hover:not(:disabled),
+.btn-martial-surge:hover:not(:disabled) {
+  transform: translate3d(0, -1px, 0);
 }
 
 .btn-meditate-qi::before,
@@ -589,10 +601,10 @@ button:not(:disabled):active {
   position: absolute;
   inset: 0;
   width: 38%;
-  background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.22), transparent);
   transform: translate3d(-160%, 0, 0) skewX(-22deg);
   pointer-events: none;
-  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-meditate-qi:hover:not(:disabled)::before,
@@ -606,49 +618,41 @@ button:not(:disabled):active {
 
 /* Martial combat / boss confront surge */
 .btn-martial-surge {
-  animation: daoMartialSurge 2.8s ease-in-out infinite;
-}
-
-.btn-martial-surge:hover:not(:disabled) {
-  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 225, 228, 0.22),
+    0 3px 10px -2px rgba(158, 36, 51, 0.32);
 }
 
 /* Telegraph warning highlight for Dodge */
 .btn-dodge-alert {
-  animation: daoDodgeAlert 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 2px rgba(232, 185, 84, 0.85), 0 3px 12px rgba(36, 90, 138, 0.42);
 }
 
 /* -------------------------------------------------------------------------
  * Selectable Dialogue & Narrative Choice Scroll Buttons
- * High-contrast interactive response cards so player choices never blend
- * into static parchment panels or chat history bubbles.
  * ------------------------------------------------------------------------- */
 .dao-dialogue-choice {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #fffdf8 0%, #f6ebd4 100%);
-  border: 1.5px solid #c29d5e;
+  background: linear-gradient(135deg, #fffdf8 0%, #f5ebd3 100%);
+  border: 1.5px solid #b58d52;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
     0 2px 6px rgba(34, 29, 24, 0.08);
   transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .dao-dialogue-choice:hover:not(:disabled) {
   background: linear-gradient(135deg, #ffffff 0%, #faefd8 100%);
   border-color: #a46a10;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 14px rgba(164, 106, 16, 0.22);
-  transform: translateX(3px);
+  transform: translate3d(3px, 0, 0);
 }
 
 .dao-dialogue-choice:active:not(:disabled) {
-  transform: translateX(1px) scale(0.992);
+  transform: translate3d(1px, 0, 0) scale(0.992);
 }
 
 .dao-dialogue-choice-dark {
@@ -660,23 +664,19 @@ button:not(:disabled):active {
     inset 0 1px 0 rgba(255, 240, 200, 0.14),
     0 3px 10px rgba(0, 0, 0, 0.42);
   transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 140ms ease,
+    background-color 140ms ease;
 }
 
 .dao-dialogue-choice-dark:hover:not(:disabled) {
   background: linear-gradient(135deg, #3a2c20 0%, #2b2017 100%);
   border-color: #f0c362;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 245, 214, 0.24),
-    0 5px 16px rgba(232, 185, 84, 0.25);
-  transform: translateX(3px);
+  transform: translate3d(3px, 0, 0);
 }
 
 .dao-dialogue-choice-dark:active:not(:disabled) {
-  transform: translateX(1px) scale(0.992);
+  transform: translate3d(1px, 0, 0) scale(0.992);
 }
 
 /* Counter & Reward Arrival */
@@ -685,12 +685,10 @@ button:not(:disabled):active {
     transform: scale(1);
   }
   35% {
-    transform: scale(1.12);
-    box-shadow: 0 0 0 4px rgba(232, 185, 84, 0.32), 0 0 16px rgba(232, 185, 84, 0.4);
+    transform: scale(1.1);
   }
   100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(232, 185, 84, 0);
   }
 }
 
@@ -714,11 +712,11 @@ button:not(:disabled):active {
 }
 
 .anim-counter-pop {
-  animation: daoCounterPop 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: daoCounterPop 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .anim-reward-arrival-float {
-  animation: daoRewardArrivalFloat 1450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: daoRewardArrivalFloat 1350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes daoStatFloatUp {
@@ -741,27 +739,28 @@ button:not(:disabled):active {
 }
 
 .anim-stat-float-up {
-  animation: daoStatFloatUp 2200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: daoStatFloatUp 2000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Interactive tutorial: glowing ring around the highlighted element. */
 @keyframes daoTutorialRing {
   0%,
   100% {
-    box-shadow: 0 0 0 2px #e8b954, 0 0 14px 3px rgba(232, 185, 84, 0.55);
+    box-shadow: 0 0 0 2px #e8b954, 0 0 12px 2px rgba(232, 185, 84, 0.5);
   }
   50% {
-    box-shadow: 0 0 0 3px #f4d17a, 0 0 26px 8px rgba(232, 185, 84, 0.8);
+    box-shadow: 0 0 0 3px #f4d17a, 0 0 20px 5px rgba(232, 185, 84, 0.72);
   }
 }
 .anim-tutorial-ring {
-  animation: daoTutorialRing 1.6s ease-in-out infinite;
+  animation: daoTutorialRing 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .anim-tutorial-ring,
   .anim-scroll-unroll,
   .anim-panel-enter,
+  .anim-chat-settle,
   .anim-tap-ripple,
   .anim-lotus-pulse,
   .anim-mist,
@@ -781,15 +780,6 @@ button:not(:disabled):active {
   .anim-idle-stance,
   .anim-telegraph-pulse,
   .anim-skill-learn,
-  .btn-cosmic-samsara,
-  .btn-cosmic-samsara::before,
-  .btn-cosmic-gold,
-  .btn-cosmic-gold::before,
-  .btn-breakthrough-ascend,
-  .btn-breakthrough-ascend::before,
-  .btn-meditate-qi,
-  .btn-martial-surge,
-  .btn-dodge-alert,
   .anim-counter-pop,
   .anim-reward-arrival-float {
     animation: none !important;

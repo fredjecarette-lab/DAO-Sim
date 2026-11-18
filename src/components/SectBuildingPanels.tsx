@@ -31,8 +31,12 @@ import {
 import { Companion, GameState } from "../types/game";
 import { JobProgressCard } from "./JobProgressCard";
 import { DaoImg } from "./DaoImg";
+import {
+  getAllBuildingStages,
+  getBuildingStageIndex,
+} from "../data/buildingIllustrations";
 
-const card = "rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm";
+const card = "dao-scroll-panel rounded-xl p-5 sm:p-6";
 const heading = "text-base font-semibold text-[#221d18]";
 const display = { fontFamily: "var(--font-display)" } as const;
 
@@ -128,6 +132,9 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
     return b.level - a.level;
   });
 
+  const stages = getAllBuildingStages(buildingId);
+  const currentStageIndex = getBuildingStageIndex(level);
+
   return (
     <div className="space-y-3">
       <JobProgressCard
@@ -136,6 +143,75 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
         idleHint="Your Hall Masters oversee restoration one hall at a time. Rebuilding continues while you're away."
         onFocus={onFocusJob}
       />
+
+      {stages && (
+        <section className={card}>
+          <div className="flex items-baseline justify-between gap-2">
+            <div>
+              <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#a46a10]">
+                Architectural Progression
+              </div>
+              <h3 className={heading} style={display}>
+                Three Stages of Restoration
+              </h3>
+            </div>
+            <span className="font-mono text-[11px] font-semibold tabular-nums text-[#145c42]">
+              Stage {currentStageIndex + 1}/3 · {stages[currentStageIndex].stageLabel}
+            </span>
+          </div>
+          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {stages.map((st) => {
+              const isCurrent = st.stageIndex === currentStageIndex;
+              const isUnlocked = currentStageIndex >= st.stageIndex;
+              return (
+                <div
+                  key={`${buildingId}_stage_${st.stageIndex}`}
+                  className={`overflow-hidden rounded-xl border transition-colors ${
+                    isCurrent
+                      ? "border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                      : isUnlocked
+                      ? "border-[#9ecdb9] bg-[#f4faf7]"
+                      : "border-[#dcd0b6] bg-[#f1e9d7]/70 opacity-80"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1e1914]">
+                    <DaoImg
+                      src={st.imageUrl}
+                      alt={st.stageLabel}
+                      style={{
+                        objectPosition: st.objectPosition ?? "center",
+                        filter: !isUnlocked
+                          ? `${st.imageFilter ? `${st.imageFilter} ` : ""}grayscale(0.55) brightness(0.68)`
+                          : st.imageFilter,
+                      }}
+                      className="h-full w-full object-cover"
+                    />
+                    <span
+                      className={`absolute left-2 top-2 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold shadow-sm ${
+                        isCurrent
+                          ? "bg-[#a46a10] text-[#fffaf0]"
+                          : isUnlocked
+                          ? "bg-[#1b7a58] text-white"
+                          : "bg-[#221d18]/85 text-[#e8d5b0]"
+                      }`}
+                    >
+                      {isCurrent ? "Current" : isUnlocked ? "Surpassed" : "Locked"}
+                    </span>
+                    <span className="absolute bottom-1.5 right-2 rounded bg-[#1c1712]/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#f4d898]">
+                      {st.reqDesc}
+                    </span>
+                  </div>
+                  <div className="px-2.5 py-2">
+                    <div className="truncate text-xs font-semibold text-[#221d18]">
+                      {st.stageLabel}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Hall Master & Restoration Overseer Card */}
       <section className={card}>
@@ -691,25 +767,25 @@ export const InnerPavilionPanel: React.FC<{
         </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Companion Aura</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
               +{auraPct}% Passive Qi
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Gift Bond Bonus</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#9e2433]">
               +{romanceBonus} Affection/Gift
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Sect Residents</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
               {residents.length} Companions
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Velvet Lotus Incense</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
               {incenseCount} Owned
@@ -722,7 +798,7 @@ export const InnerPavilionPanel: React.FC<{
             type="button"
             disabled={level === 0 || residents.length === 0}
             onClick={onOpenPavilion}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
+            className="btn-cinnabar-sheen mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#9e2433] bg-[#9e2433] px-4 py-2 text-sm font-semibold text-white hover:bg-[#801c28] disabled:cursor-not-allowed disabled:opacity-45"
           >
             <Sparkles className="h-4 w-4" />
             <span>
@@ -770,25 +846,25 @@ export const ShadowHallPanel: React.FC<{
         </p>
 
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Raid Spoils Bonus</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#a46a10]">
               +{spoilPct}% Stones
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Takeover Influence</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
               +{influencePerRaid} / Raid
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Court Influence</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
               {game.fame.influence}
             </div>
           </div>
-          <div className="rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] px-3 py-2">
+          <div className="dao-scroll-inset rounded-xl px-3 py-2">
             <div className="text-[11px] text-[#5c5243]">Aligned Domains</div>
             <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
               {activeRealms} Realms
@@ -802,7 +878,7 @@ export const ShadowHallPanel: React.FC<{
               type="button"
               disabled={level === 0}
               onClick={onSeekRumor}
-              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-lg border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-fate-mystic flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-sm font-semibold text-white hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Eye className="h-4 w-4" />
               <span>
@@ -816,14 +892,14 @@ export const ShadowHallPanel: React.FC<{
               <button
                 type="button"
                 onClick={() => onOpenExpeditions("raids")}
-                className="min-h-[40px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10]"
+                className="dao-paper-btn min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18]"
               >
                 Open Realm Raids
               </button>
               <button
                 type="button"
                 onClick={() => onOpenExpeditions("fame")}
-                className="min-h-[40px] rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3 py-1.5 text-xs font-semibold text-[#221d18] hover:border-[#a46a10]"
+                className="dao-paper-btn min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold text-[#221d18]"
               >
                 Reputation Ledger
               </button>
@@ -840,38 +916,43 @@ export const ShadowHallPanel: React.FC<{
 // ---------------------------------------------------------------------------
 
 const BuildFirstNotice: React.FC<{ name: string; onOpenUpgrades: () => void }> = ({ name, onOpenUpgrades }) => (
-  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#d8c08a] bg-[#f9efdc] px-3.5 py-2.5 text-xs text-[#5c5243]">
+  <div className="dao-scroll-panel flex items-center justify-between gap-2 rounded-2xl border-[#cfa85f]/55 px-3.5 py-2.5 text-xs text-[#5c5243]">
     <span>
       <strong className="text-[#a46a10]">{name} still lies in ruins.</strong> Assign a Hall Master and restore it to unlock its activities.
     </span>
     <button
       type="button"
       onClick={onOpenUpgrades}
-      className="min-h-[36px] shrink-0 rounded-lg border border-[#a46a10] bg-[#a46a10] px-3 text-[11px] font-semibold text-[#fffaf0]"
+      className="btn-amber-sheen min-h-[36px] shrink-0 rounded-xl border border-[#a46a10] bg-[#a46a10] px-3 text-[11px] font-semibold text-[#fffaf0]"
     >
       Restore Hall
     </button>
   </div>
 );
 
-/** Placeholder-friendly header for a building screen. */
+/** Staged architectural header for a building screen. */
 export const BuildingHeader: React.FC<{
   buildingId: string;
   level: number;
   imageSrc?: string;
   imagePos?: string;
+  imageFilter?: string;
+  stageLabel?: string;
   onBack: () => void;
-}> = ({ buildingId, level, imageSrc, imagePos, onBack }) => {
+}> = ({ buildingId, level, imageSrc, imagePos, imageFilter, stageLabel, onBack }) => {
   const def = BUILDINGS.find((b) => b.id === buildingId);
   const name = BUILDING_SHORT_NAME[buildingId] ?? def?.name ?? buildingId;
   return (
-    <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
-      <div className="relative h-28 w-full">
+    <section className="dao-scroll-panel overflow-hidden rounded-2xl">
+      <div className="relative h-36 w-full sm:h-40">
         {imageSrc ? (
           <DaoImg
             src={imageSrc}
-            alt=""
-            style={{ objectPosition: imagePos ?? "center" }}
+            alt={stageLabel ?? name}
+            style={{
+              objectPosition: imagePos ?? "center",
+              filter: imageFilter,
+            }}
             className="h-full w-full object-cover"
             fallback={
               <div className="h-full w-full bg-gradient-to-br from-[#e7dcc4] via-[#d9ccb0] to-[#c4b493]" />
@@ -884,10 +965,15 @@ export const BuildingHeader: React.FC<{
         <button
           type="button"
           onClick={onBack}
-          className="absolute left-2.5 top-2.5 flex min-h-[36px] items-center gap-1 rounded-lg border border-[#cbbda2] bg-[#faf5ea]/95 px-3 text-xs font-semibold text-[#221d18] shadow-sm"
+          className="dao-paper-btn absolute left-2.5 top-2.5 flex min-h-[36px] items-center gap-1 rounded-xl px-3 text-xs font-semibold text-[#221d18]"
         >
           ‹ Sect Map
         </button>
+        {stageLabel && (
+          <span className="dao-ink-plaque absolute right-2.5 top-2.5 rounded-full px-3 py-1 text-[10.5px] font-semibold text-[#f4d898]">
+            {stageLabel}
+          </span>
+        )}
         <div className="absolute bottom-2.5 left-3.5 right-3.5">
           <p className="text-[11px] text-[#e8d5b0]">
             {def?.name} · {level > 0 || BUILDING_WORKS_UNBUILT.has(buildingId) ? `Restored Lv.${level}` : "In Ruins"}
@@ -897,7 +983,7 @@ export const BuildingHeader: React.FC<{
           </h2>
         </div>
       </div>
-      <p className="px-3.5 py-2 text-xs text-[#5c5243]">{BUILDING_ACTIVITY[buildingId]}</p>
+      <p className="px-3.5 py-2.5 text-xs text-[#5c5243]">{BUILDING_ACTIVITY[buildingId]}</p>
     </section>
   );
 };

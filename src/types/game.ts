@@ -945,6 +945,7 @@ export interface GameState {
   /** Companion IDs with unread proactive doorstep whispers/notes */
   unreadCompanionIds?: string[];
   lastReachOutAt?: number;
+  lastPulseAt?: number;
   /** Phase 6: World travel, cities, campaigns & realm outposts */
   currentLocationId: string;
   activeTravel: TravelState | null;

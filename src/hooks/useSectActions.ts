@@ -10,7 +10,7 @@ import { MinigameResult } from "../components/minigames/types";
 import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
-import { clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
+import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
 
 export function useSectActions(
   game: GameState,
@@ -352,18 +352,22 @@ export function useSectActions(
       if (prev.pills.qiPill <= 0) return prev;
       const gifted = prev.companions.find((c) => c.id === companionId);
       if (!gifted) return prev;
+
+      const giftQuota = prev.companionGiftQuota?.[companionId];
+      const usedToday = giftQuota && giftQuota.day === prev.day ? giftQuota.count : 0;
+      if (usedToday >= DAILY_GIFT_LIMIT) return prev;
+
       sound.harvest();
       const rates = calculateEconomyRates(prev);
-      const jadeBonus = Math.floor((prev.buildings.jade_pavilion ?? 0) * 1.5);
-      const affGain = Math.round((8 + jadeBonus) * rates.skillBonuses.affectionMult);
-      const jealGain = Math.max(1, Math.round(4 * rates.skillBonuses.jealousyMult));
+      const affGain = Math.max(1, Math.min(3, Math.round(2 * rates.skillBonuses.affectionMult)));
+      const jealGain = Math.max(1, Math.round(2 * rates.skillBonuses.jealousyMult));
 
       const nextCompanions = prev.companions.map((c) => {
         if (c.id === companionId) {
           const next = {
             ...c,
             affection: clampStat(c.affection + affGain),
-            trust: clampStat(c.trust + 5),
+            trust: clampStat(c.trust + 2),
           };
           next.romanceStage = computeRomanceStage(next);
           return next;
@@ -379,8 +383,16 @@ export function useSectActions(
       return {
         ...prev,
         pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
+        companionGiftQuota: {
+          ...(prev.companionGiftQuota ?? {}),
+          [companionId]: { day: prev.day, count: usedToday + 1 },
+        },
         companions: nextCompanions,
-        log: appendLog(prev.log, prev.day, `Gifted a Spirit Qi Pill to ${gifted.name}.`),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          `Gifted a Spirit Qi Pill to ${gifted.name} (+${affGain} ${gifted.gender === "male" ? "Brotherhood" : "Affection"}, +2 Trust · ${usedToday + 1}/${DAILY_GIFT_LIMIT} gifts today).`
+        ),
       };
     });
   };

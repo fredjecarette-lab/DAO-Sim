@@ -164,10 +164,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   const leadGuest = invitedInSession[0] ?? availableCompanions[0];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {!gathering ? (
         <>
-          <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
+          <section className="dao-scroll-panel overflow-hidden rounded-xl">
             <div className="relative h-36 w-full sm:h-40">
               <DaoImg
                 src="/src/assets/images/pavilion_lantern_hall_1794843101470.webp"
@@ -187,7 +187,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     Crimson-Jade Inner Pavilion
                   </h3>
                 </div>
-                <span className="font-mono text-xs font-medium tabular-nums text-[#f4d898]">
+                <span className="dao-ink-plaque rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums text-[#f4d898]">
                   {selectedIds.length}/4 invited
                 </span>
               </div>
@@ -205,10 +205,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                       key={c.id}
                       type="button"
                       onClick={() => toggleGuest(c.id)}
-                      className={`flex items-center gap-2.5 rounded-lg border p-2 text-left transition-colors ${
+                      className={`flex items-center gap-2.5 rounded-xl p-2.5 text-left transition-colors ${
                         chosen
-                          ? "border-[#a46a10] bg-[#f9efdc]"
-                          : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
+                          ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                          : "dao-scroll-inset hover:border-[#a46a10]"
                       }`}
                     >
                       <DaoImg
@@ -230,7 +230,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               </div>
 
               {chemistryNotes.length > 0 && (
-                <div className="mt-3 rounded-lg border border-[#dcd0b6] bg-[#f1e9d7] p-3">
+                <div className="dao-scroll-inset mt-3 rounded-xl p-3">
                   <p className="text-[11px] font-semibold text-[#a46a10]">
                     Guest Chemistry Preview
                   </p>
@@ -255,7 +255,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <h3
               className="text-sm font-semibold text-[#a46a10]"
               style={{ fontFamily: "var(--font-display)" }}
@@ -263,7 +263,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               Select Gathering Occasion
             </h3>
 
-            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {OCCASIONS.map((occ) => {
                 const Icon = occ.icon;
                 const disabled = occ.id === "tryst" && !trystEligible;
@@ -274,10 +274,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     type="button"
                     disabled={disabled}
                     onClick={() => setOccasion(occ.id)}
-                    className={`flex items-start gap-3 rounded-xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                    className={`flex items-start gap-3 rounded-xl p-3.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                       active
-                        ? "border-[#a46a10] bg-[#f9efdc]"
-                        : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
+                        ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                        : "dao-scroll-inset hover:border-[#a46a10]"
                     }`}
                   >
                     <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#a46a10]" />
@@ -306,7 +306,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               type="button"
               disabled={selectedIds.length < 2 || isHosting}
               onClick={() => void onStartGathering(selectedIds, occasion)}
-              className="mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-xs font-semibold text-[#faf7ff] transition-colors hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-fate-mystic mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#593b8b] bg-[#593b8b] px-4 py-2 text-xs font-semibold text-[#faf7ff] transition-colors hover:bg-[#472e70] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Sparkles className="h-4 w-4" />
               <span>
@@ -318,9 +318,9 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           </section>
         </>
       ) : (
-        <section className="overflow-hidden rounded-xl border border-[#c9b99c] bg-[#faf5ea] shadow-md">
+        <section className="dao-scroll-panel overflow-hidden rounded-xl">
           {/* Active Gathering Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d5c7ad] bg-[#f1e9d7] px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#9b8056]/28 bg-[#efe5ce]/70 px-4 py-3">
             <div className="flex min-w-0 items-center gap-3">
               <div className="flex -space-x-2">
                 {gathering.invitedIds.map((id) => {

@@ -1,5 +1,5 @@
 import { todayKey } from "../game/engine";
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   Compass,
   Sparkles,
@@ -16,9 +16,9 @@ import {
 import { CROPS, TECHNIQUES } from "../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../data/craftingData";
 import {
-  COMPANION_BOND_QUESTS,
   MAIN_STORY_CHAPTERS,
   evaluateStoryObjective,
+  getCompanionBondQuest,
 } from "../data/storyQuests";
 import {
   CostumeDef,
@@ -127,6 +127,17 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
     setInternalSubView(view);
     onChangeSubView?.(view);
   };
+  const prevSubViewRef = useRef(subView);
+  useLayoutEffect(() => {
+    if (prevSubViewRef.current === subView) return;
+    prevSubViewRef.current = subView;
+    if (gameState.tutorial?.status === "active") return;
+    if (window.scrollY > 120) {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  }, [subView, gameState.tutorial?.status]);
   const [abodeImgError, setAbodeImgError] = useState(false);
 
   const activeTech =
@@ -156,63 +167,64 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
     (gameState.pendingDispatches?.length ?? 0) +
     unclaimedQuests;
 
-  // Companion Bond Quest eligibility helper
-  const recruitedWithBondQuests = COMPANION_BOND_QUESTS.map((q) => {
-    const comp = gameState.companions.find((c) => c.id === q.companionId);
-    if (!comp || !comp.recruited || comp.staysInDomain) return null;
-    const stage = gameState.companionQuests?.[q.companionId] ?? 0;
-    const step = stage < 3 ? q.steps[stage] : null;
-    if (!step) return { quest: q, comp, stage, step: null, canComplete: false };
+  // Companion Bond Quest eligibility helper (5-stage personal saga for every recruited companion)
+  const recruitedWithBondQuests = gameState.companions
+    .filter((comp) => comp.recruited && !comp.staysInDomain)
+    .map((comp) => {
+      const q = getCompanionBondQuest(comp, gameState);
+      const stage = gameState.companionQuests?.[comp.id] ?? 0;
+      const step = stage < q.steps.length ? q.steps[stage] : null;
+      if (!step) return { quest: q, comp, stage, step: null, canComplete: false };
 
-    let met = comp.affection >= step.reqAffection;
-    if (step.reqTrust && comp.trust < step.reqTrust) met = false;
-    if (step.reqStones && stones < step.reqStones) met = false;
-    if (step.reqPower && playerPower < step.reqPower) met = false;
-    if (step.reqPills && (gameState.pills.qiPill ?? 0) < step.reqPills) met = false;
-    if (step.reqIncense && (gameState.pills.lotusIncense ?? 0) < step.reqIncense)
-      met = false;
-    if (
-      step.reqForgedCount &&
-      Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear.length) <
-        step.reqForgedCount
-    ) {
-      met = false;
-    }
-    if (step.reqHerbs) {
-      for (const [k, amt] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
-        if ((gameState.herbs[k] ?? 0) < amt) met = false;
+      let met = comp.affection >= step.reqAffection;
+      if (step.reqTrust && comp.trust < step.reqTrust) met = false;
+      if (step.reqStones && stones < step.reqStones) met = false;
+      if (step.reqPower && playerPower < step.reqPower) met = false;
+      if (step.reqPills && (gameState.pills.qiPill ?? 0) < step.reqPills) met = false;
+      if (step.reqIncense && (gameState.pills.lotusIncense ?? 0) < step.reqIncense)
+        met = false;
+      if (
+        step.reqForgedCount &&
+        Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear.length) <
+          step.reqForgedCount
+      ) {
+        met = false;
       }
-    }
-    if (step.reqResources) {
-      for (const [k, amt] of Object.entries(step.reqResources) as [
-        ResourceKey,
-        number
-      ][]) {
-        if ((gameState.resources?.[k] ?? 0) < amt) met = false;
+      if (step.reqHerbs) {
+        for (const [k, amt] of Object.entries(step.reqHerbs) as [CropKey, number][]) {
+          if ((gameState.herbs[k] ?? 0) < amt) met = false;
+        }
       }
-    }
-    if (step.reqScrolls) {
-      for (const [k, amt] of Object.entries(step.reqScrolls) as [
-        ScrollKey,
-        number
-      ][]) {
-        if ((gameState.scrolls?.[k] ?? 0) < amt) met = false;
+      if (step.reqResources) {
+        for (const [k, amt] of Object.entries(step.reqResources) as [
+          ResourceKey,
+          number
+        ][]) {
+          if ((gameState.resources?.[k] ?? 0) < amt) met = false;
+        }
       }
-    }
+      if (step.reqScrolls) {
+        for (const [k, amt] of Object.entries(step.reqScrolls) as [
+          ScrollKey,
+          number
+        ][]) {
+          if ((gameState.scrolls?.[k] ?? 0) < amt) met = false;
+        }
+      }
 
-    return { quest: q, comp, stage, step, canComplete: met };
-  }).filter((item): item is NonNullable<typeof item> => item !== null);
+      return { quest: q, comp, stage, step, canComplete: met };
+    });
 
   const partyCompanions = gameState.companions.filter((c) =>
     gameState.partyIds.includes(c.id)
   );
 
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-3 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+    <div className="space-y-5">
+      <div className="dao-tablist grid grid-cols-3 gap-1.5 rounded-xl p-1.5">
         {(
           [
-            { id: "abode", label: "Abode", activeText: "text-[#a46a10]" },
+            { id: "abode", label: "Abode", activeText: "text-[#9c610b]" },
             {
               id: "walk",
               label: `Spirit Walk${gameState.activeWalkEvent ? " (!)" : ""}`,
@@ -221,7 +233,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             {
               id: "quests",
               label: `Dao Path${storyActionCount > 0 ? ` (${storyActionCount})` : ""}`,
-              activeText: "text-[#a46a10]",
+              activeText: "text-[#9c610b]",
             },
           ] as { id: CultivateSubView; label: string; activeText: string }[]
         ).map((tab) => (
@@ -229,10 +241,10 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setSubView(tab.id)}
-            className={`min-h-[40px] whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-semibold transition-colors ${
+            className={`min-h-[40px] whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
               subView === tab.id
-                ? `bg-[#faf5ea] ${tab.activeText} shadow-sm`
-                : "text-[#5c5243] hover:text-[#221d18]"
+                ? `dao-tab-active ${tab.activeText}`
+                : "text-[#3d3326] hover:text-[#1c1610]"
             }`}
           >
             {tab.label}
@@ -241,9 +253,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       </div>
 
       {subView === "abode" && (
-        <div className="anim-panel-enter space-y-4">
+        <div className="anim-panel-enter space-y-5">
           {activeEvent && (
-            <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-4 shadow-sm">
+            <section className="dao-scroll-panel rounded-xl border-[#b49be0]/60 bg-gradient-to-br from-[#f6f1fc] via-[#efe8f8] to-[#e7dcf6] p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <h3
                   className="text-base font-semibold text-[#593b8b]"
@@ -260,7 +272,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 {activeEvent.text}
               </p>
 
-              <div className="mt-3 space-y-2 rounded-xl border border-[#d6c5eb] bg-[#e6dcf5]/70 p-3">
+              <div className="mt-3 space-y-2 rounded-xl border border-[#c6b1e6]/55 bg-[#e6dcf5]/55 p-3">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#593b8b]">
                   Choose Your Path Through Fate:
                 </p>
@@ -306,7 +318,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           )}
 
           {/* Illustrated Immortal Cave Abode */}
-          <section className="overflow-hidden rounded-xl border border-[#d5c7ad] bg-[#faf5ea] shadow-sm">
+          <section className="dao-scroll-panel overflow-hidden rounded-xl">
             <div className="relative h-44 w-full sm:h-52">
               {!abodeImgError ? (
                 <DaoImg
@@ -321,7 +333,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/90 via-[#1c1712]/40 to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-end justify-between gap-2">
+              <div className="absolute bottom-3.5 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
                 <div>
                   <p className="text-xs text-[#e8d5b0]">
                     Active Method · {activeTech.name}
@@ -339,7 +351,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 pt-3">
+            <div className="p-5 sm:p-6">
               {gameState.favoriteCompanionId && (() => {
                 const fav = gameState.companions.find(
                   (c) => c.id === gameState.favoriteCompanionId && c.recruited && c.gender === "female"
@@ -410,8 +422,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               )}
 
               {/* Idle cultivation progress (runs in the background and offline) */}
-              <div data-tutorial="idle-qi" className="mb-3">
-                <div className="mb-1 flex items-center justify-between text-[11px] text-[#5c5243]">
+              <div data-tutorial="idle-qi" className="mb-4">
+                <div className="mb-1.5 flex items-center justify-between text-[11px] text-[#5c5243]">
                   <span>
                     Idle cultivation{" "}
                     <span className="font-mono font-semibold tabular-nums text-[#1b7a58]">
@@ -426,16 +438,16 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       : ""}
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                <div className="dao-progress-track h-2.5 w-full overflow-hidden rounded-full">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#36a67d] transition-[width] duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2fa379] to-[#74d6af] transition-[width] duration-150 ease-out"
                     style={{ width: `${Math.min(100, (qi / realm.maxQi) * 100)}%` }}
                   />
                 </div>
               </div>
 
               {injuryLeftMs > 0 && (
-                <p className="mb-3 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2 text-xs text-[#851c29]">
+                <p className="mb-4 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3.5 py-2.5 text-xs text-[#851c29]">
                   <strong>Injured</strong> by a failed breakthrough: Qi gain is halved for{" "}
                   <span className="font-mono font-semibold tabular-nums">
                     {formatDuration(injuryLeftMs)}
@@ -444,7 +456,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </p>
               )}
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {canBreak && (
                   <button
                     type="button"
@@ -463,8 +475,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   onClick={onMeditate}
                   className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold ${
                     canBreak
-                      ? "btn-jade-sheen min-h-[44px] border-[#1b7a58] bg-[#faf5ea] text-[#1b7a58] hover:bg-[#e4f2eb]"
-                      : "btn-meditate-qi min-h-[52px] border-[#1b7a58] bg-[#1b7a58] text-white hover:bg-[#156146]"
+                      ? "btn-jade-sheen dao-paper-btn min-h-[44px] border-[#1b7a58]/70 text-[#145c42]"
+                      : "btn-meditate-qi min-h-[52px] border-[#1b7a58] bg-gradient-to-r from-[#176b4d] via-[#1b7a58] to-[#238863] text-white"
                   }`}
                 >
                   <Flame className="h-4 w-4 shrink-0" />
@@ -487,12 +499,12 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </p>
                 )}
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-3 pt-1">
                   <button
                     type="button"
                     disabled={Boolean(activeEvent) || isGeneratingFate}
                     onClick={onSeekFate}
-                    className="btn-amber-sheen flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-2 py-2 text-xs font-semibold text-[#221d18] hover:bg-[#e7dcc4] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-amber-sheen dao-paper-btn flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-[#221d18] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Compass className="h-3.5 w-3.5 shrink-0 text-[#a46a10]" />
                     <span className="whitespace-nowrap">Seek Fate</span>
@@ -502,7 +514,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     type="button"
                     disabled={Boolean(activeEvent) || isGeneratingFate}
                     onClick={onWeaveDynamicFate}
-                    className="btn-fate-mystic flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2 py-2 text-xs font-semibold text-[#492f75] hover:bg-[#e4daf2] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-fate-mystic flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#b9a0de]/75 bg-gradient-to-b from-[#f5effc] to-[#e9dff6] px-3 py-2 text-xs font-semibold text-[#492f75] hover:border-[#7d5cb5] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <Sparkles className="h-3.5 w-3.5 shrink-0" />
                     <span className="whitespace-nowrap">
@@ -512,7 +524,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 </div>
 
                 {fateError && (
-                  <p className="rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3 py-2 text-xs text-[#851c29]">
+                  <p className="rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-3.5 py-2.5 text-xs text-[#851c29]">
                     {fateError}
                   </p>
                 )}
@@ -525,19 +537,19 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             <button
               type="button"
               onClick={() => setSubView("quests")}
-              className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left shadow-sm transition-colors ${
+              className={`flex w-full items-center justify-between gap-3 rounded-xl px-5 py-3.5 text-left transition-colors ${
                 storyProgress.met
-                  ? "btn-amber-sheen border-[#a46a10] bg-[#f9efdc] hover:bg-[#fffaf0]"
-                  : "border-[#d5c7ad] bg-[#faf5ea] hover:border-[#a46a10]"
+                  ? "btn-amber-sheen border border-[#cfa85f] bg-gradient-to-r from-[#fcf3df] to-[#f7e7c4] shadow-sm"
+                  : "dao-scroll-panel hover:border-[#a46a10]"
               }`}
             >
-              <span className="flex min-w-0 items-center gap-2">
+              <span className="flex min-w-0 items-center gap-2.5">
                 <BookOpen className="h-4 w-4 shrink-0 text-[#a46a10]" />
                 <span className="min-w-0">
                   <span className="block truncate text-xs font-semibold text-[#221d18]">
                     Dao Path · {currentBeat.title}
                   </span>
-                  <span className="block truncate text-[11px] text-[#5c5243]">
+                  <span className="mt-0.5 block truncate text-[11px] text-[#5c5243]">
                     {storyProgress.met
                       ? "Stage complete. Tap to claim."
                       : currentBeat.objectiveLabel}
@@ -570,9 +582,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       )}
 
       {subView === "quests" && (
-        <div className="anim-panel-enter space-y-4">
+        <div className="anim-panel-enter space-y-5">
           {/* 1. Main Story Saga */}
-          <section data-tutorial="story-panel" className="rounded-xl border border-[#c9b99c] bg-[#faf5ea] p-4 shadow-sm">
+          <section data-tutorial="story-panel" className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-[#a46a10]" />
@@ -593,20 +605,20 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             </div>
 
             {currentChapter && currentBeat && storyProgress ? (
-              <div className="mt-3 space-y-3">
+              <div className="mt-4 space-y-3.5">
                 <p className="text-[11px] font-medium text-[#593b8b]">
                   {currentChapter.realmTheme} · {currentChapter.unlockSummary}
                 </p>
 
-                <div className="rounded-xl border border-[#dcd0b6] bg-[#f4ede0] p-3.5">
+                <div className="dao-scroll-inset rounded-lg p-4">
                   <div className="text-sm font-semibold text-[#221d18]">
                     {currentBeat.title}
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#383028]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#383028]">
                     {currentBeat.narrator}
                   </p>
 
-                  <div className="mt-3">
+                  <div className="mt-3.5">
                     <div className="flex items-baseline justify-between gap-2 text-xs">
                       <span className="font-semibold text-[#221d18]">
                         Objective: {currentBeat.objectiveLabel}
@@ -615,9 +627,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         {storyProgress.current} / {storyProgress.target}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                    <div className="dao-progress-track mt-2 h-2 w-full overflow-hidden rounded-full">
                       <div
-                        className="h-full rounded-full bg-[#a46a10] transition-all duration-200"
+                        className="h-full rounded-full bg-gradient-to-r from-[#a46a10] to-[#d99d36] transition-[width] duration-150 ease-out"
                         style={{
                           width: `${Math.min(
                             100,
@@ -628,7 +640,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     </div>
                   </div>
 
-                  <p className="mt-2.5 font-mono text-[11px] font-medium text-[#1b7a58]">
+                  <p className="mt-3 font-mono text-[11px] font-medium text-[#1b7a58]">
                     Reward: +{currentBeat.rewardInsight} Dao Insight · +
                     {currentBeat.rewardStones.toLocaleString()} Spirit Stones
                     {currentBeat.rewardResources
@@ -651,7 +663,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
                 {storyProgress.met ? (
                   currentBeat.choices && currentBeat.choices.length > 0 ? (
-                    <div className="space-y-2 rounded-xl border border-[#d6c5eb] bg-[#efe9f7] p-3">
+                    <div className="space-y-2.5 rounded-lg border border-[#c6b1e6]/60 bg-[#efe8f8] p-4">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-[#593b8b]">
                         Chapter Climax — Choose Your Stance to Complete:
                       </p>
@@ -667,7 +679,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                             key={idx}
                             type="button"
                             onClick={() => onClaimStoryBeat(idx)}
-                            className="dao-dialogue-choice group flex min-h-[46px] w-full items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-xs font-semibold"
+                            className="dao-dialogue-choice group flex min-h-[46px] w-full items-center justify-between gap-2.5 rounded-lg px-4 py-2.5 text-left text-xs font-semibold"
                           >
                             <span className="flex min-w-0 items-center gap-2.5">
                               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#a46a10]/50 bg-[#f9efdc] font-mono text-[11px] font-bold text-[#7c4d08] group-hover:bg-[#a46a10] group-hover:text-[#faf5ea]">
@@ -686,7 +698,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onClaimStoryBeat()}
-                      className="btn-amber-sheen min-h-[44px] w-full rounded-xl border border-[#a46a10] bg-[#a46a10] px-4 py-2 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
+                      className="btn-amber-sheen min-h-[44px] w-full rounded-lg border border-[#a46a10] bg-[#a46a10] px-4 py-2.5 text-xs font-semibold text-[#fffaf0] transition-colors hover:bg-[#8a570b]"
                     >
                       Complete Story Stage &amp; Claim Rewards
                     </button>
@@ -698,15 +710,15 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 )}
               </div>
             ) : (
-              <p className="mt-2 text-xs leading-relaxed text-[#5c5243]">
+              <p className="mt-2.5 text-xs leading-relaxed text-[#5c5243]">
                 You have forged an immortal legend across all ten chapters of the Nine Provinces! Continue deepening companion covenants, mastering every artifact tier, or enter Samsara Reincarnation.
               </p>
             )}
           </section>
 
           {/* 2. Sect Rumors & Optional Chronicles */}
-          <section className="rounded-xl border border-[#c8b5e3] bg-[#efe9f7] p-4 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <section className="dao-scroll-panel rounded-xl border-[#b49be0]/55 bg-gradient-to-br from-[#f6f1fc] to-[#ece3f7] p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <ScrollText className="h-4 w-4 text-[#593b8b]" />
                 <h3
@@ -721,7 +733,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 <button
                   type="button"
                   onClick={onTriggerManualDispatch}
-                  className="btn-fate-mystic min-h-[34px] rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#472e70]"
+                  className="btn-fate-mystic min-h-[36px] rounded-lg border border-[#593b8b] bg-[#593b8b] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#472e70]"
                 >
                   Seek Mountain Rumor
                 </button>
@@ -729,15 +741,15 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             </div>
 
             {(gameState.pendingDispatches?.length ?? 0) === 0 ? (
-              <p className="mt-2 text-xs text-[#492f75]/80">
+              <p className="mt-2.5 text-xs text-[#492f75]/85">
                 Optional side encounters wait peacefully here without interrupting your training—click Seek Mountain Rumor whenever you want a story scene.
               </p>
             ) : (
-              <div className="mt-3 space-y-2">
+              <div className="mt-3.5 space-y-2.5">
                 {gameState.pendingDispatches.map((d) => (
                   <div
                     key={d.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#c8b5e3] bg-[#faf5ea] px-3 py-2"
+                    className="dao-scroll-panel flex flex-wrap items-center justify-between gap-2.5 rounded-lg border-[#c6b1e6]/60 px-4 py-3"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-xs font-semibold text-[#221d18]">
@@ -748,7 +760,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenDispatch(d)}
-                      className="btn-fate-mystic min-h-[34px] shrink-0 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3 py-1 text-xs font-semibold text-white hover:bg-[#472e70]"
+                      className="btn-fate-mystic min-h-[36px] shrink-0 rounded-lg border border-[#593b8b] bg-[#593b8b] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#472e70]"
                     >
                       Open Scene
                     </button>
@@ -759,7 +771,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           </section>
 
           {/* 3. Companion Bond Questlines */}
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Heart className="h-4 w-4 text-[#9e2433]" />
@@ -777,14 +789,14 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
             {recruitedWithBondQuests.length === 0 ? (
               <p className="mt-2 text-xs text-[#5c5243]">
-                Recruit companions from Gate Visitors in the Companions tab to unlock their personal 3-stage Bond Questlines here.
+                Recruit companions from Gate Visitors in the Companions tab to unlock their personal 5-stage Bond Questlines here.
               </p>
             ) : (
               <div className="mt-3 space-y-2.5">
                 {recruitedWithBondQuests.map(({ quest, comp, stage, step, canComplete }) => (
                   <div
                     key={comp.id}
-                    className="rounded-xl border border-[#dcd0b6] bg-[#f4ede0] p-3"
+                    className="dao-scroll-inset rounded-xl p-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
@@ -799,15 +811,15 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                           </div>
                           <div className="text-[11px] text-[#5c5243]">
                             {step
-                              ? `Stage ${stage + 1}/3: ${step.title}`
-                              : "All 3 Stages Complete"}
+                              ? `Chapter ${stage + 1}/${quest.steps.length}: ${step.title}`
+                              : `All ${quest.steps.length} Chapters Complete`}
                           </div>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => onOpenCompanionChat(comp.id)}
-                        className="flex min-h-[32px] items-center gap-1 rounded-lg border border-[#c9b99c] bg-[#faf5ea] px-2.5 py-1 text-[11px] font-semibold text-[#221d18] hover:border-[#a46a10]"
+                        className="dao-paper-btn flex min-h-[32px] items-center gap-1 rounded-xl px-2.5 py-1 text-[11px] font-semibold text-[#221d18]"
                       >
                         <MessageSquare className="h-3 w-3 text-[#a46a10]" />
                         <span>Talk</span>
@@ -815,7 +827,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     </div>
 
                     {step && (
-                      <div className="mt-2 space-y-1.5 border-t border-[#e4dac4] pt-2">
+                      <div className="mt-2 space-y-1.5 border-t border-[#9b8056]/20 pt-2">
                         <p className="text-xs leading-relaxed text-[#383028]">
                           {step.storyPrompt}
                         </p>
@@ -865,7 +877,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                             type="button"
                             disabled={!canComplete}
                             onClick={() => onAdvanceCompanionBondQuest(comp.id)}
-                            className={`min-h-[34px] rounded-lg border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-xs font-semibold text-white hover:bg-[#7d1b28] disabled:cursor-not-allowed disabled:opacity-45 ${
+                            className={`min-h-[34px] rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-xs font-semibold text-white hover:bg-[#7d1b28] disabled:cursor-not-allowed disabled:opacity-45 ${
                               canComplete ? "btn-cinnabar-sheen" : ""
                             }`}
                           >
@@ -881,7 +893,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
           </section>
 
           {/* 4. Daily Sect Mandates */}
-          <section className="rounded-xl border border-[#d5c7ad] bg-[#faf5ea] p-4 shadow-sm">
+          <section className="dao-scroll-panel rounded-2xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3
@@ -900,7 +912,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   type="button"
                   disabled={gameState.lastMandateRefresh === todayKey()}
                   onClick={onRefreshQuests}
-                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-jade-sheen flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#1b7a58] bg-[#1b7a58] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#156146] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>
@@ -912,7 +924,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
               )}
             </div>
 
-            <div className="mt-3 divide-y divide-[#e4dac4]">
+            <div className="mt-3 divide-y divide-[#9b8056]/20">
               {dailyQuests.map((q) => {
                 const ready = !q.claimed && q.progress >= q.target;
                 const pct = Math.min(100, (q.progress / q.target) * 100);
@@ -931,9 +943,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         </span>
                       </div>
                       <p className="mt-0.5 text-xs text-[#5c5243]">{q.desc}</p>
-                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#dfd5be]">
+                      <div className="dao-progress-track mt-2 h-1.5 w-full overflow-hidden rounded-full">
                         <div
-                          className="h-full rounded-full bg-[#1b7a58] transition-all duration-200"
+                          className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#5ec499] transition-[width] duration-150 ease-out"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -946,12 +958,12 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       type="button"
                       disabled={!ready}
                       onClick={() => onClaimQuest(q.id)}
-                      className={`flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-4 py-2 text-xs font-semibold transition-colors ${
+                      className={`flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-4 py-2 text-xs font-semibold transition-colors ${
                         q.claimed
                           ? "border-[#9ecdb9] bg-[#e4f2eb] text-[#145c42]"
                           : ready
                           ? "btn-amber-sheen border-[#a46a10] bg-[#a46a10] text-[#fffaf0] hover:bg-[#8a570b]"
-                          : "border-[#d5c7ad] bg-[#ede4d1] text-[#736654] opacity-70"
+                          : "dao-paper-btn text-[#736654] opacity-70"
                       }`}
                     >
                       {q.claimed ? (

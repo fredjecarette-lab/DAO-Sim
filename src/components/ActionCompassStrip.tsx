@@ -179,7 +179,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
           ? `Build ${affordableBuilding.name.split(" ")[0]}`
           : `Upgrade ${affordableBuilding.name.split(" ")[0]}`,
       sublabel: "Sect map",
-      tone: "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18]",
+      tone: "dao-paper-btn text-[#221d18]",
       icon: Castle,
       onClick: () => onJump("sect", "city"),
     });
@@ -190,7 +190,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       id: "meditate",
       label: "Cultivate or Seek Fate",
       sublabel: "Gather Qi & Stones",
-      tone: "border-[#c9b99c] bg-[#f1e9d7] text-[#221d18]",
+      tone: "dao-paper-btn text-[#221d18]",
       icon: Zap,
       onClick: () => onJump("cultivate", "abode"),
     });
@@ -206,12 +206,12 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
       aria-label="Recommended Next Actions"
       className={
         embedded
-          ? "-mx-3.5 mt-2 border-t border-[#e4dac4] px-3.5 pt-2"
-          : "rounded-xl border border-[#d5c7ad] bg-[#faf5ea] px-3.5 py-2"
+          ? "-mx-4 mt-3.5 border-t border-[#9b8056]/25 px-4 pt-3 sm:-mx-5 sm:px-5"
+          : "dao-scroll-panel rounded-xl px-4 py-3.5 sm:px-5"
       }
     >
       {/* One scrollable row: suggested actions first, then story goal and unspent insight */}
-      <div className="dao-scroll -mb-1 flex items-center gap-1.5 overflow-x-auto pb-1">
+      <div className="dao-scroll -mb-1 flex items-center gap-2.5 overflow-x-auto pb-1">
         <span className="shrink-0 text-[11px] font-semibold text-[#5c5243]">Next</span>
         {actions.slice(0, 3).map((act) => {
           const Icon = act.icon;
@@ -220,7 +220,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
               key={act.id}
               type="button"
               onClick={act.onClick}
-              className={`flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${act.tone}`}
+              className={`flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold shadow-2xs ${act.tone}`}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" />
               <span className="whitespace-nowrap">{act.label}</span>
@@ -231,7 +231,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
           <button
             type="button"
             onClick={() => onJump("cultivate", "quests")}
-            className="flex min-h-[32px] max-w-[220px] shrink-0 items-center gap-1 rounded-lg border border-[#c8b5e3] bg-[#efe9f7] px-2.5 py-1 text-xs font-medium text-[#492f75]"
+            className="flex min-h-[36px] max-w-[230px] shrink-0 items-center gap-1.5 rounded-lg border border-[#b9a0de]/75 bg-[#efe8f7] px-3 py-1.5 text-xs font-medium text-[#492f75] hover:border-[#593b8b]"
           >
             <BookOpen className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{storyChip}</span>
@@ -241,7 +241,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
           <button
             type="button"
             onClick={() => onJump("character", "skills")}
-            className="flex min-h-[32px] shrink-0 items-center gap-1 rounded-lg border border-[#9ecdb9] bg-[#e4f2eb] px-2.5 py-1 text-xs font-semibold text-[#145c42]"
+            className="flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-[#8ec4ad]/80 bg-[#e3f1ea] px-3 py-1.5 text-xs font-semibold text-[#145c42] hover:border-[#1b7a58]"
           >
             <span className="whitespace-nowrap">{game.insightPoints} Insight</span>
             <ChevronRight className="h-3 w-3 shrink-0" />

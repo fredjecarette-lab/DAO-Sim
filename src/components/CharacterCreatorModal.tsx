@@ -73,14 +73,14 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/72 p-3 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="creator-title"
     >
-      <div className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#c9b99c] bg-[#faf5ea] shadow-2xl">
+      <div className="dao-scroll-panel flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[#d5c7ad] bg-[#f1e9d7] px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-[#9b8056]/28 bg-[#efe5ce]/70 px-5 py-3.5">
           <div>
             <h3
               id="creator-title"
@@ -101,7 +101,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close character creator"
-            className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-[#c9b99c] bg-[#faf5ea] text-[#5c5243] hover:text-[#221d18]"
+            className="dao-paper-btn flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-[#5c5243] hover:text-[#221d18]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -136,7 +136,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
             </div>
 
             {/* Stance / Pose Picker */}
-            <div className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-2.5">
+            <div className="dao-scroll-inset rounded-xl p-2.5">
               <div className="mb-1.5 flex items-center justify-between text-[11px]">
                 <span className="font-semibold text-[#221d18]">Portrait Stance</span>
                 <span className="text-[#5c5243]">{activePoseMeta.name}</span>
@@ -151,10 +151,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                       type="button"
                       onClick={() => onSelectPose(pose.id)}
                       title={pose.desc}
-                      className={`flex flex-col items-center gap-1 rounded-lg border p-1.5 text-center transition-colors ${
+                      className={`flex flex-col items-center gap-1 rounded-xl p-1.5 text-center transition-colors ${
                         selected
-                          ? "border-[#a46a10] bg-[#faf5ea] shadow-sm"
-                          : "border-[#d5c7ad] bg-[#e9dfca]/60 hover:border-[#a46a10]"
+                          ? "dao-tab-active border border-[#a46a10]/70"
+                          : "dao-paper-btn"
                       }`}
                     >
                       <DaoImg
@@ -175,7 +175,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#dcd0b6] bg-[#f1e9d7] p-3 text-xs">
+            <div className="dao-scroll-inset rounded-xl p-3 text-xs">
               <div className="font-semibold text-[#221d18]">
                 Active Attire Bonus
               </div>
@@ -193,14 +193,14 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
 
           {/* Right Controls */}
           <div className="flex flex-col md:col-span-7">
-            <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#d5c7ad] bg-[#f1e9d7] p-1">
+            <div className="dao-tablist grid grid-cols-2 gap-1 rounded-2xl p-1">
               <button
                 type="button"
                 onClick={() => setTab("identity")}
-                className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                   tab === "identity"
-                    ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                    : "text-[#5c5243] hover:text-[#221d18]"
+                    ? "dao-tab-active text-[#9c610b]"
+                    : "text-[#3d3326] hover:text-[#1c1610]"
                 }`}
               >
                 Identity &amp; Bloodline
@@ -208,10 +208,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setTab("wardrobe")}
-                className={`min-h-[40px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                   tab === "wardrobe"
-                    ? "bg-[#faf5ea] text-[#a46a10] shadow-sm"
-                    : "text-[#5c5243] hover:text-[#221d18]"
+                    ? "dao-tab-active text-[#9c610b]"
+                    : "text-[#3d3326] hover:text-[#1c1610]"
                 }`}
               >
                 Costume Wardrobe ({game.protagonist.unlockedCostumes.length}/
@@ -235,7 +235,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                     value={nameDraft}
                     onChange={(e) => setNameDraft(e.target.value)}
                     placeholder="Enter your cultivator name..."
-                    className="min-h-[44px] w-full rounded-lg border border-[#c9b99c] bg-[#f1e9d7] px-3.5 text-sm text-[#221d18] placeholder-[#8c7d68] focus:border-[#a46a10] focus:outline-none"
+                    className="dao-input min-h-[44px] w-full rounded-xl px-3.5 text-sm text-[#221d18] placeholder-[#8c7d68]"
                   />
                 </div>
 
@@ -251,10 +251,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                           key={origin.id}
                           type="button"
                           onClick={() => setOriginDraft(origin.id)}
-                          className={`rounded-xl border p-3 text-left transition-colors ${
+                          className={`rounded-xl p-3 text-left transition-colors ${
                             active
-                              ? "border-[#a46a10] bg-[#f9efdc]"
-                              : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#a46a10]"
+                              ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                              : "dao-scroll-inset hover:border-[#a46a10]"
                           }`}
                         >
                           <div className="text-xs font-semibold text-[#221d18]">
@@ -284,10 +284,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                           key={trait.id}
                           type="button"
                           onClick={() => setTraitDraft(trait.id)}
-                          className={`rounded-xl border p-2.5 text-left transition-colors ${
+                          className={`rounded-xl p-2.5 text-left transition-colors ${
                             active
-                              ? "border-[#1b7a58] bg-[#e4f2eb]"
-                              : "border-[#dcd0b6] bg-[#f1e9d7] hover:border-[#1b7a58]"
+                              ? "border border-[#1b7a58] bg-[#e4f2eb] shadow-sm"
+                              : "dao-scroll-inset hover:border-[#1b7a58]"
                           }`}
                         >
                           <div className="text-xs font-semibold text-[#221d18]">
@@ -316,7 +316,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                   <button
                     type="button"
                     onClick={handleApplyIdentity}
-                    className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[#a46a10] bg-[#a46a10] px-5 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
+                    className="btn-amber-sheen flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl border border-[#a46a10] bg-[#a46a10] px-5 py-2 text-xs font-semibold text-[#fffaf0] hover:bg-[#8a570b]"
                   >
                     <UserCheck className="h-4 w-4" />
                     <span>
@@ -338,10 +338,10 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
                   return (
                     <div
                       key={costume.id}
-                      className={`flex items-center justify-between gap-3 rounded-xl border p-3 ${
+                      className={`flex items-center justify-between gap-3 rounded-xl p-3 ${
                         equipped
-                          ? "border-[#a46a10] bg-[#f9efdc]"
-                          : "border-[#dcd0b6] bg-[#f1e9d7]"
+                          ? "border border-[#a46a10] bg-[#f9efdc] shadow-sm"
+                          : "dao-scroll-inset"
                       }`}
                     >
                       <div className="flex min-w-0 items-center gap-3">

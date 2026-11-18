@@ -439,7 +439,7 @@ export const RewardFlyOverlay: React.FC = () => {
       {hudEntries.length > 0 && (
         <div
           style={{ left: `${hudPos.left}px`, top: `${hudPos.top}px` }}
-          className="fixed flex items-center gap-1.5 rounded-xl border border-[#c9b99c] bg-[#faf5ea]/95 px-2.5 py-1 shadow-md backdrop-blur-sm transition-all duration-200"
+          className="fixed flex items-center gap-1.5 rounded-xl border border-[#c9b99c] bg-[#faf5ea]/97 px-2.5 py-1 shadow-md transition-opacity duration-150"
         >
           {hudEntries.map((entry) => {
             const st = KIND_STYLE[entry.kind];

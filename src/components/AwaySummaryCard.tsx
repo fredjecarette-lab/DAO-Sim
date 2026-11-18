@@ -30,7 +30,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
   return (
     <section
       aria-label="While you were away"
-      className="anim-panel-enter mb-4 rounded-xl border border-[#9ecdb9] bg-[#e4f2eb] px-4 py-3 text-xs text-[#145c42] shadow-sm"
+      className="anim-panel-enter mb-5 rounded-xl border border-[#9ecdb9]/85 bg-[#e4f2eb]/96 px-5 py-4 text-xs text-[#145c42] shadow-sm"
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#1b7a58]">

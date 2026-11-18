@@ -9,7 +9,8 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { getCompanionPack } from "./companions";
+import { COMPANION_TALKS, getCompanionPack } from "./companions";
+import type { CompanionTalk } from "../types/companionStory";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
   framed_lin_feng: {
@@ -2972,10 +2973,13 @@ export function getDynamicConversationBeat(
   const progress = state.companionStoryProgress?.[companion.id];
   const completedSet = new Set(progress?.completedEpisodes ?? []);
   const uncompletedEpisodes = episodes.filter((e) => !completedSet.has(e.id));
-  const activeEpisode =
-    uncompletedEpisodes.length > 0
-      ? uncompletedEpisodes[0]
-      : episodes[(state.day + companion.affection) % episodes.length];
+  // Authored conversations (one new talk per day) come before the generic episodes.
+  const authoredTalk = nextAuthoredTalk(companion, state, completedSet);
+  const activeEpisode: StoryEpisodeDef = authoredTalk
+    ? { id: authoredTalk.id, title: authoredTalk.title, stages: authoredTalk.stages, conclusionSummary: authoredTalk.conclusion }
+    : uncompletedEpisodes.length > 0
+    ? uncompletedEpisodes[0]
+    : episodes[(state.day + companion.affection) % episodes.length];
 
   const alreadyFinishedToday = progress?.lastCompletedEpisodeDay === state.day;
   const isConcluded = alreadyFinishedToday || beatStep >= 3;
@@ -3010,6 +3014,29 @@ export function getDynamicConversationBeat(
     episodeConcluded: false,
     options: currentStage.options,
   };
+}
+
+/** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
+export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
+  const u = talk.unlock;
+  const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
+  if (u.recruited !== false && !companion.recruited) return false;
+  if (!joined && !companion.recruited) return false;
+  if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return false;
+  if (u.minAffection && companion.affection < u.minAffection) return false;
+  if (u.minTrust && companion.trust < u.minTrust) return false;
+  if (u.flag && !state.storyFlags.includes(u.flag)) return false;
+  if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
+  if (u.afterTalk && !completed.has(u.afterTalk)) return false;
+  if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
+  if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
+  return true;
+}
+
+/** The next authored talk for this companion, or null (then a generic episode plays). */
+export function nextAuthoredTalk(companion: Companion, state: GameState, completed?: Set<string>): CompanionTalk | null {
+  const done = completed ?? new Set(state.companionStoryProgress?.[companion.id]?.completedEpisodes ?? []);
+  return (COMPANION_TALKS[companion.id] ?? []).find((t) => !done.has(t.id) && isTalkUnlocked(t, companion, state, done)) ?? null;
 }
 
 export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {

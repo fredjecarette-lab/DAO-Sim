@@ -4,7 +4,9 @@
 // generic text in companionsRoster.ts / guidedDialogue.ts / storyQuests.ts.
 
 import type {
+  AlignmentType,
   CompanionBondQuestDef,
+  DialogueOption,
   InterRomanceLink,
   MilestoneSceneDef,
   RecruitQuestStep,
@@ -77,4 +79,45 @@ export interface CourtScene {
   choices: SectPulseChoice[];
   /** Optional: only after this main-story chapter (1–12). */
   minChapter?: number;
+}
+
+/** One stage of an authored conversation: what is happening, then 2–4 things you can say. */
+export interface TalkStage {
+  /** Scene narration and/or her opening line (2–5 sentences, *actions* allowed). */
+  narrative: string;
+  /**
+   * Player options. Use `req` for hidden/locked options (affection, trust, awe, renown, dread,
+   * realmIndex, alignment, flag, notFlag) — like skill checks in an RPG. `localReply` is her
+   * answer, `localThought` her private thought, `deltas` approval changes, `setFlag` a lasting
+   * consequence other talks/quests can react to. Give every option a unique `id`.
+   */
+  options: DialogueOption[];
+}
+
+/**
+ * An authored conversation (one per in-game day per companion, BG3 / Mass Effect style).
+ * Three stages: opening → deepening → turning point. Later talks can require flags set
+ * by earlier choices, main-story chapters, or bond-quest stages.
+ */
+export interface CompanionTalk {
+  id: string;
+  title: string;
+  kind: "personal" | "lore" | "romance" | "brotherhood" | "reaction" | "quest" | "banter";
+  unlock: {
+    minChapter?: number;
+    minAffection?: number;
+    minTrust?: number;
+    /** Requires she/he has joined the sect (default true; false = also while a visitor/domain sovereign). */
+    recruited?: boolean;
+    flag?: string;
+    notFlag?: string;
+    /** Another talk id that must be finished first. */
+    afterTalk?: string;
+    /** Personal bond-quest steps completed. */
+    minQuestStage?: number;
+    alignment?: AlignmentType[];
+  };
+  /** Shown after the conversation ends (1–2 sentences). */
+  conclusion: string;
+  stages: [TalkStage, TalkStage, TalkStage];
 }

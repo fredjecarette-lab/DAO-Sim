@@ -5,6 +5,7 @@ import { getCompanionCourtingProfile } from "../../data/gameData";
 import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
 import { Button, InkIcon, Panel, Seal, cx } from "../ui";
 import { Portrait, StatChip } from "./shared";
+import { nextAuthoredTalk } from "../../data/guidedDialogue";
 
 export interface CompanionCardProps {
   c: Companion;
@@ -39,8 +40,13 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const court = getCompanionCourtingProfile(c, gameState);
   const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
   const showStats = canTalk;
+  // A new authored conversation today (not finished yet on this sect day).
+  const talk = canTalk ? nextAuthoredTalk(c, gameState) : null;
+  const talkedToday = gameState.companionStoryProgress?.[c.id]?.lastCompletedEpisodeDay === gameState.day;
   const status = unread
     ? "Reached out to you"
+    : talk && !talkedToday
+    ? `New conversation: ${talk.title}`
     : milestoneReady
     ? "New heart event ready"
     : !c.recruited && !c.staysInDomain && arrived

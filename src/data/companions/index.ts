@@ -1,5 +1,8 @@
 // All companion story packs, keyed by companion id.
-import type { CompanionStoryPack } from "../../types/companionStory";
+import type { CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
+import { TALKS as TA } from "./talksA";
+import { TALKS as TB } from "./talksB";
+import { TALKS as TC } from "./talksC";
 import { PACKS as A } from "./packA";
 import { PACKS as B } from "./packB";
 import { PACKS as C } from "./packC";
@@ -13,3 +16,6 @@ export function getCompanionPack(id: string): CompanionStoryPack | undefined {
 }
 
 export { COURT_SCENES } from "./courtScenes";
+
+/** Authored conversations per companion id. */
+export const COMPANION_TALKS: Record<string, CompanionTalk[]> = { ...TA, ...TB, ...TC };

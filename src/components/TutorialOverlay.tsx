@@ -308,7 +308,8 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
       return () => ro.disconnect();
     }
     return undefined;
-  }, [stepIdx, confirmSkip, celebratingFallback(celebrate, stepIdx), cardH]);
+    // started / paused / dialogOpen: the card may mount after this first ran (e.g. after a reload).
+  }, [stepIdx, confirmSkip, celebratingFallback(celebrate, stepIdx), cardH, started, paused, view.dialogOpen]);
 
   const advance = (fromStep: number) => {
     setGame((prev) => {
@@ -428,7 +429,16 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
 
       {/* Luminous gold ring + subtle corner seal markers around spotlighted element */}
       {holeVisible && hole && (
-        <div aria-hidden="true" className="anim-tutorial-ring absolute rounded-xl" style={hole}>
+        <div
+          aria-hidden="true"
+          className="anim-tutorial-ring absolute rounded-xl"
+          style={(() => {
+            // Keep the ring (and its corner marks) on-screen for full-width targets like the top bar.
+            const left = Math.max(5, hole.left);
+            const right = Math.min(vw - 5, hole.left + hole.width);
+            return { top: hole.top, left, width: Math.max(0, right - left), height: hole.height };
+          })()}
+        >
           <span className="absolute -left-1 -top-1 h-2.5 w-2.5 rounded-tl border-l-2 border-t-2 border-[#ffe28a]" />
           <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-tr border-r-2 border-t-2 border-[#ffe28a]" />
           <span className="absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-bl border-b-2 border-l-2 border-[#ffe28a]" />

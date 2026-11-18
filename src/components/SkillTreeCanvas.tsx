@@ -504,8 +504,11 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
           </svg>
 
           {/* Nodes */}
-          {layout.nodes.map((n) => {
+          {layout.nodes.map((n, idx) => {
             const state = getSkillNodeState(n.skill, skills);
+            const firstAvailable =
+              state === "available" &&
+              layout.nodes.findIndex((m) => getSkillNodeState(m.skill, skills) === "available") === idx;
             const rank = skills[n.skill.id] ?? 0;
             const isSel = selectedId === n.skill.id;
             const canAfford = insightPoints >= 1;
@@ -515,6 +518,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
                 key={n.skill.id}
                 type="button"
                 onClick={() => handleNodeClick(n.skill.id)}
+                data-tutorial={firstAvailable ? "skill-node-available" : undefined}
                 aria-label={`${n.skill.name}, ${STATE_LABEL[state]}, rank ${rank} of ${n.skill.maxRank}`}
                 className="absolute flex flex-col items-center"
                 style={{ left: n.x - COL_W / 2, top: n.y - NODE / 2, width: COL_W }}
@@ -710,6 +714,7 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
       <button
         type="button"
         disabled={!canUpgrade}
+        data-tutorial="skill-learn"
         onClick={onUpgrade}
         className={`mt-2 flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed ${
           canUpgrade

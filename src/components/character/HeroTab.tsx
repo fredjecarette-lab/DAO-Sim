@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { getEffectiveGearStats } from "../../data/craftingData";
-import { getGearIllustration } from "../../data/itemIllustrations";
 import type { AlignmentInfo, EquipSlot, GameState } from "../../types/game";
 import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, InkIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
+import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
 import { EQUIP_SLOTS, SLOT_LABEL, gearStatLine, rarityColor, wornByMap } from "./gear";
 
 export interface HeroStats {
@@ -67,7 +66,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       >
         {item ? (
           <>
-            <DaoImg src={getGearIllustration(slot)} alt="" className="h-[58px] w-full object-cover" />
+            <ItemIcon kind="gear" itemKey={slot} className="h-[58px] w-full rounded-none border-0" />
             {item.temperLevel > 0 && (
               <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
@@ -156,12 +155,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                   const mine = game.protagonistGear[openSlot] === g.uid;
                   return (
                     <li key={g.uid} className="flex items-center gap-2.5 py-2">
-                      <DaoImg
-                        src={getGearIllustration(g.slot)}
-                        alt=""
-                        className="h-11 w-11 shrink-0 rounded-md border-[1.5px] object-cover"
-                        style={{ borderColor: rarityColor(g) }}
-                      />
+                      <ItemIcon kind="gear" itemKey={g.slot} size={44} edgeColor={rarityColor(g)} />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[13px] font-semibold text-ink">
                           {g.name}

@@ -37,7 +37,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll IV",
     title: "Bind Spirit Gear & Follow the Dao Path",
-    desc: "Equip forged weapons, armor, and treasures on yourself and allies—favored gifts grant extra Affection. Unfold Main Story chapters naturally as your sect thrives.",
+    desc: "Equip forged weapons, armor, and treasures in Character › Hero (everything you own is in the Bag). Your Main Story, daily Mandates, Bestiary and Lore live in the Dao Journal—the scroll button in the top bar.",
     sceneUrl: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
     icon: Castle,
     tone: "text-[#1b7a58]",
@@ -45,7 +45,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll V",
     title: "Explore Cities & Conquer Ten Realms",
-    desc: "Form a combat squad with auto-battle and tactical Focus dodges. Farm Secret Beast Groves, visit World Cities for rare manuals, and rule all 10 Outer Realms.",
+    desc: "Form a combat squad with auto-battle and tactical Focus dodges. In the World tab, farm Secret Beast Groves, visit cities for rare manuals, and rule all 10 Outer Realms.",
     sceneUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     icon: Swords,
     tone: "text-[#593b8b]",

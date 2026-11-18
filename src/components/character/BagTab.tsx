@@ -1,14 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
-import {
-  getCropIllustration,
-  getGearIllustration,
-  getPillIllustration,
-  getPillImageFilter,
-  getResourceIllustration,
-  getScrollIllustration,
-} from "../../data/itemIllustrations";
 import type {
   CropKey,
   EquipSlot,
@@ -20,19 +12,18 @@ import type {
   ScrollDef,
   ScrollKey,
 } from "../../types/game";
-import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, FilterChips, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
+import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Sheet, Stagger } from "../ui";
 import { SLOT_LABEL, gearStatLine, rarityColor, temperCost, wornByMap } from "./gear";
 
 type BagFilter = "all" | "gear" | "pills" | "herbs" | "materials" | "scrolls";
 
 type BagItem =
-  | { kind: "gear"; key: string; name: string; count: 1; image: string; gear: GearInstance }
-  | { kind: "pill"; key: PillKey; name: string; count: number; image: string; filter?: string; desc: string }
-  | { kind: "herb"; key: CropKey; name: string; count: number; image: string; desc: string }
-  | { kind: "seed"; key: CropKey; name: string; count: number; image: string; desc: string }
-  | { kind: "material"; key: string; name: string; count: number; image: string; res: ResourceDef }
-  | { kind: "scroll"; key: ScrollKey; name: string; count: number; image: string; def: ScrollDef };
+  | { kind: "gear"; key: string; name: string; count: 1; gear: GearInstance }
+  | { kind: "pill"; key: PillKey; name: string; count: number; desc: string }
+  | { kind: "herb"; key: CropKey; name: string; count: number; desc: string }
+  | { kind: "seed"; key: CropKey; name: string; count: number; desc: string }
+  | { kind: "material"; key: string; name: string; count: number; res: ResourceDef }
+  | { kind: "scroll"; key: ScrollKey; name: string; count: number; def: ScrollDef };
 
 const FILTER_OF: Record<BagItem["kind"], Exclude<BagFilter, "all">> = {
   gear: "gear",
@@ -67,7 +58,6 @@ function buildItems(game: GameState): BagItem[] {
     key: g.uid,
     name: g.temperLevel > 0 ? `${g.name} +${g.temperLevel}` : g.name,
     count: 1,
-    image: getGearIllustration(g.slot),
     gear: g,
   }));
   PILLS.forEach((p) => {
@@ -78,15 +68,13 @@ function buildItems(game: GameState): BagItem[] {
         key: p.key,
         name: p.name,
         count: n,
-        image: getPillIllustration(p.key),
-        filter: getPillImageFilter(p.key),
         desc: p.desc,
       });
   });
   (Object.keys(CROPS) as CropKey[]).forEach((k) => {
     const n = game.herbs[k] ?? 0;
     if (n > 0)
-      items.push({ kind: "herb", key: k, name: CROPS[k].name, count: n, image: getCropIllustration(k), desc: CROPS[k].desc });
+      items.push({ kind: "herb", key: k, name: CROPS[k].name, count: n, desc: CROPS[k].desc });
   });
   (Object.keys(CROPS) as CropKey[]).forEach((k) => {
     const n = game.seeds[k] ?? 0;
@@ -96,21 +84,25 @@ function buildItems(game: GameState): BagItem[] {
         key: k,
         name: `${CROPS[k].name} Seeds`,
         count: n,
-        image: getCropIllustration(k),
         desc: `Plant in the Spirit Garden to grow ${CROPS[k].name}.`,
       });
   });
   RESOURCE_LIST.forEach((r) => {
     const n = game.resources?.[r.key] ?? 0;
     if (n > 0)
-      items.push({ kind: "material", key: r.key, name: r.name, count: n, image: getResourceIllustration(r.key, r.category), res: r });
+      items.push({ kind: "material", key: r.key, name: r.name, count: n, res: r });
   });
   SCROLL_RECIPES.forEach((s) => {
     const n = game.scrolls?.[s.key] ?? 0;
-    if (n > 0) items.push({ kind: "scroll", key: s.key, name: s.name, count: n, image: getScrollIllustration(s.key), def: s });
+    if (n > 0) items.push({ kind: "scroll", key: s.key, name: s.name, count: n, def: s });
   });
   return items;
 }
+
+/** ItemIcon kind/key for a bag entry (art resolves through itemIllustrations.ts). */
+const iconKind = (it: BagItem): ItemKind =>
+  it.kind === "herb" ? "crop" : it.kind === "material" ? "resource" : it.kind;
+const iconKey = (it: BagItem): string => (it.kind === "gear" ? it.gear.slot : it.key);
 
 const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: JumpTarget; sub: string; cta: string }> = {
   Ore: { text: "Mined at the Spirit Vein in your Sect.", tab: "sect", sub: "gather", cta: "Go to the mines" },
@@ -387,30 +379,19 @@ export const BagTab: React.FC<BagTabProps> = ({
                   aria-label={`${it.name}${it.count > 1 ? `, ${it.count}` : ""}${isWorn ? ", equipped" : ""}`}
                   className="pressable block w-full text-center"
                 >
-                  <span
-                    className={cx(
-                      "relative block aspect-square overflow-hidden rounded-lg border bg-paper-4",
-                      !edge && "border-ink-2/25"
-                    )}
-                    style={edge ? { borderColor: edge, boxShadow: `inset 0 -3px 0 ${edge}` } : undefined}
-                  >
-                    <DaoImg
-                      src={it.image}
-                      alt=""
-                      style={it.kind === "pill" ? { filter: it.filter } : undefined}
-                      className={cx("h-full w-full object-cover", it.kind === "seed" && "scale-75 rounded-full opacity-90")}
-                    />
-                    {it.count > 1 && (
-                      <span className="absolute bottom-0.5 right-0.5 rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink">
-                        {it.count}
-                      </span>
-                    )}
-                    {isWorn && (
-                      <span className="font-seal absolute left-0.5 top-0.5 grid h-4 w-4 place-items-center rounded-[3px] bg-vermilion text-[11px] leading-none text-white">
-                        裝
-                      </span>
-                    )}
-                  </span>
+                  <ItemIcon
+                    kind={iconKind(it)}
+                    itemKey={iconKey(it)}
+                    edgeColor={edge}
+                    count={it.count}
+                    marker={
+                      isWorn ? (
+                        <span className="font-seal grid h-4 w-4 place-items-center rounded-[3px] bg-vermilion text-[11px] leading-none text-white">
+                          裝
+                        </span>
+                      ) : undefined
+                    }
+                  />
                   <span className="mt-1 block truncate text-[10.5px] font-medium leading-tight text-ink-2">{it.name}</span>
                 </button>
               </li>
@@ -427,11 +408,11 @@ export const BagTab: React.FC<BagTabProps> = ({
         subtitle={sheetItem ? kindLabel(sheetItem) : undefined}
         leading={
           sheetItem ? (
-            <DaoImg
-              src={sheetItem.image}
-              alt=""
-              style={sheetItem.kind === "pill" ? { filter: sheetItem.filter } : undefined}
-              className="h-12 w-12 shrink-0 rounded-lg border-[1.5px] object-cover"
+            <ItemIcon
+              kind={iconKind(sheetItem)}
+              itemKey={iconKey(sheetItem)}
+              size={48}
+              edgeColor={sheetItem.kind === "gear" ? rarityColor(sheetItem.gear) : undefined}
             />
           ) : undefined
         }

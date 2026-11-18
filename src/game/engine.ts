@@ -464,9 +464,7 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
 export function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {
   if (amount <= 0) return;
   const origin = captureRewardOrigin();
-  if (delayMs <= 0) {
-    emitRewardBurst(kind, amount, undefined, origin);
-    return;
-  }
-  window.setTimeout(() => emitRewardBurst(kind, amount, undefined, origin), delayMs);
+  // Always async: this is often called inside a setGame updater, which React may run
+  // during render; emitting synchronously would set RewardFlyOverlay state mid-render.
+  window.setTimeout(() => emitRewardBurst(kind, amount, undefined, origin), Math.max(0, delayMs));
 }

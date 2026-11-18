@@ -146,7 +146,15 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
   const keystones = DAO_KEYSTONES.filter((ks) => totalRanks >= ks.reqRanks).length;
   return (
     <div className="space-y-4">
-      <Panel animate>
+      <Panel padding="sm" animate>
+        <SkillTreeCanvas
+          skills={game.skills}
+          allSkills={DAO_SKILLS}
+          insightPoints={game.insightPoints}
+          onUpgradeSkill={onUpgradeSkill}
+        />
+      </Panel>
+      <Panel>
         <ScrollHeader title="Dao Insight" />
         <div className="grid grid-cols-3 gap-1.5">
           <StatTile label="Insight" value={game.insightPoints} tone="jade" />
@@ -166,14 +174,6 @@ const SkillsTab: React.FC<CharacterViewProps> = ({ game, onUpgradeSkill, onRefin
         >
           Refine +1 Insight · {refineCost.toLocaleString()} stones
         </Button>
-      </Panel>
-      <Panel padding="sm">
-        <SkillTreeCanvas
-          skills={game.skills}
-          allSkills={DAO_SKILLS}
-          insightPoints={game.insightPoints}
-          onUpgradeSkill={onUpgradeSkill}
-        />
       </Panel>
       <Panel>
         <ScrollHeader title="Keystones" meta={`${totalRanks} ranks invested`} />

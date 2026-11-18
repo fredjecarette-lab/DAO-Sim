@@ -291,6 +291,8 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       "Breakthroughs award Dao Insight. Spend Insight on permanent passives across Qi, Guile, Martial, and Craft branches.",
     nav: { tab: "character", sub: "skills" },
     targets: [
+      { id: "skill-learn", hint: "Tap Learn to inscribe this constellation." },
+      { id: "skill-node-available", hint: "Tap the glowing constellation node." },
       { id: "skill-tree", hint: "Tap a glowing constellation node, then tap Learn." },
     ],
     grant: (g) => new Gift(g).insight(1).done(),

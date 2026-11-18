@@ -14,6 +14,8 @@
  *  Sheet         bottom sheet dialog (detail views, pickers, menus)
  *  FullScreenPage full-screen paper page with lacquer header (Journal)
  *  InkIcon       ink-brush icon set
+ *  ItemIcon      item tile: real illustration via itemIllustrations.ts, or a parchment
+ *                glyph placeholder in the same frame; optional rarity edge, count, marker
  */
 export { Panel } from "./Panel";
 export type { PanelProps } from "./Panel";
@@ -31,6 +33,9 @@ export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
+/** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */
+export { ItemIcon, resolveItemArt } from "./ItemIcon";
+export type { ItemKind } from "./ItemIcon";
 export type { InkIconName } from "./InkIcons";
 export { cx } from "./cx";
 

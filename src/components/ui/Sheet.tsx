@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
@@ -48,7 +49,8 @@ export const Sheet: React.FC<SheetProps> = ({
 }) => {
   useEscape(open, onClose);
   const titleId = useRef(`sheet-${Math.random().toString(36).slice(2, 8)}`).current;
-  return (
+  // Portalled to <body> so it always sits above the shell (main is its own stacking context).
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -112,7 +114,8 @@ export const Sheet: React.FC<SheetProps> = ({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 
@@ -145,7 +148,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   bodyRef,
 }) => {
   useEscape(open, onClose);
-  return (
+  return createPortal(
     <AnimatePresence>
     {open && (
     <motion.div
@@ -205,6 +208,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
       </div>
     </motion.div>
     )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

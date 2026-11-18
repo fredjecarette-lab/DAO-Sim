@@ -485,13 +485,13 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
     title: "Grand Cauldron Overseer",
   },
   artifact_forge: {
-    tierS: ["ruoxi", "qinlie", "fengling"],
-    tierA: ["hanjue", "qingcheng"],
+    tierS: ["ruoxi", "yanfeiyan", "fengling"],
+    tierA: ["tieshan", "qingcheng"],
     title: "Crimson Anvil Warden",
   },
   scripture_tower: {
     tierS: ["qingxue", "lengshuang"],
-    tierA: ["shenlian", "qingcheng", "hanjue"],
+    tierA: ["shenlian", "qingcheng", "xiewuyou"],
     title: "Scripture Vault Archivist",
   },
   martial_arena: {

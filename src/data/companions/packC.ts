@@ -958,7 +958,7 @@ const meiying: CompanionStoryPack = {
         title: "I. Fox-Fire and Tea",
         chapterTheme: "arrival",
         storyPrompt:
-          "Mei Ying is bored, which is dangerous. She has already convinced three outer disciples that the Scripture Tower is haunted. Distract her properly: Shadow-Fox Ink for her illusion talismans and Moonlight Pearls for her lanterns, and an evening of letting her try — and fail — to fool you.",
+          "Mei Ying is bored, which is dangerous. She has already convinced three outer disciples that the Scripture Tower is haunted. Distract her properly: Spirit Ink for her illusion talismans and Moonlight Pearls for her lanterns, and an evening of letting her try — and fail — to fool you.",
         completionReply:
           "*Her fortieth illusion of the night collapses when you hand the real her a cup of tea without looking up.* *She takes it with a growl.* \"You're unbearable.\" *She drinks.* \"The tea is perfect. That's unbearable too.\" *She curls up on the cushion beside you, tail over your knee, the real one, and doesn't seem to notice she's done it.*",
         innerThought: "I've stopped casting illusions around him and started casting them for him. That's a terrible sign.",
@@ -1188,7 +1188,7 @@ const shuyao: CompanionStoryPack = {
         title: "I. The Soul-Lantern Hall",
         chapterTheme: "arrival",
         storyPrompt:
-          "Shu Yao begins rebuilding a soul-lantern hall beneath the Scripture Tower for Cloudpeak's forgotten dead. Bring Ghost Willow for the frames and Shadow-Fox Ink for the names, and sit with her while she paints them — she says the dead come faster when someone living is listening.",
+          "Shu Yao begins rebuilding a soul-lantern hall beneath the Scripture Tower for Cloudpeak's forgotten dead. Bring Ghost Willow for the frames and Spirit Ink for the names, and sit with her while she paints them — she says the dead come faster when someone living is listening.",
         completionReply:
           "*Lantern after lantern blooms silver in the dark hall. She pauses over one that refuses to light.* \"This one has no name left anywhere. Not even in Heaven's books.\" *She looks at you strangely.* \"There is a great deal of that around Cloudpeak, Sovereign. As though someone erased a whole sect.\" *She lights it anyway, with her own breath.*",
         innerThought: "Some of these dead are very, very old. Some of them seem to know him.",
@@ -1614,7 +1614,7 @@ const yemo: CompanionStoryPack = {
         title: "I. An Audience Worth Her Time",
         chapterTheme: "arrival",
         storyPrompt:
-          "Ye Mo does not grant second audiences to the boring. Bring a tribute that is not gold — Moonlight Pearls and Shadow-Fox Ink, enough to rewrite her court's spy ciphers — and spend a night at her chessboard, where she intends to learn exactly how dangerous you are.",
+          "Ye Mo does not grant second audiences to the boring. Bring a tribute that is not gold — Moonlight Pearls and Spirit Ink, enough to rewrite her court's spy ciphers — and spend a night at her chessboard, where she intends to learn exactly how dangerous you are.",
         completionReply:
           "*Three games. She wins the first, you win the second, the third she knocks off the board with one gilded nail before either of you can finish.* \"No. We'll leave that one undecided. It's been nine hundred years since I had an undecided game.\" *She marks something on a small ivory tablet.* \"One.\"",
         innerThought: "He lost the first on purpose and made sure I'd notice. Then he won the second honestly. Delicious.",
@@ -2068,7 +2068,7 @@ const qingmo: CompanionStoryPack = {
         title: "I. Primary Sources",
         chapterTheme: "arrival",
         storyPrompt:
-          "Qing Mo wants to record Cloudpeak's history properly, from the ruins up, and she wants witnesses. Bring Shadow-Fox Ink and Resin-Pine Amber for archival seals, and spend long nights in the east wing being interrogated by a woman who footnotes your every answer.",
+          "Qing Mo wants to record Cloudpeak's history properly, from the ruins up, and she wants witnesses. Bring Spirit Ink and Resin-Pine Amber for archival seals, and spend long nights in the east wing being interrogated by a woman who footnotes your every answer.",
         completionReply:
           "*Three hundred pages. She lays down her brush at dawn and reads back the last line: 'The Sect Master's account of the ruins is detailed beyond what any reborn mortal could know.'* *She looks at you over the page.* \"I've written that you are lying. The ink keeps changing it to 'remembering'. I find that... unbearably interesting.\"",
         innerThought: "He answers every question I ask, and none of the ones I'm afraid to. Fair.",

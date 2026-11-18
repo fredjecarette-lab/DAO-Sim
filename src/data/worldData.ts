@@ -55,7 +55,7 @@ const BASE_CITIES: CityDef[] = [
         id: "qm_ink",
         kind: "resource",
         itemKey: "spirit_ink",
-        name: "Shadow-Fox Ink",
+        name: "Spirit Ink",
         qty: 3,
         costStones: 28,
         desc: "Condensed talisman ink for combat wards.",

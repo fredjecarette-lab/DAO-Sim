@@ -146,7 +146,7 @@ const GROVE_ECOLOGY_LORE: Record<
   grove_mist_den: {
     habitat: "Whispering Bamboo Hollow · Lower Cloudpeak Mist-Veins",
     ecology:
-      "Born where moonlit spirit-fog pools around century-old iron-bamboo roots, the Nine-Tail Ironclaw Fox weaves mirrored illusions to disorient trespassers before raking their meridians with metallic claws.",
+      "Born where moonlit spirit-fog pools around century-old iron-bamboo roots, the Ironclaw Mist Fox weaves mirrored illusions to disorient trespassers before raking their meridians with metallic claws.",
     weakness: "Metal & Fire Techniques · Crisp Bell-Sound Dispersion",
     combatTraits: [
       "Mirage Double-Strike (evades sluggish openings)",

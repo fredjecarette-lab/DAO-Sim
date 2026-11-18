@@ -635,7 +635,7 @@ export function useSectActions(
           log: appendLog(
             prev.log,
             prev.day,
-            `Bestowed Dao-Heart Manual on ${target.name} (+1 Level, +6 Affection, +5 Trust).`
+            `Bestowed Dao-Heart Cultivation Manual on ${target.name} (+1 Level, +6 Affection, +5 Trust).`
           ),
         };
       }

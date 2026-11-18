@@ -20,18 +20,18 @@ const BASE_CITIES: CityDef[] = [
   {
     id: "qingyun_market",
     name: "Qingyun Border Market",
-    subtitle: "Outer Province Trade Crossroads · Herb & Bamboo Hub",
+    subtitle: "Border Crossroads below Cloudpeak · Herbs, Bamboo & Rumors",
     travelSec: 12,
     minGateLevel: 0,
     accentColor: "#1b7a58",
-    desc: "Lantern-strung market stalls at the foot of Cloudpeak Mountain where wandering cultivators barter herbs, beast hides, and borderland rumors.",
+    desc: "Lantern-strung stalls at the foot of Cloudpeak Ridge, where wandering cultivators trade herbs, beast hides and gossip. Every tea house here has a theory about the gentle young master who rebuilt the ruins on the ridge.",
     exclusiveRecipeId: "qingyun_jade_fan",
     exclusiveRecipeCost: 55,
     exclusiveTechniqueId: "qingyun_cloud_step",
     exclusiveTechniqueCost: 75,
-    merchantName: "Old Peddler Lin",
+    merchantName: "Old Peddler Gao",
     merchantGreeting:
-      "Fresh herbs from the foothills, quartz chips, and talisman ink—every coin spent keeps a blade sharp!",
+      "Foothill herbs, quartz chips, talisman ink! Buy from old Gao, young master. Your sect's coin spends the same as anyone's, whatever they say about the ridge.",
     merchantStock: [
       {
         id: "qm_grass",
@@ -85,10 +85,10 @@ const BASE_CITIES: CityDef[] = [
         name: "Scoutmaster Shen",
         title: "Retired Border Pathfinder",
         greeting:
-          "Heading into the Nine Provinces, young elder? Don't walk into a realm blind—pack pills and forge real steel first.",
-        lore: "Qingyun Market once paid half its taxes to Azure Mist Valley until Lin Feng fenced off the upper lotus springs for his private retinue.",
+          "Heading out into the Nine Provinces, young master? Don't walk into a domain blind. Pack pills, forge real steel, and remember that the 'heroes' out there are luckier than they are good.",
+        lore: "Qingyun once paid half its taxes to Azure Mist. Then Lin Feng came home with that ring of his, fenced off the upper lotus springs for his followers, and called it destiny.",
         rumor:
-          "Rumor from Azure Mist: Lin Feng relies on an arrogant vanguard formation. A Shield Talisman or sharp footwork breaks his outer blockade easily.",
+          "Rumor from Azure Mist: Lin Feng never fights his own vanguard battles. He waits for his ring to whisper the perfect moment. A Shield Talisman takes the first blow, and then the moment is yours.",
         rumorRealmId: "azure_mist_valley",
         quest: {
           id: "sq_qingyun_lanterns",
@@ -100,17 +100,17 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 1,
           rewardRenown: 8,
           completionLine:
-            "\"Steady work! Take these Spirit Stones and an insight slip I rescued from an old ruin.\"",
+            "\"Steady work! Take these Spirit Stones, and an insight slip I found up in the old ruins. Funny, the handwriting looks a bit like yours.\"",
         },
       },
       {
         id: "npc_qingyun_chronicler",
-        name: "Tea-House Storyteller Su",
+        name: "Storyteller Wen",
         title: "Nine Provinces Chronicler",
-        greeting: "A cup of mist-tea and a whisper of truth cost far less than a duel, cultivator.",
-        lore: "Every caravan from Crimson Lotus Gorge carries Blood Orchids wrapped in oiled silk so Demoness Chi Lian's scouts can track smugglers.",
+        greeting: "A cup of mist-tea and a true story, cultivator? The true ones cost extra. The ones about Cloudpeak's master cost the most, because nobody believes them.",
+        lore: "Ten thousand years ago a Sovereign founded a sect on that ridge, saw something in the sky nobody else could, and refused to bow to it. Heaven burned his sect and erased his name. Or so my grandmother told it. Nobody else remembers the story at all.",
         rumor:
-          "Whisper: Elder Zhou's mutineers in Crimson Lotus Gorge fight with poisoned crossbows. Bring a Qi Pill before confronting them.",
+          "Whisper from the Gorge: a wanderer named Chu Tianming fell off a cliff into Demoness Chi Lian's hot springs and climbed out with a forbidden manual. His admirers fight with poisoned hairpins. Bring a Qi Pill.",
         rumorRealmId: "crimson_lotus_gorge",
       },
     ],
@@ -118,18 +118,18 @@ const BASE_CITIES: CityDef[] = [
   {
     id: "jade_harbor",
     name: "Jade Metropolis Harbor",
-    subtitle: "Grand Canal Caravan Port · Forging & Ore Guild",
+    subtitle: "Grand Canal Port · Ore Guilds & Auction Spires",
     travelSec: 18,
     minGateLevel: 1,
     accentColor: "#a46a10",
-    desc: "Bustling river-port of gilded merchant barges, swordsmith halls, and auction spires where rare northern ores change hands daily.",
+    desc: "A river port of gilded barges, swordsmith halls and auction spires below the Jade Merchant Metropolis. Lately every auction ends the same way: a shabby young master walks out with the one lot everyone else ignored.",
     exclusiveRecipeId: "harbor_gilded_saber",
     exclusiveRecipeCost: 140,
     exclusiveTechniqueId: "golden_abacus_sutra",
     exclusiveTechniqueCost: 185,
     merchantName: "Guild Factor Qiao",
     merchantGreeting:
-      "Cold Iron from the north, Starsteel shavings, and ironwood timber—name your weight in Spirit Stones!",
+      "Cold Iron from the north, Starsteel shavings, ironwood timber. Name your weight in Spirit Stones. And no, I won't sell you a rusted pot. Not after last month.",
     merchantStock: [
       {
         id: "jh_cold_iron",
@@ -183,10 +183,10 @@ const BASE_CITIES: CityDef[] = [
         name: "Quartermaster Pei",
         title: "Canal Guild Inspector",
         greeting:
-          "Magistrate Wei's tax barges have been bleeding honest merchants dry. Every swordsmith on the quay curses his seal.",
+          "Half the quay curses Fang Yi's name, and the other half wants to be him. Three coppers for a rusted pot, and it turns out to be a Heaven-grade cauldron. Again.",
         lore: "Jade Harbor's auction houses fund half the flying-sword smiths between Cloudpeak and Frostveil.",
         rumor:
-          "Intel on Jade Merchant Metropolis: Wei keeps forged extortion ledgers inside his second-tier customs spire. Seizing them breaks his guards' morale.",
+          "Intel on the Metropolis: Fang Yi's heavenly eye can see a treasure through rust, but not a trap through silk. Heiress Zhao Linyu's caravan guards follow him everywhere. Break their formation and he is only a boy with good eyes.",
         rumorRealmId: "jade_merchant_city",
         quest: {
           id: "sq_harbor_escort",
@@ -198,17 +198,17 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 1,
           rewardInfluence: 14,
           completionLine:
-            "\"The Harbor Guild won't forget this favor! Here is your fee and our seal of Influence.\"",
+            "\"The Harbor Guild won't forget this. Here is your fee, and our seal. They say Cloudpeak's master is soft. I'll tell them otherwise.\"",
         },
       },
       {
         id: "npc_harbor_smith",
         name: "Master Forger Iron-Hand",
         title: "Traveling Guild Armorer",
-        greeting: "A dull blade kills its wielder faster than a strong rival. Temper your weapon before marching!",
-        lore: "Many disciples chase higher realms while wearing Tier 1 rags—then wonder why realm guardians smash their ribs in two strikes.",
+        greeting: "A dull blade kills its wielder faster than any rival. Temper your weapon before you march, whatever the star-readers promise you.",
+        lore: "Every era the sky picks a few young men to be lucky. The rest of us have to forge. I have outlived four 'chosen heroes' by keeping my steel honest.",
         rumor:
-          "Rumor from Ashen Blade Wastes: Duke Lie's chariots boast thick iron plating. Bring Tier 3 forged weapons or Lightning Scrolls.",
+          "Rumor from the Ashen Blade Wastes: the war-god Duan Lie broke his slave chains with his bare hands, and his legions wear iron plate. Bring Tier 3 forged weapons or Lightning Scrolls.",
         rumorRealmId: "ashen_blade_wastes",
       },
     ],
@@ -216,18 +216,18 @@ const BASE_CITIES: CityDef[] = [
   {
     id: "cinnabar_valley",
     name: "Cinnabar Pill Valley",
-    subtitle: "Steaming Cauldron Ravine · Rare Herbs & Elixirs",
+    subtitle: "Steaming Cauldron Ravine · Herbs, Elixirs & Old Grudges",
     travelSec: 22,
     minGateLevel: 2,
     accentColor: "#9e2433",
-    desc: "An aromatic canyon warmed by geothermal pill-fires where apothecaries trade Jade Lotuses, Blood Orchids, and secret furnace sutras.",
+    desc: "An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom they expelled and then kept buying from.",
     exclusiveRecipeId: "cinnabar_pill_censer",
     exclusiveRecipeCost: 260,
     exclusiveTechniqueId: "vermilion_cauldron_sutra",
     exclusiveTechniqueCost: 340,
     merchantName: "Apothecary Wan",
     merchantGreeting:
-      "True alchemy marries patience with fearless flame. Care for mature lotuses or a Breakthrough Elixir?",
+      "True alchemy marries patience with fearless flame. Mature lotuses? A Breakthrough Elixir? Not a heaven-sent cauldron, I'm afraid. Those only fall on certain young men.",
     merchantStock: [
       {
         id: "cv_lotus",
@@ -281,10 +281,10 @@ const BASE_CITIES: CityDef[] = [
         name: "Elder Vermilion",
         title: "Valley Furnace Keeper",
         greeting:
-          "Emerald Bamboo Sanctuary's springs have turned bitter under Poison Lord Gu. Even our valley feels the taint.",
-        lore: "Matron Xuan Ji once studied side by side with Cinnabar Valley's founders before establishing her bamboo sanctuary.",
+          "The Emerald Bamboo Sanctuary's springs are turning bitter, and the Alliance blames demons. I blame that boy Mu Qingyang's cauldron. It drinks whatever it stands on.",
+        lore: "Matron Xuan Ji studied beside this valley's founders two centuries ago, before she married and founded her bamboo sanctuary. She still sends us her best lotuses every spring.",
         rumor:
-          "Apothecary secret: Poison Lord Gu's blight cauldron can be purged mid-campaign if you carry a Jade Breakthrough Elixir or high Flame skill.",
+          "Apothecary secret: Mu Qingyang's heavenly cauldron refines by itself, so it never learned to cool. Carry a Jade Breakthrough Elixir or a strong flame skill, and it will choke on its own fire.",
         rumorRealmId: "emerald_bamboo_sanctuary",
         quest: {
           id: "sq_cinnabar_elixir",
@@ -297,37 +297,37 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 2,
           rewardResources: { dragon_scale: 2 },
           completionLine:
-            "\"Just in time! Take these Crimson Wyrm Scales from our deep storage and two Dao Insight slips.\"",
+            "\"Just in time! Take these Crimson Wyrm Scales from deep storage, and two Dao Insight slips. Give Shen Lian our regards. Or don't.\"",
         },
       },
       {
         id: "npc_cinnabar_courier",
-        name: "Courier Bai",
+        name: "Courier Tuo",
         title: "Snow-Pass Messenger",
         greeting:
-          "Crossing Frostveil's glaciers takes more than bravery—your meridians freeze if your technique mastery is shallow.",
-        lore: "Queen Leng Shuang rewards allies who break sieges swiftly without harming Frostveil's spirit veins.",
+          "Crossing Frostveil's glaciers takes more than courage. Your meridians freeze if your technique mastery is shallow. Ask me how I know.",
+        lore: "Queen Leng Shuang killed three treacherous uncles to keep her throne. She rewards allies who keep their word, and buries the ones who don't.",
         rumor:
-          "Frostveil tip: Star Sovereign Mo's barrier weakens drastically if you disable his outer relay pylons first.",
+          "Frostveil tip: Qin Haoran, the 'destined consort,' duels only by the star-readers' timetable. Break his noble backers' relay pylons first and the stars will have nothing to say.",
         rumorRealmId: "frostveil_domain",
       },
     ],
   },
   {
     id: "starfall_citadel",
-    name: "Starfall Astral Citadel",
-    subtitle: "High-Realm Floating Observatory · Sovereign Relics",
+    name: "Starfall Citadel",
+    subtitle: "Floating Observatory Market · High-Realm Relics",
     travelSec: 28,
     minGateLevel: 3,
     accentColor: "#593b8b",
-    desc: "Floating marble terraces suspended above meteoric clouds where Nascent Soul elders trade Starsteel, Wyrm Scales, Void Essence, and forbidden manuals.",
+    desc: "Marble terraces floating above meteoric clouds, in the shadow of the Upper Realm. Old cultivators trade Starsteel, Wyrm Scales, Void Essence and forbidden manuals here, and speak of the Upper Tribunal only in whispers.",
     exclusiveRecipeId: "starfall_astral_mantle",
     exclusiveRecipeCost: 520,
     exclusiveTechniqueId: "astral_void_mirror",
     exclusiveTechniqueCost: 680,
-    merchantName: "Star-Steward Mo",
+    merchantName: "Star-Steward Qiu",
     merchantGreeting:
-      "Only high-realm materials pass through this observatory. Inspect the star-forged crates at your leisure.",
+      "Only high-realm materials pass through this observatory. Inspect the crates at your leisure. The stars have been restless since your sect rose, master of Cloudpeak. Business has never been better.",
     merchantStock: [
       {
         id: "sc_starsteel",
@@ -381,10 +381,10 @@ const BASE_CITIES: CityDef[] = [
         name: "Astronomer Yue",
         title: "Celestial Astrolabe Keeper",
         greeting:
-          "The stars above Starfall Celestial Court flicker erratically—Star-Lord Xuan's stolen halo strains heaven itself.",
-        lore: "Upper Realm decrees used to flow cleanly until Patriarch Cang's tribunal began hoarding tribulation pills for his own lineage.",
+          "The stars above the Starfall Celestial Court have been flickering. The Grand Astrologer says it means nothing. The Grand Astrologer always says that.",
+        lore: "The Upper Tribunal judges the Nine Provinces from its floating Citadel. Patriarch Cang has led it for longer than any cultivator should live, and his lineage never seems to fail a tribulation.",
         rumor:
-          "Starfall omen: Do not march on the Upper Citadel or Eclipse Abyss without Tier 4+ gear and full talismans—their vanguard traps crush unprepared squads.",
+          "Starfall omen: the Grand Astrologer keeps Saintess Xing Lan locked in her observatory, and his mandate charts guard the Court. Do not march on Starfall, the Citadel or the Eclipse without Tier 4+ gear and full talismans.",
         rumorRealmId: "starfall_celestial_court",
         quest: {
           id: "sq_starfall_astrolabe",
@@ -396,7 +396,7 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 2,
           rewardResources: { heaven_jade: 2, void_essence: 1 },
           completionLine:
-            "\"The mirror shines cleanly once more. Accept this Nine-Heavens Jade and Void Essence.\"",
+            "\"The mirror shines again. Accept this Nine-Heavens Jade and Void Essence. Strange, though. It reflects everyone's fate thread except yours.\"",
         },
       },
       {
@@ -404,10 +404,10 @@ const BASE_CITIES: CityDef[] = [
         name: "Envoy Fei",
         title: "Velvet Abyss Defector",
         greeting:
-          "Empress Ye Mo rules with silk and venom, yet even she detests Cardinal Yin's sloppy coup.",
-        lore: "Crimson Eclipse Abyss and Velvet Abyss Citadel once signed a non-aggression pact written in wyrm blood.",
+          "Empress Ye Mo rules the Velvet Abyss with silk and venom. Now a young hero with demon blood wants her throne, and someone in the Upper Realm keeps clearing his road.",
+        lore: "Cardinal Yin is the Tribunal's enforcer. He smiles, writes beautiful letters, and the people he writes them to tend to have accidents.",
         rumor:
-          "Abyssal counsel: Disarming Cardinal Yin's blood altars in Stage 2 drops his duel strength by nearly a quarter.",
+          "Abyssal counsel: Ye Xuan fights on blood altars his patron built for him. Break the altars in Stage 2 and the hero's demon blood turns sluggish.",
         rumorRealmId: "velvet_abyss_citadel",
       },
     ],
@@ -557,12 +557,79 @@ export function evaluateCampaignPrep(
   };
 }
 
+/** Per-domain campaign narration: each domain's Son of Destiny (or Heaven's agent) and ruler, per the story bible. */
+const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: string; s2: string }> = {
+  azure_mist_valley: {
+    s1Sub: "The Sealed Lotus Springs",
+    s1: "Mist pools in the valley mouth. Lin Feng's followers have roped off the lotus springs and post sentries in borrowed Azure Peak robes, each certain their master is the hero of this story. Somewhere ahead, an old voice in a ring is already whispering advice.",
+    s2Sub: "Fairy Yun Xi's Terrace",
+    s2: "On the upper terrace, Lin Feng has drawn the springs' spirit array into a single basin to feed his breakthrough, and Fairy Yun Xi cannot bring herself to strike the boy she raised. To Fate Sight his thread blazes gold. One move now decides how much of that luck is left when you face him.",
+  },
+  crimson_lotus_gorge: {
+    s1Sub: "Peach Blossoms in the Red Mist",
+    s1: "Peach blossoms drift through the Gorge's red mist where no peach tree grows. Chu Tianming's admirers guard the cliff paths with hairpin-darts and wounded pride, each convinced she alone has his heart.",
+    s2Sub: "The Hot-Spring Palace",
+    s2: "Steam rolls from Demoness Chi Lian's spring palace. Chu Tianming waits in her courtyard for the scene the Script promised him, the one where the demoness is tamed. Chi Lian, lounging on her balcony, looks considerably less tamed than advertised, and watches to see what you will do.",
+  },
+  jade_merchant_city: {
+    s1Sub: "The Auction Quarter",
+    s1: "Lanterns sway over the auction quarter. Heiress Zhao Linyu's caravan spears guard every hall Fang Yi has bid in this month, and appraisers whisper that the trash young master has never once picked the wrong lot.",
+    s2Sub: "Below Princess Feng Zhi's Spire",
+    s2: "In the Grand Auction Hall, Fang Yi's heavenly eye has found the city's treasury itself, and he means to buy it out from under Princess Feng Zhi with luck alone. The exiled princess watches from her spire, calculating. One move before the final lot changes everything.",
+  },
+  emerald_bamboo_sanctuary: {
+    s1Sub: "The Bitter Springs",
+    s1: "The bamboo groves are yellowing at the roots. Righteous Alliance disciples guard the paths, hailing Mu Qingyang as the Sanctuary's savior, and refuse to notice that the springs go bitter wherever his cauldron has stood.",
+    s2Sub: "Matron Xuan Ji's Pill Gardens",
+    s2: "Deep in the Sanctuary, Mu Qingyang's heaven-sent cauldron squats over the oldest spring, drinking it dry to refine pills that make him famous. Matron Xuan Ji stands among her dying gardens with Xiu Yin's formation flute in her hand, out of patience.",
+  },
+  frostveil_domain: {
+    s1Sub: "The Star-Readers' Pylons",
+    s1: "Blue relay pylons hum across the glacier, carrying the star-readers' proclamation to every hall in Frostveil: Qin Haoran is the Snow Queen's destined consort. The nobles who backed him guard the passes.",
+    s2Sub: "The Ice Citadel's Dueling Floor",
+    s2: "Qin Haoran waits on the frozen dueling floor in a wedding robe, as the prophecy instructed. Queen Leng Shuang watches from her throne with the face of a woman who killed three uncles for less. The stars have scheduled a duel. They did not schedule you.",
+  },
+  ashen_blade_wastes: {
+    s1Sub: "The Black-Sand Front",
+    s1: "War drums roll across black sand. Duan Lie's freed slave-legions hold the passes, chanting the name of a war-god who has only just remembered he was one.",
+    s2Sub: "Before War-Queen Feng Ling's Fortress",
+    s2: "Duan Lie has ringed War-Queen Feng Ling's volcanic fortress with siege fire, sure that the Script has promised him her surrender. Twelve mercenary banners hang from her walls. Feng Ling has never surrendered anything, and she is waiting to see if you are worth standing beside.",
+  },
+  velvet_abyss_citadel: {
+    s1Sub: "The Violet Mist",
+    s1: "Violet mist coils between obsidian towers. Ye Xuan's rebels hold the outer gates under Righteous Alliance banners, armed far better than any rebel should be. Someone above the clouds has been paying for this hero.",
+    s2Sub: "The Obsidian Throne",
+    s2: "Ye Xuan's demon blood burns on altars built by his patron, and his blade is at the throne-room door. Inside, Empress Ye Mo has not even risen from her seat. Twelve centuries of rule have taught her that heroes come and go. She is curious which kind you are.",
+  },
+  immortal_citadel: {
+    s1Sub: "The Cloud Stair",
+    s1: "The white-jade stair to the Upper Realm is lined with Tribunal enforcers in silver masks. Every step is inscribed with a verdict passed against some sect of the Nine Provinces. Several mention Cloudpeak.",
+    s2Sub: "The Tribunal Hall",
+    s2: "In the Tribunal Hall, the Saint-Son Jiang Wuya sits beneath Patriarch Cang's empty chair, radiant with the favor of Heaven. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to walk into this room uninvited.",
+  },
+  starfall_celestial_court: {
+    s1Sub: "The Mandate Charts",
+    s1: "Silver astrolabes turn in the void. The Grand Astrologer's star-guards patrol the charts that tell the Court what Heaven wants, and none of them has ever read the charts themselves.",
+    s2Sub: "Saintess Xing Lan's Observatory",
+    s2: "Grand Astrologer Heng has sealed the observatory, with Saintess Xing Lan inside it, 'for her protection.' Through the glass she watches you approach, and for the first time in five hundred years, she does not know what happens next. She seems to like it.",
+  },
+  crimson_eclipse_abyss: {
+    s1Sub: "The Edge of the Scar",
+    s1: "The sky ends in a scarlet wound. Pale warriors with borrowed faces stand along its edge. Some of those faces you have seen before. They do not bleed, and they do not speak, except to call you villain.",
+    s2Sub: "Matriarch Chi Yue's Scarlet Palace",
+    s2: "The Echo Legion beats against Matriarch Chi Yue's palace walls like a tide that does not tire. Chi Yue sits on her throne with a cup of red wine, watching. She tore this sky open thirty thousand years ago, some say. She would like to see what you tear.",
+  },
+};
+
 export function getCampaignStages(target: RealmTarget): [CampaignStageDef, CampaignStageDef] {
+  const flavor = CAMPAIGN_STAGE_FLAVOR[target.id];
   const stage1: CampaignStageDef = {
     stageNum: 1,
     title: `Stage 1 · ${target.name} Perimeter`,
-    subtitle: "Vanguard Checkpoint & Reconnaissance",
-    narrative: `Your banner reaches the borders of ${target.name}. ${target.enemyName}'s forward sentries guard the spirit-gate pass while captive valley scouts signal from the ridge.`,
+    subtitle: flavor?.s1Sub ?? "Vanguard Checkpoint & Reconnaissance",
+    narrative:
+      flavor?.s1 ??
+      `Your banner reaches the borders of ${target.name}. ${target.enemyName}'s forward sentries guard the pass while ${target.rulerName}'s scouts signal from the ridge.`,
     choices: [
       {
         label: "Deploy Jade Shield & Breach Cleanly",
@@ -572,7 +639,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
         hpDeltaPct: 5,
         bossAtkWeakenPct: 10,
         bonusStones: Math.round(target.rewardStones * 0.12),
-        resultText: `Your Jade Bell ward shatters the sentries' volley cleanly, letting your vanguard seize supply caches along the pass.`,
+        resultText: `Your Jade Bell ward swallows the sentries' first volley whole, and your vanguard takes the supply caches along the pass.`,
       },
       {
         label: "Shadow-Flank with Cultivation Technique",
@@ -581,7 +648,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
         reqPowerRatio: 0.95,
         heroAtkBuffPct: 12,
         fame: 4,
-        resultText: `Moving like mist through the canyon ridge, you silence the lookouts before an alarm horn sounds.`,
+        resultText: `Moving like mist along the ridge, you silence the lookouts before an alarm horn sounds. They expected a villain to come at the front gate.`,
       },
       {
         label: "Storm the Frontier Gate Head-On",
@@ -599,8 +666,10 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
   const stage2: CampaignStageDef = {
     stageNum: 2,
     title: `Stage 2 · Approaching ${target.rulerName}'s Citadel`,
-    subtitle: "Inner Crisis & Tactical Edge",
-    narrative: `Deeper inside ${target.name}, ${target.enemyName} (${target.enemyTitle}) is draining spirit arrays to corner ${target.rulerName}. One decisive move before the throne room shapes the duel ahead.`,
+    subtitle: flavor?.s2Sub ?? "Inner Crisis & Tactical Edge",
+    narrative:
+      flavor?.s2 ??
+      `Deeper inside ${target.name}, ${target.enemyName} (${target.enemyTitle}) is draining spirit arrays to corner ${target.rulerName}. One decisive move before the final hall shapes the duel ahead.`,
     choices: [
       {
         label: "Unleash Nine-Lightning Scroll on Array Core",
@@ -609,7 +678,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
         reqScroll: "lightningScroll",
         bossHpDamagePct: 18,
         bossAtkWeakenPct: 12,
-        resultText: `Thunderbolts tear through ${target.enemyName}'s defensive formation, jolting him before the throne duel even begins!`,
+        resultText: `Thunderbolts tear through ${target.enemyName}'s defensive formation before the final duel even begins!`,
       },
       {
         label: "Share a Spirit Qi Pill with Wounded Scouts",
@@ -629,7 +698,7 @@ export function getCampaignStages(target: RealmTarget): [CampaignStageDef, Campa
         bossHpDamagePct: 8,
         bonusStones: Math.round(target.rewardStones * 0.18),
         dread: 5,
-        resultText: `You torch the rival supply wagons outside the citadel gate, seizing their war chest before kicking open the throne doors.`,
+        resultText: `You torch the enemy supply wagons outside the gate and seize their war chest before the final doors open.`,
       },
     ],
   };
@@ -654,7 +723,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         name: "Fresh Spirit Grass",
         qty: 4,
         costStones: 24,
-        desc: "Dew-soaked blades cut straight from Yun Xi's mist terraces.",
+        desc: "Dew-soaked blades cut from Fairy Yun Xi's mist terraces.",
       },
       {
         id: "am_quartz",
@@ -671,9 +740,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_am_disciple",
         name: "Elder Sister Qing",
         title: "Valley Spring Keeper",
-        greeting: "Since you broke Lin Feng's blockade, the mountain mist smells sweeter by the day.",
-        lore: "Fairy Yun Xi insisted on setting aside one whole lotus terrace to supply Cloudpeak Sect.",
-        rumor: "Caravans heading south from Jade Metropolis say Magistrate Wei doubled his tariffs again.",
+        greeting: "Since Lin Feng's blockade broke, the springs run for everyone again. The Fairy still lights a lamp for the Lin siblings every evening.",
+        lore: "Fairy Yun Xi raised Lin Feng and Lin Yue after their clan cast them out. She set aside one whole lotus terrace for Cloudpeak. She says it is a debt.",
+        rumor: "Caravans from the Jade Metropolis say a 'trash young master' named Fang Yi keeps buying junk that turns into treasure.",
         quest: {
           id: "sq_realm_azure",
           npcName: "Elder Sister Qing",
@@ -683,7 +752,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
           rewardStones: 95,
           rewardInsight: 1,
           rewardRenown: 10,
-          completionLine: "\"The lotus waters flow cleanly again! Please accept this token of Azure Mist.\"",
+          completionLine: "\"The lotus water flows clean again! Please accept this token of Azure Mist, with the Fairy's thanks.\"",
         },
       },
     ],
@@ -719,11 +788,11 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
     npcs: [
       {
         id: "npc_clg_guard",
-        name: "Crimson Guard Captain Yan",
+        name: "Crimson Guard Captain Hong",
         title: "Hot-Spring Palace Sentinel",
-        greeting: "Lady Chi Lian has never smiled so warmly since Elder Zhou's mutiny was crushed.",
-        lore: "Deep beneath the hot springs lie veins of rich cinnabar that feed half the talisman scribes nearby.",
-        rumor: "Rumors whisper that Emerald Bamboo Sanctuary's springs have turned black with poison.",
+        greeting: "Lady Chi Lian hasn't laughed like that in a century. That wanderer Chu Tianming thought he was going to tame her. She's still telling the story.",
+        lore: "Deep beneath the hot springs lie cinnabar veins that feed half the talisman scribes in the south. Lady Chi Lian never speaks of her grandmother, and nobody asks twice.",
+        rumor: "Herb runners say the Emerald Bamboo Sanctuary's springs are going bitter wherever a certain heaven-blessed alchemist sets down his cauldron.",
       },
     ],
   },
@@ -760,9 +829,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_jmc_clerk",
         name: "Stewardess Ling",
         title: "Princess Feng Zhi's Chief Accountant",
-        greeting: "With Magistrate Wei gone, trade revenue across the Grand Canal has already doubled.",
-        lore: "Every caravan manifest in the city now carries Cloudpeak's wax seal beside Princess Feng Zhi's crest.",
-        rumor: "Northern merchants fear Star Sovereign Mo's siege around Frostveil Domain.",
+        greeting: "With Fang Yi's auctions broken, trade on the Grand Canal is honest again, or at least evenly crooked.",
+        lore: "Every manifest in the city now carries Cloudpeak's seal beside Princess Feng Zhi's crest. Heiress Zhao Linyu pretends not to mind.",
+        rumor: "Northern merchants say star-readers in Frostveil have named a wandering swordsman the Snow Queen's destined consort. The Queen has not been asked.",
       },
     ],
   },
@@ -773,7 +842,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
     gatherCycleSec: 15,
     primaryDrop: { key: "spirit_bamboo", qty: 2 },
     secondaryDrop: { kind: "herb", key: "lotus", qty: 1, chance: 0.55 },
-    merchantName: "Apothecary Pupil Chu",
+    merchantName: "Apothecary Pupil Tang",
     merchantStock: [
       {
         id: "ebs_lotus",
@@ -799,9 +868,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_ebs_elder",
         name: "Elder Herbalist Lu",
         title: "Purified Spring Caretaker",
-        greeting: "The bamboo shoots sing again in the morning wind thanks to your intervention.",
-        lore: "Matron Xuan Ji cultivates medicinal orchids and lotuses found nowhere else in the mortal realms.",
-        rumor: "Refugees from Ashen Blade Wastes speak of Duke Lie mobilizing molten siege engines.",
+        greeting: "The springs taste sweet again. The heaven-sent cauldron sits cold in the Matron's storehouse, and nobody misses it.",
+        lore: "Matron Xuan Ji has kept these springs since she was widowed. She grows orchids and lotuses found nowhere else in the Nine Provinces, and young Xiu Yin plays her formations among them.",
+        rumor: "Refugees from the Ashen Blade Wastes speak of Duan Lie, a slave-pit fighter who woke up remembering he was a god of war.",
       },
     ],
   },
@@ -836,11 +905,11 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
     npcs: [
       {
         id: "npc_fv_knight",
-        name: "Valkyrie Captain Xue",
+        name: "Snow Guard Captain Ruan",
         title: "Queen's Snow Guard",
-        greeting: "You stood firm against Star Sovereign Mo. Frostveil's spears honor strength above all.",
+        greeting: "You won the duel the stars wrote for someone else. Frostveil's spears honor strength above all prophecy.",
         lore: "Fallen meteorites embed themselves in the glacier spires every winter, birthing Astral Starsteel.",
-        rumor: "Whispers drift from Velvet Abyss Citadel—Cardinal Yin plots openly against Empress Ye Mo.",
+        rumor: "Whispers drift from the Velvet Abyss: a demon-blooded young hero means to overthrow Empress Ye Mo, and an Upper Realm cardinal is paying for his swords.",
       },
     ],
   },
@@ -877,9 +946,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_abw_smith",
         name: "Berserker Forgemaster Gang",
         title: "War-Queen's Chief Armorer",
-        greeting: "Since Duke Lie's chariots became scrap iron, our furnaces haven't stopped roaring!",
-        lore: "Lady Feng Ling's war-fortress sits atop a dormant wyrm nest rich in scales and lightning-struck timber.",
-        rumor: "Patriarch Cang's tribunal in the Upper Citadel grows harsher every month.",
+        greeting: "Since the war-god's legions broke, our furnaces haven't stopped roaring! Turns out a second life doesn't make you better at the first one.",
+        lore: "War-Queen Feng Ling's fortress sits on a dormant wyrm nest rich in scales and lightning-struck timber. Twelve mercenary banners hang in her hall. Yours is the only one she didn't take by force.",
+        rumor: "They say the Upper Tribunal has a Saint-Son now, Patriarch Cang's own grandson, and that the heavens sing when he walks.",
       },
     ],
   },
@@ -916,9 +985,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_vac_attendant",
         name: "Shadow Maiden Zi",
         title: "Obsidian Throne Attendant",
-        greeting: "Cardinal Yin's shadow blades now kneel to your emblem instead.",
-        lore: "Empress Ye Mo keeps her obsidian wine cellars stocked with spirit ink and abyssal beast cores.",
-        rumor: "Starfall Celestial Court's astrolabe trembles under a stolen destiny halo.",
+        greeting: "The hero's rebellion is over. The Empress laughs more these days. It unsettles the court.",
+        lore: "Empress Ye Mo keeps her cellars stocked with spirit ink and abyssal cores. Lady Mei Ying and the ghost Shu Yao argue in its corridors most nights.",
+        rumor: "Cardinal Yin's letters still arrive from the Upper Realm, all beautifully written. The Empress uses them to light her pipe.",
       },
     ],
   },
@@ -953,11 +1022,11 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
     npcs: [
       {
         id: "npc_ic_minister",
-        name: "Grand Chancellor Bai",
+        name: "Grand Chancellor Lü",
         title: "Cloud Court Minister",
-        greeting: "Deposing Patriarch Cang spared ten thousand junior sects from ruinous tribute.",
-        lore: "Empress Hua Qing opened the Upper Cloud veins so Cloudpeak's forge may craft Immortal weapons.",
-        rumor: "At the crimson horizon, Blood-Monarch Yan lays siege to Eclipse Matriarch Chi Yue.",
+        greeting: "The Saint-Son has fallen, and the Tribunal's verdicts no longer rain on ten thousand junior sects. The Empress breathes easier. So do we.",
+        lore: "Empress Hua Qing opened the Upper Cloud veins to Cloudpeak's forge. She has ruled for three thousand years and has never shared them before.",
+        rumor: "Star-watchers say the Starfall Court's Saintess has not left her observatory in five hundred years, and that she reads something there no one else can.",
       },
     ],
   },
@@ -994,9 +1063,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_scc_scribe",
         name: "Star-Maiden Rou",
         title: "Observatory Keeper",
-        greeting: "With Xuan's false halo broken, Starfall's destiny threads flow smoothly again.",
-        lore: "Saintess Xing Lan divines fallen starsteel fragments from the outer void every night.",
-        rumor: "Only the Crimson Eclipse Abyss remains unconquered at the edge of the Nine Provinces.",
+        greeting: "With the mandate charts broken, the Saintess walks the terraces at night. She looks at the sky as if it owed her something.",
+        lore: "Saintess Xing Lan divines fallen starsteel from the outer void every night. Lately she has stopped reading the charts and started reading you.",
+        rumor: "Beyond the sky lies the scarlet scar of the Crimson Eclipse. Something there has started to wake.",
       },
     ],
   },
@@ -1033,9 +1102,9 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_cea_marshal",
         name: "Blood-Banner Marshal Tu",
         title: "Scarlet Palace Warden",
-        greeting: "Three strokes to topple Blood-Monarch Yan—no wonder Matriarch Chi Yue keeps your banner beside hers.",
-        lore: "The Eclipse Abyss sits at the seam of mortal heavens and immortal void, condensing supreme treasures.",
-        rumor: "Even the Upper Heavens watch Cloudpeak Sect with quiet awe now.",
+        greeting: "Heaven's pale legion is ink and ash, and Matriarch Chi Yue keeps your banner beside hers. In thirty thousand years she has never done that.",
+        lore: "The Eclipse is the scar where an ancient rebel tore the sky open. The Matriarch will not say who. She smiles when asked.",
+        rumor: "Above the scar there is only one thing left: whoever writes the sky. The Matriarch says you should meet them.",
       },
     ],
   },

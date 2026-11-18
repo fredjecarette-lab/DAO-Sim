@@ -824,14 +824,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "azure_mist_valley",
     name: "Azure Mist Spirit Valley",
-    realmTier: "Outer Qi Sect",
+    realmTier: "Qi Condensation Arc",
     enemyName: "Lin Feng",
-    enemyTitle: "'Chosen' Ring Bearer",
+    enemyTitle: "Exiled Genius of the Ring",
     rulerName: "Fairy Yun Xi",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "yunxi",
     miniStory:
-      "Arrogant prodigy Lin Feng has sealed off the Azure Mist lotus springs for himself, leaving Domain Saintess Fairy Yun Xi struggling to shield her valley elders. Break Lin Feng's luck—then decide whether to uphold her domain, claim her allegiance, or drain the valley dry.",
+      "Lin Feng, the exiled genius with an ancient soul sleeping in his ring, has come home to Azure Mist with Heaven's luck pouring off him. He has sealed the lotus springs for his followers and calls it destiny. Fairy Yun Xi, who raised him and his sister, cannot bring herself to stop him. Break his luck, then decide what Azure Mist becomes.",
     recommendedPower: 110,
     enemyMaxHp: 210,
     enemyAtk: 22,
@@ -841,31 +841,31 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardInfamy: 22,
     tributePerSec: 0.45,
     domainBenefitTitle: "Azure Dew & Spirit Herbs",
-    domainBenefitDesc: "Visit Fairy Yun Xi's misted terrace for +Spirit Grass, +Qi Surge & Stones.",
-    desc: "A serene valley ruled by Fairy Yun Xi, home to wandering swordsmen and outer prodigies.",
+    domainBenefitDesc: "Visit Fairy Yun Xi's misted terrace for Spirit Grass, a Qi surge and Stones.",
+    desc: "A serene valley of lotus springs and mountain mist, guarded by Fairy Yun Xi and home to wandering swordsmen.",
     outcomes: {
       help: {
-        title: "Support Fairy Yun Xi & Humble Lin Feng",
+        title: "Humble Lin Feng & Stand with Yun Xi",
         summary:
-          "You break Lin Feng's blockade and heal the valley elders. Fairy Yun Xi bows gracefully—keeping her Azure Mist Domain open to your visits as an honored immortal ally.",
+          "You break Lin Feng's blockade without breaking him, and reopen the springs to the valley. Fairy Yun Xi bows, wary and grateful, and keeps Azure Mist open to you as an honored ally.",
         stones: 90,
         fame: 26,
         righteous: 14,
       },
       takeover: {
-        title: "Frame Lin Feng & Claim Yun Xi's Valley",
+        title: "Outplay Lin Feng & Win Yun Xi's Trust",
         summary:
-          "You expose Lin Feng's hoarding while smiling like a saint. Grateful yet captivated by your authority, Fairy Yun Xi pledges her domain tribute and private chamber to you alone.",
+          "You let Lin Feng's own arrogance expose him before the valley elders, and stand smiling while his followers scatter. Fairy Yun Xi, seeing who truly protected her wards, chooses to pledge Azure Mist's tribute to Cloudpeak.",
         stones: 120,
         influence: 18,
         righteous: 4,
         demon: 12,
-        persuadeNote: "Fairy Yun Xi opens her Azure Mist Domain to your visits (+0.45 Stones/s).",
+        persuadeNote: "Fairy Yun Xi opens Azure Mist to your visits (+0.45 Stones/s).",
       },
       destroy: {
-        title: "Drain the Sacred Basin for Pure Qi",
+        title: "Drain the Lotus Basin",
         summary:
-          "You uproot every ancient lotus and consume the valley's spring core, leaving smoking stone behind.",
+          "You tear up the ancient lotuses and swallow the valley's spring-core, and the luck pouring off Lin Feng with it. Smoking stone is all that remains.",
         stones: 195,
         herbs: 4,
         dread: 28,
@@ -877,14 +877,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "crimson_lotus_gorge",
     name: "Crimson Lotus Gorge",
-    realmTier: "Qi Condensation Sect",
-    enemyName: "Elder Zhou",
-    enemyTitle: "Mutinous Blood Enforcer",
+    realmTier: "Qi Condensation → Foundation Arc",
+    enemyName: "Chu Tianming",
+    enemyTitle: "Peach-Blossom Wanderer",
     rulerName: "Demoness Chi Lian",
     rulerArchetype: "Demoness",
     linkedCompanionId: "chilian",
     miniStory:
-      "Inside the red-misted Crimson Lotus Gorge, alluring Demoness Chi Lian plays a deadly game against mutinous Elder Zhou. Crushing Zhou lets you either aid her court, bend the proud demoness to your velvet command, or plunder her spirit veins.",
+      "Chu Tianming, the charming 'flower-reaper's heir,' has drifted into the Crimson Lotus Gorge with peach blossoms in his wake and a Script that says he will tame its demoness. Demoness Chi Lian has other plans, and three hundred years of patience. Break his peach-blossom luck, and see whom she decides to tame instead.",
     recommendedPower: 240,
     enemyMaxHp: 390,
     enemyAtk: 38,
@@ -893,32 +893,32 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 28,
     rewardInfamy: 34,
     tributePerSec: 0.85,
-    domainBenefitTitle: "Blood Orchid & Velvet Incense",
-    domainBenefitDesc: "Visit Demoness Chi Lian's hot spring palace for +Blood Orchids & Lotus Incense.",
-    desc: "A crimson canyon of velvet courtesans, shadow blades, and Demoness Chi Lian's hot-spring palace.",
+    domainBenefitTitle: "Blood Orchids & Lotus Incense",
+    domainBenefitDesc: "Visit Demoness Chi Lian's hot-spring palace for Blood Orchids and Lotus Incense.",
+    desc: "A red-misted canyon of hot springs, courtesans and shadow blades, ruled from Demoness Chi Lian's spring palace.",
     outcomes: {
       help: {
-        title: "Shield Chi Lian & Restore Gorge Order",
+        title: "Unmask Chu Tianming & Stand with Chi Lian",
         summary:
-          "You eliminate Elder Zhou cleanly. Chi Lian raises a crimson goblet—leaving her Gorge Domain open to welcome you whenever twilight falls.",
+          "You turn Chu Tianming's charm back on him until every woman in the Gorge has seen through it. Chi Lian raises a crimson goblet to you and leaves her palace open whenever twilight falls.",
         stones: 165,
         fame: 32,
         righteous: 14,
       },
       takeover: {
-        title: "Subjugate the Gorge & Tame Demoness Chi Lian",
+        title: "Steal the Wanderer's Scene",
         summary:
-          "You execute Zhou and trap Chi Lian's chin between two fingers, offering protection in exchange for total obedience. Breathless, she surrenders her Gorge seal.",
+          "Chu Tianming arrives for his fated meeting with the demoness and finds you already seated beside her, drinking her wine. Amused beyond measure, Chi Lian chooses the more interesting man and rules the Gorge under Cloudpeak's banner.",
         stones: 220,
         influence: 26,
         righteous: 4,
         demon: 16,
-        persuadeNote: "Chi Lian rules the Gorge in your name (+0.85 Stones/s & domain gifts).",
+        persuadeNote: "Chi Lian rules the Gorge as Cloudpeak's ally (+0.85 Stones/s & domain gifts).",
       },
       destroy: {
-        title: "Shatter the Gorge & Plunder Its Mines",
+        title: "Shatter the Gorge & Plunder Its Veins",
         summary:
-          "You detonate the crimson tunnels, seizing every Blood Orchid and Spirit Stone amidst ashes.",
+          "You collapse the crimson tunnels and seize every Blood Orchid and Spirit Stone in the ashes. Chu Tianming's peach blossoms burn with them.",
         stones: 350,
         herbs: 6,
         dread: 42,
@@ -930,14 +930,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "jade_merchant_city",
     name: "Jade Merchant Metropolis",
-    realmTier: "Qi Condensation Hub",
-    enemyName: "Magistrate Wei",
-    enemyTitle: "Corrupt Guild Arbiter",
+    realmTier: "Foundation Arc",
+    enemyName: "Fang Yi",
+    enemyTitle: "Trash Young Master",
     rulerName: "Princess Feng Zhi",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "fengzhi",
     miniStory:
-      "The lantern-lit markets of Jade Merchant City choke beneath Magistrate Wei's extortion tariffs. Princess Feng Zhi rules the central spire—deliver her from Wei, and gain access to the Nine Provinces' richest vaults.",
+      "Fang Yi, the 'useless' third son of a fallen merchant clan, has a heavenly eye that sees treasure through rust and dust. Every auction in the Metropolis now ends with him walking out richer and heiress Zhao Linyu at his side. Princess Feng Zhi, the exiled royal who rules the city, can feel her treasury tilting toward him. Turn his auctions against him.",
     recommendedPower: 380,
     enemyMaxHp: 580,
     enemyAtk: 56,
@@ -946,32 +946,32 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 38,
     rewardInfamy: 44,
     tributePerSec: 1.25,
-    domainBenefitTitle: "Imperial Guild Vault Dividends",
-    domainBenefitDesc: "Visit Princess Feng Zhi's Jade Spire for rich +Spirit Stones & Influence.",
-    desc: "A prosperous trade capital filled with merchant heiresses, silk courtesans, and caravan spears.",
+    domainBenefitTitle: "Guild Vault Dividends",
+    domainBenefitDesc: "Visit Princess Feng Zhi's Jade Spire for Spirit Stones and Influence.",
+    desc: "A lantern-lit trade capital of auction spires, merchant heiresses and caravan spears, ruled by an exiled princess.",
     outcomes: {
       help: {
-        title: "Purge Magistrate Wei & Uphold Free Guilds",
+        title: "Expose the Rigged Auctions & Free the Guilds",
         summary:
-          "Merchant banners cheer your righteous arrival. Princess Feng Zhi invites you back to her private spire anytime for guild dividends and tea.",
+          "You bring the Metropolis's auctions into the open, where even a heavenly eye cannot buy cheap. The guilds cheer, and Princess Feng Zhi invites you back to her spire whenever you like.",
         stones: 260,
         fame: 45,
         righteous: 16,
       },
       takeover: {
-        title: "Seize Wei's Ledgers & Claim Feng Zhi's Crown",
+        title: "Outbid Heaven & Win the Princess's Favor",
         summary:
-          "You confiscate the Magistrate's blackmail ledgers to bind every guild to your word. Princess Feng Zhi bends gracefully to share her throne and vaults with you.",
+          "You buy every dusty box before Fang Yi can find it and make him the city's laughingstock in a single night. Princess Feng Zhi, who appreciates a better player, chooses to share the city's ledgers with you.",
         stones: 340,
         influence: 36,
         righteous: 5,
         demon: 15,
-        persuadeNote: "Princess Feng Zhi routes Jade City taxes to your sect (+1.25 Stones/s).",
+        persuadeNote: "Princess Feng Zhi routes Metropolis taxes to your sect (+1.25 Stones/s).",
       },
       destroy: {
-        title: "Loot the Grand Auction Treasury",
+        title: "Empty the Grand Auction Treasury",
         summary:
-          "Your vanguard storms the vaults and empties centuries of mercantile wealth in one chaotic night.",
+          "Your vanguard storms the vaults and carries off centuries of mercantile wealth in one chaotic night, and Fang Yi's treasures with it.",
         stones: 560,
         herbs: 6,
         dread: 58,
@@ -983,14 +983,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "emerald_bamboo_sanctuary",
     name: "Emerald Bamboo Sanctuary",
-    realmTier: "Foundation Pill Realm",
-    enemyName: "Poison Lord Gu",
-    enemyTitle: "Blight Alchemist",
+    realmTier: "Foundation → Golden Core Arc",
+    enemyName: "Mu Qingyang",
+    enemyTitle: "Heaven-Cauldron Alchemist",
     rulerName: "Matron Xuan Ji",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "xuanji",
     miniStory:
-      "Poison Lord Gu has corrupted the sacred springs of Emerald Bamboo Sanctuary, threatening Matron Xuan Ji's ancient pill gardens. Banish the blight and win the graceful Matron's eternal gratitude—or absolute submission.",
+      "A falling star gave quiet alchemist Mu Qingyang a cauldron that refines pills by itself, and the Righteous Alliance has hailed him as the Sanctuary's savior. But the springs of Emerald Bamboo Sanctuary are turning bitter wherever his cauldron drinks, and Matron Xuan Ji's old pill gardens are dying. Break the cauldron's hold on the Sanctuary.",
     recommendedPower: 620,
     enemyMaxHp: 920,
     enemyAtk: 84,
@@ -999,32 +999,32 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 52,
     rewardInfamy: 60,
     tributePerSec: 1.75,
-    domainBenefitTitle: "Ancient Spirit Lotus & Elixirs",
-    domainBenefitDesc: "Visit Matron Xuan Ji's bamboo pavilion for +Jade Lotuses & Breakthrough Pills.",
-    desc: "A tranquil alchemy sanctuary of emerald mist, rare elixirs, and refined apothecaries.",
+    domainBenefitTitle: "Spirit Lotus & Elixirs",
+    domainBenefitDesc: "Visit Matron Xuan Ji's bamboo pavilion for Jade Lotuses and Breakthrough Pills.",
+    desc: "A tranquil sanctuary of emerald mist, spirit springs and patient alchemists, kept by the widowed Matron Xuan Ji.",
     outcomes: {
       help: {
-        title: "Purify the Springs & Protect the Pill Gardens",
+        title: "Heal the Springs & Protect the Gardens",
         summary:
-          "Purity returns to the bamboo terraces. Matron Xuan Ji presses a jade pass into your palm, welcoming you to her sanctuary terrace anytime.",
+          "You prove the heaven-sent cauldron has been drinking the Sanctuary dry, and purify the springs with your own hands. Matron Xuan Ji presses a jade pass into your palm and welcomes you at any hour.",
         stones: 380,
         fame: 58,
         righteous: 18,
       },
       takeover: {
-        title: "Absorb Gu's Blight & Claim the Matron's Seal",
+        title: "Master the Cauldron & Win the Matron",
         summary:
-          "You refine Poison Lord Gu's cauldron right before Xuan Ji's startled eyes. Captivated by your alchemy mastery, she vows the Sanctuary's rarest pills to your sect.",
+          "You refine Mu Qingyang's heavenly cauldron in front of the whole Sanctuary, and make it obey you instead. Matron Xuan Ji, who has seen many geniuses come and go, chooses the one who saved her gardens.",
         stones: 480,
         influence: 44,
         righteous: 5,
         demon: 18,
-        persuadeNote: "Matron Xuan Ji brews tributes for your sect (+1.75 Stones/s).",
+        persuadeNote: "Matron Xuan Ji brews tribute for your sect (+1.75 Stones/s).",
       },
       destroy: {
         title: "Uproot the Primordial Herb Vein",
         summary:
-          "You strip the emerald mountains bare, claiming colossal stores of rare herbs and spirit stones.",
+          "You strip the emerald hills bare and carry off a mountain of rare herbs. Heaven's cauldron cracks along with the vein.",
         stones: 820,
         herbs: 11,
         dread: 76,
@@ -1036,14 +1036,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "frostveil_domain",
     name: "Frostveil Shattered Star Domain",
-    realmTier: "Foundation / Golden Core",
-    enemyName: "Star Sovereign Mo",
-    enemyTitle: "Usurping Regent",
+    realmTier: "Golden Core Arc",
+    enemyName: "Qin Haoran",
+    enemyTitle: "The Destined Consort",
     rulerName: "Queen Leng Shuang",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "lengshuang",
     miniStory:
-      "Across a frozen astral expanse, icy Queen Leng Shuang defends her shattered throne from Regent Mo's coalition. Break the siege—then melt her proud reserve through honorable aid or commanding conquest.",
+      "Star-readers have proclaimed the wandering swordsman Qin Haoran the 'destined consort' of Queen Leng Shuang, and half of Frostveil's nobles have rallied to him. The Snow Queen, who killed three treacherous uncles to keep her throne, was not consulted. Win the destined duel the Script wrote for him, and let the Queen choose for herself.",
     recommendedPower: 980,
     enemyMaxHp: 1400,
     enemyAtk: 118,
@@ -1052,22 +1052,22 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 74,
     rewardInfamy: 88,
     tributePerSec: 2.3,
-    domainBenefitTitle: "Astral Frost Qi & Meridian Surge",
-    domainBenefitDesc: "Visit Queen Leng Shuang's snow palace for massive +Qi Surge & Spirit Stones.",
-    desc: "An astral realm of fierce warriors, thunderblade duelists, and Queen Leng Shuang's frozen citadel.",
+    domainBenefitTitle: "Astral Frost Qi",
+    domainBenefitDesc: "Visit Queen Leng Shuang's snow palace for a strong Qi surge and Spirit Stones.",
+    desc: "A frozen astral expanse of glacier spires and fallen stars, ruled from Queen Leng Shuang's ice citadel.",
     outcomes: {
       help: {
-        title: "Reinforce Frostveil & Honor the Snow Queen",
+        title: "Break the Prophecy & Honor the Snow Queen",
         summary:
-          "Your vanguard smashes Regent Mo's banners. Queen Leng Shuang inclines her silver crown, granting you unrestricted entry to her frost palace.",
+          "You defeat Qin Haoran in the very duel the stars wrote for him, then refuse the prize. Queen Leng Shuang inclines her silver crown and grants you free entry to her palace.",
         stones: 560,
         fame: 82,
         righteous: 20,
       },
       takeover: {
-        title: "Crush Mo & Bend Queen Leng Shuang to Your Banner",
+        title: "Win the Destined Duel & the Queen's Alliance",
         summary:
-          "With Regent Mo defeated in three strikes, you offer Leng Shuang a single choice—stand beside a future Monarch or freeze alone. Flushed and proud, she kneels.",
+          "Qin Haoran falls in three strokes before the frozen court. When the nobles turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
         stones: 720,
         influence: 52,
         righteous: 6,
@@ -1077,7 +1077,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Shatter the Astral Star-Vein",
         summary:
-          "You detonate the frozen palace's core altar, harvesting radiant stones amidst collapsing glaciers.",
+          "You break the frozen palace's core altar and harvest radiant stones amid collapsing glaciers. No star chart predicted that.",
         stones: 1200,
         herbs: 12,
         dread: 98,
@@ -1089,14 +1089,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "ashen_blade_wastes",
     name: "Ashen Blade Wastes",
-    realmTier: "Golden Core Warfront",
-    enemyName: "Iron-Blood Duke Lie",
-    enemyTitle: "Siege Tyrant",
-    rulerName: "Demoness Feng Ling",
+    realmTier: "Nascent Soul Arc",
+    enemyName: "Duan Lie",
+    enemyTitle: "Reincarnated War-God",
+    rulerName: "War-Queen Feng Ling",
     rulerArchetype: "Demoness",
     linkedCompanionId: "fengling",
     miniStory:
-      "Amid volcanic forges and clashing war banners, fearless War-Queen Feng Ling holds the Ashen Wastes against Duke Lie's legions. Prove your martial supremacy to claim her fierce devotion and furnace wealth.",
+      "Duan Lie broke out of a slave pit remembering a past life as a god of war, and the Ashen Blade Wastes have not stopped burning since. His legions march on War-Queen Feng Ling's volcanic fortress, certain the Script has promised him her surrender. Feng Ling, conqueror of twelve mercenary banners, has never surrendered to anyone.",
     recommendedPower: 1450,
     enemyMaxHp: 2150,
     enemyAtk: 165,
@@ -1105,32 +1105,32 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 100,
     rewardInfamy: 120,
     tributePerSec: 3.0,
-    domainBenefitTitle: "Molten Forge Spoils & Demon Pills",
-    domainBenefitDesc: "Visit War-Queen Feng Ling's fortress for +Orchids, +Demon Pills & Battle Stones.",
-    desc: "Volcanic forge-cities teeming with berserker swordswomen, iron shield generals, and molten wealth.",
+    domainBenefitTitle: "Forge Spoils & Demon Pills",
+    domainBenefitDesc: "Visit War-Queen Feng Ling's fortress for Blood Orchids, Demon Pills and Stones.",
+    desc: "Volcanic forge-cities, war banners and black sand, held by War-Queen Feng Ling's iron legions.",
     outcomes: {
       help: {
         title: "Break the Siege & Forge an Iron Pact",
         summary:
-          "Side by side with Feng Ling's war-host, you shatter Duke Lie's iron chariots. Her fortress feasts in your honor whenever you return.",
+          "Side by side with Feng Ling's war-host you shatter Duan Lie's legions. Her fortress feasts in your honor whenever you return.",
         stones: 840,
         fame: 112,
         righteous: 22,
       },
       takeover: {
-        title: "Seize the War-Banner & Claim Feng Ling",
+        title: "Defeat the War-God & Earn the War-Queen",
         summary:
-          "You cleave Duke Lie's chariot in half and plant your own banner before Feng Ling's tent. Thrilled by sheer dominance, she swears her blades and body to your cause.",
+          "You meet Duan Lie at the head of his army and break him in front of it. Feng Ling, who respects nothing but strength, plants her banner beside yours of her own free will.",
         stones: 1100,
         influence: 68,
         righteous: 6,
         demon: 22,
-        persuadeNote: "Feng Ling delivers molten fortress tribute (+3.0 Stones/s).",
+        persuadeNote: "War-Queen Feng Ling delivers fortress tribute (+3.0 Stones/s).",
       },
       destroy: {
         title: "Raze the Forges & Melt the Treasury",
         summary:
-          "You sack every forge and drain the volcanic spirit-vein dry in crimson flame.",
+          "You sack every forge and drain the volcanic vein in crimson flame. The war-god's second life ends in the ashes.",
         stones: 1850,
         herbs: 15,
         dread: 135,
@@ -1142,14 +1142,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "velvet_abyss_citadel",
     name: "Velvet Abyss Citadel",
-    realmTier: "Nascent Soul Domain",
-    enemyName: "Abyssal Cardinal Yin",
-    enemyTitle: "Blood-Covenant Regent",
+    realmTier: "Soul Transformation Arc",
+    enemyName: "Ye Xuan",
+    enemyTitle: "Demon-Blooded Hero",
     rulerName: "Empress Ye Mo",
     rulerArchetype: "Demoness",
     linkedCompanionId: "yemo",
     miniStory:
-      "Hidden behind violet mist lies the decadent Velvet Abyss Citadel, where Empress Ye Mo contends with Cardinal Yin's coup. Dethrone the traitor and claim the seductive Empress's shadowy court.",
+      "Behind violet mist, a demon-blooded young hero named Ye Xuan has risen to challenge Empress Ye Mo for the Velvet Abyss, and the Righteous Alliance cheers him on. Someone very high up has been clearing his path. Empress Ye Mo has ruled for twelve centuries and has no intention of being a stepping stone.",
     recommendedPower: 1950,
     enemyMaxHp: 2800,
     enemyAtk: 210,
@@ -1158,22 +1158,22 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 125,
     rewardInfamy: 155,
     tributePerSec: 3.8,
-    domainBenefitTitle: "Abyssal Velvet Vault & Incense",
-    domainBenefitDesc: "Visit Empress Ye Mo's obsidian palace for +Lotus Incense, +Demon Pills & Stones.",
-    desc: "An opulent violet citadel of fox-spirit illusionists, ghost assassins, and abyssal sovereigns.",
+    domainBenefitTitle: "Abyssal Vault & Incense",
+    domainBenefitDesc: "Visit Empress Ye Mo's obsidian palace for Lotus Incense, Demon Pills and Stones.",
+    desc: "An opulent violet citadel of fox illusionists, ghost lanterns and abyssal courts, ruled by Empress Ye Mo.",
     outcomes: {
       help: {
-        title: "Crush Cardinal Yin & Stabilize the Abyss",
+        title: "Break the Coup & Stabilize the Abyss",
         summary:
-          "Empress Ye Mo leans lazily upon her obsidian armrest as Yin falls, keeping her silk-curtained palace forever open to her favorite savior.",
+          "You expose the hand behind Ye Xuan's rise and break his rebellion before it reaches the throne. Empress Ye Mo, lounging on her obsidian seat, declares her palace forever open to you.",
         stones: 1180,
         fame: 135,
         righteous: 24,
       },
       takeover: {
-        title: "Step onto the Abyss Throne Beside Ye Mo",
+        title: "Turn the Hero & Share the Abyss",
         summary:
-          "Before Cardinal Yin's body cools, you take his crown and draw Ye Mo onto your lap. Laughing softly, the Abyss Empress surrenders her shadow empire to your fingertips.",
+          "You show Ye Xuan who raised him and why, and the hero's rebellion collapses into doubt. Empress Ye Mo laughs softly at the spectacle and, intrigued, chooses to rule the Abyss as Cloudpeak's partner.",
         stones: 1520,
         influence: 82,
         righteous: 6,
@@ -1183,7 +1183,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Consume the Abyssal Core",
         summary:
-          "You ignite the violet spires and devour centuries of condensed nether essence.",
+          "You ignite the violet spires and devour centuries of condensed nether essence, and the demon-blood in Ye Xuan's veins with it.",
         stones: 2550,
         herbs: 18,
         dread: 175,
@@ -1195,14 +1195,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "immortal_citadel",
     name: "Upper Realm Sovereign Citadel",
-    realmTier: "Nascent Soul & Beyond",
-    enemyName: "Patriarch Cang",
-    enemyTitle: "Upper Realm Arbiter",
+    realmTier: "Void Tribulation Arc",
+    enemyName: "Jiang Wuya",
+    enemyTitle: "Saint-Son of the Tribunal",
     rulerName: "Empress Hua Qing",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "huaqing",
     miniStory:
-      "At the summit of the Upper Heavens, radiant Empress Hua Qing contends against Patriarch Cang's oppressive tribunal. Break Cang's iron decrees, and the supreme Empress of the Upper Heavens awaits your verdict.",
+      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Challenge Heaven's favorite in his own Citadel.",
     recommendedPower: 2550,
     enemyMaxHp: 3650,
     enemyAtk: 260,
@@ -1211,22 +1211,22 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 175,
     rewardInfamy: 200,
     tributePerSec: 5.0,
-    domainBenefitTitle: "Supreme Tribulation Elixirs & Qi",
-    domainBenefitDesc: "Visit Empress Hua Qing's cloud throne for +Tribulation Pills & Supreme Qi Surge.",
-    desc: "The pinnacle citadel of the Upper Heavens ruled by Empress Hua Qing and golden marshals.",
+    domainBenefitTitle: "Tribulation Elixirs & Qi",
+    domainBenefitDesc: "Visit Empress Hua Qing's cloud throne for Tribulation Pills and a supreme Qi surge.",
+    desc: "The floating Citadel of the Upper Realm, where the Tribunal judges the Nine Provinces and Empress Hua Qing holds court.",
     outcomes: {
       help: {
-        title: "Reform the Citadel & Uphold Heavenly Order",
+        title: "Topple the Saint-Son & Restore the Empress",
         summary:
-          "You depose Patriarch Cang's corrupt tribunal and restore Empress Hua Qing's benevolent court. Her cloud palace welcomes you as Equal Sovereign.",
+          "You defeat Jiang Wuya before the assembled Upper Court and break the Tribunal's grip on the Citadel. Empress Hua Qing receives you as an equal sovereign.",
         stones: 1600,
         fame: 185,
         righteous: 30,
       },
       takeover: {
-        title: "Usurp the Upper Heavens & Crown Hua Qing Beside You",
+        title: "Claim the Citadel beside Hua Qing",
         summary:
-          "You claim the Arbiter's seal before the ink dries on Cang's defeat. Empress Hua Qing's cheeks crimson beneath her golden crown as she places the Upper Heavens at your feet.",
+          "You take the Tribunal's seal while the ink on its verdict is still wet. Empress Hua Qing, who has waited three thousand years for someone to do it, chooses to share the Upper Heavens with you.",
         stones: 2150,
         influence: 105,
         righteous: 8,
@@ -1236,7 +1236,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Devour the Citadel's Immortal Vein",
         summary:
-          "You consume the Upper Realm's primordial vein in violet fire, rising in unmatched demonic dread.",
+          "You consume the Upper Realm's primordial vein in violet fire, and the Saint-Son's borrowed destiny with it.",
         stones: 3600,
         herbs: 24,
         dread: 230,
@@ -1248,14 +1248,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "starfall_celestial_court",
     name: "Starfall Celestial Court",
-    realmTier: "Soul Transformation / Void",
-    enemyName: "Star-Lord Xuan",
-    enemyTitle: "False Mandate Usurper",
+    realmTier: "Dao Sovereign Arc",
+    enemyName: "Grand Astrologer Heng",
+    enemyTitle: "Keeper of the Mandate Charts",
     rulerName: "Saintess Xing Lan",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "xinglan",
     miniStory:
-      "Atop floating silver astrolabes, Star-Lord Xuan exploits a stolen destiny halo to pressure Saintess Xing Lan's Celestial Court. Shatter his false mandate, then win the radiant Saintess's alliance or complete her questline to bring her into your vanguard.",
+      "On floating silver astrolabes, the Grand Astrologer Heng keeps the Starfall Court to the letter of Heaven's mandate, and keeps its Saintess, Xing Lan, confined to her observatory 'for her protection.' Xing Lan has read every chart he guards. She would like very much to stop.",
     recommendedPower: 3400,
     enemyMaxHp: 4950,
     enemyAtk: 325,
@@ -1264,22 +1264,22 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardFame: 230,
     rewardInfamy: 260,
     tributePerSec: 6.5,
-    domainBenefitTitle: "Starfall Jade Lotuses & Astral Stones",
-    domainBenefitDesc: "Visit Saintess Xing Lan's observatory for +Jade Lotuses, +Qi Surge & Stones.",
-    desc: "Celestial starlight spires ruled by prophetic Saintess Xing Lan.",
+    domainBenefitTitle: "Starfall Lotuses & Astral Stones",
+    domainBenefitDesc: "Visit Saintess Xing Lan's observatory for Jade Lotuses, a Qi surge and Stones.",
+    desc: "Celestial spires of starlight and astrolabes, where Saintess Xing Lan reads the heavens.",
     outcomes: {
       help: {
-        title: "Restore Starfall Court & Shield Xing Lan",
+        title: "Free the Observatory & Shield Xing Lan",
         summary:
-          "You shatter Xuan's false halo before the tribunal. Saintess Xing Lan gazes up in luminous gratitude, opening her starlit court to your every visit.",
+          "You break the Grand Astrologer's charts before the whole Court. Saintess Xing Lan steps out of her observatory for the first time in centuries and leaves its doors open to you.",
         stones: 2200,
         fame: 245,
         righteous: 34,
       },
       takeover: {
-        title: "Seize the Destiny Halo & Claim Xing Lan's Court",
+        title: "Rewrite the Charts & Win Xing Lan's Alliance",
         summary:
-          "You strip Star-Lord Xuan's stolen luck into your own dantian and trap Xing Lan beneath falling starlight. Flushed and breathless, she places the Celestial Court beneath your banner.",
+          "You take the Astrologer's mandate charts and redraw them in your own hand. Xing Lan reads your version, laughs for the first time in five hundred years, and places the Court beside Cloudpeak.",
         stones: 2900,
         influence: 135,
         righteous: 8,
@@ -1289,7 +1289,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Collapse the Astrolabe Pillars",
         summary:
-          "You wrench cosmic essence straight from the shattered star-pillars, ascending amid fearful whispers.",
+          "You wrench cosmic essence from the shattered star-pillars. Every chart in the Court goes dark at once.",
         stones: 4800,
         herbs: 30,
         dread: 290,
@@ -1301,14 +1301,14 @@ export const REALM_TARGETS: RealmTarget[] = [
   {
     id: "crimson_eclipse_abyss",
     name: "Crimson Eclipse Abyss",
-    realmTier: "Mahayana & Immortal Pinnacle",
-    enemyName: "Blood-Monarch Yan",
-    enemyTitle: "Rebel Abyss Overlord",
+    realmTier: "Mahayana & Immortal Arc",
+    enemyName: "The Echo Legion",
+    enemyTitle: "Heaven's Returning Host",
     rulerName: "Matriarch Chi Yue",
     rulerArchetype: "Demoness",
     linkedCompanionId: "chiyue",
     miniStory:
-      "At the crimson horizon where eclipse moonlight never fades, Rebel Overlord Yan lays siege to Apex Matriarch Chi Yue's scarlet palace. Annihilate his legions—and decide how to share eternity with the Nine Provinces' most dangerous demon queen.",
+      "At the scar where the sky was torn open long ago, a legion of pale warriors with borrowed faces lays siege to Matriarch Chi Yue's scarlet palace. They do not bleed, and they do not stop. Chi Yue has outlived three Immortal Monarchs. She would prefer not to be the end of this story's last chapter.",
     recommendedPower: 4600,
     enemyMaxHp: 6800,
     enemyAtk: 420,
@@ -1318,31 +1318,31 @@ export const REALM_TARGETS: RealmTarget[] = [
     rewardInfamy: 360,
     tributePerSec: 8.5,
     domainBenefitTitle: "Eclipse Orchids & Tribulation Elixirs",
-    domainBenefitDesc: "Visit Matriarch Chi Yue's scarlet throne for +Tribulation Pills, +Blood Orchids & Stones.",
-    desc: "The apex scarlet domain of Matriarch Chi Yue—wealthy beyond mortal measure.",
+    domainBenefitDesc: "Visit Matriarch Chi Yue's scarlet throne for Tribulation Pills, Blood Orchids and Stones.",
+    desc: "The scarlet scar beyond the sky, ruled for thirty thousand years by Matriarch Chi Yue.",
     outcomes: {
       help: {
-        title: "Break the Eclipse Siege & Stand Equal Beside Chi Yue",
+        title: "Break the Siege & Stand beside Chi Yue",
         summary:
-          "Blood-Monarch Yan falls in three strokes. Matriarch Chi Yue raises a scarlet chalice from her throne, sealing an eternal covenant with your sect.",
+          "The Echo Legion comes apart into ink and ash. Matriarch Chi Yue raises a scarlet chalice from her throne and seals a covenant with your sect.",
         stones: 3100,
         fame: 340,
         righteous: 35,
       },
       takeover: {
-        title: "Dethrone Yan & Claim Matriarch Chi Yue's Eclipse Crown",
+        title: "Scatter the Echoes & Win the Eclipse Crown",
         summary:
-          "You crush the rebel host and lift Chi Yue's chin upon her own scarlet throne. Laughing softly, the Apex Matriarch surrenders the Abyssal Eclipse to your fingertips.",
+          "You unmake Heaven's legion before her walls. Chi Yue, who has not been impressed in ten thousand years, laughs softly and chooses to share the Eclipse with the one rebel who might finish what she started.",
         stones: 4100,
         influence: 175,
         righteous: 10,
         demon: 38,
-        persuadeNote: "Matriarch Chi Yue pledges the Eclipse Abyss treasury (+8.5 Stones/s).",
+        persuadeNote: "Matriarch Chi Yue pledges the Eclipse treasury (+8.5 Stones/s).",
       },
       destroy: {
-        title: "Swallow the Eclipse Core Whole",
+        title: "Swallow the Eclipse Core",
         summary:
-          "You devour the Crimson Eclipse's ancient blood-core, echoing terror across every Immortal Court.",
+          "You devour the Crimson Eclipse's ancient blood-core, and terror echoes through every immortal court.",
         stones: 6800,
         herbs: 38,
         dread: 380,
@@ -2312,7 +2312,7 @@ export function getPublicFameTitle(state: GameState): string {
   if (dread >= 80) return "Dreaded Blood-Moon Prodigy";
   if (renown >= 80) return "Virtuous Pillar of the Righteous Sect";
   if (renown + dread >= 30) return "Rising Sect Star";
-  return "Reincarnated Sovereign of Ruined Cloudpeak";
+  return "Nameless Master of the Cloudpeak Ruins";
 }
 
 export function calculateEconomyRates(state: GameState) {

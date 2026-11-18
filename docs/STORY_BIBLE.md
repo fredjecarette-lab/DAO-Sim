@@ -52,6 +52,10 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   seductive, teasing, possessive and naughty; banter can be bold and full of innuendo;
   intimate scenes are steamy — desire, tension, touch, undressing, the morning after — but
   cut away at the most explicit moment (`isFadeToBlack`) instead of describing sex graphically.
+  **Variety matters:** not everyone is spicy. Some are eager from the start, some proud and
+  reluctant (slow burn), some shy and innocent, some cold until thawed, some devoted
+  followers, some see romance as a game of power. Heat follows each character's personality
+  and how far the relationship has come.
   **Every romanceable character is an adult** (see ages) and consenting; power plays,
   dominance games and corruption arcs are mutual and enjoyed, never coercion.
 - **Corruption** means a moral shift (righteous → ruthless/demonic), never abuse. A pure

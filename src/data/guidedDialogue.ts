@@ -2083,6 +2083,18 @@ export type DispositionArchetype =
   | "temptress_schemer"
   | "honor_vanguard";
 
+/** Each heroine's courting style (docs/STORY_BIBLE.md): devoted, slow-burn, proud, or a seductive power player. */
+const COURTING_STYLE: Record<string, DispositionArchetype> = {
+  linyue: "eager_devoted", sutang: "eager_devoted", yaoling: "eager_devoted", shuyao: "eager_devoted", yingxue: "eager_devoted",
+  qingxue: "hesitant_aloof", yunxi: "hesitant_aloof", xiuyin: "hesitant_aloof", huaqian: "hesitant_aloof", lengshuang: "hesitant_aloof",
+  shenyi: "hesitant_aloof", qingmo: "hesitant_aloof", xinglan: "hesitant_aloof",
+  ruoxi: "forced_defiant", qinshuang: "forced_defiant", duguxue: "forced_defiant", huaqing: "forced_defiant",
+  waner: "temptress_schemer", qingcheng: "temptress_schemer", chilian: "temptress_schemer", mingyue: "temptress_schemer",
+  liuqing: "temptress_schemer", zhaolinyu: "temptress_schemer", fengzhi: "temptress_schemer", meiying: "temptress_schemer",
+  yemo: "temptress_schemer", chiyue: "temptress_schemer", yanming: "temptress_schemer", shenlian: "temptress_schemer",
+  xuanji: "temptress_schemer", fengling: "temptress_schemer",
+};
+
 export type TailoredGiftKey =
   | "qiPill"
   | "lotusIncense"
@@ -2201,11 +2213,15 @@ export function getCompanionCourtingProfile(
     state?.realmStatus?.[companion.homeRealmId] === "dominated";
 
   let archetype: DispositionArchetype = "eager_devoted";
+  const authored = COURTING_STYLE[companion.id];
   if (companion.gender === "male") {
     archetype = "honor_vanguard";
+  } else if (domainDominated || hallMode === "ordered") {
+    // Taken by force or ordered into a hall: proud and defiant, whatever her nature.
+    archetype = "forced_defiant";
+  } else if (authored) {
+    archetype = authored;
   } else if (
-    domainDominated ||
-    hallMode === "ordered" ||
     companion.id === "hongling" ||
     /captive|defiant|proud|rival|demon|blood|conquered|haughty|fierce|empress|tyrant/.test(bioText)
   ) {
@@ -2366,7 +2382,7 @@ export function getCompanionCourtingProfile(
       ? `Quest Ch. ${questStage}/${maxQuestStages} · Guard Thawed`
       : `Slow-Burn · Build Trust 36+ & complete Quest Ch. I first`;
   } else if (archetype === "forced_defiant") {
-    archetypeLabel = "Reluctant → Won Over";
+    archetypeLabel = "Proud → Won Over";
     arcanaTitle = "Sovereign's Conquest";
     lovedGifts = ["flameberry", "orchid"];
     likedGifts = ["lotusIncense", "ginseng", "qiPill"];
@@ -2375,8 +2391,8 @@ export function getCompanionCourtingProfile(
     aweMult = 1.1;
     trustMult = 1.0;
     if (hearts < 3) {
-      dispositionStage = "Bound by Decree · Testing Your Worth";
-      dispositionDesc = `${companion.name} bows out of necessity rather than affection. Prove your Sovereign greatness and help her settle in (Quest Ch. I) to win her respect.`;
+      dispositionStage = "Proud · Testing Your Worth";
+      dispositionDesc = `${companion.name} gives respect only to strength she has measured herself. Prove your greatness and stand by her in her personal quest (Ch. I) to win it.`;
     } else if (hearts < 5) {
       dispositionStage = "Reluctant Admiration";
       dispositionDesc = `She tried to resent your authority, yet watching you restore Cloudpeak and honor her pride has left her secretly fascinated.`;
@@ -2385,7 +2401,7 @@ export function getCompanionCourtingProfile(
       dispositionDesc = `Having proven yourself through her personal quests, her defiance has turned into breathless romantic tension.`;
     } else {
       dispositionStage = "Fiercely Loyal Imperial Consort";
-      dispositionDesc = `What began as reluctant submission is now unbreakable devotion; she takes pride in belonging to you.`;
+      dispositionDesc = `What began as a proud challenge is now unbreakable devotion; she takes pride in having chosen you.`;
     }
     pacingHint = wonOver
       ? `Quest Ch. ${questStage}/${maxQuestStages} · Pride Won Over`

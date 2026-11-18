@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import { CheckCircle2, Gift, Hand, Sparkles } from "lucide-react";
-import type { GameState, TabId } from "../types/game";
+import type { GameState, JumpTarget } from "../types/game";
 import {
   TUTORIAL_REWARD_STONES,
   TUTORIAL_STEPS,
@@ -22,7 +22,7 @@ interface TutorialOverlayProps {
   /** Don't start or show the tutorial (e.g. while the character creator is open). */
   paused: boolean;
   /** Opens a tab / sub-screen (App's handleActionJump). */
-  onNavigate: (tab: TabId, sub?: string) => void;
+  onNavigate: (tab: JumpTarget, sub?: string) => void;
 }
 
 interface Box {
@@ -37,15 +37,30 @@ interface View {
   rect: Box | null;
   /** Another dialog (minigame, breakthrough, chat…) is open: step aside. */
   dialogOpen: boolean;
+  /** Target sits in the sticky top bar itself (never "off-screen"). */
+  pinned?: boolean;
 }
 
 const HOLE_PAD = 6;
 const CELEBRATE_MS = 1400;
 const MISSING_TARGET_MS = 5000;
-/** Fixed header height: targets under it count as off-screen. */
-const HEADER_H = 52;
-/** Fixed mobile bottom nav height. */
-const NAV_H = 58;
+/** Bottom edge of the sticky top bar (or a full-screen page's header): targets under it are off-screen. */
+function headerBottom(): number {
+  let bottom = 0;
+  document.querySelectorAll<HTMLElement>("[data-app-topbar]").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0) bottom = Math.max(bottom, r.bottom);
+  });
+  return bottom || 60;
+}
+/** Height of the fixed bottom nav (0 while a full-screen page covers it). */
+function navHeight(): number {
+  if (document.querySelector("[data-tutorial-host]")) return 0;
+  const nav = document.querySelector<HTMLElement>("[data-app-bottomnav]");
+  return nav ? nav.getBoundingClientRect().height : 64;
+}
+/** Dialogs the tutorial steps aside for (its own card and host pages like the Journal don't count). */
+const OTHER_DIALOG = '[role="dialog"]:not([data-tutorial-card]):not([data-tutorial-host])';
 
 /** Starts the story initiation tutorial again from Scroll I (from Guide or Settings). No gifts or reward. */
 export function startTutorialReplay(prev: GameState): GameState {
@@ -223,7 +238,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
     const measure = () => {
       raf = 0;
       const dialogOpen = Boolean(
-        document.querySelector('[role="dialog"]:not([data-tutorial-card])')
+        document.querySelector(OTHER_DIALOG)
       );
       const found = findTarget(step);
       let rect: Box | null = null;
@@ -236,10 +251,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           height: Math.round(r.height),
         };
         const key = `${stepIdx}:${found.id}`;
-        if (key !== scrolledKey && !dialogOpen) {
+        if (key !== scrolledKey && !dialogOpen && !found.el.closest("[data-app-topbar]")) {
           scrolledKey = key;
           const vh = window.innerHeight;
-          if (r.top < HEADER_H + 8 || r.bottom > vh - NAV_H - 8) {
+          if (r.top < headerBottom() + 8 || r.bottom > vh - navHeight() - 8) {
             found.el.scrollIntoView({ block: "center", behavior: "smooth" });
           }
         }
@@ -253,12 +268,14 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           ? p
           : { w: window.innerWidth, h: window.innerHeight }
       );
+      const pinned = Boolean(found?.el.closest("[data-app-topbar]"));
       setView((prev) =>
+        prev.pinned === pinned &&
         prev.dialogOpen === dialogOpen &&
         prev.targetId === (found?.id ?? null) &&
         sameBox(prev.rect, rect)
           ? prev
-          : { targetId: found?.id ?? null, rect, dialogOpen }
+          : { targetId: found?.id ?? null, rect, dialogOpen, pinned }
       );
     };
     const schedule = () => {
@@ -337,7 +354,8 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
   const holeVisible = !!clip && clip.bottom - clip.top > 8 && clip.right - clip.left > 8;
   const offscreen =
     !!view.rect &&
-    (view.rect.top + view.rect.height < HEADER_H + 4 || view.rect.top > vh - NAV_H - 4);
+    !view.pinned &&
+    (view.rect.top + view.rect.height < headerBottom() + 4 || view.rect.top > vh - navHeight() - 4);
 
   // Card: below the hole if it fits, else above, else whichever side has more room.
   const cardW = Math.min(vw - 24, 424);
@@ -526,7 +544,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                 Step away from Initiation?
               </p>
               <p className="mt-1 text-xs leading-relaxed text-[#5c5243]">
-                You can reopen the Cloudpeak Initiation scroll any time from the Guide in the header.
+                You can replay the Cloudpeak Initiation any time from the menu (☰) in the top bar.
               </p>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <button

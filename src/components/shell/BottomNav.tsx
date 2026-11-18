@@ -1,0 +1,62 @@
+import React from "react";
+import type { TabId } from "../../types/game";
+import { InkIcon, InkIconName, cx } from "../ui";
+
+const ITEMS: { id: TabId; label: string; icon: InkIconName }[] = [
+  { id: "cultivate", label: "Cultivate", icon: "cultivate" },
+  { id: "sect", label: "Sect", icon: "sect" },
+  { id: "expeditions", label: "World", icon: "world" },
+  { id: "companions", label: "Companions", icon: "companions" },
+  { id: "character", label: "Character", icon: "character" },
+];
+
+interface BottomNavProps {
+  current: TabId;
+  onSelect: (tab: TabId) => void;
+  /** Small red badges per tab (e.g. unread companion messages). */
+  badges?: Partial<Record<TabId, number>>;
+}
+
+/** Dark lacquered-wood bottom navigation with ink icons and a gold active state. */
+export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges = {} }) => (
+  <nav
+    aria-label="Mobile Navigation"
+    data-app-bottomnav=""
+    className="ui-lacquer fixed inset-x-0 bottom-0 z-30 border-t-2 border-gold shadow-[0_-6px_18px_-8px_rgba(15,11,8,0.5)]"
+    style={{ paddingBottom: "var(--safe-bottom)", background: "linear-gradient(#2c2018,#1a130e)" }}
+  >
+    <div className="mx-auto grid h-[var(--nav-h)] w-full max-w-3xl grid-cols-5">
+      {ITEMS.map((item) => {
+        const active = current === item.id;
+        const badge = badges[item.id] ?? 0;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => onSelect(item.id)}
+            aria-current={active ? "page" : undefined}
+            className={cx(
+              "relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
+              active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f3e6c8]"
+            )}
+          >
+            {active && (
+              <span aria-hidden="true" className="absolute left-1/2 top-0 h-[3px] w-9 -translate-x-1/2 rounded-b bg-[#f3cf7a]" />
+            )}
+            <span className="relative">
+              <InkIcon name={item.icon} size={23} />
+              {badge > 0 && (
+                <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-vermilion px-1 text-[9.5px] font-bold leading-none text-white">
+                  {badge > 9 ? "9+" : badge}
+                </span>
+              )}
+            </span>
+            <span className="max-w-full whitespace-nowrap px-0.5 text-[10.5px] font-semibold leading-none tracking-[-0.01em]">
+              {item.label}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  </nav>
+);

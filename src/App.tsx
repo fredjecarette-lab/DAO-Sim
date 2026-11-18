@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Flame, Castle, Swords, HeartHandshake, Settings, Volume2, VolumeX, BookOpen, UserRound, Gem } from "lucide-react";
 import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch } from "./data/storyQuests";
@@ -12,15 +11,12 @@ import {
 } from "./data/companionIllustrations";
 import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
-import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, EquipSlot, GameState, GatheringOccasion, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
+import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
-import { StatusPanel } from "./components/StatusPanel";
-import { ActionCompassStrip } from "./components/ActionCompassStrip";
 import { CultivateView, CultivateSubView, StoryFlashNotice } from "./components/CultivateView";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
-import { ChroniclePanel } from "./components/ChroniclePanel";
 import { SettingsModal } from "./components/SettingsModal";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
@@ -31,7 +27,14 @@ import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
 import { TutorialOverlay, startTutorialReplay } from "./components/TutorialOverlay";
-import { CharacterView, CharacterSubView } from "./components/CharacterView";
+import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./components/CharacterView";
+import { TopBar } from "./components/shell/TopBar";
+import { BottomNav } from "./components/shell/BottomNav";
+import { MenuSheet } from "./components/shell/MenuSheet";
+import { NextStepSlip } from "./components/shell/NextStepSlip";
+import { getJournalCounts } from "./components/shell/nextStep";
+import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
+import { InkIcon, Seal } from "./components/ui";
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance } from "./data/breakthrough";
@@ -145,7 +148,11 @@ export default function App() {
     useState<CultivateSubView>("abode");
   const [sectSubView, setSectSubView] = useState<SectSubView>("city");
   const [characterSubView, setCharacterSubView] =
-    useState<CharacterSubView>("profile");
+    useState<CharacterSubView>("hero");
+  // Dao Journal (full-screen page) and the ☰ menu sheet: UI-only state.
+  const [journalOpen, setJournalOpen] = useState(false);
+  const [journalTab, setJournalTab] = useState<JournalTab>("path");
+  const [menuOpen, setMenuOpen] = useState(false);
   const [breakthroughOpen, setBreakthroughOpen] = useState(false);
   const [minigame, setMinigame] = useState<{
     id: MinigameId;
@@ -542,35 +549,66 @@ export default function App() {
     setMuted(next);
   };
 
-  const handleActionJump = (tab: TabId, subTab?: string) => {
-    // Skill trees & techniques used to live under Cultivate; route old links to Character.
-    if (tab === "cultivate" && (subTab === "skills" || subTab === "techniques")) {
+  const handleActionJump = (target: JumpTarget, subTab?: string) => {
+    let tab: JumpTarget = target;
+    let sub = subTab;
+    // Backward-compatible routes for screens that moved in the redesign.
+    if (tab === "cultivate" && sub === "quests") {
+      tab = "journal";
+      sub = "path";
+    } else if (tab === "cultivate" && sub === "mandates") {
+      tab = "journal";
+    } else if (tab === "cultivate" && (sub === "skills" || sub === "techniques")) {
       tab = "character";
+    } else if (tab === "character" && (sub === "archive" || sub === "lore")) {
+      tab = "journal";
+      sub = "lore";
+    } else if (tab === "character" && (sub === "bestiary" || sub === "unlocks")) {
+      tab = "journal";
+    } else if (tab === "expeditions" && sub === "fame") {
+      tab = "character";
+      sub = "hero";
     }
+    setMenuOpen(false);
+    if (tab === "journal") {
+      setJournalTab(JOURNAL_TABS.includes(sub as JournalTab) ? (sub as JournalTab) : "path");
+      setJournalOpen(true);
+      return;
+    }
+    setJournalOpen(false);
     setCurrentTab(tab);
-    if (tab === "cultivate" && subTab) {
-      setCultivateSubView(subTab as CultivateSubView);
-    } else if (tab === "character" && subTab) {
-      setCharacterSubView(subTab as CharacterSubView);
-    } else if (tab === "sect" && subTab) {
-      setSectSubView(subTab as SectSubView);
-    } else if (tab === "expeditions" && subTab) {
-      setExpSubView(subTab as ExpSubView);
+    if (tab === "cultivate" && (sub === "abode" || sub === "walk")) {
+      setCultivateSubView(sub);
+    } else if (tab === "character" && sub) {
+      const view = normalizeCharacterSubView(sub);
+      if (view) setCharacterSubView(view);
+    } else if (tab === "sect" && sub) {
+      setSectSubView(sub as SectSubView);
+    } else if (tab === "expeditions" && sub) {
+      setExpSubView(sub as ExpSubView);
     } else if (tab === "companions") {
-      if (subTab === "pavilion" || subTab === "pulse") {
-        setCompSubTab(subTab);
+      if (sub === "pavilion" || sub === "pulse") {
+        setCompSubTab(sub);
       } else {
         setCompSubTab("roster");
-        if (subTab === "visitors" || subTab === "active" || subTab === "upcoming" || subTab === "domains") {
-          setCompRosterFilter(subTab);
+        if (sub === "visitors" || sub === "active" || sub === "upcoming" || sub === "domains") {
+          setCompRosterFilter(sub);
         }
       }
     }
   };
 
+  const handleSelectTab = (tab: TabId) => {
+    setJournalOpen(false);
+    setMenuOpen(false);
+    setCurrentTab(tab);
+  };
+
   const handleReplayTutorial = () => {
     setGuideOpen(false);
     setSettingsOpen(false);
+    setMenuOpen(false);
+    setJournalOpen(false);
     setGame((prev) => startTutorialReplay(prev));
   };
 
@@ -2965,23 +3003,11 @@ export default function App() {
     setActiveDispatch(ev);
   };
 
-  // --- Melvor / Realm Idle Gathering, Forging, Scribing & Samsara ---
+  // --- App shell: top bar, bottom nav, Journal, menu ---
   const unreadCompCount = game.unreadCompanionIds?.length ?? 0;
-  const navItems: { id: TabId; label: string; icon: typeof Flame }[] = [
-    { id: "cultivate", label: "Cultivate", icon: Flame },
-    { id: "character", label: "Character", icon: UserRound },
-    { id: "sect", label: "Sect & Garden", icon: Castle },
-    { id: "expeditions", label: "Expeditions", icon: Swords },
-    {
-      id: "companions",
-      label: unreadCompCount > 0 ? `Companions (${unreadCompCount})` : "Companions",
-      icon: HeartHandshake,
-    },
-  ];
+  const journalCounts = getJournalCounts(game);
 
-  // Status bar + "Next" row are one slim bar on action screens (less scrolling before content).
-  const statusShown =
-    currentTab === "cultivate" || currentTab === "expeditions" || currentTab === "companions";
+  // The next-step slip appears once the starter path is behind the player.
   const compassVisible = (Boolean(game.tourDismissed) ||
               (game.realmIndex >= 1 &&
                 ((game.buildings.grand_gate ?? 0) >= 1 ||
@@ -2993,692 +3019,510 @@ export default function App() {
                 game.companions.some((c) => c.recruited) &&
                 ((game.counters?.groves ?? 0) >= 1 ||
                   game.conqueredRealms.length >= 1)));
-  const renderCompass = (embedded: boolean) => (
-    <ActionCompassStrip
-      game={game}
-      embedded={embedded}
-      onJump={handleActionJump}
-      onBreakthrough={handleBreakthrough}
-      onOpenLatestDispatch={() => {
-        const latest = game.pendingDispatches[0];
-        if (latest) {
-          setActiveDispatch(latest);
-        } else {
-          handleTriggerManualDispatch();
-        }
-      }}
-    />
-  );
 
-  const renderStatusPanel = (compact: boolean, extra?: React.ReactNode) => (
-    <StatusPanel
-      realm={realm}
-      realmIndex={game.realmIndex}
-      totalRealms={REALMS.length}
-      qi={game.qi}
-      stones={game.stones}
-      day={game.day}
-      righteous={game.righteous}
-      demon={game.demon}
-      alignment={alignment}
-      qiPerSec={economy.qiPerSec}
-      stonesPerSec={economy.stonesPerSec}
-      playerPower={economy.playerPower}
-      publicTitle={publicTitle}
-      protagonistName={game.protagonist.name}
-      origin={economy.origin}
-      costume={economy.costume}
-      poseId={game.protagonist.poseId}
-      insightPoints={game.insightPoints}
-      activeDomainsCount={economy.domainBonuses.activeCount}
-      equippedGearSummary={(() => {
-        const parts = (["weapon", "armor", "treasure"] as EquipSlot[])
-          .map((s) => {
-            const uid = game.protagonistGear[s];
-            const item = uid
-              ? game.inventoryGear.find((g) => g.uid === uid)
-              : null;
-            return item
-              ? `${item.name}${item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}`
-              : null;
-          })
-          .filter(Boolean);
-        return parts.length > 0 ? parts.join(" · ") : "No gear forged yet";
-      })()}
-      activeTaskLabel={
-        game.activeTask
-          ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId)?.name ?? null
-          : null
-      }
-      onOpenCreator={() => setCreatorOpen(true)}
-      onOpenForge={() => handleActionJump("sect", "forge")}
-      compact={compact}
-    >
-      {extra}
-    </StatusPanel>
+  const openLatestDispatch = () => {
+    const latest = game.pendingDispatches[0];
+    if (latest) {
+      setActiveDispatch(latest);
+    } else {
+      handleTriggerManualDispatch();
+    }
+  };
+
+  // Combat numbers shared by the Character stat tiles and the World battle screen.
+  const critChancePct = Math.round(
+    (0.06 +
+      economy.protoGearBonus.critChanceBonus +
+      ((economy.tech.element ?? "Earth") === "Metal"
+        ? 0.04 + Math.max(0, economy.masteryLevel - 1) * 0.008
+        : 0)) *
+      100
   );
+  const lifestealPct =
+    Math.round(
+      (economy.skillBonuses.lifestealPct * 100 +
+        economy.protoGearBonus.lifestealPct +
+        ((economy.tech.element ?? "Earth") === "Water"
+          ? 2 + Math.max(0, economy.masteryLevel - 1) * 0.4
+          : 0)) *
+        10
+    ) / 10;
+  const totalBreakBonus =
+    game.breakBonus +
+    economy.costume.breakBonus +
+    economy.skillBonuses.breakBonus +
+    economy.domainBonuses.breakBonus +
+    economy.protoGearBonus.breakBonus;
+
+  const openCompanionChat = (cid: string) => {
+    setChatError(null);
+    setActiveChatId(cid);
+    setJournalOpen(false);
+    setCurrentTab("companions");
+  };
 
   const activeDialogueCompanion =
     game.companions.find((c) => c.id === activeChatId) ?? null;
 
-  return (
-    <div className="dao-xuan-canvas flex min-h-dvh flex-col text-[#201a14]">
-      {/* Lightweight Shanshui Ink-Wash Mountain Horizon (static SVG, 60fps GPU-friendly) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[54px] z-0 h-[360px] overflow-hidden opacity-35"
-      >
-        <svg
-          viewBox="0 0 1440 360"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-        >
-          <defs>
-            <linearGradient id="shanshui-mist-fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#6c756b" stopOpacity="0.48" />
-              <stop offset="55%" stopColor="#8b9285" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#dce0d3" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="shanshui-front-fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3e463f" stopOpacity="0.34" />
-              <stop offset="65%" stopColor="#656d63" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#dce0d3" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 190 L130 92 L245 148 L390 54 L535 134 L710 68 L875 142 L1045 48 L1210 128 L1340 76 L1440 124 L1440 360 L0 360 Z"
-            fill="url(#shanshui-mist-fade)"
-          />
-          <path
-            d="M0 245 Q175 145 330 212 Q495 110 675 208 Q860 125 1030 218 Q1210 138 1440 205 L1440 360 L0 360 Z"
-            fill="url(#shanshui-front-fade)"
-          />
-        </svg>
+  // Transient notices (story auto-claim, background battle, timed jobs) as slim slips.
+  const storyFlashSlip = storyFlash && (
+    <div className="anim-unroll mb-3 flex items-start gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2.5 shadow-[0_1px_3px_rgba(60,40,15,0.15)]">
+      <Seal glyph="道" tone="jade" size={28} stamp />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-jade">
+          Chronicle blossomed · {storyFlash.chapterTitle}
+        </p>
+        <p className="text-[13px] font-bold leading-snug text-ink">{storyFlash.title}</p>
+        <p className="text-[11.5px] font-semibold tabular-nums text-jade">{storyFlash.rewardLine}</p>
       </div>
+      <button
+        type="button"
+        onClick={() => setStoryFlash(null)}
+        aria-label="Dismiss chronicle blossom notice"
+        className="-mr-2 -mt-1.5 grid h-11 w-11 shrink-0 place-items-center text-ink-3"
+      >
+        <InkIcon name="close" size={16} />
+      </button>
+    </div>
+  );
 
-      {/* Top Bar: Dark Sumi-Timber & Brass Scroll Header */}
-      <header className="dao-brush-header sticky top-0 z-30 h-[56px]">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-          <div className="flex min-w-0 items-center gap-3">
-            <span
-              className="min-w-0 truncate whitespace-nowrap text-base font-semibold tracking-wide text-[#f7f0df] sm:text-lg"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              <span className="sm:hidden">Fated Dao</span>
-              <span className="hidden sm:inline">Sovereign of the Fated Dao</span>
-            </span>
-            {/* Dedicated whitespace slot for the clear numeric reward box */}
-            <div id="reward-hud-slot" className="flex min-h-[34px] items-center" />
-          </div>
+  const combatSlip = currentTab !== "expeditions" && game.activeCombat && (
+    <button
+      type="button"
+      onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
+      className="mb-3 flex min-h-[52px] w-full items-center gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-vermilion bg-paper-4 px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+    >
+      <Seal glyph="戰" tone="vermilion" size={26} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-bold text-ink">
+          {game.activeCombat.outcome === "victory"
+            ? "Battle won · claim spoils"
+            : game.activeCombat.outcome === "defeat"
+            ? "Battle lost"
+            : game.activeCombat.autoBattle !== false
+            ? "Battle raging in the background"
+            : "Duel paused"}
+        </span>
+        <span className="block truncate text-[11.5px] tabular-nums text-ink-3">
+          Round {game.activeCombat.turn} · You{" "}
+          {Math.max(0, Math.round((game.activeCombat.playerHp / game.activeCombat.playerMaxHp) * 100))}% · Foe{" "}
+          {Math.max(0, Math.round((game.activeCombat.enemyHp / game.activeCombat.enemyMaxHp) * 100))}%
+        </span>
+      </span>
+      <span className="shrink-0 text-[13px] font-bold text-vermilion">
+        {game.activeCombat.outcome === "ongoing" ? "Watch ›" : "Resolve ›"}
+      </span>
+    </button>
+  );
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-            {navItems.map((item) => {
-              const active = currentTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setCurrentTab(item.id)}
-                  className={`relative shrink-0 whitespace-nowrap py-3.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? "text-[#f4cd74]"
-                      : "text-[#cfc1a8] hover:text-[#faf5ea]"
-                  }`}
-                >
-                  {item.label}
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-[#d43b49] via-[#f2c86b] to-[#d43b49]"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
+  const jobsStrip = currentTab !== "sect" && (
+    <ActiveJobsStrip
+      jobs={game.jobs ?? []}
+      onOpen={(station) =>
+        handleActionJump(
+          "sect",
+          station === "alchemy"
+            ? "alchemy"
+            : station === "forge"
+            ? "forge"
+            : station === "scribe"
+            ? "scrolls"
+            : station === "library"
+            ? "library"
+            : station === "training"
+            ? "training"
+            : "city"
+        )
+      }
+    />
+  );
 
-          <div className="flex shrink-0 items-center gap-2.5">
-            <span
-              data-reward-target="stones"
-              title="Spirit Stones"
-              className="flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#d6ad5e]/45 bg-[#2e261d] px-3 font-mono text-xs font-semibold tabular-nums text-[#f2ca72]"
-            >
-              <Gem className="h-3.5 w-3.5 text-[#f2ca72]" />
-              {animatedHeaderStones.toLocaleString()}
-            </span>
-            <button
-              type="button"
-              onClick={() => setGuideOpen(true)}
-              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#7c694c]/55 bg-[#2c241c] px-3 py-1.5 text-xs font-semibold text-[#f3ead8] hover:border-[#d6ad5e]/75 hover:bg-[#382e23]"
-            >
-              <BookOpen className="h-3.5 w-3.5 text-[#66d1a4]" />
-              <span className="hidden sm:inline">Guide</span>
-            </button>
-            <button
-              type="button"
-              onClick={toggleSound}
-              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
-              className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg border border-[#7c694c]/55 bg-[#2c241c] text-[#d6c8ae] hover:border-[#d6ad5e]/75 hover:text-[#faf5ea]"
-            >
-              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#7c694c]/55 bg-[#2c241c] px-3 py-1.5 text-xs font-semibold text-[#f3ead8] hover:border-[#d6ad5e]/75 hover:bg-[#382e23]"
-            >
-              <Settings className="h-3.5 w-3.5 text-[#e6be6c]" />
-              <span className="hidden sm:inline">Settings</span>
-            </button>
-          </div>
-        </div>
-      </header>
+  const notices = (
+    <>
+      {storyFlashSlip}
+      {combatSlip}
+      {jobsStrip}
+    </>
+  );
 
-      {/* Main Responsive Workspace */}
-      <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-8 sm:pt-8 md:pb-12">
-        {offlineGainNotice && (
-          <AwaySummaryCard
-            summary={offlineGainNotice}
-            onDismiss={() => setOfflineGainNotice(null)}
-            onHarvest={() => {
-              setOfflineGainNotice(null);
-              handleActionJump("sect", "farm");
-            }}
-            onCollectMissions={() => {
-              setOfflineGainNotice(null);
-              handleActionJump("expeditions", "training");
-            }}
+  // Top of Cultivate: away report, old-save starter path, then the single next-step slip.
+  const cultivateHeader = (
+    <>
+      {offlineGainNotice && (
+        <AwaySummaryCard
+          summary={offlineGainNotice}
+          onDismiss={() => setOfflineGainNotice(null)}
+          onHarvest={() => {
+            setOfflineGainNotice(null);
+            handleActionJump("sect", "farm");
+          }}
+          onCollectMissions={() => {
+            setOfflineGainNotice(null);
+            handleActionJump("expeditions", "training");
+          }}
+        />
+      )}
+      {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
+        <GuidedTourCard
+          game={game}
+          onJump={handleActionJump}
+          onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
+        />
+      )}
+      {compassVisible && game.tutorial.status !== "active" && (
+        <NextStepSlip
+          game={game}
+          onJump={handleActionJump}
+          onBreakthrough={handleBreakthrough}
+          onOpenLatestDispatch={openLatestDispatch}
+        />
+      )}
+      {notices}
+    </>
+  );
+
+  return (
+    <div className="dao-xuan-canvas flex min-h-dvh flex-col text-ink">
+      <TopBar
+        name={game.protagonist.name}
+        portraitUrl={protagonistPortraitUrl}
+        portraitFilter={economy.costume.portraitFilter}
+        realmName={realm.name}
+        alignmentLabel={
+          alignment.type === "right"
+            ? "Immortal Path"
+            : alignment.type === "demon"
+            ? "Heavenly Demon"
+            : alignment.type === "villain"
+            ? "Fated Villain"
+            : "Unaligned"
+        }
+        stones={animatedHeaderStones}
+        qi={game.qi}
+        maxQi={realm.maxQi}
+        journalCount={journalCounts.total}
+        onOpenCharacter={() => handleActionJump("character", "hero")}
+        onOpenJournal={() =>
+          handleActionJump(
+            "journal",
+            journalCounts.story + journalCounts.dispatches > 0
+              ? "path"
+              : journalCounts.mandates > 0
+              ? "mandates"
+              : journalTab
+          )
+        }
+        onOpenMenu={() => setMenuOpen(true)}
+      />
+      {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
+      <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
+
+      <main
+        className="relative z-10 mx-auto w-full max-w-3xl flex-1 px-4 pt-3"
+        style={{ paddingBottom: "calc(var(--nav-h) + var(--safe-bottom) + 20px)" }}
+      >
+        <div
+          aria-hidden="true"
+          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 opacity-[0.13]"
+        />
+
+        {currentTab !== "cultivate" && notices}
+
+        {currentTab === "cultivate" && (
+          <CultivateView
+            header={cultivateHeader}
+            gameState={game}
+            protagonistCostume={economy.costume}
+            playerPower={economy.playerPower}
+            realm={realm}
+            realmIndex={game.realmIndex}
+            totalRealms={REALMS.length}
+            qi={game.qi}
+            tapQi={economy.tapQi}
+            qiPerSec={economy.qiPerSec}
+            breakBonus={totalBreakBonus}
+            activeTechniqueId={game.activeTechniqueId}
+            activeEvent={game.activeEvent}
+            isGeneratingFate={isGeneratingFate}
+            fateError={fateError}
+            domainQiMult={economy.domainBonuses.qiMult}
+            domainPowerBonus={economy.domainBonuses.powerBonus}
+            subView={cultivateSubView}
+            onChangeSubView={setCultivateSubView}
+            onMeditate={handleMeditate}
+            onBreakthrough={handleBreakthrough}
+            onSeekFate={handleSeekFate}
+            onWeaveDynamicFate={handleWeaveDynamicFate}
+            onResolveChoice={handleResolveChoice}
+            onSpiritWalkStride={handleSpiritWalkStride}
+            onResolveWalkEncounter={handleResolveWalkEncounter}
+            onOpenCompanionChat={openCompanionChat}
           />
         )}
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
-          {/* Primary Game Column */}
-          <div className="space-y-5 sm:space-y-6 lg:col-span-8">
-            {/* Character status: compact strip on action screens, full card lives in Character > Profile.
-                Not shown on Sect & Garden (Phase 1 declutter). */}
-            {statusShown &&
-              renderStatusPanel(true, compassVisible ? renderCompass(true) : null)}
+        {currentTab === "character" && (
+          <CharacterView
+            subView={characterSubView}
+            onChangeSubView={setCharacterSubView}
+            game={game}
+            stats={{
+              power: economy.playerPower,
+              qiPerSec: economy.qiPerSec,
+              tapQi: economy.tapQi,
+              critPct: critChancePct,
+              breakBonus: totalBreakBonus,
+              lifestealPct,
+            }}
+            portraitUrl={protagonistPortraitUrl}
+            portraitFilter={economy.costume.portraitFilter}
+            costumeName={economy.costume.name}
+            alignment={alignment}
+            publicTitle={publicTitle}
+            onOpenWardrobe={() => setCreatorOpen(true)}
+            onEquip={handleEquipProtagonist}
+            onEquipCompanion={handleEquipCompanion}
+            onTemperGear={handleTemperGear}
+            onSalvageGear={handleSalvageGear}
+            onConsumePill={handleConsumePill}
+            onUseScroll={handleUseUtilityScroll}
+            onJump={handleActionJump}
+            onSelectTechnique={handleSelectTechnique}
+            onTemperMeridian={handleTemperMeridian}
+            onUpgradeSkill={handleUpgradeSkill}
+            onRefineInsight={handleRefineInsight}
+          />
+        )}
 
-            {currentTab !== "expeditions" && game.activeCombat && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#b96b75]/65 bg-[#faeaed] px-4 py-3 text-xs shadow-sm">
-                <div className="flex items-center gap-2 text-[#851c29]">
-                  <Swords className="h-4 w-4 shrink-0 text-[#9e2433]" />
-                  <span>
-                    <strong>
-                      {game.activeCombat.outcome === "victory"
-                        ? "Battle Victory Ready!"
-                        : game.activeCombat.outcome === "defeat"
-                        ? "Expedition Defeat"
-                        : game.activeCombat.autoBattle !== false
-                        ? "Background Idle Battle"
-                        : "Paused Duel"}
-                    </strong>{" "}
-                    · Round {game.activeCombat.turn} · Hero{" "}
-                    <span className="font-mono font-semibold">
-                      {Math.max(
-                        0,
-                        Math.round(
-                          (game.activeCombat.playerHp / game.activeCombat.playerMaxHp) * 100
-                        )
-                      )}
-                      %
-                    </span>{" "}
-                    vs Enemy{" "}
-                    <span className="font-mono font-semibold">
-                      {Math.max(
-                        0,
-                        Math.round(
-                          (game.activeCombat.enemyHp / game.activeCombat.enemyMaxHp) * 100
-                        )
-                      )}
-                      %
-                    </span>
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleActionJump("expeditions", game.activeCombat?.mode === "grove" ? "groves" : "raids")}
-                  className="btn-cinnabar-sheen rounded-xl border border-[#9e2433] bg-[#9e2433] px-3 py-1 text-[11px] font-semibold text-white hover:bg-[#7d1b27]"
-                >
-                  {game.activeCombat.outcome === "ongoing" ? "Watch Duel" : "Resolve"}
-                </button>
-              </div>
-            )}
+        {currentTab === "sect" && (
+          <SectAndAlchemyView
+            game={game}
+            playerPower={economy.playerPower}
+            stones={game.stones}
+            buildings={game.buildings}
+            sectStyle={game.sectStyle}
+            companions={game.companions}
+            arrivedVisitorsCount={arrivedVisitorsCount}
+            selectedSeed={game.selectedSeed}
+            seeds={game.seeds}
+            herbs={game.herbs}
+            pills={game.pills}
+            plots={game.plots}
+            growTimeMult={economy.growTimeMult}
+            gatherSpeedMult={economy.gatherSpeedMult}
+            subView={sectSubView}
+            onChangeSubView={setSectSubView}
+            jobs={game.jobs ?? []}
+            onFocusJob={openStationFocus}
+            onChangeSectStyle={handleChangeSectStyle}
+            onUpgradeBuilding={handleUpgradeBuilding}
+            onSelectSeed={handleSelectSeed}
+            onTapPlot={handleTapPlot}
+            onWaterAll={openGardenTend}
+            onHarvestAll={handleHarvestAllPlots}
+            onBuySeed={handleBuySeed}
+            onUpgradeSoil={handleUpgradeSoil}
+            onStartStudy={handleStartStudy}
+            onStartDrill={handleStartDrill}
+            onBrewPill={handleBrewPill}
+            onConsumePill={handleConsumePill}
+            onVisitGate={() => handleActionJump("companions", "visitors")}
+            onStartGather={handleStartGather}
+            onStopGather={handleStopGather}
+            onAssignSteward={handleAssignSteward}
+            onForgeItem={handleForgeItem}
+            onManageGear={() => handleActionJump("character", "hero")}
+            onScribeScroll={handleScribeScroll}
+            onUseUtilityScroll={handleUseUtilityScroll}
+            onOpenSamsara={() => setSamsaraOpen(true)}
+            onOpenCompanionChat={openCompanionChat}
+            onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+            onAssignBuildingMaster={handleAssignBuildingMaster}
+            onRequestHallPetition={handleRequestHallPetition}
+            onResolveHallPetition={handleResolveHallPetition}
+            onOpenPavilion={() => handleActionJump("companions", "pavilion")}
+            onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
+            onSeekRumor={handleTriggerManualDispatch}
+          />
+        )}
 
-            {currentTab !== "sect" && (
-              <ActiveJobsStrip
-                jobs={game.jobs ?? []}
-                onOpen={(station) =>
-                  handleActionJump(
-                    "sect",
-                    station === "alchemy"
-                      ? "alchemy"
-                      : station === "forge"
-                      ? "forge"
-                      : station === "scribe"
-                      ? "scrolls"
-                      : station === "library"
-                      ? "library"
-                      : station === "training"
-                      ? "training"
-                      : "city"
-                  )
-                }
-              />
-            )}
+        {currentTab === "expeditions" && (
+          <ExpeditionsView
+            protagonistName={game.protagonist.name}
+            protagonistPortrait={protagonistPortraitUrl}
+            protagonistFilter={economy.costume.portraitFilter}
+            protagonistCostumeId={economy.costume.id}
+            protagonistWeaponName={(() => {
+              const uid = game.protagonistGear.weapon;
+              const item = uid
+                ? game.inventoryGear.find((g) => g.uid === uid)
+                : null;
+              return item ? item.name : "Bare Spirit Blade";
+            })()}
+            activeTechniqueName={economy.tech.name}
+            activeTechniqueElement={economy.tech.element ?? "Earth"}
+            activeTechniqueMasteryLevel={economy.masteryLevel}
+            critChancePct={critChancePct}
+            lifestealPct={lifestealPct}
+            companions={game.companions}
+            partyIds={game.partyIds}
+            maxPartySize={economy.skillBonuses.maxPartySize}
+            playerPower={economy.playerPower}
+            partySynergy={economy.partySynergy}
+            grandGateLevel={game.buildings.grand_gate ?? 0}
+            missionTimeMult={economy.missionTimeMult}
+            activeMissions={game.activeMissions}
+            activeCombat={game.activeCombat}
+            conqueredRealms={game.conqueredRealms}
+            destroyedRealms={game.destroyedRealms}
+            recruitedRulers={game.recruitedRulers}
+            realmStatus={game.realmStatus}
+            domainBenefitCooldowns={game.domainBenefitCooldowns}
+            maidenQuests={game.maidenQuests}
+            domainBonuses={economy.domainBonuses}
+            scrolls={game.scrolls}
+            qiPillCount={game.pills.qiPill ?? 0}
+            pills={game.pills}
+            storyCombatHint={(() => {
+              const beat =
+                MAIN_STORY_CHAPTERS[game.storyChapterIndex]?.beats[
+                  game.storyBeatIndex
+                ];
+              return beat &&
+                (beat.objectiveType === "conquered" || beat.objectiveType === "groves")
+                ? { title: beat.title, objectiveLabel: beat.objectiveLabel }
+                : null;
+            })()}
+            subView={expSubView}
+            onChangeSubView={setExpSubView}
+            onTogglePartyMember={handleTogglePartyMember}
+            onStartCombat={handleStartCombat}
+            onStartGroveCombat={handleStartGroveCombat}
+            onCombatAction={handleCombatAction}
+            onUseCombatItem={handleUseCombatItem}
+            onToggleAutoBattle={handleToggleAutoBattle}
+            onToggleCombatSpeed={handleToggleCombatSpeed}
+            onToggleAutoScrolls={handleToggleAutoScrolls}
+            onResolveVictory={handleResolveVictory}
+            onResolveGroveVictory={handleResolveGroveVictory}
+            onHuntGroveAgain={handleHuntGroveAgain}
+            onStartMission={handleStartMission}
+            onClaimMission={handleClaimMission}
+            onVisitDomain={handleVisitDomain}
+            onReapDomainBenefit={handleReapDomainBenefit}
+            gameState={game}
+            onStartTravel={handleStartTravel}
+            onBuyMerchantItem={handleBuyMerchantItem}
+            onBuyCityRecipe={handleBuyCityRecipe}
+            onLearnCityTechnique={handleLearnCityTechnique}
+            onCompleteSideQuest={handleCompleteSideQuest}
+            onToggleRealmOutpost={handleToggleRealmOutpost}
+            onStartCampaign={handleStartCampaign}
+            onResolveCampaignChoice={handleResolveCampaignChoice}
+            onLaunchCampaignBoss={handleLaunchCampaignBoss}
+            onAbandonCampaign={handleAbandonCampaign}
+          />
+        )}
 
-            {/* Old saves keep the Starter Path card; new players get the interactive tutorial. */}
-            {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
-              <GuidedTourCard
-                game={game}
-                onJump={handleActionJump}
-                onDismiss={() => setGame((prev) => ({ ...prev, tourDismissed: true }))}
-              />
-            )}
-
-            {!statusShown && compassVisible && renderCompass(false)}
-
-            {storyFlash && (
-              <section className="anim-panel-enter dao-scroll-panel flex flex-wrap items-center justify-between gap-3 rounded-xl border-[#cfa85f]/65 px-5 py-4">
-                <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#a46a10]">
-                    Chronicle Blossomed · {storyFlash.chapterTitle}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[#221d18]">
-                    {storyFlash.title} —{" "}
-                    <span className="font-normal text-[#4a4033]">{storyFlash.text}</span>
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] font-semibold text-[#1b7a58]">
-                    {storyFlash.rewardLine}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setStoryFlash(null)}
-                  aria-label="Dismiss chronicle blossom notice"
-                  className="dao-paper-btn shrink-0 rounded-lg px-3 py-1.5 text-[11px] font-semibold text-[#5c5243] hover:text-[#221d18]"
-                >
-                  Dismiss
-                </button>
-              </section>
-            )}
-
-            {currentTab === "cultivate" && (
-              <CultivateView
-                gameState={game}
-                protagonistCostume={economy.costume}
-                playerPower={economy.playerPower}
-                realm={realm}
-                realmIndex={game.realmIndex}
-                totalRealms={REALMS.length}
-                qi={game.qi}
-                stones={game.stones}
-                tapQi={economy.tapQi}
-                qiPerSec={economy.qiPerSec}
-                breakBonus={
-                  game.breakBonus +
-                  economy.costume.breakBonus +
-                  economy.skillBonuses.breakBonus +
-                  economy.domainBonuses.breakBonus +
-                  economy.protoGearBonus.breakBonus
-                }
-                activeTechniqueId={game.activeTechniqueId}
-                activeEvent={game.activeEvent}
-                dailyQuests={game.dailyQuests}
-                isGeneratingFate={isGeneratingFate}
-                fateError={fateError}
-                domainQiMult={economy.domainBonuses.qiMult}
-                domainPowerBonus={economy.domainBonuses.powerBonus}
-                subView={cultivateSubView}
-                onChangeSubView={setCultivateSubView}
-                onMeditate={handleMeditate}
-                onBreakthrough={handleBreakthrough}
-                onSeekFate={handleSeekFate}
-                onWeaveDynamicFate={handleWeaveDynamicFate}
-                onResolveChoice={handleResolveChoice}
-                onSpiritWalkStride={handleSpiritWalkStride}
-                onResolveWalkEncounter={handleResolveWalkEncounter}
-                onClaimQuest={handleClaimQuest}
-                onRefreshQuests={handleRefreshQuests}
-                onClaimStoryBeat={handleClaimStoryBeat}
-                onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
-                onOpenDispatch={(d) => setActiveDispatch(d)}
-                onTriggerManualDispatch={handleTriggerManualDispatch}
-                onOpenCompanionChat={(cid) => {
-                  setChatError(null);
-                  setActiveChatId(cid);
-                  setCurrentTab("companions");
-                }}
-              />
-            )}
-
-            {currentTab === "character" && (
-              <CharacterView
-                subView={characterSubView}
-                onChangeSubView={setCharacterSubView}
-                profilePanel={renderStatusPanel(false)}
-                game={game}
-                realmIndex={game.realmIndex}
-                stones={game.stones}
-                meridianLevel={game.meridianLevel}
-                insightPoints={game.insightPoints}
-                boughtInsight={game.boughtInsight}
-                skills={game.skills}
-                activeTechniqueId={game.activeTechniqueId}
-                unlockedTechniques={game.unlockedTechniques}
-                techniqueMastery={game.techniqueMastery}
-                scriptureTowerLevel={game.buildings.scripture_tower ?? 0}
-                samsaraCount={game.samsaraCount}
-                daoMarks={game.daoMarks}
-                onOpenSamsara={() => setSamsaraOpen(true)}
-                onOpenCompanionChat={(cid) => {
-                  setChatError(null);
-                  setActiveChatId(cid);
-                  setCurrentTab("companions");
-                }}
-                onOpenSectLibrary={() => {
-                  setSectSubView("compendium");
-                  setCurrentTab("sect");
-                }}
-                onSelectTechnique={handleSelectTechnique}
-                onTemperMeridian={handleTemperMeridian}
-                onUpgradeSkill={handleUpgradeSkill}
-                onRefineInsight={handleRefineInsight}
-              />
-            )}
-
-            {currentTab === "sect" && (
-              <SectAndAlchemyView
-                game={game}
-                playerPower={economy.playerPower}
-                stones={game.stones}
-                buildings={game.buildings}
-                sectStyle={game.sectStyle}
-                companions={game.companions}
-                arrivedVisitorsCount={arrivedVisitorsCount}
-                selectedSeed={game.selectedSeed}
-                seeds={game.seeds}
-                herbs={game.herbs}
-                pills={game.pills}
-                plots={game.plots}
-                growTimeMult={economy.growTimeMult}
-                gatherSpeedMult={economy.gatherSpeedMult}
-                subView={sectSubView}
-                onChangeSubView={setSectSubView}
-                jobs={game.jobs ?? []}
-                onFocusJob={openStationFocus}
-                onChangeSectStyle={handleChangeSectStyle}
-                onUpgradeBuilding={handleUpgradeBuilding}
-                onSelectSeed={handleSelectSeed}
-                onTapPlot={handleTapPlot}
-                onWaterAll={openGardenTend}
-                onHarvestAll={handleHarvestAllPlots}
-                onBuySeed={handleBuySeed}
-                onUpgradeSoil={handleUpgradeSoil}
-                onStartStudy={handleStartStudy}
-                onStartDrill={handleStartDrill}
-                onBrewPill={handleBrewPill}
-                onConsumePill={handleConsumePill}
-                onVisitGate={() => handleActionJump("companions", "visitors")}
-                onStartGather={handleStartGather}
-                onStopGather={handleStopGather}
-                onAssignSteward={handleAssignSteward}
-                onForgeItem={handleForgeItem}
-                onEquipProtagonist={handleEquipProtagonist}
-                onEquipCompanion={handleEquipCompanion}
-                onTemperGear={handleTemperGear}
-                onSalvageGear={handleSalvageGear}
-                onScribeScroll={handleScribeScroll}
-                onUseUtilityScroll={handleUseUtilityScroll}
-                onOpenSamsara={() => setSamsaraOpen(true)}
-                onOpenCompanionChat={(cid) => {
-                  setChatError(null);
-                  setActiveChatId(cid);
-                  setCurrentTab("companions");
-                }}
-                onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
-                onAssignBuildingMaster={handleAssignBuildingMaster}
-                onRequestHallPetition={handleRequestHallPetition}
-                onResolveHallPetition={handleResolveHallPetition}
-                onOpenPavilion={() => handleActionJump("companions", "pavilion")}
-                onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
-                onSeekRumor={handleTriggerManualDispatch}
-              />
-            )}
-
-            {currentTab === "expeditions" && (
-              <ExpeditionsView
-                protagonistName={game.protagonist.name}
-                protagonistPortrait={protagonistPortraitUrl}
-                protagonistFilter={economy.costume.portraitFilter}
-                protagonistCostumeId={economy.costume.id}
-                protagonistWeaponName={(() => {
-                  const uid = game.protagonistGear.weapon;
-                  const item = uid
-                    ? game.inventoryGear.find((g) => g.uid === uid)
-                    : null;
-                  return item ? item.name : "Bare Spirit Blade";
-                })()}
-                activeTechniqueName={economy.tech.name}
-                activeTechniqueElement={economy.tech.element ?? "Earth"}
-                activeTechniqueMasteryLevel={economy.masteryLevel}
-                critChancePct={Math.round(
-                  (0.06 +
-                    economy.protoGearBonus.critChanceBonus +
-                    ((economy.tech.element ?? "Earth") === "Metal"
-                      ? 0.04 + Math.max(0, economy.masteryLevel - 1) * 0.008
-                      : 0)) *
-                    100
-                )}
-                lifestealPct={Math.round(
-                  (economy.skillBonuses.lifestealPct * 100 +
-                    economy.protoGearBonus.lifestealPct +
-                    ((economy.tech.element ?? "Earth") === "Water"
-                      ? 2 + Math.max(0, economy.masteryLevel - 1) * 0.4
-                      : 0)) *
-                    10
-                ) / 10}
-                companions={game.companions}
-                partyIds={game.partyIds}
-                maxPartySize={economy.skillBonuses.maxPartySize}
-                playerPower={economy.playerPower}
-                partySynergy={economy.partySynergy}
-                grandGateLevel={game.buildings.grand_gate ?? 0}
-                missionTimeMult={economy.missionTimeMult}
-                activeMissions={game.activeMissions}
-                activeCombat={game.activeCombat}
-                conqueredRealms={game.conqueredRealms}
-                destroyedRealms={game.destroyedRealms}
-                recruitedRulers={game.recruitedRulers}
-                realmStatus={game.realmStatus}
-                domainBenefitCooldowns={game.domainBenefitCooldowns}
-                maidenQuests={game.maidenQuests}
-                domainBonuses={economy.domainBonuses}
-                fame={game.fame}
-                publicTitle={publicTitle}
-                scrolls={game.scrolls}
-                qiPillCount={game.pills.qiPill ?? 0}
-                pills={game.pills}
-                storyCombatHint={(() => {
-                  const beat =
-                    MAIN_STORY_CHAPTERS[game.storyChapterIndex]?.beats[
-                      game.storyBeatIndex
-                    ];
-                  return beat &&
-                    (beat.objectiveType === "conquered" || beat.objectiveType === "groves")
-                    ? { title: beat.title, objectiveLabel: beat.objectiveLabel }
-                    : null;
-                })()}
-                subView={expSubView}
-                onChangeSubView={setExpSubView}
-                onTogglePartyMember={handleTogglePartyMember}
-                onStartCombat={handleStartCombat}
-                onStartGroveCombat={handleStartGroveCombat}
-                onCombatAction={handleCombatAction}
-                onUseCombatItem={handleUseCombatItem}
-                onToggleAutoBattle={handleToggleAutoBattle}
-                onToggleCombatSpeed={handleToggleCombatSpeed}
-                onToggleAutoScrolls={handleToggleAutoScrolls}
-                onResolveVictory={handleResolveVictory}
-                onResolveGroveVictory={handleResolveGroveVictory}
-                onHuntGroveAgain={handleHuntGroveAgain}
-                onStartMission={handleStartMission}
-                onClaimMission={handleClaimMission}
-                onVisitDomain={handleVisitDomain}
-                onReapDomainBenefit={handleReapDomainBenefit}
-                gameState={game}
-                onStartTravel={handleStartTravel}
-                onBuyMerchantItem={handleBuyMerchantItem}
-                onBuyCityRecipe={handleBuyCityRecipe}
-                onLearnCityTechnique={handleLearnCityTechnique}
-                onCompleteSideQuest={handleCompleteSideQuest}
-                onToggleRealmOutpost={handleToggleRealmOutpost}
-                onStartCampaign={handleStartCampaign}
-                onResolveCampaignChoice={handleResolveCampaignChoice}
-                onLaunchCampaignBoss={handleLaunchCampaignBoss}
-                onAbandonCampaign={handleAbandonCampaign}
-              />
-            )}
-
-            {currentTab === "companions" && (
-              <CompanionsView
-                gameState={game}
-                companions={game.companions}
-                alignment={alignment}
-                realmIndex={game.realmIndex}
-                stones={game.stones}
-                herbs={game.herbs}
-                playerPower={economy.playerPower}
-                qiPillCount={game.pills.qiPill ?? 0}
-                incenseCount={game.pills.lotusIncense ?? 0}
-                realmStatus={game.realmStatus}
-                domainBenefitCooldowns={game.domainBenefitCooldowns}
-                maidenQuests={game.maidenQuests}
-                activeChatId={activeChatId}
-                gathering={game.gathering}
-                isHostingGathering={isHostingGathering}
-                gatheringError={gatheringError}
-                subTab={compSubTab}
-                onChangeSubTab={setCompSubTab}
-                rosterFilter={compRosterFilter}
-                onChangeRosterFilter={setCompRosterFilter}
-                onGiftPill={handleGiftPill}
-                onUseIncense={handleUseIncense}
-                onMentorCompanion={handleMentorCompanion}
-                onKissCompanion={handleKissCompanion}
-                onFadeToBlackTryst={handleFadeToBlackTryst}
-                onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
-                onReapDomainBenefit={handleReapDomainBenefit}
-                onAdvanceMaidenQuest={handleAdvanceMaidenQuest}
-                onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
-                onOpenChat={(id) => {
-                  setChatError(null);
-                  setActiveChatId(id);
-                }}
-                onToggleAiFreshProse={handleToggleAiFreshProse}
-                onStartGathering={handleStartGathering}
-                onAdvanceGathering={handleAdvanceGathering}
-                onEndGathering={handleEndGathering}
-                onGeneratePulse={handleGeneratePulse}
-                onResolvePulse={handleResolvePulse}
-                onEquipCompanionGear={handleEquipCompanion}
-                openCompanionId={companionPageId}
-                onOpenCompanion={setCompanionPageId}
-                onTriggerMilestone={handleTriggerMilestone}
-                onReplayMilestone={handleReplayMilestone}
-                onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
-                onGiftItem={handleGiftTailoredItem}
-              />
-            )}
-
-            {currentTab === "cultivate" && (
-              <div className="lg:hidden">
-                <ChroniclePanel logs={game.log} />
-              </div>
-            )}
-          </div>
-
-          {/* Desktop Sidebar: Dao Chronicle & Satchel Overview */}
-          <aside className="hidden space-y-5 sm:space-y-6 lg:col-span-4 lg:block">
-            <ChroniclePanel logs={game.log} />
-
-            <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-              <div className="flex items-center justify-between border-b border-[#9b8056]/25 pb-2.5">
-                <h3
-                  className="text-sm font-semibold text-[#221d18]"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Satchel &amp; Cultivation Summary
-                </h3>
-                <span className="h-2 w-2 rounded-xs bg-[#9e2433]/80" aria-hidden="true" />
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
-                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
-                  <span className="text-[#5c5243]">Qi Pills</span>
-                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#221d18]">
-                    {game.pills.qiPill ?? 0}
-                  </div>
-                </div>
-                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
-                  <span className="text-[#5c5243]">Lotus Incense</span>
-                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#593b8b]">
-                    {game.pills.lotusIncense ?? 0}
-                  </div>
-                </div>
-                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
-                  <span className="text-[#5c5243]">Break Bonus</span>
-                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#1b7a58]">
-                    +{game.breakBonus + economy.costume.breakBonus}%
-                  </div>
-                </div>
-                <div className="dao-scroll-inset rounded-lg px-3.5 py-2.5">
-                  <span className="text-[#5c5243]">Meridian Rank</span>
-                  <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#a46a10]">
-                    {game.meridianLevel}
-                  </div>
-                </div>
-              </div>
-            </section>
-          </aside>
-        </div>
+        {currentTab === "companions" && (
+          <CompanionsView
+            gameState={game}
+            companions={game.companions}
+            alignment={alignment}
+            realmIndex={game.realmIndex}
+            stones={game.stones}
+            herbs={game.herbs}
+            playerPower={economy.playerPower}
+            qiPillCount={game.pills.qiPill ?? 0}
+            incenseCount={game.pills.lotusIncense ?? 0}
+            realmStatus={game.realmStatus}
+            domainBenefitCooldowns={game.domainBenefitCooldowns}
+            maidenQuests={game.maidenQuests}
+            activeChatId={activeChatId}
+            gathering={game.gathering}
+            isHostingGathering={isHostingGathering}
+            gatheringError={gatheringError}
+            subTab={compSubTab}
+            onChangeSubTab={setCompSubTab}
+            rosterFilter={compRosterFilter}
+            onChangeRosterFilter={setCompRosterFilter}
+            onGiftPill={handleGiftPill}
+            onUseIncense={handleUseIncense}
+            onMentorCompanion={handleMentorCompanion}
+            onKissCompanion={handleKissCompanion}
+            onFadeToBlackTryst={handleFadeToBlackTryst}
+            onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
+            onReapDomainBenefit={handleReapDomainBenefit}
+            onAdvanceMaidenQuest={handleAdvanceMaidenQuest}
+            onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+            onOpenChat={(id) => {
+              setChatError(null);
+              setActiveChatId(id);
+            }}
+            onToggleAiFreshProse={handleToggleAiFreshProse}
+            onStartGathering={handleStartGathering}
+            onAdvanceGathering={handleAdvanceGathering}
+            onEndGathering={handleEndGathering}
+            onGeneratePulse={handleGeneratePulse}
+            onResolvePulse={handleResolvePulse}
+            onEquipCompanionGear={handleEquipCompanion}
+            openCompanionId={companionPageId}
+            onOpenCompanion={setCompanionPageId}
+            onTriggerMilestone={handleTriggerMilestone}
+            onReplayMilestone={handleReplayMilestone}
+            onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
+            onGiftItem={handleGiftTailoredItem}
+          />
+        )}
       </main>
 
-      {/* Mobile Fixed Bottom Navigation (Sumi-Ink Medallion Dock) */}
-      <nav
-        aria-label="Mobile Navigation"
-        className="dao-mobile-dock fixed bottom-0 left-0 right-0 z-30 md:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
-      >
-        <div className="grid h-[62px] grid-cols-5 items-center px-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = currentTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setCurrentTab(item.id)}
-                className={`relative flex min-h-[44px] flex-col items-center justify-center gap-0.5 transition-colors ${
-                  active ? "text-[#f2cc72]" : "text-[#cbbda2]/85 hover:text-[#faf5ea]"
-                }`}
-              >
-                <span
-                  className={`flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
-                    active
-                      ? "border-[#e8b954]/75 bg-gradient-to-b from-[#3d3022] to-[#261d14] shadow-[0_0_12px_rgba(232,185,84,0.34)]"
-                      : "border-[#564838]/55 bg-[#2a221a]/75"
-                  }`}
-                >
-                  <Icon className="h-[15px] w-[15px]" />
-                </span>
-                <span className="text-[10px] font-semibold leading-tight tracking-tight">
-                  {item.id === "sect" ? "Sect" : item.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+      <BottomNav
+        current={currentTab}
+        onSelect={handleSelectTab}
+        badges={{ companions: unreadCompCount }}
+      />
+
+      <DaoJournal
+        open={journalOpen}
+        tab={journalTab}
+        onChangeTab={setJournalTab}
+        onClose={() => setJournalOpen(false)}
+        game={game}
+        playerPower={economy.playerPower}
+        onClaimStoryBeat={handleClaimStoryBeat}
+        onClaimQuest={handleClaimQuest}
+        onRefreshQuests={handleRefreshQuests}
+        onOpenDispatch={(d) => setActiveDispatch(d)}
+        onTriggerManualDispatch={handleTriggerManualDispatch}
+        onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
+        onOpenCompanionChat={openCompanionChat}
+        onOpenSamsara={() => setSamsaraOpen(true)}
+        onJump={handleActionJump}
+      />
+
+      <MenuSheet
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        muted={muted}
+        onToggleSound={toggleSound}
+        onOpenGuide={() => {
+          setMenuOpen(false);
+          setGuideOpen(true);
+        }}
+        onOpenSettings={() => {
+          setMenuOpen(false);
+          setSettingsOpen(true);
+        }}
+        onReplayTutorial={handleReplayTutorial}
+        onOpenWardrobe={() => {
+          setMenuOpen(false);
+          setCreatorOpen(true);
+        }}
+        onOpenSamsara={() => {
+          setMenuOpen(false);
+          setSamsaraOpen(true);
+        }}
+        onOpenCodex={() => handleActionJump("sect", "compendium")}
+      />
 
       {activeDialogueCompanion && (
         <FullscreenDialogueModal

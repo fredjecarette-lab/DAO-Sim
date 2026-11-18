@@ -10,6 +10,9 @@ export type PillKey =
 
 export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
+/** Anything a link / tutorial step can open: a bottom-nav tab or the Dao Journal page. */
+export type JumpTarget = TabId | "journal";
+
 export type AlignmentType = "right" | "demon" | "villain" | "neutral";
 
 export type DialogueTone = "noble" | "charm" | "villain" | "intimate";

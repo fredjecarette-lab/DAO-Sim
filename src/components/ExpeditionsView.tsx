@@ -4,7 +4,6 @@ import {
   Shield,
   Clock,
   CheckCircle2,
-  Crown,
   Users,
   Sparkles,
   MessageSquare,
@@ -27,7 +26,6 @@ import {
   ActiveMission,
   CombatState,
   Companion,
-  FameState,
   GameState,
   MerchantStockItem,
   ScrollKey,
@@ -38,11 +36,13 @@ import {
 import { costLines } from "../data/sectBuildings";
 import { CostChips } from "./SectBuildingPanels";
 import { DaoImg } from "./DaoImg";
+import { RibbonTabs } from "./ui";
 
 const EXPEDITION_DRAGON_IMAGE =
   "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp";
 
-export type ExpSubView = "world" | "raids" | "groves" | "training" | "fame";
+/** "fame" moved to Character › Hero (App routes old links there). */
+export type ExpSubView = "world" | "raids" | "groves" | "training";
 
 interface ExpeditionsViewProps {
   subView?: ExpSubView;
@@ -79,8 +79,6 @@ interface ExpeditionsViewProps {
     breakBonus: number;
     growBonus: number;
   };
-  fame: FameState;
-  publicTitle: string;
   scrolls: Record<ScrollKey, number>;
   qiPillCount: number;
   /** All pills (for expedition supplies). */
@@ -148,8 +146,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   domainBenefitCooldowns,
   maidenQuests = {},
   domainBonuses,
-  fame,
-  publicTitle,
   scrolls,
   qiPillCount,
   pills,
@@ -238,37 +234,19 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     : "";
 
   return (
-    <div className="space-y-5">
-      <div data-tutorial="exp-tabs" className="dao-tablist grid grid-cols-5 gap-1.5 rounded-xl p-1.5">
-        {(
-          [
-            {
-              id: "world",
-              label: gameState.activeTravel ? "World · ↗" : "World",
-            },
-            { id: "raids", label: "Campaigns" },
-            { id: "groves", label: "Groves" },
-            {
-              id: "training",
-              label: `Training${activeMissions.length > 0 ? ` (${activeMissions.length})` : ""}`,
-            },
-            { id: "fame", label: "Fame" },
-          ] as { id: ExpSubView; label: string }[]
-        ).map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setSubView(tab.id)}
-            className={`min-h-[40px] whitespace-nowrap rounded-lg px-1.5 py-1.5 text-[11px] font-semibold transition-colors sm:px-2 sm:text-xs ${
-              subView === tab.id
-                ? "dao-tab-active text-[#a46a10]"
-                : "text-[#3d3326] hover:text-[#1c1610]"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+    <div className="space-y-4">
+      <RibbonTabs<ExpSubView>
+        label="World sections"
+        tutorialId="exp-tabs"
+        value={subView}
+        onChange={setSubView}
+        tabs={[
+          { id: "world", label: "World Map", badge: gameState.activeTravel ? true : undefined },
+          { id: "raids", label: "Campaigns" },
+          { id: "groves", label: "Groves" },
+          { id: "training", label: "Training", badge: activeMissions.length },
+        ]}
+      />
 
       {subView === "world" && (
         <WorldTravelView
@@ -1290,67 +1268,6 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         </div>
       )}
 
-      {subView === "fame" && (
-        <section className="dao-scroll-panel anim-panel-enter rounded-xl p-5 sm:p-6">
-          <div className="flex items-center gap-2">
-            <Crown className="h-4 w-4 text-[#a46a10]" />
-            <h3
-              className="text-base font-semibold text-[#a46a10]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Nine Provinces Reputation
-            </h3>
-          </div>
-
-          <div className="dao-scroll-inset mt-3 rounded-xl p-3.5">
-            <p className="text-xs text-[#5c5243]">Current Public Title</p>
-            <p
-              className="mt-0.5 text-lg font-semibold text-[#221d18]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              {publicTitle}
-            </p>
-          </div>
-
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="dao-scroll-inset rounded-xl p-3">
-              <div className="text-xs font-semibold text-[#1b7a58]">
-                Righteous Renown
-              </div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                {fame.renown}
-              </div>
-              <p className="mt-1 text-[11px] text-[#5c5243]">
-                Heroic admiration among orthodox elders &amp; townsfolk.
-              </p>
-            </div>
-
-            <div className="dao-scroll-inset rounded-xl p-3">
-              <div className="text-xs font-semibold text-[#9e2433]">
-                Demonic Dread
-              </div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                {fame.dread}
-              </div>
-              <p className="mt-1 text-[11px] text-[#5c5243]">
-                Fear whispered across rival sects after ruthless raids.
-              </p>
-            </div>
-
-            <div className="dao-scroll-inset rounded-xl p-3">
-              <div className="text-xs font-semibold text-[#593b8b]">
-                Court Influence
-              </div>
-              <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[#221d18]">
-                {fame.influence}
-              </div>
-              <p className="mt-1 text-[11px] text-[#5c5243]">
-                Hidden leverage from framing rivals and sect diplomacy.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 };

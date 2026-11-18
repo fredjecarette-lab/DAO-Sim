@@ -40,6 +40,10 @@ interface LightboxPlate {
 interface LoreArchiveViewProps {
   game: GameState;
   initialCategory?: LoreCategoryId;
+  /** Only offer these categories (the Journal splits Bestiary from the rest). */
+  categories?: LoreCategoryId[];
+  /** Hide the compendium-mastery header (the Journal shows it once). */
+  hideHeader?: boolean;
   onOpenSamsara?: () => void;
   onOpenCompanionChat?: (companionId: string) => void;
 }
@@ -47,11 +51,17 @@ interface LoreArchiveViewProps {
 export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   game,
   initialCategory,
+  categories,
+  hideHeader = false,
   onOpenSamsara,
   onOpenCompanionChat,
 }) => {
+  const categoryList = useMemo(
+    () => LORE_CATEGORY_META.filter((c) => !categories || categories.includes(c.id)),
+    [categories]
+  );
   const [activeCategory, setActiveCategory] = useState<LoreCategoryId>(
-    initialCategory ?? "companions"
+    initialCategory ?? categoryList.find((c) => c.id === "companions")?.id ?? categoryList[0]?.id ?? "companions"
   );
   const [subFilter, setSubFilter] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -250,6 +260,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   return (
     <div className="space-y-5">
       {/* Compendium Mastery & Samsara Header */}
+      {!hideHeader && (
       <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center gap-2.5">
@@ -297,10 +308,12 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           />
         </div>
       </section>
+      )}
 
       {/* 6 Visual Lore Category Tabs */}
+      {categoryList.length > 1 && (
       <div className="dao-tablist grid grid-cols-2 gap-1.5 rounded-xl p-1.5 sm:grid-cols-3 lg:grid-cols-6">
-        {LORE_CATEGORY_META.map((cat) => {
+        {categoryList.map((cat) => {
           const active = activeCategory === cat.id;
           const catCount = allEntries.filter((e) => e.category === cat.id).length;
           return (
@@ -329,6 +342,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
           );
         })}
       </div>
+      )}
 
       {/* Category Scenic Banner */}
       <section className="dao-scroll-panel overflow-hidden rounded-xl">

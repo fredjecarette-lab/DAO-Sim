@@ -1,0 +1,104 @@
+import React, { useEffect, useRef } from "react";
+import { cx } from "./cx";
+
+export interface RibbonTab<T extends string> {
+  id: T;
+  label: string;
+  /** Red count badge (hidden when 0/undefined) or `true` for a dot. */
+  badge?: number | boolean;
+}
+
+export interface RibbonTabsProps<T extends string> {
+  tabs: RibbonTab<T>[];
+  value: T;
+  onChange: (id: T) => void;
+  /** Accessible name of the tab list. */
+  label: string;
+  className?: string;
+  /** Spotlight id for the interactive tutorial. */
+  tutorialId?: string;
+  /** Prefix for per-tab `data-tutorial` ids (`${prefix}-${tab.id}`). */
+  tabTutorialPrefix?: string;
+}
+
+/**
+ * Silk-ribbon tab bar. Tabs share the width evenly; when labels do not fit they keep
+ * their natural width and the row scrolls horizontally with snap (text never squashes).
+ * Active tab: vermilion label + vermilion underline.
+ */
+export function RibbonTabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+  label,
+  className,
+  tutorialId,
+  tabTutorialPrefix,
+}: RibbonTabsProps<T>) {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+
+  // Keep the active ribbon in view without scrolling the page vertically.
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row || row.scrollWidth <= row.clientWidth) return;
+    const el = row.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!el) return;
+    const left = el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2;
+    row.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [value]);
+
+  return (
+    <div
+      ref={rowRef}
+      role="tablist"
+      aria-label={label}
+      data-tutorial={tutorialId}
+      className={cx(
+        "no-scrollbar -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
+        className
+      )}
+    >
+      {tabs.map((tab) => {
+        const active = tab.id === value;
+        const badge =
+          tab.badge === true ? "" : typeof tab.badge === "number" && tab.badge > 0 ? String(tab.badge) : null;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            data-tutorial={tabTutorialPrefix ? `${tabTutorialPrefix}-${tab.id}` : undefined}
+            onClick={() => onChange(tab.id)}
+            className={cx(
+              "relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-3 pb-1.5 pt-2 text-[13px] transition-colors",
+              active
+                ? "font-bold text-vermilion"
+                : "font-semibold text-ink-2 hover:text-ink"
+            )}
+          >
+            <span>{tab.label}</span>
+            {badge !== null && (
+              <span
+                aria-label={badge ? `${badge} waiting` : "new"}
+                className={cx(
+                  "inline-flex items-center justify-center rounded-full bg-vermilion font-bold text-white",
+                  badge ? "h-4 min-w-4 px-1 text-[10px] leading-none" : "h-2 w-2"
+                )}
+              >
+                {badge}
+              </span>
+            )}
+            <span
+              aria-hidden="true"
+              className={cx(
+                "absolute inset-x-0 bottom-0 rounded-full",
+                active ? "h-[3px] bg-vermilion" : "h-[2px] bg-ink-2/20"
+              )}
+            />
+          </button>
+        );
+      })}
+    </div>
+  );
+}

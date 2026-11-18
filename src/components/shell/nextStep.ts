@@ -1,0 +1,193 @@
+// "What should I do next?" — one prioritised suggestion for the Next-step slip,
+// plus the Journal badge count. (Priority logic carried over from the old
+// ActionCompassStrip chip row.)
+import {
+  BUILDINGS,
+  REALMS,
+  REALM_TARGETS,
+  calculateEconomyRates,
+  getCompanionArrivalInfo,
+} from "../../data/gameData";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
+import type { GameState, JumpTarget } from "../../types/game";
+
+export type NextStepAction =
+  | { kind: "jump"; tab: JumpTarget; sub?: string }
+  | { kind: "dispatch" }
+  | { kind: "breakthrough" };
+
+export interface NextStep {
+  id: string;
+  /** Seal glyph. */
+  glyph: string;
+  tone: "vermilion" | "jade" | "gold" | "ink";
+  title: string;
+  sub: string;
+  /** Short link text on the right, e.g. "Claim", "Go". */
+  cta: string;
+  action: NextStepAction;
+}
+
+function storyState(game: GameState) {
+  const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
+  const beat = chapter ? chapter.beats[game.storyBeatIndex] ?? null : null;
+  const { playerPower } = calculateEconomyRates(game);
+  const status = beat ? evaluateStoryObjective(beat, game, playerPower) : null;
+  return { chapter, beat, status };
+}
+
+/** Items in the Journal that want attention: story stage ready, mandates to claim, dispatches. */
+export function getJournalCounts(game: GameState) {
+  const { status } = storyState(game);
+  const story = status?.met ? 1 : 0;
+  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
+  const dispatches = game.pendingDispatches?.length ?? 0;
+  return { story, mandates, dispatches, total: story + mandates + dispatches };
+}
+
+/** All current suggestions in priority order (first = most important). */
+export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
+  const realm = REALMS[game.realmIndex] ?? REALMS[0];
+  const canBreak = game.qi >= realm.maxQi && game.realmIndex < REALMS.length - 1;
+  const { beat, status } = storyState(game);
+  const out: NextStep[] = [];
+
+  const dispatches = game.pendingDispatches?.length ?? 0;
+  if (dispatches > 0) {
+    out.push({
+      id: "dispatch",
+      glyph: "訊",
+      tone: "vermilion",
+      title: dispatches > 1 ? `${dispatches} story events waiting` : "A story event awaits",
+      sub: game.pendingDispatches[0]?.title ?? "Open the dispatch",
+      cta: "Open",
+      action: { kind: "dispatch" },
+    });
+  }
+  if (status?.met && beat) {
+    out.push({
+      id: "story_ready",
+      glyph: "道",
+      tone: "vermilion",
+      title: "Story stage complete",
+      sub: `${beat.title} · claim your reward`,
+      cta: "Claim",
+      action: { kind: "jump", tab: "journal", sub: "path" },
+    });
+  }
+  if (canBreak) {
+    out.push({
+      id: "breakthrough",
+      glyph: "破",
+      tone: "gold",
+      title: "Breakthrough ready",
+      sub: `Your Qi is full · ascend beyond ${realm.name}`,
+      cta: "Ascend",
+      action: { kind: "breakthrough" },
+    });
+  }
+  const visitors = game.companions.filter(
+    (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus).arrived
+  ).length;
+  if (visitors > 0) {
+    out.push({
+      id: "visitors",
+      glyph: "客",
+      tone: "vermilion",
+      title: visitors > 1 ? `${visitors} visitors at the gate` : "A visitor at the gate",
+      sub: "Welcome them into the sect",
+      cta: "Go",
+      action: { kind: "jump", tab: "companions", sub: "visitors" },
+    });
+  }
+  const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;
+  if (herbs > 0) {
+    out.push({
+      id: "herbs",
+      glyph: "草",
+      tone: "jade",
+      title: herbs > 1 ? `${herbs} herb plots ready` : "A herb plot is ready",
+      sub: "Harvest the Spirit Garden",
+      cta: "Harvest",
+      action: { kind: "jump", tab: "sect", sub: "farm" },
+    });
+  }
+  const mandates = game.dailyQuests.filter((q) => !q.claimed && q.progress >= q.target).length;
+  if (mandates > 0) {
+    out.push({
+      id: "mandates",
+      glyph: "令",
+      tone: "jade",
+      title: mandates > 1 ? `${mandates} mandates fulfilled` : "Mandate fulfilled",
+      sub: "Claim the sect's reward",
+      cta: "Claim",
+      action: { kind: "jump", tab: "journal", sub: "mandates" },
+    });
+  }
+  const domains = REALM_TARGETS.filter((t) => {
+    const st = game.realmStatus[t.id];
+    return (st === "allied" || st === "dominated") && (game.domainBenefitCooldowns[t.id] ?? 0) <= now;
+  }).length;
+  if (domains > 0) {
+    out.push({
+      id: "domains",
+      glyph: "貢",
+      tone: "gold",
+      title: domains > 1 ? `${domains} domain tributes ready` : "Domain tribute ready",
+      sub: "Reap the gift of your realms",
+      cta: "Reap",
+      action: { kind: "jump", tab: "expeditions", sub: "raids" },
+    });
+  }
+  if (game.insightPoints > 0) {
+    out.push({
+      id: "insight",
+      glyph: "悟",
+      tone: "jade",
+      title: `${game.insightPoints} Dao Insight unspent`,
+      sub: "Learn a constellation in the Skill Tree",
+      cta: "Learn",
+      action: { kind: "jump", tab: "character", sub: "skills" },
+    });
+  }
+  const affordable = BUILDINGS.find((b) => {
+    const lvl = game.buildings[b.id] ?? 0;
+    if (lvl >= b.maxLevel) return false;
+    return game.stones >= Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
+  });
+  if (affordable) {
+    const lvl = game.buildings[affordable.id] ?? 0;
+    out.push({
+      id: "build",
+      glyph: "築",
+      tone: "gold",
+      title: `${lvl === 0 ? "Build" : "Upgrade"} ${affordable.name}`,
+      sub: "You can afford it now",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "city" },
+    });
+  }
+  if (beat && status && !status.met) {
+    out.push({
+      id: "story",
+      glyph: "道",
+      tone: "ink",
+      title: beat.objectiveLabel,
+      sub: `Dao Path · ${beat.title} · ${status.current}/${status.target}`,
+      cta: "View",
+      action: { kind: "jump", tab: "journal", sub: "path" },
+    });
+  }
+  if (out.length === 0) {
+    out.push({
+      id: "meditate",
+      glyph: "氣",
+      tone: "ink",
+      title: "Cultivate or seek fate",
+      sub: "Gather Qi and Spirit Stones",
+      cta: "Go",
+      action: { kind: "jump", tab: "cultivate", sub: "abode" },
+    });
+  }
+  return out;
+}

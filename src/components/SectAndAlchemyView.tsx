@@ -163,10 +163,8 @@ interface SectAndAlchemyViewProps {
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
   onForgeItem: (recipeId: string) => void;
-  onEquipProtagonist: (slot: EquipSlot, uid: string | null) => void;
-  onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
-  onTemperGear: (uid: string) => void;
-  onSalvageGear: (uid: string) => void;
+  /** Opens Character › Hero (equipment moved out of the Forge). */
+  onManageGear: () => void;
   onScribeScroll: (key: ScrollKey) => void;
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onOpenSamsara: () => void;
@@ -538,10 +536,7 @@ const BuildingScreen: React.FC<
   onStopGather,
   onAssignSteward,
   onForgeItem,
-  onEquipProtagonist,
-  onEquipCompanion,
-  onTemperGear,
-  onSalvageGear,
+  onManageGear,
   onScribeScroll,
   onUseUtilityScroll,
   onOpenSamsara,
@@ -905,21 +900,14 @@ const BuildingScreen: React.FC<
             forgeBuildingLevel={buildings.artifact_forge ?? 0}
             skillXp={game.skillXp}
             resources={game.resources}
-            inventoryGear={game.inventoryGear}
-            protagonistGear={game.protagonistGear}
-            companionGear={game.companionGear}
-            companions={companions}
-            protagonistName={game.protagonist.name}
+            gearCount={game.inventoryGear.length}
             stewardActive={Boolean(game.stewards.workshop)}
             unlockedRecipes={game.unlockedRecipes}
             commissions={forgeCommissions}
             onFulfillCommission={onAdvanceCompanionBondQuest}
             onUpgradeForgeHouse={openUpgrades}
             onForgeItem={onForgeItem}
-            onEquipProtagonist={onEquipProtagonist}
-            onEquipCompanion={onEquipCompanion}
-            onTemperGear={onTemperGear}
-            onSalvageGear={onSalvageGear}
+            onManageGear={onManageGear}
           />
         </div>
       )}

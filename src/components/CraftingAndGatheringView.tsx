@@ -420,21 +420,16 @@ interface ForgePanelProps {
   forgeBuildingLevel: number;
   skillXp: Record<IdleSkillId, number>;
   resources: Record<ResourceKey, number>;
-  inventoryGear: GearInstance[];
-  protagonistGear: Partial<Record<EquipSlot, string>>;
-  companionGear: Record<string, Partial<Record<EquipSlot, string>>>;
-  companions: Companion[];
-  protagonistName: string;
+  /** Number of gear pieces owned (for the "Manage gear" link). */
+  gearCount: number;
   stewardActive: boolean;
   unlockedRecipes?: string[];
   commissions?: ActiveBondCommission[];
   onFulfillCommission?: (companionId: string) => void;
   onUpgradeForgeHouse: () => void;
   onForgeItem: (recipeId: string) => void;
-  onEquipProtagonist: (slot: EquipSlot, uid: string | null) => void;
-  onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
-  onTemperGear: (uid: string) => void;
-  onSalvageGear: (uid: string) => void;
+  /** Equipment, tempering and salvage live in Character › Hero / Bag. */
+  onManageGear: () => void;
 }
 
 export const ForgePanel: React.FC<ForgePanelProps> = ({
@@ -443,58 +438,21 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   forgeBuildingLevel,
   skillXp,
   resources,
-  inventoryGear,
-  protagonistGear,
-  companionGear,
-  companions,
-  protagonistName,
+  gearCount,
   stewardActive,
   unlockedRecipes = [],
   commissions = [],
   onFulfillCommission,
   onForgeItem,
-  onEquipProtagonist,
-  onEquipCompanion,
-  onTemperGear,
-  onSalvageGear,
+  onManageGear,
 }) => {
   const [slotFilter, setSlotFilter] = useState<"all" | EquipSlot>("all");
-  const [equipTarget, setEquipTarget] = useState<string>("protagonist");
 
   const forgingProg = getIdleSkillProgress(skillXp.forging ?? 0);
-  const recruitedCompanions = companions.filter(
-    (c) => c.recruited && !c.staysInDomain
-  );
-
-  // Track which item UIDs are equipped by whom
-  const equippedByMap = new Map<string, string>();
-  (["weapon", "armor", "treasure"] as EquipSlot[]).forEach((s) => {
-    const uid = protagonistGear[s];
-    if (uid) equippedByMap.set(uid, protagonistName);
-  });
-  companions.forEach((c) => {
-    const cg = companionGear[c.id];
-    if (!cg) return;
-    (["weapon", "armor", "treasure"] as EquipSlot[]).forEach((s) => {
-      const uid = cg[s];
-      if (uid) equippedByMap.set(uid, c.name);
-    });
-  });
-
-  // Tutorial spotlight: only the first piece nobody wears yet.
-  const firstUnequippedUid = inventoryGear.find((g) => !equippedByMap.has(g.uid))?.uid;
-
-  const targetSlots: Partial<Record<EquipSlot, string>> =
-    equipTarget === "protagonist"
-      ? protagonistGear
-      : companionGear[equipTarget] ?? {};
 
   const filteredRecipes = FORGE_RECIPES.filter(
     (r) => slotFilter === "all" || r.slot === slotFilter
   );
-
-  const slotIcon = (slot: EquipSlot) =>
-    slot === "weapon" ? Sword : slot === "armor" ? Shield : Gem;
 
   return (
     <div className="space-y-5">
@@ -576,102 +534,19 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         </section>
       )}
 
-      {/* Active Loadout Paper-Doll Switcher */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4
-            className="text-sm font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Equipped Gear Loadout
-          </h4>
-          <select
-            value={equipTarget}
-            onChange={(e) => setEquipTarget(e.target.value)}
-            className="dao-input min-h-[36px] rounded-xl px-3 text-xs font-semibold text-[#221d18]"
-          >
-            <option value="protagonist">Protagonist: {protagonistName}</option>
-            {recruitedCompanions.map((c) => (
-              <option key={c.id} value={c.id}>
-                Companion: {c.name} ({c.combatRole})
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {(["weapon", "armor", "treasure"] as EquipSlot[]).map((slot) => {
-            const Icon = slotIcon(slot);
-            const uid = targetSlots[slot];
-            const item = uid ? inventoryGear.find((g) => g.uid === uid) ?? null : null;
-            const eff = item ? getEffectiveGearStats(item) : null;
-            const rStyle = item ? RARITY_STYLE[item.rarity] : null;
-
-            return (
-              <div
-                key={slot}
-                className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3.5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-1 text-[11px] font-semibold uppercase tracking-wide text-[#5c5243]">
-                    <span className="flex items-center gap-1">
-                      <Icon className="h-3.5 w-3.5 text-[#a46a10]" />
-                      {slot}
-                    </span>
-                    {item && rStyle && (
-                      <span
-                        className={`rounded border px-1.5 py-0.5 text-[10px] ${rStyle.badge}`}
-                      >
-                        {item.rarity}
-                        {item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}
-                      </span>
-                    )}
-                  </div>
-                  {item && eff ? (
-                    <div className="mt-2 flex items-center gap-2.5">
-                      <DaoImg
-                        src={getGearIllustration(slot)}
-                        alt={item.name}
-                        className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                      />
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-semibold text-[#221d18]">
-                          {item.name}
-                        </div>
-                        <div className="mt-0.5 font-mono text-[11px] text-[#1b7a58]">
-                          +{eff.power} Pwr · +{eff.qiPerSecBonus} Qi/s
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="mt-2 flex items-center gap-2.5">
-                      <DaoImg
-                        src={getGearIllustration(slot)}
-                        alt={slot}
-                        className="h-10 w-10 shrink-0 rounded-lg border border-dashed border-[#c9b99c] bg-[#faf5ea] object-cover opacity-40 grayscale"
-                      />
-                      <p className="text-xs italic text-[#736654]">Empty slot</p>
-                    </div>
-                  )}
-                </div>
-                {item && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      equipTarget === "protagonist"
-                        ? onEquipProtagonist(slot, null)
-                        : onEquipCompanion(equipTarget, slot, null)
-                    }
-                    className="mt-2 rounded border border-[#c9b99c] bg-[#faf5ea] px-2 py-1 text-[11px] font-semibold text-[#5c5243] hover:text-[#221d18]"
-                  >
-                    Unequip
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <button
+        type="button"
+        onClick={onManageGear}
+        className="flex min-h-[48px] w-full items-center justify-between gap-2 rounded-lg border-l-4 border-[#a8322a] bg-[#fbf4e3] px-3 py-2 text-left shadow-[0_1px_3px_rgba(60,40,15,0.15)]"
+      >
+        <span className="min-w-0">
+          <span className="block text-[13px] font-bold text-[#231b14]">Manage gear in Character</span>
+          <span className="block truncate text-[11.5px] text-[#8a7760]">
+            {gearCount} piece{gearCount === 1 ? "" : "s"} owned · equip, temper and salvage
+          </span>
+        </span>
+        <span className="shrink-0 text-[13px] font-bold text-[#a8322a]">Open ›</span>
+      </button>
 
       {/* Forge Recipes */}
       <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
@@ -801,118 +676,6 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         </div>
       </section>
 
-      {/* Armory Inventory Vault */}
-      <section className="dao-scroll-panel rounded-xl p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-2">
-          <h4
-            className="text-sm font-semibold text-[#221d18]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Armory Vault ({inventoryGear.length} Items)
-          </h4>
-          <span className="text-[11px] text-[#5c5243]">
-            Equipping onto: <strong className="text-[#221d18]">{equipTarget === "protagonist" ? protagonistName : companions.find((c) => c.id === equipTarget)?.name}</strong>
-          </span>
-        </div>
-
-        {inventoryGear.length === 0 ? (
-          <p className="mt-2.5 text-xs text-[#5c5243]">
-            No forged weapons or relics yet. Gather ores &amp; timber to forge your first spirit gear above!
-          </p>
-        ) : (
-          <div className="dao-scroll mt-3 grid max-h-[340px] grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2">
-            {inventoryGear.map((item) => {
-              const eff = getEffectiveGearStats(item);
-              const rStyle = RARITY_STYLE[item.rarity];
-              const equippedHolder = equippedByMap.get(item.uid);
-              const temperCostEssence = (item.temperLevel + 1) * 2;
-              const temperCostStones = (item.temperLevel + 1) * 25;
-              const canTemper =
-                item.temperLevel < 10 &&
-                (resources.refining_essence ?? 0) >= temperCostEssence &&
-                stones >= temperCostStones;
-              const salvageYield = getGearSalvageEssence(item);
-
-              return (
-                <div
-                  key={item.uid}
-                  className="dao-scroll-inset flex flex-col justify-between rounded-xl p-3"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <DaoImg
-                          src={getGearIllustration(item.slot)}
-                          alt={item.name}
-                          className="h-11 w-11 shrink-0 rounded-lg border border-[#c9b99c] bg-[#faf5ea] object-cover"
-                        />
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-[#221d18]">
-                            {item.name}
-                            {item.temperLevel > 0 ? ` +${item.temperLevel}` : ""}
-                          </div>
-                          <div className="text-[10px] capitalize text-[#5c5243]">
-                            T{item.tier} {item.slot}
-                            {equippedHolder ? ` · Equipped: ${equippedHolder}` : ""}
-                          </div>
-                        </div>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${rStyle.badge}`}
-                      >
-                        {item.rarity}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 font-mono text-[11px] text-[#1b7a58]">
-                      +{eff.power} Pwr · +{eff.qiPerSecBonus} Qi/s
-                      {eff.breakBonus > 0 ? ` · +${eff.breakBonus}% Brk` : ""}
-                      {eff.spoilsPct > 0 ? ` · +${eff.spoilsPct}% Spoils` : ""}
-                    </p>
-                  </div>
-
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      data-tutorial={item.uid === firstUnequippedUid ? "gear-equip" : undefined}
-                      onClick={() =>
-                        equipTarget === "protagonist"
-                          ? onEquipProtagonist(item.slot, item.uid)
-                          : onEquipCompanion(equipTarget, item.slot, item.uid)
-                      }
-                      className="btn-jade-sheen flex-1 rounded-lg border border-[#1b7a58] bg-[#1b7a58] px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[#156146]"
-                    >
-                      Equip
-                    </button>
-                    <button
-                      type="button"
-                      disabled={!canTemper}
-                      onClick={() => onTemperGear(item.uid)}
-                      title={`Temper to +${item.temperLevel + 1} (${temperCostEssence} Essence, ${temperCostStones} Stones)`}
-                      className="flex items-center gap-1 rounded-lg border border-[#a46a10] bg-[#faf5ea] px-2 py-1.5 text-[11px] font-semibold text-[#a46a10] hover:bg-[#f9efdc] disabled:opacity-45"
-                    >
-                      <ArrowUpCircle className="h-3 w-3" />
-                      <span>
-                        {item.temperLevel >= 10 ? "Max" : `+1 (${temperCostEssence}E)`}
-                      </span>
-                    </button>
-                    {!equippedHolder && (
-                      <button
-                        type="button"
-                        onClick={() => onSalvageGear(item.uid)}
-                        title={`Salvage for +${salvageYield} Refining Essence`}
-                        className="flex items-center gap-1 rounded-lg border border-[#deb1b7] bg-[#fae9ec] px-2 py-1.5 text-[11px] font-semibold text-[#851c29] hover:bg-[#f5d5dc]"
-                      >
-                        <Trash2 className="h-3 w-3" />
-                        <span>+{salvageYield}E</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
     </div>
   );
 };

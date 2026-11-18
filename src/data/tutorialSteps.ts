@@ -9,7 +9,7 @@
 //   nav      – opens the right tab / sub-screen when the step starts
 //   targets  – data-tutorial ids to spotlight, in priority order
 
-import type { CropKey, GameState, ResourceKey, TabId } from "../types/game";
+import type { CropKey, GameState, JumpTarget, ResourceKey } from "../types/game";
 import { CROPS, REALMS } from "./gameData";
 import { getBuildingUpgradeCost } from "./sectBuildings";
 import { FORGE_RECIPES, RESOURCES } from "./craftingData";
@@ -62,7 +62,7 @@ export interface TutorialStep {
   body: string;
   /** "info": advance with a button. "action": advance when the player did it. */
   kind: "info" | "action";
-  nav?: { tab: TabId; sub?: string } | ((g: GameState) => { tab: TabId; sub?: string });
+  nav?: { tab: JumpTarget; sub?: string } | ((g: GameState) => { tab: JumpTarget; sub?: string });
   targets?: TutorialTarget[];
   grant?: (g: GameState) => TutorialGrant | null;
   measure?: (g: GameState) => number;
@@ -203,7 +203,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"The mountain mist parts for its rightful heir. Take heart—our spirit veins still pulse beneath these ancient eaves.\"",
     body:
-      "This header tracks your Realm, Qi, Combat Power, and Spirit Stones (top right). Your sect keeps cultivating even while you are away.",
+      "The top bar shows your Realm, your Qi bar and your Spirit Stones. The scroll button opens your Dao Journal, and your sect keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "status-bar" }],
     buttonLabel: "Begin Initiation",
@@ -486,13 +486,14 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"A blade left cooling in the vault saves no one. Bind it to your waist and feel your martial aura surge!\"",
     body:
-      "Forged weapons, armor, and relics grant their Power and Qi bonuses only once equipped on you or a companion.",
-    nav: { tab: "sect", sub: "forge" },
+      "Forged weapons, armor, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
+    nav: { tab: "character", sub: "hero" },
     targets: [
       { id: "gear-equip", hint: "Tap Equip on your newly forged blade." },
+      { id: "gear-slot", hint: "Tap the empty Weapon slot beside your portrait." },
       {
-        id: "job-forge",
-        hint: "Still cooling on the anvil—wait a moment or tap Focus to speed it up.",
+        id: "jobstrip-forge",
+        hint: "Still cooling on the anvil—wait a moment and the blade will appear in your Bag.",
       },
     ],
     explainIf: (g) => {
@@ -516,7 +517,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Beyond these peaks lie nine bustling cities and ten rival realms. Trade rare blueprints, or conquer their thrones under your banner.\"",
     body:
-      "Travel the World map to visit city guilds and merchants, and launch Campaigns to ally, dominate, or plunder all 10 Outer Realms.",
+      "The World tab holds the map of cities and merchants, Campaigns to ally, dominate or plunder the 10 Outer Realms, the Secret Groves and Training.",
     nav: { tab: "expeditions", sub: "raids" },
     targets: [{ id: "exp-tabs" }],
     buttonLabel: "Continue",
@@ -532,8 +533,8 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Whenever the mountain mist leaves you unsure where to tread next, unroll the Dao Path—destiny marks every milestone there.\"",
     body:
-      "Your Main Story chapters live under the Dao Path. Reach each chapter objective to unlock the next twist and claim major rewards.",
-    nav: { tab: "cultivate", sub: "quests" },
+      "Your Main Story lives in the Dao Journal (the scroll button in the top bar), with daily Mandates, the Bestiary and Lore. Reach each objective to unlock the next twist and claim rewards.",
+    nav: { tab: "journal", sub: "path" },
     targets: [{ id: "story-panel" }],
     buttonLabel: "Continue",
   },
@@ -548,7 +549,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"The cauldron burns, the garden blooms, and your banner flies once more over Cloudpeak. Walk the Immortal or Heavenly Demon path—as Sovereign.\"",
     body:
-      "You have mastered the essentials of cultivation, sect craft, bonds, and battle. You can revisit this initiation scroll any time from the Guide.",
+      "You have mastered the essentials of cultivation, sect craft, bonds, and battle. You can replay this initiation any time from the menu (top right).",
     nav: { tab: "cultivate", sub: "abode" },
     buttonLabel: "Complete Initiation",
   },

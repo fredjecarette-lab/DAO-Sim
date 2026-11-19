@@ -235,15 +235,21 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
           <div className="flex items-center gap-2.5">
             <Seal glyph="勝" tone="jade" size={30} stamp />
             <div className="min-w-0">
-              <div className="font-heading text-[15px] font-extrabold text-ink">Grove cleared!</div>
-              <div className="text-[12px] text-ink-3">Stones, cores, ores and a chance at gear.</div>
+              <div className="font-heading text-[15px] font-extrabold text-ink">
+                {grove.id.startsWith("zoneboss_") ? `${grove.enemyName} has fallen!` : "Grove cleared!"}
+              </div>
+              <div className="text-[12px] text-ink-3">
+                {grove.id.startsWith("zoneboss_")
+                  ? "Claim its gear. The next hunting ground opens if you meet its realm."
+                  : "Stones, cores, ores and a chance at gear."}
+              </div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <Button fx="shimmer" variant="ghost" onClick={onResolveGroveVictory}>
               Claim
             </Button>
-            {onHuntGroveAgain ? (
+            {onHuntGroveAgain && !grove.id.startsWith("zoneboss_") ? (
               <Button variant="jade" onClick={() => onHuntGroveAgain(grove.id)}>
                 Claim &amp; hunt again
               </Button>

@@ -398,6 +398,12 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   // Write back.
   let state: GameState = {
     ...prev,
+    dailyQuests:
+      report.kills > 0
+        ? (prev.dailyQuests ?? []).map((q) =>
+            q.action === "combat" && !q.claimed ? { ...q, progress: Math.min(q.target, q.progress + report.kills) } : q
+          )
+        : prev.dailyQuests,
     stones: prev.stones + report.stones,
     resources,
     inventoryGear: newGear.length > 0 ? [...newGear, ...prev.inventoryGear] : prev.inventoryGear,

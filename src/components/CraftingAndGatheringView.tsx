@@ -136,7 +136,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
   const owned = RESOURCE_LIST.filter((r) => (resources[r.key] ?? 0) > 0);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Gathering now lives in Character › Life: one row per gathering skill */}
       <Panel animate>
         <ScrollHeader title="Gathering skills" meta="Character › Life" />
@@ -321,7 +321,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   const lineZone = slotFilter.startsWith("line:") ? ZONES[Number(slotFilter.slice(5))] : null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Gear lives in Character: a neat paper slip */}
       <button
         type="button"
@@ -526,7 +526,7 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
   const recruited = companions.filter((c) => c.recruited);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onFulfillCommission} />
 
       <Panel>

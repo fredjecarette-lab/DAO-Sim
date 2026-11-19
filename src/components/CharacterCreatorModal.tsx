@@ -210,7 +210,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
 
       <FadeSwitch switchKey={tab} index={tab === "identity" ? 0 : 1}>
         {tab === "identity" ? (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <div>
               <label htmlFor="dao-name-input" className="mb-1 block text-[12px] font-semibold text-ink-2">
                 Dao name

@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { capturePointer, haptic } from "./haptics";
 import { CraftIngredient, MinigameProps } from "./types";
+import { Cauldron, IngredientIcon } from "./inkIcons";
 
 const TIME_LIMIT_MS = 9000;
 const MAX_MISTAKES = 2;
 
 const FALLBACK_SEQUENCE: CraftIngredient[] = [
-  { id: "a", name: "Spirit Grass", icon: "🌱" },
-  { id: "b", name: "Spirit Water", icon: "💧" },
-  { id: "c", name: "Spirit Flame", icon: "🔥" },
+  { id: "a", name: "Spirit Grass", icon: "草", art: { kind: "crop", key: "grass" } },
+  { id: "b", name: "Spirit Water", icon: "水" },
+  { id: "c", name: "Spirit Flame", icon: "火" },
 ];
 
 /**
@@ -121,15 +122,15 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const dragged = drag ? tokens.find((t) => t.id === drag.id) : null;
 
   return (
-    <div className="flex select-none flex-col items-center gap-4" onPointerMove={onMove}>
-      <p className="text-center text-sm text-[#e3dfd4]">
+    <div className="flex select-none flex-col items-center gap-5" onPointerMove={onMove}>
+      <p className="text-center text-sm leading-relaxed text-[#e3dfd4]">
         Drag or tap the ingredients into the cauldron <span className="font-semibold text-[#e8b954]">in this order</span>:
       </p>
-      <ol className="flex flex-wrap justify-center gap-2">
+      <ol className="flex flex-wrap justify-center gap-2.5">
         {sequence.map((ing, i) => (
           <li
             key={ing.id}
-            className={`flex items-center gap-1 rounded-lg border px-2 py-1 text-xs ${
+            className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
               i < step
                 ? "border-[#36a67d] bg-[#1b7a58]/30 text-[#7ee3bc] line-through"
                 : i === step
@@ -137,7 +138,9 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 : "border-[#4a4a52] text-[#cbc7be]"
             }`}
           >
-            <span className="tabular-nums">{i + 1}.</span> <span>{ing.icon}</span> {ing.name}
+            <span className="tabular-nums">{i + 1}.</span>
+            <IngredientIcon ing={ing} size={22} />
+            <span>{ing.name}</span>
           </li>
         ))}
       </ol>
@@ -146,23 +149,14 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         <div className="h-full bg-[#e8b954] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
 
-      <div
-        ref={cauldronRef}
-        className={`flex h-28 w-40 items-center justify-center rounded-b-[60px] rounded-t-xl border-4 text-5xl transition-colors ${
-          flash === "good"
-            ? "border-[#36a67d] bg-[#1b7a58]/40"
-            : flash === "bad"
-            ? "border-[#c2414f] bg-[#9e2433]/40"
-            : "border-[#4a4a52] bg-[#212228]"
-        }`}
-      >
-        <span aria-hidden>⚱️</span>
+      <div ref={cauldronRef} className={`mt-3 flex items-center justify-center ${flash === "bad" ? "anim-hit-shake" : ""}`}>
+        <Cauldron flash={flash} />
       </div>
-      <p className="text-[11px] text-[#cbc7be]">
+      <p className="-mt-1 text-[11.5px] text-[#cbc7be]">
         Mistakes: {mistakes}/{MAX_MISTAKES}
       </p>
 
-      <div className="grid w-full max-w-xs grid-cols-3 gap-2">
+      <div className="grid w-full max-w-xs grid-cols-3 gap-2.5">
         {tokens.map((ing) => {
           const isUsed = used.includes(ing.id);
           return (
@@ -173,10 +167,10 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               onPointerDown={(e) => onDown(e, ing)}
               onPointerUp={(e) => onUp(e, ing)}
               style={{ touchAction: "none", opacity: drag?.id === ing.id ? 0.3 : undefined }}
-              className="flex min-h-[64px] flex-col items-center justify-center rounded-xl border border-[#4a4a52] bg-[#212228] p-1 text-[10px] text-[#e3dfd4] disabled:opacity-20"
+              className="flex min-h-[92px] flex-col items-center justify-center gap-2 rounded-xl border border-[#4a4a52] bg-[#212228] px-1.5 py-3 text-[11px] text-[#e3dfd4] disabled:opacity-20"
             >
-              <span className="text-2xl">{ing.icon}</span>
-              <span className="leading-tight">{ing.name}</span>
+              <IngredientIcon ing={ing} size={34} />
+              <span className="leading-snug">{ing.name}</span>
             </button>
           );
         })}
@@ -184,10 +178,10 @@ export const CauldronGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
       {drag && dragged && (
         <div
-          className="pointer-events-none fixed z-[80] -translate-x-1/2 -translate-y-1/2 text-4xl"
+          className="pointer-events-none fixed z-[80] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]"
           style={{ left: drag.x, top: drag.y }}
         >
-          {dragged.icon}
+          <IngredientIcon ing={dragged} size={48} />
         </div>
       )}
     </div>

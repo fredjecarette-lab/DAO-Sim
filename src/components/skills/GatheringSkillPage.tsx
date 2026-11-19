@@ -94,7 +94,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
       : 0;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {activeNode && active ? (
         <Panel animate data-tutorial="life-active-node">
           <div className="flex items-center gap-3">
@@ -267,7 +267,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
   const roster = game.companions.filter((c) => c.recruited && !c.staysInDomain);
   const [picking, setPicking] = useState(false);
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Overseer" meta={comp ? `${Math.round(overseerSpeed(comp.level) * 100)}% of your speed` : undefined} />
         <p className="mb-2 text-[12px] leading-snug text-ink-3">

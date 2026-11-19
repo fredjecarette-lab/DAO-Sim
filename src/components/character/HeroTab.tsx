@@ -269,7 +269,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
 
       <Panel>
         <ScrollHeader title="Tools" meta="Gathering & farming" />
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-2 gap-2.5">
           {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
             const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
             return (
@@ -277,10 +277,10 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                 key={sk}
                 type="button"
                 onClick={() => onOpenSkill?.(sk)}
-                className="pressable flex min-h-[64px] flex-col items-start justify-center rounded-md border border-ink/12 bg-paper-4/80 px-2 py-1.5 text-left"
+                className="pressable flex min-h-[68px] flex-col items-start justify-center gap-0.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left"
               >
-                <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">{SKILL_DEFS[sk].name}</span>
-                <span className={cx("w-full truncate text-[12px] font-bold", tool ? "text-ink" : "text-ink-3")}>
+                <span className="w-full truncate text-[11.5px] font-semibold text-ink-3">{SKILL_DEFS[sk].name}</span>
+                <span className={cx("w-full truncate text-[13px] font-bold", tool ? "text-ink" : "text-ink-3")}>
                   {tool ? tool.name : "No tool"}
                 </span>
                 {tool && (

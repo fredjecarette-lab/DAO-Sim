@@ -119,7 +119,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const canUpgrade = !isMax && !busy && affordable && !needsMasterToRestore;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />}
 
       {/* Main action: restore / upgrade */}
@@ -455,7 +455,7 @@ export const LibraryPanel: React.FC<{
 }> = ({ game, job, onStartStudy, onFocusJob, onOpenUpgrades }) => {
   const level = game.buildings.scripture_tower ?? 0;
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {(level > 0 || job) && (
         <JobProgressCard
           station="library"
@@ -522,7 +522,7 @@ export const TrainingGroundsPanel: React.FC<{
   const picked = roster.find((c) => c.id === pickedId) ?? roster[0] ?? null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {(level > 0 || job) && (
         <JobProgressCard
           station="training"
@@ -632,7 +632,7 @@ export const InnerPavilionPanel: React.FC<{
   const auraPct = level * 8;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {level === 0 && <BuildFirstNotice name="Inner Pavilion" onOpenUpgrades={onOpenUpgrades} />}
       <Panel animate>
         <ScrollHeader title="Sanctuary" />
@@ -676,7 +676,7 @@ export const ShadowHallPanel: React.FC<{
   ).length;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {level === 0 && <BuildFirstNotice name="Shadow Hall" onOpenUpgrades={onOpenUpgrades} />}
       <Panel animate>
         <ScrollHeader title="Informant network" />

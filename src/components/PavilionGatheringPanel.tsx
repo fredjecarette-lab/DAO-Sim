@@ -118,7 +118,13 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
         (a.interRomance?.partnerId === b.id || b.interRomance?.partnerId === a.id)
       ) {
         chemistryNotes.push({
-          text: `${a.name} & ${b.name}: Inner-Court Pillow-Sisters`,
+          text: `${a.name} & ${b.name}: ${
+            [a.interRomance?.status, b.interRomance?.status].includes("bonded")
+              ? "lovers"
+              : [a.interRomance?.status, b.interRomance?.status].includes("courting")
+              ? "courting"
+              : "a secret crush, sparks fly"
+          }`,
           tone: "spark",
         });
       } else if (a.dislikes.includes(b.id) || b.dislikes.includes(a.id)) {
@@ -145,7 +151,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   /* ------------------------------------------------------------ setup */
   if (!gathering) {
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         <Panel animate padding="none">
           <div className="relative h-36 w-full">
             <DaoImg
@@ -283,7 +289,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
 
   /* ------------------------------------------------------------ live scene */
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate padding="none">
         <div className="flex items-center gap-3 px-3.5 pb-2.5 pt-3.5">
           <span className="flex shrink-0 -space-x-2.5">

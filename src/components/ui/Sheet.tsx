@@ -84,13 +84,13 @@ export const Sheet: React.FC<SheetProps> = ({
             transition={{ duration: 0.26, ease: EASE_INK }}
           >
             <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
-            <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-3 pt-2.5">
+            <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-5 pb-3.5 pt-3">
               {leading}
               <div className="min-w-0 flex-1">
                 <h2 id={titleId} className="truncate font-heading text-[17px] font-extrabold text-ink">
                   {title}
                 </h2>
-                {subtitle && <p className="truncate text-[12px] text-ink-3">{subtitle}</p>}
+                {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
               </div>
               <button
                 type="button"
@@ -101,10 +101,10 @@ export const Sheet: React.FC<SheetProps> = ({
                 <InkIcon name="close" size={20} />
               </button>
             </div>
-            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">{children}</div>
+            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
             {footer && (
               <div
-                className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
+                className="shrink-0 border-t border-[color:var(--hairline)] px-5 pt-3"
                 style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
               >
                 {footer}

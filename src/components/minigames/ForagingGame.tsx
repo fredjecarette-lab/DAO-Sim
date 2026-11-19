@@ -185,7 +185,7 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
         )}
       </div>
 
-      <div className="grid w-full gap-1.5" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
+      <div className="grid w-full gap-2.5" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
         {Array.from({ length: TILES }, (_, i) => {
           const m = mark.find((x) => x.tile === i);
           const shimmering = hint && target === i;

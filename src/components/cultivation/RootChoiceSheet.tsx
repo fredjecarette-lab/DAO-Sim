@@ -65,7 +65,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
           )}
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div className="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Element">
             {BASIC_ELEMENTS.map((e) => (
               <button

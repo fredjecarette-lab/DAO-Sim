@@ -32,8 +32,10 @@ export interface MinigameResult {
 export interface CraftIngredient {
   id: string;
   name: string;
-  /** Placeholder icon (emoji/glyph). Swap for art later. */
+  /** Ink glyph shown when the ingredient has no item art (e.g. 火 for Spirit Flame). */
   icon: string;
+  /** The real item, so its art shows (crop, resource…). */
+  art?: { kind: import("../ui").ItemKind; key: string };
 }
 
 export interface MinigameParams {

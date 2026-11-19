@@ -99,7 +99,7 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
     .filter((c) => c.recruited || (c.affection ?? 0) > 0)
     .sort((a, b) => order[endingTier(game, a)] - order[endingTier(game, b)]);
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <div className="mb-2 flex items-center gap-2.5">
           <Seal glyph="終" tone="vermilion" size={36} stamp />

@@ -95,7 +95,7 @@ export const PathView: React.FC<PathViewProps> = ({
   if (nextTech) milestones.push({ glyph: "功", title: nextTech.name, sub: `at ${REALMS[nextTech.unlockRealm]?.name}` });
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Your Path" meta={`Realm ${game.realmIndex + 1}/${REALMS.length}`} />
         <h2 className="font-heading text-[20px] font-bold leading-tight text-ink">{realm.name}</h2>

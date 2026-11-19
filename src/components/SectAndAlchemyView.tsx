@@ -295,7 +295,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* A companion asks to oversee a hall */}
       {petition && petitionCompanion && onResolveHallPetition && (
         <Panel animate>
@@ -407,7 +407,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                   type="button"
                   data-tutorial={`sect-row-${b.id}`}
                   onClick={() => onOpenBuilding(b.id)}
-                  className="pressable flex min-h-[60px] w-full items-center gap-3 py-2 text-left"
+                  className="pressable flex min-h-[64px] w-full items-center gap-3 py-2.5 text-left"
                 >
                   <span className="relative shrink-0">
                     <span className="block h-12 w-12 overflow-hidden rounded-lg border border-ink-2/25 bg-paper-4">
@@ -432,24 +432,21 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline gap-1.5">
-                      <span className="min-w-0 truncate font-heading text-[14.5px] font-bold text-ink">
-                        {BUILDING_SHORT_NAME[b.id] ?? b.name}
-                      </span>
-                      <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>
-                        Lv.{lvl}
-                      </span>
+                    <span className="block truncate font-heading text-[14.5px] font-bold leading-snug text-ink">
+                      {BUILDING_SHORT_NAME[b.id] ?? b.name}
                     </span>
-                    <span className="block truncate text-[11.5px] text-ink-3">
+                    <span className="mt-0.5 block truncate text-[11.5px] text-ink-3">
+                      <span className={cx("font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>Lv.{lvl}</span>
+                      {" · "}
                       {lvl > 0 ? b.effectSummary(lvl) : usable ? "Works before restoring" : "In ruins"}
                     </span>
                   </span>
                   {state && (
-                    <span className="flex shrink-0 items-center gap-1.5">
+                    <span className="flex w-[52px] shrink-0 flex-col items-center gap-1">
                       <Seal glyph={state.glyph} tone={state.tone} size={22} />
                       <span
                         className={cx(
-                          "text-[11.5px] font-semibold",
+                          "text-[10.5px] font-semibold leading-none",
                           state.tone === "jade" ? "text-jade" : state.tone === "gold" ? "text-gold" : "text-ink-3"
                         )}
                       >
@@ -674,7 +671,7 @@ const BuildingScreen: React.FC<
         return productionStation("scribe");
       case "spirit_kitchen":
         return (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <Panel padding="sm" className="flex items-center gap-3">
               <Seal glyph="漁" tone="ink" size={30} />
               <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
@@ -768,7 +765,7 @@ const BuildingScreen: React.FC<
   })();
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <BuildingHeader
         buildingId={buildingId}
         level={level}

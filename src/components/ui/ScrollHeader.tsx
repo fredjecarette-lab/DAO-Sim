@@ -23,7 +23,7 @@ export const ScrollHeader: React.FC<ScrollHeaderProps> = ({
 }) => {
   const H = `h${level}` as "h2" | "h3" | "h4";
   return (
-    <div className={cx("mb-2.5 flex min-h-[28px] items-center gap-2", className)}>
+    <div className={cx("mb-3 flex min-h-[28px] items-center gap-2", className)}>
       <div className="ui-brush flex min-w-0 flex-1 items-center gap-2">
         <H className="min-w-0 truncate font-heading text-[16px] font-extrabold leading-tight text-ink">
           {title}

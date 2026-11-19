@@ -72,7 +72,7 @@ export const SpiritWalkPanel: React.FC<SpiritWalkPanelProps> = ({
     : null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel padding="none" animate>
         {/* Shan-shui ink-wash ridge: parallax layers glide one stride at a time */}
         <div ref={sceneRef} className="relative w-full overflow-hidden" style={{ height: SCENE_H, background: "#f2f0ea" }}>

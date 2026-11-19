@@ -274,7 +274,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const catIndex = Math.max(0, categoryList.findIndex((c) => c.id === activeCategory));
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {!hideHeader && (
         <Panel>
           <ScrollHeader
@@ -315,7 +315,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         />
       )}
 
-      <FadeSwitch switchKey={activeCategory} index={catIndex} className="space-y-3">
+      <FadeSwitch switchKey={activeCategory} index={catIndex} className="space-y-4">
         {/* Category banner, intro, filters */}
         <Panel padding="none">
           <div className="relative h-32 w-full">
@@ -492,7 +492,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         }
       >
         {sheetEntry && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {sheetEntry.imageUrl && (
               <button
                 type="button"

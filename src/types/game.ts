@@ -247,7 +247,8 @@ export interface Companion {
   spicyQuirk?: string;
   likes: string[];
   dislikes: string[];
-  interRomance?: InterRomanceLink;
+  /** null = a pair arc broke them up (kept on reload). */
+  interRomance?: InterRomanceLink | null;
   kissCount?: number;
   trystCount?: number;
   formalRank?: CompanionFormalRank;

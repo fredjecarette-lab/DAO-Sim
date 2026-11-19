@@ -160,7 +160,7 @@ export function useCompanionActions(
           // Only a scene between the two partners can break or deepen their romance.
           const otherId = isActor ? ev.targetId : ev.actorId;
           const withPartner = bothFemale && nextInter?.partnerId === otherId;
-          if (choice.breakInterRomance && withPartner) nextInter = undefined;
+          if (choice.breakInterRomance && withPartner) nextInter = null;
           if (choice.deepenInterRomance && nextInter && withPartner) {
             nextInter = {
               ...nextInter,
@@ -243,11 +243,11 @@ export function useCompanionActions(
 
       // Romance between the two women (men never).
       const bothFemale = a.gender === "female" && b.gender === "female";
-      const link = (self: Companion, other: Companion): InterRomanceLink | undefined => {
+      const link = (self: Companion, other: Companion): InterRomanceLink | null | undefined => {
         const cur = self.interRomance;
         if (!bothFemale || !ch.romance) return cur;
         const withOther = cur?.partnerId === other.id;
-        if (ch.romance === "break") return withOther ? undefined : cur;
+        if (ch.romance === "break") return withOther ? null : cur;
         if (ch.romance === "spark") {
           if (cur && !withOther) return cur;
           return cur ?? { partnerId: other.id, status: "secret_crush", note: arc.title };

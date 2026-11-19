@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { haptic } from "./haptics";
 import { MinigameProps } from "./types";
+import { PlotArt } from "./inkIcons";
 
 const TIME_LIMIT_MS = 8000;
 const TILE_COUNT = 6;
@@ -12,13 +13,6 @@ interface Tile {
   /** Ripe sparkles vanish after a moment. */
   expiresAt?: number;
 }
-
-const NEED_ICON: Record<Need, string> = {
-  weed: "🌿",
-  dry: "🟫",
-  ripe: "✨",
-  done: "🌱",
-};
 
 const NEED_HINT: Record<Need, string> = {
   weed: "Tap to pull",
@@ -141,7 +135,7 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
       <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#36a67d] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
-      <div className="grid w-full max-w-xs grid-cols-3 gap-2">
+      <div className="grid w-full max-w-xs grid-cols-3 gap-2.5">
         {tiles.map((t, i) => (
           <div
             key={i}
@@ -150,14 +144,14 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
               t.need === "done"
                 ? "border-[#2c5c47] bg-[#173528]"
                 : t.need === "ripe"
-                ? "border-[#e8b954] bg-[#3a2f17] animate-pulse"
+                ? "border-[#e8b954] bg-[#3a2f17] shadow-[0_0_14px_rgba(232,185,84,0.45)]"
                 : t.need === "dry"
                 ? "border-[#7a5a35] bg-[#3b2a1a]"
                 : "border-[#4b6b3a] bg-[#22301a]"
             }`}
           >
-            <span>{NEED_ICON[t.need]}</span>
-            <span className="mt-0.5 text-[9px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
+            <PlotArt need={t.need} />
+            <span className="mt-1.5 text-[10.5px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
           </div>
         ))}
       </div>

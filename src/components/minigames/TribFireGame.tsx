@@ -264,7 +264,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
             style={{ width: `${heat}%` }}
           />
         </div>
-        <p className="mt-2 text-center text-[12px] text-[#cbc7be]">Keyboard: Space / Enter quenches inside the inner ring</p>
+        <p className="mt-2 hidden text-center text-[12px] text-[#cbc7be] [@media(pointer:fine)]:block">Keyboard: Space / Enter quenches inside the inner ring</p>
       </div>
     </div>
   );

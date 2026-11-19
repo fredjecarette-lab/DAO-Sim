@@ -335,7 +335,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         ]}
       />
 
-      <FadeSwitch switchKey={subView} index={EXP_ORDER.indexOf(subView)} className="space-y-3">
+      <FadeSwitch switchKey={subView} index={EXP_ORDER.indexOf(subView)} className="space-y-4">
         {subView === "world" && (
           <WorldTravelView
             game={gameState}
@@ -425,7 +425,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                   </Panel>
                 )}
                 <ScrollHeader title="Realm campaigns" meta={`${openRealms.length}/${REALM_TARGETS.length} open`} className="mb-0 mt-1" />
-                <Stagger className="space-y-3">{openRealms.map(renderRealm)}</Stagger>
+                <Stagger className="space-y-4">{openRealms.map(renderRealm)}</Stagger>
                 {lockedRealms.length > 0 && (
                   <LockedList
                     title="Locked realms"
@@ -444,7 +444,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               <>
                 {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} heroPortrait={protagonistPortrait} />}
                 <ScrollHeader title="Secret groves" meta="Duels · repeatable" className="mb-0 mt-1" />
-                <Stagger className="space-y-3">
+                <Stagger className="space-y-4">
                   {openGroves.map((grove) => (
                     <Panel key={grove.id} padding="sm">
                       <div className="flex gap-3">

@@ -69,7 +69,7 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
   const total = sections.reduce((s, x) => s + x.entries.length, 0);
   const have = sections.reduce((s, x) => s + x.entries.filter((e) => found.has(e.id)).length, 0);
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel>
         <ScrollHeader title="Life Skills collection" meta={`${have}/${total}`} />
         <ProgressBar tone="gold" value={have / Math.max(1, total)} label="Collection progress" />

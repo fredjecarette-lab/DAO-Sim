@@ -24,7 +24,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
   const lvl = skillLevel(game, "meditation");
   const current = getMeditationSpot(game.lifeSkills.meditationSpot);
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Your meditation" meta={current.name} />
         <div className="grid grid-cols-2 gap-1.5">
@@ -151,7 +151,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
 
   if (tab === "blessings") {
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         {header}
         <Panel>
           <ScrollHeader title="Blessings" meta={`${active.length}/${slots} active`} />
@@ -196,7 +196,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {header}
       <Panel>
         <ScrollHeader title="Make an offering" />

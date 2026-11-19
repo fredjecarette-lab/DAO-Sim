@@ -1,3 +1,4 @@
+import { artFor } from "./artRegistry";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
@@ -354,7 +355,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         spoilsOrEffects: mon.drops
           .map((d) => (d.key === "stones" ? "Spirit Stones" : RESOURCES[d.key as ResourceKey]?.name ?? d.key))
           .join(" · "),
-        imageUrl: ITEM_ART.monster,
+        imageUrl: (kills > 0 && artFor("creatures", mon.id)) || ITEM_ART.monster,
         accentColor: mon.rank >= 9 ? "crimson" : "amber",
       });
     });

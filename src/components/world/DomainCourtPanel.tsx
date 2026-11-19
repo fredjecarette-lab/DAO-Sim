@@ -169,7 +169,7 @@ export const DomainCourtPanel: React.FC<{
           </p>
         )}
         <div className="mt-3 flex gap-2">
-          <Button variant="jade" size="sm" className="flex-1" disabled={readyIn > 0 || Boolean(petition)} onClick={() => actions.handleHoldCourt(realmId)}>
+          <Button fx={readyIn === 0 && !petition ? "shimmer" : undefined} variant="jade" size="sm" className="flex-1" disabled={readyIn > 0 || Boolean(petition)} onClick={() => actions.handleHoldCourt(realmId)}>
             {petition ? "Judge the petition first" : readyIn > 0 ? `Court again in ${formatDuration(readyIn)}` : "Hold court"}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => onTalk(her.id)}>
@@ -202,7 +202,7 @@ export const DomainCourtPanel: React.FC<{
                   <ReqChip key={c.label} label={c.label} met={c.met} />
                 ))}
               </div>
-              <Button variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => actions.handleSwearPact(realmId)}>
+              <Button fx="shimmer" variant="gold" block size="sm" className="mt-3" disabled={!ok} onClick={() => actions.handleSwearPact(realmId)}>
                 {ok ? "Swear the pact" : "Requirements not met"}
               </Button>
             </Panel>
@@ -223,10 +223,10 @@ export const DomainCourtPanel: React.FC<{
               </div>
               <p className="mt-2 text-[11.5px] text-ink-3">After the vows, choose where she lives. You can change it whenever you visit.</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button variant="primary" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "domain")}>
+                <Button fx="ascend" variant="primary" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "domain")}>
                   Wed · she rules here
                 </Button>
-                <Button variant="gold" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "sect")}>
+                <Button fx="ascend" variant="gold" size="sm" disabled={!ok} onClick={() => actions.handleWedDomain(realmId, "sect")}>
                   Wed · bring her home
                 </Button>
               </div>

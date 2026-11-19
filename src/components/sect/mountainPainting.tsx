@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React from "react";
 import { SectStyleId } from "../../types/game";
 
 /** Painting units: the SVG viewBox. Buttons are placed in % of these. */
@@ -89,14 +89,15 @@ function sparkPath(x: number, y: number, k: number): string {
 }
 
 /** Shan-shui pine: bent trunk with flat layered needle clumps. */
-const Pine: React.FC<{ x: number; y: number; s?: number; flip?: boolean; color: string; filter?: string }> = ({
+const Pine: React.FC<{ x: number; y: number; s?: number; flip?: boolean; color: string; filter: string }> = ({
   x,
   y,
   s = 1,
   flip,
   color,
+  filter,
 }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} filter={filter}>
     <path d="M0 0 C-3 -14 5 -24 1 -38 C-1 -46 3 -52 2 -58" stroke={color} strokeWidth="3.4" fill="none" strokeLinecap="round" />
     <path d="M1 -30 C8 -32 14 -30 20 -34" stroke={color} strokeWidth="1.8" fill="none" strokeLinecap="round" />
     <ellipse cx="2" cy="-60" rx="17" ry="5" fill={color} opacity="0.88" />
@@ -107,19 +108,20 @@ const Pine: React.FC<{ x: number; y: number; s?: number; flip?: boolean; color: 
 );
 
 /**
- * A mountain mass: a crisp brushed contour over a soft wash that fades downwards.
+ * A mountain mass: a crisp brushed contour over a blurred wash that fades downwards
+ * (the fill bleeds like ink on damp paper, so its far edges never read as hard lines).
  */
 const Mass: React.FC<{
   top: string;
   close: string;
   fill: string;
   stroke: string;
-  fx: { wash?: string; brush?: string };
+  fx: { wash: string; brush: string };
   sw?: number;
   so?: number;
-}> = ({ top, close, fill, stroke, sw = 2.6, so = 0.7 }) => (
+}> = ({ top, close, fill, stroke, fx, sw = 2.6, so = 0.7 }) => (
   <>
-    <path d={`${top} ${close}`} fill={fill} />
+    <path d={`${top} ${close}`} fill={fill} filter={fx.wash} />
     <path
       d={top}
       fill="none"
@@ -128,32 +130,35 @@ const Mass: React.FC<{
       strokeLinecap="round"
       strokeLinejoin="round"
       opacity={so}
+      filter={fx.brush}
     />
   </>
 );
 
-/** Soft horizontal mist band (radial gradient ellipses, zero blur cost). */
+/** Soft horizontal mist band (several blurred paper ellipses). */
 const Mist: React.FC<{ y: number; parts: [number, number, number][]; color: string; filter: string; opacity?: number }> = ({
   y,
   parts,
+  color,
   filter,
   opacity = 0.85,
 }) => (
-  <g opacity={opacity}>
+  <g filter={filter} opacity={opacity}>
     {parts.map(([cx, rx, ry], i) => (
-      <ellipse key={i} cx={cx} cy={y + (i % 2 ? 6 : -4)} rx={rx * 1.2} ry={ry * 1.65} fill={filter} />
+      <ellipse key={i} cx={cx} cy={y + (i % 2 ? 6 : -4)} rx={rx} ry={ry} fill={color} />
     ))}
   </g>
 );
 
 /** A thin waterfall: white ribbon with broken ink edges, lost in mist at its foot. */
-const Waterfall: React.FC<{ x: number; y0: number; y1: number; w: number; ink: string; fill: string; soft?: string }> = ({
+const Waterfall: React.FC<{ x: number; y0: number; y1: number; w: number; ink: string; fill: string; soft: string }> = ({
   x,
   y0,
   y1,
   w,
   ink,
   fill,
+  soft,
 }) => {
   const h = y1 - y0;
   return (
@@ -163,7 +168,7 @@ const Waterfall: React.FC<{ x: number; y0: number; y1: number; w: number; ink: s
           y0 + h * 0.7
         } ${x + w + 1} ${y0 + h * 0.4} ${x + w} ${y0} Z`}
         fill={fill}
-        opacity="0.88"
+        filter={soft}
       />
       <g stroke={ink} fill="none" strokeLinecap="round">
         <path d={`M${x} ${y0} C${x - 2} ${y0 + h * 0.4} ${x - 3} ${y0 + h * 0.7} ${x - 4} ${y1 - 30}`} strokeWidth="1.5" opacity="0.55" strokeDasharray="46 12 20 10" />
@@ -178,7 +183,7 @@ const Waterfall: React.FC<{ x: number; y0: number; y1: number; w: number; ink: s
  * The ink-wash mountain itself (one inline SVG, decorative). Building medallions are
  * HTML buttons laid over it at MOUNTAIN_SPOTS.
  */
-export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildings: Record<string, number> }> = memo(({
+export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildings: Record<string, number> }> = ({
   theme,
   uid,
   buildings,
@@ -187,11 +192,12 @@ export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildi
   const url = (n: string) => `url(#${id(n)})`;
   const lv = (b: string) => buildings[b] ?? 0;
   const { wash, far, paper, paperHi, water } = theme;
-  const fx = {};
-  const fine = undefined;
+  const fx = { wash: url("washBlur"), brush: url("brush") };
+  const fine = url("brushFine");
 
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox={`0 0 ${MAP_W} ${MAP_H}`}
       className="pointer-events-none block h-auto w-full"
       aria-hidden="true"
@@ -250,15 +256,34 @@ export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildi
           <stop offset="0" style={{ stopColor: JADE }} stopOpacity="0.3" />
           <stop offset="1" style={{ stopColor: JADE }} stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={id("mist")}>
-          <stop offset="0" stopColor={paperHi} stopOpacity="0.92" />
-          <stop offset="0.55" stopColor={paperHi} stopOpacity="0.48" />
-          <stop offset="1" stopColor={paperHi} stopOpacity="0" />
-        </radialGradient>
+        <filter id={id("brush")} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="3" seed="11" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id={id("washBlur")} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="5" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feGaussianBlur in="d" stdDeviation="7" />
+        </filter>
+        <filter id={id("brushFine")} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id={id("mist")} x="-30%" y="-200%" width="160%" height="500%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+        <filter id={id("soft")} x="-30%" y="-10%" width="160%" height="120%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+        <filter id={id("grain")} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="2" stitchTiles="stitch" />
+          <feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.12  0 0 0 0.07 0" />
+        </filter>
       </defs>
 
       {/* Rice paper */}
       <rect width={MAP_W} height={MAP_H} fill={url("sky")} />
+      <rect width={MAP_W} height={MAP_H} filter={url("grain")} />
 
       {/* Gold stardust in the sky */}
       <g style={{ fill: GOLD }}>
@@ -602,28 +627,6 @@ export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildi
         ]}
       />
 
-      {/* Calligraphy column + vermilion painter's seal */}
-      <g>
-        {["雲", "峰", "宗"].map((ch, i) => (
-          <text
-            key={ch}
-            x="58"
-            y={74 + i * 46}
-            textAnchor="middle"
-            fontSize="40"
-            fill={wash}
-            opacity="0.82"
-            style={{ fontFamily: "var(--font-seal, serif)" }}
-          >
-            {ch}
-          </text>
-        ))}
-        <rect x="42" y="176" width="32" height="32" rx="3" style={{ fill: VERMILION }} opacity="0.9" />
-        <text x="58" y="200" textAnchor="middle" fontSize="23" fill={paperHi} style={{ fontFamily: "var(--font-seal, serif)" }}>
-          道
-        </text>
-      </g>
-
       {/* Birds */}
       <g stroke={wash} fill="none" strokeLinecap="round" strokeWidth="2" opacity="0.6">
         <path d="M760 150 q7 -6 13 0 q6 -6 13 0" />
@@ -632,4 +635,43 @@ export const MountainPainting: React.FC<{ theme: PaintTheme; uid: string; buildi
       </g>
     </svg>
   );
-});
+};
+
+/**
+ * Calligraphy column + vermilion seal, drawn as a light overlay on the baked painting
+ * (an image can't use the page's brush font, so text stays live).
+ */
+export const MountainCalligraphy: React.FC<{ theme: PaintTheme }> = ({ theme }) => {
+  const { wash, paperHi } = theme;
+  return (
+    <svg
+      viewBox={`0 0 ${MAP_W} ${MAP_H}`}
+      className="pointer-events-none absolute inset-0 block h-full w-full"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Calligraphy column + vermilion painter's seal */}
+        <g>
+          {["雲", "峰", "宗"].map((ch, i) => (
+            <text
+              key={ch}
+              x="58"
+              y={74 + i * 46}
+              textAnchor="middle"
+              fontSize="40"
+              fill={wash}
+              opacity="0.82"
+              style={{ fontFamily: "var(--font-seal, serif)" }}
+            >
+              {ch}
+            </text>
+          ))}
+          <rect x="42" y="176" width="32" height="32" rx="3" style={{ fill: VERMILION }} opacity="0.9" />
+          <text x="58" y="200" textAnchor="middle" fontSize="23" fill={paperHi} style={{ fontFamily: "var(--font-seal, serif)" }}>
+            道
+          </text>
+        </g>
+
+    </svg>
+  );
+};

@@ -240,7 +240,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             </div>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="ghost" onClick={onResolveGroveVictory}>
+            <Button fx="shimmer" variant="ghost" onClick={onResolveGroveVictory}>
               Claim
             </Button>
             {onHuntGroveAgain ? (

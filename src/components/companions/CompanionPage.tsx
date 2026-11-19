@@ -486,7 +486,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           Reward: +{step.rewardInsight} Insight · +{step.rewardStones} Stones · +{step.affGain} {affShort} · +
           {step.trustGain} Trust
         </p>
-        <Button
+        <Button fx={canComplete ? "shimmer" : undefined}
           variant="gold"
           size="md"
           block
@@ -590,7 +590,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 ))}
               </div>
               <p className="mt-2 text-[11.5px] font-medium text-jade">Reward: {activeQuestStep.rewardText}</p>
-              <Button
+              <Button fx={canAffordQuest ? "shimmer" : undefined}
                 variant="primary"
                 size="md"
                 block
@@ -696,7 +696,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <div className="mt-0.5 font-heading text-[15px] font-bold text-ink">{nextScene.title}</div>
             {isMilestoneMet(nextScene, c, gameState, alignment) ? (
               p.onTriggerMilestone && (
-                <Button
+                <Button fx={nextScene.elevationRank ? "ascend" : "shimmer"}
                   variant="primary"
                   size="sm"
                   block

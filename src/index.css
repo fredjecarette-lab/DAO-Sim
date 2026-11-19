@@ -36,10 +36,10 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* Rice-paper fibre texture (pure vector SVG, zero feTurbulence shader cost). */
-  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g fill='none' stroke='%235a5346' stroke-width='.55' stroke-linecap='round'><path d='M12 18q10-4 22 2' opacity='.07'/><path d='M88 12q14 3 24-4' opacity='.06'/><path d='M44 58q-8 9 3 18' opacity='.06'/><path d='M122 64q12-6 26 1' opacity='.07'/><path d='M18 112q16 4 28-3' opacity='.06'/><path d='M92 128q-6 12 8 20' opacity='.065'/><path d='M62 92l12 6' opacity='.05'/><path d='M138 118l-10 14' opacity='.055'/></g><g fill='%234a4338' opacity='.045'><circle cx='28' cy='42' r='.7'/><circle cx='74' cy='26' r='.6'/><circle cx='144' cy='38' r='.7'/><circle cx='56' cy='138' r='.6'/><circle cx='116' cy='96' r='.7'/><circle cx='10' cy='148' r='.6'/></g></svg>");
-  /* Soft ink-wash vignette gradient (pure CSS, no turbulence filter). */
-  --ink-mist: radial-gradient(85% 45% at 80% 25%, rgba(110, 114, 126, 0.08) 0%, rgba(110, 114, 126, 0) 70%);
+  /* Rice-paper fibre noise: the original turbulence texture, baked to an image (scripts/bake-art.mjs). */
+  --paper-noise: image-set(url("./art/paper-noise.webp") 1.5x);
+  /* Soft ink-wash clouds, like mist in a shan-shui painting (baked turbulence, tiled). */
+  --ink-mist: url("./art/ink-mist.webp");
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */
   --stardust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23c9a85a'><circle cx='12' cy='20' r='.9' opacity='.55'/><circle cx='70' cy='44' r='.6' opacity='.45'/><circle cx='131' cy='15' r='1.1' opacity='.5'/><circle cx='160' cy='92' r='.7' opacity='.4'/><circle cx='96' cy='120' r='.9' opacity='.5'/><circle cx='34' cy='150' r='.6' opacity='.45'/><circle cx='142' cy='160' r='.8' opacity='.35'/><circle cx='52' cy='86' r='.5' opacity='.4'/></g></svg>");
   /* Hand-brushed underline used by ScrollHeader. */
@@ -90,11 +90,11 @@
       var(--paper-noise),
       var(--stardust),
       var(--ink-mist),
-      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.2) 0%, rgba(110, 114, 126, 0) 70%),
-      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.18) 0%, rgba(100, 104, 116, 0) 70%),
-      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(36, 38, 48, 0.22) 100%),
+      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.24) 0%, rgba(110, 114, 126, 0) 70%),
+      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.22) 0%, rgba(100, 104, 116, 0) 70%),
+      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(36, 38, 48, 0.28) 100%),
       linear-gradient(180deg, #e9e8e3 0%, #f4f2ec 30%, var(--paper) 70%, #dcdad3 100%);
-    background-size: 160px 160px, 180px 180px, auto, auto, auto, auto, auto;
+    background-size: 240px 240px, 180px 180px, 720px 720px, auto, auto, auto, auto;
     background-attachment: scroll;
   }
   h1, h2, h3, h4 {
@@ -130,7 +130,8 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 /* Faint ink-wash mountains painted behind the top of the content column. */
 .ink-mountains {
-  background: url("./art/ink-mountains.svg") center top / 100% auto no-repeat;
+  /* Baked from ink-mountains.svg (brush filters) by scripts/bake-art.mjs. */
+  background: url("./art/ink-mountains.webp") center top / 100% auto no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
@@ -374,7 +375,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 /* -------------------------------------------------------------------------
  * Xuan Rice-Paper & Shanshui Ink-Wash Design System (60fps GPU-friendly)
- * Zero feTurbulence filters, zero backdrop-blur passes, zero fixed-bg repaint.
+ * No live SVG filters (painted textures are baked to images), no backdrop-blur, no fixed-bg repaint.
  * ------------------------------------------------------------------------- */
 .dao-xuan-canvas {
   position: relative;
@@ -1088,4 +1089,113 @@ button:not(:disabled):active {
   .anim-reward-arrival-float {
     animation: none !important;
   }
+}
+
+/* -------------------------------------------------------------------------
+ * Button effects (ui/Button `fx`): compositor-only (transform + opacity).
+ * ------------------------------------------------------------------------- */
+/* Ink ripple from the tap point. */
+.fx-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  opacity: 0.55;
+  animation: fxRipple 620ms cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.fx-ripple-light { background: radial-gradient(circle, rgba(255, 246, 222, 0.75) 0%, rgba(255, 246, 222, 0) 65%); }
+.fx-ripple-ink { background: radial-gradient(circle, rgba(21, 21, 26, 0.22) 0%, rgba(21, 21, 26, 0) 65%); }
+@keyframes fxRipple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* Light sweep across the lacquer. */
+.fx-sheen {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -50%;
+  width: 42%;
+  background: linear-gradient(100deg, rgba(255, 248, 225, 0) 0%, rgba(255, 248, 225, 0.6) 50%, rgba(255, 248, 225, 0) 100%);
+  transform: translateX(0) skewX(-20deg);
+  opacity: 0;
+  animation: fxSweep 5.2s ease-in-out infinite;
+}
+.fx-ascend .fx-sheen {
+  width: 55%;
+  background: linear-gradient(100deg, rgba(255, 236, 170, 0) 0%, rgba(255, 244, 205, 0.85) 45%, rgba(255, 255, 255, 0.95) 50%, rgba(255, 236, 170, 0) 100%);
+  animation-duration: 2.8s;
+}
+@keyframes fxSweep {
+  0%, 55% { transform: translateX(0) skewX(-20deg); opacity: 0; }
+  58% { opacity: 1; }
+  90% { transform: translateX(380%) skewX(-20deg); opacity: 1; }
+  100% { transform: translateX(380%) skewX(-20deg); opacity: 0; }
+}
+
+/* Breathing golden aura around the most important actions. */
+.fx-ascend::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px rgba(240, 205, 120, 0.7), 0 0 22px 5px rgba(232, 186, 82, 0.6);
+  opacity: 0.35;
+  animation: fxAura 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes fxAura {
+  0%, 100% { opacity: 0.3; transform: scale(0.995); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+/* Gold sparks drifting up from an "ascend" button. */
+.fx-spark {
+  position: absolute;
+  bottom: 20%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, #fff0c2 35%, #e6bf62 60%, rgba(230, 191, 98, 0) 100%);
+  opacity: 0;
+  animation: fxSpark 2.6s ease-out infinite;
+}
+@keyframes fxSpark {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-46px) scale(1.15); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-sheen, .fx-spark, .fx-ascend::before, .fx-ripple { animation: none !important; opacity: 0 !important; }
+}
+
+/* Bottom navigation: the chosen tab pops, its gold bar draws in, badges breathe. */
+.nav-pop { animation: navPop 360ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+@keyframes navPop {
+  0% { transform: scale(0.82) translateY(2px); }
+  60% { transform: scale(1.12) translateY(-1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+.nav-bar { transform-origin: center; animation: navBar 280ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes navBar {
+  from { transform: translateX(-50%) scaleX(0.2); opacity: 0.4; }
+  to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+}
+.nav-glow {
+  background: radial-gradient(closest-side, rgba(243, 207, 122, 0.22), rgba(243, 207, 122, 0));
+  animation: navGlow 420ms ease-out;
+}
+@keyframes navGlow {
+  from { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+.nav-badge { animation: navBadge 2.6s ease-in-out infinite; }
+@keyframes navBadge {
+  0%, 70%, 100% { transform: scale(1); }
+  80% { transform: scale(1.18); }
+  90% { transform: scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-pop, .nav-bar, .nav-glow, .nav-badge { animation: none !important; }
 }

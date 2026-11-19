@@ -6,7 +6,8 @@ import { Companion, SectStyleId } from "../../types/game";
 import { DaoImg } from "../DaoImg";
 import { BuildingVectorIcon } from "../InteractiveSectMap";
 import { InkIcon, cx } from "../ui";
-import { MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
+import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
+import { BakedSvg } from "../ui/bakedSvg";
 
 interface MountainSectMapProps {
   sectStyle: SectStyleId;
@@ -86,8 +87,13 @@ const SCOPED_CSS = `
 }
 `;
 
-/** Organic brushed ink-wash medallion mask (pure vector, zero feTurbulence filter cost). */
+/** Brushed ink-wash medallion masks, baked from the original turbulence filter (scripts/bake-art.mjs). */
+const BAKED_MASKS = import.meta.glob("../../art/masks/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+
+/** Soft, irregular medallion edge: the baked image, or a vector fallback for seeds that weren't baked. */
 function brushMask(seed: number): string {
+  const baked = BAKED_MASKS[`../../art/masks/medallion-${seed}.webp`];
+  if (baked) return `url("${baked}")`;
   const pts: string[] = [];
   for (let i = 0; i < 16; i += 1) {
     const a = (i / 16) * Math.PI * 2;
@@ -207,7 +213,13 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
         className="msm-root relative w-full select-none overflow-hidden"
         style={{ background: theme.paper }}
       >
-        <MountainPainting theme={theme} uid={uid} buildings={buildings} />
+        {/* The ink-wash painting is baked to an image once (its brush filters never run per frame). */}
+        <BakedSvg
+          cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}
+          render={() => <MountainPainting theme={theme} uid="msm" buildings={buildings} />}
+          className="pointer-events-none block h-auto w-full"
+        />
+        <MountainCalligraphy theme={theme} />
 
         {/* Recruited companions strolling the stairs */}
         {strolling.map((comp, idx) => {

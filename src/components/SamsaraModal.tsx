@@ -105,7 +105,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
             Unlocks at {unlockRealm?.name ?? "Soul Transformation"}
           </Button>
         ) : !confirming ? (
-          <Button variant="gold" size="lg" block onClick={() => setConfirming(true)} icon={<InkIcon name="wheel" size={20} />}>
+          <Button variant="gold" size="lg" block fx="shimmer" onClick={() => setConfirming(true)} icon={<InkIcon name="wheel" size={20} />}>
             Prepare Rebirth · +{marksEarned} Mark{marksEarned > 1 ? "s" : ""}
           </Button>
         ) : (
@@ -127,6 +127,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
               <Button
                 variant="primary"
                 size="md"
+                fx="ascend"
                 onClick={() => onConfirmRebirth(selectedHeirloomUid || undefined)}
                 icon={<RefreshCw className="anim-wheel h-4 w-4" />}
               >

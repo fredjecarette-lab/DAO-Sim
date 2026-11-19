@@ -1,5 +1,5 @@
 import React from "react";
-import inkMountains from "../art/ink-mountains.svg";
+import inkMountains from "../art/ink-mountains.webp";
 import { AlertTriangle, Shield, Zap } from "lucide-react";
 import { CombatState, Companion } from "../types/game";
 import { DaoImg } from "./DaoImg";

@@ -5,6 +5,7 @@
 // pacing with and without the new life-skill bonuses.
 
 import { REALMS, calculateEconomyRates, defaultState } from "../src/data/gameData";
+import { gatherNodeId } from "../src/data/skills/state";
 import { GATHERING_NODES } from "../src/data/craftingData";
 import { XP_TABLE, levelForXp } from "../src/data/skills/xp";
 import { MILESTONE_REWARDS } from "../src/data/skills/milestones";
@@ -65,7 +66,7 @@ function levelRun(skill: GatheringSkillId, mode: Mode, hours: number) {
     if (t >= checkIn) {
       checkIn += every;
       const n = bestNode(g, skill);
-      if (n && g.activeTask?.nodeId !== n.id) g = startGathering(g, n.id) ?? g;
+      if (n && gatherNodeId(g.activeTask) !== n.id) g = startGathering(g, n.id) ?? g;
       if (mode === "active") g = equipBestTool(g, skill);
     }
     now += STEP * 1000;
@@ -122,7 +123,7 @@ function unlockLevels(skill: IdleSkillId): Set<number> {
   while (t < 3 * 3600) {
     const skill = order[Math.floor(t / 1200) % order.length];
     const n = bestNode(g, skill);
-    if (g.activeTask?.nodeId !== n.id) g = startGathering(g, n.id) ?? g;
+    if (gatherNodeId(g.activeTask) !== n.id) g = startGathering(g, n.id) ?? g;
     now += 5000;
     g = stepLifeSkills({ ...g, lastTickAt: now }, 5000, now);
     if (t % 60 === 0 && Math.random() < 0.7) g = applyLiveGather(g, 0.8, now).state;

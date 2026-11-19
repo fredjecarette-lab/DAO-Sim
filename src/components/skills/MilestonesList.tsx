@@ -1,6 +1,8 @@
 // Milestones for one skill: unlocks (locations, recipes, spots, blessings, tools) and rewards by level,
 // the level-99 Dao Seal of Mastery, and the skill's spirit pet.
 
+import { ZONES } from "../../data/martial/zones";
+import { LINE_FORGING_LEVEL } from "../../data/martial/gearLines";
 import React from "react";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { FORGE_RECIPES, SCROLL_RECIPES } from "../../data/craftingData";
@@ -26,7 +28,8 @@ function unlocksFor(skill: IdleSkillId): Map<number, string[]> {
   }
   if (skill === "alchemy") PILLS.forEach((p) => add(p.reqSkillLevel, `Pill: ${p.name}`));
   if (skill === "forging") {
-    FORGE_RECIPES.forEach((r) => add(r.reqSkillLevel, `Gear: ${r.name}`));
+    FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => add(r.reqSkillLevel, `Gear: ${r.name}`));
+    ZONES.forEach((z, zi) => add(LINE_FORGING_LEVEL[zi], `Gear line: ${z.gear?.setName ?? z.name} (13 pieces)`));
     TOOLS.forEach((t) => add(t.reqForging, `Tool: ${t.name}`));
   }
   if (skill === "scribing") SCROLL_RECIPES.forEach((s) => add(s.reqSkillLevel, `Talisman: ${s.name}`));

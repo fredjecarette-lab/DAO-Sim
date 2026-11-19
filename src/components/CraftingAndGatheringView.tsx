@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { SLOT_NAMES } from "../data/martial/slots";
 import {
   FORGE_RECIPES,
   GATHERING_NODES,
@@ -51,7 +52,7 @@ const TIER_EDGE: Record<number, string> = {
   5: "#b0832b",
 };
 
-const SLOT_LABEL: Record<EquipSlot, string> = { weapon: "Weapon", armor: "Armor", treasure: "Treasure" };
+const SLOT_LABEL: Record<EquipSlot, string> = SLOT_NAMES;
 
 /** Skill level + XP bar shown at the top of a workshop. */
 const SkillStrip: React.FC<{

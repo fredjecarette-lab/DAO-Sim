@@ -2,7 +2,7 @@
 
 import type { CraftingSkillId, GatheringSkillId, IdleSkillId, InnerSkillId } from "../../types/game";
 
-export type SkillGroup = "inner" | "gathering" | "production";
+export type SkillGroup = "combat" | "inner" | "gathering" | "production";
 
 export interface SkillDef {
   id: IdleSkillId;
@@ -22,6 +22,46 @@ export interface SkillDef {
 }
 
 export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
+  blade: {
+    id: "blade",
+    name: "Blade Arts",
+    group: "combat",
+    glyph: "劍",
+    tone: "vermilion",
+    verb: "Fighting",
+    blurb: "Sword, saber and spear. Levels when you hunt with a blade; each level adds attack in that style. Beasts and armored foes fear it.",
+    buildingId: "martial_arena",
+  },
+  flyingsword: {
+    id: "flyingsword",
+    name: "Flying Sword",
+    group: "combat",
+    glyph: "飛",
+    tone: "jade",
+    verb: "Fighting",
+    blurb: "Swords guided by intent, striking from afar. Levels when you hunt with a flying sword; deadly against swift and winged things.",
+    buildingId: "martial_arena",
+  },
+  spellcraft: {
+    id: "spellcraft",
+    name: "Spellcraft",
+    group: "combat",
+    glyph: "符",
+    tone: "gold",
+    verb: "Fighting",
+    blurb: "Talismans, seals and spells. Levels when you hunt with a talisman focus; ghosts, spirits and constructs break under it.",
+    buildingId: "martial_arena",
+  },
+  ironbody: {
+    id: "ironbody",
+    name: "Iron Body",
+    group: "combat",
+    glyph: "鐵",
+    tone: "ink",
+    verb: "Enduring",
+    blurb: "Every blow you take while hunting hardens you. Raises defense and health in every style.",
+    buildingId: "martial_arena",
+  },
   meditation: {
     id: "meditation",
     name: "Meditation",
@@ -156,6 +196,10 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
 };
 
 export const SKILL_ORDER: IdleSkillId[] = [
+  "blade",
+  "flyingsword",
+  "spellcraft",
+  "ironbody",
   "meditation",
   "tempering",
   "rites",
@@ -175,7 +219,10 @@ export const PRODUCTION_SKILLS: CraftingSkillId[] = ["alchemy", "forging", "scri
 /** Inner Arts without a job queue. (Body Tempering is shown with the Inner Arts but runs as a crafting queue.) */
 export const INNER_SKILLS: InnerSkillId[] = ["meditation", "rites"];
 
+export const COMBAT_SKILLS: import("../../types/martial").CombatSkillId[] = ["blade", "flyingsword", "spellcraft", "ironbody"];
+
 export const GROUP_LABEL: Record<SkillGroup, string> = {
+  combat: "Combat",
   inner: "Inner Arts",
   gathering: "Gathering",
   production: "Production",

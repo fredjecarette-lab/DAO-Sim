@@ -1,12 +1,10 @@
 import { RARITY_STYLE, getEffectiveGearStats } from "../../data/craftingData";
+import { SLOT_NAMES } from "../../data/martial/slots";
 import type { EquipSlot, GameState, GearInstance } from "../../types/game";
 
+/** Slots shown on the hero (see data/martial/slots.ts for the full paper doll). */
 export const EQUIP_SLOTS: EquipSlot[] = ["weapon", "armor", "treasure"];
-export const SLOT_LABEL: Record<EquipSlot, string> = {
-  weapon: "Weapon",
-  armor: "Armor",
-  treasure: "Treasure",
-};
+export const SLOT_LABEL: Record<EquipSlot, string> = SLOT_NAMES;
 
 /** Rarity edge colour for gear tiles. */
 export const rarityColor = (g: GearInstance) => (RARITY_STYLE[g.rarity] ?? RARITY_STYLE.Common).border;

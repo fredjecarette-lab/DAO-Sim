@@ -1,7 +1,9 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { FORGE_RECIPES, RESOURCES, SECRET_GROVES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
+import { findDuelTarget, getMartial, recordBossVictory, zoneIndexOf } from "../game/martialEngine";
+import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
+import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
 import { CropKey, MerchantStockItem, PillKey, ResourceKey, ScrollKey } from "../types/game";
 import { sound } from "../utils/sound";
@@ -295,7 +297,7 @@ export function useWorldActions(
   const handleStartGroveCombat = (groveId: string) => {
     // Phase 8: no battles or expeditions while sealed in seclusion.
     if (inSeclusion(game)) return;
-    const grove = SECRET_GROVES.find((g) => g.id === groveId);
+    const grove = findDuelTarget(groveId);
     if (!grove) return;
     sound.meditate();
     setGame((prev) => {
@@ -347,7 +349,7 @@ export function useWorldActions(
       if (!combat || combat.outcome !== "ongoing") return prev;
       const isGrove = combat.mode === "grove";
       const enemyName = isGrove
-        ? SECRET_GROVES.find((g) => g.id === combat.targetId)?.enemyName ?? "Beast"
+        ? findDuelTarget(combat.targetId)?.enemyName ?? "Beast"
         : REALM_TARGETS.find((t) => t.id === combat.targetId)?.enemyName ?? "Guardian";
       const rates = calculateEconomyRates(prev);
       const stamp = Date.now();
@@ -448,7 +450,7 @@ export function useWorldActions(
     setGame((prev) => {
       const combat = prev.activeCombat;
       if (!combat || combat.outcome !== "victory" || combat.mode !== "grove") return prev;
-      const grove = SECRET_GROVES.find((g) => g.id === combat.targetId);
+      const grove = findDuelTarget(combat.targetId);
       if (!grove) return { ...prev, activeCombat: null };
 
       sound.harvest();
@@ -479,26 +481,33 @@ export function useWorldActions(
       let droppedGearName = "";
       if (Math.random() < grove.gearDropChance + rates.skillBonuses.groveGearBonus) {
         const tierCandidates = FORGE_RECIPES.filter(
-          (r) => r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
+          (r) => r.line === undefined && !r.dropOnly && r.tier <= grove.gearDropTier + 1 && r.tier >= Math.max(1, grove.gearDropTier)
         );
+        // Zone guardians drop their own line, and sometimes (always the first time) their legendary.
+        const guardianZi = combat.targetId.startsWith("zoneboss_") ? zoneIndexOf(combat.targetId.slice(9)) : -1;
+        const firstGuardianWin = guardianZi >= 0 && !getMartial(prev).bossesDefeated.includes(combat.targetId.slice(9));
         const picked =
-          tierCandidates[Math.floor(Math.random() * tierCandidates.length)] ??
-          FORGE_RECIPES[0];
+          guardianZi >= 0
+            ? firstGuardianWin || Math.random() < 0.2
+              ? LEGENDARY_RECIPES[guardianZi]
+              : gearDropRecipe(guardianZi) ?? FORGE_RECIPES[0]
+            : tierCandidates[Math.floor(Math.random() * tierCandidates.length)] ?? FORGE_RECIPES[0];
         const rarity = rollGearRarity(
           prev.buildings.artifact_forge ?? 0,
           getIdleSkillLevel(prev.skillXp.forging ?? 0),
           Boolean(prev.stewards.workshop),
           rates.skillBonuses.rareForgeBonus
         );
-        const gearItem = createGearInstance(picked, rarity);
+        const gearItem = createGearInstance(picked, picked.legendary ? "Legendary" : rarity);
         nextInv = [gearItem, ...prev.inventoryGear];
         droppedGearName = ` + Found [${gearItem.rarity}] ${gearItem.name}!`;
         discKeys.push(`recipe:${picked.id}`);
       }
 
       queueRewardBurst("stones", stonesEarned, 0);
+      const afterGuardian = combat.targetId.startsWith("zoneboss_") ? recordBossVictory(prev, combat.targetId) : prev;
       return {
-        ...prev,
+        ...afterGuardian,
         stones: prev.stones + stonesEarned,
         resources: nextResources,
         inventoryGear: nextInv,
@@ -510,7 +519,7 @@ export function useWorldActions(
         activeCombat: null,
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "combat", 1),
         log: appendLog(
-          prev.log,
+          afterGuardian.log,
           prev.day,
           `Cleared ${grove.name}: +${stonesEarned} Stones${
             gainedNotes.length > 0 ? `, ${gainedNotes.join(", ")}` : ""

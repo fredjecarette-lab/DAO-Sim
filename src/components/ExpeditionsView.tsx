@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { findDuelTarget } from "../game/martialEngine";
 import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
@@ -212,7 +213,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       : null;
   const activeGrove =
     activeCombat && isGroveCombat
-      ? SECRET_GROVES.find((g) => g.id === activeCombat.targetId) ?? null
+      ? findDuelTarget(activeCombat.targetId)
       : null;
 
   const openRealms = REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel);

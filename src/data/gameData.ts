@@ -1,3 +1,4 @@
+import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
 import {
   AlignmentInfo,
@@ -1852,6 +1853,7 @@ export function defaultState(): GameState {
     stewards: {},
     discoveredIds: [],
     samsaraCount: 0,
+    martial: defaultMartial(),
     daoMarks: 0,
     plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false, level: 0 })),
     activeEvent: null,
@@ -2021,7 +2023,21 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
   if (!parsed.lifeSkills || typeof parsed.lifeSkills !== "object") {
     next = migrateLegacySkills(next, parsed);
   }
-  return validateActiveTask(next);
+  next = validateActiveTask(next);
+  // Phase 9: a hunt pointing at a creature that no longer exists is dropped.
+  if (next.activeTask?.kind === "hunt" && !findMonster(next.activeTask.monsterId)) next = { ...next, activeTask: null };
+  // Combat skills on older saves.
+  next = {
+    ...next,
+    skillXp: {
+      ...next.skillXp,
+      blade: next.skillXp.blade ?? 0,
+      flyingsword: next.skillXp.flyingsword ?? 0,
+      spellcraft: next.skillXp.spellcraft ?? 0,
+      ironbody: next.skillXp.ironbody ?? 0,
+    },
+  };
+  return next;
 }
 
 function normalizeStateCore(parsed: Partial<GameState>): GameState {
@@ -2243,6 +2259,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
     pairArcs: parsed.pairArcs && typeof parsed.pairArcs === "object" ? parsed.pairArcs : {},
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
+    martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };
 }
 

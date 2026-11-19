@@ -1,6 +1,7 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
 import React, { useEffect, useState } from "react";
+import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringSkillId, IdleSkillId, PillKey, ScrollKey } from "../../types/game";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
@@ -65,7 +66,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
   const maxTotal = SKILL_ORDER.length * SKILL_TUNING.maxLevel;
   const seals = SKILL_ORDER.filter((s) => skillLevel(game, s) >= SKILL_TUNING.maxLevel).length;
   const pets = SPIRIT_PETS.filter((p) => game.lifeSkills.pets.includes(p.id));
-  const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId) : null;
+  const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;
 
   return (
     <div className="space-y-3" data-tutorial="life-grid">

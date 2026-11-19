@@ -3,6 +3,8 @@
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
+import { stepHunt } from "./martialEngine";
+import { gatherNodeId } from "../data/skills/state";
 import { gainQi, qiFromPct } from "./qi";
 import { pillEffectiveness } from "../data/cultivation/bonuses";
 import { nextFreeAcupoints } from "../data/cultivation/meridians";
@@ -315,7 +317,7 @@ export function performGatherActions(
 
 /** Live minigame: a won round gives a burst of actions (more for better play). */
 export function applyLiveGather(state: GameState, quality: number, now = Date.now()) {
-  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   if (!node) return { state, gains: null as GatherGains | null, actions: 0 };
   const q = Math.max(0, Math.min(1, quality));
   const actions = T.liveBaseActions + Math.round(T.liveQualityActions * q);
@@ -343,9 +345,11 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   const playerMs = Math.max(0, elapsedMs - secludedMs);
   const secludedShare = elapsedMs > 0 ? secludedMs / elapsedMs : 0;
 
-  // 1) Your one main gathering action.
-  if (state.activeTask && playerMs > 0) {
-    const node = GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId);
+  // 1) Your one main action: hunting (Martial Path) or gathering.
+  if (state.activeTask?.kind === "hunt" && playerMs > 0) {
+    state = stepHunt(state, playerMs, now).state;
+  } else if (state.activeTask && playerMs > 0) {
+    const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask));
     if (node) {
       const actionMs = gatherActionMs(state, node, b);
       const total = state.activeTask.progressMs + playerMs;
@@ -437,7 +441,7 @@ export function overseerSpeed(companionLevel: number): number {
 export function startGathering(state: GameState, nodeId: string): GameState | null {
   const node = GATHERING_NODES.find((n) => n.id === nodeId);
   if (!node || !canUseNode(state, node)) return null;
-  if (state.activeTask?.nodeId === nodeId) return state;
+  if (gatherNodeId(state.activeTask) === nodeId) return state;
   return {
     ...state,
     activeTask: { kind: "gather", nodeId, progressMs: 0 },
@@ -932,7 +936,7 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
     const n = state.lifeSkills.activeBlessings.length;
     return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
   }
-  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   if (node && node.skill === skill) return node.name;
   const over = (state.lifeSkills.overseers as Record<string, { nodeId: string } | undefined>)[skill];
   const station = (Object.keys(STATION_SKILL) as JobStation[]).find((s) => STATION_SKILL[s] === skill);

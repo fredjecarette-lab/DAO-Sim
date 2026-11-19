@@ -1,6 +1,7 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
 import React, { useMemo, useState } from "react";
+import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
@@ -78,8 +79,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const nodes = nodesForSkill(skill);
   const level = skillLevel(game, skill);
-  const activeNode = game.activeTask ? nodes.find((n) => n.id === game.activeTask?.nodeId) ?? null : null;
-  const otherActive = game.activeTask && !activeNode ? game.activeTask.nodeId : null;
+  const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
+  const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
 
   if (tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
   if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
@@ -128,7 +129,9 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <Seal glyph={def.glyph} tone="muted" size={30} />
           <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
             {otherActive
-              ? "You are gathering somewhere else. Starting here switches your one idle action."
+              ? otherActive === "hunt"
+                ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
+                : "You are gathering somewhere else. Starting here switches your one idle action."
               : "Pick a location to start. You can run one gathering action at a time."}
           </p>
         </Panel>

@@ -1,0 +1,114 @@
+// Phase 9 · The Martial Path: hunting grounds, combat skills, bestiary mastery.
+// Data lives in src/data/martial/*, logic in src/game/martialEngine.ts.
+
+import type { ResourceKey } from "./game";
+
+/** The three fighting styles (Iron Body levels from every fight). */
+export type CombatStyle = "blade" | "flyingsword" | "spellcraft";
+export type CombatSkillId = CombatStyle | "ironbody";
+
+/** What a creature is; used for lore, art and which style it fears. */
+export type MonsterKind = "beast" | "spirit" | "construct" | "cultivator" | "demon" | "undead" | "dragon" | "celestial";
+
+export interface MonsterDrop {
+  /** Resource key, or "stones" for Spirit Stones. */
+  key: ResourceKey | "stones";
+  min: number;
+  max: number;
+  /** 0..1 per kill. */
+  chance: number;
+}
+
+export interface MonsterDef {
+  id: string;
+  name: string;
+  /** Short epithet ("Mist-Stalker", "Warden of the Third Gate"). */
+  title: string;
+  kind: MonsterKind;
+  /** Takes extra damage from this style. */
+  weak?: CombatStyle;
+  /** Takes reduced damage from this style. */
+  resist?: CombatStyle;
+  /** 1 = weakest in its zone; stats grow with this (1–8 regular, 9 = elite, 10 = guardian). */
+  rank: number;
+  /** Bestiary lore revealed at 1 / 100 / 1000 kills (2–4 sentences each). */
+  lore: [string, string, string];
+  drops: MonsterDrop[];
+}
+
+export interface ZoneDef {
+  id: string;
+  name: string;
+  /** Short line under the name. */
+  subtitle: string;
+  /** Major realm needed to enter (index into REALMS). */
+  realmIndex: number;
+  /** 2–3 sentences shown on the zone card. */
+  desc: string;
+  /** Material the zone's gear line is forged from (dropped here). */
+  material: ResourceKey;
+  /** Eight ordinary creatures (ranks 1–8), each a step tougher. */
+  monsters: MonsterDef[];
+  /** A tougher creature with better drops (rank 9), unlocked after some kills here. */
+  elite: MonsterDef;
+  /** The zone guardian, fought as a duel (rank 10). Defeating it opens the next zone. */
+  boss: MonsterDef;
+  /** The zone's gear line (forged from its material; worn together for set bonuses). */
+  gear?: ZoneGearLine;
+}
+
+export interface ZoneGearLine {
+  /** Set name, e.g. "Mist-Fox Hunter's Regalia". */
+  setName: string;
+  /** Word placed before each piece, e.g. "Mist-Fox" → "Mist-Fox Robe". */
+  prefix: string;
+  /** One line about the set. */
+  desc: string;
+  /** The guardian's named artifact (drop only). */
+  legendary: {
+    slot: import("./game").EquipSlot;
+    style?: CombatStyle;
+    name: string;
+    /** 2–3 sentences of lore. */
+    desc: string;
+  };
+}
+
+/** Final stats of a creature (computed from its zone and rank). */
+export interface MonsterStats {
+  level: number;
+  hp: number;
+  atk: number;
+  def: number;
+  /** Milliseconds between its attacks. */
+  attackMs: number;
+  xp: number;
+}
+
+export interface MartialState {
+  /** Your health while hunting (kept between fights; refills when you stop). */
+  hp: number;
+  /** Fighting style in use (gear loadout follows it). */
+  style: CombatStyle;
+  /** Eat the provision dish when health falls below this share of max (0.2–0.9). */
+  eatAt: number;
+  autoEat: boolean;
+  /** Kills per monster id (bestiary). */
+  kills: Record<string, number>;
+  /** Zone ids whose guardian you have defeated. */
+  bossesDefeated: string[];
+  /** Saved gear per style: position → gear uid. */
+  loadouts: Partial<Record<CombatStyle, Record<string, string>>>;
+  /** Lifetime totals for the Adventure Log. */
+  totals: { kills: number; deaths: number; foodEaten: number; gearFound: number };
+  /** Latest fight results for the live view (newest first). */
+  recent: { at: number; monsterId: string; text: string }[];
+}
+
+/** The hunt running in the activity slot. */
+export interface HuntTask {
+  kind: "hunt";
+  zoneId: string;
+  monsterId: string;
+  progressMs: number;
+}

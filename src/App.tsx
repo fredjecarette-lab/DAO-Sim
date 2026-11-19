@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { findDuelTarget } from "./game/martialEngine";
+import { gatherNodeId } from "./data/skills/state";
 import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch } from "./data/storyQuests";
@@ -1232,7 +1234,7 @@ export default function App() {
       ? REALM_TARGETS.find((t) => t.id === combat.targetId) ?? null
       : null;
     const grove = isGrove
-      ? SECRET_GROVES.find((g) => g.id === combat.targetId) ?? null
+      ? findDuelTarget(combat.targetId)
       : null;
     if (!target && !grove) return { ...prev, activeCombat: null };
 
@@ -3507,7 +3509,7 @@ export default function App() {
             onBreakthrough={handleBreakthrough}
             lifeStrip={(() => {
               const mp = levelProgress(game.skillXp.meditation ?? 0);
-              const node = game.activeTask ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId) : null;
+              const node = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;
               return {
                 meditationLevel: mp.level,
                 meditationPct: mp.pct / 100,

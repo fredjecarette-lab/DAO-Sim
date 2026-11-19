@@ -624,7 +624,7 @@ export type CraftingSkillId = "alchemy" | "forging" | "scribing" | "cooking" | "
 /** Inner Arts: cultivation-side skills. */
 export type InnerSkillId = "meditation" | "rites";
 /** Every levelled skill (1-99). Stored in GameState.skillXp. */
-export type IdleSkillId = GatheringSkillId | CraftingSkillId | InnerSkillId;
+export type IdleSkillId = GatheringSkillId | CraftingSkillId | InnerSkillId | import("./martial").CombatSkillId;
 export type SkillId = IdleSkillId;
 
 export type ResourceKey =
@@ -656,6 +656,20 @@ export type ResourceKey =
   | "wutong_wood"
   | "phoenix_feather"
   | "world_tree_bark"
+  | "mistfox_fang"
+  | "jade_stag_antler"
+  | "ironback_plate"
+  | "bloodcrow_plume"
+  | "golem_heartstone"
+  | "frostfang_ivory"
+  | "ashsteel_shard"
+  | "wyrm_ember_heart"
+  | "abyssal_silk"
+  | "storm_talon"
+  | "cloudsea_scale"
+  | "fallen_star_core"
+  | "pagoda_relic_shard"
+  | "script_ash"
   | "heartwood_seed"
   | "dew_grass"
   | "cloud_mushroom"
@@ -686,14 +700,29 @@ export type ResourceKey =
   | "dragon_bone"
   | "beast_egg";
 
-export type EquipSlot = "weapon" | "armor" | "treasure";
+/** weapon · armor (robe) · treasure (jade pendant) + Phase 9 slots. */
+export type EquipSlot =
+  | "weapon"
+  | "armor"
+  | "treasure"
+  | "offhand"
+  | "head"
+  | "cape"
+  | "hands"
+  | "belt"
+  | "legs"
+  | "feet"
+  | "ring";
+/** Where gear is worn (two ring fingers). */
+export type EquipPos = EquipSlot | "ring2";
 
 export type GearRarity =
   | "Common"
   | "Spirit"
   | "Earth"
   | "Heaven"
-  | "Immortal";
+  | "Immortal"
+  | "Legendary";
 
 export type ScrollKey =
   | "shieldTalisman"
@@ -753,6 +782,17 @@ export interface GearStats {
   critChanceBonus: number;
   lifestealPct: number;
   spoilsPct: number;
+  /** Phase 9 hunting stats. `attack` counts fully only in the gear's own style. */
+  attack?: number;
+  defense?: number;
+  hp?: number;
+}
+
+export type GearAffixStat = "attack" | "defense" | "hp" | "critChanceBonus" | "lifestealPct" | "spoilsPct" | "qiPerSecBonus" | "breakBonus" | "power";
+/** A random bonus stat rolled when gear is made. */
+export interface GearAffix {
+  stat: GearAffixStat;
+  value: number;
 }
 
 export interface GearInstance {
@@ -766,13 +806,18 @@ export interface GearInstance {
   affinityTag?: string;
   stats: GearStats;
   createdAt: number;
+  /** Phase 9: weapon style, hunting-ground gear line (zone index) for set bonuses, random bonus stats. */
+  style?: import("./martial").CombatStyle;
+  line?: number;
+  affixes?: GearAffix[];
+  legendary?: boolean;
 }
 
 export interface ForgeRecipeDef {
   id: string;
   name: string;
   slot: EquipSlot;
-  tier: 1 | 2 | 3 | 4 | 5;
+  tier: number;
   minForgeLevel: number;
   reqSkillLevel: number;
   /** If set, blueprint must first be learned/bought in this city ID. */
@@ -783,6 +828,11 @@ export interface ForgeRecipeDef {
   baseStats: GearStats;
   affinityTag: string;
   desc: string;
+  /** Phase 9: weapon style; hunting-ground gear line (zone index); legendary artifacts drop only. */
+  style?: import("./martial").CombatStyle;
+  line?: number;
+  dropOnly?: boolean;
+  legendary?: boolean;
 }
 
 export interface ScrollDef {
@@ -815,7 +865,9 @@ export interface SecretGroveDef {
   desc: string;
 }
 
-export interface ActiveIdleTask {
+export type ActiveIdleTask = GatherTask | import("./martial").HuntTask;
+
+export interface GatherTask {
   kind: "gather";
   nodeId: string;
   progressMs: number;
@@ -1007,7 +1059,7 @@ export interface GameState {
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
   inventoryGear: GearInstance[];
-  protagonistGear: Partial<Record<EquipSlot, string>>;
+  protagonistGear: Partial<Record<EquipPos, string>>;
   companionGear: Record<string, Partial<Record<EquipSlot, string>>>;
   stewards: Partial<Record<StewardStationId, string>>;
   discoveredIds: string[];
@@ -1071,6 +1123,8 @@ export interface GameState {
   lifeSkills: import("./skills").SkillsState;
   /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
   sceneLog?: Record<string, { count: number; last: number }>;
+  /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */
+  martial?: import("./martial").MartialState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */

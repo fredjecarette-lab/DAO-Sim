@@ -56,6 +56,10 @@ export const DAO_SEALS: Record<IdleSkillId, DaoSealDef> = {
   forging: { global: { powerMult: 0.03 }, globalText: "+3% combat power" },
   scribing: { global: { tapQiMult: 0.05 }, globalText: "+5% meditation Qi" },
   cooking: { global: { gatherSpeed: 0.03 }, globalText: "+3% gathering speed" },
+  blade: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  flyingsword: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  spellcraft: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  ironbody: { global: { injuryReduce: 0.1 }, globalText: "Injuries 10% shorter" },
 };
 
 // --- Spirit pets -----------------------------------------------------------------------------

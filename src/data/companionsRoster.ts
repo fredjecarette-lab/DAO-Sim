@@ -2759,7 +2759,7 @@ export function eligibleJointScenes(
     const host = byId.get(js.hostId);
     const guest = byId.get(js.guestId);
     if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
-    if (!host.recruited || !guest.recruited) return false;
+    if (!host.recruited || !guest.recruited || host.strained || guest.strained) return false;
     const log = sceneLog[`joint_${js.id}`];
     if (log) {
       const rest = Math.min(

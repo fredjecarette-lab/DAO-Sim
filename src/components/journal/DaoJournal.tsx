@@ -27,6 +27,7 @@ interface DaoJournalProps {
   onTriggerManualDispatch: () => void;
   onAdvanceCompanionBondQuest: (companionId: string) => void;
   onOpenCompanionChat: (companionId: string) => void;
+  onDismissReactions?: () => void;
   onOpenSamsara: () => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
 }
@@ -46,6 +47,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onTriggerManualDispatch,
   onAdvanceCompanionBondQuest,
   onOpenCompanionChat,
+  onDismissReactions,
   onOpenSamsara,
   onJump,
 }) => {
@@ -122,6 +124,8 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           onTriggerManualDispatch={onTriggerManualDispatch}
           onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}
           onOpenCompanionChat={onOpenCompanionChat}
+          onDismissReactions={onDismissReactions}
+          onOpenSamsara={onOpenSamsara}
         />
       )}
       {tab === "collection" && <CollectionTab game={game} />}

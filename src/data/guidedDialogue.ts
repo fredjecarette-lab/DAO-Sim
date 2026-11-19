@@ -3263,6 +3263,8 @@ export function getDynamicConversationBeat(
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
 export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
   const u = talk.unlock;
+  // A strained bond: new conversations wait until you make amends.
+  if (companion.strained) return false;
   const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
   if (u.recruited !== false && !companion.recruited) return false;
   if (!joined && !companion.recruited) return false;

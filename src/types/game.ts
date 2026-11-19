@@ -255,6 +255,8 @@ export interface Companion {
   lastThought?: string;
   /** Phase 9: battle experience from hunting at your side (levels them up). */
   combatXp?: number;
+  /** A story choice hurt her: new conversations pause until you make amends (always possible). */
+  strained?: { flag?: string; line: string; since: number };
 }
 
 export interface DialogueRequirement {
@@ -1212,6 +1214,8 @@ export interface GameState {
   lifeSkills: import("./skills").SkillsState;
   /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
   sceneLog?: Record<string, { count: number; last: number }>;
+  /** How the court took your latest story choice (shown on the Dao Path until dismissed). */
+  lastReactions?: { flag: string; at: number; reactions: { companionId: string; affection: number; line: string; strain?: boolean }[] } | null;
   /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */
   martial?: import("./martial").MartialState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */

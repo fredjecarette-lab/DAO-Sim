@@ -56,6 +56,7 @@ import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
 import { loadCompanionTalks } from "./data/companions";
 import { useMartialActions } from "./hooks/useMartialActions";
+import { applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -2972,8 +2973,11 @@ export default function App() {
       queueRewardBurst("stones", bt.rewardStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
 
+      const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
       return {
         ...prev,
+        companions: consequenced.companions,
+        lastReactions: chosen?.setFlag ? consequenced.lastReactions : prev.lastReactions,
         stones: prev.stones + bt.rewardStones,
         insightPoints: prev.insightPoints + bt.rewardInsight,
         righteous: prev.righteous + (chosen?.r ?? 0),
@@ -3783,6 +3787,7 @@ export default function App() {
             onAdvancePairArc={handleAdvancePairArc}
             onEquipCompanionGear={handleEquipCompanion}
             onAutoEquipCompanion={handleAutoEquipCompanion}
+            onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
             onTriggerMilestone={handleTriggerMilestone}
@@ -3814,6 +3819,7 @@ export default function App() {
         onTriggerManualDispatch={handleTriggerManualDispatch}
         onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
         onOpenCompanionChat={openCompanionChat}
+        onDismissReactions={() => setGame((prev) => ({ ...prev, lastReactions: null }))}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
       />

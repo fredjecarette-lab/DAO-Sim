@@ -43,7 +43,9 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   // A new authored conversation today (not finished yet on this sect day).
   const talk = canTalk ? nextAuthoredTalk(c, gameState) : null;
   const talkedToday = gameState.companionStoryProgress?.[c.id]?.lastCompletedEpisodeDay === gameState.day;
-  const status = unread
+  const status = c.strained
+    ? "Strained — make amends"
+    : unread
     ? "Reached out to you"
     : talk && !talkedToday
     ? `New conversation: ${talk.title}`

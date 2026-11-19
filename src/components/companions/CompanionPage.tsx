@@ -35,6 +35,8 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { mendSceneFor } from "../../game/consequences";
+import { Prose } from "../journal/FateLedger";
 import {
   Button,
   EmptyState,
@@ -98,6 +100,8 @@ export interface CompanionPageProps {
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
   onAutoEquipCompanion?: (companionId: string) => void;
+  /** Make amends with a strained companion (always possible). */
+  onMendBond?: (companionId: string, optionIndex: number) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -898,6 +902,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {!canTalk && <div className="h-0.5" />}
       </Panel>
 
+      {c.strained && p.onMendBond && <MendBanner c={c} onMend={(i) => p.onMendBond?.(c.id, i)} />}
+
       <RibbonTabs<CompanionPageTab>
         tabs={tabs}
         value={tab}
@@ -963,5 +969,57 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           ))}
       </Sheet>
     </div>
+  );
+};
+
+/** A strained bond: what hurt her, and a way to make it right (always available). */
+const MendBanner: React.FC<{ c: Companion; onMend: (optionIndex: number) => void }> = ({ c, onMend }) => {
+  const [open, setOpen] = useState(false);
+  const [reply, setReply] = useState<string | null>(null);
+  const scene = mendSceneFor(c);
+  return (
+    <Panel className="border-l-4 border-vermilion">
+      <div className="flex items-start gap-2.5">
+        <Seal glyph="隙" tone="vermilion" size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="text-[13px] font-bold text-vermilion">Strained</div>
+          <Prose text={c.strained?.line ?? ""} className="mt-0.5" />
+          <p className="mt-1 text-[11.5px] text-ink-3">Her new conversations wait until you make amends. You always can.</p>
+        </div>
+      </div>
+      <Button variant="primary" size="sm" block className="mt-2.5" onClick={() => { setReply(null); setOpen(true); }}>
+        Make amends
+      </Button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={`Making amends with ${c.name}`}>
+        <div className="space-y-3">
+          <Prose text={scene.opening} />
+          {reply ? (
+            <>
+              <Prose text={reply} />
+              <Button variant="jade" block onClick={() => setOpen(false)}>
+                Close
+              </Button>
+            </>
+          ) : (
+            <div className="space-y-2">
+              {scene.options.map((o, i) => (
+                <Button
+                  key={i}
+                  variant="ghost"
+                  block
+                  className="!h-auto !min-h-[44px] whitespace-normal py-2"
+                  onClick={() => {
+                    setReply(o.reply);
+                    onMend(i);
+                  }}
+                >
+                  {o.label}
+                </Button>
+              ))}
+            </div>
+          )}
+        </div>
+      </Sheet>
+    </Panel>
   );
 };

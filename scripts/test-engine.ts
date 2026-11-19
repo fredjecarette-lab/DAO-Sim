@@ -27,6 +27,9 @@ import type { GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { nextAuthoredTalk } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
+import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
+import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
+import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
 let passed = 0;
 const failures: string[] = [];
@@ -172,6 +175,33 @@ test("an hour of hunting live and eight hours offline stay sane", () => {
   const away = stepLifeSkills(s!, 8 * 60 * 60 * 1000, Date.now());
   assertFinite(away.martial, "martial (offline)");
   assertFinite(calculateEconomyRates(away), "rates (offline)");
+});
+
+// ----------------------------------------------------------------------------- re-forging
+test("re-forging raises rarity step by step, costs what it says, and re-rolls bonus stats", () => {
+  const recipe = GEAR_LINE_RECIPES.find((r) => r.line === 3 && r.slot === "armor")!;
+  let g = createGearInstance(recipe, "Common");
+  let s: GameState = { ...fresh(), stones: 1e9, inventoryGear: [g], resources: { ...fresh().resources, refining_essence: 999 } };
+  const mat = reforgeCost(g, "upgrade").material!;
+  s = { ...s, resources: { ...s.resources, [mat.key]: 999 } };
+  const steps = ["Spirit", "Earth", "Heaven", "Immortal"];
+  for (const want of steps) {
+    const before = s.inventoryGear[0];
+    const cost = reforgeCost(before, "upgrade");
+    const stones = s.stones;
+    s = upgradeGear(s, before.uid);
+    const after = s.inventoryGear[0];
+    assert.equal(after.rarity, want);
+    assert.equal(stones - s.stones, cost.stones);
+    assert.ok((getEffectiveGearStats(after).defense ?? 0) > (getEffectiveGearStats(before).defense ?? 0), "defense should grow");
+    assertFinite(after, "gear");
+  }
+  assert.equal(upgradeGear(s, s.inventoryGear[0].uid), s, "Immortal is the top crafted grade");
+  const r = rerollGear(s, s.inventoryGear[0].uid);
+  assert.ok(r.stones < s.stones);
+  assert.ok((r.inventoryGear[0].affixes?.length ?? 0) >= 2);
+  const broke = { ...s, stones: 0 };
+  assert.equal(rerollGear(broke, s.inventoryGear[0].uid), broke, "can't re-forge without the stones");
 });
 
 // ----------------------------------------------------------------------------- who's in a scene

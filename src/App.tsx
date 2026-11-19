@@ -20,6 +20,7 @@ import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { SettingsModal } from "./components/SettingsModal";
+import { rerollGear, upgradeGear } from "./game/reforge";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
@@ -3586,6 +3587,7 @@ export default function App() {
             onAutoEquip={handleAutoEquipHero}
             onEquipCompanion={handleEquipCompanion}
             onTemperGear={handleTemperGear}
+            onReforgeGear={(uid, mode) => setGame((prev) => (mode === "reroll" ? rerollGear(prev, uid) : upgradeGear(prev, uid)))}
             onSalvageGear={handleSalvageGear}
             onConsumePill={handleConsumePill}
             onUseScroll={handleUseUtilityScroll}

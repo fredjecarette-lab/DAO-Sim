@@ -15,6 +15,8 @@ import type {
 } from "../../types/game";
 import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Sheet, Stagger } from "../ui";
 import { SLOT_LABEL, gearStatLine, rarityColor, temperCost, wornByMap } from "./gear";
+import { canAfford, canReroll, nextRarity, reforgeCost } from "../../game/reforge";
+import { RESOURCES } from "../../data/craftingData";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { RARE_FIND } from "../../data/skills/nodes";
 import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
@@ -73,6 +75,8 @@ interface BagTabProps {
   onEquip: (slot: EquipPos, uid: string | null) => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onTemper: (uid: string) => void;
+  /** Re-forge: new bonus stats, or one rarity step up (a late-game Spirit Stone sink). */
+  onReforge?: (uid: string, mode: "reroll" | "upgrade") => void;
   onSalvage: (uid: string) => void;
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
@@ -161,6 +165,7 @@ export const BagTab: React.FC<BagTabProps> = ({
   onEquip,
   onEquipCompanion,
   onTemper,
+  onReforge,
   onSalvage,
   onConsumePill,
   onUseScroll,
@@ -227,6 +232,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 {g.temperLevel >= 10 ? "Max temper" : `Temper · ${cost.essence}E ${cost.stones}◆`}
               </Button>
             </div>
+            {onReforge && <ReforgePanel game={game} g={g} onReforge={onReforge} />}
             {companions.length > 0 && companionCanWear && (
               <div className="mt-2 flex items-center gap-2">
                 <select
@@ -531,5 +537,47 @@ export const BagTab: React.FC<BagTabProps> = ({
         {sheetItem && renderDetail(sheetItem)}
       </Sheet>
     </>
+  );
+};
+
+const fmtStones = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e4 ? `${Math.round(v / 1000)}K` : v.toLocaleString());
+
+/** Re-forging: new bonus stats for this piece, or one rarity step up. */
+const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid: string, mode: "reroll" | "upgrade") => void }> = ({
+  game,
+  g,
+  onReforge,
+}) => {
+  const to = nextRarity(g);
+  const reroll = canReroll(g) ? reforgeCost(g, "reroll") : null;
+  const up = to ? reforgeCost(g, "upgrade") : null;
+  if (!reroll && !up) return null;
+  const costText = (c: ReturnType<typeof reforgeCost>) =>
+    [`${fmtStones(c.stones)}◆`, `${c.essence} Essence`, c.material ? `${c.material.amount} ${RESOURCES[c.material.key]?.name ?? c.material.key}` : ""]
+      .filter(Boolean)
+      .join(" · ");
+  return (
+    <div className="mt-3 rounded-md border border-[color:var(--thread)] bg-paper-4/70 p-2.5">
+      <div className="text-[12px] font-bold text-ink">Re-forge</div>
+      <p className="mb-2 text-[11.5px] leading-snug text-ink-3">Melt it down and strike it again: new bonus stats, or a finer grade of the same piece.</p>
+      <div className="space-y-1.5">
+        {reroll && (
+          <Button variant="ghost" size="sm" block disabled={!canAfford(game, reroll)} onClick={() => onReforge(g.uid, "reroll")}>
+            <span className="flex w-full flex-col items-center leading-tight">
+              <span>New bonus stats</span>
+              <span className="text-[10.5px] font-normal text-ink-3">{costText(reroll)}</span>
+            </span>
+          </Button>
+        )}
+        {up && to && (
+          <Button variant="gold" size="sm" block fx="shimmer" disabled={!canAfford(game, up)} onClick={() => onReforge(g.uid, "upgrade")}>
+            <span className="flex w-full flex-col items-center leading-tight">
+              <span>Raise to {to}</span>
+              <span className="text-[10.5px] font-normal opacity-80">{costText(up)}</span>
+            </span>
+          </Button>
+        )}
+      </div>
+    </div>
   );
 };

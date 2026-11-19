@@ -77,6 +77,7 @@ interface CharacterViewProps {
   onAutoEquip?: () => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onTemperGear: (uid: string) => void;
+  onReforgeGear?: (uid: string, mode: "reroll" | "upgrade") => void;
   onSalvageGear: (uid: string) => void;
   onConsumePill: (key: PillKey) => void;
   onUseScroll: (key: ScrollKey, companionId?: string) => void;
@@ -142,6 +143,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onEquip={props.onEquip}
           onEquipCompanion={props.onEquipCompanion}
           onTemper={props.onTemperGear}
+          onReforge={props.onReforgeGear}
           onSalvage={props.onSalvageGear}
           onConsumePill={props.onConsumePill}
           onUseScroll={props.onUseScroll}

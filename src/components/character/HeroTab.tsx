@@ -1,9 +1,16 @@
 import React, { useState } from "react";
-import { getEffectiveGearStats } from "../../data/craftingData";
-import type { AlignmentInfo, EquipSlot, GameState } from "../../types/game";
+import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
+import type { CombatStyle } from "../../types/martial";
+import { calculateEconomyRates } from "../../data/gameData";
+import { HERO_POSITIONS, posLabel, posSlot } from "../../data/martial/slots";
+import { ZONES } from "../../data/martial/zones";
+import { gearScore } from "../../data/martial/autoEquip";
+import { getMartial } from "../../game/martialEngine";
 import { DaoImg } from "../DaoImg";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Stagger, StatTile, TickNumber, cx } from "../ui";
-import { EQUIP_SLOTS, SLOT_LABEL, gearStatLine, rarityColor, wornByMap } from "./gear";
+import { gearStatLine, rarityColor, wornByMap } from "./gear";
 
 export interface HeroStats {
   power: number;
@@ -22,10 +29,31 @@ interface HeroTabProps {
   costumeName: string;
   alignment: AlignmentInfo;
   publicTitle: string;
-  onEquip: (slot: EquipSlot, uid: string | null) => void;
+  onEquip: (slot: EquipPos, uid: string | null) => void;
   onOpenWardrobe: () => void;
   onGoForge: () => void;
+  /** Switch fighting style (each style keeps its own loadout). */
+  onSetStyle?: (style: CombatStyle) => void;
+  onAutoEquip?: () => void;
+  /** Open a skill's page (Tools row). */
+  onOpenSkill?: (skill: string) => void;
 }
+
+const STYLE_NAME: Record<CombatStyle, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
+/** Glyph per slot until each has its own art. */
+const SLOT_GLYPH: Record<EquipSlot, string> = {
+  weapon: "劍",
+  offhand: "盾",
+  head: "冠",
+  treasure: "佩",
+  armor: "袍",
+  cape: "氅",
+  hands: "腕",
+  belt: "帶",
+  legs: "脛",
+  feet: "靴",
+  ring: "戒",
+};
 
 /** Character › Hero: paper-doll equipment around the portrait, stats, alignment and fame. */
 export const HeroTab: React.FC<HeroTabProps> = ({
@@ -39,26 +67,33 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onEquip,
   onOpenWardrobe,
   onGoForge,
+  onSetStyle,
+  onAutoEquip,
+  onOpenSkill,
 }) => {
-  const [openSlot, setOpenSlot] = useState<EquipSlot | null>(null);
+  const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
   const worn = wornByMap(game);
   const firstUnworn = game.inventoryGear.find((g) => !worn.has(g.uid));
+  const style = getMartial(game).style;
+  const sets = Object.entries(calculateEconomyRates(game).protoGearBonus.sets).filter(([, c]) => c >= 2);
 
-  const slotButton = (slot: EquipSlot) => {
-    const uid = game.protagonistGear[slot];
+  const slotButton = (pos: EquipPos) => {
+    const slot = posSlot(pos);
+    const uid = game.protagonistGear[pos];
     const item = uid ? game.inventoryGear.find((g) => g.uid === uid) ?? null : null;
-    const active = openSlot === slot;
+    const active = openSlot === pos;
     const hasSpare = game.inventoryGear.some((g) => g.slot === slot && !worn.has(g.uid));
+    const offStyle = item?.slot === "weapon" && item.style && item.style !== style;
     return (
       <button
-        key={slot}
+        key={pos}
         type="button"
-        onClick={() => setOpenSlot(active ? null : slot)}
+        onClick={() => setOpenSlot(active ? null : pos)}
         aria-expanded={active}
-        aria-label={`${SLOT_LABEL[slot]}: ${item ? item.name : "empty"}`}
-        data-tutorial={!item && firstUnworn?.slot === slot ? "gear-slot" : undefined}
+        aria-label={`${posLabel(pos)}: ${item ? item.name : "empty"}`}
+        data-tutorial={!item && firstUnworn?.slot === slot && pos !== "ring2" ? "gear-slot" : undefined}
         className={cx(
-          "pressable relative flex h-[92px] w-full flex-col items-center justify-center overflow-hidden rounded-lg text-center",
+          "pressable relative flex h-[84px] w-full flex-col items-center justify-center overflow-hidden rounded-lg px-0.5 text-center",
           item ? "border-[1.5px] bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70",
           active && "ring-2 ring-vermilion ring-offset-1 ring-offset-paper-2"
         )}
@@ -66,18 +101,20 @@ export const HeroTab: React.FC<HeroTabProps> = ({
       >
         {item ? (
           <>
-            <ItemIcon kind="gear" itemKey={slot} className="h-[58px] w-full rounded-none border-0" />
+            <ItemIcon kind="gear" itemKey={slot} glyph={SLOT_GLYPH[slot]} className="h-[50px] w-full rounded-none border-0" />
             {item.temperLevel > 0 && (
               <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}
               </span>
             )}
-            <span className="mt-1 text-[10.5px] font-semibold text-ink-2">{SLOT_LABEL[slot]}</span>
+            <span className={cx("mt-0.5 w-full truncate text-[10px] font-semibold", offStyle ? "text-vermilion" : "text-ink-2")}>
+              {offStyle ? "Other style" : posLabel(pos)}
+            </span>
           </>
         ) : (
           <>
-            <InkIcon name={slot === "weapon" ? "weapon" : slot === "armor" ? "robe" : "treasure"} size={24} className="text-ink-3" />
-            <span className="mt-1 text-[10.5px] font-semibold text-ink-3">+ {SLOT_LABEL[slot]}</span>
+            <span className="font-seal text-[22px] leading-none text-ink-3">{SLOT_GLYPH[slot]}</span>
+            <span className="mt-1 text-[10px] font-semibold text-ink-3">+ {posLabel(pos)}</span>
             {hasSpare && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-vermilion" aria-hidden="true" />}
           </>
         )}
@@ -86,48 +123,71 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   };
 
   const pickerItems = openSlot
-    ? game.inventoryGear
-        .filter((g) => g.slot === openSlot)
-        .sort((a, b) => getEffectiveGearStats(b).power - getEffectiveGearStats(a).power)
+    ? game.inventoryGear.filter((g) => g.slot === posSlot(openSlot)).sort((a, b) => gearScore(b, style) - gearScore(a, style))
     : [];
   const maxMorality = Math.max(50, game.righteous + game.demon);
 
   return (
     <div className="space-y-4">
       <Panel animate>
-        <div className="grid grid-cols-[64px_minmax(0,1fr)_64px] items-start gap-2.5">
-          <div className="space-y-3">{(["weapon", "armor"] as EquipSlot[]).map(slotButton)}</div>
-          <div className="relative h-[196px] overflow-hidden rounded-md bg-lacquer-2 shadow-[0_0_0_1px_var(--thread),0_6px_16px_rgba(40,25,10,0.25)]">
-            <DaoImg
-              src={portraitUrl}
-              alt={game.protagonist.name}
-              style={{ filter: portraitFilter }}
-              className="h-full w-full object-cover object-[center_12%]"
-              fallback={
-                <span className="grid h-full w-full place-items-center font-heading text-3xl text-gold-2">
-                  {game.protagonist.name.slice(0, 1)}
-                </span>
-              }
-            />
-          </div>
-          <div className="space-y-3">
-            {slotButton("treasure")}
-            <button
-              type="button"
-              onClick={onOpenWardrobe}
-              aria-label={`Wardrobe: ${costumeName}`}
-              className="pressable flex h-[92px] w-full flex-col items-center justify-center rounded-lg border-[1.5px] border-gold/60 bg-paper-4 text-center"
-            >
-              <InkIcon name="robe" size={24} className="text-gold" />
-              <span className="mt-1 text-[10.5px] font-semibold text-ink-2">Wardrobe</span>
-            </button>
-          </div>
+        <div className="relative h-[150px] overflow-hidden rounded-md bg-lacquer-2 shadow-[0_0_0_1px_var(--thread),0_6px_16px_rgba(40,25,10,0.25)]">
+          <DaoImg
+            src={portraitUrl}
+            alt={game.protagonist.name}
+            style={{ filter: portraitFilter }}
+            className="h-full w-full object-cover object-[center_18%]"
+            fallback={
+              <span className="grid h-full w-full place-items-center font-heading text-3xl text-gold-2">
+                {game.protagonist.name.slice(0, 1)}
+              </span>
+            }
+          />
+          <button
+            type="button"
+            onClick={onOpenWardrobe}
+            aria-label={`Wardrobe: ${costumeName}`}
+            className="pressable absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-gold/60 bg-paper-4/90 px-2.5 py-1 text-[11px] font-semibold text-ink-2"
+          >
+            <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
+          </button>
         </div>
+
+        {onSetStyle && (
+          <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Loadout">
+            {(["blade", "flyingsword", "spellcraft"] as CombatStyle[]).map((st) => (
+              <button
+                key={st}
+                type="button"
+                role="radio"
+                aria-checked={style === st}
+                onClick={() => onSetStyle(st)}
+                className={cx(
+                  "pressable min-h-[40px] rounded-md border text-[12px] font-bold",
+                  style === st ? "border-gold bg-paper-4 text-ink shadow-[0_0_0_1px_var(--gold)]" : "border-ink/15 text-ink-3"
+                )}
+              >
+                {STYLE_NAME[st]}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="mt-2.5 grid grid-cols-4 gap-2">{HERO_POSITIONS.map(slotButton)}</div>
+        {sets.length > 0 && (
+          <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
+            Sets: {sets.map(([line, c]) => `${ZONES[Number(line)]?.gear?.setName ?? ZONES[Number(line)]?.name} ×${c}`).join(" · ")}
+          </p>
+        )}
+        {onAutoEquip && (
+          <Button variant="gold" size="sm" block className="mt-2.5" onClick={onAutoEquip}>
+            Auto-equip strongest for {STYLE_NAME[style]}
+          </Button>
+        )}
 
         {openSlot && (
           <div className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
             <div className="mb-1 flex items-center justify-between">
-              <span className="font-heading text-[14px] font-bold text-ink">{SLOT_LABEL[openSlot]} · your gear</span>
+              <span className="font-heading text-[14px] font-bold text-ink">{posLabel(openSlot)} · your gear</span>
               <button
                 type="button"
                 onClick={() => setOpenSlot(null)}
@@ -140,8 +200,8 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             {pickerItems.length === 0 ? (
               <EmptyState
                 glyph="鍛"
-                title={`No ${SLOT_LABEL[openSlot].toLowerCase()} yet`}
-                body="Forge gear at the Artifact Forge or win it in the Secret Groves."
+                title={`No ${posLabel(openSlot).toLowerCase()} yet`}
+                body="Forge gear at the Artifact Forge, or win it on the hunting grounds (World › Hunt)."
                 action={
                   <Button variant="gold" size="sm" onClick={onGoForge}>
                     Go to the Forge ›
@@ -155,7 +215,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                   const mine = game.protagonistGear[openSlot] === g.uid;
                   return (
                     <li key={g.uid} className="flex items-center gap-2.5 py-2">
-                      <ItemIcon kind="gear" itemKey={g.slot} size={44} edgeColor={rarityColor(g)} />
+                      <ItemIcon kind="gear" itemKey={g.slot} glyph={SLOT_GLYPH[g.slot]} size={44} edgeColor={rarityColor(g)} />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[13px] font-semibold text-ink">
                           {g.name}
@@ -163,9 +223,10 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                         </div>
                         <div className="truncate text-[11px] font-semibold" style={{ color: rarityColor(g) }}>
                           {g.rarity} · Tier {g.tier}
+                          {g.style ? ` · ${STYLE_NAME[g.style]}` : ""}
                           {holder && !mine ? <span className="font-normal text-ink-3"> · worn by {holder.holder}</span> : null}
                         </div>
-                        <div className="truncate text-[11px] tabular-nums text-jade">{gearStatLine(g)}</div>
+                        <div className="text-[11px] leading-snug tabular-nums text-jade">{gearStatLine(g)}</div>
                       </div>
                       {mine ? (
                         <Button variant="ghost" size="sm" onClick={() => onEquip(openSlot, null)}>
@@ -203,6 +264,33 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             tone="jade"
             rootProps={{ "data-reward-target": "insight" }}
           />
+        </div>
+      </Panel>
+
+      <Panel>
+        <ScrollHeader title="Tools" meta="Gathering & farming" />
+        <div className="grid grid-cols-3 gap-1.5">
+          {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
+            const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
+            return (
+              <button
+                key={sk}
+                type="button"
+                onClick={() => onOpenSkill?.(sk)}
+                className="pressable flex min-h-[64px] flex-col items-start justify-center rounded-md border border-ink/12 bg-paper-4/80 px-2 py-1.5 text-left"
+              >
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">{SKILL_DEFS[sk].name}</span>
+                <span className={cx("w-full truncate text-[12px] font-bold", tool ? "text-ink" : "text-ink-3")}>
+                  {tool ? tool.name : "No tool"}
+                </span>
+                {tool && (
+                  <span className="text-[11px] text-jade">
+                    +{Math.round((sk === "farming" ? tool.speed * 0.6 : tool.speed) * 100)}% {sk === "farming" ? "growth" : "speed"}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </Panel>
 

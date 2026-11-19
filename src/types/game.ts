@@ -1,4 +1,21 @@
-export type CropKey = "grass" | "lotus" | "orchid";
+export type CropKey =
+  | "grass"
+  | "lotus"
+  | "orchid"
+  // Farming tiers 1-13 (see src/data/skills/farming.ts)
+  | "ginseng"
+  | "dewflower"
+  | "flameberry"
+  | "goldmillet"
+  | "frostplum"
+  | "ashpepper"
+  | "wyrmfruit"
+  | "nightlotus"
+  | "thundershoot"
+  | "cloudrice"
+  | "chrysanthemum"
+  | "pantao"
+  | "chaoslotus";
 
 export type PillKey =
   | "qiPill"
@@ -15,7 +32,18 @@ export type PillKey =
   | "foundationPill"
   | "bloodvineElixir"
   | "daoFruitPill"
-  | "purifyPill";
+  | "purifyPill"
+  // Life-skill depth: hunting pills and higher-tier utility pills
+  | "ginsengVigorPill"
+  | "furyPill"
+  | "bastionPill"
+  | "treasureHoundPill"
+  | "dreamPill"
+  | "thunderWarPill"
+  | "cloudGatherPill"
+  | "starPurifyPill"
+  | "pantaoPill"
+  | "chaosLotusPill";
 
 export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
@@ -92,10 +120,22 @@ export interface BuildingDef {
 
 export interface CropDef {
   name: string;
+  /** Grow time in ms (before Herb Terrace / Farming speed-ups). */
   time: number;
+  /** Seed price in Spirit Stones. */
   cost: number;
   desc: string;
   affinity: string;
+  /** Farming tier (0-13, one per realm): sets harvest XP. */
+  tier: number;
+  /** Farming level needed to buy and plant the seed. */
+  reqLevel: number;
+  /** Placeholder glyph until art exists. */
+  glyph: string;
+  /** Bloom colour in the garden. */
+  color: string;
+  /** Short "used for" line. */
+  uses: string;
 }
 
 export interface PillDef {
@@ -213,6 +253,8 @@ export interface Companion {
   formalRank?: CompanionFormalRank;
   completedMilestones?: string[];
   lastThought?: string;
+  /** Phase 9: battle experience from hunting at your side (levels them up). */
+  combatXp?: number;
 }
 
 export interface DialogueRequirement {
@@ -623,8 +665,10 @@ export type GatheringSkillId = "mining" | "logging" | "foraging" | "fishing" | "
 export type CraftingSkillId = "alchemy" | "forging" | "scribing" | "cooking" | "tempering";
 /** Inner Arts: cultivation-side skills. */
 export type InnerSkillId = "meditation" | "rites";
+/** Planting: levelled by harvesting the Spirit Garden (shown with the gathering skills). */
+export type FarmingSkillId = "farming";
 /** Every levelled skill (1-99). Stored in GameState.skillXp. */
-export type IdleSkillId = GatheringSkillId | CraftingSkillId | InnerSkillId;
+export type IdleSkillId = GatheringSkillId | FarmingSkillId | CraftingSkillId | InnerSkillId | import("./martial").CombatSkillId;
 export type SkillId = IdleSkillId;
 
 export type ResourceKey =
@@ -656,6 +700,20 @@ export type ResourceKey =
   | "wutong_wood"
   | "phoenix_feather"
   | "world_tree_bark"
+  | "mistfox_fang"
+  | "jade_stag_antler"
+  | "ironback_plate"
+  | "bloodcrow_plume"
+  | "golem_heartstone"
+  | "frostfang_ivory"
+  | "ashsteel_shard"
+  | "wyrm_ember_heart"
+  | "abyssal_silk"
+  | "storm_talon"
+  | "cloudsea_scale"
+  | "fallen_star_core"
+  | "pagoda_relic_shard"
+  | "script_ash"
   | "heartwood_seed"
   | "dew_grass"
   | "cloud_mushroom"
@@ -684,16 +742,64 @@ export type ResourceKey =
   | "roc_feather"
   | "qilin_horn"
   | "dragon_bone"
-  | "beast_egg";
+  | "beast_egg"
+  // Life-skill depth: gathering tiers 8-13 (Void Tribulation to Eternal Dao Monarch)
+  | "nether_silver"
+  | "storm_iron"
+  | "skystone"
+  | "astral_gold"
+  | "profound_iron"
+  | "origin_stone"
+  | "nether_cypress"
+  | "storm_pine"
+  | "cloudwood"
+  | "moon_osmanthus"
+  | "fusang_wood"
+  | "jianmu_wood"
+  | "dreamshade"
+  | "thunder_moss"
+  | "cloud_fern"
+  | "star_grass"
+  | "nine_leaf_grass"
+  | "blank_blossom"
+  | "lanternfish"
+  | "storm_salmon"
+  | "cloud_jelly"
+  | "star_carp"
+  | "kun_fry"
+  | "ink_koi"
+  | "nether_hide"
+  | "kui_hide"
+  | "cloud_ambergris"
+  | "astral_horn"
+  | "pixiu_claw"
+  | "hundun_heart"
+  | "thunder_haunch"
+  | "celestial_venison";
 
-export type EquipSlot = "weapon" | "armor" | "treasure";
+/** weapon · armor (robe) · treasure (jade pendant) + Phase 9 slots. */
+export type EquipSlot =
+  | "weapon"
+  | "armor"
+  | "treasure"
+  | "offhand"
+  | "head"
+  | "cape"
+  | "hands"
+  | "belt"
+  | "legs"
+  | "feet"
+  | "ring";
+/** Where gear is worn (two ring fingers). */
+export type EquipPos = EquipSlot | "ring2";
 
 export type GearRarity =
   | "Common"
   | "Spirit"
   | "Earth"
   | "Heaven"
-  | "Immortal";
+  | "Immortal"
+  | "Legendary";
 
 export type ScrollKey =
   | "shieldTalisman"
@@ -707,7 +813,19 @@ export type ScrollKey =
   | "meditationScroll"
   | "thunderWard"
   | "phoenixScroll"
-  | "worldTreeScroll";
+  | "worldTreeScroll"
+  // Life-skill depth: hunting talismans and higher-tier utility talismans
+  | "huntersMark"
+  | "ironBellWard"
+  | "bountySeal"
+  | "ashenBanner"
+  | "nightVeilTalisman"
+  | "thunderDrumTalisman"
+  | "cloudIncense"
+  | "starCompass"
+  | "pixiuSeal"
+  | "jianmuLadder"
+  | "unwrittenEdict";
 
 export type { SkillsState } from "./skills";
 
@@ -753,6 +871,17 @@ export interface GearStats {
   critChanceBonus: number;
   lifestealPct: number;
   spoilsPct: number;
+  /** Phase 9 hunting stats. `attack` counts fully only in the gear's own style. */
+  attack?: number;
+  defense?: number;
+  hp?: number;
+}
+
+export type GearAffixStat = "attack" | "defense" | "hp" | "critChanceBonus" | "lifestealPct" | "spoilsPct" | "qiPerSecBonus" | "breakBonus" | "power";
+/** A random bonus stat rolled when gear is made. */
+export interface GearAffix {
+  stat: GearAffixStat;
+  value: number;
 }
 
 export interface GearInstance {
@@ -766,13 +895,18 @@ export interface GearInstance {
   affinityTag?: string;
   stats: GearStats;
   createdAt: number;
+  /** Phase 9: weapon style, hunting-ground gear line (zone index) for set bonuses, random bonus stats. */
+  style?: import("./martial").CombatStyle;
+  line?: number;
+  affixes?: GearAffix[];
+  legendary?: boolean;
 }
 
 export interface ForgeRecipeDef {
   id: string;
   name: string;
   slot: EquipSlot;
-  tier: 1 | 2 | 3 | 4 | 5;
+  tier: number;
   minForgeLevel: number;
   reqSkillLevel: number;
   /** If set, blueprint must first be learned/bought in this city ID. */
@@ -783,6 +917,11 @@ export interface ForgeRecipeDef {
   baseStats: GearStats;
   affinityTag: string;
   desc: string;
+  /** Phase 9: weapon style; hunting-ground gear line (zone index); legendary artifacts drop only. */
+  style?: import("./martial").CombatStyle;
+  line?: number;
+  dropOnly?: boolean;
+  legendary?: boolean;
 }
 
 export interface ScrollDef {
@@ -815,7 +954,9 @@ export interface SecretGroveDef {
   desc: string;
 }
 
-export interface ActiveIdleTask {
+export type ActiveIdleTask = GatherTask | import("./martial").HuntTask;
+
+export interface GatherTask {
   kind: "gather";
   nodeId: string;
   progressMs: number;
@@ -1007,7 +1148,7 @@ export interface GameState {
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
   inventoryGear: GearInstance[];
-  protagonistGear: Partial<Record<EquipSlot, string>>;
+  protagonistGear: Partial<Record<EquipPos, string>>;
   companionGear: Record<string, Partial<Record<EquipSlot, string>>>;
   stewards: Partial<Record<StewardStationId, string>>;
   discoveredIds: string[];
@@ -1071,6 +1212,8 @@ export interface GameState {
   lifeSkills: import("./skills").SkillsState;
   /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
   sceneLog?: Record<string, { count: number; last: number }>;
+  /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */
+  martial?: import("./martial").MartialState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */
   domainCourts?: Record<string, DomainCourtProgress>;
   /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */

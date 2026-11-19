@@ -84,6 +84,14 @@ export function buildAwaySummary(
   });
   const newPets = (after.lifeSkills?.pets ?? []).filter((p) => !(before.lifeSkills?.pets ?? []).includes(p));
   newPets.forEach((p) => gains.unshift(`New spirit pet: ${SPIRIT_PETS.find((x) => x.id === p)?.name ?? p}!`));
+  // Phase 9: the hunt.
+  const bt = before.martial?.totals;
+  const at = after.martial?.totals;
+  if (bt && at && at.kills > bt.kills) {
+    const eaten = at.foodEaten - bt.foodEaten;
+    gains.unshift(`Hunted: ${(at.kills - bt.kills).toLocaleString()} creatures slain${eaten > 0 ? `, ${eaten} dishes eaten` : ""}`);
+  }
+  if (bt && at && at.deaths > bt.deaths) gains.unshift("Fell back from the hunt: out of food. Cook more or hunt something easier.");
   const newGear = (after.inventoryGear?.length ?? 0) - (before.inventoryGear?.length ?? 0);
   if (newGear > 0) gains.push(`+${newGear} new gear`);
   // Phase 8: cultivation lines.

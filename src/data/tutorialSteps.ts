@@ -454,7 +454,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Beasts have nested in the outer valleys since Cloudpeak fell. Clear them, take what they hoard, and let your companions fight at your side.\"",
     body:
-      "Hunt Secret Groves to farm Spirit Stones, monster cores, and rare gear. Battles continue automatically even as you browse other halls.",
+      "World › Hunt holds fourteen hunting grounds. Pick a creature and the hunt runs in your activity slot (instead of gathering), even offline: it eats your cooked food, trains Blade Arts, Flying Sword or Spellcraft, and drops materials and gear. Guardians are duels that open the next ground. Try the Secret Grove duel below first.",
     nav: { tab: "expeditions", sub: "groves" },
     targets: [{ id: `grove-hunt-${TUTORIAL_GROVE_ID}`, hint: "Tap Hunt Secret Grove." }],
     explainIf: (g) => Boolean(g.activeCombat),

@@ -174,6 +174,16 @@ export const CULTIVATION_TUNING = {
     bloodvineElixir: 18,
     daoFruitPill: 12,
     purifyPill: 0,
+    ginsengVigorPill: 4,
+    furyPill: 6,
+    bastionPill: 6,
+    treasureHoundPill: 6,
+    dreamPill: 6,
+    thunderWarPill: 8,
+    cloudGatherPill: 6,
+    starPurifyPill: 0,
+    pantaoPill: 12,
+    chaosLotusPill: 14,
   } as Record<string, number>,
 
   // --- Meridians & acupoints ------------------------------------------------

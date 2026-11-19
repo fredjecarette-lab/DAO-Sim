@@ -1,0 +1,533 @@
+// Phase 9 · The Martial Path engine: hunting in the activity slot (fights resolved in time,
+// food, retreat, drops, combat XP, bestiary), zone progression and guardian duels.
+// Fights are resolved from expected values, so offline catch-up is cheap and exact.
+
+import type { GameState, ResourceKey, SecretGroveDef } from "../types/game";
+import type { CombatStyle, MartialState, MonsterDef, MonsterStats, ZoneDef } from "../types/martial";
+import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
+import { ZONES } from "../data/martial/zones";
+import { calculateEconomyRates } from "../data/gameData";
+import { DISHES, getDish } from "../data/skills/recipes";
+import { XP_TABLE, levelForXp } from "../data/skills/xp";
+import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "../data/craftingData";
+import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
+import { addSkillXp } from "./skillsEngine";
+import { collectLifeBonuses } from "../data/skills/bonuses";
+
+// ----------------------------------------------------------------------------- state
+
+export function defaultMartial(): MartialState {
+  return {
+    hp: 0,
+    style: "blade",
+    eatAt: 0.5,
+    autoEat: true,
+    kills: {},
+    bossesDefeated: [],
+    loadouts: {},
+    totals: { kills: 0, deaths: 0, foodEaten: 0, gearFound: 0 },
+    recent: [],
+  };
+}
+
+export function getMartial(state: GameState): MartialState {
+  const m = state.martial;
+  if (!m) return defaultMartial();
+  return { ...defaultMartial(), ...m, totals: { ...defaultMartial().totals, ...(m.totals ?? {}) } };
+}
+
+function withMartial(state: GameState, patch: Partial<MartialState>): GameState {
+  return { ...state, martial: { ...getMartial(state), ...patch } };
+}
+
+const logLine = (state: GameState, msg: string) => [`Day ${state.day}: ${msg}`, ...state.log].slice(0, 30);
+
+// ----------------------------------------------------------------------------- creatures
+
+export function zoneIndexOf(zoneId: string): number {
+  return ZONES.findIndex((z) => z.id === zoneId);
+}
+
+export function zoneCreatures(zone: ZoneDef): MonsterDef[] {
+  return [...zone.monsters, zone.elite, zone.boss];
+}
+
+const MONSTER_INDEX = new Map<string, { zone: ZoneDef; zi: number; monster: MonsterDef }>();
+ZONES.forEach((zone, zi) => zoneCreatures(zone).forEach((monster) => MONSTER_INDEX.set(monster.id, { zone, zi, monster })));
+
+export function findMonster(id: string) {
+  return MONSTER_INDEX.get(id) ?? null;
+}
+
+const dmg = (a: number, d: number) => (a <= 0 ? 0 : (a * a) / (a + Math.max(0, d)));
+
+const STATS_CACHE = new Map<string, MonsterStats>();
+/** Stats of a creature of this rank in this zone (see MARTIAL_TUNING). */
+export function monsterStats(zi: number, rank: number): MonsterStats {
+  const key = `${zi}:${rank}`;
+  const hit = STATS_CACHE.get(key);
+  if (hit) return hit;
+  const R = T.refPower[Math.min(zi, T.refPower.length - 1)];
+  let out: MonsterStats;
+  if (rank >= 10) {
+    const rec = R * T.bossPower;
+    void T.rankPower;
+    out = {
+      level: monsterLevel(zi, rank),
+      hp: Math.round(rec * T.bossHpPerPower),
+      atk: Math.round(rec * T.bossAtkPerPower),
+      def: Math.round(rec * 0.05),
+      attackMs: T.monsterAttackMs,
+      xp: Math.round(T.xpPerSec[zi] * 120),
+    };
+  } else {
+    // Built against the typical hunter arriving here (falls back to Power-only stats).
+    const ref = T.refHunter[zi] ?? { atk: R * T.attackPerPower, def: R * T.defensePerPower, hp: R * 2.1 };
+    const def = ref.atk * 0.35 * (0.8 + 0.05 * rank);
+    const hitRef = dmg(ref.atk, def);
+    const fightMsRef = T.rankHits[rank] * T.styles.blade.attackMs;
+    const swings = Math.max(1, fightMsRef / T.monsterAttackMs);
+    const d = (T.rankDamage[rank] * ref.hp) / swings;
+    const atk = (d + Math.sqrt(d * d + 4 * d * ref.def)) / 2;
+    out = {
+      level: monsterLevel(zi, rank),
+      hp: Math.round(hitRef * T.rankHits[rank]),
+      atk: Math.round(atk),
+      def: Math.round(def),
+      attackMs: T.monsterAttackMs,
+      xp: Math.round((T.xpPerSec[zi] * fightMsRef * (1 + 0.04 * (rank - 1))) / 1000),
+    };
+  }
+  STATS_CACHE.set(key, out);
+  return out;
+}
+
+// ----------------------------------------------------------------------------- unlocks
+
+export function zoneKills(state: GameState, zone: ZoneDef): number {
+  const k = getMartial(state).kills;
+  return zone.monsters.reduce((s, m) => s + (k[m.id] ?? 0), 0);
+}
+
+/** Zone 1 is open from the start; each later zone needs its realm and the previous guardian. */
+export function zoneUnlocked(state: GameState, zi: number): boolean {
+  const zone = ZONES[zi];
+  if (!zone) return false;
+  if (state.realmIndex < zone.realmIndex) return false;
+  return zi === 0 || getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id);
+}
+
+export function zoneLockReason(state: GameState, zi: number): string | null {
+  const zone = ZONES[zi];
+  if (!zone) return "Unknown";
+  if (zi > 0 && !getMartial(state).bossesDefeated.includes(ZONES[zi - 1].id))
+    return `Defeat the guardian of ${ZONES[zi - 1].name}`;
+  if (state.realmIndex < zone.realmIndex) return `Reach the realm needed here`;
+  return null;
+}
+
+/** Ordinary creatures are always open in an open zone; the elite and guardian need kills first. */
+export function monsterUnlocked(state: GameState, zone: ZoneDef, monster: MonsterDef): boolean {
+  if (monster.rank <= 8) return true;
+  if (monster.rank === 9) return zoneKills(state, zone) >= T.eliteUnlockKills;
+  return (getMartial(state).kills[zone.elite.id] ?? 0) >= T.bossUnlockEliteKills;
+}
+
+/** 0 = unseen, 1–3 = lore revealed so far. */
+export function bestiaryTier(kills: number): number {
+  return T.loreKills.filter((k) => kills >= k).length;
+}
+
+export function masteryDamage(kills: number): number {
+  const tier = bestiaryTier(kills);
+  return tier >= 3 ? T.masteryDamage[2] : tier >= 2 ? T.masteryDamage[1] : 0;
+}
+
+// ----------------------------------------------------------------------------- your stats
+
+export interface HuntProfile {
+  style: CombatStyle;
+  styleLevel: number;
+  ironLevel: number;
+  /** Attack per swing before crits and matchups. */
+  atk: number;
+  def: number;
+  maxHp: number;
+  attackMs: number;
+  crit: number;
+  critMult: number;
+  /** Share of damage dealt healed back (0–1). */
+  lifesteal: number;
+  /** Extra Spirit Stones / drops (percent). */
+  spoilsPct: number;
+  power: number;
+  /** 6-piece set bonus: extra damage / spoils against one zone's creatures (zone index). */
+  zoneBonus: Record<number, { dmg: number; spoils: number }>;
+}
+
+const skillLv = (state: GameState, id: string) => levelForXp((state.skillXp as Record<string, number>)?.[id] ?? 0);
+
+export function combatLevel(state: GameState): number {
+  const styles = (["blade", "flyingsword", "spellcraft"] as const).map((s) => skillLv(state, s)).sort((a, b) => b - a);
+  return Math.max(1, Math.floor((styles[0] * 2 + skillLv(state, "ironbody") + styles[1]) / 4));
+}
+
+export function huntProfile(state: GameState, rates = calculateEconomyRates(state)): HuntProfile {
+  const m = getMartial(state);
+  const style = m.style;
+  const trait = T.styles[style];
+  const styleLevel = skillLv(state, style);
+  const ironLevel = skillLv(state, "ironbody");
+  const gear = rates.protoGearBonus;
+  const gearAtk =
+    gear.attackByStyle[style] +
+    (Object.entries(gear.attackByStyle) as [CombatStyle, number][])
+      .filter(([s]) => s !== style)
+      .reduce((sum, [, v]) => sum + v * T.offStyleWeapon, 0);
+  // Set bonuses: 2 / 4 / 6 pieces of one hunting-ground line.
+  let attackPct = 0;
+  let defensePct = 0;
+  let hpPct = 0;
+  const zoneBonus: Record<number, { dmg: number; spoils: number }> = {};
+  for (const [line, n] of Object.entries(gear.sets)) {
+    if (n >= 2) attackPct += SET_BONUS[0].attackPct;
+    if (n >= 4) {
+      defensePct += SET_BONUS[1].defensePct;
+      hpPct += SET_BONUS[1].hpPct;
+    }
+    if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
+  }
+  const power = rates.playerPower;
+  // Timed dishes, pills and talismans that sharpen you for the hunt.
+  const life = collectLifeBonuses(state);
+  const atk = (power * T.attackPerPower + gearAtk) * (1 + (styleLevel - 1) * T.attackPerStyleLevel) * trait.dmg * (1 + attackPct + life.huntAttack);
+  const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
+  const maxHp = Math.round((rates.playerMaxHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
+  return {
+    style,
+    styleLevel,
+    ironLevel,
+    atk,
+    def,
+    maxHp,
+    attackMs: trait.attackMs,
+    crit: Math.min(0.75, trait.crit + (gear.critChanceBonus ?? 0)),
+    critMult: T.critMult,
+    lifesteal: Math.min(0.5, (gear.lifestealPct ?? 0) / 100),
+      spoilsPct: (gear.spoilsPct ?? 0) + life.huntSpoils * 100,
+    power,
+    zoneBonus,
+  };
+}
+
+export interface FightPreview {
+  /** Average damage per swing (crits included). */
+  hit: number;
+  hits: number;
+  fightMs: number;
+  /** Health lost per fight after lifesteal. */
+  dmgPerFight: number;
+  killsPerHour: number;
+  xpPerHour: number;
+  /** How dangerous it is for you right now. */
+  risk: "trivial" | "easy" | "fair" | "hard" | "deadly";
+  matchup: "weak" | "resist" | "even";
+}
+
+export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterStats, kills = 0): FightPreview {
+  const matchup = monster.weak === p.style ? "weak" : monster.resist === p.style ? "resist" : "even";
+  const zi = findMonster(monster.id)?.zi ?? -1;
+  const mult =
+    (matchup === "weak" ? T.weakMult : matchup === "resist" ? T.resistMult : 1) *
+    (1 + masteryDamage(kills) + (p.zoneBonus[zi]?.dmg ?? 0));
+  const hit = Math.max(1, dmg(p.atk, ms.def) * mult * (1 + p.crit * (p.critMult - 1)));
+  const hits = Math.max(1, Math.ceil(ms.hp / hit));
+  const fightMs = hits * p.attackMs;
+  const swings = Math.floor(fightMs / ms.attackMs);
+  const taken = swings * dmg(ms.atk, p.def);
+  const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
+  const cycle = fightMs + T.respawnMs;
+  const share = dmgPerFight / Math.max(1, p.maxHp);
+  const risk = share >= 1 ? "deadly" : share > 0.45 ? "hard" : share > 0.2 ? "fair" : share > 0.06 ? "easy" : "trivial";
+  return {
+    hit,
+    hits,
+    fightMs,
+    dmgPerFight,
+    killsPerHour: 3_600_000 / cycle,
+    xpPerHour: (3_600_000 / cycle) * ms.xp,
+    risk,
+    matchup,
+  };
+}
+
+// ----------------------------------------------------------------------------- food
+
+function foodQueue(state: GameState): { id: string; heal: number }[] {
+  const owned = state.lifeSkills?.dishes ?? {};
+  const prov = state.lifeSkills?.provisionDishId;
+  const list = DISHES.filter((d) => (owned[d.id] ?? 0) > 0 && d.heal > 0).sort((a, b) => b.heal - a.heal);
+  const first = prov ? list.find((d) => d.id === prov) : undefined;
+  return [...(first ? [first] : []), ...list.filter((d) => d.id !== prov)].map((d) => ({ id: d.id, heal: d.heal }));
+}
+
+// ----------------------------------------------------------------------------- actions
+
+export function startHunt(state: GameState, zoneId: string, monsterId: string): GameState | null {
+  const zi = zoneIndexOf(zoneId);
+  const zone = ZONES[zi];
+  const found = findMonster(monsterId);
+  if (!zone || !found || found.zone.id !== zoneId || found.monster.rank >= 10) return null;
+  if (!zoneUnlocked(state, zi) || !monsterUnlocked(state, zone, found.monster)) return null;
+  const prof = huntProfile(state);
+  const m = getMartial(state);
+  const fresh = state.activeTask?.kind !== "hunt";
+  return {
+    ...state,
+    activeTask: { kind: "hunt", zoneId, monsterId, progressMs: 0 },
+    martial: { ...m, hp: fresh || m.hp <= 0 ? prof.maxHp : Math.min(m.hp, prof.maxHp) },
+    log: logLine(state, `Began hunting ${found.monster.name} in ${zone.name}.`),
+  };
+}
+
+export function stopHunt(state: GameState): GameState {
+  if (state.activeTask?.kind !== "hunt") return state;
+  return { ...state, activeTask: null };
+}
+
+export function setCombatStyle(state: GameState, style: CombatStyle): GameState {
+  return withMartial(state, { style });
+}
+
+export function setEatAt(state: GameState, eatAt: number, autoEat?: boolean): GameState {
+  const m = getMartial(state);
+  return withMartial(state, { eatAt: Math.max(0.2, Math.min(0.9, eatAt)), autoEat: autoEat ?? m.autoEat });
+}
+
+// ----------------------------------------------------------------------------- the hunt, step by step
+
+export interface HuntStepReport {
+  kills: number;
+  deaths: number;
+  eaten: number;
+  stones: number;
+  xp: number;
+  drops: Partial<Record<ResourceKey, number>>;
+  gear: string[];
+}
+
+/** Advance the hunt in the activity slot by `elapsedMs` (live ticks and offline catch-up). */
+export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): { state: GameState; report: HuntStepReport } {
+  const report: HuntStepReport = { kills: 0, deaths: 0, eaten: 0, stones: 0, xp: 0, drops: {}, gear: [] };
+  const task = prev.activeTask;
+  if (task?.kind !== "hunt" || elapsedMs <= 0) return { state: prev, report };
+  const found = findMonster(task.monsterId);
+  if (!found || found.monster.rank >= 10) return { state: { ...prev, activeTask: null }, report };
+  const { zone, zi, monster } = found;
+
+  const rates = calculateEconomyRates(prev);
+  const p = huntProfile(prev, rates);
+  const ms = monsterStats(zi, monster.rank);
+  const m0 = getMartial(prev);
+  const kills0 = m0.kills[monster.id] ?? 0;
+  const fp = fightPreview(p, monster, ms, kills0);
+  const cycleMs = fp.fightMs + T.respawnMs;
+
+  let hp = m0.hp > 0 ? Math.min(m0.hp, p.maxHp) : p.maxHp;
+  let total = task.progressMs + elapsedMs;
+  const dishes = { ...(prev.lifeSkills?.dishes ?? {}) };
+  const queue = foodQueue(prev);
+  const eat = (): boolean => {
+    const next = queue.find((d) => (dishes[d.id] ?? 0) > 0);
+    if (!next) return false;
+    dishes[next.id] -= 1;
+    hp = Math.min(p.maxHp, hp + next.heal * p.maxHp);
+    report.eaten += 1;
+    return true;
+  };
+
+  const resources = { ...prev.resources };
+  const spoils = 1 + p.spoilsPct / 100 + (p.zoneBonus[zi]?.spoils ?? 0);
+  const stonesPerKill = T.refPower[zi] * T.stonesPerKill * (1 + monster.rank * 0.1) * spoils;
+  const gearChance = monster.rank === 9 ? T.eliteGearChance : T.gearChance;
+  const newGear = [] as GameState["inventoryGear"];
+  let retreated = false;
+
+  while (total >= cycleMs && report.kills + report.deaths < T.maxFightsPerStep) {
+    // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
+    while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
+      /* keep eating */
+    }
+    if (hp <= fp.dmgPerFight) {
+      report.deaths += 1;
+      retreated = true;
+      break;
+    }
+    hp -= fp.dmgPerFight;
+    total -= cycleMs;
+    report.kills += 1;
+    // Loot.
+    for (const d of monster.drops) {
+      if (Math.random() >= d.chance) continue;
+      const qty = d.min + Math.floor(Math.random() * (d.max - d.min + 1));
+      if (d.key === "stones") report.stones += qty;
+      else {
+        const k = d.key as ResourceKey;
+        resources[k] = (resources[k] ?? 0) + qty;
+        report.drops[k] = (report.drops[k] ?? 0) + qty;
+      }
+    }
+    if (newGear.length < 8 && Math.random() < gearChance) {
+      const rec = gearDropRecipe(zi);
+      if (rec) {
+        const rarity = rollGearRarity(prev.buildings.artifact_forge ?? 0, skillLv(prev, "forging"), false, monster.rank === 9 ? 0.15 : 0);
+        const g = createGearInstance(rec, rarity);
+        newGear.push(g);
+        report.gear.push(`[${g.rarity}] ${g.name}`);
+      }
+    }
+    // Catch your breath; top up if you set Auto-eat.
+    hp = Math.min(p.maxHp, hp + p.maxHp * T.respawnRegen);
+    while (m0.autoEat && hp < p.maxHp * m0.eatAt && eat()) {
+      /* eat up to the threshold */
+    }
+  }
+  report.stones += Math.round(stonesPerKill * report.kills);
+  report.xp = ms.xp * report.kills;
+
+  // Write back.
+  let state: GameState = {
+    ...prev,
+    dailyQuests:
+      report.kills > 0
+        ? (prev.dailyQuests ?? []).map((q) =>
+            q.action === "combat" && !q.claimed ? { ...q, progress: Math.min(q.target, q.progress + report.kills) } : q
+          )
+        : prev.dailyQuests,
+    stones: prev.stones + report.stones,
+    resources,
+    inventoryGear: newGear.length > 0 ? [...newGear, ...prev.inventoryGear] : prev.inventoryGear,
+    lifeSkills: { ...prev.lifeSkills, dishes },
+    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, cycleMs) },
+  };
+  const recent = [...m0.recent];
+  if (report.kills > 0)
+    recent.unshift({
+      at: now,
+      monsterId: monster.id,
+      text:
+        report.kills === 1
+          ? `Slew ${monster.name} (+${ms.xp} XP${report.eaten ? `, ate ${report.eaten}` : ""})`
+          : `Slew ${monster.name} ×${report.kills} (+${report.xp.toLocaleString()} XP)`,
+    });
+  if (retreated) recent.unshift({ at: now, monsterId: monster.id, text: `Fell back from ${monster.name}: out of food and nearly spent.` });
+  const discovered = new Set(prev.discoveredIds);
+  if (report.kills > 0) discovered.add(`mon:${monster.id}`);
+  Object.keys(report.drops).forEach((k) => discovered.add(`res:${k}`));
+  state = {
+    ...state,
+    discoveredIds: discovered.size !== prev.discoveredIds.length ? Array.from(discovered) : prev.discoveredIds,
+    martial: {
+      ...m0,
+      hp: retreated ? p.maxHp : hp,
+      kills: report.kills > 0 ? { ...m0.kills, [monster.id]: kills0 + report.kills } : m0.kills,
+      totals: {
+        kills: m0.totals.kills + report.kills,
+        deaths: m0.totals.deaths + report.deaths,
+        foodEaten: m0.totals.foodEaten + report.eaten,
+        gearFound: m0.totals.gearFound + newGear.length,
+      },
+      recent: recent.slice(0, T.recentKept),
+    },
+  };
+  if (retreated)
+    state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${zone.name}: out of food. Cook more, or hunt something easier.`) };
+  if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
+  if (report.xp > 0) {
+    // Party companions fight beside you and grow from it.
+    const share = Math.round(report.xp * T.companionXpShare);
+    const raised: string[] = [];
+    state = {
+      ...state,
+      companions: state.companions.map((c) => {
+        if (!prev.partyIds.includes(c.id) || !c.recruited) return c;
+        const combatXp = (c.combatXp ?? 0) + share;
+        let level = c.level;
+        while (level < 99 && combatXp >= XP_TABLE[level + 1]) level += 1;
+        if (level > c.level) raised.push(`${c.name} Lv.${level}`);
+        return { ...c, combatXp, level };
+      }),
+    };
+    if (raised.length > 0) state = { ...state, log: logLine(state, `Hardened by the hunt: ${raised.join(", ")}.`) };
+    state = addSkillXp(state, p.style, report.xp, now);
+    state = addSkillXp(state, "ironbody", Math.round(report.xp * T.ironXpShare), now);
+  }
+  return { state, report };
+}
+
+// ----------------------------------------------------------------------------- guardian duels
+
+/** The zone guardian as a duel target (reuses the battle arena). */
+export function bossDuelDef(zi: number): SecretGroveDef | null {
+  const zone = ZONES[zi];
+  if (!zone) return null;
+  const s = monsterStats(zi, 10);
+  return {
+    id: `zoneboss_${zone.id}`,
+    name: zone.name,
+    tierLabel: `Guardian · Lv ${s.level}`,
+    enemyName: zone.boss.name,
+    recommendedPower: Math.round(T.refPower[zi] * T.bossPower),
+    enemyMaxHp: s.hp,
+    enemyAtk: s.atk,
+    minGateLevel: 0,
+    rewardStones: Math.round(T.refPower[zi] * 0.6),
+    drops: zone.boss.drops.filter((d) => d.key !== "stones" && RESOURCES[d.key as ResourceKey]) as SecretGroveDef["drops"],
+    gearDropChance: 1,
+    gearDropTier: zi,
+    desc: zone.boss.lore[0],
+  };
+}
+
+/** Duel targets: zone guardians by id (`zoneboss_<zoneId>`). */
+export function findZoneBossDuel(id: string): SecretGroveDef | null {
+  if (!id.startsWith("zoneboss_")) return null;
+  return bossDuelDef(zoneIndexOf(id.slice("zoneboss_".length)));
+}
+
+/** Any duel target: a Secret Grove beast or a zone guardian. */
+export function findDuelTarget(id: string): SecretGroveDef | null {
+  return SECRET_GROVES.find((g) => g.id === id) ?? findZoneBossDuel(id);
+}
+
+/** After winning a guardian duel: record it (opens the next zone) and count the kill. */
+export function recordBossVictory(state: GameState, duelId: string): GameState {
+  const zoneId = duelId.slice("zoneboss_".length);
+  const zone = ZONES[zoneIndexOf(zoneId)];
+  if (!zone) return state;
+  const m = getMartial(state);
+  const first = !m.bossesDefeated.includes(zoneId);
+  return {
+    ...state,
+    discoveredIds: state.discoveredIds.includes(`mon:${zone.boss.id}`) ? state.discoveredIds : [...state.discoveredIds, `mon:${zone.boss.id}`],
+    martial: {
+      ...m,
+      bossesDefeated: first ? [...m.bossesDefeated, zoneId] : m.bossesDefeated,
+      kills: { ...m.kills, [zone.boss.id]: (m.kills[zone.boss.id] ?? 0) + 1 },
+      totals: { ...m.totals, kills: m.totals.kills + 1 },
+    },
+    log: first ? logLine(state, `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`) : state.log,
+  };
+}
+
+export function isGuardianUnlocked(state: GameState, zi: number): boolean {
+  const zone = ZONES[zi];
+  return Boolean(zone && zoneUnlocked(state, zi) && monsterUnlocked(state, zone, zone.boss));
+}
+
+/** For the UI: a dish is ready to eat in combat. */
+export function hasFood(state: GameState): boolean {
+  return foodQueue(state).length > 0;
+}
+
+export { getDish };

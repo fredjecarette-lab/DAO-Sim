@@ -9,6 +9,7 @@ import {
 } from "../data/gameData";
 import type {
   AlignmentInfo,
+  EquipPos,
   EquipSlot,
   GameState,
   JumpTarget,
@@ -71,7 +72,9 @@ interface CharacterViewProps {
   alignment: AlignmentInfo;
   publicTitle: string;
   onOpenWardrobe: () => void;
-  onEquip: (slot: EquipSlot, uid: string | null) => void;
+  onEquip: (slot: EquipPos, uid: string | null) => void;
+  onSetStyle?: (style: import("../types/martial").CombatStyle) => void;
+  onAutoEquip?: () => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onTemperGear: (uid: string) => void;
   onSalvageGear: (uid: string) => void;
@@ -126,6 +129,9 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           alignment={props.alignment}
           publicTitle={props.publicTitle}
           onEquip={props.onEquip}
+          onSetStyle={props.onSetStyle}
+          onAutoEquip={props.onAutoEquip}
+          onOpenSkill={(sk) => props.onJump("character", `life:${sk}`)}
           onOpenWardrobe={props.onOpenWardrobe}
           onGoForge={() => props.onJump("sect", "forge")}
         />

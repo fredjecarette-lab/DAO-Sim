@@ -1,6 +1,9 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
+import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
+import { getMartial } from "../game/martialEngine";
+import type { EquipPos } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
@@ -11,7 +14,7 @@ import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDuratio
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
-import { applyConsumableEffect, startCraft, startGathering } from "../game/skillsEngine";
+import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useSectActions(
@@ -90,17 +93,17 @@ export function useSectActions(
   };
 
   const handleSelectSeed = (key: CropKey) => {
-    setGame((prev) => ({ ...prev, selectedSeed: key }));
+    setGame((prev) => (canPlantCrop(prev, key) ? { ...prev, selectedSeed: key } : prev));
   };
 
   const handleBuySeed = (key: CropKey) => {
     const crop = CROPS[key];
     setGame((prev) => {
-      if (prev.stones < crop.cost) return prev;
+      if (prev.stones < crop.cost || !canPlantCrop(prev, key)) return prev;
       return {
         ...prev,
         stones: prev.stones - crop.cost,
-        seeds: { ...prev.seeds, [key]: prev.seeds[key] + 1 },
+        seeds: { ...prev.seeds, [key]: (prev.seeds[key] ?? 0) + 1 },
         log: appendLog(prev.log, prev.day, `Purchased 1 ${crop.name} seed.`),
       };
     });
@@ -155,12 +158,14 @@ export function useSectActions(
       let harvestedTotal = 0;
       let herbTotal = 0;
       let seedTotal = 0;
+      const harvests: { crop: CropKey; grade?: string }[] = [];
       const nextPlots = prev.plots.map((p) => {
         if (!p.crop || now < p.endTime) return p;
         harvestedTotal += 1;
         const res = harvestPlot(p, terraceLvl, doubleChance);
         if (res) {
-          nextHerbs[res.crop] += res.herbs;
+          harvests.push({ crop: res.crop, grade: res.grade });
+          nextHerbs[res.crop] = (nextHerbs[res.crop] ?? 0) + res.herbs;
           nextSeeds[res.crop] = (nextSeeds[res.crop] ?? 0) + res.seedBack;
           herbTotal += res.herbs;
           seedTotal += res.seedBack;
@@ -171,8 +176,9 @@ export function useSectActions(
       });
       if (harvestedTotal === 0) return prev;
       queueRewardBurst("herbs", herbTotal, 0);
+      const trained = gainFarmingHarvest(prev, harvests);
       return {
-        ...prev,
+        ...trained,
         herbs: nextHerbs,
         seeds: nextSeeds,
         righteous: prev.righteous + lotusGain,
@@ -184,7 +190,7 @@ export function useSectActions(
         },
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "harvest", harvestedTotal),
         log: appendLog(
-          prev.log,
+          trained.log,
           prev.day,
           `Harvested ${harvestedTotal} plot(s): +${herbTotal} herbs${seedTotal > 0 ? `, +${seedTotal} seeds back` : ""}.`
         ),
@@ -434,17 +440,21 @@ export function useSectActions(
     });
   };
 
-  const handleEquipProtagonist = (slot: EquipSlot, uid: string | null) => {
+  const handleEquipProtagonist = (slot: EquipPos, uid: string | null) => {
     sound.harvest();
     setGame((prev) => {
       const nextProtoGear = { ...prev.protagonistGear };
       const nextCompGear = { ...prev.companionGear };
       if (uid) {
-        // Unequip from any companion holding it first
+        // Unequip from any companion holding it first, and from your other ring finger.
         Object.keys(nextCompGear).forEach((cid) => {
-          if (nextCompGear[cid]?.[slot] === uid) {
-            nextCompGear[cid] = { ...nextCompGear[cid], [slot]: undefined };
+          const cs = nextCompGear[cid] ?? {};
+          if (Object.values(cs).includes(uid)) {
+            nextCompGear[cid] = Object.fromEntries(Object.entries(cs).filter(([, v]) => v !== uid));
           }
+        });
+        (Object.keys(nextProtoGear) as EquipPos[]).forEach((p) => {
+          if (nextProtoGear[p] === uid) delete nextProtoGear[p];
         });
         nextProtoGear[slot] = uid;
       } else {
@@ -454,6 +464,34 @@ export function useSectActions(
         ...prev,
         protagonistGear: nextProtoGear,
         companionGear: nextCompGear,
+      };
+    });
+  };
+
+  /** Your strongest gear in every slot for your current fighting style. */
+  const handleAutoEquipHero = () => {
+    sound.harvest();
+    setGame((prev) => {
+      const best = bestHeroLoadout(prev, getMartial(prev).style);
+      return {
+        ...prev,
+        protagonistGear: best,
+        log: appendLog(prev.log, prev.day, `Auto-equipped your strongest gear (${Object.keys(best).length} pieces).`),
+      };
+    });
+  };
+
+  /** One companion's strongest weapon, robe and pendant from what nobody else wears. */
+  const handleAutoEquipCompanion = (companionId: string) => {
+    sound.harvest();
+    setGame((prev) => {
+      const comp = prev.companions.find((c) => c.id === companionId);
+      if (!comp) return prev;
+      const best = bestCompanionLoadout(prev, comp);
+      return {
+        ...prev,
+        companionGear: { ...prev.companionGear, [companionId]: best },
+        log: appendLog(prev.log, prev.day, `${comp.name} put on the best gear in the vault.`),
       };
     });
   };
@@ -843,6 +881,8 @@ export function useSectActions(
     handleForgeItem,
     handleEquipProtagonist,
     handleEquipCompanion,
+    handleAutoEquipHero,
+    handleAutoEquipCompanion,
     handleTemperGear,
     handleSalvageGear,
     handleScribeScroll,

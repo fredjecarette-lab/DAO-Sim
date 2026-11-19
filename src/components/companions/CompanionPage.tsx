@@ -96,6 +96,8 @@ export interface CompanionPageProps {
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+  /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
+  onAutoEquipCompanion?: (companionId: string) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -103,8 +105,8 @@ export interface CompanionPageProps {
 }
 
 const COMP_SLOTS: EquipSlot[] = ["weapon", "armor", "treasure"];
-const COMP_SLOT_LABEL: Record<EquipSlot, string> = { weapon: "Weapon", armor: "Robe", treasure: "Relic" };
-const SLOT_ICON = { weapon: "weapon", armor: "robe", treasure: "treasure" } as const;
+const COMP_SLOT_LABEL: Partial<Record<EquipSlot, string>> = { weapon: "Weapon", armor: "Robe", treasure: "Relic" };
+const SLOT_ICON: Partial<Record<EquipSlot, "weapon" | "robe" | "treasure">> = { weapon: "weapon", armor: "robe", treasure: "treasure" };
 
 /** A companion's own page: header with Talk, then Stats / Gifts / Quests / Gear / History tabs. */
 export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
@@ -658,7 +660,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 />
               ) : (
                 <span className="grid aspect-square w-full place-items-center">
-                  <InkIcon name={SLOT_ICON[slot]} size={26} className="text-ink-3" />
+                  <InkIcon name={SLOT_ICON[slot] ?? "treasure"} size={26} className="text-ink-3" />
                 </span>
               )}
               <span className={cx("mt-1 w-full truncate text-[11px] font-semibold", item ? "text-ink" : "text-ink-3")}>
@@ -674,6 +676,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         })}
       </div>
       <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits {c.name}: +15% bonus.</p>
+      {p.onAutoEquipCompanion && (
+        <Button variant="gold" size="sm" block className="mt-2.5" onClick={() => p.onAutoEquipCompanion?.(c.id)}>
+          Auto-equip {c.gender === "male" ? "his" : "her"} best gear
+        </Button>
+      )}
     </Panel>
   );
 
@@ -912,7 +919,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           (gearCandidates.length === 0 ? (
             <EmptyState
               glyph="鍛"
-              title={`No ${COMP_SLOT_LABEL[gearSlot].toLowerCase()} yet`}
+              title={`No ${(COMP_SLOT_LABEL[gearSlot] ?? "gear").toLowerCase()} yet`}
               body="Forge gear at the Artifact Forge or win it in the Secret Groves."
             />
           ) : (

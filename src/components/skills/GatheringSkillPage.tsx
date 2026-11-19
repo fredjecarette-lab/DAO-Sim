@@ -1,6 +1,7 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
 import React, { useMemo, useState } from "react";
+import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
@@ -10,7 +11,7 @@ import { gatherSpeedBreakdown } from "../../data/skills/bonuses";
 import { masteryProgress } from "../../data/skills/xp";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { TOOLS, getTool } from "../../data/skills/tools";
+import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { useNow } from "../JobProgressCard";
@@ -78,8 +79,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const nodes = nodesForSkill(skill);
   const level = skillLevel(game, skill);
-  const activeNode = game.activeTask ? nodes.find((n) => n.id === game.activeTask?.nodeId) ?? null : null;
-  const otherActive = game.activeTask && !activeNode ? game.activeTask.nodeId : null;
+  const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
+  const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
 
   if (tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
   if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
@@ -128,7 +129,9 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <Seal glyph={def.glyph} tone="muted" size={30} />
           <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
             {otherActive
-              ? "You are gathering somewhere else. Starting here switches your one idle action."
+              ? otherActive === "hunt"
+                ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
+                : "You are gathering somewhere else. Starting here switches your one idle action."
               : "Pick a location to start. You can run one gathering action at a time."}
           </p>
         </Panel>
@@ -202,7 +205,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   );
 };
 
-const ToolsTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: LifeSkillActions; onOpenForge: () => void }> = ({
+export const ToolsTab: React.FC<{ game: GameState; skill: ToolSkill; actions: LifeSkillActions; onOpenForge: () => void }> = ({
   game,
   skill,
   actions,
@@ -215,7 +218,9 @@ const ToolsTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: Li
     <Panel animate>
       <ScrollHeader title="Tools" meta={equipped ? equipped.name : "None equipped"} />
       <p className="mb-2 text-[12px] leading-snug text-ink-3">
-        Forge tools at the Artifact Forge (Tools tab). City merchants sell the first two tiers. Better tools gather faster and double drops more often.
+        {skill === "farming"
+          ? "Forge hoes at the Artifact Forge (Tools tab). A better Spirit Hoe makes every crop on the terraces grow faster."
+          : "Forge tools at the Artifact Forge (Tools tab). City merchants sell the first two tiers. Better tools gather faster and double drops more often."}
       </p>
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {tools.map((t) => {
@@ -228,7 +233,8 @@ const ToolsTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions: Li
               <div className="min-w-0 flex-1">
                 <div className="truncate text-[13.5px] font-bold text-ink">{t.name}</div>
                 <div className="text-[11.5px] text-ink-3">
-                  +{pct(t.speed)} speed{t.doubleChance ? ` · +${pct(t.doubleChance)} double` : ""} · wield Lv.{t.reqSkill}
+                  {skill === "farming" ? `+${pct(t.speed * 0.6)} growth` : `+${pct(t.speed)} speed`}
+                  {t.doubleChance && skill !== "farming" ? ` · +${pct(t.doubleChance)} double` : ""} · wield Lv.{t.reqSkill}
                 </div>
               </div>
               {isEq ? (

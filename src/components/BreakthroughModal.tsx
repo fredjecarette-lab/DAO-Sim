@@ -50,11 +50,14 @@ const PREP_ITEMS: PrepItem[] = [
   { kind: "pill", key: "foundationPill" },
   { kind: "pill", key: "tribulationPill" },
   { kind: "pill", key: "daoFruitPill" },
+  { kind: "pill", key: "pantaoPill" },
   { kind: "pill", key: "frostMarrowPill" },
   { kind: "pill", key: "purifyPill" },
+  { kind: "pill", key: "starPurifyPill" },
   { kind: "dish", key: "cleansing_broth" },
   { kind: "scroll", key: "breakTalisman" },
   { kind: "scroll", key: "thunderWard" },
+  { kind: "scroll", key: "jianmuLadder" },
 ];
 
 export interface BreakthroughOutcome {

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { SLOT_NAMES } from "../data/martial/slots";
 import { Check, CheckCircle2, Lock, RefreshCw, RotateCcw, X } from "lucide-react";
 import { Button, InkIcon, ItemIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
@@ -18,11 +19,7 @@ interface SamsaraModalProps {
   onClose: () => void;
 }
 
-const GEAR_SLOT_LABEL: Record<GearInstance["slot"], string> = {
-  weapon: "Weapon",
-  armor: "Armor",
-  treasure: "Treasure",
-};
+const GEAR_SLOT_LABEL: Record<GearInstance["slot"], string> = SLOT_NAMES;
 
 /**
  * Dedicated full-screen Samsara Reincarnation preview and confirmation screen.

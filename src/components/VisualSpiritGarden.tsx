@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useState } from "react";
 import { CROPS } from "../data/gameData";
+import { CROP_ORDER, farmingHarvestXp } from "../data/skills/farming";
 import { CropKey, PlotState } from "../types/game";
 import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
@@ -10,6 +11,8 @@ interface VisualSpiritGardenProps {
   /** "plots" = the garden field, "seeds" = the seed merchant. */
   section?: "plots" | "seeds";
   herbTerraceLevel: number;
+  /** Farming skill level (unlocks seeds). */
+  farmingLevel: number;
   selectedSeed: CropKey;
   seeds: Record<CropKey, number>;
   herbs: Record<CropKey, number>;
@@ -23,7 +26,9 @@ interface VisualSpiritGardenProps {
   onBuySeed: (key: CropKey) => void;
 }
 
-const CROP_KEYS: CropKey[] = ["grass", "lotus", "orchid"];
+/** Every crop in unlock order; the founding three are open from Farming Lv.1. */
+const CROP_KEYS: CropKey[] = CROP_ORDER;
+const FOUNDING_CROPS: CropKey[] = ["grass", "lotus", "orchid"];
 
 /**
  * Botanical growth-stage art embedded directly inside each garden planter bed:
@@ -76,7 +81,7 @@ function StageEmblem({
 
   if (stage === "Seed") {
     const seedColor =
-      crop === "lotus" ? "#7be3be" : crop === "orchid" ? "#e57382" : "#d8b46e";
+      crop === "lotus" ? "#7be3be" : crop === "orchid" ? "#e57382" : crop === "grass" ? "#d8b46e" : CROPS[crop].color;
     return (
       <svg viewBox="0 0 56 48" className="h-11 w-12 sm:h-12 sm:w-14" aria-hidden="true">
         <ellipse cx="28" cy="36" rx="20" ry="6.5" fill="#5b452d" />
@@ -89,7 +94,7 @@ function StageEmblem({
 
   if (stage === "Sprout") {
     const leafA = crop === "orchid" ? "#d66879" : "#4ad19e";
-    const leafB = crop === "orchid" ? "#ee8a98" : "#70e6ba";
+    const leafB = crop === "orchid" ? "#ee8a98" : FOUNDING_CROPS.includes(crop) ? "#70e6ba" : CROPS[crop].color;
     const stemColor = crop === "orchid" ? "#5c2530" : "#1d6b4c";
     return (
       <svg viewBox="0 0 56 48" className="anim-sway h-11 w-12 sm:h-12 sm:w-14" aria-hidden="true">
@@ -232,6 +237,36 @@ function HerbBotanicalEmblem({
     );
   }
 
+  if (crop !== "orchid") {
+    // Later crops: a bloom in the crop's own colour, with its glyph on the bud.
+    const gradId = `cropPetal-${uid}`;
+    const c = CROPS[crop];
+    return (
+      <svg
+        viewBox="0 0 48 48"
+        className={`anim-sway ${sizeClass}`}
+        style={{ transform: `scale(${scale})` }}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stopColor="#1b5a40" />
+            <stop offset="55%" stopColor={c.color} />
+            <stop offset="100%" stopColor="#fffaf0" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="24" cy="39" rx="13" ry="3.6" fill="#24252b" opacity="0.3" />
+        <path d="M24 40 Q23 31 24 22" stroke="#1d5a3c" strokeWidth="2.2" fill="none" />
+        <path d="M24 35 C17 34 12 29 10 25 C15 26 20 29 24 35 Z" fill="#2e6b4a" stroke="#1b3f2b" strokeWidth="0.9" />
+        <path d="M24 33 C31 32 36 27 38 23 C33 24 28 27 24 33 Z" fill="#3a7d55" stroke="#1b3f2b" strokeWidth="0.9" />
+        <path d="M24 25 C13 24 10 16 14 11 C19 14 22 19 24 25 Z" fill={`url(#${gradId})`} stroke="#3b2b19" strokeWidth="0.9" />
+        <path d="M24 25 C35 24 38 16 34 11 C29 14 26 19 24 25 Z" fill={`url(#${gradId})`} stroke="#3b2b19" strokeWidth="0.9" />
+        <path d="M24 25 C18 18 19 10 24 6 C29 10 30 18 24 25 Z" fill={c.color} stroke="#3b2b19" strokeWidth="0.9" />
+        <circle cx="24" cy="17" r="2.6" fill="#ffe7a3" />
+      </svg>
+    );
+  }
+
   const gradId = `orchidPetal-${uid}`;
   return (
     <svg
@@ -293,6 +328,7 @@ const shortCropName = (key: CropKey) => CROPS[key].name.split(" ").pop() ?? CROP
 export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   section = "plots",
   herbTerraceLevel,
+  farmingLevel,
   selectedSeed,
   seeds,
   herbs,
@@ -328,29 +364,41 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
             </span>
           }
         />
+        <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">
+          Farming Lv.{farmingLevel}. Every harvest trains Farming, and each realm's tier opens a new seed.
+        </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {CROP_KEYS.map((key) => {
             const crop = CROPS[key];
-            const affordable = stones >= crop.cost;
+            const unlocked = farmingLevel >= crop.reqLevel;
+            const affordable = unlocked && stones >= crop.cost;
+            const owned = seeds[key] ?? 0;
             return (
-              <li key={key} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                <ItemIcon kind="crop" itemKey={key} size={52} count={seeds[key]} />
+              <li key={key} className={cx("flex items-center gap-3 py-3 first:pt-0 last:pb-0", !unlocked && "opacity-60 grayscale")}>
+                <ItemIcon kind="crop" itemKey={key} size={52} count={owned} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[14px] font-bold leading-tight text-ink">{crop.name}</div>
                   <div className="text-[11.5px] tabular-nums text-ink-3">
-                    {formatDuration(crop.time * growTimeMult)} · {crop.affinity} · own {seeds[key]}
+                    {formatDuration(crop.time * growTimeMult)} · +{farmingHarvestXp(key)} XP · own {owned}
                   </div>
                   <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{crop.desc}</p>
+                  <p className="truncate text-[11px] leading-snug text-jade">{crop.uses}</p>
                 </div>
-                <Button
-                  variant={affordable ? "jade" : "ghost"}
-                  size="sm"
-                  disabled={!affordable}
-                  onClick={() => onBuySeed(key)}
-                  icon={<StoneCoin size={16} />}
-                >
-                  <span className="tabular-nums">{crop.cost}</span>
-                </Button>
+                {unlocked ? (
+                  <Button
+                    variant={affordable ? "jade" : "ghost"}
+                    size="sm"
+                    disabled={!affordable}
+                    onClick={() => onBuySeed(key)}
+                    icon={<StoneCoin size={16} />}
+                  >
+                    <span className="tabular-nums">{crop.cost}</span>
+                  </Button>
+                ) : (
+                  <span className="shrink-0 rounded-md bg-paper-4 px-2 py-1 text-[11.5px] font-bold tabular-nums text-ink-3">
+                    Farming Lv.{crop.reqLevel}
+                  </span>
+                )}
               </li>
             );
           })}
@@ -379,19 +427,30 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
       </div>
 
       {/* Seed to plant */}
-      <div role="radiogroup" aria-label="Seed to plant" className="mt-3 grid grid-cols-3 gap-2">
+      <div
+        role="radiogroup"
+        aria-label="Seed to plant"
+        className="-mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]"
+      >
         {CROP_KEYS.map((key) => {
           const active = selectedSeed === key;
+          const crop = CROPS[key];
+          const unlocked = farmingLevel >= crop.reqLevel;
+          const owned = seeds[key] ?? 0;
           return (
             <button
               key={key}
               type="button"
               role="radio"
               aria-checked={active}
+              aria-disabled={!unlocked}
+              disabled={!unlocked}
+              title={unlocked ? crop.name : `${crop.name}: needs Farming Lv.${crop.reqLevel}`}
               onClick={() => onSelectSeed(key)}
               className={cx(
-                "pressable flex min-h-[48px] items-center gap-1.5 rounded-lg border p-1.5 text-left transition-colors",
-                active ? "border-jade bg-[#e3efe7] shadow-[0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60"
+                "pressable flex min-h-[48px] w-[112px] shrink-0 snap-start items-center gap-1.5 rounded-lg border p-1.5 text-left transition-colors",
+                active ? "border-jade bg-[#e3efe7] shadow-[0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
+                !unlocked && "cursor-not-allowed opacity-55 grayscale"
               )}
             >
               <ItemIcon kind="seed" itemKey={key} size={34} />
@@ -400,7 +459,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
                   {shortCropName(key)}
                 </span>
                 <span className="block whitespace-nowrap text-[10.5px] tabular-nums text-ink-3">
-                  {seeds[key]} seed{seeds[key] === 1 ? "" : "s"}
+                  {unlocked ? `${owned} seed${owned === 1 ? "" : "s"}` : `Lv.${crop.reqLevel}`}
                 </span>
               </span>
             </button>
@@ -480,8 +539,8 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Herb store</span>
-        <span className="flex items-center gap-2.5">
-          {CROP_KEYS.map((k) => (
+        <span className="flex flex-wrap items-center justify-end gap-x-2.5 gap-y-1">
+          {CROP_KEYS.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
             <span key={k} title={CROPS[k].name} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink">
               <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
               {herbs[k] ?? 0}

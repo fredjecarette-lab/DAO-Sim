@@ -139,11 +139,16 @@ export function migrateLegacySkills(state: GameState, parsed: Partial<GameState>
 /** If the idle gathering task points at a location the player may not use (or that no longer exists), move it. */
 export function validateActiveTask(state: GameState): GameState {
   const task = state.activeTask;
-  if (!task) return state;
+  if (!task || task.kind !== "gather") return state;
   const node = GATHERING_NODES.find((n) => n.id === task.nodeId);
   if (!node) return { ...state, activeTask: null };
   const level = levelForXp(state.skillXp[node.skill] ?? 0);
   if (node.reqLevel <= level && (node.reqRealm ?? 0) <= state.realmIndex) return state;
   const nodeId = bestUnlockedNodeId(node.skill, level, state.realmIndex);
   return { ...state, activeTask: nodeId ? { ...task, nodeId, progressMs: 0 } : null };
+}
+
+/** The gathering location of the activity slot, if it is gathering (not hunting). */
+export function gatherNodeId(task: GameState["activeTask"] | undefined): string | undefined {
+  return task?.kind === "gather" ? task.nodeId : undefined;
 }

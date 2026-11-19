@@ -56,6 +56,11 @@ export const DAO_SEALS: Record<IdleSkillId, DaoSealDef> = {
   forging: { global: { powerMult: 0.03 }, globalText: "+3% combat power" },
   scribing: { global: { tapQiMult: 0.05 }, globalText: "+5% meditation Qi" },
   cooking: { global: { gatherSpeed: 0.03 }, globalText: "+3% gathering speed" },
+  farming: { global: { craftSpeed: 0.03 }, globalText: "+3% crafting speed" },
+  blade: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  flyingsword: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  spellcraft: { global: { powerMult: 0.04 }, globalText: "+4% combat power" },
+  ironbody: { global: { injuryReduce: 0.1 }, globalText: "Injuries 10% shorter" },
 };
 
 // --- Spirit pets -----------------------------------------------------------------------------
@@ -82,6 +87,7 @@ export const SPIRIT_PETS: SpiritPetDef[] = [
   { id: "pet_foraging", skill: "foraging", name: "Ginseng Sprite", glyph: "精", effects: {}, skillSpeed: 0.05, effectText: "Foraging 5% faster", desc: "A ginseng root that got up and walked." },
   { id: "pet_fishing", skill: "fishing", name: "Pearl Otter", glyph: "獺", effects: {}, skillSpeed: 0.05, effectText: "Fishing 5% faster", desc: "Steals one fish in ten. Worth it." },
   { id: "pet_hunting", skill: "hunting", name: "Thunder Falcon", glyph: "隼", effects: { powerMult: 0.01 }, skillSpeed: 0.05, effectText: "Hunting 5% faster · +1% power", desc: "Dives faster than a flying sword." },
+  { id: "pet_farming", skill: "farming", name: "Jade Rabbit", glyph: "兔", effects: {}, skillSpeed: 0.05, effectText: "Crops grow 5% faster", desc: "Pounds herbs in a tiny mortar by moonlight. Sometimes they are your herbs." },
   { id: "pet_alchemy", skill: "alchemy", name: "Cauldron Salamander", glyph: "蜥", effects: {}, skillSpeed: 0.05, effectText: "Alchemy 5% faster", desc: "Sleeps in the furnace ashes." },
   { id: "pet_forging", skill: "forging", name: "Anvil Tortoise", glyph: "龜", effects: {}, skillSpeed: 0.05, effectText: "Forging 5% faster", desc: "Its shell rings like a bell when struck." },
   { id: "pet_scribing", skill: "scribing", name: "Ink Carp", glyph: "墨", effects: {}, skillSpeed: 0.05, effectText: "Scribing 5% faster", desc: "Swims through the inkstone." },

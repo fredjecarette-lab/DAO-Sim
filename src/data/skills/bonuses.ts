@@ -35,6 +35,10 @@ const ZERO: LifeBonuses = {
   injuryReduce: 0,
   detox: 0,
   heartWard: 0,
+  huntAttack: 0,
+  huntDefense: 0,
+  huntHp: 0,
+  huntSpoils: 0,
   hpMult: 1,
   masteryMult: 1,
 };

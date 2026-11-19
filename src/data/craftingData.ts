@@ -1,6 +1,10 @@
+import { GEAR_LINE_RECIPES, LEGENDARY_RECIPES } from "./martial/gearLines";
 import {
   Companion,
+  EquipPos,
   EquipSlot,
+  GearAffix,
+  GearAffixStat,
   ForgeRecipeDef,
   GatheringNodeDef,
   GearInstance,
@@ -699,7 +703,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
 ];
 
 /** Forge recipes: original gear + Phase 7 gear. Crafting XP follows the shared crafting pace. */
-export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES].map((r) => ({
+export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_FORGE_RECIPES, ...GEAR_LINE_RECIPES, ...LEGENDARY_RECIPES].map((r) => ({
   ...r,
   xp: Math.max(r.xp, autoCraftXp(forgeDurationMs(r.minForgeLevel, 0) / 1000, r.reqSkillLevel)),
 }));
@@ -829,6 +833,7 @@ export const RARITY_MULT: Record<GearRarity, number> = {
   Earth: 1.55,
   Heaven: 2.0,
   Immortal: 2.6,
+  Legendary: 3.2,
 };
 
 export const RARITY_STYLE: Record<
@@ -859,6 +864,11 @@ export const RARITY_STYLE: Record<
     badge: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]",
     border: "#9e2433",
     text: "#9e2433",
+  },
+  Legendary: {
+    badge: "border-[#e8b768] bg-[linear-gradient(90deg,#fff3d6,#fde4c4)] text-[#9a4f0a]",
+    border: "#d07a12",
+    text: "#b8620c",
   },
 };
 
@@ -903,14 +913,75 @@ export function createGearInstance(
       critChanceBonus: Number((recipe.baseStats.critChanceBonus * mult).toFixed(3)),
       lifestealPct: Math.round(recipe.baseStats.lifestealPct * mult),
       spoilsPct: Math.round(recipe.baseStats.spoilsPct * mult),
+      ...(recipe.baseStats.attack ? { attack: Math.round(recipe.baseStats.attack * mult) } : {}),
+      ...(recipe.baseStats.defense ? { defense: Math.round(recipe.baseStats.defense * mult) } : {}),
+      ...(recipe.baseStats.hp ? { hp: Math.round(recipe.baseStats.hp * mult) } : {}),
     },
     createdAt: Date.now(),
+    ...(recipe.style ? { style: recipe.style } : {}),
+    ...(recipe.line !== undefined ? { line: recipe.line } : {}),
+    ...(recipe.legendary ? { legendary: true } : {}),
+    affixes: rollAffixes(recipe, rarity),
   };
+}
+
+/** How many random bonus stats each rarity rolls. */
+export const AFFIX_COUNT: Record<GearRarity, [number, number]> = {
+  Common: [0, 0],
+  Spirit: [0, 1],
+  Earth: [1, 1],
+  Heaven: [1, 2],
+  Immortal: [2, 3],
+  Legendary: [3, 3],
+};
+
+/** Random bonus stats, sized to the piece's own budget (Power ≈ its strength). */
+export function rollAffixes(recipe: ForgeRecipeDef, rarity: GearRarity): GearAffix[] {
+  const [lo, hi] = AFFIX_COUNT[rarity];
+  const n = lo + Math.floor(Math.random() * (hi - lo + 1));
+  if (n <= 0) return [];
+  const budget = Math.max(20, recipe.baseStats.power);
+  const pool: GearAffixStat[] = ["attack", "defense", "hp", "critChanceBonus", "lifestealPct", "spoilsPct", "qiPerSecBonus", "breakBonus", "power"];
+  const picks: GearAffix[] = [];
+  const used = new Set<GearAffixStat>();
+  while (picks.length < n && used.size < pool.length) {
+    const stat = pool[Math.floor(Math.random() * pool.length)];
+    if (used.has(stat)) continue;
+    used.add(stat);
+    const q = 0.6 + Math.random() * 0.6; // roll quality
+    const tierK = Math.max(1, recipe.tier);
+    const value =
+      stat === "attack" ? Math.round(budget * 0.12 * q)
+      : stat === "defense" ? Math.round(budget * 0.1 * q)
+      : stat === "hp" ? Math.round(budget * 0.6 * q)
+      : stat === "critChanceBonus" ? Number((0.01 + 0.004 * tierK * q).toFixed(3))
+      : stat === "lifestealPct" ? Math.max(1, Math.round((1 + tierK * 0.4) * q))
+      : stat === "spoilsPct" ? Math.max(1, Math.round((2 + tierK) * q))
+      : stat === "qiPerSecBonus" ? Number((budget * 0.004 * q).toFixed(2))
+      : stat === "breakBonus" ? Math.max(1, Math.round((1 + tierK * 0.5) * q))
+      : Math.round(budget * 0.15 * q);
+    picks.push({ stat, value });
+  }
+  return picks;
 }
 
 export function getEffectiveGearStats(gear: GearInstance): GearStats {
   const temperMult = 1 + gear.temperLevel * 0.12;
+  const base = getTemperedStats(gear, temperMult);
+  for (const a of gear.affixes ?? []) {
+    const cur = (base[a.stat] as number | undefined) ?? 0;
+    (base as unknown as Record<string, number>)[a.stat] = a.stat === "critChanceBonus" || a.stat === "qiPerSecBonus"
+      ? Number((cur + a.value).toFixed(3))
+      : cur + a.value;
+  }
+  return base;
+}
+
+function getTemperedStats(gear: GearInstance, temperMult: number): GearStats {
   return {
+    ...(gear.stats.attack ? { attack: Math.round(gear.stats.attack * temperMult) } : {}),
+    ...(gear.stats.defense ? { defense: Math.round(gear.stats.defense * temperMult) } : {}),
+    ...(gear.stats.hp ? { hp: Math.round(gear.stats.hp * temperMult) } : {}),
     power: Math.round(gear.stats.power * temperMult),
     qiPerSecBonus: Number((gear.stats.qiPerSecBonus * temperMult).toFixed(2)),
     tapQiBonus: Math.round(gear.stats.tapQiBonus * temperMult),
@@ -930,6 +1001,7 @@ export function getGearSalvageEssence(gear: GearInstance): number {
     Earth: 4,
     Heaven: 7,
     Immortal: 12,
+    Legendary: 20,
   };
   return gear.tier * rarityBonus[gear.rarity] + gear.temperLevel * 2;
 }
@@ -951,11 +1023,22 @@ export function isCompanionFavoredGear(
   return false;
 }
 
+export interface ProtagonistGearBonus extends GearStats {
+  /** Hunting attack from gear, per style (weapons count in their own style; other attack in all). */
+  attackByStyle: Record<"blade" | "flyingsword" | "spellcraft", number>;
+  defense: number;
+  hp: number;
+  /** Pieces worn per hunting-ground gear line (zone index) — set bonuses. */
+  sets: Record<number, number>;
+}
+
+const ALL_POSITIONS: EquipPos[] = ["weapon", "offhand", "head", "treasure", "armor", "cape", "hands", "belt", "legs", "feet", "ring", "ring2"];
+
 export function computeProtagonistGearBonuses(
-  protagonistGear: Partial<Record<EquipSlot, string>>,
+  protagonistGear: Partial<Record<EquipPos, string>>,
   inventoryGear: GearInstance[]
-): GearStats {
-  const totals: GearStats = {
+): ProtagonistGearBonus {
+  const totals: ProtagonistGearBonus = {
     power: 0,
     qiPerSecBonus: 0,
     tapQiBonus: 0,
@@ -963,11 +1046,16 @@ export function computeProtagonistGearBonuses(
     critChanceBonus: 0,
     lifestealPct: 0,
     spoilsPct: 0,
+    attackByStyle: { blade: 0, flyingsword: 0, spellcraft: 0 },
+    defense: 0,
+    hp: 0,
+    sets: {},
   };
-  (["weapon", "armor", "treasure"] as EquipSlot[]).forEach((slot) => {
-    const uid = protagonistGear[slot];
+  const byUid = new Map(inventoryGear.map((g) => [g.uid, g]));
+  ALL_POSITIONS.forEach((pos) => {
+    const uid = protagonistGear[pos];
     if (!uid) return;
-    const item = inventoryGear.find((g) => g.uid === uid);
+    const item = byUid.get(uid);
     if (!item) return;
     const s = getEffectiveGearStats(item);
     totals.power += s.power;
@@ -977,6 +1065,12 @@ export function computeProtagonistGearBonuses(
     totals.critChanceBonus += s.critChanceBonus;
     totals.lifestealPct += s.lifestealPct;
     totals.spoilsPct += s.spoilsPct;
+    totals.defense += s.defense ?? 0;
+    totals.hp += s.hp ?? 0;
+    const atk = s.attack ?? 0;
+    if (item.slot === "weapon" && item.style) totals.attackByStyle[item.style] += atk;
+    else (Object.keys(totals.attackByStyle) as (keyof typeof totals.attackByStyle)[]).forEach((k) => (totals.attackByStyle[k] += atk));
+    if (item.line !== undefined) totals.sets[item.line] = (totals.sets[item.line] ?? 0) + 1;
   });
   return totals;
 }
@@ -1065,6 +1159,10 @@ export function createInitialSkillXp(): Record<IdleSkillId, number> {
     meditation: 0,
     tempering: 0,
     rites: 0,
+    blade: 0,
+    flyingsword: 0,
+    spellcraft: 0,
+    ironbody: 0,
     mining: 0,
     logging: 0,
     foraging: 0,
@@ -1074,5 +1172,6 @@ export function createInitialSkillXp(): Record<IdleSkillId, number> {
     forging: 0,
     scribing: 0,
     cooking: 0,
+    farming: 0,
   };
 }

@@ -1,18 +1,23 @@
-// Gathering locations: 8 per skill, unlocking at Lv.1 / 10 / 20 / 30 / 40 / 55 / 70 / 85.
+// Gathering locations: 14 per skill, one tier per major realm and hunting ground.
+// Tiers unlock at Lv.1 / 7 / 14 / 21 / 28 / 35 / 42 / 49 / 56 / 63 / 70 / 77 / 84 / 91 and need the
+// matching realm (tier n = realm n), so each realm opens a new vein, grove, meadow, water and hunt.
 // durationMs = seconds per action, xp = skill XP per action.
 // primaryDrop always drops; bonusDrop and extraDrops roll their chance each action;
 // rareChance rolls the skill's rare treasure (RARE_FIND below).
-// The 12 original locations keep their ids so old saves keep running.
+// The original 40 locations keep their ids (tiers 0-7) so old saves keep running.
 
 import type { GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 
 /** Standard pacing per tier (index 0 = first location). Tweak a single node below to override. */
-export const NODE_TIER_LEVELS = [1, 10, 20, 30, 40, 55, 70, 85];
-const DUR = [3000, 3600, 4200, 4800, 5400, 6000, 6600, 7200];
-const XP = [6, 11, 18, 27, 38, 55, 75, 100];
-/** Realm needed for the top locations (index into REALMS): Qi Condensation II / Foundation / Nascent Soul. */
-const REALM = [0, 0, 0, 0, 0, 2, 4, 6];
-const RARE = [0.0002, 0.00022, 0.00024, 0.00026, 0.00028, 0.0003, 0.00032, 0.00034];
+export const NODE_TIER_LEVELS = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];
+const DUR = [3000, 3400, 3800, 4200, 4600, 5000, 5400, 5800, 6200, 6600, 7000, 7400, 7800, 8200];
+const XP = [6, 10, 14, 19, 25, 32, 39, 48, 58, 69, 80, 93, 107, 122];
+/** Realm needed per tier (index into REALMS): tier n opens with realm n, like hunting ground n. */
+const REALM = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const RARE = [0.0002, 0.00021, 0.00022, 0.00024, 0.00025, 0.00026, 0.00028, 0.00029, 0.0003, 0.00031, 0.00033, 0.00034, 0.00035, 0.00036];
+
+/** Skill XP per second of gathering at each tier (crafting XP follows this pace, see recipes.ts). */
+export const NODE_TIER_XP_PER_SEC: number[] = XP.map((x, i) => x / (DUR[i] / 1000));
 
 /** The rare treasure each gathering skill can find. */
 export const RARE_FIND: Record<GatheringSkillId, { key: ResourceKey }> = {
@@ -75,6 +80,25 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   node("mining", 7, "mine_chaos", "Primordial Chaos Lode", ["chaos_ore", 1, 1], "Ore from before heaven and earth parted.", {
     bonusDrop: b("void_essence", 0.25),
   }),
+  node("mining", 8, "mine_nether_silver", "Velvet Abyss Silver Seam", ["nether_silver", 1, 2], "Black tunnels under the Velvet Abyss where silver grows like frost on the dark.", {
+    bonusDrop: b("void_essence", 0.25),
+  }),
+  node("mining", 9, "mine_storm_iron", "Thunderhead Storm-Iron Crag", ["storm_iron", 1, 2], "A crag the thunder rocs strike every night. The iron remembers each bolt.", {
+    bonusDrop: b("spirit_crystal", 0.3),
+  }),
+  node("mining", 10, "mine_skystone", "Cloud-Sea Skystone Reef", ["skystone", 1, 2], "Floating reefs of pale stone adrift on the sea of clouds. Mind the drop.", {
+    bonusDrop: b("heaven_jade", 0.25),
+  }),
+  node("mining", 11, "mine_astral_gold", "Starfall Meteor Field", ["astral_gold", 1, 1], "Craters of the Starfall Court's fallen stars, veined with cold gold.", {
+    bonusDrop: b("starsteel", 0.35, 1, 2),
+  }),
+  node("mining", 12, "mine_profound_iron", "Nine-Heavens Profound Vein", ["profound_iron", 1, 1], "The black iron vein that once anchored the Nine-Heavens pagoda to the earth.", {
+    bonusDrop: b("chaos_ore", 0.2),
+    extraDrops: [{ kind: "stones", min: 2, max: 5, chance: 0.4 }],
+  }),
+  node("mining", 13, "mine_origin_stone", "Unwritten Origin Quarry", ["origin_stone", 1, 1], "Where the Heavenly Script stops, the world is still raw stone waiting for a word.", {
+    bonusDrop: b("chaos_ore", 0.3),
+  }),
 
   // ---------------------------------------------------------------- Woodcutting
   node("logging", 0, "log_bamboo", "Cloudpeak Bamboo Grove", ["spirit_bamboo", 1, 2], "Cloudpeak's own bamboo, for scroll rods and light gear.", {
@@ -101,6 +125,24 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   node("logging", 7, "log_world_tree", "World-Tree Sapling", ["world_tree_bark", 1, 1], "A sapling of the tree that holds up heaven.", {
     bonusDrop: b("immortal_wood", 0.25),
   }),
+  node("logging", 8, "log_nether_cypress", "Velvet Abyss Cypress Hollow", ["nether_cypress", 1, 2], "Cypresses that grow downward toward a sky that is not there.", {
+    bonusDrop: b("ghost_willow", 0.3),
+  }),
+  node("logging", 9, "log_storm_pine", "Roc-Peak Storm Pines", ["storm_pine", 1, 2], "Pines that lean into the gale, their heartwood ringed with lightning.", {
+    bonusDrop: b("thunder_wood", 0.3),
+  }),
+  node("logging", 10, "log_cloudwood", "Floating Cloudwood Isles", ["cloudwood", 1, 2], "Groves rooted in drifting cloud. The timber weighs less than its shadow.", {
+    bonusDrop: b("immortal_wood", 0.25),
+  }),
+  node("logging", 11, "log_osmanthus", "Moon-Osmanthus Terrace", ["moon_osmanthus", 1, 2], "Osmanthus trees the Starfall Court planted to scent the moon.", {
+    bonusDrop: b("spirit_peach", 0.3),
+  }),
+  node("logging", 12, "log_fusang", "Fusang Sun-Tree Grove", ["fusang_wood", 1, 1], "The tree where the ten suns once rested. Its bark is warm at midnight.", {
+    bonusDrop: b("phoenix_feather", 0.08),
+  }),
+  node("logging", 13, "log_jianmu", "Jianmu Heaven-Ladder", ["jianmu_wood", 1, 1], "The ladder-tree gods climbed between worlds. Its top is still unwritten.", {
+    bonusDrop: b("world_tree_bark", 0.3),
+  }),
 
   // ---------------------------------------------------------------- Herb Foraging
   node("foraging", 0, "forage_meadow", "Misty Meadow", ["dew_grass", 1, 2], "Dewy slopes below the sect. Wild Spirit Grass seeds blow in.", {
@@ -108,24 +150,59 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   }),
   node("foraging", 1, "forage_mushroom", "Bamboo Shade Hollow", ["cloud_mushroom", 1, 2], "Damp hollows where cloudcaps grow.", {
     bonusDrop: b("dew_grass", 0.3),
+    extraDrops: [{ kind: "seed", key: "ginseng", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 2, "forage_ginseng", "Cliffside Ginseng Ledge", ["spirit_ginseng", 1, 1], "Narrow ledges where the ginseng hides from greedy hands.", {
-    extraDrops: [{ kind: "seed", key: "lotus", min: 1, max: 1, chance: 0.06 }],
+    extraDrops: [
+      { kind: "seed", key: "lotus", min: 1, max: 1, chance: 0.06 },
+      { kind: "seed", key: "dewflower", min: 1, max: 1, chance: 0.05 },
+    ],
   }),
   node("foraging", 3, "forage_frost_lotus", "Frost Lotus Marsh", ["frost_lotus", 1, 2], "A frozen marsh under a cold moon.", {
     bonusDrop: b("cloud_mushroom", 0.25),
+    extraDrops: [{ kind: "seed", key: "flameberry", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 4, "forage_flame_lily", "Flame Lily Crater", ["flame_lily", 1, 2], "Fire lilies bloom on the rim of a dormant volcano.", {
-    extraDrops: [{ kind: "seed", key: "orchid", min: 1, max: 1, chance: 0.08 }],
+    extraDrops: [
+      { kind: "seed", key: "orchid", min: 1, max: 1, chance: 0.08 },
+      { kind: "seed", key: "goldmillet", min: 1, max: 1, chance: 0.05 },
+    ],
   }),
   node("foraging", 5, "forage_snow_lotus", "Snow Lotus Peak", ["snow_lotus", 1, 1], "Above the cloud sea, where few cultivators dare to climb.", {
     bonusDrop: b("spirit_ginseng", 0.2),
+    extraDrops: [{ kind: "seed", key: "frostplum", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 6, "forage_bloodvine", "Nether Bloodvine Gorge", ["bloodvine", 1, 2], "Red vines creep over an old battlefield, fat on its blood-Qi.", {
     bonusDrop: b("flame_lily", 0.2),
+    extraDrops: [{ kind: "seed", key: "ashpepper", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 7, "forage_dao_fruit", "Dao Fruit Grove", ["dao_fruit", 1, 1], "A hidden grove where the Dao itself bears fruit.", {
     bonusDrop: b("snow_lotus", 0.25),
+    extraDrops: [{ kind: "seed", key: "wyrmfruit", min: 1, max: 1, chance: 0.05 }],
+  }),
+  node("foraging", 8, "forage_dreamshade", "Velvet Dreamshade Hollow", ["dreamshade", 1, 2], "Violet leaves that show each forager a different garden.", {
+    bonusDrop: b("bloodvine", 0.25),
+    extraDrops: [{ kind: "seed", key: "nightlotus", min: 1, max: 1, chance: 0.05 }],
+  }),
+  node("foraging", 9, "forage_thunder_moss", "Roc-Nest Thunder Moss", ["thunder_moss", 1, 2], "Moss that grows only where lightning has struck twice.", {
+    bonusDrop: b("flame_lily", 0.25),
+    extraDrops: [{ kind: "seed", key: "thundershoot", min: 1, max: 1, chance: 0.05 }],
+  }),
+  node("foraging", 10, "forage_cloud_fern", "Cloud-Sea Fern Banks", ["cloud_fern", 1, 2], "Ferns that root in cloud and drink the dew of heaven.", {
+    bonusDrop: b("snow_lotus", 0.2),
+    extraDrops: [{ kind: "seed", key: "cloudrice", min: 1, max: 1, chance: 0.05 }],
+  }),
+  node("foraging", 11, "forage_star_grass", "Seven-Star Meadow", ["star_grass", 1, 2], "Each blade bears seven pale stars at its tip. They fall if you breathe wrong.", {
+    bonusDrop: b("spirit_ginseng", 0.3),
+    extraDrops: [{ kind: "seed", key: "chrysanthemum", min: 1, max: 1, chance: 0.05 }],
+  }),
+  node("foraging", 12, "forage_nine_leaf", "Ruined Immortal Herb Garden", ["nine_leaf_grass", 1, 1], "The overgrown garden of a vanished immortal, guarded by nothing but time.", {
+    bonusDrop: b("dao_fruit", 0.08),
+    extraDrops: [{ kind: "seed", key: "pantao", min: 1, max: 1, chance: 0.04 }],
+  }),
+  node("foraging", 13, "forage_blank_blossom", "Unwritten Blossom Field", ["blank_blossom", 1, 1], "Flowers with no colour yet. They wait for someone to decide what they are.", {
+    bonusDrop: b("nine_leaf_grass", 0.2),
+    extraDrops: [{ kind: "seed", key: "chaoslotus", min: 1, max: 1, chance: 0.03 }],
   }),
 
   // ---------------------------------------------------------------- Spirit Fishing
@@ -152,6 +229,24 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   }),
   node("fishing", 7, "fish_void_tide", "Void Tide", ["void_angler", 1, 1], "Waves of nothing lap at a shore of glass.", {
     bonusDrop: b("moon_pearl", 0.15),
+  }),
+  node("fishing", 8, "fish_abyss_pool", "Abyss Lantern Pool", ["lanternfish", 1, 2], "A black pool where small lights rise to meet your line.", {
+    bonusDrop: b("moon_pearl", 0.1),
+  }),
+  node("fishing", 9, "fish_storm_falls", "Storm-Leap Falls", ["storm_salmon", 1, 1], "Salmon leap the falls through lightning and come down shining.", {
+    bonusDrop: b("river_pearl", 0.35),
+  }),
+  node("fishing", 10, "fish_cloud_sea", "Cloud-Sea Shallows", ["cloud_jelly", 1, 2], "Jellyfish drift through the cloud sea like lanterns no one lit.", {
+    bonusDrop: b("moon_pearl", 0.15),
+  }),
+  node("fishing", 11, "fish_heaven_river", "Heavenly River Ford", ["star_carp", 1, 1], "The river of stars runs shallow here. The carp swim in constellations.", {
+    bonusDrop: b("moon_pearl", 0.2),
+  }),
+  node("fishing", 12, "fish_north_dark", "Pool of the Northern Dark", ["kun_fry", 1, 1], "Kun fry circle in the deep. One day they will rise as Peng and cover the sky.", {
+    bonusDrop: b("dragon_scale", 0.2),
+  }),
+  node("fishing", 13, "fish_ink_shore", "Shore of Spilled Ink", ["ink_koi", 1, 1], "Koi of living ink swim out of half-written pages into the dark.", {
+    bonusDrop: b("spirit_ink", 0.5, 1, 2),
   }),
 
   // ---------------------------------------------------------------- Beast Hunting
@@ -185,6 +280,33 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   node("hunting", 7, "hunt_dragon", "Ancient Dragon Graveyard", ["dragon_bone", 1, 1], "Bones of true dragons, guarded by their restless kin.", {
     bonusDrop: b("dragon_scale", 0.4),
     extraDrops: [{ key: "demon_core", min: 1, max: 1, chance: 0.3 }],
+  }),
+  node("hunting", 8, "hunt_nether_panther", "Abyss Panther Warrens", ["nether_hide", 1, 1], "Shadow panthers stalk the silk-hung tunnels below the Velvet Abyss.", {
+    bonusDrop: b("demon_core", 0.3),
+    extraDrops: [{ key: "wyrm_meat", min: 1, max: 1, chance: 0.4 }],
+  }),
+  node("hunting", 9, "hunt_kui", "Thunder Kui Plateau", ["kui_hide", 1, 1], "The one-legged Kui stamps and thunder answers. Its hide makes war drums.", {
+    bonusDrop: b("beast_core", 0.4, 1, 2),
+    extraDrops: [{ key: "thunder_haunch", min: 1, max: 1, chance: 0.6 }],
+  }),
+  node("hunting", 10, "hunt_cloud_whale", "Cloud-Whale Migration", ["cloud_ambergris", 1, 1], "Cloud whales sing as they pass. What they leave behind is worth a fortune.", {
+    bonusDrop: b("roc_feather", 0.3),
+    extraDrops: [{ key: "thunder_haunch", min: 1, max: 1, chance: 0.5 }],
+  }),
+  node("hunting", 11, "hunt_star_beast", "Constellation Beast Plains", ["astral_horn", 1, 1], "Beasts that stepped down from the star charts and kept their horns.", {
+    bonusDrop: b("qilin_horn", 0.2),
+    extraDrops: [{ key: "celestial_venison", min: 1, max: 1, chance: 0.6 }],
+  }),
+  node("hunting", 12, "hunt_pixiu", "Pixiu Treasure Den", ["pixiu_claw", 1, 1], "Pixiu eat gold and never give it back. Their claws are another matter.", {
+    bonusDrop: b("dragon_bone", 0.2),
+    extraDrops: [
+      { key: "celestial_venison", min: 1, max: 1, chance: 0.5 },
+      { kind: "stones", min: 3, max: 8, chance: 0.3 },
+    ],
+  }),
+  node("hunting", 13, "hunt_hundun", "Hundun's Wandering Ground", ["hundun_heart", 1, 1], "Faceless Hundun roam where the Script forgot to draw them a face.", {
+    bonusDrop: b("demon_core", 0.4, 1, 2),
+    extraDrops: [{ key: "celestial_venison", min: 1, max: 1, chance: 0.5 }],
   }),
 ];
 

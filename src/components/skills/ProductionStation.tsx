@@ -1,8 +1,11 @@
 // One crafting station: running job + queue (with cancel), batch size, and its recipe list.
 // Used by the Sect building screens AND the Life Skills screens, so both always match.
 
+import { ZONES } from "../../data/martial/zones";
+import { zoneUnlocked } from "../../game/martialEngine";
 import React, { useState } from "react";
-import type { GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
+import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
+import { CROPS } from "../../data/gameData";
 import type { ConsumableEffect } from "../../types/skills";
 import { JobStation, stationBatchMax, stationCapacity, stationFull } from "../../data/timedActions";
 import { getActiveBondCommissions } from "../../data/storyQuests";
@@ -98,6 +101,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           onForgeItem={(id) => craft(id)}
           onManageGear={props.onManageGear}
           onUpgradeForgeHouse={props.onOpenUpgrades ?? (() => undefined)}
+          openLines={ZONES.map((_, zi) => zi).filter((zi) => zoneUnlocked(game, zi))}
           toolsOwned={game.lifeSkills.toolsOwned}
         />
       )}
@@ -122,22 +126,32 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   );
 };
 
-const Inputs: React.FC<{ game: GameState; materials: Partial<Record<ResourceKey, number>>; stones?: number }> = ({
-  game,
-  materials,
-  stones,
-}) => (
+const Inputs: React.FC<{
+  game: GameState;
+  materials: Partial<Record<ResourceKey, number>>;
+  herbs?: Partial<Record<CropKey, number>>;
+  stones?: number;
+}> = ({ game, materials, herbs, stones }) => (
   <div className="flex min-w-0 flex-1 flex-wrap gap-1">
     {stones ? <NeedChip stones label="Spirit Stones" have={game.stones} need={stones} /> : null}
     {(Object.entries(materials) as [ResourceKey, number][]).map(([k, n]) => (
       <NeedChip key={k} kind="resource" itemKey={k} label={RESOURCES[k]?.name ?? k} have={game.resources[k] ?? 0} need={n} />
     ))}
+    {(Object.entries(herbs ?? {}) as [CropKey, number][]).map(([k, n]) => (
+      <NeedChip key={k} kind="crop" itemKey={k} label={CROPS[k]?.name ?? k} have={game.herbs[k] ?? 0} need={n} />
+    ))}
   </div>
 );
 
-const canPay = (game: GameState, materials: Partial<Record<ResourceKey, number>>, stones = 0) =>
+const canPay = (
+  game: GameState,
+  materials: Partial<Record<ResourceKey, number>>,
+  stones = 0,
+  herbs: Partial<Record<CropKey, number>> = {}
+) =>
   game.stones >= stones &&
-  (Object.entries(materials) as [ResourceKey, number][]).every(([k, n]) => (game.resources[k] ?? 0) >= n);
+  (Object.entries(materials) as [ResourceKey, number][]).every(([k, n]) => (game.resources[k] ?? 0) >= n) &&
+  (Object.entries(herbs) as [CropKey, number][]).every(([k, n]) => (game.herbs[k] ?? 0) >= n);
 
 const effectText = (e?: ConsumableEffect) => {
   if (!e?.buff) return null;
@@ -150,6 +164,12 @@ const effectText = (e?: ConsumableEffect) => {
     skillXp: "skill XP",
     meditationXp: "Meditation XP",
     doubleDrop: "double drops",
+    huntAttack: "hunting attack",
+    huntDefense: "hunting defense",
+    huntHp: "hunting health",
+    huntSpoils: "hunting spoils",
+    detox: "toxicity decay",
+    heartWard: "vs. Heart Demons",
   };
   const parts = (Object.entries(e.buff.effects) as [string, number][]).map(([k, v]) =>
     k === "breakBonus" ? `+${v}% breakthrough` : `+${Math.round(v * 100)}% ${labels[k] ?? k}`
@@ -177,7 +197,7 @@ const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: strin
           const owned = game.lifeSkills.dishes[d.id] ?? 0;
           const unlocked = lvl >= d.reqLevel;
           const plan = planCraft(game, "cooking", d.id);
-          const ok = unlocked && !busy && canPay(game, d.materials);
+          const ok = unlocked && !busy && canPay(game, d.materials, 0, d.herbs);
           const isProvision = provision === d.id;
           return (
             <li key={d.id} className="py-3 last:pb-0">
@@ -194,7 +214,7 @@ const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: strin
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <Inputs game={game} materials={d.materials} />
+                <Inputs game={game} materials={d.materials} herbs={d.herbs} />
                 {owned > 0 && d.effect && (
                   <Button variant="jade" size="sm" onClick={() => actions.eatDish(d.id)}>
                     Eat

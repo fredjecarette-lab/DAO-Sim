@@ -4,6 +4,7 @@ import { CROPS, PILLS } from "../../data/gameData";
 import type { ActiveBondCommission } from "../../data/storyQuests";
 import type { CropKey, PillKey, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";
+import { CROP_ORDER } from "../../data/skills/farming";
 import { Button, ItemIcon, Panel, ScrollHeader, Sheet, Stagger, cx } from "../ui";
 import { CommissionsPanel, LockNote, NeedChip, SubHeading } from "./SectParts";
 
@@ -17,7 +18,8 @@ const PILL_USES: Partial<Record<PillKey, string>> = {
   tribulationPill: "Required for breakthroughs from Soul Transformation on",
 };
 
-const CROP_KEYS: CropKey[] = ["grass", "lotus", "orchid"];
+/** The founding crops always show; later crops once you hold some. */
+const FOUNDING_CROPS: CropKey[] = ["grass", "lotus", "orchid"];
 
 interface AlchemyPanelProps {
   pills: Record<PillKey, number>;
@@ -57,8 +59,8 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
         <ScrollHeader title="Formulas" meta={`Alchemy Lv.${skillLevel} · Hall Lv.${alchemyLevel}`} />
         <SubHeading
           right={
-            <span className="flex items-center gap-2">
-              {CROP_KEYS.map((k) => (
+            <span className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+              {CROP_ORDER.filter((k) => FOUNDING_CROPS.includes(k) || (herbs[k] ?? 0) > 0).map((k) => (
                 <span key={k} className="flex items-center gap-1 text-[12px] font-bold tabular-nums text-ink" title={CROPS[k].name}>
                   <ItemIcon kind="crop" itemKey={k} size={22} className="rounded-full" />
                   {herbs[k] ?? 0}

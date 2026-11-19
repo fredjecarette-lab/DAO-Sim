@@ -1,6 +1,7 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
 import React, { useEffect, useState } from "react";
+import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringSkillId, IdleSkillId, PillKey, ScrollKey } from "../../types/game";
 import type { JobStation } from "../../data/timedActions";
 import { GATHERING_NODES } from "../../data/craftingData";
@@ -10,8 +11,12 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, Stagger, cx } from "../ui";
-import { GatheringSkillPage, GatherTab } from "./GatheringSkillPage";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
+import { MARTIAL_TUNING } from "../../data/martial/tuning";
+import { CROPS, calculateEconomyRates } from "../../data/gameData";
+import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
+import { formatDuration } from "../../data/timedActions";
+import { GatheringSkillPage, GatherTab, ToolsTab } from "./GatheringSkillPage";
 import { MeditationPage, RitesPage } from "./InnerArtsPages";
 import { MilestonesList } from "./MilestonesList";
 import { ProductionStation } from "./ProductionStation";
@@ -30,6 +35,8 @@ export interface LifeSkillsViewProps {
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onDeliverCommission: (companionId: string) => void;
   onManageGear: () => void;
+  /** Combat skills: open World › Hunt. */
+  onGoHunt?: () => void;
 }
 
 export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
@@ -40,7 +47,7 @@ export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
   tempering: "tempering",
 };
 
-const GROUPS: SkillGroup[] = ["inner", "gathering", "production"];
+const GROUPS: SkillGroup[] = ["combat", "inner", "gathering", "production"];
 
 export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
   const { game, openSkill, onOpenSkill } = props;
@@ -65,7 +72,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
   const maxTotal = SKILL_ORDER.length * SKILL_TUNING.maxLevel;
   const seals = SKILL_ORDER.filter((s) => skillLevel(game, s) >= SKILL_TUNING.maxLevel).length;
   const pets = SPIRIT_PETS.filter((p) => game.lifeSkills.pets.includes(p.id));
-  const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === game.activeTask?.nodeId) : null;
+  const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;
 
   return (
     <div className="space-y-3" data-tutorial="life-grid">
@@ -164,7 +171,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
 
 // --- One skill --------------------------------------------------------------------------------
 
-type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestones";
+type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestones" | "crops";
 
 function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
   if (isGatheringSkill(skill))
@@ -175,6 +182,13 @@ function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
       { id: "milestones", label: "Milestones" },
     ];
   if (skill === "meditation") return [{ id: "spots", label: "Spots" }, { id: "milestones", label: "Milestones" }];
+  if (skill === "farming")
+    return [
+      { id: "crops", label: "Crops" },
+      { id: "tools", label: "Hoes" },
+      { id: "milestones", label: "Milestones" },
+    ];
+  if (SKILL_DEFS[skill].group === "combat") return [{ id: "craft", label: "Training" }, { id: "milestones", label: "Milestones" }];
   if (skill === "rites")
     return [
       { id: "offer", label: "Offer" },
@@ -208,6 +222,14 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         onOpenSkill={(s) => onOpenSkill(s)}
       />
     );
+  else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;
+  else if (skill === "farming")
+    content =
+      current === "tools" ? (
+        <ToolsTab game={game} skill="farming" actions={props.actions} onOpenForge={() => onOpenSkill("forging")} />
+      ) : (
+        <FarmingPage game={game} />
+      );
   else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
   else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
   else if (station)
@@ -265,5 +287,68 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         {content}
       </FadeSwitch>
     </div>
+  );
+};
+
+/** Farming: every crop by unlock level, what it is for, and how fast it grows now. */
+const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
+  const lvl = skillLevel(game, "farming");
+  const growMult = calculateEconomyRates(game).growTimeMult;
+  const bonus = Math.round(farmingGrowBonus(game) * 1000) / 10;
+  return (
+    <Panel>
+      <ScrollHeader title="Spirit crops" meta={`Lv.${lvl}`} />
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        Plant and harvest on the Herb Terraces (Sect › Garden). Every harvest trains Farming; tended crops teach more, and the
+        Garden Steward's harvests count for half. Your Farming level makes crops grow {bonus}% faster.
+      </p>
+      <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
+        {CROP_ORDER.map((k) => {
+          const c = CROPS[k];
+          const open = lvl >= c.reqLevel;
+          return (
+            <li key={k} className={cx("flex items-start gap-3 py-2.5 last:pb-0", !open && "opacity-60 grayscale")}>
+              <ItemIcon kind="crop" itemKey={k} size={44} count={game.herbs[k] ?? 0} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[13.5px] font-bold text-ink">{c.name}</span>
+                  <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>Lv.{c.reqLevel}</span>
+                </div>
+                <div className="text-[11.5px] tabular-nums text-ink-3">
+                  {formatDuration(c.time * growMult)} · +{farmingHarvestXp(k)} XP · seed {c.cost} stones · {game.seeds[k] ?? 0} seeds
+                </div>
+                <p className="text-[11.5px] leading-snug text-jade">{c.uses}</p>
+              </div>
+            </li>
+          );
+        })}
+      </Stagger>
+    </Panel>
+  );
+};
+
+/** A combat skill: what it does, how it grows, and the way to the hunting grounds. */
+const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?: () => void }> = ({ game, skill, onGoHunt }) => {
+  const lvl = skillLevel(game, skill);
+  const iron = skill === "ironbody";
+  const hunting = game.activeTask?.kind === "hunt";
+  const using = iron ? hunting : hunting && game.martial?.style === skill;
+  return (
+    <Panel>
+      <ScrollHeader title={iron ? "Hardened by every blow" : "Trained by the hunt"} />
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        {iron
+          ? `Iron Body grows whenever you hunt, in any style. Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.defensePerIronLevel * 100)}% defense and +${Math.round((lvl - 1) * MARTIAL_TUNING.hpPerIronLevel * 100)}% health while hunting.`
+          : `${SKILL_DEFS[skill].name} grows when you hunt in this style (choose it on the hunting grounds or your equipment screen). Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.attackPerStyleLevel * 100)}% attack in this style.`}
+      </p>
+      <p className="mt-2 text-[12px] text-ink-3">
+        {using ? "You are hunting with it now." : "Party companions who hunt with you gain battle experience too."}
+      </p>
+      {onGoHunt && (
+        <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
+          {using ? "See the hunt" : "Go to the hunting grounds"}
+        </Button>
+      )}
+    </Panel>
   );
 };

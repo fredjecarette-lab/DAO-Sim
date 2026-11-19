@@ -387,7 +387,7 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
     case "artifact_forge": {
       perLevel.push(SPEED_LINE, QUEUE_LINE, "Each level: +4% chance of rarer gear");
       const byLevel = new Map<number, string[]>();
-      FORGE_RECIPES.forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
+      FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => byLevel.set(r.minForgeLevel, [...(byLevel.get(r.minForgeLevel) ?? []), r.name]));
       byLevel.forEach((names, lvl) => add(lvl, `Tier ${lvl + 1} recipes: ${names.join(", ")}`));
       break;
     }

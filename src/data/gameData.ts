@@ -1,3 +1,4 @@
+import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
 import {
   AlignmentInfo,
@@ -72,6 +73,8 @@ import { GATHERING_SKILLS } from "./skills/skillDefs";
 import { SKILL_TUNING } from "./skills/tuning";
 import { createInitialSkillsState, migrateLegacySkills, normalizeSkillsState, validateActiveTask } from "./skills/state";
 import { normalizePlot } from "./garden";
+import { CROP_DEFS, CROP_ORDER, farmingGrowBonus, isCropKey, legacyFarmingXp } from "./skills/farming";
+
 import { computeAllHallMasterBonuses } from "./sectBuildings";
 
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
@@ -567,29 +570,13 @@ export const BUILDINGS: BuildingDef[] = [
   },
 ];
 
-export const CROPS: Record<CropKey, CropDef> = {
-  grass: {
-    name: "Spirit Grass",
-    time: 45000,
-    cost: 5,
-    desc: "Hardy Qi-bearing grass, the base of nearly every pill.",
-    affinity: "Neutral",
-  },
-  lotus: {
-    name: "Jade Lotus",
-    time: 90000,
-    cost: 14,
-    desc: "A pure jade-white lotus for breakthrough elixirs. Each harvested plot: +2 Immortal.",
-    affinity: "Immortal",
-  },
-  orchid: {
-    name: "Blood Orchid",
-    time: 120000,
-    cost: 16,
-    desc: "A crimson bloom for demonic pills and lotus incense. Each harvested plot: +2 Demon.",
-    affinity: "Heavenly Demon",
-  },
-};
+/** Garden crops, one per realm tier (data in skills/farming.ts). */
+export const CROPS: Record<CropKey, CropDef> = CROP_DEFS;
+
+/** Every crop key at 0 (seeds / herbs of a new or old save). */
+export function emptyCropMap(): Record<CropKey, number> {
+  return Object.fromEntries(CROP_ORDER.map((k) => [k, 0])) as Record<CropKey, number>;
+}
 
 const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
@@ -746,6 +733,118 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     reqSkillLevel: 15,
     tone: "jade",
     effect: { toxicity: -45 },
+  },
+  // --- Life-skill depth: hunting pills (30-60 min) and higher-tier utility pills, one or two per
+  //     realm tier, brewed from Farming crops, wild herbs and hunting spoils of that tier. ---
+  {
+    key: "ginsengVigorPill",
+    name: "Golden Ginseng Vigor Pill",
+    desc: "Dragon ginseng rolled around a beast core. +12% hunting health for 30 minutes. Toxicity 4.",
+    recipe: { ginseng: 1, grass: 1 },
+    materials: { beast_core: 1 },
+    minAlchemyLevel: 1,
+    reqSkillLevel: 10,
+    tone: "gold",
+    effect: { buff: { effects: { huntHp: 0.12 }, minutes: 30 } },
+  },
+  {
+    key: "furyPill",
+    name: "Flameberry Fury Pill",
+    desc: "Flameberry and blood orchid, bitter and burning. +12% hunting attack for 30 minutes. Toxicity 6.",
+    recipe: { flameberry: 1, orchid: 1 },
+    materials: { beast_core: 2 },
+    minAlchemyLevel: 2,
+    reqSkillLevel: 22,
+    tone: "demon",
+    effect: { buff: { effects: { huntAttack: 0.12 }, minutes: 30 } },
+  },
+  {
+    key: "bastionPill",
+    name: "Frost-Plum Bastion Pill",
+    desc: "Ice plum and frost lotus set hard as a city wall. +15% hunting defense and +8% health for 45 minutes. Toxicity 6.",
+    recipe: { frostplum: 1, lotus: 1 },
+    materials: { frost_lotus: 2, river_pearl: 1 },
+    minAlchemyLevel: 3,
+    reqSkillLevel: 33,
+    tone: "jade",
+    effect: { buff: { effects: { huntDefense: 0.15, huntHp: 0.08 }, minutes: 45 } },
+  },
+  {
+    key: "treasureHoundPill",
+    name: "Ash-Pepper Treasure-Hound Pill",
+    desc: "Battlefield pepper and a fiend's core sharpen the nose for loot. +15% hunting spoils for 60 minutes. Toxicity 6.",
+    recipe: { ashpepper: 1 },
+    materials: { bloodvine: 1, demon_core: 1 },
+    minAlchemyLevel: 4,
+    reqSkillLevel: 46,
+    tone: "demon",
+    effect: { buff: { effects: { huntSpoils: 0.15 }, minutes: 60 } },
+  },
+  {
+    key: "dreamPill",
+    name: "Velvet Dreamshade Pill",
+    desc: "Night lotus and dreamshade: you learn in your sleep. +25% XP for all life skills and +15% Meditation XP for 45 minutes. Toxicity 6.",
+    recipe: { nightlotus: 1 },
+    materials: { dreamshade: 2, moon_pearl: 1 },
+    minAlchemyLevel: 5,
+    reqSkillLevel: 58,
+    tone: "violet",
+    effect: { buff: { effects: { skillXp: 0.25, meditationXp: 0.15 }, minutes: 45 } },
+  },
+  {
+    key: "thunderWarPill",
+    name: "Thunder-Marrow War Pill",
+    desc: "Storm bamboo, thunder moss and a roc's talon. +20% hunting attack and +10% defense for 45 minutes. Toxicity 8.",
+    recipe: { thundershoot: 1, flameberry: 1 },
+    materials: { thunder_moss: 2, storm_talon: 1 },
+    minAlchemyLevel: 5,
+    reqSkillLevel: 64,
+    tone: "demon",
+    effect: { buff: { effects: { huntAttack: 0.2, huntDefense: 0.1 }, minutes: 45 } },
+  },
+  {
+    key: "cloudGatherPill",
+    name: "Cloud-Ambergris Gathering Pill",
+    desc: "Cloud rice and whale ambergris: the Upper Realm's gathering powder. +18% idle Qi and +15% gathering speed for 45 minutes. Toxicity 6.",
+    recipe: { cloudrice: 1 },
+    materials: { cloud_fern: 2, cloud_ambergris: 1 },
+    minAlchemyLevel: 6,
+    reqSkillLevel: 71,
+    tone: "jade",
+    effect: { buff: { effects: { qiMult: 0.18, gatherSpeed: 0.15 }, minutes: 45 } },
+  },
+  {
+    key: "starPurifyPill",
+    name: "Star-Chrysanthemum Clearwater Pill",
+    desc: "Starfall chrysanthemum washed in moonlight. Clears 70 toxicity and makes it fade twice as fast for an hour. Not toxic.",
+    recipe: { chrysanthemum: 1 },
+    materials: { star_grass: 2, moon_pearl: 1 },
+    minAlchemyLevel: 6,
+    reqSkillLevel: 78,
+    tone: "jade",
+    effect: { toxicity: -70, buff: { effects: { detox: 1 }, minutes: 60 } },
+  },
+  {
+    key: "pantaoPill",
+    name: "Peach of Immortality Pill",
+    desc: "A peach of immortality folded around Kun fry and nine-leaf grass. Heals injuries, gives 60% of the realm's Qi and +40% on your next breakthrough. Toxicity 12.",
+    recipe: { pantao: 1, lotus: 2 },
+    materials: { nine_leaf_grass: 2, kun_fry: 1 },
+    minAlchemyLevel: 7,
+    reqSkillLevel: 85,
+    tone: "gold",
+    effect: { healInjury: true, qiPctOfMax: 0.6, breakBonus: 40 },
+  },
+  {
+    key: "chaosLotusPill",
+    name: "Chaos Lotus Primordial Pill",
+    desc: "A seed of the Chaos Green Lotus and a Hundun heart. +25% hunting attack and health, +20% defense, +15% spoils for 60 minutes, and +1 Dao Insight. Toxicity 14.",
+    recipe: { chaoslotus: 1 },
+    materials: { blank_blossom: 2, hundun_heart: 1 },
+    minAlchemyLevel: 8,
+    reqSkillLevel: 93,
+    tone: "violet",
+    effect: { insight: 1, buff: { effects: { huntAttack: 0.25, huntDefense: 0.2, huntHp: 0.25, huntSpoils: 0.15 }, minutes: 60 } },
   },
 ];
 
@@ -1839,8 +1938,8 @@ export function defaultState(): GameState {
       spirit_kitchen: 0,
     },
     selectedSeed: "grass",
-    seeds: { grass: 4, lotus: 1, orchid: 1 },
-    herbs: { grass: 2, lotus: 0, orchid: 0 },
+    seeds: { ...emptyCropMap(), grass: 4, lotus: 1, orchid: 1 },
+    herbs: { ...emptyCropMap(), grass: 2 },
     pills: { ...(Object.fromEntries(PILLS.map((p) => [p.key, 0])) as Record<PillKey, number>), qiPill: 1 },
     resources: createInitialResources(),
     scrolls: createInitialScrolls(),
@@ -1852,6 +1951,7 @@ export function defaultState(): GameState {
     stewards: {},
     discoveredIds: [],
     samsaraCount: 0,
+    martial: defaultMartial(),
     daoMarks: 0,
     plots: Array.from({ length: 9 }, () => ({ crop: null, endTime: 0, watered: false, level: 0 })),
     activeEvent: null,
@@ -2021,7 +2121,27 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
   if (!parsed.lifeSkills || typeof parsed.lifeSkills !== "object") {
     next = migrateLegacySkills(next, parsed);
   }
-  return validateActiveTask(next);
+  next = validateActiveTask(next);
+  // Phase 9: a hunt pointing at a creature that no longer exists is dropped.
+  if (next.activeTask?.kind === "hunt" && !findMonster(next.activeTask.monsterId)) next = { ...next, activeTask: null };
+  // Combat skills on older saves.
+  next = {
+    ...next,
+    skillXp: {
+      ...next.skillXp,
+      blade: next.skillXp.blade ?? 0,
+      flyingsword: next.skillXp.flyingsword ?? 0,
+      spellcraft: next.skillXp.spellcraft ?? 0,
+      ironbody: next.skillXp.ironbody ?? 0,
+      // Farming (planting) on older saves: past harvests count.
+      farming:
+        typeof parsed.skillXp?.farming === "number"
+          ? parsed.skillXp.farming
+          : Math.max(next.skillXp.farming ?? 0, legacyFarmingXp(next.counters?.harvested ?? 0)),
+    },
+    selectedSeed: isCropKey(next.selectedSeed) ? next.selectedSeed : "grass",
+  };
+  return next;
 }
 
 function normalizeStateCore(parsed: Partial<GameState>): GameState {
@@ -2243,6 +2363,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
     pairArcs: parsed.pairArcs && typeof parsed.pairArcs === "object" ? parsed.pairArcs : {},
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
+    martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };
 }
 
@@ -2543,7 +2664,7 @@ export function calculateEconomyRates(state: GameState) {
 
   const growTimeMult = Math.max(
     0.35,
-    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus
+    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus - farmingGrowBonus(state)
   );
   const missionTimeMult = Math.max(
     0.35,

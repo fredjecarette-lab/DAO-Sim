@@ -3,6 +3,8 @@
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
+import { findMonster, stepHunt } from "./martialEngine";
+import { gatherNodeId } from "../data/skills/state";
 import { gainQi, qiFromPct } from "./qi";
 import { pillEffectiveness } from "../data/cultivation/bonuses";
 import { nextFreeAcupoints } from "../data/cultivation/meridians";
@@ -47,6 +49,7 @@ import {
   skillOwnXpBonus,
 } from "../data/skills/bonuses";
 import { RARE_FIND } from "../data/skills/nodes";
+import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
@@ -195,6 +198,29 @@ function countAction(state: GameState, skill: IdleSkillId, n: number): GameState
 }
 
 // -----------------------------------------------------------------------------
+// Farming (the Spirit Garden)
+// -----------------------------------------------------------------------------
+
+/** Whether the Farming level allows buying and planting this seed. */
+export function canPlantCrop(state: GameState, key: CropKey): boolean {
+  return cropUnlocked(key, skillLevel(state, "farming"));
+}
+
+/** Farming XP, action count and the pet roll for harvested plots (player or Garden Steward). */
+export function gainFarmingHarvest(
+  state: GameState,
+  harvests: { crop: CropKey; grade?: string }[],
+  steward = false
+): GameState {
+  if (harvests.length === 0 || !state.lifeSkills) return state;
+  const xp = harvests.reduce((sum, h) => sum + farmingHarvestXp(h.crop, h.grade, steward), 0);
+  const seconds = harvests.reduce((sum, h) => sum + CROP_DEFS[h.crop].time / 1000, 0);
+  let next = countAction(state, "farming", harvests.length);
+  next = addSkillXp(next, "farming", Math.round(xp * skillXpMult(next, "farming")));
+  return rollPet(next, "farming", seconds);
+}
+
+// -----------------------------------------------------------------------------
 // Gathering
 // -----------------------------------------------------------------------------
 
@@ -315,7 +341,7 @@ export function performGatherActions(
 
 /** Live minigame: a won round gives a burst of actions (more for better play). */
 export function applyLiveGather(state: GameState, quality: number, now = Date.now()) {
-  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   if (!node) return { state, gains: null as GatherGains | null, actions: 0 };
   const q = Math.max(0, Math.min(1, quality));
   const actions = T.liveBaseActions + Math.round(T.liveQualityActions * q);
@@ -343,9 +369,11 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
   const playerMs = Math.max(0, elapsedMs - secludedMs);
   const secludedShare = elapsedMs > 0 ? secludedMs / elapsedMs : 0;
 
-  // 1) Your one main gathering action.
-  if (state.activeTask && playerMs > 0) {
-    const node = GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId);
+  // 1) Your one main action: hunting (Martial Path) or gathering.
+  if (state.activeTask?.kind === "hunt" && playerMs > 0) {
+    state = stepHunt(state, playerMs, now).state;
+  } else if (state.activeTask && playerMs > 0) {
+    const node = GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask));
     if (node) {
       const actionMs = gatherActionMs(state, node, b);
       const total = state.activeTask.progressMs + playerMs;
@@ -437,7 +465,7 @@ export function overseerSpeed(companionLevel: number): number {
 export function startGathering(state: GameState, nodeId: string): GameState | null {
   const node = GATHERING_NODES.find((n) => n.id === nodeId);
   if (!node || !canUseNode(state, node)) return null;
-  if (state.activeTask?.nodeId === nodeId) return state;
+  if (gatherNodeId(state.activeTask) === nodeId) return state;
   return {
     ...state,
     activeTask: { kind: "gather", nodeId, progressMs: 0 },
@@ -749,7 +777,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
     return {
       station, skill, label: d.name,
       unitMs: Math.round((dishDurationSec(d) * 1000 * stationLevelMult(bld("spirit_kitchen"))) / speed),
-      unitCost: { resources: d.materials },
+      unitCost: { resources: d.materials, herbs: d.herbs },
       xp: autoXpDish(d.id),
       blocked: need(d.reqLevel),
     };
@@ -928,11 +956,20 @@ export function bestOwnedTool(state: GameState, skill: GatheringSkillId) {
 /** For the UI: what a skill is doing right now. */
 export function currentActivity(state: GameState, skill: IdleSkillId, now = Date.now()): string | null {
   if (skill === "meditation") return getMeditationSpot(state.lifeSkills.meditationSpot).name;
+  if (skill === "farming") {
+    const planted = (state.plots ?? []).filter((p) => p.crop);
+    if (planted.length === 0) return null;
+    const ready = planted.filter((p) => p.endTime <= now).length;
+    return ready > 0 ? `${ready} plot${ready > 1 ? "s" : ""} ready` : `${planted.length} plot${planted.length > 1 ? "s" : ""} growing`;
+  }
   if (skill === "rites") {
     const n = state.lifeSkills.activeBlessings.length;
     return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
   }
-  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === state.activeTask?.nodeId) : null;
+  if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === state.martial?.style)) {
+    return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
+  }
+  const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   if (node && node.skill === skill) return node.name;
   const over = (state.lifeSkills.overseers as Record<string, { nodeId: string } | undefined>)[skill];
   const station = (Object.keys(STATION_SKILL) as JobStation[]).find((s) => STATION_SKILL[s] === skill);

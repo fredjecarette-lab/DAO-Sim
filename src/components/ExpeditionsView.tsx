@@ -1,4 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HuntingGrounds } from "./world/HuntingGrounds";
+import { findDuelTarget } from "../game/martialEngine";
 import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
@@ -76,6 +78,8 @@ interface ExpeditionsViewProps {
   onTogglePartyMember: (companionId: string) => void;
   onStartCombat?: (targetId: string) => void;
   onStartGroveCombat: (groveId: string) => void;
+  martialActions?: import("../hooks/useMartialActions").MartialActions;
+  onOpenCooking?: () => void;
   onCombatAction: (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => void;
@@ -142,6 +146,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   storyCombatHint,
   onTogglePartyMember,
   onStartGroveCombat,
+  martialActions,
+  onOpenCooking,
   onCombatAction,
   onUseCombatItem,
   onToggleAutoBattle,
@@ -212,7 +218,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       : null;
   const activeGrove =
     activeCombat && isGroveCombat
-      ? SECRET_GROVES.find((g) => g.id === activeCombat.targetId) ?? null
+      ? findDuelTarget(activeCombat.targetId)
       : null;
 
   const openRealms = REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel);
@@ -324,7 +330,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
         tabs={[
           { id: "world", label: "World Map", badge: gameState.activeTravel ? true : undefined },
           { id: "raids", label: "Campaigns" },
-          { id: "groves", label: "Groves" },
+          { id: "groves", label: "Hunt" },
           { id: "training", label: "Training", badge: activeMissions.length },
         ]}
       />
@@ -436,7 +442,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
             {subView === "groves" && !activeCombat && (
               <>
-                <ScrollHeader title="Secret groves" meta="Repeatable hunts" className="mb-0 mt-1" />
+                {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} />}
+                <ScrollHeader title="Secret groves" meta="Duels · repeatable" className="mb-0 mt-1" />
                 <Stagger className="space-y-3">
                   {openGroves.map((grove) => (
                     <Panel key={grove.id} padding="sm">

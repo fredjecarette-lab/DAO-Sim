@@ -75,22 +75,26 @@ export const TOOL_TIERS: ToolTierDef[] = TIER_ROWS.map((r, i) => {
 });
 
 /** Tool name per skill, and one extra material that gives each tool its flavour. */
-export const TOOL_KIND: Record<GatheringSkillId, { noun: string; glyph: string; extra: Partial<Record<ResourceKey, number>> }> = {
+/** Skills that use a tool: the five gathering skills, plus Farming (hoes speed up crop growth). */
+export type ToolSkill = GatheringSkillId | "farming";
+
+export const TOOL_KIND: Record<ToolSkill, { noun: string; glyph: string; extra: Partial<Record<ResourceKey, number>> }> = {
   mining: { noun: "Pickaxe", glyph: "鎬", extra: {} },
   logging: { noun: "Hatchet", glyph: "斧", extra: {} },
   foraging: { noun: "Herb Sickle", glyph: "鐮", extra: { spirit_quartz: 1 } },
   fishing: { noun: "Spirit Rod", glyph: "竿", extra: { spirit_bamboo: 2 } },
   hunting: { noun: "Hunting Bow", glyph: "弓", extra: { beast_hide: 2 } },
+  farming: { noun: "Spirit Hoe", glyph: "鋤", extra: { dew_grass: 2 } },
 };
 
 export interface ToolDef extends ToolTierDef {
   id: string;
-  skill: GatheringSkillId;
+  skill: ToolSkill;
   name: string;
   glyph: string;
 }
 
-export const TOOLS: ToolDef[] = (Object.keys(TOOL_KIND) as GatheringSkillId[]).flatMap((skill) =>
+export const TOOLS: ToolDef[] = (Object.keys(TOOL_KIND) as ToolSkill[]).flatMap((skill) =>
   TOOL_TIERS.map((t) => {
     const kind = TOOL_KIND[skill];
     const materials: Partial<Record<ResourceKey, number>> = { ...t.materials };

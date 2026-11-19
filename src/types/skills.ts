@@ -92,7 +92,8 @@ export interface SkillsState {
   /** Tool ids crafted / bought. */
   toolsOwned: string[];
   /** Equipped tool per gathering skill. */
-  equippedTools: Partial<Record<GatheringSkillId, string>>;
+  /** Equipped tool per gathering skill (and Farming's hoe). */
+  equippedTools: Partial<Record<GatheringSkillId | "farming", string>>;
   /** Cooked dishes in the bag. */
   dishes: Record<string, number>;
   /** Dish eaten automatically in combat when health is low. */

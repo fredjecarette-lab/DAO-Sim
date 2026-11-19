@@ -16,7 +16,7 @@ import { MARTIAL_TUNING } from "../../data/martial/tuning";
 import { CROPS, calculateEconomyRates } from "../../data/gameData";
 import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
 import { formatDuration } from "../../data/timedActions";
-import { GatheringSkillPage, GatherTab } from "./GatheringSkillPage";
+import { GatheringSkillPage, GatherTab, ToolsTab } from "./GatheringSkillPage";
 import { MeditationPage, RitesPage } from "./InnerArtsPages";
 import { MilestonesList } from "./MilestonesList";
 import { ProductionStation } from "./ProductionStation";
@@ -182,7 +182,12 @@ function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
       { id: "milestones", label: "Milestones" },
     ];
   if (skill === "meditation") return [{ id: "spots", label: "Spots" }, { id: "milestones", label: "Milestones" }];
-  if (skill === "farming") return [{ id: "crops", label: "Crops" }, { id: "milestones", label: "Milestones" }];
+  if (skill === "farming")
+    return [
+      { id: "crops", label: "Crops" },
+      { id: "tools", label: "Hoes" },
+      { id: "milestones", label: "Milestones" },
+    ];
   if (SKILL_DEFS[skill].group === "combat") return [{ id: "craft", label: "Training" }, { id: "milestones", label: "Milestones" }];
   if (skill === "rites")
     return [
@@ -218,7 +223,13 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
       />
     );
   else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;
-  else if (skill === "farming") content = <FarmingPage game={game} />;
+  else if (skill === "farming")
+    content =
+      current === "tools" ? (
+        <ToolsTab game={game} skill="farming" actions={props.actions} onOpenForge={() => onOpenSkill("forging")} />
+      ) : (
+        <FarmingPage game={game} />
+      );
   else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
   else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
   else if (station)

@@ -131,6 +131,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onEquip={props.onEquip}
           onSetStyle={props.onSetStyle}
           onAutoEquip={props.onAutoEquip}
+          onOpenSkill={(sk) => props.onJump("character", `life:${sk}`)}
           onOpenWardrobe={props.onOpenWardrobe}
           onGoForge={() => props.onJump("sect", "forge")}
         />

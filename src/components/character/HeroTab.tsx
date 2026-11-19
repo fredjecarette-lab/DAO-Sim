@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import type { AlignmentInfo, EquipPos, EquipSlot, GameState } from "../../types/game";
 import type { CombatStyle } from "../../types/martial";
 import { calculateEconomyRates } from "../../data/gameData";
@@ -33,6 +35,8 @@ interface HeroTabProps {
   /** Switch fighting style (each style keeps its own loadout). */
   onSetStyle?: (style: CombatStyle) => void;
   onAutoEquip?: () => void;
+  /** Open a skill's page (Tools row). */
+  onOpenSkill?: (skill: string) => void;
 }
 
 const STYLE_NAME: Record<CombatStyle, string> = { blade: "Blade", flyingsword: "Flying Sword", spellcraft: "Spellcraft" };
@@ -65,6 +69,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   onGoForge,
   onSetStyle,
   onAutoEquip,
+  onOpenSkill,
 }) => {
   const [openSlot, setOpenSlot] = useState<EquipPos | null>(null);
   const worn = wornByMap(game);
@@ -259,6 +264,33 @@ export const HeroTab: React.FC<HeroTabProps> = ({
             tone="jade"
             rootProps={{ "data-reward-target": "insight" }}
           />
+        </div>
+      </Panel>
+
+      <Panel>
+        <ScrollHeader title="Tools" meta="Gathering & farming" />
+        <div className="grid grid-cols-3 gap-1.5">
+          {(Object.keys(TOOL_KIND) as ToolSkill[]).map((sk) => {
+            const tool = getTool(game.lifeSkills?.equippedTools?.[sk]);
+            return (
+              <button
+                key={sk}
+                type="button"
+                onClick={() => onOpenSkill?.(sk)}
+                className="pressable flex min-h-[64px] flex-col items-start justify-center rounded-md border border-ink/12 bg-paper-4/80 px-2 py-1.5 text-left"
+              >
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-ink-3">{SKILL_DEFS[sk].name}</span>
+                <span className={cx("w-full truncate text-[12px] font-bold", tool ? "text-ink" : "text-ink-3")}>
+                  {tool ? tool.name : "No tool"}
+                </span>
+                {tool && (
+                  <span className="text-[11px] text-jade">
+                    +{Math.round((sk === "farming" ? tool.speed * 0.6 : tool.speed) * 100)}% {sk === "farming" ? "growth" : "speed"}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </Panel>
 

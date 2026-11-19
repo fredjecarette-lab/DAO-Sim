@@ -135,7 +135,7 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
       <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]">
         <div className="h-full bg-[#36a67d] transition-[width] duration-100" style={{ width: `${timePct}%` }} />
       </div>
-      <div className="grid w-full max-w-xs grid-cols-3 gap-2">
+      <div className="grid w-full max-w-xs grid-cols-3 gap-2.5">
         {tiles.map((t, i) => (
           <div
             key={i}
@@ -151,7 +151,7 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
             }`}
           >
             <PlotArt need={t.need} />
-            <span className="mt-0.5 text-[9px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
+            <span className="mt-1.5 text-[10.5px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
           </div>
         ))}
       </div>

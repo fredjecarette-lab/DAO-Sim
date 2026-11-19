@@ -76,27 +76,28 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.24, ease: EASE_INK }}
-        className="relative isolate flex max-h-[95dvh] w-full max-w-sm flex-col overflow-y-auto overflow-x-hidden rounded-xl bg-[#16171c] p-4 text-[#f1eee6] shadow-2xl"
+        className="relative isolate flex max-h-[95dvh] w-full max-w-sm flex-col overflow-y-auto overflow-x-hidden rounded-xl bg-[#16171c] px-4 pb-6 pt-4 text-[#f1eee6] shadow-2xl"
         style={{
           // Same lacquer-and-gold family as the Breakthrough screen.
           background:
             "radial-gradient(90% 40% at 50% 0%, rgba(217,180,101,0.16) 0%, rgba(217,180,101,0) 70%), radial-gradient(80% 35% at 50% 100%, rgba(79,165,132,0.12) 0%, rgba(79,165,132,0) 70%), linear-gradient(180deg, #25262d 0%, #1a1b20 45%, #131418 100%)",
         }}
       >
-        {/* Faint ink mountains and a slowly turning array behind the game. */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-40 opacity-[0.07]"
-          style={{ background: `url(${inkMountains}) center bottom / cover no-repeat`, filter: "invert(1)" }}
-        />
-        <svg viewBox="0 0 200 200" aria-hidden="true" className="anim-bagua-spin pointer-events-none absolute left-1/2 top-1/2 -z-[1] h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]">
-          <circle cx="100" cy="100" r="92" fill="none" stroke="#d9b465" strokeWidth="1" strokeDasharray="6 5" />
-          <polygon points="100,14 184,148 16,148" fill="none" stroke="#d9b465" strokeWidth="1" />
-          <polygon points="100,186 184,52 16,52" fill="none" stroke="#4fa584" strokeWidth="0.8" />
-        </svg>
+        {/* Faint ink mountains and a slowly turning array behind the game (clipped to the card). */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[1] overflow-hidden rounded-xl">
+          <span
+            className="absolute inset-x-0 bottom-0 h-40 opacity-[0.07]"
+            style={{ background: `url(${inkMountains}) center bottom / cover no-repeat`, filter: "invert(1)" }}
+          />
+          <svg viewBox="0 0 200 200" className="anim-bagua-spin absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="#d9b465" strokeWidth="1" strokeDasharray="6 5" />
+            <polygon points="100,14 184,148 16,148" fill="none" stroke="#d9b465" strokeWidth="1" />
+            <polygon points="100,186 184,52 16,52" fill="none" stroke="#4fa584" strokeWidth="0.8" />
+          </svg>
+        </span>
         <span aria-hidden="true" className="pointer-events-none absolute inset-1 rounded-[9px] border border-gold/45" />
         <span aria-hidden="true" className="pointer-events-none absolute inset-[7px] rounded-[7px] border border-gold/15" />
-        <div className="relative mb-3 flex items-center gap-2.5">
+        <div className="relative mb-4 flex items-center gap-3">
           <Seal glyph={GLYPH[id] ?? "功"} tone="vermilion" size={30} />
           <div className="min-w-0 flex-1">
             <h3 className="truncate font-heading text-[17px] font-bold leading-tight">{title}</h3>

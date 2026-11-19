@@ -32,14 +32,14 @@ export const Cauldron: React.FC<{ flash: "good" | "bad" | null; size?: number }>
       <path d="M30 40 H130 C130 86 112 106 80 106 C48 106 30 86 30 40 Z" fill="#2a2620" stroke={GOLD} strokeWidth="2.5" />
       {/* taotie band */}
       <path d="M38 56 H122" stroke={GOLD} strokeOpacity=".55" strokeWidth="1.5" strokeDasharray="6 4" />
-      {/* cloud-scroll motif */}
+      {/* leiwen (thunder fret) band, as on old bronzes */}
       <path
-        d="M58 74 c0 -8 10 -8 10 -2 c0 4 -6 4 -6 0 M102 74 c0 -8 -10 -8 -10 -2 c0 4 6 4 6 0 M68 72 Q80 64 92 72 M72 82 Q80 77 88 82"
+        d="M42 70 h6 v-6 h-3 v3 M54 70 h6 v-6 h-3 v3 M66 70 h6 v-6 h-3 v3 M78 70 h6 v-6 h-3 v3 M90 70 h6 v-6 h-3 v3 M102 70 h6 v-6 h-3 v3 M114 70 h4"
         stroke={GOLD}
-        strokeOpacity=".6"
-        strokeWidth="1.5"
+        strokeOpacity=".55"
+        strokeWidth="1.3"
         fill="none"
-        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       {/* rim (glows) */}
       <ellipse cx="80" cy="40" rx="51" ry="8" fill="#141210" stroke={glow} strokeWidth="3" style={{ transition: "stroke .2s" }} />

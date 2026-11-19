@@ -1,4 +1,21 @@
-export type CropKey = "grass" | "lotus" | "orchid";
+export type CropKey =
+  | "grass"
+  | "lotus"
+  | "orchid"
+  // Farming tiers 1-13 (see src/data/skills/farming.ts)
+  | "ginseng"
+  | "dewflower"
+  | "flameberry"
+  | "goldmillet"
+  | "frostplum"
+  | "ashpepper"
+  | "wyrmfruit"
+  | "nightlotus"
+  | "thundershoot"
+  | "cloudrice"
+  | "chrysanthemum"
+  | "pantao"
+  | "chaoslotus";
 
 export type PillKey =
   | "qiPill"
@@ -92,10 +109,22 @@ export interface BuildingDef {
 
 export interface CropDef {
   name: string;
+  /** Grow time in ms (before Herb Terrace / Farming speed-ups). */
   time: number;
+  /** Seed price in Spirit Stones. */
   cost: number;
   desc: string;
   affinity: string;
+  /** Farming tier (0-13, one per realm): sets harvest XP. */
+  tier: number;
+  /** Farming level needed to buy and plant the seed. */
+  reqLevel: number;
+  /** Placeholder glyph until art exists. */
+  glyph: string;
+  /** Bloom colour in the garden. */
+  color: string;
+  /** Short "used for" line. */
+  uses: string;
 }
 
 export interface PillDef {
@@ -625,8 +654,10 @@ export type GatheringSkillId = "mining" | "logging" | "foraging" | "fishing" | "
 export type CraftingSkillId = "alchemy" | "forging" | "scribing" | "cooking" | "tempering";
 /** Inner Arts: cultivation-side skills. */
 export type InnerSkillId = "meditation" | "rites";
+/** Planting: levelled by harvesting the Spirit Garden (shown with the gathering skills). */
+export type FarmingSkillId = "farming";
 /** Every levelled skill (1-99). Stored in GameState.skillXp. */
-export type IdleSkillId = GatheringSkillId | CraftingSkillId | InnerSkillId | import("./martial").CombatSkillId;
+export type IdleSkillId = GatheringSkillId | FarmingSkillId | CraftingSkillId | InnerSkillId | import("./martial").CombatSkillId;
 export type SkillId = IdleSkillId;
 
 export type ResourceKey =

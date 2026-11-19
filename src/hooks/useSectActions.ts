@@ -14,7 +14,7 @@ import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDuratio
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
-import { applyConsumableEffect, startCraft, startGathering } from "../game/skillsEngine";
+import { applyConsumableEffect, canPlantCrop, gainFarmingHarvest, startCraft, startGathering } from "../game/skillsEngine";
 import { addPillToxicity, gainQi, grantFreeAcupoints, pillStrength, qiFromPct, qiGainFields } from "../game/cultivationEngine";
 
 export function useSectActions(
@@ -93,17 +93,17 @@ export function useSectActions(
   };
 
   const handleSelectSeed = (key: CropKey) => {
-    setGame((prev) => ({ ...prev, selectedSeed: key }));
+    setGame((prev) => (canPlantCrop(prev, key) ? { ...prev, selectedSeed: key } : prev));
   };
 
   const handleBuySeed = (key: CropKey) => {
     const crop = CROPS[key];
     setGame((prev) => {
-      if (prev.stones < crop.cost) return prev;
+      if (prev.stones < crop.cost || !canPlantCrop(prev, key)) return prev;
       return {
         ...prev,
         stones: prev.stones - crop.cost,
-        seeds: { ...prev.seeds, [key]: prev.seeds[key] + 1 },
+        seeds: { ...prev.seeds, [key]: (prev.seeds[key] ?? 0) + 1 },
         log: appendLog(prev.log, prev.day, `Purchased 1 ${crop.name} seed.`),
       };
     });
@@ -158,12 +158,14 @@ export function useSectActions(
       let harvestedTotal = 0;
       let herbTotal = 0;
       let seedTotal = 0;
+      const harvests: { crop: CropKey; grade?: string }[] = [];
       const nextPlots = prev.plots.map((p) => {
         if (!p.crop || now < p.endTime) return p;
         harvestedTotal += 1;
         const res = harvestPlot(p, terraceLvl, doubleChance);
         if (res) {
-          nextHerbs[res.crop] += res.herbs;
+          harvests.push({ crop: res.crop, grade: res.grade });
+          nextHerbs[res.crop] = (nextHerbs[res.crop] ?? 0) + res.herbs;
           nextSeeds[res.crop] = (nextSeeds[res.crop] ?? 0) + res.seedBack;
           herbTotal += res.herbs;
           seedTotal += res.seedBack;
@@ -174,8 +176,9 @@ export function useSectActions(
       });
       if (harvestedTotal === 0) return prev;
       queueRewardBurst("herbs", herbTotal, 0);
+      const trained = gainFarmingHarvest(prev, harvests);
       return {
-        ...prev,
+        ...trained,
         herbs: nextHerbs,
         seeds: nextSeeds,
         righteous: prev.righteous + lotusGain,
@@ -187,7 +190,7 @@ export function useSectActions(
         },
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "harvest", harvestedTotal),
         log: appendLog(
-          prev.log,
+          trained.log,
           prev.day,
           `Harvested ${harvestedTotal} plot(s): +${herbTotal} herbs${seedTotal > 0 ? `, +${seedTotal} seeds back` : ""}.`
         ),

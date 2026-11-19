@@ -3,6 +3,7 @@ import { BUILDINGS } from "../data/gameData";
 import { ProductionStation } from "./skills/ProductionStation";
 import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
+import { levelForXp } from "../data/skills/xp";
 import {
   BUILDING_SHORT_NAME,
   BUILDING_WORKS_UNBUILT,
@@ -633,6 +634,7 @@ const BuildingScreen: React.FC<
           <VisualSpiritGarden
             section={tab === "seeds" ? "seeds" : "plots"}
             herbTerraceLevel={buildings.herb_terrace ?? 0}
+            farmingLevel={levelForXp(game.skillXp.farming ?? 0)}
             selectedSeed={selectedSeed}
             seeds={seeds}
             herbs={herbs}

@@ -59,7 +59,7 @@ import { useMartialActions } from "./hooks/useMartialActions";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
-import { autoEatProvision, meditationTapXp } from "./game/skillsEngine";
+import { autoEatProvision, canPlantCrop, gainFarmingHarvest, meditationTapXp } from "./game/skillsEngine";
 import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
@@ -1094,7 +1094,13 @@ export default function App() {
 
       if (!plot.crop) {
         const key = prev.selectedSeed;
-        if (prev.seeds[key] <= 0) {
+        if (!canPlantCrop(prev, key)) {
+          return {
+            ...prev,
+            log: appendLog(prev.log, prev.day, `${CROPS[key].name} needs Farming Lv.${CROPS[key].reqLevel}.`),
+          };
+        }
+        if ((prev.seeds[key] ?? 0) <= 0) {
           return {
             ...prev,
             log: appendLog(prev.log, prev.day, `Out of ${CROPS[key].name} seeds.`),
@@ -1108,7 +1114,7 @@ export default function App() {
         );
         return {
           ...prev,
-          seeds: { ...prev.seeds, [key]: prev.seeds[key] - 1 },
+          seeds: { ...prev.seeds, [key]: (prev.seeds[key] ?? 0) - 1 },
           plots: nextPlots,
         };
       }
@@ -1125,11 +1131,12 @@ export default function App() {
         const seedBack = res?.seedBack ?? 0;
         queueRewardBurst("herbs", yieldCount, 0);
         const nextPlots = prev.plots.map((p, i) => (i === index ? emptyPlot(p) : p));
+        const trained = gainFarmingHarvest(prev, [{ crop: harvested, grade: res?.grade }]);
         return {
-          ...prev,
+          ...trained,
           herbs: {
             ...prev.herbs,
-            [harvested]: prev.herbs[harvested] + yieldCount,
+            [harvested]: (prev.herbs[harvested] ?? 0) + yieldCount,
           },
           seeds: { ...prev.seeds, [harvested]: (prev.seeds[harvested] ?? 0) + seedBack },
           righteous: prev.righteous + (harvested === "lotus" ? 2 : 0),
@@ -1141,7 +1148,7 @@ export default function App() {
           },
           dailyQuests: advanceQuestProgress(prev.dailyQuests, "harvest", 1),
           log: appendLog(
-            prev.log,
+            trained.log,
             prev.day,
             `Harvested ${yieldCount}x ${res?.grade ?? "Common"} ${CROPS[harvested].name}${seedBack > 0 ? ` (+${seedBack} seed)` : ""}.`
           ),

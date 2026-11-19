@@ -2,6 +2,7 @@
 // Each new item lists where it is used (`uses`) so nothing is a dead end.
 
 import type { CropKey, PillKey, ResourceDef, ResourceKey, ScrollKey } from "../../types/game";
+import { CROP_DEFS } from "./farming";
 
 type NewDef = Omit<ResourceDef, "key"> & {
   /** Placeholder glyph until illustrated art exists. */
@@ -146,8 +147,16 @@ export function resourceOfferValue(def: ResourceDef | undefined): number {
   return def.category === "Treasure" ? base * TREASURE_MULT : base;
 }
 
-export const HERB_OFFER_VALUE: Record<CropKey, number> = { grass: 3, lotus: 8, orchid: 8 };
-export const HERB_SELL_PRICE: Record<CropKey, number> = { grass: 2, lotus: 6, orchid: 6 };
+/** Garden herbs: the founding three keep their old values; later crops follow their tier. */
+const herbValue = (byTier: number[], founding: Partial<Record<CropKey, number>>) =>
+  Object.fromEntries(
+    (Object.keys(CROP_DEFS) as CropKey[]).map((k) => [
+      k,
+      founding[k] ?? byTier[Math.min(8, 1 + Math.round((CROP_DEFS[k].tier * 7) / 13))],
+    ])
+  ) as Record<CropKey, number>;
+export const HERB_OFFER_VALUE: Record<CropKey, number> = herbValue(OFFER_VALUE_BY_TIER, { grass: 3, lotus: 8, orchid: 8 });
+export const HERB_SELL_PRICE: Record<CropKey, number> = herbValue(SELL_PRICE_BY_TIER, { grass: 2, lotus: 6, orchid: 6 });
 
 /** Pills and talismans offered at the shrine. */
 export function pillOfferValue(_key: PillKey, reqSkillLevel: number): number {

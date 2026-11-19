@@ -19,6 +19,8 @@ import { getTool } from "../../data/skills/tools";
 import { SPIRIT_PETS } from "../../data/skills/milestones";
 import { cx } from "./cx";
 
+const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
+
 export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear" | "dish" | "tool" | "pet";
 
 /** Item art lookup: always goes through src/data/itemIllustrations.ts. */
@@ -27,7 +29,8 @@ export function resolveItemArt(kind: ItemKind, key: string): { src?: string; fil
     switch (kind) {
       case "crop":
       case "seed":
-        return { src: getCropIllustration(key as CropKey) };
+        // Only the three founding crops have art so far; the rest show their glyph.
+        return LEGACY_CROPS.has(key) ? { src: getCropIllustration(key as CropKey) } : {};
       case "pill":
         if (!isLegacyItem("pill", key)) return { src: getNewItemArt("pill", key) };
         return { src: getPillIllustration(key as PillKey), filter: getPillImageFilter(key as PillKey) };
@@ -69,6 +72,7 @@ const KIND_GLYPH: Record<ItemKind, string> = {
 /** Placeholder glyph per item (new materials, dishes, tools, pets have their own). */
 function itemGlyph(kind: ItemKind, key: string): string {
   if (kind === "resource") return resourceGlyph(key as ResourceKey) ?? KIND_GLYPH.resource;
+  if (kind === "crop" || kind === "seed") return CROPS[key as CropKey]?.glyph ?? KIND_GLYPH[kind];
   if (kind === "dish") return getDish(key)?.glyph ?? KIND_GLYPH.dish;
   if (kind === "tool") return getTool(key)?.glyph ?? KIND_GLYPH.tool;
   if (kind === "pet") return SPIRIT_PETS.find((p) => p.id === key)?.glyph ?? KIND_GLYPH.pet;

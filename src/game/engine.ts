@@ -10,7 +10,7 @@ import { RewardBurstKind, captureRewardOrigin, emitRewardBurst } from "../compon
 import { GARDEN_TUNING, emptyPlot, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
-import { afterClassicCraftUnit, finishLifeCraftUnit, stepLifeSkills } from "./skillsEngine";
+import { afterClassicCraftUnit, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
 import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
@@ -87,6 +87,8 @@ export function stepGatheringAndStewards(
   let nextCounters = prev.counters;
   let nextLog = prev.log;
 
+  // Garden Steward harvests train Farming (at the steward's share); applied to the result below.
+  const stewardHarvests: { crop: CropKey; grade?: string }[] = [];
   if (runStewardPulse) {
     const now = Date.now();
     const stewardBonus = rates.skillBonuses.stewardBonusRank ?? 0;
@@ -108,6 +110,7 @@ export function stepGatheringAndStewards(
         if (p.crop && now >= p.endTime) {
           const res = harvestPlot(p, herbTerraceLvl, doubleChance);
           if (res) {
+            stewardHarvests.push({ crop: res.crop, grade: res.grade });
             updatedHerbs[res.crop] = (updatedHerbs[res.crop] ?? 0) + res.herbs;
             updatedSeeds[res.crop] = (updatedSeeds[res.crop] ?? 0) + res.seedBack;
             harvestedAny += res.herbs;
@@ -228,7 +231,7 @@ export function stepGatheringAndStewards(
     log: nextLog,
   };
   // Phase 7: your gathering action, overseers, meditation, blessings and buffs.
-  return stepLifeSkills(merged, elapsedMs);
+  return stepLifeSkills(gainFarmingHarvest(merged, stewardHarvests, true), elapsedMs);
 }
 
 /** Visitors trickle in to the Mountain Gate one at a time (see GATE_TUNING). */

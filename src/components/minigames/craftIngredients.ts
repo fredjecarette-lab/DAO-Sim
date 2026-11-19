@@ -10,7 +10,21 @@ import { CraftIngredient, MinigameParams } from "./types";
 import { getTool } from "../../data/skills/tools";
 import { getDish } from "../../data/skills/recipes";
 
-const CROP_ICON: Record<CropKey, string> = { grass: "🌱", lotus: "🪷", orchid: "🥀" };
+const CROP_ICON: Partial<Record<CropKey, string>> = {
+  grass: "🌱",
+  lotus: "🪷",
+  orchid: "🥀",
+  ginseng: "🫚",
+  flameberry: "🍓",
+  goldmillet: "🌾",
+  frostplum: "🫐",
+  ashpepper: "🌶️",
+  wyrmfruit: "🐉",
+  thundershoot: "🎋",
+  cloudrice: "🍚",
+  chrysanthemum: "🌼",
+  pantao: "🍑",
+};
 const CATEGORY_ICON: Record<string, string> = {
   Ore: "🪨",
   Timber: "🪵",
@@ -46,7 +60,7 @@ export function craftParamsForJob(job: TimedJob, difficulty = 0.3): MinigamePara
   if (job.station === "alchemy") {
     const def = PILLS.find((p) => p.key === job.targetId);
     Object.keys(def?.recipe ?? {}).forEach((k) =>
-      seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] })
+      seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] ?? "🌸" })
     );
     Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
   } else if (job.station === "forge") {
@@ -61,7 +75,7 @@ export function craftParamsForJob(job: TimedJob, difficulty = 0.3): MinigamePara
   } else if (job.station === "library") {
     const def = LIBRARY_STUDIES.find((s) => s.id === job.targetId);
     Object.keys(def?.cost.herbs ?? {}).forEach((k) =>
-      seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] })
+      seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] ?? "🌸" })
     );
     Object.keys(def?.cost.resources ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
     if (seq.length === 0) seq.push({ id: "slip_jade", name: "Jade Slip", icon: "📜" });

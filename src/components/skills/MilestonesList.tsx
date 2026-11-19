@@ -6,7 +6,8 @@ import { LINE_FORGING_LEVEL } from "../../data/martial/gearLines";
 import React from "react";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { FORGE_RECIPES, SCROLL_RECIPES } from "../../data/craftingData";
-import { PILLS, REALMS } from "../../data/gameData";
+import { CROPS, PILLS, REALMS } from "../../data/gameData";
+import { CROP_ORDER } from "../../data/skills/farming";
 import { MILESTONE_REWARDS, DAO_SEALS, SEAL_SKILL_BONUS, petForSkill } from "../../data/skills/milestones";
 import { nodesForSkill } from "../../data/skills/nodes";
 import { BLESSINGS, MEDITATION_SPOTS } from "../../data/skills/inner";
@@ -26,6 +27,7 @@ function unlocksFor(skill: IdleSkillId): Map<number, string[]> {
     );
     TOOLS.filter((t) => t.skill === skill).forEach((t) => add(t.reqSkill, `Wield: ${t.name}`));
   }
+  if (skill === "farming") CROP_ORDER.forEach((k) => add(CROPS[k].reqLevel, `Seed: ${CROPS[k].name}`));
   if (skill === "alchemy") PILLS.forEach((p) => add(p.reqSkillLevel, `Pill: ${p.name}`));
   if (skill === "forging") {
     FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly).forEach((r) => add(r.reqSkillLevel, `Gear: ${r.name}`));

@@ -107,7 +107,7 @@ function buildItems(game: GameState): BagItem[] {
   (Object.keys(CROPS) as CropKey[]).forEach((k) => {
     const n = game.herbs[k] ?? 0;
     if (n > 0)
-      items.push({ kind: "herb", key: k, name: CROPS[k].name, count: n, desc: CROPS[k].desc });
+      items.push({ kind: "herb", key: k, name: CROPS[k].name, count: n, desc: `${CROPS[k].desc} Uses: ${CROPS[k].uses}.` });
   });
   (Object.keys(CROPS) as CropKey[]).forEach((k) => {
     const n = game.seeds[k] ?? 0;

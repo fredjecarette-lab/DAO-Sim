@@ -73,6 +73,8 @@ import { GATHERING_SKILLS } from "./skills/skillDefs";
 import { SKILL_TUNING } from "./skills/tuning";
 import { createInitialSkillsState, migrateLegacySkills, normalizeSkillsState, validateActiveTask } from "./skills/state";
 import { normalizePlot } from "./garden";
+import { CROP_DEFS, CROP_ORDER, farmingGrowBonus, isCropKey, legacyFarmingXp } from "./skills/farming";
+
 import { computeAllHallMasterBonuses } from "./sectBuildings";
 
 export const SAVE_STORAGE_KEY = "fated_dao_save_v2";
@@ -568,29 +570,13 @@ export const BUILDINGS: BuildingDef[] = [
   },
 ];
 
-export const CROPS: Record<CropKey, CropDef> = {
-  grass: {
-    name: "Spirit Grass",
-    time: 45000,
-    cost: 5,
-    desc: "Hardy Qi-bearing grass, the base of nearly every pill.",
-    affinity: "Neutral",
-  },
-  lotus: {
-    name: "Jade Lotus",
-    time: 90000,
-    cost: 14,
-    desc: "A pure jade-white lotus for breakthrough elixirs. Each harvested plot: +2 Immortal.",
-    affinity: "Immortal",
-  },
-  orchid: {
-    name: "Blood Orchid",
-    time: 120000,
-    cost: 16,
-    desc: "A crimson bloom for demonic pills and lotus incense. Each harvested plot: +2 Demon.",
-    affinity: "Heavenly Demon",
-  },
-};
+/** Garden crops, one per realm tier (data in skills/farming.ts). */
+export const CROPS: Record<CropKey, CropDef> = CROP_DEFS;
+
+/** Every crop key at 0 (seeds / herbs of a new or old save). */
+export function emptyCropMap(): Record<CropKey, number> {
+  return Object.fromEntries(CROP_ORDER.map((k) => [k, 0])) as Record<CropKey, number>;
+}
 
 const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
@@ -1840,8 +1826,8 @@ export function defaultState(): GameState {
       spirit_kitchen: 0,
     },
     selectedSeed: "grass",
-    seeds: { grass: 4, lotus: 1, orchid: 1 },
-    herbs: { grass: 2, lotus: 0, orchid: 0 },
+    seeds: { ...emptyCropMap(), grass: 4, lotus: 1, orchid: 1 },
+    herbs: { ...emptyCropMap(), grass: 2 },
     pills: { ...(Object.fromEntries(PILLS.map((p) => [p.key, 0])) as Record<PillKey, number>), qiPill: 1 },
     resources: createInitialResources(),
     scrolls: createInitialScrolls(),
@@ -2035,7 +2021,13 @@ export function normalizeState(parsed: Partial<GameState>): GameState {
       flyingsword: next.skillXp.flyingsword ?? 0,
       spellcraft: next.skillXp.spellcraft ?? 0,
       ironbody: next.skillXp.ironbody ?? 0,
+      // Farming (planting) on older saves: past harvests count.
+      farming:
+        typeof parsed.skillXp?.farming === "number"
+          ? parsed.skillXp.farming
+          : Math.max(next.skillXp.farming ?? 0, legacyFarmingXp(next.counters?.harvested ?? 0)),
     },
+    selectedSeed: isCropKey(next.selectedSeed) ? next.selectedSeed : "grass",
   };
   return next;
 }
@@ -2560,7 +2552,7 @@ export function calculateEconomyRates(state: GameState) {
 
   const growTimeMult = Math.max(
     0.35,
-    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus
+    1 - herbTerraceLvl * 0.06 - domainBonuses.growBonus - hallMasterBonuses.growSpeedBonus - farmingGrowBonus(state)
   );
   const missionTimeMult = Math.max(
     0.35,

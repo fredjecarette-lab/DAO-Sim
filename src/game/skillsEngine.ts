@@ -49,6 +49,7 @@ import {
   skillOwnXpBonus,
 } from "../data/skills/bonuses";
 import { RARE_FIND } from "../data/skills/nodes";
+import { CROP_DEFS, cropUnlocked, farmingHarvestXp } from "../data/skills/farming";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../data/skills/inner";
 import { milestoneReward, petForSkill } from "../data/skills/milestones";
 import { SKILL_DEFS } from "../data/skills/skillDefs";
@@ -194,6 +195,29 @@ function rollPet(state: GameState, skill: IdleSkillId, seconds: number): GameSta
 function countAction(state: GameState, skill: IdleSkillId, n: number): GameState {
   const actions = { ...state.lifeSkills.actions, [skill]: (state.lifeSkills.actions[skill] ?? 0) + n };
   return { ...state, lifeSkills: { ...state.lifeSkills, actions } };
+}
+
+// -----------------------------------------------------------------------------
+// Farming (the Spirit Garden)
+// -----------------------------------------------------------------------------
+
+/** Whether the Farming level allows buying and planting this seed. */
+export function canPlantCrop(state: GameState, key: CropKey): boolean {
+  return cropUnlocked(key, skillLevel(state, "farming"));
+}
+
+/** Farming XP, action count and the pet roll for harvested plots (player or Garden Steward). */
+export function gainFarmingHarvest(
+  state: GameState,
+  harvests: { crop: CropKey; grade?: string }[],
+  steward = false
+): GameState {
+  if (harvests.length === 0 || !state.lifeSkills) return state;
+  const xp = harvests.reduce((sum, h) => sum + farmingHarvestXp(h.crop, h.grade, steward), 0);
+  const seconds = harvests.reduce((sum, h) => sum + CROP_DEFS[h.crop].time / 1000, 0);
+  let next = countAction(state, "farming", harvests.length);
+  next = addSkillXp(next, "farming", Math.round(xp * skillXpMult(next, "farming")));
+  return rollPet(next, "farming", seconds);
 }
 
 // -----------------------------------------------------------------------------
@@ -932,6 +956,12 @@ export function bestOwnedTool(state: GameState, skill: GatheringSkillId) {
 /** For the UI: what a skill is doing right now. */
 export function currentActivity(state: GameState, skill: IdleSkillId, now = Date.now()): string | null {
   if (skill === "meditation") return getMeditationSpot(state.lifeSkills.meditationSpot).name;
+  if (skill === "farming") {
+    const planted = (state.plots ?? []).filter((p) => p.crop);
+    if (planted.length === 0) return null;
+    const ready = planted.filter((p) => p.endTime <= now).length;
+    return ready > 0 ? `${ready} plot${ready > 1 ? "s" : ""} ready` : `${planted.length} plot${planted.length > 1 ? "s" : ""} growing`;
+  }
   if (skill === "rites") {
     const n = state.lifeSkills.activeBlessings.length;
     return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;

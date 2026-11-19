@@ -150,42 +150,59 @@ export const GATHERING_NODES: GatheringNodeDef[] = [
   }),
   node("foraging", 1, "forage_mushroom", "Bamboo Shade Hollow", ["cloud_mushroom", 1, 2], "Damp hollows where cloudcaps grow.", {
     bonusDrop: b("dew_grass", 0.3),
+    extraDrops: [{ kind: "seed", key: "ginseng", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 2, "forage_ginseng", "Cliffside Ginseng Ledge", ["spirit_ginseng", 1, 1], "Narrow ledges where the ginseng hides from greedy hands.", {
-    extraDrops: [{ kind: "seed", key: "lotus", min: 1, max: 1, chance: 0.06 }],
+    extraDrops: [
+      { kind: "seed", key: "lotus", min: 1, max: 1, chance: 0.06 },
+      { kind: "seed", key: "dewflower", min: 1, max: 1, chance: 0.05 },
+    ],
   }),
   node("foraging", 3, "forage_frost_lotus", "Frost Lotus Marsh", ["frost_lotus", 1, 2], "A frozen marsh under a cold moon.", {
     bonusDrop: b("cloud_mushroom", 0.25),
+    extraDrops: [{ kind: "seed", key: "flameberry", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 4, "forage_flame_lily", "Flame Lily Crater", ["flame_lily", 1, 2], "Fire lilies bloom on the rim of a dormant volcano.", {
-    extraDrops: [{ kind: "seed", key: "orchid", min: 1, max: 1, chance: 0.08 }],
+    extraDrops: [
+      { kind: "seed", key: "orchid", min: 1, max: 1, chance: 0.08 },
+      { kind: "seed", key: "goldmillet", min: 1, max: 1, chance: 0.05 },
+    ],
   }),
   node("foraging", 5, "forage_snow_lotus", "Snow Lotus Peak", ["snow_lotus", 1, 1], "Above the cloud sea, where few cultivators dare to climb.", {
     bonusDrop: b("spirit_ginseng", 0.2),
+    extraDrops: [{ kind: "seed", key: "frostplum", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 6, "forage_bloodvine", "Nether Bloodvine Gorge", ["bloodvine", 1, 2], "Red vines creep over an old battlefield, fat on its blood-Qi.", {
     bonusDrop: b("flame_lily", 0.2),
+    extraDrops: [{ kind: "seed", key: "ashpepper", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 7, "forage_dao_fruit", "Dao Fruit Grove", ["dao_fruit", 1, 1], "A hidden grove where the Dao itself bears fruit.", {
     bonusDrop: b("snow_lotus", 0.25),
+    extraDrops: [{ kind: "seed", key: "wyrmfruit", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 8, "forage_dreamshade", "Velvet Dreamshade Hollow", ["dreamshade", 1, 2], "Violet leaves that show each forager a different garden.", {
     bonusDrop: b("bloodvine", 0.25),
+    extraDrops: [{ kind: "seed", key: "nightlotus", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 9, "forage_thunder_moss", "Roc-Nest Thunder Moss", ["thunder_moss", 1, 2], "Moss that grows only where lightning has struck twice.", {
     bonusDrop: b("flame_lily", 0.25),
+    extraDrops: [{ kind: "seed", key: "thundershoot", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 10, "forage_cloud_fern", "Cloud-Sea Fern Banks", ["cloud_fern", 1, 2], "Ferns that root in cloud and drink the dew of heaven.", {
     bonusDrop: b("snow_lotus", 0.2),
+    extraDrops: [{ kind: "seed", key: "cloudrice", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 11, "forage_star_grass", "Seven-Star Meadow", ["star_grass", 1, 2], "Each blade bears seven pale stars at its tip. They fall if you breathe wrong.", {
     bonusDrop: b("spirit_ginseng", 0.3),
+    extraDrops: [{ kind: "seed", key: "chrysanthemum", min: 1, max: 1, chance: 0.05 }],
   }),
   node("foraging", 12, "forage_nine_leaf", "Ruined Immortal Herb Garden", ["nine_leaf_grass", 1, 1], "The overgrown garden of a vanished immortal, guarded by nothing but time.", {
     bonusDrop: b("dao_fruit", 0.08),
+    extraDrops: [{ kind: "seed", key: "pantao", min: 1, max: 1, chance: 0.04 }],
   }),
   node("foraging", 13, "forage_blank_blossom", "Unwritten Blossom Field", ["blank_blossom", 1, 1], "Flowers with no colour yet. They wait for someone to decide what they are.", {
     bonusDrop: b("nine_leaf_grass", 0.2),
+    extraDrops: [{ kind: "seed", key: "chaoslotus", min: 1, max: 1, chance: 0.03 }],
   }),
 
   // ---------------------------------------------------------------- Spirit Fishing

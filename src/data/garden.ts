@@ -2,6 +2,7 @@
 // All numbers are meant to be tuned freely.
 
 import { CropKey, PlotState, ResourceKey } from "../types/game";
+import { isCropKey } from "./skills/farming";
 
 export const GARDEN_TUNING = {
   /** Quality points for a plot that was tended at all. */
@@ -124,7 +125,7 @@ export function getSoilUpgrade(currentLevel: number): SoilUpgradeDef | null {
 /** Makes a saved plot safe to use (missing or bad fields get defaults). */
 export function normalizePlot(raw: unknown): PlotState {
   const p = (raw && typeof raw === "object" ? raw : {}) as Partial<PlotState>;
-  const crop = p.crop === "grass" || p.crop === "lotus" || p.crop === "orchid" ? p.crop : null;
+  const crop = isCropKey(p.crop) ? p.crop : null;
   const level =
     typeof p.level === "number" && Number.isFinite(p.level)
       ? Math.max(0, Math.min(MAX_SOIL_LEVEL, Math.floor(p.level)))

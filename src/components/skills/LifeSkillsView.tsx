@@ -13,6 +13,9 @@ import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsE
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
 import { MARTIAL_TUNING } from "../../data/martial/tuning";
+import { CROPS, calculateEconomyRates } from "../../data/gameData";
+import { CROP_ORDER, farmingGrowBonus, farmingHarvestXp } from "../../data/skills/farming";
+import { formatDuration } from "../../data/timedActions";
 import { GatheringSkillPage, GatherTab } from "./GatheringSkillPage";
 import { MeditationPage, RitesPage } from "./InnerArtsPages";
 import { MilestonesList } from "./MilestonesList";
@@ -168,7 +171,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
 
 // --- One skill --------------------------------------------------------------------------------
 
-type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestones";
+type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestones" | "crops";
 
 function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
   if (isGatheringSkill(skill))
@@ -179,6 +182,7 @@ function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
       { id: "milestones", label: "Milestones" },
     ];
   if (skill === "meditation") return [{ id: "spots", label: "Spots" }, { id: "milestones", label: "Milestones" }];
+  if (skill === "farming") return [{ id: "crops", label: "Crops" }, { id: "milestones", label: "Milestones" }];
   if (SKILL_DEFS[skill].group === "combat") return [{ id: "craft", label: "Training" }, { id: "milestones", label: "Milestones" }];
   if (skill === "rites")
     return [
@@ -214,6 +218,7 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
       />
     );
   else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;
+  else if (skill === "farming") content = <FarmingPage game={game} />;
   else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
   else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
   else if (station)
@@ -271,6 +276,43 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         {content}
       </FadeSwitch>
     </div>
+  );
+};
+
+/** Farming: every crop by unlock level, what it is for, and how fast it grows now. */
+const FarmingPage: React.FC<{ game: GameState }> = ({ game }) => {
+  const lvl = skillLevel(game, "farming");
+  const growMult = calculateEconomyRates(game).growTimeMult;
+  const bonus = Math.round(farmingGrowBonus(game) * 1000) / 10;
+  return (
+    <Panel>
+      <ScrollHeader title="Spirit crops" meta={`Lv.${lvl}`} />
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        Plant and harvest on the Herb Terraces (Sect › Garden). Every harvest trains Farming; tended crops teach more, and the
+        Garden Steward's harvests count for half. Your Farming level makes crops grow {bonus}% faster.
+      </p>
+      <Stagger as="ul" className="mt-2 divide-y divide-[color:var(--hairline)]">
+        {CROP_ORDER.map((k) => {
+          const c = CROPS[k];
+          const open = lvl >= c.reqLevel;
+          return (
+            <li key={k} className={cx("flex items-start gap-3 py-2.5 last:pb-0", !open && "opacity-60 grayscale")}>
+              <ItemIcon kind="crop" itemKey={k} size={44} count={game.herbs[k] ?? 0} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="truncate text-[13.5px] font-bold text-ink">{c.name}</span>
+                  <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>Lv.{c.reqLevel}</span>
+                </div>
+                <div className="text-[11.5px] tabular-nums text-ink-3">
+                  {formatDuration(c.time * growMult)} · +{farmingHarvestXp(k)} XP · seed {c.cost} stones · {game.seeds[k] ?? 0} seeds
+                </div>
+                <p className="text-[11.5px] leading-snug text-jade">{c.uses}</p>
+              </div>
+            </li>
+          );
+        })}
+      </Stagger>
+    </Panel>
   );
 };
 

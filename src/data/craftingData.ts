@@ -1172,5 +1172,6 @@ export function createInitialSkillXp(): Record<IdleSkillId, number> {
     forging: 0,
     scribing: 0,
     cooking: 0,
+    farming: 0,
   };
 }

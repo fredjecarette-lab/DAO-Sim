@@ -305,7 +305,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/qingxue_candlelight_alt4_1794995950469.jpg",
   ],
   shenlian: [
-    "/src/assets/images/char_shenlian_base_1794906494588.webp",
+    "/src/assets/images/char_shenlian_mature_1795075696432.jpg",
     "/src/assets/images/char_shenlian_alt1_1794906628206.webp",
     "/src/assets/images/shenlian_alchemy_alt2_1794995950157.jpg",
     "/src/assets/images/shenlian_evening_alt3_1794995952761.jpg",
@@ -319,7 +319,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/ruoxi_candlelight_alt4_1794995956160.jpg",
   ],
   qingcheng: [
-    "/src/assets/images/char_qingcheng_base_1794906496558.webp",
+    "/src/assets/images/char_qingcheng_mature_1795076763209.jpg",
     "/src/assets/images/char_qingcheng_alt1_1794906632189.webp",
     "/src/assets/images/qingcheng_scheme_alt2_1794995957948.jpg",
     "/src/assets/images/qingcheng_evening_alt3_1794996033162.jpg",
@@ -338,15 +338,15 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_chilian_alt1_1794906634554.webp",
   ],
   huaqing: [
+    "/src/assets/images/char_huaqing_mature_1795075694013.jpg",
     "/src/assets/images/char_huaqing_base_1794906406923.webp",
-    "/src/assets/images/char_huaqing_alt1_1794906637152.webp",
   ],
   xinglan: [
     "/src/assets/images/char_xinglan_base_1794906495925.webp",
     "/src/assets/images/char_xinglan_alt1_1794906637550.webp",
   ],
   chiyue: [
-    "/src/assets/images/char_chiyue_base_1794906499887.webp",
+    "/src/assets/images/char_chiyue_mature_1795075694743.jpg",
     "/src/assets/images/char_chiyue_alt1_1794906638184.webp",
   ],
   mingyue: [
@@ -374,7 +374,7 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_yaoling_alt1_1794906882943.webp",
   ],
   xuanji: [
-    "/src/assets/images/char_xuanji_base_1794906520133.webp",
+    "/src/assets/images/char_xuanji_matron_1794843149640.webp",
     "/src/assets/images/char_xuanji_alt1_1794906885662.webp",
   ],
 };

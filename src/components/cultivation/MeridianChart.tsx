@@ -285,11 +285,6 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
       <svg ref={svgRef} viewBox="0 0 240 420" className="mx-auto block h-auto max-h-[420px] w-full select-none" role="group" aria-label="Meridian chart">
         <style>{STYLES}</style>
         <defs>
-          <filter id={`${uid}-brush`} x="-5%" y="-5%" width="110%" height="110%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={11} result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale={2.6} result="d" />
-            <feGaussianBlur in="d" stdDeviation={0.25} />
-          </filter>
           <radialGradient id={`${uid}-wash`} cx="50%" cy="40%" r="60%">
             <stop offset="0%" stopColor={INK} stopOpacity={0.1} />
             <stop offset="100%" stopColor={INK} stopOpacity={0.03} />
@@ -314,7 +309,7 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
         {/* Silhouette: mist, ink wash and a wavering brush outline */}
         <g aria-hidden="true" pointerEvents="none">
           <ellipse cx={120} cy={210} rx={100} ry={205} fill={`url(#${uid}-mist)`} />
-          <g filter={`url(#${uid}-brush)`} fill={`url(#${uid}-wash)`} stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+          <g fill={`url(#${uid}-wash)`} stroke={INK} strokeLinecap="round" strokeLinejoin="round">
             <path d={BODY_PATH} strokeOpacity={0.12} strokeWidth={3.2} />
             <path d={BODY_PATH} fill="none" strokeOpacity={0.55} strokeWidth={1.1} />
             <ellipse cx={120} cy={34} rx={19} ry={23} strokeOpacity={0.55} strokeWidth={1.2} />

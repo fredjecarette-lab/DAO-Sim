@@ -992,11 +992,11 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 opacity-75"
         style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .32  0 0 0 .08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")",
-          boxShadow: "inset 0 0 40px rgba(67,67,75,0.16)",
+          backgroundImage: "var(--paper-noise)",
+          backgroundSize: "160px 160px",
+          boxShadow: "inset 0 0 36px rgba(67,67,75,0.14)",
         }}
       />
     </>

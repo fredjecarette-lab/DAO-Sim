@@ -36,10 +36,10 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* Rice-paper fibre noise (rasterised once, tiled). */
-  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .24  0 0 0 .1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  /* Soft ink-wash clouds (large tiled turbulence), like mist in a shan-shui painting. */
-  --ink-mist: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='720' height='720'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.0045' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .27  0 0 0 0 .28  0 0 0 0 .32  0 0 0 -1.6 1.05'/></filter><rect width='100%25' height='100%25' filter='url(%23m)' opacity='.5'/></svg>");
+  /* Rice-paper fibre texture (pure vector SVG, zero feTurbulence shader cost). */
+  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g fill='none' stroke='%235a5346' stroke-width='.55' stroke-linecap='round'><path d='M12 18q10-4 22 2' opacity='.07'/><path d='M88 12q14 3 24-4' opacity='.06'/><path d='M44 58q-8 9 3 18' opacity='.06'/><path d='M122 64q12-6 26 1' opacity='.07'/><path d='M18 112q16 4 28-3' opacity='.06'/><path d='M92 128q-6 12 8 20' opacity='.065'/><path d='M62 92l12 6' opacity='.05'/><path d='M138 118l-10 14' opacity='.055'/></g><g fill='%234a4338' opacity='.045'><circle cx='28' cy='42' r='.7'/><circle cx='74' cy='26' r='.6'/><circle cx='144' cy='38' r='.7'/><circle cx='56' cy='138' r='.6'/><circle cx='116' cy='96' r='.7'/><circle cx='10' cy='148' r='.6'/></g></svg>");
+  /* Soft ink-wash vignette gradient (pure CSS, no turbulence filter). */
+  --ink-mist: radial-gradient(85% 45% at 80% 25%, rgba(110, 114, 126, 0.08) 0%, rgba(110, 114, 126, 0) 70%);
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */
   --stardust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23c9a85a'><circle cx='12' cy='20' r='.9' opacity='.55'/><circle cx='70' cy='44' r='.6' opacity='.45'/><circle cx='131' cy='15' r='1.1' opacity='.5'/><circle cx='160' cy='92' r='.7' opacity='.4'/><circle cx='96' cy='120' r='.9' opacity='.5'/><circle cx='34' cy='150' r='.6' opacity='.45'/><circle cx='142' cy='160' r='.8' opacity='.35'/><circle cx='52' cy='86' r='.5' opacity='.4'/></g></svg>");
   /* Hand-brushed underline used by ScrollHeader. */
@@ -90,12 +90,12 @@
       var(--paper-noise),
       var(--stardust),
       var(--ink-mist),
-      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.24) 0%, rgba(110, 114, 126, 0) 70%),
-      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.22) 0%, rgba(100, 104, 116, 0) 70%),
-      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(36, 38, 48, 0.28) 100%),
+      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.2) 0%, rgba(110, 114, 126, 0) 70%),
+      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.18) 0%, rgba(100, 104, 116, 0) 70%),
+      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(36, 38, 48, 0.22) 100%),
       linear-gradient(180deg, #e9e8e3 0%, #f4f2ec 30%, var(--paper) 70%, #dcdad3 100%);
-    background-size: 240px 240px, 180px 180px, 720px 720px, auto, auto, auto, auto;
-    background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed;
+    background-size: 160px 160px, 180px 180px, auto, auto, auto, auto, auto;
+    background-attachment: scroll;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
@@ -208,16 +208,15 @@ h1, h2, h3, h4, .font-heading, .font-seal {
  * ------------------------------------------------------------------------- */
 .pressable {
   transition:
-    transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
-    filter 140ms ease-out,
-    opacity 140ms ease-out;
+    transform 150ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    opacity 130ms ease-out;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 .pressable:not(:disabled):active {
   transform: scale(0.955);
-  filter: brightness(0.92);
-  transition-duration: 90ms;
+  opacity: 0.88;
+  transition-duration: 85ms;
 }
 .smooth-scroll {
   scroll-behavior: smooth;

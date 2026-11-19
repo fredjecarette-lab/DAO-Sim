@@ -358,7 +358,7 @@ const AzureGlyph: React.FC<{ uid: string }> = ({ uid }) => (
     <path d="M96 30 C74 -20 60 -70 40 -88 C28 -64 16 -28 2 30" style={S(C.ink, 2.6)} />
     <path d="M24 -46 C22 -20 20 0 16 18" style={S(C.paper4, 7)} />
     <path d="M24 -46 C22 -20 20 0 16 18" style={S(C.ink2, 1.2, 0.7, { strokeDasharray: "6 5" })} />
-    <ellipse cx={0} cy={-18} rx={100} ry={12} style={F(C.paper4, 0.92)} filter={`url(#${uid}-blur)`} />
+    <ellipse cx={0} cy={-18} rx={118} ry={22} style={{ fill: `url(#${uid}-paper4Mist)` }} opacity={0.92} />
     <ellipse cx={-4} cy={24} rx={44} ry={9} style={FS(C.paper4, C.ink, 1.8)} />
     <g style={F(C.jade)}>
       <ellipse cx={-26} cy={24} rx={6} ry={2.6} />
@@ -492,9 +492,9 @@ const AshenGlyph: React.FC<{ uid: string }> = ({ uid }) => {
   );
   return (
     <g>
-      <ellipse cx={42} cy={-84} rx={20} ry={11} style={F(C.ink, 0.35)} filter={`url(#${uid}-blur)`} />
-      <ellipse cx={24} cy={-98} rx={26} ry={12} style={F(C.ink, 0.28)} filter={`url(#${uid}-blur)`} />
-      <ellipse cx={0} cy={-108} rx={30} ry={12} style={F(C.ink, 0.2)} filter={`url(#${uid}-blur)`} />
+      <ellipse cx={42} cy={-84} rx={30} ry={18} style={{ fill: `url(#${uid}-inkMist)` }} opacity={0.42} />
+      <ellipse cx={24} cy={-98} rx={36} ry={20} style={{ fill: `url(#${uid}-inkMist)` }} opacity={0.34} />
+      <ellipse cx={0} cy={-108} rx={42} ry={20} style={{ fill: `url(#${uid}-inkMist)` }} opacity={0.25} />
       <path d="M2 4 L36 -60 Q46 -66 56 -60 L92 4Z" style={{ fill: `url(#${uid}-wash)`, stroke: C.ink, strokeWidth: 2.4 }} />
       <path d="M38 -60 Q46 -54 54 -60" style={S(C.verm, 3)} />
       <g style={F(C.verm)}>
@@ -515,7 +515,7 @@ const AshenGlyph: React.FC<{ uid: string }> = ({ uid }) => {
 
 const VelvetGlyph: React.FC<{ uid: string }> = ({ uid }) => (
   <g>
-    <ellipse cx={0} cy={24} rx={84} ry={14} style={F(C.ink, 0.8)} filter={`url(#${uid}-blur)`} />
+    <ellipse cx={0} cy={24} rx={96} ry={22} style={{ fill: `url(#${uid}-inkMist)` }} opacity={0.85} />
     <path d="M-62 -84 A15 15 0 1 0 -50 -60 A12 12 0 1 1 -62 -84Z" style={F(C.gold)} />
     <path d="M-34 26 L-26 -10 L26 -10 L34 26Z" style={F(C.ink)} />
     <rect x={-40} y={-20} width={80} height={14} style={F(C.ink)} />
@@ -585,7 +585,7 @@ const CelestialGlyph: React.FC = () => {
 
 const EclipseGlyph: React.FC<{ uid: string }> = ({ uid }) => (
   <g>
-    <circle cx={0} cy={-30} r={70} style={F(C.verm, 0.55)} filter={`url(#${uid}-blurBig)`} />
+    <circle cx={0} cy={-30} r={88} style={{ fill: `url(#${uid}-vermMist)` }} opacity={0.65} />
     <circle cx={0} cy={-30} r={52} style={S(C.gold2, 1.4, 0.7)} />
     <circle cx={0} cy={-30} r={44} style={S(C.verm, 7)} />
     <circle cx={0} cy={-30} r={38} style={F(C.ink)} />
@@ -701,16 +701,26 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
           <stop offset="0.6" style={{ stopColor: C.ink, stopOpacity: 0 }} />
           <stop offset="1" style={{ stopColor: C.ink, stopOpacity: 0.16 }} />
         </radialGradient>
-        <filter id={`${uid}-blur`} x="-30%" y="-80%" width="160%" height="260%">
-          <feGaussianBlur stdDeviation="7" />
-        </filter>
-        <filter id={`${uid}-blurBig`} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="18" />
-        </filter>
-        <filter id={`${uid}-rough`} x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="6" />
-        </filter>
+        <radialGradient id={`${uid}-paper4Mist`}>
+          <stop offset="0" style={{ stopColor: C.paper4, stopOpacity: 0.92 }} />
+          <stop offset="0.55" style={{ stopColor: C.paper4, stopOpacity: 0.45 }} />
+          <stop offset="1" style={{ stopColor: C.paper4, stopOpacity: 0 }} />
+        </radialGradient>
+        <radialGradient id={`${uid}-paper2Mist`}>
+          <stop offset="0" style={{ stopColor: C.paper2, stopOpacity: 0.92 }} />
+          <stop offset="0.6" style={{ stopColor: C.paper2, stopOpacity: 0.48 }} />
+          <stop offset="1" style={{ stopColor: C.paper2, stopOpacity: 0 }} />
+        </radialGradient>
+        <radialGradient id={`${uid}-inkMist`}>
+          <stop offset="0" style={{ stopColor: C.ink, stopOpacity: 0.72 }} />
+          <stop offset="0.6" style={{ stopColor: C.ink, stopOpacity: 0.25 }} />
+          <stop offset="1" style={{ stopColor: C.ink, stopOpacity: 0 }} />
+        </radialGradient>
+        <radialGradient id={`${uid}-vermMist`}>
+          <stop offset="0" style={{ stopColor: C.verm, stopOpacity: 0.72 }} />
+          <stop offset="0.55" style={{ stopColor: C.verm, stopOpacity: 0.24 }} />
+          <stop offset="1" style={{ stopColor: C.verm, stopOpacity: 0 }} />
+        </radialGradient>
       </defs>
 
       {/* paper */}
@@ -718,14 +728,14 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
       <rect width={MAP_W} height={1100} style={{ fill: `url(#${uid}-sky)` }} opacity={0.22} />
 
       {/* distant wash mountains */}
-      <g filter={`url(#${uid}-blurBig)`} opacity={0.38}>
-        <path d="M0 2200 C80 2120 140 2090 220 2150 C300 2060 380 2080 440 2140 L440 2260 L0 2260Z" style={F(C.ink, 0.35)} />
-        <path d="M560 2080 C640 1990 700 2000 760 2050 C820 1990 900 1990 1000 2040 L1000 2140 L560 2140Z" style={F(C.ink, 0.3)} />
-        <path d="M0 1610 C90 1540 160 1560 230 1600 L230 1680 L0 1680Z" style={F(C.ink, 0.3)} />
-        <path d="M800 1460 C860 1400 940 1400 1000 1440 L1000 1520 L800 1520Z" style={F(C.ink, 0.3)} />
-        <path d="M0 1010 C80 940 160 950 220 1000 L220 1080 L0 1080Z" style={F(C.ink, 0.35)} />
-        <path d="M780 860 C850 790 940 800 1000 840 L1000 920 L780 920Z" style={F(C.ink, 0.35)} />
-        <path d="M0 700 C90 630 170 640 230 690 L230 760 L0 760Z" style={F(C.ink, 0.35)} />
+      <g opacity={0.28}>
+        <path d="M0 2200 C80 2120 140 2090 220 2150 C300 2060 380 2080 440 2140 L440 2260 L0 2260Z" style={F(C.ink, 0.3)} />
+        <path d="M560 2080 C640 1990 700 2000 760 2050 C820 1990 900 1990 1000 2040 L1000 2140 L560 2140Z" style={F(C.ink, 0.26)} />
+        <path d="M0 1610 C90 1540 160 1560 230 1600 L230 1680 L0 1680Z" style={F(C.ink, 0.26)} />
+        <path d="M800 1460 C860 1400 940 1400 1000 1440 L1000 1520 L800 1520Z" style={F(C.ink, 0.26)} />
+        <path d="M0 1010 C80 940 160 950 220 1000 L220 1080 L0 1080Z" style={F(C.ink, 0.3)} />
+        <path d="M780 860 C850 790 940 800 1000 840 L1000 920 L780 920Z" style={F(C.ink, 0.3)} />
+        <path d="M0 700 C90 630 170 640 230 690 L230 760 L0 760Z" style={F(C.ink, 0.3)} />
       </g>
 
       {/* crimson eclipse vortex */}
@@ -743,7 +753,7 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
 
       {/* sea and coast */}
       <path d={seaD} style={F(C.paper3, 0.75)} />
-      <path d={smoothPath(COAST)} style={S(C.ink, 3)} filter={`url(#${uid}-rough)`} />
+      <path d={smoothPath(COAST)} style={S(C.ink, 3)} />
       <path d={smoothPath(COAST.map(([x, y]) => [x + 14, y + 4] as Pt))} style={S(C.ink2, 1.4, 0.55, { strokeDasharray: "18 10" })} />
       <g style={S(C.ink2, 1.6, 0.6)}>
         {SCENERY.waves.map((w, i) => (
@@ -752,8 +762,8 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
       </g>
 
       {/* river */}
-      <path d={riverD} style={S(C.ink, 26, 0.5)} filter={`url(#${uid}-rough)`} />
-      <path d={riverD} style={S(C.paper3, 22)} filter={`url(#${uid}-rough)`} />
+      <path d={riverD} style={S(C.ink, 26, 0.5)} />
+      <path d={riverD} style={S(C.paper3, 22)} />
       <path d={riverD} style={S(C.ink, 14, 0.06)} />
       <path d={riverD} style={S(C.ink2, 1.6, 0.55, { strokeDasharray: "7 6 2 30" })} transform="translate(-3 -2)" />
       <path d={riverD} style={S(C.ink2, 1.3, 0.45, { strokeDasharray: "4 34 9 12" })} transform="translate(4 3)" />
@@ -797,9 +807,9 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
       <Cloud x={430} y={655} s={0.7} flip />
 
       {/* mist bands */}
-      <g filter={`url(#${uid}-blur)`}>
+      <g>
         {[2160, 1985, 1790, 1660, 1395, 1235, 1095, 950, 800].map((y, i) => (
-          <ellipse key={y} cx={i % 2 ? 640 : 360} cy={y} rx={300} ry={13} style={F(C.paper4, 0.85)} />
+          <ellipse key={y} cx={i % 2 ? 640 : 360} cy={y} rx={340} ry={22} style={{ fill: `url(#${uid}-paper4Mist)` }} opacity={0.9} />
         ))}
       </g>
 
@@ -844,7 +854,7 @@ const Painting = memo(function Painting({ uid, dim }: { uid: string; dim: string
         const dark = id === "crimson_eclipse_abyss";
         return (
           <g key={id} transform={`translate(${x} ${y})`}>
-            {!dark && <ellipse cx={0} cy={-18} rx={id === "sect" ? 150 : 104} ry={id === "sect" ? 110 : 74} style={F(C.paper2, 0.8)} filter={`url(#${uid}-blurBig)`} />}
+            {!dark && <ellipse cx={0} cy={-18} rx={id === "sect" ? 175 : 124} ry={id === "sect" ? 130 : 92} style={{ fill: `url(#${uid}-paper2Mist)` }} opacity={0.85} />}
             <g opacity={faded ? 0.38 : 1} style={faded ? { filter: "grayscale(1)" } : undefined}>
               {GLYPHS[id]?.(uid)}
             </g>

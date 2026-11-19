@@ -376,9 +376,37 @@ export default function App() {
     return () => window.clearInterval(id);
   }, []);
 
+  const latestGameRef = useRef(game);
+  latestGameRef.current = game;
+  const lastSaveAtRef = useRef(0);
   useEffect(() => {
-    saveState(game);
+    const now = Date.now();
+    const elapsed = now - lastSaveAtRef.current;
+    if (elapsed >= 5000) {
+      lastSaveAtRef.current = now;
+      saveState(game);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      lastSaveAtRef.current = Date.now();
+      saveState(latestGameRef.current);
+    }, Math.max(900, 5000 - elapsed));
+    return () => window.clearTimeout(timer);
   }, [game]);
+
+  useEffect(() => {
+    const flush = () => saveState(latestGameRef.current);
+    const onVis = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVis);
+      flush();
+    };
+  }, []);
 
   // Occasional Spontaneous Living Sect / Inner Court Pulse events (checked every 2 min, 4-minute minimum cooldown, max 1 waiting)
   useEffect(() => {
@@ -3850,7 +3878,7 @@ export default function App() {
 
       <SettingsModal
         isOpen={settingsOpen}
-        serializedSave={JSON.stringify(game)}
+        serializedSave={settingsOpen ? JSON.stringify(game) : ""}
         onClose={() => setSettingsOpen(false)}
         onImportSave={handleImportSave}
         onResetSave={handleResetSave}

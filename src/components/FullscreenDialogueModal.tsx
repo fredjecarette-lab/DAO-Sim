@@ -416,8 +416,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   }
 
   const headerShell =
-    "pressable shrink-0 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.35)] backdrop-blur-[2px] transition-colors";
-  const headerIdle = "border-gold-2/35 bg-[#18191e]/72 text-[#f1eee6]";
+    "pressable shrink-0 items-center justify-center rounded-full border shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-colors";
+  const headerIdle = "border-gold-2/35 bg-[#18191e]/86 text-[#f1eee6]";
   const headerBtn = `${headerShell} ${headerIdle} grid h-11 w-11`;
   const segBtn = (active: boolean, dark: boolean) =>
     `pressable flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold transition-colors ${
@@ -579,7 +579,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           <div
             role="tablist"
             aria-label="Companion conversation view"
-            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#18191e]/72 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-[2px]"
+            className="mt-2 inline-grid grid-cols-2 gap-0.5 rounded-full border border-gold-2/30 bg-[#18191e]/86 p-0.5 shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
           >
             <button
               type="button"

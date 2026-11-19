@@ -1,4 +1,4 @@
-import React, { useId } from "react";
+import React, { memo, useId } from "react";
 import { BUILDINGS } from "../../data/gameData";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../../data/sectBuildings";
@@ -86,15 +86,21 @@ const SCOPED_CSS = `
 }
 `;
 
-/** Brushed ink-wash vignette used as the medallion mask (soft, irregular edge). */
+/** Organic brushed ink-wash medallion mask (pure vector, zero feTurbulence filter cost). */
 function brushMask(seed: number): string {
+  const pts: string[] = [];
+  for (let i = 0; i < 16; i += 1) {
+    const a = (i / 16) * Math.PI * 2;
+    const wobble = Math.sin(a * 3 + seed) * 1.6 + Math.cos(a * 5 - seed * 0.7) * 1.1;
+    const r = 42 + wobble;
+    const x = (50 + Math.cos(a) * r).toFixed(1);
+    const y = (50 + Math.sin(a) * r).toFixed(1);
+    pts.push(`${i === 0 ? "M" : "L"}${x} ${y}`);
+  }
+  const d = `${pts.join(" ")} Z`;
   const svg =
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>` +
-    `<filter id='f' x='-20%' y='-20%' width='140%' height='140%'>` +
-    `<feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='2' seed='${seed}'/>` +
-    `<feDisplacementMap in='SourceGraphic' scale='10'/>` +
-    `<feGaussianBlur stdDeviation='1.8'/></filter>` +
-    `<circle cx='50' cy='50' r='41' fill='black' filter='url(%23f)'/></svg>`;
+    `<path d='${d}' fill='black'/></svg>`;
   return `url("data:image/svg+xml;utf8,${svg.replace(/</g, "%3C").replace(/>/g, "%3E").replace(/'/g, "%27")}")`;
 }
 
@@ -174,7 +180,7 @@ const StardustHalo: React.FC = () => {
   );
 };
 
-export const MountainSectMap: React.FC<MountainSectMapProps> = ({
+export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   sectStyle,
   buildings,
   companions,
@@ -421,6 +427,6 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = ({
       </div>
     </div>
   );
-};
+});
 
 export default MountainSectMap;

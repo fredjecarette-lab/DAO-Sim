@@ -28,6 +28,9 @@ import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/com
 import { nextAuthoredTalk } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
+import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
+import { VENTURES } from "../src/data/patronage/ventures";
+import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -202,6 +205,39 @@ test("re-forging raises rarity step by step, costs what it says, and re-rolls bo
   assert.ok((r.inventoryGear[0].affixes?.length ?? 0) >= 2);
   const broke = { ...s, stones: 0 };
   assert.equal(rerollGear(broke, s.inventoryGear[0].uid), broke, "can't re-forge without the stones");
+});
+
+// ----------------------------------------------------------------------------- patronage
+test("every companion has a venture with three tiers and small, valid bonuses", () => {
+  if (VENTURES.length === 0) return; // content not written yet
+  const ids = new Set(VENTURES.map((v) => v.companionId));
+  for (const c of fresh().companions) assert.ok(ids.has(c.id), `no venture for ${c.id}`);
+  assert.equal(ids.size, VENTURES.length, "duplicate venture");
+  for (const v of VENTURES) {
+    assert.equal(v.tiers.length, 3, `${v.companionId}: tiers`);
+    for (const t of v.tiers) {
+      assert.ok(t.scene.trim() && t.title.trim() && t.effectText.trim(), `${v.companionId}: empty text`);
+      for (const [k, x] of Object.entries(t.effects)) assert.ok((k === "breakBonus" ? x <= 2 : x <= 0.03) && x > 0, `${v.companionId}: ${k}=${x} too big`);
+    }
+  }
+});
+
+test("funding a venture costs stones, needs affection, and adds its bonus", () => {
+  const v = VENTURES[0];
+  if (!v) return;
+  let s: GameState = { ...fresh(), stones: 1e8 };
+  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, recruited: true, affection: 10 } : c)) };
+  assert.equal(fundVenture(s, v.companionId), s, "too little affection");
+  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, affection: 50 } : c)) };
+  const before = collectLifeBonuses(s);
+  for (let i = 0; i < 3; i++) s = fundVenture(s, v.companionId);
+  assert.equal(s.patronage?.[v.companionId], 3);
+  assert.equal(1e8 - s.stones, PATRONAGE_RULES.costs.reduce((a, b) => a + b, 0));
+  assert.equal(fundVenture(s, v.companionId), s, "only three tiers");
+  assert.equal(patronageEffects(s).length, 3);
+  const after = collectLifeBonuses(s);
+  const field = Object.keys(v.tiers[0].effects)[0] as keyof typeof after;
+  assert.ok(((after[field] as number) ?? 0) > ((before[field] as number) ?? 0), `${String(field)} should grow`);
 });
 
 // ----------------------------------------------------------------------------- who's in a scene

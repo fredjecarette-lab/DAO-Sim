@@ -67,3 +67,33 @@ for (let zi = 0; zi < ZONES.length; zi++) {
   perH /= 5;
   console.log(`${zone.name.slice(0, 24).padEnd(25)}| ${pad(need, 18)} | ${pad(perH.toFixed(1), 17)} | ${pad(h(need, perH), 17)}`);
 }
+
+// Late-game sinks: court patronage and re-forging, in hours of income at each late zone.
+import { PATRONAGE_RULES } from "../src/game/patronage";
+import { reforgeCost } from "../src/game/reforge";
+import { createGearInstance } from "../src/data/craftingData";
+import type { GearInstance } from "../src/types/game";
+console.log("\nzone                     | income/h | one patronage (3 tiers) | all 41 ventures | full set Common→Immortal | one re-roll");
+const patronAll = PATRONAGE_RULES.costs.reduce((a, b) => a + b, 0);
+for (let zi = 7; zi < ZONES.length; zi++) {
+  const zone = ZONES[zi];
+  const g = profile(zone.realmIndex);
+  const passive = calculateEconomyRates(g).stonesPerSec * 3600;
+  const p = huntProfile(hunter(zi));
+  const mon = zoneCreatures(zone)[4];
+  const fp = fightPreview(p, mon, monsterStats(zi, mon.rank));
+  const income = passive + fp.killsPerHour * MT.refPower[zi] * MT.stonesPerKill * (1 + mon.rank * 0.1);
+  let set = 0;
+  let one = 0;
+  for (const r of GEAR_LINE_RECIPES.filter((x) => x.line === zi && (!x.style || x.style === "blade"))) {
+    let piece: GearInstance = createGearInstance(r, "Common");
+    for (const to of ["Spirit", "Earth", "Heaven", "Immortal"] as const) {
+      set += reforgeCost(piece, "upgrade").stones;
+      piece = { ...piece, rarity: to };
+    }
+    one = reforgeCost(piece, "reroll").stones;
+  }
+  console.log(
+    `${zone.name.slice(0, 24).padEnd(25)}| ${pad(k(income), 8)} | ${pad(h(patronAll, income), 23)} | ${pad(h(patronAll * 41, income), 15)} | ${pad(h(set, income), 24)} | ${pad(h(one, income), 11)}`
+  );
+}

@@ -9,7 +9,7 @@ import { VENTURES } from "../data/patronage/ventures";
 
 export const PATRONAGE_RULES = {
   /** Spirit Stones for tier 1 / 2 / 3. */
-  costs: [100_000, 500_000, 2_500_000] as const,
+  costs: [60_000, 250_000, 900_000] as const,
   /** She has to trust you with her dream first. */
   minAffection: 40,
   /** Affection gained per tier funded. */

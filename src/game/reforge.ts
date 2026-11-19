@@ -9,9 +9,9 @@ import { MARTIAL_TUNING as MT } from "../data/martial/tuning";
 
 export const REFORGE_TUNING = {
   /** Stones for a re-roll = the piece's value × this. */
-  rerollStones: 8,
+  rerollStones: 1.5,
   /** Stones to raise rarity = value × this × (step number). */
-  upgradeStones: 20,
+  upgradeStones: 2,
   /** Creature material (the piece's own zone) per re-roll / per rarity step. */
   rerollMaterial: 2,
   upgradeMaterial: 6,

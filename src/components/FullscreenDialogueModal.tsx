@@ -90,6 +90,7 @@ const TONE_STYLE: Record<DialogueTone, { label: string; cls: string }> = {
   charm: { label: "Silver Tongue", cls: "border-[#d9b97e] bg-[#f6f3ec] text-[#7c4d08]" },
   villain: { label: "Fated Villain", cls: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" },
   intimate: { label: "Dual Heart", cls: "border-[#c8b5e3] bg-[#efe9f7] text-[#492f75]" },
+  sultry: { label: "Sultry", cls: "border-[#d48b9c] bg-[#faeaee] text-[#7f1833]" },
 };
 
 /**
@@ -137,6 +138,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     setUsedOptionIds([]);
     setLastTurnMoodTone(null);
     setLastTurnFade(false);
+    setSelectedTone("charm");
     setActiveChatTab("chat");
   }, [companion.id, gameState.day]);
 
@@ -345,7 +347,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
   const availableTones: DialogueTone[] =
     companion.gender === "female"
-      ? ["charm", "noble", "villain", "intimate"]
+      ? ["charm", "noble", "villain", "intimate", "sultry"]
       : ["charm", "noble", "villain"];
 
   const getOwnedGiftCount = (key: TailoredGiftKey): number => {
@@ -992,7 +994,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         type="button"
                         role="tab"
                         aria-selected={chatMode === id}
-                        onClick={() => onChangeChatMode(id)}
+                        onClick={() => {
+                          setLastTurnMoodTone(null);
+                          onChangeChatMode(id);
+                        }}
                         className={segBtn(chatMode === id, false)}
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0" />

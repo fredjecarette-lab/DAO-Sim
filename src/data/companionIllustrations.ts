@@ -619,10 +619,15 @@ export function resolveConversationMoodIllustration(
     c.gender === "female" &&
     (isFade ||
       effectiveTone === "intimate" ||
+      effectiveTone === "sultry" ||
       ctx.beatTheme === "covenant" ||
       INTIMATE_CUES.test(combinedText))
   ) {
-    if (isFade || highBond) {
+    if (effectiveTone === "sultry") {
+      targetMood = "candlelight";
+      poseIndex = 4;
+      moodReason = isFade ? "Candlelit Intimacy" : "Sultry Candlelight";
+    } else if (isFade || highBond) {
       targetMood = "candlelight";
       poseIndex = 4;
       moodReason = isFade ? "Candlelit Intimacy" : "Deep Intimate Trust";
@@ -715,7 +720,10 @@ export function resolveConversationMoodIllustration(
   // Determine how far up the pose ladder this companion's bond & moment unlock
   const maxStage =
     c.gender === "female"
-      ? isFade || effectiveTone === "intimate" || (c.affection >= 55 && c.trust >= 45)
+      ? isFade ||
+        effectiveTone === "intimate" ||
+        effectiveTone === "sultry" ||
+        (c.affection >= 55 && c.trust >= 45)
         ? poseCount - 1
         : c.affection >= 35 && c.trust >= 25
         ? Math.min(poseCount - 1, poseCount >= 4 ? 3 : 1)
@@ -724,10 +732,10 @@ export function resolveConversationMoodIllustration(
 
   // Loop smoothly across unlocked poses across conversation turns while escalating spiciness for females
   if (poseCount > 1 && maxStage > 0) {
-    if (isFade && c.gender === "female") {
+    if ((isFade || effectiveTone === "sultry") && c.gender === "female") {
       poseIndex = poseCount - 1;
       targetMood = "candlelight";
-      moodReason = "Candlelit Intimacy";
+      moodReason = isFade ? "Candlelit Intimacy" : "Sultry Candlelight";
     } else if (c.gender === "female" && (effectiveTone === "intimate" || INTIMATE_CUES.test(combinedText)) && maxStage >= 2) {
       const spicyPool =
         maxStage >= 3
@@ -745,7 +753,7 @@ export function resolveConversationMoodIllustration(
   // Align scene backdrop & lighting with the looped pose tier
   if (poseCount === 3 && poseIndex === 2 && c.gender === "female") {
     targetMood = "candlelight";
-    if (!isFade) moodReason = "Candlelit Silk";
+    if (!isFade && effectiveTone !== "sultry") moodReason = "Candlelit Silk";
   } else if (poseIndex >= 4 && c.gender === "female") {
     targetMood = "candlelight";
   } else if (poseIndex === 3) {
@@ -754,7 +762,7 @@ export function resolveConversationMoodIllustration(
     targetMood = "arena";
   } else if (poseIndex === 1) {
     targetMood = "pavilion";
-  } else if (poseIndex === 0 && companionTurns > 0) {
+  } else if (poseIndex === 0 && companionTurns > 0 && effectiveTone !== "sultry" && !isFade) {
     targetMood = "courtyard";
   }
 

@@ -141,6 +141,7 @@ export default function App() {
     handleFocusJob,
     handleStartDrill,
     handleToggleAiFreshProse,
+    handleToggleGatheringAiProse,
     handleImportSave,
     handleSelectPose,
   } = useMiscActions(game, setGame);
@@ -2132,7 +2133,7 @@ export default function App() {
       flags.includes("secret_pavilion_pact") ? flags : [...flags, "secret_pavilion_pact"];
 
     try {
-      if (!game.aiFreshProse) {
+      if (!(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
       const res = await fetch("/api/companion/gathering", {
@@ -2231,7 +2232,7 @@ export default function App() {
     setIsHostingGathering(true);
 
     try {
-      if (!game.aiFreshProse) {
+      if (!(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
       const res = await fetch("/api/companion/gathering", {
@@ -3823,7 +3824,7 @@ export default function App() {
               setChatError(null);
               setActiveChatId(id);
             }}
-            onToggleAiFreshProse={handleToggleAiFreshProse}
+            onToggleAiFreshProse={handleToggleGatheringAiProse}
             onStartGathering={handleStartGathering}
             onAdvanceGathering={handleAdvanceGathering}
             onEndGathering={handleEndGathering}

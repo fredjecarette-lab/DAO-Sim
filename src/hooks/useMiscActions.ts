@@ -60,6 +60,10 @@ export function useMiscActions(
     setGame((prev) => ({ ...prev, aiFreshProse: !prev.aiFreshProse }));
   };
 
+  const handleToggleGatheringAiProse = () => {
+    setGame((prev) => ({ ...prev, gatheringAiProse: !(prev.gatheringAiProse ?? true) }));
+  };
+
   const handleImportSave = (rawJson: string): { ok: boolean; error?: string } => {
     try {
       const parsed = JSON.parse(rawJson);
@@ -88,6 +92,7 @@ export function useMiscActions(
     handleFocusJob,
     handleStartDrill,
     handleToggleAiFreshProse,
+    handleToggleGatheringAiProse,
     handleImportSave,
     handleSelectPose,
   };

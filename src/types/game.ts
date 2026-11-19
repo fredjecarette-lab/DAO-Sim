@@ -52,7 +52,7 @@ export type JumpTarget = TabId | "journal";
 
 export type AlignmentType = "right" | "demon" | "villain" | "neutral";
 
-export type DialogueTone = "noble" | "charm" | "villain" | "intimate";
+export type DialogueTone = "noble" | "charm" | "villain" | "intimate" | "sultry";
 
 export type RomanceStage =
   | "Stranger"
@@ -1189,6 +1189,7 @@ export interface GameState {
   livingEvents: SectPulseEvent[];
   storyFlags: string[];
   aiFreshProse: boolean;
+  gatheringAiProse?: boolean;
   spiritWalkSteps?: number;
   activeWalkEvent?: SpiritWalkEncounter | null;
   tourDismissed?: boolean;

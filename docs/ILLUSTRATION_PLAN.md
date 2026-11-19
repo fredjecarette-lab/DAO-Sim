@@ -36,15 +36,34 @@
 - **`[1]` Fancy (`Pavilion`):** Ornate silk parlor gown, warm lantern/tea/scroll/instrument setting, poised elegance.
 - **`[2]` Flirty / Confident Action (`Sect Craft` / `Flirty`):** Dynamic/alluring pose rooted in her canon lore & `spicyQuirk` — leaning across a ledger or anvil, playing pipa on lap, teasing over steam/wine, smirking with blade/talisman/tails.
 - **`[3]` Bashful / Tender (`Evening Glow` / `Bashful`):** Guard softened in moonlight — loosened outer robe/hairpin, warm blush, caught off-guard shyness or tender vulnerability authentic to her character (e.g., stiff frozen saintess blushing scarlet to her ears; proud warlord pausing mid-spar; quiet scholar missing a flute note).
-- **`[4]` Sexy in Lingerie (`Candlelit Silk`):** Warm amber lantern-light inner chamber wearing a tasteful traditional embroidered silk *dudou* bodice and flowing sheer silk negligee robe (never explicit nudity).
+- **`[4]` Sexy in Lingerie (`Candlelit Silk`):** Authentic, unapologetically sensual adult-romance boudoir lingerie in warm amber candlelight — fitted two-piece embroidered silk & lace *dudou* halter / plunging satin corset-camisole paired with tie-side silk briefs or slit thigh-high silk stockings, **bare midriff, bare shoulders, and bare thighs**, lounging or leaning provocatively on silk bedding/cushions with loose tousled hair, flushed skin, and half-lidded seductive gaze. **STRICTLY NO** full-length dresses, wrapped bathrobes, armor, or teacups/props hiding the body (sheer silk gauze, if present, stays open off the elbows/hips). *(Non-explicit — no exposed genitalia/nipples — so it fits the game's steamy fade-to-black romance tone cleanly.)*
 
-> **CRITICAL Ordering Fix When Upgrading 3-Pose & 2-Pose Women:**  
-> Most 3-pose women currently have `[0: Base, 1: Fancy/Pavilion, 2: Lingerie]`, and `lengshuang` has `[0: Base, 1: Lingerie]`. When adding **Flirty (`[2]`)** and **Bashful (`[3]`)**, move their existing Lingerie portrait to **index `[4]`** so `[0, 1, 2, 3, 4]` escalates properly in conversations!
+> **CRITICAL Ordering & Spice Audit Notes:**  
+> 1. **Ordering:** Most 3-pose women currently have `[0: Base, 1: Fancy/Pavilion, 2: Lingerie]`, and `lengshuang` has `[0: Base, 1: Lingerie]`. When adding **Flirty (`[2]`)** and **Bashful (`[3]`)**, move Lingerie to **index `[4]`** so `[0, 1, 2, 3, 4]` escalates properly in conversations!  
+> 2. **PG-13 Lingerie Replacement Queue:** Several earlier `"lingerie"` portraits (e.g. `lengshuang_lingerie_alt2`, `yunxi_lingerie_alt2`, `linyue_candlelight_alt4`, `qingxue_candlelight_alt4`, `zhaolinyu_lingerie_alt2` — which look like floor-length gowns or covered bathrobes holding teacups/fans) should be **upgraded/replaced** using the new Sensual Boudoir Lingerie template once all 31 women hit 5/5!
 
 ### Male Pose Structure (`[0..2]`)
 - **`[0]` Normal (`Courtyard`):** Signature daily robe/armor.
 - **`[1]` Off-Duty (`Pavilion`):** Tavern/courtyard wine, Go board, tactical fan, herbal folio, quiet brotherhood.
 - **`[2]` Martial (`Martial Poise`):** Drawn sword/spear/halberd/shield/star-array in battle stance.
+
+### Style, Proportions & Visual Reference Sheet (`/public/assets/aistudio/`)
+**Rendering Style Lock (Keep Existing Drawn Art Style):** Keep the **exact hand-drawn / painted *xianxia guofeng* ink-and-mineral illustration style** of our existing companion portraits (refined semi-realistic ink linework, painterly silk shading, atmospheric brush lighting — **NEVER** switch to glossy 3D CGI!).  
+**What to Integrate from the 9 Samples:** Borrow **ONLY** their **confident hourglass proportions** (tapered waist, full bust, bare midriff/collarbone, shapely hips & legs), **alluring poses**, **sultry/teasing sexiness**, and **fitted/revealing silk & gold-filigree outfit or lingerie cuts**, rendered seamlessly in our painted *guofeng* draw style:
+
+| Reference File (`public/assets/aistudio/...`) | Role in Prompting | Poses, Proportions & Clothing Cuts to Borrow (Render in our Drawn *Guofeng* Style; DO NOT copy 3D CG shading, face, or elf ears) |
+|---|---|---|
+| `IMG_5bacdf33-6351-4dae-83e2-025c3fc73611_173756c5.jpg` | **`[0]` Normal / `[1]` Fancy** *(Bold / Demoness / Crimson)* | Fitted crimson-and-gold filigree bodice, plunging neckline, dramatic hip-high side slit revealing bare upper thigh, flowing waist ribbons & confident curvy stance. |
+| `images__3__f76412f5.jpeg` | **`[0]` Normal / `[1]` Fancy** *(Righteous / Ice / Mist)* | Ethereal pale-blue sheer-sleeve dress with plunging lace bodice, translucent waist drape, dual hip-high leg slits showing shapely legs & strapped sandals. |
+| `images__4__643acc21.jpeg` | **`[2]` Flirty** *(Arms-Raised S-Curve)* | Playful S-curve silhouette with both arms lifted behind head, wind-swept hair, plunging silver-white chiffon bodice, cinched waist & full curves. |
+| `IMG_57817633-4b20-4d35-97d9-8bdfe7387c46_3295e70b.jpg` | **`[2]` Flirty** *(Off-Shoulder Lean)* | Off-shoulder sheer frost-silk sleeve slipping down bare arm, deep neckline, parted thigh-slit skirt leaning lightly against stone ledge, coy over-shoulder glance. |
+| `wang-liang-1_2b6508b8.jpg` | **`[2]` Flirty / `[1]` Fancy** *(Painterly Chamber)* | Leaning languidly across lacquered parlor seat amid drifting petals & scrolls, crimson-gold fitted bodice & high-slit leg reveal, warm inviting smile. |
+| `images__7__b3e95ec6.jpeg` | **`[4]` Sexy Lingerie / `[2]` Flirty** *(Kneeling Boudoir)* | Kneeling forward on crimson brocade bedding with hands pressed softly down, open teal-blue sheer silk outer sleeves parting off shoulders, deep plunging crimson-gold bustier & bare thighs with intense smoldering gaze. |
+| `IMG_56aed257-b28c-459b-bceb-19b19c4579d5_0c4e6868.jpg` | **`[4]` Sexy Lingerie** *(White & Gold Silk)* | Sculpted ivory-and-gold filigree balconette bra, sheer low-slung hip scarf exposing bare waist & navel, ornate bracers, white thigh-high silk stockings with gold garter trim. |
+| `IMG_e4d8a014-844a-46cc-b7f1-906b6a1bb143_d06a678b.jpg` | **`[4]` Sexy Lingerie** *(Crimson & Gold Filigree)* | Gold-sculpted crimson filigree two-piece lingerie, low-cut waist chain & hip-slit silk loin-drape revealing full toned midriff, sheer shoulder capelet. |
+| `images__8__a568e116.jpeg` | **`[4]` Sexy Lingerie** *(Emerald & Gold)* | Dark-emerald & gold filigree two-piece corset-bra and matching low-cut briefs, bare waist/navel/hips, sheer trailing silk drape & glowing qi aura. |
+
+> **Reference-Passing Workflow:** When generating alternates or upgrades, attach **(1)** her existing base portrait *(lock her drawn/painted guofeng art style, ink linework, face, eyes, hair, scars, canon age)* **+** **(2)** one matching reference from the table above *(for pose, curvy hourglass body shape, sexiness, and revealing silk/lingerie outfit cut)*, and explicitly instruct: *"Match Reference 1's exact hand-drawn xianxia ink-and-mineral painted art style, face, hair, human ears, and canon age; use Reference 2 strictly as a pose, curvy hourglass body-proportion, and silk/lingerie clothing-cut guide (do NOT switch to 3D CGI)."*
 
 ---
 
@@ -144,11 +163,19 @@ All new portraits MUST preserve the character's base likeness (pass base portrai
 
 ## 5. Locked-In Prompt Templates
 
-### Track A — Companion Portraits (`3:4`, Pass Reference Base Portrait)
+### Track A1 — Companion Portraits (`3:4`, Pass Reference Base + Pose/Outfit Ref)
 ```text
-Classical xianxia guofeng digital ink-and-mineral character portrait, 3:4 vertical framing, waist-up. Keep the exact same face, eyes, hair ornaments, and canon age/maturity from the reference portrait. Refined semi-realistic ink linework and painterly silk textures, atmospheric lighting, no text, no seals, no modern elements.
+Classical xianxia guofeng digital ink-and-mineral painted character illustration, 3:4 vertical framing (thigh-up / three-quarter body). Keep the EXACT hand-drawn painterly ink-line and mineral-silk illustration style, face, eye color, hair color, beauty marks/scars, human ears, and canon age/maturity from Reference 1 (no 3D CGI render). Use Reference 2 strictly as a guide for the alluring pose, curvy hourglass body proportions (narrow waist, full bust, shapely hips/legs), and fitted silk tailoring with ornate gold filigree, plunging neckline, and high side slits. Atmospheric lighting, no text, no seals, no modern elements.
 Character & Age: <Name, canon age/maturity cues, signature props>
-Pose & Mood (<Normal | Fancy | Flirty | Bashful | Candlelit Lingerie>): <Exact wardrobe & expression brief>
+Pose & Mood (<Normal | Fancy | Flirty | Bashful>): <Exact wardrobe & expression brief>
+```
+
+### Track A2 — Pose `[4]` Sensual Boudoir Lingerie (`3:4`, Pass Reference Base + Lingerie Ref)
+```text
+Classical xianxia guofeng digital ink-and-mineral painted boudoir character illustration, 3:4 vertical framing (thigh-up / reclining or seated three-quarter body). Keep the EXACT hand-drawn painterly ink-line and mineral-silk illustration style, face, eye color, hair color, scars/beauty marks, human ears, and canon adult age from Reference 1 (no 3D CGI render). Use Reference 2 strictly for the seductive two-piece filigree lingerie cut, alluring pose, and curvy hourglass proportions.
+Wardrobe: Unmistakably seductive two-piece embroidered silk & sculpted gold-filigree xianxia lingerie — a low-cut filigree balconette / halter dudou bra paired with matching low-slung filigree briefs/hip-chain and thigh-high silk stockings with gold garters, leaving bare collarbone, bare shoulders, full bare midriff/navel, and bare thighs/hips clearly visible (optional sheer translucent gauze scarf pushed completely open off the elbows/hips, NEVER a full gown, bathrobe, or covered skirt).
+Pose & Lighting: Reclining or leaning provocatively across plush silk cushions on a carved bedstead in warm golden candlelight, tousled hair spilling over bare shoulders, flushed cheeks, parted crimson lips, half-lidded sultry gaze directly at the viewer. No teacups, fans, or props hiding her figure; non-explicit tasteful glamour. No text, no seals.
+Character & Age: <Name, canon adult age/maturity, signature color palette>
 ```
 
 ### Track B1 — Items, Gear, Pets & Crops (`1:1` Rice Paper *Gongbi*)
@@ -158,10 +185,11 @@ Fine-brush Chinese gongbi ink-and-watercolor illustration centered cleanly on wa
 Subject: <Name & description from docs/ART_GUIDE.md>
 ```
 
-### Track B2 — Hunting-Grounds Creatures (`1:1` Left-Facing *Shuimo* Cutout)
+### Track B2 — Hunting-Grounds Creatures (`1:1` Left-Facing *Gongbi* Cutout)
+*Matches the crisp fine-ink outlines & mineral-watercolor washes of `item_spirit_sword_1794996998520.jpg` & `item_jade_lotus_1794996992006.jpg`, isolated cleanly for `HuntStage.tsx`.*
 ```text
-Song-dynasty Chinese shuimo ink-wash and fine-brush gongbi creature illustration isolated on a pure plain white background (for clean transparent cutout), facing LEFT in three-quarter or side profile toward the left edge, feet or base grounded toward lower center. Layered charcoal-grey dry-brush strokes and translucent ink washes with sparse vermilion (#b4322a) eyes or embers and gold-leaf (#c9a227) highlights, eerie noble xianxia mood, dramatic silhouette readable at 70px. No text, no seals, no frame, no scenery background.
-Subject: <Creature name & lore from docs/ART_GUIDE.md>
+Fine-brush Chinese gongbi ink-and-mineral-watercolor xianxia creature illustration isolated cleanly on a pure plain white background (for transparent cutout), matching the crisp dark ink linework, luminous translucent mineral color washes, subtle qi wisps, burnished gold (#c9a227) highlights, and vermilion (#b4322a) or jade (#3f7d63) accents of our existing herb and spirit-sword art. Facing LEFT in three-quarter or side profile toward the left edge, feet or base grounded toward lower center, dramatic clear silhouette readable at 70px. No background scenery, no paper texture, no text, no seals, no frame, no 3D render.
+Subject: <Creature name, kind & lore from docs/ART_GUIDE.md>
 ```
 
 ---

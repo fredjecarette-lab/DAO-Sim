@@ -174,6 +174,29 @@ The player selected a guided prebaked option.
         ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (requires 7+ Hearts and Personal Quest Ch. III)—tease him that deeper intimacy must still wait.`
         : `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — FULL DEVOTION EARNED): You are deeply in love and devoted. Passionate kisses and sensual fade-to-black intimacy behind crimson silk curtains are welcome (never explicit pornography).`;
 
+      const validIncomingTones = new Set(["noble", "charm", "villain", "intimate", "sultry"]);
+      const normalizedTone = validIncomingTones.has(String(tone)) ? String(tone) : "charm";
+      const effectiveChatTone =
+        isMale && (normalizedTone === "intimate" || normalizedTone === "sultry")
+          ? "charm"
+          : normalizedTone;
+
+      const sultryDirective =
+        !guidedBeat && !isMale && effectiveChatTone === "sultry"
+          ? `\n4b. SULTRY AI CHAT TONE ACTIVE:
+- The player deliberately chose the "Sultry" tone. Favor evocative, romantic, sensory, and flirtatiously suggestive Xianxia prose—lingering gazes, hushed breaths, warm skin, trailing fingertips, loosened silk robes, candlelit closeness, and smoldering romantic tension tailored to ${companion.name}'s personality, maturity, and spicy quirk.
+- Keep it tastefully adult and atmospheric (sensual allure and suggestive tension, never crude or graphically explicit anatomy).
+- Still honor her Romance Stage boundary above: if guarded/early bond, let her feel the intoxicating pull—flustered, breathless, or playfully parrying the heat while making him earn more; if kisses or devotion are unlocked, let her lean boldly into the desire and candlelit intimacy.`
+          : "";
+
+      const followUpToneRule = guidedBeat
+        ? ""
+        : !isMale && effectiveChatTone === "sultry"
+        ? `\n7. For "followUpChoices", provide 3 distinct player follow-up replies using valid tones ("charm", "noble", "villain", "intimate", "sultry"), and make 1-2 of them use tone "sultry" with evocative, romantic, flirtatiously suggestive lines.`
+        : !isMale
+        ? `\n7. For "followUpChoices", provide 3 distinct player follow-up replies using valid tones ("charm", "noble", "villain", "intimate", "sultry").`
+        : `\n7. For "followUpChoices", provide 3 distinct player follow-up replies using valid tones ("charm", "noble", "villain").`;
+
       const systemInstruction = `${dynamicGuide}
 
 World & Player Context:
@@ -185,7 +208,7 @@ World & Player Context:
 - Active Story Flags: ${storyFlagsText}
 - Day: ${gameState?.day ?? 1} | Alignment Path: ${gameState?.alignmentLabel ?? "Uncharted Novice"}
 - Righteous Score: ${gameState?.righteous ?? 0} | Heavenly Demon Score: ${gameState?.demon ?? 0}
-- Dialogue Tone Selected by Player: ${tone ?? "charm"}
+- Dialogue Tone Selected by Player: ${effectiveChatTone}
 - Relationship Stats with Player:
   Stage: ${companion.romanceStage ?? "Acquaintance"} (${hearts}/10 Hearts · Personal Quest Chapter ${questStage}/5)${companion.formalRank ? ` · Crowned Harem Rank: ${companion.formalRank}` : ""}${isFavorite ? " · CROWNED FAVORITE CONSORT OF THE INNER COURT" : ""}
   ${!isMale && favoriteCompanionName && !isFavorite ? `Current Crowned Favorite Consort: ${favoriteCompanionName} (you may feel pride, sisterly alliance, or competitive envy toward her)` : ""}
@@ -200,9 +223,9 @@ Instructions:
 1. Stay completely in character inside a mature, atmospheric Xianxia intrigue & harem romance story set in Cloudpeak Sect and the Nine Provinces.
 2. ${intimacyBoundaryRule}
 3. Never express romantic feelings toward any other male character—female companions are strictly loyal to the protagonist alone.
-4. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.
+4. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.${sultryDirective}
 5. Provide a 1-sentence unspoken "innerThought".
-6. Score very subtle relationship shifts ONLY within tight slow-burn guardrails: affectionDelta (-2..+2), trustDelta (-2..+2), aweDelta (-1..+2), jealousyDelta (-2..+2), corruptionDelta (-2..+2).`;
+6. Score very subtle relationship shifts ONLY within tight slow-burn guardrails: affectionDelta (-2..+2), trustDelta (-2..+2), aweDelta (-1..+2), jealousyDelta (-2..+2), corruptionDelta (-2..+2).${followUpToneRule}`;
 
       const formattedHistory = Array.isArray(history)
         ? history
@@ -269,7 +292,9 @@ Instructions:
 
       const parsed = JSON.parse((response.text ?? "{}").trim());
 
-      const validTones = new Set(["noble", "charm", "villain", "intimate"]);
+      const validTones = new Set(
+        isMale ? ["noble", "charm", "villain"] : ["noble", "charm", "villain", "intimate", "sultry"]
+      );
       const followUpChoices = Array.isArray(parsed.followUpChoices)
         ? parsed.followUpChoices.slice(0, 3).map((ch: Record<string, unknown>) => ({
             tone: validTones.has(String(ch.tone)) ? String(ch.tone) : "charm",

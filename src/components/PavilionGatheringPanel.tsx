@@ -62,6 +62,7 @@ const TONE_BADGE: Record<DialogueTone, { label: string; style: string }> = {
   charm: { label: "Charm", style: "border-[#d9b97e] bg-[#f6f3ec] text-[#7c4d08]" },
   villain: { label: "Villain", style: "border-[#deb1b7] bg-[#fae9ec] text-[#851c29]" },
   intimate: { label: "Intimate", style: "border-[#c8b5e3] bg-[#efe9f7] text-[#492f75]" },
+  sultry: { label: "Sultry", style: "border-[#d48b9c] bg-[#faeaee] text-[#7f1833]" },
 };
 
 export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
@@ -311,8 +312,8 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           <button
             type="button"
             onClick={onToggleAiFreshProse}
-            aria-pressed={gameState.aiFreshProse}
-            title="When ON, AI freshly re-voices your guided prebaked gathering beats"
+            aria-pressed={gameState.gatheringAiProse ?? true}
+            title="When ON, AI dynamically writes multi-guest gathering scenes and reactions"
             className={cx(
               "pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-1 text-[12px] font-semibold"
             )}
@@ -320,11 +321,13 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             <span
               className={cx(
                 "inline-flex h-8 items-center gap-1.5 rounded-full border px-3",
-                gameState.aiFreshProse ? "border-[#593b8b] bg-[#593b8b] text-white" : "border-ink/25 bg-paper-4/60 text-ink-2"
+                (gameState.gatheringAiProse ?? true)
+                  ? "border-[#593b8b] bg-[#593b8b] text-white"
+                  : "border-ink/25 bg-paper-4/60 text-ink-2"
               )}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              {gameState.aiFreshProse ? "AI prose on" : "Prebaked"}
+              {(gameState.gatheringAiProse ?? true) ? "AI prose on" : "Prebaked"}
             </span>
           </button>
           <button
@@ -413,7 +416,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
       <Panel>
         <ScrollHeader
           title="Your move"
-          meta={gameState.aiFreshProse ? "AI varies reactions" : "Prebaked canon"}
+          meta={(gameState.gatheringAiProse ?? true) ? "AI varies reactions" : "Prebaked canon"}
         />
         <div className="space-y-1.5">
           {guidedChoices.map((opt: DialogueOption, idx: number) => {

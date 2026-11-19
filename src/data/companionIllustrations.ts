@@ -29,7 +29,8 @@ export interface PivotalSceneData {
     | "kiss"
     | "tryst"
     | "elevation"
-    | "verdict";
+    | "verdict"
+    | "joint";
   title: string;
   subtitle: string;
   backdropUrl: string;
@@ -39,6 +40,10 @@ export interface PivotalSceneData {
   companionName?: string;
   companionPortrait?: string;
   companionFilter?: string;
+  secondCompanionId?: string;
+  secondCompanionName?: string;
+  secondCompanionPortrait?: string;
+  secondCompanionFilter?: string;
   protagonistPortrait?: string;
   protagonistFilter?: string;
   protagonistName?: string;
@@ -62,13 +67,15 @@ export const SCENE_BACKDROPS = {
 export const MILESTONE_SCENE_CGS = {
   lanternTerrace: "/src/assets/images/ms_lantern_terrace_1794996034684.jpg",
   moonlitKiss: "/src/assets/images/ms_moonlit_kiss_1794996034554.jpg",
-  crimsonCanopy: "/src/assets/images/ms_crimson_canopy_1794996035816.jpg",
-  imperialConcubine: "/src/assets/images/ms_imperial_concubine_1794996036810.jpg",
+  crimsonCanopy: "/src/assets/images/ms_crimson_canopy_1795077239853.jpg",
+  imperialConcubine: "/src/assets/images/ms_imperial_concubine_1795077240489.jpg",
   daoPartner: "/src/assets/images/ms_dao_partner_1794996037687.jpg",
-  corruptedDevotee: "/src/assets/images/ms_corrupted_devotee_1794996037205.jpg",
-  bridalDawn: "/src/assets/images/ms_bridal_dawn_1794996038147.jpg",
+  corruptedDevotee: "/src/assets/images/ms_corrupted_devotee_1795077241095.jpg",
+  bridalDawn: "/src/assets/images/ms_bridal_dawn_1795077240796.jpg",
   brotherTavernSpar: "/src/assets/images/ms_brother_tavern_spar_1794996039409.jpg",
   brotherBloodPact: "/src/assets/images/ms_brother_blood_pact_1794996038611.jpg",
+  jointCandlelight: "/src/assets/images/ms_joint_candlelight_1795077240193.jpg",
+  jointLotusBath: "/src/assets/images/ms_joint_lotus_bath_1795077240796.jpg",
 } as const;
 
 export interface ArtGalleryPlate {
@@ -133,6 +140,18 @@ export const MILESTONE_CG_GALLERY: ArtGalleryPlate[] = [
     subtitle: "Sworn Brotherhood · Sovereign War Oath",
     imageUrl: MILESTONE_SCENE_CGS.brotherBloodPact,
   },
+  {
+    id: "cg_joint_candlelight",
+    title: "Candlelit Silk Pavilion (Three-Way)",
+    subtitle: "Inner Court · Shared Chamber Tryst",
+    imageUrl: MILESTONE_SCENE_CGS.jointCandlelight,
+  },
+  {
+    id: "cg_joint_lotus_bath",
+    title: "Lotus-Petal Hot Spring (Three-Way)",
+    subtitle: "Inner Court · Moonlit Bathhouse Night",
+    imageUrl: MILESTONE_SCENE_CGS.jointLotusBath,
+  },
 ];
 
 export const SCENE_BACKDROP_GALLERY: ArtGalleryPlate[] = [
@@ -194,9 +213,14 @@ export const COMPANION_LOOK_LABELS = [
   "Candlelit Silk",
 ] as const;
 
-export function getCompanionLookLabel(index: number, total: number): string {
+export function getCompanionLookLabel(index: number, total: number, gender?: "female" | "male"): string {
   if (total <= 1) return "Portrait";
   if (total === 2) return index === 0 ? "Courtyard" : "Pavilion";
+  if (total === 3) {
+    if (index === 0) return "Courtyard";
+    if (index === 1) return "Pavilion";
+    return gender === "male" ? "Martial Poise" : "Candlelit Silk";
+  }
   return COMPANION_LOOK_LABELS[index % COMPANION_LOOK_LABELS.length] ?? `Look ${index + 1}`;
 }
 
@@ -328,54 +352,105 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
   sutang: [
     "/src/assets/images/char_sutang_base_1794906497247.webp",
     "/src/assets/images/char_sutang_alt1_1794906632438.webp",
+    "/src/assets/images/sutang_lingerie_alt2_1795077240003.jpg",
   ],
   yunxi: [
     "/src/assets/images/char_yunxi_base_1794906499492.webp",
     "/src/assets/images/char_yunxi_alt1_1794906634168.webp",
+    "/src/assets/images/yunxi_lingerie_alt2_1795077956723.jpg",
   ],
   chilian: [
     "/src/assets/images/char_chilian_base_1794906497864.webp",
     "/src/assets/images/char_chilian_alt1_1794906634554.webp",
+    "/src/assets/images/chilian_lingerie_alt2_1795077240123.jpg",
   ],
   huaqing: [
     "/src/assets/images/char_huaqing_mature_1795075694013.jpg",
     "/src/assets/images/char_huaqing_base_1794906406923.webp",
+    "/src/assets/images/huaqing_lingerie_alt2_1795077956666.jpg",
   ],
   xinglan: [
     "/src/assets/images/char_xinglan_base_1794906495925.webp",
     "/src/assets/images/char_xinglan_alt1_1794906637550.webp",
+    "/src/assets/images/xinglan_lingerie_alt2_1795077956106.jpg",
   ],
   chiyue: [
     "/src/assets/images/char_chiyue_mature_1795075694743.jpg",
     "/src/assets/images/char_chiyue_alt1_1794906638184.webp",
+    "/src/assets/images/chiyue_lingerie_alt2_1795077955684.jpg",
   ],
   mingyue: [
     "/src/assets/images/char_mingyue_pipa_1794843147043.webp",
     "/src/assets/images/char_mingyue_alt1_1794906638935.webp",
+    "/src/assets/images/mingyue_lingerie_alt2_1795077242425.jpg",
   ],
   huaqian: [
     "/src/assets/images/char_huaqian_assassin_1794843149017.webp",
     "/src/assets/images/char_huaqian_alt1_1794906642234.webp",
+    "/src/assets/images/huaqian_lingerie_alt2_1795077242118.jpg",
   ],
   zhaolinyu: [
     "/src/assets/images/char_zhaolinyu_heiress_1794843147891.webp",
     "/src/assets/images/char_zhaolinyu_alt1_1794906881039.webp",
+    "/src/assets/images/zhaolinyu_lingerie_alt2_1795077956659.jpg",
   ],
   liuqing: [
     "/src/assets/images/char_liuqing_courtesan_1794843149745.webp",
     "/src/assets/images/char_liuqing_alt1_1794906881562.webp",
+    "/src/assets/images/liuqing_lingerie_alt2_1795077956049.jpg",
   ],
   fengzhi: [
     "/src/assets/images/char_fengzhi_princess_1794843150016.webp",
     "/src/assets/images/char_fengzhi_alt1_1794906883078.webp",
+    "/src/assets/images/fengzhi_lingerie_alt2_1795077955200.jpg",
   ],
   yaoling: [
     "/src/assets/images/char_yaoling_herbfairy_1794843152426.webp",
     "/src/assets/images/char_yaoling_alt1_1794906882943.webp",
+    "/src/assets/images/yaoling_lingerie_alt2_1795077955504.jpg",
   ],
   xuanji: [
     "/src/assets/images/char_xuanji_matron_1794843149640.webp",
     "/src/assets/images/char_xuanji_alt1_1794906885662.webp",
+    "/src/assets/images/xuanji_lingerie_alt2_1795077956379.jpg",
+  ],
+  xiuyin: [
+    "/src/assets/images/char_xiuyin_flute_1794843152350.webp",
+    "/src/assets/images/xiuyin_pavilion_alt1_1795077999659.jpg",
+    "/src/assets/images/xiuyin_lingerie_alt2_1795078006244.jpg",
+  ],
+  qinshuang: [
+    "/src/assets/images/char_qinshuang_thunder_1794843151889.webp",
+    "/src/assets/images/qinshuang_pavilion_alt1_1795078006632.jpg",
+    "/src/assets/images/qinshuang_lingerie_alt2_1795078007947.jpg",
+  ],
+  yingxue: [
+    "/src/assets/images/char_yingxue_ranger_1794843151059.webp",
+    "/src/assets/images/yingxue_pavilion_alt1_1795078006672.jpg",
+  ],
+  duguxue: [
+    "/src/assets/images/char_duguxue_woman_1794843248970.webp",
+    "/src/assets/images/duguxue_pavilion_alt1_1795078008059.jpg",
+    "/src/assets/images/duguxue_lingerie_alt2_1795078007268.jpg",
+  ],
+  yanming: [
+    "/src/assets/images/char_yanming_mature_1795076763928.jpg",
+    "/src/assets/images/yanming_pavilion_alt1_1795078007044.jpg",
+    "/src/assets/images/yanming_lingerie_alt2_1795078007150.jpg",
+  ],
+  lengshuang: [
+    "/src/assets/images/char_lengshuang_queen_1794843153139.webp",
+    "/src/assets/images/lengshuang_lingerie_alt2_1795078046164.jpg",
+  ],
+  meiying: [
+    "/src/assets/images/char_meiying_fox_1794843250799.webp",
+    "/src/assets/images/meiying_pavilion_alt1_1795078044342.jpg",
+    "/src/assets/images/meiying_lingerie_alt2_1795078044647.jpg",
+  ],
+  shuyao: [
+    "/src/assets/images/char_shuyao_ghost_1794843251126.webp",
+    "/src/assets/images/shuyao_pavilion_alt1_1795078044470.jpg",
+    "/src/assets/images/shuyao_lingerie_alt2_1795078046112.jpg",
   ],
 };
 
@@ -634,8 +709,56 @@ export function resolveConversationMoodIllustration(
     }
   }
 
-  const variant = variants.find((v) => v.mood === targetMood) ?? variants[0];
   const poseCount = getCompanionPoseCount(c.id);
+  const companionTurns = messages.filter((m) => m.role === "companion").length;
+
+  // Determine how far up the pose ladder this companion's bond & moment unlock
+  const maxStage =
+    c.gender === "female"
+      ? isFade || effectiveTone === "intimate" || (c.affection >= 55 && c.trust >= 45)
+        ? poseCount - 1
+        : c.affection >= 35 && c.trust >= 25
+        ? Math.min(poseCount - 1, poseCount >= 4 ? 3 : 1)
+        : Math.min(poseCount - 1, 1)
+      : poseCount - 1;
+
+  // Loop smoothly across unlocked poses across conversation turns while escalating spiciness for females
+  if (poseCount > 1 && maxStage > 0) {
+    if (isFade && c.gender === "female") {
+      poseIndex = poseCount - 1;
+      targetMood = "candlelight";
+      moodReason = "Candlelit Intimacy";
+    } else if (c.gender === "female" && (effectiveTone === "intimate" || INTIMATE_CUES.test(combinedText)) && maxStage >= 2) {
+      const spicyPool =
+        maxStage >= 3
+          ? [maxStage, maxStage - 1, Math.max(0, maxStage - 2)]
+          : [maxStage, Math.max(0, maxStage - 1)];
+      poseIndex = spicyPool[companionTurns % spicyPool.length];
+    } else {
+      const clampedBase = Math.max(0, Math.min(maxStage, poseIndex));
+      poseIndex = (clampedBase + companionTurns) % (maxStage + 1);
+    }
+  } else {
+    poseIndex = Math.max(0, Math.min(poseCount - 1, poseIndex));
+  }
+
+  // Align scene backdrop & lighting with the looped pose tier
+  if (poseCount === 3 && poseIndex === 2 && c.gender === "female") {
+    targetMood = "candlelight";
+    if (!isFade) moodReason = "Candlelit Silk";
+  } else if (poseIndex >= 4 && c.gender === "female") {
+    targetMood = "candlelight";
+  } else if (poseIndex === 3) {
+    targetMood = c.affection >= 70 ? "candlelight" : "pavilion";
+  } else if (poseIndex === 2) {
+    targetMood = "arena";
+  } else if (poseIndex === 1) {
+    targetMood = "pavilion";
+  } else if (poseIndex === 0 && companionTurns > 0) {
+    targetMood = "courtyard";
+  }
+
+  const variant = variants.find((v) => v.mood === targetMood) ?? variants[0];
   const resolvedUrl = getCompanionArtByStage(c, poseIndex);
   const clampedIdx = Math.max(0, Math.min(poseCount - 1, poseIndex));
 
@@ -643,7 +766,7 @@ export function resolveConversationMoodIllustration(
     ...variant,
     portraitUrl: resolvedUrl,
     lookIndex: clampedIdx,
-    lookLabel: getCompanionLookLabel(clampedIdx, poseCount),
+    lookLabel: getCompanionLookLabel(clampedIdx, poseCount, c.gender),
     moodReason,
   };
 }

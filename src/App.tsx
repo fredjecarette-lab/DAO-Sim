@@ -164,7 +164,46 @@ export default function App() {
     handleAdvancePairArc,
     handleToggleFavoriteCompanion,
     handleGiftTailoredItem,
-  } = useCompanionActions(game, setGame);
+  } = useCompanionActions(game, setGame, {
+    onJointSceneResolved: ({ event, choice, actor, target }) => {
+      const sceneSample = `${event.title} ${choice.sceneText ?? ""}`;
+      const isBathOrWater = /\b(bath|spring|steam|petals|boat|river|water|pool)\b/i.test(sceneSample);
+      const statParts: string[] = [];
+      if (choice.actorAff || choice.targetAff) {
+        statParts.push(`+${choice.actorAff ?? choice.targetAff} Affection`);
+      }
+      if (choice.actorTrust || choice.targetTrust) {
+        statParts.push(`+${choice.actorTrust ?? choice.targetTrust} Trust`);
+      }
+
+      setPivotalScene({
+        id: `joint_${event.id}_${Date.now()}`,
+        kind: "joint",
+        title: event.title,
+        subtitle: `${actor.name} & ${target.name} · Shared Night`,
+        backdropUrl: isBathOrWater
+          ? MILESTONE_SCENE_CGS.jointLotusBath
+          : MILESTONE_SCENE_CGS.jointCandlelight,
+        isFullEventCg: true,
+        sceneBadge: isBathOrWater
+          ? "Lotus-Petal Hot Spring"
+          : "Candlelit Silk Pavilion",
+        companionId: actor.id,
+        companionName: actor.name,
+        companionPortrait: getCompanionArtByStage(actor, 4),
+        secondCompanionId: target.id,
+        secondCompanionName: target.name,
+        secondCompanionPortrait: getCompanionArtByStage(target, 4),
+        protagonistPortrait: protagonistPortraitUrl,
+        protagonistFilter: economy.costume.portraitFilter,
+        protagonistName: game.protagonist.name,
+        narrative: choice.sceneText ?? choice.outcomeText,
+        statLine: statParts.length > 0 ? statParts.join(" · ") : choice.outcomeText,
+        sealText: "Shared Night",
+        isFadeToBlack: Boolean(choice.isFadeToBlack ?? true),
+      });
+    },
+  });
   const [currentTab, setCurrentTab] = useState<TabId>("cultivate");
   const prevMainTabRef = useRef<TabId>(currentTab);
   useLayoutEffect(() => {

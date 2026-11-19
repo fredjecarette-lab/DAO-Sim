@@ -12,6 +12,7 @@ import {
 import { ChatMessage, CropKey, SectPulseChoice, SectPulseEvent } from "../types/game";
 import type { Companion, InterRomanceLink, ResourceKey } from "../types/game";
 import { PAIR_ARCS } from "../data/companions";
+import { addMendProgress } from "../game/consequences";
 import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
@@ -391,7 +392,7 @@ export function useCompanionActions(
         nextHerbs[herbKey] = Math.max(0, (nextHerbs[herbKey] ?? 0) - 1);
       }
 
-      return {
+      const base = {
         ...prev,
         pills: nextPills,
         herbs: nextHerbs,
@@ -427,6 +428,8 @@ export function useCompanionActions(
           `Gifted ${itemDef.name} to ${target.name} (${result.tasteLabel}: +${affGain} ${affLabel}, +${result.trustGain} Trust · ${usedToday + 1}/${DAILY_GIFT_LIMIT} gifts today).`
         ),
       };
+      // A strained bond: gifts help win her back (one she loves counts more).
+      return addMendProgress(base, companionId, result.tasteLabel.includes("Loved") ? "lovedGift" : "gift");
     });
   };
 

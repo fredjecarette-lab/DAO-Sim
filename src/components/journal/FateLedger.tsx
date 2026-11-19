@@ -56,7 +56,7 @@ export const CourtReactions: React.FC<{ game: GameState; onDismiss: () => void; 
                 <Prose text={x.line} className="mt-0.5" />
                 {x.strain && (
                   <button type="button" className="mt-1 text-[11.5px] font-bold text-vermilion underline underline-offset-2" onClick={() => onOpenCompanion?.(c.id)}>
-                    Strained — talk to her to make amends
+                    Strained — win her back over the coming days
                   </button>
                 )}
               </div>

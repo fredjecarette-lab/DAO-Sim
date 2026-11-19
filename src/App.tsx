@@ -56,7 +56,7 @@ import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
 import { loadCompanionTalks } from "./data/companions";
 import { useMartialActions } from "./hooks/useMartialActions";
-import { applyChoiceConsequence, mendBond } from "./game/consequences";
+import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -2220,6 +2220,8 @@ export default function App() {
       game.gathering?.invitedIds.includes(c.id)
     );
     const occasion = game.gathering.occasion;
+    // Strained guests: a shared evening helps win them back.
+    invited.filter((c) => c.strained).forEach((c) => setGame((prev) => addMendProgress(prev, c.id, "gathering")));
     const isCurtainTurn = occasion === "tryst" || Boolean(option.isFadeToBlack);
     setGatheringError(null);
     setIsHostingGathering(true);
@@ -2325,6 +2327,8 @@ export default function App() {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || isSendingChat) return;
     if (!checkOptionRequirements(option.req, comp, game).met) return;
+    // A strained bond: talking with her each day helps win her back.
+    if (comp.strained) setGame((prev) => addMendProgress(prev, companionId, "talk"));
 
     const rawDeltas = option.deltas ?? {};
     const isFemale = comp.gender === "female";

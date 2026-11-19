@@ -29,7 +29,10 @@ export function applyChoiceConsequence(state: GameState, flag: string | undefine
       return {
         ...comp,
         affection: clamp(comp.affection + r.affection),
-        strained: r.strain && r.affection < 0 ? { flag, line: r.line, since: now } : comp.strained,
+        strained:
+          r.strain && r.affection < 0
+            ? { flag, line: r.line, since: now, progress: 0, need: mendNeed(r.affection) }
+            : comp.strained,
       };
     }),
     lastReactions: { flag, at: now, reactions },
@@ -60,10 +63,73 @@ export function mendSceneFor(companion: Companion) {
   );
 }
 
-/** Make amends: the strain lifts (every option mends it). */
+// ----------------------------------------------------------------------------- mending (always possible)
+
+/** Winning her back takes a few days of attention: gifts, daily talks, a gathering. */
+export const MEND_TUNING = {
+  /** Points needed: base + per point of affection the choice cost. */
+  baseNeed: 60,
+  needPerAffection: 8,
+  /** Gifts: up to 2 count per day; a gift she loves counts more. */
+  giftsPerDay: 2,
+  gift: 14,
+  lovedGift: 22,
+  /** One heartfelt conversation per day. */
+  talk: 18,
+  /** Bringing her to a Pavilion gathering (once per day). */
+  gathering: 16,
+};
+
+export function mendNeed(affectionDelta: number): number {
+  return MEND_TUNING.baseNeed + Math.abs(Math.min(0, affectionDelta)) * MEND_TUNING.needPerAffection;
+}
+
+export type MendSource = "gift" | "lovedGift" | "talk" | "gathering";
+
+/** Count an act of attention toward mending (respects the daily limits). */
+export function addMendProgress(state: GameState, companionId: string, source: MendSource): GameState {
+  const comp = state.companions.find((c) => c.id === companionId);
+  const s = comp?.strained;
+  if (!comp || !s) return state;
+  const fresh = s.day !== state.day;
+  let giftsToday = fresh ? 0 : s.giftsToday ?? 0;
+  let talkedToday = fresh ? false : Boolean(s.talkedToday);
+  let gatheredToday = fresh ? false : Boolean(s.gatheredToday);
+  let gain = 0;
+  if ((source === "gift" || source === "lovedGift") && giftsToday < MEND_TUNING.giftsPerDay) {
+    gain = source === "lovedGift" ? MEND_TUNING.lovedGift : MEND_TUNING.gift;
+    giftsToday += 1;
+  } else if (source === "talk" && !talkedToday) {
+    gain = MEND_TUNING.talk;
+    talkedToday = true;
+  } else if (source === "gathering" && !gatheredToday) {
+    gain = MEND_TUNING.gathering;
+    gatheredToday = true;
+  }
+  if (gain === 0) return state;
+  const need = s.need ?? MEND_TUNING.baseNeed;
+  const progress = Math.min(need, (s.progress ?? 0) + gain);
+  return {
+    ...state,
+    companions: state.companions.map((c) =>
+      c.id === companionId ? { ...c, strained: { ...s, day: state.day, giftsToday, talkedToday, gatheredToday, progress, need } } : c
+    ),
+    log:
+      progress >= need && (s.progress ?? 0) < need
+        ? [`Day ${state.day}: ${comp.name} is ready to talk it through. Make amends on her page.`, ...state.log].slice(0, 30)
+        : state.log,
+  };
+}
+
+export function mendReady(c: Companion): boolean {
+  const s = c.strained;
+  return Boolean(s && (s.progress ?? 0) >= (s.need ?? MEND_TUNING.baseNeed));
+}
+
+/** The reconciliation scene (once the mending bar is full): the strain lifts. */
 export function mendBond(state: GameState, companionId: string, optionIndex: number): GameState {
   const comp = state.companions.find((c) => c.id === companionId);
-  if (!comp?.strained) return state;
+  if (!comp?.strained || !mendReady(comp)) return state;
   const scene = mendSceneFor(comp);
   const opt = scene.options[optionIndex] ?? scene.options[0];
   return {

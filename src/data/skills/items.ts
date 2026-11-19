@@ -71,6 +71,45 @@ export const NEW_RESOURCE_DEFS: Partial<Record<ResourceKey, NewDef>> = {
   qilin_horn: { name: "Qilin Horn", category: "Monster", tier: 6, color: "#b0832b", glyph: "麟", desc: "The auspicious horn of a highland qilin.", uses: "Gear, tempering, acupoints" },
   dragon_bone: { name: "Ancient Dragon Bone", category: "Monster", tier: 8, color: "#e3d6b8", glyph: "骨", desc: "Bone from the graveyard where true dragons go to die.", uses: "Gear, talismans, tempering, acupoints" },
   beast_egg: { name: "Spirit Beast Egg", category: "Treasure", tier: 6, color: "#d8c08a", glyph: "卵", desc: "Rare find: a spirit beast egg, warm to the touch; something inside stirs.", uses: "Purifying an Earth root, offerings, merchants" },
+
+  // --- Gathering tiers 8-13: one new material per skill for each realm from Void Tribulation on ---
+  // Mining
+  nether_silver: { name: "Nether Silver", category: "Ore", tier: 6, color: "#6f6a86", glyph: "銀", desc: "Silver that grows like frost in the dark below the Velvet Abyss. It never tarnishes, only deepens.", uses: "Abyss gear line, Nether Silver tools, tempering" },
+  storm_iron: { name: "Storm Iron", category: "Ore", tier: 6, color: "#4b5d7a", glyph: "霆", desc: "Iron from a crag the rocs strike nightly. Hammer it and it answers with a spark.", uses: "Roc Peaks gear line, tempering" },
+  skystone: { name: "Cloud-Sea Skystone", category: "Ore", tier: 7, color: "#b9c6d3", glyph: "霄", desc: "Pale reef-stone that floats on cloud. Lighter than wood, harder than jade.", uses: "Skystone tools, talismans, tempering" },
+  astral_gold: { name: "Starfall Astral Gold", category: "Ore", tier: 7, color: "#c9a64a", glyph: "金", desc: "Cold gold from the craters of fallen stars. It glows faintly when no one is looking.", uses: "Starfall gear line, talismans" },
+  profound_iron: { name: "Nine-Heavens Profound Iron", category: "Ore", tier: 8, color: "#2f3138", glyph: "玄", desc: "Black iron that once anchored a pagoda to the earth. A thumb-sized lump weighs as much as a man.", uses: "Profound Iron tools, tempering" },
+  origin_stone: { name: "Unwritten Origin Stone", category: "Ore", tier: 8, color: "#d8d2c4", glyph: "源", desc: "Raw stone from where the Heavenly Script stops. Nothing has been decided about it yet.", uses: "Unwritten gear line, Origin tools" },
+  // Woodcutting
+  nether_cypress: { name: "Nether Cypress", category: "Timber", tier: 6, color: "#3e3a4f", glyph: "柏", desc: "Cypress that grows downward toward an absent sky. Its smoke hides the living from the dead.", uses: "Nether Silver tools, talismans" },
+  storm_pine: { name: "Storm Pine Heartwood", category: "Timber", tier: 6, color: "#6b6a4a", glyph: "松", desc: "Pine heartwood ringed with lightning scars, one for every storm it outlived.", uses: "Talismans, cooking smoke" },
+  cloudwood: { name: "Floating Cloudwood", category: "Timber", tier: 7, color: "#dfe3e8", glyph: "雲", desc: "Timber from groves that root in drifting cloud. It weighs less than its own shadow.", uses: "Cloud Sea gear line, Skystone tools" },
+  moon_osmanthus: { name: "Moon Osmanthus Bough", category: "Timber", tier: 7, color: "#d9b85c", glyph: "桂", desc: "A bough of the osmanthus planted to scent the moon. Its golden blossoms flavour wine and ink alike.", uses: "Cooking, talismans" },
+  fusang_wood: { name: "Fusang Sunwood", category: "Timber", tier: 8, color: "#c4561e", glyph: "扶", desc: "Wood from the tree where the ten suns rested. Warm at midnight, hot at noon.", uses: "Relic Ruins gear line, Profound Iron tools" },
+  jianmu_wood: { name: "Jianmu Ladder-Wood", category: "Timber", tier: 8, color: "#5a7a3a", glyph: "建", desc: "Wood from the ladder-tree the gods climbed between worlds. It still points up.", uses: "Origin tools, talismans" },
+  // Herb Foraging
+  dreamshade: { name: "Velvet Dreamshade", category: "Herb", tier: 6, color: "#7a4f8e", glyph: "夢", desc: "A violet leaf that shows each forager a different garden. Bitter, and full of visions.", uses: "Pills, cooking, talismans" },
+  thunder_moss: { name: "Thunder Moss", category: "Herb", tier: 6, color: "#5f7d4a", glyph: "苔", desc: "Moss that grows only where lightning has struck twice. It tingles on the tongue.", uses: "Pills, cooking" },
+  cloud_fern: { name: "Cloud-Sea Fern", category: "Herb", tier: 7, color: "#9cc7b4", glyph: "蕨", desc: "A fern rooted in cloud that drinks the dew of heaven. Crisp, cool, faintly sweet.", uses: "Cooking, pills" },
+  star_grass: { name: "Seven-Star Grass", category: "Herb", tier: 7, color: "#8fa0d8", glyph: "斗", desc: "Each blade holds seven pale stars at its tip. Alchemists grind them; scribes mix them into ink.", uses: "Pills, talismans, cooking" },
+  nine_leaf_grass: { name: "Nine-Leaf Immortal Grass", category: "Herb", tier: 8, color: "#3f9a5a", glyph: "九", desc: "An immortal's herb gone wild in a ruined garden. One leaf for each heaven.", uses: "Pills, cooking" },
+  blank_blossom: { name: "Unwritten Blossom", category: "Herb", tier: 8, color: "#f1ede4", glyph: "白", desc: "A flower with no colour yet. Whatever you brew or write with it becomes a little more true.", uses: "Pills, talismans, cooking" },
+  // Spirit Fishing
+  lanternfish: { name: "Abyss Lanternfish", category: "Fish", tier: 6, color: "#4a5a8a", glyph: "燈", desc: "A small black fish with a light on its brow. It swims up to meet the hook.", uses: "Cooking" },
+  storm_salmon: { name: "Storm-Leap Salmon", category: "Fish", tier: 6, color: "#c06e5a", glyph: "鮭", desc: "A salmon that leaps waterfalls through lightning and comes down shining.", uses: "Cooking" },
+  cloud_jelly: { name: "Cloud-Sea Jellyfish", category: "Fish", tier: 7, color: "#cfdbe8", glyph: "蜇", desc: "A drifting jelly of cloud and Qi. Sliced thin, it is the Upper Realm's favourite cold dish.", uses: "Cooking" },
+  star_carp: { name: "Heavenly River Star Carp", category: "Fish", tier: 7, color: "#6c7fc4", glyph: "辰", desc: "A carp from the river of stars. Its scales map a constellation no two alike.", uses: "Cooking" },
+  kun_fry: { name: "Kun Fry", category: "Fish", tier: 8, color: "#2e4a6a", glyph: "鯤", desc: "A fish of the Northern Dark. Given ten thousand years it would rise as a Peng and darken the sky.", uses: "Cooking, pills" },
+  ink_koi: { name: "Unwritten Ink Koi", category: "Fish", tier: 8, color: "#1f1c24", glyph: "墨", desc: "A koi of living ink that swam out of a half-written page. It leaves words where it passes.", uses: "Cooking, talismans" },
+  // Beast Hunting
+  nether_hide: { name: "Nether Panther Hide", category: "Monster", tier: 6, color: "#2d2633", glyph: "豹", desc: "Hide of a shadow panther. Hold it up and your hand vanishes.", uses: "Talismans, tempering" },
+  kui_hide: { name: "Thunder Kui Hide", category: "Monster", tier: 6, color: "#5a5f6e", glyph: "夔", desc: "Hide of the one-legged Kui. Stretched on a drum, it can be heard five hundred li away.", uses: "Talismans, tempering" },
+  cloud_ambergris: { name: "Cloud-Whale Ambergris", category: "Treasure", tier: 6, color: "#c8b48a", glyph: "涎", desc: "What the cloud whales leave behind. Its smoke steadies the hand and clears the mind.", uses: "Pills, talismans" },
+  astral_horn: { name: "Constellation Beast Horn", category: "Monster", tier: 7, color: "#7b86c8", glyph: "宿", desc: "A horn shed by a beast that stepped down from the star charts.", uses: "Tempering" },
+  pixiu_claw: { name: "Pixiu Treasure-Claw", category: "Monster", tier: 8, color: "#b8953a", glyph: "貔", desc: "A claw of the beast that eats gold and gives nothing back. Fortune clings to it.", uses: "Talismans, tempering" },
+  hundun_heart: { name: "Hundun Heart", category: "Monster", tier: 8, color: "#4a3a5a", glyph: "沌", desc: "The heart of a faceless chaos beast. It beats in no rhythm anyone has written.", uses: "Pills, tempering" },
+  thunder_haunch: { name: "Thunder-Beast Haunch", category: "Meat", tier: 6, color: "#8a4a3a", glyph: "膀", desc: "Dense meat that crackles on the grill. Hunters say it makes the arm stronger for a day.", uses: "Cooking" },
+  celestial_venison: { name: "Celestial Venison", category: "Meat", tier: 7, color: "#b06a5a", glyph: "鹿", desc: "Meat of a star-born beast, rich enough to feed an immortal's banquet.", uses: "Cooking" },
 };
 
 export const NEW_RESOURCES: Partial<Record<ResourceKey, ResourceDef>> = Object.fromEntries(

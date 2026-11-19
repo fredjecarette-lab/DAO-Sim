@@ -4,13 +4,14 @@
 
 import type { ResourceKey } from "../../types/game";
 import type { ConsumableEffect } from "../../types/skills";
+import { NODE_TIER_LEVELS, NODE_TIER_XP_PER_SEC } from "./nodes";
 
 // --- Crafting XP rule -------------------------------------------------------------
 
 /** Gathering XP per second at each node tier (from nodes.ts pacing). Crafting pays a bit more
  *  because it also needs materials. */
-const GATHER_XP_PER_SEC = [2, 3.05, 4.3, 5.6, 7, 9.2, 11.4, 13.9];
-const TIER_LEVELS = [1, 10, 20, 30, 40, 55, 70, 85];
+const GATHER_XP_PER_SEC = NODE_TIER_XP_PER_SEC;
+const TIER_LEVELS = NODE_TIER_LEVELS;
 export const CRAFT_XP_FACTOR = 1.2;
 
 /** XP for a crafting job of `seconds` that needs `level`: matches gathering pace at that level. */
@@ -107,7 +108,7 @@ export const TEMPER_TUNING = {
   perTierSec: 12,
 };
 
-export const TEMPERING_SESSIONS: TemperingDef[] = [
+const TEMPERING_LIST: TemperingDef[] = [
   { id: "hide_scrub", name: "Beast-Hide Scrub", reqLevel: 1, tier: 0, materials: { beast_hide: 2, copper_ore: 1 }, stones: 4, desc: "Rough hide and copper filings scour the skin raw. Everyone starts here." },
   { id: "iron_sand_bath", name: "Cold-Iron Sand Bath", reqLevel: 8, tier: 1, materials: { cold_iron: 2, runic_sand: 1 }, stones: 10, desc: "Buried to the neck in freezing cold-iron sand until the bones stop shaking." },
   { id: "core_infusion", name: "Beast Core Infusion", reqLevel: 15, tier: 1, materials: { beast_core: 2, dew_grass: 2 }, stones: 16, desc: "Crushed beast cores and morning dew soaked into the meridians." },
@@ -116,8 +117,22 @@ export const TEMPERING_SESSIONS: TemperingDef[] = [
   { id: "cinnabar_baptism", name: "Cinnabar Fire Baptism", reqLevel: 45, tier: 3, materials: { cinnabar_ore: 3, flame_lily: 1 }, stones: 80, desc: "Walk through cinnabar flame without flinching." },
   { id: "qilin_marrow", name: "Qilin Horn Marrow Wash", reqLevel: 60, tier: 4, materials: { qilin_horn: 1, heaven_jade: 2 }, stones: 140, desc: "Qilin horn and heaven jade wash the marrow clean of mortal dross." },
   { id: "void_pressure", name: "Void-Pressure Trial", reqLevel: 75, tier: 5, materials: { void_essence: 2, demon_core: 2 }, stones: 240, desc: "Endure the crushing weight of the void while fiend cores burn." },
+  // Gathering tiers 8-13: hides and ores of the high realms, bound with hunting-ground spoils.
+  { id: "nether_needles", name: "Nether-Silver Needle Rite", reqLevel: 56, tier: 6, materials: { nether_silver: 2, nether_hide: 1, abyssal_silk: 1 },
+    stones: 520, desc: "Silver needles threaded with abyssal silk, pressed into every acupoint while the panther hide drinks the pain." },
+  { id: "kui_drum_trial", name: "Thunder-Kui Drum Trial", reqLevel: 64, tier: 6, materials: { kui_hide: 2, storm_iron: 2, storm_talon: 1 },
+    stones: 700, desc: "Stand inside the war drum while it is beaten. Each boom hammers storm iron into the bone." },
+  { id: "skystone_burial", name: "Skystone Burial", reqLevel: 72, tier: 7, materials: { skystone: 3, cloud_ambergris: 1, cloudsea_scale: 1 },
+    stones: 950, desc: "Buried under floating stone on the cloud sea, you learn to weigh nothing and bear everything." },
+  { id: "astral_horn_steeping", name: "Constellation Horn Steeping", reqLevel: 80, tier: 7, materials: { astral_horn: 2, profound_iron: 2, fallen_star_core: 1 },
+    stones: 1300, desc: "Steep in star-horn broth over a profound-iron cauldron until your bones hold a constellation." },
   { id: "dragon_bone_forging", name: "Dragon-Bone Body Forging", reqLevel: 90, tier: 6, materials: { dragon_bone: 2, chaos_ore: 1 }, stones: 400, desc: "Reforge your skeleton on a true dragon's bones." },
+  { id: "hundun_rebirth", name: "Hundun Heart Rebirth", reqLevel: 92, tier: 8, materials: { hundun_heart: 1, pixiu_claw: 1, pagoda_relic_shard: 1, script_ash: 1 },
+    stones: 1800, desc: "Swallow the faceless beast's heartbeat and let it unmake you, then write yourself back stronger." },
 ];
+
+/** Tempering sessions in unlock order. */
+export const TEMPERING_SESSIONS: TemperingDef[] = [...TEMPERING_LIST].sort((a, b) => a.reqLevel - b.reqLevel);
 
 export function temperingDurationSec(d: TemperingDef): number {
   return TEMPER_TUNING.baseSec + TEMPER_TUNING.perTierSec * d.tier;

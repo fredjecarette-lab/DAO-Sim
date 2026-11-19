@@ -25,10 +25,23 @@ const SLOT_SHAPE: Record<EquipSlot, { power: number; atk?: number; def?: number;
 const STYLE_NOUN: Record<CombatStyle, string> = { blade: "Sword", flyingsword: "Flying Sword", spellcraft: "Talisman Brush" };
 const STYLE_TAG: Record<CombatStyle, string> = { blade: "sword", flyingsword: "sword", spellcraft: "jade" };
 
-/** A second material per zone (ore / timber / treasure of that tier). */
-const SECONDARY: ResourceKey[] = [
-  "copper_ore", "spirit_bamboo", "cold_iron", "ironwood", "spirit_crystal", "starsteel", "cinnabar_ore",
-  "heaven_jade", "void_essence", "roc_feather", "moon_pearl", "chaos_ore", "dragon_bone", "world_tree_bark",
+/** A second material per zone: gathered at the location tier of the same realm (see skills/nodes.ts),
+ *  so each line needs that zone's monster spoils plus that tier's mining, woodcutting or hunting. */
+export const SECONDARY: ResourceKey[] = [
+  "copper_ore", // tier 0 mining
+  "ironwood", // tier 1 woodcutting
+  "spirit_crystal", // tier 2 mining
+  "dragon_scale", // tier 3 hunting
+  "cinnabar_ore", // tier 4 mining
+  "heaven_jade", // tier 5 mining
+  "wutong_wood", // tier 6 woodcutting
+  "dragon_bone", // tier 7 hunting
+  "nether_silver", // tier 8 mining
+  "storm_iron", // tier 9 mining
+  "cloudwood", // tier 10 woodcutting
+  "astral_gold", // tier 11 mining
+  "fusang_wood", // tier 12 woodcutting
+  "origin_stone", // tier 13 mining
 ];
 /** Forging level needed for each zone's line, and the Artifact Forge hall level. */
 export const LINE_FORGING_LEVEL = [1, 7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91];

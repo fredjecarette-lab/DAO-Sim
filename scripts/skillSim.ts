@@ -45,6 +45,25 @@ function equipBestTool(g: GameState, skill: GatheringSkillId): GameState {
   };
 }
 
+// Gathering tiers need the matching realm, so the player breaks through at the idle pace
+// measured by realmRun below (realm r is reached after filling realms 0..r-1).
+const REALM_AT: number[] = (() => {
+  const out = [0];
+  let sum = 0;
+  realmRun(true, false).forEach((s) => {
+    sum += s;
+    out.push(sum);
+  });
+  return out;
+})();
+function realmAt(sec: number): number {
+  let r = 0;
+  REALM_AT.forEach((s, i) => {
+    if (sec >= s) r = i;
+  });
+  return Math.min(REALMS.length - 1, r);
+}
+
 // ---------------------------------------------------------------------------------------
 console.log("=== XP curve (total XP to reach level) ===");
 console.log([2, 5, 10, 20, 30, 40, 50, 70, 85, 99].map((l) => `Lv${l}: ${XP_TABLE[l].toLocaleString()}`).join(" · "));
@@ -65,6 +84,7 @@ function levelRun(skill: GatheringSkillId, mode: Mode, hours: number) {
     const every = mode === "idle" ? 7200 : 600;
     if (t >= checkIn) {
       checkIn += every;
+      g = { ...g, realmIndex: realmAt(t) };
       const n = bestNode(g, skill);
       if (n && gatherNodeId(g.activeTask) !== n.id) g = startGathering(g, n.id) ?? g;
       if (mode === "active") g = equipBestTool(g, skill);
@@ -78,7 +98,7 @@ function levelRun(skill: GatheringSkillId, mode: Mode, hours: number) {
     }
     t += STEP;
     const lvl = levelForXp(g.skillXp[skill]);
-    for (const L of [2, 5, 10, 15, 20, 25, 30, 40]) if (lvl >= L && reached[L] === undefined) reached[L] = t;
+    for (const L of [2, 5, 7, 10, 14, 15, 20, 21, 25, 28, 30, 40]) if (lvl >= L && reached[L] === undefined) reached[L] = t;
   }
   return { reached, final: levelForXp(g.skillXp[skill]), med: levelForXp(g.skillXp.meditation), stones: Math.round(g.stones) };
 }
@@ -122,6 +142,7 @@ function unlockLevels(skill: IdleSkillId): Set<number> {
   let t = 0;
   while (t < 3 * 3600) {
     const skill = order[Math.floor(t / 1200) % order.length];
+    if (g.realmIndex !== realmAt(t)) g = { ...g, realmIndex: realmAt(t) };
     const n = bestNode(g, skill);
     if (gatherNodeId(g.activeTask) !== n.id) g = startGathering(g, n.id) ?? g;
     now += 5000;

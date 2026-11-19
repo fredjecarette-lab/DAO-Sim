@@ -9,7 +9,7 @@ import {
   generateSectPulseEvent,
   trimChatHistory,
 } from "../data/gameData";
-import { ChatMessage, CropKey, SectPulseChoice } from "../types/game";
+import { ChatMessage, CropKey, SectPulseChoice, SectPulseEvent } from "../types/game";
 import type { Companion, InterRomanceLink, ResourceKey } from "../types/game";
 import { PAIR_ARCS } from "../data/companions";
 import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
@@ -18,11 +18,20 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress } from "../game/engine";
 
+export interface UseCompanionActionsOptions {
+  onJointSceneResolved?: (payload: {
+    event: SectPulseEvent;
+    choice: SectPulseChoice;
+    actor: Companion;
+    target: Companion;
+  }) => void;
+}
+
 export function useCompanionActions(
   game: GameState,
-  setGame: Dispatch<SetStateAction<GameState>>
+  setGame: Dispatch<SetStateAction<GameState>>,
+  options?: UseCompanionActionsOptions
 ) {
-  void game;
   const handleUseIncense = (companionId: string) => {
     setGame((prev) => {
       if ((prev.pills.lotusIncense ?? 0) <= 0) return prev;
@@ -121,6 +130,14 @@ export function useCompanionActions(
   };
 
   const handleResolvePulse = (eventId: string, choice: SectPulseChoice) => {
+    const currentEvent = game.livingEvents.find((e) => e.id === eventId);
+    const currentActor = currentEvent
+      ? game.companions.find((x) => x.id === currentEvent.actorId)
+      : undefined;
+    const currentTarget = currentEvent
+      ? game.companions.find((x) => x.id === currentEvent.targetId)
+      : undefined;
+
     sound.harvest();
     setGame((prev) => {
       const ev = prev.livingEvents.find((e) => e.id === eventId);
@@ -187,6 +204,22 @@ export function useCompanionActions(
         log: appendLog(prev.log, prev.day, `${ev.title}: ${choice.outcomeText}`),
       };
     });
+
+    if (
+      currentEvent &&
+      !currentEvent.resolved &&
+      currentEvent.sceneKey?.startsWith("joint_") &&
+      choice.sceneText &&
+      currentActor &&
+      currentTarget
+    ) {
+      options?.onJointSceneResolved?.({
+        event: currentEvent,
+        choice,
+        actor: currentActor,
+        target: currentTarget,
+      });
+    }
   };
 
   /** Entwined Fates: take a choice in the current step of a two-companion questline. */

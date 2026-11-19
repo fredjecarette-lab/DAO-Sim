@@ -36,10 +36,21 @@ const PivotalSceneBody: React.FC<{
   setShowPortraits: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ scene, open, onClose, showPortraits, setShowPortraits }) => {
   const isEventCg = Boolean(scene.isFullEventCg);
-  const hasPortraits = Boolean(scene.protagonistPortrait || scene.companionPortrait);
+  const hasPortraits = Boolean(
+    scene.protagonistPortrait || scene.companionPortrait || scene.secondCompanionPortrait
+  );
+  const hasThreePortraits = Boolean(
+    scene.protagonistPortrait && scene.companionPortrait && scene.secondCompanionPortrait
+  );
 
   const KindIcon =
-    scene.kind === "tryst" ? Moon : scene.kind === "kiss" ? Heart : scene.kind === "elevation" ? Crown : Sparkles;
+    scene.kind === "tryst" || scene.kind === "joint"
+      ? Moon
+      : scene.kind === "kiss"
+      ? Heart
+      : scene.kind === "elevation"
+      ? Crown
+      : Sparkles;
 
   return (
     <ParchmentDialog
@@ -78,7 +89,7 @@ const PivotalSceneBody: React.FC<{
             }
           />
 
-          {/* Dual Character Illustrated Composition */}
+          {/* Dual or Triple Character Illustrated Composition */}
           {showPortraits && hasPortraits && (
             <div
               className={`absolute inset-0 flex items-end ${
@@ -91,7 +102,9 @@ const PivotalSceneBody: React.FC<{
                 <div
                   className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
                     isEventCg
-                      ? "h-28 w-20 opacity-95 sm:h-40 sm:w-28"
+                      ? hasThreePortraits
+                        ? "h-24 w-[4.25rem] opacity-95 sm:h-36 sm:w-24"
+                        : "h-28 w-20 opacity-95 sm:h-40 sm:w-28"
                       : "h-52 w-36 sm:h-68 sm:w-48"
                   }`}
                 >
@@ -111,27 +124,59 @@ const PivotalSceneBody: React.FC<{
                 </div>
               )}
 
-              {scene.companionPortrait && (
-                <div
-                  className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
-                    isEventCg
-                      ? "h-32 w-24 sm:h-44 sm:w-32"
-                      : "h-56 w-40 sm:h-72 sm:w-52"
-                  }`}
-                >
-                  <DaoImg
-                    src={scene.companionPortrait}
-                    alt={scene.companionName ?? "Companion"}
-                    className="h-full w-full object-cover object-top"
-                    style={
-                      scene.companionFilter
-                        ? { filter: scene.companionFilter }
-                        : undefined
-                    }
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14100d]/90 to-transparent px-1.5 py-1 text-center text-[10px] font-semibold text-[#f5d58c] sm:text-[11px]">
-                    {scene.companionName}
-                  </div>
+              {(scene.companionPortrait || scene.secondCompanionPortrait) && (
+                <div className="flex items-end gap-2 sm:gap-2.5">
+                  {scene.companionPortrait && (
+                    <div
+                      className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
+                        isEventCg
+                          ? hasThreePortraits
+                            ? "h-28 w-20 sm:h-40 sm:w-28"
+                            : "h-32 w-24 sm:h-44 sm:w-32"
+                          : "h-56 w-40 sm:h-72 sm:w-52"
+                      }`}
+                    >
+                      <DaoImg
+                        src={scene.companionPortrait}
+                        alt={scene.companionName ?? "Companion"}
+                        className="h-full w-full object-cover object-top"
+                        style={
+                          scene.companionFilter
+                            ? { filter: scene.companionFilter }
+                            : undefined
+                        }
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14100d]/90 to-transparent px-1.5 py-1 text-center text-[10px] font-semibold text-[#f5d58c] sm:text-[11px]">
+                        {scene.companionName}
+                      </div>
+                    </div>
+                  )}
+
+                  {scene.secondCompanionPortrait && (
+                    <div
+                      className={`relative overflow-hidden rounded-t-xl border-2 border-gold-2 bg-[#17181d] shadow-2xl ${
+                        isEventCg
+                          ? hasThreePortraits
+                            ? "h-28 w-20 sm:h-40 sm:w-28"
+                            : "h-32 w-24 sm:h-44 sm:w-32"
+                          : "h-56 w-40 sm:h-72 sm:w-52"
+                      }`}
+                    >
+                      <DaoImg
+                        src={scene.secondCompanionPortrait}
+                        alt={scene.secondCompanionName ?? "Companion"}
+                        className="h-full w-full object-cover object-top"
+                        style={
+                          scene.secondCompanionFilter
+                            ? { filter: scene.secondCompanionFilter }
+                            : undefined
+                        }
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14100d]/90 to-transparent px-1.5 py-1 text-center text-[10px] font-semibold text-[#f5d58c] sm:text-[11px]">
+                        {scene.secondCompanionName}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

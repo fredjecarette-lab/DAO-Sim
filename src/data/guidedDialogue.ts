@@ -9,7 +9,10 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { COMPANION_TALKS, ECHO_ARRIVALS, REACH_OUTS, getCompanionPack } from "./companions";
+import { COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
+import { missingCostars } from "./companions/costars";
+import { DOMAIN_COURTS_A } from "./domains/courtsA";
+import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
 
@@ -85,12 +88,82 @@ export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = 
   },
 };
 
+/** Short display names for companion ids, used to turn raw flags into readable labels. */
+const FLAG_COMPANION_NAMES: Record<string, string> = {
+  linyue: "Lin Yue", sutang: "Su Tang", qingxue: "Su Qingxue", waner: "Ye Wan'er", luchen: "Lu Chen",
+  hanfeng: "Han Feng", yunxi: "Yun Xi", shenlian: "Shen Lian", ruoxi: "Bai Ruoxi", mingyue: "Ming Yue",
+  huaqian: "Hua Qian", xiewuyou: "Xie Wuyou", chilian: "Chi Lian", qingcheng: "Gu Qingcheng",
+  zhaolinyu: "Zhao Linyu", liuqing: "Liu Qing", baizhan: "Bai Zhan", fengzhi: "Feng Zhi", yaoling: "Yao Ling",
+  xiuyin: "Xiu Yin", guwen: "Gu Wen", xuanji: "Xuan Ji", qinshuang: "Qin Shuang", yingxue: "Ying Xue",
+  yanfeiyan: "Yan Feiyan", lengshuang: "Leng Shuang", duguxue: "Dugu Xue", yanming: "Yan Ming",
+  tieshan: "Tie Shan", fengling: "Feng Ling", meiying: "Mei Ying", shuyao: "Shu Yao", yanluo: "Yan Luo",
+  yemo: "Ye Mo", shenyi: "Shen Yi", qingmo: "Qing Mo", lingxiao: "Ling Xiao", moqing: "Mo Qing",
+  huaqing: "Hua Qing", xinglan: "Xing Lan", chiyue: "Chi Yue",
+};
+
+const FLAG_SMALL_WORDS = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "for", "with", "by", "as", "from"]);
+
+/** "anchor_broken" → "Anchor Broken"; companion ids inside a flag become their names. */
+function titleCaseFlagWords(words: string[]): string {
+  return words
+    .filter(Boolean)
+    .map((w, i) => FLAG_COMPANION_NAMES[w] ?? (i > 0 && FLAG_SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
+
+/** Flags set by pair-arc choices → the arc's title; petition flags → the petition's title. Built once. */
+let FLAG_SOURCE_INDEX: { arcs: Record<string, string>; petitions: Record<string, string>; petitionChoices: Record<string, string> } | null = null;
+function flagSourceIndex() {
+  if (FLAG_SOURCE_INDEX) return FLAG_SOURCE_INDEX;
+  const arcs: Record<string, string> = {};
+  for (const arc of PAIR_ARCS) for (const step of arc.steps) for (const ch of step.choices) if (ch.setFlag) arcs[ch.setFlag] = arc.title;
+  const petitions: Record<string, string> = {};
+  const petitionChoices: Record<string, string> = {};
+  for (const court of [...DOMAIN_COURTS_A, ...DOMAIN_COURTS_B])
+    for (const pet of court.petitions) {
+      petitions[pet.id] = pet.title;
+      for (const opt of pet.options) if (opt.setFlag) petitionChoices[opt.setFlag] = pet.title;
+    }
+  FLAG_SOURCE_INDEX = { arcs, petitions, petitionChoices };
+  return FLAG_SOURCE_INDEX;
+}
+
+/**
+ * A readable name for any story flag. Authored labels (STORY_FLAG_META) come first; everything
+ * else (hundreds of flags set by talks, courts, petitions, pair arcs and joint scenes) is named
+ * from its pattern, so the player never sees a raw id with underscores.
+ */
 export function getFlagDisplayName(flag: string): string {
   if (STORY_FLAG_META[flag]) return STORY_FLAG_META[flag].label;
-  if (flag.endsWith("_confided")) return "Shared Secret";
-  if (flag.endsWith("_tempted")) return "Velvet Temptation";
-  if (flag.endsWith("_oath")) return "Sworn Bond";
-  return flag.replace(/_/g, " ");
+  const name = (id: string) => FLAG_COMPANION_NAMES[id] ?? titleCaseFlagWords(id.split("_"));
+  let m: RegExpMatchArray | null;
+  if ((m = flag.match(/^flag_([a-z]+)_(confided|tempted|oath)$/)))
+    return `${name(m[1])}: ${m[2] === "confided" ? "Shared Secret" : m[2] === "tempted" ? "Velvet Temptation" : "Sworn Bond"}`;
+  if ((m = flag.match(/^bond_([a-z]+)_complete$/))) return `${name(m[1])}'s Story Complete`;
+  if ((m = flag.match(/^covenant_([a-z]+)_complete$/))) return `Covenant with ${name(m[1])}`;
+  if ((m = flag.match(/^maiden_done_([a-z]+)$/))) return `${name(m[1])}: Sworn to You`;
+  if ((m = flag.match(/^pact_([a-z]+)$/)) && FLAG_COMPANION_NAMES[m[1]]) return `Pact with ${name(m[1])}`;
+  if ((m = flag.match(/^wed_([a-z]+)$/)) && FLAG_COMPANION_NAMES[m[1]]) return `Wed to ${name(m[1])}`;
+  if (flag === "wed_any_domain") return "Wed a Domain Sovereign";
+  const idx = flagSourceIndex();
+  if ((m = flag.match(/^petition_(.+)$/)) && idx.petitions[m[1]]) return `Petition Judged: ${idx.petitions[m[1]]}`;
+  if ((m = flag.match(/^joint_(.+?)(_declined)?$/))) {
+    const js = JOINT_SCENES.find((j) => j.id === m![1]);
+    if (js) return m[2] ? `Declined: ${js.title}` : `Shared Night: ${js.title}`;
+  }
+  if (idx.arcs[flag]) {
+    // b_ts_yl_cooked / pa_wq_duel → the arc's title and the choice's last word(s).
+    const rest = flag.replace(/^b_[a-z]{2}_[a-z]{2}_/, "").replace(/^pa_[a-z]{2}_/, "");
+    return `${idx.arcs[flag]}: ${titleCaseFlagWords(rest.split("_"))}`;
+  }
+  if (idx.petitionChoices[flag]) return `${idx.petitionChoices[flag]}: ${titleCaseFlagWords(flag.split("_").slice(1))}`;
+  // <companion>_<words> (talks, life talks, courts): "Lin Yue: Anchor Broken".
+  const [head, ...tail] = flag.split("_");
+  if (FLAG_COMPANION_NAMES[head] && tail.length) {
+    const words = tail[0] === "life" && tail.length > 1 ? tail.slice(1) : tail;
+    return `${FLAG_COMPANION_NAMES[head]}: ${titleCaseFlagWords(words)}`;
+  }
+  return titleCaseFlagWords(flag.split("_"));
 }
 
 export function getAlignmentTypeFromState(state: GameState): AlignmentType {
@@ -3219,7 +3292,11 @@ export function getDynamicConversationBeat(
   const uncompletedEpisodes = episodes.filter((e) => !completedSet.has(e.id));
   // Authored conversations (one new talk per day) come before the generic episodes.
   const authoredTalk = nextAuthoredTalk(companion, state, completedSet);
-  const activeEpisode: StoryEpisodeDef = authoredTalk
+  // While a choice of yours still hurts, the daily talk is about that (and counts toward mending).
+  const strainedTalk = companion.strained ? strainedEpisode(companion, state.day) : null;
+  const activeEpisode: StoryEpisodeDef = strainedTalk
+    ? strainedTalk
+    : authoredTalk
     ? { id: authoredTalk.id, title: authoredTalk.title, stages: authoredTalk.stages, conclusionSummary: authoredTalk.conclusion }
     : uncompletedEpisodes.length > 0
     ? uncompletedEpisodes[0]
@@ -3261,8 +3338,79 @@ export function getDynamicConversationBeat(
 }
 
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
-export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
+/** The daily conversation while a companion is strained: short, honest, never groveling. */
+function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
+  const n = companion.name;
+  const they = companion.gender === "male" ? "he" : "she";
+  const them = companion.gender === "male" ? "him" : "her";
+  const their = companion.gender === "male" ? "his" : "her";
+  const id = `mend_${companion.id}_${day}`;
+  const hurt = companion.strained?.line ?? `*${n} keeps ${their} distance today.*`;
+  const opt = (k: string, tone: DialogueOption["tone"], label: string, prompt: string, reply: string, thought: string): DialogueOption => ({
+    id: `${id}_${k}`,
+    tone,
+    label,
+    prompt,
+    localReply: reply,
+    localThought: thought,
+    deltas: { affection: 1, trust: 1 },
+  });
+  return {
+    id,
+    title: "Still Hurting",
+    stages: [
+      {
+        narrative: `*${n} answers when you speak, but only just. What you did is still sitting between you, and you both know which moment it was.*\n\n${hurt}`,
+        options: [
+          opt("a1", "noble", "Don't explain. Just sit with " + them, `*You sit down beside ${them} and say nothing at all.*`, `*A long while passes before ${they} speaks.* "...You're not going to argue?" *${their[0].toUpperCase() + their.slice(1)} shoulders loosen a little.* "Fine. Stay, then."`, "I didn't send them away. Why didn't I send them away?"),
+          opt("a2", "charm", "Ask how " + they + " is, and mean it", `How are you, really?`, `*${they[0].toUpperCase() + they.slice(1)} looks at you as if checking the question for a trap.* "Tired. Angry. ...Better for being asked, which is annoying."`, "Don't be kind to me yet. I'm not done being angry."),
+        ],
+      },
+      {
+        narrative: `*The silence changes. Not warm yet, but no longer a wall.*`,
+        options: [
+          opt("b1", "noble", "Own what you did, without excuses", `I made that choice. I'd rather you hear it from me than pretend it was fate.`, `"...That's the first thing you've said that I believe." *A breath.* "Keep doing that."`, "Honest. Of course it had to be honest."),
+          opt("b2", "intimate", "Tell " + them + " what " + they + " means to you", `Whatever I chose, it wasn't because you didn't matter.`, `*${they[0].toUpperCase() + they.slice(1)} doesn't answer, but ${they} doesn't leave either.*`, "Don't say things like that when I'm trying to stay angry."),
+        ],
+      },
+      {
+        narrative: `*It isn't fixed. But it's one more day of you showing up.*`,
+        options: [
+          opt("c1", "charm", "Promise to come back tomorrow", `Same time tomorrow?`, `"...If you're late, I'll notice." *That's almost a smile.*`, "I'll be here. I hate that I'll be here."),
+        ],
+      },
+    ],
+    conclusionSummary: `${n} is still hurt, but you came, and that counts. A few more days of talks and gifts ${they} loves will bring ${them} back to your side.`,
+  };
+}
+
+/** The talk's scene brings in a companion who hasn't joined yet (it waits for them). */
+function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
+  return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id]);
+}
+
+/**
+ * A talk that only waits for someone to join doesn't hold up the talks after it: they go
+ * ahead, and the waiting one plays once that companion arrives.
+ */
+function prerequisiteMet(id: string, companion: Companion, state: GameState, completed: Set<string>, depth = 0): boolean {
+  if (completed.has(id)) return true;
+  if (depth > 20) return false;
+  const prev = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === id);
+  return Boolean(prev && talkWaitsForCostar(prev, companion, state) && isTalkUnlocked(prev, companion, state, completed, true, depth + 1));
+}
+
+export function isTalkUnlocked(
+  talk: CompanionTalk,
+  companion: Companion,
+  state: GameState,
+  completed: Set<string>,
+  ignoreCostars = false,
+  depth = 0
+): boolean {
   const u = talk.unlock;
+  // A strained bond: new conversations wait until you make amends.
+  if (companion.strained) return false;
   const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
   if (u.recruited !== false && !companion.recruited) return false;
   if (!joined && !companion.recruited) return false;
@@ -3271,7 +3419,7 @@ export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state:
   if (u.minTrust && companion.trust < u.minTrust) return false;
   if (u.flag && !state.storyFlags.includes(u.flag)) return false;
   if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
-  if (u.afterTalk && !completed.has(u.afterTalk)) return false;
+  if (u.afterTalk && !prerequisiteMet(u.afterTalk, companion, state, completed, depth)) return false;
   if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
@@ -3281,6 +3429,7 @@ export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state:
   }
   if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
+  if (!ignoreCostars && talkWaitsForCostar(talk, companion, state)) return false;
   return true;
 }
 
@@ -3682,7 +3831,11 @@ export function generateProactiveReachOut(state: GameState): {
 
   // Authored notes first: the closest band she qualifies for that wasn't sent recently.
   const notes = (REACH_OUTS[chosen.id] ?? []).filter(
-    (n) => n.minAffection <= chosen.affection && (n.minChapter ?? 0) <= state.storyChapterIndex + 1 && !recentTexts.has(n.text.trim())
+    (n) =>
+      n.minAffection <= chosen.affection &&
+      (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
+      !recentTexts.has(n.text.trim()) &&
+      !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
   );
   if (notes.length > 0) {
     const top = notes.sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);

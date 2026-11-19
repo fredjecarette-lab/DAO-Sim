@@ -275,7 +275,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       text: "“Chi Lian sent me steam-pearls with a note implying my mist is 'damp and middle-aged'. I have composed a reply of perfect courtesy. Would you read it before I send it? I should like it to sting.”",
-      thought: "Two centuries of politeness with that demoness. I had forgotten how much I enjoy it.",
+      thought: "A century of politeness with that demoness. I had forgotten how much I enjoy it.",
       minChapter: 3,
     },
     {
@@ -334,7 +334,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“My fingers at your collar, yours at mine. No lesson, no ledger, no excuse about research. Come to bed, Xuanye. I'll call it medicine in the morning.”",
-      thought: "Forty years of being called shameful. One night with him and I've never felt less ashamed in my life.",
+      thought: "Twenty years of being called shameful. One night with him and I've never felt less ashamed in my life.",
     },
   ],
 
@@ -512,7 +512,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Yun Xi's mist drifted toward my springs again. I sent back steam with a curtsey in it. Two centuries and she still can't tell when I'm flirting. Wan'er says it's tragic. Wan'er is right.”",
+      text: "“Yun Xi's mist drifted toward my springs again. I sent back steam with a curtsey in it. A century and she still can't tell when I'm flirting. Wan'er says it's tragic. Wan'er is right.”",
       thought: "Mist and steam. Same water, different temper. Mine is better.",
     },
     {
@@ -1438,7 +1438,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“I watched Gu Qingcheng walk out of my archive with the cipher ledgers thirty years ago. I looked away. The record suggests I would do it again. Strictly between us.”",
+      text: "“I watched Gu Qingcheng walk out of my archive with the cipher ledgers nine years ago. I looked away. The record suggests I would do it again. Strictly between us.”",
       thought: "The only unrecorded act of my career. I think about it more than all the recorded ones.",
     },
     {
@@ -1574,7 +1574,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Gu Qingcheng. I believed she sold my ledgers to Cang. If I was wrong for thirty years, I shall have to apologise. I never have. Teach me. Privately. Tonight.”",
+      text: "“Gu Qingcheng. I believed she sold my ledgers to Cang. If I was wrong for nine years, I shall have to apologise. I never have. Teach me. Privately. Tonight.”",
       thought: "I gave her away at sixteen like a jade ornament. I called it statecraft. It was cowardice with a seal on it.",
       minChapter: 9,
     },
@@ -1637,7 +1637,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“Heaven sent another Echo to my door this morning. Third this week. I used him to reheat my tea. You'd have liked it, boy.”",
-      thought: "Dead heroes wearing borrowed light. The Script is running out of ink. Good.",
+      thought: "Rewritten heroes wearing borrowed light. The Script is running out of ink. Good.",
       minChapter: 11,
     },
     {
@@ -1652,7 +1652,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“My granddaughter sat at your table today and didn't leave when I did. Two hundred years, counted to the day. That's a start. Don't comment.”",
+      text: "“My granddaughter sat at your table today and didn't leave when I did. Three hundred years, counted to the day. That's a start. Don't comment.”",
       thought: "The backlash took her mother. She has every right. I have thirty thousand years of patience. I'll spend it all on this.",
     },
     {

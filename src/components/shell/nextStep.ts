@@ -7,6 +7,7 @@ import {
   REALM_TARGETS,
   calculateEconomyRates,
   getCompanionArrivalInfo,
+  lastSaveExport,
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
@@ -15,7 +16,8 @@ import type { GameState, JumpTarget } from "../../types/game";
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
   | { kind: "dispatch" }
-  | { kind: "breakthrough" };
+  | { kind: "breakthrough" }
+  | { kind: "settings" };
 
 export interface NextStep {
   id: string;
@@ -201,6 +203,19 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: "Gather Qi and Spirit Stones",
       cta: "Go",
       action: { kind: "jump", tab: "cultivate", sub: "abode" },
+    });
+  }
+  // Lowest priority: a weekly nudge to keep a save file off the device (browsers can clear storage).
+  const exported = lastSaveExport();
+  if (game.day >= 5 && now - exported > 7 * 24 * 60 * 60 * 1000) {
+    out.push({
+      id: "backup",
+      glyph: "存",
+      tone: "ink",
+      title: exported ? "Time for a fresh backup" : "Back up your save",
+      sub: "Download a save file in Settings, in case the browser clears its data",
+      cta: "Save",
+      action: { kind: "settings" },
     });
   }
   return out;

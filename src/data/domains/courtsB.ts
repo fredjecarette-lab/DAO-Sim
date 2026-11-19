@@ -68,8 +68,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "yemo_n_leek",
-        title: "The Leek in Exile",
-        text: `Ye Xuan wanders the Righteous Alliance's border towns, gathering sympathisers and small miracles. Shadow Maiden Zi says the Empress's agents feed him a fortune now and then — a sword in a ruin, a loyal friend — so that his thread grows fatter. At court the Empress refers to him only as 'the leek', and asks after his growth like a gardener.`,
+        title: "The Leek",
+        text: `Ye Xuan lives, whatever the eclipse made of him, and the hero's luck has begun to grow back, as heroes' luck does. Shadow Maiden Zi says the Empress's agents feed it a fortune now and then — a sword in a ruin, a loyal friend — so that his thread grows fatter. At court the Empress refers to him only as 'the leek', and asks after his growth like a gardener.`,
         minStage: "sworn",
       },
       {
@@ -1060,7 +1060,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_mountain",
         title: "A Mountain in the Courtyard",
-        text: `A mountain arrived in the Saintess's courtyard overnight, roots and all, with a crimson ribbon tied round its peak: a greeting from Matriarch Chi Yue beyond the sky. Beyond it, the star-maidens say, pale lights march along the scar of the Eclipse, every one wearing a dead hero's face. Xing Lan has declared she will send the mountain back. Eventually.`,
+        text: `A mountain arrived in the Saintess's courtyard overnight, roots and all, with a crimson ribbon tied round its peak: a greeting from Matriarch Chi Yue beyond the sky. Beyond it, the star-maidens say, pale lights march along the scar of the Eclipse, every one wearing a hero's face. Xing Lan has declared she will send the mountain back. Eventually.`,
         minChapter: 11,
       },
       {
@@ -1362,7 +1362,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_n_count",
         title: "The Count of Days",
-        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: more than two hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
+        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: three hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
       },
       {
         id: "chiyue_n_stories",

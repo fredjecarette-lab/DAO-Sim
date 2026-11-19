@@ -1,0 +1,31 @@
+// Drop-in art: any image saved under src/art/gemini/<category>/<id>.svg (or .webp/.png/.jpg)
+// shows up in the game automatically — no code changes. See docs/ART_GUIDE.md for the list of
+// every asset, its file name and a prompt.
+//
+//   creatures/<monsterId>.svg        hunting-ground creatures (World › Hunt, Bestiary)
+//   zones/<zoneId>.svg               hunting-ground banners
+//   gear/slot/<slot>.svg             one icon per equipment slot (weapon, offhand, head, …)
+//   gear/recipe/<recipeId>.svg       a specific piece (e.g. legendary_<zoneId>)
+//   items/<kind>/<key>.svg           resource, pill, scroll, dish, tool, crop, pet
+
+const FILES = import.meta.glob("../art/gemini/**/*.{svg,webp,png,jpg}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>;
+
+const BY_KEY = new Map<string, string>();
+for (const [path, url] of Object.entries(FILES)) {
+  const m = /\.\.\/art\/gemini\/(.+)\.(svg|webp|png|jpg)$/.exec(path);
+  if (m) BY_KEY.set(m[1], url);
+}
+
+/** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. */
+export function artFor(category: string, id: string): string | undefined {
+  return BY_KEY.get(`${category}/${id}`);
+}
+
+/** How many drop-in images exist (for the art guide / debugging). */
+export function artCount(): number {
+  return BY_KEY.size;
+}

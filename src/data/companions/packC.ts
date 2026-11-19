@@ -129,7 +129,7 @@ const duguxue: CompanionStoryPack = {
         title: "IV. A Sword With No Name",
         chapterTheme: "covenant",
         storyPrompt:
-          "When Heaven raises the fallen Sons of Destiny as Echoes, Duan Lie comes back without his doubts — the war-god as the Script first wrote him. Stand with Dugu Xue at the Tomb's hundred graves, give the dead their names back, and let her forge a sword that belongs to no story.",
+          "Duan Lie is beaten, but the Script keeps drafting him in Dugu Xue's dreams: the war-god as it first wrote him, without his doubts, still saying 'Kneel, and I will make you my blade.' Stand with Dugu Xue at the Tomb's hundred graves, give the dead their names back, and let her forge a sword that belongs to no story.",
         completionReply:
           "*She sets the new blade across your knees, plain steel, no inscription.* \"Ninety-nine names on the graves. The hundredth stone is blank — that one's mine, for later. Much later.\" *She leans her forehead against yours.* \"I'm not your blade, Sovereign. I'm the woman who decided to fight next to you. Don't you dare forget the difference.\"",
         innerThought: "No ancestor, no Heaven, no war-god. Just him, and a sword I named nothing.",
@@ -357,7 +357,7 @@ const yanming: CompanionStoryPack = {
         title: "IV. A Bell That Doesn't Crack",
         chapterTheme: "covenant",
         storyPrompt:
-          "With the Echoes of dead heroes marching on the Nine Provinces, Yan Ming finally casts her father's bell — not for Furnace Town but for Cloudpeak, a bell to ring the sect awake when Heaven comes. Bring her Phoenix Wutong Wood for the frame and Heaven Jade for the tongue.",
+          "With every Correction Heaven sends coming harder than the last, Yan Ming finally casts her father's bell — not for Furnace Town but for Cloudpeak, a bell to ring the sect awake when Heaven comes. Bring her Phoenix Wutong Wood for the frame and Heaven Jade for the tongue.",
         completionReply:
           "*The bell rings out over Cloudpeak, clean and long, not a crack in it.* *Yan Ming listens with her eyes closed until the last hum fades, then leans into your side.* \"Twelve tries since he died. It wouldn't take until I had something worth ringing it for.\" *She laces her sooty fingers through yours.* \"That's you, in case you're slow.\"",
         innerThought: "My first thing that isn't a weapon. And he's standing right under it.",
@@ -581,9 +581,9 @@ const tieshan: CompanionStoryPack = {
         title: "IV. Hold the Gate",
         chapterTheme: "covenant",
         storyPrompt:
-          "When the Scribe raises the dead Sons of Destiny as Echoes, they come for Cloudpeak first. Tie Shan asks for one thing: the Grand Mountain Gate, and every family of Redcinder behind it. Give him Earth Marrow for the foundations and the power to stand beside him through the night.",
+          "When the Script's next Correction comes for Cloudpeak — and it always comes for the gate first — Tie Shan asks for one thing: the Grand Mountain Gate, and every family of Redcinder behind it. Give him Earth Marrow for the foundations and the power to stand beside him through the night.",
         completionReply:
-          "*Dawn. The Echoes have broken against the gate and gone back to dust.* *Tie Shan sits on the threshold, shield across his knees, and laughs until he coughs.* \"Twenty years ago I held a wall nobody came for.\" *He knocks twice on your shoulder, then grips it.* \"You came, little brother. You always come. That's the whole of it.\"",
+          "*Dawn. Whatever Heaven sent against the gate in the night has broken on it and gone back to dust.* *Tie Shan sits on the threshold, shield across his knees, and laughs until he coughs.* \"Twenty years ago I held a wall nobody came for.\" *He knocks twice on your shoulder, then grips it.* \"You came, little brother. You always come. That's the whole of it.\"",
         innerThought: "This time the wall held, and the man behind me was the one who sent the rations.",
         reqAffection: 75,
         reqTrust: 60,
@@ -668,7 +668,7 @@ const tieshan: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*After the Echo war, a night where nothing attacks. Tie Shan sits the dawn watch with you anyway, out of habit, carving a wooden goat for one of the Redcinder children.* \"Used to hate quiet watches. Quiet meant waiting for the worst.\" *He blows the shavings off the goat.* \"Now it just means everyone's asleep and safe and fed.\" *He hands you the knife and a second block of wood.* \"Make the kid a Sect Master. Make him thinner than you.\"",
+        "*After the siege at the gate, a night where nothing attacks. Tie Shan sits the dawn watch with you anyway, out of habit, carving a wooden goat for one of the Redcinder children.* \"Used to hate quiet watches. Quiet meant waiting for the worst.\" *He blows the shavings off the goat.* \"Now it just means everyone's asleep and safe and fed.\" *He hands you the knife and a second block of wood.* \"Make the kid a Sect Master. Make him thinner than you.\"",
       innerThought: "Fifty years old and I've finally learned what a wall is for.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
@@ -1227,9 +1227,9 @@ const shuyao: CompanionStoryPack = {
         title: "III. The Groom Returns",
         chapterTheme: "crisis",
         storyPrompt:
-          "When Heaven raises the dead Sons of Destiny as Echoes, Wei Chenzhou walks out of the eclipse still twenty-two, still in his wedding red, smiling the smile she remembers — and holding out his hand as if no time had passed. Bring Nether Bloodvine and Moonlight Pearls to anchor her soul against his call.",
+          "On the night of a crimson eclipse, Heaven writes her old scene again: Wei Chenzhou walks out of the mist still twenty-two, still in his wedding red, smiling the smile she remembers — a copy drafted to call her back to the altar, holding out his hand as if no time had passed. Bring Nether Bloodvine and Moonlight Pearls to anchor her soul against his call.",
         completionReply:
-          "*She stands before him a long time. Then she hands him the letter, four hundred years unopened.* \"You were called to your destiny. I was not called to anything. I waited because no one told me I could stop.\" *The Echo reads, and crumbles like ash in rain.* *She does not cry. She turns to you, and takes your hand with her cold one, and says,* \"Someone told me.\"",
+          "*She stands before him a long time. Then she hands him the letter, four hundred years unopened.* \"You were called to your destiny. I was not called to anything. I waited because no one told me I could stop.\" *The copy reads, and crumbles like ash in rain.* *She does not cry. She turns to you, and takes your hand with her cold one, and says,* \"Someone told me.\"",
         innerThought: "I finally sent it. Now I don't know what I'll do with my hands.",
         reqAffection: 60,
         reqTrust: 46,
@@ -1470,9 +1470,9 @@ const yanluo: CompanionStoryPack = {
         title: "IV. The Last Page",
         chapterTheme: "covenant",
         storyPrompt:
-          "Yan Luo has kept one page blank for two hundred years, reserved for the one verdict he could never deliver: on whoever writes the framings. Now he knows the name — the Scribe of Ten Thousand Fates. Forge him a blade worthy of that sentence, of dragon bone and void-steel, and swear he'll be the one to read it out.",
+          "Yan Luo has kept one page blank for two hundred years, reserved for the one verdict he could never deliver: on whoever writes the framings. Now he knows there is a hand behind every Correction, even if it has no name yet. Forge him a blade worthy of that sentence, of dragon bone and void-steel, and swear he'll be the one to read it out.",
         completionReply:
-          "*He writes on the blank page in his precise hand: 'The Scribe of Ten Thousand Fates. Charge: framing. Sentence: pending.'* *Then he turns the blade hilt-first to you and kneels.* \"I've served an Empress. I've never served a cause.\" *He looks up.* \"When we reach the top of the sky, Sect Master, I'd like to be the one who reads the charges. Procedure matters.\"",
+          "*He writes on the blank page in his precise hand: 'Whoever writes the Script. Charge: framing. Sentence: pending.'* *Then he turns the blade hilt-first to you and kneels.* \"I've served an Empress. I've never served a cause.\" *He looks up.* \"When we reach the top of the sky, Sect Master, I'd like to be the one who reads the charges. Procedure matters.\"",
         innerThought: "Three hundred years to find the right neck. I'm a patient man.",
         reqAffection: 75,
         reqTrust: 60,
@@ -1558,7 +1558,7 @@ const yanluo: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*On the night before the final ascent, Yan Luo finds you on Cloudpeak's highest cliff and sits down without asking, ledger on his knees.* \"I've drafted the charges against the Scribe. Four thousand, two hundred and six counts.\" *He hands you the list.* \"Check my figures. I'd hate to be imprecise in front of Heaven.\" *You check. You find one error. He is delighted; he hasn't been corrected in three hundred years.*",
+        "*One clear night, Yan Luo finds you on Cloudpeak's highest cliff and sits down without asking, ledger on his knees.* \"I've drafted the charges against whoever writes the Script. Four thousand, two hundred and six counts.\" *He hands you the list.* \"Check my figures. I'd hate to be imprecise in front of Heaven.\" *You check. You find one error. He is delighted; he hasn't been corrected in three hundred years.*",
       innerThought: "I have a brother who checks my sums. The Abyss would never believe it.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
@@ -1996,7 +1996,7 @@ const shenyi: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "Rite forty-three: the requesting of seconds. Drafted. Tie Shan approved it.",
+    "Rite forty-three: the requesting of seconds. Drafted. The cook approved it.",
     "Read the thirty-one records again. Then a thirty-second came. He keeps giving me evidence.",
     "Jiang Wuya sent a letter. It begins 'Destiny cannot be refused'. Filed under 'refused'.",
     "Yan Luo's warrant is still in my sleeve. He asked to read it. He corrected the spelling.",
@@ -2127,7 +2127,7 @@ const qingmo: CompanionStoryPack = {
         title: "IV. The Name Beneath the Blot",
         chapterTheme: "covenant",
         storyPrompt:
-          "Qing Mo has worked out that the ink-blot over Cloudpeak's founder was made with the Scribe's own ink. To lift it she needs Starfall dust, a Dao Fruit for the binder and your hand on the brush with hers. When it lifts, the world will remember who you were.",
+          "Qing Mo has worked out that the ink-blot over Cloudpeak's founder was made with Heaven's own ink. To lift it she needs Starfall dust, a Dao Fruit for the binder and your hand on the brush with hers. When it lifts, the world will remember who you were.",
         completionReply:
           "*The blot dissolves like frost in sunlight. Underneath, in an ancient, elegant hand: Mo Xuanye, Sovereign of Cloudpeak, who refused.* *Qing Mo reads it three times.* \"That's your handwriting.\" *She turns to you, very pale, eyes alight.* \"Strictly speaking, you signed your own history ten thousand years ago and Heaven spilled its inkwell on it.\" *She takes your face in her ink-stained hands.* \"I will never, ever let anyone spill anything on it again.\"",
         innerThought: "Six hundred years of erasing. My last great work is a restoration. His.",
@@ -2351,9 +2351,9 @@ const lingxiao: CompanionStoryPack = {
         title: "IV. A Banner Over Riverbend",
         chapterTheme: "covenant",
         storyPrompt:
-          "Before the march beyond the sky, Ling Xiao asks to rebuild Riverbend — not as a memorial, but as a town. Bring Heaven Jade, Immortal Mulberry and the power to defend it, and hang the scorched banner over its new gate.",
+          "Before the next campaign, Ling Xiao asks to rebuild Riverbend — not as a memorial, but as a town. Bring Heaven Jade, Immortal Mulberry and the power to defend it, and hang the scorched banner over its new gate.",
         completionReply:
-          "*Children who were never born in the old Riverbend run through the new one's streets.* *Ling Xiao watches from the gate, the scorched banner snapping above him.* \"When we reach the Scribe, brother, I want to ask Heaven one question.\" *He grips your forearm.* \"'Why?' And I want to hear the answer standing next to the only man who ever gave me one.\"",
+          "*Children who were never born in the old Riverbend run through the new one's streets.* *Ling Xiao watches from the gate, the scorched banner snapping above him.* \"When we reach whoever writes Heaven's orders, brother, I want to ask one question.\" *He grips your forearm.* \"'Why?' And I want to hear the answer standing next to the only man who ever gave me one.\"",
         innerThought: "Twenty generations of marshals. I'm the first who knows what he's marching for.",
         reqAffection: 75,
         reqTrust: 60,
@@ -2689,7 +2689,7 @@ const huaqing: CompanionStoryPack = {
   sectRole: "Domain Empress",
   bio: "Three thousand years on the Cloud Throne. The Script expects her to crown Jiang Wuya and abdicate. She looked at the reborn villain bowing in her hall, saw straight through him, and decided to find out what he wanted more.",
   backstory:
-    "Hua Qing was crowned Empress of the Upper Heavens three thousand years ago, and helped found the Upper Tribunal with a young, brilliant cultivator named Cang, as a check on each other's power. Over the centuries Cang grew old and frightened of dying, and somewhere in that fear he made a bargain with the Script; Hua Qing has smelled it for a thousand years without proof. Her Dao partner died in a 'tribulation accident' a millennium ago — the same week he began asking the Tribunal awkward questions. She keeps a court of consorts and ladies; one of them, the concubine-designate Gu Qingcheng, vanished thirty years ago with the Empress's private cipher ledgers, and Hua Qing has believed ever since that she sold them to Cang. In the Script, Jiang Wuya passes his coronation trial and the Empress, moved by his destiny, sets her crown on his head and retires. Ancient and sharp, she sees through your courtly mask the moment you bow — and is far more intrigued by what's behind it than by anything Heaven has sent her in three thousand years. She does not intend to make it easy for you.",
+    "Hua Qing was crowned Empress of the Upper Heavens three thousand years ago, and helped found the Upper Tribunal with a young, brilliant cultivator named Cang, as a check on each other's power. Over the centuries Cang grew old and frightened of dying, and somewhere in that fear he made a bargain with the Script; Hua Qing has smelled it for a thousand years without proof. Her Dao partner died in a 'tribulation accident' a millennium ago — the same week he began asking the Tribunal awkward questions. She keeps a court of consorts and ladies; one of them, the concubine-designate Gu Qingcheng, vanished nine years ago with the Empress's private cipher ledgers, and Hua Qing has believed ever since that she sold them to Cang. In the Script, Jiang Wuya passes his coronation trial and the Empress, moved by his destiny, sets her crown on his head and retires. Ancient and sharp, she sees through your courtly mask the moment you bow — and is far more intrigued by what's behind it than by anything Heaven has sent her in three thousand years. She does not intend to make it easy for you.",
   personalityTags: ["Proud as the Cloud Throne", "Three Millennia of Patience", "Dry Imperial Wit"],
   favoriteThings: ["Opponents who don't flatter", "Celestial nectar in plain cups", "Being right about Cang"],
   petPeeves: ["Flattery", "Tribunal arrogance", "Anyone who assumes she's tired"],
@@ -2738,8 +2738,8 @@ const huaqing: CompanionStoryPack = {
         storyPrompt:
           "Your proof against Patriarch Cang is in the Empress's own stolen cipher ledgers — and they're in Gu Qingcheng's keeping, at Cloudpeak. Bring the two women into one room. Prove your power to the Empress's guard, who would rather arrest the spymaster than listen to her.",
         completionReply:
-          "*Gu Qingcheng sets the ledgers on the table, every seal intact.* \"I took them the night the Patriarch's men came for them. I didn't sell them. I hid them. From him.\" *The Empress reads one page, then another. Her face does not change.* \"Thirty years I thought you a traitor.\" *She closes the ledger.* \"You were the only one in my court who was loyal.\" *To you, later, very quietly:* \"Do not ever let me be that wrong again.\"",
-        innerThought: "Pride is a very expensive habit. I paid thirty years for it. I'd like the change back.",
+          "*Gu Qingcheng sets the ledgers on the table, every seal intact.* \"I took them the night the Patriarch's men came for them. I didn't sell them. I hid them. From him.\" *The Empress reads one page, then another. Her face does not change.* \"Nine years I thought you a traitor.\" *She closes the ledger.* \"You were the only one in my court who was loyal.\" *To you, later, very quietly:* \"Do not ever let me be that wrong again.\"",
+        innerThought: "Pride is a very expensive habit. I paid nine years for it. I'd like the change back.",
         reqAffection: 45,
         reqTrust: 32,
         reqPower: 3800,
@@ -2775,7 +2775,7 @@ const huaqing: CompanionStoryPack = {
         title: "IV. The Sky Gate",
         chapterTheme: "covenant",
         storyPrompt:
-          "Patriarch Cang has fled toward the Starfall Court, and beyond it lies the way to the Scribe. Only the Empress can open the Upper Citadel's Sky Gate, sealed for three thousand years. Bring a Dao Fruit and incense for the rite, and the power to walk through it beside her.",
+          "Patriarch Cang is finished, and the way beyond the Upper Realm runs through the Starfall Court. Only the Empress can open the Upper Citadel's Sky Gate, sealed for three thousand years. Bring a Dao Fruit and incense for the rite, and the power to walk through it beside her.",
         completionReply:
           "*The Sky Gate opens onto starlight. The Empress stands in it without her crown — she has left it with Shen Yi, 'to keep it warm'.* \"I founded the Tribunal to stop one man having too much power.\" *She looks at you sidelong.* \"I find I'm about to help another one take a great deal more.\" *She offers you her arm, regal and amused.* \"See that you deserve it. I'll be watching. Closely. For a very long time.\"",
         innerThought: "Three thousand years I waited for an equal. Heaven never sent one. He arrived anyway.",
@@ -3098,7 +3098,7 @@ const chiyue: CompanionStoryPack = {
   sectRole: "Apex Domain Matriarch",
   bio: "Thirty thousand years ago she tried to climb into Heaven and tore a hole in the sky. She has outlived three Immortal Monarchs, every hero, and her own daughter. She is also the only living being who remembers your name.",
   backstory:
-    "Chi Yue read the Script's first page thirty thousand years ago, when the Heavenly Dao was young and careless, and rather than accept her part she climbed toward its author until the sky itself split under her: the wound is the Crimson Eclipse Abyss, and she has ruled its edge ever since, barred from going further. Heaven Corrected her with everything it had; the backlash killed her daughter, and her granddaughter Chi Lian has not spoken to her in two hundred years. She outlived three Immortal Monarchs out of pure spite. Ten thousand years ago a young, righteous Sovereign of Cloudpeak came to the Abyss's rim to warn her off — and refused, very politely, her offer of alliance. She liked him enormously. When the Script burned his name out of the world, it could not reach beyond the sky, so she alone still remembers Mo Xuanye. Now Heaven raises every dead Son of Destiny as an Echo to storm the Abyss, and a reborn villain arrives at her throne. She sees through his new face before he finishes his first bow, and laughs until the Abyss shakes. 'You've changed, boy,' she says. 'You've finally become interesting.'",
+    "Chi Yue read the Script's first page thirty thousand years ago, when the Heavenly Dao was young and careless, and rather than accept her part she climbed toward its author until the sky itself split under her: the wound is the Crimson Eclipse Abyss, and she has ruled its edge ever since, barred from going further. Heaven Corrected her with everything it had; the backlash killed her daughter, and her granddaughter Chi Lian has not spoken to her in three hundred years. She outlived three Immortal Monarchs out of pure spite. Ten thousand years ago a young, righteous Sovereign of Cloudpeak came to the Abyss's rim to warn her off — and refused, very politely, her offer of alliance. She liked him enormously. When the Script burned his name out of the world, it could not reach beyond the sky, so she alone still remembers Mo Xuanye. Now Heaven raises every dead Son of Destiny as an Echo to storm the Abyss, and a reborn villain arrives at her throne. She sees through his new face before he finishes his first bow, and laughs until the Abyss shakes. 'You've changed, boy,' she says. 'You've finally become interesting.'",
   personalityTags: ["Thirty Thousand Years of Spite", "Decadent and Unhurried", "Delighted by a Worthy Opponent"],
   favoriteThings: ["Blood-moon eclipses from the throne's edge", "Men who call her bluffs", "Forbidden elixirs older than dynasties"],
   petPeeves: ["Orthodox hypocrisy", "Being pitied", "Anyone mentioning her granddaughter without permission"],
@@ -3107,7 +3107,7 @@ const chiyue: CompanionStoryPack = {
   likes: ["yemo", "chilian", "waner", "fengling"],
   dislikes: ["xinglan", "yunxi"],
   relations: [
-    { id: "chilian", kind: "kin", note: "Her granddaughter. They have not spoken in two hundred years. Both keep count to the day." },
+    { id: "chilian", kind: "kin", note: "Her granddaughter. They have not spoken in three hundred years. Both keep count to the day." },
     { id: "xinglan", kind: "rival", note: "Heaven's favourite daughter. Chi Yue once sent her a mountain as a greeting. It was not a kind mountain." },
     { id: "yemo", kind: "mentor", note: "Told a young Ye Mo that thrones are only chairs. Ye Mo has never forgiven it, and has never sat comfortably since." },
     { id: "huaqing", kind: "rival", note: "Hua Qing was a mere girl when Chi Yue last visited the Upper Heavens. That visit is still taught as a disaster." },
@@ -3145,7 +3145,7 @@ const chiyue: CompanionStoryPack = {
         title: "II. A Letter to Chi Lian",
         chapterTheme: "duty",
         storyPrompt:
-          "Chi Yue will not speak of her granddaughter. But she has kept a letter to Chi Lian for two hundred years, unsent. Carry it to the Crimson Lotus Gorge — prove your strength against the Echo-ridden roads — and bring back whatever Chi Lian says, even if it is nothing.",
+          "Chi Yue will not speak of her granddaughter. But she has kept a letter to Chi Lian for three hundred years, unsent. Carry it to the Crimson Lotus Gorge — prove your strength against the Echo-ridden roads — and bring back whatever Chi Lian says, even if it is nothing.",
         completionReply:
           "*You return with the letter, opened, and three words written on the back in Chi Lian's furious hand: 'You never came.'* *Chi Yue reads them for a very long time.* \"Her mother died in my war. I was too proud to go to the funeral.\" *Her voice is calm; her hand is not.* \"Thirty thousand years, boy. I've torn the sky. I've never once had the courage to knock on my granddaughter's door.\" *She folds the letter.* \"...Will you come with me, if I go?\"",
         innerThought: "Three words. She answered. She's been waiting too. Of course she has; she's mine.",
@@ -3165,7 +3165,7 @@ const chiyue: CompanionStoryPack = {
         title: "III. The Echo Tide",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Scribe sends everything it has: every dead Son of Destiny raised as an Echo — Lin Feng, Chu Tianming, Duan Lie, Ye Xuan and a thousand older heroes — storming the Abyss to seal its rim forever. Chi Lian arrives unasked with the Gorge's demons. Bring Ancient Dragon Bone and World-Tree talismans, and hold the rim beside three generations of the Chi line's spite.",
+          "The Scribe sends everything it has: every Son of Destiny it ever wrote, living or long dead, rewritten as a flawless Echo — Lin Feng, Chu Tianming, Duan Lie, Ye Xuan and a thousand older heroes — storming the Abyss to seal its rim forever. Chi Lian arrives unasked with the Gorge's demons. Bring Ancient Dragon Bone and World-Tree talismans, and hold the rim beside three generations of the Chi line's spite.",
         completionReply:
           "*When the last Echo crumbles, Chi Lian is standing next to her grandmother on the rim, both of them bloodied, neither looking at the other.* *\"You came,\" Chi Yue says.* *\"You didn't,\" says Chi Lian. \"So I did.\"* *A long silence. Then the Matriarch of the Crimson Eclipse, who tore the sky, reaches out and very awkwardly takes her granddaughter's hand.* *Later, to you, very quietly:* \"Thirty thousand years. That was the hardest thing I've ever done. Don't you dare mention it.\"",
         innerThought: "Heaven threw every hero it ever made at my door. The one who mattered walked in on her own.",

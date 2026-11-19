@@ -35,6 +35,9 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
+import { PatronagePanel } from "./PatronagePanel";
+import { Prose } from "../journal/FateLedger";
 import {
   Button,
   EmptyState,
@@ -98,6 +101,9 @@ export interface CompanionPageProps {
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
   onAutoEquipCompanion?: (companionId: string) => void;
+  /** Make amends with a strained companion (always possible). */
+  onMendBond?: (companionId: string, optionIndex: number) => void;
+  onFundVenture?: (companionId: string) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -270,10 +276,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           </div>
         </div>
 
-        <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
-          {getCompanionLine(c, alignment.type)}
-        </blockquote>
+        {!c.strained && (
+          <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
+            {getCompanionLine(c, alignment.type, gameState.storyFlags)}
+          </blockquote>
+        )}
       </Panel>
+
+      {p.onFundVenture && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       <Panel>
         <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />
@@ -898,6 +908,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         {!canTalk && <div className="h-0.5" />}
       </Panel>
 
+      {c.strained && p.onMendBond && <MendBanner c={c} day={gameState.day} onMend={(i) => p.onMendBond?.(c.id, i)} />}
+
       <RibbonTabs<CompanionPageTab>
         tabs={tabs}
         value={tab}
@@ -963,5 +975,108 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           ))}
       </Sheet>
     </div>
+  );
+};
+
+/** A strained bond: what hurt her, and how to win her back over a few days (always possible). */
+const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: number) => void }> = ({ c, day, onMend }) => {
+  const [open, setOpen] = useState(false);
+  const [reply, setReply] = useState<string | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
+  const scene = mendSceneFor(c);
+  const s = c.strained;
+  // The bond mends when you close the scene, so her reply stays on screen.
+  const close = () => {
+    setOpen(false);
+    if (picked !== null) onMend(picked);
+    setPicked(null);
+  };
+  if (!s) return null;
+  const need = s.need ?? MEND_TUNING.baseNeed;
+  const progress = Math.min(need, s.progress ?? 0);
+  const ready = mendReady(c);
+  const today = s.day === day;
+  const her = c.gender === "male" ? "him" : "her";
+  const checks = [
+    { label: `Gifts today ${today ? s.giftsToday ?? 0 : 0}/${MEND_TUNING.giftsPerDay}`, done: today && (s.giftsToday ?? 0) >= MEND_TUNING.giftsPerDay },
+    { label: "Talked today", done: today && Boolean(s.talkedToday) },
+    { label: "A gathering together", done: today && Boolean(s.gatheredToday) },
+  ];
+  return (
+    <Panel className="border-l-4 border-vermilion">
+      <div className="flex items-start gap-2.5">
+        <Seal glyph="隙" tone="vermilion" size={30} />
+        <div className="min-w-0 flex-1">
+          <div className="text-[13px] font-bold text-vermilion">Strained</div>
+          <Prose text={s.line} className="mt-0.5" />
+        </div>
+      </div>
+      <div className="mt-2.5">
+        <div className="mb-1 flex justify-between text-[11.5px] text-ink-3">
+          <span>{ready ? `${c.name} is ready to talk it through` : `Winning ${her} back`}</span>
+          <span className="tabular-nums">
+            {progress}/{need}
+          </span>
+        </div>
+        <ProgressBar value={progress / need} tone={ready ? "jade" : "vermilion"} size="sm" label="Mending" />
+      </div>
+      {!ready && (
+        <>
+          <p className="mt-2 text-[11.5px] leading-snug text-ink-3">
+            New conversations wait until you make it right. Show {her} you care, a little every day: gifts (one {c.gender === "male" ? "he" : "she"} loves counts more),
+            a talk, an evening at the Pavilion.
+          </p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {checks.map((ch) => (
+              <ReqChip key={ch.label} label={ch.label} met={ch.done} />
+            ))}
+          </div>
+        </>
+      )}
+      <Button
+        variant={ready ? "primary" : "ghost"}
+        fx={ready ? "shimmer" : undefined}
+        size="sm"
+        block
+        className="mt-2.5"
+        disabled={!ready}
+        onClick={() => {
+          setReply(null);
+          setOpen(true);
+        }}
+      >
+        {ready ? "Make amends" : "Keep showing up for " + her}
+      </Button>
+      <Sheet open={open} onClose={close} title={`Making amends with ${c.name}`}>
+        <div className="space-y-3">
+          <Prose text={scene.opening} />
+          {reply ? (
+            <>
+              <Prose text={reply} />
+              <Button variant="jade" block onClick={close}>
+                Close
+              </Button>
+            </>
+          ) : (
+            <div className="space-y-2">
+              {scene.options.map((o, i) => (
+                <Button
+                  key={i}
+                  variant="ghost"
+                  block
+                  className="!h-auto !min-h-[44px] whitespace-normal py-2"
+                  onClick={() => {
+                    setReply(o.reply);
+                    setPicked(i);
+                  }}
+                >
+                  {o.label}
+                </Button>
+              ))}
+            </div>
+          )}
+        </div>
+      </Sheet>
+    </Panel>
   );
 };

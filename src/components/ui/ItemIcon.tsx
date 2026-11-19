@@ -1,4 +1,5 @@
 import React from "react";
+import { artFor } from "../../data/artRegistry";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import {
@@ -24,7 +25,13 @@ const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
 export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear" | "dish" | "tool" | "pet";
 
 /** Item art lookup: always goes through src/data/itemIllustrations.ts. */
-export function resolveItemArt(kind: ItemKind, key: string): { src?: string; filter?: string } {
+export function resolveItemArt(kind: ItemKind, key: string, artKey?: string): { src?: string; filter?: string } {
+  // Drop-in art (src/art/gemini) wins over everything else.
+  const dropIn =
+    kind === "gear"
+      ? (artKey && artFor("gear/recipe", artKey)) || artFor("gear/slot", key)
+      : artFor(`items/${kind === "seed" ? "crop" : kind}`, key);
+  if (dropIn) return { src: dropIn };
   try {
     switch (kind) {
       case "crop":
@@ -104,6 +111,8 @@ export interface ItemIconProps {
   marker?: React.ReactNode;
   /** Explicit placeholder glyph (defaults to a kind glyph like 丹 / 符). */
   glyph?: string;
+  /** Gear: the recipe id, so a piece with its own drop-in art (gear/recipe/<id>) can show it. */
+  artKey?: string;
   className?: string;
 }
 
@@ -121,9 +130,10 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   count,
   marker,
   glyph,
+  artKey,
   className,
 }) => {
-  const art = resolveItemArt(kind, itemKey);
+  const art = resolveItemArt(kind, itemKey, artKey);
   const placeholder = (
     <span className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]">
       <span className="font-seal leading-none text-ink-2/80" style={{ fontSize: size ? Math.round(size * 0.46) : "1.6em" }}>

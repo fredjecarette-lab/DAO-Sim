@@ -1,0 +1,285 @@
+// Engine tests: save loading, story consequences and mending, epilogue coverage, hunting and
+// offline progress. No browser needed.
+//
+//   npm test        (or: npx tsx scripts/test-engine.ts)
+
+import assert from "node:assert/strict";
+import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
+import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
+import { MEND_SCENES } from "../src/data/consequences/mends";
+import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
+import { EPILOGUE_TEXT } from "../src/data/consequences/epilogue";
+import { REALM_TARGETS } from "../src/data/gameData";
+import {
+  ENDING_FLAGS,
+  MEND_TUNING,
+  addMendProgress,
+  applyChoiceConsequence,
+  ledgerEffects,
+  mendBond,
+  mendReady,
+} from "../src/game/consequences";
+import { ZONES } from "../src/data/martial/zones";
+import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
+import { stepLifeSkills } from "../src/game/skillsEngine";
+import type { GameState } from "../src/types/game";
+import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { nextAuthoredTalk } from "../src/data/guidedDialogue";
+import { namedCompanions } from "../src/data/companions/costars";
+import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
+import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
+import { VENTURES } from "../src/data/patronage/ventures";
+import { collectLifeBonuses } from "../src/data/skills/bonuses";
+import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
+import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
+
+let passed = 0;
+const failures: string[] = [];
+function test(name: string, fn: () => void) {
+  try {
+    fn();
+    passed++;
+  } catch (e) {
+    failures.push(`✗ ${name}\n    ${(e as Error).message.split("\n").join("\n    ")}`);
+  }
+}
+
+/** Every number anywhere in the value is finite (catches NaN creeping into a save). */
+function assertFinite(value: unknown, where = "state") {
+  const bad: string[] = [];
+  const walk = (v: unknown, p: string) => {
+    if (bad.length > 5) return;
+    if (typeof v === "number" && !Number.isFinite(v)) bad.push(p);
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
+    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${p}.${k}`);
+  };
+  walk(value, where);
+  assert.equal(bad.length, 0, `non-finite numbers at ${bad.join(", ")}`);
+}
+
+const fresh = () => normalizeState(JSON.parse(JSON.stringify(defaultState())));
+const storyFlags = [...JSON.stringify(MAIN_STORY_CHAPTERS).matchAll(/"setFlag":"([^"]+)"/g)].map((m) => m[1]);
+const companionIds = new Set(defaultState().companions.map((c) => c.id));
+
+// ----------------------------------------------------------------------------- saves
+test("a new game survives a save/load round trip", () => {
+  const a = fresh();
+  const b = normalizeState(JSON.parse(JSON.stringify(a)));
+  assert.deepEqual(b.companions.map((c) => c.id), a.companions.map((c) => c.id));
+  assertFinite(b);
+  assertFinite(calculateEconomyRates(b), "rates");
+});
+
+test("an empty or very old save loads without crashing", () => {
+  const s = normalizeState({} as Partial<GameState>);
+  assert.ok(s.companions.length > 0);
+  assertFinite(s);
+  const old = normalizeState({ realmIndex: 2, qi: 50, stones: 900, day: 12, martial: undefined } as Partial<GameState>);
+  assert.equal(old.realmIndex, 2);
+  assert.ok(old.martial);
+});
+
+test("garbage fields in a save are cleaned up", () => {
+  const s = normalizeState({ stones: "lots" as unknown as number, qi: NaN, companions: "x" as unknown as never } as Partial<GameState>);
+  assertFinite({ stones: s.stones, qi: s.qi });
+  assert.ok(Array.isArray(s.companions));
+});
+
+// ----------------------------------------------------------------------------- consequences
+test("every consequence belongs to a real story choice and real companions", () => {
+  for (const c of CHOICE_CONSEQUENCES) {
+    assert.ok(storyFlags.includes(c.flag), `consequence for unknown flag ${c.flag}`);
+    for (const r of c.reactions) assert.ok(companionIds.has(r.companionId), `${c.flag}: unknown companion ${r.companionId}`);
+  }
+});
+
+test("mend scenes and endings point at real companions and fill every tier", () => {
+  for (const m of MEND_SCENES) {
+    assert.ok(companionIds.has(m.companionId), `mend: unknown companion ${m.companionId}`);
+    assert.ok(m.options.length >= 2, `mend ${m.companionId}: needs at least 2 options`);
+  }
+  for (const e of COMPANION_ENDINGS) {
+    assert.ok(companionIds.has(e.companionId), `ending: unknown companion ${e.companionId}`);
+    for (const t of ["devoted", "bonded", "friend", "strained", "absent"] as const)
+      assert.ok(e.endings[t]?.trim(), `ending ${e.companionId}: missing ${t}`);
+  }
+});
+
+test("the epilogue covers every story choice, ending and realm", () => {
+  for (const f of storyFlags.filter((f) => !ENDING_FLAGS.includes(f as never)))
+    assert.ok(EPILOGUE_TEXT.flagFates[f]?.trim(), `epilogue: no fate line for ${f}`);
+  for (const f of ENDING_FLAGS) {
+    assert.ok(EPILOGUE_TEXT.pathIntro[f]?.trim(), `epilogue: no intro for ${f}`);
+    assert.ok(EPILOGUE_TEXT.closing[f]?.trim(), `epilogue: no closing for ${f}`);
+  }
+  for (const r of REALM_TARGETS)
+    for (const k of ["ruled", "allied", "dominated", "destroyed", "untouched"] as const)
+      assert.ok(EPILOGUE_TEXT.realmFates[r.id]?.[k]?.trim(), `epilogue: realm ${r.id} missing ${k}`);
+});
+
+test("a straining choice can always be mended through gifts and talks over a few days", () => {
+  const straining = CHOICE_CONSEQUENCES.find((c) => c.reactions.some((r) => r.strain && r.affection < 0));
+  if (!straining) return; // no straining choice written yet
+  const target = straining.reactions.find((r) => r.strain && r.affection < 0)!;
+  let s = fresh();
+  s = { ...s, companions: s.companions.map((c) => (c.id === target.companionId ? { ...c, recruited: true, affection: 50 } : c)) };
+  s = applyChoiceConsequence(s, straining.flag, 1000);
+  const strained = () => s.companions.find((c) => c.id === target.companionId)!;
+  assert.ok(strained().strained, "should be strained after the choice");
+  assert.ok(!mendReady(strained()));
+  // Not ready after one day's worth of attention; the daily limits hold.
+  for (let i = 0; i < 5; i++) s = addMendProgress(s, target.companionId, "gift");
+  s = addMendProgress(s, target.companionId, "talk");
+  s = addMendProgress(s, target.companionId, "talk");
+  assert.equal(strained().strained!.progress, MEND_TUNING.gift * MEND_TUNING.giftsPerDay + MEND_TUNING.talk);
+  let days = 1;
+  while (!mendReady(strained()) && days < 20) {
+    s = { ...s, day: s.day + 1 };
+    days++;
+    s = addMendProgress(s, target.companionId, "lovedGift");
+    s = addMendProgress(s, target.companionId, "gift");
+    s = addMendProgress(s, target.companionId, "talk");
+  }
+  assert.ok(mendReady(strained()), "mending never completed");
+  assert.ok(days >= 2 && days <= 8, `mending took ${days} days (aim: a few)`);
+  const before = strained().affection;
+  s = mendBond(s, target.companionId, 0);
+  assert.equal(strained().strained, undefined);
+  assert.ok(strained().affection >= before);
+});
+
+test("Fate Ledger effects are well-formed", () => {
+  for (const e of ledgerEffects(storyFlags)) assertFinite(e, "ledger");
+});
+
+// ----------------------------------------------------------------------------- hunting
+test("every zone has 8 regulars, an elite and a guardian with unique ids and full lore", () => {
+  const ids = new Set<string>();
+  for (const z of ZONES) {
+    const all = zoneCreatures(z);
+    assert.equal(all.length, 10, `${z.id}: ${all.length} creatures`);
+    for (const m of all) {
+      assert.ok(!ids.has(m.id), `duplicate creature id ${m.id}`);
+      ids.add(m.id);
+      assert.equal(m.lore.length, 3, `${m.id}: lore`);
+      assert.ok(m.lore.every((l) => l.trim().length > 20), `${m.id}: thin lore`);
+    }
+  }
+});
+
+test("an hour of hunting live and eight hours offline stay sane", () => {
+  const z = ZONES[0];
+  let s = startHunt(fresh(), z.id, z.monsters[0].id);
+  assert.ok(s, "could not start the first hunt");
+  const live = stepHunt(s!, 60 * 60 * 1000, Date.now());
+  assert.ok(live.report.kills > 0, "no kills in an hour");
+  assertFinite(live.state.martial, "martial");
+  const away = stepLifeSkills(s!, 8 * 60 * 60 * 1000, Date.now());
+  assertFinite(away.martial, "martial (offline)");
+  assertFinite(calculateEconomyRates(away), "rates (offline)");
+});
+
+// ----------------------------------------------------------------------------- re-forging
+test("re-forging raises rarity step by step, costs what it says, and re-rolls bonus stats", () => {
+  const recipe = GEAR_LINE_RECIPES.find((r) => r.line === 3 && r.slot === "armor")!;
+  let g = createGearInstance(recipe, "Common");
+  let s: GameState = { ...fresh(), stones: 1e9, inventoryGear: [g], resources: { ...fresh().resources, refining_essence: 999 } };
+  const mat = reforgeCost(g, "upgrade").material!;
+  s = { ...s, resources: { ...s.resources, [mat.key]: 999 } };
+  const steps = ["Spirit", "Earth", "Heaven", "Immortal"];
+  for (const want of steps) {
+    const before = s.inventoryGear[0];
+    const cost = reforgeCost(before, "upgrade");
+    const stones = s.stones;
+    s = upgradeGear(s, before.uid);
+    const after = s.inventoryGear[0];
+    assert.equal(after.rarity, want);
+    assert.equal(stones - s.stones, cost.stones);
+    assert.ok((getEffectiveGearStats(after).defense ?? 0) > (getEffectiveGearStats(before).defense ?? 0), "defense should grow");
+    assertFinite(after, "gear");
+  }
+  assert.equal(upgradeGear(s, s.inventoryGear[0].uid), s, "Immortal is the top crafted grade");
+  const r = rerollGear(s, s.inventoryGear[0].uid);
+  assert.ok(r.stones < s.stones);
+  assert.ok((r.inventoryGear[0].affixes?.length ?? 0) >= 2);
+  const broke = { ...s, stones: 0 };
+  assert.equal(rerollGear(broke, s.inventoryGear[0].uid), broke, "can't re-forge without the stones");
+});
+
+// ----------------------------------------------------------------------------- patronage
+test("every companion has a venture with three tiers and small, valid bonuses", () => {
+  if (VENTURES.length === 0) return; // content not written yet
+  const ids = new Set(VENTURES.map((v) => v.companionId));
+  for (const c of fresh().companions) assert.ok(ids.has(c.id), `no venture for ${c.id}`);
+  assert.equal(ids.size, VENTURES.length, "duplicate venture");
+  for (const v of VENTURES) {
+    assert.equal(v.tiers.length, 3, `${v.companionId}: tiers`);
+    for (const t of v.tiers) {
+      assert.ok(t.scene.trim() && t.title.trim() && t.effectText.trim(), `${v.companionId}: empty text`);
+      for (const [k, x] of Object.entries(t.effects)) assert.ok((k === "breakBonus" ? x <= 2 : x <= 0.03) && x > 0, `${v.companionId}: ${k}=${x} too big`);
+    }
+  }
+});
+
+test("funding a venture costs stones, needs affection, and adds its bonus", () => {
+  const v = VENTURES[0];
+  if (!v) return;
+  let s: GameState = { ...fresh(), stones: 1e8 };
+  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, recruited: true, affection: 10 } : c)) };
+  assert.equal(fundVenture(s, v.companionId), s, "too little affection");
+  s = { ...s, companions: s.companions.map((c) => (c.id === v.companionId ? { ...c, affection: 50 } : c)) };
+  const before = collectLifeBonuses(s);
+  for (let i = 0; i < 3; i++) s = fundVenture(s, v.companionId);
+  assert.equal(s.patronage?.[v.companionId], 3);
+  assert.equal(1e8 - s.stones, PATRONAGE_RULES.costs.reduce((a, b) => a + b, 0));
+  assert.equal(fundVenture(s, v.companionId), s, "only three tiers");
+  assert.equal(patronageEffects(s).length, 3);
+  const after = collectLifeBonuses(s);
+  const field = Object.keys(v.tiers[0].effects)[0] as keyof typeof after;
+  assert.ok(((after[field] as number) ?? 0) > ((before[field] as number) ?? 0), `${String(field)} should grow`);
+});
+
+// ----------------------------------------------------------------------------- who's in a scene
+async function costarTests() {
+  await loadCompanionTalks();
+  test("talks never bring in a companion who hasn't joined, and never stall because of one", () => {
+    const base = fresh();
+    for (const self of base.companions.filter((c) => !c.staysInDomain).slice(0, 12)) {
+      // Only this companion has joined; everything else about the story is unlocked.
+      let s: GameState = {
+        ...base,
+        storyChapterIndex: 11,
+        companions: base.companions.map((c) =>
+          c.id === self.id ? { ...c, recruited: true, affection: 100, trust: 100, completedMilestones: ["1", "2", "3", "4", "5"] } : { ...c, recruited: false }
+        ),
+        companionQuests: { [self.id]: 9 },
+      };
+      const done = new Set<string>();
+      for (let i = 0; i < 200; i++) {
+        const comp = s.companions.find((c) => c.id === self.id)!;
+        const t = nextAuthoredTalk(comp, s, done);
+        if (!t) break;
+        const named = namedCompanions(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), s.companions, [self.id]);
+        const unjoined = named.filter((id) => !s.companions.find((c) => c.id === id)!.staysInDomain);
+        assert.equal(unjoined.length, 0, `${self.id}: talk ${t.id} brings in ${unjoined.join(", ")} before they joined`);
+        done.add(t.id);
+      }
+      // With everyone recruited, the waiting talks become available.
+      s = { ...s, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
+      const comp = s.companions.find((c) => c.id === self.id)!;
+      const waiting = (COMPANION_TALKS[self.id] ?? []).filter((t) => !done.has(t.id) && !t.unlock.pastLife && !t.unlock.pastFlag && !t.unlock.flag && !t.unlock.alignment && !t.unlock.notFlag);
+      if (waiting.length) assert.ok(nextAuthoredTalk(comp, s, done), `${self.id}: waiting talks never open once everyone joins`);
+    }
+  });
+  test("every companion note can be checked for who it names", () => {
+    for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);
+  });
+}
+
+// ----------------------------------------------------------------------------- report
+costarTests().then(() => {
+  for (const f of failures) console.log(f);
+  console.log(`\n${passed} passed, ${failures.length} failed`);
+  process.exit(failures.length ? 1 : 0);
+});

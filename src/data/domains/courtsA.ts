@@ -70,7 +70,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "yunxi_n_letter",
         title: "A Most Courteous Letter",
-        text: "A letter came from the Crimson Lotus Gorge, sealed in red lotus wax: Demoness Chi Lian congratulates the Fairy on 'finally finding a man patient enough to wait out a glacier'. Yun Xi read it once, replied with a single lotus seed pickled in vinegar, and has been in an excellent mood ever since. Two centuries of exquisite politeness, the valley says, and neither has ever won.",
+        text: "A letter came from the Crimson Lotus Gorge, sealed in red lotus wax: Demoness Chi Lian congratulates the Fairy on 'finally finding a man patient enough to wait out a glacier'. Yun Xi read it once, replied with a single lotus seed pickled in vinegar, and has been in an excellent mood ever since. A century of exquisite politeness, the valley says, and neither has ever won.",
         minChapter: 3,
       },
       {
@@ -403,7 +403,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_n_letter",
         title: "An Exquisitely Polite Letter",
-        text: "A letter has arrived from Azure Mist in Fairy Yun Xi's flawless brush, congratulating the Demoness on 'her new interest in a man who does not run away, which must be a novel experience'. Chi Lian read it aloud to the whole court, twice, laughing. Then she spent an afternoon on her reply and threw away nine drafts. Two centuries, says Captain Hong, and they have never once been impolite.",
+        text: "A letter has arrived from Azure Mist in Fairy Yun Xi's flawless brush, congratulating the Demoness on 'her new interest in a man who does not run away, which must be a novel experience'. Chi Lian read it aloud to the whole court, twice, laughing. Then she spent an afternoon on her reply and threw away nine drafts. A century, says Captain Hong, and they have never once been impolite.",
       },
       {
         id: "chilian_n_wine",

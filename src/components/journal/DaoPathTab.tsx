@@ -17,6 +17,7 @@ import type {
   StoryObjectiveType,
 } from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { CourtReactions, EpiloguePanel, FateLedgerPanel } from "./FateLedger";
 import { CHAPTER_ECHOES } from "../../data/companions";
 import { Button, EmptyState, Panel, ProgressBar, ScrollCard, ScrollHeader, Seal } from "../ui";
 
@@ -67,6 +68,9 @@ interface DaoPathTabProps {
   onTriggerManualDispatch: () => void;
   onAdvanceCompanionBondQuest: (companionId: string) => void;
   onOpenCompanionChat: (companionId: string) => void;
+  onDismissReactions?: () => void;
+  onOpenCompanionPage?: (companionId: string) => void;
+  onOpenSamsara?: () => void;
 }
 
 function bondQuestRows(game: GameState, playerPower: number) {
@@ -128,6 +132,9 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
   onTriggerManualDispatch,
   onAdvanceCompanionBondQuest,
   onOpenCompanionChat,
+  onDismissReactions,
+  onOpenCompanionPage,
+  onOpenSamsara,
 }) => {
   const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
   const beat = chapter ? chapter.beats[game.storyBeatIndex] ?? null : null;
@@ -151,6 +158,8 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
 
   return (
     <div className="space-y-4">
+      {onDismissReactions && <CourtReactions game={game} onDismiss={onDismissReactions} onOpenCompanion={onOpenCompanionPage ?? onOpenCompanionChat} />}
+      <EpiloguePanel game={game} onOpenSamsara={onOpenSamsara} />
       {chapter && beat && progress ? (
         <ScrollCard
           data-tutorial="story-panel"
@@ -321,6 +330,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           </ul>
         )}
       </Panel>
+      <FateLedgerPanel game={game} />
     </div>
   );
 };

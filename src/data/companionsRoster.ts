@@ -8,6 +8,7 @@ import {
   SectPulseEvent,
 } from "../types/game";
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
+import { missingCostars } from "./companions/costars";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -1802,7 +1803,12 @@ export function generateSectPulseEvent(
 
   // Authored scenes between these two specific companions come first (most of the time).
   const possible = COURT_SCENES.filter(
-    (sc) => activeMap.has(sc.actorId) && activeMap.has(sc.targetId) && (sc.minChapter ?? 0) <= (storyChapter ?? 99)
+    (sc) =>
+      activeMap.has(sc.actorId) &&
+      activeMap.has(sc.targetId) &&
+      (sc.minChapter ?? 0) <= (storyChapter ?? 99) &&
+      // Nobody in the scene who hasn't joined yet.
+      !missingCostars(`court:${sc.id}`, JSON.stringify([sc.summary, sc.lines]), companions, [sc.actorId, sc.targetId])
   );
   const unseen = possible.filter((sc) => !sceneLog?.[`court_${sc.id}`]);
   const rested = possible.filter((sc) => {
@@ -2759,7 +2765,7 @@ export function eligibleJointScenes(
     const host = byId.get(js.hostId);
     const guest = byId.get(js.guestId);
     if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
-    if (!host.recruited || !guest.recruited) return false;
+    if (!host.recruited || !guest.recruited || host.strained || guest.strained) return false;
     const log = sceneLog[`joint_${js.id}`];
     if (log) {
       const rest = Math.min(

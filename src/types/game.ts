@@ -255,6 +255,20 @@ export interface Companion {
   lastThought?: string;
   /** Phase 9: battle experience from hunting at your side (levels them up). */
   combatXp?: number;
+  /** A story choice hurt her: new conversations pause until you make amends (always possible). */
+  strained?: {
+    flag?: string;
+    line: string;
+    since: number;
+    /** Mending: progress toward reconciliation (0..need), from gifts, daily talks and gatherings. */
+    progress?: number;
+    need?: number;
+    /** Day of the last mending action of each kind (one talk / gathering per day, two gifts). */
+    day?: number;
+    giftsToday?: number;
+    talkedToday?: boolean;
+    gatheredToday?: boolean;
+  };
 }
 
 export interface DialogueRequirement {
@@ -1195,6 +1209,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
+  /** Court patronage: tiers funded per companion venture (0–3). */
+  patronage?: Record<string, number>;
   /** Crowned Favorite Consort / Lady inside the Inner Court */
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */
@@ -1212,6 +1228,8 @@ export interface GameState {
   lifeSkills: import("./skills").SkillsState;
   /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
   sceneLog?: Record<string, { count: number; last: number }>;
+  /** How the court took your latest story choice (shown on the Dao Path until dismissed). */
+  lastReactions?: { flag: string; at: number; reactions: { companionId: string; affection: number; line: string; strain?: boolean }[] } | null;
   /** Phase 9: the Martial Path (hunting grounds, bestiary, loadouts). */
   martial?: import("./martial").MartialState;
   /** Domain courts you have visited / sworn / married into (realm id → progress). */

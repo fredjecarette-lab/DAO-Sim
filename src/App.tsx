@@ -20,6 +20,8 @@ import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { SettingsModal } from "./components/SettingsModal";
+import { rerollGear, upgradeGear } from "./game/reforge";
+import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
@@ -56,6 +58,7 @@ import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
 import { loadCompanionTalks } from "./data/companions";
 import { useMartialActions } from "./hooks/useMartialActions";
+import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -2219,6 +2222,8 @@ export default function App() {
       game.gathering?.invitedIds.includes(c.id)
     );
     const occasion = game.gathering.occasion;
+    // Strained guests: a shared evening helps win them back.
+    invited.filter((c) => c.strained).forEach((c) => setGame((prev) => addMendProgress(prev, c.id, "gathering")));
     const isCurtainTurn = occasion === "tryst" || Boolean(option.isFadeToBlack);
     setGatheringError(null);
     setIsHostingGathering(true);
@@ -2324,6 +2329,8 @@ export default function App() {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || isSendingChat) return;
     if (!checkOptionRequirements(option.req, comp, game).met) return;
+    // A strained bond: talking with her each day helps win her back.
+    if (comp.strained) setGame((prev) => addMendProgress(prev, companionId, "talk"));
 
     const rawDeltas = option.deltas ?? {};
     const isFemale = comp.gender === "female";
@@ -2972,8 +2979,11 @@ export default function App() {
       queueRewardBurst("stones", bt.rewardStones, 0);
       queueRewardBurst("insight", bt.rewardInsight, 110);
 
+      const consequenced = applyChoiceConsequence(prev, chosen?.setFlag);
       return {
         ...prev,
+        companions: consequenced.companions,
+        lastReactions: chosen?.setFlag ? consequenced.lastReactions : prev.lastReactions,
         stones: prev.stones + bt.rewardStones,
         insightPoints: prev.insightPoints + bt.rewardInsight,
         righteous: prev.righteous + (chosen?.r ?? 0),
@@ -3438,6 +3448,7 @@ export default function App() {
           onJump={handleActionJump}
           onBreakthrough={handleBreakthrough}
           onOpenLatestDispatch={openLatestDispatch}
+          onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
       {/* The Abode shows the seclusion itself; skip its slip here. */}
@@ -3577,6 +3588,7 @@ export default function App() {
             onAutoEquip={handleAutoEquipHero}
             onEquipCompanion={handleEquipCompanion}
             onTemperGear={handleTemperGear}
+            onReforgeGear={(uid, mode) => setGame((prev) => (mode === "reroll" ? rerollGear(prev, uid) : upgradeGear(prev, uid)))}
             onSalvageGear={handleSalvageGear}
             onConsumePill={handleConsumePill}
             onUseScroll={handleUseUtilityScroll}
@@ -3783,6 +3795,8 @@ export default function App() {
             onAdvancePairArc={handleAdvancePairArc}
             onEquipCompanionGear={handleEquipCompanion}
             onAutoEquipCompanion={handleAutoEquipCompanion}
+            onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
+            onFundVenture={(id) => setGame((prev) => fundVenture(prev, id))}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
             onTriggerMilestone={handleTriggerMilestone}
@@ -3814,6 +3828,13 @@ export default function App() {
         onTriggerManualDispatch={handleTriggerManualDispatch}
         onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
         onOpenCompanionChat={openCompanionChat}
+        onDismissReactions={() => setGame((prev) => ({ ...prev, lastReactions: null }))}
+        onOpenCompanionPage={(cid) => {
+          setJournalOpen(false);
+          setCompanionPageId(cid);
+          setCompSubTab("roster");
+          setCurrentTab("companions");
+        }}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
       />

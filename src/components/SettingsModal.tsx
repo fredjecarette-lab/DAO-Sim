@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { lastSaveExport, markSaveExported } from "../data/gameData";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -33,6 +34,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       await navigator.clipboard.writeText(serializedSave);
       setCopied(true);
       setFeedback({ type: "ok", msg: "Save backup copied to clipboard." });
+      markSaveExported();
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setFeedback({
@@ -56,6 +58,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       setFeedback({ type: "ok", msg: "Save file downloaded. Keep it somewhere safe." });
+      markSaveExported();
     } catch {
       setFeedback({ type: "err", msg: "Couldn't create the save file on this device." });
     }
@@ -126,6 +129,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
       <section className="mt-3">
         <ScrollHeader title="Save file" level={4} />
+        <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
+          Your progress lives in this browser. Keep a copy elsewhere:{" "}
+          {(() => {
+            const at = lastSaveExport();
+            if (!at) return "you haven't made one yet.";
+            const days = Math.floor((Date.now() - at) / 86_400_000);
+            return days === 0 ? "last backup today." : `last backup ${days} day${days === 1 ? "" : "s"} ago.`;
+          })()}
+        </p>
         <div className="grid grid-cols-2 gap-2.5">
           <Button variant="gold" size="sm" onClick={handleDownload} icon={<Download className="h-4 w-4" />}>
             Download

@@ -442,7 +442,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
             {subView === "groves" && !activeCombat && (
               <>
-                {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} />}
+                {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} heroPortrait={protagonistPortrait} />}
                 <ScrollHeader title="Secret groves" meta="Duels · repeatable" className="mb-0 mt-1" />
                 <Stagger className="space-y-3">
                   {openGroves.map((grove) => (

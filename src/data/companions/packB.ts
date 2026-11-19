@@ -252,7 +252,7 @@ const liuqing: CompanionStoryPack = {
   interRomance: {
     partnerId: "mingyue",
     status: "courting",
-    note: "Twelve years of 'sisterhood' and one unspoken thing. Ming Yue's pipa says it for both of them.",
+    note: "Twelve years of 'sisterhood', and they've finally stopped pretending. Ming Yue's pipa still says the one word neither of them has dared yet.",
   },
   voice:
     "Languid, warm, layered with double meanings; answers questions with questions. Calls the Sovereign 'patron' with irony, later 'my dear'. Tics: 'Shall we say…?', a soft hum at the end of a line, lists three things when she means one.",
@@ -1041,7 +1041,7 @@ const guwen: CompanionStoryPack = {
   likes: ["yaoling", "xuanji", "linyue"],
   dislikes: ["xiewuyou", "yanluo"],
   relations: [
-    { id: "shenlian", kind: "rival", note: "Testified at her expulsion twenty years ago. She's never forgiven him; he's never forgiven himself." },
+    { id: "shenlian", kind: "friend", note: "Old colleague. Testified at her expulsion twenty years ago. She says she has never forgiven him; she still sends him her best pills." },
     { id: "yaoling", kind: "friend", note: "Nags her about shoes. She's two hundred and sixty years older than him and finds this delightful." },
     { id: "xuanji", kind: "friend", note: "Brews the Matron's spring decoctions; she pays him in gossip and good tea." },
     { id: "xiuyin", kind: "friend", note: "Spoke in her teacher's defence at the tribunal. He doesn't expect thanks." },
@@ -1161,7 +1161,7 @@ const guwen: CompanionStoryPack = {
       "He didn't absolve me. He just stood beside the thing I did. Strange how that helps more.",
       { affection: 3, trust: 3, awe: 1 }),
     scene("guwen", true, 4, "fun", "Milestone IV: An Oath in Ink and Blood",
-      "*He brings out his folio—forty years of hand-annotated cures—and pricks his finger over the last blank page.* \"A medic's oath. My blood, my knowledge, my hands. For the patient I choose.\" *He offers you the needle.* \"Your blood beside mine, and this book is Cloudpeak's. And so am I.\" *Your drop joins his on the page. He writes the date beneath it in his neat, cramped hand.*",
+      "*He brings out his folio—twenty years of hand-annotated cures—and pricks his finger over the last blank page.* \"A medic's oath. My blood, my knowledge, my hands. For the patient I choose.\" *He offers you the needle.* \"Your blood beside mine, and this book is Cloudpeak's. And so am I.\" *Your drop joins his on the page. He writes the date beneath it in his neat, cramped hand.*",
       "Swore once to an emperor and broke it. Swore once to a student and he outgrew me. This one I'll keep.",
       { affection: 3, trust: 3, awe: 2 }),
     scene("guwen", true, 5, "elevation", "Milestone V: Physician of the Sworn Hall",

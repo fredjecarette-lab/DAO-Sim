@@ -28,22 +28,13 @@ import {
 import type { MartialActions } from "../../hooks/useMartialActions";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx } from "../ui";
 import type { SealTone } from "../ui";
+import { artFor } from "../../data/artRegistry";
+import { CreatureArt, HuntStage } from "./HuntStage";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
   blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
   flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade", blurb: "Fast, light, often critical. Swift and winged things fall to it." },
   spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold", blurb: "Slow, heavy talismans. Spirits, ghosts and constructs break under it." },
-};
-
-const KIND_GLYPH: Record<MonsterDef["kind"], string> = {
-  beast: "獸",
-  spirit: "靈",
-  construct: "傀",
-  cultivator: "修",
-  demon: "魔",
-  undead: "屍",
-  dragon: "龍",
-  celestial: "仙",
 };
 
 const RISK: Record<string, { label: string; cls: string }> = {
@@ -61,7 +52,8 @@ export const HuntingGrounds: React.FC<{
   game: GameState;
   actions: MartialActions;
   onOpenCooking?: () => void;
-}> = ({ game, actions, onOpenCooking }) => {
+  heroPortrait?: string;
+}> = ({ game, actions, onOpenCooking, heroPortrait }) => {
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const prof = useMemo(() => huntProfile(game, rates), [game, rates]);
   const m = getMartial(game);
@@ -169,7 +161,7 @@ export const HuntingGrounds: React.FC<{
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}
-      {hunt && <ActiveHunt game={game} prof={prof} onStop={actions.stopHunt} />}
+      {hunt && <ActiveHunt game={game} prof={prof} heroPortrait={heroPortrait} onStop={actions.stopHunt} />}
 
       {/* ------------------------------------------------ zones */}
       <ScrollHeader title="Hunting grounds" meta={`${highestOpen + 1}/${ZONES.length} open`} className="mb-0 mt-1" />
@@ -200,6 +192,9 @@ export const HuntingGrounds: React.FC<{
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">
+                {artFor("zones", zone.id) && (
+                  <img src={artFor("zones", zone.id)} alt="" aria-hidden="true" loading="lazy" className="mb-2 h-[110px] w-full rounded-md object-cover" />
+                )}
                 <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
                 <ul className="divide-y divide-[color:var(--hairline)]">
                   {zoneCreatures(zone).map((mon) => (
@@ -236,7 +231,12 @@ export const HuntingGrounds: React.FC<{
 
 // ---------------------------------------------------------------------------------- rows & sheets
 
-const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; onStop: () => void }> = ({ game, prof, onStop }) => {
+const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; heroPortrait?: string; onStop: () => void }> = ({
+  game,
+  prof,
+  heroPortrait,
+  onStop,
+}) => {
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const m = getMartial(game);
   if (!hunt) return null;
@@ -251,7 +251,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   return (
     <Panel animate className="border-l-4 border-vermilion">
       <div className="flex items-center gap-3">
-        <Seal glyph={KIND_GLYPH[mon.kind]} tone="vermilion" size={40} stamp />
+        <CreatureArt monster={mon} tone="vermilion" size={40} />
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
           <div className="truncate font-heading text-[16px] leading-snug text-ink">{mon.name}</div>
@@ -263,6 +263,16 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           Stop
         </Button>
       </div>
+      <HuntStage
+        className="mt-2.5"
+        monster={mon}
+        heroPortrait={heroPortrait}
+        heroMs={prof.attackMs}
+        foeMs={ms.attackMs}
+        fightDone={Math.min(1, hunt.progressMs / fp.fightMs)}
+        hit={fp.hit}
+        foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / ms.attackMs))}
+      />
       <div className="mt-2.5 space-y-1.5">
         <div className="flex justify-between text-[11px] text-ink-3">
           <span>Your health</span>
@@ -313,11 +323,11 @@ const MonsterRow: React.FC<{
   return (
     <li>
       <button type="button" onClick={onOpen} className="pressable flex w-full items-center gap-2.5 py-2 text-left">
-        <Seal
-          glyph={unlocked ? KIND_GLYPH[monster.kind] : "?"}
-          tone={hunting ? "vermilion" : isBoss ? "gold" : isElite ? "jade" : unlocked ? "ink" : "muted"}
-          size={34}
-        />
+        {unlocked ? (
+          <CreatureArt monster={monster} tone={hunting ? "vermilion" : isBoss ? "gold" : isElite ? "jade" : "ink"} size={34} />
+        ) : (
+          <Seal glyph="?" tone="muted" size={34} />
+        )}
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline gap-1.5">
             <span className={cx("truncate text-[13.5px] font-bold", unlocked ? "text-ink" : "text-ink-3")}>
@@ -372,7 +382,7 @@ const MonsterSheet: React.FC<{
       onClose={onClose}
       title={mon && (unlocked || kills > 0) ? mon.name : "Unknown creature"}
       subtitle={mon && ms ? `${mon.title} · Lv ${ms.level} · ${zone?.name}` : undefined}
-      leading={mon ? <Seal glyph={KIND_GLYPH[mon.kind]} tone={isBoss ? "gold" : "ink"} size={36} /> : undefined}
+      leading={mon ? <CreatureArt monster={mon} tone={isBoss ? "gold" : "ink"} size={36} /> : undefined}
       footer={
         mon && zone && unlocked ? (
           isBoss ? (

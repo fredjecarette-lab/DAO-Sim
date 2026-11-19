@@ -1,0 +1,44 @@
+// Who else is in a scene? Talks, notes and court scenes that bring in another companion wait
+// until that companion has joined the sect, so you never meet someone in a scene before you've
+// met them in the game. Domain sovereigns (Empress Ye Mo, Demoness Chi Lian…) are public figures
+// whose names everyone knows, so mentioning them never holds a scene back.
+
+import type { Companion } from "../../types/game";
+
+const TITLES = /^(Fairy|Demoness|Princess|Matron|Queen|War-Queen|Empress|Saintess|Matriarch)\s+/;
+
+let patterns: { id: string; rx: RegExp }[] | null = null;
+function getPatterns(companions: Companion[]) {
+  if (!patterns) {
+    patterns = companions.map((c) => {
+      const name = c.name.replace(TITLES, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return { id: c.id, rx: new RegExp(`\\b${name}\\b`) };
+    });
+  }
+  return patterns;
+}
+
+const CACHE = new Map<string, string[]>();
+
+/** Other companions named in this text (cached by key). */
+export function namedCompanions(key: string, text: string, companions: Companion[], selfIds: string[] = []): string[] {
+  let hit = CACHE.get(key);
+  if (!hit) {
+    hit = getPatterns(companions)
+      .filter((p) => p.rx.test(text))
+      .map((p) => p.id);
+    CACHE.set(key, hit);
+  }
+  return selfIds.length ? hit.filter((id) => !selfIds.includes(id)) : hit;
+}
+
+/** True if the text brings in a sect companion who hasn't joined yet. */
+export function missingCostars(key: string, text: string, companions: Companion[], selfIds: string[] = []): boolean {
+  const ids = namedCompanions(key, text, companions, selfIds);
+  if (ids.length === 0) return false;
+  const byId = new Map(companions.map((c) => [c.id, c]));
+  return ids.some((id) => {
+    const c = byId.get(id);
+    return Boolean(c && !c.recruited && !c.staysInDomain);
+  });
+}

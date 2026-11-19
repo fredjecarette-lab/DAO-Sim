@@ -1072,7 +1072,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Chronicler Looked Away",
         hook: "Qing Mo's archive in the Upper Court kept a copy of every ledger page. An archivist there will sell the trail of folio thirty-seven, for a price.",
         scene:
-          "*The two women ride in the same lacquered carriage up to the Citadel because you have left them no choice, and the silence inside could cut glass.* “You were sixteen,” says Hua Qing suddenly, looking out of the window. “When you came to court.” “I was sixteen when you gave me to Cang's household like a jade ornament,” says Qingcheng pleasantly, “to buy three hundred years of peace. Yes.” *The archivist at the Citadel waits with an ink-stained palm held out.* “Folio thirty-seven was removed,” he whispers, “two days after the concubine-designate left. By a Tribunal seal. Not hers.”",
+          "*The two women ride in the same lacquered carriage up to the Citadel because you have left them no choice, and the silence inside could cut glass.* “You were sixteen,” says Hua Qing suddenly, looking out of the window. “When you came to court.” “I was sixteen when you gave me to Cang's household like a jade ornament,” says Qingcheng pleasantly, “to buy a decade of peace. Yes.” *The archivist at the Citadel waits with an ink-stained palm held out.* “Folio thirty-seven was removed,” he whispers, “two days after the concubine-designate left. By a Tribunal seal. Not hers.”",
         req: { stones: 1500 },
         restHours: 24,
         choices: [
@@ -1155,7 +1155,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Paid in Full",
         hook: "Qingcheng has opened a new page in her red ledger with the Empress's name at the top. She wants you present when she decides what to write under it.",
         scene:
-          "*The ledger lies open in lamplight, brush wet, page blank but for one name.* “Three hundred years,” says Qingcheng, “I kept her account. Every slight, with interest.” *Hua Qing, across the table, sits very upright.* “And now?” “Now the principal is repaid. The interest...” *Qingcheng taps the brush against the inkstone, measuring.* “The interest I'm told I should forgive. My lord? You are the only man I let audit me.”",
+          "*The ledger lies open in lamplight, brush wet, page blank but for one name.* “Eighteen years,” says Qingcheng, “I kept her account. Every slight, with interest.” *Hua Qing, across the table, sits very upright.* “And now?” “Now the principal is repaid. The interest...” *Qingcheng taps the brush against the inkstone, measuring.* “The interest I'm told I should forgive. My lord? You are the only man I let audit me.”",
         restHours: 20,
         choices: [
           {

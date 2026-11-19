@@ -19,7 +19,7 @@ export function arcProgress(state: GameState, arcId: string) {
 
 /** Both are in your sect (or sworn domain maidens). */
 function present(c?: Companion) {
-  return Boolean(c && c.recruited);
+  return Boolean(c && c.recruited && !c.strained);
 }
 
 export function arcDone(state: GameState, arc: PairArc) {

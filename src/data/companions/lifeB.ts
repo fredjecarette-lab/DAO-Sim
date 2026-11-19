@@ -1036,7 +1036,7 @@ const baizhan: CompanionTalk[] = [
     { afterTalk: "baizhan_life01", restHours: 30 },
     "A night on the wall with Bai Zhan, Han Feng and the gourd. Somebody mentioned an innkeeper. Bai Zhan pretended not to hear.",
     S(
-      `*The Grand Mountain Gate's wall, past midnight. Han Feng sits with his famous wine gourd; Bai Zhan sits beside him, polishing the spearhead. Han Feng waves you up.* "Sovereign! Sit. We're telling lies about the frontier. He's losing." *Bai Zhan:* "Don't lie." *Han Feng:* "Exactly. Losing."`,
+      `*The Grand Mountain Gate's wall, past midnight. Han Feng, on the mountain this week, sits with his famous wine gourd; Bai Zhan sits beside him, polishing the spearhead. Han Feng waves you up.* "Sovereign! Sit. We're telling lies about the frontier. He's losing." *Bai Zhan:* "Don't lie." *Han Feng:* "Exactly. Losing."`,
       o("charm", "Sit and claim you'll out-lie them both", "Sit down and announce you'll out-lie both of them before the gourd's empty.",
         `*Han Feng roars with laughter and passes you the gourd.* "A challenger! Go on, then." *Bai Zhan, very dry:* "He's ten thousand years old. He'll win."`,
         "Brother on the wall with us, drinking from the gourd. Like old campaigns. Better.", { affection: 3 }),
@@ -1168,10 +1168,10 @@ const baizhan: CompanionTalk[] = [
   life(
     "baizhan_life05",
     "Spear Against Marshal",
-    { afterTalk: "baizhan_life04", restHours: 48 },
+    { afterTalk: "baizhan_life04", restHours: 48, minChapter: 6 },
     "Bai Zhan asked Yan Feiyan for a spar before the whole sect. It was the first time they'd faced each other with weapons since the barracks.",
     S(
-      `*The Celestial Martial Arena at dawn. Half the sect is in the stands because word has spread: Bai Zhan has challenged Marshal Yan Feiyan to a spar. Spear against shield.* *Bai Zhan stands at the edge of the sand, checking his grip.* "Asked him myself." *Nod.* "Need you to call it. Fair."`,
+      `*The Celestial Martial Arena at dawn. Half the sect is in the stands because word has spread: Bai Zhan has challenged Marshal Yan Feiyan, on the mountain this week, to a spar. Spear against shield.* *Bai Zhan stands at the edge of the sand, checking his grip.* "Asked him myself." *Nod.* "Need you to call it. Fair."`,
       o("noble", "Ask what he wants out of it", "What do you want out of this, Brother?",
         `*He thinks.* "To hit him once. Honest. With everyone watching." *A breath.* "Then stop wanting to."`,
         "Said it straight. Hit him once, then stop. That's the whole thing.", { trust: 3 }),

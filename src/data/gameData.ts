@@ -2093,7 +2093,28 @@ export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
   return list.length > MAX_CHAT_HISTORY ? list.slice(-MAX_CHAT_HISTORY) : list;
 }
 
-export function normalizeState(parsed: Partial<GameState>): GameState {
+/** NaN/Infinity can't be saved safely: top-level ones fall back to defaults, nested ones become 0. */
+function scrubNonFinite(parsed: Partial<GameState>): Partial<GameState> {
+  const fix = (v: unknown): unknown => {
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    if (Array.isArray(v)) return v.map(fix);
+    if (v && typeof v === "object") {
+      const o: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) o[k] = fix(x);
+      return o;
+    }
+    return v;
+  };
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(parsed ?? {})) {
+    if (typeof v === "number" && !Number.isFinite(v)) continue;
+    out[k] = fix(v);
+  }
+  return out as Partial<GameState>;
+}
+
+export function normalizeState(input: Partial<GameState>): GameState {
+  const parsed = scrubNonFinite(input);
   let next = normalizeStateCore(parsed);
   // Phase 8: saves from before Deeper Cultivation: Qi → layer, meridian ranks → acupoints.
   if (!parsed.cultivation || typeof parsed.cultivation !== "object") {
@@ -2160,8 +2181,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     if (!saved) {
       return questCompleted ? { ...def, recruited: true, staysInDomain: false } : def;
     }
-    const candidateInter =
+    let candidateInter =
       saved.interRomance === undefined ? def.interRomance : saved.interRomance;
+    // Ming Yue and Liu Qing are an open couple (old saves had her as a secret crush).
+    if (def.id === "mingyue" && candidateInter?.partnerId === "liuqing" && candidateInter.status === "secret_crush") {
+      candidateInter = { ...candidateInter, status: "courting", note: def.interRomance?.note ?? candidateInter.note };
+    }
     // Enforce: male companions never romance anyone; female companions never romance males
     const cleanInterRomance =
       def.gender === "female" &&
@@ -2247,7 +2272,14 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     scrolls: { ...base.scrolls, ...(parsed.scrolls ?? {}) },
     skillXp: { ...base.skillXp, ...(parsed.skillXp ?? {}) },
     activeTask: parsed.activeTask ?? null,
-    inventoryGear: Array.isArray(parsed.inventoryGear) ? parsed.inventoryGear : [],
+    inventoryGear: Array.isArray(parsed.inventoryGear)
+      ? parsed.inventoryGear.map((g) => {
+          // Rarity is case-sensitive everywhere ("Common", "Spirit"…); repair odd casing.
+          const r = String(g.rarity ?? "Common");
+          const fixed = (["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"] as const).find((x) => x.toLowerCase() === r.toLowerCase());
+          return fixed && fixed !== g.rarity ? { ...g, rarity: fixed } : g;
+        })
+      : [],
     protagonistGear: { ...(parsed.protagonistGear ?? {}) },
     companionGear: { ...(parsed.companionGear ?? {}) },
     stewards: { ...(parsed.stewards ?? {}) },
@@ -2363,6 +2395,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
     pairArcs: parsed.pairArcs && typeof parsed.pairArcs === "object" ? parsed.pairArcs : {},
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
+    patronage: parsed.patronage && typeof parsed.patronage === "object" ? parsed.patronage : {},
     martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };
 }
@@ -2370,10 +2403,32 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
 const BACKUP_KEY = `${SAVE_STORAGE_KEY}_backup`;
 const BACKUP_EVERY_MS = 5 * 60 * 1000;
 let lastBackupAt = 0;
+/** A second, slower copy (about a day old), so one bad session can't overwrite every copy. */
+const DAILY_KEY = `${SAVE_STORAGE_KEY}_daily`;
+const DAILY_EVERY_MS = 24 * 60 * 60 * 1000;
+/** When the player last downloaded or copied a backup (kept outside the save itself). */
+const EXPORT_KEY = `${SAVE_STORAGE_KEY}_exportedAt`;
+
+export function markSaveExported(now = Date.now()): void {
+  try {
+    localStorage.setItem(EXPORT_KEY, String(now));
+  } catch {
+    // ignore
+  }
+}
+
+/** Last time a backup left the device (0 = never). */
+export function lastSaveExport(): number {
+  try {
+    return Number(localStorage.getItem(EXPORT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
 
 export function loadState(): GameState {
   // Try the main save first, then the automatic backup copy (e.g. if the main save got corrupted).
-  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY]) {
+  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY, DAILY_KEY]) {
     try {
       const raw = localStorage.getItem(key);
       if (raw) {
@@ -2394,6 +2449,11 @@ export function saveState(state: GameState): void {
     if (now - lastBackupAt > BACKUP_EVERY_MS) {
       lastBackupAt = now;
       localStorage.setItem(BACKUP_KEY, raw);
+      const daily = JSON.parse(localStorage.getItem(`${DAILY_KEY}_at`) ?? "0") as number;
+      if (now - daily > DAILY_EVERY_MS) {
+        localStorage.setItem(DAILY_KEY, raw);
+        localStorage.setItem(`${DAILY_KEY}_at`, String(now));
+      }
     }
   } catch {
     // Ignore quota limits
@@ -2718,7 +2778,8 @@ export function calculateEconomyRates(state: GameState) {
 
 export function getCompanionLine(
   c: Companion,
-  alignType: AlignmentInfo["type"]
+  alignType: AlignmentInfo["type"],
+  storyFlags: string[] = []
 ): string {
   if (c.gender === "male") {
     if (c.romanceStage === "Blood General") {
@@ -2772,6 +2833,9 @@ export function getCompanionLine(
     return `"Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults."`;
   }
   if (c.id === "linyue") {
+    if (storyFlags.some((f) => f.startsWith("lin_feng_"))) {
+      return `"Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning."`;
+    }
     return `"Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you."`;
   }
   if (c.affection >= 45) {

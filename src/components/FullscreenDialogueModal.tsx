@@ -817,11 +817,14 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <Bubble
                   speaker={companion.name}
                   tone="companion"
-                  text={getCompanionLine(companion, alignment.type)}
+                  text={
+                    dynamicBeat.sceneNarrative
+                      ? `${companion.name} waits for your answer.`
+                      : getCompanionLine(companion, alignment.type)
+                  }
                   thought={
                     showThoughts
-                      ? companion.lastThought ||
-                        `${courtingProfile.dispositionStage} — waiting to hear what you say.`
+                      ? companion.lastThought || courtingProfile.dispositionStage
                       : undefined
                   }
                   italic

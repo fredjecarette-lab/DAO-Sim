@@ -1434,9 +1434,459 @@ const qinshuang: CompanionTalk[] = [
   ),
 ];
 
+// =============================================================================================
+// YING XUE — Corrupted Devotee, "the Hound of Cloudpeak". Where a hound sleeps, two knives and an heiress, the band
+// that cast her out, first snow, a fox's illusions, a kill you wanted alive, a map of the north, the smell of ink,
+// a guide's trap turned round, and the last hunt.
+// Sets: yingxue_life_bed / _door (01) · _knives_pact / _linyu_truce (02) · _band_saved / _band_left (03) ·
+// _leash_kept / _leash_loose (06) · _new_band / _lone_hunter (07)
+// =============================================================================================
+
+const yingxue: CompanionTalk[] = [
+  life(
+    "yingxue_life01",
+    "Where a Hound Sleeps",
+    { minMilestones: 5, restHours: 24 },
+    "Ying Xue's first night wearing your runes ended with a dead hare on your pillow and a decision about where she sleeps.",
+    S(
+      `*You wake before dawn to the smell of fresh blood. A snow hare, very neatly killed, lies on the pillow beside your head. Ying Xue sits cross-legged at the foot of the bed in nothing but her wolf-fur cloak, the black-gold runes faint at her throat, cleaning her knife.* "Breakfast." *Sniff.* "Don't say thank you. Rangers don't."`,
+      o("charm", "Eat it raw, to impress her", "Pick up the hare and ask if she'd like it raw or roasted.",
+        `*She stops cleaning the knife.* "Raw?" *She looks at you with sudden, intense interest.* "…You'd do it. You'd actually do it." *She takes the hare away.* "No. Roasted. I'm not having you sick on day one." *Under her breath:* "Big Cat."`,
+        "He'd have eaten it raw. To impress me. Worked. Not telling him.", { affection: 3 }),
+      o("noble", "Thank her anyway, plainly", "Thank you, Xue. It's a fine hare.",
+        `*She goes very still.* "Said don't." *She doesn't look at you.* "…Fine hare. Yes. Clean kill. Through the eye." *She skins it with great concentration, ears faintly pink.* "Don't do that again. Makes my hands go wrong."`,
+        "He thanked me. Rangers don't. My ears went hot. Stupid ears.", { trust: 2, affection: 2 }),
+      o("villain", "Ask what else she killed in the night", "And what else did you kill in the night, besides breakfast?",
+        `*A slow, pleased smile.* "Nothing." *She sniffs.* "Somebody's runner came up the east path at the third bell. Smelled of Tribunal ink. Heard me and went home." *She tests the knife's edge.* "Let him go. Wanted him to tell them what's sleeping by your door now."`,
+        "He asked the right question. Not what I brought. What I didn't bring. He knows a hound.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*She roasts the hare over the brazier, crouched, completely unselfconscious in the fur.* "Slept without the knife." *She turns the spit.* "First time. Since the tomb. Put it under the bed and didn't touch it." *She sniffs, frowning.* "Think it's the runes. Or you. Can't tell. Don't like not being able to tell."`,
+      o("intimate", "It's both. You're allowed to rest now", "It's both. You've got somebody keeping watch over you, for once.",
+        `*She turns the spit very slowly.* "Watch over me." *Long pause.* "Hound's supposed to watch the master. Not the other way." *She looks at you sideways.* "…Do it anyway. Some nights. Not every night. I'll get soft."`,
+        "Somebody watching over me. Some nights. He'll do it every night. I'll pretend I don't notice.", { affection: 3, trust: 2 }),
+      o("villain", "It's the runes. They mark you as mine", "It's the runes. Every beast in the north can smell whose you are now.",
+        `*She touches the collar at her throat, and her eyes go half-lidded.* "Whose I am." *She says it like tasting fresh snow.* "Good." *She bites a piece of hare.* "Means I can sleep. Means anything that wants me has to go through you first. Nothing's that stupid."`,
+        "Marked. Owned. Safe. Same thing, from where I'm sitting. Good runes.", { awe: 2, affection: 2, corruption: 1 }),
+      o("charm", "Suggest it was the warmest body in the room", "Practical woman. You slept next to the warmest body in the room.",
+        `*She snorts.* "Practical." *She hands you the first piece of hare, hot.* "Yes. Was very practical. Very warm." *Deadpan:* "You snore like a bear in spring, Big Cat. Practical woman sleeps through it anyway."`,
+        "He used my own excuse on me. I'll let him have it. It wasn't the warmth.", { affection: 3 })
+    ),
+    S(
+      `*She wipes her hands on the fur and looks at your bed, then at your door, with a tracker's frown.* "Hound's place is by the door. Rangers say. Anyone comes in, they go through the hound." *She sniffs.* "Or the bed. Middle. Where it's warm." *Flat:* "Can't do both. Choose. I'll do what you say, and I'll sulk if it's wrong."`,
+      o("intimate", "The bed. With me. Every night", "The bed. Beside me. The door can watch itself.",
+        `*She looks at you for a long moment, then nods once and climbs back in, cloak and all, and arranges herself against your side.* "Bed." *Muffled, into your shoulder:* "Knife stays under it. In reach." *A pause.* "Not sulking."`,
+        "Bed. He chose bed. I didn't sulk. I didn't know I was waiting for it.", { affection: 4 }, { setFlag: "yingxue_life_bed" }),
+      o("villain", "The door. I want anything that comes to meet you first", "The door. I want anything that comes for me to meet your teeth first.",
+        `*Her smile is a wolf's smile.* "Teeth first." *She drags the wolf-fur to the threshold and lies across it, knife within reach, amber eyes half-shut and watching.* "Good." *Pause.* "Come down here when it's cold. Door's draughty."`,
+        "The door. His door. Anything that wants him trips over me. Best place in the Pavilion.", { awe: 2, affection: 2 }, { setFlag: "yingxue_life_door" }),
+      o("charm", "The door until midnight, the bed after", "Guard the door until the midnight bell. After that, bed, and that's an order.",
+        `*She considers it like a trail.* "Shift work." *Sniff.* "Rangers do it on long hunts." *She curls up across the threshold.* "Midnight bell. If you're asleep, I'm waking you up cold." *She does. Every night.*`,
+        "Door till midnight, him after. He gave me both. Greedy. Fair.", { affection: 3, trust: 1 }, { setFlag: "yingxue_life_bed" })
+    )
+  ),
+
+  life(
+    "yingxue_life02",
+    "Two Knives in the Pavilion",
+    { afterTalk: "yingxue_life01", restHours: 30 },
+    "Ying Xue and Hua Qian proposed that the Inner Pavilion be guarded by two knives. Zhao Linyu proposed otherwise, with an invoice.",
+    S(
+      `*The Inner Pavilion's courtyard. Ying Xue and Hua Qian lounge on opposite ends of a bench, sharing a brazier in comfortable, murderous silence. Zhao Linyu stands in front of them with a ledger.* *Linyu:* "Two armed killers in the women's quarters. The insurance alone—" *Ying Xue, without opening her eyes:* "Heiress smells nervous." *Hua Qian:* "She always smells nervous. It's the abacus."`,
+      o("charm", "Sit down between the two killers", "Sit down on the bench between Ying Xue and Hua Qian.",
+        `*They both shift to make room without looking.* *Linyu stares at the three of you.* "Oh, wonderful. Now he's a killer too." *Ying Xue, eyes still closed:* "Always was. Heiress just didn't have the nose for it."`,
+        "Big Cat sat in the middle. Two knives, one cat. Linyu's face. Worth a winter.", { affection: 3 }),
+      o("noble", "Ask what the knives are proposing", "What exactly are you two proposing?",
+        `*Ying Xue sniffs and sits up.* "Two watches. Day and night. Her by day—she's prettier in daylight." *Hua Qian smiles thinly.* "And she by night. She can't see in daylight; it's all that snow." *Ying Xue:* "Anything comes into the Pavilion, it smells like blood before it smells like perfume."`,
+        "He asked for the plan. Hua Qian and me, we had one. He listened. Linyu didn't.", { trust: 3 }),
+      o("villain", "Tell Linyu the knives stay", "The knives stay, Linyu. Send the insurance bill to me.",
+        `*Linyu's jaw tightens.* "Fine." *She writes something.* "Billed." *She turns on her heel.* *Ying Xue opens one eye and watches her go.* "Big Cat picked the knives." *Satisfied:* "Hua Qian. You owe me a skewer."`,
+        "He picked us. In front of the heiress. Hua Qian bet he'd waffle. She owes me.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*Later, the two of you walking the Pavilion's outer wall at dusk. Ying Xue sniffs the air every twenty paces.* "Heiress tried to buy my maps, once. I sent her a map to a bear den." *Sniff.* "Bear ate two of her caravan guards. Didn't mean that. Meant to make her look stupid." *She doesn't look at you.* "She's never forgiven me. Fair. I've never said sorry. Rangers don't."`,
+      o("noble", "Tell her this once, a ranger could", "Rangers don't. Hounds of Cloudpeak might, once.",
+        `*She walks ten paces in silence.* "Might." *Sniff.* "Two guards. Didn't know them. Families, probably." *She scowls at the wind.* "…Heiress counts things. Bet she counted them." *Flatly:* "Fine. Thinking about it. Don't push."`,
+        "Two guards. I never thought about their names. He made me think. I hate thinking at dusk.", { trust: 3, righteous: 1 }),
+      o("villain", "A bear den's a fair answer to a buyer", "Anyone who tries to buy a tracker's maps deserves the bear.",
+        `*Her mouth twitches.* "Thought so too." *Sniff.* "Hua Qian laughed for a week." *She glances at you.* "You'd have sent her to the bear too." *Not a question.*`,
+        "He'd have sent the bear map. We're the same animal. Good.", { awe: 2 }),
+      o("intimate", "Ask why it still bothers her", "It still bothers you. I can tell. Why?",
+        `*She stops walking.* "…Can tell?" *Narrow look.* "You're not supposed to smell things. That's mine." *A long pause.* "Because she's yours too. Heiress. Big Cat's. Pack, now." *Grudging:* "Rangers don't fight inside the pack. I'm doing it wrong."`,
+        "Pack. I said pack about the heiress. He heard it before I did.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*At the end of the wall, Ying Xue stops and sniffs toward the lit window of Linyu's counting room, where an abacus is clicking furiously.* "Two choices, Big Cat." *Flat.* "Hua Qian and me make it official. The Two Knives of the Pavilion. Heiress hates it, gets used to it." *Sniff.* "Or I go up there and—" *She grimaces as if the words taste bad.* "Make peace. Somehow. Don't know how. Never done it."`,
+      o("villain", "Make it official. The Two Knives", "Make it official. The Two Knives of the Inner Pavilion. Linyu will adjust.",
+        `*Her eyes gleam.* "Two Knives." *She whistles, sharp; Hua Qian appears on the roof as if summoned.* "Big Cat says yes." *Hua Qian:* "Of course he does." *By morning there are two thin knife-marks cut into the Pavilion's gatepost, one high, one low. Nobody asks.*`,
+        "Two Knives. Official. Marks on the gate. Linyu will invoice us. Let her.", { awe: 2, affection: 2 }, { setFlag: "yingxue_life_knives_pact" }),
+      o("noble", "Go up. Bring her something you killed", "Go up there. Bring her something you killed. It's how you say sorry without the word.",
+        `*She stares at you.* *Then she disappears into the dusk.* *An hour later, the abacus stops clicking. A fine white fox pelt—perfectly cured, clearly days of work—lies across Linyu's desk, with a crude map drawn on the inside: the real way through the northern passes, every caravan-safe route.* *Linyu's voice, through the window, very quietly:* "…Oh."`,
+        "Brought her the real map. Inside a pelt. Never said the word. She heard it.", { trust: 3, affection: 2 }, { setFlag: "yingxue_life_linyu_truce" }),
+      o("charm", "Both. Two Knives, and one bribe for the heiress", "Both. The Two Knives—and bring Linyu something nice, so she can't object.",
+        `*She sniffs, considering.* "Bribe the heiress." *She thinks about it.* "Mink. Southern mink. She likes mink." *Pause.* "I burned the last one." *She sighs.* "Fine. I'll catch her a mink. Then she shuts up about the knives." *She does, and Linyu does, almost.*`,
+        "Caught the heiress a mink. She took it. Two Knives stay. Big Cat's a merchant at heart.", { affection: 3 }, { setFlag: "yingxue_life_knives_pact" })
+    )
+  ),
+
+  life(
+    "yingxue_life03",
+    "The Band That Cast Her Out",
+    { afterTalk: "yingxue_life02", restHours: 40 },
+    "The tundra rangers who called Ying Xue a kinslayer were trapped in a star-tomb. Their chief sent for the only tracker who'd ever walked out of one.",
+    S(
+      `*A ranger stumbles into the Grand Mountain Gate at dawn, half-frozen, a bone token in his fist. Ying Xue takes one look at the token and goes very still.* "Ma Shen's," *she says.* "Chief of the band. Lu's sworn brother." *She doesn't take it.* "Said I chose the band over Lu, then made sure the band never forgot it." *The ranger gasps out the rest: the band went into a new star-tomb, the door sealed behind them. Eleven alive. Four days of air.*`,
+      o("noble", "Ask her what she wants to do", "Ask her, quietly, what she wants to do.",
+        `*She stares at the token.* "Want." *Sniff.* "Want them to rot." *A beat.* "Want to be the one who walks in and walks them out, so Ma Shen has to look at me." *She looks at you.* "Both. Same time. Rangers have a word for that. It's not a nice word."`,
+        "He asked what I want. I said both. He didn't flinch. Neither did I.", { trust: 3 }),
+      o("villain", "Point out that eleven rangers is a fine debt to hold", "Eleven rangers who owe you their lives is a very useful thing to own.",
+        `*She considers it, cold and practical.* "A band that owes the Hound." *Sniff.* "They'd track for Cloudpeak. Every tomb in the north." *She takes the token.* "That's a reason. Not my reason. Good enough."`,
+        "He saw the band as a pack I could own. Not wrong. Not why I'm going. Close.", { awe: 2, trust: 1 }),
+      o("intimate", "Take her hand. Whatever she decides, you're coming", "Take her hand. Whatever she decides, you're coming with her.",
+        `*She looks at your hand on hers.* "Coming." *Long pause.* "Last time I went into a tomb for someone, I went alone. Three years." *She closes her fingers.* "Not alone. Okay. That changes the math."`,
+        "Not alone. He said it first. Three years alone in a tomb and he just says it.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*The new star-tomb, two days north. The sealed door is a slab of star-iron, and behind it, faintly, someone is banging.* *Ying Xue stops dead. Her hand goes to Lu's rusted knife.* *For a long time she just stands there, listening to the banging, and you can see seven years pass across her face.*`,
+      o("intimate", "Put your hand over hers on the knife", "Put your hand over hers, on Lu's knife, and say nothing.",
+        `*Her breathing slows.* "Same sound." *Very flat.* "Exactly the same." *She closes her eyes.* "I held a door. He banged. I held it." *She opens them.* "Different door. Different side. I'm on the outside this time." *She draws the knife.* "Okay."`,
+        "Same sound. Different side. He held my hand on Lu's knife. I could breathe again.", { affection: 3, trust: 2 }),
+      o("noble", "Tell her: this time, you open it", "This time you're on the outside, Xue. This time you open it.",
+        `*She swallows.* "Open it." *She steps up to the slab and lays her palm on it.* "Rangers. It's Ying Xue." *The banging stops.* *Then, through the stone, an old man's voice, cracked:* "…Xue?"`,
+        "This time I open it. He said it like it was simple. It was.", { trust: 3, righteous: 1 }),
+      o("villain", "Wait. Let them bang a little longer", "Wait. Let them bang a while longer. Let Ma Shen know who's on this side.",
+        `*She looks at you.* *Then at the door.* *She sits down on the cold floor with her back against the slab, and listens to the banging for an hour, eyes half-closed.* *Then she stands, and knocks back, three times.* "Ma Shen. It's the kinslayer."`,
+        "An hour. I let them bang an hour. Same as Lu. Then I knocked. That's fair. I think that's fair.", { awe: 2, corruption: 2 })
+    ),
+    S(
+      `*The door can be opened—with your strength and her knowledge of the seals. The star-beast that guards this tomb is stirring further in; open it, and you'll have to hold the passage while eleven rangers crawl out. Ma Shen's voice comes through the stone, hoarse.* "Xue. Didn't send for you to forgive us. Sent because you're the only one who walks out of these." *A long silence.* "Lu would've wanted us to ask."`,
+      o("noble", "Open it. Hold the passage together", "Open it. We hold the passage together while every one of them walks out.",
+        `*It takes the two of you to hold the beast back. Eleven rangers crawl past you, one by one. Ma Shen is last—old, frostbitten—and he stops in front of Ying Xue.* "Kinslayer," *he says.* *Then he kneels in the tomb dust.* "Sorry. Seven years slow." *She looks at him a long time.* "…Same," *she says.*`,
+        "Ma Shen knelt. Said sorry. Seven years slow. Same words I said to Lu. We're square. Strange.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "yingxue_life_band_saved" }),
+      o("villain", "Open it—for a price: the band swears to her", "Open it—on one condition. The band swears to the Hound of Cloudpeak, or the door stays shut.",
+        `*She relays it through the stone, flat.* *A long silence. Then Ma Shen:* "…Sworn." *You open it. Eleven rangers crawl out and kneel to her, one by one, in the tomb dust.* *Ying Xue looks down at them, collar gleaming.* "Up. You track for Cloudpeak now." *To you, quietly:* "Feels good. Shouldn't. Does."`,
+        "Eleven rangers kneeling to me. The band that spat at me. Big Cat bought them for me with a door.", { awe: 3, corruption: 2 }, { setFlag: "yingxue_life_band_saved" }),
+      o("intimate", "Leave it to her. It's her door", "This is your door, Xue. Your choice. I'll back either one.",
+        `*She stands with her hand on the slab for a long time.* *Then she turns away from it.* "No." *Ma Shen's voice calls her name through the stone.* *She doesn't stop walking.* *Outside, in the snow, she says, very flat,* "They have three days. There's a back tunnel. I told Ma Shen where, seven years ago. He didn't believe me." *She sniffs the wind.* "Let's see if he listens now."`,
+        "Didn't open it. Told them the back way seven years ago. They'll live if they listen. My choice. Mine.", { affection: 2, trust: 2, awe: 1 }, { setFlag: "yingxue_life_band_left" })
+    )
+  ),
+
+  life(
+    "yingxue_life04",
+    "First Snow",
+    { afterTalk: "yingxue_life03", restHours: 36 },
+    "The first snow of the year fell on Cloudpeak, and Ying Xue took you hunting in it. She was not interested in deer.",
+    S(
+      `*The first snow, falling thick and silent before dawn. Ying Xue is at your door in her white wolf-fur, bow on her back, eyes bright.* "First snow. Best tracking of the year. Everything leaves a mark." *Sniff.* "Come. Hunt with me." *She looks you up and down.* "Wear less. You'll be warm enough. I'll see to it."`,
+      o("charm", "Ask what exactly we're hunting", "What exactly are we hunting today?",
+        `"Deer." *Deadpan.* *She turns and walks into the snow.* *Ten paces on:* "Maybe." *Twenty paces on:* "Probably not deer." *She doesn't look back.* "Keep up, Big Cat."`,
+        "He asked what we're hunting. I said deer. He didn't believe me. Good. Smart cat.", { affection: 3 }),
+      o("noble", "Follow her into the snow, matching her silence", "Follow her into the snow without a word, stepping in her tracks.",
+        `*She notices by the third step.* *She doesn't say anything, but she slows down, just enough, and begins making her stride shorter, so yours fit.* *An hour in, she says without turning,* "You walk quiet. For a cat."`,
+        "He stepped in my tracks. All morning. Nobody's followed me that close since Lu.", { trust: 2, affection: 2 }),
+      o("villain", "Tell her you'll be the one hunting her", "Go ahead. Give me a hundred breaths' start, and I'll hunt you.",
+        `*Her eyes flare.* "Hunt me." *A slow wolf's smile.* "In first snow. Where everything leaves a mark." *She drops the bow in the snow at your feet.* "Hundred breaths. Count slow." *She's gone.*`,
+        "He wants to hunt me. In first snow. Nobody's ever been good enough to try.", { awe: 2, affection: 2 })
+    ),
+    S(
+      `*Deep in the snowbound pines, the world gone white and silent. You've found her—or she's let you find her—at the edge of a hot spring steaming in a hollow of black rock, snow melting as it falls on the water.* *She's crouched on a stone, cloak off, watching you come with half-lidded amber eyes.* "Took you long enough." *Sniff.* "Smelled you from the ridge. Waited."`,
+      o("intimate", "Kneel in the snow in front of her", "Kneel in the snow in front of her stone, so your eyes are level.",
+        `*Something shifts in her face.* "Kneeling." *She reaches out and puts one cold hand flat on your chest.* "Hound kneels. Not the cat." *Her voice drops.* "…Don't get up yet."`,
+        "He knelt in the snow for me. Hound's supposed to kneel. He did it anyway. My throat went tight.", { affection: 4 }),
+      o("charm", "Point out the snow's melting on her shoulders", "The snow's melting on your shoulders. You must be very warm.",
+        `"Am." *She looks down at herself, then at you.* "Ran hard. Rangers run hot." *She tilts her head toward the steaming water.* "Spring's warmer." *She stands, and the white winter silks she was wearing slide off into the snow.* "Practical."`,
+        "He noticed the snow melting. Of course he noticed. That's what I wanted him to notice.", { affection: 3, awe: 1 }),
+      o("villain", "Tell her you've caught her, and claim her", "Tell her she's been caught, fair and square, and now she's yours.",
+        `*She doesn't move.* "Caught." *A long pause, eyes gleaming.* "Rangers' rule. Whoever tracks the quarry—" *She slides off the stone toward you.* "—eats it."`,
+        "Caught. In first snow. Fair and square. I let him. Mostly. He tracked well.", { affection: 3, corruption: 1 })
+    ),
+    S(
+      `*The hot spring steams. Snow falls into it and vanishes. She pulls you into the water, and the cold and the heat hit at once, and her laugh is low and wild in the white silence.* "Nobody for ten li." *Her hands are already busy.* "Wind's from the north. Nothing can smell us. Nothing can hear us." *Her teeth graze your ear.* "Make some noise, Big Cat."`,
+      fade("intimate", "'Every winter. Every first snow.'", "Every first snow. Here. You and me.",
+        `*She goes still for just a heartbeat.* "Every." *Then her arms lock around your neck and she pulls you under the steam, and the snow goes on falling quietly into the spring.*`,
+        "Every first snow. He said it. Every winter, like I asked once. He remembers everything I ask.", { affection: 4 }),
+      fade("villain", "'I caught you. Now I'm eating.'", "I caught you, Xue. Now I'm eating.",
+        `*Her eyes go dark.* "Rangers' rule," *she breathes approvingly,* *and lies back against the black rock in the steam, and the noise you both make scares every bird out of the pines.*`,
+        "He used the rangers' rule on me. Every bird for ten li left. Good hunt.", { affection: 3, awe: 1 }),
+      fade("charm", "'Practical woman. Very practical.'", "Very practical, Xue. Very, very practical.",
+        `*She laughs—a real, startled laugh that echoes off the rocks.* "Shut up." *She drags you deeper into the water by your collar.* "Shut up and be practical."`,
+        "He laughed at my excuse. I laughed back. In a spring, in the snow. I don't laugh.", { affection: 3 })
+    )
+  ),
+
+  life(
+    "yingxue_life05",
+    "A Nose for Foxes",
+    { afterTalk: "yingxue_life04", restHours: 36, minChapter: 8 },
+    "In the Velvet Abyss after the coup, Ying Xue hunted Cardinal Yin's men through a city of illusions. A nine-tailed fox tried to distract her. With you.",
+    S(
+      `*The Velvet Abyss, the night after the eclipse coup. The city is a maze of silk and smoke, and half of what you see isn't there—fox-fire illusions spun by Mei Ying to confuse the Cardinal's fleeing men.* *Ying Xue moves through it as if it isn't there at all, nose up.* "Illusions smell of nothing." *Sniff.* "Cardinal's men smell of incense and fear. Six of them. That way."`,
+      o("noble", "Follow her lead, no questions", "Follow her lead through the illusions without a single question.",
+        `*She leads you through a wall that isn't a wall, across a bridge that's actually a bridge, down an alley full of phantom lanterns.* "Good," *she mutters.* "Didn't ask. Most people ask. Then they stop to look. Then they get lost."`,
+        "He didn't ask. Followed my nose. Trusted it more than his eyes. That's what a cat does with a hound.", { trust: 3 }),
+      o("charm", "Ask if she can smell the fox, too", "Can you smell the fox who made all this?",
+        `"Everywhere." *Disgusted.* "Peaches and smoke and trouble." *Sniff.* "She's watching us. Up there, on the roof." *She doesn't look up.* "Nine tails. Showing off."`,
+        "He asked about the fox. The fox is watching him. I don't like how she watches.", { affection: 2, awe: 1 }),
+      o("villain", "Tell her: alive. I want them talking", "I want them alive, Xue. Every one. They know where the Cardinal ran.",
+        `*She nods once, flat.* "Alive." *A pause.* "Talking's easy. Rangers know how." *She draws Lu's old knife.* "Alive, with all their fingers. Not promising toes."`,
+        "Alive. Big Cat wants them talking. I can make anything talk. Toes are negotiable.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*A courtyard full of lanterns. Suddenly there are three of you standing in it: you, and two perfect copies of you, all smiling. One of the copies holds out a hand to Ying Xue and says, in your exact voice,* "Come here, Xue. This way." *From the roof, Mei Ying laughs, delighted.* "Which one's yours, little wolf?"`,
+      o("charm", "Say nothing. Let her sniff it out", "Say nothing at all. Fold your arms and let her work.",
+        `*She doesn't even look at the copies. She walks straight past both of them to you, grabs your collar, and sniffs your throat, very thoroughly.* "This one." *She turns to the roof.* "Others smell of peaches." *Mei Ying, pouting:* "You didn't even look." *Ying Xue:* "Don't need to."`,
+        "Didn't look. Smelled him. Ink and cold iron and something nobody else has. Mine.", { affection: 3, awe: 1 }),
+      o("intimate", "Call her by a name only you use", "Say her name, quietly, the way you only say it at night.",
+        `*Her head snaps toward you before you've finished.* *She crosses the courtyard in four strides and doesn't stop until she's pressed against you.* "Cheat," *she breathes.* *To the roof, without turning:* "Fox. Copy that one. I dare you."`,
+        "He said it the night way. In front of the fox. That's not fair. That's mine.", { affection: 4 }),
+      o("villain", "Tell Mei Ying the next illusion of you costs a tail", "Warn Mei Ying, pleasantly, that the next copy of me she makes costs her a tail.",
+        `*The copies vanish.* *Mei Ying lounges on the roof edge, all nine tails flicking, unbothered.* "Possessive. I like it." *Ying Xue looks up at her, then at you, then back.* "Big Cat. She likes it." *Flat:* "I'll take the tail myself. Later."`,
+        "He threatened the fox for me. Fox liked it. I'll be watching the fox. Closely.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*Dawn. Six of the Cardinal's men kneel in the courtyard, tied with ranger's cord, alive—Ying Xue has kept her word on fingers. One of them, an older man in grey, smells different to her. She keeps sniffing him, frowning.* "This one's not incense." *Sniff.* "Tribunal ink. Like the scout at your door, back then." *She looks at you, eyes narrow.* "Same office. Maybe the same master."`,
+      o("noble", "The scout I sent home. His master kept him on", "The scout I sent home. His master never stopped watching.",
+        `*She nods slowly.* "Mercy has a long trail." *She doesn't sound angry. She sounds like she's reading tracks.* "You let one go. He went home and told them where to send six more." *Sniff.* "Still glad you let him go?" *She waits for the answer.*`,
+        "Big Cat's mercy came back on him. He'll do it again anyway. That's the kind of cat he is.", { trust: 2, awe: 1 }, { req: { flag: "yingxue_scout_spared" } }),
+      o("villain", "The scout who didn't go home. His master noticed", "The scout who never went home. His master noticed the silence.",
+        `*A slow, satisfied nod.* "Silence is a message." *She crouches in front of the man in grey.* "Your friend on the river. He didn't go home. You're going to tell us everything, and maybe you do." *The man starts talking before she's finished.*`,
+        "Dead scouts make the live ones talk. Big Cat's rule. Mine now too.", { awe: 3 }, { req: { flag: "yingxue_scout_killed" } }),
+      o("charm", "Hand them to Mei Ying. She'll make them dream it out", "Give them to the fox. Let her dream the truth out of them.",
+        `*Ying Xue's lip curls.* "Fox." *She looks up at the roof.* *Mei Ying blows her a kiss.* *Ying Xue sighs.* "…She'd be good at it." *Grudging:* "Fine. Fox gets them. I get to watch." *By noon, the man in grey has told the fox everything, and Ying Xue has been, under protest, impressed.*`,
+        "Gave the fox my catch. She was good. Hate it. Watching her work, I learned something. Hate that more.", { affection: 2, awe: 1 }),
+      o("noble", "Ask her what she'd do with them", "These are your catch, Xue. What would you do?",
+        `*She sniffs the six of them, one by one, slowly.* "Four are hired swords. Smell of cheap wine. Send them home." *She stops at the man in grey.* "This one comes with us. Questions." *She looks at you.* "And the last one's a cook. Smells of onions. Abyss needs cooks." *She cuts his cords.*`,
+        "My catch, my call. He let me. I sorted them like a ranger sorts a bag. Fair.", { trust: 3, affection: 1 })
+    )
+  ),
+
+  life(
+    "yingxue_life06",
+    "The Wrong Throat",
+    { afterTalk: "yingxue_life05", restHours: 30, minChapter: 9 },
+    "In the Upper Citadel, Ying Xue killed a Tribunal minister you had wanted alive. Then you had the first real fight of your life together.",
+    S(
+      `*The Upper Citadel. You come down the white jade corridor to find Ying Xue crouched over a body in a minister's robes, wiping Lu's knife on his sleeve. Minister Wen of the Tribunal's Ledger Office—the man you had spent a month arranging to turn.* *She looks up, completely calm.* "Smelled him plotting. Third time this week. He was going to poison your wine at the ninth bell." *She stands.* "Not anymore."`,
+      o("villain", "Tell her coldly she's ruined a month's work", "That man was mine to turn, Xue. A month of work. You've ruined it.",
+        `*Her eyes narrow.* "Yours to turn." *Flat.* "He was going to poison you." *She sheathes the knife with a sharp click.* "Next time I'll wait till you've drunk it. Then you can turn him while you die."`,
+        "He's angry. At me. For keeping him alive. I don't understand cats.", { awe: 1, affection: -2 }),
+      o("noble", "Ask her why she didn't come to you first", "Why didn't you come to me first, before you struck?",
+        `*She stares at you as if you've asked why she breathes.* "Hound doesn't ask. Hound smells the threat. Hound bites." *Sniff.* "That's what you put the collar on for." *Her jaw tightens.* "Or isn't it?"`,
+        "He asked why I didn't ask. Hound doesn't ask. Does it? Is that what he wanted? I don't know now.", { trust: 1, affection: -1 }),
+      o("charm", "Try a joke: was the wine at least good?", "Was it at least good wine he was planning to poison?",
+        `*She doesn't smile.* "Not funny." *She steps over the body.* "He was going to kill you, and you're making a joke, and you're angry." *She passes you without looking.* "Don't follow me, Big Cat. Not tonight."`,
+        "He made a joke over the body. Usually I like that. Tonight it smelled like he didn't care what I did for him.", { affection: -2, awe: 1 })
+    ),
+    S(
+      `*You find her hours later on the Citadel's outer wall, sitting on the edge above a thousand li of cloud, wolf-fur pulled tight.* *She doesn't turn.* "Rangers have a word for a hound that bites the wrong throat. Means 'put down'." *Her voice is flat as ice.* "Is that what you came to say?"`,
+      o("intimate", "Sit beside her. Tell her you were frightened", "Sit beside her on the edge. Tell her the truth: you were frightened for her, not angry at her.",
+        `*She's silent a long time.* "Frightened." *Sniff.* "Why. I'm the one with the knife." *You tell her: a Tribunal minister dead in the Citadel, with her scent all over the corridor; what the Tribunal does to those who kill their own.* *Her hand slowly finds yours on the cold stone.* "…Oh." *Very quiet:* "You weren't angry at the bite. You were scared they'd bite back."`,
+        "He was scared for me. Not of me. I had the trail backwards. I never get trails backwards.", { affection: 3, trust: 2 }),
+      o("noble", "Apologise for how you spoke, not what you meant", "I'm sorry for how I said it. I'm not sorry I'd rather you ask.",
+        `*She turns her head and looks at you, really looks.* "Not sorry for the asking." *She considers it like an unfamiliar track.* "…Fair. Honest." *She turns back to the clouds.* "Don't know how to ask. Hounds don't. You'll have to teach me. I'll be bad at it."`,
+        "He apologised for the snarl, not the rule. That's honest. I can work with honest.", { trust: 3 }),
+      o("villain", "Tell her a hound that thinks is worth ten that bite", "A hound that thinks before it bites is worth ten that don't. I want you to be the first kind.",
+        `*She sniffs, slowly.* "Ten hounds." *She looks at you sidelong.* "You want a clever hound." *Her mouth twitches, just barely.* "Clever hounds are dangerous. They bite the master too." *A beat.* "…Fine. I'll think. Then I'll bite."`,
+        "Clever hound. He wants the dangerous kind. Of course he does. Big Cat.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*The clouds turn gold with sunset. She pulls Lu's knife from her belt and lays it across her knees.* "So." *Flat.* "New rule. You make it. I keep it." *She touches the collar at her throat.* "Leash short—I ask before every bite. Or leash long—I bite what I smell, and you clean up after." *She looks at you.* "Pick. I'll sulk either way. Then I'll stop."`,
+      o("noble", "Short. Ask first, unless I'm in danger that moment", "Ask first, every time—unless the danger is right in front of you, that very moment.",
+        `*She turns the rule over carefully.* "Ask first. Unless the knife's already moving." *She nods once.* "Good rule. Clear trail." *She sheathes Lu's knife.* "Minister Wen—his knife wasn't moving yet." *Gruff:* "I should've asked. …Sorry. There. Rangers don't. Hound does."`,
+        "Ask first unless it's moving. Good rule. And I said sorry. To him. On a wall above Heaven.", { trust: 3, affection: 2 }, { setFlag: "yingxue_life_leash_kept" }),
+      o("villain", "Long. I'll clean up. I always do", "Long. Bite what you smell. I'll clean up after you. I always do.",
+        `*Her eyes gleam in the gold light.* "Long." *She slides a little closer on the wall.* "You'll clean up." *Sniff.* "Tribunal won't like it." *A slow wolf's smile.* "Good. Let them smell me in every corridor."`,
+        "Long leash. He'll clean up. That's not freedom, that's trust with teeth. Best kind.", { awe: 2, affection: 2, corruption: 2 }, { setFlag: "yingxue_life_leash_loose" }),
+      fade("intimate", "No leash tonight. Come back to my chamber", "No more rules tonight, Xue. Come back to my chamber. We'll fight about it tomorrow.",
+        `*She looks at you a long time, then stands and pulls you up off the wall's edge by your collar.* "Tomorrow." *She doesn't let go of the collar all the way down the corridor.* *At your door, she pushes you through it, rough and fierce.* "Make up first," *she growls.* "Rules after."`,
+        "Made up before the rules. Rough. Good. Rules in the morning. Short leash. I'll tell him at breakfast.", { affection: 4 }, { setFlag: "yingxue_life_leash_kept" })
+    )
+  ),
+
+  life(
+    "yingxue_life07",
+    "A Map of the North",
+    { afterTalk: "yingxue_life06", restHours: 36 },
+    "Ying Xue unrolled a map of every star-tomb in the north and told you what she wants: the whole frozen dark, hers to keep.",
+    S(
+      `*She spreads a hide across your desk, scraped thin and covered in charcoal: the whole frozen north, every glacier, every pass, and forty-one black marks.* "Star-tombs." *Sniff.* "Every one I know. Twelve I've walked. Nine robbed. Three sealed." *She taps a mark near the edge.* "Lu's tomb." *She taps another.* "The one with Haoran's name." *She looks at you.* "Nobody's ever mapped them all. Want to."`,
+      o("noble", "Ask why. Not the how", "Why do you want this, Xue? Not how. Why.",
+        `*She's quiet a long time.* "Because people go in and don't come out." *Flat.* "Rangers. Treasure-hunters. Lucky boys looking for inheritances. Brothers." *She traces Lu's tomb with a finger.* "If someone knew every one, maybe fewer go in blind."`,
+        "He asked why. I said it. Lu. It's always Lu. He didn't say so. He knew.", { trust: 3 }),
+      o("villain", "Every inheritance in the north, catalogued for Cloudpeak", "Every inheritance Heaven ever buried for a lucky boy, catalogued for Cloudpeak.",
+        `*Her eyes gleam.* "Every one." *She taps the hide.* "Heaven buries treasures for its heroes. Swords, manuals, sleeping spirits. Waiting." *A wolf's smile.* "We get there first. Every time. Lucky boys find empty rooms and a note: 'Too slow.'"`,
+        "Rob Heaven's pantry before the heroes get there. Big Cat thinks big. I like big.", { awe: 3, corruption: 1 }),
+      o("charm", "Ask if I get to come on every expedition", "Do I get to come on every expedition? I've heard there are hot springs.",
+        `*She snorts.* "Hot springs." *Sniff.* "Seven, on the map. I marked them." *She points, unembarrassed.* "Red circles." *A pause.* "Planned the route around them."`,
+        "Seven red circles. He noticed. I planned it. He'll come. Every time.", { affection: 3 })
+    ),
+    S(
+      `*She rolls a stone across the map, idly.* "Problem." *Flat.* "Forty-one tombs. One hound. Takes my whole life. Takes me away from you for seasons." *Sniff.* "Or—I make a band. Rangers. Trained right. Mine. Tomb-wardens." *She doesn't look up.* "Never led anyone. Always went alone. Even with the old band. Point, never chief."`,
+      o("intimate", "Tell her she'd be a good chief", "You'd be a good chief. You already keep everyone alive. You just never admit it.",
+        `*She stops the stone.* "Keep everyone alive." *She thinks about it.* "Qin Shuang. Hua Qian. The heiress's caravans, now." *Sniff.* "…Ma Shen's band." *She looks at you sideways.* "Didn't notice. You noticed."`,
+        "I keep everyone alive. He said it like it was obvious. I never noticed. He notices everything.", { affection: 3, trust: 1 }),
+      o("noble", "Ma Shen's band owes you. Start there", "Start with Ma Shen's band. Eleven rangers who know what you did for them.",
+        `*She nods slowly.* "Eleven." *She considers.* "Ma Shen's old. He'd teach. Young ones need teaching." *Grudging:* "…They'd follow me. Now. Wouldn't have before the door." *She marks something on the hide.* "Start there."`,
+        "Ma Shen's band. They'd follow the kinslayer now. That's because of a door. And a cat.", { trust: 3, affection: 1 }, { req: { flag: "yingxue_life_band_saved" } }),
+      o("villain", "Alone is better. Bands get people killed", "Alone is better. Bands get brothers killed. You know that best.",
+        `*She goes very still.* *Then she nods, once.* "Know that best." *She looks at Lu's tomb on the map for a long moment.* "Alone. Always worked." *Flat:* "Seasons away, though. You'll miss me." *Not a question.*`,
+        "Alone. He's right. He said the cruel true thing. I needed someone to say it.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*She rolls up the hide and ties it with ranger's cord.* "Decide with me, Big Cat. Wardens of the Star-Tombs. A band, mine, for Cloudpeak. Slow. Seasons home, seasons gone, but not alone." *Sniff.* "Or the old way. Me and the map and the dark. Faster. Lonelier." *She holds the roll out.* "Your seal goes on whichever."`,
+      o("noble", "The Wardens. Your band, your rules", "The Wardens of the Star-Tombs. Your band, your rules, Cloudpeak's banner.",
+        `*She takes your seal and presses it into the cord's knot herself, hard.* "Wardens." *She tries the word.* "Rule one: nobody goes in blind. Rule two: nobody gets left behind a door." *Her voice catches, just slightly.* "Rule three: Big Cat gets the hot springs."`,
+        "Wardens. Rule two is for Lu. Nobody behind a door. That's mine to keep now.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "yingxue_life_new_band" }),
+      o("villain", "The old way. Every tomb is yours alone", "The old way. Every tomb is yours. Nobody else's hands on Heaven's treasures.",
+        `*A slow, satisfied nod.* "Mine." *She tucks the roll inside her fur.* "Gone by spring. Back by first snow." *She looks at you.* "Hot spring, first snow. You remember." *She leans close and sniffs your throat once, as if memorising.* "So I can find you after."`,
+        "Alone, and his. Back by first snow. He'll be at the spring. He'll be there.", { awe: 2, affection: 2 }, { setFlag: "yingxue_life_lone_hunter" }),
+      o("intimate", "A band—and I walk the first tomb with you", "A band. And I walk the first tomb with you, at the front. Then they follow.",
+        `*She stares at you.* "The front." *A long pause.* "Point position. That's mine." *Sniff.* "…Share it. Once. First tomb." *She grips your wrist, hard.* "If something comes through a door, I'm holding it. Not you. That's the rule."`,
+        "First tomb, side by side. He'll want to hold the door. I won't let him. That's love, for rangers.", { affection: 3, trust: 2 }, { setFlag: "yingxue_life_new_band" })
+    )
+  ),
+
+  life(
+    "yingxue_life08",
+    "You Smell of Ink",
+    { afterTalk: "yingxue_life07", restHours: 40, minChapter: 10 },
+    "After the Starfall Court, Ying Xue told you that you'd started to smell of the Script. She had her own way of covering it.",
+    S(
+      `*Night, after the Starfall Court. She comes to your chamber without knocking, as always, and stops dead in the doorway, sniffing. Her hackles—there's no other word—are up.* "Big Cat." *Her voice is very low.* "You smell of ink." *She doesn't come closer.* "Old ink. Same as the lucky boys smell. Same as the tomb door with Haoran's name." *She grips Lu's knife.* "What did the star-woman do to you?"`,
+      o("noble", "Tell her the truth Xing Lan told you", "Tell her plainly: Xing Lan showed you that your rebirth was written. Every step of it.",
+        `*She listens without moving, just her nostrils flaring.* "Written." *Flat.* "Your body. Your sect burning. Every boy who came up the stair." *She finally steps inside.* "So the smell was always there. Underneath. Tonight it's on top." *She circles you, slowly, sniffing.* "Because you know now."`,
+        "Written. He was written, like the boys. But he smells like a cat underneath. I checked.", { trust: 3 }),
+      o("villain", "Tell her it's the smell of a hunter who found the den", "It's the smell of a hunter who's just found the den. The Scribe's.",
+        `*Her eyes flare.* "The den." *She comes closer, sniffing at your collar, your wrist.* "Not prey-ink. Hunter-ink." *A slow, fierce smile.* "You found its trail." *She grips your sleeve.* "Then I'm coming. To the end of the trail. Don't argue."`,
+        "Big Cat found the den. Ink on him from the trail. I'll track it the rest of the way with him.", { awe: 2, affection: 2 }),
+      o("intimate", "Ask her if it frightens her", "Does it frighten you, Xue?",
+        `*She's quiet for a long time.* "Yes." *Flat, honest.* "Ink killed Lu. Ink put Haoran's name on a door. Ink wanted me dead in a trap." *She steps close and presses her face into your shoulder, breathing deep.* "Under the ink, you're still you." *Muffled:* "Checking."`,
+        "Said yes. I'm frightened. Rangers don't say that. He's still under there. I can smell him.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*She pulls back, nose wrinkled.* "Don't like it on you." *She starts unlacing her winter silks, briskly, unselfconsciously.* "Rangers cover their scent before a hunt. Roll in pine. Snow. Something strong." *She drops the silks.* "You're going hunting. I'm what you roll in." *Flat:* "Very practical."`,
+      o("charm", "Agree it's extremely practical", "That is extremely practical, and I'm in favour.",
+        `*Her mouth twitches.* "Thought you'd be." *She steps in, sniffs your throat once more, and wrinkles her nose.* "Lots of ink. This'll take all night." *She pushes you backward toward the bed.* "Rangers are thorough."`,
+        "All night. Thorough. He agreed so fast. Big Cat doesn't need convincing.", { affection: 3 }),
+      o("intimate", "Let her. Close your eyes", "Let her. Close your eyes and let her do it her way.",
+        `*She goes slow.* *Her face at your throat, your wrists, the hollow of your collarbone, breathing you in, marking each place with her cheek like a wolf marking a tree.* "Mine," *she murmurs at each one.* "Mine. Mine." *Her voice goes rough.* "Not Heaven's."`,
+        "Marked him. Every place the ink was. Mine on top. Heaven can smell me now when it comes near him.", { affection: 4 }),
+      o("villain", "Tell her to mark you so Heaven smells her", "Then mark me so thoroughly that Heaven smells you before it smells me.",
+        `*Her eyes darken.* "So it smells me first." *She bares her teeth in a smile.* "So it knows there's a hound." *She's already pulling you down.* "It'll learn. Everything that hunts you learns."`,
+        "He wants Heaven to smell the hound first. Then it has to come through me. Good plan.", { awe: 2, affection: 2 })
+    ),
+    S(
+      `*The lamp is guttering. She's above you, white hair loose around both your faces, the black-gold runes at her throat glowing faintly in the dark.* "Ink's going." *She breathes it against your neck.* "Not gone. Going." *Her teeth graze your pulse.* "Say something, Big Cat. Something no Scribe wrote."`,
+      fade("intimate", "'Xue. That's not in any book.'", "Xue. That's not written anywhere. That's mine.",
+        `*She shudders.* "Not in any book," *she whispers,* *and the lamp goes out, and whatever's left of the ink is gone by morning.*`,
+        "My name, said the night way. Not in any book. He's right. I checked his whole scent. It's not.", { affection: 4 }),
+      fade("villain", "'Bite. Leave a mark it can see.'", "Bite. Leave a mark even Heaven can see.",
+        `*Her breath catches.* "Big Cat," *she growls,* *and does, and the lamp goes over, and in the morning there's a mark at your throat that no collar could hide and no Scribe ever wrote.*`,
+        "Left a mark. Real one. Heaven can look at it. It's mine.", { affection: 3, awe: 1, corruption: 1 }),
+      fade("charm", "'Is the ink gone yet? Check again.'", "Is it gone yet? You'd better check again. Thoroughly.",
+        `*A low, wicked laugh.* "Still some." *She sniffs, very slowly, all the way down.* "Here." *And here.* "Going to take till dawn."`,
+        "He wanted me to check again. I did. Many times. Ink's gone. Cat's still here.", { affection: 3 })
+    )
+  ),
+
+  life(
+    "yingxue_life09",
+    "The Guide's Trap",
+    { afterTalk: "yingxue_life08", restHours: 40, minChapter: 11 },
+    "The Script once wrote Ying Xue as a guide who dies in a trap so a hero can escape. In the Echo War, she guided eight heroes into a trap of her own.",
+    S(
+      `*The mouth of the Crimson Eclipse, the eve of the Echo War. Ying Xue crouches over a map of the wound's approaches, scratched in charcoal on her own hide.* "Echoes don't smell," *she says.* "No life in them. Just ink." *Sniff.* "Can track them anyway. By the hole they leave in the air." *She taps the map.* "And they need a guide. Script always gives its heroes a guide."`,
+      o("villain", "So you'll be their guide", "So you'll be their guide.",
+        `*Her smile is very slow.* "Three lines and a death," *she says.* "That's what it wrote me. Lead the lucky boy to his treasure, die in the trap so he escapes." *She draws a line on the map, down into a ravine.* "This time, I lead eight lucky boys. And the trap's mine."`,
+        "He saw it before I said it. Same thought, same moment. Big Cat and Hound.", { awe: 3, affection: 1 }),
+      o("noble", "Tell her she doesn't have to play that part again", "You don't have to play the guide again, Xue. Not even backwards.",
+        `*She looks at you for a long moment.* "Don't have to." *Sniff.* "Want to." *She taps the ravine.* "It wrote me dying so a hero could run. I want to watch the hero not run. Just once." *Flat:* "For Lu. For me."`,
+        "He offered me a way out of the part. I don't want out. I want to rewrite it with my own knife.", { trust: 3 }),
+      o("intimate", "Ask her to promise you she walks out", "Promise me you walk out of the ravine. That's my only condition.",
+        `*She stops drawing.* "Promise." *She looks at you, amber eyes steady.* "Rangers don't promise. Wind changes." *A pause.* "…Hound does. I walk out. Every time. That's what I'm good at." *She grips your wrist.* "You hold the top of the ravine. I'll come back up to you."`,
+        "Promised. First promise in my life. To walk out. I always do. This time it's a promise.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*The ravine below the wound. Eight perfect Echoes follow a figure in white wolf-fur down a narrow trail between black cliffs, every step the Script's step: the guide leads, the heroes trust. At the ravine's deepest point, the guide stops.* *"Here,"* says the Echo of Lin Feng, perfect and certain, an old soul murmuring in his ring. *"Here's where you die, so we escape."* *Ying Xue turns around and smiles at them.* "No," *she says.* "Here's where I leave." *She looks up the cliff at you.* "Big Cat. Now."`,
+      o("villain", "Bring the cliffs down on all eight", "Bring the cliffs down on all eight of them.",
+        `*The ravine roars. Black stone pours down in a single avalanche.* *Ying Xue is already gone—up a ranger's rope she hid there the night before, hand over hand, out of the dust.* *She hauls herself over the edge beside you, coughing, grinning, white with stone dust.* "Three lines," *she rasps.* "I wrote them a fourth."`,
+        "Eight heroes in a trap. The guide walked out. Script couldn't follow. I promised. I kept it.", { awe: 3, affection: 2 }),
+      o("noble", "Wait until she's clear. Then bring them down", "Wait. Don't move until she's on the rope and clear.",
+        `*It costs a heartbeat—the Echoes are already lunging. She's on the rope, climbing, and one perfect blade grazes her boot.* *Then she's clear, and you bring the cliffs down.* *She rolls over the edge, panting, and looks at you.* "You waited." *Sniff.* "Almost lost two of them, waiting." *She grips your hand.* "Don't care. You waited."`,
+        "He waited for me. Risked two Echoes for a heartbeat of my climb. Big Cat chose the hound.", { affection: 3, trust: 2 }),
+      o("charm", "Call down that she's a terrible guide", "Call down to the Echoes that she's the worst guide in the north.",
+        `*The Echoes look up, confused—there's no line for that.* *Ying Xue, halfway up the rope, laughs out loud.* "WORST!" *She's over the edge before they've worked it out, and the cliffs come down on eight puzzled heroes.* *She sprawls in the dust beside you.* "Worst guide," *she wheezes.* "Best trap."`,
+        "Worst guide. Best trap. He made them hesitate with a joke. One breath was enough.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*After the battle, the two of you sit at the ravine's edge, looking down at the rubble. She's quiet. She pulls Lu's knife out and turns it over in her hands.* "Lu went into a tomb because a lucky boy's band needed a guide. Before me. Before the door." *Flat.* "Found that out last year. Never told you." *She looks at the rubble.* "Feels like I just held the door on the other side."`,
+      o("intimate", "Tell her Lu would be proud", "Lu would be proud of you. Not for the trap. For walking out.",
+        `*She's silent for a long time.* *Then she leans sideways until her head rests on your shoulder.* "Walking out." *Sniff.* "That's what he'd care about." *Very quiet:* "He used to say 'Xue always walks out'. Was a joke." *A breath.* "Isn't now."`,
+        "Xue always walks out. Lu's joke. True now. Big Cat made it true.", { affection: 4, trust: 1 }),
+      o("noble", "Bury his knife here. Close the trail", "Leave Lu's knife here, at the edge. Close his trail where you closed theirs.",
+        `*She looks at the knife a long time.* *Then she drives it, point-down, into the rock at the ravine's edge.* "There." *Her voice is steady.* "Lu's last door. Held from the right side." *She stands and doesn't look back.* "Trail's closed."`,
+        "Left his knife. The trail's closed. I never thought I could close it. I did.", { trust: 3, affection: 2 }),
+      o("villain", "Tell her she's paid the debt in heroes", "Eight of Heaven's heroes for one ranger. That's a fair price for Lu.",
+        `*Her eyes harden, then soften.* "Eight for one." *She looks at the rubble.* "Lu would've said overpaid." *A short, dark laugh.* "Lu always said I overpaid." *She sheathes the knife.* "Good. Overpaid. Let Heaven feel it."`,
+        "Eight for one. Overpaid. Lu would laugh. I'm laughing. Big Cat's laughing. Good dark joke.", { awe: 2, affection: 2 })
+    )
+  ),
+
+  life(
+    "yingxue_life10",
+    "The Last Hunt",
+    { afterTalk: "yingxue_life09", restHours: 48, minChapter: 12 },
+    "With the Pen of Heaven settled, there was nothing left in the sky to hunt. Ying Xue took you to Lu's grave and asked what a hound does now.",
+    S(
+      `*The snow lotus garden at Cloudpeak, at dawn. Ying Xue kneels at Lu's grave, sweeping fresh snow off the stone with her sleeve.* "Nothing on the wind." *Sniff.* "Every day since the library. No ink. No lucky boys. No Corrections." *She sits back on her heels.* "Hound with nothing to hunt." *Flat:* "Don't know what that is."`,
+      o("charm", "Suggest she hunt me. Every first snow", "You could always hunt me. I hear first snow's the best season.",
+        `*Her mouth twitches.* "Every first snow." *She looks at you sidelong.* "Already do." *Sniff.* "You let me catch you every time." *She stands and brushes off her knees.* "Fine. That's one hunt. Need more."`,
+        "Big Cat offered himself as a hunt. Already the best hunt. He knows.", { affection: 3 }),
+      o("noble", "A hound with nothing to hunt is a guardian", "A hound with nothing to hunt is a guardian. Nothing comes in, because you're there.",
+        `*She considers that, long and slow.* "Guardian." *She looks at the grave.* "Lu was the guardian. I was the hunter." *Sniff.* "…Maybe I'm both now." *She doesn't sound sure. She sounds like she's trying the word on, like a new fur.*`,
+        "Guardian. Lu's word. He gave me Lu's word. I'll wear it.", { trust: 3 }),
+      o("villain", "There's always something. Wait. It'll come", "There's always something that wants what we have. It'll come. You'll smell it first.",
+        `*Her eyes gleam.* "Always something." *She sniffs the wind again, deeper, as if checking.* "Nothing yet." *Satisfied:* "But there will be." *She touches the collar at her throat.* "Good. I'll be here when it does."`,
+        "Always something coming. He's right. He's always right about hunters. Good. I'll wait.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She sits down in the snow beside the grave, her back against the stone, and pats the ground beside her.* "Rangers leave trail-signs. Cut on trees. So the next one knows: water here, bear there, don't go in that cave." *She traces one in the snow with her finger.* "When I'm gone, want to leave signs. Don't know what kind."`,
+      o("noble", "The Wardens. Every tomb mapped, every door marked", "The Wardens. Every tomb mapped, every door marked. Nobody goes in blind again.",
+        `*She looks north, toward the passes.* "Forty-one tombs." *Sniff.* "Wardens have mapped thirty. Ma Shen's training the young ones." *She traces another sign in the snow: a door, crossed out.* "That one's on every tomb mouth now. 'Nobody left behind.' Ranger-sign." *She looks at you.* "That's mine."`,
+        "Ranger-sign on every tomb: nobody left behind. My trail. For the next Lu.", { trust: 3, affection: 2 }, { req: { flag: "yingxue_life_new_band" } }),
+      o("villain", "The map. Only yours. Left to me", "The map. Every tomb, yours alone. Leave it to me, and no one else.",
+        `*She pulls the hide map out of her fur, worn soft now, every tomb marked.* "Only you." *She presses it into your hands.* "When I'm gone. Not before." *Sniff.* "Heaven's treasure-rooms. Yours to rob forever." *A short laugh.* "Best gift a hound ever gave."`,
+        "The map's his. When I'm gone. Heaven's pantry, left to a cat. Lu would laugh.", { awe: 2, affection: 2 }, { req: { flag: "yingxue_life_lone_hunter" } }),
+      o("intimate", "Leave your name beside Lu's", "Leave your name on this stone, beside his. I'll keep the snow off both.",
+        `*She goes very still.* *She looks at the stone, at the space beside her brother's name, for a long time.* "Beside Lu." *Her voice is rough.* "Didn't think I'd want a stone. Rangers don't." *She touches the empty space.* "…Want this one. You'll sweep it." *Not a question.*`,
+        "Beside Lu. He'll sweep the snow off both of us. I can see it. That's enough.", { affection: 4, trust: 1 }),
+      o("charm", "Leave a warning sign: 'Big Cat lives here'", "Leave a ranger-sign on the Gate: 'Here lives a very large cat. Do not.'",
+        `*She snorts, then laughs, then laughs harder.* "Ranger-sign for 'danger'." *She draws it in the snow: a crude cat with very big teeth.* "That. On the Gate. Every ranger in the north will know." *She wipes her eyes.* "Best sign I ever cut."`,
+        "Cat with big teeth. On his Gate. Rangers will laugh for a hundred years. They'll also stay out.", { affection: 3 })
+    ),
+    S(
+      `*She stands, brushes the snow off, and draws Lu's knife—or her own, if she left his in the ravine—from her belt. She holds it out to you, hilt first, as she did the day she swore.* "Last hunt, Big Cat." *Flat.* "Point me at something. Anything. One more. Then I'll know what I am after."`,
+      o("noble", "Point at the Gate. Home. Guard it", "Point her at the Grand Mountain Gate. Home. Guard it.",
+        `*She turns and looks at the Gate, far below, with the morning light on it.* "Home." *Sniff.* "Good hunt. Never ends." *She sheathes the knife.* "Guarding the den." *She takes your hand, which she rarely does in daylight.* "Okay. That's what I am."`,
+        "Home. The last hunt is home. It never ends. I'm a hound with a den. Good.", { trust: 3, affection: 2 }),
+      o("intimate", "Point at yourself", "Point the knife, gently, at your own heart.",
+        `*She stares at you.* *Then she lowers the knife and steps in, and presses her face against your chest, right where the point was.* "Already caught that one," *she says, muffled.* "Years ago. River." *Sniff.* "Keeping it. That's the last hunt."`,
+        "Pointed me at himself. Already caught him. Years ago. Keeping him. That's the whole trail.", { affection: 4, trust: 1 }),
+      o("charm", "Point at the kitchen. Breakfast", "Point at the Spirit Kitchen. Breakfast. You've been up since the fourth bell.",
+        `*She looks at the kitchen. Then at you.* *Then she laughs, a real one, startled out of her.* "Breakfast." *She sheathes the knife.* "Hare. Roasted. Not raw." *She walks off, then turns back.* "Don't say thank you."`,
+        "Last hunt was breakfast. Same as the first morning. Circle closed. Big Cat's funny.", { affection: 3 }),
+      o("villain", "Point at the sky. Just in case", "Point her at the empty sky. Just in case something up there gets ideas.",
+        `*She looks up at the sky for a long time, nostrils flaring.* "Nothing there." *Sniff.* "Today." *She raises the knife and points it straight up.* "Hear that? Hound's watching." *She sheathes it.* "Every morning. I'll check."`,
+        "Pointed at Heaven. Told it the hound's watching. Every morning. It knows now.", { awe: 2, affection: 2 })
+    )
+  ),
+];
+
 export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
   guwen,
   xuanji,
   qinshuang,
+  yingxue,
   // @@MORE@@
 };

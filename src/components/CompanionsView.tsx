@@ -75,6 +75,7 @@ interface CompanionsViewProps {
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onAutoEquipCompanion?: (companionId: string) => void;
   onMendBond?: (companionId: string, optionIndex: number) => void;
+  onFundVenture?: (companionId: string) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
   openCompanionId?: string | null;
   onOpenCompanion?: (companionId: string | null) => void;
@@ -127,6 +128,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onEquipCompanionGear,
   onAutoEquipCompanion,
   onMendBond,
+  onFundVenture,
   openCompanionId: controlledOpenId,
   onOpenCompanion,
   onTriggerMilestone,
@@ -513,6 +515,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onEquipCompanionGear={onEquipCompanionGear}
       onAutoEquipCompanion={onAutoEquipCompanion}
       onMendBond={onMendBond}
+      onFundVenture={onFundVenture}
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}

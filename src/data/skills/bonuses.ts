@@ -4,6 +4,7 @@
 
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
 import { ledgerEffects } from "../../game/consequences";
+import { patronageEffects } from "../../game/patronage";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
 import { DAO_SEALS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
@@ -66,6 +67,7 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   });
   // The Fate Ledger: permanent effects of your story choices.
   ledgerEffects(state.storyFlags ?? []).forEach((e) => add(out, e));
+  patronageEffects(state).forEach((e) => add(out, e));
   ls.activeBlessings.forEach((id) => add(out, BLESSINGS.find((b) => b.id === id)?.effects));
   const spot = getMeditationSpot(ls.meditationSpot);
   add(out, spot.effects);

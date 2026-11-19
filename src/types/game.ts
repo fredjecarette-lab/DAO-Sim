@@ -1209,6 +1209,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
+  /** Court patronage: tiers funded per companion venture (0–3). */
+  patronage?: Record<string, number>;
   /** Crowned Favorite Consort / Lady inside the Inner Court */
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */

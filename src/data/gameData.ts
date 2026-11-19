@@ -2388,6 +2388,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     sceneLog: parsed.sceneLog && typeof parsed.sceneLog === "object" ? parsed.sceneLog : {},
     pairArcs: parsed.pairArcs && typeof parsed.pairArcs === "object" ? parsed.pairArcs : {},
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
+    patronage: parsed.patronage && typeof parsed.patronage === "object" ? parsed.patronage : {},
     martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };
 }

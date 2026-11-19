@@ -36,6 +36,7 @@ import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
+import { PatronagePanel } from "./PatronagePanel";
 import { Prose } from "../journal/FateLedger";
 import {
   Button,
@@ -102,6 +103,7 @@ export interface CompanionPageProps {
   onAutoEquipCompanion?: (companionId: string) => void;
   /** Make amends with a strained companion (always possible). */
   onMendBond?: (companionId: string, optionIndex: number) => void;
+  onFundVenture?: (companionId: string) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -280,6 +282,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           </blockquote>
         )}
       </Panel>
+
+      {p.onFundVenture && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       <Panel>
         <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />

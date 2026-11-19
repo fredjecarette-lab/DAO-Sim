@@ -21,6 +21,7 @@ import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
+import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
@@ -3795,6 +3796,7 @@ export default function App() {
             onEquipCompanionGear={handleEquipCompanion}
             onAutoEquipCompanion={handleAutoEquipCompanion}
             onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
+            onFundVenture={(id) => setGame((prev) => fundVenture(prev, id))}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
             onTriggerMilestone={handleTriggerMilestone}

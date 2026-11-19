@@ -2272,7 +2272,14 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     scrolls: { ...base.scrolls, ...(parsed.scrolls ?? {}) },
     skillXp: { ...base.skillXp, ...(parsed.skillXp ?? {}) },
     activeTask: parsed.activeTask ?? null,
-    inventoryGear: Array.isArray(parsed.inventoryGear) ? parsed.inventoryGear : [],
+    inventoryGear: Array.isArray(parsed.inventoryGear)
+      ? parsed.inventoryGear.map((g) => {
+          // Rarity is case-sensitive everywhere ("Common", "Spirit"…); repair odd casing.
+          const r = String(g.rarity ?? "Common");
+          const fixed = (["Common", "Spirit", "Earth", "Heaven", "Immortal", "Legendary"] as const).find((x) => x.toLowerCase() === r.toLowerCase());
+          return fixed && fixed !== g.rarity ? { ...g, rarity: fixed } : g;
+        })
+      : [],
     protagonistGear: { ...(parsed.protagonistGear ?? {}) },
     companionGear: { ...(parsed.companionGear ?? {}) },
     stewards: { ...(parsed.stewards ?? {}) },

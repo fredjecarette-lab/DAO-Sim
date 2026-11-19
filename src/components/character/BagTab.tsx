@@ -553,7 +553,7 @@ const ReforgePanel: React.FC<{ game: GameState; g: GearInstance; onReforge: (uid
   const up = to ? reforgeCost(g, "upgrade") : null;
   if (!reroll && !up) return null;
   const costText = (c: ReturnType<typeof reforgeCost>) =>
-    [`${fmtStones(c.stones)}◆`, `${c.essence} Essence`, c.material ? `${c.material.amount} ${RESOURCES[c.material.key]?.name ?? c.material.key}` : ""]
+    [`${fmtStones(c.stones)}◆`, `${c.essence} Essence`, c.material ? `${c.material.amount} ${RESOURCES[c.material.key]?.name ?? c.material.key} (have ${game.resources[c.material.key] ?? 0})` : ""]
       .filter(Boolean)
       .join(" · ");
   return (

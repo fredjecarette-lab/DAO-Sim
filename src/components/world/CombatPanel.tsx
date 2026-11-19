@@ -103,7 +103,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   ];
 
   return (
-    <Panel animate className="space-y-3">
+    <Panel animate className="space-y-4">
       {/* Header */}
       <div className="flex items-start gap-2.5">
         <Seal glyph={target ? "征" : "獵"} size={30} />

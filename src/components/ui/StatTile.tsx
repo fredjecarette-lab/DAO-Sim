@@ -23,11 +23,11 @@ const TONE = {
 /** Small label/value well used inside Panels (Power, Qi/s, Crit …). */
 export const StatTile: React.FC<StatTileProps> = ({ label, value, sub, tone = "ink", className, rootProps }) => (
   <div
-    className={cx("min-w-0 rounded-md bg-paper-4 px-1.5 py-1.5 text-center", className)}
+    className={cx("min-w-0 rounded-md bg-paper-4 px-2 py-2 text-center", className)}
     {...rootProps}
   >
     <div className="truncate text-[10.5px] font-medium text-ink-3">{label}</div>
-    <div className={cx("truncate text-[15px] font-bold leading-tight tabular-nums", TONE[tone])}>{value}</div>
-    {sub != null && <div className="truncate text-[10px] text-ink-3">{sub}</div>}
+    <div className={cx("mt-0.5 truncate text-[15px] font-bold leading-tight tabular-nums", TONE[tone])}>{value}</div>
+    {sub != null && <div className="mt-0.5 truncate text-[10px] text-ink-3">{sub}</div>}
   </div>
 );

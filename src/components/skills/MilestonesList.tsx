@@ -60,7 +60,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
   const def = SKILL_DEFS[skill];
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Dao Seal & spirit pet" />
         <div className="flex items-start gap-3">

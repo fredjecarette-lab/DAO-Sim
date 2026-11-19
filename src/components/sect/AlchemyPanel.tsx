@@ -52,7 +52,7 @@ export const AlchemyPanel: React.FC<AlchemyPanelProps> = ({
   const detailPill = detail ? PILLS.find((p) => p.key === detail) ?? null : null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <CommissionsPanel commissions={commissions} deliverLabel="Deliver" onDeliver={onDeliver} />
 
       <Panel>

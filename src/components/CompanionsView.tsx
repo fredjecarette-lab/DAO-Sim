@@ -259,7 +259,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const key = [c.id, partner.id].sort().join("_");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);
-    interRomancePairs.push({ a: c, b: partner, note: c.interRomance.note, status: "Pillow-Sisters" });
+    // The closer of the two sides' feelings names the pair.
+    const rank = { secret_crush: 0, courting: 1, bonded: 2 } as const;
+    const theirs = partner.interRomance?.partnerId === c.id ? partner.interRomance.status : "secret_crush";
+    const best = rank[theirs] > rank[c.interRomance.status] ? theirs : c.interRomance.status;
+    const label = best === "bonded" ? "Lovers" : best === "courting" ? "Courting" : "Secret Crush";
+    interRomancePairs.push({ a: c, b: partner, note: c.interRomance.note, status: label });
   }
   const recruitedLadies = companions.filter(
     (c) => c.gender === "female" && (c.recruited || (c.staysInDomain && isRealmDomainOpen(c.homeRealmId)))
@@ -329,7 +334,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   };
 
   const rosterList = (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {(recruitedLadies.length > 0 || unreadIds.length > 0) && (
         <InnerCourtPanel
           ladiesCount={recruitedLadies.length}

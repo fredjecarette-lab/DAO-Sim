@@ -51,7 +51,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
   const openingLeft = c.opening ? Math.max(0, c.opening.endsAt - Date.now()) : 0;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Meridians & Vessels" meta={`${opened}/${ACUPOINT_COUNT} acupoints`} />
         <p className="mb-1 text-[12px] leading-snug text-ink-3">

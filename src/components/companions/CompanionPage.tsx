@@ -251,7 +251,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       />
     </Panel>
   ) : (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel>
         <ScrollHeader title="Bond" />
         {c.gender === "male" && (
@@ -326,7 +326,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     !c.recruited && !(c.staysInDomain && domainOpen) ? (
       notJoined
     ) : (
-      <div className="space-y-3">
+      <div className="space-y-4">
         {p.onGiftItem && (
           <Panel>
             <ScrollHeader
@@ -513,7 +513,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   })();
 
   const questsTab = (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <JourneyPanel c={c} gameState={gameState} names={new Map([...compMap].map(([id, x]) => [id, x.name]))} />
       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
         <Panel>
@@ -702,7 +702,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   /* ---------- history */
   const historyTab = (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel>
         <ScrollHeader title="Bond scenes" meta={`${done.length}/${milestones.length}`} />
         {nextScene && canTalk && (
@@ -834,7 +834,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       : historyTab;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Button variant="quiet" size="sm" onClick={p.onBack} className="-ml-1 text-ink-2" icon={<InkIcon name="back" size={18} />}>
         All companions
       </Button>
@@ -1048,7 +1048,7 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
         {ready ? "Make amends" : "Keep showing up for " + her}
       </Button>
       <Sheet open={open} onClose={close} title={`Making amends with ${c.name}`}>
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Prose text={scene.opening} />
           {reply ? (
             <>

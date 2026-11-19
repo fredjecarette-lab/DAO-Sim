@@ -82,7 +82,7 @@ export const DaoTreeView: React.FC<DaoTreeViewProps> = ({ game, onUpgradeSkill, 
   const tutorialTarget = branchInfos.find((i) => i.canBuy)?.def.id;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader title="Dao Tree" meta={`${spent}/${daoTreeTotalCost()} Insight invested`} />
         <div className="grid grid-cols-3 gap-1.5">

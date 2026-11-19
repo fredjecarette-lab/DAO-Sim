@@ -56,8 +56,8 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
     : null;
 
   return (
-    <Panel as="article" padding="sm" className={cx(isActiveChat && "ring-2 ring-vermilion/55")}>
-      <div className="flex cursor-pointer gap-3" onClick={onOpen}>
+    <Panel as="article" className={cx(isActiveChat && "ring-2 ring-vermilion/55")}>
+      <div className="flex cursor-pointer gap-3.5" onClick={onOpen}>
         <div className="relative shrink-0">
           <Portrait
             c={c}
@@ -77,18 +77,18 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             {isFavorite && <Seal glyph="后" tone="vermilion" size={20} label="Crowned Favorite" />}
             <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{c.level}</span>
           </div>
-          <p className="mt-0.5 truncate text-[12px] font-semibold text-gold">
+          <p className="mt-1 truncate text-[12px] font-semibold text-gold">
             {c.title}
             {c.formalRank ? <span className="text-jade"> · {c.formalRank}</span> : null}
           </p>
-          <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
+          <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-[11.5px] text-ink-2">
             <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
             <span className="shrink-0 font-bold tabular-nums text-vermilion">{court.hearts}/10</span>
             <span className="truncate text-ink-3">· {court.dispositionStage}</span>
           </div>
-          {status && <p className="mt-0.5 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
+          {status && <p className="mt-1 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
           {showStats && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
+            <div className="mt-2 flex flex-wrap gap-1.5">
               <StatChip label={c.gender === "male" ? "Bond" : "♥"} value={c.affection} tone="vermilion" />
               <StatChip label="Trust" value={c.trust} tone="jade" />
               <StatChip label="Awe" value={c.awe} tone="gold" />
@@ -97,7 +97,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2">
+      <div className="mt-3.5 grid grid-cols-2 gap-2.5">
         {canTalk ? (
           <Button
             variant="gold"

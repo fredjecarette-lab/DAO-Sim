@@ -105,7 +105,7 @@ export const DomainCourtPanel: React.FC<{
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* Where things stand */}
       <Panel>
         <ScrollHeader title={court.courtName} meta={DOMAIN_STAGE_LABEL[stage]} />

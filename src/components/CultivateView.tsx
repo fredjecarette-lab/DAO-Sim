@@ -271,7 +271,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
 
       <FadeSwitch switchKey={subView} index={CULTIVATE_SUBVIEWS.indexOf(subView)}>
         {subView === "abode" && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {unreadComp && (
               <button
                 type="button"

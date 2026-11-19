@@ -4,7 +4,7 @@ import { cx } from "./cx";
 export interface PanelProps extends React.HTMLAttributes<HTMLElement> {
   /** Element to render (default `section`). */
   as?: "section" | "div" | "article" | "aside";
-  /** Inner padding: `md` 14px (default), `sm` 12px, `none` for edge-to-edge art. */
+  /** Inner padding: `md` 16px (default), `sm` 14px, `none` for edge-to-edge art. */
   padding?: "md" | "sm" | "none";
   /** Play the short "scroll unroll" entrance animation. */
   animate?: boolean;
@@ -25,8 +25,8 @@ export const Panel: React.FC<PanelProps> = ({
   <Tag
     className={cx(
       "ui-panel",
-      padding === "md" && "p-3.5",
-      padding === "sm" && "p-3",
+      padding === "md" && "p-4",
+      padding === "sm" && "p-3.5",
       padding === "none" && "overflow-hidden",
       animate && "anim-unroll",
       className

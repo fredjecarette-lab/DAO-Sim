@@ -75,7 +75,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
   const activeNode = game.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(game.activeTask)) : null;
 
   return (
-    <div className="space-y-3" data-tutorial="life-grid">
+    <div className="space-y-4" data-tutorial="life-grid">
       <Panel animate>
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
@@ -248,7 +248,7 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
     );
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <Button
           variant="quiet"

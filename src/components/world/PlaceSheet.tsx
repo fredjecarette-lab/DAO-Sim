@@ -77,7 +77,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
       leading={<ArtThumb src={art} alt="" className="h-10 w-10" imgClassName="object-top" />}
     >
       {node && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {node.kind === "realm" && realm && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">{realm.desc}</p>
           )}

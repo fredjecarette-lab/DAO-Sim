@@ -70,7 +70,7 @@ export const HuntingGrounds: React.FC<{
   const sets = Object.entries(rates.protoGearBonus.sets).filter(([, c]) => c >= 2);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {/* ------------------------------------------------ your hunting stats */}
       <Panel>
         <ScrollHeader title="The Martial Path" meta={`Combat Lv ${combatLevel(game)}`} />
@@ -402,7 +402,7 @@ const MonsterSheet: React.FC<{
       }
     >
       {mon && ms && fp && (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {!isBoss ? (
             <div className="grid grid-cols-3 gap-1.5">
               <StatTile label="Its health" value={n(ms.hp)} />

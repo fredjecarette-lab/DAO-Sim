@@ -1,3 +1,5 @@
+import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
 import {
@@ -2093,6 +2095,19 @@ export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
   return list.length > MAX_CHAT_HISTORY ? list.slice(-MAX_CHAT_HISTORY) : list;
 }
 
+/** Pairs a pair arc can bring together (besides each pack's own partner). */
+const ROMANCE_ARC_PARTNERS: Map<string, Set<string>> = (() => {
+  const m = new Map<string, Set<string>>();
+  for (const arc of [...PAIR_ARCS_A, ...PAIR_ARCS_B]) {
+    if (!/"romance":"(spark|deepen)"/.test(JSON.stringify(arc))) continue;
+    if (!m.has(arc.a)) m.set(arc.a, new Set());
+    if (!m.has(arc.b)) m.set(arc.b, new Set());
+    m.get(arc.a)!.add(arc.b);
+    m.get(arc.b)!.add(arc.a);
+  }
+  return m;
+})();
+
 /** NaN/Infinity can't be saved safely: top-level ones fall back to defaults, nested ones become 0. */
 function scrubNonFinite(parsed: Partial<GameState>): Partial<GameState> {
   const fix = (v: unknown): unknown => {
@@ -2181,8 +2196,17 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     if (!saved) {
       return questCompleted ? { ...def, recruited: true, staysInDomain: false } : def;
     }
+    // The story bible decides who is with whom. Keep the save's romance only if it's that pair or
+    // one a pair arc can create; null means a pair arc broke it up (stays broken).
+    const savedInter = saved.interRomance;
     let candidateInter =
-      saved.interRomance === undefined ? def.interRomance : saved.interRomance;
+      savedInter === null
+        ? undefined
+        : savedInter === undefined
+        ? def.interRomance
+        : savedInter.partnerId === def.interRomance?.partnerId || ROMANCE_ARC_PARTNERS.get(def.id)?.has(savedInter.partnerId)
+        ? savedInter
+        : def.interRomance;
     // Ming Yue and Liu Qing are an open couple (old saves had her as a secret crush).
     if (def.id === "mingyue" && candidateInter?.partnerId === "liuqing" && candidateInter.status === "secret_crush") {
       candidateInter = { ...candidateInter, status: "courting", note: def.interRomance?.note ?? candidateInter.note };
@@ -2193,7 +2217,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       candidateInter &&
       baseGenderMap.get(candidateInter.partnerId) === "female"
         ? candidateInter
-        : def.gender === "female" &&
+        : savedInter !== null &&
+          def.gender === "female" &&
           def.interRomance &&
           baseGenderMap.get(def.interRomance.partnerId) === "female"
         ? def.interRomance

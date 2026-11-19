@@ -72,7 +72,7 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
         </Button>
       }
     >
-      <div className="space-y-3">
+      <div className="space-y-4">
         <section>
           <h3 className="mb-1 text-[12px] font-bold uppercase tracking-[0.08em] text-ink-3">Duration</h3>
           <div className="grid grid-cols-4 gap-1.5">

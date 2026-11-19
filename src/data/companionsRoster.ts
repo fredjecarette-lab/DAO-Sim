@@ -1637,7 +1637,7 @@ export function computePartySynergy(party: Companion[]): {
     b.gender === "female" &&
     (a.interRomance?.partnerId === b.id || b.interRomance?.partnerId === a.id)
   ) {
-    return { bonusPct: 22, label: `Harem Pillow-Sisters (${a.name} & ${b.name})` };
+    return { bonusPct: 22, label: `Kindred hearts (${a.name} & ${b.name})` };
   }
   if (
     a.gender === "female" &&

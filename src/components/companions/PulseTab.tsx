@@ -24,6 +24,9 @@ interface PulseTabProps {
 
 const PAIR_TONE: Record<string, string> = {
   "Pillow-Sisters": "text-[#593b8b]",
+  Lovers: "text-[#593b8b]",
+  Courting: "text-vermilion",
+  "Secret Crush": "text-[#8a6418]",
   "Harem Rivals": "text-vermilion",
   "Court Sisters": "text-jade",
 };
@@ -32,7 +35,7 @@ const PAIR_TONE: Record<string, string> = {
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel animate>
         <ScrollHeader
           title="Living Pulse"

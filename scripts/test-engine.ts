@@ -180,6 +180,24 @@ test("an hour of hunting live and eight hours offline stay sane", () => {
   assertFinite(calculateEconomyRates(away), "rates (offline)");
 });
 
+test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up stays broken", () => {
+  const base = JSON.parse(JSON.stringify(defaultState())) as GameState;
+  const set = (id: string, v: unknown) => {
+    base.companions = base.companions.map((c) => (c.id === id ? ({ ...c, interRomance: v } as typeof c) : c));
+  };
+  set("sutang", { partnerId: "mingyue", status: "courting", note: "old" }); // pre-bible pairing
+  set("mingyue", { partnerId: "sutang", status: "courting", note: "old" });
+  set("fengling", { partnerId: "lengshuang", status: "secret_crush", note: "arc" }); // made by a pair arc
+  set("waner", null); // broken up by a pair arc
+  const s = normalizeState(base);
+  const by = (id: string) => s.companions.find((c) => c.id === id)!;
+  assert.equal(by("sutang").interRomance ?? undefined, undefined, "Su Tang has no bible partner");
+  assert.equal(by("mingyue").interRomance?.partnerId, "liuqing");
+  assert.equal(by("fengling").interRomance?.partnerId, "lengshuang");
+  assert.equal(by("waner").interRomance ?? undefined, undefined, "a break-up must survive a reload");
+  assert.equal(by("qingxue").interRomance?.partnerId, "waner");
+});
+
 // ----------------------------------------------------------------------------- re-forging
 test("re-forging raises rarity step by step, costs what it says, and re-rolls bonus stats", () => {
   const recipe = GEAR_LINE_RECIPES.find((r) => r.line === 3 && r.slot === "armor")!;

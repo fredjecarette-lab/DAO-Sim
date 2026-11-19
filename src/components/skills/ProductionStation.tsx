@@ -55,7 +55,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
   const commissionsFor = (cat: string) => commissions.filter((c) => c.category === cat);
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <JobProgressCard
         station={station}
         job={jobs[0] ?? null}

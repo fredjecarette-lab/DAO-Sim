@@ -334,7 +334,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const hasRecipe = game.unlockedRecipes.includes(city.exclusiveRecipeId);
     const hasTech = game.unlockedTechniques.includes(city.exclusiveTechniqueId);
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         {backRow}
         {interiorHeader(city.name, city.subtitle, cityArt(city.id))}
         <p className="px-0.5 text-[12.5px] leading-relaxed text-ink-2">{city.desc}</p>
@@ -442,7 +442,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
     const tabNow: RealmTab = realmTab === "court" && !hasCourt ? "outpost" : realmTab;
 
     return (
-      <div className="space-y-3">
+      <div className="space-y-4">
         {backRow}
         {interiorHeader(currentRealm.name, statusLabel, rulerComp?.portraitUrl ?? FRONTIER_ART, "object-[50%_20%]")}
         <RibbonTabs<RealmTab>
@@ -569,7 +569,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
   const selected = mapNodes.find((n) => n.id === selectedPlace) ?? null;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <Panel padding="none" animate>
         <InkWorldMap
           nodes={mapNodes}
@@ -606,7 +606,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
 
       {/* Cities */}
       <ScrollHeader title="Cities" meta="Merchants, blueprints & sutras" className="mb-0 mt-1" />
-      <Stagger className="space-y-3">
+      <Stagger className="space-y-4">
         {openCities.map((city) => {
           const isHere = here === city.id;
           const travelingHere = activeTravel?.targetId === city.id;

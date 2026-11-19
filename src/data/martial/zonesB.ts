@@ -1084,7 +1084,7 @@ export const ZONES_B: ZoneDef[] = [
     name: "Nine-Heavens Relic Ruins",
     subtitle: "A broken pagoda in the shadow of the Eclipse",
     realmIndex: 12,
-    desc: "Where the sky thins toward the Crimson Eclipse, the shattered Nine-Heavens Pagoda drifts on islands of floating rubble, each floor a ruin from a different age. Its bells still toll for immortals dead for ten thousand years, dragon bones lie coiled across its stairs, and since Heaven raised the Echo Legion the dead Sons of Destiny walk its halls in ink and ash. Matriarch Chi Yue's exiles call it the attic of history.",
+    desc: "Where the sky thins toward the Crimson Eclipse, the shattered Nine-Heavens Pagoda drifts on islands of floating rubble, each floor a ruin from a different age. Its bells still toll for immortals dead for ten thousand years, dragon bones lie coiled across its stairs, and since Heaven raised the Echo Legion the rewritten Sons of Destiny walk its halls in ink and ash. Matriarch Chi Yue's exiles call it the attic of history.",
     material: "pagoda_relic_shard",
     monsters: [
       {

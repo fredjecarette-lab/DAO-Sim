@@ -129,7 +129,7 @@ const duguxue: CompanionStoryPack = {
         title: "IV. A Sword With No Name",
         chapterTheme: "covenant",
         storyPrompt:
-          "When Heaven raises the fallen Sons of Destiny as Echoes, Duan Lie comes back without his doubts — the war-god as the Script first wrote him. Stand with Dugu Xue at the Tomb's hundred graves, give the dead their names back, and let her forge a sword that belongs to no story.",
+          "When Heaven rewrites the Sons of Destiny as Echoes, Duan Lie's Echo comes back without his doubts — the war-god as the Script first wrote him. Stand with Dugu Xue at the Tomb's hundred graves, give the dead their names back, and let her forge a sword that belongs to no story.",
         completionReply:
           "*She sets the new blade across your knees, plain steel, no inscription.* \"Ninety-nine names on the graves. The hundredth stone is blank — that one's mine, for later. Much later.\" *She leans her forehead against yours.* \"I'm not your blade, Sovereign. I'm the woman who decided to fight next to you. Don't you dare forget the difference.\"",
         innerThought: "No ancestor, no Heaven, no war-god. Just him, and a sword I named nothing.",
@@ -357,7 +357,7 @@ const yanming: CompanionStoryPack = {
         title: "IV. A Bell That Doesn't Crack",
         chapterTheme: "covenant",
         storyPrompt:
-          "With the Echoes of dead heroes marching on the Nine Provinces, Yan Ming finally casts her father's bell — not for Furnace Town but for Cloudpeak, a bell to ring the sect awake when Heaven comes. Bring her Phoenix Wutong Wood for the frame and Heaven Jade for the tongue.",
+          "With Heaven's Echoes — every hero rewritten as the Script first drafted him — marching on the Nine Provinces, Yan Ming finally casts her father's bell — not for Furnace Town but for Cloudpeak, a bell to ring the sect awake when Heaven comes. Bring her Phoenix Wutong Wood for the frame and Heaven Jade for the tongue.",
         completionReply:
           "*The bell rings out over Cloudpeak, clean and long, not a crack in it.* *Yan Ming listens with her eyes closed until the last hum fades, then leans into your side.* \"Twelve tries since he died. It wouldn't take until I had something worth ringing it for.\" *She laces her sooty fingers through yours.* \"That's you, in case you're slow.\"",
         innerThought: "My first thing that isn't a weapon. And he's standing right under it.",
@@ -581,7 +581,7 @@ const tieshan: CompanionStoryPack = {
         title: "IV. Hold the Gate",
         chapterTheme: "covenant",
         storyPrompt:
-          "When the Scribe raises the dead Sons of Destiny as Echoes, they come for Cloudpeak first. Tie Shan asks for one thing: the Grand Mountain Gate, and every family of Redcinder behind it. Give him Earth Marrow for the foundations and the power to stand beside him through the night.",
+          "When the Scribe rewrites the Sons of Destiny as Echoes, they come for Cloudpeak first. Tie Shan asks for one thing: the Grand Mountain Gate, and every family of Redcinder behind it. Give him Earth Marrow for the foundations and the power to stand beside him through the night.",
         completionReply:
           "*Dawn. The Echoes have broken against the gate and gone back to dust.* *Tie Shan sits on the threshold, shield across his knees, and laughs until he coughs.* \"Twenty years ago I held a wall nobody came for.\" *He knocks twice on your shoulder, then grips it.* \"You came, little brother. You always come. That's the whole of it.\"",
         innerThought: "This time the wall held, and the man behind me was the one who sent the rations.",
@@ -1227,7 +1227,7 @@ const shuyao: CompanionStoryPack = {
         title: "III. The Groom Returns",
         chapterTheme: "crisis",
         storyPrompt:
-          "When Heaven raises the dead Sons of Destiny as Echoes, Wei Chenzhou walks out of the eclipse still twenty-two, still in his wedding red, smiling the smile she remembers — and holding out his hand as if no time had passed. Bring Nether Bloodvine and Moonlight Pearls to anchor her soul against his call.",
+          "When Heaven rewrites its Sons of Destiny as Echoes — this era's and every era's before — Wei Chenzhou walks out of the eclipse still twenty-two, still in his wedding red, smiling the smile she remembers — and holding out his hand as if no time had passed. Bring Nether Bloodvine and Moonlight Pearls to anchor her soul against his call.",
         completionReply:
           "*She stands before him a long time. Then she hands him the letter, four hundred years unopened.* \"You were called to your destiny. I was not called to anything. I waited because no one told me I could stop.\" *The Echo reads, and crumbles like ash in rain.* *She does not cry. She turns to you, and takes your hand with her cold one, and says,* \"Someone told me.\"",
         innerThought: "I finally sent it. Now I don't know what I'll do with my hands.",
@@ -1996,7 +1996,7 @@ const shenyi: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "Rite forty-three: the requesting of seconds. Drafted. Tie Shan approved it.",
+    "Rite forty-three: the requesting of seconds. Drafted. The cook approved it.",
     "Read the thirty-one records again. Then a thirty-second came. He keeps giving me evidence.",
     "Jiang Wuya sent a letter. It begins 'Destiny cannot be refused'. Filed under 'refused'.",
     "Yan Luo's warrant is still in my sleeve. He asked to read it. He corrected the spelling.",
@@ -3165,7 +3165,7 @@ const chiyue: CompanionStoryPack = {
         title: "III. The Echo Tide",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Scribe sends everything it has: every dead Son of Destiny raised as an Echo — Lin Feng, Chu Tianming, Duan Lie, Ye Xuan and a thousand older heroes — storming the Abyss to seal its rim forever. Chi Lian arrives unasked with the Gorge's demons. Bring Ancient Dragon Bone and World-Tree talismans, and hold the rim beside three generations of the Chi line's spite.",
+          "The Scribe sends everything it has: every Son of Destiny it ever wrote, living or long dead, rewritten as a flawless Echo — Lin Feng, Chu Tianming, Duan Lie, Ye Xuan and a thousand older heroes — storming the Abyss to seal its rim forever. Chi Lian arrives unasked with the Gorge's demons. Bring Ancient Dragon Bone and World-Tree talismans, and hold the rim beside three generations of the Chi line's spite.",
         completionReply:
           "*When the last Echo crumbles, Chi Lian is standing next to her grandmother on the rim, both of them bloodied, neither looking at the other.* *\"You came,\" Chi Yue says.* *\"You didn't,\" says Chi Lian. \"So I did.\"* *A long silence. Then the Matriarch of the Crimson Eclipse, who tore the sky, reaches out and very awkwardly takes her granddaughter's hand.* *Later, to you, very quietly:* \"Thirty thousand years. That was the hardest thing I've ever done. Don't you dare mention it.\"",
         innerThought: "Heaven threw every hero it ever made at my door. The one who mattered walked in on her own.",

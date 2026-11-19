@@ -212,7 +212,7 @@ const guwen: CompanionTalk[] = [
     { afterTalk: "guwen_life03", restHours: 36 },
     "Shen Lian asked Gu Wen to co-sign the dual-qi elixir that got her expelled. He brought the question to you, and the folio.",
     S(
-      `*The Nine-Tripod Alchemy Hall, late. Two cauldrons, one bottle of spirit-ginseng wine, one formula scroll laid out between Gu Wen and Shen Lian like a body on a table. Shen Lian is smiling. Gu Wen isn't.* *Shen Lian:* "Darling Sovereign. Tell the mushroom his signature is a formality." *Gu Wen:* "It's not a formality. It's my name."`,
+      `*The Nine-Tripod Alchemy Hall, late. Two cauldrons, one bottle of spirit-ginseng wine, one formula scroll laid out between Gu Wen and Shen Lian like a body on a table. Shen Lian, on the mountain this week, is smiling. Gu Wen isn't.* *Shen Lian:* "Darling Sovereign. Tell the mushroom his signature is a formality." *Gu Wen:* "It's not a formality. It's my name."`,
       o("charm", "Ask what the formula does, exactly", "What does it do, exactly? I'd like to know what I'm mediating.",
         `*Shen Lian leans in, delighted.* "Opens the meridians of two cultivators to each other. Harmonises their qi. Doubles the gain of dual cultivation." *She winks.* "Among other effects." *Gu Wen, flatly:* "The other effects are why the Valley expelled her." *Shen Lian:* "The other effects are why the Valley's elders bought it in secret."`,
         "He asked for the facts first. Good. Shen Lian will lead with the other effects every time.", { affection: 2, awe: 1 }),
@@ -1040,7 +1040,7 @@ const qinshuang: CompanionTalk[] = [
     { afterTalk: "qinshuang_life01", restHours: 30 },
     "Qin Shuang found out you'd been sparring with Bai Ruoxi at dawn. She took it exactly as well as you'd expect.",
     S(
-      `*The Celestial Martial Arena, dawn. You and Bai Ruoxi are three exchanges into a frost-sword spar when a sabre whistles past both your heads and buries itself in the post behind you.* *Qin Shuang stands at the gate in her nightclothes and boots, hair wild, chest heaving.* "That's MY spar." *She points at Ruoxi.* "Dawn is MINE. I've had dawn for a year."`,
+      `*The Celestial Martial Arena, dawn. You and Bai Ruoxi, on the mountain this week, are three exchanges into a frost-sword spar when a sabre whistles past both your heads and buries itself in the post behind you.* *Qin Shuang stands at the gate in her nightclothes and boots, hair wild, chest heaving.* "That's MY spar." *She points at Ruoxi.* "Dawn is MINE. I've had dawn for a year."`,
       o("charm", "Point out that she was asleep", "In fairness, you were snoring. I didn't want to wake you.",
         `"I DON'T SNORE." *Ruoxi, mildly:* "You do. Like a bear with a cold." *Qin Shuang turns to her.* "Who asked you?" *Ruoxi:* "Nobody. I'm volunteering."`,
         "He said I snore. In front of Ruoxi. I'm going to kill them both. After I win.", { affection: 1, awe: 1 }),
@@ -1492,7 +1492,7 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life01", restHours: 30 },
     "Ying Xue and Hua Qian proposed that the Inner Pavilion be guarded by two knives. Zhao Linyu proposed otherwise, with an invoice.",
     S(
-      `*The Inner Pavilion's courtyard. Ying Xue and Hua Qian lounge on opposite ends of a bench, sharing a brazier in comfortable, murderous silence. Zhao Linyu stands in front of them with a ledger.* *Linyu:* "Two armed killers in the women's quarters. The insurance alone—" *Ying Xue, without opening her eyes:* "Heiress smells nervous." *Hua Qian:* "She always smells nervous. It's the abacus."`,
+      `*The Inner Pavilion's courtyard. Ying Xue and Hua Qian, both on the mountain this week, lounge on opposite ends of a bench, sharing a brazier in comfortable, murderous silence. Zhao Linyu, up on caravan business, stands in front of them with a ledger.* *Linyu:* "Two armed killers in the women's quarters. The insurance alone—" *Ying Xue, without opening her eyes:* "Heiress smells nervous." *Hua Qian:* "She always smells nervous. It's the abacus."`,
       o("charm", "Sit down between the two killers", "Sit down on the bench between Ying Xue and Hua Qian.",
         `*They both shift to make room without looking.* *Linyu stares at the three of you.* "Oh, wonderful. Now he's a killer too." *Ying Xue, eyes still closed:* "Always was. Heiress just didn't have the nose for it."`,
         "Big Cat sat in the middle. Two knives, one cat. Linyu's face. Worth a winter.", { affection: 3 }),
@@ -1938,10 +1938,10 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life02",
     "Three Old Soldiers on a Wall",
-    { afterTalk: "yanfeiyan_life01", restHours: 30 },
+    { afterTalk: "yanfeiyan_life01", restHours: 30, minChapter: 7 },
     "A night on the barracks wall with Yan Feiyan, Tie Shan and Han Feng's gourd. Someone finally asked the marshal when he last took a day off.",
     S(
-      `*The barracks wall, past midnight. Tie Shan sits with his tower shield across his knees, taking up most of the wall. Han Feng has the gourd. Yan Feiyan is between them, upright, as if on watch.* *Han Feng waves you up.* "Sovereign! Settle a dispute. Tie Shan says the Iron Gate was worse than the Southern Marches. I say the food was better." *Tie Shan:* "There was no food." *Han Feng:* "Exactly. Better."`,
+      `*The barracks wall, past midnight. Tie Shan and Han Feng are both on the mountain this week. Tie Shan sits with his tower shield across his knees, taking up most of the wall. Han Feng has the gourd. Yan Feiyan is between them, upright, as if on watch.* *Han Feng waves you up.* "Sovereign! Settle a dispute. Tie Shan says the Iron Gate was worse than the Southern Marches. I say the food was better." *Tie Shan:* "There was no food." *Han Feng:* "Exactly. Better."`,
       o("charm", "Sit and claim the worst campaign of all", "Sit down and announce that you've had the worst campaign of anyone here.",
         `*Three old soldiers look at you with deep suspicion.* *You tell them about the night ten thousand years ago when your own disciples turned on you and Cloudpeak burned.* *Silence.* *Tie Shan:* "…Fine. You win." *Han Feng passes you the gourd without a word.* *Yan Feiyan, very quietly:* "Brother. Drink."`,
         "Brother won the worst-campaign contest. Nobody laughed. Then Tie Shan did. Then all of us.", { affection: 3, trust: 1 }),
@@ -2153,10 +2153,10 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life07",
     "The Iron Rations Code",
-    { afterTalk: "yanfeiyan_life06", restHours: 36 },
+    { afterTalk: "yanfeiyan_life06", restHours: 36, minChapter: 9 },
     "Yan Feiyan and Marshal Ling Xiao wrote a code for feeding armies. He asked you to put Cloudpeak's seal on it—and to send it to every court in the provinces.",
     S(
-      `*The war room, late. Yan Feiyan and Ling Xiao—the Upper marshal who defected—sit across a table buried in drafts, both in shirtsleeves, both looking like men who've been arguing for nine hours and enjoying every minute.* *Ling Xiao:* "Article four is unenforceable." *Yan Feiyan:* "Article four is the only one that matters." *They both look up at you.* "Brother. Settle it."`,
+      `*The war room, late. Yan Feiyan and Ling Xiao—the Upper marshal who defected, on the mountain this week—sit across a table buried in drafts, both in shirtsleeves, both looking like men who've been arguing for nine hours and enjoying every minute.* *Ling Xiao:* "Article four is unenforceable." *Yan Feiyan:* "Article four is the only one that matters." *They both look up at you.* "Brother. Settle it."`,
       o("charm", "Ask what article four says", "What does article four say?",
         `*Yan Feiyan, immediately:* "'No officer eats before the last soldier.'" *Ling Xiao:* "Which no lord in the provinces will accept." *Yan Feiyan:* "Which every soldier in the provinces will cheer." *Ling Xiao, wearily:* "That's not how laws work." *Yan Feiyan:* "It's how armies work."`,
         "Brother asked about four. Four is the heart of it. Ling Xiao knows. He's arguing for the sport.", { affection: 2, awe: 1 }),
@@ -2384,7 +2384,7 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life02",
     "Two Queens at Cloudpeak",
-    { recruited: false, afterTalk: "lengshuang_life01", restHours: 36 },
+    { recruited: false, afterTalk: "lengshuang_life01", restHours: 36, minChapter: 7 },
     "War-Queen Feng Ling and the Snow Queen found themselves at Cloudpeak on the same day. Frost reached the third courtyard before anyone thought to send for you.",
     S(
       `*The Crimson-Jade Inner Pavilion's courtyard, which is currently white with frost from the flagstones to the eaves. In the middle of it, War-Queen Feng Ling has an arm slung around your shoulders, laughing about something loudly. At the far end, Leng Shuang stands perfectly still in silver and white. The ornamental pond between them has frozen solid.* *Feng Ling, cheerfully:* "Ice-face! Didn't know you visited!" *Leng Shuang:* "We did not know you were permitted indoors."`,

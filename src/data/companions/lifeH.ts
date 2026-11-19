@@ -91,7 +91,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "Three old men played blind Go until dawn, and all of them cheated. The oracle has started charting things the stars never bothered with.",
       [
         [
-          `*The pavilion at the hour of the rat. Mo Qing and Xie Wuyou sit over a Go board with no stones on it, and a third cushion has been laid out, very pointedly, for Ling Xiao, who stands at the pavilion's edge in his marshal's coat with his arms folded.* "He won't sit," Mo Qing says pleasantly. "I predicted his defection forty years early. He's decided I'll predict his moves." *He turns toward you.* "Brother. Persuade him."`,
+          `*The pavilion at the hour of the rat. Mo Qing and Xie Wuyou, on the mountain this week, sit over a Go board with no stones on it, and a third cushion has been laid out, very pointedly, for Ling Xiao, who stands at the pavilion's edge in his marshal's coat with his arms folded.* "He won't sit," Mo Qing says pleasantly. "I predicted his defection forty years early. He's decided I'll predict his moves." *He turns toward you.* "Brother. Persuade him."`,
           ["charm", `He can't foresee Go, Marshal. I've seen him lose.`, `He can't foresee Go, Marshal. I've watched him lose.`, `*Ling Xiao's eyebrow rises.* "You've seen him lose?" *Xie Wuyou fans himself grandly.* "Eleven cheats caught in one game. The oracle was humiliated." *Ling Xiao sits, slowly, like a man stepping onto ice he's been told is safe.*`, `My humiliation, used as a recruitment pamphlet. Brother has no shame. I'm proud.`, { affection: 3 }],
           ["noble", `He told you the truth early. Sit with a friend.`, `He told you the truth forty years early, Ling Xiao. Sit with a friend.`, `*Ling Xiao looks at Mo Qing a long time.* "He told me. I laughed." *He sits.* "I don't laugh now." *Mo Qing pours his tea first, elder or not, and Ling Xiao notices, and says nothing, and drinks.*`, `A friend. He used the word for me, in front of Ling Xiao. Neither of us corrected him.`, { trust: 3 }],
           ["villain", `Sit, Marshal. That's an order.`, `Sit, Marshal. That's an order.`, `*Ling Xiao's jaw tightens, and he sits.* *Mo Qing murmurs,* "That was cheating, brother." *You remind him that everyone cheats.* *Xie Wuyou laughs so hard he drops his fan.*`, `Ordered to Go. The marshal will sulk for a week. He'll also come back tomorrow.`, { awe: 2, affection: 1 }],
@@ -117,7 +117,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "Dugu Xue has stopped trying to cut the oracle's blindfold and started wearing one. The Arena has never been quieter, or more dangerous.",
       [
         [
-          `*A practice sword whistles past Mo Qing's ear on the Arena steps. He tilts his head one inch.* "Twenty-four." *Dugu Xue stalks out from behind a pillar, scowling. The black silk is tied loosely at his brow today, where he wears it now on bright days, more habit than need.* "Stand still, old man," she snarls. "Just once."`,
+          `*A practice sword whistles past Mo Qing's ear on the Arena steps. He tilts his head one inch.* "Twenty-four." *Dugu Xue, on the mountain this week, stalks out from behind a pillar, scowling. The black silk is tied loosely at his brow today, where he wears it now on bright days, more habit than need.* "Stand still, old man," she snarls. "Just once."`,
           ["charm", `Try his teapot, Xue. It's older and slower.`, `Try his teapot, Xue. It's older and slower than he is.`, `*She actually considers the teapot.* *Mo Qing gathers it into his sleeve with great speed.* "Brother. That pot is older than your sect's current incarnation." *Dugu Xue grins for the first time all day.*`, `He defended me by endangering my teapot. A tactician to the bone.`, { affection: 3 }],
           ["noble", `Why do you want it so badly, Xue?`, `Why do you want that silk so badly, Xue?`, `*She frowns, honestly.* "Because he never looks and never misses." *She points the sword at the blindfold.* "I want to know what's under it. What he's hiding." *Mo Qing goes quiet.* "An old man's eyes, child. Nothing worth a sword."`, `She thinks I'm hiding something. I was, for two hundred years. She has better instincts than she knows.`, { trust: 2, affection: 1 }],
           ["villain", `Twenty-four failures. Want me to hold him?`, `Twenty-four failures, Xue. Want me to hold him still?`, `*Her grin goes wolfish.* *Mo Qing raises a hand.* "Brother! Ten thousand years of disciples, and this is how the founder treats the last one?" *He sounds absolutely delighted.*`, `Betrayal, from my own sworn brother. I've never felt so included.`, { awe: 1, affection: 2 }],
@@ -139,7 +139,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "moqing_life04",
       "The Teacher Comes to Tea",
-      { afterTalk: "moqing_life03", restHours: 36 },
+      { afterTalk: "moqing_life03", restHours: 36, minChapter: 10 },
       "Xing Lan has come to Cloudpeak and taken the old man's cushion. A standing tea has been agreed, or threatened, depending on who tells it.",
       [
         [
@@ -699,7 +699,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "xinglan_life04",
       "Lopsided",
-      { afterTalk: "xinglan_life03", restHours: 48, recruited: false },
+      { afterTalk: "xinglan_life03", restHours: 48, recruited: false, minChapter: 11 },
       "Heaven's favourite daughter and Heaven's oldest enemy met at one table and did not lose a mountain. Something has been agreed between them. Nobody is quite sure what.",
       [
         [
@@ -730,7 +730,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "Qing Mo asked Xing Lan, to her face, whether she is happy. After three hundred years of letters, the record is no longer ambiguous.",
       [
         [
-          `*The Scripture Tower's east wing. Qing Mo, the chronicler, sits across from Xing Lan at a reading table, the Binding Annals closed between them. They have written to each other for three hundred years and met in person four times.* *Qing Mo folds her hands.* "This one asked in a letter whether you are happy. You answered: 'The record is ambiguous.'" *Her voice is soft and very dry.* "This one has come in person, to clarify the record."`,
+          `*The Scripture Tower's east wing. Qing Mo, the chronicler, down from the clouds for the occasion, sits across from Xing Lan at a reading table, the Binding Annals closed between them. They have written to each other for three hundred years and met in person four times.* *Qing Mo folds her hands.* "This one asked in a letter whether you are happy. You answered: 'The record is ambiguous.'" *Her voice is soft and very dry.* "This one has come in person, to clarify the record."`,
           ["charm", `Lan, she's come a long way. Clarify.`, `Lan, she's travelled a long way for this. Clarify the record.`, `*Xing Lan glares at you.* "Traitor." *She looks back at Qing Mo, who waits with ink-stained serenity.* "The record," Xing Lan says carefully, "is under revision." *Qing Mo:* "That is not clarification. That is a draft."`, `Called out by my oldest correspondent and my husband at once. I can't predict either of them. I've lost.`, { affection: 3 }],
           ["noble", `I'll leave. This is between you two.`, `I'll leave you both. This is between the two of you.`, `*Xing Lan's hand closes on your sleeve before you can rise.* "Stay." *A startled pause; she didn't plan that.* "Please. I'll answer better with you here." *Qing Mo's eyebrows lift by a hair.* "Noted," she murmurs.`, `I asked him to stay. Without thinking. Qing Mo will put it in the Annals. Let her.`, { trust: 3, affection: 1 }],
           ["intimate", `You two have had three hundred years. I'm jealous.`, `Three hundred years of letters between you two. I'm a little jealous, honestly.`, `*Qing Mo hides a very small smile behind her sleeve.* *Xing Lan looks between you, startled.* "Jealous. Of letters?" *Qing Mo, softly:* "This one's letters are very good." *Xing Lan:* "They are, actually." *She looks at you.* "...I'll show you some. The less embarrassing ones."`, `He's jealous of Qing Mo's letters. Of all the things to be jealous of. It's absurd and I adore it.`, { affection: 3 }, { req: { flag: "bond_qingmo_complete" } }],

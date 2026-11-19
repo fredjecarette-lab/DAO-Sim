@@ -1637,7 +1637,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 15,
       text: "“Heaven sent another Echo to my door this morning. Third this week. I used him to reheat my tea. You'd have liked it, boy.”",
-      thought: "Dead heroes wearing borrowed light. The Script is running out of ink. Good.",
+      thought: "Rewritten heroes wearing borrowed light. The Script is running out of ink. Good.",
       minChapter: 11,
     },
     {

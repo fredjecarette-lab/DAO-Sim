@@ -348,7 +348,7 @@ const zhaolinyu: CompanionTalk[] = [
     S(
       "*A small gold-edged invoice is waiting on your pillow when you retire: 'For services rendered on the Golden Vault roof—one kiss, first instalment. Balance outstanding: considerable. Interest: nightly.' It is signed with a lipstick print.* *The next morning, Linyu arrives for council looking extremely innocent.*",
       o("charm", "Present the invoice back, 'paid in full'", "I've stamped your invoice 'paid in full'. Shall I deliver the payment now, in front of the council?",
-        "*She snatches it with a speed that would impress Ying Xue.* \"You will not settle a private account in public.\" *Lower, for your ears:* \"…Tonight. My counting room. Bring the stamp.\"",
+        "*She snatches it with a speed that would impress an assassin.* \"You will not settle a private account in public.\" *Lower, for your ears:* \"…Tonight. My counting room. Bring the stamp.\"",
         "He tried to pay in front of the elders. I almost let him.", { affection: 3, awe: 1 }),
       o("intimate", "Tell her you mean to stay in debt", "I'm not paying it off. I like owing you.",
         "*She sets down her abacus very carefully.* \"That,\" *she says quietly,* \"is the most romantic thing a man has ever said to me, and it was about debt.\" *Her cheeks are pink.* \"Don't you dare tell anyone.\"",
@@ -677,7 +677,7 @@ const liuqing: CompanionTalk[] = [
     { minAffection: 35 },
     "One of Liu Qing's banquet notes was not intelligence. You read it aloud anyway. The council will be talking about it for weeks.",
     S(
-      "*Council. Gu Qingcheng is mid-report on Tribunal movements when a warm folded note slides into your sleeve from somewhere to your left. Liu Qing is studying the ceiling.* *The note is unsigned. Qingcheng pauses, expectant.* \"The Sovereign has new intelligence?\"",
+      "*Council, with whoever is on the mountain this week. Gu Qingcheng is mid-report on Tribunal movements when a warm folded note slides into your sleeve from somewhere to your left. Liu Qing is studying the ceiling.* *The note is unsigned. Qingcheng pauses, expectant.* \"The Sovereign has new intelligence?\"",
       o("charm", "Read it aloud, confidently", "Unfold it and read it aloud to the council, with total confidence.",
         "\"'After this meeting, I'd like to untie your sash with my teeth and then—'\" *Silence. Gu Qingcheng's brush snaps. Zhao Linyu chokes on her tea.* *Liu Qing, serene, adds:* \"It's a cipher.\" *Nobody believes her. She's beaming.*",
         "He read it! Out loud! In council! I've waited months for this. Best investment of ink in my life.", { affection: 3, awe: 1 }),
@@ -968,7 +968,7 @@ const liuqing: CompanionTalk[] = [
         "He tested me. I passed. I think he wanted me to.", { awe: 2, trust: 1 })
     ),
     S(
-      "*Through the open window, Ming Yue is tuning her pipa in the courtyard.* *Liu Qing watches her for a long moment.* \"There's one thing in the charter I need you to agree to before I sign anything with you.\" *She doesn't look away from the courtyard.* \"She stays. Not as a guest of my wing. As mine. Whatever else I am to you.\"",
+      "*Through the open window, Ming Yue, who came up the mountain for this, is tuning her pipa in the courtyard.* *Liu Qing watches her for a long moment.* \"There's one thing in the charter I need you to agree to before I sign anything with you.\" *She doesn't look away from the courtyard.* \"She stays. Not as a guest of my wing. As mine. Whatever else I am to you.\"",
       o("noble", "Of course. I'd never ask you to choose", "I'd never ask you to choose. She's yours, and you're both welcome in everything I have.",
         "*She lets out a long, shaking breath.* \"Everything.\" *She calls down to the courtyard: 'Yue!' Ming Yue looks up, and Liu Qing smiles at her the way she has never smiled in public.* \"He said yes,\" *she calls.* *Ming Yue plays a run of notes so joyful the whole wing comes to the windows.*",
         "He said yes before I finished asking. Twelve years. Twelve years and it was that easy.", { trust: 4, affection: 2, jealousy: -4 },
@@ -1058,7 +1058,7 @@ const baizhan: CompanionTalk[] = [
       o("noble", "Crouch and look at the shapes seriously", "Crouch down and study what's left of the shapes, as seriously as a battle map.",
         "*He watches you, braced.* *When you trace the half-scuffed stroke and say it's the first part of 'road', his shoulders come down.* \"Road.\" *Rough:* \"Knew that one. Saw it on mileposts. Couldn't make the rest.\"",
         "He didn't laugh. Read my scratching like it was worth reading.", { trust: 4, affection: 1 }),
-      o("charm", "Admit your own handwriting is awful", "My calligraphy's so bad Xiu Yin calls it a crime against arrays. We'll be awful together.",
+      o("charm", "Admit your own handwriting is awful", "My calligraphy's so bad the Talisman Pavilion calls it a crime against arrays. We'll be awful together.",
         "*A twitch at the corner of his mouth.* \"Saw your writing on the granary order.\" *Pause.* \"It is awful.\" *He hands you the other half of the stick.* \"Fine. Awful together.\"",
         "Captain writes like a drunk chicken. Made me feel less stupid. He meant to.", { affection: 3, trust: 1 }),
       o("villain", "Note that illiteracy is a weakness others use", "A man who can't read can be handed any order. That's a weakness someone will use.",
@@ -1144,7 +1144,7 @@ const baizhan: CompanionTalk[] = [
     { minAffection: 35 },
     "Han Feng tried to get Bai Zhan to tell two nick stories in one night. It went exactly as well as everyone expected.",
     S(
-      "*Evening by the bunkhouse brazier. Bai Zhan runs a whetstone along his gilded spearhead and counts the nicks aloud, as he does every night.* \"…fifteen, sixteen. Seventeen.\" *He stops.* \"Seventeen's tonight's.\" *Han Feng drops onto the bench beside you with his gourd.* \"Make him tell two. I've waited a year.\"",
+      "*Evening by the bunkhouse brazier. Bai Zhan runs a whetstone along his gilded spearhead and counts the nicks aloud, as he does every night.* \"…fifteen, sixteen. Seventeen.\" *He stops.* \"Seventeen's tonight's.\" *Han Feng, on the mountain this week, drops onto the bench beside you with his gourd.* \"Make him tell two. I've waited a year.\"",
       o("charm", "Bet Han Feng he can't get two out of him", "I'll bet you a gourd of my best that he won't tell two.",
         "*Han Feng grins.* \"Done.\" *Bai Zhan doesn't even look up.* \"One.\" *Han Feng turns to you, outraged.* \"You knew!\" *Bai Zhan, deadpan:* \"Everyone knows. Captain just bets on sure things.\"",
         "Captain cheats at bets the way he cheats Heaven. Knows the ending first.", { affection: 3 }),
@@ -1370,7 +1370,7 @@ const baizhan: CompanionTalk[] = [
     "baizhan_t09",
     "The Officer Who Ate Last",
     "reaction",
-    { minQuestStage: 4, minAffection: 75 },
+    { minChapter: 6, minQuestStage: 4, minAffection: 75 },
     "The reports from the north reached Bai Zhan at last. Whatever you told him in the market, he remembered it when he walked into the barracks.",
     S(
       "*The Shadow Hall's report sits on your desk: the Iron Gate ration list, Yan Feiyan's seal at the top, Bai Ke's name at the bottom, among the sick. Bai Zhan stands in front of it. He's been practicing his letters for months. He can read every word.* \"He put the sick last,\" *he says.* \"Ke was sick.\"",
@@ -2077,7 +2077,7 @@ const yaoling: CompanionTalk[] = [
     { minAffection: 35 },
     "Gu Wen and Yao Ling have been at war over shoes for months. You were drafted as a mediator. Nobody won. Everyone got socks.",
     S(
-      "*Gu Wen is standing in the clinic doorway holding a pair of soft cloth shoes like a peace treaty. Yao Ling is standing on the Herb Terrace wall, barefoot, arms folded.* \"Patient,\" *Gu Wen says without turning,* \"please inform the herb spirit that frostbite does not care how old she is.\" *Yao Ling:* \"Please inform the physician I'm three hundred years old and I have roots.\"",
+      "*Gu Wen, on the mountain this season with his medicine chest, is standing in the clinic doorway holding a pair of soft cloth shoes like a peace treaty. Yao Ling is standing on the Herb Terrace wall, barefoot, arms folded.* \"Patient,\" *Gu Wen says without turning,* \"please inform the herb spirit that frostbite does not care how old she is.\" *Yao Ling:* \"Please inform the physician I'm three hundred years old and I have roots.\"",
       o("charm", "Take Yao Ling's side, loudly", "I'm with the herb spirit. Shoes are a human conspiracy.",
         "*Yao Ling cheers and jumps off the wall into your arms.* \"Sunlight agrees!\" *Gu Wen closes his eyes.* \"Hm. Two patients with no sense. My burden doubles.\" *He sets the shoes on the wall anyway, in case.*",
         "He took my side! In front of Gu Wen! I'm going to need a bigger wall.", { affection: 3 }),
@@ -2242,7 +2242,7 @@ const yaoling: CompanionTalk[] = [
         "He let me choose every step. I chose very well. I'm a natural.", { trust: 3, affection: 3 })
     ),
     S(
-      "*Footsteps on the stairs. Xiu Yin's voice: 'Yao Ling? Are you up there? Grandmother sent soup.'* *Yao Ling freezes in your arms, scarlet, scroll kicked under the desk.* \"Sunlight,\" *she hisses,* \"what do I do?\"",
+      "*Footsteps on the stairs: Xiu Yin, who borrows the Tower's formation texts whenever she is on the mountain. Her voice: 'Yao Ling? Are you up there? Grandmother sent soup.'* *Yao Ling freezes in your arms, scarlet, scroll kicked under the desk.* \"Sunlight,\" *she hisses,* \"what do I do?\"",
       o("charm", "Calmly invite Xiu Yin up for soup", "Call down: Come up, Xiu Yin. We're studying.",
         "*Xiu Yin appears, takes in Yao Ling's hair, your collar and the scroll's corner under the desk, and goes absolutely silent.* *Then, very carefully:* \"…Mm. Chapter four?\" *Yao Ling makes a sound like a kettle.* *Xiu Yin sets down the soup and flees.*",
         "She knew the chapter. Xiu Yin knew the chapter. Xiu Yin has read chapter four. I need to lie down in a field.", { affection: 3, jealousy: -1 }),
@@ -2271,8 +2271,8 @@ const yaoling: CompanionTalk[] = [
         "\"Being pulled. Toward the Sanctuary. Toward the cauldron.\" *She hugs herself.* \"Like being a root and the ground tipping. And Heaven saying 'beautiful, beautiful' the whole time.\" *She shivers.* \"It sounded pleased.\"",
         "Heaven was pleased. I'll never forgive it for sounding pleased.", { trust: 3 }),
       o("charm", "Admire the brown leaf as a battle scar", "That leaf is a battle scar. You fought Heaven and kept your stem. Wear it proudly.",
-        "*She touches it, and a small, fierce grin breaks through.* \"I did fight it. I bit someone in the dream.\" *She tucks the leaf behind her ear.* \"A scar. Like a warrior. Qin Shuang has one shaped like lightning. Mine's shaped like a leaf.\"",
-        "A battle scar. I'm going to show Qin Shuang. We'll compare.", { affection: 3, awe: 1 })
+        "*She touches it, and a small, fierce grin breaks through.* \"I did fight it. I bit someone in the dream.\" *She tucks the leaf behind her ear.* \"A scar. Like a warrior. Real warriors all have one. Mine's shaped like a leaf.\"",
+        "A battle scar. I'm going to show everyone. Everyone.", { affection: 3, awe: 1 })
     ),
     S(
       "\"It wasn't just me.\" *She picks at the grass.* \"At your Golden Core, the sky wrote things. I felt them land all over Cloudpeak. One of them landed on me.\" *She looks at you.* \"What did you do, up there, when the words came?\"",
@@ -2506,7 +2506,7 @@ const xiuyin: CompanionTalk[] = [
     { minAffection: 30 },
     "Xiu Yin tried to thank Gu Wen for speaking at her teacher's tribunal. Whether she managed it in words is partly your doing.",
     S(
-      "*You find her standing outside Gu Wen's clinic with a teacup, very still, as though she's been there some time.* *She doesn't look surprised to see you.* \"…I've been here for half an hour.\" *She stares at the door.* \"He spoke for Teacher. At the tribunal. When no one else would. I've never thanked him.\"",
+      "*Gu Wen is on the mountain this week. You find her standing outside his clinic with a teacup, very still, as though she's been there some time.* *She doesn't look surprised to see you.* \"…I've been here for half an hour.\" *She stares at the door.* \"He spoke for Teacher. At the tribunal. When no one else would. I've never thanked him.\"",
       o("noble", "Offer to knock for her", "Shall I knock?",
         "*She considers it, then shakes her head.* \"…No. It should be me.\" *But she doesn't move.* \"Could you stand there. Where I can see you. That's all.\"",
         "He offered to knock. I want to do it. I can't. Mm. Not yet.", { trust: 3, affection: 1 }),
@@ -3974,7 +3974,7 @@ const qinshuang: CompanionTalk[] = [
         "He's been paying me to lose. Or paying me for losing. I can't work it out. I'm eating the skewer.", { affection: 2, awe: 1 })
     ),
     S(
-      "*Ying Xue drops onto the step beside you both without a sound, steals a skewer from Qin Shuang's pile, and sniffs the air.* \"Smells like courtship.\" *Qin Shuang turns crimson.* \"It's REPARATIONS.\" *Ying Xue, deadpan:* \"That's what I said.\"",
+      "*Ying Xue, on the mountain this week, drops onto the step beside you both without a sound, steals a skewer from Qin Shuang's pile, and sniffs the air.* \"Smells like courtship.\" *Qin Shuang turns crimson.* \"It's REPARATIONS.\" *Ying Xue, deadpan:* \"That's what I said.\"",
       o("charm", "Agree with Ying Xue, solemnly", "Ying Xue's an expert tracker. If she says it smells like courtship…",
         "*Qin Shuang makes a strangled noise and grabs her sabre.* \"BOTH of you!\" *Ying Xue doesn't flinch.* \"Big Cat agrees. Two to one.\" *Qin Shuang stands, sits back down, and eats three skewers in furious silence.*",
         "Ying Xue and him. Ganging up. I'm outnumbered. I'm not leaving. These are MY skewers.", { affection: 3 }),
@@ -4498,7 +4498,7 @@ const yingxue: CompanionTalk[] = [
         "Told him about the winter. Not rule three exactly. Close. He didn't push.", { trust: 3, affection: 1 })
     ),
     S(
-      "*Zhao Linyu herself appears at the lodge gate, holding a second fur and an expression of grim determination.* \"Ying Xue. I'm told the first one was the wrong mink.\" *Ying Xue stares at her. Then at you. Then back.* \"…Big Cat. Help.\"",
+      "*Zhao Linyu herself, on the mountain on caravan business, appears at the lodge gate, holding a second fur and an expression of grim determination.* \"Ying Xue. I'm told the first one was the wrong mink.\" *Ying Xue stares at her. Then at you. Then back.* \"…Big Cat. Help.\"",
       o("noble", "Suggest she accept this one, graciously", "Accept it, Ying Xue. She walked up here herself.",
         "*Ying Xue sniffs the air for a long moment.* *Then she takes the fur, inspects it, and nods once.* \"…Better mink.\" *Linyu's face lights up.* *Ying Xue, deadpan:* \"Still not as good as mine.\" *Linyu:* \"Noted.\" *They don't quite smile at each other. Close.*",
         "Took the heiress's fur. Didn't burn it. Big Cat's making me soft. I'll bite someone later to make up for it.", { trust: 3, affection: 2, righteous: 1 }),

@@ -59,7 +59,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "duguxue_life01",
       "Rack or Pillow",
-      { minMilestones: 5, restHours: 24 },
+      { minMilestones: 5, restHours: 24, minChapter: 8 },
       "Dugu Xue slept through a night for the first time since she was eleven. Where her sword sleeps from now on is settled.",
       [
         [
@@ -403,7 +403,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanming_life03",
       "Soot on the Annals",
-      { afterTalk: "yanming_life02", restHours: 36 },
+      { afterTalk: "yanming_life02", restHours: 36, minChapter: 9 },
       "The war between the forge and the Scripture Tower has a new front. Whether it ends in a truce or escalates is now on record.",
       [
         [
@@ -709,7 +709,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "Tie Shan made the headsman stew. Nobody died. The sect is treating this as the greatest diplomatic triumph of the age.",
       [
         [
-          `*After the coup in the Velvet Abyss, Yan Luo comes back to Cloudpeak with the Abyss's blood still on his cuffs and the look of a man who hasn't slept in a week. Tie Shan watches him cross the courtyard.* "Butcher's not eating." *He says it like a battle report.* "Three days. I counted."`,
+          `*After the coup in the Velvet Abyss, Yan Luo comes up to Cloudpeak with the Abyss's blood still on his cuffs and the look of a man who hasn't slept in a week. Tie Shan watches him cross the courtyard.* "Butcher's not eating." *He says it like a battle report.* "Three days. I counted."`,
           ["noble", `Then feed him. You feed everyone.`, `Then feed him. You feed everyone else in this sect.`, `*He scowls.* "He's not everyone. He's the butcher." *Pause.* "...Three days, though." *He's already reaching for the big pot.*`, `Feed the butcher. Brother's right. Hate that.`, { trust: 2, affection: 1 }],
           ["charm", `You counted. You care.`, `You counted the days, brother. You care.`, `*He glares.* "I count everything. Doors. Walls. Butchers." *He turns away.* "...Mutton or pork. Which does a headsman eat?"`, `Caught. Little brother's too clever by half.`, { affection: 3 }],
           ["villain", `Leave him. Hunger makes headsmen sharp.`, `Leave him to it. Hunger keeps a headsman sharp.`, `*He gives you a long, flat look.* "Hunger makes everyone stupid." *He picks up the pot.* "Seen it. Grey Ford. Stupid and mean. Don't want him stupid. Got an axe."`, `Brother tests me sometimes. I pass by cooking.`, { awe: 1, trust: 1 }],
@@ -1781,7 +1781,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanluo_life02",
       "To the People Who Disgraced Us",
-      { afterTalk: "yanluo_life01", restHours: 36 },
+      { afterTalk: "yanluo_life01", restHours: 36, minChapter: 9 },
       "Three disgraced men drank to the people who disgraced them, at length. The list has been updated.",
       [
         [
@@ -1811,7 +1811,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "Dugu Xue asked Yan Luo for a third bout. The headsman has settled what he owes the only person who keeps asking.",
       [
         [
-          `*Dugu Xue stands in the Arena gate with two practice swords, grinning.* "Third time, headsman." *Yan Luo regards her from the armoury bench.* "In three hundred years, no one has asked me twice." *To you, quietly:* "She has asked three times. I do not know what the law says about three."`,
+          `*Dugu Xue, on the mountain this week, stands in the Arena gate with two practice swords, grinning.* "Third time, headsman." *Yan Luo regards her from the armoury bench.* "In three hundred years, no one has asked me twice." *To you, quietly:* "She has asked three times. I do not know what the law says about three."`,
           ["charm", `Three is a marriage proposal in the Wastes.`, `In the Wastes, three times is practically a proposal.`, `*Dugu Xue chokes.* *Yan Luo raises one eyebrow by the width of a hair.* "Then I decline the proposal and accept the bout." *He rises.* "Separately."`, `Brother teases the sword-maniac through me. Efficient.`, { affection: 3 }],
           ["noble", `It says she likes you. Fight her.`, `The law says she likes you, brother. Fight her.`, `*He considers that.* "Likes." *He takes the practice sword from her.* "That is a concept I will need to research." *Dugu Xue laughs and attacks before he's finished the sentence.*`, `Liked. By someone who fights. I suppose that is the only way it could happen to me.`, { trust: 2, affection: 1 }],
           ["villain", `Make her earn the third. Refuse once.`, `Refuse her once. Make her earn the third bout.`, `*He nods.* "Refused." *Dugu Xue's grin goes feral.* "Oh, now I'm going to make you." *She does. It takes an hour of chasing him around the courtyard, and he looks very pleased by the end of it.*`, `She made me fight. Nobody makes me do anything. Except brother. And her, apparently.`, { awe: 1, affection: 2 }],
@@ -1916,7 +1916,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "The shield and the axe have spent another night on the same wall. The sect is beginning to suspect they enjoy it.",
       [
         [
-          `*Midnight on the Grand Mountain Gate. Tie Shan sits on one side of the gatehouse with his shield, Yan Luo on the other with his whetstone. They have not spoken in an hour. Yan Luo is counting strokes under his breath.* "Two hundred and twelve." *Tie Shan:* "Two hundred and thirteen." *Yan Luo, without pausing:* "...One."`,
+          `*Midnight on the Grand Mountain Gate. Tie Shan, on the mountain this week, sits on one side of the gatehouse with his shield, Yan Luo on the other with his whetstone. They have not spoken in an hour. Yan Luo is counting strokes under his breath.* "Two hundred and twelve." *Tie Shan:* "Two hundred and thirteen." *Yan Luo, without pausing:* "...One."`,
           ["charm", `You made him start over.`, `You made him start over, elder brother.`, `*Tie Shan doesn't look up from his carving.* "He counts out loud. I help." *Yan Luo, flatly:* "One hundred and four." *Tie Shan:* "Hundred and three." *Yan Luo closes his eyes.* "...One."`, `The shield is trying to kill me with arithmetic. Brother is laughing. I will remember this.`, { affection: 3 }],
           ["noble", `Sit between them. Say nothing.`, `Sit down between them and say nothing at all.`, `*You sit. The three of you stay on the wall. Yan Luo reaches three hundred uninterrupted for the first time in a week. Tie Shan, without comment, passes him a dumpling.*`, `Three on the wall. No words. Three hundred strokes complete. A good night.`, { trust: 3 }],
           ["villain", `Bet on who breaks first.`, `I'll wager on which of you breaks first.`, `*Both men look at you.* *Tie Shan:* "Him." *Yan Luo:* "Him." *They look at each other.* *Neither speaks again for an hour, out of pure stubbornness, and the whetstone and the carving knife go on in perfect, competitive silence.*`, `Brother set us against each other. We know. We're doing it anyway. It is the best watch in years.`, { awe: 1, affection: 2 }],
@@ -1940,7 +1940,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
       "yanluo_life08",
       "Echoes in the Dock",
       { afterTalk: "yanluo_life07", restHours: 48, minChapter: 11 },
-      "Heaven sent its dead heroes back as Echoes. Yan Luo insisted they be tried before they were destroyed. The trial was very short and entirely correct.",
+      "Heaven sent its heroes back as Echoes. Yan Luo insisted they be tried before they were destroyed. The trial was very short and entirely correct.",
       [
         [
           `*The Echo tide has broken, but a dozen Echoes were captured alive: Heaven's perfect heroes, glowing faintly, chained in the Arena.* *Yan Luo walks the line, ledger under his arm.* "Brother. Everyone wants them destroyed." *He stops before Lin Feng's Echo, which looks at him with gold, empty eyes.* "I would like to try them first."`,

@@ -96,6 +96,8 @@ export interface CompanionPageProps {
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+  /** Equip her strongest weapon, robe and pendant from gear nobody else wears. */
+  onAutoEquipCompanion?: (companionId: string) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -674,6 +676,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         })}
       </div>
       <p className="mt-2.5 text-[11.5px] text-ink-3">Favored gear (愛) suits {c.name}: +15% bonus.</p>
+      {p.onAutoEquipCompanion && (
+        <Button variant="gold" size="sm" block className="mt-2.5" onClick={() => p.onAutoEquipCompanion?.(c.id)}>
+          Auto-equip {c.gender === "male" ? "his" : "her"} best gear
+        </Button>
+      )}
     </Panel>
   );
 

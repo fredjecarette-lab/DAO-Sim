@@ -12,8 +12,7 @@ export const rarityColor = (g: GearInstance) => (RARITY_STYLE[g.rarity] ?? RARIT
 /** uid → name of whoever wears it ("You" for the hero). */
 export function wornByMap(game: GameState): Map<string, { holder: string; companionId?: string }> {
   const map = new Map<string, { holder: string; companionId?: string }>();
-  EQUIP_SLOTS.forEach((s) => {
-    const uid = game.protagonistGear[s];
+  Object.values(game.protagonistGear ?? {}).forEach((uid) => {
     if (uid) map.set(uid, { holder: "You" });
   });
   game.companions.forEach((c) => {
@@ -29,8 +28,12 @@ export function wornByMap(game: GameState): Map<string, { holder: string; compan
 
 export function gearStatLine(g: GearInstance): string {
   const e = getEffectiveGearStats(g);
+  const styleName = g.style === "flyingsword" ? "Flying Sword" : g.style === "spellcraft" ? "Spell" : g.style === "blade" ? "Blade" : "";
   return [
     `+${e.power} Power`,
+    e.attack ? `+${e.attack} ${styleName ? `${styleName} ` : ""}Atk` : "",
+    e.defense ? `+${e.defense} Def` : "",
+    e.hp ? `+${e.hp} HP` : "",
     e.qiPerSecBonus ? `+${e.qiPerSecBonus} Qi/s` : "",
     e.breakBonus ? `+${e.breakBonus}% Break` : "",
     e.critChanceBonus ? `+${Math.round(e.critChanceBonus * 100)}% Crit` : "",

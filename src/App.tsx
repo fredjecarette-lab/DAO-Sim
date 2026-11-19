@@ -55,6 +55,7 @@ import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
 import { loadCompanionTalks } from "./data/companions";
+import { useMartialActions } from "./hooks/useMartialActions";
 import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
@@ -121,6 +122,8 @@ export default function App() {
     handleForgeItem,
     handleEquipProtagonist,
     handleEquipCompanion,
+    handleAutoEquipHero,
+    handleAutoEquipCompanion,
     handleTemperGear,
     handleSalvageGear,
     handleScribeScroll,
@@ -158,6 +161,7 @@ export default function App() {
     handleReapDomainBenefit,
   } = useWorldActions(game, setGame);
   const domainActions = useDomainActions(game, setGame);
+  const martialActions = useMartialActions(setGame, (id) => handleStartGroveCombat(id));
   const {
     handleUseIncense,
     handleMentorCompanion,
@@ -3562,6 +3566,8 @@ export default function App() {
             publicTitle={publicTitle}
             onOpenWardrobe={() => setCreatorOpen(true)}
             onEquip={handleEquipProtagonist}
+            onSetStyle={martialActions.setStyle}
+            onAutoEquip={handleAutoEquipHero}
             onEquipCompanion={handleEquipCompanion}
             onTemperGear={handleTemperGear}
             onSalvageGear={handleSalvageGear}
@@ -3585,6 +3591,7 @@ export default function App() {
               onUseUtilityScroll: handleUseUtilityScroll,
               onDeliverCommission: handleAdvanceCompanionBondQuest,
               onManageGear: () => handleActionJump("character", "hero"),
+              onGoHunt: () => handleActionJump("expeditions", "groves"),
             }}
           />
         )}
@@ -3695,6 +3702,8 @@ export default function App() {
             onTogglePartyMember={handleTogglePartyMember}
             onStartCombat={handleStartCombat}
             onStartGroveCombat={handleStartGroveCombat}
+            martialActions={martialActions}
+            onOpenCooking={() => handleActionJump("character", "life:cooking")}
             onCombatAction={handleCombatAction}
             onUseCombatItem={handleUseCombatItem}
             onToggleAutoBattle={handleToggleAutoBattle}
@@ -3766,6 +3775,7 @@ export default function App() {
             onResolvePulse={handleResolvePulse}
             onAdvancePairArc={handleAdvancePairArc}
             onEquipCompanionGear={handleEquipCompanion}
+            onAutoEquipCompanion={handleAutoEquipCompanion}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
             onTriggerMilestone={handleTriggerMilestone}

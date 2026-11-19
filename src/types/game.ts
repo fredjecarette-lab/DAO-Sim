@@ -213,6 +213,8 @@ export interface Companion {
   formalRank?: CompanionFormalRank;
   completedMilestones?: string[];
   lastThought?: string;
+  /** Phase 9: battle experience from hunting at your side (levels them up). */
+  combatXp?: number;
 }
 
 export interface DialogueRequirement {

@@ -1,0 +1,72 @@
+// Auto-equip: the strongest gear you own, per slot, for you (in your fighting style) or for one
+// companion. Never takes a piece someone else is wearing.
+
+import type { Companion, EquipPos, EquipSlot, GameState, GearInstance } from "../../types/game";
+import type { CombatStyle } from "../../types/martial";
+import { getEffectiveGearStats, isCompanionFavoredGear } from "../craftingData";
+import { MARTIAL_TUNING as T } from "./tuning";
+import { COMPANION_SLOTS, HERO_POSITIONS, posSlot } from "./slots";
+
+/** One number to compare two pieces for the same slot (Power plus hunting and cultivation extras). */
+export function gearScore(g: GearInstance, style?: CombatStyle): number {
+  const s = getEffectiveGearStats(g);
+  const atkWeight = g.slot === "weapon" && g.style && style && g.style !== style ? T.offStyleWeapon : 1;
+  return (
+    s.power +
+    (s.attack ?? 0) * 6 * atkWeight +
+    (s.defense ?? 0) * 6 +
+    (s.hp ?? 0) * 0.6 +
+    s.critChanceBonus * 3000 +
+    s.lifestealPct * 25 +
+    s.spoilsPct * 10 +
+    s.qiPerSecBonus * 20 +
+    s.breakBonus * 15 +
+    s.tapQiBonus * 0.5
+  );
+}
+
+function wornBy(state: GameState): { hero: Set<string>; companions: Map<string, string> } {
+  const hero = new Set(Object.values(state.protagonistGear ?? {}).filter(Boolean) as string[]);
+  const companions = new Map<string, string>();
+  Object.entries(state.companionGear ?? {}).forEach(([cid, slots]) =>
+    Object.values(slots ?? {}).forEach((uid) => uid && companions.set(uid, cid))
+  );
+  return { hero, companions };
+}
+
+/** Your best loadout for your current style (keeps nothing a companion wears). */
+export function bestHeroLoadout(state: GameState, style: CombatStyle): Partial<Record<EquipPos, string>> {
+  const { companions } = wornBy(state);
+  const free = state.inventoryGear.filter((g) => !companions.has(g.uid));
+  const out: Partial<Record<EquipPos, string>> = {};
+  const used = new Set<string>();
+  for (const pos of HERO_POSITIONS) {
+    const slot = posSlot(pos);
+    const best = free
+      .filter((g) => g.slot === slot && !used.has(g.uid))
+      .sort((a, b) => gearScore(b, style) - gearScore(a, style))[0];
+    if (best) {
+      out[pos] = best.uid;
+      used.add(best.uid);
+    }
+  }
+  return out;
+}
+
+/** A companion's best weapon, robe and pendant (favored gear counts a little more). */
+export function bestCompanionLoadout(state: GameState, companion: Companion): Partial<Record<EquipSlot, string>> {
+  const { hero, companions } = wornBy(state);
+  const free = state.inventoryGear.filter((g) => !hero.has(g.uid) && (!companions.has(g.uid) || companions.get(g.uid) === companion.id));
+  const out: Partial<Record<EquipSlot, string>> = {};
+  for (const slot of COMPANION_SLOTS) {
+    const best = free
+      .filter((g) => g.slot === slot)
+      .sort((a, b) => companionScore(b, companion) - companionScore(a, companion))[0];
+    if (best) out[slot] = best.uid;
+  }
+  return out;
+}
+
+function companionScore(g: GearInstance, c: Companion): number {
+  return gearScore(g) * (isCompanionFavoredGear(c, g) ? 1.25 : 1);
+}

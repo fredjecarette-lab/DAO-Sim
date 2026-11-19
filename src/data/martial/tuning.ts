@@ -69,6 +69,8 @@ export const MARTIAL_TUNING = {
   /** Style skill XP per second of fighting in each zone (Iron Body gets ironXpShare of it). */
   xpPerSec: [2.4, 3, 3.6, 4.3, 5.1, 6, 7, 8.2, 9.5, 11, 12.8, 14.8, 17, 19.5],
   ironXpShare: 0.35,
+  /** Party companions gain this share of your hunting XP as battle experience (levels). */
+  companionXpShare: 0.25,
   /** Spirit Stones per kill = refPower × this × (1 + rank × 0.1). */
   stonesPerKill: 0.012,
 

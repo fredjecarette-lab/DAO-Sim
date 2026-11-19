@@ -3,7 +3,7 @@
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
 
 import { REALMS, PILLS, calculateEconomyRates } from "../data/gameData";
-import { stepHunt } from "./martialEngine";
+import { findMonster, stepHunt } from "./martialEngine";
 import { gatherNodeId } from "../data/skills/state";
 import { gainQi, qiFromPct } from "./qi";
 import { pillEffectiveness } from "../data/cultivation/bonuses";
@@ -935,6 +935,9 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
   if (skill === "rites") {
     const n = state.lifeSkills.activeBlessings.length;
     return n > 0 ? `${n} blessing${n > 1 ? "s" : ""} active` : null;
+  }
+  if (state.activeTask?.kind === "hunt" && (skill === "ironbody" || skill === state.martial?.style)) {
+    return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
   }
   const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
   if (node && node.skill === skill) return node.name;

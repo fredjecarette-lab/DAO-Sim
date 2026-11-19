@@ -1,3 +1,6 @@
+import { ZONES } from "./martial/zones";
+import type { ResourceKey } from "../types/game";
+import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
 import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
 import {
   CROPS,
@@ -318,6 +321,44 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: true,
     });
   }
+
+  // Phase 9: every creature of the hunting grounds; lore opens with your kills (1 / 100 / 1000).
+  const martialKills = state.martial?.kills ?? {};
+  ZONES.forEach((zone, zi) => {
+    zoneCreatures(zone).forEach((mon) => {
+      const kills = martialKills[mon.id] ?? 0;
+      const tier = bestiaryTier(kills);
+      const st = monsterStats(zi, mon.rank);
+      const role = mon.rank === 10 ? "Guardian" : mon.rank === 9 ? "Elite" : `Rank ${mon.rank}`;
+      entries.push({
+        id: `mon_${mon.id}`,
+        category: "bestiary",
+        subCategory: `Hunting grounds · ${zone.name}`,
+        title: mon.name,
+        subtitle: `${mon.title} · ${role} · Lv ${st.level}`,
+        regionOrOrigin: zone.name,
+        threatOrTier: mon.rank === 10 ? "Duel" : `HP ${st.hp.toLocaleString()} · ATK ${st.atk.toLocaleString()}`,
+        unlocked: kills > 0,
+        unlockHint: `Slay it on the hunting grounds of ${zone.name}`,
+        summary: mon.lore[0],
+        loreText: [
+          ...mon.lore.slice(0, Math.max(1, tier)),
+          ...(tier < 3 ? [`(Slay ${[1, 100, 1000][tier].toLocaleString()} to learn more · ${kills.toLocaleString()} slain)`] : []),
+        ].join("\n\n"),
+        traitsOrSpecs: [
+          `Kind: ${mon.kind}`,
+          ...(mon.weak ? [`Weak to ${mon.weak === "flyingsword" ? "Flying Sword" : mon.weak === "spellcraft" ? "Spellcraft" : "Blade Arts"}`] : []),
+          ...(mon.resist ? [`Resists ${mon.resist === "flyingsword" ? "Flying Sword" : mon.resist === "spellcraft" ? "Spellcraft" : "Blade Arts"}`] : []),
+          `${kills.toLocaleString()} slain`,
+        ],
+        spoilsOrEffects: mon.drops
+          .map((d) => (d.key === "stones" ? "Spirit Stones" : RESOURCES[d.key as ResourceKey]?.name ?? d.key))
+          .join(" · "),
+        imageUrl: ITEM_ART.monster,
+        accentColor: mon.rank >= 9 ? "crimson" : "amber",
+      });
+    });
+  });
 
   for (const target of REALM_TARGETS) {
     const status = state.realmStatus?.[target.id];

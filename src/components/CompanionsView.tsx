@@ -73,6 +73,7 @@ interface CompanionsViewProps {
   onResolvePulse: (eventId: string, choice: SectPulseChoice) => void;
   onAdvancePairArc?: (arcId: string, choiceIdx: number) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
+  onAutoEquipCompanion?: (companionId: string) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
   openCompanionId?: string | null;
   onOpenCompanion?: (companionId: string | null) => void;
@@ -123,6 +124,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onResolvePulse,
   onAdvancePairArc,
   onEquipCompanionGear,
+  onAutoEquipCompanion,
   openCompanionId: controlledOpenId,
   onOpenCompanion,
   onTriggerMilestone,
@@ -507,6 +509,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onAdvanceMaidenQuest={onAdvanceMaidenQuest}
       onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}
       onEquipCompanionGear={onEquipCompanionGear}
+      onAutoEquipCompanion={onAutoEquipCompanion}
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}

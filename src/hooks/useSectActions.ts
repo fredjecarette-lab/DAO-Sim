@@ -1,6 +1,9 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
+import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
+import { getMartial } from "../game/martialEngine";
+import type { EquipPos } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
@@ -434,17 +437,21 @@ export function useSectActions(
     });
   };
 
-  const handleEquipProtagonist = (slot: EquipSlot, uid: string | null) => {
+  const handleEquipProtagonist = (slot: EquipPos, uid: string | null) => {
     sound.harvest();
     setGame((prev) => {
       const nextProtoGear = { ...prev.protagonistGear };
       const nextCompGear = { ...prev.companionGear };
       if (uid) {
-        // Unequip from any companion holding it first
+        // Unequip from any companion holding it first, and from your other ring finger.
         Object.keys(nextCompGear).forEach((cid) => {
-          if (nextCompGear[cid]?.[slot] === uid) {
-            nextCompGear[cid] = { ...nextCompGear[cid], [slot]: undefined };
+          const cs = nextCompGear[cid] ?? {};
+          if (Object.values(cs).includes(uid)) {
+            nextCompGear[cid] = Object.fromEntries(Object.entries(cs).filter(([, v]) => v !== uid));
           }
+        });
+        (Object.keys(nextProtoGear) as EquipPos[]).forEach((p) => {
+          if (nextProtoGear[p] === uid) delete nextProtoGear[p];
         });
         nextProtoGear[slot] = uid;
       } else {
@@ -454,6 +461,34 @@ export function useSectActions(
         ...prev,
         protagonistGear: nextProtoGear,
         companionGear: nextCompGear,
+      };
+    });
+  };
+
+  /** Your strongest gear in every slot for your current fighting style. */
+  const handleAutoEquipHero = () => {
+    sound.harvest();
+    setGame((prev) => {
+      const best = bestHeroLoadout(prev, getMartial(prev).style);
+      return {
+        ...prev,
+        protagonistGear: best,
+        log: appendLog(prev.log, prev.day, `Auto-equipped your strongest gear (${Object.keys(best).length} pieces).`),
+      };
+    });
+  };
+
+  /** One companion's strongest weapon, robe and pendant from what nobody else wears. */
+  const handleAutoEquipCompanion = (companionId: string) => {
+    sound.harvest();
+    setGame((prev) => {
+      const comp = prev.companions.find((c) => c.id === companionId);
+      if (!comp) return prev;
+      const best = bestCompanionLoadout(prev, comp);
+      return {
+        ...prev,
+        companionGear: { ...prev.companionGear, [companionId]: best },
+        log: appendLog(prev.log, prev.day, `${comp.name} put on the best gear in the vault.`),
       };
     });
   };
@@ -843,6 +878,8 @@ export function useSectActions(
     handleForgeItem,
     handleEquipProtagonist,
     handleEquipCompanion,
+    handleAutoEquipHero,
+    handleAutoEquipCompanion,
     handleTemperGear,
     handleSalvageGear,
     handleScribeScroll,

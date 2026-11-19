@@ -11,7 +11,8 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { levelProgress } from "../../data/skills/xp";
 import { currentActivity, skillLevel, totalSkillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, Stagger, cx } from "../ui";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Stagger, cx } from "../ui";
+import { MARTIAL_TUNING } from "../../data/martial/tuning";
 import { GatheringSkillPage, GatherTab } from "./GatheringSkillPage";
 import { MeditationPage, RitesPage } from "./InnerArtsPages";
 import { MilestonesList } from "./MilestonesList";
@@ -31,6 +32,8 @@ export interface LifeSkillsViewProps {
   onUseUtilityScroll: (key: ScrollKey, companionId?: string) => void;
   onDeliverCommission: (companionId: string) => void;
   onManageGear: () => void;
+  /** Combat skills: open World › Hunt. */
+  onGoHunt?: () => void;
 }
 
 export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
@@ -41,7 +44,7 @@ export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
   tempering: "tempering",
 };
 
-const GROUPS: SkillGroup[] = ["inner", "gathering", "production"];
+const GROUPS: SkillGroup[] = ["combat", "inner", "gathering", "production"];
 
 export const LifeSkillsView: React.FC<LifeSkillsViewProps> = (props) => {
   const { game, openSkill, onOpenSkill } = props;
@@ -176,6 +179,7 @@ function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
       { id: "milestones", label: "Milestones" },
     ];
   if (skill === "meditation") return [{ id: "spots", label: "Spots" }, { id: "milestones", label: "Milestones" }];
+  if (SKILL_DEFS[skill].group === "combat") return [{ id: "craft", label: "Training" }, { id: "milestones", label: "Milestones" }];
   if (skill === "rites")
     return [
       { id: "offer", label: "Offer" },
@@ -209,6 +213,7 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         onOpenSkill={(s) => onOpenSkill(s)}
       />
     );
+  else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;
   else if (skill === "meditation") content = <MeditationPage game={game} actions={props.actions} onMeditate={props.onMeditate} />;
   else if (skill === "rites") content = <RitesPage game={game} tab={current === "blessings" ? "blessings" : "offer"} actions={props.actions} />;
   else if (station)
@@ -266,5 +271,31 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
         {content}
       </FadeSwitch>
     </div>
+  );
+};
+
+/** A combat skill: what it does, how it grows, and the way to the hunting grounds. */
+const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?: () => void }> = ({ game, skill, onGoHunt }) => {
+  const lvl = skillLevel(game, skill);
+  const iron = skill === "ironbody";
+  const hunting = game.activeTask?.kind === "hunt";
+  const using = iron ? hunting : hunting && game.martial?.style === skill;
+  return (
+    <Panel>
+      <ScrollHeader title={iron ? "Hardened by every blow" : "Trained by the hunt"} />
+      <p className="text-[12.5px] leading-relaxed text-ink-2">
+        {iron
+          ? `Iron Body grows whenever you hunt, in any style. Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.defensePerIronLevel * 100)}% defense and +${Math.round((lvl - 1) * MARTIAL_TUNING.hpPerIronLevel * 100)}% health while hunting.`
+          : `${SKILL_DEFS[skill].name} grows when you hunt in this style (choose it on the hunting grounds or your equipment screen). Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.attackPerStyleLevel * 100)}% attack in this style.`}
+      </p>
+      <p className="mt-2 text-[12px] text-ink-3">
+        {using ? "You are hunting with it now." : "Party companions who hunt with you gain battle experience too."}
+      </p>
+      {onGoHunt && (
+        <Button variant="primary" block className="mt-3" onClick={onGoHunt}>
+          {using ? "See the hunt" : "Go to the hunting grounds"}
+        </Button>
+      )}
+    </Panel>
   );
 };

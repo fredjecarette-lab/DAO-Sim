@@ -8,7 +8,7 @@ import { MARTIAL_TUNING as T, monsterLevel } from "../data/martial/tuning";
 import { ZONES } from "../data/martial/zones";
 import { calculateEconomyRates } from "../data/gameData";
 import { DISHES, getDish } from "../data/skills/recipes";
-import { levelForXp } from "../data/skills/xp";
+import { XP_TABLE, levelForXp } from "../data/skills/xp";
 import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "../data/craftingData";
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
@@ -435,6 +435,21 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${zone.name}: out of food. Cook more, or hunt something easier.`) };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
   if (report.xp > 0) {
+    // Party companions fight beside you and grow from it.
+    const share = Math.round(report.xp * T.companionXpShare);
+    const raised: string[] = [];
+    state = {
+      ...state,
+      companions: state.companions.map((c) => {
+        if (!prev.partyIds.includes(c.id) || !c.recruited) return c;
+        const combatXp = (c.combatXp ?? 0) + share;
+        let level = c.level;
+        while (level < 99 && combatXp >= XP_TABLE[level + 1]) level += 1;
+        if (level > c.level) raised.push(`${c.name} Lv.${level}`);
+        return { ...c, combatXp, level };
+      }),
+    };
+    if (raised.length > 0) state = { ...state, log: logLine(state, `Hardened by the hunt: ${raised.join(", ")}.`) };
     state = addSkillXp(state, p.style, report.xp, now);
     state = addSkillXp(state, "ironbody", Math.round(report.xp * T.ironXpShare), now);
   }

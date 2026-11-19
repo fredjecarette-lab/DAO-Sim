@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from "react";
 import { CROPS, PILLS } from "../../data/gameData";
 import { RESOURCE_LIST, SCROLL_RECIPES, getGearSalvageEssence } from "../../data/craftingData";
 import type {
+  EquipPos,
   CropKey,
   EquipSlot,
   GameState,
@@ -69,7 +70,7 @@ function gatherSourcesOf(key: string) {
 
 interface BagTabProps {
   game: GameState;
-  onEquip: (slot: EquipSlot, uid: string | null) => void;
+  onEquip: (slot: EquipPos, uid: string | null) => void;
   onEquipCompanion: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   onTemper: (uid: string) => void;
   onSalvage: (uid: string) => void;

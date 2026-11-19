@@ -9,7 +9,9 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { COMPANION_TALKS, ECHO_ARRIVALS, REACH_OUTS, getCompanionPack } from "./companions";
+import { COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
+import { DOMAIN_COURTS_A } from "./domains/courtsA";
+import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
 
@@ -85,12 +87,82 @@ export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = 
   },
 };
 
+/** Short display names for companion ids, used to turn raw flags into readable labels. */
+const FLAG_COMPANION_NAMES: Record<string, string> = {
+  linyue: "Lin Yue", sutang: "Su Tang", qingxue: "Su Qingxue", waner: "Ye Wan'er", luchen: "Lu Chen",
+  hanfeng: "Han Feng", yunxi: "Yun Xi", shenlian: "Shen Lian", ruoxi: "Bai Ruoxi", mingyue: "Ming Yue",
+  huaqian: "Hua Qian", xiewuyou: "Xie Wuyou", chilian: "Chi Lian", qingcheng: "Gu Qingcheng",
+  zhaolinyu: "Zhao Linyu", liuqing: "Liu Qing", baizhan: "Bai Zhan", fengzhi: "Feng Zhi", yaoling: "Yao Ling",
+  xiuyin: "Xiu Yin", guwen: "Gu Wen", xuanji: "Xuan Ji", qinshuang: "Qin Shuang", yingxue: "Ying Xue",
+  yanfeiyan: "Yan Feiyan", lengshuang: "Leng Shuang", duguxue: "Dugu Xue", yanming: "Yan Ming",
+  tieshan: "Tie Shan", fengling: "Feng Ling", meiying: "Mei Ying", shuyao: "Shu Yao", yanluo: "Yan Luo",
+  yemo: "Ye Mo", shenyi: "Shen Yi", qingmo: "Qing Mo", lingxiao: "Ling Xiao", moqing: "Mo Qing",
+  huaqing: "Hua Qing", xinglan: "Xing Lan", chiyue: "Chi Yue",
+};
+
+const FLAG_SMALL_WORDS = new Set(["a", "an", "the", "of", "to", "in", "on", "at", "and", "or", "for", "with", "by", "as", "from"]);
+
+/** "anchor_broken" → "Anchor Broken"; companion ids inside a flag become their names. */
+function titleCaseFlagWords(words: string[]): string {
+  return words
+    .filter(Boolean)
+    .map((w, i) => FLAG_COMPANION_NAMES[w] ?? (i > 0 && FLAG_SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+}
+
+/** Flags set by pair-arc choices → the arc's title; petition flags → the petition's title. Built once. */
+let FLAG_SOURCE_INDEX: { arcs: Record<string, string>; petitions: Record<string, string>; petitionChoices: Record<string, string> } | null = null;
+function flagSourceIndex() {
+  if (FLAG_SOURCE_INDEX) return FLAG_SOURCE_INDEX;
+  const arcs: Record<string, string> = {};
+  for (const arc of PAIR_ARCS) for (const step of arc.steps) for (const ch of step.choices) if (ch.setFlag) arcs[ch.setFlag] = arc.title;
+  const petitions: Record<string, string> = {};
+  const petitionChoices: Record<string, string> = {};
+  for (const court of [...DOMAIN_COURTS_A, ...DOMAIN_COURTS_B])
+    for (const pet of court.petitions) {
+      petitions[pet.id] = pet.title;
+      for (const opt of pet.options) if (opt.setFlag) petitionChoices[opt.setFlag] = pet.title;
+    }
+  FLAG_SOURCE_INDEX = { arcs, petitions, petitionChoices };
+  return FLAG_SOURCE_INDEX;
+}
+
+/**
+ * A readable name for any story flag. Authored labels (STORY_FLAG_META) come first; everything
+ * else (hundreds of flags set by talks, courts, petitions, pair arcs and joint scenes) is named
+ * from its pattern, so the player never sees a raw id with underscores.
+ */
 export function getFlagDisplayName(flag: string): string {
   if (STORY_FLAG_META[flag]) return STORY_FLAG_META[flag].label;
-  if (flag.endsWith("_confided")) return "Shared Secret";
-  if (flag.endsWith("_tempted")) return "Velvet Temptation";
-  if (flag.endsWith("_oath")) return "Sworn Bond";
-  return flag.replace(/_/g, " ");
+  const name = (id: string) => FLAG_COMPANION_NAMES[id] ?? titleCaseFlagWords(id.split("_"));
+  let m: RegExpMatchArray | null;
+  if ((m = flag.match(/^flag_([a-z]+)_(confided|tempted|oath)$/)))
+    return `${name(m[1])}: ${m[2] === "confided" ? "Shared Secret" : m[2] === "tempted" ? "Velvet Temptation" : "Sworn Bond"}`;
+  if ((m = flag.match(/^bond_([a-z]+)_complete$/))) return `${name(m[1])}'s Story Complete`;
+  if ((m = flag.match(/^covenant_([a-z]+)_complete$/))) return `Covenant with ${name(m[1])}`;
+  if ((m = flag.match(/^maiden_done_([a-z]+)$/))) return `${name(m[1])}: Sworn to You`;
+  if ((m = flag.match(/^pact_([a-z]+)$/)) && FLAG_COMPANION_NAMES[m[1]]) return `Pact with ${name(m[1])}`;
+  if ((m = flag.match(/^wed_([a-z]+)$/)) && FLAG_COMPANION_NAMES[m[1]]) return `Wed to ${name(m[1])}`;
+  if (flag === "wed_any_domain") return "Wed a Domain Sovereign";
+  const idx = flagSourceIndex();
+  if ((m = flag.match(/^petition_(.+)$/)) && idx.petitions[m[1]]) return `Petition Judged: ${idx.petitions[m[1]]}`;
+  if ((m = flag.match(/^joint_(.+?)(_declined)?$/))) {
+    const js = JOINT_SCENES.find((j) => j.id === m![1]);
+    if (js) return m[2] ? `Declined: ${js.title}` : `Shared Night: ${js.title}`;
+  }
+  if (idx.arcs[flag]) {
+    // b_ts_yl_cooked / pa_wq_duel → the arc's title and the choice's last word(s).
+    const rest = flag.replace(/^b_[a-z]{2}_[a-z]{2}_/, "").replace(/^pa_[a-z]{2}_/, "");
+    return `${idx.arcs[flag]}: ${titleCaseFlagWords(rest.split("_"))}`;
+  }
+  if (idx.petitionChoices[flag]) return `${idx.petitionChoices[flag]}: ${titleCaseFlagWords(flag.split("_").slice(1))}`;
+  // <companion>_<words> (talks, life talks, courts): "Lin Yue: Anchor Broken".
+  const [head, ...tail] = flag.split("_");
+  if (FLAG_COMPANION_NAMES[head] && tail.length) {
+    const words = tail[0] === "life" && tail.length > 1 ? tail.slice(1) : tail;
+    return `${FLAG_COMPANION_NAMES[head]}: ${titleCaseFlagWords(words)}`;
+  }
+  return titleCaseFlagWords(flag.split("_"));
 }
 
 export function getAlignmentTypeFromState(state: GameState): AlignmentType {

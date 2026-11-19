@@ -1883,10 +1883,457 @@ const yingxue: CompanionTalk[] = [
   ),
 ];
 
+// =============================================================================================
+// YAN FEIYAN — Sworn Brother, Blood Marshal. A peacetime legion, three old soldiers on a wall, a famine with
+// familiar signatures, two thousand two hundred unanswered letters, the Cardinal's starving regiment, a list he
+// refused to sign, a code of rations, the famine's real author, the war-god's Echo, and the last ration list.
+// Sets: yanfeiyan_life_farmers / _drilled (01) · _leave_taken (02) · _grain_city_broken / _grain_bought (03) ·
+// _letters_answered (04) · _abyss_recruits (05) · _no_lists (06) · _code_written (07)
+// =============================================================================================
+
+const yanfeiyan: CompanionTalk[] = [
+  life(
+    "yanfeiyan_life01",
+    "A Legion With Nothing to Hold",
+    { minMilestones: 5, restHours: 24 },
+    "Yan Feiyan's first report as Blood Marshal of Cloudpeak was about rice again. The question at the end was about what an army is for when nobody's starving.",
+    S(
+      `*Dawn, the Blood Banner's barracks. Yan Feiyan stands at parade rest before you in the obsidian commander's cloak, which he wears as if it might be confiscated at any moment.* "Morning report, Brother." *He still stumbles slightly on the word.* "Three thousand one hundred and six on the roll. Three thousand one hundred and six fed. Granary at nine-tenths." *A pause.* "Noted. Carried on." *His hand twitches toward his pocket. There's a bun in it. There's always a bun in it.*`,
+      o("noble", "Ask if he's eaten", "Have you eaten, Brother?",
+        `*He opens his mouth to say yes, closes it.* "…After the report." *He looks at you.* "You always ask. Nobody asked, at the Gate." *Gruff:* "Fine. Now. With you. Mess has congee."`,
+        "Brother asks if I've eaten. Every morning. I keep forgetting he will. I keep being glad.", { trust: 2, affection: 2 }),
+      o("charm", "Hold out your hand for the bun in his pocket", "Hold out your hand, palm up, toward the pocket with the bun in it.",
+        `*He stares at your hand, then at his pocket.* *Then, slowly, he takes out the bun and puts it in your palm.* "For the line," *he says, deadpan.* *You eat it. He watches you do it and starts laughing, hoarse and helpless, in the middle of the parade ground.*`,
+        "Gave my Brother the line's bun. He ate it. In front of the men. They'll talk about it for a year.", { affection: 3 }),
+      o("villain", "Ask how many could march by noon", "How many could march by noon, if I asked?",
+        `*No hesitation.* "Two thousand eight hundred. Full kit. Three days' rations on their backs." *His eyes sharpen.* "Who are we marching on, Brother?" *A beat.* "Nobody. You're checking." *He nods, approving.* "Good. Check every month."`,
+        "Brother checks the edge of the blade. Every general should. Most don't.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*He walks you along the lines of men at breakfast, all eating, all fed, many still thin around the eyes.* "Here's the trouble, Brother." *Clipped.* "Legion's built for one thing. Holding a line while hungry. Nobody's hungry. Nobody's at the line." *He watches a veteran stare at his full bowl as if it's a trick.* "Men like that, with nothing to hold—they start holding grudges. Or bottles. I've seen it."`,
+      o("noble", "Ask what he'd have them do", "What would you have them do, if it were your choice alone?",
+        `*He doesn't need to think.* "Farm." *Flat.* "Half of them were farmers' sons before the levy. Give them land below the ridge. Let them grow the grain they eat." *He looks at the granary.* "Then nobody sells it out from under them. Ever."`,
+        "Brother asked what I'd choose. I said farm. Never said that out loud. Sounds soft. It isn't.", { trust: 3 }),
+      o("villain", "Keep them sharp. Heaven will send another war", "Keep them sharp. Heaven will send a war; it always does.",
+        `*He nods slowly.* "Always does." *He watches the men.* "Drill keeps them from bottles. Drill keeps them from remembering." *His jaw tightens.* "Also keeps them soldiers. Forever. Some of them were going to be something else, once."`,
+        "Drill keeps them sharp and keeps them soldiers. Brother's right. I know what it costs.", { awe: 2, trust: 1 }),
+      o("charm", "Suggest a cooking competition. Mess versus barracks", "Have them compete. The mess against the barracks. Best dumplings wins a cask.",
+        `*He actually stops walking.* "Dumplings." *He considers it with tactical seriousness.* "…Men would kill for that cask." *Pause.* "Not literally. I'd make sure." *His mouth twitches.* "Old Cook Wu would win. He made bread from bark at the Gate. Hm. Good idea, Brother."`,
+        "A dumpling war. Old Wu would weep. Brother thinks of things nobody at the Gate had room to think.", { affection: 3 })
+    ),
+    S(
+      `*Back in the barracks office, he lays a muster roll on the table and two seals beside it: the Blood Banner's war seal and the plain wooden seal of the Cloudpeak granary.* "Need a ruling, Brother. In peace, what's the Banner? Soldiers who farm between wars, or soldiers who drill between wars?" *He folds his hands behind his back.* "I'll make either one the best in the provinces. Just need to know which."`,
+      o("noble", "Soldier-farmers. Their own grain, their own land", "Soldier-farmers. Give every man land below the ridge and a plough beside his spear.",
+        `*He picks up the granary seal and presses it to the roll, slowly, as if afraid it might break.* "Land." *His voice goes rougher than usual.* "Some of them'll cry, Brother. When I tell them." *He clears his throat.* "I might. Don't watch."`,
+        "Land for the eight hundred. Their own grain. Nobody sells it. Nobody. I'll be a farmer's marshal.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "yanfeiyan_life_farmers" }),
+      o("villain", "Drill. The Script isn't done with us", "Drill. Every day. The Script isn't finished with us, and I want the Banner ready.",
+        `*He picks up the war seal and presses it down hard.* "Drill." *A short nod.* "Twice daily, full kit, rations first." *He meets your eyes.* "They'll be the most dangerous men in the Nine Provinces in a year." *Quieter:* "Most of them want that. Some of them don't know they don't."`,
+        "Drill. Brother wants the blade sharp. I'll sharpen it. I'll watch the ones who break.", { awe: 3, trust: 1 }, { setFlag: "yanfeiyan_life_drilled" }),
+      o("intimate", "Both. Spring planting, autumn drill. Ask them", "Both—and let each man choose. Ask them, Brother. Nobody ever asked them anything.",
+        `*He stares at you.* "Ask them." *As if the idea is in a foreign language.* *That afternoon he stands on a barrel in the mess hall and asks three thousand men what they want. It takes four hours. Half choose land. Half choose the spear. Everyone eats twice.* *That night he finds you.* "Nobody ever asked them, Brother." *That's all he says.*`,
+        "Asked them. Three thousand men. Took four hours. Best four hours of my life since the Gate.", { affection: 3, trust: 2 }, { req: { affection: 85 }, setFlag: "yanfeiyan_life_farmers" })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life02",
+    "Three Old Soldiers on a Wall",
+    { afterTalk: "yanfeiyan_life01", restHours: 30 },
+    "A night on the barracks wall with Yan Feiyan, Tie Shan and Han Feng's gourd. Someone finally asked the marshal when he last took a day off.",
+    S(
+      `*The barracks wall, past midnight. Tie Shan sits with his tower shield across his knees, taking up most of the wall. Han Feng has the gourd. Yan Feiyan is between them, upright, as if on watch.* *Han Feng waves you up.* "Sovereign! Settle a dispute. Tie Shan says the Iron Gate was worse than the Southern Marches. I say the food was better." *Tie Shan:* "There was no food." *Han Feng:* "Exactly. Better."`,
+      o("charm", "Sit and claim the worst campaign of all", "Sit down and announce that you've had the worst campaign of anyone here.",
+        `*Three old soldiers look at you with deep suspicion.* *You tell them about the night ten thousand years ago when your own disciples turned on you and Cloudpeak burned.* *Silence.* *Tie Shan:* "…Fine. You win." *Han Feng passes you the gourd without a word.* *Yan Feiyan, very quietly:* "Brother. Drink."`,
+        "Brother won the worst-campaign contest. Nobody laughed. Then Tie Shan did. Then all of us.", { affection: 3, trust: 1 }),
+      o("noble", "Ask Tie Shan about the breach", "Ask Tie Shan what the breach was like, the nineteenth day.",
+        `*Tie Shan is quiet a long time.* "Feiyan came down to the breach every morning. Before he made the list." *He nods at the marshal.* "Stood with us an hour. Then went up and decided who ate." *He looks at you.* "Never once told anyone he stood with us first. So I'm telling you."`,
+        "Tie Shan told him. About the mornings at the breach. Never wanted anyone to know. Glad Brother does.", { trust: 3 }),
+      o("villain", "Ask which of them is the worst drunk", "A question for the wall: which of you three is the worst drunk?",
+        `*Tie Shan and Han Feng point at each other. Yan Feiyan points at both.* *Han Feng:* "He doesn't drink!" *Yan Feiyan:* "That's why I'm judging." *Tie Shan:* "Han Feng sings." *Han Feng:* "Bai Zhan sings. To horses." *They're off.*`,
+        "Brother started a war on the wall. Best kind. No casualties.", { affection: 2, awe: 1 })
+    ),
+    S(
+      `*The gourd has gone round three times. Han Feng leans across Tie Shan, conspiratorial.* "Sovereign. Ask him when he last had a day off." *Yan Feiyan stiffens.* *Tie Shan, rumbling:* "Before the Gate." *Han Feng:* "Before the Gate. Eleven years. Every morning, a report. Every night, an inspection. He inspected the granary on his own oath day." *Yan Feiyan:* "Granary needed inspecting."`,
+      o("noble", "Order him to take leave. Seven days", "Then it's an order, Marshal. Seven days' leave. Tie Shan takes the reports.",
+        `*He looks at you as if you've drawn a blade on him.* "Seven days." *Tie Shan grins.* "I'll count the rice, Feiyan. Badly." *Yan Feiyan's jaw works.* "…What do men do with seven days?" *He's genuinely asking.*`,
+        "Seven days. Ordered. I don't know what to do with seven days. Brother will have to tell me.", { trust: 2, affection: 2 }),
+      o("charm", "Ask what he'd do with a day off", "Say you had a day off. Just one. What would you do?",
+        `*He thinks for a very long time.* "Sleep past dawn." *Pause.* "Eat a meal hot. Not standing." *Longer pause.* "Fish." *Han Feng and Tie Shan both stare at him.* "My father fished. I never did. Always wanted to."`,
+        "Fish. I said fish. Out loud. To Brother and Han Feng and Tie Shan. They'll never let it go.", { affection: 3 }),
+      o("villain", "Say a marshal without rest makes mistakes", "A marshal who never rests makes the mistakes that get men killed. Rest is duty.",
+        `*That lands. He goes very still.* "Mistakes." *Flat.* "Day eleven at the Gate I added a column wrong. Forty men didn't eat who should have." *He stares at the dark.* "Never told anyone. Was tired." *He looks at you.* "…Rest is duty. Noted."`,
+        "Brother found the one argument I can't refuse. Forty men. Day eleven. Rest is duty.", { trust: 2, awe: 1 })
+    ),
+    S(
+      `*Dawn's coming. Han Feng is asleep against the parapet with the gourd. Tie Shan is snoring like a landslide. Yan Feiyan sits upright, still on watch.* "Brother." *Hoarse, low.* "Never had a lord who cared if I slept." *He looks at his hands.* "Don't know how to take it. Want to. Don't know how."`,
+      o("intimate", "Take the watch. Tell him to sleep, now", "Then start here. I'll take the watch. Sleep, Brother.",
+        `*He hesitates. Every muscle in him says no.* *Then he leans back against the parapet, between his two old comrades, and closes his eyes.* *He's asleep in three breaths. You watch the sun come up over Cloudpeak while three old soldiers snore.*`,
+        "Slept on watch. Brother took it. First time since the Gate somebody else held my line.", { affection: 3, trust: 2 }, { setFlag: "yanfeiyan_life_leave_taken" }),
+      o("charm", "Find him a fishing rod by noon", "By noon there'll be a rod and a quiet stretch of river with your name on it.",
+        `*He stares at you.* "A rod." *Pause.* "I don't know how to fish." *Tie Shan, still apparently asleep:* "I'll teach you." *Han Feng, also apparently asleep:* "He'll fall in." *Yan Feiyan looks at the sky.* "…Fine. Noon."`,
+        "Fishing at noon. Tie Shan teaching. Han Feng heckling. Brother arranged a whole day. A whole day.", { affection: 3, trust: 1 }, { setFlag: "yanfeiyan_life_leave_taken" }),
+      o("noble", "Leave it be. He'll learn when he's ready", "Say nothing. Some things a man learns when he's ready.",
+        `*He nods slowly.* "When I'm ready." *He keeps his watch until full light, then stands and stretches.* "Morning report in an hour." *He pauses.* "…After breakfast. Hot. Sitting down." *He goes.*`,
+        "Didn't push. I'll eat sitting down today. That's a start. That's a day off, nearly.", { trust: 2 })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life03",
+    "The Same Signatures",
+    { afterTalk: "yanfeiyan_life02", restHours: 40 },
+    "A famine broke out in the old Imperial Court's northern prefectures. The seals on the grain-hoarding orders were the same seals that starved the Iron Gate.",
+    S(
+      `*The war room. Yan Feiyan has spread a set of captured orders across the table and is standing over them very still. His knuckles are white.* "Northern prefectures, Brother. Drought, then locusts. The capital's granaries are full. The orders say hold the grain until the price triples." *He taps a seal.* "Ministry of Granaries." *Another.* "Ministry of Revenue." *His voice doesn't change.* "Same seals. Same hands. Ten years, and they're doing it again."`,
+      o("noble", "Ask how many are starving", "How many, Brother?",
+        `"Forty thousand in the prefectures. Maybe more." *Clipped.* "Children first. Then the old. Then the sick." *He looks at you.* "That's the order it goes. I know the order. I wrote it once."`,
+        "Brother asked how many. The only question. I gave the number. It's the Gate again, forty times over.", { trust: 3 }),
+      o("villain", "Note these are the ministers you spared or marked", "These are the same three ministers. The ones whose tablets you gave me.",
+        `*He nods once.* "Same three." *His hand goes to the hilt at his side.* "I gave you their tablets. Whatever we did with them, they're still at it." *He looks at you hard.* "I'm done waiting for it, Brother."`,
+        "Same three. Peace or mark, they're still at it. I'm done waiting. Brother knows.", { awe: 2, trust: 1 }),
+      o("charm", "Ask whether he's already packed", "Have you already packed your kit, Brother?",
+        `*He doesn't smile.* "Packed last night. Before I brought you the orders." *He looks at the map.* "Didn't march. Came to you first." *A pause.* "That's new, for me. Ten years ago I'd have been at the city gates by now."`,
+        "He knew I'd packed. Of course. I came to him first. That's the change in me. He saw it.", { affection: 2, trust: 1 })
+    ),
+    S(
+      `*He traces a route on the map: Cloudpeak to the capital's northern grain city, the same one he broke ten years ago.* "Two ways, Brother. Way one: I march. Three thousand, three days. Break the gates again. Feed the prefectures. Declared traitor again—this time with your name next to mine." *His finger moves.* "Way two: we buy it. Zhao Linyu's houses, Feng Zhi's Metropolis. Triple price. The ministers get rich off the famine. People eat." *Flat:* "I know which I want. I want you to pick."`,
+      o("noble", "Ask which he wants. Then ask why", "Tell me which you want. Then tell me why.",
+        `*He doesn't hesitate.* "March." *Then he does hesitate.* "Why. Because—" *He stops.* "Because if I buy it, I'm paying them. For what they did to my men." *He looks at the seals.* "That's not a reason to march. That's a grudge." *A long breath.* "…Forty thousand don't care about my grudge."`,
+        "Brother made me say why. The why was a grudge. I hate that he can do that. I'm grateful he can.", { trust: 3, affection: 1 }),
+      o("villain", "March. Let the capital see the Banner", "March. Let the old court see what the 'bandit general' does with a real army behind him.",
+        `*His eyes go hard and bright.* "Let them see." *He straightens.* "Ten years ago I had eight hundred starving men. Now I've three thousand fed ones and a sect behind me." *He taps the grain city.* "They'll open the gates before we reach them. Watch."`,
+        "March. Brother wants them to see. So do I. Gods, so do I.", { awe: 3, demon: 1 }),
+      o("charm", "Buy it—then send the bill to the ministers", "Buy it at triple. Then send the bill to the three ministers, with the Banner's compliments.",
+        `*He stares at you, then makes a sound that might be a laugh.* "Bill them." *He thinks about it.* "Feng Zhi could make it stick. Debt decree. Their own estates." *A slow, grim smile.* "They'd pay for the famine they made. Out of their own grain." *He nods.* "Brother, you're a worse villain than they wrote me."`,
+        "Bill the ministers for their own famine. I'd never have thought it. Soldiers don't think in ledgers.", { affection: 2, awe: 2 })
+    ),
+    S(
+      `*He rolls up the orders and stands at parade rest.* "Your call, Brother. I'll carry it out either way. Same as always." *A pause, and his voice drops.* "But I'll tell you something I've never said. The night I broke the grain city, I was happy. First time in nineteen days. I'd do it again." *He meets your eyes.* "That's what frightens me."`,
+      o("villain", "March. Break it again. Be happy", "March, Brother. Break it again. And this time, be happy without being afraid of it.",
+        `*Three days later the northern grain city opens its gates to the Blood Banner without a single blow struck. Yan Feiyan rides in at the head of three thousand men and stands in the granary square, distributing rice with his own hands.* *That night he sends you one line by runner:* 'Happy. Not afraid. Forty thousand fed. Noted, carried on.'`,
+        "Broke it again. With Brother's name next to mine. Nobody died. Forty thousand ate. I'm happy. Noted.", { awe: 3, affection: 2 }, { setFlag: "yanfeiyan_life_grain_city_broken" }),
+      o("noble", "Buy it. Let the grain move today, not in three days", "Buy it. The grain can move today if we buy it. Three days is a long time to forty thousand.",
+        `*He's still a moment.* *Then he nods once, sharp.* "Today." *He's already writing the orders to Zhao Linyu's houses.* "Three days is a long time." *Quietly, not looking up:* "Day eleven at the Gate was a long time. Should have thought of that first." *The grain moves at noon.*`,
+        "Bought it. Moved it today. Day eleven taught me. Brother reminded me. Forty thousand ate by nightfall.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "yanfeiyan_life_grain_bought" }),
+      o("charm", "Buy it today, and march to collect the bill next month", "Buy it today, so they eat. March next month to collect the bill.",
+        `*He looks up from the orders, and for once his ruined voice is almost warm.* "Both." *He writes two sets of orders: one to Linyu, one to his own quartermaster.* "Rice today. Iron next month." *He seals both.* "Brother. You'd have made a terrible minister. Too good at it."`,
+        "Rice today, iron next month. Brother does both. Always both. I'm learning.", { affection: 3, awe: 1 }, { setFlag: "yanfeiyan_life_grain_bought" })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life04",
+    "Two Thousand Two Hundred Letters",
+    { afterTalk: "yanfeiyan_life03", restHours: 36 },
+    "Yan Feiyan showed you the chest he never opens: letters from the families of the men who didn't walk out of the Iron Gate. Every one unanswered.",
+    S(
+      `*The marshal's quarters. A battered army chest sits open at the foot of his cot, packed to the lid with letters—tied in bundles, sorted by village, some ten years old.* *He stands over it at parade rest, which is how he stands when he's afraid.* "Families of the two thousand two hundred, Brother." *Flat.* "They write. Every year. 'Where is my son.' 'Did he suffer.' 'Did he eat.'" *His jaw tightens.* "Never answered one. Couldn't."`,
+      o("noble", "Sit down on the floor beside the chest", "Sit down on the floor beside the chest, and pick up the first bundle.",
+        `*He watches you untie it.* *After a while he sits too, stiffly, on the other side.* "That one's Shu village." *He doesn't need to look.* "Eleven men. I know every name." *A long breath.* "Read one to me, Brother. I can't read them myself."`,
+        "Brother sat on the floor with the letters. I couldn't, alone. Ten years. He just sat.", { trust: 3, affection: 1 }),
+      o("charm", "Ask why he kept them, if he never read them", "If you never answer them, why keep them?",
+        `*He doesn't answer for a long time.* "Because burning them is worse." *Short.* "Because they're the only ones still asking about my men." *He looks at the chest.* "Everyone else forgot. The court. The army. Them—they still write."`,
+        "Why keep them. Because they're still asking. Nobody else is. Brother made me say it.", { trust: 2, affection: 1 }),
+      o("villain", "Note these families must hate the old court", "Two thousand two hundred families who know the old court starved their sons. That's a province's worth of grievance.",
+        `*He gives you a long, flat look.* "That's not why I showed you." *A pause.* "…But you're right. Every village in that chest hates the capital." *He closes the lid halfway.* "Don't use them, Brother. Not them. Anyone else."`,
+        "Brother saw a weapon in my letters. He's not wrong. I asked him not to. He'll listen. I think.", { awe: 2, affection: -1 })
+    ),
+    S(
+      `*You read the first letter aloud. A mother in Shu village, ten years ago: 'Marshal Yan. My son Liu Shun wrote that you shared your rice with him on the march north. Please tell me if he was hungry at the end. I need to know if he was hungry.'* *Yan Feiyan has his eyes shut.* "Liu Shun. Nineteen. Sick list." *His voice is gone to almost nothing.* "He was hungry. At the end. They were all hungry."`,
+      o("intimate", "Put a hand on his shoulder and wait", "Put your hand on his shoulder and wait, as long as it takes.",
+        `*He doesn't move for a long time.* *Then his shoulders shake, once, twice, the dry, silent way of men who learned to weep without making noise in a camp.* *You don't say anything. Neither does he.* *When it passes, he wipes his face with the heel of his hand.* "Ten years," *he says.* "First time."`,
+        "First time in ten years. Brother's hand on my shoulder. Didn't say anything. Didn't need to.", { affection: 4, trust: 1 }),
+      o("noble", "Tell him the truth is what she asked for", "She asked for the truth. Ten years she's waited for it. Give it to her.",
+        `*He opens his eyes.* "The truth." *He takes the letter from you.* "She'll hate me." *He reads it again.* "…She has the right." *He picks up a brush.* "If she hates me, at least she'll know. Better than not knowing. I'd want to know."`,
+        "Truth. Even if she hates me. She has the right. Brother's right. I'll write it tonight.", { trust: 3 }),
+      o("villain", "Tell her he wasn't hungry. Some lies are mercy", "Tell her he wasn't hungry. Some lies are the last ration you can give.",
+        `*He looks at you a long time.* "Lie to her." *Flat.* "I lied to my men every morning. 'Supply's coming. Hold on.'" *He holds the letter.* "Not sure I can lie to their mothers." *A pause.* "…Not sure I can tell them the truth either."`,
+        "Brother offers mercy as a lie. I've given that ration before. Don't know if I can again.", { awe: 1, trust: 1 })
+    ),
+    S(
+      `*He looks at the chest, at two thousand two hundred families.* "If I start, Brother, I can't stop. Every one. Years of it." *He picks up a brush and turns it over.* "Or I close the lid. Let them go on asking." *Hoarse:* "Which is kinder? I don't know. I'm a soldier. I don't know kind."`,
+      o("noble", "Answer every one. I'll write beside you", "Answer every one. I'll sit here and write beside you, as many nights as it takes.",
+        `*He stares at you.* "Every one." *He looks at the chest.* "That's—that's a year, Brother." *You pick up a brush.* *He watches you write the first line of the first letter.* *Then he picks up his own.* *The lamp burns until dawn. And the next night. And the next.*`,
+        "Every one. Brother writes beside me. Two thousand two hundred. We've done forty. Good start.", { trust: 3, affection: 3, righteous: 1 }, { setFlag: "yanfeiyan_life_letters_answered" }),
+      o("charm", "Answer them—and pension every family from the granary", "Answer every one—and send each family a pension from the Cloudpeak granary. Rice, every year.",
+        `*His hand stops on the brush.* "Rice." *His voice cracks.* "Every year." *He looks at you as if you've given him something he didn't know he could want.* "They'll know their sons' marshal fed them. Finally." *He bends over the first letter.* "Brother. I'll never be able to repay this."`,
+        "Rice to their mothers every year. From Cloudpeak. Their sons finally fed, in a way. Brother found the way.", { trust: 3, affection: 3 }, { setFlag: "yanfeiyan_life_letters_answered" }),
+      o("villain", "Close the lid. Some wounds should stay shut", "Close the lid, Brother. Some wounds don't heal if you open them.",
+        `*He's still for a long moment.* *Then he closes the lid of the chest, slowly, and fastens the clasp.* "Stay shut." *His voice is flat.* "Noted." *He stands, at parade rest.* "Thank you for reading one, Brother. One's more than I managed in ten years."`,
+        "Closed. Brother said so. I don't know if it's right. One letter read. That's one more than nothing.", { awe: 1, trust: 2 })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life05",
+    "The Cardinal's Starved Regiment",
+    { afterTalk: "yanfeiyan_life04", restHours: 36, minChapter: 8 },
+    "After the eclipse coup, the Blood Banner found the Cardinal's abandoned regiment in the Velvet Abyss: two thousand soldiers he'd starved to keep them obedient.",
+    S(
+      `*The Velvet Abyss, two days after the eclipse coup. In a barracks behind the Cardinal's palace, the Blood Banner has found his last regiment: two thousand soldiers in grey, still at their posts, thin as rakes. They haven't been fed in a week. The Cardinal fled with the stores.* *Yan Feiyan walks down their lines with a face like a closed gate.* "He starved them, Brother. To keep them loyal. Hungry men don't ask questions." *Very quietly:* "I know that trick. Never used it on purpose."`,
+      o("noble", "Order the Banner's field kitchens set up here, now", "Get the field kitchens here. Feed them first. Questions after.",
+        `*He's already shouting orders before you've finished.* "Cauldrons! Broth, slow, thin first—they'll be sick on rich food." *He turns back to you.* "Thank you, Brother." *Then, raising his ruined voice to the whole grey regiment:* "Sit down. Eat. Nobody asks you anything until you've eaten twice."`,
+        "Feed them first. Brother said it. I'd have said it. Same words. We're the same, there.", { trust: 3, righteous: 2 }),
+      o("villain", "Note two thousand men who'll owe the Banner their lives", "Two thousand trained men who'll owe the Blood Banner their lives by tonight.",
+        `*He looks at you sideways.* "By tonight." *He watches a grey soldier sway on his feet.* "Fed men owe the man who feeds them." *Flat:* "I know that too." *He signals the kitchens.* "I'll feed them because they're hungry, Brother. You can count the debt."`,
+        "Brother counts the debt. I count the bowls. Both counts end up in the same place.", { awe: 2, trust: 1 }),
+      o("charm", "Ask whether the Cardinal left any dumplings", "Did the Cardinal at least leave any dumplings behind?",
+        `*A grey soldier in the front rank, hollow-eyed, actually laughs—a cracked, startled sound.* *Yan Feiyan glances at him, then at you.* "No dumplings." *To the soldier:* "There will be. Tonight." *The soldier's eyes fill.* *Yan Feiyan turns away fast and starts shouting at the cooks.*`,
+        "Brother made a starving man laugh. I had to turn around. Old Wu's making dumplings tonight.", { affection: 3 })
+    ),
+    S(
+      `*Night. The grey regiment eats in silence, the slow, careful way of men who don't trust that the bowl will be refilled. Yan Feiyan sits on a barrel among them, eating last.* *A grey officer approaches him.* "Marshal. They say you're the bandit general. The one who broke the grain city." *A pause.* "They say you know what it is. To starve and still hold."`,
+      o("noble", "Let Yan Feiyan answer him, alone", "Step back and let the marshal answer him, soldier to soldier.",
+        `*Yan Feiyan sets down his bowl.* "Nineteen days." *His voice carries.* "Three thousand in. Eight hundred out." *He looks at the grey officer.* "You held a week. For a man who left you. That's not loyalty. That's courage, wasted." *He picks the bowl back up.* "Won't be wasted again. Not while I'm marshal."`,
+        "Told them. Nineteen days. Courage wasted. Brother let me say it. My words. Theirs to keep.", { trust: 3, affection: 1 }),
+      o("intimate", "Sit down on the next barrel and eat with them", "Sit down on the barrel beside the marshal and eat a bowl with the grey regiment.",
+        `*The whole yard goes quiet.* *The Sovereign of Cloudpeak, eating thin broth on a barrel among the Cardinal's starved soldiers.* *Yan Feiyan looks at you a long moment.* *Then he raises his bowl to the yard.* "My lord eats with soldiers." *Hoarse:* "That's all you need to know about him."`,
+        "Brother ate with them. Thin broth, on a barrel. They'll follow him into the sky now. So will I.", { affection: 3, trust: 2 }),
+      o("villain", "Tell the officer the Cardinal will be hunted down", "Tell the officer the man who starved them is being hunted. They may want to help.",
+        `*The officer's thin face goes hard.* "Hunted." *Behind him, two thousand men stop eating.* *Yan Feiyan glances at you, then at the regiment.* "Eat first," *he says.* "Hunt after." *But he doesn't stop the murmur running through the grey ranks, and he doesn't try.*`,
+        "Brother gave them an enemy. Starved men love an enemy. I know. I'll keep them eating first.", { awe: 2, demon: 1 })
+    ),
+    S(
+      `*Dawn. The grey regiment is fed, twice. Yan Feiyan stands before you with the grey officer at his shoulder.* "Brother. They're asking what happens to them." *Clipped.* "Cardinal's gone. Empress doesn't trust them. Abyss doesn't want them." *He looks at the two thousand.* "Banner could take them. Or we could feed them till they're strong, and let them go home. Your call."`,
+      o("noble", "Let them choose. Join, or go home with full packs", "Let each man choose. Join the Banner, or go home with a full pack and a month's rice.",
+        `*He relays it to the yard.* *Eleven hundred stay. Nine hundred go home, packs full, and at the Abyss gate many of them turn and salute the marshal before they walk out.* *Yan Feiyan returns every salute.* "Choice," *he says to you afterward.* "Nobody gave them a choice before. Not the Cardinal. Not the Script."`,
+        "Gave them a choice. Eleven hundred stayed. Nine hundred went home fed. Both are victories.", { trust: 3, affection: 2 }, { setFlag: "yanfeiyan_life_abyss_recruits" }),
+      o("villain", "Take all of them. The Banner needs the numbers", "Take all two thousand. The Banner will need every spear for what's coming.",
+        `*He nods slowly.* "Every spear." *He turns to the regiment.* "You're Blood Banner now. Rations first. Always." *Two thousand voices answer.* *Later, he says quietly,* "Some of them wanted to go home, Brother. I could see it." *A pause.* "They'll be fed, at least. That's more than the Cardinal gave."`,
+        "Took them all. Brother wants the numbers. I'll feed them. Some wanted home. I'll remember which.", { awe: 2, trust: 1 }, { setFlag: "yanfeiyan_life_abyss_recruits" }),
+      o("charm", "Give them to Ye Mo—with a cook and your compliments", "Send them to the Empress with a cook, a full granary, and the Banner's compliments.",
+        `*He considers it.* "The Empress gets a regiment that knows who fed it." *A grim smile.* "And she knows we fed them first." *He nods.* "Good. She'll owe you, Brother. And they'll never starve under her, or they'll know where to come." *He sends Old Wu's second-best cook with them.*`,
+        "Gave the Empress a fed regiment and our cook. She owes Brother. They know our gate. Good trade.", { affection: 2, awe: 2 })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life06",
+    "The List He Wouldn't Sign",
+    { afterTalk: "yanfeiyan_life05", restHours: 30, minChapter: 9 },
+    "On the stair to the Upper Realm, you ordered the Blood Banner to hold a pass you knew would cost lives. Yan Feiyan refused to sign the order.",
+    S(
+      `*The base of the stair to the Upper Realm. A Tribunal army is coming down the mountain road to cut off your ascent. You've drawn the plan on the map: the Blood Banner holds the Gorge of White Steps for a day while the court climbs. Fate Sight says four hundred will die there.* *Yan Feiyan reads the order. Then he sets it down, unsigned.* "No, Brother."`,
+      o("villain", "Remind him whose order it is", "It's not a request, Marshal. Sign it.",
+        `*He doesn't move.* "I know whose order it is." *His voice is flat as a parade ground.* "I signed one of these once. Ten years ago. A list of who eats and who doesn't." *He looks at you.* "You know what's at the bottom of that one. I'm not signing another."`,
+        "Brother gave me an order. I refused. First time. I'm shaking. I'm right.", { awe: 1, affection: -2 }),
+      o("noble", "Ask him to tell you why. All of it", "Tell me why, Brother. All of it.",
+        `*He stands very straight.* "Four hundred. You know the number. You read it in the sky." *His voice cracks.* "I've carried a list for ten years, Brother. I won't carry another. Not one you could have changed." *He looks at the map.* "Find another way. You always find another way."`,
+        "Brother asked why. I told him. He knows the number. I won't carry it. He has to see.", { trust: 2 }),
+      o("charm", "Try to lighten it: the pass might hold with fewer", "Maybe the pass needs fewer than you think. You're the best defensive commander I have.",
+        `"Don't." *Sharp.* "Don't flatter me into it." *He folds his arms.* "You do that with ministers. I'm not a minister." *Quieter:* "Four hundred, Brother. You know. I can see that you know."`,
+        "He tried to charm me into a list. Brother never does that to me. He's afraid. So am I.", { affection: -2, trust: 1 })
+    ),
+    S(
+      `*He walks away from the map and stands at the edge of the camp, looking at the stair climbing into the clouds.* "Every lord I ever served made lists, Brother. Who eats. Who holds. Who dies so somebody else gets up the stair." *He doesn't turn around.* "Thought you were different. Thought that's why I swore." *His ruined voice is barely audible.* "Was I wrong?"`,
+      o("intimate", "No. Tell him you were afraid, and chose wrong", "You weren't wrong. I was afraid of losing the climb, and I made the list you hate. I'm sorry.",
+        `*He's quiet a long time.* "Afraid." *He turns.* "You?" *He looks at you properly, the way he looked at the Iron Gate list for ten years.* "…Every lord's afraid. Most don't say so." *His jaw works.* "You said so. That's the difference. That's why I swore."`,
+        "Brother said he was afraid. Said sorry. No lord ever said sorry for a list. I'm still here.", { affection: 3, trust: 2 }),
+      o("noble", "Tell him he's right to refuse. That's the oath", "You're right to refuse. 'They come through eight hundred'—you swore to protect me, not to obey me into a grave.",
+        `*He turns slowly.* "Not to obey." *He considers it like a field report.* "…The oath said 'if they come for you, they come through eight hundred'. Didn't say I'd sign whatever you hand me." *A breath.* "Didn't know that's what I meant till you said it."`,
+        "Protect, not obey. Brother read my own oath back to me. I meant that. Didn't know I did.", { trust: 3 }),
+      o("villain", "Tell him sometimes lists must be signed", "Somebody has to make the lists, Brother. You know that better than anyone.",
+        `*He flinches as if struck.* "I know." *Flat.* "I know it better than anyone alive." *He looks at the stair.* "That's why I'm asking you not to make me do it again." *A long pause.* "Find another way. Or sign it yourself. Not me."`,
+        "Brother says someone has to. True. Ten years I've known. I asked him not to make me. Asked.", { awe: 1, trust: 1 })
+    ),
+    S(
+      `*The Tribunal army's dust is rising on the mountain road. Yan Feiyan stands before you at parade rest, the unsigned order between you.* "Brother. Three ways." *Clipped.* "Find another plan, now, with me. Sign it yourself, and I'll hold the pass anyway, because you asked. Or—" *He stops.* "Or I go up the stair with you and leave the Banner to Tie Shan, and never forgive either of us."`,
+      o("noble", "Another plan. Now. Together", "Another plan. Now, together. Show me what you'd do with the pass.",
+        `*He's at the map before you've finished.* "Don't hold the gorge. Collapse it." *He traces it.* "Two hundred sappers, an hour's work, the White Steps come down. Tribunal goes round—three days." *He looks up.* "Nobody holds anything. Nobody dies." *A pause.* "You saw four hundred because you looked at the plan you'd made. Not at the mountain."`,
+        "Collapsed the gorge. Nobody died. Brother let me find it. He'd have found it himself if he wasn't afraid.", { trust: 3, affection: 3 }, { setFlag: "yanfeiyan_life_no_lists" }),
+      o("intimate", "Tear up the order. Swear: no more lists for you", "Tear the order in half. Swear, Brother: I'll never hand you a list again.",
+        `*He watches you tear it.* "Never." *His voice is very rough.* "Swear it on the banner." *You do, there, on the colours.* *Then he turns to the map with a face like a man set free.* "Right. Gorge. We collapse it. Give me two hundred sappers and an hour." *Nobody dies at the White Steps.*`,
+        "Swore it on the colours. No more lists for me. Then I found the way. Didn't need the list. Never did.", { affection: 3, trust: 2 }, { setFlag: "yanfeiyan_life_no_lists" }),
+      o("villain", "Sign it yourself. He holds because you asked", "Sign it yourself, in front of him. Then ask him to hold.",
+        `*You sign. He watches every stroke.* *Then he takes the order, folds it, and puts it inside his coat beside the old Iron Gate list.* "Holding." *He salutes.* *The Banner holds the White Steps for a day. Three hundred and seventy die. He reads every name aloud that night, on the stair, and doesn't stop at any of them.*`,
+        "Brother signed. I held. Three hundred and seventy. Two lists in my coat now. One his. He'll carry it too.", { awe: 3, affection: -1, demon: 1 })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life07",
+    "The Iron Rations Code",
+    { afterTalk: "yanfeiyan_life06", restHours: 36 },
+    "Yan Feiyan and Marshal Ling Xiao wrote a code for feeding armies. He asked you to put Cloudpeak's seal on it—and to send it to every court in the provinces.",
+    S(
+      `*The war room, late. Yan Feiyan and Ling Xiao—the Upper marshal who defected—sit across a table buried in drafts, both in shirtsleeves, both looking like men who've been arguing for nine hours and enjoying every minute.* *Ling Xiao:* "Article four is unenforceable." *Yan Feiyan:* "Article four is the only one that matters." *They both look up at you.* "Brother. Settle it."`,
+      o("charm", "Ask what article four says", "What does article four say?",
+        `*Yan Feiyan, immediately:* "'No officer eats before the last soldier.'" *Ling Xiao:* "Which no lord in the provinces will accept." *Yan Feiyan:* "Which every soldier in the provinces will cheer." *Ling Xiao, wearily:* "That's not how laws work." *Yan Feiyan:* "It's how armies work."`,
+        "Brother asked about four. Four is the heart of it. Ling Xiao knows. He's arguing for the sport.", { affection: 2, awe: 1 }),
+      o("noble", "Ask them what they're writing", "Tell me what this is, from the beginning.",
+        `*Yan Feiyan straightens.* "A code, Brother. For feeding armies. Rations before battles. Officers eat last. Granaries guarded by the men who eat from them. Grain-sellers in wartime hang." *He pushes a draft across.* "Ling Xiao's from the Tribunal. He knows how laws get written. I know how men starve."`,
+        "Brother wanted the whole thing. Gave it to him. Sounds bigger out loud. It is.", { trust: 3 }),
+      o("villain", "Note the grain-seller clause will make enemies", "'Grain-sellers in wartime hang.' Half the ministers in the provinces will want you dead.",
+        `*Ling Xiao glances at Yan Feiyan.* *Yan Feiyan doesn't blink.* "Good." *Flat.* "Let them want." *He taps the clause.* "Three ministers sold my legion's grain. Under this code they'd have hanged before the Gate fell." *He looks at you.* "That's the point, Brother."`,
+        "Brother sees the enemies. I see the point. Ling Xiao sees both. Good table.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*Ling Xiao goes to fetch more ink. Yan Feiyan stares at the drafts.* "Never wanted anything for myself, Brother. Not a title. Not land." *Hoarse.* "Want this. Want my name on something that means no marshal ever makes a list like mine again." *He looks at you, almost embarrassed.* "Is that vain? Han Feng says it's vain."`,
+      o("noble", "It's the least vain thing I've ever heard", "It's the least vain thing anyone has ever asked me for.",
+        `*He lets out a breath.* "Not vain." *He looks at the drafts.* "Han Feng wants a statue. That's vain." *A faint smile.* "This is just… arithmetic. Done right, for once."`,
+        "Arithmetic done right. That's what I want. Brother says it's not vanity. I believe him.", { trust: 3, affection: 1 }),
+      o("intimate", "Tell him Bai Ke's name should be on it too", "Put Bai Ke's name on it beside yours. The youngest on the list.",
+        `*He goes absolutely still.* *Then he picks up the brush and, in the margin of the first draft, very carefully, writes:* 'For Bai Ke, and the two thousand two hundred.' *His hand shakes on the last stroke.* "Bai Zhan should see this," *he says.* "Before anyone."`,
+        "Ke's name on the code. Brother thought of it. I couldn't have. Bai Zhan sees it first.", { affection: 3, trust: 2 }),
+      o("villain", "Make it the Banner's law. Then everyone's", "Make it the Blood Banner's law first. Then every army that wants to ally with us accepts it.",
+        `*His eyes narrow, considering.* "Terms of alliance." *He nods slowly.* "Want Cloudpeak's help? Feed your men first." *A grim smile.* "Ling Xiao said no court would sign it. They'll sign it if the alternative is facing us."`,
+        "Make it a condition. Brother turns a decent law into a weapon. Then the weapon makes it decent everywhere.", { awe: 2, trust: 2 })
+    ),
+    S(
+      `*Ling Xiao returns. The final draft lies between them, every article agreed except the last line: who it's sent to.* *Yan Feiyan:* "Brother. Your seal. And then—just Cloudpeak? Or every court, every sect, every banner in the Nine Provinces?" *A pause.* "Every court means enemies. Cloudpeak alone means safe. Your call."`,
+      o("noble", "Every court. Every banner. Let them refuse it publicly", "Send it to every court and banner in the provinces. Let them refuse it in public, if they dare.",
+        `*He presses your seal to the code himself, very carefully, as if it were a wound dressing.* *Within a season, nine banners have adopted it. The old Imperial Court has refused it publicly, and lost two northern prefectures to riots for doing so.* *Yan Feiyan reads the news with no expression at all.* "Noted. Carried on."`,
+        "Nine banners. The court refused, and the prefectures rose. That's the code working. Brother sent it.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "yanfeiyan_life_code_written" }),
+      o("villain", "Every court—as the price of Cloudpeak's friendship", "Every court, as the price of Cloudpeak's friendship. Sign or stand alone.",
+        `*He seals it.* *Ling Xiao drafts the cover letter, very politely menacing.* *By spring, every army that wants the Blood Banner as an ally feeds its soldiers first. Several ministers have quietly fled their posts.* *Yan Feiyan:* "Fed armies everywhere, Brother. Because they're afraid of us." *He shrugs.* "Fed is fed."`,
+        "Fed because they're afraid of Brother. I don't care why. Fed is fed.", { awe: 3, trust: 1 }, { setFlag: "yanfeiyan_life_code_written" }),
+      o("charm", "Cloudpeak first. Let it spread on its own", "Cloudpeak first. Let soldiers tell other soldiers. It'll spread faster than any decree.",
+        `*He considers it.* "Soldiers talk." *He seals it.* "Han Feng'll tell every tavern in the provinces in a month." *He almost smiles.* "Drunk. Wrong. Loud." *A pause.* "That's how it'll spread. Han Feng's version." *It does, within the year.*`,
+        "Han Feng's version, spreading tavern to tavern. Wrong and loud. And true underneath.", { affection: 3 }, { setFlag: "yanfeiyan_life_code_written" })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life08",
+    "The Author of the Famine",
+    { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 10 },
+    "After the Starfall Court, you told Yan Feiyan that the Iron Gate famine had been written—every sold wagon, every name on his list—for one line in a hero's story.",
+    S(
+      `*Night, the barracks wall. You've just told him: the Script needed a rebel general for Qin Haoran to defeat, and a rebel general needs a reason to rebel. So the ministers sold the grain. So the Gate starved. So he broke the grain city. So he became the bandit general. One line in a hero's tale.* *Yan Feiyan has not moved in a long time.* "Two thousand two hundred," *he says at last.* "For one line."`,
+      o("noble", "Sit beside him and say nothing", "Sit down beside him on the wall and say nothing at all.",
+        `*He doesn't look at you.* *After a very long time:* "Bai Ke. Liu Shun. The Shu village eleven." *He goes on, name after name, quietly, the way he does on the anniversary.* *This time he doesn't stop at the sick ones.* *Around the third hour, he finishes.* "…They weren't a line," *he says.* "Tell it that."`,
+        "Said all of them. All. Didn't stop. Brother sat. They weren't a line. They were men.", { trust: 3, affection: 2 }),
+      o("villain", "Tell him the author has a name and a library", "The famine had an author, Brother. It has a name and a library, and I know the way there.",
+        `*Something terrible and calm comes into his face.* "A name." *He stands up.* "Ministers I could forgive. Hunger I could forgive. The Gate—" *He grips the parapet.* "Someone wrote it. On purpose. To make me a villain." *He turns.* "Brother. When you go to that library, the Banner goes first."`,
+        "Someone wrote the Gate. On purpose. The Banner goes first to that library. Nothing will stop it.", { awe: 3, demon: 1 }),
+      o("intimate", "Tell him: it wasn't his fault. It never was", "It was never your fault, Brother. It was written. Every morning of it.",
+        `*He shakes his head slowly.* "Written." *A long breath.* "I made the list. Hand on the brush." *He looks at his hand.* "Written or not, I chose the order." *His voice breaks.* "…But I didn't choose the empty wagons. Did I." *It isn't a question. It's the first time he's ever let himself ask it.*`,
+        "Not my fault. Brother said it. I've never let anyone say it. I let him.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*He takes the old Iron Gate ration list from his coat—water-stained, ten years folded—and opens it for the first time in front of you.* "Ten years I carried this as my sin." *He looks at it.* "Now you tell me it's the Script's handwriting, and mine was just the brush." *He holds it out over the parapet, over the dark drop.* "So what is it now, Brother? A confession? Evidence?"`,
+      o("noble", "Evidence. Bring it to the library", "Evidence. Bring it to the end. Lay it on the Scribe's desk.",
+        `*He folds it again, carefully, along the old creases.* "Evidence." *He puts it back in his coat.* "Every name, on its desk." *He nods once.* "I'll carry it a little longer, then. Not as a sin. As a charge sheet."`,
+        "Charge sheet. Not a sin. Same paper. Different weight. Brother changed the weight.", { trust: 3, awe: 1 }),
+      o("intimate", "A list of men. Nothing else. Keep it for them", "It's a list of men, Brother. That's all it ever was. Keep it for them, not for the guilt.",
+        `*He looks at the list for a long time.* "For them." *He runs a thumb down the names.* "Not for me." *He folds it, gently this time.* "…Lighter," *he says, surprised.* "Same paper. Lighter."`,
+        "For them. Not for me. It weighs less. How does paper weigh less? Brother.", { affection: 3, trust: 2 }),
+      o("villain", "A debt. And debts get collected", "A debt, Brother. Two thousand two hundred, owed by Heaven. We collect.",
+        `*His hand closes on the list.* "A debt." *He tucks it away.* "Ten years I thought I owed it." *A slow, hard breath.* "Heaven owes it." *He looks up at the stars.* "Good. I'm a quartermaster at heart. I always collect."`,
+        "Heaven owes. Not me. Brother turned the ledger around. I'll collect every grain.", { awe: 3 })
+    ),
+    S(
+      `*He sits back down on the wall, list in his coat, and looks at you sideways.* "Brother. One question." *Hoarse.* "If it wrote me a villain—a bandit general—to die for a hero." *He hesitates.* "What did it write you? The same? Worse?"`,
+      o("noble", "The same. And we both refused", "The same. A villain to die for a hero. And we both refused it.",
+        `*He's quiet.* *Then he holds out his forearm, the Iron Legion grip.* "Two villains." *You take it.* "Refused." *He grips hard.* "Brother. I'd follow a villain like you into the sky."`,
+        "Two villains who refused. Gripped arms on the wall. He's my Brother. Written or not.", { trust: 3, affection: 2 }),
+      o("charm", "Worse. It gave me terrible dumplings at every feast", "Worse. It gave me ten thousand years of terrible feast dumplings.",
+        `*He stares at you, then laughs—the hoarse, helpless laugh from the sect feast, years ago.* "Dumplings." *He wipes his eyes.* "Old Wu will be offended." *He pulls a bun out of his pocket and hands it to you.* "For the line, Brother. Heaven owes you better."`,
+        "Brother made me laugh on the worst night. Gave him the bun. For the line. Always.", { affection: 3 }),
+      o("villain", "Worse. And I'm going to make it regret every word", "Worse. And I'm going to make it regret every word it ever wrote about either of us.",
+        `*He nods once, slowly, a marshal accepting a battle plan.* "Every word." *He stands and salutes.* "Banner's ready, Brother. Whenever you are." *He doesn't leave.* *He sits back down.* "…After dawn. Let's watch the dawn first."`,
+        "Regret every word. The Banner's ready. But first the dawn. Brother and me. On the wall.", { awe: 2, affection: 2 })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life09",
+    "The War-God's Echo",
+    { afterTalk: "yanfeiyan_life08", restHours: 40, minChapter: 11 },
+    "In the Echo War, the war-god Duan Lie returned at the head of an Echo army and named the 'bandit general' as the first man he'd kill. Yan Feiyan held the line.",
+    S(
+      `*The mouth of the Crimson Eclipse. Across the scorched plain, the Echo of Duan Lie, the war-god, stands at the head of ten thousand perfect soldiers who don't eat, don't sleep, and don't die. He raises his spear and points it straight at the Blood Banner's colours.* *His voice is bronze.* "The bandit general. The Script wrote you first to fall. Come and fall."`,
+      o("noble", "Ask Yan Feiyan what he needs", "Brother. What do you need from me?",
+        `*He doesn't take his eyes off the Echo.* "Hold the right flank with the court. Tie Shan holds the centre. I hold the left." *Clipped.* "And Brother—when it's done, make sure they eat." *He pulls on his helmet.* "Every one."`,
+        "Brother asked what I need. I need them fed after. Always. He'll see to it. Then I can fight.", { trust: 3 }),
+      o("villain", "Tell him to answer the challenge himself", "Answer him, Brother. Let the bandit general speak for once.",
+        `*He rides three paces out from the line, alone, and raises his ruined voice across the plain.* "My men ate breakfast!" *It carries.* "Yours never will!" *Behind him, three thousand fed soldiers roar.* *The Echo's perfect army doesn't make a sound. That's worse for them than any answer.*`,
+        "Told a war-god my men ate breakfast. Best war-cry I ever gave. Brother told me to speak. I spoke.", { awe: 3, affection: 1 }),
+      o("charm", "Ask how many dumplings the Echoes ate today", "Ask him how many dumplings he thinks the Echoes ate this morning.",
+        `*A ripple of laughter runs down the Banner's front rank.* *Yan Feiyan almost smiles under his helmet.* "None, Brother." *He raises his voice.* "None! Not one!" *The laughter spreads down the whole line.* *Across the plain, ten thousand perfect soldiers stand in perfect silence, and suddenly they look very hungry.*`,
+        "Brother made the line laugh before a war-god. Laughing men don't break. I know. I've seen both.", { affection: 3 })
+    ),
+    S(
+      `*The battle. The Echo army hits the left flank like a bronze wave. The Blood Banner bends—and holds. Tie Shan's shield wall in the centre doesn't move an inch. Bai Zhan's drivers run water and arrows under fire. Then the Echo of Duan Lie breaks through to the colours, and Yan Feiyan meets him with shield and sword, a starved marshal against a war-god.* *He's losing. He knows it. He shouts across the field to you:* "Brother—the colours—"`,
+      o("noble", "Go to him. Fight beside him", "Go to him. Cut your way to the colours and fight at his side.",
+        `*You reach him as the war-god's spear comes down. Two blades meet it.* *Yan Feiyan, blood in his teeth, grins at you over the crossed steel.* "They come through eight hundred," *he rasps.* "Or they come through you." *Together you drive the Echo back three paces, then six. Then the line closes behind you.*`,
+        "Brother came to the colours. We held them together. Banner never fell. The oath held.", { trust: 3, affection: 2 }),
+      o("villain", "Turn the war-god's luck against him", "Turn the war-god's borrowed luck back on him. Let him trip on his own destiny.",
+        `*You reach across the field with Fate Sight and pull one bronze thread.* *The Echo's perfect footing slips on a perfect stone.* *Yan Feiyan doesn't waste the moment. His sword goes in under the war-god's guard, and the Echo comes apart like scattered ink.* *He stands over the place it fell, breathing hard.* "Luck," *he says, very dry.* "First time it ever went my way."`,
+        "Brother turned luck for me. First time in my life it broke my way. Felt strange. Felt fair.", { awe: 3, affection: 1 }),
+      o("intimate", "Shout: the Banner, not the colours! Hold the men!", "Shout across the field: forget the colours, Brother! The men! Hold the men!",
+        `*He hears you.* *For a heartbeat he looks at the banner, two thousand two hundred names.* *Then he lets it fall, turns his back on the war-god, and throws himself into the gap in the line where his men are breaking.* *The line holds. The war-god takes the banner—and finds himself surrounded by three thousand men who no longer need it.* *They bring him down together.*`,
+        "Let the colours fall to hold the men. Brother told me to. The names are on the men, not the cloth.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*Dusk over the battlefield. The Echo army is gone. Yan Feiyan walks the Blood Banner's lines with a ledger in one hand and a ladle in the other, counting.* *He finds you.* "Brother." *His voice is almost gone.* "Three thousand one hundred in. Two thousand nine hundred and forty out." *He looks at the ledger.* "A hundred and sixty." *He doesn't say anything else.*`,
+      o("noble", "Ask him if they've eaten", "Brother. Have they eaten?",
+        `*He looks up at you.* *Then he laughs, a cracked, exhausted sound.* "Not yet." *He holds up the ladle.* "Doing it now." *He hands you a bowl.* "You first. No—" *He stops himself.* "Me last. You second-to-last. Help me ladle."`,
+        "Brother asked. My question. He asked it of me. I ladled. He ladled. Everyone ate. Then us.", { affection: 3, trust: 2 }),
+      o("intimate", "Read the hundred and sixty with him. Now", "Sit with him and read the hundred and sixty names aloud, now, before the fire's lit.",
+        `*He sits on a broken shield and opens the ledger.* *You read them together, by name, by village. When you reach the end he closes the book.* "Never done it the same day," *he says.* "Always waited a year. Couldn't face them sooner." *He looks at you.* "Same day. Better. They're still close."`,
+        "Read them the same day. With Brother. They were still close. Better. I'll always do it that way now.", { affection: 3, trust: 2 }),
+      o("villain", "A hundred and sixty against ten thousand Echoes", "A hundred and sixty, Brother, against a war-god and ten thousand of Heaven's soldiers.",
+        `*He nods slowly.* "Against Heaven." *He looks at the ledger.* "It's a good count. A marshal's count." *He closes it.* "Doesn't help. Never does." *A pause.* "But it's true. I'll tell the families that. Their sons beat Heaven's army."`,
+        "A hundred and sixty against Heaven. Good count. Doesn't help. Is true. Families will know.", { awe: 2, trust: 1 }),
+      o("noble", "Tell him: the letters. You'll write them together", "The letters to their families. We'll write them together, like the others.",
+        `*He looks at you a long time.* "Like the others." *He closes the ledger.* "A hundred and sixty. That's a week of nights." *Gruff:* "Bring better ink this time, Brother. Last lot faded."`,
+        "A week of letters. Brother remembers how. Better ink. We'll do it right.", { trust: 3, affection: 2 }, { req: { flag: "yanfeiyan_life_letters_answered" } })
+    )
+  ),
+
+  life(
+    "yanfeiyan_life10",
+    "Everyone Has Eaten",
+    { afterTalk: "yanfeiyan_life09", restHours: 48, minChapter: 12 },
+    "With the Pen of Heaven settled, Yan Feiyan brought you the Iron Gate ration list one last time, and asked you to help him decide what a marshal leaves behind.",
+    S(
+      `*The Cloudpeak granary at dawn, full to the rafters. Yan Feiyan walks it end to end as he has every morning for years, patting every sack. He stops at the last one and sits down on it.* "Morning report, Brother." *Hoarse.* "Everyone's eaten." *He looks at his hands.* "There's no line. There's no Script. There's no war." *He pulls the old ration list from his coat.* "And I've still got this."`,
+      o("charm", "Hold out your hand for his bun, one more time", "Hold out your hand, palm up, toward the pocket with the bun in it.",
+        `*He looks at your hand. Then he laughs.* *Then he reaches into his pocket—and stops.* "…It's empty." *He stares at the pocket.* "First morning in eleven years I didn't take one." *He looks up at you, astonished.* "Didn't even notice."`,
+        "No bun. Didn't take one. Didn't notice. Eleven years. Brother noticed for me.", { affection: 3, trust: 1 }),
+      o("noble", "Ask him what he wants to do with it", "What do you want to do with it, Brother? Now that it's over?",
+        `*He turns the list over in his hands.* "Don't know." *Clipped.* "Burn it, maybe. Bury it, maybe. Frame it, like Gu Wen's appointment." *He looks at the names.* "Ten years it was a sin. Then a charge sheet. Now…" *He shakes his head.* "Now I don't know what it is."`,
+        "Don't know what it is anymore. Brother asked. I don't know. That's new. That's peace, maybe.", { trust: 3 }),
+      o("villain", "There'll be other wars. Keep it as a reminder", "There'll be other wars. Keep it, as a reminder of what we refuse to do.",
+        `*He nods slowly.* "Other wars." *He folds it.* "Always are." *He looks at the full granary.* "Every marshal after me should see this. First day. Before the cloak." *He holds it a moment longer.* "So they know what a list costs."`,
+        "Every marshal sees it first. Before the cloak. That's what it's for now. Brother found the use.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*He looks along the granary, at the light coming through the high windows.* "When I'm gone, Brother—" *He holds up a hand before you can speak.* "I'm forty and a soldier. You're Heaven's problem. Let me say it." *Clipped.* "When I'm gone, I want to leave something. Not a statue. Han Feng can have the statue." *He pats the sack.* "Something that feeds people."`,
+      o("noble", "The code. Every army fed, forever", "The Iron Rations Code. Every army in the provinces, fed first, forever.",
+        `*He nods slowly.* "Nine banners. Then fourteen. Then the Ashen Wastes." *He looks at you.* "Feng Ling's legions eat before they march now. War-Queen. Never fed a soldier in her life." *Something almost like pride in his ruined voice.* "That's mine. That'll outlast me."`,
+        "The code. Fourteen banners. Feng Ling's legions eat first. That's my monument. Arithmetic, done right.", { trust: 3, affection: 2, righteous: 1 }, { req: { flag: "yanfeiyan_life_code_written" } }),
+      o("intimate", "The farms below the ridge. Their grain, their land", "The farms below the ridge. Eight hundred families on their own land, growing their own grain.",
+        `*He looks out the high window toward the terraces below Cloudpeak, green with rice.* "Their land." *His voice goes very rough.* "Liu Shun's mother lives down there now. Moved last spring. Took her pension in land." *He swallows.* "She sends me rice every harvest. Says it's from her son."`,
+        "Liu Shun's mother on our land. Sending me rice from her son. I can't. I can. I do.", { affection: 4, trust: 1 }, { req: { flag: "yanfeiyan_life_farmers" } }),
+      o("charm", "A granary named after him. Han Feng can have the statue", "A granary. The Yan Feiyan Granary. Han Feng can have his statue in front of it.",
+        `*He actually laughs.* "A granary." *He looks around.* "My name over the door of the thing I check three times a day." *He shakes his head.* "Han Feng's statue will face it. Drunk." *A pause.* "…Fine. Granary. Full. Forever. That's a good monument for a hungry man."`,
+        "My name on a granary. Full forever. Han Feng's drunk statue in front. Perfect.", { affection: 3 }),
+      o("villain", "The Banner itself. Unbroken, forever", "The Blood Banner. The colours never fall. That's what you leave.",
+        `*He looks toward the Gate, where the rewoven banner flies.* "Two thousand two hundred names." *He nods.* "And a hundred and sixty more, now." *His jaw sets.* "Colours never fall. Swore it. You swore it." *He grips your forearm.* "Keep it flying, Brother. After me. That's all."`,
+        "Keep the colours flying after me. Brother will. Ten thousand years if he has to.", { awe: 2, trust: 2 })
+    ),
+    S(
+      `*He stands, the old ration list in his hand, and holds it out to you.* "You decide, Brother. You finished the names with me, that first anniversary. You read the letters with me." *Hoarse:* "Last thing on the list. Your hand."`,
+      o("noble", "Write at the bottom: 'Everyone has eaten.'", "Take a brush and write at the very bottom of the list: 'Everyone has eaten.'",
+        `*He watches you write it under Bai Ke's name.* *Then he reads the whole list one last time, top to bottom, every name, aloud, and ends with yours.* "Everyone has eaten." *His voice breaks completely.* *He folds it and puts it, at last, not in his coat but on the granary's altar shelf, under a bowl of rice.* "There. Fed."`,
+        "Everyone has eaten. At the bottom of the list. Under Ke. Brother wrote it. Now it's true.", { trust: 3, affection: 3 }),
+      o("intimate", "Burn it together, here, and eat after", "Burn it together, here, in the granary brazier. Then eat breakfast. Sitting down. Hot.",
+        `*He looks at the list for a long time.* *Then he holds a corner to the brazier, and you hold the other, and it burns slowly from both ends toward the middle, toward Bai Ke's name.* *When it's ash, he takes a deep breath.* "Breakfast," *he says.* "Hot. Sitting." *He sits.* *He eats first.* *Then he notices, and laughs until he cries.*`,
+        "Burned it with Brother. Ate first. First time in eleven years. Didn't notice till after. That's how I know.", { affection: 4, trust: 1 }),
+      o("charm", "Write: 'Noted. Carried on.'", "Write at the bottom, in his own style: 'Noted. Carried on.'",
+        `*He reads it, and his ruined voice cracks into a laugh.* "My words." *He shakes his head.* "Report closed." *He folds the list one final time.* "Noted, Brother. Carried on." *He salutes you—not a marshal's salute, a soldier's, the kind men give each other on the line.*`,
+        "Noted, carried on. Report closed. Brother closed it. Eleven years. Carried on.", { affection: 3, trust: 2 })
+    )
+  ),
+];
+
 export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
   guwen,
   xuanji,
   qinshuang,
   yingxue,
+  yanfeiyan,
   // @@MORE@@
 };

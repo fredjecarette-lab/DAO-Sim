@@ -116,7 +116,7 @@ export function addMendProgress(state: GameState, companionId: string, source: M
     ),
     log:
       progress >= need && (s.progress ?? 0) < need
-        ? [`Day ${state.day}: ${comp.name} is ready to talk it through. Make amends on her page.`, ...state.log].slice(0, 30)
+        ? [`Day ${state.day}: ${comp.name} is ready to talk it through. Make amends on the Companions page.`, ...state.log].slice(0, 30)
         : state.log,
   };
 }

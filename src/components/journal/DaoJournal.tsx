@@ -28,6 +28,7 @@ interface DaoJournalProps {
   onAdvanceCompanionBondQuest: (companionId: string) => void;
   onOpenCompanionChat: (companionId: string) => void;
   onDismissReactions?: () => void;
+  onOpenCompanionPage?: (companionId: string) => void;
   onOpenSamsara: () => void;
   onJump: (tab: JumpTarget, sub?: string) => void;
 }
@@ -48,6 +49,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onAdvanceCompanionBondQuest,
   onOpenCompanionChat,
   onDismissReactions,
+  onOpenCompanionPage,
   onOpenSamsara,
   onJump,
 }) => {
@@ -125,6 +127,7 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}
           onOpenCompanionChat={onOpenCompanionChat}
           onDismissReactions={onDismissReactions}
+          onOpenCompanionPage={onOpenCompanionPage}
           onOpenSamsara={onOpenSamsara}
         />
       )}

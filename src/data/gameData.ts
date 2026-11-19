@@ -2766,7 +2766,8 @@ export function calculateEconomyRates(state: GameState) {
 
 export function getCompanionLine(
   c: Companion,
-  alignType: AlignmentInfo["type"]
+  alignType: AlignmentInfo["type"],
+  storyFlags: string[] = []
 ): string {
   if (c.gender === "male") {
     if (c.romanceStage === "Blood General") {
@@ -2820,6 +2821,9 @@ export function getCompanionLine(
     return `"Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults."`;
   }
   if (c.id === "linyue") {
+    if (storyFlags.some((f) => f.startsWith("lin_feng_"))) {
+      return `"Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning."`;
+    }
     return `"Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you."`;
   }
   if (c.affection >= 45) {

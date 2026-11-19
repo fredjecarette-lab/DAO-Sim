@@ -69,6 +69,7 @@ interface DaoPathTabProps {
   onAdvanceCompanionBondQuest: (companionId: string) => void;
   onOpenCompanionChat: (companionId: string) => void;
   onDismissReactions?: () => void;
+  onOpenCompanionPage?: (companionId: string) => void;
   onOpenSamsara?: () => void;
 }
 
@@ -132,6 +133,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
   onAdvanceCompanionBondQuest,
   onOpenCompanionChat,
   onDismissReactions,
+  onOpenCompanionPage,
   onOpenSamsara,
 }) => {
   const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
@@ -156,7 +158,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
 
   return (
     <div className="space-y-4">
-      {onDismissReactions && <CourtReactions game={game} onDismiss={onDismissReactions} onOpenCompanion={onOpenCompanionChat} />}
+      {onDismissReactions && <CourtReactions game={game} onDismiss={onDismissReactions} onOpenCompanion={onOpenCompanionPage ?? onOpenCompanionChat} />}
       <EpiloguePanel game={game} onOpenSamsara={onOpenSamsara} />
       {chapter && beat && progress ? (
         <ScrollCard

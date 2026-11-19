@@ -3219,7 +3219,11 @@ export function getDynamicConversationBeat(
   const uncompletedEpisodes = episodes.filter((e) => !completedSet.has(e.id));
   // Authored conversations (one new talk per day) come before the generic episodes.
   const authoredTalk = nextAuthoredTalk(companion, state, completedSet);
-  const activeEpisode: StoryEpisodeDef = authoredTalk
+  // While a choice of yours still hurts, the daily talk is about that (and counts toward mending).
+  const strainedTalk = companion.strained ? strainedEpisode(companion, state.day) : null;
+  const activeEpisode: StoryEpisodeDef = strainedTalk
+    ? strainedTalk
+    : authoredTalk
     ? { id: authoredTalk.id, title: authoredTalk.title, stages: authoredTalk.stages, conclusionSummary: authoredTalk.conclusion }
     : uncompletedEpisodes.length > 0
     ? uncompletedEpisodes[0]
@@ -3261,6 +3265,52 @@ export function getDynamicConversationBeat(
 }
 
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
+/** The daily conversation while a companion is strained: short, honest, never groveling. */
+function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
+  const n = companion.name;
+  const they = companion.gender === "male" ? "he" : "she";
+  const them = companion.gender === "male" ? "him" : "her";
+  const their = companion.gender === "male" ? "his" : "her";
+  const id = `mend_${companion.id}_${day}`;
+  const hurt = companion.strained?.line ?? `*${n} keeps ${their} distance today.*`;
+  const opt = (k: string, tone: DialogueOption["tone"], label: string, prompt: string, reply: string, thought: string): DialogueOption => ({
+    id: `${id}_${k}`,
+    tone,
+    label,
+    prompt,
+    localReply: reply,
+    localThought: thought,
+    deltas: { affection: 1, trust: 1 },
+  });
+  return {
+    id,
+    title: "Still Hurting",
+    stages: [
+      {
+        narrative: `*${n} answers when you speak, but only just. What you did is still sitting between you, and you both know which moment it was.*\n\n${hurt}`,
+        options: [
+          opt("a1", "noble", "Don't explain. Just sit with " + them, `*You sit down beside ${them} and say nothing at all.*`, `*A long while passes before ${they} speaks.* "...You're not going to argue?" *${their[0].toUpperCase() + their.slice(1)} shoulders loosen a little.* "Fine. Stay, then."`, "I didn't send them away. Why didn't I send them away?"),
+          opt("a2", "charm", "Ask how " + they + " is, and mean it", `How are you, really?`, `*${they[0].toUpperCase() + they.slice(1)} looks at you as if checking the question for a trap.* "Tired. Angry. ...Better for being asked, which is annoying."`, "Don't be kind to me yet. I'm not done being angry."),
+        ],
+      },
+      {
+        narrative: `*The silence changes. Not warm yet, but no longer a wall.*`,
+        options: [
+          opt("b1", "noble", "Own what you did, without excuses", `I made that choice. I'd rather you hear it from me than pretend it was fate.`, `"...That's the first thing you've said that I believe." *A breath.* "Keep doing that."`, "Honest. Of course it had to be honest."),
+          opt("b2", "intimate", "Tell " + them + " what " + they + " means to you", `Whatever I chose, it wasn't because you didn't matter.`, `*${they[0].toUpperCase() + they.slice(1)} doesn't answer, but ${they} doesn't leave either.*`, "Don't say things like that when I'm trying to stay angry."),
+        ],
+      },
+      {
+        narrative: `*It isn't fixed. But it's one more day of you showing up.*`,
+        options: [
+          opt("c1", "charm", "Promise to come back tomorrow", `Same time tomorrow?`, `"...If you're late, I'll notice." *That's almost a smile.*`, "I'll be here. I hate that I'll be here."),
+        ],
+      },
+    ],
+    conclusionSummary: `${n} is still hurt, but you came, and that counts. A few more days of talks and gifts ${they} loves will bring ${them} back to your side.`,
+  };
+}
+
 export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
   const u = talk.unlock;
   // A strained bond: new conversations wait until you make amends.

@@ -274,9 +274,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           </div>
         </div>
 
-        <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
-          {getCompanionLine(c, alignment.type)}
-        </blockquote>
+        {!c.strained && (
+          <blockquote className="mt-4 border-l-2 border-gold/60 pl-3 text-[13px] italic leading-relaxed text-ink-2">
+            {getCompanionLine(c, alignment.type, gameState.storyFlags)}
+          </blockquote>
+        )}
       </Panel>
 
       <Panel>

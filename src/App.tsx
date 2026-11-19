@@ -3825,6 +3825,12 @@ export default function App() {
         onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
         onOpenCompanionChat={openCompanionChat}
         onDismissReactions={() => setGame((prev) => ({ ...prev, lastReactions: null }))}
+        onOpenCompanionPage={(cid) => {
+          setJournalOpen(false);
+          setCompanionPageId(cid);
+          setCompSubTab("roster");
+          setCurrentTab("companions");
+        }}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
       />

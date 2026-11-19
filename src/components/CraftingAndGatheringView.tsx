@@ -1,3 +1,4 @@
+import { ZONES } from "../data/martial/zones";
 import React, { useState } from "react";
 import { SLOT_NAMES } from "../data/martial/slots";
 import {
@@ -258,6 +259,8 @@ interface ForgePanelProps {
   onForgeItem: (recipeId: string) => void;
   /** Gathering tools already owned (Tools filter). */
   toolsOwned?: string[];
+  /** Hunting-ground gear lines you can see (zones opened). */
+  openLines?: number[];
   /** Equipment, tempering and salvage live in Character › Hero / Bag. */
   onManageGear: () => void;
 }
@@ -298,12 +301,24 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
   onForgeItem,
   onManageGear,
   toolsOwned = [],
+  openLines = [0],
 }) => {
-  const [slotFilter, setSlotFilter] = useState<"all" | EquipSlot | "tools">("all");
+  // Classic blueprints, one chip per hunting-ground gear line you have reached, and tools.
+  const [slotFilter, setSlotFilter] = useState<string>("classic");
   const forgingProg = getIdleSkillProgress(skillXp.forging ?? 0);
   const filteredRecipes =
-    slotFilter === "tools" ? [] : FORGE_RECIPES.filter((r) => slotFilter === "all" || r.slot === slotFilter);
-  const filterIndex = ["all", "weapon", "armor", "treasure", "tools"].indexOf(slotFilter);
+    slotFilter === "tools"
+      ? []
+      : slotFilter === "classic"
+      ? FORGE_RECIPES.filter((r) => r.line === undefined && !r.dropOnly)
+      : FORGE_RECIPES.filter((r) => !r.dropOnly && r.line === Number(slotFilter.slice(5)));
+  const filterOptions = [
+    { id: "classic", label: "Classic" },
+    ...openLines.map((zi) => ({ id: `line:${zi}`, label: ZONES[zi]?.gear?.prefix ?? `Line ${zi + 1}` })),
+    { id: "tools", label: "Tools" },
+  ];
+  const filterIndex = Math.max(0, filterOptions.findIndex((o) => o.id === slotFilter));
+  const lineZone = slotFilter.startsWith("line:") ? ZONES[Number(slotFilter.slice(5))] : null;
 
   return (
     <div className="space-y-3">
@@ -340,17 +355,17 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         />
         <FilterChips
           className="mt-2"
-          label="Gear slot"
+          label="Blueprints"
           value={slotFilter}
           onChange={setSlotFilter}
-          options={[
-            { id: "all", label: "All" },
-            { id: "weapon", label: "Weapons" },
-            { id: "armor", label: "Armor" },
-            { id: "treasure", label: "Treasures" },
-            { id: "tools", label: "Tools" },
-          ]}
+          options={filterOptions}
         />
+        {lineZone && (
+          <p className="mt-2 text-[11.5px] leading-snug text-[#593b8b]">
+            {lineZone.gear?.setName ?? lineZone.name}: {lineZone.gear?.desc ?? "forged from this hunting ground's spoils."} Set bonuses at 2 / 4 / 6
+            pieces worn.
+          </p>
+        )}
         <FadeSwitch switchKey={slotFilter} index={filterIndex}>
           {slotFilter === "tools" && (
             <ToolRecipeList
@@ -390,7 +405,9 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
                       <div className="text-[11.5px] font-semibold text-gold">
-                        T{recipe.tier} {SLOT_LABEL[recipe.slot]} · +{recipe.baseStats.power} Power · +{recipe.xp} XP
+                        T{recipe.tier} {SLOT_LABEL[recipe.slot]}
+                        {recipe.style ? ` · ${recipe.style === "flyingsword" ? "Flying Sword" : recipe.style === "spellcraft" ? "Spellcraft" : "Blade"}` : ""} · +
+                        {recipe.baseStats.power} Power · +{recipe.xp} XP
                       </div>
                       <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
                       {reason && <ReasonLine>{reason}</ReasonLine>}

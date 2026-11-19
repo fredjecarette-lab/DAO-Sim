@@ -41,6 +41,11 @@ export interface BuffEffects {
   detox?: number;
   /** Phase 8: extra clear-win chance in Heart Demon trials (0.1 = +10%). */
   heartWard?: number;
+  /** Phase 9 hunting: attack / defense / health while hunting, extra spoils (0.1 = +10%). */
+  huntAttack?: number;
+  huntDefense?: number;
+  huntHp?: number;
+  huntSpoils?: number;
 }
 
 /** What a dish / new pill / new scroll does when used from the Bag. */

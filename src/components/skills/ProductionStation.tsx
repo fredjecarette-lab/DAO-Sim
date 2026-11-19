@@ -1,6 +1,8 @@
 // One crafting station: running job + queue (with cancel), batch size, and its recipe list.
 // Used by the Sect building screens AND the Life Skills screens, so both always match.
 
+import { ZONES } from "../../data/martial/zones";
+import { zoneUnlocked } from "../../game/martialEngine";
 import React, { useState } from "react";
 import type { GameState, PillKey, ResourceKey, ScrollKey } from "../../types/game";
 import type { ConsumableEffect } from "../../types/skills";
@@ -98,6 +100,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
           onForgeItem={(id) => craft(id)}
           onManageGear={props.onManageGear}
           onUpgradeForgeHouse={props.onOpenUpgrades ?? (() => undefined)}
+          openLines={ZONES.map((_, zi) => zi).filter((zi) => zoneUnlocked(game, zi))}
           toolsOwned={game.lifeSkills.toolsOwned}
         />
       )}

@@ -201,6 +201,9 @@ export const BagTab: React.FC<BagTabProps> = ({
         const holder = worn.get(g.uid);
         const mine = holder?.holder === "You";
         const cost = temperCost(g);
+        const wornAt = (Object.entries(game.protagonistGear) as [EquipPos, string][]).find(([, u]) => u === g.uid)?.[0];
+        const equipAt: EquipPos = g.slot === "ring" && game.protagonistGear.ring && !game.protagonistGear.ring2 ? "ring2" : g.slot;
+        const companionCanWear = g.slot === "weapon" || g.slot === "armor" || g.slot === "treasure";
         const canTemper =
           g.temperLevel < 10 && (game.resources.refining_essence ?? 0) >= cost.essence && game.stones >= cost.stones;
         return (
@@ -212,11 +215,11 @@ export const BagTab: React.FC<BagTabProps> = ({
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {mine ? (
-                <Button variant="ghost" size="sm" onClick={() => onEquip(g.slot, null)}>
+                <Button variant="ghost" size="sm" onClick={() => onEquip(wornAt ?? g.slot, null)}>
                   Unequip
                 </Button>
               ) : (
-                <Button variant="jade" size="sm" onClick={() => onEquip(g.slot, g.uid)}>
+                <Button variant="jade" size="sm" onClick={() => onEquip(equipAt, g.uid)}>
                   Equip
                 </Button>
               )}
@@ -224,7 +227,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                 {g.temperLevel >= 10 ? "Max temper" : `Temper · ${cost.essence}E ${cost.stones}◆`}
               </Button>
             </div>
-            {companions.length > 0 && (
+            {companions.length > 0 && companionCanWear && (
               <div className="mt-2 flex items-center gap-2">
                 <select
                   aria-label="Companion to give this gear to"

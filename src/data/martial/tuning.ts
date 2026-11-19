@@ -87,8 +87,8 @@ export const MARTIAL_TUNING = {
 
   /** Guardian duels: Power recommended vs the zone reference, and duel stats per recommended Power. */
   bossPower: 1.35,
-  bossHpPerPower: 1.8,
-  bossAtkPerPower: 0.11,
+  bossHpPerPower: 4.5,
+  bossAtkPerPower: 0.16,
 
   /** Most fights resolved in one tick (offline catch-up is capped by SKILL_TUNING.offlineCapHours). */
   maxFightsPerStep: 20000,

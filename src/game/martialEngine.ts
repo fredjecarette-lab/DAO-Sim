@@ -12,6 +12,7 @@ import { XP_TABLE, levelForXp } from "../data/skills/xp";
 import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "../data/craftingData";
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
+import { collectLifeBonuses } from "../data/skills/bonuses";
 
 // ----------------------------------------------------------------------------- state
 
@@ -197,9 +198,11 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     if (n >= 6) zoneBonus[Number(line)] = { dmg: SET_BONUS[2].zoneDamage, spoils: SET_BONUS[2].zoneSpoils };
   }
   const power = rates.playerPower;
-  const atk = (power * T.attackPerPower + gearAtk) * (1 + (styleLevel - 1) * T.attackPerStyleLevel) * trait.dmg * (1 + attackPct);
-  const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct);
-  const maxHp = Math.round((rates.playerMaxHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct));
+  // Timed dishes, pills and talismans that sharpen you for the hunt.
+  const life = collectLifeBonuses(state);
+  const atk = (power * T.attackPerPower + gearAtk) * (1 + (styleLevel - 1) * T.attackPerStyleLevel) * trait.dmg * (1 + attackPct + life.huntAttack);
+  const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
+  const maxHp = Math.round((rates.playerMaxHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
   return {
     style,
     styleLevel,
@@ -211,7 +214,7 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     crit: Math.min(0.75, trait.crit + (gear.critChanceBonus ?? 0)),
     critMult: T.critMult,
     lifesteal: Math.min(0.5, (gear.lifestealPct ?? 0) / 100),
-      spoilsPct: gear.spoilsPct ?? 0,
+      spoilsPct: (gear.spoilsPct ?? 0) + life.huntSpoils * 100,
     power,
     zoneBonus,
   };

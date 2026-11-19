@@ -1781,7 +1781,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanluo_life02",
       "To the People Who Disgraced Us",
-      { afterTalk: "yanluo_life01", restHours: 36, minChapter: 9 },
+      { afterTalk: "yanluo_life01", restHours: 36, minChapter: 10 },
       "Three disgraced men drank to the people who disgraced them, at length. The list has been updated.",
       [
         [
@@ -1912,7 +1912,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanluo_life07",
       "Shield and Axe, Again",
-      { afterTalk: "yanluo_life06", restHours: 48 },
+      { afterTalk: "yanluo_life06", restHours: 48, minChapter: 11 },
       "The shield and the axe have spent another night on the same wall. The sect is beginning to suspect they enjoy it.",
       [
         [

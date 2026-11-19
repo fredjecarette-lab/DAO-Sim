@@ -491,7 +491,7 @@ const SUTANG_LIFE: CompanionTalk[] = [
   talk(
     "sutang_life08",
     "A Clerk in the Citadel",
-    { afterTalk: "sutang_life07", restHours: 48, minChapter: 9 },
+    { afterTalk: "sutang_life07", restHours: 48, minChapter: 10 },
     "There is a junior clerk in the Upper Citadel's archive who drinks a very particular blend of tea from a very particular teahouse. Both Su Tang and Xie Wuyou claim credit. Su Tang has the receipt.",
     st(
       "*The Upper Tribunal. Su Tang is pacing.* “The Citadel archive. Junior clerk, third registry, sixty years old, terrible teeth, loves sweet tea, hates his supervisor. He copies Patriarch Cang's orders. He's perfect.” *She stops.* “And Xie Wuyou found him too. Yesterday. We're both trying to buy the same man.”",
@@ -937,7 +937,7 @@ const QINGXUE_LIFE: CompanionTalk[] = [
       "*The first recruits arrive within a month: a one-armed deserter, a former bandit girl, a demon-blooded youth from the Gorge. Su Qingxue faces them in the arena, very straight.* *Afterwards she finds you.* “They are terrible. Truly terrible. The bandit holds her sword like a cleaver.” *A pause.* “I have never been happier. I do not understand it.”",
       o("noble", "It's what the girl under the lid needed", "You're teaching them what the girl under the lid needed. Someone who'd come.", "*She stops.* “Someone who would come.” *Her eyes are bright.* “Yes. That is what I am doing. I did not see it.” *She leans her forehead against your shoulder for a moment.* “Thank you for seeing it.”", "Someone who comes. That is what my order is. I built the thing I needed at six. He saw it before I did.", { affection: 4, trust: 3 }),
       o("charm", "Tell her happiness looks good on her", "Happiness suits you. You should wear it more often.", "*She flushes.* “It is not a garment.” *Then, after a moment, she almost laughs.* “...It is somewhat like one. It fits poorly. I am getting used to it.”", "Happiness, like a new robe. Too loose. Strange. I will grow into it.", { affection: 3, awe: 1 }),
-      o("villain", "Tell her she's building an army", "You're building an army, Qingxue. A good one. Never forget that.", "*She nods slowly, sober.* “An army of the unwritten.” *She looks back at the recruits, fumbling forms in the arena.* “When the Script sends its Echoes, they will meet these swords. Badly held. Held anyway.” *A cold smile.* “I will make sure they are held well.”", "An army. He sees what it will become. So do I. Terrible recruits, today. A wall against Heaven, tomorrow.", { affection: 3, awe: 2 })
+      o("villain", "Tell her she's building an army", "You're building an army, Qingxue. A good one. Never forget that.", "*She nods slowly, sober.* “An army of the unwritten.” *She looks back at the recruits, fumbling forms in the arena.* “When the Script sends its heroes, they will meet these swords. Badly held. Held anyway.” *A cold smile.* “I will make sure they are held well.”", "An army. He sees what it will become. So do I. Terrible recruits, today. A wall against Heaven, tomorrow.", { affection: 3, awe: 2 })
     )
   ),
   talk(

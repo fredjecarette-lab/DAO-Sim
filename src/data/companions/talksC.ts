@@ -565,7 +565,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "yanming_t09",
       "A Bell That Doesn't Crack",
       "reaction",
-      { minAffection: 76, flag: "bond_yanming_complete", afterTalk: "yanming_t08" },
+      { minChapter: 11, minAffection: 76, flag: "bond_yanming_complete", afterTalk: "yanming_t08" },
       "The bell over Cloudpeak rang clean through the Echo siege. Yan Ming has chosen what it will be remembered for.",
       [
         [
@@ -1978,7 +1978,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "yanluo_t09",
       "The First Framer",
       "reaction",
-      { minChapter: 9, minAffection: 72, afterTalk: "yanluo_t08" },
+      { minChapter: 10, minAffection: 72, afterTalk: "yanluo_t08" },
       "Yan Luo has heard how the Patriarch's case was closed. He has entered it in the ledger and opened a new line above it.",
       [
         [
@@ -3145,7 +3145,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "lingxiao_t10",
       "A Question for Heaven",
       "brotherhood",
-      { minAffection: 85, flag: "bond_lingxiao_complete", afterTalk: "lingxiao_t09" },
+      { minChapter: 10, minAffection: 85, flag: "bond_lingxiao_complete", afterTalk: "lingxiao_t09" },
       "Riverbend has a bakery and a banner over its gate. Ling Xiao has one question for the Scribe, and wants to ask it standing beside his brother.",
       [
         [
@@ -3323,7 +3323,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
         [
           `*Midnight on the ridge.* *Mo Qing doesn't pour tea tonight. He sits with his hands folded and recites, in a soft singsong cadence clearly passed down mouth to ear for a hundred generations:* "He poured tea for elders first. He once carried an injured outer disciple down the mountain all night. He laughed with his whole face." *He stops.* "Is it true, young master?"`,
           ["noble", `Mostly. The disciple was heavier in my memory.`, `Mostly. Though in my memory the disciple was considerably heavier.`, `*Mo Qing laughs, delighted.* "Heavier!" *He taps a quick rhythm.* "We always made you stronger in the telling. Ten thousand years of improvements." *He sobers.* "But you did carry him."`, `He carried him. The core is true. The rest is love. I'll accept that.`, { trust: 3, affection: 2 }],
-          ["charm", `I never laughed with my whole face. I was very stiff.`, `I was, I regret to say, extremely stiff. I don't think I laughed with my whole face once.`, `*Mo Qing snorts.* "Then we improved you." *He tilts his head.* "You laugh with your whole face now. Matriarch Chi Yue says you used to lecture demons for an hour about manners." *He taps.* "Two lives was apparently what it took."`, `Stiff, he says. He's not stiff now. Ten thousand years softened him. Or rebirth. Or us.`, { affection: 3 }],
+          ["charm", `I never laughed with my whole face. I was very stiff.`, `I was, I regret to say, extremely stiff. I don't think I laughed with my whole face once.`, `*Mo Qing snorts.* "Then we improved you." *He tilts his head.* "You laugh with your whole face now. The oldest stories say you used to lecture demons for an hour about manners." *He taps.* "Two lives was apparently what it took."`, `Stiff, he says. He's not stiff now. Ten thousand years softened him. Or rebirth. Or us.`, { affection: 3 }],
           ["intimate", `Tell me what else they kept. All of it.`, `Tell me what else they kept. All of it. I'd like to hear myself through their eyes.`, `*He recites for an hour.* *Small things: that the founder hated bitter melon; that he named the sect's first crane; that he apologized to a tree he'd cut.* *Some are wrong. Some are so right they ache.* *At the end, Mo Qing says quietly,* "They loved you. Every one. Without knowing your name."`, `He listened to all of it. His face, when I got to the crane. I'll never forget it.`, { trust: 3, affection: 3 }],
         ],
         [

@@ -2562,7 +2562,7 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life06",
     "The Hand That Wrote the Letters",
-    { recruited: false, afterTalk: "lengshuang_life05", restHours: 36, minChapter: 9 },
+    { recruited: false, afterTalk: "lengshuang_life05", restHours: 36, minChapter: 10 },
     "In the Upper Citadel, Leng Shuang finally stood before Cardinal Yin, whose hand wrote her uncles' letters. You stood beside her and let her decide.",
     S(
       `*The Upper Citadel, after the Tribunal's fall. In a white jade cell beneath the Patriarch's hall, Cardinal Yin sits on a stone bench in stained white robes, older than he looked from a distance. He looks up as the Snow Queen enters, and for the first time in his long life he seems unsure of his lines.* "Queen Leng Shuang." *A thin smile.* "You were a very difficult girl to write."`,

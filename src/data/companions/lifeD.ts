@@ -212,7 +212,7 @@ const YUNXI_LIFE: CompanionTalk[] = [
   talk(
     "yunxi_life07",
     "The Temperature of a Quarrel",
-    { recruited: false, afterTalk: "yunxi_life06", restHours: 36, minChapter: 9 },
+    { recruited: false, afterTalk: "yunxi_life06", restHours: 36, minChapter: 10 },
     "Yun Xi and her husband quarrelled for the first time. The valley noticed: it snowed on the lotus terraces in midsummer, and then, just before midnight, it stopped.",
     st(
       "*You return from the Upper Citadel. Yun Xi is waiting at the top of the terraces, and the air around her is so cold the lotus pools have frozen solid.* “The Tribunal sent a Correction against Azure Mist while you were gone.” *Her voice is perfectly calm.* “It broke on the valley like a wave on glass. I did not do that. You did. You threaded your qi through my mist months ago, and did not tell me.” *A pause.* “You have been guarding me again, without asking. I told you once that it was the most tender thing anyone had done. I did not say you could keep doing it in secret.”",
@@ -752,7 +752,7 @@ const RUOXI_LIFE: CompanionTalk[] = [
   talk(
     "ruoxi_life08",
     "The Right Flank Was Empty",
-    { afterTalk: "ruoxi_life07", restHours: 36, minChapter: 9 },
+    { afterTalk: "ruoxi_life07", restHours: 36, minChapter: 10 },
     "Bai Ruoxi and her Dao Partner had their first real fight. It lasted two days, one broken training post and a spar that went until dawn. The right flank is hers again, in writing.",
     st(
       "*You return from the Upper Citadel. You went up alone and left Ruoxi to guard Cloudpeak's gate. Shen Yi, the Tribunal's purest blade, came to arrest you on the Citadel steps, and you talked her down without a single exchange.* *Ruoxi is waiting at the gate. She doesn't salute.* “Shen Yi.” *Very quiet.* “The best sword in the Upper Realm. On the Citadel steps.” *Her voice shakes.* “And the right flank was empty. You left me here. To guard a door.”",
@@ -983,7 +983,7 @@ const MINGYUE_LIFE: CompanionTalk[] = [
   talk(
     "mingyue_life07",
     "A Sour Note",
-    { afterTalk: "mingyue_life06", restHours: 40, minChapter: 9 },
+    { afterTalk: "mingyue_life06", restHours: 40, minChapter: 10 },
     "For the first time, Ming Yue heard a sour note in the Sovereign's voice. They quarrelled about it on the rooftop for half a night. By dawn the note was in tune again, and so was she.",
     st(
       "*You come back from the Upper Citadel. Ming Yue meets you on the rooftop stair, and asks, lightly, how it went.* *You say: 'It went well. Nothing to worry about.'* *She stops on the step.* *Her face goes white.* “...Say that again.” *You don't.* *Her voice is very quiet.* “That was sour, darling. That was the first sour note I've ever heard from you. In three years.” *She grips the rail.* “What happened up there?”",

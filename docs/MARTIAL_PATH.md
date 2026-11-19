@@ -54,7 +54,7 @@ How fighting and gear work, and where the numbers live. Story and lore follow `d
   | greaves | boots | ring | ring |
 
   Companions wear weapon, robe and pendant.
-- **Zone gear lines** (`src/data/martial/gearLines.ts`): each zone has 13 recipes — a weapon in each of the three styles plus every other slot. They are forged from that zone's creature material and a second material of that tier, and need a Forging level of 1 / 7 / 14 / … / 91.
+- **Zone gear lines** (`src/data/martial/gearLines.ts`): each zone has 13 recipes — a weapon in each of the three styles plus every other slot. They are forged from that zone's creature material and a second material gathered at the same realm tier (mining, woodcutting or hunting; `SECONDARY`), and need a Forging level of 1 / 7 / 14 / … / 91.
 - **Weapons have a style:** in another style they give only 25% of their attack.
 - **Rarity:** Common, Spirit, Earth, Heaven, Immortal, plus **Legendary** (guardian artifacts). Rarer pieces roll 0–3 random bonus stats (`rollAffixes` in `craftingData.ts`).
 - **Set bonuses** for pieces from one line:

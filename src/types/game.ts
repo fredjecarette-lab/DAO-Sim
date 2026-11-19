@@ -32,7 +32,18 @@ export type PillKey =
   | "foundationPill"
   | "bloodvineElixir"
   | "daoFruitPill"
-  | "purifyPill";
+  | "purifyPill"
+  // Life-skill depth: hunting pills and higher-tier utility pills
+  | "ginsengVigorPill"
+  | "furyPill"
+  | "bastionPill"
+  | "treasureHoundPill"
+  | "dreamPill"
+  | "thunderWarPill"
+  | "cloudGatherPill"
+  | "starPurifyPill"
+  | "pantaoPill"
+  | "chaosLotusPill";
 
 export type TabId = "cultivate" | "sect" | "expeditions" | "companions" | "character";
 
@@ -802,7 +813,19 @@ export type ScrollKey =
   | "meditationScroll"
   | "thunderWard"
   | "phoenixScroll"
-  | "worldTreeScroll";
+  | "worldTreeScroll"
+  // Life-skill depth: hunting talismans and higher-tier utility talismans
+  | "huntersMark"
+  | "ironBellWard"
+  | "bountySeal"
+  | "ashenBanner"
+  | "nightVeilTalisman"
+  | "thunderDrumTalisman"
+  | "cloudIncense"
+  | "starCompass"
+  | "pixiuSeal"
+  | "jianmuLadder"
+  | "unwrittenEdict";
 
 export type { SkillsState } from "./skills";
 

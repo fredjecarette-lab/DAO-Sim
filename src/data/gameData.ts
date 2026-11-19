@@ -2093,7 +2093,28 @@ export function trimChatHistory(list: ChatMessage[]): ChatMessage[] {
   return list.length > MAX_CHAT_HISTORY ? list.slice(-MAX_CHAT_HISTORY) : list;
 }
 
-export function normalizeState(parsed: Partial<GameState>): GameState {
+/** NaN/Infinity can't be saved safely: top-level ones fall back to defaults, nested ones become 0. */
+function scrubNonFinite(parsed: Partial<GameState>): Partial<GameState> {
+  const fix = (v: unknown): unknown => {
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    if (Array.isArray(v)) return v.map(fix);
+    if (v && typeof v === "object") {
+      const o: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) o[k] = fix(x);
+      return o;
+    }
+    return v;
+  };
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(parsed ?? {})) {
+    if (typeof v === "number" && !Number.isFinite(v)) continue;
+    out[k] = fix(v);
+  }
+  return out as Partial<GameState>;
+}
+
+export function normalizeState(input: Partial<GameState>): GameState {
+  const parsed = scrubNonFinite(input);
   let next = normalizeStateCore(parsed);
   // Phase 8: saves from before Deeper Cultivation: Qi → layer, meridian ranks → acupoints.
   if (!parsed.cultivation || typeof parsed.cultivation !== "object") {
@@ -2370,10 +2391,32 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
 const BACKUP_KEY = `${SAVE_STORAGE_KEY}_backup`;
 const BACKUP_EVERY_MS = 5 * 60 * 1000;
 let lastBackupAt = 0;
+/** A second, slower copy (about a day old), so one bad session can't overwrite every copy. */
+const DAILY_KEY = `${SAVE_STORAGE_KEY}_daily`;
+const DAILY_EVERY_MS = 24 * 60 * 60 * 1000;
+/** When the player last downloaded or copied a backup (kept outside the save itself). */
+const EXPORT_KEY = `${SAVE_STORAGE_KEY}_exportedAt`;
+
+export function markSaveExported(now = Date.now()): void {
+  try {
+    localStorage.setItem(EXPORT_KEY, String(now));
+  } catch {
+    // ignore
+  }
+}
+
+/** Last time a backup left the device (0 = never). */
+export function lastSaveExport(): number {
+  try {
+    return Number(localStorage.getItem(EXPORT_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+}
 
 export function loadState(): GameState {
   // Try the main save first, then the automatic backup copy (e.g. if the main save got corrupted).
-  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY]) {
+  for (const key of [SAVE_STORAGE_KEY, BACKUP_KEY, DAILY_KEY]) {
     try {
       const raw = localStorage.getItem(key);
       if (raw) {
@@ -2394,6 +2437,11 @@ export function saveState(state: GameState): void {
     if (now - lastBackupAt > BACKUP_EVERY_MS) {
       lastBackupAt = now;
       localStorage.setItem(BACKUP_KEY, raw);
+      const daily = JSON.parse(localStorage.getItem(`${DAILY_KEY}_at`) ?? "0") as number;
+      if (now - daily > DAILY_EVERY_MS) {
+        localStorage.setItem(DAILY_KEY, raw);
+        localStorage.setItem(`${DAILY_KEY}_at`, String(now));
+      }
     }
   } catch {
     // Ignore quota limits

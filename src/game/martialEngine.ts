@@ -82,7 +82,11 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
     };
   } else {
     // Built against the typical hunter arriving here (falls back to Power-only stats).
-    const ref = T.refHunter[zi] ?? { atk: R * T.attackPerPower, def: R * T.defensePerPower, hp: R * 2.1 };
+    const full = T.refHunter[zi] ?? { atk: R * T.attackPerPower, def: R * T.defensePerPower, hp: R * 2.1 };
+    // The first zone is open from minute one: its first ranks ramp up from a brand-new character.
+    const t = zi === 0 && rank <= 3 ? (rank - 1) / 3 : 1;
+    const mix = (a: number, b: number) => a * Math.pow(b / a, t);
+    const ref = t < 1 ? { atk: mix(T.newcomer.atk, full.atk), def: mix(T.newcomer.def, full.def), hp: mix(T.newcomer.hp, full.hp) } : full;
     const def = ref.atk * 0.35 * (0.8 + 0.05 * rank);
     const hitRef = dmg(ref.atk, def);
     const fightMsRef = T.rankHits[rank] * T.styles.blade.attackMs;

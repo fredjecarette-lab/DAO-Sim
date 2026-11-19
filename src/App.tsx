@@ -3446,6 +3446,7 @@ export default function App() {
           onJump={handleActionJump}
           onBreakthrough={handleBreakthrough}
           onOpenLatestDispatch={openLatestDispatch}
+          onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
       {/* The Abode shows the seclusion itself; skip its slip here. */}

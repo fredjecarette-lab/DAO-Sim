@@ -15,6 +15,9 @@ export const MARTIAL_TUNING = {
    * `npx tsx scripts/martialSim.ts --calibrate` (realm profile, style level ≈ 1 + zone × 7,
    * the previous zone's Spirit gear line). Creatures are built against these.
    */
+  /** A brand-new character (first minutes of play): the first zone's ranks 1–3 ramp up from this. */
+  newcomer: { atk: 5, def: 3.5, hp: 125 },
+
   refHunter: [
     { atk: 27, def: 22, hp: 599 },
     { atk: 46, def: 37, hp: 1121 },

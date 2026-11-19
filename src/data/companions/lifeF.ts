@@ -1886,7 +1886,7 @@ const yingxue: CompanionTalk[] = [
 // =============================================================================================
 // YAN FEIYAN — Sworn Brother, Blood Marshal. A peacetime legion, three old soldiers on a wall, a famine with
 // familiar signatures, two thousand two hundred unanswered letters, the Cardinal's starving regiment, a list he
-// refused to sign, a code of rations, the famine's real author, the war-god's Echo, and the last ration list.
+// refused to sign, a code of rations, the famine's real author, the Saint-Son's Echo, and the last ration list.
 // Sets: yanfeiyan_life_farmers / _drilled (01) · _leave_taken (02) · _grain_city_broken / _grain_bought (03) ·
 // _letters_answered (04) · _abyss_recruits (05) · _no_lists (06) · _code_written (07)
 // =============================================================================================
@@ -2238,31 +2238,31 @@ const yanfeiyan: CompanionTalk[] = [
 
   life(
     "yanfeiyan_life09",
-    "The War-God's Echo",
+    "The Saint-Son's Echo",
     { afterTalk: "yanfeiyan_life08", restHours: 40, minChapter: 11 },
-    "In the Echo War, the war-god Duan Lie returned at the head of an Echo army and named the 'bandit general' as the first man he'd kill. Yan Feiyan held the line.",
+    "In the Echo War, Jiang Wuya, Heaven's final hero, returned at the head of an Echo army and named the 'bandit general' as the first man he'd kill. Yan Feiyan held the line.",
     S(
-      `*The mouth of the Crimson Eclipse. Across the scorched plain, the Echo of Duan Lie, the war-god, stands at the head of ten thousand perfect soldiers who don't eat, don't sleep, and don't die. He raises his spear and points it straight at the Blood Banner's colours.* *His voice is bronze.* "The bandit general. The Script wrote you first to fall. Come and fall."`,
+      `*The mouth of the Crimson Eclipse. Across the scorched plain, the Echo of Jiang Wuya, the Tribunal's Saint-Son, stands at the head of ten thousand perfect soldiers who don't eat, don't sleep, and don't die. He raises his spear and points it straight at the Blood Banner's colours.* *His voice is bronze.* "The bandit general. The Script wrote you first to fall. Come and fall."`,
       o("noble", "Ask Yan Feiyan what he needs", "Brother. What do you need from me?",
         `*He doesn't take his eyes off the Echo.* "Hold the right flank with the court. Tie Shan holds the centre. I hold the left." *Clipped.* "And Brother—when it's done, make sure they eat." *He pulls on his helmet.* "Every one."`,
         "Brother asked what I need. I need them fed after. Always. He'll see to it. Then I can fight.", { trust: 3 }),
       o("villain", "Tell him to answer the challenge himself", "Answer him, Brother. Let the bandit general speak for once.",
         `*He rides three paces out from the line, alone, and raises his ruined voice across the plain.* "My men ate breakfast!" *It carries.* "Yours never will!" *Behind him, three thousand fed soldiers roar.* *The Echo's perfect army doesn't make a sound. That's worse for them than any answer.*`,
-        "Told a war-god my men ate breakfast. Best war-cry I ever gave. Brother told me to speak. I spoke.", { awe: 3, affection: 1 }),
+        "Told Heaven's final hero my men ate breakfast. Best war-cry I ever gave. Brother told me to speak. I spoke.", { awe: 3, affection: 1 }),
       o("charm", "Ask how many dumplings the Echoes ate today", "Ask him how many dumplings he thinks the Echoes ate this morning.",
         `*A ripple of laughter runs down the Banner's front rank.* *Yan Feiyan almost smiles under his helmet.* "None, Brother." *He raises his voice.* "None! Not one!" *The laughter spreads down the whole line.* *Across the plain, ten thousand perfect soldiers stand in perfect silence, and suddenly they look very hungry.*`,
-        "Brother made the line laugh before a war-god. Laughing men don't break. I know. I've seen both.", { affection: 3 })
+        "Brother made the line laugh before Heaven's hero. Laughing men don't break. I know. I've seen both.", { affection: 3 })
     ),
     S(
-      `*The battle. The Echo army hits the left flank like a bronze wave. The Blood Banner bends—and holds. Tie Shan's shield wall in the centre doesn't move an inch. Bai Zhan's drivers run water and arrows under fire. Then the Echo of Duan Lie breaks through to the colours, and Yan Feiyan meets him with shield and sword, a starved marshal against a war-god.* *He's losing. He knows it. He shouts across the field to you:* "Brother—the colours—"`,
+      `*The battle. The Echo army hits the left flank like a bronze wave. The Blood Banner bends—and holds. Tie Shan's shield wall in the centre doesn't move an inch. Bai Zhan's drivers run water and arrows under fire. Then the Echo of Duan Lie breaks through to the colours, and Yan Feiyan meets him with shield and sword, a starved marshal against the Saint-Son.* *He's losing. He knows it. He shouts across the field to you:* "Brother—the colours—"`,
       o("noble", "Go to him. Fight beside him", "Go to him. Cut your way to the colours and fight at his side.",
-        `*You reach him as the war-god's spear comes down. Two blades meet it.* *Yan Feiyan, blood in his teeth, grins at you over the crossed steel.* "They come through eight hundred," *he rasps.* "Or they come through you." *Together you drive the Echo back three paces, then six. Then the line closes behind you.*`,
+        `*You reach him as the Saint-Son's spear comes down. Two blades meet it.* *Yan Feiyan, blood in his teeth, grins at you over the crossed steel.* "They come through eight hundred," *he rasps.* "Or they come through you." *Together you drive the Echo back three paces, then six. Then the line closes behind you.*`,
         "Brother came to the colours. We held them together. Banner never fell. The oath held.", { trust: 3, affection: 2 }),
-      o("villain", "Turn the war-god's luck against him", "Turn the war-god's borrowed luck back on him. Let him trip on his own destiny.",
-        `*You reach across the field with Fate Sight and pull one bronze thread.* *The Echo's perfect footing slips on a perfect stone.* *Yan Feiyan doesn't waste the moment. His sword goes in under the war-god's guard, and the Echo comes apart like scattered ink.* *He stands over the place it fell, breathing hard.* "Luck," *he says, very dry.* "First time it ever went my way."`,
+      o("villain", "Turn the Saint-Son's luck against him", "Turn the Saint-Son's borrowed luck back on him. Let him trip on his own destiny.",
+        `*You reach across the field with Fate Sight and pull one gold thread.* *The Echo's perfect footing slips on a perfect stone.* *Yan Feiyan doesn't waste the moment. His sword goes in under the Saint-Son's guard, and the Echo comes apart like scattered ink.* *He stands over the place it fell, breathing hard.* "Luck," *he says, very dry.* "First time it ever went my way."`,
         "Brother turned luck for me. First time in my life it broke my way. Felt strange. Felt fair.", { awe: 3, affection: 1 }),
       o("intimate", "Shout: the Banner, not the colours! Hold the men!", "Shout across the field: forget the colours, Brother! The men! Hold the men!",
-        `*He hears you.* *For a heartbeat he looks at the banner, two thousand two hundred names.* *Then he lets it fall, turns his back on the war-god, and throws himself into the gap in the line where his men are breaking.* *The line holds. The war-god takes the banner—and finds himself surrounded by three thousand men who no longer need it.* *They bring him down together.*`,
+        `*He hears you.* *For a heartbeat he looks at the banner, two thousand two hundred names.* *Then he lets it fall, turns his back on the Saint-Son, and throws himself into the gap in the line where his men are breaking.* *The line holds. The Saint-Son takes the banner—and finds himself surrounded by three thousand men who no longer need it.* *They bring him down together.*`,
         "Let the colours fall to hold the men. Brother told me to. The names are on the men, not the cloth.", { affection: 3, trust: 2 })
     ),
     S(
@@ -2273,7 +2273,7 @@ const yanfeiyan: CompanionTalk[] = [
       o("intimate", "Read the hundred and sixty with him. Now", "Sit with him and read the hundred and sixty names aloud, now, before the fire's lit.",
         `*He sits on a broken shield and opens the ledger.* *You read them together, by name, by village. When you reach the end he closes the book.* "Never done it the same day," *he says.* "Always waited a year. Couldn't face them sooner." *He looks at you.* "Same day. Better. They're still close."`,
         "Read them the same day. With Brother. They were still close. Better. I'll always do it that way now.", { affection: 3, trust: 2 }),
-      o("villain", "A hundred and sixty against ten thousand Echoes", "A hundred and sixty, Brother, against a war-god and ten thousand of Heaven's soldiers.",
+      o("villain", "A hundred and sixty against ten thousand Echoes", "A hundred and sixty, Brother, against Heaven's final hero and ten thousand of Heaven's soldiers.",
         `*He nods slowly.* "Against Heaven." *He looks at the ledger.* "It's a good count. A marshal's count." *He closes it.* "Doesn't help. Never does." *A pause.* "But it's true. I'll tell the families that. Their sons beat Heaven's army."`,
         "A hundred and sixty against Heaven. Good count. Doesn't help. Is true. Families will know.", { awe: 2, trust: 1 }),
       o("noble", "Tell him: the letters. You'll write them together", "The letters to their families. We'll write them together, like the others.",
@@ -2329,11 +2329,466 @@ const yanfeiyan: CompanionTalk[] = [
   ),
 ];
 
+// =============================================================================================
+// QUEEN LENG SHUANG — Dao Partner (domain sovereign; may be wed: wed_lengshuang). Mornings without gauntlets, the
+// War-Queen at Cloudpeak, an uncle's son at court, the lake at midnight, the Velvet Empress, Cardinal Yin at last,
+// a cold she hid, what the stars read now, the swordsman's Echo, and level ground.
+// Sets: lengshuang_life_bare_court / _gauntlets_private (01) · _fengling_truce / _fengling_frozen (02) ·
+// _cousin_pardoned / _cousin_exiled (03) · _yin_frozen / _yin_judged (06) · _no_secrets (07)
+// =============================================================================================
+
+const lengshuang: CompanionTalk[] = [
+  life(
+    "lengshuang_life01",
+    "A Morning Without Gauntlets",
+    { recruited: false, minMilestones: 5, restHours: 24 },
+    "The Snow Queen woke beside you and did not know how to begin a day that wasn't a reign. You helped her decide where her gauntlets belong.",
+    S(
+      `*The hidden warm room, dawn. You wake to find Leng Shuang already sitting up beside you in the furs, perfectly straight-backed, hair loose, watching the hearth. Her gauntlets lie on the stone beside the bed, side by side.* "We have been awake for an hour." *She does not look at you.* "We do not know what a queen does in the morning when there is no one to receive. We have been trying to issue Ourself an order."`,
+      o("noble", "Ask what she would like, not what she should do", "Not what a queen should do. What would you like to do?",
+        `*Long silence.* "Like." *She turns the word over as if it were foreign.* "…I would like to lie down again." *She says it very stiffly.* "And not get up until the hearth needs wood." *A pause.* "That is a terrible order. I have never given anyone a worse one."`,
+        "He asked what I would like. I said it. Lie down. A queen does not lie down. I did.", { trust: 3, affection: 1 }),
+      o("charm", "Order her back under the furs", "Then I'll issue it for you. Back under the furs, Majesty. That is all.",
+        `*Her eyes widen by a hair.* "You used Our dismissal." *Something moves at the corner of her mouth.* "…Insolent." *She lies back down, very precisely, as if obeying a court summons.* "We are complying. Under protest." *She moves closer.* "Considerable protest."`,
+        "He said 'That is all' to me. In bed. I should have him exiled. I moved closer instead.", { affection: 3, awe: 1 }),
+      fade("intimate", "Reach for her bare hand, and pull her down", "Take her bare hand, kiss the inside of her wrist, and draw her back down beside you.",
+        `*Her breath catches at the wrist—Frostveil's most private place for a kiss, after the hand.* "You know what that means." *Not a question.* "Of course you know." *She lets you draw her down, and the formality goes out of her all at once.* "Then mean it," *she whispers,* *and the hearth burns low before either of you thinks about the morning again.*`,
+        "The wrist. He knew. Of course he knew. The morning can wait. Frostveil can wait. I have never said that.", { affection: 4 })
+    ),
+    S(
+      `*Later, dressed, she stands at the hearth with the gauntlets in her bare hands, turning them over.* "Since I was twenty-two I have worn these before anyone. Ministers, envoys, servants. My uncles' graves." *She looks at her own fingers.* "The court saw me take them off for you at the ceremony. Now they are waiting to see whether I put them back on." *She lifts her eyes.* "I have not decided."`,
+      o("noble", "Tell her they hid her hands, not her heart", "They were for the cold, not for hiding. You're not cold anymore.",
+        `*She looks at the gauntlets.* "For the cold." *Very quietly:* "That is what I told everyone. It was true. It was also not true." *She sets them on the mantel.* "They hid that my hands shook, the winter I crowned myself. I wore them so no one would see a girl of twenty-two shaking."`,
+        "I told him why I wore them. Not the cold. The shaking. No one has ever known.", { trust: 3, affection: 1 }),
+      o("villain", "Note that the court reads every gesture", "Your court will read whatever you do with them as policy. Choose like a queen.",
+        `*She nods slowly, approving.* "Like a queen." *She weighs them.* "Bare hands say 'the Queen is changed'. Gauntlets say 'the Queen is unchanged, and the Sovereign is her exception'." *Her mouth thins.* "The second is more frightening. I find I like frightening."`,
+        "He reminded me that I am still a queen. Even in love. Especially. I needed that.", { awe: 2, trust: 1 }),
+      o("charm", "Offer to wear them yourself, to confuse the court", "I could wear them to court instead. That would confuse everyone.",
+        `*She looks at you. She looks at your hands. She looks at the gauntlets, which would not fit you.* *A sound escapes her that might, in another woman, be a snort.* "We would pay to see it." *She sets them down.* "No. They are Ours. But you may carry them. Sometimes."`,
+        "He would wear my gauntlets to court. Ridiculous. I almost laughed. Twice in a morning.", { affection: 3 })
+    ),
+    S(
+      `*The court bell rings the hour of audience. She picks up the gauntlets one last time.* "Decide with Us." *Formal again, but her bare fingers are tight on the steel.* "Bare-handed before the court, every day, from today. Or gauntlets for the court—and bare hands only for you, here, where no one sees."`,
+      o("noble", "Bare-handed. Let Frostveil see their queen is warm", "Bare-handed. Let Frostveil see that its queen is warm, and that warmth didn't make her weak.",
+        `*She sets both gauntlets on the mantel and leaves them there.* *At audience, she sits the ice throne with bare hands folded in her lap, and the hall goes so silent you can hear snow on the roof.* *A minister begins to stammer. She lifts one bare finger.* "Continue." *He continues. Nobody stammers twice.*`,
+        "Bare hands, before them all. Nobody dared look at them for long. Nobody dared look away. Good.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "lengshuang_life_bare_court" }),
+      o("intimate", "Gauntlets for them. Your hands are mine", "Wear them for the court. Your bare hands are mine. Only mine.",
+        `*Her breath stops for a moment.* "Only yours." *She pulls the gauntlets on, slowly, one finger at a time, watching you the whole while.* *At audience she is exactly as cold as ever. But when she passes you on the dais, she brushes one steel-clad knuckle against yours, very lightly, where no one can see.*`,
+        "Only his. A secret I wear on both hands before the whole court. The most private thing a queen has ever owned.", { affection: 4 }, { setFlag: "lengshuang_life_gauntlets_private" }),
+      o("villain", "Gauntlets. Let them wonder what they're missing", "Gauntlets. Let the court wonder what only I get to see.",
+        `*Her eyes glint, glacial and pleased.* "Let them wonder." *She dons the gauntlets with a snap.* "They will invent stories." *She adjusts the cuff.* "None of the stories will be as good as the truth." *She walks to the door.* "That is all." *A pause.* "That is not all. I will see you at dusk."`,
+        "Let them wonder. He likes the court afraid of what it cannot see. So do I. We are well matched.", { awe: 2, affection: 2 }, { setFlag: "lengshuang_life_gauntlets_private" })
+    )
+  ),
+
+  life(
+    "lengshuang_life02",
+    "Two Queens at Cloudpeak",
+    { recruited: false, afterTalk: "lengshuang_life01", restHours: 36 },
+    "War-Queen Feng Ling and the Snow Queen found themselves at Cloudpeak on the same day. Frost reached the third courtyard before anyone thought to send for you.",
+    S(
+      `*The Crimson-Jade Inner Pavilion's courtyard, which is currently white with frost from the flagstones to the eaves. In the middle of it, War-Queen Feng Ling has an arm slung around your shoulders, laughing about something loudly. At the far end, Leng Shuang stands perfectly still in silver and white. The ornamental pond between them has frozen solid.* *Feng Ling, cheerfully:* "Ice-face! Didn't know you visited!" *Leng Shuang:* "We did not know you were permitted indoors."`,
+      o("noble", "Step out from under Feng Ling's arm, courteously", "Step courteously out from under Feng Ling's arm and walk to Leng Shuang's side.",
+        `*Feng Ling's arm slides off. She grins, unbothered.* *Leng Shuang does not look at you as you arrive beside her. But the frost stops spreading.* "Sovereign." *Very cold.* "Your guest is loud." *Quieter:* "…Thank you."`,
+        "He walked to me. Across the courtyard. In front of her. The frost stopped. I didn't tell it to.", { trust: 2, affection: 2 }),
+      o("charm", "Ask both queens to stop freezing the fish", "Majesties. Could we agree not to freeze the carp?",
+        `*Feng Ling bursts out laughing.* *Leng Shuang glances at the pond, where several carp are suspended in ice with expressions of mild surprise.* "…The carp are acceptable losses." *But she lifts one gauntleted finger, and the pond thaws.* *A carp, released, swims indignantly in a circle.*`,
+        "He worried about the fish. In the middle of a war of queens. I thawed them. I am not sure why.", { affection: 2, awe: 1 }),
+      o("villain", "Stay exactly where you are and watch", "Stay exactly where you are, Feng Ling's arm and all, and watch what the Snow Queen does.",
+        `*The frost reaches the eaves. Icicles form on the roof. Feng Ling's grin falters as her breath begins to steam.* *Leng Shuang walks the length of the courtyard, slowly, and stops in front of you both.* "Remove your arm," *she says to Feng Ling,* "or We will remove it for you." *Feng Ling removes it, delighted.* "THERE she is."`,
+        "He watched me be jealous. On purpose. I should be furious. I am. I also crossed the courtyard.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*Later, in the private warm room. She sits with her gauntlets on, which is how you know she's upset.* "Four times she probed my border. Four times I froze her out." *Clipped.* "She calls me 'Ice-face'. She sends me war-axes as gifts. She puts her arm around my—" *She stops.* "Around you. In your own court. As if she had the right."`,
+      o("intimate", "Tell her nobody has your bare hands but her", "She can lean on my shoulder all she likes. Only one queen has ever had my hands warm hers.",
+        `*She's silent a long time.* *Then she removes one gauntlet, slowly, and holds out her hand without looking at you.* *You take it between yours.* "…Only one." *Her fingers tighten.* "I am being childish. I am thirty-two and a queen and I am being childish." *She doesn't let go.* "Do not stop."`,
+        "Only one queen. Bare hands. He knew exactly what to say. I am childish, and warm, and I don't care.", { affection: 4 }),
+      o("noble", "Tell her Feng Ling respects her more than anyone", "She's probed your border four times because you're the only ruler she considers her equal.",
+        `*She considers that, coldly.* "Her equal." *A pause.* "She signs her letters 'your rival'." *Another pause.* "I sign mine the same way." *She looks at the hearth.* "…Perhaps that is not an insult. Perhaps it never was."`,
+        "Her equal. Eleven years of letters. 'Your rival'. He made me read them differently.", { trust: 3 }, { req: { flag: "fengling_life_queens_allied" } }),
+      o("charm", "Note that Feng Ling flirts with everyone, including walls", "Feng Ling flirts with everyone. I watched her compliment a siege tower once.",
+        `*Her mouth twitches against her will.* "A siege tower." *A breath.* "…Was it a good siege tower?" *You assure her it was. She makes a sound that is very nearly a laugh.* "Then she has taste. In towers."`,
+        "He made me laugh about Feng Ling. That is a thing I did not know was possible.", { affection: 3 }),
+      o("villain", "Say jealousy suits her. It makes the frost prettier", "Jealousy suits you. The frost was beautiful.",
+        `*She turns and looks at you, very slowly.* "You enjoyed it." *Not a question.* "You stood there with her arm around you and enjoyed watching Us freeze the courtyard." *Her eyes narrow.* "…You will pay for that tonight." *It doesn't sound like a threat. It sounds like a promise.*`,
+        "He enjoyed my jealousy. I should be offended. I will make him pay. He will enjoy that too.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*A messenger at the door: War-Queen Feng Ling requests the honour of the Snow Queen's company at dinner. 'Bring your temper, Ice-face. I'll bring the wine.'* *Leng Shuang reads it twice.* "We can accept. Sit across a table from her. Speak of borders, and the Tribunal, and Heaven." *Glacial:* "Or We can send back a block of ice with her message frozen in it. Advise Us."`,
+      o("noble", "Accept. Two queens, one front", "Accept. Two queens on one front against Heaven is worth more than four border wars.",
+        `*She sets the letter down.* "One front." *She draws on her gauntlets.* "Very well. We will dine with her." *At the door she pauses.* "If she puts her arm around you at dinner, We will freeze her wine." *The dinner lasts until the third bell. Both queens leave it insulting each other almost fondly.*`,
+        "Dinner with Feng Ling. She called me Ice-face nine times. I called her Ash-brain seven. We have a treaty.", { trust: 3, affection: 1, righteous: 1 }, { setFlag: "lengshuang_life_fengling_truce" }),
+      o("villain", "Send the ice. Let her come to you", "Send the ice. Let her come to Frostveil and ask properly.",
+        `*A slow, cold smile.* "Properly." *She freezes the message in a perfect cube and has it carried to Feng Ling's quarters on a silver tray.* *An hour later, a reply arrives: the cube, shattered, and a note.* 'Fine. Your citadel. Next month. Wear something warm.' *Leng Shuang reads it.* "She is coming to Us." *Satisfied:* "As she should."`,
+        "She will come to me. As a rival should. He understood that before I did.", { awe: 2, affection: 1 }, { setFlag: "lengshuang_life_fengling_frozen" }),
+      o("charm", "Accept—and seat me between you", "Accept, and insist I'm seated exactly between you.",
+        `*She looks at you for a long, cold moment.* "Between us." *A pause.* "So that neither of us may touch you without reaching across the other." *Her eyes gleam faintly.* "That is either diplomacy or cruelty." *She accepts. It is both. Nobody touches you all night, and both queens notice the other noticing.*`,
+        "Seated him between us. Feng Ling reached for the wine and stopped. So did I. He enjoyed every moment.", { affection: 3, awe: 1 }, { setFlag: "lengshuang_life_fengling_truce" })
+    )
+  ),
+
+  life(
+    "lengshuang_life03",
+    "The Uncle's Son",
+    { recruited: false, afterTalk: "lengshuang_life02", restHours: 40 },
+    "A young man came to the Frozen Citadel to ask for the lands of the uncle she executed: his father. Leng Shuang asked you to sit beside her while she judged him.",
+    S(
+      `*The throne room. A young man of perhaps twenty kneels on the ice floor below the throne, in a threadbare mantle with the old Leng family crest picked out on it. He has his father's jaw. Leng Shuang knows it; you can tell by how still she sits.* "Leng Rui," *she says, without inflection.* "Son of Leng Kuo. Third uncle. We spared you. You were nine." *A pause.* "You have come back."`,
+      o("noble", "Ask the young man why he came", "Ask him, plainly, why he's come.",
+        `*Leng Rui doesn't look up.* "My father's lands, Majesty. The northern valley. I've farmed a tenant's plot on them for eleven years." *His voice shakes, then steadies.* "I don't ask for his title. I ask for his fields. I've earned them. With my hands."`,
+        "He asked the boy. The boy answered like a farmer, not a lord. Leng Kuo never once spoke that plainly.", { trust: 2 }),
+      o("villain", "Watch the young man's thread before anyone speaks", "Say nothing. Read the young man's thread before he says a word.",
+        `*Grey. Ordinary. No black, no red, no hidden seal.* *You lean toward the Queen and murmur it.* *She doesn't move, but something in her shoulders eases by a hair.* "Grey," *she repeats, so quietly only you hear.* "Not a pawn. Just a boy." *Then, louder:* "Speak, Leng Rui."`,
+        "Grey thread. Not another letter from the Cardinal. Just a boy. He checked before I had to ask.", { awe: 1, trust: 2 }),
+      o("charm", "Note the young man is kneeling on very cold ice", "He's been kneeling on ice for some time. Perhaps a cushion?",
+        `*Leng Shuang's eyes flick to you.* *Then to the young man, whose knees are visibly blue.* *She lifts one finger. A servant brings a cushion.* *Leng Rui stares at it, and then at her, as if no one has been kind to him in eleven years.* "…Thank you, Majesty."`,
+        "A cushion. I did not think of it. My uncles never thought of anyone's knees either. I will.", { affection: 2, trust: 1 })
+    ),
+    S(
+      `*She dismisses the court and, for the first time in your presence, speaks from the throne to only you.* "I killed his father in front of him. He was nine. He hid behind a curtain and I saw his boots." *Her gauntleted hands are very still on the armrests.* "I spared him because he was a child. I have watched him for eleven years in case he grew into his father." *Quiet:* "He grew into a farmer. I do not know what to do with that."`,
+      o("intimate", "Go up the steps and take her hand", "Climb the steps of the ice throne—which no one does—and take her gauntleted hand.",
+        `*She stares at you, standing on the throne's steps where no one has stood in ten years.* *Then she removes the gauntlet and gives you her hand.* "His boots," *she says, very low.* "Small. Red leather. I have dreamed of those boots every winter." *Her fingers tighten.* "I never told anyone. Not even the stones."`,
+        "He climbed my steps. No one climbs them. I told him about the boots. Ten years.", { affection: 4, trust: 1 }),
+      o("noble", "Tell her mercy then was right. Mercy now can be too", "You were right to spare him then. You can be right again now.",
+        `*She considers it, utterly still.* "Mercy, twice." *A long silence.* "The court will say the Queen grows soft." *Her eyes narrow.* "Let them say it to Our face." *She looks down at the empty floor where he knelt.* "…They will not."`,
+        "Mercy twice. He says it like it costs nothing. It costs everything. He knows. He said it anyway.", { trust: 3, righteous: 1 }),
+      o("villain", "The son of a traitor is a risk forever", "The son of a traitor is a risk for as long as he lives. You know that better than anyone.",
+        `*She nods slowly.* "Better than anyone." *Her voice is flat as a frozen lake.* "My uncles raised me. I was their risk." *She looks at the door he left by.* "They underestimated me. I will not underestimate him." *A pause.* "…Even if he is only a farmer."`,
+        "A risk. He's right. I was a risk too, once. My uncles died of underestimating one.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*She summons Leng Rui back. He kneels on the cushion. She looks down at him for a long time, then at you.* "Advise Us, Sovereign." *Formal, cold.* "We may give him his father's fields—not the title, not the seal, only the land he has farmed. Or We may send him south, beyond the passes, with silver enough to begin elsewhere, and never see his father's jaw again."`,
+      o("noble", "Give him the fields. He's earned them", "Give him the fields. He's earned them with his own hands. That's the law you want Frostveil to keep.",
+        `*She descends one step—only one—and speaks directly to him.* "The northern valley is yours. The fields. Not the title." *Leng Rui bows until his forehead touches the cushion.* *As he rises, she adds, very coldly,* "You had red boots. You hid behind the curtain." *He freezes.* "…I am sorry you saw," *she says.* "That is all."`,
+        "I said sorry. To my uncle's son. From the throne. The ice did not crack. It held.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "lengshuang_life_cousin_pardoned" }),
+      o("villain", "Send him south. A queen can't afford that jaw", "Send him south, with silver. A queen can't afford to look at that jaw every winter.",
+        `*She nods once.* "South." *She speaks to him without descending.* "You will leave Frostveil by the next thaw. You will have silver enough for a farm of your own, beyond the passes." *Leng Rui bows, white-faced.* *After he's gone, she says,* "That was not mercy." *A pause.* "It was not cruelty either. It was distance. I need distance from those boots."`,
+        "Distance. Not mercy, not cruelty. He gave me a third choice. I took it. I will not dream of boots now.", { awe: 2, trust: 1 }, { setFlag: "lengshuang_life_cousin_exiled" }),
+      o("intimate", "Let her judge. Hold her hand while she does", "This is yours, Shuang. Judge him. I'll be here, holding your hand.",
+        `*She keeps her bare hand in yours, on the armrest, in full view of the young man.* *Then she gives him the fields.* *Leng Rui sees her hand in yours, and something in his face changes.* "Majesty," *he says.* "My father never held anyone's hand." *Leng Shuang:* "No. He did not." *She doesn't let go.* "Go and farm, cousin."`,
+        "Cousin. I called him cousin. With my hand in his. My uncle's son saw a queen held. Good.", { affection: 3, trust: 2 }, { setFlag: "lengshuang_life_cousin_pardoned" })
+    )
+  ),
+
+  life(
+    "lengshuang_life04",
+    "The Lake at Midnight",
+    { recruited: false, afterTalk: "lengshuang_life03", restHours: 36 },
+    "The Snow Queen took you to the frozen lake where Qin Haoran fell, at midnight, and showed you the one frivolous thing she has never let anyone see her do.",
+    S(
+      `*Midnight. The frozen lake below the Citadel, black ice under a sky full of stars. Leng Shuang meets you at the shore in a plain white cloak—no crown, no mantle—with two pairs of bone skates in her hands.* "When I was a girl, before my uncles, I skated here every night of winter." *She holds out a pair without looking at you.* "I have not skated since I took the crown. A queen does not skate." *A pause.* "Tonight I am not a queen."`,
+      o("charm", "Admit you've never skated in your life", "I should confess: in ten thousand years, I have never once skated.",
+        `*She turns and looks at you with naked disbelief.* "Never." *Something very like delight dawns in her glacial eyes.* "The Sovereign who reads Heaven. Who has never stood on skates." *She kneels at your feet and begins lacing them for you, very efficiently.* "You will fall. Repeatedly. I will watch."`,
+        "He has never skated. I will teach him. He will fall. I have never anticipated anything so much.", { affection: 3 }),
+      o("noble", "Lace them on and follow her onto the ice", "Lace on the skates without a word and follow her out onto the black ice.",
+        `*She glides out, and for a moment the Snow Queen is gone and there is only a woman skating fast and sure under the stars, cloak streaming.* *She circles back to you, cheeks pink, and doesn't seem to know she's smiling.* "Keep up," *she says.* *It's an order. It isn't.*`,
+        "He followed me onto the ice without asking anything. I skated. I forgot to be a queen for a whole circle.", { trust: 2, affection: 2 }),
+      o("villain", "Note this is where Qin Haoran fell through", "This is the ice that cracked under Qin Haoran.",
+        `*She stops lacing.* "Yes." *She looks out at the black ice.* "The stars said I would wed him on this lake." *She stands and steps onto it, steady as a blade.* "I would like to skate over the spot where the prophecy drowned." *She looks back at you.* "Every night, if I could."`,
+        "The spot where the prophecy drowned. He named it. I skated over it. It felt like dancing on a grave. A good grave.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*Far out on the lake, under the full sweep of stars. She's taught you enough not to fall—mostly. She skates backward in front of you, holding both your hands, bare.* "My mother taught me here." *Her voice is softer than you've ever heard it.* "Before she died. Before the uncles. She said a queen should know how to do one thing beautifully that is entirely useless." *She looks down at your joined hands.* "I had forgotten."`,
+      o("intimate", "Tell her it's the most beautiful thing you've seen her do", "Tell her the truth: it's the most beautiful thing you've ever seen her do.",
+        `*She stops gliding.* *You coast into her, and she catches you, and for a moment you stand together in the middle of the frozen lake with her face very close.* "More beautiful than killing three uncles?" *Dry, but her voice wavers.* "More beautiful than anything," *you tell her.* *She kisses you, cold and sweet, under the stars.*`,
+        "More beautiful than anything. He said it in the middle of the lake. I kissed him. No one saw. Only the stars.", { affection: 4 }),
+      o("noble", "Ask her to tell you about her mother", "Tell me about your mother.",
+        `*She skates a slow circle around you, thinking.* "She laughed loudly. The court disapproved." *A pause.* "She skated badly and didn't care. She called me 'little frost'." *Another circle.* "My uncles stopped anyone calling me that after she died." *Very quietly:* "No one has said it in twenty years."`,
+        "Little frost. I said it out loud. Twenty years. He did not use it. He just listened. That was the right thing.", { trust: 3, affection: 1 }),
+      o("charm", "Let go of her hands and attempt a spin", "Let go of her hands and attempt, very boldly, a spin.",
+        `*You do not spin. You fall, magnificently, flat on your back on the black ice.* *There is a silence.* *Then the Snow Queen of Frostveil laughs—out loud, helplessly, the sound ringing across the frozen lake—and skates over and lies down on the ice beside you, still laughing, looking up at the stars.*`,
+        "He fell. I laughed. Out loud, on the lake. Then I lay down beside him. A queen. On the ice. Laughing.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*The stars wheel overhead. She's lying beside you on the black ice, cloak spread under you both, her bare hand in yours.* "There is a snow pavilion on the far shore. My mother's. No one has opened it in twenty years." *She turns her head to look at you.* "I had it opened this afternoon. And a fire laid." *A pause.* "We are very cold, Sovereign. It would be practical."`,
+      fade("intimate", "'Little frost.'", "Lean close and say, very softly: little frost.",
+        `*She goes completely still.* *Then she sits up, pulls you up by both hands, and skates for the far shore so fast you can barely keep up, not letting go.* *In the snow pavilion the fire is already burning.* "Say it again," *she whispers, pulling the cloak from your shoulders.* "Again. All night."`,
+        "He said it. Little frost. He was the first in twenty years. He will be the only one.", { affection: 4, trust: 1 }),
+      fade("charm", "Ask whether she's commanding or requesting", "Is that a command, Majesty, or a request?",
+        `*She stands, brushing ice from her cloak.* "We do not request." *She skates two strokes toward the far shore, then looks back over her shoulder, eyes glinting.* "…I am requesting." *She doesn't wait to see if you'll follow. She knows.*`,
+        "I requested. A queen requested. He followed. He always follows when I ask. I will ask more often.", { affection: 3, awe: 1 }),
+      fade("noble", "Carry her there. Badly, on skates", "Gather her up in your arms and attempt to skate to the far shore carrying her.",
+        `*She stiffens in outrage.* "Put Us—" *You wobble. She clutches your neck.* *You make it, somehow, both of you laughing, and stagger through the pavilion door and fall together onto the furs before the fire.* *She's still laughing when she kisses you.* "You are absurd," *she breathes.* "Don't stop."`,
+        "He carried me across the lake on skates. Badly. We fell in the door. I have never laughed so much in one night.", { affection: 4 })
+    )
+  ),
+
+  life(
+    "lengshuang_life05",
+    "The Velvet Empress",
+    { recruited: false, afterTalk: "lengshuang_life04", restHours: 36, minChapter: 8 },
+    "Leng Shuang came with you to the Velvet Abyss after the eclipse coup. She dined with Empress Ye Mo, and learned that the Cardinal had slipped away again.",
+    S(
+      `*The Velvet Abyss, the night after the eclipse coup. Leng Shuang walks through the silk-and-smoke streets in white and silver like a blade drawn through velvet. Every courtesan, every fox-eyed courtier, steps aside.* "Cardinal Yin was here," *she says, without inflection.* "Nineteen years. Raising a boy to overthrow an empress." *Frost spreads from her boots across the lacquered street.* "He has gone. Again."`,
+      o("noble", "Tell her you'll find him", "He's fled upward, to the Citadel. We'll find him there.",
+        `*She stops walking.* "The Citadel." *She looks up, past the Abyss's smoky sky.* "Ten years I could not reach him. Now he flees to where We are going anyway." *Her gauntleted hand closes.* "Good. Let him wait for Us. Let him know We are coming."`,
+        "He is going where we are going. Patience has a destination now. I can be patient a little longer.", { trust: 3 }, { req: { flag: "lengshuang_yin_patience" } }),
+      o("villain", "Show her the trail of the cuts she ordered", "Your thousand cuts reached him even here. His agents are gone. He fled with no one.",
+        `*A slow, cold satisfaction.* "With no one." *She looks at the empty palace windows.* "Every hand We froze, one by one. He had to flee the Abyss alone." *Her voice drops.* "A man who wrote my uncles' letters, alone in the dark. Running." *She resumes walking.* "Not enough. But a beginning."`,
+        "The cuts worked. He fled alone. Not enough. He knew I'd say that. He agreed.", { awe: 3 }, { req: { flag: "lengshuang_yin_vengeance" } }),
+      o("charm", "Note she's frosting the Empress's streets", "You're frosting the Empress's streets, Shuang. She may send a bill.",
+        `*She glances down at the ice spreading from each step.* "Let her." *She doesn't stop it.* "We are a guest." *A pause.* "A cold one." *She keeps walking, leaving a trail of frost behind her through the silk city.*`,
+        "He noticed the frost. He didn't ask me to stop. I'm angry. He lets me be angry. That is rare.", { affection: 2, awe: 1 }),
+      o("intimate", "Take her gauntleted hand as you walk", "Take her gauntleted hand as you walk, steel and all.",
+        `*She doesn't look at you.* *But the frost stops spreading, step by step, until her boots leave only ordinary footprints.* "I am still angry," *she says, very quietly.* "I would like to be angry while holding your hand. Is that permitted?"`,
+        "Angry, holding his hand. The frost stopped on its own. He doesn't even have to try.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*The Empress's banquet. Ye Mo, twelve hundred years old and amused by everything, pours wine for the Snow Queen with her own hand.* "Queen Leng Shuang. Cardinal Yin wrote your uncles' letters. He wrote my coup." *She smiles.* "We have so much in common." *Leng Shuang regards the wine without touching it.* "We do not drink with people who let a child be raised as a weapon for nineteen years to learn a name."`,
+      o("noble", "Back Leng Shuang. Firmly, courteously", "Back her, courteously but firmly: the Snow Queen speaks for Cloudpeak on this.",
+        `*Ye Mo's eyebrows rise.* *Then she laughs, low and genuinely delighted.* "The Sovereign's queen has a conscience." *She sets down the wine.* "Very well. I'll drink to the boy, then. Ye Xuan. Who is free." *Leng Shuang considers this for a long, cold moment, then lifts her cup.* "To the boy."`,
+        "He backed me. Before an empress. She drank to the boy. So did I. That was the right toast.", { trust: 3, affection: 1 }),
+      o("villain", "Point out Ye Mo's patience caught the Cardinal's hand", "Ye Mo's patience caught the Cardinal's hand. Yours froze his fingers. You're both hunting the same man.",
+        `*Leng Shuang turns her head slowly to look at you.* *Then back at the Empress.* "…The same man." *Ye Mo smiles.* "Nineteen years I watched him. Ten years you hunted him. Between us, little queen, we know him better than his own mother." *Leng Shuang, coldly:* "Do not call Us little." *She drinks.*`,
+        "He made an ally of a monster. For me. I drank with her. I'll wash my mouth later.", { awe: 2, trust: 1 }),
+      o("charm", "Tell the Empress Leng Shuang only drinks ice wine", "Tell the Empress, gravely, that the Snow Queen only drinks wine colder than her heart.",
+        `*Ye Mo laughs aloud.* "Then I have nothing cold enough." *She snaps her fingers; a servant brings a jar packed in snow from the Abyss's deepest cellar.* *Leng Shuang regards it.* *She touches the jar, and frost blooms over it.* "…Now it is cold enough." *She drinks. The Empress applauds.*`,
+        "He made a joke of my heart, to an empress. I made it true with a touch. She applauded. He grinned.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*Late, on a balcony above the silk city, alone. She has removed both gauntlets and grips the balustrade with bare hands.* "The Empress let a boy be raised as a weapon." *Quiet.* "My uncles raised me as a bride for a prophecy." *She looks out over the Abyss.* "Is that what all thrones are? Children raised for someone else's sentence?"`,
+      o("intimate", "Not yours. Not any more", "Not yours. Not any more. You crowned yourself.",
+        `*She closes her eyes.* "Crowned myself." *Her hands loosen on the stone.* "At dawn. With my own hands. Snow in my hair." *She opens her eyes.* "I have never thought of it like that. I always thought of the night before." *She turns to you.* "Thank you for the dawn."`,
+        "The dawn. Not the night. He gave me the morning after my worst night. I have never once had it before.", { affection: 3, trust: 2 }),
+      o("noble", "Then make Frostveil's the first that isn't", "Then make Frostveil the first throne that isn't. No prophecies. No raised brides. Law.",
+        `*She's silent a long time.* "No prophecies." *She thinks of the Star-Readers' Tower.* "No children raised for sentences." *A slow nod.* "We will write it. The Winter Law. Article one." *She looks at you.* "You will help Us word it. You are better with words than We are. We are better at enforcing them."`,
+        "The Winter Law. Article one: no one is raised for someone else's sentence. He'll word it. I'll enforce it.", { trust: 3, righteous: 2 }),
+      o("villain", "All thrones. That's why we're taking Heaven's", "All of them, Shuang. That's why we're going to take the one at the top.",
+        `*Something hard and bright comes into her face.* "The one at the top." *She looks up, past the smoke, toward the sky.* "Then that is where We are going." *She draws her gauntlets back on.* "Not for vengeance. For the next girl. And the next boy." *A pause.* "Also for vengeance."`,
+        "Take the throne at the top. For the next girl. And for vengeance. Both. He never makes me choose.", { awe: 3, affection: 1 })
+    )
+  ),
+
+  life(
+    "lengshuang_life06",
+    "The Hand That Wrote the Letters",
+    { recruited: false, afterTalk: "lengshuang_life05", restHours: 36, minChapter: 9 },
+    "In the Upper Citadel, Leng Shuang finally stood before Cardinal Yin, whose hand wrote her uncles' letters. You stood beside her and let her decide.",
+    S(
+      `*The Upper Citadel, after the Tribunal's fall. In a white jade cell beneath the Patriarch's hall, Cardinal Yin sits on a stone bench in stained white robes, older than he looked from a distance. He looks up as the Snow Queen enters, and for the first time in his long life he seems unsure of his lines.* "Queen Leng Shuang." *A thin smile.* "You were a very difficult girl to write."`,
+      o("noble", "Stand at her shoulder. Say nothing", "Stand at her shoulder. This is her room. Say nothing.",
+        `*She doesn't look at you. She knows where you are.* *She walks to the Cardinal and looks down at him for a long time.* "You wrote 'ensure the girl is ready to kneel'." *Her voice is perfectly level.* "We have kept that letter for ten years." *She takes it from her sleeve and holds it before his face.* "Read it to Us. Aloud."`,
+        "He stood at my shoulder and let me speak. Ten years, and I spoke first. My words. My cell.", { trust: 3 }),
+      o("villain", "Tell the Cardinal exactly how this will end", "Tell the Cardinal, softly, that this is the scene he never wrote, and it ends very badly for him.",
+        `*The Cardinal's smile fades.* *Leng Shuang glances at you—approving—then at him.* "The Sovereign is correct." *Frost spreads across the cell floor and climbs the Cardinal's boots.* "You wrote many scenes. You did not write this one." *She bends close.* "We are writing it now."`,
+        "He told the Cardinal the ending. I made it frost. We play well together, he and I.", { awe: 3 }),
+      o("charm", "Ask the Cardinal if she was really that difficult", "Was she really that difficult to write? I'd like to hear the specifics.",
+        `*The Cardinal blinks, thrown.* "She… executed the uncles. Out of order. Before the swordsman arrived." *He frowns as if still offended.* "She refused every suitor. She wouldn't cry at the right scenes." *Leng Shuang, very coldly:* "We do not cry at scenes." *A pause.* "We cried at one. You were not invited."`,
+        "He made the Cardinal complain about me. I enjoyed it. I am a very difficult girl. I am proud of it.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*The Cardinal reads his own letter aloud, voice cracking on 'kneel'. When he finishes, Leng Shuang folds it.* "My uncles were hands. You were the head." *She turns to you.* "And above you there is another head, I am told. A Scribe." *Back to the Cardinal:* "Did you ever once ask what you were writing? Or were you only ever a hand too?"`,
+      o("noble", "Let the Cardinal answer. Listen to it", "Let the Cardinal answer. It's the question she came for.",
+        `*The Cardinal is silent a long time.* "I asked once," *he says at last.* "Four hundred years ago. The answer was longevity." *He looks at his spotted hands.* "I never asked again." *Leng Shuang regards him.* "Then you are a hand. A long-lived one." *Something in her shoulders eases.* "Hands We know how to judge."`,
+        "A hand. Only a hand, all along. Four hundred years of hand. I can judge a hand.", { trust: 3, affection: 1 }),
+      o("villain", "It doesn't matter. Hands that write still pay", "It doesn't matter whether he's a head or a hand. Hands that write still pay.",
+        `*She nods slowly.* "Still pay." *Frost climbs the Cardinal to his knees. He doesn't move.* "My uncles were hands. They paid." *She looks at him.* "You will not be the exception because your master was higher."`,
+        "Hands pay. He's right. My uncles paid for less. I will not soften now.", { awe: 2, trust: 1 }),
+      o("intimate", "Take her bare hand. Remind her: she wasn't written", "Take her bare hand. Whatever he wrote, Shuang, you didn't kneel.",
+        `*She looks down at your joined hands.* *Then she holds them up, in front of the Cardinal, bare and warm.* "You wrote that the swordsman's sword would melt Our ice." *She looks at him over your fingers.* "It did not. Something else did. Something you did not write." *The Cardinal stares at the hands for a long time.*`,
+        "I showed the Cardinal our hands. Warm. Not his swordsman. Mine. He had no line for that.", { affection: 4 })
+    ),
+    S(
+      `*She stands before the frozen Cardinal, the letter in her hand.* "We have two judgments, Sovereign." *Cold, formal, her voice steady.* "We freeze him here. Now. As We did my uncles. Quickly, cleanly, with Our own hands." *A pause.* "Or We take him to Frostveil in chains, and judge him before Our court, under Our law, with the letters read aloud for every noble to hear." *She looks at you.* "Advise Us. Then We will decide."`,
+      o("noble", "Frostveil's law. Let the court hear every letter", "Take him home. Judge him under Frostveil's law, with every letter read aloud.",
+        `*She considers this for a long time.* "The law." *She lowers her hand, and the frost on the Cardinal stops climbing.* "My uncles I judged alone, at night. No one saw." *She turns to the door.* "This one, everyone will see. In daylight. That is the difference between a girl of twenty-two and a queen."`,
+        "Daylight. Law. The letters read aloud before my court. Ten years I have wanted them to know. They will.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "lengshuang_life_yin_judged" }),
+      o("villain", "Freeze him. Here. You've waited long enough", "Freeze him. Here, now. You've waited ten years. Don't wait another hour.",
+        `*She nods once.* *She lays her bare hand flat on the Cardinal's chest.* *He looks up at her, and his lips move: perhaps an apology, perhaps a line he once wrote.* *She doesn't let him finish.* *When she takes her hand away, a statue of ice sits on the bench, still faintly surprised.* "That is all," *she says.* *Her hand is shaking. She lets you hold it.*`,
+        "Done. With my own hand. Quickly. As before. It is finished. My hand is shaking. He's holding it.", { awe: 3, affection: 1, corruption: 2 }, { setFlag: "lengshuang_life_yin_frozen" }),
+      o("intimate", "Tell her you'll stand beside either judgment", "Whichever you choose, I'll stand exactly here. It's your judgment to make.",
+        `*She looks at you a long time.* "Exactly here." *She turns back to the Cardinal.* *Then she freezes him—not to death, but to the neck, in perfect clear ice, alive and conscious.* "Frostveil," *she says.* "In chains of Our making. Judged in daylight." *She looks at you.* "Both. You taught Us both is permitted."`,
+        "Both. Frozen and judged. He taught me both. I took both.", { affection: 3, trust: 2 }, { setFlag: "lengshuang_life_yin_judged" })
+    )
+  ),
+
+  life(
+    "lengshuang_life07",
+    "The Cold She Hid",
+    { recruited: false, afterTalk: "lengshuang_life06", restHours: 30 },
+    "You found frost on Leng Shuang's pillow. The Frost Heart had begun to return, and she had hidden it from you for a month. The Queen who demanded you never lie had lied.",
+    S(
+      `*Dawn. You wake to cold. Not the cold of the Citadel—a deeper cold, coming from beside you. There is frost on Leng Shuang's pillow, a thin rime on her lashes. She is already awake, watching you discover it.* *She says nothing.* *Her hand, under the furs, is ice.*`,
+      o("noble", "Ask her how long", "How long, Shuang?",
+        `*She looks at the ceiling.* "A month." *Flat.* "After the Citadel. After the Cardinal." *A pause.* "It began in the fingertips again. Then the wrists." *She doesn't look at you.* "I did not tell you."`,
+        "He asked how long. One question. I answered. A month. I did not lie this time. Too late.", { trust: 1 }),
+      o("villain", "Remind her of the rule she made", "'Never lie to Us. Not once.' Your rule, Majesty.",
+        `*She flinches—actually flinches, which you have never seen.* "Our rule." *She sits up, rigid.* "Yes." *Her voice is very cold.* "We made the rule for you. We did not think We would need it for Ourself." *A pause.* "We were wrong. As We are wrong about very little."`,
+        "My own rule. Turned on me. He's right. I'm the one who broke it. I can't freeze my way out of this.", { awe: 1, affection: -2 }),
+      o("intimate", "Take her frozen hands without a word", "Take both her frozen hands between yours, without a word.",
+        `*She lets you.* *Her fingers are colder than the first day on the ice terrace.* *After a long time, her voice comes, very small.* "I didn't want you to see." *Her fingers twitch in yours.* "I wanted to be warm for you. I didn't want to be the queen who froze again."`,
+        "He took my hands. No questions. I told him why. The truth was easier with his hands around mine.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*She stands at the hearth, both gauntlets on, which is how you know she's frightened.* "The physicians say the rite was good. That the Cardinal's death, or his judgment—the anger of it—called the cold back." *Clipped.* "They say it may pass. Or it may not." *She turns to you.* "I asked you never to lie to Us. I lied. A month." *Her jaw is tight.* "Say it. Whatever you are going to say. We will not ask twice."`,
+      o("noble", "Tell her you're hurt. Plainly", "I'm hurt, Shuang. Not by the cold. By a month of you carrying it alone.",
+        `*Her eyes close.* "Hurt." *She doesn't move.* "I have never hurt you before." *A breath.* "I did it trying not to." *She opens her eyes.* "I am sorry." *She says it as if it costs her blood.* "I have said that to two people in my life. You and my uncle's son."`,
+        "He said he was hurt. Plainly. I said sorry. Plainly. That is the only way through. I learned it from him.", { trust: 3, affection: 1 }),
+      o("villain", "Tell her hiding it was the Script's way, not hers", "Hiding the cold alone is exactly what the Script wrote for you. Don't play its part.",
+        `*She goes very still.* "Its part." *Her gauntleted hands close.* "The queen who hides her dying from the man she loves, so he can find out too late and weep." *Ice crackles across the hearthstone.* "Yes. I know that scene. I have read it." *She looks at you, appalled.* "I was playing it."`,
+        "I was playing its part. He saw it. I didn't. Never again. Not that scene.", { awe: 2, trust: 2 }),
+      o("charm", "Ask if she'd have told me when I froze to her in bed", "Were you going to tell me before I froze to you in the night?",
+        `*She stares at you.* *Then, despite everything, the corner of her mouth moves.* "We had a plan for that." *A pause.* "Extra furs." *A longer pause.* "It was a bad plan." *She sits down heavily on the edge of the bed.* "I am bad at being afraid. I have had very little practice."`,
+        "Extra furs. I said it out loud. It is ridiculous. He made me see how ridiculous. That helped.", { affection: 2, trust: 1 })
+    ),
+    S(
+      `*She removes both gauntlets and holds out her bare, frost-white hands.* "The rite again, then. If you will." *Her voice is very low.* "And a new rule. For Us. Not for you." *She meets your eyes.* "Tell me what it is. You make this one."`,
+      fade("intimate", "No secrets. Not even cold ones. Then the rite", "No secrets between us. Not even cold ones. Then let me warm you.",
+        `*She nods once.* "No secrets." *She lets you draw her down into the furs, and the rite begins as it did before—qi circling between you, slow and deep—and then it becomes something else, her frozen hands warming against your skin as her breath quickens.* "No secrets," *she whispers against your mouth.* "Then know this. I was terrified." *The frost on the window runs to water.*`,
+        "No secrets. I told him I was terrified. Then he warmed me. Both true. Both needed.", { affection: 4, trust: 2 }, { setFlag: "lengshuang_life_no_secrets" }),
+      o("noble", "Every morning, you show me your hands", "Every morning, you show me your bare hands. Warm or cold. That's the rule.",
+        `*She looks at her hands, then at you.* "Every morning." *She nods slowly.* "Warm or cold. You will see them first." *She holds them out now, frost-white.* "Then here is this morning's." *You take them. You begin the rite. By noon, they're pink again.*`,
+        "Every morning. My hands, first, for him. A small rule. The hardest one I will ever keep. I will keep it.", { trust: 3, affection: 2 }, { setFlag: "lengshuang_life_no_secrets" }),
+      o("villain", "If you hide it again, I'll tell the whole court", "Hide it again, and I'll announce your temperature to the court every morning.",
+        `*She stares at you in genuine horror.* "You would not." *You would.* *She sees that you would.* "…Tyrant." *She holds out her hands.* "Very well. No secrets." *A pause.* "If you ever announce Our temperature to the court, We will freeze your bathwater for a year."`,
+        "He threatened me with the court. I threatened him with bathwater. Fair terms. No secrets.", { affection: 3, awe: 1 }, { setFlag: "lengshuang_life_no_secrets" })
+    )
+  ),
+
+  life(
+    "lengshuang_life08",
+    "What the Stars Read Now",
+    { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 10 },
+    "After the Starfall Court, you told Leng Shuang who wrote the prophecy she was raised on. She asked to see her own page.",
+    S(
+      `*The Frozen Citadel, after Starfall. She has had every copy of the old prophecy brought to her throne room—scrolls, tablets, a carved panel from the Star-Readers' Tower—and laid them in a row on the ice floor.* "The Saintess told you the Scribe wrote all of it." *She walks the row slowly.* "Every swordsman. Every melted crown." *She stops.* "The line my uncles raised me on was written by the same hand that wrote your death."`,
+      o("noble", "Yes. The same hand. And it failed both times", "The same hand. And it failed both times.",
+        `*She considers that, standing over the scrolls.* "Failed." *A long pause.* "Twice." *She crouches and touches the oldest tablet with a bare finger, and frost spreads across the carved words until they're unreadable.* "Then We are in good company. Failures of the same author."`,
+        "Failures of the same pen. He and I. It's the best thing anyone has ever said about my prophecy.", { trust: 3, affection: 1 }),
+      o("villain", "Same hand. Which means you have the right to answer it", "Same hand. Which gives you every right to answer it, in person.",
+        `*She straightens, very slowly.* "In person." *Ice crackles under her boots.* "A letter to my uncles. A sentence for you. A swordsman for me." *She looks up.* "We have a great many things to say to it."`,
+        "In person. I have things to say to it. He'll take me there. He promised.", { awe: 3 }),
+      o("intimate", "Ask her how she feels, under the queen", "And under the queen, Shuang. How do you feel?",
+        `*She doesn't answer for a long time.* "Small." *The word comes out very quietly.* "Like a girl in a library who has found the book about her, and it is very short, and badly written." *She looks at the row of scrolls.* "I had thought my life was at least important enough to be written well."`,
+        "Small. I said it to him. Badly written. He didn't laugh. He knelt down and read it with me.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*Ying Xue appears in the doorway, sniffing.* "Majesty. Star-Readers sent this. Said you'd want it." *She hands over a sealed scroll.* *Leng Shuang opens it. Her face does not change. She hands it to you.* *It's a new reading, made last night. In the place where the Queen's fate has always been written—the swordsman, the melting, the kneeling—there is nothing. A blank star-chart, perfectly clean.*`,
+      o("noble", "Tell her the page is hers to write", "It's blank, Shuang. The page is yours now. Write it yourself.",
+        `*She takes the scroll back and looks at it for a long time.* "Mine." *She rolls it up.* "Ten years I ruled a kingdom. I never once had a page of my own." *She tucks it into her sleeve beside her uncles' letters.* "I will write on it. Slowly. In Our own hand."`,
+        "A blank page. Mine. He said write it myself. I will. I don't know the first line yet.", { trust: 3, affection: 2 }),
+      o("charm", "Suggest she write 'That is all' and leave it there", "You could just write 'That is all' and leave it blank forever.",
+        `*Her mouth twitches.* "That is all." *She considers it seriously.* "…No." *A pause.* "It is not all. That is the point." *She looks at you.* "You taught Us that. 'That is not all.' On the night of the rite."`,
+        "That is not all. He remembers the night of the rite. Every word. So do I.", { affection: 3 }),
+      o("villain", "The Star-Readers work for you now. Have them read the Scribe", "Your readers read the Script for you now. Set them on the Scribe's own page.",
+        `*Her eyes gleam.* "The Scribe's page." *She turns to Ying Xue.* "Tell the readers: every night, the Scribe's fate. Every star of it." *Ying Xue grins.* "They'll faint." *Leng Shuang:* "They will be revived. And then they will read."`,
+        "My readers, reading the Scribe's fate for once. Let it feel what it is to be read.", { awe: 2, trust: 1 }, { req: { flag: "frostveil_readers_yours" } })
+    ),
+    S(
+      `*Night. She stands at the throne room's ice window, looking out at the stars over the Shattered Star Domain.* "When we go to the library beyond the sky—" *She doesn't turn.* "I want to see my page. The real one. Before it is unmade, or devoured, or whatever you decide." *A pause.* "Not to change it. Only to read it once. To know what they thought I was." *She turns.* "Is that foolish?"`,
+      o("noble", "Not foolish. You'll read it beside me", "Not foolish. You'll read it, and I'll be beside you when you do.",
+        `*She nods slowly.* "Beside me." *She returns to the window.* "And afterward—whatever it says—I will tell you what I actually am." *A faint frost blooms on the glass and spells, in her careful hand, a single character: 'Mine.'*`,
+        "Beside me, at the end of everything. Then I'll tell him what I am. He already knows. I'll say it anyway.", { trust: 3, affection: 2 }),
+      o("intimate", "Tell her you already know what she is", "I already know what you are. I'll tell you before you read a word of it.",
+        `*She turns.* "Tell me now." *You do.* *She listens without moving, her bare hands folded, her face perfectly still—and then, slowly, it isn't, and she crosses the room and puts her forehead against your chest.* "That is not in any book," *she whispers.* "I am sure of it."`,
+        "He told me what I am. Not in any book. I'm sure. I'll check, at the library. I won't need to.", { affection: 4 }),
+      o("villain", "Read it, then burn it in front of the Scribe", "Read it. Then burn it in front of its author.",
+        `*Her eyes flash.* "In front of it." *A slow, cold smile.* "Yes." *She pulls on her gauntlets.* "We will read every line aloud, to its face. Then We will freeze it, and shatter it, and leave the pieces on its desk." *A pause.* "Is that petty?" *You assure her it is.* "Good."`,
+        "Read it aloud to the Scribe, then shatter it. Petty. Royal. He approves. So do I.", { awe: 3 })
+    )
+  ),
+
+  life(
+    "lengshuang_life09",
+    "The Swordsman Comes Again",
+    { recruited: false, afterTalk: "lengshuang_life08", restHours: 40, minChapter: 11 },
+    "In the Echo War, the Script sent Qin Haoran's perfect Echo to melt the Snow Queen's crown one last time. She met it on the ice she chose.",
+    S(
+      `*The mouth of the Crimson Eclipse. The Echoes have come. Across the field, the Echo of Qin Haoran rides out of the red light on a white horse, sword blazing with yang intent, snow falling around him from a clear sky—and turns, exactly as the Script would have it, toward the Snow Queen.* *"Majesty,"* it calls, in a voice like a ballad. *"I have come to melt your crown."* *Beside you, Leng Shuang does not move.* "Again," *she says.*`,
+      o("noble", "Ask her what she wants to do", "This one's yours, Shuang. What do you want?",
+        `*She considers the Echo coldly.* "I want to hear the poem." *She glances at you.* "Once. To see if Heaven improved it." *She raises her voice across the field.* "Recite, swordsman." *The Echo does, perfectly.* *She listens to the end.* "No," *she says.* "It did not improve."`,
+        "Heard the poem again. Heaven's best copy. Still about my face. Still not about my winters.", { trust: 3, affection: 1 }),
+      o("villain", "Tell her to let it come close. Then end it", "Let it ride close, Shuang. Let it think it's winning. Then end it.",
+        `*Her eyes gleam.* "Close." *She waits, perfectly still, as the Echo rides toward her, sword blazing, the yang intent licking at the frost around her boots.* *At ten paces, she lifts one bare finger.* *The Echo and its horse stop mid-stride, frozen in perfect clear ice, mid-poem, its mouth still open on the word 'melt'.*`,
+        "Let it come close. Then stopped it on 'melt'. He planned it. I timed it. Perfect.", { awe: 3, affection: 1 }),
+      o("charm", "Ask if she'd like me to recite a better poem first", "Shall I recite a better poem first? I've been working on one.",
+        `*She looks at you, then at the approaching Echo, then back at you.* "Now?" *You begin.* *It's terrible.* *She listens to all four lines with an expression of deep suffering—and then, to the Echo's visible confusion, she laughs out loud on the battlefield.* "Worse," *she says.* "Much worse. I prefer it."`,
+        "His poem was worse than Heaven's. I laughed at the Echo War. I prefer his. Every time.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*Qin Shuang is shouting across the field—something about this one being hers. To the right, War-Queen Feng Ling's banners hold the flank. The Echo of the destined swordsman stands before the Snow Queen, sword raised, yang intent burning, waiting for her to kneel as written.* *Leng Shuang removes one gauntlet, slowly.* "You were written to melt Us," *she says to it.* "Something else did that." *She looks at you.* "How should this end, Sovereign?"`,
+      o("noble", "Let Qin Shuang have him. It's her duel", "Let Qin Shuang have it, Shuang. It's been her duel since she was seven.",
+        `*She pauses, the gauntlet half-off.* *She looks at her loudest vanguard, sprinting across the field.* "…Her duel." *She lowers her hand.* "Finish it, then," *she calls.* "Quickly." *Then, to you, very quietly:* "I was going to take it from her. I did not even notice." *She watches Qin Shuang fight with something like pride.*`,
+        "Gave it to Qin Shuang. He reminded me. A queen protects her vanguard by letting her fight.", { trust: 3, affection: 1 }),
+      o("villain", "Freeze it. Then let Qin Shuang break it", "Freeze it where it stands. Then let Qin Shuang shatter it.",
+        `*She nods once.* *Her bare hand rises; frost locks the Echo mid-stride.* *Qin Shuang arrives at a dead run and brings her thunder-sabre down on it with a shout, and it shatters into a thousand flakes of snow.* *Leng Shuang regards the drift where the destined swordsman used to be.* "That counts," *Qin Shuang pants.* *Leng Shuang:* "It counts."`,
+        "Frozen by me. Shattered by my vanguard. Frostveil's way. Together. It should always have been this.", { awe: 2, affection: 2 }),
+      o("intimate", "Take her bare hand. Show it", "Take her bare hand in yours, and raise them together for the Echo to see.",
+        `*She lets you lift their joined hands—hers bare, warm, yours around it—into the red light.* *The Echo stares. Its sword's yang intent flickers, then gutters, as if it has nowhere left to go.* *Leng Shuang speaks to it quietly.* "There is no ice left for you to melt." *The Echo's perfect face cracks like thin frost, and it falls apart into snow.*`,
+        "Our hands, raised. The Echo had nothing to melt. It fell apart. Heaven has no line for warm hands.", { affection: 4, trust: 1 }),
+      o("noble", "Look to the right flank. The War-Queen is watching", "Feng Ling's riders hold the right by treaty. Let both queens be seen finishing this.",
+        `*Leng Shuang glances right, where Feng Ling sits her warhorse at the head of the Ashen banners, grinning.* *The Snow Queen inclines her head a fraction.* *Then she freezes the Echo solid, and Feng Ling's war-axe shatters it from the other side in the same heartbeat.* *Feng Ling, across the field:* "ADEQUATE!" *Leng Shuang, very quietly:* "Adequate."`,
+        "Two queens, one blow. 'Adequate.' Eleven years of letters, and one word. Enough.", { trust: 2, awe: 2 }, { req: { flag: "lengshuang_life_fengling_truce" } })
+    ),
+    S(
+      `*After the battle, she stands on a rise above the field, looking at the place where the destined swordsman's Echo fell. Snow is still settling there, out of a sky that has stopped being clear.* "The prophecy is finished," *she says.* "Twice." *She looks down at her bare hand.* "I thought I would feel triumph." *She closes it.* "I feel—free. It is not the same. I don't know what to do with it."`,
+      o("noble", "Rule. For the first time without a prophecy", "Go home and rule. For the first time, without a prophecy anywhere in Frostveil.",
+        `*She nods slowly.* "Without a prophecy." *She looks north, toward home.* "Every law I made, I made against it. To prove it wrong." *A pause.* "Now I can make laws for something." *She looks at you.* "I do not yet know what for." *The ghost of a smile.* "I will find out."`,
+        "Laws for something, not against. A new kind of ruling. I will learn it. He'll help.", { trust: 3, affection: 1 }),
+      o("intimate", "Hold her. Say nothing", "Put your arms around her on the rise, and say nothing at all.",
+        `*She stands rigid for a moment, as she did beside her uncles' graves the first time.* *Then she lets her head rest against your shoulder, crown and all.* "Free," *she says again, into your collar.* "It is very cold, being free." *She doesn't move.* "Warm it."`,
+        "Free is cold. He's warm. I asked. He held. No words. That's how I like it best.", { affection: 4 }),
+      o("charm", "Suggest she celebrate. Skate across the battlefield", "Celebrate. Freeze the field and skate across it. You've earned something useless.",
+        `*She looks at you as if you've lost your mind.* *Then she looks at the field.* *Then she lifts her bare hand, and a long pane of black ice spreads across the scorched ground.* *The Snow Queen skates once around the Echo War's battlefield, alone, cloak streaming, while two armies watch in total silence.* *When she comes back to you, her cheeks are pink.* "Useless," *she says.* "Beautiful."`,
+        "Skated across the Echo War. Something useless and beautiful. Mother would have laughed.", { affection: 3, awe: 1 })
+    )
+  ),
+
+  life(
+    "lengshuang_life10",
+    "Level Ground",
+    { recruited: false, afterTalk: "lengshuang_life09", restHours: 48, minChapter: 12 },
+    "With the Pen of Heaven settled, Leng Shuang had the steps of her ice throne cut down. She asked what you would carve where they had been.",
+    S(
+      `*The throne room of the Frozen Citadel, spring—the first true spring Frostveil has had in a century. The great ice throne still stands, but its nine steps are gone. Masons are smoothing the floor where they were, so the throne sits on level ground.* *Leng Shuang stands beside it, bare-handed or gauntleted as she has chosen, watching.* "Ten years I sat above everyone." *She doesn't look at you.* "I would like the next queen to have to look her people in the eye."`,
+      o("noble", "Tell her it's the bravest thing a ruler can do", "Cutting down your own steps. That's the bravest thing I've ever seen a ruler do.",
+        `*She considers it.* "Brave." *She watches a mason chisel away the last ridge.* "My uncles would have called it weakness." *A pause.* "My uncles are under three stones." *She turns to you.* "We find We do not care what they would have called it."`,
+        "Brave, he said. My uncles would say weak. My uncles are stones. I am a queen on level ground.", { trust: 3, affection: 1 }),
+      o("charm", "Note she's now much easier to sneak up on", "You realise you'll be much easier to sneak up on now.",
+        `*She gives you a long, cold look.* "We have Ying Xue." *A pause.* "And Qin Shuang, who cannot sneak anywhere and so frightens everyone who tries." *The corner of her mouth moves.* "We are not concerned."`,
+        "Easier to sneak up on. He worries about the strangest things. I have Ying Xue. And him.", { affection: 3 }),
+      o("villain", "A queen on level ground still frightens everyone", "On level ground, Shuang, you'll frighten them even more. They'll have no stairs to hide behind.",
+        `*Her eyes gleam faintly.* "No stairs to hide behind." *She sits on the lowered throne, and even on level ground, the room feels colder.* "Yes," *she says, pleased.* "I can feel it already."`,
+        "Level ground. Still frightening. More so. He always sees the edge in a kindness. So do I.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She sits on the lowered throne and looks at you across the level floor.* "When I am gone—" *She raises a bare hand before you can speak.* "The Frost Heart is healed. We will live long. But not as long as you. That is arithmetic, and We do not argue with arithmetic." *A pause.* "When I am gone, I would like Frostveil to have something of Ours that is not a throne. Something it chose."`,
+      o("noble", "The Winter Law. No one raised for another's sentence", "The Winter Law. No child in Frostveil ever again raised for someone else's sentence.",
+        `*She nods slowly.* "Article one." *She looks at the hall where the Star-Readers' prophecy once hung.* "Every noble in Frostveil has sworn to it. Even Leng Rui, my uncle's son, and he swore it first." *She looks at you.* "That is Ours. That will outlast the ice."`,
+        "The Winter Law. Article one. Sworn by my uncle's son. That's the thing Frostveil will keep.", { trust: 3, affection: 2, righteous: 1 }),
+      o("intimate", "Bare hands at court. Let every queen after you do it", "Bare hands at court. Let every queen of Frostveil after you rule with them.",
+        `*She looks down at her bare hands, folded in her lap on the throne.* "Every queen after." *Her voice is quiet.* "So no girl of twenty-two hides her shaking behind steel." *She lifts her eyes.* "Yes. That. A custom. The bare-handed queens." *She almost smiles.* "They will think it began as a romance. They will be right."`,
+        "Bare-handed queens. A custom from a romance. True. My mother would have loved it.", { affection: 4, trust: 1 }, { req: { flag: "lengshuang_life_bare_court" } }),
+      o("intimate", "The gauntlets. Passed down. With the secret", "Pass down the gauntlets—and tell each queen, in private, what they were really for.",
+        `*She looks at the gauntlets on the arm of the throne.* "In private." *A long pause.* "'These are for the court. Your hands are for someone who has earned them.'" *She nods slowly.* "Each queen will be told that, on her first night. By the queen before." *She looks at you.* "It began with you."`,
+        "A secret passed queen to queen. Hands for someone who has earned them. It began with him.", { affection: 4, trust: 1 }, { req: { flag: "lengshuang_life_gauntlets_private" } }),
+      o("villain", "The Frozen Cardinal, kept in the hall forever", "Leave them the lesson. Whatever became of the Cardinal, let Frostveil never forget the hand that wrote its queen.",
+        `*Her eyes harden.* "Never forget." *She looks toward the Citadel's lower halls.* "His letters will be kept in the vault, open, beside his confession or his statue." *A pause.* "Every heir will read them. And know what is done to those who write other people's lives."`,
+        "The Cardinal's letters, open to every heir. A warning carved in ice. That is also love, in Frostveil.", { awe: 3 })
+    ),
+    S(
+      `*The masons have finished. Where the nine steps stood, there is a smooth, empty stretch of ice floor before the throne. A chisel lies on it.* *Leng Shuang picks it up and holds it out to you, hilt first, the way she once held out her bare hand on the ice terrace.* "Something must be carved there. In the old highland script, which no one has written in three hundred years." *She waits.* "You choose the words. We will have them carved deep."`,
+      o("intimate", "'Little frost.'", "Carve, small and deep: 'Little frost.'",
+        `*She goes very still.* *She watches you carve it, stroke by stroke, into the floor before her throne where every petitioner will stand.* *When it's done, she kneels on the ice—the Snow Queen, kneeling, for the first time in her life—and traces the characters with a bare fingertip.* "Mother," *she says, very quietly.* *Then she stands, and takes your hand.* "That is not all."`,
+        "Little frost, before my throne. Every petitioner will stand on it. Only he and I will know. I knelt once. For her.", { affection: 4, trust: 2 }),
+      o("noble", "'Here no one kneels.'", "Carve: 'Here, no one kneels.'",
+        `*She reads it as you carve it.* "No one." *She sits back on the throne, at eye level with the empty floor.* "Not petitioners. Not queens. Not swordsmen." *She looks at you.* "We never knelt. We were proud of it. Now no one has to." *She inclines her head.* "Good words. Highland words. That is all."`,
+        "Here no one kneels. Not me. Not anyone. The prophecy said kneel. The floor says no.", { trust: 3, affection: 2 }),
+      o("charm", "'That is not all.'", "Carve: 'That is not all.'",
+        `*She reads it, and for a long moment says nothing.* *Then she laughs—once, out loud, the sound ringing off the ice walls of the empty throne room.* "Every petitioner, every envoy, every minister, standing on 'That is not all'." *She shakes her head.* "They will think it is a threat." *She takes your hand.* "Let them. It is a promise."`,
+        "That is not all, carved in my floor. A threat to them. A promise to me. Both. Always both, with him.", { affection: 3, trust: 1 }),
+      o("villain", "'The one who wrote her was answered.'", "Carve: 'Here stood a queen whose author was answered.'",
+        `*Her eyes glint as you carve it.* "Answered." *She reads it twice, in the old script.* "Every heir will ask what it means." *A slow, cold smile.* "And every heir will be told. The whole story. The uncles, the Cardinal, the Scribe." *She looks at you.* "And the man who walked into my throne room and did not kneel."`,
+        "A queen whose author was answered. Every heir will hear it. Including the part about him.", { awe: 2, affection: 2 }, { req: { flag: "lengshuang_unbowed" } })
+    )
+  ),
+];
+
 export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
   guwen,
   xuanji,
   qinshuang,
   yingxue,
   yanfeiyan,
-  // @@MORE@@
+  lengshuang,
 };

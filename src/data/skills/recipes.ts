@@ -2,7 +2,7 @@
 // (New pills live with PILLS in gameData.ts, new talismans with SCROLL_RECIPES and new gear /
 //  tools with the forge in craftingData.ts / tools.ts.)
 
-import type { ResourceKey } from "../../types/game";
+import type { CropKey, ResourceKey } from "../../types/game";
 import type { ConsumableEffect } from "../../types/skills";
 import { NODE_TIER_LEVELS, NODE_TIER_XP_PER_SEC } from "./nodes";
 
@@ -33,6 +33,8 @@ export interface DishDef {
   /** Time tier: seconds = cookBaseSec + cookPerTierSec × tier. */
   tier: number;
   materials: Partial<Record<ResourceKey, number>>;
+  /** Garden herbs from Farming. */
+  herbs?: Partial<Record<CropKey, number>>;
   /** Combat healing as a fraction of max health (eaten automatically when set as provisions). */
   heal: number;
   /** Eating from the bag: timed buff (one dish buff at a time). */
@@ -49,7 +51,7 @@ export const COOK_TUNING = {
   extraDishPerLevel: 0.002,
 };
 
-export const DISHES: DishDef[] = [
+const DISH_LIST: DishDef[] = [
   { id: "grilled_minnow", name: "Grilled Spirit Minnow", glyph: "烤", reqLevel: 1, tier: 0, materials: { silver_minnow: 2 }, heal: 0.15, sellPrice: 6, desc: "Crisp minnows on a bamboo skewer. Simple and warming." },
   { id: "dew_porridge", name: "Dew-Grass Porridge", glyph: "粥", reqLevel: 5, tier: 0, materials: { dew_grass: 3 }, heal: 0.12, sellPrice: 7,
     effect: { buff: { effects: { meditationXp: 0.15 }, minutes: 15 } }, desc: "The light breakfast of monks before morning meditation." },
@@ -71,13 +73,62 @@ export const DISHES: DishDef[] = [
     effect: { buff: { effects: { powerMult: 0.12 }, minutes: 30 } }, desc: "A fiery pot for war councils." },
   { id: "frostfin_sashimi", name: "Frostfin Sashimi", glyph: "膾", reqLevel: 55, tier: 4, materials: { frostfin: 2, snow_lotus: 1 }, heal: 0.4, sellPrice: 58,
     effect: { buff: { effects: { gatherSpeed: 0.15 }, minutes: 30 } }, desc: "Ice-cold slices laid on snow-lotus petals." },
-  { id: "koi_banquet", name: "Dragon-Koi Banquet", glyph: "宴", reqLevel: 65, tier: 4, materials: { dragon_koi: 1, spirit_peach: 2, snow_lotus: 1 }, heal: 0.55, sellPrice: 80,
+  { id: "koi_banquet", name: "Dragon-Koi Banquet", glyph: "宴", reqLevel: 65, tier: 4, materials: { dragon_koi: 1, spirit_peach: 2, snow_lotus: 1 }, heal: 0.5, sellPrice: 80,
     effect: { buff: { effects: { qiMult: 0.15 }, minutes: 30 } }, desc: "A feast fit for a sect master's birthday." },
-  { id: "star_ray_broth", name: "Starlit Ray Broth", glyph: "羹", reqLevel: 75, tier: 5, materials: { star_ray: 1, bloodvine: 1, cloud_mushroom: 2 }, heal: 0.6, sellPrice: 105,
+  { id: "star_ray_broth", name: "Starlit Ray Broth", glyph: "羹", reqLevel: 75, tier: 5, materials: { star_ray: 1, bloodvine: 1, cloud_mushroom: 2 }, heal: 0.55, sellPrice: 105,
     effect: { buff: { effects: { skillXp: 0.2 }, minutes: 30 } }, desc: "A dark broth that tastes like starlight." },
-  { id: "void_feast", name: "Void Angler Feast", glyph: "饗", reqLevel: 88, tier: 6, materials: { void_angler: 1, dao_fruit: 1, wyrm_meat: 2 }, heal: 0.75, sellPrice: 150,
+  { id: "void_feast", name: "Void Angler Feast", glyph: "饗", reqLevel: 88, tier: 6, materials: { void_angler: 1, dao_fruit: 1, wyrm_meat: 2 }, heal: 0.6, sellPrice: 150,
     effect: { buff: { effects: { qiMult: 0.2, powerMult: 0.15 }, minutes: 30 } }, desc: "A meal that feeds body, soul and Dao." },
+  // --- One or two dishes per realm tier: that tier's fish, game, wild herbs and garden crops,
+  //     with hunting-ground spoils for the fire. Many feed the hunt (attack, guard, health, spoils).
+  { id: "herb_wrapped_game", name: "Spirit-Grass Wrapped Game", glyph: "裹", reqLevel: 3, tier: 0, materials: { game_meat: 1 }, herbs: { grass: 1 }, heal: 0.18, sellPrice: 8,
+    effect: { buff: { effects: { huntAttack: 0.05 }, minutes: 20 } }, desc: "Game bound in spirit grass and baked in the coals. A hunter's first meal of the day." },
+  { id: "ginseng_broth", name: "Golden Ginseng Hunter's Broth", glyph: "燉", reqLevel: 9, tier: 1, materials: { game_meat: 1, jade_carp: 1 }, herbs: { ginseng: 1 }, heal: 0.22, sellPrice: 14,
+    effect: { buff: { effects: { huntHp: 0.08 }, minutes: 30 } }, desc: "Dragon ginseng simmered with game and carp until the broth turns gold." },
+  { id: "dewflower_cakes", name: "Moon-Dewflower Mist Cakes", glyph: "糕", reqLevel: 16, tier: 1, materials: { cloud_mushroom: 1, dew_grass: 2 }, herbs: { dewflower: 1 }, heal: 0.2, sellPrice: 20,
+    effect: { buff: { effects: { gatherSpeed: 0.1, doubleDrop: 0.03 }, minutes: 30 } }, desc: "Steamed at night so the dewflowers stay open. Light hands, lucky finds." },
+  { id: "flameberry_ribs", name: "Flameberry-Glazed Wyrm Ribs", glyph: "排", reqLevel: 24, tier: 2, materials: { wyrm_meat: 1, spirit_ginseng: 1 }, herbs: { flameberry: 1 }, heal: 0.32, sellPrice: 30,
+    effect: { buff: { effects: { huntAttack: 0.1 }, minutes: 30 } }, desc: "Sticky, scorching, glazed twice. Hunters lick their fingers and go looking for a fight." },
+  { id: "sturgeon_lotus_rolls", name: "Jade-Lotus Sturgeon Rolls", glyph: "卷", reqLevel: 26, tier: 2, materials: { thunder_sturgeon: 1, frost_lotus: 1 }, herbs: { lotus: 1 }, heal: 0.3, sellPrice: 32,
+    effect: { buff: { effects: { huntDefense: 0.08, huntHp: 0.05 }, minutes: 30 } }, desc: "Thunder sturgeon rolled in lotus leaves around a frost-lotus heart. It steadies a guard." },
+  { id: "millet_congee", name: "Frostfin Golden Millet Congee", glyph: "糜", reqLevel: 29, tier: 3, materials: { frostfin: 1 }, herbs: { goldmillet: 2 }, heal: 0.35, sellPrice: 38,
+    effect: { buff: { effects: { huntHp: 0.12 }, minutes: 45 } }, desc: "Thick golden congee under slices of ice-cold frostfin. It fills a hunter for a night in the caverns." },
+  { id: "millet_cakes", name: "Flame-Lily Millet Cakes", glyph: "餅", reqLevel: 32, tier: 3, materials: { flame_lily: 1, game_meat: 1 }, herbs: { goldmillet: 1 }, heal: 0.3, sellPrice: 34,
+    effect: { buff: { effects: { gatherSpeed: 0.12, craftSpeed: 0.06 }, minutes: 30 } }, desc: "Crisp cakes of golden millet and fire-lily petals. Miners eat them by the dozen." },
+  { id: "frostplum_stew", name: "Frost-Plum Wyrm Stew", glyph: "燴", reqLevel: 36, tier: 3, materials: { wyrm_meat: 1, snow_lotus: 1 }, herbs: { frostplum: 1 }, heal: 0.38, sellPrice: 46,
+    effect: { buff: { effects: { huntDefense: 0.12 }, minutes: 45 } }, desc: "Sour ice plums cut the fire of wyrm meat. Eat it and blows land softer." },
+  { id: "ashpepper_jerky", name: "Ash-Pepper Wyrm Jerky", glyph: "脯", reqLevel: 43, tier: 4, materials: { wyrm_meat: 2, bloodvine: 1 }, herbs: { ashpepper: 1 }, heal: 0.4, sellPrice: 60,
+    effect: { buff: { effects: { huntAttack: 0.14, huntSpoils: 0.05 }, minutes: 60 } }, desc: "Wyrm meat cured in battlefield-ash pepper. Chew it on the march and smell treasure on the wind." },
+  { id: "ember_heart_roast", name: "Ember-Heart Wyrmfruit Roast", glyph: "燎", reqLevel: 50, tier: 5, materials: { void_angler: 1, wyrm_meat: 1, wyrm_ember_heart: 1 }, herbs: { wyrmfruit: 2 }, heal: 0.45, sellPrice: 80,
+    effect: { buff: { effects: { huntHp: 0.16, huntDefense: 0.08 }, minutes: 60 } }, desc: "Roasted slowly over a trench wyrm's ember-heart, which never quite stops burning." },
+  { id: "lantern_congee", name: "Lanternfish Night Congee", glyph: "糊", reqLevel: 57, tier: 5, materials: { lanternfish: 2, dreamshade: 1 }, herbs: { nightlotus: 1 }, heal: 0.42, sellPrice: 90,
+    effect: { buff: { effects: { skillXp: 0.15, meditationXp: 0.15 }, minutes: 45 } }, desc: "Small lights still glow in the bowl. Eat it in the dark and the mind opens." },
+  { id: "abyss_hotpot", name: "Velvet Abyss Hunter's Hotpot", glyph: "鼎", reqLevel: 60, tier: 5, materials: { lanternfish: 1, wyrm_meat: 2 }, herbs: { ashpepper: 1, nightlotus: 1 }, heal: 0.48, sellPrice: 100,
+    effect: { buff: { effects: { huntSpoils: 0.12, huntAttack: 0.08 }, minutes: 60 } }, desc: "A black broth that bubbles into faces. Whatever you hunt after it, you bring home more of." },
+  { id: "thunder_haunch_roast", name: "Thunder-Haunch Bamboo Roast", glyph: "雷", reqLevel: 63, tier: 6, materials: { thunder_haunch: 2, thunder_moss: 1 }, herbs: { thundershoot: 1 }, heal: 0.5, sellPrice: 115,
+    effect: { buff: { effects: { huntAttack: 0.18 }, minutes: 60 } }, desc: "Thunder-beast haunch stuffed with storm bamboo and moss. Every bite crackles." },
+  { id: "storm_salmon_rice", name: "Storm-Pine Smoked Salmon Rice", glyph: "燻", reqLevel: 67, tier: 6, materials: { storm_salmon: 1, storm_pine: 1 }, herbs: { thundershoot: 1 }, heal: 0.45, sellPrice: 120,
+    effect: { buff: { effects: { gatherSpeed: 0.18, doubleDrop: 0.05 }, minutes: 45 } }, desc: "Salmon smoked over lightning-scarred pine, laid on bamboo-shoot rice. Quick hands for a long day." },
+  { id: "cloud_jelly_salad", name: "Cloud-Jelly and Fern Salad", glyph: "涼", reqLevel: 70, tier: 6, materials: { cloud_jelly: 2, cloud_fern: 2 }, heal: 0.42, sellPrice: 125,
+    effect: { buff: { effects: { craftSpeed: 0.18, skillXp: 0.08 }, minutes: 45 } }, desc: "Cold as a mountain morning. Alchemists swear their hands are steadier after." },
+  { id: "cloudrice_banquet", name: "Cloud-Rice Hunters' Banquet", glyph: "席", reqLevel: 73, tier: 7, materials: { thunder_haunch: 1, storm_salmon: 1, cloud_fern: 1 }, herbs: { cloudrice: 2 }, heal: 0.55, sellPrice: 150,
+    effect: { buff: { effects: { huntHp: 0.2, huntDefense: 0.12 }, minutes: 60 } }, desc: "Laid out on the cloud sea before a great hunt. No one leaves the table hungry or afraid." },
+  { id: "star_carp_wine", name: "Star-Carp in Osmanthus Wine", glyph: "醉", reqLevel: 77, tier: 7, materials: { star_carp: 1, moon_osmanthus: 1 }, herbs: { chrysanthemum: 1 }, heal: 0.5, sellPrice: 160,
+    effect: { buff: { effects: { qiMult: 0.15, skillXp: 0.15 }, minutes: 45 } }, desc: "Poached in moon-osmanthus wine with a chrysanthemum on top. The Starfall Court's favourite indulgence." },
+  { id: "venison_skewers", name: "Constellation Venison Skewers", glyph: "簽", reqLevel: 80, tier: 7, materials: { celestial_venison: 2, star_grass: 1 }, herbs: { chrysanthemum: 1 }, heal: 0.56, sellPrice: 175,
+    effect: { buff: { effects: { huntAttack: 0.2, huntSpoils: 0.1 }, minutes: 60 } }, desc: "Star-beast venison dusted with seven-star grass. The skewers point the way to the next kill." },
+  { id: "kun_longevity_soup", name: "Kun-Fry Longevity Soup", glyph: "壽", reqLevel: 84, tier: 8, materials: { kun_fry: 1, nine_leaf_grass: 1 }, herbs: { pantao: 1 }, heal: 0.6, sellPrice: 200,
+    effect: { buff: { effects: { huntHp: 0.24, huntDefense: 0.15 }, minutes: 60 } }, desc: "A fish that would have become a Peng, an immortal's herb and a peach of longevity. Very hard to kill after." },
+  { id: "immortal_tart", name: "Immortal Peach Tart", glyph: "酥", reqLevel: 86, tier: 8, materials: { moon_osmanthus: 1 }, herbs: { pantao: 2, cloudrice: 1 }, heal: 0.48, sellPrice: 210,
+    effect: { buff: { effects: { gatherSpeed: 0.2, craftSpeed: 0.2 }, minutes: 45 } }, desc: "Flaky pastry around peaches of immortality. The Queen Mother would not approve of the butter." },
+  { id: "ink_koi_sashimi", name: "Ink-Koi Sashimi", glyph: "片", reqLevel: 91, tier: 8, materials: { ink_koi: 1, blank_blossom: 1 }, herbs: { cloudrice: 1 }, heal: 0.55, sellPrice: 240,
+    effect: { buff: { effects: { skillXp: 0.25, meditationXp: 0.2 }, minutes: 45 } }, desc: "Slices of living ink on jade rice. Words you never learned settle on the tongue." },
+  { id: "unwritten_banquet", name: "Banquet at the Edge of the Script", glyph: "筵", reqLevel: 95, tier: 8, materials: { celestial_venison: 2, ink_koi: 1, script_ash: 1 }, herbs: { chaoslotus: 1 }, heal: 0.62, sellPrice: 300,
+    effect: { buff: { effects: { huntAttack: 0.25, huntDefense: 0.15, huntHp: 0.2, huntSpoils: 0.1 }, minutes: 60 } }, desc: "Seasoned with the ash of unfinished pages. Fate has no line written for whoever eats it." },
 ];
+
+/** All dishes, in unlock order (the original 14 ids are unchanged). */
+export const DISHES: DishDef[] = [...DISH_LIST].sort((a, b) => a.reqLevel - b.reqLevel);
 
 export function getDish(id: string | null | undefined): DishDef | undefined {
   return id ? DISHES.find((d) => d.id === id) : undefined;

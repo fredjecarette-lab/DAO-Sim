@@ -68,6 +68,9 @@ export function craftParamsForJob(job: TimedJob, difficulty = 0.3): MinigamePara
     Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
   } else if (job.station === "cooking") {
     const def = getDish(job.targetId);
+    Object.keys(def?.herbs ?? {}).forEach((k) =>
+      seq.push({ id: `crop_${k}`, name: CROPS[k as CropKey].name, icon: CROP_ICON[k as CropKey] ?? "🌸" })
+    );
     Object.keys(def?.materials ?? {}).forEach((k) => seq.push(resourceIngredient(k as ResourceKey)));
   } else if (job.station === "scribe") {
     const def = SCROLL_RECIPES.find((r) => r.key === job.targetId);

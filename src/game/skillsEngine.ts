@@ -777,7 +777,7 @@ export function planCraft(state: GameState, station: JobStation, targetId: strin
     return {
       station, skill, label: d.name,
       unitMs: Math.round((dishDurationSec(d) * 1000 * stationLevelMult(bld("spirit_kitchen"))) / speed),
-      unitCost: { resources: d.materials },
+      unitCost: { resources: d.materials, herbs: d.herbs },
       xp: autoXpDish(d.id),
       blocked: need(d.reqLevel),
     };

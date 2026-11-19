@@ -7,6 +7,7 @@ import type { Companion, GameState } from "../../types/game";
 import type { CompanionTalk } from "../../types/companionStory";
 import { COMPANION_TALKS, JOINT_SCENES, getCompanionPack } from "../../data/companions";
 import { isTalkUnlocked } from "../../data/guidedDialogue";
+import { namedCompanions } from "../../data/companions/costars";
 import { MAIN_STORY_CHAPTERS } from "../../data/mainStory";
 import { Panel, ProgressBar, ScrollHeader } from "../ui";
 import { InfoRow } from "./shared";
@@ -46,6 +47,10 @@ function lockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<st
     if (left > 0) return `in about ${Math.ceil(left / 3_600_000)}h (give her a little time)`;
   }
   if (u.pastLife || u.pastFlag) return "only in a life after Samsara";
+  const waiting = namedCompanions(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), state.companions, [c.id])
+    .map((id) => state.companions.find((x) => x.id === id))
+    .filter((x): x is Companion => Boolean(x && !x.recruited && !x.staysInDomain));
+  if (waiting.length) return `once ${waiting.map((x) => x.name).join(" and ")} ${waiting.length > 1 ? "have" : "has"} joined your sect`;
   if (u.flag || u.notFlag) return "depends on a choice you made";
   if (u.alignment) return "only on a certain path (Righteous / Demonic)";
   return "soon";
@@ -56,7 +61,8 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
   const pack = getCompanionPack(c.id);
   const done = new Set(gameState.companionStoryProgress?.[c.id]?.completedEpisodes ?? []);
   const heard = talks.filter((t) => done.has(t.id)).length;
-  const next = talks.find((t) => !done.has(t.id));
+  // The next talk you can actually have (talks waiting for someone to join are skipped for now).
+  const next = talks.find((t) => !done.has(t.id) && isTalkUnlocked(t, c, gameState, done)) ?? talks.find((t) => !done.has(t.id));
   const nextOpen = next ? isTalkUnlocked(next, c, gameState, done) : false;
   const joints = JOINT_SCENES.filter((j) => j.hostId === c.id || j.guestId === c.id);
   const jointsDone = joints.filter((j) => gameState.storyFlags.includes(`joint_${j.id}`)).length;

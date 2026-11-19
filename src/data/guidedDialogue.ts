@@ -10,6 +10,7 @@ import {
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
 import { COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
+import { missingCostars } from "./companions/costars";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionTalk } from "../types/companionStory";
@@ -3383,7 +3384,30 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
   };
 }
 
-export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
+/** The talk's scene brings in a companion who hasn't joined yet (it waits for them). */
+function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
+  return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id]);
+}
+
+/**
+ * A talk that only waits for someone to join doesn't hold up the talks after it: they go
+ * ahead, and the waiting one plays once that companion arrives.
+ */
+function prerequisiteMet(id: string, companion: Companion, state: GameState, completed: Set<string>, depth = 0): boolean {
+  if (completed.has(id)) return true;
+  if (depth > 20) return false;
+  const prev = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === id);
+  return Boolean(prev && talkWaitsForCostar(prev, companion, state) && isTalkUnlocked(prev, companion, state, completed, true, depth + 1));
+}
+
+export function isTalkUnlocked(
+  talk: CompanionTalk,
+  companion: Companion,
+  state: GameState,
+  completed: Set<string>,
+  ignoreCostars = false,
+  depth = 0
+): boolean {
   const u = talk.unlock;
   // A strained bond: new conversations wait until you make amends.
   if (companion.strained) return false;
@@ -3395,7 +3419,7 @@ export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state:
   if (u.minTrust && companion.trust < u.minTrust) return false;
   if (u.flag && !state.storyFlags.includes(u.flag)) return false;
   if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
-  if (u.afterTalk && !completed.has(u.afterTalk)) return false;
+  if (u.afterTalk && !prerequisiteMet(u.afterTalk, companion, state, completed, depth)) return false;
   if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
   if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
   if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
@@ -3405,6 +3429,7 @@ export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state:
   }
   if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
+  if (!ignoreCostars && talkWaitsForCostar(talk, companion, state)) return false;
   return true;
 }
 
@@ -3806,7 +3831,11 @@ export function generateProactiveReachOut(state: GameState): {
 
   // Authored notes first: the closest band she qualifies for that wasn't sent recently.
   const notes = (REACH_OUTS[chosen.id] ?? []).filter(
-    (n) => n.minAffection <= chosen.affection && (n.minChapter ?? 0) <= state.storyChapterIndex + 1 && !recentTexts.has(n.text.trim())
+    (n) =>
+      n.minAffection <= chosen.affection &&
+      (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
+      !recentTexts.has(n.text.trim()) &&
+      !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
   );
   if (notes.length > 0) {
     const top = notes.sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);

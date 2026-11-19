@@ -24,6 +24,9 @@ import { ZONES } from "../src/data/martial/zones";
 import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { GameState } from "../src/types/game";
+import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { nextAuthoredTalk } from "../src/data/guidedDialogue";
+import { namedCompanions } from "../src/data/companions/costars";
 
 let passed = 0;
 const failures: string[] = [];
@@ -171,7 +174,46 @@ test("an hour of hunting live and eight hours offline stay sane", () => {
   assertFinite(calculateEconomyRates(away), "rates (offline)");
 });
 
+// ----------------------------------------------------------------------------- who's in a scene
+async function costarTests() {
+  await loadCompanionTalks();
+  test("talks never bring in a companion who hasn't joined, and never stall because of one", () => {
+    const base = fresh();
+    for (const self of base.companions.filter((c) => !c.staysInDomain).slice(0, 12)) {
+      // Only this companion has joined; everything else about the story is unlocked.
+      let s: GameState = {
+        ...base,
+        storyChapterIndex: 11,
+        companions: base.companions.map((c) =>
+          c.id === self.id ? { ...c, recruited: true, affection: 100, trust: 100, completedMilestones: ["1", "2", "3", "4", "5"] } : { ...c, recruited: false }
+        ),
+        companionQuests: { [self.id]: 9 },
+      };
+      const done = new Set<string>();
+      for (let i = 0; i < 200; i++) {
+        const comp = s.companions.find((c) => c.id === self.id)!;
+        const t = nextAuthoredTalk(comp, s, done);
+        if (!t) break;
+        const named = namedCompanions(`talk:${t.id}`, t.stages.map((st) => st.narrative).join("\n"), s.companions, [self.id]);
+        const unjoined = named.filter((id) => !s.companions.find((c) => c.id === id)!.staysInDomain);
+        assert.equal(unjoined.length, 0, `${self.id}: talk ${t.id} brings in ${unjoined.join(", ")} before they joined`);
+        done.add(t.id);
+      }
+      // With everyone recruited, the waiting talks become available.
+      s = { ...s, companions: s.companions.map((c) => ({ ...c, recruited: true })) };
+      const comp = s.companions.find((c) => c.id === self.id)!;
+      const waiting = (COMPANION_TALKS[self.id] ?? []).filter((t) => !done.has(t.id) && !t.unlock.pastLife && !t.unlock.pastFlag && !t.unlock.flag && !t.unlock.alignment && !t.unlock.notFlag);
+      if (waiting.length) assert.ok(nextAuthoredTalk(comp, s, done), `${self.id}: waiting talks never open once everyone joins`);
+    }
+  });
+  test("every companion note can be checked for who it names", () => {
+    for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);
+  });
+}
+
 // ----------------------------------------------------------------------------- report
-for (const f of failures) console.log(f);
-console.log(`\n${passed} passed, ${failures.length} failed`);
-process.exit(failures.length ? 1 : 0);
+costarTests().then(() => {
+  for (const f of failures) console.log(f);
+  console.log(`\n${passed} passed, ${failures.length} failed`);
+  process.exit(failures.length ? 1 : 0);
+});

@@ -257,22 +257,22 @@ export const TutorialDiagram: React.FC<{ visualKey: TutorialVisualKey }> = ({ vi
     case "groves":
       return (
         <svg viewBox="0 0 280 54" className="h-12 w-full" aria-hidden="true">
-          <circle cx="42" cy="27" r="14" fill="#e4f2eb" stroke="#1b7a58" strokeWidth="1.6" />
-          <text x="42" y="30" textAnchor="middle" fontSize="8" fill="#145c42" fontWeight="700">Squad</text>
+          <circle cx="36" cy="27" r="15" fill="#fae9ec" stroke="#9e2433" strokeWidth="1.6" />
+          <text x="36" y="30" textAnchor="middle" fontSize="8" fill="#851c29" fontWeight="700">Hunt</text>
 
-          <line x1="94" y1="16" x2="114" y2="36" stroke="#1b7a58" strokeWidth="2.4" strokeLinecap="round" />
-          <line x1="114" y1="16" x2="94" y2="36" stroke="#9e2433" strokeWidth="2.4" strokeLinecap="round" />
-          <text x="104" y="48" textAnchor="middle" fontSize="7" fill="#55555c" fontWeight="600">Auto-Battle</text>
+          <path d="M56 27 L74 27" stroke="#a46a10" strokeWidth="1.5" />
+          <polygon points="74,24 80,27 74,30" fill="#a46a10" />
 
-          <circle cx="164" cy="27" r="14" fill="#fae9ec" stroke="#9e2433" strokeWidth="1.6" />
-          <text x="164" y="30" textAnchor="middle" fontSize="8" fill="#851c29" fontWeight="700">Beast</text>
+          <rect x="84" y="13" width="72" height="28" rx="6" fill="#e4f2eb" stroke="#1b7a58" strokeWidth="1.4" />
+          <text x="120" y="25" textAnchor="middle" fontSize="7.5" fill="#145c42" fontWeight="700">Runs by itself</text>
+          <text x="120" y="35" textAnchor="middle" fontSize="7" fill="#145c42" fontWeight="600">even offline</text>
 
-          <path d="M184 27 L198 27" stroke="#a46a10" strokeWidth="1.5" />
-          <polygon points="198,24 204,27 198,30" fill="#a46a10" />
+          <path d="M160 27 L178 27" stroke="#a46a10" strokeWidth="1.5" />
+          <polygon points="178,24 184,27 178,30" fill="#a46a10" />
 
-          <rect x="208" y="13" width="60" height="28" rx="6" fill="#f6f3ec" stroke="#d8ad4c" strokeWidth="1.4" />
-          <text x="238" y="25" textAnchor="middle" fontSize="7.5" fill="#8a570b" fontWeight="700">Stones</text>
-          <text x="238" y="35" textAnchor="middle" fontSize="7" fill="#145c42" fontWeight="600">Ore &amp; Gear</text>
+          <rect x="188" y="13" width="80" height="28" rx="6" fill="#f6f3ec" stroke="#d8ad4c" strokeWidth="1.4" />
+          <text x="228" y="25" textAnchor="middle" fontSize="7.5" fill="#8a570b" fontWeight="700">Combat XP</text>
+          <text x="228" y="35" textAnchor="middle" fontSize="7" fill="#145c42" fontWeight="600">Materials &amp; Gear</text>
         </svg>
       );
 

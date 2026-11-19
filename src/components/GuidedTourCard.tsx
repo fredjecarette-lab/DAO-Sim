@@ -89,12 +89,12 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
       title: "Recruit a Companion & Battle a Secret Grove",
       storyHint: "“I can set bones afterwards. Just… take someone with you into the groves, Sovereign.”",
       whyItMatters:
-        "Recruited allies fight alongside you in real-time Auto-Battle and unlock personal stories. Groves drop rare forging materials.",
-      actionLabel: "Enter Battle Arena",
+        "Recruited allies fight alongside you and unlock personal stories. The hunting grounds drop the materials your gear is forged from.",
+      actionLabel: "Go hunting",
       sceneUrl: "/src/assets/images/sect_arena_hall_1794843100248.webp",
       done:
         hasRecruited &&
-        ((game.counters?.groves ?? 0) >= 1 || game.conqueredRealms.length >= 1),
+        ((game.counters?.groves ?? 0) >= 1 || (game.martial?.totals?.kills ?? 0) >= 1 || game.conqueredRealms.length >= 1),
       tab: "expeditions",
       subTab: "groves",
     },

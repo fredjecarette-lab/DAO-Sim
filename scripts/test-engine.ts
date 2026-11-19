@@ -31,6 +31,7 @@ import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
+import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -196,6 +197,20 @@ test("romances on load: the bible's pairs win, arc-made pairs stay, a break-up s
   assert.equal(by("fengling").interRomance?.partnerId, "lengshuang");
   assert.equal(by("waner").interRomance ?? undefined, undefined, "a break-up must survive a reload");
   assert.equal(by("qingxue").interRomance?.partnerId, "waner");
+});
+
+test("discovery cards: none during the tutorial, one at a time, each only once", () => {
+  for (const d of DISCOVERIES) d.when(fresh()); // conditions never throw on a new game
+  let s: GameState = { ...fresh(), realmIndex: 2, tutorial: { ...fresh().tutorial, status: "done" } };
+  s = { ...s, companions: s.companions.map((c, i) => (i < 3 ? { ...c, recruited: true } : c)) };
+  assert.equal(nextDiscovery({ ...s, tutorial: { ...s.tutorial, status: "active" } }), null, "not during the tutorial");
+  const first = nextDiscovery(s, 1e12);
+  assert.ok(first, "a card should be ready");
+  s = markDiscoverySeen(s, first!.id, 1e12);
+  assert.equal(nextDiscovery(s, 1e12 + 1000), null, "cooldown between cards");
+  const second = nextDiscovery(s, 1e12 + DISCOVERY_COOLDOWN_MS + 1);
+  assert.ok(second && second.id !== first!.id, "the next card is a different one");
+  assert.equal(markDiscoverySeen(s, first!.id), s, "marking twice changes nothing");
 });
 
 // ----------------------------------------------------------------------------- re-forging

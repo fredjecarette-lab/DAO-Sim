@@ -36,6 +36,8 @@ import { TopBar } from "./components/shell/TopBar";
 import { BottomNav } from "./components/shell/BottomNav";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
+import { DiscoveryCard } from "./components/shell/DiscoveryCard";
+import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
 import { FadeSwitch, InkIcon, Seal } from "./components/ui";
@@ -3273,7 +3275,41 @@ export default function App() {
                   game.inventoryGear.length >= 1) &&
                 game.companions.some((c) => c.recruited) &&
                 ((game.counters?.groves ?? 0) >= 1 ||
+                  (game.martial?.totals?.kills ?? 0) >= 1 ||
                   game.conqueredRealms.length >= 1)));
+
+  // First-time feature cards: one at a time, only when nothing else is open.
+  const [discovery, setDiscovery] = useState<Discovery | null>(null);
+  const latestGame = useRef(game);
+  latestGame.current = game;
+  const somethingOpen =
+    journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
+    guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
+    Boolean(lifeSkillOpen);
+  useEffect(() => {
+    if (discovery || somethingOpen) return;
+    const t = window.setInterval(() => {
+      const d = nextDiscovery(latestGame.current);
+      if (d) setDiscovery(d);
+    }, 4000);
+    return () => window.clearInterval(t);
+  }, [discovery, somethingOpen]);
+  const closeDiscovery = () => {
+    if (discovery) setGame((prev) => markDiscoverySeen(prev, discovery.id));
+    setDiscovery(null);
+  };
+  const followDiscovery = (d: Discovery) => {
+    closeDiscovery();
+    const companionId = d.cta?.companion?.(game);
+    if (companionId) {
+      setJournalOpen(false);
+      setCompanionPageId(companionId);
+      setCompSubTab("roster");
+      setCurrentTab("companions");
+    } else if (d.cta?.tab) {
+      handleActionJump(d.cta.tab, d.cta.sub);
+    }
+  };
 
   const openLatestDispatch = () => {
     const latest = game.pendingDispatches[0];
@@ -3451,6 +3487,7 @@ export default function App() {
           onOpenSettings={() => setSettingsOpen(true)}
         />
       )}
+      <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
       {/* The Abode shows the seclusion itself; skip its slip here. */}
       {storyFlashSlip}
       {combatSlip}

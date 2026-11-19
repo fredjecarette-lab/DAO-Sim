@@ -81,7 +81,6 @@ export const TUTORIAL_REWARD_STONES = 100;
 /** Companion used for the recruit / talk step (arrives at the gate on a fresh save). */
 export const TUTORIAL_COMPANION_ID = "linyue";
 const TUTORIAL_BUILDING_ID = "herb_terrace";
-const TUTORIAL_GROVE_ID = "grove_mist_den";
 const TUTORIAL_RECIPE = FORGE_RECIPES[0];
 
 /** Your Fate Sight: the memory of your first life, ten thousand years ago, speaking in your head. */
@@ -446,21 +445,24 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
   {
     id: "groves",
     kind: "action",
-    chapterLabel: "Scroll XI · Secret Beast Groves",
+    chapterLabel: "Scroll XI · The Hunting Grounds",
     title: "Blood-Test Your Blade",
     speaker: FATE_SIGHT,
     sceneUrl: SCENES.frontier,
     visualKey: "groves",
     storyQuote:
-      "\"Beasts have nested in the outer valleys since Cloudpeak fell. Clear them, take what they hoard, and let your companions fight at your side.\"",
+      "\"Beasts have nested in the bamboo below the ridge since Cloudpeak fell. Hunt them, take what they hoard, and learn what your blade is worth.\"",
     body:
-      "World › Hunt holds fourteen hunting grounds. Pick a creature and the hunt runs in your activity slot (instead of gathering), even offline: it eats your cooked food, trains Blade Arts, Flying Sword or Spellcraft, and drops materials and gear. Guardians are duels that open the next ground. Try the Secret Grove duel below first.",
+      "World › Hunt holds fourteen hunting grounds. Pick a creature and the hunt runs in your activity slot (instead of gathering), even while you're away: it trains Blade Arts, Flying Sword or Spellcraft, eats your cooked food when you're hurt, and drops materials for gear. Start with the first creature of the Bamboo Hollows.",
     nav: { tab: "expeditions", sub: "groves" },
-    targets: [{ id: `grove-hunt-${TUTORIAL_GROVE_ID}`, hint: "Tap Hunt Secret Grove." }],
-    explainIf: (g) => Boolean(g.activeCombat),
-    measure: (g) => g.counters?.groves ?? 0,
-    isDone: (g, base) => Boolean(g.activeCombat) || (g.counters?.groves ?? 0) > base,
-    doneText: "Steel meets claw—your squad fights on in the mist.",
+    targets: [
+      { id: "hunt-start", hint: "Tap Hunt to begin." },
+      { id: "hunt-first", hint: "Tap the first creature." },
+    ],
+    explainIf: (g) => g.activeTask?.kind === "hunt",
+    measure: (g) => g.martial?.totals?.kills ?? 0,
+    isDone: (g, base) => g.activeTask?.kind === "hunt" || (g.martial?.totals?.kills ?? 0) > base,
+    doneText: "The hunt is on. It runs by itself, even while you're away.",
   },
   {
     id: "equip",

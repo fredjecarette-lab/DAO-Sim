@@ -526,7 +526,464 @@ const guwen: CompanionTalk[] = [
   ),
 ];
 
+// =============================================================================================
+// MATRON XUAN JI — Imperial Concubine (domain sovereign; may be wed: wed_xuanji). Tea poured for her, the young
+// ones of the Pavilion, the grove at noon, Song Heng's clan, his lantern, cold tea, the Patriarch's cup,
+// a second spring of her own, the Echo who asked again, and what a spring-keeper leaves.
+// Sets: xuanji_life_you_pour / _brew_lessons (01) · _pavilion_elder / _pavilion_apart (02) ·
+// _song_clan_welcomed / _song_clan_refused (04) · _answered_him (05) · _ask_first (06) ·
+// _years_earned / _years_gifted (08)
+// =============================================================================================
+
+const xuanji: CompanionTalk[] = [
+  life(
+    "xuanji_life01",
+    "Two Cups, Both for Someone",
+    { recruited: false, minMilestones: 5, restHours: 24 },
+    "On her first morning as yours, Xuan Ji woke before you, as she has every morning for two centuries. What changed was who poured.",
+    S(
+      `*Grey dawn. The sound of water being poured wakes you. Xuan Ji is sitting cross-legged on the cushion by the window in nothing but your outer robe, the ribbon of her new rank still tied loosely at her waist, two cups steaming in front of her.* "Mm. Good morning, young man." *Heavy irony on 'young'.* "I've been up since the fifth bell. Habit. Two hundred years of springs that needed opening." *She slides one cup toward the bed.* "There's nothing to open here. I didn't know what to do with my hands, so I made tea."`,
+      o("intimate", "Pull her back into bed, tea and all", "Lift the cups out of her hands, set them aside, and pull her back under the covers.",
+        `*She laughs, low and surprised, as she lands against you.* "The tea will go cold." *You don't answer.* *She settles, slowly, her cheek on your chest, one hand tracing idle circles.* "Mm. Twice in a lifetime I've let tea go cold for you." *A pause.* "I'm starting to suspect it's on purpose."`,
+        "He took the cups out of my hands. Nobody has ever taken anything out of my hands. They take things from them.", { affection: 3 }),
+      o("noble", "Drink it slowly, and tell her it's perfect", "Sit up, take the cup, and drink it slowly. Tell her it's steeped exactly long enough.",
+        `*She watches you drink with frank satisfaction.* "Exactly long enough." *She sips her own.* "Song Heng used to gulp his. Every morning for a hundred and forty years. I never said a word." *A dry glance.* "You'll find I've stopped being that patient."`,
+        "He drinks it properly. I'll never tell him how much that pleases me. He knows anyway.", { trust: 2, affection: 2 }),
+      o("charm", "Note she's wearing your robe, and it suits her", "That's my robe, Matron. It suits you far better than me.",
+        `*She looks down at herself as if she hadn't noticed.* "Is it?" *She draws it a little tighter, which does nothing at all for modesty.* "I took the first one I found. At my age, one isn't particular." *Mm.* "That's a lie. I was very particular. It smells of you."`,
+        "He noticed the robe. Of course he noticed. That was the point of the robe.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*Later, dressed, she sits with the pot between her knees and doesn't pour.* "I want to tell you something, and you mustn't laugh." *She turns the pot a quarter-turn.* "In two hundred and thirty years, no one has ever poured my tea. Not my mother, not my husband, not a single disciple. The spring-keeper pours. That's the custom." *She looks at her hands.* "At the wedding of the Second Spring you poured mine, and I nearly wept in front of the entire Sanctuary."`,
+      o("noble", "Take the pot from her and pour", "Take the pot from her hands, gently, and pour her cup.",
+        `*She watches the stream of tea as if it were something rare.* *When you set the pot down she doesn't drink right away. She holds the cup in both hands and breathes the steam.* "Mm." *Very quietly:* "It's too strong." *She drinks it anyway, every drop.*`,
+        "Too strong. I drank all of it. I'd drink it every morning, too strong, from his hands.", { affection: 3, trust: 2 }),
+      o("charm", "Admit you'll probably ruin it", "I should warn you that my tea will be a disgrace to the Sanctuary.",
+        `"Oh, it will." *Without hesitation.* "You'll scald the leaves and pour too early and fill it to the rim like a peasant." *She smiles into her cup.* "I'm going to enjoy every terrible cup. It's the first thing in two centuries I don't have to get right."`,
+        "He'll ruin my tea. I'll let him. That's love, at my age. Letting a man ruin your tea.", { affection: 3 }),
+      o("villain", "Note customs are only habits with ancestors", "Customs are only habits with good ancestry. You're allowed to break them.",
+        `*She considers that over the rim of her cup.* "Habits with ancestry." *Mm.* "My mother would have slapped you." *A slow, wicked smile.* "I rather want to break several more. Starting with the one about widows sitting quietly at the back."`,
+        "He talks like Song Heng did, when he'd found a flaw in an old array. I'd forgotten how much I liked it.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She sets her cup down, rim exactly aligned with yours.* "Let's settle it, then, since we're breaking customs. Every morning, one of us pours." *She folds her hands in her lap.* "I'm curious which you'll choose. It will tell me a great deal about the next two hundred years."`,
+      o("intimate", "I'll pour. Every morning. Too strong", "I'll pour. Every morning, badly, too strong. You'll drink it.",
+        `*She closes her eyes for a moment.* "Every morning." *When she opens them they're bright.* "Mm. I'll complain about every cup. You're not to take it personally." *She touches your hand.* "You're to take it as a love letter."`,
+        "Every morning, for the rest of it, somebody will pour for me. I'm two hundred and thirty and I'm going to cry over a teapot.", { affection: 4, trust: 1 }, { setFlag: "xuanji_life_you_pour" }),
+      o("noble", "Teach me to brew it properly, then we'll take turns", "Teach me to brew it properly. Then we'll take turns.",
+        `*Her eyebrows rise in delight.* "A student." *She's already reaching for the leaves.* "Lesson one: water should sound like rain on bamboo, not like a hailstorm." *Mm.* "This will take years. You're very old. You'll be a terrible student."`,
+        "He wants to learn. Something of mine, to keep. I'll make him start with the water. Everyone hates starting with the water.", { trust: 3, affection: 1 }, { setFlag: "xuanji_life_brew_lessons" }),
+      o("charm", "Whoever wakes first. I'll start waking first", "Whoever wakes first pours. I'm going to start waking very early.",
+        `*She laughs.* "You'll lose. I've woken at the fifth bell for two centuries." *Mm.* "Very well. A contest." *She leans closer.* "And if you win, young man, I suspect neither of us will be thinking about tea."`,
+        "A contest at dawn. He'll cheat. I'll let him win on the mornings worth losing.", { affection: 3, awe: 1 }, { setFlag: "xuanji_life_you_pour" })
+    )
+  ),
+
+  life(
+    "xuanji_life02",
+    "The Young Ones",
+    { recruited: false, afterTalk: "xuanji_life01", restHours: 30 },
+    "In the Inner Pavilion, the young women had begun calling Xuan Ji 'Auntie'. She decided what she wanted to be to them.",
+    S(
+      `*The Crimson-Jade Inner Pavilion's courtyard. Ye Wan'er lounges on the balustrade, Dugu Xue is sharpening a sword on the edge of the ornamental pond, and someone has left a basket of lotus seeds beside Xuan Ji's cushion with a note: 'For Auntie's joints.'* *Xuan Ji reads the note, folds it, and pours.* "Mm. Sit with me, young man." *Pleasantly:* "I'm going to need a witness."`,
+      o("charm", "Ask who left the basket", "Who do I thank for the thoughtful basket?",
+        `*Ye Wan'er waves languidly from the balustrade.* "Me. I'm devoted to my elders." *Xuan Ji sips.* "Wan'er, darling, I've buried men who were cleverer than you and less rude." *Wan'er, delighted:* "Oh, I like her."`,
+        "The crimson girl wants a fight. I've drunk tea with patriarchs who wanted fights. I win those by finishing the pot.", { affection: 2, awe: 1 }),
+      o("noble", "Tell them she outranks most sect elders", "Remind the courtyard, mildly, that the Matron outranks most sect elders in the provinces.",
+        `*The courtyard goes quiet.* *Xuan Ji sets her cup down with a small click.* "Mm. That was gallant, and quite unnecessary." *Lower, only for you:* "Never defend me in front of them again. It makes me look like I need it." *Then, pouring:* "But thank you."`,
+        "He defended me. I scolded him. Both were correct. He'll learn which one I meant.", { trust: 2, affection: 1 }),
+      o("villain", "Say nothing. Watch how she handles them", "Say nothing. Drink, and watch how she handles them.",
+        `*She notices you watching and seems pleased by it.* *She pours a third cup and holds it out, without looking, toward the pond.* "Dugu Xue. You're sharpening that blade at the wrong angle. Come and drink, and I'll tell you how my husband's guards did it." *After a long, suspicious pause, Dugu Xue comes.*`,
+        "He let me handle it. He wanted to see how. Song Heng used to watch me like that at Alliance banquets.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*Evening, the two of you alone. She's quieter.* "They're not cruel. They're young." *She turns her cup.* "Wan'er will be beautiful for a thousand years. Dugu Xue will be sharp for a thousand. And I am a Nascent Soul spring-keeper of two hundred and thirty, who has perhaps two hundred left, if I'm careful and nothing falls on me." *Mm.* "I'm not jealous of their faces, young man. I'm jealous of their time with you."`,
+      o("intimate", "Tell her you'll find her more time", "Then I'll find you more time. That's a promise, not a comfort.",
+        `*She looks at you for a long moment.* "A promise." *Mm.* "Song Heng promised me things too. He kept most of them." *She sets her cup down.* "I won't hold you to it. I'll just watch, the way I watch tea steep. It'll tell me when it's ready."`,
+        "He promised me years. Men don't promise widows years. I'm going to let myself hope. Slowly.", { affection: 3, trust: 2 }),
+      o("noble", "Two hundred years of you outweighs a thousand", "Two hundred years of you outweighs a thousand of anyone else.",
+        `*She laughs softly.* "That's a young man's arithmetic." *But she leans against your shoulder.* "I'll accept it. I've had very little flattery that was also arithmetic."`,
+        "Bad arithmetic. Lovely arithmetic. I'm too old to argue with either.", { affection: 2, trust: 1 }),
+      o("charm", "Point out she's already outlasted three rivals", "You've buried three rivals and two generations of friends. I'd bet on you over Wan'er.",
+        `*She chokes on her tea.* "Young man." *She wipes her lips, eyes dancing.* "That's the most morbid compliment I've ever received." *Mm.* "It's also true. I'm very durable. I intend to dance at that crimson girl's thousandth birthday."`,
+        "He bet on me against the young ones. Morbid. Correct. I'll dance at all their birthdays.", { affection: 3 })
+    ),
+    S(
+      `*She pours the last of the pot.* "Liu Qing came to me this afternoon. And Su Tang, separately. They say the Pavilion needs someone to settle quarrels before they reach you. Someone who's seen every quarrel twice." *She lifts her eyes.* "They want an elder. A matron, in fact as well as name." *Mm.* "Or I could keep my springs and my distance and let them sort themselves out. What would you like your old scandal to be, in your own house?"`,
+      o("noble", "Their elder. They need someone who pours first", "Be their elder. The Pavilion needs someone who pours tea before anyone draws a sword.",
+        `*She nods slowly.* "Tea before swords." *She looks out at the dark courtyard.* "Very well. Every tenth day, the Pavilion drinks with me, and quarrels are settled before the second cup." *Dry:* "Wan'er will be first. She'll enjoy it far too much."`,
+        "Matron of his house. Two hundred years of training for exactly this, and I thought I was retiring.", { trust: 3, affection: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
+      o("villain", "Their elder—and you'll know every secret first", "Take it. Every quarrel crosses your teapot first, and every secret with it.",
+        `*Her smile is very slow.* "Every secret." *Mm.* "You want an old woman's ears in your own house." *She considers.* "I've been the Alliance's medicine chest and its confessor for two centuries. They told me everything over tea." *She pours.* "They'll tell me everything here, too. I'll tell you what you need."`,
+        "He wants my teapot as a listening post. It always was one. Nobody's ever been honest enough to say so.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
+      o("intimate", "Keep your distance. Be mine, not theirs", "Keep your springs and your distance. You've raised enough children. Be mine.",
+        `*She's quiet for a long time.* "Mine." *She says it as if tasting a new tea.* "I've never been anyone's but the springs'." *She sets the pot down.* "Very well. Let them squabble. I'll sit at the back, as widows do." *Mm.* "Only I'll be sitting in your lap."`,
+        "Let them sort themselves out. For once, I'm not anyone's elder. I'm just his.", { affection: 4 }, { setFlag: "xuanji_life_pavilion_apart" })
+    )
+  ),
+
+  life(
+    "xuanji_life03",
+    "The Grove at Noon",
+    { recruited: false, afterTalk: "xuanji_life02", restHours: 36 },
+    "Xuan Ji took you walking in Song Heng's grove at noon, on a path only the bamboo knew. The Sanctuary had a new scandal by supper.",
+    S(
+      `*Noon, the Emerald Bamboo Sanctuary. Xuan Ji meets you at the edge of the great grove in a light summer robe of pale green, hair pinned with a single lotus pin, carrying nothing at all, not even tea.* "Walk with me, young man." *She takes your arm.* "My husband planted these groves as arrays. Walk the right path and the bamboo hides you." *Mm.* "I've never once walked it for my own purposes. I thought it was time."`,
+      o("charm", "Ask what purposes she has in mind", "And what purposes would those be, Matron?",
+        `*She doesn't look at you.* "Oh, botanical ones." *She steers you off the main path, left, then left again, then sharply right where there's no path at all.* "There's a rare moss in the heart of the grove. I'd like you to admire it." *Her hand slides from your arm to your wrist.* "At length."`,
+        "Botanical. I said it with a straight face. Two hundred years of practice for this moment.", { affection: 3 }),
+      o("noble", "Ask if it's hard, walking his paths", "Is it hard, walking paths he made?",
+        `*She stops under a stand of old bamboo and puts her palm flat against a stalk.* "It was. For three years." *Mm.* "Then I read his letter. Live loudly." *She looks at you, and her eyes are clear.* "He made these paths to hide the people he loved. I think he'd be very amused to know how I'm using them."`,
+        "He asked if it hurt. It did. It doesn't, now. I needed to say so out loud, in the grove, to him.", { trust: 3, affection: 1 }),
+      o("villain", "Note the bamboo hides you from Heaven too", "If this grove hides people from eyes, does it hide them from Heaven's?",
+        `*She pauses, intrigued.* "From the Script?" *Mm.* "Song Heng thought so. He walked here when he was reading his line." *She tightens her hand on your arm.* "Then today, young man, nothing up there is writing a word about us. Only the bamboo is watching. And the bamboo doesn't gossip."`,
+        "He thought of Heaven. Of course he did. An hour off the page, with him. That's the most private thing I own.", { awe: 2, affection: 2 })
+    ),
+    S(
+      `*The heart of the grove: a small clearing of soft moss, sunlight falling green through ten thousand leaves, the sound of the world gone. Xuan Ji sits down on the moss and pulls off her slippers.* "There's no moss," *she admits.* "There's never been moss." *She unpins the lotus from her hair, and it comes down in a dark river over her shoulders.* "Two hundred years, I was the most respectable woman in the Sanctuary. I'd like to know what the other thing feels like." *She looks up at you.* "In daylight."`,
+      o("intimate", "Kneel and kiss her, slowly", "Kneel on the moss in front of her and kiss her, as slowly as she taught you.",
+        `*She makes a soft, approving sound against your mouth.* "Mm. You were listening." *Her fingers find your collar.* "Slower." *A pause.* "…No. Faster. I've changed my mind. I'm allowed."`,
+        "He remembered how I like it. Then I changed my mind. He followed. Every scandal should have a man who follows.", { affection: 3 }),
+      o("charm", "Ask if anyone might take the wrong path", "And if some apprentice takes the wrong path and walks in on us?",
+        `"Then they'll walk in circles until supper." *Serene.* "That's what the arrays are for." *She tugs your sash.* "Though Yao Ling knows every path. If a barefoot fairy appears, you're to say we were discussing moss."`,
+        "He worried about being seen. He wanted to be talked out of it. I talked him out of it.", { affection: 2, awe: 1 }),
+      o("villain", "Tell her you want the whole Sanctuary to know", "Let them find out. I want every auntie in the Sanctuary to know.",
+        `*Her eyes widen, then gleam.* "You want a scandal." *She laughs, low and pleased.* "Mm. So do I. Very well." *She slides her robe off one shoulder.* "Then we shan't hurry back. And I'll come home with moss in my hair."`,
+        "He wants them to know. So do I. Two centuries of whispers about me, and finally I'll have earned one.", { affection: 2, awe: 2, corruption: 1 })
+    ),
+    S(
+      `*The robe is somewhere in the moss. Sunlight dapples her bare shoulders, and the bamboo leans in close, hushing everything.* *She pulls you down with her, two hundred and thirty years of patience coming apart all at once.* "Tell me something, young man," *she breathes.* "Quickly. Before I stop being able to listen."`,
+      fade("intimate", "'You're the first thing I've kept for myself.'", "You're the first thing you've ever kept for yourself. Keep me.",
+        `*Her breath catches.* "Keeping you," *she whispers.* "All of you. Every hour of it." *Her hands slide into your hair, and the grove closes its green walls around you both.*`,
+        "Kept. In daylight. In his grove. I didn't think about anyone else for an hour. That's the scandal.", { affection: 4, trust: 1 }),
+      fade("charm", "'There really is no moss. I checked.'", "I've looked thoroughly. There really is no moss.",
+        `*She laughs, helpless and bright, the laugh the Sanctuary will be gossiping about by supper.* "Then keep looking," *she murmurs, and pulls you down into the green, and the bamboo whispers and hides you both.*`,
+        "I laughed. Out loud, in the grove. They'll have heard it at the spring gate. Good.", { affection: 3, awe: 1 }),
+      fade("villain", "'Live loudly. Starting here.'", "Live loudly, Matron. Starting here.",
+        `*Something fierce comes into her face.* "Loudly," *she agrees,* *and she isn't quiet, not for a long time, and the bamboo, which keeps every secret, keeps none of that one.*`,
+        "Loudly. He held me to the letter. I held nothing back. The aunties will need smelling salts.", { affection: 3, corruption: 1 })
+    )
+  ),
+
+  life(
+    "xuanji_life04",
+    "The Song Clan Comes Calling",
+    { recruited: false, afterTalk: "xuanji_life03", restHours: 40 },
+    "Song Heng's younger brother came to the Sunken Spring to reclaim his family's groves, and to tell his brother's widow what he thought of her new husband.",
+    S(
+      `*The Sunken Spring Pavilion. A grey-bearded man in old-fashioned formation-master robes kneels stiffly before Xuan Ji, flanked by six Song nephews. She has poured him tea. He hasn't touched it.* "Song Ji," *she murmurs to you.* "Song Heng's younger brother. He didn't come to the execution. He didn't come to the funeral." *Mm.* "He's come now."`,
+      o("noble", "Bow to him as her late husband's kin", "Bow to Song Ji as family, the courteous way.",
+        `*Song Ji's eyes flick to you, startled, then away.* "The villain of Cloudpeak bows nicely," *he says stiffly.* *Xuan Ji sips.* "He does everything nicely, brother-in-law. It's very irritating. Drink your tea."`,
+        "He bowed to the man who didn't come. I couldn't have. He did it for me.", { trust: 2, affection: 1 }),
+      o("villain", "Stand behind her chair and say nothing", "Stand behind her chair, hand on its back, and let your silence speak.",
+        `*The nephews shift uneasily. Song Ji's hand tightens on his knee.* *Xuan Ji doesn't look round, but she leans back very slightly, until her shoulder touches your hand.* "Mm. You were saying, brother-in-law?"`,
+        "He stood behind me like a wall. Song Ji noticed. The nephews noticed. I enjoyed being noticed.", { awe: 2, affection: 1 }),
+      o("charm", "Ask whether he'll be staying for lunch", "Will the Song clan be staying for lunch? I'm told the Matron's peaches are excellent.",
+        `*A nephew snorts and is elbowed.* *Song Ji turns red.* *Xuan Ji's mouth twitches.* "They might stay, young man. They haven't said what they came for yet." *She looks at Song Ji.* "Have you?"`,
+        "He made a nephew laugh. The ice cracked. Song Ji hated it. I loved it.", { affection: 2, awe: 1 })
+    ),
+    S(
+      `*Song Ji finally speaks.* "The groves are Song arrays. Planted by a Song." *His voice is stiff with rehearsal.* "And my brother's widow has married the man the whole Alliance calls a demon. Within three years." *His voice cracks.* "The groves should come home to the clan. You've no right to them anymore, sister-in-law. You've forgotten him."`,
+      o("noble", "She cleared his name. You didn't come", "She cleared his name before the Alliance, in public. You didn't come to his funeral.",
+        `*Song Ji goes white.* *Xuan Ji sets her cup down very gently.* "That's enough, young man." *But she doesn't sound angry.* *She looks at Song Ji.* "He's right, Ji. You didn't come. I stood at the spring gate alone." *Quietly:* "I know why. You were afraid. So was I. I stood anyway."`,
+        "He said it so I didn't have to. Then I said it anyway. Better from my mouth. He knew that.", { trust: 3, affection: 1 }, { req: { flag: "song_heng_cleared" } }),
+      o("intimate", "Let her answer. Hold her hand under the table", "Say nothing. Find her hand beneath the low table, and hold it.",
+        `*Her fingers close on yours, hard.* *Then she speaks, very evenly.* "I loved your brother for a hundred and forty years, Ji. He told me, in a letter you've never read, to live loudly." *She lifts her chin.* "I'm doing what my husband asked. You're doing what you think he'd want. Only one of us has his handwriting."`,
+        "He held my hand. I said everything. I didn't shake until afterwards.", { affection: 3, trust: 2 }),
+      o("villain", "Remind him whose arrays protect the groves now", "The groves are warded by Xiu Yin's flute and Cloudpeak's banners now. Ask who'd protect them under you.",
+        `*Song Ji's jaw works.* "The Alliance would—" *He stops. He hears it.* *Xuan Ji pours him a fresh cup.* "The Alliance executed your brother, Ji. Mm. Drink. You've had a long road and a bad argument."`,
+        "He frightened Ji with the truth. I poured the tea to soften it. We work well, he and I.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*Song Ji has finally drunk his tea. He stares at the empty cup.* "Show me the letter." *Xuan Ji takes it from her sleeve and hands it to him. He reads it three times. His shoulders shake.* *When he's composed himself, Xuan Ji looks at you.* "The groves, young man. I could give the clan the eastern groves, where Song Heng was born. Or I could tell them to go home, and keep every stalk his hands planted." *Mm.* "I've given things away all my life. You know that better than anyone."`,
+      o("noble", "Share them. Let his blood tend his groves too", "Give the clan the eastern grove, with Xiu Yin to teach them his paths. He'd want both families there.",
+        `*Song Ji looks up, stunned.* *Xuan Ji nods slowly.* "The eastern grove. And Xiu Yin will teach the nephews his paths, and they'll learn them properly, not the way you did, Ji." *She smiles, a little.* "Come for the Lantern Festival. Bring wine. He always drank too much of yours."`,
+        "Shared. Not given away—shared. There's a difference. He taught me the difference with the Spring Heart.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" }),
+      o("intimate", "Keep them. Every stalk. You've given enough", "Keep them. Every stalk. You've given away enough in two hundred years.",
+        `*She closes her eyes for a moment.* "Every stalk." *She turns to Song Ji.* "The groves stay, Ji. You may walk them whenever you like. You may not have them." *Song Ji stands, bows stiffly, and leaves.* *At the door he pauses.* "…He'd have said the same," *he mutters, and goes.*`,
+        "Kept them. I didn't apologise. I didn't explain. I just said no, to family. That's the hardest no there is.", { affection: 3, trust: 1 }, { setFlag: "xuanji_life_song_clan_refused" }),
+      o("villain", "Lease them—at a Song clan's price", "Lease them the eastern grove. At a fair price, paid in Song formation-masters for Cloudpeak.",
+        `*Song Ji opens his mouth to protest. Xuan Ji raises one finger, and he closes it.* "Three formation-masters a generation," *she says pleasantly,* "to work under Xiu Yin at Cloudpeak. In exchange, the eastern grove." *Mm.* "Your clan gets its roots back. My husband's art gets a future. And you, Ji, get to visit his widow's new husband every year." *She smiles.* "Drink to it."`,
+        "A lease. With interest. He taught me to give with strings. I'm finding I like strings.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" })
+    )
+  ),
+
+  life(
+    "xuanji_life05",
+    "A Light That Drew",
+    { recruited: false, afterTalk: "xuanji_life04", restHours: 36, minChapter: 8 },
+    "After the eclipse, Xiu Yin told her grandmother what was in the ghost bride's lantern. Xuan Ji came to you that night with two cups and no tea.",
+    S(
+      `*Midnight. Xuan Ji sits at the spring's edge with two empty cups and no pot. You've never seen her without tea.* "Xiu Yin came to me." *Her voice is perfectly calm.* "She told me there was a light in the ghost bride's lantern that drew. Arrays, in the dark. Correcting other people's lines." *Mm.* "For three years, while I couldn't open his letter, he was in a lantern in the Velvet Abyss, drawing." *She turns one empty cup in her hands.* "I don't know what to pour, young man."`,
+      o("intimate", "Sit beside her. Fill both cups with spring water", "Sit beside her, dip both cups into the warm spring, and hand her one.",
+        `*She stares at the water in the cup.* "Spring water." *A long breath.* "That's what we gave guests who came to us grieving. No leaves. Nothing to taste. Just warmth." *She drinks.* "I'd forgotten I taught you that."`,
+        "He gave me grief-water. My own custom, from his hands. I'll be able to talk now.", { affection: 3, trust: 2 }),
+      o("noble", "Tell her what you saw in the Abyss", "Tell her plainly what you saw in the Velvet Abyss: the lantern, the lights, the one that drew.",
+        `*She listens without interrupting, as she listens to petitioners.* *When you finish, she nods slowly.* "Correcting Mu Qingyang's array. Even then." *Mm.* "He never could leave a line alone." *Her voice catches on the last word, very slightly.*`,
+        "He told me everything, plainly. I needed plain. Xiu Yin couldn't, poor child. She cried the whole time.", { trust: 3 }),
+      o("charm", "Say he was probably critiquing the lantern's wards", "If I know your husband, he spent three years critiquing the lantern's wards.",
+        `*A startled laugh breaks out of her, wet at the edges.* "Oh, he would." *She wipes her eyes.* "'Shoddy work, my dear. Four hundred years and they never closed the eastern node.'" *Mm.* "I can hear him."`,
+        "He made me laugh about my husband's ghost. I haven't been able to laugh about Song Heng since the gate.", { affection: 3 })
+    ),
+    S(
+      `*She's quiet for a long time.* "Here's what I can't settle." *She sets the cup down.* "I've married again. I took a lover in his grove at noon. I've been living loudly, as he asked." *Her hands tighten.* "And all the while, he was there. Awake, in a fashion. Perhaps watching." *Mm.* "I don't feel guilty, young man. I feel—caught. As if I've been reading a letter over someone's shoulder, and they turned round."`,
+      o("noble", "He told you to live loudly. He meant it", "He wrote 'live loudly' knowing he'd be watching from somewhere. He meant every word.",
+        `*She looks at the dark water.* "Knowing." *Mm.* "He read one line of the Script. Perhaps he read the line after it too, and didn't tell me." *A slow breath.* "That would be like him. To give me permission in advance, so I'd never have to ask."`,
+        "Permission in advance. Song Heng, you sly old array-drawer. Of course you did.", { trust: 3, affection: 1 }),
+      o("intimate", "Ask if she'd rather I stepped back, for a time", "If you need time with his memory, alone, I'll give it. Say the word.",
+        `*She turns and looks at you, startled.* "Step back." *Mm.* "Two hundred years, every man I knew would have demanded I choose." *She takes your face in her hands.* "No. Stay exactly where you are. I'm learning to hold two things at once. I'll need something to hold."`,
+        "He offered to step back. That's why I'll never need him to. Stay, young man. Stay.", { affection: 4 }),
+      o("villain", "The Script used his soul. That's the insult", "Don't feel caught. Feel angry. The Script put your husband in a jar and used him as ink.",
+        `*Something hard moves under her calm.* "Used him." *She sets the cup down with a click.* "Yes." *Mm.* "I've been sad about Song Heng for three years. I've never once let myself be angry." *She looks up at the sky.* "I find I'm very angry."`,
+        "Angry. At last. Two hundred years of pouring tea for the people who wrote my life. No more.", { awe: 2, corruption: 1 })
+    ),
+    S(
+      `*She takes a sheet of paper from her sleeve, and a brush, and sets them on the stone between you.* "He wrote me one letter. I'd like to write him one back." *Mm.* "I don't know where it would go. Xiu Yin tells me the lantern's lights went where you sent them." *She looks at you.* "Help me with the first line. I've never written to the dead. Only to the living, about the dead."`,
+      o("noble", "'I opened it. I'm living loudly.'", "Start with: 'I opened it. I'm living loudly. Thank you.'",
+        `*She writes it, steady.* *Then she keeps writing for a long time, filling the page in her elegant hand, and when she's done she doesn't show you. She folds it, lays it on the warm water, and lets the spring carry it toward the grove.* "Mm." *She leans her head on your shoulder.* "There. Now he knows."`,
+        "Answered. Three years late. Carried by our spring into his grove. He'll find it. He always found things.", { trust: 3, affection: 2 }, { setFlag: "xuanji_life_answered_him" }),
+      o("charm", "'Your eastern node is still open.'", "Start with: 'Your eastern node is still open. You'll have to come back and close it.'",
+        `*She laughs, and the laugh breaks into tears halfway, and she writes it anyway, word for word.* *Then:* 'I married a man older than you. He pours terrible tea. You'd like him.' *She folds it into a little boat and sets it on the spring.* "Mm. That one he'll laugh at."`,
+        "A letter that made me laugh and cry. That's the only kind he ever wrote me. Now I've written one back.", { affection: 3, trust: 1 }, { setFlag: "xuanji_life_answered_him" }),
+      o("intimate", "Tell her to write it alone. You'll wait", "Some letters shouldn't have a second hand on them. Write it alone. I'll wait.",
+        `*She looks at you for a long moment, then nods.* *You go and sit at the far side of the spring. For an hour she writes, and stops, and writes. Then she burns the letter in the lantern on the stone and watches the smoke go up toward the grove.* *When she comes back to you, she's smiling.* "Mm. That was a private matter between husbands."`,
+        "He let me write to Song Heng alone. Then he waited, like a husband. Both of them, husbands. I'm a very lucky old woman.", { affection: 3, trust: 2 }, { setFlag: "xuanji_life_answered_him" })
+    )
+  ),
+
+  life(
+    "xuanji_life06",
+    "Cold Tea",
+    { recruited: false, afterTalk: "xuanji_life05", restHours: 30, minChapter: 9 },
+    "You drew water from the Spring Heart for the Citadel campaign without asking her. Xuan Ji served you cold tea, which in the Sanctuary is a declaration of war.",
+    S(
+      `*You return from the stair to the Upper Realm to find her spring arranged exactly as always: two cups, cushions, the pot. She pours for you with perfect grace.* *The tea is stone cold.* *Xuan Ji sips her own—which steams—and says pleasantly,* "Welcome home, young man. You look tired. Drink."`,
+      o("noble", "Drink it. All of it. Then ask what you did", "Drink the cold tea to the last drop, set the cup down, and ask what you did.",
+        `*She watches you drink it, every drop, without expression.* "Mm. You drank it." *She sets her cup down.* "Most men in the Sanctuary would have thrown it." *Her voice stays soft.* "You drew from the Spring Heart. Nine cartloads, for the Citadel campaign. Lu told me. You didn't."`,
+        "He drank the insult. All of it. I'm still angry. I'm less angry. Annoying.", { trust: 2 }),
+      o("villain", "Push the cup back across the table", "Push the cup back across the table, untouched.",
+        `*She looks at the cup, then at you.* "Mm." *She doesn't move it.* "Nine cartloads from the Spring Heart. For a war in the clouds. Taken while I was asleep." *Her voice is perfectly pleasant.* "The Spring Heart I refused a hero. The one I kept, for the first time in my life. You drew it like well water."`,
+        "He pushed it back. Fine. I'd rather have the fight than the silence. I've had enough silence for a husband.", { awe: 1, affection: -1 }),
+      o("charm", "Ask if the cold tea is a new Sanctuary delicacy", "Is cold tea some new delicacy in the Sanctuary?",
+        `"Very old, actually." *Not a flicker.* "We serve it to people who've robbed us." *She sips her hot tea.* "Usually tax collectors. Occasionally the Alliance." *Mm.* "Never, until today, a husband."`,
+        "He joked. I didn't laugh. That's the first time I haven't. He noticed.", { affection: -1, awe: 1 })
+    ),
+    S(
+      `*She sets her cup down and, for the first time since you've known her, doesn't pour another.* "I know why you did it. The Citadel campaign. The wounded. Gu Wen needed the water for his field kits. You were right to take it." *Her hands are folded very tightly in her lap.* "That's not what I'm angry about, young man. I've been the one who gives for two hundred years. I learned to say no. And then you didn't ask." *Mm.* "You made me give again without the chance to say yes."`,
+      o("noble", "Apologise. You should have asked", "You're right. I should have asked. I'm sorry, Ji.",
+        `*She closes her eyes at the name.* "Ji." *Mm.* "You've never called me that." *A long breath.* "I'd have said yes, you know. I'd have said yes in a heartbeat. That's what makes it so maddening." *She opens her eyes.* "Thank you for saying sorry plainly. Song Heng never managed it without a poem."`,
+        "He said sorry and my name in the same breath. Everything I was holding went out of my hands.", { trust: 3, affection: 2 }),
+      o("villain", "A Sovereign at war doesn't wait for leave", "There was a war, Matron. A Sovereign doesn't wait at the spring gate for permission.",
+        `*She nods slowly.* "No. He doesn't." *She stands, and smooths her robe.* "And a spring-keeper doesn't stay married to a man who takes from her springs like a tax collector." *She doesn't leave. She stands there.* *Very quietly:* "That's not true. I would. That's what frightens me."`,
+        "I threatened to leave. I couldn't even finish the threat. He'll know that. I hate that he'll know.", { awe: 1, affection: -1, trust: -1 }),
+      o("intimate", "Take her hands and unfold them", "Reach across, take her tightly folded hands, and gently unfold them.",
+        `*She lets you, finger by finger.* "Mm." *Her palms are marked where her nails dug in.* "Two hundred years I've kept my hands folded in my lap at every grievance." *She looks at the marks.* "I'm out of practice at being angry with someone I love. I've only ever been angry at people I didn't."`,
+        "He unfolded my hands. Saw the marks. Didn't say anything about them. Just held them.", { affection: 3, trust: 1 })
+    ),
+    S(
+      `*She looks at the pot between you, then at you.* "So. How do we make this up, young man?" *A faint, dangerous glint returns to her eyes.* "In the Sanctuary, a quarrel ends when someone pours the other a fresh, hot cup. But I'm told there are other customs elsewhere." *Mm.* "I'm curious which kind you'll choose."`,
+      o("noble", "Swear to ask her first. Always", "Pour her a fresh, hot cup, and swear: the Spring Heart is yours, and I ask first. Always.",
+        `*She takes the cup in both hands.* "Always." *She drinks.* "Mm. Too strong." *She drinks again.* "Very well. The quarrel's over." *She sets the cup down.* "And so you know, young man: if you'd asked, I'd have given you twenty cartloads."`,
+        "Ask first. Always. He swore it over tea. In the Sanctuary that's binding until the springs run dry.", { trust: 3, affection: 2 }, { setFlag: "xuanji_life_ask_first" }),
+      fade("intimate", "Make it up the other way. In the spring", "Skip the tea. Take her hand and lead her down into the warm spring, robes and all.",
+        `*She gasps as the water takes the hem of her robe.* "Young man—" *You kiss her, and she stops arguing.* *Later, against your shoulder, voice low and unsteady:* "Mm. That's a custom from elsewhere, is it." *Her fingers tighten in your wet collar.* "Ask first next time." *A breath.* "Not about this."`,
+        "Made up in the spring. Wet silk and too much steam. I'll still make him swear tomorrow. Tonight he's forgiven.", { affection: 4 }, { setFlag: "xuanji_life_ask_first" }),
+      o("charm", "Serve her a cup of cold tea, very solemnly", "Pour her a cup of cold tea, with great ceremony. Now we're even.",
+        `*She stares at the cup.* *Then she laughs, outraged, helpless.* "You impossible man." *She drinks it, every drop, eyes on yours.* "Mm. Even." *She sets it down.* "The Spring Heart is mine. You ask. And if you ever serve me cold tea again, you'll sleep in Gu Wen's clinic."`,
+        "He served me cold tea back. I laughed. War over. He'll ask next time. I'll make sure.", { affection: 3, awe: 1 }, { setFlag: "xuanji_life_ask_first" })
+    )
+  ),
+
+  life(
+    "xuanji_life07",
+    "The Patriarch's Cup",
+    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 9 },
+    "Xuan Ji asked to meet Patriarch Cang, whose seal was on her husband's verdict. She brought her own teapot to the Citadel.",
+    S(
+      `*The Upper Citadel, after the hall of stopped clocks. Xuan Ji has come up the thousand steps in her emerald robe with her own teapot wrapped in silk under one arm, refusing every offer to carry it.* "Mm. I'd like to see him, young man. The Patriarch." *Her voice is mild.* "Judge Pei confessed it. Song Heng's verdict was written before the trial, on paper with the Upper Tribunal's seal." *She shifts the teapot.* "I've never served tea to the man who killed my husband. I'd like to."`,
+      o("noble", "Ask what she wants from him", "What do you want from him, Ji? An apology? A reason?",
+        `*She considers it on the next step.* "Not an apology. Apologies are cheap above the clouds." *Mm.* "I want to watch him drink. People tell the truth over my tea. I want to see what his truth looks like."`,
+        "He asked what I wanted. I didn't know until I said it. Watch him drink.", { trust: 3 }),
+      o("villain", "Offer to poison the tea for her", "If you want, the tea can be the last thing he ever drinks.",
+        `*She stops on the stair and looks at you with real affection.* "That's very sweet, young man." *She walks on.* "No. My tea is for the living. I've never poisoned a cup in my life, and I won't start with a man who'd enjoy the drama." *A beat.* "But I'm touched you offered."`,
+        "He offered to poison the Patriarch for me. Romantic. Absurd. I almost said yes.", { affection: 2, awe: 2 }),
+      o("charm", "Offer to carry the teapot. Again", "Let me carry the teapot. I'm told I'm very reliable.",
+        `"You'll swing it." *She keeps hold.* "You walk like a man who's about to fight someone." *Mm.* "I've carried this pot to every hard conversation of my life, young man. Funerals, tribunals, Alliance banquets." *She pats it.* "It's never been to Heaven. It deserves the view."`,
+        "He wanted to carry my pot. Nobody carries my pot. He'll learn. He never does.", { affection: 3 })
+    ),
+    S(
+      `*Whatever has become of Patriarch Cang—forgiven, devoured, or kept on a leash—he is still able to sit at a table. Xuan Ji sits across from him, unwraps her pot, and pours. He looks at the tea for a long time.* *She says, pleasantly,* "Bamboo Sanctuary leaf. My husband's favourite. Song Heng. You signed his death on paper before his trial." *Cang's hand trembles. He drinks.* "I signed ten thousand of those," *he says.* "I don't remember his."`,
+      o("noble", "Tell Cang her husband's name, slowly", "Tell him the name again, slowly, so he'll remember this one.",
+        `*Cang looks at you, then at her.* "Song Heng," *he repeats.* "Bamboo Formation Patriarch." *Xuan Ji nods.* "He read one line of your Script. You killed him for it." *Mm.* "Now you'll remember. That's all I came for."`,
+        "One name out of ten thousand. He'll carry it now. That's the only weight I could add.", { trust: 2, affection: 2 }),
+      o("villain", "Remind Cang what he is now", "Remind him, quietly, what he is now, and whose mercy he lives on.",
+        `*Cang's eyes go to the floor.* *Xuan Ji watches him, unmoved.* "Mm. You live at my husband's pleasure, Patriarch." *She pours him a second cup.* "Drink it. All of it. Then I'll decide whether you're worth a third."`,
+        "He showed me the leash. I didn't pull it. I poured. That was crueller.", { awe: 3, corruption: 1 }),
+      o("intimate", "Hold her hand under the table, again", "Find her hand under the Patriarch's table and hold it, like at the Song clan's visit.",
+        `*Her fingers grip yours, hard and steady.* *She keeps her voice mild.* "Ten thousand." *Mm.* "Then I'll tell you about one of them, Patriarch. So you know what you signed away." *And she does: Song Heng gulping tea, Song Heng and his arrays, a hundred and forty years. Cang listens to all of it.*`,
+        "I told the Patriarch about my husband for an hour while holding my husband's hand. Both of them. It was right.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*On the Citadel wall afterwards, with the clouds far below.* "He wept, at the end," *she says.* "Did you see? I told him about the morning tea, and he wept." *She rewraps her teapot carefully.* "I thought I'd feel avenged. I feel—finished. Like a long steep." *Mm.* "What should I have felt, young man?"`,
+      o("noble", "Finished is the best thing to feel", "Finished is the best thing anyone can feel after something like that.",
+        `*She nods slowly.* "Finished." *She tucks the pot under her arm.* "Then I'll go home and pour the first cup of the rest of my life." *Mm.* "You'll pour it, actually. That's the arrangement."`,
+        "Finished. Not avenged. Better than avenged. I can go home light.", { trust: 3, affection: 1 }, { req: { flag: "cang_released" } }),
+      o("villain", "Feel what you like. He'll feel worse, for longer", "Feel what you like. He'll feel worse, for far longer.",
+        `*She looks down at the clouds.* "For far longer." *Mm.* "You took his years back from him." *A pause.* "Song Heng would say that's not justice, that's accounting." *She smiles faintly.* "I'm a spring-keeper. I've always liked a good ledger."`,
+        "Accounting. He did the accounts. I poured. Between us, it balanced.", { awe: 2 }, { req: { flag: "cang_devoured" } }),
+      o("charm", "He'll be pouring your tea in the Citadel forever", "The Tribunal answers to me now. He'll pour your tea every time you visit.",
+        `*She considers that with great interest.* "The Patriarch of the Upper Tribunal, pouring my tea." *Mm.* "He'll pour too early. They always do, up here." *She takes your arm.* "Very well. I'll visit often. I'll complain every time."`,
+        "Cang pours my tea now. That's a scandal even the Sanctuary aunties couldn't invent.", { affection: 2, awe: 1 }, { req: { flag: "cang_kept" } }),
+      o("intimate", "Feel whatever's true. I'll stand here", "Feel whatever is true. I'll stand here as long as it takes.",
+        `*She leans against you on the wall.* *It takes a long time. The clouds move, and the light changes, and she says nothing, and then she says,* "Mm. There. That's gone now." *She straightens.* "Thank you for not telling me what it was."`,
+        "He waited while I felt it. He never named it. Neither will I.", { affection: 3, trust: 1 }),
+      o("noble", "Avenged isn't a feeling. It's a full cup", "Avenged isn't a feeling, Ji. It's just a cup, finally full.",
+        `*She smiles slowly.* "A full cup." *Mm.* "Young man, you've been listening to my metaphors for too long." *She takes your arm.* "Take me home. I'm tired of Heaven. The tea's terrible."`,
+        "He's speaking tea now. I've ruined him. Good.", { affection: 2, trust: 1 })
+    )
+  ),
+
+  life(
+    "xuanji_life08",
+    "A Second Spring of Her Own",
+    { recruited: false, afterTalk: "xuanji_life07", restHours: 48 },
+    "Xuan Ji asked for something she has never asked for in two hundred and thirty years: more of them. Then she came out of seclusion to collect.",
+    S(
+      `*The spring at dusk. Xuan Ji has a cultivation manual open on her knees, very old, the pages soft with her mother's handwriting.* "Mm. Young man. I'd like to ask you for something." *She closes it.* "Every spring-keeper of my line has died at around four hundred. Nascent Soul, never further. It was considered unseemly to want more." *She looks up.* "I want more. I want to see the Soul Transformation realm. I want years. For me. Not for the springs."`,
+      o("noble", "Then take them. What do you need?", "Then you'll have them. Tell me what you need, and it's yours.",
+        `*She lets out a breath.* "Seclusion. Forty-nine days. The Spring Heart's water, the deep chamber, and nobody knocking." *Mm.* "And somebody at the door I trust not to knock." *She looks at you.* "You knock constantly."`,
+        "He said yes before I'd finished. I've given two hundred years of yeses. I'd forgotten what receiving one felt like.", { trust: 3, affection: 2 }),
+      o("intimate", "Tell her you've wanted this since the Pavilion", "I've wanted to hear you say that since you told me you were jealous of their time.",
+        `*She looks down at the manual.* "You remembered." *Mm.* "I said it as a joke." *A pause.* "It wasn't a joke." *She lays her hand on yours.* "I want the long time with you, young man. I'm done being sensible about it."`,
+        "He remembered the jealousy and turned it into a wish. I'll make the wish true. I'm stubborn enough.", { affection: 4 }),
+      o("villain", "I have Heaven's stolen fortune. Take some", "Heaven's heroes left a great deal of luck behind. I can redirect some of it into you.",
+        `*Her eyebrows rise slowly.* "Stolen fortune." *Mm.* "Song Heng was executed for reading one line. You'd pour a Son of Destiny's luck into an old widow's meridians." *She looks very interested.* "That's either the worst idea anyone's ever had, or the most romantic."`,
+        "He'd feed me a hero's fortune. Monstrous. Generous. I'm considering it, which says a great deal about what I've become.", { awe: 2, affection: 1, corruption: 1 })
+    ),
+    S(
+      `*She sets the manual aside.* "I'll tell you which road frightens me." *She pours, finally.* "If I do it alone, the old way, I may fail. Spring-keepers have died in seclusion before, quietly, of 'old wounds'." *She smiles a little at the phrase.* "That was my line in the Script, wasn't it. The kindly matron who dies gently." *Mm.* "If I take your gift, I won't fail. But it won't be mine."`,
+      o("noble", "Earn it yourself. I'll guard the door", "Earn it yourself, the old way. I'll sit outside the door for all forty-nine days.",
+        `*She looks at you for a long moment.* "All forty-nine." *Mm.* "You'll be bored by the third." *She sips.* "Bring a book. Bring Gu Wen, for when you get a cramp. Bring Yao Ling to sing at the door." *Softer:* "Bring yourself. That's the only part I need."`,
+        "He'll sit outside my door for seven weeks. Song Heng never sat still for seven minutes.", { trust: 3, affection: 2 }, { setFlag: "xuanji_life_years_earned" }),
+      o("villain", "Take the gift. Defy the line twice over", "Take the gift. Refuse your scripted death with a hero's own luck. That's twice the defiance.",
+        `*A slow, wicked smile.* "Twice the defiance." *Mm.* "The Script writes me a gentle death, and I live on the fortune of the hero it wrote me to die for." *She sets down her cup.* "Yes. I like the shape of that very much. It's the most scandalous thing I've ever done." *A pause.* "Second most."`,
+        "A hero's fortune in my meridians. My mother would faint. I'd pour her tea while she did.", { awe: 3, corruption: 2 }, { setFlag: "xuanji_life_years_gifted" }),
+      o("charm", "Do both. My luck, your work", "Do both. A little of my luck as a safety rope, and the work all yours.",
+        `*She considers it like a blend.* "A safety rope." *Mm.* "You don't trust me to do it alone." *Before you can answer:* "Good. I don't either." *She smiles.* "My work. Your rope. If I use it, I'll never tell you."`,
+        "A rope I'll never admit to using. He knew I'd want it that way. He always knows how I'd want things.", { affection: 3, trust: 1 }, { setFlag: "xuanji_life_years_earned" })
+    ),
+    S(
+      `*Forty-nine days later. The seclusion chamber's door slides open at dawn, and steam rolls out like a living thing. Xuan Ji steps through it barefoot, hair loose to her waist, skin luminous with new qi, looking not one day younger and somehow entirely new.* "Mm." *She stretches, slow, every line of her body humming with power.* "Soul Transformation." *Her eyes find you, still sitting by the door.* "I feel like a girl of two hundred." *A dangerous smile.* "Come here, young man. I have forty-nine days to make up for."`,
+      fade("intimate", "Rise and let her take you back inside", "Stand, take her hands, and let her lead you back into the steam.",
+        `*She pulls you through the doorway, and the door slides shut behind you.* "New realm," *she murmurs against your mouth, her fingers already at your sash.* "New body, more or less. I'd like to learn it." *Her qi rolls over you like warm water.* "Slowly. Then not slowly at all."`,
+        "New realm. New years. First thing I did with them was drag him into the chamber. Correct priorities.", { affection: 4 }),
+      fade("charm", "Tell her you've been very patient", "I've been very patient, Matron. Forty-nine days. I'd like my reward.",
+        `"Patient." *She laughs, a new brightness in it.* "You knocked on day three, day seventeen and day thirty-one." *She hooks one finger in your collar.* "I heard every one." *She pulls.* "You'll be punished for each. Thoroughly."`,
+        "He knocked three times. I counted. I'll collect, one at a time, in order.", { affection: 3, awe: 1 }),
+      fade("villain", "Tell her to show you what she's become", "Show me what you've become, Ji. All of it.",
+        `*Her eyes darken with new power and old appetite.* "All of it." *The steam thickens around you both, warm and heavy with her qi, until the chamber walls vanish.* "Mm. You asked." *Her voice is low and certain.* "Don't make me ask twice."`,
+        "He wanted all of it. I gave it. Two hundred and thirty years of patience and a new realm. He'll need Gu Wen.", { affection: 3, corruption: 1 })
+    )
+  ),
+
+  life(
+    "xuanji_life09",
+    "The Guest Who Asked Again",
+    { recruited: false, afterTalk: "xuanji_life08", restHours: 40, minChapter: 11 },
+    "During the Echo War, the Script sent a perfect Mu Qingyang to Xuan Ji's spring to ask for the Spring Heart one last time. She had an answer ready.",
+    S(
+      `*Word reaches you at the front of the Echo War: one of the Echoes has broken away from the battle at the wound and gone south. To the Bamboo Sanctuary.* *By the time you arrive at the Sunken Spring, it is already there: Mu Qingyang, perfected, cauldron humming like a hymn, bowing to Xuan Ji with shining eyes, exactly as the Script first wrote the scene.* *Xuan Ji sits at her table with two cups. She glances at you.* "Mm. Sit, young man. We have a guest."`,
+      o("noble", "Sit beside her, as you did the first time", "Sit beside her, exactly as you did the first time she said no.",
+        `*She pours your cup first, then the Echo's.* *The Echo doesn't drink. Echoes don't. It bows again.* "Matron. The Spring Heart, for the Sanctuary's future." *Xuan Ji sips.* "Mm. I heard you the first time. Years ago."`,
+        "Beside me, again. The same place. He knew. Everything the Script wrote, he's sat beside me and unwritten.", { trust: 3, affection: 1 }),
+      o("villain", "Stand behind the Echo, sword drawn", "Stand behind the Echo with your sword drawn and wait for her word.",
+        `*The Echo doesn't turn. It isn't written to notice you.* *Xuan Ji raises one finger, very slightly: wait.* "Not yet, young man. He's a guest." *Mm.* "I've never refused anyone at my table violence-first. I won't start with a copy."`,
+        "He drew his sword behind the guest and waited for my finger. A wolf at my tea table, obedient. I like it.", { awe: 2, trust: 1 }),
+      o("charm", "Ask the Echo how it takes its tea", "Ask the Echo, very politely, how it takes its tea.",
+        `*The Echo's perfect face flickers—there's no line in its script for that.* "I—" *It bows.* "The Spring Heart, Matron." *Xuan Ji, delighted:* "He doesn't know how he takes his tea, young man. The real one took it with too much honey." *Mm.* "Poor thing."`,
+        "He found the gap in the Echo with one question. Song Heng would have loved him.", { affection: 3 })
+    ),
+    S(
+      `*The Echo bows a third time. The cauldron's hum deepens, and the spring's water begins to tremble and run toward it. Its voice is beautiful.* "Matron. You have always given. It is your nature. Give, and rest. Your old wounds—" *Xuan Ji sets down her cup.* "I don't have old wounds," *she says.* "I have a very young husband and a new realm." *She turns to you.* "Young man. Should I give the Script its line? Just to see its face?"`,
+      o("noble", "No. Tell it what you told the real one", "No. Pour it a cup, and say no, pleasantly. Exactly as before.",
+        `*She pours.* "No," *she says pleasantly.* *The Echo waits for her to soften. She doesn't.* *It bows a fourth time—a bow the Script never wrote—and something in its perfect face starts to crack.* "Mm. That's the thing about my no, dear. It doesn't come in copies."`,
+        "No, again. Pleasantly, again. The Script ran out of bows before I ran out of tea.", { trust: 3, affection: 2 }),
+      o("intimate", "Say: it's yours to keep. It always was", "It's yours. You kept it. Nobody gets it now, not even the Script.",
+        `*She smiles.* "Kept." *She stands, and puts one hand flat on the stone where the Spring Heart beats below.* "This is mine," *she tells the Echo.* "I shared it once, with a man I chose. I'll never give it." *The spring stops trembling. The Echo's cauldron goes quiet.*`,
+        "Mine, said aloud to the Script's face. I've been waiting two hundred and thirty years to say it to exactly that face.", { affection: 3, trust: 2 }, { req: { flag: "pact_xuanji" } }),
+      o("villain", "Let it reach for it. Then let the spring drown it", "Let it reach for the Spring Heart. Then let the spring take it.",
+        `*Her eyes gleam.* "Mm. A trap at a tea table." *She inclines her head to the Echo.* "Go on, then." *It reaches for the water—and the Spring Heart, which has known her touch for two hundred years and yours since the pact, rises like a hand and pulls it under. The cauldron sinks last, still humming.* *Xuan Ji sips her tea.* "Rude guest."`,
+        "The spring drowned the Script's hero at my table. I didn't spill a drop. I've never been prouder.", { awe: 3, corruption: 1 }),
+      o("charm", "Offer it the cold cauldron from the storehouse", "Offer it the real cauldron, cold in the storehouse. See if it knows the difference.",
+        `*Xuan Ji's mouth twitches.* "The old cauldron." *She sends for it. When the apprentices carry it in, wrapped in silk, the Echo turns toward it like a flower to the sun—and stops, confused, because the cauldron is cold, and so, suddenly, is it.* "Mm." *She pours.* "Heaven's copy of a hungry thing, meeting the real thing, sated. Fascinating."`,
+        "Two empty vessels facing each other. I thought of it as tea. He thought of it as war. Both worked.", { affection: 2, awe: 2 })
+    ),
+    S(
+      `*The Echo is gone—unmade, drowned, or simply ended for want of a line. Xuan Ji sits for a long time looking at the untouched cup she poured it.* "Mm. Two hundred and thirty years, I never refused a guest." *She picks up the cup and pours it, carefully, into the spring.* "Now I've refused the same one twice." *She looks at you.* "Is it wicked of me to be this pleased?"`,
+      o("charm", "Wicked would suit you. Try it on", "A little wickedness would suit you. Try it on.",
+        `*She laughs.* "At my age?" *Mm.* "Very well. Just this once." *She pours the last cup—hers—and lifts it, wicked as anything.* "To refusing heroes." *She drinks.* "Oh, that's delicious."`,
+        "Wicked, for one cup. It tasted better than anything I've brewed in a century.", { affection: 3, awe: 1 }),
+      o("noble", "It's not wicked. It's yours", "It's not wicked to be pleased with your own no. It's yours. Enjoy it.",
+        `*She smiles slowly.* "Mine." *Mm.* "Everything's mine lately. My springs, my years, my no." *She takes your hand.* "My husband."`,
+        "My no. My years. My husband. Two hundred years I owned nothing. Now I'm rich.", { trust: 2, affection: 3 }),
+      o("intimate", "Kiss the tea from her lips", "Lean across the table and kiss the taste of tea from her lips.",
+        `*She lets you, and kisses back, slow and pleased.* "Mm." *She draws back just enough to speak.* "Too strong." *She kisses you again.* "That was a love letter, young man. You know that."`,
+        "Too strong. I said it against his mouth. He knows what it means now. He's the only one who does.", { affection: 4 })
+    )
+  ),
+
+  life(
+    "xuanji_life10",
+    "What a Spring-Keeper Leaves",
+    { recruited: false, afterTalk: "xuanji_life09", restHours: 48, minChapter: 12 },
+    "With the Pen of Heaven settled, Xuan Ji carved one more line into the stone of her spring and asked you what it should say.",
+    S(
+      `*Spring at the Sunken Spring Pavilion, the first after the Library Beyond the Sky. Over the spring gate, Song Heng's 'Live loudly' has weathered a little. Beside it, Xuan Ji has had a fresh stone set, smooth and blank. She stands before it with a carving chisel in one hand and, of course, a cup of tea in the other.* "Mm. I'd like to leave something, young man." *She sips.* "Every spring-keeper of my line has left a saying over the gate. My mother's was 'The water flows out.'" *She looks at the blank stone.* "I'm not sure I agree with her anymore."`,
+      o("noble", "Ask what she believes now", "What do you believe now, Ji? After all of it?",
+        `*She thinks for a long time, which she rarely does out loud.* "That water flows out. And comes back as rain." *Mm.* "My mother only knew the first half. She gave everything away and never waited for the rain." *She smiles.* "I waited. It came."`,
+        "Out, and back as rain. That's my saying. I didn't know until he asked.", { trust: 3, affection: 1 }),
+      o("charm", "Suggest 'Tea first. Judgement second.'", "Carve 'Tea first, judgement second.' It's the Sanctuary's real law.",
+        `*She laughs.* "Elder Lu would weep with joy." *She considers it.* "Mm. Too practical. That's a sign for the kitchen." *She sips.* "I'll put that one on the kitchen."`,
+        "He wants my tea on a stone. I'll put it on the kitchen. Then on the gate, when he's not looking.", { affection: 3 }),
+      o("villain", "Carve something that frightens the Alliance", "Carve something that will make every Alliance envoy pause at your gate.",
+        `*Her eyes glitter.* "Something like 'The last envoy is still in the spring'?" *Mm.* "Tempting." *She taps the stone.* "No. The best warning is a widow who looks perfectly happy. They'll never stop wondering why."`,
+        "A happy widow is the most frightening sign there is. He taught me that, without meaning to.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She sits on the edge of the spring with her feet in the water and pats the stone beside her.* "There's a harder question under the easy one." *She pours you a cup.* "When I go—" *A raised finger.* "I'm not going soon. I've arranged that. But someday. When I go, someone keeps the springs." *Mm.* "Xiu Yin keeps the bamboo. Elder Lu is ninety. And I've never once trained a spring-keeper of my own. I always thought I'd have time."`,
+      o("noble", "Train one now. A disciple, chosen by you", "Train one now. Choose her yourself. Someone who'll learn to say no.",
+        `*She smiles over her cup.* "Someone who'll learn to say no." *Mm.* "That'll be the first lesson. Before the water, even." *She looks at the orphans playing at the spring's far edge.* "There's a girl who refuses to share her peaches with anybody. I've been watching her for a month." *Dry:* "She's perfect."`,
+        "A spring-keeper who says no. The first of a new line. My mother would be appalled.", { trust: 3, affection: 2 }),
+      o("intimate", "Tell her she'll keep them a very long time", "You'll keep them a long, long time. I've seen to it. So have you.",
+        `*She leans her head against your shoulder.* "Mm. You and your promises." *A pause.* "You kept that one. The years." *She laughs softly.* "I'll still train someone. I'm old, not foolish." *Her hand finds yours.* "But I'll take my time about it. I have time now."`,
+        "Time. He gave me time, or I took it with his help. Either way, I have it.", { affection: 4 }, { req: { flag: "xuanji_life_years_gifted" } }),
+      o("intimate", "Tell her she earned every year herself", "You earned every one of those years yourself, behind that door. Spend them slowly.",
+        `*She leans her head against your shoulder.* "Mm. Forty-nine days." *A pause.* "You never knocked after the thirty-first." *She laughs softly.* "I'll train someone. Eventually. Slowly." *Her hand finds yours.* "The way I do everything worth doing."`,
+        "Earned. My years. He sat at the door, and I did the work. Both of us. Neither of us alone.", { affection: 4 }, { req: { flag: "xuanji_life_years_earned" } }),
+      o("villain", "Let the Spring Heart answer to Cloudpeak after you", "When you go, the Spring Heart answers to Cloudpeak. The pact already joined them.",
+        `*She looks at you for a moment.* "Mm. The practical answer." *She doesn't seem offended.* "One source, two mountains. Song Heng would have drawn it as a single array." *She sips.* "Very well. Cloudpeak keeps it after me. But a spring-keeper tends it. That's not negotiable."`,
+        "He'd fold my springs into his mountain. They're already folded. I'll insist on the keeper. He'll agree.", { awe: 2, trust: 1 })
+    ),
+    S(
+      `*She stands, takes up the chisel, and sets its point against the blank stone. Then she holds it out to you.* "You carve it, young man. I've had two hundred and thirty years of my own handwriting." *Mm.* "I'd like the gate to have yours."`,
+      o("noble", "Carve: 'And comes back as rain.'", "Beneath her mother's line, carve: 'And comes back as rain.'",
+        `*It takes you all afternoon. She sits in the spring, sipping, and corrects your strokes three times.* *When it's done, she reads the two lines together—'The water flows out. And comes back as rain.'—and doesn't say anything for a long time.* "Mm." *She touches the new characters.* "Now it's a whole sentence."`,
+        "Mother's line and his, in one sentence. Out and back. That's the whole of my life on a gate.", { trust: 3, affection: 3 }),
+      o("intimate", "Carve: 'She kept something.'", "Carve: 'Here a spring-keeper kept something for herself.'",
+        `*She watches you carve every stroke. When you finish, she reads it twice and laughs, then cries, then laughs again.* "Mm. The aunties will gossip for a century." *She takes your face in her wet hands.* "Let them. It's the truest thing on any gate in the Nine Provinces."`,
+        "Kept something. Carved on my gate, in his hand, forever. Every keeper after me will read it and wonder what.", { affection: 4, trust: 1 }),
+      o("charm", "Carve: 'Two cups. Both for someone.'", "Carve: 'Two cups. Both for someone.'",
+        `*She goes very still.* "That's what I said, the first morning." *Mm.* *She watches you carve it, and when you're done she pours two cups, sets one in front of the stone and one in your hand, and keeps none for herself.* "There. Now someone pours for the gate, too." *She takes your cup back.* "Not you. You pour for me."`,
+        "Two cups, both for someone. My first morning, carved in stone. He remembered every word.", { affection: 3, trust: 2 }, { req: { flag: "xuanji_life_you_pour" } }),
+      o("villain", "Carve: 'Refused a hero. Twice.'", "Carve: 'Here the spring-keeper refused a hero. Twice.'",
+        `*She bursts out laughing.* "Young man." *She doesn't stop you.* *When it's done she reads it aloud, delighted.* "Mm. Let every Son of Destiny who comes after read that and think very carefully about his manners." *She sips.* "That's my legacy. A very rude stone."`,
+        "A rude stone. Perfect. The Script will have to walk past it to get to my tea.", { awe: 2, affection: 2 })
+    )
+  ),
+];
+
 export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
   guwen,
+  xuanji,
   // @@MORE@@
 };

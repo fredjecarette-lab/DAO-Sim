@@ -218,7 +218,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                 ))}
               </div>
             ) : (
-              <Button variant="primary" block className="mt-3" onClick={() => onClaimStoryBeat()}>
+              <Button fx="shimmer" variant="primary" block className="mt-3" onClick={() => onClaimStoryBeat()}>
                 Complete stage &amp; claim
               </Button>
             ))}
@@ -305,7 +305,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                       <span className="min-w-0 truncate text-[11px] font-semibold text-jade">
                         +{step.rewardInsight} Insight · +{step.rewardStones} Stones
                       </span>
-                      <Button
+                      <Button fx={canComplete ? "shimmer" : undefined}
                         variant={canComplete ? "primary" : "ghost"}
                         size="sm"
                         disabled={!canComplete}

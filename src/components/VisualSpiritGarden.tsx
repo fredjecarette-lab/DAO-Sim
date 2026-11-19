@@ -373,7 +373,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
         >
           Tend{unwateredCount > 0 ? ` · ${unwateredCount}` : ""}
         </Button>
-        <Button variant={readyCount > 0 ? "gold" : "ghost"} disabled={readyCount === 0} onClick={onHarvestAll}>
+        <Button fx={readyCount > 0 ? "shimmer" : undefined} variant={readyCount > 0 ? "gold" : "ghost"} disabled={readyCount === 0} onClick={onHarvestAll}>
           Harvest{readyCount > 0 ? ` · ${readyCount}` : ""}
         </Button>
       </div>

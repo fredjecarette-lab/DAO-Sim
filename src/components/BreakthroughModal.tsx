@@ -389,6 +389,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                 size="lg"
                 block
                 disabled={!check.ready}
+                fx="ascend"
                 onClick={beginChallenge}
                 icon={<InkIcon name="qi" size={20} />}
               >
@@ -592,6 +593,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
               size="lg"
               block
               className="mt-auto"
+              fx={outcome.success ? "shimmer" : undefined}
               onClick={onClose}
             >
               Continue

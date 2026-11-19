@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { cx } from "./cx";
 
 export type ButtonVariant = "primary" | "gold" | "jade" | "ghost" | "quiet";
@@ -19,6 +19,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   block?: boolean;
   /** Optional leading icon. */
   icon?: React.ReactNode;
+  /**
+   * Special effects (compositor-only: transform/opacity, cheap on phones):
+   * - "shimmer": a light sweep every few seconds (rewards, quest steps, pacts…)
+   * - "ascend":  fast gold sheen + breathing aura + rising sparks (breakthroughs, weddings, rebirth)
+   * Effects pause while the button is disabled and respect reduced motion.
+   */
+  fx?: "shimmer" | "ascend";
 }
 
 const VARIANT: Record<ButtonVariant, string> = {
@@ -36,30 +43,69 @@ const SIZE: Record<ButtonSize, string> = {
   lg: "min-h-[52px] px-5 text-[15px] rounded-lg",
 };
 
-/** Lacquer/ink button. Disabled buttons fade and ignore taps. */
+/** Lacquer/ink button with an ink ripple on press. Disabled buttons fade and ignore taps. */
 export const Button: React.FC<ButtonProps> = ({
   variant = "ghost",
   size = "md",
   block = false,
   icon,
+  fx,
   className,
   children,
   type = "button",
+  onPointerDown,
   ...rest
-}) => (
-  <button
-    type={type}
-    className={cx(
-      "pressable inline-flex items-center justify-center gap-2 font-bold leading-tight disabled:cursor-not-allowed disabled:opacity-45",
-      VARIANT[variant],
-      SIZE[size],
-      variant === "quiet" && "px-1",
-      block && "w-full",
-      className
-    )}
-    {...rest}
-  >
-    {icon && <span className="inline-flex shrink-0">{icon}</span>}
-    {children}
-  </button>
-);
+}) => {
+  const [ripples, setRipples] = useState<{ id: number; x: number; y: number; s: number }[]>([]);
+  const nextId = useRef(0);
+  const lacquer = variant === "primary" || variant === "gold" || variant === "jade";
+  const live = fx && !rest.disabled;
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    onPointerDown?.(e);
+    if (rest.disabled || variant === "quiet") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const s = Math.max(r.width, r.height) * 2.2;
+    const id = nextId.current++;
+    setRipples((list) => [...list.slice(-2), { id, x: e.clientX - r.left, y: e.clientY - r.top, s }]);
+    window.setTimeout(() => setRipples((list) => list.filter((x) => x.id !== id)), 650);
+  };
+
+  return (
+    <button
+      type={type}
+      className={cx(
+        "pressable relative isolate inline-flex items-center justify-center gap-2 font-bold leading-tight disabled:cursor-not-allowed disabled:opacity-45",
+        VARIANT[variant],
+        SIZE[size],
+        variant === "quiet" && "px-1",
+        block && "w-full",
+        live && (fx === "ascend" ? "fx-ascend" : "fx-shimmer"),
+        className
+      )}
+      onPointerDown={handlePointerDown}
+      {...rest}
+    >
+      {/* Effects layer: clipped to the button so sheens and ripples stay inside it. */}
+      <span aria-hidden="true" className="fx-clip pointer-events-none absolute inset-0 -z-[1] overflow-hidden rounded-[inherit]">
+        {live && <span className="fx-sheen" />}
+        {ripples.map((rp) => (
+          <span
+            key={rp.id}
+            className={cx("fx-ripple", lacquer ? "fx-ripple-light" : "fx-ripple-ink")}
+            style={{ left: rp.x - rp.s / 2, top: rp.y - rp.s / 2, width: rp.s, height: rp.s }}
+          />
+        ))}
+      </span>
+      {live && fx === "ascend" && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <span className="fx-spark" style={{ left: "18%", animationDelay: "0s" }} />
+          <span className="fx-spark" style={{ left: "52%", animationDelay: "0.9s" }} />
+          <span className="fx-spark" style={{ left: "81%", animationDelay: "1.7s" }} />
+        </span>
+      )}
+      {icon && <span className="inline-flex shrink-0">{icon}</span>}
+      {children}
+    </button>
+  );
+};

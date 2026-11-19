@@ -519,7 +519,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           )}
                         </div>
                         {done && (
-                          <Button variant="gold" size="sm" onClick={() => onClaimMission(idx)} className="shrink-0">
+                          <Button fx="shimmer" variant="gold" size="sm" onClick={() => onClaimMission(idx)} className="shrink-0">
                             Collect
                           </Button>
                         )}

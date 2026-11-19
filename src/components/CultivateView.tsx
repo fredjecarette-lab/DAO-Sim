@@ -458,6 +458,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       size="lg"
                       block
                       data-tutorial="breakthrough"
+                      fx="ascend"
                       onClick={onBreakthrough}
                       className="anim-unroll"
                       icon={<Seal glyph="破" tone="vermilion" size={24} stamp />}

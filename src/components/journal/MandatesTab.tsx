@@ -32,7 +32,7 @@ const Row: React.FC<{ q: DailyQuest; onClaim: () => void; className?: string; st
       {q.claimed ? (
         <span className="shrink-0 text-[12px] font-semibold text-ink-3">Claimed</span>
       ) : ready ? (
-        <Button variant="jade" size="sm" onClick={onClaim}>
+        <Button fx="shimmer" variant="jade" size="sm" onClick={onClaim}>
           Claim
         </Button>
       ) : (

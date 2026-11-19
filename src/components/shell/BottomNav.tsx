@@ -41,12 +41,15 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             )}
           >
             {active && (
-              <span aria-hidden="true" className="absolute left-1/2 top-0 h-[3px] w-9 -translate-x-1/2 rounded-b bg-[#f3cf7a]" />
+              <>
+                <span aria-hidden="true" className="nav-bar absolute left-1/2 top-0 h-[3px] w-9 -translate-x-1/2 rounded-b bg-[#f3cf7a]" />
+                <span aria-hidden="true" className="nav-glow pointer-events-none absolute left-1/2 top-1 h-10 w-12 -translate-x-1/2 rounded-full" />
+              </>
             )}
-            <span className="relative">
+            <span key={active ? "on" : "off"} className={cx("relative", active && "nav-pop")}>
               <InkIcon name={item.icon} size={23} />
               {badge > 0 && (
-                <span className="absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-vermilion px-1 text-[9.5px] font-bold leading-none text-white">
+                <span className="nav-badge absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-vermilion px-1 text-[9.5px] font-bold leading-none text-white">
                   {badge > 9 ? "9+" : badge}
                 </span>
               )}

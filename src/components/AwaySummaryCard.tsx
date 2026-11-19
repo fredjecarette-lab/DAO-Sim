@@ -64,7 +64,7 @@ export const AwaySummaryCard: React.FC<AwaySummaryCardProps> = ({
             </Button>
           )}
           {summary.readyMissions > 0 && (
-            <Button variant="gold" size="sm" onClick={onCollectMissions}>
+            <Button fx="shimmer" variant="gold" size="sm" onClick={onCollectMissions}>
               Collect {summary.readyMissions} mission{summary.readyMissions > 1 ? "s" : ""}
             </Button>
           )}

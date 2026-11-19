@@ -982,8 +982,461 @@ const xuanji: CompanionTalk[] = [
   ),
 ];
 
+// =============================================================================================
+// QIN SHUANG — Dao Partner, "Equal Blades". Mornings that start at sabre-point, Bai Ruoxi in her arena, the clan's
+// new whetstone, a mountaintop in a storm, silk in the Velvet court, being told to wait, a sabre title, what the
+// lightning really was, Haoran's Echo, and the last page of the tally.
+// Sets: qinshuang_life_new_tally / _no_tally (01) · _shared_arena / _my_arena (02) · _cousin_taken / _clan_cut (03) ·
+// _never_wait (06) · _school / _title_duel (07)
+// =============================================================================================
+
+const qinshuang: CompanionTalk[] = [
+  life(
+    "qinshuang_life01",
+    "Dawn, at Sabre-Point",
+    { minMilestones: 5, restHours: 24 },
+    "Qin Shuang's first morning as your Dao Partner began with a challenge, as everything with her does. It ended with a new notebook.",
+    S(
+      `*Dawn. Something cold touches your throat. You open your eyes to Qin Shuang sitting cross-legged on the bed in your shirt, the flat of her sabre resting under your chin, the twin-lotus ring glinting on her sword hand.* "Morning." *She's scarlet.* "I don't know what Dao Partners do in the morning. Nobody told me. So." *She lifts the blade an inch.* "Spar?"`,
+      o("charm", "Yield immediately", "I yield. Completely. What are the terms?",
+        `*She stares.* "You can't yield before the fight." *She thinks about it.* "…That counts. That's one." *She lowers the sabre, then herself, flopping onto your chest.* "Terms are I win and you make breakfast. Skewers. For breakfast. Don't argue."`,
+        "He yielded in bed. Before the fight. That's cheating. I'm counting it anyway.", { affection: 3 }),
+      o("noble", "Take the sabre gently and set it aside", "Take the blade gently by its spine and set it aside. Then ask her what she'd like.",
+        `*She lets you. Her hand doesn't know where to go without a hilt; it ends up on your chest.* "What I'd like." *She glares at the ceiling.* "Don't know. Never got asked that in the morning. In the clan you got up and hit things." *Quieter:* "…This. I think I'd like this. Don't make it weird."`,
+        "He asked what I want. In the morning. I had nothing to hit. I said 'this'. I'm going to die of embarrassment.", { trust: 2, affection: 2 }),
+      o("villain", "Flip her over and take the sabre", "Disarm her in one move and pin her before she's finished the sentence.",
+        `*She's on her back with her own sabre across the bedpost before she can blink.* "THAT DOESN'T COUNT. I wasn't ready!" *She's laughing, furious, delighted.* "Again! …After breakfast. Again after breakfast."`,
+        "He pinned me in a bed. Nobody's ever pinned me in a bed. A hundred and seven. Doesn't count. Counts.", { affection: 2, awe: 2 })
+    ),
+    S(
+      `*She sits up, twisting the ring on her finger. It catches on the callus her sabre's left.* "It's on the wrong hand. Sword hand. It'll scratch the hilt." *She doesn't take it off.* "Ruoxi says Dao Partners wear it on the left. Ying Xue says it doesn't matter. The Queen says—" *She stops.* "The Queen said 'congratulations', very coldly, and gave me a whetstone." *A pause.* "I think that was a joke."`,
+      o("charm", "That was absolutely a joke", "That was a joke. Leng Shuang made a joke. That's historic.",
+        `"I KNOW!" *She grabs your arm.* "I nearly fell over! She's never joked in her life!" *She looks at the ring.* "…I'm keeping the whetstone. On the altar. Next to the ring. It's the funniest thing anyone's ever given me."`,
+        "The Queen joked at me. My partner noticed. Nobody else would have. He notices the Queen.", { affection: 3 }),
+      o("noble", "Wear it where it scratches. Let the hilt know", "Wear it on the sword hand. Let every hilt you ever hold know you're married.",
+        `*She goes very still, then very red.* "Every hilt." *She closes her fist; the ring clicks against her calluses.* "Okay. Sword hand. Forever." *Mutter:* "That was a good line. Don't do good lines before breakfast."`,
+        "Sword hand. Every hilt knows. He says things like that and I can't fight back.", { trust: 2, affection: 2 }),
+      o("intimate", "Kiss the callus where the ring sits", "Take her hand and kiss the callus where the ring rubs.",
+        `*She makes a noise like a kettle.* *She doesn't pull away.* "That's—a sword callus. It's ugly. It's from nine thousand hours of drills." *Her voice cracks.* "…Do it again. The other one. On the palm."`,
+        "He kissed my callus. Nine thousand hours of drills and he kissed them. I'll never hold a hilt the same.", { affection: 4 })
+    ),
+    S(
+      `*She digs under the pillow and pulls out the old tally notebook—forty-one losses, then 'FORTY-TWO' in huge letters across a whole page.* "I've carried this since I was nine." *She flips through it.* "It's done now. Haoran's done. Losses are done." *She closes it.* "But I don't know how to not count things. I'll go mad." *She looks at you.* "What do I count now?"`,
+      o("intimate", "Start a new book. Count what's yours now", "Start a new book. Count the things that are yours now.",
+        `*She stares at you.* *Then she pulls a blank notebook from her pack—she's been carrying one, just in case—and writes on the first page in big, careful strokes:* 'MINE.' *Under it:* '1. Ring.' *She looks up.* "…2. You. Is that allowed? You can't be a thing."`,
+        "Mine. Number one, the ring. Number two, him. I'm going to fill this book by spring.", { affection: 3, trust: 2 }, { setFlag: "qinshuang_life_new_tally" }),
+      o("noble", "Stop counting. You don't need the score anymore", "Stop counting. You won. You don't need a score anymore.",
+        `*She looks at the notebook a long time.* "Don't need the score." *She tries the idea like a new stance.* "…Hard." *She puts the book in the chest at the foot of the bed and shuts the lid.* "Okay. No counting. If I start counting again, stop me." *Pause.* "That's one. Oh no."`,
+        "No more tally. I lasted one breath. He laughed. I'll learn. Slowly.", { trust: 3, affection: 1 }, { setFlag: "qinshuang_life_no_tally" }),
+      o("charm", "Count your wins against me. You'll need a big book", "Count your wins against me. You'll need a very small book.",
+        `"SMALL?" *She's on her feet on the bed.* "Get up. Arena. Now." *She's already pulling on boots with one hand and writing 'WINS VS HIM' on a fresh page with the other.* "Zero. For now. ZERO FOR NOW."`,
+        "Small book. He said small book. It'll be the biggest book in Cloudpeak. I'll need a cart.", { affection: 3, awe: 1 }, { setFlag: "qinshuang_life_new_tally" })
+    )
+  ),
+
+  life(
+    "qinshuang_life02",
+    "Somebody Else's Spar",
+    { afterTalk: "qinshuang_life01", restHours: 30 },
+    "Qin Shuang found out you'd been sparring with Bai Ruoxi at dawn. She took it exactly as well as you'd expect.",
+    S(
+      `*The Celestial Martial Arena, dawn. You and Bai Ruoxi are three exchanges into a frost-sword spar when a sabre whistles past both your heads and buries itself in the post behind you.* *Qin Shuang stands at the gate in her nightclothes and boots, hair wild, chest heaving.* "That's MY spar." *She points at Ruoxi.* "Dawn is MINE. I've had dawn for a year."`,
+      o("charm", "Point out that she was asleep", "In fairness, you were snoring. I didn't want to wake you.",
+        `"I DON'T SNORE." *Ruoxi, mildly:* "You do. Like a bear with a cold." *Qin Shuang turns to her.* "Who asked you?" *Ruoxi:* "Nobody. I'm volunteering."`,
+        "He said I snore. In front of Ruoxi. I'm going to kill them both. After I win.", { affection: 1, awe: 1 }),
+      o("noble", "Lower your blade and ask her to join", "Lower your sword. Hold out a hand. There's room for three on this sand.",
+        `*She doesn't take the hand. She stalks over, yanks her sabre out of the post, and stands beside you, glaring at Ruoxi.* "Fine. Three." *To Ruoxi:* "I'm still mad." *Ruoxi:* "I know. You're always mad. It's restful."`,
+        "He made room. Didn't apologise. Didn't have to. I'm still mad. Less.", { trust: 2, affection: 1 }),
+      o("villain", "Tell her dawn belongs to whoever's awake", "Dawn belongs to whoever's awake, Shuang. Wake up earlier.",
+        `*Ruoxi winces.* *Qin Shuang goes from scarlet to white.* "Earlier." *She picks up her sabre.* "Fine." *She walks out of the arena without another word.* *Ruoxi looks at you.* "That was a mistake."`,
+        "Wake earlier. He said it like an order. I'll wake earlier. I'll wake at midnight. He'll see.", { awe: 1, affection: -2 })
+    ),
+    S(
+      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* "Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to." *She scrapes the blade with a whetstone—the Queen's.* "And she's beautiful and calm and her family betrayed her and she's—" *She stops.* "She doesn't count things. She doesn't shout. Are you going to like her better? Because she's quiet?"`,
+      o("intimate", "Tell her you married the loud one on purpose", "I married the loudest woman in the Nine Provinces. On purpose. In front of witnesses.",
+        `*Scrape. Scrape.* "…On purpose." *She glances at you sideways.* "In front of the whole sect." *She stops scraping.* "That's true. You did." *She sets the whetstone down.* "Say it again. The loud part."`,
+        "Loudest woman in the Nine Provinces. On purpose. I'm writing that down. In the MINE book.", { affection: 3, trust: 1 }),
+      o("noble", "Tell her Ruoxi's your friend, and hers", "Ruoxi is my friend, and yours. That's not a threat. That's luck. The good kind.",
+        `*She chews on that.* "Good luck." *She's quiet.* "She waited at the edge of the lake for me. Before the duel. Didn't say anything. Just stood there." *Scowl.* "Okay. She's a friend. I'm still allowed to be jealous."`,
+        "Ruoxi's a friend. He's right. I hate when he's right before lunch.", { trust: 3 }),
+      o("charm", "Ask if she's jealous of me or of Ruoxi", "Who are you jealous of, exactly? Me, or her?",
+        `*Her mouth opens. Closes.* "…Both?" *She drops her face into her hands.* "That doesn't make sense. You're mine. She's my rival. And you two had a spar without me and I'm mad at both of you for having fun without me." *Muffled:* "I'm stupid. Don't answer."`,
+        "Jealous of both. He made me say it. That's a terrible technique. It worked.", { affection: 2, awe: 1 })
+    ),
+    S(
+      `*Bai Ruoxi comes up the steps with three cups of hot wine, sits down on Qin Shuang's other side, and hands one over without a word.* *Qin Shuang takes it.* *Ruoxi:* "Dawn rota. Write it down." *Qin Shuang looks at you.* "Well? You decide. It's your arena."`,
+      o("noble", "A rota. Three of you, every third dawn all together", "Every third dawn, all three of us. The other two, take turns. Ruoxi writes the rota.",
+        `*Ruoxi nods.* *Qin Shuang squints.* "Three-way spars." *A slow grin.* "Two against one. You're the one." *She clinks cups with Ruoxi.* "Deal." *Ruoxi, very dry:* "Finally."`,
+        "Two against one. Ruoxi and me. He'll lose every third dawn. I can't wait.", { trust: 2, affection: 2 }, { setFlag: "qinshuang_life_shared_arena" }),
+      o("intimate", "Dawn stays Shuang's. Ruoxi gets dusk", "Dawn is Shuang's. It always was. Ruoxi, you get dusk.",
+        `*Qin Shuang goes very red and very quiet.* *Ruoxi raises an eyebrow, then shrugs.* "Dusk. Better light anyway." *She leaves.* *Qin Shuang stares into her wine.* "…Mine." *She pulls the notebook out of her belt.* "That's number nine."`,
+        "Dawn is mine. He said so in front of Ruoxi. Number nine. I didn't even have to fight.", { affection: 3, trust: 1 }, { setFlag: "qinshuang_life_my_arena" }),
+      o("villain", "Make it a ladder. Winner keeps dawn", "Make it a ladder. Whoever wins the week keeps dawn.",
+        `*Both women look at you. Then at each other.* *Qin Shuang's grin is terrifying.* "A ladder." *Ruoxi's smile is very small and very cold.* "Seven each, Shuang." *Qin Shuang:* "Not for long." *They're arguing over the rules before you've finished your wine.*`,
+        "A ladder. Me and Ruoxi for dawn. He made it a war. He knows what I like.", { awe: 2, affection: 1 }, { setFlag: "qinshuang_life_shared_arena" })
+    )
+  ),
+
+  life(
+    "qinshuang_life03",
+    "The Next Whetstone",
+    { afterTalk: "qinshuang_life02", restHours: 40 },
+    "A letter from the Qin clan told Qin Shuang that Frostveil had found a new golden child, and a new girl to sharpen him on.",
+    S(
+      `*She comes into your study without knocking and slaps a letter on the desk so hard the inkstone jumps. Frostveil seal. Clan elders' hand.* "Read it." *She's not red. She's white.* "They've got a new one. Qin Yao, eleven, Haoran's little brother. 'Showing great promise.'" *Her finger stabs a line.* "And a sparring partner. Qin Lan. Fifteen. 'A fine whetstone.' That's what they wrote. That's the word."`,
+      o("noble", "Read it all, slowly, then ask what she wants", "Read the whole letter, slowly. Then ask her what she wants to do.",
+        `*She paces while you read.* "What I want." *She stops.* "I want to go there and break every practice sword in the yard." *She breathes.* "No. I want—Lan's fifteen. She lost to Yao four times last month. A cracked blade. A slip. A gust." *She looks at you.* "I want someone to tell her she isn't imagining it."`,
+        "He asked. I said it. 'Someone to tell her.' Like he told me. That's what I want.", { trust: 3 }),
+      o("villain", "Check the girl's thread for you", "Want me to read her thread? I can tell you from here if Heaven's leaning on her.",
+        `*She stops pacing.* "From here?" *She waits, fists clenched, while you look north.* *Red. Thin, but red, tied to the boy's.* *She sees it in your face.* "It's happening again." *Her sabre hand flexes.* "They're doing it again."`,
+        "He read her thread. Red. Same as mine was. I knew it. I KNEW it.", { awe: 2, trust: 1 }),
+      o("charm", "Ask if the elders know she married a demon", "Do the elders know you married the villain of Cloudpeak? Did they send congratulations?",
+        `*A short, savage laugh.* "Last page. 'The clan acknowledges Qin Shuang's union.' Acknowledges." *She flips it over.* "No whetstone. The Queen sent a whetstone. My own clan acknowledges." *She sits down hard.* "…Okay. That's a little funny. I'm still furious."`,
+        "He made me laugh at the clan. It helped. I'm still going north.", { affection: 2 })
+    ),
+    S(
+      `*She sits on the edge of your desk, boots swinging.* "Here's what frightens me." *Short sentences, like blows.* "If I go back, they'll want me to stay. Heir to the sabre hall. Haoran's out. I won forty-two. I'm the best blade they've got." *She looks at her ring.* "And I'd do it. For Lan. I'd stand in that yard every day and make sure nobody slips. And I'd never come home."`,
+      o("intimate", "Then don't stay. Bring her here", "Then don't stay there. Bring her here.",
+        `*She stares at you.* "Here." *She hadn't thought of it.* "Steal her." *Slowly, a grin.* "Steal my clan's whetstone. In front of the elders. Like you stole me." *She's on her feet.* "That's—that's the best idea you've ever had."`,
+        "Steal her. Like he stole me. I didn't think of it. He thinks of things.", { affection: 3, trust: 1 }),
+      o("noble", "Tell her she can choose both, for a season", "Go for a season. Teach Lan to feel it lean. Then come home. I'll wait.",
+        `*She chews her lip.* "A season." *She looks at you.* "You hate waiting." *Pause.* "I hate waiting. Neither of us is good at this." *She takes a breath.* "One season. Then I'm back. If I'm not back, come and get me."`,
+        "One season. He'll wait. He said so. I'll be back in half.", { trust: 3 }),
+      o("villain", "Take the sabre hall. Rule the clan for me", "Take the sabre hall. Then the clan answers to you, and through you, to me.",
+        `*She frowns.* "Rule them." *She thinks about it, hard, like a stance she's never tried.* "I don't want to rule them. I want them to stop." *She looks at you.* "…But if I ruled them, they'd stop." *She doesn't like how much sense it makes.*`,
+        "Rule the clan. For him. I don't like it. I like what it would do. I hate that.", { awe: 2, corruption: 1 })
+    ),
+    S(
+      `*Frostveil, a week later. The Qin sabre hall's yard, snow swept back, the elders on the steps. A thin girl of fifteen with a cracked practice sabre stands across the ice from a confident boy of eleven. Qin Shuang watches from the gate, your hand on her shoulder.* *The boy lunges. The ice under the girl's foot shifts—exactly as it always shifted under Qin Shuang's.* *Qin Shuang's hand goes to her hilt.* "Now?" *she breathes.* "Tell me now."`,
+      o("noble", "Now. Go. Bring her home", "Now. Go and get her.",
+        `*She's across the yard before the girl falls. She catches her by the collar, sets her on her feet, takes the cracked sabre out of her hands and snaps it over her knee.* "Qin Lan. You're coming with me. You're not imagining it." *To the elders, very loud:* "THAT DOESN'T COUNT." *Lan stares at her as if she's lightning.*`,
+        "I said it to her. 'You're not imagining it.' The words he gave me. I gave them on.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "qinshuang_life_cousin_taken" }),
+      o("villain", "Let her fall once more. Let the elders see you see it", "Wait one breath. Let her fall, so the elders see you saw it. Then go.",
+        `*She trembles, but waits. The girl falls. The boy's sabre stops at her throat.* *Then Qin Shuang walks out onto the ice, slowly, into the silence.* "Forty-one times," *she says to the elders.* "I fell forty-one times. You watched. You called it luck." *She lifts Lan up.* "She's mine now. Try to stop me."`,
+        "I let her fall so they'd have to watch me pick her up. He taught me that. It worked. I'll feel bad later.", { awe: 3, trust: 1 }, { setFlag: "qinshuang_life_cousin_taken" }),
+      o("charm", "Tell her to challenge the boy herself", "Don't take the girl. Challenge the boy yourself, right now. Show them what a whetstone can do.",
+        `*Her grin is all teeth.* "Oh." *She walks into the ring, takes the girl's cracked sabre, and faces the eleven-year-old golden child.* *It takes three moves. She doesn't hurt him. She just puts him on his back in the snow very, very precisely.* *To the elders:* "Luck's a lie. Train them both properly. I'll be back to check." *She hands Lan a new sabre—her own spare.*`,
+        "Beat their golden boy in three. Gave Lan my spare. Left them to think. Didn't stay. Good.", { affection: 2, awe: 2 }, { setFlag: "qinshuang_life_clan_cut" })
+    )
+  ),
+
+  life(
+    "qinshuang_life04",
+    "Struck Twice",
+    { afterTalk: "qinshuang_life03", restHours: 36 },
+    "A storm broke over the highest peak of Cloudpeak, and Qin Shuang decided to climb into it. With you.",
+    S(
+      `*Thunderheads pile over Cloudpeak, the biggest storm of the year. Qin Shuang stands at the foot of the highest crag in storm-leathers, sabre on her back, practically vibrating.* "Up there." *She points at the bare summit, where lightning is already licking the rocks.* "I want to be up there when it breaks. With you." *Scarlet.* "I've always wanted to. Never had anyone stupid enough to come."`,
+      o("charm", "Ask if this is a romantic proposal or a death wish", "Is this a romantic invitation, or a very elaborate suicide?",
+        `"BOTH." *She grabs your hand and starts climbing.* "I survived astral thunder at seven. Regular thunder's nothing." *A beat.* "Probably. Hurry up, it's coming."`,
+        "Romantic suicide. He gets me. Nobody else gets me.", { affection: 3 }),
+      o("noble", "Climb first and give her a hand up", "Go first and reach back for her at every ledge.",
+        `*She glares at your hand the first three times. The fourth time she takes it.* *At the top, wind tearing at both of you, she doesn't let go.* "You went first," *she shouts over the wind.* "So the lightning hits you first. That's romantic, right? I think that's romantic."`,
+        "He went first. Reached back. Every ledge. I let him the fourth time. I'll let him every time.", { trust: 2, affection: 2 }),
+      o("villain", "Race her to the top", "Last one to the summit concedes the night.",
+        `*She's gone before you've finished. You catch her at the last ledge; she kicks gravel in your face and wins by a hand's width.* "CONCEDE!" *Lightning cracks the sky behind her.* "Concede the night! You said!"`,
+        "Won the race. He let me? Didn't let me? Doesn't matter. I won the night.", { affection: 2, awe: 2 })
+    ),
+    S(
+      `*The summit. Rain sheets sideways. The air tastes of iron. Qin Shuang stands in the middle of it, arms spread, face up, and the lightning scar down her spine is glowing faintly through the wet leather, answering the sky.* "Feel it?" *Her hair is standing on end.* "It knows me. The storm. It's been looking for me since I was seven." *She turns to you, eyes huge and bright.* "It's never found me with somebody before."`,
+      o("intimate", "Step close and put your hand on her scar", "Step close, slide your hand under her collar, and lay your palm over the glowing scar.",
+        `*She gasps—a real, startled gasp—as qi jumps between your palm and her spine like a spark between blades.* "Oh." *Her knees nearly go.* "That's—don't stop. Don't you dare stop."`,
+        "His hand on the scar in the storm. The sky and him in the same place. I didn't know a body could do that.", { affection: 4 }),
+      o("noble", "Ask what it feels like", "Tell me what it feels like.",
+        `*She closes her eyes.* "Like someone shouting my name. From very far away. Angry." *A crack of thunder.* "Used to scare me. Now it's just loud." *She opens her eyes and looks at you.* "You're louder. That's the thing. You're louder than the storm."`,
+        "He asked. I told him the storm shouts. He's louder. I said that out loud. On a mountain.", { trust: 2, affection: 2 }),
+      o("charm", "Note her hair is standing completely on end", "Your hair is standing completely straight up. It's magnificent.",
+        `*She grabs at it.* "IT DOES THAT." *Then she sees yours.* *She laughs so hard she has to hold your shoulders.* "You look like a—a startled cat—" *Lightning cracks twenty paces away and she doesn't even flinch, just keeps laughing into your chest.*`,
+        "Both of us like cats in a storm. Laughing on a mountaintop. Best night of my life so far.", { affection: 3 })
+    ),
+    S(
+      `*The storm reaches its height. She pulls you down into the lee of the summit's great stone, out of the worst wind, her hands already at your collar, rain running down both your faces.* "I've been struck by Heaven once," *she says against your mouth, breathless.* "Wanted to know what it was like to choose it." *Her scar is blazing now.* "Choose me back. Say something. Fast."`,
+      fade("intimate", "'I choose you. Every storm.'", "I choose you. In every storm, for the rest of it.",
+        `*Her laugh breaks into something else entirely.* "Every storm," *she repeats,* *and drags you down onto the wet stone as the sky cracks open white above you both.*`,
+        "Every storm. He'll regret that. There's a lot of storms in Frostveil. I'll make him keep it.", { affection: 4 }),
+      fade("charm", "'That's one hundred and eight.'", "That's one hundred and eight. I'm winning this one.",
+        `"THE HELL YOU ARE." *She flips you onto your back in the rain, knees on either side, scar blazing like a brand.* "My count. My mountain." *Thunder drowns whatever she says next.*`,
+        "He counted. My count. He took my count. I took him. Even.", { affection: 3, awe: 1 }),
+      fade("villain", "'Let Heaven watch. Let it see who you chose.'", "Let Heaven watch. Let it see exactly who you chose.",
+        `*Her eyes go fierce.* "Let it watch." *She tilts her face up to the sky, defiant, and then down to you, and the next bolt strikes the summit so close the stone sings.* *Neither of you notices.*`,
+        "Let it watch. It hit me at seven. Now it can watch me pick. Serves it right.", { affection: 3, corruption: 1 })
+    )
+  ),
+
+  life(
+    "qinshuang_life05",
+    "Silk Is Not Armour",
+    { afterTalk: "qinshuang_life04", restHours: 36, minChapter: 8 },
+    "Empress Ye Mo's court required silk, not storm-leather. Qin Shuang wore it, hated it, and found a way to make the evening hers.",
+    S(
+      `*The Velvet Abyss, the night of the Empress's banquet. Qin Shuang stands in front of a mirror in a gown of deep crimson silk that a fox-eyed seamstress has sewn her into, looking like a cornered wolf.* "There's nowhere to put a sabre." *She turns. The back is open to the waist; the lightning scar runs down it, bare.* "And everyone will see it. That's on purpose. Mei Ying did it on purpose."`,
+      o("charm", "Tell her she looks dangerous. In the good way", "You look more dangerous in that than in armour.",
+        `*She glares at the mirror.* "Dangerous." *She looks again, harder.* "…I do, a bit." *She turns sideways.* "The scar looks like a weapon." *Grudging:* "Fine. Mei Ying's good. Don't tell her I said."`,
+        "Dangerous in silk. He's right. The scar looks like a blade. I can work with a blade.", { affection: 3 }),
+      o("noble", "Offer to get her a gown with a high back", "I'll have another gown found. High-backed. You don't have to show it.",
+        `*She stops.* "You'd do that." *She looks at the scar in the mirror for a long moment.* "No." *Her chin comes up.* "Haoran called it Heaven's mistake. Let them all look. Let them see Heaven missed."`,
+        "He offered me a way to hide it. I didn't need it. That's the gift. Knowing I could.", { trust: 3, affection: 1 }),
+      o("intimate", "Trace the scar from collar to waist", "Step behind her and trace the scar with one finger, from her nape to the small of her back.",
+        `*She shivers so hard the silk rustles.* "Not—fair—" *She watches you in the mirror, scarlet to the collarbone.* "We have to go to a banquet. With an empress. You can't do that and then make me sit through nine courses."`,
+        "Nine courses, thinking about that. He did it on purpose. I'll get him back under the table.", { affection: 4 })
+    ),
+    S(
+      `*The banquet. Empress Ye Mo presides, ancient and amused. Courtiers drift around you like perfume. A painted courtesan has draped herself over your shoulder to whisper something, and Mei Ying is watching Qin Shuang watch it with open delight.* *Qin Shuang has gone very still, which is how you know she's about to do something loud.* "Who," *she says quietly,* "is that."`,
+      o("noble", "Gently remove the courtesan, and take Shuang's hand", "Remove the courtesan's arm courteously, and take Qin Shuang's hand on the table.",
+        `*The courtesan withdraws with a pout.* *Qin Shuang looks at your hand on hers, on the Empress's table, in front of the whole court.* "…Okay." *She turns her palm up and laces her fingers through yours, hard enough to hurt.* "Okay. Good. Keep it there."`,
+        "His hand on mine. On the Empress's table. Everyone saw. Mine. Number twenty-three.", { trust: 2, affection: 2 }),
+      o("charm", "Introduce Qin Shuang as your terrifying wife", "Turn to the courtesan and introduce your Dao Partner, the thunder-sabre, very warmly.",
+        `*The courtesan takes one look at Qin Shuang's face and evaporates.* *Mei Ying laughs out loud.* *Qin Shuang folds her arms, satisfied.* "Terrifying." *She seems very pleased.* "I'm terrifying. Say it again, louder."`,
+        "Terrifying wife. He said it at the Empress's banquet. I'm having it embroidered on something.", { affection: 3 }),
+      o("villain", "Let her handle it. Watch what she does", "Do nothing. Let Qin Shuang handle it, and watch.",
+        `*She stands up. The whole table goes quiet.* *She walks round to the courtesan, very calmly, and says,* "Move." *The courtesan moves.* *Qin Shuang sits down in her place, on your other side, and picks up your wine and drinks it.* "There," *she announces.* *The Empress is laughing behind her fan.*`,
+        "He let me handle it. I handled it. The Empress laughed. Mei Ying owes me money now.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*Past midnight. The banquet has dissolved into music. Qin Shuang has found Yan Luo, the Abyss's executioner, at the edge of the hall, and is looking at his great blade with naked longing.* "He's the best in the Abyss," *she whispers to you.* "Everyone says so. I've been sitting still for six hours in silk." *She vibrates.* "Can I? Just one exchange? Please?"`,
+      o("noble", "Ask the Empress's permission. Properly", "Ask the Empress for the honour, properly, on your Dao Partner's behalf.",
+        `*Ye Mo raises an eyebrow, then waves her fan.* "One exchange. In silk. I want to see it." *The court clears the floor.* *Qin Shuang hikes the crimson gown to her knees, takes a borrowed sabre, and fights the executioner to a standstill in eleven moves.* *Yan Luo bows. She bows back, beaming.* "That counted," *she says.* "That counted."`,
+        "Fought the Abyss's executioner in a ball gown. Draw. The Empress clapped. Best banquet ever.", { trust: 2, affection: 2 }),
+      o("charm", "Bet the Empress on the outcome", "Turn to the Empress and offer her a wager on your wife.",
+        `*Ye Mo's eyes gleam.* "Name the stakes." *You do.* *Qin Shuang, hearing them, turns crimson to match the gown.* "You bet WHAT on me?" *She takes the borrowed sabre.* "Fine. I'm winning. I'm winning so hard."`,
+        "He bet on me with an empress. I won't tell anyone what. I won. That's all anyone needs.", { affection: 3, awe: 1 }),
+      o("villain", "Tell her not now. Courts are battles too", "Not tonight. Courts are battles too. You've already won this one, sitting still.",
+        `*She deflates, visibly.* "Sitting still." *She looks around the glittering hall, at the courtiers who've given her a wide berth all night.* "…I did win, didn't I." *She sits.* "Okay. But you owe me a spar. Tomorrow. Dawn. In armour."`,
+        "Won a battle by sitting still. Nobody will believe it. He saw it. That's enough. Barely.", { trust: 2, awe: 1 })
+    )
+  ),
+
+  life(
+    "qinshuang_life06",
+    "Told to Wait",
+    { afterTalk: "qinshuang_life05", restHours: 30, minChapter: 9 },
+    "You told Qin Shuang to stay behind and hold Cloudpeak while you climbed to the Upper Realm. She told you what she thinks of waiting.",
+    S(
+      `*The foot of the stair to the Upper Realm. The court is assembling. Qin Shuang is in full storm-leather, sabre on her back, pack on her shoulder. She sees your face and stops.* "No." *Flat.* "Whatever it is. No."`,
+      o("noble", "Explain: Cloudpeak needs its best blade home", "The Tribunal may strike Cloudpeak while we're above the clouds. I need the best blade I have at home.",
+        `*She drops the pack.* "Best blade." *Her jaw is tight.* "So the best blade stands at a gate. While you climb into the place that's been trying to kill you since you were born." *She doesn't shout. That's worse.* "You said equal. In the arena. In front of everyone."`,
+        "Best blade. At a gate. He means it as praise. It feels like a cage.", { trust: 1, affection: -1 }),
+      o("villain", "Make it an order", "It's not a request, Shuang. You stay.",
+        `*Everyone on the stair goes quiet.* *Qin Shuang takes her ring off.* *She doesn't throw it. She holds it out on her palm.* "Then give me an order as my Sovereign." *Her voice shakes.* "Not as my partner. Because my partner doesn't give me orders. So which one are you, right now?"`,
+        "He ordered me. In front of everyone. I took the ring off. I didn't mean to. My hand did it.", { awe: 2, affection: -3 }),
+      o("charm", "Try to make it sound like a promotion", "Think of it as a command. Marshal of Cloudpeak, for a season.",
+        `"Don't." *She looks at you with something like hurt.* "Don't dress it up. You do that with other people. Not me." *She folds her arms.* "Say it straight or don't say it."`,
+        "He tried to charm me. Me. Like a minister. That hurt more than the order would have.", { affection: -2, trust: 1 })
+    ),
+    S(
+      `*She walks away from the stair and you follow her to the edge of the cliff, out of earshot. She stands with her back to you.* "Forty-one times the clan told me to wait. Wait your turn. Wait till you're stronger. Wait, Haoran first." *Her voice cracks.* "And then you came, and you never once told me to wait. You told me where the luck would strike and you let me go." *She turns.* "Why now? What's up there that you think I can't fight?"`,
+      o("intimate", "Tell the truth: you're afraid of losing her", "Because the Script wrote you to die shielding someone. I'm afraid it'll try again up there.",
+        `*She stares at you.* *Then she crosses the distance in two strides and grabs your collar.* "I DIDN'T DIE." *Furious, close.* "You held my wrist and I didn't die and I'm never shielding anyone again unless I choose to." *She shakes you once.* "You don't get to be scared for me by locking me in. Be scared next to me."`,
+        "He's scared for me. That's why. Idiot. Be scared next to me. I said it. It's true.", { affection: 3, trust: 2 }),
+      o("noble", "Admit you were wrong to decide without her", "I was wrong. I decided for you instead of with you. That's not equal.",
+        `*She lets out a long breath.* "No. It's not." *She scrubs her face.* "You're the smartest man in every room. You know that? It makes you stupid sometimes." *A pause.* "Ask me. Properly. Then I'll decide."`,
+        "He said he was wrong. Plainly. Didn't make it sound clever. That's how I know he means it.", { trust: 3, affection: 1 }),
+      o("villain", "Tell her Cloudpeak really needs her", "It's not about fear. Cloudpeak really does need someone the Tribunal can't scare.",
+        `*She studies your face for the lie.* "That's true." *She hates that it's true.* "And Ruoxi could do it. And Ying Xue. And Dugu Xue, she'd love it." *She folds her arms.* "So it's not about Cloudpeak. Try again."`,
+        "He gave me a true reason. Not the real one. I know the difference. I've lost forty-one duels to true reasons.", { awe: 1, trust: 1 })
+    ),
+    S(
+      `*The court is waiting on the stair. Qin Shuang stands in front of you, ring back on—or still in her fist—and waiting too.* "Well?" *Quietly, which she never is.* "Ask me."`,
+      o("noble", "Ask her to come. Equal. Always", "Will you climb with me, Shuang? Equal blade. Always.",
+        `*She grins, sudden and blinding, and slings the pack back on her shoulder.* "Yes." *She punches your arm, hard.* "And you never tell me to wait again. Ever. Swear it." *You swear it. She writes it in the MINE book, then and there, on the stair.* "Number forty. 'He'll never tell me to wait.'"`,
+        "He asked. I said yes. He swore. Written in ink. I'm climbing to Heaven with my partner.", { trust: 3, affection: 3 }, { setFlag: "qinshuang_life_never_wait" }),
+      o("intimate", "Ask her to stay, and say why, honestly", "Ask her, honestly, if she'll stay—and tell her that if she says no, you'll take her.",
+        `*She's quiet a long time.* "You'd take me." *She looks at the gate, then the stair.* "…I'll stay. This once. Because you asked. Because you'd have let me come." *She grabs your collar and kisses you hard in front of the whole court.* "And if you get hurt up there I'll climb those stairs in an hour and kill whoever did it."`,
+        "I stayed. My choice. Not his. That's the difference. That's the whole difference.", { affection: 3, trust: 2 }, { setFlag: "qinshuang_life_never_wait" }),
+      o("charm", "Challenge her: win a spar and she comes", "One spar, here, now. You win, you climb. I win, you still climb—you just lose face.",
+        `*She stares, then bursts out laughing—her own proposal, thrown back at her.* "You—" *She draws.* *You fight on the cliff edge while the whole court watches, and she wins, fair, and doesn't even care that you let her.* "Climbing," *she announces.* "With face."`,
+        "My own words. Back at me. On a cliff. I won. He let me. I let him let me. Climbing.", { affection: 3, awe: 1 }, { setFlag: "qinshuang_life_never_wait" })
+    )
+  ),
+
+  life(
+    "qinshuang_life07",
+    "First Sabre Under Heaven",
+    { afterTalk: "qinshuang_life06", restHours: 36 },
+    "Qin Shuang told you what she wants next: a title no Frostveil woman has ever held, and someone worth taking it from.",
+    S(
+      `*The arena. She's drawn a circle in the sand and is standing in the middle of it with a scroll—the Martial Registry of the Nine Provinces, the list of every recognised blade-master, in order.* "Look." *She unrolls it to the top.* "'First Sabre Under Heaven.' Empty. Seventy years. Last one died." *She points to the sword list beside it.* "Dugu Xue's top of the swords. Nobody's top of sabres." *She looks at you, burning.* "I want it."`,
+      o("noble", "Then take it. What do you need?", "Then it's yours to take. What do you need from me?",
+        `*She's already talking before you've finished.* "Three challenges. Registered. Witnessed. Against three masters the Registry recognises." *She ticks them on her fingers.* "Then a fourth. Against the best blade in the provinces, sabre or not." *She doesn't look at you.* "…Which is Dugu Xue. Probably. Or you."`,
+        "He said take it. Didn't ask why. Didn't say 'are you ready'. Just—what do you need. That's love.", { trust: 3, affection: 1 }),
+      o("charm", "Ask if she'll make me call her 'First Sabre'", "Will I have to call you 'First Sabre' at breakfast?",
+        `"YES." *Immediately.* "And at dinner. And in bed." *She goes scarlet.* "…Not in bed. That was a—that's a feint. Forget it."`,
+        "In bed. I said in bed. Out loud. In the arena. Ying Xue was on the roof. Gods.", { affection: 3 }),
+      o("villain", "A title is a target. Are you ready to be hunted?", "A title is a target. Every young idiot in the provinces will want your head. Ready for that?",
+        `*Her grin is fierce.* "Every single one." *She swings her sabre once, whistling.* "Fourteen years of being somebody's whetstone." *She plants the blade.* "Now I want to be the one they sharpen on. Let them come. I'll be nicer to them than I was treated."`,
+        "Hunted. Good. I've been hunted by luck. Real people are easier.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She sits on the arena steps, the scroll across her knees.* "Here's the thing." *She doesn't look up.* "When I won forty-two, everyone looked at you. 'He told her where the luck would strike.'" *She clenches the scroll.* "I know it was me. I swung the sabre. But they say it was you." *Quiet:* "I want something that's mine. No luck. No reading. No you. Just me."`,
+      o("intimate", "Then I won't come. Not to a single challenge", "Then I won't be there. Not one challenge. You'll tell me about them after.",
+        `*She looks up, shocked.* "You'd stay away?" *She thinks about it.* "…That's—" *She swallows.* "That's the hardest thing you could give me. Not being there." *She nods slowly.* "Yes. Stay away. Then I'll come home and tell you everything. Every move."`,
+        "He'll stay away. For me. So it's mine. That's the opposite of what everyone else would give.", { affection: 3, trust: 2 }),
+      o("noble", "Tell her they'll know. Fighters always know", "Every fighter who watched you knows it was you. The crowd forgets. The blades remember.",
+        `*She turns that over.* "The blades remember." *She looks at her hands.* "Ruoxi knew. Yan Luo knew. The Queen knew." *Slowly:* "Okay. Maybe it doesn't matter what the crowd says." *Beat.* "I still want the title."`,
+        "Blades remember. He talks like a sabre master sometimes. Annoying. True.", { trust: 3 }),
+      o("villain", "Make the crowd forget me. Win ugly", "Then make the crowd forget me. Win so hard they're afraid to say my name next to yours.",
+        `*Something sharp moves in her eyes.* "So hard." *She nods slowly.* "No mercy in the challenges." *She looks at you.* "You want me to be frightening." *Pause.* "…I want to be frightening."`,
+        "Frightening. He'd make me a monster if I asked. I'm asking a little. Not a lot. A little.", { awe: 2, corruption: 2 })
+    ),
+    S(
+      `*Three registered challenges later—a monk in the Bamboo Sanctuary, an old general in the Ashen Wastes, a duelist in the Jade Metropolis, three clean wins—Qin Shuang stands in the arena with the Registry scroll, her name written in at second place behind an empty line.* "One more. The big one." *She looks at you.* "Dugu Xue says yes. Or—" *She stops.* "Or I don't fight her. I start a school instead. Teach Lan and the next ones. Become first the slow way. Whichever you think." *Scarlet:* "Don't say 'whatever you want'. I hate that."`,
+      o("villain", "Fight Dugu Xue. Take it in one night", "Fight Dugu Xue. Take the title in one night, in front of everyone.",
+        `*The duel is talked about for a year: sabre against sword, thunder against edge, from dusk until the third bell. It ends with both women on their backs in the sand, laughing like maniacs, and the Registry's judge writing 'Qin Shuang—First Sabre Under Heaven' with shaking hands.* *Dugu Xue, flat on her back:* "Again. Next year." *Qin Shuang:* "AGAIN!"`,
+        "First Sabre Under Heaven. Dugu Xue wants a rematch. I have a rival who loves the edge. Best night of my life.", { awe: 3, affection: 2 }, { setFlag: "qinshuang_life_title_duel" }),
+      o("noble", "Start the school. Let the title come to you", "Start the school. Take Lan and every girl they call a whetstone. Let the title come to you.",
+        `*She's quiet a long time.* "The slow way." *She rolls the scroll.* "I hate the slow way." *She looks out at the arena, where Qin Lan is practising alone.* "…The Thunder-Sabre Hall. For whetstones." *She nods.* "First lesson: feel it lean. Second lesson: THAT DOESN'T COUNT." *She grins.* "Okay. Slow way."`,
+        "A school for whetstones. Slow way. My name, my students. Mine. Number seventy-something.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "qinshuang_life_school" }),
+      o("charm", "Both. Fight her, then teach whoever's watching", "Both. Fight Dugu Xue, and make every girl watching your first class.",
+        `*Her eyes go huge.* "Both." *She grabs your face and kisses you, loud, in the middle of the arena.* "You greedy—both!" *The duel happens. She doesn't win. She doesn't lose either. The Registry writes 'Undecided', and the next morning forty girls are lined up at the arena gate asking for the woman who fought the sword-maniac to a draw.*`,
+        "Undecided. Forty girls at the gate. I didn't get the title. I got something better. Don't tell Dugu Xue.", { affection: 3, awe: 1 }, { setFlag: "qinshuang_life_school" })
+    )
+  ),
+
+  life(
+    "qinshuang_life08",
+    "What the Lightning Was",
+    { afterTalk: "qinshuang_life07", restHours: 40, minChapter: 10 },
+    "After Starfall, you told Qin Shuang what the astral thunder at seven had really been. She took it like a punch, and then she asked you to touch the scar.",
+    S(
+      `*Night, after the Starfall Court. You find her sitting on the end of your bed in her storm-leathers, boots still on, the MINE book closed in her lap.* "Ying Xue says the Saintess read you things. About the Script. About the old pages." *She doesn't look up.* "Was I in them? The lightning. When I was seven." *Her hands tighten on the book.* "Tell me. Straight. Don't make it sound nice."`,
+      o("noble", "Tell her plainly: it was a Correction", "It was a Correction. Your thread was born too strong for a whetstone. Heaven struck to trim it.",
+        `*She absorbs it like a blow, without flinching.* "Too strong." *She's very still.* "So it tried to kill me. At seven. Because I was going to be better than Haoran." *Her voice is flat.* "And then it gave me the sabre arm by accident. Trying to fix its mistake."`,
+        "Heaven tried to kill me at seven for being too strong. I wasn't a mistake. I was a threat. That's different. That's better.", { trust: 3, awe: 1 }),
+      o("villain", "Tell her Heaven feared her from birth", "Heaven was afraid of you, Shuang. From the day you were born. It struck to cripple you and failed.",
+        `*Her head comes up.* "Afraid." *Something fierce kindles in her eyes.* "Of me. Seven years old." *A short, wild laugh.* "Haoran called it Heaven's mistake. It wasn't a mistake. It was Heaven losing its first fight with me."`,
+        "Heaven lost to me at seven. Nobody told me. It's been losing to me ever since. Forty-two.", { awe: 3, affection: 1 }),
+      o("intimate", "Sit beside her before you say anything", "Sit beside her, take her hand, and only then tell her.",
+        `*She listens to the whole thing holding your hand so tight her ring cuts your fingers.* *When you finish, she doesn't say anything for a long time.* "…I was seven," *she says at last, very small.* "I was just practising."`,
+        "He held my hand first. Then told me. That's the right order. I was just practising.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*She stands up and starts unbuckling her storm-leathers—not with the shaking fingers of the first storm night, but quickly, angrily.* "Haoran called it Heaven's mistake. The clan called it a blessing. The healers called it a miracle." *The leather drops. She turns her back to you, the scar branching from nape to waist in the lamplight.* "You. What do you call it. Now you know."`,
+      o("noble", "Heaven's signature, on a page it couldn't finish", "Heaven's signature, on the one page it couldn't finish.",
+        `*Her shoulders shake once.* "Couldn't finish." *She doesn't turn around.* "You called it that before. At the storm night." *Her voice cracks.* "You didn't know then. You just said it." *A breath.* "You were right before you knew."`,
+        "Signature on an unfinished page. He said it before he knew. He was right. He's always right first.", { trust: 3, affection: 2 }),
+      o("charm", "The first time you beat Heaven", "Your first win. Forty-one losses after it, but this one came first.",
+        `*She laughs, wet and startled.* "First win." *She cranes round to try to see her own back.* "It's—a tally mark. A big one." *She wipes her eyes on her wrist.* "Count it. Write it in the book. 'Zero. Beat Heaven.'"`,
+        "Number zero: beat Heaven. Before all the others. He found the first entry.", { affection: 3, awe: 1 }),
+      o("intimate", "Say nothing. Kiss the top of the scar", "Say nothing. Step behind her and kiss the top of the scar, where it begins.",
+        `*She gasps.* *Then she reaches back blindly, finds your hand, and pulls it round her waist.* "Again," *she whispers.* "Lower. Where it branches. Nobody's ever—" *She doesn't finish.*`,
+        "He didn't call it anything. He kissed it. That's what I call it now.", { affection: 4 })
+    ),
+    S(
+      `*She turns in your arms, eyes bright and furious and soft all at once.* "It tried to kill me for being too strong." *Her hands are at your collar.* "Then it tried to make me die for Haoran. Then it tried to make me wait." *She pushes you back toward the bed.* "I'm done with it. Tonight I want to feel strong on purpose." *Fierce:* "Don't be gentle. I'm not made of anything that breaks."`,
+      fade("intimate", "'Then I won't be.'", "Then I won't be gentle. Not tonight.",
+        `*Her breath catches in triumph.* "Good." *She drags you down with her, all storm and no hesitation, and the lamp goes over and neither of you cares.*`,
+        "Not gentle. Not breakable. Not a mistake. Not anyone's. His. Mine.", { affection: 4 }),
+      fade("villain", "'Show me what Heaven was afraid of.'", "Show me what Heaven was so afraid of.",
+        `*Her grin is all teeth.* "Everything," *she says,* *and pins you, and the scar down her back blazes faintly in the dark like the summit in a storm.*`,
+        "What Heaven feared. I showed him. He wasn't afraid. That's why he's mine.", { affection: 3, awe: 1 }),
+      fade("charm", "'That's one hundred and—I've lost count.'", "One hundred and—I've honestly lost count.",
+        `*She laughs into your mouth.* "Good," *she breathes.* "Stop counting." *Her hands find your belt.* "That's my line. You stole it. Pay me back."`,
+        "He lost count. Finally. Me too. I'll find the number in the morning. Maybe.", { affection: 3 })
+    )
+  ),
+
+  life(
+    "qinshuang_life09",
+    "Forty-Three",
+    { afterTalk: "qinshuang_life08", restHours: 40, minChapter: 11 },
+    "In the Echo War, the Script sent Qin Haoran back as a perfect hero with perfect luck. Qin Shuang wanted one more duel.",
+    S(
+      `*The mouth of the Crimson Eclipse. The Echoes have come. Across the scorched field you see him: Qin Haoran, perfected, frost-thunder sword blazing, snow falling around him out of a clear sky because the Script says it should.* *Qin Shuang goes very still beside you.* "Him." *Her sabre is already out.* "Perfect luck. Every gust, every crack, every slip. On purpose now." *She looks at you.* "Forty-three. Let me."`,
+      o("noble", "Go. I'll call the luck", "Go. I'll stand at the edge and call every lean, like the forty-second.",
+        `*She nods once, the battle nod.* "Like forty-two." *She steps onto the field.* *The Echo turns to her as the Script wrote—the loyal cousin, here to shield him—and pauses, puzzled, when she raises her sabre against it instead.* "Hello, cousin," *she says.* "Wrong scene."`,
+        "He'll call it. Like forty-two. I'll swing. Like forty-two. Heaven never learns.", { trust: 3, affection: 1 }),
+      o("villain", "Go—and don't call it a duel. Kill it", "Go. And this time it isn't a duel. It's a correction of your own.",
+        `*Her jaw sets.* "A correction." *She tests the word.* "Heaven's been correcting me since I was seven." *She walks out onto the field.* "My turn."`,
+        "My correction. On Heaven's copy. That's a fair trade for a lightning bolt at seven.", { awe: 2, affection: 1 }),
+      o("intimate", "Remind her: you choose this. Not the Script", "You're not going because the Script put you here. Tell me you're choosing it.",
+        `*She stops.* *She actually thinks about it, right there, in the middle of the Echo War.* "…I'm choosing it." *She looks at you.* "It wrote me to die shielding him. I'm choosing to fight him. That's the opposite." *She kisses you, fast and hard.* "Watch."`,
+        "Choosing. He made me check. I checked. It's me. Not the page. Me.", { affection: 3, trust: 2 })
+    ),
+    S(
+      `*The duel on the burning field. The Echo's luck is relentless: the ground cracks under her feet, wind tears at her eyes, her sabre catches on a falling stone. But she feels every lean a breath early now—your voice calling them from the edge—and she's already moved. Twenty exchanges. Thirty.* *Then from the left, the air goes white with cold: Queen Leng Shuang, arriving with her frost, raising a hand to freeze the Echo where it stands, exactly as the Script's last battle is turning.* *Qin Shuang screams across the field:* "MY QUEEN—THIS ONE'S MINE—"`,
+      o("noble", "Ask the Queen to hold. It's Shuang's duel", "Call out to Leng Shuang: hold. This one is Qin Shuang's.",
+        `*The Queen's hand stops in the air. For a heartbeat, frost hangs unmoving.* *Then Leng Shuang lowers her hand and says, very coldly,* "Finish it, then. Quickly." *Qin Shuang laughs out loud, ducks a gust the Echo was written to win with, and puts her sabre through the perfect hero's perfect heart.* "FORTY-THREE."`,
+        "The Queen held for me. He asked her. Forty-three. Mine. The Queen watched.", { trust: 3, affection: 2 }),
+      o("villain", "Let the Queen freeze it. Then let Shuang shatter it", "Let Leng Shuang freeze it. Then tell Qin Shuang to break it.",
+        `*Frost locks the Echo mid-stride, its perfect face frozen in perfect surprise.* *Qin Shuang doesn't hesitate. One blow, full strength, thunder-sabre against ice.* *The Echo shatters into a thousand pieces of snow.* *She stands in it, breathing hard.* "That counts," *she says to the Queen.* *The Queen, coldly:* "It counts."`,
+        "The Queen froze it. I broke it. Together. That's how Frostveil should always have fought.", { awe: 2, affection: 2 }),
+      o("charm", "Shout that it's a two-on-one. Very fair", "Shout across the field that two-on-one is perfectly fair against an Echo.",
+        `*The Queen's mouth does something you've never seen it do.* "Agreed." *Frost and thunder hit the Echo at the same instant. When the steam clears, there's nothing left but a scorched patch of snow.* *Qin Shuang stares at it.* "…Does that count? Half? Is that half a forty-three?" *The Queen:* "Forty-two and a half." *She walks away. Qin Shuang is speechless.*`,
+        "Forty-two and a half. The Queen made a joke. Again. Second one ever. Both at me.", { affection: 3, awe: 1 })
+    ),
+    S(
+      `*Dawn. The Echo War is turning. Qin Shuang sits on a broken shield at the edge of the field, sabre across her knees, looking at the snow where her cousin's copy fell.* "The real one's alive somewhere," *she says.* "Or what's left of him." *She scrapes the blade with the Queen's whetstone.* "I don't hate him anymore. Haoran. The real one." *She looks up.* "Is that weird? I just beat his copy. I feel like writing him a letter."`,
+      o("noble", "Write it. Tell him you're free. So is he", "Write to him. Tell him you're free now, and so is he, wherever he is.",
+        `*She nods slowly.* "He went home engaged to nobody." *A half-smile.* "Bet he's bored. Bet he's terrible at being normal." *She tears a page from the MINE book.* "'Haoran. Beat your copy. Feels weird. Come spar sometime. Bring skewers.'" *She folds it.* "That's a good letter."`,
+        "Wrote Haoran. Invited him to spar. Feels like the end of something. Good end.", { trust: 2, affection: 2 }, { req: { flag: "qin_haoran_released" } }),
+      o("villain", "He's an empty cup now. Don't waste ink", "He's an empty cup now, Shuang. Whatever you'd say, he can't hold it.",
+        `*She's quiet a long time.* "Empty." *She scrapes the blade.* "You took it all off the lake." *She doesn't sound angry. She sounds tired.* "Okay. No letter." *A pause.* "I'll visit, though. Once. Bring skewers. He used to like them."`,
+        "No letter. One visit. Skewers. He's empty. I'm not. That's the difference between us now.", { awe: 2, trust: 1 }, { req: { flag: "qin_haoran_harvested" } }),
+      o("charm", "He owes me his life. He'll answer a letter fast", "Write. He owes me his life. He'll answer before the ink's dry.",
+        `*She snorts.* "He'll answer in three pages and thank you twice." *She tears a page from the book.* "'Haoran. Beat your copy. Your luck's his luck's my partner's luck now. Funny, right? Come visit.'" *She folds it.* "He'll hate that. Good."`,
+        "Letter to a cousin who owes my partner his life. He'll come. He has to. Ha.", { affection: 2, awe: 1 }, { req: { flag: "qin_haoran_exploited" } }),
+      o("intimate", "Not weird. You've won. Winners can be kind", "It's not weird. You've finally won. Winners get to be kind.",
+        `*She blinks at you.* "Winners get to be kind." *She sets the sabre down.* "Nobody told me that." *She leans her head on your shoulder, in the middle of a battlefield.* "Forty-three. And I'm kind now. Huh." *A pause.* "Don't tell Dugu Xue."`,
+        "Winners get to be kind. He's always telling me rules nobody told me. Good rules.", { affection: 3, trust: 1 }),
+      o("noble", "Write it, and give it to the Queen to carry", "Write it, and ask the Queen to carry it north. Frostveil should hear it from her.",
+        `*Her eyes go wide.* "The Queen. Carrying my letter." *She considers.* "…She'd do it. She'd do it coldly and perfectly." *She grins.* "Clan elders getting a letter from me, delivered by the Snow Queen. They'll faint."`,
+        "The Queen as my messenger. The elders will choke on their tea. Best letter ever.", { affection: 2, awe: 2 })
+    )
+  ),
+
+  life(
+    "qinshuang_life10",
+    "The Last Page of the Tally",
+    { afterTalk: "qinshuang_life09", restHours: 48, minChapter: 12 },
+    "With the Pen of Heaven settled, Qin Shuang brought you both her notebooks, the old one and the new, and asked what goes on the last page.",
+    S(
+      `*Dawn, the arena, after everything. Qin Shuang sits on the steps with two notebooks on her knees: the battered old tally with 'FORTY-TWO' scrawled across a page, and a newer one, fat and dog-eared.* "Can't sleep. Heaven's done. Pen's done." *She looks at the sky as if it owes her money and won't pay.* "Nobody's leaning on anything anymore. I keep waiting for the gust." *She holds up the old book.* "One page left. In each."`,
+      o("charm", "Read me the best entry in the new one", "Read me the best entry in the new book.",
+        `*She flips, scarlet, and stops on a page.* "'Fifty-three. He bet on me with an empress.'" *She flips again.* "'Eighty. Qin Lan beat a boy honestly and cried and I cried and he pretended he didn't see.'" *She closes it.* "That's the best one. You didn't see. Thanks."`,
+        "Read him eighty. He pretended not to see me cry again. Number two hundred and one.", { affection: 3 }, { req: { flag: "qinshuang_life_new_tally" } }),
+      o("noble", "Ask what she feels, with nobody leaning", "What does it feel like, with nothing leaning on you?",
+        `*She thinks, hard.* "Like the moment after a spar. When you've dropped the sabre and your arms are still ready." *She flexes her hand.* "I don't know how to put my arms down." *She looks at you.* "You're going to have to teach me. Like everything else."`,
+        "Arms still ready. Nothing to fight. He'll teach me to put them down. Slowly. I'll argue.", { trust: 3 }),
+      o("villain", "Nothing's leaning. So now you lean on the world", "Nothing's leaning on you now. So now you lean on the world.",
+        `*A slow grin spreads across her face.* "Me. Leaning." *She stands, rolls her shoulders.* "Every arena. Every hall. Every clan that ever called someone a whetstone." *She draws her sabre and looks at it.* "Okay. That I know how to do."`,
+        "Lean on the world. He gives me orders I like. That's not an order. It's a dare.", { awe: 2, affection: 1 })
+    ),
+    S(
+      `*She turns the old notebook over in her hands.* "This was for losses. Everything they took." *She sets it down.* "I want to leave something. When I'm old. When I'm a mean old woman shouting at students." *She glares at you.* "Don't laugh. I'll be a great mean old woman." *Short:* "What do I leave? I'm a sabre. Sabres don't leave things. They get passed on."`,
+      o("noble", "The Thunder-Sabre Hall. Every whetstone's home", "Your school. Every girl anyone ever called a whetstone, taught by you, forever.",
+        `*She looks out at the arena, where Qin Lan and a dozen girls are already lined up for the dawn drill, without being told.* "Every whetstone." *Her voice catches.* "Lan runs the drills now. She shouts THAT DOESN'T COUNT louder than me." *She wipes her nose on her sleeve.* "Okay. That's the thing. That's what I leave."`,
+        "The Hall. Lan shouting my words. Girls who'll never be anyone's whetstone. That's a legacy.", { trust: 3, affection: 2, righteous: 1 }, { req: { flag: "qinshuang_life_school" } }),
+      o("villain", "The title. First Sabre, held until someone takes it", "The title. First Sabre Under Heaven, held until someone can take it from you.",
+        `*She grins.* "Nobody'll take it." *She thinks.* "Dugu Xue's tried every year. Draws." *She looks at the sabre.* "When someone does, I want it to be a girl from Frostveil they called a whetstone. Then I'll hand it over and buy her skewers."`,
+        "First Sabre till a whetstone takes it. That's my will. Short. Good.", { awe: 2, affection: 2 }, { req: { flag: "qinshuang_life_title_duel" } }),
+      o("intimate", "Leave me. I'll be the one who remembers", "Leave me. I'll be the one who remembers every bout you ever fought.",
+        `*She goes quiet, then scarlet, then quiet again.* "You'll outlive me." *Not a question.* "I know. Ying Xue said. The Queen said." *She grips your hand.* "Then remember them right. Every one. Especially the ones I won." *Fiercely:* "And don't round up the ones you won."`,
+        "He'll remember. All of them. He'll cheat on the count. I'll haunt him about it.", { affection: 4, trust: 1 }),
+      o("charm", "The skewer stall. A monument for the ages", "The skewer stall by the arena. Rename it after you. A monument.",
+        `*She laughs so hard she drops both notebooks.* "Qin Shuang's Reparations." *She wipes her eyes.* "That's—that's actually—" *She stops laughing.* "…I want that. I want people eating skewers after losing and not feeling bad about it." *She punches your arm.* "You got me again."`,
+        "Qin Shuang's Reparations. Skewers for losers. Most honest monument in the provinces.", { affection: 3 })
+    ),
+    S(
+      `*She opens the old tally to its last blank page and holds out the brush.* "You write the last line in the old one. Then I'll write the next line in the new one." *She sets her jaw.* "And then the old one goes on the altar with the Queen's whetstone. Finished. No more losses." *She waits, scarlet.* "Go on."`,
+      o("intimate", "Write her name. Just her name", "Write only her name, carefully, at the bottom of the last page.",
+        `*She watches you write it.* *She doesn't say anything for a long time.* "Not a score." *Her voice is rough.* "Just me." *She closes the old book, very gently, and takes the brush, and in the new book writes, in her big careful hand, your name.* "There," *she says, quietly. Your name, said quietly.* "Mine."`,
+        "My name on the last page of the losses. His on the next page of mine. That's the whole story.", { affection: 4, trust: 2 }),
+      o("noble", "Write: 'Forty-one losses. Zero of them hers.'", "Write: 'Forty-one losses. None of them were hers.'",
+        `*She reads it, and her chin wobbles, and she scowls furiously to make it stop.* "None of them." *She closes the book.* "You told me that the first day. I punched you." *She takes the brush.* "In the new one I'm writing 'Forty-two. All mine.'" *She does.*`,
+        "None of them were mine. He said it on the first day. Now it's written. True forever.", { trust: 3, affection: 2 }),
+      o("charm", "Write: 'That doesn't count.'", "Write, in big letters: 'THAT DOESN'T COUNT.'",
+        `*She stares at it, then howls with laughter.* "THE WHOLE BOOK?" *She clutches her sides.* "Forty-one losses, and the last line says none of it counts!" *She wipes her eyes, takes the brush, and in the new book writes:* 'Everything after this counts.' *She looks at you.* "Everything."`,
+        "The losses don't count. Everything after does. He said it as a joke. It's the truest thing in either book.", { affection: 3, trust: 1 }),
+      o("villain", "Write: 'Heaven: 0. Qin Shuang: everything.'", "Write: 'Heaven, nothing. Qin Shuang, everything.'",
+        `*Her grin is ferocious.* "Heaven, nothing." *She grabs the brush and underlines it twice, so hard it tears the page.* "Good. That's the score. Final." *She closes the book with a bang.* "Now spar with me. Sun's up. I want to win something before breakfast."`,
+        "Final score. Heaven lost. I won. Now I want breakfast skewers. Life is good.", { awe: 2, affection: 2 })
+    )
+  ),
+];
+
 export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
   guwen,
   xuanji,
+  qinshuang,
   // @@MORE@@
 };

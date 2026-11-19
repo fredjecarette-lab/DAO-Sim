@@ -1,9 +1,307 @@
 // The epilogue's narration (see types/consequence.ts).
+// flagFates are shown in the order the flags were set (story order), one per decision,
+// so each line stands alone and reads as "years later". They never assume which ending was chosen.
 import type { EpilogueText } from "../../types/consequence";
 
 export const EPILOGUE_TEXT: EpilogueText = {
-  pathIntro: { ending_pen_broken: "", ending_script_devoured: "", ending_pen_kept: "" },
-  flagFates: {},
-  realmFates: {},
-  closing: { ending_pen_broken: "", ending_script_devoured: "", ending_pen_kept: "" },
+  pathIntro: {
+    ending_pen_broken:
+      "Years have passed since the Pen of Heaven snapped, and the sky over the Nine Provinces is only a sky. Threads still glimmer in your Fate Sight, but they are all one colour now, pale and quiet, and none of them ends in a sentence. Heroes still rise and fall, and some of them were villains first; the difference is that nobody wrote it. Cloudpeak stands rebuilt on its ridge, and on the old tablet by the gate someone has chiselled your name back in, a little crooked. This is what became of the world you set free.",
+    ending_script_devoured:
+      "Years have passed since you swallowed the Script, and the Heavenly Dao speaks with your voice now. Tribulations fall where you will them, luck pools where you allow it, and the seasons keep your hours. There are no more Sons of Destiny, only those you favour and those you do not, and the Nine Provinces learned the difference with remarkable speed. Cloudpeak's summit is the centre of the world, its shadow is very long, and your court lives gladly inside it. This is what became of the world you devoured.",
+    ending_pen_kept:
+      "Years have passed since you tucked the Pen of Heaven into your sleeve, and the world believes nothing changed. Heroes still rise, villains still fall, and gold threads still shine on genius boys with old men in their rings. Only you can see the small notes in the margins, in a hand very like your own, that bend every story at its last page toward Cloudpeak. The storytellers call it the luckiest sect in history. This is what became of the world you quietly rewrote.",
+  },
+
+  flagFates: {
+    // ── Chapter I · Ashes of Cloudpeak ────────────────────────────────────────
+    vow_unwritten:
+      "The vow you spoke to an empty courtyard was carved, years later, over Cloudpeak's rebuilt gate. Children who cannot yet read it can recite it, and a surprising number of them mean it.",
+    vow_devour:
+      "The hunger you first felt in the ruins never left you. In later years, cultivators across the Nine Provinces learned to dim their own luck when Cloudpeak's banner passed, the way a herd goes quiet when the wind changes.",
+    vow_villain:
+      "You played the courteous villain so well that the storytellers still cannot agree whether you were ever one. Most decide it makes a better tale either way, which pleases you more than it should.",
+
+    lin_yue_sheltered:
+      "The girl who would not let go of your sleeve grew into the finest healer in the south. The evening the Script set for her death is a small festival in Azure Mist now, when lamps are lit for everyone who was meant to die and didn't.",
+    lin_yue_anchor_held:
+      "Lin Yue never asked how close her quiet room beside the vein had been to a cage, or chose not to. Her brother's luck stayed tethered to your courtyard for as long as there was a Script to tether it, and she tended Cloudpeak's sick all the while with steady, unasking hands.",
+    lin_yue_rescued_by_villain:
+      "To the end of her days Lin Yue told anyone who would listen that the 'demon' of Cloudpeak was the kindest man alive. Enough of them believed her that the valley's songs about you are mostly gentle ones.",
+
+    // ── Chapter II · The Exiled Genius ────────────────────────────────────────
+    spared_lin_feng:
+      "The sword you handed back hilt-first hangs above the Azure Mist arena, and every new champion bows to it before the first bout. Lin Feng has never said what that bow costs him; he simply makes it, every year.",
+    lin_feng_broken_in_ring:
+      "The hand you broke in the final healed crooked, and Lin Feng learned to write with the other one. Azure Mist still tells the tale of the hero who fell from so high, and no one stages a final round there without thinking of it.",
+    framed_lin_feng:
+      "The forged talisman found in Lin Feng's sleeve sits in the Azure Mist archive as proof of a scandal that never happened. In time Lin Feng stopped protesting his innocence; the elders took it for repentance, and you took it for wisdom.",
+
+    lin_feng_released:
+      "Lin Feng grew old as a talented, ordinary swordsman who taught the valley's children and never once spoke to his ring. When he died, it was buried with him, and Elder Mo stayed silent to the last.",
+    lin_feng_harvested:
+      "Lin Feng lived out his years as an ordinary man with an empty ring, keeping an inn at the foot of Azure Mist. Travellers say he pours the best wine in the valley and never speaks of what he lost, though he looks toward Cloudpeak whenever it thunders.",
+    lin_feng_exploited:
+      "Lin Feng grew again, as you knew he would, believing himself in your debt with every step he climbed. His sister wore his old luck like a quiet blessing: wherever Lin Yue walked, the sick recovered and the harvests came early.",
+
+    // ── Chapter III · Lotus and Lantern ───────────────────────────────────────
+    hua_qian_spared:
+      "The Blood-Lotus never collected on Hua Qian's contract, and the knife that had never missed was retired to a drawer at Cloudpeak. Now and then she still takes it out, looks at it, and puts it back.",
+    hua_qian_bound:
+      "The Blood-Lotus learned what it had cost them to sell Hua Qian when their own ledger-keepers began to die in their sleep. For as long as your name stood, no one in the Nine Provinces hired a knife against Cloudpeak twice.",
+    hua_qian_turned:
+      "The report of your death that Hua Qian carried above the clouds was filed, sealed and believed for far longer than anyone would like to admit. Long afterward it was found in the Tribunal's archive, with corrections in your own hand.",
+
+    chu_tianming_released:
+      "Chu Tianming spent three years courting a ferryman's daughter the slow way, and married her in a village with no peach trees. The Gorge's lotuses still bloom all at once each spring, on the day he let his charm go.",
+    chu_tianming_harvested:
+      "Chu Tianming became a pretty, ordinary wanderer who sings in border taverns for his supper and is, for the first time in his life, sometimes refused. He says it is the most interesting thing that ever happened to him.",
+    chu_tianming_exploited:
+      "Chu Tianming wandered for decades, stumbling onto lost treasures in the vaults of every sect that once mocked Cloudpeak. He never noticed that his luck had a toll-gate, or whose it was.",
+
+    // ── Chapter IV · The Golden Ledger ────────────────────────────────────────
+    mirror_returned:
+      "The bronze mirror still hangs in the House of Zhao, where Zhao Linyu shows it to guests as the treasure that nearly left for three copper coins. Fang Yi's great moment is remembered, if at all, as an ordinary afternoon.",
+    mirror_claimed:
+      "The mirror you bought for four coppers hangs in Cloudpeak's treasury, and it has never once reflected Fang Yi's face. Auctioneers in the Metropolis still open the bidding at four coins, for luck.",
+    mirror_swapped:
+      "Fang Yi treasured his counterfeit mirror for years and built half a legend on it before anyone thought to test it. The real one never left your sleeve, and the leek grew exactly as tall as you needed.",
+
+    fang_yi_released:
+      "Fang Yi became a merchant of middling fortune and perfect honesty, the man the guilds send for when they need a fair weight. His heavenly eye never opened again, and he says he sleeps better for it.",
+    fang_yi_harvested:
+      "Without his heavenly eye, Fang Yi went back to being the Fang clan's third son, and found it less terrible than he remembered. Cloudpeak's treasury, meanwhile, never again bought a fake.",
+    fang_yi_exploited:
+      "Fang Yi appraised for Cloudpeak until his hair went white, grateful and terrified to the last. Not one forgery crossed your threshold in all those years, and not one of his debts was ever forgiven in private.",
+
+    // ── Chapter V · Bamboo and Cauldron ───────────────────────────────────────
+    mu_qingyang_released:
+      "Mu Qingyang became Gu Wen's field physician and, in time, his successor, treating plague villages the slow way. The bamboo grove over the buried cauldron grows a hand's height taller every year.",
+    mu_qingyang_harvested:
+      "Mu Qingyang kept his talent and lost his miracle, and became merely an excellent alchemist, which is to say a rich one. He never brewed a nine-pattern pill again, and never forgot what his cauldron had been eating.",
+    mu_qingyang_exploited:
+      "Mu Qingyang brewed for Cloudpeak all his life in a cauldron that answered to you, and the provinces never lacked for pills. He still believes you saved him. You did; it was also very good business.",
+
+    correction_shielded:
+      "The scar the written lightning left on your Golden Core never faded, and you never asked it to. Those who stood in the courtyard that night tell every new disciple, so that none of them ever wonders who will stand in front.",
+    correction_devoured:
+      "The word sealed inside your black-gold core stayed there, unreadable to anyone but you. Scholars of the Script spent centuries arguing over what it said; you never told them, and it never stopped whispering.",
+    correction_inverted:
+      "Heaven's records still show a betrayal in your household that never happened. The companion it named became Cloudpeak's fiercest guardian, and laughs out loud whenever anyone mentions fate.",
+
+    // ── Chapter VI · The Frost Crown ──────────────────────────────────────────
+    frost_sword_sealed:
+      "The Frost Emperor's sword sleeps beneath the glacier still, and Frostveil's winters have been gentler ever since. Once a year Ying Xue walks the tomb's seals, and she still takes the long way home.",
+    frost_sword_taken:
+      "The Frost Emperor's blade hung at your hip through every war that followed, cold enough to frost its scabbard. Qin Haoran kept your courteous note, framed, which tells you more about him than any duel did.",
+    frost_sword_cracked:
+      "The flaw you left in the Frost Emperor's sword waited patiently for the worst possible moment, and found it on a frozen lake. Frostveil's smiths still study the broken blade and cannot see what broke it.",
+
+    qin_haoran_released:
+      "Qin Haoran went home engaged to no one and, a few years later, married a woman who beat him at weiqi. Every winter he sends Frostveil a letter thanking the Queen for not marrying him.",
+    qin_haoran_harvested:
+      "Qin Haoran spent his ordinary life as a border guard in Frostveil, where the ice is thick and nobody expects him to be destined. He is content, by all accounts, and never goes near frozen water.",
+    qin_haoran_exploited:
+      "Qin Haoran honoured his life-debt to the end of his days, carrying his still-burning destiny wherever you pointed it. Frostveil still weeps over the tale of your grace on the lake, and you have never corrected it.",
+
+    // ── Chapter VII · Ash and Iron ────────────────────────────────────────────
+    dugu_xue_tempered:
+      "Dugu Xue kept her dawn duels long after the wars ended, and somewhere along the way began teaching the Dugu orphans a sword that protects. The clan's blood trial has not been held since.",
+    dugu_xue_blooded:
+      "You and Dugu Xue fought to the edge of death more times than either of you counted, and never once crossed it. The Wastes called it madness; she called it the only honest conversation of her life.",
+    dugu_xue_intrigued:
+      "Dugu Xue never stopped trying to learn what else you were hiding. By the end she knew more of your feints than anyone alive, and treasured each one like a scar.",
+
+    duan_lie_released:
+      "Duan Lie took your advice and tried farming, and a war-god's patience turned out to suit millet very well. His fields lie on the plain of dropped flags, where the banners rotted into good soil.",
+    duan_lie_harvested:
+      "Duan Lie lived out a mortal life in the Ashen Wastes, a quiet man who sometimes woke shouting orders to armies that were not there. Feng Ling paid him a soldier's pension, which from her is very nearly pity.",
+    duan_lie_exploited:
+      "Duan Lie led Cloudpeak's legions against the sky that had used him, and won every battle you chose for him. Historians call him the greatest general of the age; none of them asks who drew his maps.",
+
+    // ── Chapter VIII · The Velvet Throne ──────────────────────────────────────
+    lantern_souls_freed:
+      "The thousand lights that rose over the Abyss came down as rain in a thousand places, and in each one someone erased from the page was remembered again. Every year on that night the Velvet Abyss lights lanterns and lets them go.",
+    lantern_souls_devoured:
+      "The hatred of a thousand erased souls became part of you, and it never quite settled. On quiet nights you can still hear them, grateful and unappeased, asking whether the Script has paid enough yet.",
+    lantern_souls_sworn:
+      "The dead kept watch for Cloudpeak in every graveyard of the Nine Provinces, and Shu Yao kept their ledger. No secret buried in your lands ever stayed buried for long.",
+
+    ye_xuan_released:
+      "Ye Xuan took back his own name and a seat at the Empress's table, and in time became the Abyss's most patient diplomat. He never learned to like Ye Mo, but he learned to trust her, which in the Velvet Abyss is rarer.",
+    ye_xuan_harvested:
+      "Ye Xuan lived on as an ordinary man in a city of demons, his hidden bloodline gone quiet in his veins. He keeps a small tea shop under the violet mist, and the Abyss has the grace to leave him alone.",
+    ye_xuan_exploited:
+      "Ye Xuan wore his prince's crown beside Ye Mo's throne for centuries, and the two of them never stopped plotting against each other. None of the plots ever succeeded, because every one was reported to you first.",
+
+    // ── Chapter IX · The Upper Tribunal ───────────────────────────────────────
+    jiang_wuya_released:
+      "Jiang Wuya, Saint-Son no longer, spent his years undoing his grandfather's verdicts one step at a time on the Verdict Stair. The Upper Realm calls him the Penitent Son, and he has never asked it to stop.",
+    jiang_wuya_harvested:
+      "Heaven's final hero lived on without a destiny, a perfectly mannered man with nothing left to be perfect for. He tends the Citadel's gardens now, and sometimes stands at the edge of the clouds, looking down at a world that never needed him.",
+    jiang_wuya_exploited:
+      "Jiang Wuya kept his halo and turned it on the Tribunal, tearing down his grandfather's house with the righteous fury Heaven had grown for you. The heavens remember him as the hero who cleansed the Citadel, which is true, as far as it goes.",
+
+    cang_released:
+      "Patriarch Cang was buried beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still.",
+    cang_devoured:
+      "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks.",
+    cang_kept:
+      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: 'Thank you, Master.'",
+
+    // ── Chapter X · The Starfall Oracle ───────────────────────────────────────
+    xing_lan_unbound:
+      "Xing Lan has grown older since, one day at a time, and keeps careful count of every grey hair as if it were treasure. She still writes in margins, but now only in her own.",
+    xing_lan_harvested:
+      "The brightest fortune the Script ever wrote burned in your soul to the last, and Heaven's favourite daughter became the sharpest-tongued free woman in the Starfall Court. She tells anyone who asks that it was the best trade of her life.",
+    xing_lan_allied:
+      "Xing Lan kept her golden thread and her place in Heaven's favour, and used both to lie on your behalf for as long as there was anyone left to lie to. The two readers of the Script remained co-conspirators to the end, and now and then a good deal more.",
+
+    // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
+    chiyue_pact_free:
+      "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",
+    chiyue_pact_feast:
+      "Chi Yue came to collect her share of the Scribe's remains exactly as promised, and went home to the wound with the look of a woman who had finally finished dinner. Thirty thousand years of hunger made her a gracious guest, and a terrible enemy to anyone who forgot it.",
+    chiyue_pact_pen:
+      "Chi Yue never got the pen, and never once complained. 'He lied beautifully,' she tells Chi Lian, 'and I got to see the ending,' and she counts it the best bargain of her thirty thousand years.",
+
+    echoes_released:
+      "The eight young men who were once heroes lived out their lives across the Nine Provinces and never met. On the same spring morning every year, all eight wake early for no reason they can name, and go outside to look at the sky.",
+    echoes_harvested:
+      "The Script's last sentence lives in you now, eight heroes' stories folded into one soul. Some nights you dream their victories, and wake knowing exactly how each of them would have killed you.",
+    echoes_exploited:
+      "The Echo guard marched ahead of your banner for as long as you had somewhere to go, perfect and silent and unwritten. Children in the Nine Provinces play at being them, and squabble over who gets to be the villain.",
+  },
+
+  realmFates: {
+    azure_mist_valley: {
+      ruled:
+        "As Lord of the Azure Mist you climbed the hundred and eight terraces more times than you could count, until Yun Xi stopped waiting at the top and came down to meet you. The valley's mist still parts a step before you arrive, and the lotus springs have never once run dry.",
+      allied:
+        "Azure Mist stayed an honoured ally to the end, its springs open and its terraces tended by the same families as ever. Fairy Yun Xi still pours two cups whenever Cloudpeak's banner is sighted on the valley road.",
+      dominated:
+        "Azure Mist sends its tribute to Cloudpeak every spring, and Fairy Yun Xi delivers it herself, which she insists is only custom. The valley prospers under your banner, though its elders still bow a little too carefully when you pass.",
+      destroyed:
+        "Where the lotus basin lay there is a crater of stone that took decades to stop smoking. Fairy Yun Xi rebuilt one terrace with her own hands and guards it still, and she has never forgiven you.",
+      untouched:
+        "Azure Mist was never drawn under any banner, and Fairy Yun Xi kept it as she always had: misty, quiet and a little outside the world. Travellers say a paper lamp is still set on the spring every evening, though fewer and fewer remember for whom.",
+    },
+    crimson_lotus_gorge: {
+      ruled:
+        "The Crimson Steam Throne has two seats now, and the Gorge still lays wagers on which of you wades into the spring first. Under its Lord and its Lotus Queen, the six rim sects have grown too charmed, too indebted and too frightened to remember they ever meant to invade.",
+      allied:
+        "Chi Lian's palace stayed open to you at every twilight, and the Gorge grew rich on cinnabar and hot-spring wine. She still raises a crimson goblet toward Cloudpeak whenever she is in a good mood, which is more often than it used to be.",
+      dominated:
+        "The Gorge flies Cloudpeak's banner from every rim and pays its tribute in Blood Orchids and lotus incense. Chi Lian rules it under you with open amusement, and never lets anyone forget that the choice was hers.",
+      destroyed:
+        "The crimson tunnels never reopened, and the hot springs went cold one by one in the decades after. Chi Lian wanders the provinces now with a cup of wine and no palace, and she still will not look at the sky.",
+      untouched:
+        "The Crimson Lotus Gorge stayed Chi Lian's alone, steaming, dangerous and governed by no banner but her own. The six rim sects still circle it, and she still keeps them too charmed to try.",
+    },
+    jade_merchant_city: {
+      ruled:
+        "As Lord Protector of the Metropolis you sat across the weiqi board from your princess for years, and no guild-master ever again left the spire certain he had won. Every manifest in the harbour bears two crests, and the coins carry two profiles.",
+      allied:
+        "The Metropolis kept its auctions honest and its harbour busy, and Princess Feng Zhi kept a chair waiting for you at the top of the ninety-nine stairs. She calls it a courtesy between sovereigns; the guilds note that she has it dusted daily.",
+      dominated:
+        "Metropolis taxes flowed to Cloudpeak in a steady golden river, and Princess Feng Zhi shared the ledgers as she had promised. The guilds grumble that the city has two masters; the princess answers that it has one, and lets them guess which.",
+      destroyed:
+        "The Golden Vault and the auction spires were never rebuilt, and trade drifted to lesser harbours up the coast. Princess Feng Zhi, exiled for the second time, is said to be raising a new city somewhere, ledger by ledger, with your name at the top of its debt column.",
+      untouched:
+        "The Metropolis went on as it always had: lanterns, auctions and two queens who will not cross the same bridge. Its ledgers carry no line for Cloudpeak at all, which its merchants consider a missed opportunity.",
+    },
+    emerald_bamboo_sanctuary: {
+      ruled:
+        "The whole grove sang for its Matron's second spring, and as Lord of the Emerald Springs you learned to be given tea first and heard second. The springs run sweet, half the Alliance's pill gardens flourish on them, and the old cauldron stays cold in the storehouse.",
+      allied:
+        "Matron Xuan Ji's jade pass never left your sleeve, and the springs she keeps never turned bitter again. The Sanctuary still sends Cloudpeak the first spirit herbs of every harvest, wrapped in bamboo leaves.",
+      dominated:
+        "The Sanctuary's herbs fed Cloudpeak's alchemy halls for centuries, and Matron Xuan Ji kept its springs under your banner with quiet, unwavering care. She never called it submission; she called it choosing the one who saved her gardens.",
+      destroyed:
+        "The emerald hills never grew back. Matron Xuan Ji led her apprentices to a lesser spring far to the west, and when they speak of the Sanctuary they use the past tense and your name in the same breath.",
+      untouched:
+        "The Emerald Bamboo Sanctuary kept its own counsel, its own springs and its slow, patient alchemists. Its groves still whisper in a dead man's formation patterns, and no stranger's banner has ever stood among them.",
+    },
+    frostveil_domain: {
+      ruled:
+        "Every ninth snowfall since, Frostveil has celebrated the wedding the stars did not write. As Lord of the Frost Crown you stand beside a Queen who still lets no one argue with her, except, now and then and only in private, you.",
+      allied:
+        "Frostveil's gates stayed open to you, and its Queen kept her crown and her own counsel. Leng Shuang never married anyone the stars suggested, and each winter she sends Cloudpeak a single snow crystal that never melts.",
+      dominated:
+        "Frostveil stayed bound to Cloudpeak by its Queen's own choice, and the Snow Guard marched under your banner whenever you asked. Leng Shuang ruled as fiercely as ever, and made sure every noble knew she had picked an ally, not a master.",
+      destroyed:
+        "The Frozen Citadel's altar never recovered, and for a hundred years Frostveil's glacier spires fell one after another into the broken stars. Queen Leng Shuang rules what is left from a lesser hall, and keeps her blade sharp for the day you return.",
+      untouched:
+        "Frostveil stayed frozen, proud and unaligned, its Queen still unmarried and its nobles still afraid of her. The star-readers who once proclaimed her destiny have, wisely, stopped proclaiming anything.",
+    },
+    ashen_blade_wastes: {
+      ruled:
+        "The twelve banners became thirteen, and the Wastes still sing of the day their Thirteenth Banner-Lord was carried around the black glass on the legions' shields. Feng Ling's widows' ledger grows shorter every year, which she counts as the only victory that matters.",
+      allied:
+        "Feng Ling's fortress feasted in your honour every time you returned, and the Wastes stayed loud, armed and loyal. The wyrm forges still roar beneath the mountain, mostly now on Cloudpeak's orders.",
+      dominated:
+        "Feng Ling's banner stood beside yours to the end, of her own free will, and the legions of the Wastes marched wherever Cloudpeak pointed. She never surrendered to anyone; she simply decided, every morning, to go on agreeing with you.",
+      destroyed:
+        "The volcanic vein went dark and the forges with it, and the black sand slowly buried the cities of the Wastes. War-Queen Feng Ling led her twelve banners into exile, and mercenary songs still curse the Sovereign of Cloudpeak in all twelve of their dialects.",
+      untouched:
+        "The Ashen Blade Wastes burned on without you, banners rising and falling in the black sand as they always had. Feng Ling still holds her volcanic fortress, and still has never surrendered to anyone.",
+    },
+    velvet_abyss_citadel: {
+      ruled:
+        "The Velvet Abyss has an Emperor-Consort at last, and its courtiers have learned to report every plot twice: once to their Empress, and once to you. Ye Mo still pours your wine herself, and Yan Luo's block beside the throne has begun to gather dust.",
+      allied:
+        "Empress Ye Mo's palace stayed open to you forever, as she had declared, and the Abyss went on being silk, smoke and teeth. She survived the ending, just as she intended, and sends you a fox-fire lantern every year to prove it.",
+      dominated:
+        "The Velvet Abyss ruled itself as Cloudpeak's partner, and Empress Ye Mo never let anyone call it anything else. Every whisper in the city reached your ears sooner or later, usually with her compliments attached.",
+      destroyed:
+        "The violet spires never relit, and the Abyss is a ruin of black glass where ghost lanterns drift untended. Empress Ye Mo outlived her city, as she outlives everything, and her court in exile has a very long memory.",
+      untouched:
+        "The Velvet Abyss went on as it had for twelve centuries: silk, smoke, teeth and an Empress who knows everything. No banner but her own ever flew over the obsidian throne.",
+    },
+    immortal_citadel: {
+      ruled:
+        "The Cloud Throne of the Upper Heavens seats two equals now, its treaty sealed twice and witnessed by the whole sky. The Verdict Stair has been scrubbed of the Tribunal's judgements, and Empress Hua Qing's finger moves the hall a little more gently than it used to.",
+      allied:
+        "Empress Hua Qing received you as an equal sovereign to the last, and the Upper Realm ruled its clouds without the Tribunal's ink. The stair from below stays open, and people climb it now.",
+      dominated:
+        "The Upper Heavens were shared between Cloudpeak and the Cloud Throne, as Hua Qing had chosen. The Tribunal's seal sits in your treasury, and no verdict passes the clouds without a copy reaching your desk.",
+      destroyed:
+        "The Upper Realm's primordial vein burned out, and the white jade Citadel sank slowly into the clouds like a ship going down. Empress Hua Qing commands the survivors from a lower terrace, and after three thousand years she has learned a new kind of patience.",
+      untouched:
+        "The Upper Realm floats on above the clouds, its white jade avenues quieter than before. Empress Hua Qing rules the Cloud Throne alone, and whatever she thinks of Cloudpeak, she has never said it aloud.",
+    },
+    starfall_celestial_court: {
+      ruled:
+        "The Co-Author of the Starfall Court and his Saintess spoke their vows from no chart at all, and the star-maidens still argue over what was said. The mandate charts gather dust, and the Court reads the margins now.",
+      allied:
+        "The observatory doors stayed open to you, and Saintess Xing Lan walked out of them whenever she pleased. The Grand Astrologer's broken charts hang in the Court's hall as a warning against taking the stars too literally.",
+      dominated:
+        "The Starfall Court stands beside Cloudpeak, its mandate charts redrawn in your hand. The Nine Provinces still read their destinies from those charts, and none of them notices how kindly the stars treat Cloudpeak.",
+      destroyed:
+        "Every chart in the Starfall Court went dark, and stayed dark. The broken star-pillars drift at the edge of the sky, and Xing Lan reads the heavens alone from the rubble of her observatory, without forgiveness.",
+      untouched:
+        "Grand Astrologer Heng kept the Starfall Court to the letter of Heaven's mandate long after the mandate stopped meaning anything. His astrolabes still turn and still predict, and are more wrong every year.",
+    },
+    crimson_eclipse_abyss: {
+      ruled:
+        "You and your Matriarch were wed over the wound at the moment of total eclipse, before every power that ever tried to close it. The court beyond the sky still drinks eclipse-wine and duels for its seats, and its one law has a second clause now: never pity the Lord of the Torn Sky either.",
+      allied:
+        "Matriarch Chi Yue's covenant with Cloudpeak held, and her scarlet palace beyond the sky stayed open to your court. The exiles of every era gather there still, and toast your name with the wine they once poured for her rebellion.",
+      dominated:
+        "Chi Yue shared the Eclipse with you as she had chosen, and the wound in the sky became the road between your sect and the edge of everything. Her court of exiles obeys you, mostly, and she finds that hilarious.",
+      destroyed:
+        "The Crimson Eclipse's blood-core is gone, and the scar in the sky has faded to a thin pink line. Matriarch Chi Yue survived, of course, as she survives everything, and the immortal courts still speak of what you did there only in whispers.",
+      untouched:
+        "The Echo Legion broke itself at last against Chi Yue's scarlet walls, as everything eventually does. The Matriarch rules her wound in the sky alone, outliving one more era out of spite.",
+    },
+  },
+
+  closing: {
+    ending_pen_broken:
+      "No one writes your ending now, not even you. One evening you sit by the old Spirit Vein where you first woke, and it hums beneath you, faint and loyal, as if asking whether you would like to begin again.\n\n*The wheel turns.*",
+    ending_script_devoured:
+      "Even a god grows hungry for a story he has not read. From the seat where the Scribe once sat you look down at the Nine Provinces, and feel the old wheel stir beneath it, offering you the first page again.\n\n*The wheel turns.*",
+    ending_pen_kept:
+      "Every story ends well for you now, which is exactly the trouble with them. One night you take the pen from your sleeve, turn it in the lamplight, and wonder how you would fare on a blank page.\n\n*The wheel turns.*",
+  },
 };

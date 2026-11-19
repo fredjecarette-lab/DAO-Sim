@@ -2181,8 +2181,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     if (!saved) {
       return questCompleted ? { ...def, recruited: true, staysInDomain: false } : def;
     }
-    const candidateInter =
+    let candidateInter =
       saved.interRomance === undefined ? def.interRomance : saved.interRomance;
+    // Ming Yue and Liu Qing are an open couple (old saves had her as a secret crush).
+    if (def.id === "mingyue" && candidateInter?.partnerId === "liuqing" && candidateInter.status === "secret_crush") {
+      candidateInter = { ...candidateInter, status: "courting", note: def.interRomance?.note ?? candidateInter.note };
+    }
     // Enforce: male companions never romance anyone; female companions never romance males
     const cleanInterRomance =
       def.gender === "female" &&

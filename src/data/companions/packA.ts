@@ -1907,8 +1907,8 @@ const MINGYUE: CompanionStoryPack = {
   ],
   interRomance: {
     partnerId: "liuqing",
-    status: "secret_crush",
-    note: "The thing she never dared name when they quarrelled was love. Every song she writes is still for Liu Qing.",
+    status: "courting",
+    note: "Twelve years of quarrels, and now the whole court knows they're courting. Every song she writes is for Liu Qing, and these days she plays them where Liu Qing can hear.",
   },
   voice:
     "Lazy, musical, lightly teasing. Describes people as notes and chords ('you're a low C, darling'). Long vowels, trailing phrases, sudden precise observations. Flirts as easily as breathing, but goes very quiet and plain-spoken about Liu Qing.",

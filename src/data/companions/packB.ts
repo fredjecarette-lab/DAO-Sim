@@ -252,7 +252,7 @@ const liuqing: CompanionStoryPack = {
   interRomance: {
     partnerId: "mingyue",
     status: "courting",
-    note: "Twelve years of 'sisterhood' and one unspoken thing. Ming Yue's pipa says it for both of them.",
+    note: "Twelve years of 'sisterhood', and they've finally stopped pretending. Ming Yue's pipa still says the one word neither of them has dared yet.",
   },
   voice:
     "Languid, warm, layered with double meanings; answers questions with questions. Calls the Sovereign 'patron' with irony, later 'my dear'. Tics: 'Shall we say…?', a soft hum at the end of a line, lists three things when she means one.",

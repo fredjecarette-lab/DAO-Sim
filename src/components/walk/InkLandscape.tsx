@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import walkPaper from "../../art/walk-paper.webp";
 
 /**
  * Shan-shui ink-wash landscape for the Spirit Walk (Cultivate › Walk).
@@ -992,11 +993,11 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-75"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage: "var(--paper-noise)",
-          backgroundSize: "160px 160px",
-          boxShadow: "inset 0 0 36px rgba(67,67,75,0.14)",
+          backgroundImage: `url(${walkPaper})`,
+          backgroundSize: "220px 220px",
+          boxShadow: "inset 0 0 40px rgba(67,67,75,0.16)",
         }}
       />
     </>

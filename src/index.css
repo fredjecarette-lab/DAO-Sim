@@ -36,10 +36,10 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  /* Rice-paper fibre texture (pure vector SVG, zero feTurbulence shader cost). */
-  --paper-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><g fill='none' stroke='%235a5346' stroke-width='.55' stroke-linecap='round'><path d='M12 18q10-4 22 2' opacity='.07'/><path d='M88 12q14 3 24-4' opacity='.06'/><path d='M44 58q-8 9 3 18' opacity='.06'/><path d='M122 64q12-6 26 1' opacity='.07'/><path d='M18 112q16 4 28-3' opacity='.06'/><path d='M92 128q-6 12 8 20' opacity='.065'/><path d='M62 92l12 6' opacity='.05'/><path d='M138 118l-10 14' opacity='.055'/></g><g fill='%234a4338' opacity='.045'><circle cx='28' cy='42' r='.7'/><circle cx='74' cy='26' r='.6'/><circle cx='144' cy='38' r='.7'/><circle cx='56' cy='138' r='.6'/><circle cx='116' cy='96' r='.7'/><circle cx='10' cy='148' r='.6'/></g></svg>");
-  /* Soft ink-wash vignette gradient (pure CSS, no turbulence filter). */
-  --ink-mist: radial-gradient(85% 45% at 80% 25%, rgba(110, 114, 126, 0.08) 0%, rgba(110, 114, 126, 0) 70%);
+  /* Rice-paper fibre noise: the original turbulence texture, baked to an image (scripts/bake-art.mjs). */
+  --paper-noise: image-set(url("./art/paper-noise.webp") 1.5x);
+  /* Soft ink-wash clouds, like mist in a shan-shui painting (baked turbulence, tiled). */
+  --ink-mist: url("./art/ink-mist.webp");
   /* Sparse gold stardust specks (tiled) for paper backgrounds. */
   --stardust: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='%23c9a85a'><circle cx='12' cy='20' r='.9' opacity='.55'/><circle cx='70' cy='44' r='.6' opacity='.45'/><circle cx='131' cy='15' r='1.1' opacity='.5'/><circle cx='160' cy='92' r='.7' opacity='.4'/><circle cx='96' cy='120' r='.9' opacity='.5'/><circle cx='34' cy='150' r='.6' opacity='.45'/><circle cx='142' cy='160' r='.8' opacity='.35'/><circle cx='52' cy='86' r='.5' opacity='.4'/></g></svg>");
   /* Hand-brushed underline used by ScrollHeader. */
@@ -90,11 +90,11 @@
       var(--paper-noise),
       var(--stardust),
       var(--ink-mist),
-      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.2) 0%, rgba(110, 114, 126, 0) 70%),
-      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.18) 0%, rgba(100, 104, 116, 0) 70%),
-      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 52%, rgba(36, 38, 48, 0.22) 100%),
+      radial-gradient(70% 35% at 15% 18%, rgba(110, 114, 126, 0.24) 0%, rgba(110, 114, 126, 0) 70%),
+      radial-gradient(60% 30% at 88% 55%, rgba(100, 104, 116, 0.22) 0%, rgba(100, 104, 116, 0) 70%),
+      radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(36, 38, 48, 0.28) 100%),
       linear-gradient(180deg, #e9e8e3 0%, #f4f2ec 30%, var(--paper) 70%, #dcdad3 100%);
-    background-size: 160px 160px, 180px 180px, auto, auto, auto, auto, auto;
+    background-size: 240px 240px, 180px 180px, 720px 720px, auto, auto, auto, auto;
     background-attachment: scroll;
   }
   h1, h2, h3, h4 {
@@ -130,7 +130,8 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 /* Faint ink-wash mountains painted behind the top of the content column. */
 .ink-mountains {
-  background: url("./art/ink-mountains.svg") center top / 100% auto no-repeat;
+  /* Baked from ink-mountains.svg (brush filters) by scripts/bake-art.mjs. */
+  background: url("./art/ink-mountains.webp") center top / 100% auto no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
@@ -374,7 +375,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 /* -------------------------------------------------------------------------
  * Xuan Rice-Paper & Shanshui Ink-Wash Design System (60fps GPU-friendly)
- * Zero feTurbulence filters, zero backdrop-blur passes, zero fixed-bg repaint.
+ * No live SVG filters (painted textures are baked to images), no backdrop-blur, no fixed-bg repaint.
  * ------------------------------------------------------------------------- */
 .dao-xuan-canvas {
   position: relative;

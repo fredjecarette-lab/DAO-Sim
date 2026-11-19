@@ -1,4 +1,5 @@
 import React, { useId, useMemo, useRef, useState } from "react";
+import { bakeSvg } from "../ui/bakedSvg";
 import { cx } from "../ui/cx";
 
 /**
@@ -150,6 +151,42 @@ const CHANNEL_IDS = Object.keys(LAYOUT) as ChannelId[];
 const PATHS = Object.fromEntries(CHANNEL_IDS.map((id) => [id, curve(LAYOUT[id].pts, LAYOUT[id].closed)])) as Record<ChannelId, string>;
 const SAMPLES = Object.fromEntries(CHANNEL_IDS.map((id) => [id, samples(LAYOUT[id].pts, LAYOUT[id].closed)])) as Record<ChannelId, P[]>;
 const BODY_PATH = curve(BODY, true);
+
+/** The body silhouette with its brush filter, baked to an image the first time it's needed. */
+function silhouetteUrl(): string {
+  return bakeSvg(
+    "meridian-silhouette",
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420">
+      <defs>
+        <filter id="b" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={11} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={2.6} result="d" />
+          <feGaussianBlur in="d" stdDeviation={0.25} />
+        </filter>
+        <radialGradient id="w" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor={INK} stopOpacity={0.1} />
+          <stop offset="100%" stopColor={INK} stopOpacity={0.03} />
+        </radialGradient>
+        <radialGradient id="m">
+          <stop offset="0%" stopColor={GOLD_2} stopOpacity={0.2} />
+          <stop offset="100%" stopColor={GOLD_2} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <ellipse cx={120} cy={210} rx={100} ry={205} fill="url(#m)" />
+      <g filter="url(#b)" fill="url(#w)" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+        <path d={BODY_PATH} strokeOpacity={0.12} strokeWidth={3.2} />
+        <path d={BODY_PATH} fill="none" strokeOpacity={0.55} strokeWidth={1.1} />
+        <ellipse cx={120} cy={34} rx={19} ry={23} strokeOpacity={0.55} strokeWidth={1.2} />
+        <path
+          d="M109 31 q4 2.4 8 0 M123 31 q4 2.4 8 0 M117 47 q3 1.2 6 0 M104 112 q6 4 12 1 M124 113 q6 3 12 -1 M119.6 162 q1 1.5 0 2.6"
+          fill="none"
+          strokeOpacity={0.4}
+          strokeWidth={0.9}
+        />
+      </g>
+    </svg>
+  );
+}
 
 /** Channel drawn nearest to a point (acupoints count 4 units closer), within 10 units. */
 function nearestChannel(x: number, y: number, ids: ChannelId[]): ChannelId | null {
@@ -306,17 +343,8 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
           ))}
         </defs>
 
-        {/* Silhouette: mist, ink wash and a wavering brush outline */}
-        <g aria-hidden="true" pointerEvents="none">
-          <ellipse cx={120} cy={210} rx={100} ry={205} fill={`url(#${uid}-mist)`} />
-          <g fill={`url(#${uid}-wash)`} stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-            <path d={BODY_PATH} strokeOpacity={0.12} strokeWidth={3.2} />
-            <path d={BODY_PATH} fill="none" strokeOpacity={0.55} strokeWidth={1.1} />
-            <ellipse cx={120} cy={34} rx={19} ry={23} strokeOpacity={0.55} strokeWidth={1.2} />
-            <path d="M109 31 q4 2.4 8 0 M123 31 q4 2.4 8 0 M117 47 q3 1.2 6 0 M104 112 q6 4 12 1 M124 113 q6 3 12 -1 M119.6 162 q1 1.5 0 2.6"
-              fill="none" strokeOpacity={0.4} strokeWidth={0.9} />
-          </g>
-        </g>
+        {/* Silhouette: mist, ink wash and a wavering brush outline (baked once, no live filter) */}
+        <image href={silhouetteUrl()} x={0} y={0} width={240} height={420} aria-hidden="true" pointerEvents="none" />
 
         {/* Channels (visual only) */}
         <g aria-hidden="true" pointerEvents="none" fill="none" strokeLinecap="round" strokeLinejoin="round">

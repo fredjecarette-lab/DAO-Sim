@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Button, EASE_INK, InkIcon, Seal, motion } from "../ui";
 import { MinigameId, MinigameParams, MinigameProps, MinigameResult } from "./types";
+import inkMountains from "../../art/ink-mountains.webp";
 import { QiMeterGame } from "./QiMeterGame";
 import { CauldronGame } from "./CauldronGame";
 import { GardenGame } from "./GardenGame";
@@ -75,10 +76,26 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.24, ease: EASE_INK }}
-        className="relative flex max-h-[95dvh] w-full max-w-sm flex-col overflow-y-auto rounded-xl bg-[#16171c] p-4 text-[#f1eee6] shadow-2xl"
-        style={{ backgroundImage: "linear-gradient(#25262d, #16171c)" }}
+        className="relative isolate flex max-h-[95dvh] w-full max-w-sm flex-col overflow-y-auto overflow-x-hidden rounded-xl bg-[#16171c] p-4 text-[#f1eee6] shadow-2xl"
+        style={{
+          // Same lacquer-and-gold family as the Breakthrough screen.
+          background:
+            "radial-gradient(90% 40% at 50% 0%, rgba(217,180,101,0.16) 0%, rgba(217,180,101,0) 70%), radial-gradient(80% 35% at 50% 100%, rgba(79,165,132,0.12) 0%, rgba(79,165,132,0) 70%), linear-gradient(180deg, #25262d 0%, #1a1b20 45%, #131418 100%)",
+        }}
       >
+        {/* Faint ink mountains and a slowly turning array behind the game. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-[1] h-40 opacity-[0.07]"
+          style={{ background: `url(${inkMountains}) center bottom / cover no-repeat`, filter: "invert(1)" }}
+        />
+        <svg viewBox="0 0 200 200" aria-hidden="true" className="anim-bagua-spin pointer-events-none absolute left-1/2 top-1/2 -z-[1] h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 opacity-[0.05]">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#d9b465" strokeWidth="1" strokeDasharray="6 5" />
+          <polygon points="100,14 184,148 16,148" fill="none" stroke="#d9b465" strokeWidth="1" />
+          <polygon points="100,186 184,52 16,52" fill="none" stroke="#4fa584" strokeWidth="0.8" />
+        </svg>
         <span aria-hidden="true" className="pointer-events-none absolute inset-1 rounded-[9px] border border-gold/45" />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-[7px] rounded-[7px] border border-gold/15" />
         <div className="relative mb-3 flex items-center gap-2.5">
           <Seal glyph={GLYPH[id] ?? "功"} tone="vermilion" size={30} />
           <div className="min-w-0 flex-1">
@@ -102,13 +119,30 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
             <Game params={params} onComplete={setResult} />
           ) : (
             <div className="flex flex-col items-center gap-2.5 py-5 text-center">
-              <Seal
-                glyph={result.success ? "成" : "失"}
-                tone={result.success ? "vermilion" : "muted"}
-                size={56}
-                stamp
-                label={result.success ? "Success" : "No bonus"}
-              />
+              <div className="relative grid place-items-center">
+                {result.success && (
+                  <>
+                    <span aria-hidden="true" className="mg-burst absolute h-[120px] w-[120px] rounded-full border-2 border-gold/70" />
+                    <span aria-hidden="true" className="mg-burst b absolute h-[120px] w-[120px] rounded-full border border-gold/50" />
+                    {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+                      <span
+                        key={deg}
+                        aria-hidden="true"
+                        className="mg-ray absolute h-[3px] w-[16px] rounded-full bg-gold"
+                        style={{ ["--r" as string]: `${deg}deg` }}
+                      />
+                    ))}
+                  </>
+                )}
+                <Seal
+                  glyph={result.success ? "成" : "失"}
+                  tone={result.success ? "vermilion" : "muted"}
+                  size={56}
+                  stamp
+                  label={result.success ? "Success" : "No bonus"}
+                />
+              </div>
+              <style>{RESULT_CSS}</style>
               <p
                 className={`mt-1 font-heading text-[20px] font-bold ${
                   result.success ? "text-[#8fd6b4]" : "text-[#f0a3a0]"
@@ -122,7 +156,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
                   {bonusLabel}
                 </p>
               )}
-              <Button variant="gold" size="md" block className="mt-2" onClick={() => onFinish(result)}>
+              <Button variant="gold" size="md" block fx={result.success ? "shimmer" : undefined} className="mt-2" onClick={() => onFinish(result)}>
                 Continue
               </Button>
             </div>
@@ -132,6 +166,16 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
     </div>
   );
 };
+
+/** The win burst: gold rings and rays around the stamp (transform/opacity only). */
+const RESULT_CSS = `
+.mg-burst { animation: mgBurst 900ms cubic-bezier(.16,1,.3,1) both; }
+.mg-burst.b { animation-delay: 140ms; }
+@keyframes mgBurst { 0% { opacity: .9; transform: scale(.35) } 100% { opacity: 0; transform: scale(1.35) } }
+.mg-ray { animation: mgRay 760ms cubic-bezier(.16,1,.3,1) 80ms both; }
+@keyframes mgRay { 0% { opacity: 0; transform: rotate(var(--r)) translateX(18px) scaleX(.4) } 35% { opacity: 1 } 100% { opacity: 0; transform: rotate(var(--r)) translateX(62px) scaleX(1) } }
+@media (prefers-reduced-motion: reduce) { .mg-burst, .mg-ray { animation: none; opacity: 0; } }
+`;
 
 const GLYPH: Partial<Record<MinigameId, string>> = {
   cultivate: "氣",

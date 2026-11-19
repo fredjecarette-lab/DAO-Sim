@@ -68,6 +68,30 @@ const FLOW_STEPS = [
     icon: Flame,
     tone: "text-jade",
   },
+  {
+    step: "Scroll VIII",
+    title: "Choices, Reactions & Mending",
+    desc: "Story choices are remembered. Companions who were there approve or disapprove, and lasting effects go into the Fate Ledger (Journal › Dao Path). A choice can strain a bond, but it can always be mended: over a few days, give gifts they love, talk every day and invite them to a Pavilion gathering, then make amends on their page. Scenes that involve someone wait until that person has joined your sect.",
+    sceneUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
+    icon: Users,
+    tone: "text-vermilion",
+  },
+  {
+    step: "Scroll IX",
+    title: "Patronage & Re-forging",
+    desc: "Once a companion trusts you (40 affection), they share a venture they dream of. Fund it in three steps on their page: each opens a scene and adds a small bonus for the rest of this life. In the Bag, re-forge gear for new bonus stats or raise its rarity up to Immortal. Both are where late-game Spirit Stones go.",
+    sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
+    icon: Hammer,
+    tone: "text-gold",
+  },
+  {
+    step: "Scroll X",
+    title: "The End of the Script & Samsara",
+    desc: "The main story ends with a choice about the Pen of Heaven. The Epilogue then tells what became of the world, every choice you made, each realm and every companion, depending on how close you were. Turn the wheel (Samsara) to begin a new life: your soul keeps its roots and comprehension, and the people you loved remember you in echoes.",
+    sceneUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
+    icon: Castle,
+    tone: "text-[#593b8b]",
+  },
 ];
 
 export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({

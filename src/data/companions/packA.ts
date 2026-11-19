@@ -1297,7 +1297,7 @@ const YUNXI: CompanionStoryPack = {
   relations: [
     { id: "linyue", kind: "kin", note: "Her ward. Yun Xi raised Lin Yue for ten years and still braids her hair when she visits." },
     { id: "qingxue", kind: "disciple", note: "Taught the young saintess the mist-step back when Azure Peak and Azure Mist were friends." },
-    { id: "chilian", kind: "rival", note: "Neighbouring sovereigns, mist against steam, two centuries of sharp politeness." },
+    { id: "chilian", kind: "rival", note: "Neighbouring sovereigns, mist against steam, a century of sharp politeness." },
   ],
   voice:
     "Calm, unhurried, long flowing sentences with gentle irony; the patience of someone who has outlived everyone. Calls Lin Yue 'Little Yue'. Addresses the player first as 'Young Master Mo', then, with growing unease, 'Sect Master', since he speaks like someone older than her. Never raises her voice; her anger is a drop in temperature. Cold until thawed; her desire, once woken, is slow and certain.",
@@ -1472,7 +1472,7 @@ const SHENLIAN: CompanionStoryPack = {
   sectRole: "Grand Apothecary",
   bio: "A senior alchemist expelled from Bamboo Sanctuary for elixirs that need two cultivators and one very warm furnace. Sharp tongue, clever hands, and no patience for prudes.",
   backstory:
-    "Shen Lian was the brightest disciple of Grandmaster Ling Su, keeper of the Nine-Phoenix Cauldron, and together they developed dual-qi elixirs: pills refined by two cultivators circulating their qi through one furnace, breath to breath. The orthodox elders called it indecent; when the grandmaster died, they burned her notes, expelled her, and announced that the Nine-Phoenix Cauldron had been 'lost in a landslide'. Her old colleague Gu Wen testified honestly at her trial, and she has never quite forgiven him for being right about the rules and wrong about everything else. For forty years she has wandered, treating border villages and terrifying their headmen. What she does not know is that the Script means her master's cauldron to fall from heaven into the hands of a young genius named Mu Qingyang, with her stolen formulas inside it. She calls you 'child' and 'little Sovereign'. You find this very funny.",
+    "Shen Lian was the brightest disciple of Grandmaster Ling Su, keeper of the Nine-Phoenix Cauldron, and together they developed dual-qi elixirs: pills refined by two cultivators circulating their qi through one furnace, breath to breath. The orthodox elders called it indecent; when the grandmaster died, they burned her notes, expelled her, and announced that the Nine-Phoenix Cauldron had been 'lost in a landslide'. Her old colleague Gu Wen testified honestly at her trial, and she has never quite forgiven him for being right about the rules and wrong about everything else. For twenty years she has wandered, treating border villages and terrifying their headmen. What she does not know is that the Script means her master's cauldron to fall from heaven into the hands of a young genius named Mu Qingyang, with her stolen formulas inside it. She calls you 'child' and 'little Sovereign'. You find this very funny.",
   personalityTags: ["Sharp-Tongued Teacher", "Unashamed Flirt", "Clinically Curious"],
   favoriteThings: ["A perfectly banked furnace", "Rare Jade Lotuses", "Students who argue back"],
   petPeeves: ["Wasted herbs", "Reckless meridian damage", "Prudes who lecture her about 'propriety'"],
@@ -1498,7 +1498,7 @@ const SHENLIAN: CompanionStoryPack = {
         "Watching her work, then adjusting the fire by a hair: “The third herb goes in on the exhale, Elder Shen. Your master's method, I think. Ling Su's.”",
       replyLine:
         "*Her hands freeze over the cauldron.* “No one alive knows that name, child. No one alive knows that breath.” *A slow, dangerous smile.* “Well. Now I have to stay and find out how you do.”",
-      innerThought: "Forty years of furnaces, and a boy half my age just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
+      innerThought: "A century of furnaces, and a boy half my age just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
     },
     {
       title: "2. Stock Her Apothecary Bench",
@@ -1519,10 +1519,10 @@ const SHENLIAN: CompanionStoryPack = {
     steps: [
       {
         id: "shenlian_b1",
-        title: "I. Forty Years of Ash",
+        title: "I. Twenty Years of Ash",
         chapterTheme: "arrival",
         storyPrompt:
-          "The Sanctuary burned her notes, but Shen Lian has carried them in her head for forty years. She wants to write them down again before she forgets. Bring Spirit Ink and a Jade Lotus for the reference brew.",
+          "The Sanctuary burned her notes, but Shen Lian has carried them in her head for twenty years. She wants to write them down again before she forgets. Bring Spirit Ink and a Jade Lotus for the reference brew.",
         completionReply:
           "*She closes the last bound volume and sits back, ink on her fingers and her cheek.* “Twelve formulas. Ling Su would weep. Then she'd tell me my calligraphy is atrocious.” *She catches you looking at the ink on her cheek and does not wipe it off.* “If you want it gone, child, you'll have to do it yourself.”",
         innerThought: "He wiped it off with his thumb, slowly, and said nothing at all. Oh, I am in trouble.",
@@ -1540,7 +1540,7 @@ const SHENLIAN: CompanionStoryPack = {
         title: "II. A Furnace for Two",
         chapterTheme: "duty",
         storyPrompt:
-          "The first dual-qi elixir in forty years needs two cultivators circulating qi through one furnace, palms together, breath matched, for six hours. Gather Blood Orchids and Spirit Ginseng and sit across the cauldron from her.",
+          "The first dual-qi elixir in twenty years needs two cultivators circulating qi through one furnace, palms together, breath matched, for six hours. Gather Blood Orchids and Spirit Ginseng and sit across the cauldron from her.",
         completionReply:
           "*By the sixth hour your palms are slick against hers and her breath is matching yours without trying. The pill rises gold.* “Perfect,” *she says, not looking at the pill.* “Do you understand now why the elders called it indecent? It isn't the alchemy. It's that you can't lie to someone whose qi is inside your meridians.”",
         innerThought: "Six hours of his qi in my channels. Calm as a mountain lake, and so deep I couldn't feel the bottom. What is he?",
@@ -1563,7 +1563,7 @@ const SHENLIAN: CompanionStoryPack = {
           "A letter from Gu Wen: Bamboo Sanctuary has a new prodigy, Mu Qingyang, who found a 'heaven-sent' cauldron in a landslide, and they are sending men to take Shen Lian's rewritten notes so the boy's legend is complete. It is the Nine-Phoenix Cauldron. Prove your power and seal her wing with a Shield Talisman before the retrievers arrive.",
         completionReply:
           "*The retrievers leave without the notes and with several new phobias. Shen Lian stands in the ruined doorway, very still.* “Landslide. They told me it was lost in a landslide, and they handed it to a boy because some sky-written story wanted him to have a treasure.” *Her voice cracks only once.* “You knew. Don't you dare apologise, child. Just tell me how we take it back.”",
-        innerThought: "Forty years I blamed myself for losing it. It was never lost. It was given away, like my life.",
+        innerThought: "Twenty years I blamed myself for losing it. It was never lost. It was given away, like my life.",
         reqAffection: 60,
         reqTrust: 42,
         reqPower: 300,
@@ -1627,7 +1627,7 @@ const SHENLIAN: CompanionStoryPack = {
       subtitle: "The teacher finally notices she might be the student.",
       kind: "fun",
       sceneText:
-        "*Late, over cooling cauldrons, she tells you about forty years of border villages, of being called a witch by the people she cured, of Gu Wen's honest face at her trial.* “I keep calling you child.” *She studies you in the coal-light.* “Your qi is older than mine. Older than the Sanctuary. Older than anything I have a name for.” *You don't deny it. She laughs, low and rueful.* “Heavens. I've been flirting with my elder. How deliciously improper.”",
+        "*Late, over cooling cauldrons, she tells you about twenty years of border villages, of being called a witch by the people she cured, of Gu Wen's honest face at her trial.* “I keep calling you child.” *She studies you in the coal-light.* “Your qi is older than mine. Older than the Sanctuary. Older than anything I have a name for.” *You don't deny it. She laughs, low and rueful.* “Heavens. I've been flirting with my elder. How deliciously improper.”",
       innerThought: "I should be mortified. I am, instead, extremely interested.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
@@ -1640,7 +1640,7 @@ const SHENLIAN: CompanionStoryPack = {
       isFadeToBlack: true,
       sceneText:
         "*The new cauldron is banked low and humming. She loosens her emerald sash and lets the outer robe fall without ceremony.* “The final stage of dual refinement requires skin to skin. Every alchemist who tells you otherwise is a liar or a prude.” *She takes your hand and presses it flat over her heart, then slides it lower.* “There. Feel the circulation? Now match it, little Sovereign. Slowly. I'll tell you when.” *She does not tell you when for a long time, and then the furnace light gutters out.* *At dawn there are two perfect gold pills in the cauldron, and she is asleep across your chest with her hair everywhere.*",
-      innerThought: "Forty years they called this indecent. They were right. It was magnificent.",
+      innerThought: "Twenty years they called this indecent. They were right. It was magnificent.",
       deltas: { affection: 4, trust: 3 },
     },
     {
@@ -1659,7 +1659,7 @@ const SHENLIAN: CompanionStoryPack = {
   idleThoughts: [
     "Yao Ling ate an entire tray of drying ginseng. She says it was 'catching up with family'.",
     "The child's meridians need inspecting again. Purely clinical. Purely nightly.",
-    "Gu Wen wrote to say he disapproves of me. He's said that every year for forty years. It's almost sweet.",
+    "Gu Wen wrote to say he disapproves of me. He's said that every year for twenty years. It's almost sweet.",
     "Lin Yue holds a scalpel like a calligraphy brush. One day she'll be better than me. I'll pretend to hate it.",
     "Han Feng's liver is a historical monument. I'm writing a paper.",
     "Somewhere a boy is boasting about a cauldron that fell from heaven. It didn't fall. It was stolen.",
@@ -2532,7 +2532,7 @@ const CHILIAN: CompanionStoryPack = {
   relations: [
     { id: "chiyue", kind: "kin", note: "Her estranged grandmother, the rebel who tore the sky. Chi Lian sometimes hears her voice in the steam and refuses to answer." },
     { id: "mingyue", kind: "friend", note: "Her 'nightingale', who sang at the springs for six years. Chi Lian pays her in pearls and will gut anyone who touches her." },
-    { id: "yunxi", kind: "rival", note: "Neighbouring sovereigns, steam against mist. Two centuries of exquisitely polite insults." },
+    { id: "yunxi", kind: "rival", note: "Neighbouring sovereigns, steam against mist. A century of exquisitely polite insults." },
     { id: "waner", kind: "friend", note: "Recognises a fellow wicked woman with taste. They drink together and judge men." },
   ],
   voice:
@@ -2821,7 +2821,7 @@ const QINGCHENG: CompanionStoryPack = {
           "Qingcheng has memorised every page. Now she proposes to burn the originals, so the Tribunal never knows how much Cloudpeak knows, and to sign a contract with you in their ashes. Burn Lotus Incense to mask the smoke, supply Spirit Crystal for a sealing lamp, and read her terms carefully.",
         completionReply:
           "*The ledgers burn in a brazier between you. She hands you a single page in her finest calligraphy. Clause one: Gu Qingcheng belongs to no one. Clause two: she chooses to stand at the Sovereign's side. Clause three: no one else touches him without her written permission.* “The third clause is non-negotiable, my lord.” *She signs, then lifts your hand and presses your signature finger to her lips.* “Now we're both bound. I find I don't mind at all.”",
-        innerThought: "Nine years as property, seventeen years as a free woman, and tonight I signed myself over. The difference is that I wrote the terms.",
+        innerThought: "Nine years as property, nine years as a free woman, and tonight I signed myself over. The difference is that I wrote the terms.",
         reqAffection: 75,
         reqTrust: 55,
         reqIncense: 1,

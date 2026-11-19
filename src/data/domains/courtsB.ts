@@ -1362,7 +1362,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_n_count",
         title: "The Count of Days",
-        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: more than two hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
+        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: three hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
       },
       {
         id: "chiyue_n_stories",

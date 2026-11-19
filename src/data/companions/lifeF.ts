@@ -491,7 +491,7 @@ const guwen: CompanionTalk[] = [
         "Twelve children who didn't die. Not interesting to anyone. He asked anyway.", { trust: 3, affection: 1 }),
       o("charm", "Suggest a recipe for decent tea, at last", "Write a recipe for drinkable tea. The sect has suffered long enough.",
         `"Hm." *He picks up his brush, writes 'Tea,' and stops.* "I don't know one." *He looks at you, faintly horrified.* "Forty years. I don't know one recipe for decent tea." *He crosses it out.* "Lin Yue's. I'll ask her. Later."`,
-        "Forty years and no tea recipe. My brother found the gap in my folio in one sentence.", { affection: 3 }),
+        "Twenty years and no tea recipe. My brother found the gap in my folio in one sentence.", { affection: 3 }),
       o("villain", "Write the pharmacy of horrors' last secret", "Write down the one Tribunal secret you never told me. The last page should cost something.",
         `*He looks at you a long time.* "Hm. There's one." *He writes a single line, then folds the page over so you can't see it.* "It's an antidote. For something they made for you. In case I'm not there." *He seals the fold with wax.* "Don't open it unless you need it."`,
         "He wanted the costly page. I gave him the one I hoped never to write.", { awe: 2, trust: 2 }, { req: { flag: "guwen_life_recipe_kept" } })
@@ -515,7 +515,7 @@ const guwen: CompanionTalk[] = [
       `*He dips his brush and holds it over the last page.* "One page, Brother. I'm thorough. I'd like to be brief, for once." *He looks at you.* "You write the first line. I'll write the rest."`,
       o("noble", "Write: 'Honesty, then stay.'", "Write: 'Honesty first. Then kindness. Then stay.'",
         `*He reads it three times.* *Then he writes beneath it, cramped and neat:* 'Learned late. From a sanctimonious woman, a boy with clever hands, and a patient who lied about his age. — Gu Wen, Physician of the Sworn Hall.' *He blows on the ink.* "Hm. Done."`,
-        "Last page. Three lines. Forty years. He found the medicine I'd been brewing all along.", { trust: 3, affection: 3 }),
+        "Last page. Three lines. Twenty years. He found the medicine I'd been brewing all along.", { trust: 3, affection: 3 }),
       o("intimate", "Write: 'Fifty-three entries. And counting.'", "Write: 'The brothers' list continues in the next folio.'",
         `*He looks at the line a long time.* "Next folio." *Hm.* *He opens the drawer and takes out a new book, blank, bound in green with gold—like the robes he refused.* "Bought it last month. Didn't know why." *He writes on its first page:* 'Entry one.' *He looks at you.* "Well? Do something brotherly."`,
         "A new folio. He knew I'd bought it. Of course he knew. Entry one.", { affection: 4, trust: 1 }),

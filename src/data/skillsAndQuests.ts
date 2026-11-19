@@ -781,7 +781,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Cipher Ledgers",
-        desc: "The proof against Cang lies in the Empress's own cipher ledgers, which Gu Qingcheng carried out of the Upper Court thirty years ago. Bring the two enemies into one room, Blood Orchids for the peace-tea, and enough power that the Empress's guard listens instead of arresting the spymaster. Learn whether pride can admit it was wrong.",
+        desc: "The proof against Cang lies in the Empress's own cipher ledgers, which Gu Qingcheng carried out of the Upper Court nine years ago. Bring the two enemies into one room, Blood Orchids for the peace-tea, and enough power that the Empress's guard listens instead of arresting the spymaster. Learn whether pride can admit it was wrong.",
         reqAffection: 54,
         reqHerbs: { orchid: 3 },
         reqPower: 4500,
@@ -857,7 +857,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Grandmother and Granddaughter",
-        desc: "Chi Yue keeps a letter to Chi Lian, unsent for two hundred years, and a slate counting the days of silence. Carry it to the Gorge through the Echo-ridden roads, then hold the rim against the Echo Legion with power enough that grandmother and granddaughter can stand on it side by side and say three words each.",
+        desc: "Chi Yue keeps a letter to Chi Lian, unsent for three hundred years, and a slate counting the days of silence. Carry it to the Gorge through the Echo-ridden roads, then hold the rim against the Echo Legion with power enough that grandmother and granddaughter can stand on it side by side and say three words each.",
         reqAffection: 56,
         reqPower: 11000,
         rewardText: "+10 Affection · +10 Trust · +1 Dao Insight",

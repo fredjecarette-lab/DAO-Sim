@@ -1113,7 +1113,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Teach her the dual-qi method. Cloudpeak expels no one for brilliance.'",
         outcomeText:
-          "Shen Lian looks at you a long moment, her sharp tongue silent. Then she unseals a box she hasn't opened in forty years.",
+          "Shen Lian looks at you a long moment, her sharp tongue silent. Then she unseals a box she hasn't opened in twenty years.",
         actorAff: 2,
         actorTrust: 5,
         targetAwe: 2,

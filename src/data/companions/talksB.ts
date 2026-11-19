@@ -3269,8 +3269,8 @@ const guwen: CompanionTalk[] = [
     S(
       "\"Here's what I worked out, sitting there with her.\" *He holds up one finger, slightly unsteadily.* \"Honesty was the right medicine. I simply forgot to follow it with kindness.\" *He looks at you.* \"Twenty years ago I told the truth and walked away. I should have told the truth and stayed.\"",
       o("noble", "Write it in your folio", "That belongs in your folio. In the good ink.",
-        "*He pulls the folio from his sleeve—he always carries it—and writes, carefully despite the wine:* 'Honesty: first dose. Kindness: follow-up. Never omit the follow-up.' *He blows on the ink.* \"Hm. My most important entry. Forty years to learn it.\"",
-        "Forty years. One line. He made me write it down so I'd keep it. Good man.", { trust: 3, affection: 2, righteous: 2 }),
+        "*He pulls the folio from his sleeve—he always carries it—and writes, carefully despite the wine:* 'Honesty: first dose. Kindness: follow-up. Never omit the follow-up.' *He blows on the ink.* \"Hm. My most important entry. Twenty years to learn it.\"",
+        "Twenty years. One line. He made me write it down so I'd keep it. Good man.", { trust: 3, affection: 2, righteous: 2 }),
       o("intimate", "Ask whether he ever told her the rest", "Did you tell her the rest? The line in your folio you never finished?",
         "*He goes very still.* \"…'Heart of—'\" *He looks at the bottle.* \"No.\" *A long pause.* \"Hm. Some things one says sober. In daylight.\" *He corks the bottle firmly.* \"Tomorrow. Perhaps. If my nerve holds.\"",
         "He remembered the unfinished line. I'll finish it someday. To her. Sober.", { affection: 3, trust: 2 }),

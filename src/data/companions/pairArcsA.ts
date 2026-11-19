@@ -1526,7 +1526,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "What Honesty Was For",
         hook: "Mu Qingyang will live. The pill is gone, the cauldron is quiet, and Gu Wen has brought a bottle of the spirit-ginseng wine they used to steal as apprentices.",
         scene:
-          "*Two mismatched cups on the Alchemy Hall step, bamboo whispering below.* “Hm. Forty years,” *Gu Wen says.* “I would testify the same way again. And I'm sorry for every day of it.” “Both of those are true. That is what makes you unbearable.” *Shen Lian drains her cup and holds it out for more.* *Gu Wen pours, then reaches for her wrist out of habit, checking her pulse, and she lets him, which she has never done.* “Your liver disagrees with that wine.” “My liver can file a complaint, Gu Wen.”",
+          "*Two mismatched cups on the Alchemy Hall step, bamboo whispering below.* “Hm. Twenty years,” *Gu Wen says.* “I would testify the same way again. And I'm sorry for every day of it.” “Both of those are true. That is what makes you unbearable.” *Shen Lian drains her cup and holds it out for more.* *Gu Wen pours, then reaches for her wrist out of habit, checking her pulse, and she lets him, which she has never done.* “Your liver disagrees with that wine.” “My liver can file a complaint, Gu Wen.”",
         restHours: 20,
         choices: [
           {
@@ -1558,7 +1558,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Leave them the bottle.",
             outcome:
-              "You hear them through the wall until midnight: forty years of gossip, grievances and pharmacology. At one point Gu Wen is laughing so hard he has to be checked for an arrhythmia.",
+              "You hear them through the wall until midnight: twenty years of gossip, grievances and pharmacology. At one point Gu Wen is laughing so hard he has to be checked for an arrhythmia.",
             aTrust: 3,
             bTrust: 3,
           },

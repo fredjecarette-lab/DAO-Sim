@@ -268,7 +268,27 @@ export const PulseEventView: React.FC<{
       {ev.resolved ? (
         <>
           {ev.resolutionText && (
-            <p className="mt-2 text-[12.5px] font-medium italic leading-relaxed text-jade">{ev.resolutionText}</p>
+            <div className="mt-2 space-y-1.5">
+              {ev.resolutionText.split(/\n\n+/).map((para, i, all) =>
+                i === all.length - 1 ? (
+                  <p key={i} className="text-[12.5px] font-medium italic leading-relaxed text-jade">
+                    {para.replace(/\*/g, "")}
+                  </p>
+                ) : (
+                  <p key={i} className="text-[13px] leading-relaxed text-ink-2">
+                    {para.split(/(\*[^*]+\*)/g).map((seg, j) =>
+                      seg.startsWith("*") && seg.endsWith("*") && seg.length > 1 ? (
+                        <em key={j} className="text-ink-3">
+                          {seg.slice(1, -1)}
+                        </em>
+                      ) : (
+                        <React.Fragment key={j}>{seg}</React.Fragment>
+                      )
+                    )}
+                  </p>
+                )
+              )}
+            </div>
           )}
           <details className="group mt-1">
             <summary className="pressable inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">

@@ -7,6 +7,7 @@ import {
   GatheringTurn,
   SectPulseEvent,
 } from "../types/game";
+import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -56,7 +57,33 @@ const IMG = {
   moqing: "/src/assets/images/char_moqing_oracle_1794843255126.webp",
 };
 
+/** The roster with each companion's story pack applied (unique bios, ages, relations, recruit steps). */
 export function createFullCompanionRoster(): Companion[] {
+  return baseCompanionRoster().map(applyStoryPack);
+}
+
+function applyStoryPack(c: Companion): Companion {
+  const p = getCompanionPack(c.id);
+  if (!p) return c;
+  return {
+    ...c,
+    title: p.title ?? c.title,
+    sectRole: p.sectRole ?? c.sectRole,
+    bio: p.bio,
+    backstory: p.backstory,
+    personalityTags: p.personalityTags,
+    favoriteThings: p.favoriteThings,
+    petPeeves: p.petPeeves,
+    spicyQuirk: p.spicyQuirk ?? c.spicyQuirk,
+    likes: p.likes,
+    dislikes: p.dislikes,
+    // The pack decides companion-to-companion romances (only the bible's pairs).
+    interRomance: c.gender === "female" ? p.interRomance : undefined,
+    recruitSteps: p.recruitSteps ?? c.recruitSteps,
+  };
+}
+
+function baseCompanionRoster(): Companion[] {
   return [
     // =========================================================
     // 6 EARLY GATE VISITORS (Start unrecruited — arrive as Sect & Realm grow)
@@ -1189,7 +1216,7 @@ export function createFullCompanionRoster(): Companion[] {
     },
     {
       id: "fengling",
-      name: "Demoness Feng Ling",
+      name: "War-Queen Feng Ling",
       title: "Ashen Wastes War-Queen",
       sectRole: "Domain Warlord",
       gender: "female",
@@ -1631,7 +1658,13 @@ export function computePartySynergy(party: Companion[]): {
 export function generateSectPulseEvent(
   companions: Companion[],
   day: number,
-  favoriteCompanionId?: string | null
+  favoriteCompanionId?: string | null,
+  /** Main-story chapter (1-based) for authored court scenes. */
+  storyChapter?: number,
+  /** Story flags (joint-scene chains). */
+  storyFlags?: string[],
+  /** Which authored scenes were seen and when (they rest before repeating). */
+  sceneLog?: Record<string, { count: number; last: number }>
 ): SectPulseEvent | null {
   const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
   // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
@@ -1713,6 +1746,84 @@ export function generateSectPulseEvent(
         shuffled[0].gender === "female" && shuffled[1].gender === "female"
           ? "harem"
           : "spar",
+    };
+  }
+
+  // Invitations between two close women who both love the Sovereign (once each).
+  const now = Date.now();
+  const joint = eligibleJointScenes(active, storyChapter ?? 99, storyFlags ?? [], sceneLog ?? {}, now);
+  if (joint.length > 0 && Math.random() < 0.5) {
+    const js = joint[0];
+    const host = activeMap.get(js.hostId)!;
+    const guest = activeMap.get(js.guestId)!;
+    const seen = sceneLog?.[`joint_${js.id}`]?.count ?? 0;
+    const variant =
+      seen > 0 && js.repeats && js.repeats.length > 0 ? js.repeats[(seen - 1) % js.repeats.length] : null;
+    const v = variant ?? js;
+    return {
+      id: `joint_${js.id}_${now}`,
+      sceneKey: `joint_${js.id}`,
+      actorId: js.hostId,
+      targetId: js.guestId,
+      kind: "harem",
+      title: seen > 0 && !variant ? `${js.title} (again)` : js.title,
+      summary: v.invitation,
+      dialogueLines: [
+        { speakerId: host.id, speakerName: host.name, text: v.hostLine },
+        { speakerId: guest.id, speakerName: guest.name, text: v.guestLine },
+      ],
+      day,
+      resolved: false,
+      choices: [
+        {
+          label: "Accept the invitation",
+          outcomeText: `You spend the night with ${host.name} and ${guest.name}.`,
+          sceneText: v.scene,
+          isFadeToBlack: true,
+          actorAff: 4,
+          targetAff: 4,
+          actorTrust: 2,
+          targetTrust: 2,
+          deepenInterRomance: true,
+          setFlag: `joint_${js.id}`,
+        },
+        {
+          label: "Kiss them both goodnight — another time",
+          outcomeText: js.declineText,
+          actorAff: 1,
+          targetAff: 1,
+          actorTrust: 2,
+          targetTrust: 2,
+          setFlag: `joint_${js.id}_declined`,
+        },
+      ],
+    };
+  }
+
+  // Authored scenes between these two specific companions come first (most of the time).
+  const possible = COURT_SCENES.filter(
+    (sc) => activeMap.has(sc.actorId) && activeMap.has(sc.targetId) && (sc.minChapter ?? 0) <= (storyChapter ?? 99)
+  );
+  const unseen = possible.filter((sc) => !sceneLog?.[`court_${sc.id}`]);
+  const rested = possible.filter((sc) => {
+    const l = sceneLog?.[`court_${sc.id}`];
+    return l && now - l.last >= SCENE_REPEAT.courtRestMs;
+  });
+  const authored = unseen.length > 0 ? unseen : rested;
+  if (authored.length > 0 && Math.random() < 0.65) {
+    const sc = authored[Math.floor(Math.random() * authored.length)];
+    return {
+      id: `court_${sc.id}_${now}`,
+      sceneKey: `court_${sc.id}`,
+      actorId: sc.actorId,
+      targetId: sc.targetId,
+      kind: sc.kind,
+      title: sc.title,
+      summary: sc.summary,
+      dialogueLines: sc.lines,
+      day,
+      resolved: false,
+      choices: sc.choices,
     };
   }
 
@@ -2459,14 +2570,45 @@ const REALM_GATE_MAP: Record<string, { gate: number; realmName: string }> = {
   crimson_eclipse_abyss: { gate: 7, realmName: "Crimson Eclipse Abyss" },
 };
 
+/**
+ * Gate pacing: visitors arrive one at a time, in story order (pack chapter), with a gap between
+ * arrivals. `gateArrivals` (id → arrival time) lives in the save; see admitGateVisitors.
+ */
+export const GATE_TUNING = {
+  /** The first few visitors come quickly (tutorial); then one about every `gapHours`. */
+  earlyCount: 3,
+  earlyGapMinutes: 2,
+  gapHours: 6,
+};
+
 export function getCompanionArrivalInfo(
   c: Companion,
   buildings: Record<string, number>,
   realmIndex: number,
-  realmStatus: Record<string, "allied" | "dominated" | "destroyed">
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
+  gateArrivals?: Record<string, number>
+): { arrived: boolean; requirementHint: string } {
+  const base = companionGateReady(c, buildings, realmIndex, realmStatus);
+  if (!gateArrivals || !base.arrived) return base;
+  return gateArrivals[c.id] != null
+    ? base
+    : { arrived: false, requirementHint: "On the road to Cloudpeak — visitors arrive one at a time" };
+}
+
+/** Is this companion's arrival condition met (building / realm / gate level / story chapter)? */
+export function companionGateReady(
+  c: Companion,
+  buildings: Record<string, number>,
+  realmIndex: number,
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">,
+  storyChapter?: number
 ): { arrived: boolean; requirementHint: string } {
   if (c.recruited || c.staysInDomain) {
     return { arrived: false, requirementHint: c.recruitHint };
+  }
+  const chapter = getCompanionPack(c.id)?.chapter;
+  if (storyChapter !== undefined && chapter !== undefined && storyChapter < chapter) {
+    return { arrived: false, requirementHint: `Appears in Chapter ${chapter} of the main story` };
   }
 
   // Custom early-sect arrivals (Lin Yue, Wan'er, Qingxue, Shen Lian, Ruoxi, Qingcheng)
@@ -2568,3 +2710,72 @@ export function getCompanionRecruitSteps(
   ];
 }
 
+
+/** Admits the next waiting visitor to the Mountain Gate when the gap since the last arrival has passed. */
+export function admitGateVisitors<T extends {
+  companions: Companion[];
+  buildings: Record<string, number>;
+  realmIndex: number;
+  realmStatus: Record<string, "allied" | "dominated" | "destroyed">;
+  storyChapterIndex: number;
+  gateArrivals?: Record<string, number>;
+}>(state: T, now = Date.now()): T {
+  const arrivals = state.gateArrivals ?? {};
+  const times = Object.values(arrivals);
+  const count = times.length;
+  const last = times.length ? Math.max(...times) : 0;
+  const gapMs = count < GATE_TUNING.earlyCount ? GATE_TUNING.earlyGapMinutes * 60_000 : GATE_TUNING.gapHours * 3600_000;
+  if (count > 0 && now - last < gapMs) return state;
+  const chapter = state.storyChapterIndex + 1;
+  const order = (c: Companion) => getCompanionPack(c.id)?.chapter ?? 99;
+  const next = state.companions
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
+    .sort((a, b) => order(a.c) - order(b.c) || a.i - b.i)[0];
+  if (!next) return state;
+  return { ...state, gateArrivals: { ...arrivals, [next.c.id]: now } };
+}
+
+/** Joint scenes whose two women are both present, close enough, and both love the Sovereign enough. */
+/** How long authored scenes rest before they can happen again (real time). */
+export const SCENE_REPEAT = {
+  /** A court scene between two companions. */
+  courtRestMs: 3 * 24 * 3600 * 1000,
+  /** An invitation for a shared night (accepted or declined). Grows a little each time. */
+  jointRestMs: 6 * 24 * 3600 * 1000,
+  jointRestGrowthMs: 2 * 24 * 3600 * 1000,
+  jointRestMaxMs: 14 * 24 * 3600 * 1000,
+};
+
+export function eligibleJointScenes(
+  active: Companion[],
+  storyChapter: number,
+  flags: string[],
+  sceneLog: Record<string, { count: number; last: number }> = {},
+  now = Date.now()
+) {
+  const byId = new Map(active.map((c) => [c.id, c]));
+  return JOINT_SCENES.filter((js) => {
+    const host = byId.get(js.hostId);
+    const guest = byId.get(js.guestId);
+    if (!host || !guest || host.gender !== "female" || guest.gender !== "female") return false;
+    if (!host.recruited || !guest.recruited) return false;
+    const log = sceneLog[`joint_${js.id}`];
+    if (log) {
+      const rest = Math.min(
+        SCENE_REPEAT.jointRestMaxMs,
+        SCENE_REPEAT.jointRestMs + (log.count - 1) * SCENE_REPEAT.jointRestGrowthMs
+      );
+      if (now - log.last < rest) return false;
+    }
+    if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
+    if ((js.minChapter ?? 0) > storyChapter) return false;
+    if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
+    const romance =
+      (host.interRomance?.partnerId === guest.id && host.interRomance.status !== "secret_crush") ||
+      (guest.interRomance?.partnerId === host.id && guest.interRomance.status !== "secret_crush");
+    if (js.requires === "lovers") return romance;
+    const rel = getCompanionPack(host.id)?.relations.find((r) => r.id === guest.id);
+    return romance || Boolean(rel && ["sister", "friend", "lover", "mentor", "disciple"].includes(rel.kind));
+  });
+}

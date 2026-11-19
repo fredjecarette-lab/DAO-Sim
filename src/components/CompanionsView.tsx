@@ -71,6 +71,7 @@ interface CompanionsViewProps {
   onEndGathering: () => void;
   onGeneratePulse: () => void;
   onResolvePulse: (eventId: string, choice: SectPulseChoice) => void;
+  onAdvancePairArc?: (arcId: string, choiceIdx: number) => void;
   onEquipCompanionGear?: (companionId: string, slot: EquipSlot, uid: string | null) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
   openCompanionId?: string | null;
@@ -120,6 +121,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onEndGathering,
   onGeneratePulse,
   onResolvePulse,
+  onAdvancePairArc,
   onEquipCompanionGear,
   openCompanionId: controlledOpenId,
   onOpenCompanion,
@@ -137,7 +139,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const setSubTab = onChangeSubTab ?? setInternalSubTab;
 
   const arrivedInitial = companions.some(
-    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const [internalFilter, setInternalFilter] = useState<RosterFilter>(
     companions.some((c) => c.recruited && !c.staysInDomain) ? "active" : arrivedInitial ? "visitors" : "upcoming"
@@ -165,14 +167,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   };
 
   const arrivedCompanions = companions.filter(
-    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+    (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const activeCompanions = companions.filter((c) => c.recruited && !c.staysInDomain);
   const upcomingCompanions = companions.filter(
     (c) =>
       !c.recruited &&
       !c.staysInDomain &&
-      !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+      !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const domainCompanions = companions.filter((c) => Boolean(c.staysInDomain));
 
@@ -184,14 +186,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     if (realmFilter !== "all" && c.homeRealmId !== realmFilter) return false;
     if (genderFilter !== "all" && c.gender !== genderFilter) return false;
     if (filter === "visitors") {
-      return getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived;
+      return getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
     }
     if (filter === "active") return c.recruited && !c.staysInDomain;
     if (filter === "upcoming") {
       return (
         !c.recruited &&
         !c.staysInDomain &&
-        !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived
+        !getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
       );
     }
     if (filter === "domains") return Boolean(c.staysInDomain);
@@ -288,12 +290,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   /** Per-card summary (quest available, milestone ready, talkable). */
   const cardInfo = (c: Companion) => {
     const domainOpen = isRealmDomainOpen(c.homeRealmId);
-    const arrived = getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus).arrived;
+    const arrived = getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
     const recruitSteps = getCompanionRecruitSteps(c, realmStatus);
     const currentRecruitStep = recruitSteps[gameState.recruitProgress[c.id] ?? 0];
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === c.id);
     const bondStage = gameState.companionQuests?.[c.id] ?? 0;
-    const personalBondQuest = c.recruited && !c.staysInDomain ? getCompanionBondQuest(c, gameState) : null;
+    const personalBondQuest = c.recruited ? getCompanionBondQuest(c, gameState) : null;
     const hasQuest =
       (!c.recruited && !c.staysInDomain && arrived && Boolean(currentRecruitStep)) ||
       Boolean(c.staysInDomain && questDef) ||
@@ -556,6 +558,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             compMap={compMap}
             onGenerate={onGeneratePulse}
             onResolve={onResolvePulse}
+            onAdvanceArc={onAdvancePairArc}
           />
         )}
       </FadeSwitch>

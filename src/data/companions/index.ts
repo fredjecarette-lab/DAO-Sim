@@ -1,0 +1,64 @@
+// All companion story packs, keyed by companion id.
+import type { CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
+import { PAIR_ARCS_A } from "./pairArcsA";
+import { PAIR_ARCS_B } from "./pairArcsB";
+import { PACKS as A } from "./packA";
+import { PACKS as B } from "./packB";
+import { PACKS as C } from "./packC";
+
+export const COMPANION_PACKS: Record<string, CompanionStoryPack> = Object.fromEntries(
+  [...A, ...B, ...C].map((p) => [p.id, p])
+);
+
+export function getCompanionPack(id: string): CompanionStoryPack | undefined {
+  return COMPANION_PACKS[id];
+}
+
+export { COURT_SCENES } from "./courtScenes";
+
+/**
+ * Authored conversations per companion id, in the order they are offered:
+ * past-life echoes (only after a rebirth), her main story, then "life together".
+ * The big talk files load in the background after start-up (loadCompanionTalks), so the
+ * game opens fast on phones; until then generic talks play.
+ */
+export const COMPANION_TALKS: Record<string, CompanionTalk[]> = {};
+/** Samsara echoes (filled by loadCompanionTalks). */
+export const ECHO_ARRIVALS: Record<string, string> = {};
+export const CHAPTER_ECHOES: Record<number, string> = {};
+
+let talksLoading: Promise<void> | null = null;
+export function loadCompanionTalks(): Promise<void> {
+  if (!talksLoading) {
+    talksLoading = Promise.all([
+      import("./talksA"),
+      import("./talksB"),
+      import("./talksC"),
+      import("./lifeA"),
+      import("./lifeB"),
+      import("./lifeC"),
+      import("./echoes"),
+      Promise.all([import("./lifeD"), import("./lifeE"), import("./lifeF"), import("./lifeG"), import("./lifeH")]),
+    ]).then(([a, b, c, la, lb, lc, e, more]) => {
+      const ECHO_TALKS = e.ECHO_TALKS;
+      Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
+      Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);
+      const main: Record<string, CompanionTalk[]> = { ...a.TALKS, ...b.TALKS, ...c.TALKS };
+      const life: Record<string, CompanionTalk[]> = Object.assign(
+        {},
+        la.LIFE_TALKS,
+        lb.LIFE_TALKS,
+        lc.LIFE_TALKS,
+        ...more.map((m) => m.LIFE_TALKS)
+      );
+      const ids = new Set([...Object.keys(main), ...Object.keys(life), ...Object.keys(ECHO_TALKS)]);
+      for (const id of ids) COMPANION_TALKS[id] = [...(ECHO_TALKS[id] ?? []), ...(main[id] ?? []), ...(life[id] ?? [])];
+    });
+  }
+  return talksLoading;
+}
+
+export const PAIR_ARCS = [...PAIR_ARCS_A, ...PAIR_ARCS_B];
+
+export { REACH_OUTS } from "./reachOuts";
+export { JOINT_SCENES } from "./jointScenes";

@@ -9,7 +9,7 @@ export const SLOT_LABEL: Record<EquipSlot, string> = {
 };
 
 /** Rarity edge colour for gear tiles. */
-export const rarityColor = (g: GearInstance) => RARITY_STYLE[g.rarity].border;
+export const rarityColor = (g: GearInstance) => (RARITY_STYLE[g.rarity] ?? RARITY_STYLE.Common).border;
 
 /** uid → name of whoever wears it ("You" for the hero). */
 export function wornByMap(game: GameState): Map<string, { holder: string; companionId?: string }> {

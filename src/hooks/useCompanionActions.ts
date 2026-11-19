@@ -10,6 +10,9 @@ import {
   trimChatHistory,
 } from "../data/gameData";
 import { ChatMessage, CropKey, SectPulseChoice } from "../types/game";
+import type { Companion, InterRomanceLink, ResourceKey } from "../types/game";
+import { PAIR_ARCS } from "../data/companions";
+import { arcOpen, arcProgress, arcRestRemaining, choiceVisible, stepGaps } from "../data/pairArcs";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
@@ -103,7 +106,10 @@ export function useCompanionActions(
       const ev = generateSectPulseEvent(
         prev.companions,
         prev.day,
-        prev.favoriteCompanionId
+        prev.favoriteCompanionId,
+        prev.storyChapterIndex + 1,
+        prev.storyFlags,
+        prev.sceneLog
       );
       if (!ev) return prev;
       return {
@@ -133,8 +139,11 @@ export function useCompanionActions(
           if (c.id !== ev.actorId && c.id !== ev.targetId) return c;
           const isActor = c.id === ev.actorId;
           let nextInter = c.gender === "female" ? c.interRomance : undefined;
-          if (choice.breakInterRomance || !bothFemale) nextInter = undefined;
-          if (choice.deepenInterRomance && nextInter && bothFemale) {
+          // Only a scene between the two partners can break or deepen their romance.
+          const otherId = isActor ? ev.targetId : ev.actorId;
+          const withPartner = bothFemale && nextInter?.partnerId === otherId;
+          if (choice.breakInterRomance && withPartner) nextInter = undefined;
+          if (choice.deepenInterRomance && nextInter && withPartner) {
             nextInter = {
               ...nextInter,
               status: nextInter.status === "secret_crush" ? "courting" : "bonded",
@@ -159,13 +168,89 @@ export function useCompanionActions(
           next.romanceStage = computeRomanceStage(next);
           return next;
         }),
+        sceneLog: ev.sceneKey
+          ? {
+              ...(prev.sceneLog ?? {}),
+              [ev.sceneKey]: { count: (prev.sceneLog?.[ev.sceneKey]?.count ?? 0) + 1, last: Date.now() },
+            }
+          : prev.sceneLog,
+        storyFlags:
+          choice.setFlag && !prev.storyFlags.includes(choice.setFlag)
+            ? [...prev.storyFlags, choice.setFlag]
+            : prev.storyFlags,
         lastPulseAt: Date.now(),
         livingEvents: prev.livingEvents.map((e) =>
           e.id === eventId
-            ? { ...e, resolved: true, resolutionText: choice.outcomeText }
+            ? { ...e, resolved: true, resolutionText: choice.sceneText ? `${choice.sceneText}\n\n${choice.outcomeText}` : choice.outcomeText }
             : e
         ),
         log: appendLog(prev.log, prev.day, `${ev.title}: ${choice.outcomeText}`),
+      };
+    });
+  };
+
+  /** Entwined Fates: take a choice in the current step of a two-companion questline. */
+  const handleAdvancePairArc = (arcId: string, choiceIdx: number) => {
+    setGame((prev) => {
+      const arc = PAIR_ARCS.find((x) => x.id === arcId);
+      if (!arc || !arcOpen(prev, arc)) return prev;
+      const p = arcProgress(prev, arcId);
+      const step = arc.steps[p.step];
+      if (!step || arcRestRemaining(prev, arc) > 0) return prev;
+      if (stepGaps(prev, arc, step).some((g) => !g.met)) return prev;
+      const ch = step.choices[choiceIdx];
+      if (!ch || !choiceVisible(prev, arc, ch)) return prev;
+      const a = prev.companions.find((c) => c.id === arc.a)!;
+      const b = prev.companions.find((c) => c.id === arc.b)!;
+      sound.breakthrough();
+
+      const resources = { ...prev.resources };
+      for (const [k, n] of Object.entries(step.req?.resources ?? {}) as [ResourceKey, number][]) resources[k] -= n;
+
+      // Romance between the two women (men never).
+      const bothFemale = a.gender === "female" && b.gender === "female";
+      const link = (self: Companion, other: Companion): InterRomanceLink | undefined => {
+        const cur = self.interRomance;
+        if (!bothFemale || !ch.romance) return cur;
+        const withOther = cur?.partnerId === other.id;
+        if (ch.romance === "break") return withOther ? undefined : cur;
+        if (ch.romance === "spark") {
+          if (cur && !withOther) return cur;
+          return cur ?? { partnerId: other.id, status: "secret_crush", note: arc.title };
+        }
+        // deepen
+        if (cur && !withOther) return cur;
+        if (!cur) return { partnerId: other.id, status: "courting", note: arc.title };
+        return { ...cur, status: cur.status === "secret_crush" ? "courting" : "bonded" };
+      };
+      const nextA = link(a, b);
+      const nextB = link(b, a);
+
+      return {
+        ...prev,
+        stones: Math.max(0, prev.stones - (step.req?.stones ?? 0) + (ch.stones ?? 0)),
+        resources,
+        righteous: prev.righteous + (ch.righteous ?? 0),
+        demon: prev.demon + (ch.demon ?? 0),
+        storyFlags:
+          ch.setFlag && !prev.storyFlags.includes(ch.setFlag) ? [...prev.storyFlags, ch.setFlag] : prev.storyFlags,
+        companions: prev.companions.map((c) => {
+          if (c.id !== a.id && c.id !== b.id) return c;
+          const isA = c.id === a.id;
+          const next = {
+            ...c,
+            affection: clampStat(c.affection + ((isA ? ch.aAff : ch.bAff) ?? 0)),
+            trust: clampStat(c.trust + ((isA ? ch.aTrust : ch.bTrust) ?? 0)),
+            interRomance: c.gender === "female" ? (isA ? nextA : nextB) : c.interRomance,
+          };
+          next.romanceStage = computeRomanceStage(next);
+          return next;
+        }),
+        pairArcs: {
+          ...(prev.pairArcs ?? {}),
+          [arcId]: { step: p.step + 1, lastAt: Date.now(), choices: [...p.choices, choiceIdx], lastOutcome: ch.outcome },
+        },
+        log: appendLog(prev.log, prev.day, `${arc.title} · ${step.title}: ${ch.label}.`),
       };
     });
   };
@@ -319,5 +404,6 @@ export function useCompanionActions(
     handleResolvePulse,
     handleToggleFavoriteCompanion,
     handleGiftTailoredItem,
+    handleAdvancePairArc,
   };
 }

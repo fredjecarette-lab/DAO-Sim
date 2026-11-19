@@ -149,16 +149,16 @@ export const BUILDING_WORKS_UNBUILT = new Set<string>([
 /** One line on what you do inside each building. */
 export const BUILDING_ACTIVITY: Record<string, string> = {
   herb_terrace: "Plant seeds, tend plots and harvest spirit herbs.",
-  alchemy_hall: "Brew garden herbs into pills for breakthroughs, combat and companions.",
-  artifact_forge: "Forge weapons, armor and treasures from gathered ore and timber.",
+  alchemy_hall: "Brew herbs and beast parts into pills for Qi, breakthroughs, battle and companions.",
+  artifact_forge: "Forge weapons, robes, treasures and gathering tools; temper and salvage gear.",
   scripture_tower:
-    "Study cultivation canons and open the Grand Archive of Characters, Items, Enemies, Worlds & Artwork.",
-  martial_arena: "Train companions with pills to raise their level and combat power.",
-  talisman_pavilion: "Scribe talismans: combat scrolls and breakthrough wards.",
+    "Study old manuals for insight and mastery, and open the Grand Archive of characters, items, enemies and worlds.",
+  martial_arena: "Drill companions with pills to raise their level, and run Body Tempering sessions.",
+  talisman_pavilion: "Scribe talismans for battle, breakthroughs, seclusion and timed buffs.",
   spirit_vein: "Gather ore, timber and beast materials (also while offline).",
-  grand_gate: "Greet visitors and open the way to stronger realms and groves.",
-  jade_pavilion: "Private quarters that deepen companion bonds.",
-  shadow_hall: "Informant network that boosts raid spoils and influence.",
+  grand_gate: "Greet visitors at the gate and open the way to stronger domains and hunting groves.",
+  jade_pavilion: "Private chambers for Pavilion Gatherings and lotus incense with your companions.",
+  shadow_hall: "An informant network that fattens raid spoils and Influence from takeovers.",
   spirit_kitchen: "Cook spirit dishes from fish, meat and wild herbs. Speeds Cooking and Spirit Fishing.",
 };
 
@@ -235,7 +235,7 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   {
     id: "herbal_contemplation",
     name: "Herbal Contemplation",
-    desc: "Burn spirit grass while reading breathing primers. Deepens your current technique.",
+    desc: "Burn spirit grass as incense while reading breathing primers. Deepens your current technique.",
     minLevel: 1,
     durationSec: 45,
     cost: { herbs: { grass: 3 } },
@@ -244,7 +244,7 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   {
     id: "copy_jade_slips",
     name: "Copy Jade Slips",
-    desc: "Copy old scriptures by hand. Each finished copy grants Dao Insight for your Skill Tree.",
+    desc: "Copy old scriptures by hand. Each finished copy grants Dao Insight for your Dao Tree.",
     minLevel: 1,
     durationSec: 120,
     cost: { stones: 20, resources: { spirit_ink: 3, spirit_bamboo: 2 } },
@@ -253,7 +253,7 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   {
     id: "smithing_manuals",
     name: "Smithing Manuals",
-    desc: "Study forge diagrams. Raises your Forging skill without using ore.",
+    desc: "Study the old sect's forge diagrams. Raises your Forging skill without spending much ore.",
     minLevel: 2,
     durationSec: 90,
     cost: { resources: { spirit_ink: 2, copper_ore: 2 } },
@@ -262,7 +262,7 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   {
     id: "talisman_theory",
     name: "Talisman Theory",
-    desc: "Practise brush strokes on sand trays. Raises your Scribing skill.",
+    desc: "Practice seal strokes in trays of runic sand. Raises your Scribing skill.",
     minLevel: 2,
     durationSec: 90,
     cost: { resources: { spirit_ink: 3, runic_sand: 1 } },
@@ -270,8 +270,8 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   },
   {
     id: "lotus_sutra",
-    name: "Lotus Sutra Recitation",
-    desc: "Recite sutras over floating jade lotus. Greatly deepens your current technique.",
+    name: "Jade Lotus Recitation",
+    desc: "Recite scripture over floating Jade Lotus blossoms. Greatly deepens your current technique.",
     minLevel: 3,
     durationSec: 90,
     cost: { herbs: { lotus: 2 }, resources: { spirit_ink: 2 } },
@@ -280,7 +280,7 @@ export const LIBRARY_STUDIES: LibraryStudyDef[] = [
   {
     id: "forbidden_manual",
     name: "Decipher Forbidden Manual",
-    desc: "Unseal a demonic manual with blood-marrow pills. Grants a large Dao Insight burst.",
+    desc: "Unseal a demonic manual with a Blood-Marrow Pill and a fiend core. Grants a large burst of Dao Insight.",
     minLevel: 5,
     durationSec: 240,
     cost: { pills: { demonPill: 1 }, resources: { demon_core: 1, spirit_ink: 4 } },
@@ -319,7 +319,7 @@ export const TRAINING_DRILLS: TrainingDrillDef[] = [
   {
     id: "sparring",
     name: "Sparring Drill",
-    desc: "Spar with the companion and restore them with a Qi Pill between rounds.",
+    desc: "Spar with a companion and restore them with a Spirit Qi Pill between rounds.",
     minLevel: 1,
     durationSec: 60,
     cost: { stones: 15, pills: { qiPill: 1 } },
@@ -329,7 +329,7 @@ export const TRAINING_DRILLS: TrainingDrillDef[] = [
   {
     id: "blood_marrow",
     name: "Blood-Marrow Tempering",
-    desc: "Temper muscle and bone with a Blood-Marrow Pill and beast-hide weights.",
+    desc: "Temper their muscle and bone with a Blood-Marrow Pill and beast-hide weights.",
     minLevel: 3,
     durationSec: 150,
     cost: { pills: { demonPill: 1 }, resources: { beast_hide: 2 } },
@@ -339,7 +339,7 @@ export const TRAINING_DRILLS: TrainingDrillDef[] = [
   {
     id: "meridian_opening",
     name: "Meridian Opening",
-    desc: "Guide a Nine-Star Meridian Pill through their meridians with a beast core focus.",
+    desc: "Guide a Nine-Star Meridian Pill through their channels, with a beast core as the focus.",
     minLevel: 5,
     durationSec: 300,
     cost: { pills: { meridianPill: 1 }, resources: { beast_core: 1 } },
@@ -433,10 +433,10 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       break;
     }
     case "jade_pavilion":
-      perLevel.push("Each level: +2 romance gain, +8% companion aura (passive Qi)");
+      perLevel.push("Each level: +8% passive Qi from the companion aura (the Taiyi Dual-Harmony Method replaces it)");
       break;
     case "shadow_hall":
-      perLevel.push("Each level: +15% raid spoils, +2 influence per raid");
+      perLevel.push("Each level: +15% raid spoils, +2 Influence per takeover");
       break;
     default:
       break;
@@ -485,17 +485,17 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
     title: "Grand Cauldron Overseer",
   },
   artifact_forge: {
-    tierS: ["ruoxi", "qinlie", "fengling"],
-    tierA: ["hanjue", "qingcheng"],
+    tierS: ["ruoxi", "yanfeiyan", "fengling"],
+    tierA: ["tieshan", "qingcheng"],
     title: "Crimson Anvil Warden",
   },
   scripture_tower: {
     tierS: ["qingxue", "lengshuang"],
-    tierA: ["shenlian", "qingcheng", "hanjue"],
+    tierA: ["shenlian", "qingcheng", "xiewuyou"],
     title: "Scripture Vault Archivist",
   },
   martial_arena: {
-    tierS: ["ruoxi", "qinlie", "hanjue", "fengling"],
+    tierS: ["ruoxi", "baizhan", "tieshan", "fengling"],
     tierA: ["qingxue", "lengshuang"],
     title: "Celestial Drill Marshal",
   },
@@ -510,8 +510,8 @@ const HALL_SIGNATURE_COMPANIONS: Record<string, { tierS: string[]; tierA: string
     title: "Dragon-Vein Chancellor",
   },
   grand_gate: {
-    tierS: ["qingcheng", "ruoxi", "hanjue"],
-    tierA: ["qinlie", "fengzhi"],
+    tierS: ["qingcheng", "ruoxi", "lingxiao"],
+    tierA: ["yanfeiyan", "fengzhi"],
     title: "Mountain Gate Warden",
   },
   jade_pavilion: {
@@ -691,11 +691,11 @@ const PETITION_PITCHES: Record<string, string> = {
   spirit_kitchen:
     "A sect that eats cold rice cultivates cold Qi. Give me the kitchen and the koi pond, and every disciple will train on a warm spirit meal.",
   herb_terrace:
-    "The ancient Spirit Terrace soil is parched and overgrown with weeds. Appoint me to oversee its restoration, and I will coax double harvests from the mountain dew for you.",
+    "The Mystic Herb Terrace soil is parched and overgrown with weeds. Appoint me to oversee its restoration, and I will coax double harvests from the mountain dew for you.",
   alchemy_hall:
     "The Nine-Tripod Alchemy Hall's earth-fire still smolders beneath the rubble. Let me take charge of the cauldrons—I've already prepared a tribute of Spirit Stones and refined Qi for your breakthrough.",
   artifact_forge:
-    "A Sovereign reclaiming his sect cannot let the Celestial Anvil sit cold. Place the Forge under my watch, and our vanguard blades will ring across the Nine Provinces.",
+    "A Sovereign reclaiming his sect cannot let the Celestial Artifact Forge sit cold. Place the Forge under my watch, and our vanguard blades will ring across the Nine Provinces.",
   scripture_tower:
     "Half the ancestral jade slips in the Scripture Tower are buried under fallen beams. Entrust the archives to me, and I will restore our lost cultivation canons.",
   martial_arena:
@@ -703,7 +703,7 @@ const PETITION_PITCHES: Record<string, string> = {
   talisman_pavilion:
     "Vermilion ink and runic sand lie scattered in the Talisman Workshop. Let me organize the scribing tables—I'll ward our sect gates and enrich our treasury.",
   spirit_vein:
-    "The subterranean Dragon-Vein beneath Cloudpeak is choked by shattered阵-arrays. Appoint me as Dragon-Vein Chancellor, and Spirit Stones will flow like mountain springwater.",
+    "The subterranean Dragon-Vein beneath Cloudpeak is choked by shattered arrays. Appoint me as Dragon-Vein Chancellor, and Spirit Stones will flow like mountain springwater.",
   grand_gate:
     "Every sect in the province watches our Mountain Gate to see if Cloudpeak truly rises again. Let me stand as Gate Warden under your banner!",
   jade_pavilion:

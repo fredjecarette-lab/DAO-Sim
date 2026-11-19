@@ -9,63 +9,79 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
+import { COMPANION_TALKS, ECHO_ARRIVALS, REACH_OUTS, getCompanionPack } from "./companions";
+import type { CompanionTalk } from "../types/companionStory";
+import { MAIN_STORY_FLAG_META } from "./mainStory";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
+  ...MAIN_STORY_FLAG_META,
   framed_lin_feng: {
-    label: "Framed the 'Chosen One'",
-    desc: "You smiled like a saint while framing Lin Feng for sect theft—turning Cloudpeak elders to your side.",
+    label: "Framed the Exiled Genius",
+    desc: "You smiled like a saint while Lin Feng was caught with Cloudpeak's treasures in his bag. The elders praised your mercy; the Script lost its first scene.",
   },
   spared_lin_feng: {
     label: "Merciful Restraint",
-    desc: "You defeated Lin Feng fairly without crushing his standing before the outer sect.",
+    desc: "You beat Lin Feng fairly at your own gate and let him walk away with his pride whole. His destiny is still growing.",
   },
   vowed_orthodox_pillar: {
-    label: "Orthodox Pillar Oath",
-    desc: "You pledged openly before the Cloudpeak Mountain Gate to uphold righteous Dao order.",
+    label: "The Honest Man of the Province",
+    desc: "You saved an Alliance elder the Script had marked for death, and he has not stopped telling people about it.",
   },
   embraced_fated_villain: {
     label: "Fated Villain Awakening",
-    desc: "You accepted that destiny favors the ruthless schemer wearing a saint's halo.",
+    desc: "You accepted the role Heaven wrote for you, and decided to play it better than its author.",
   },
   conquered_first_realm: {
-    label: "Cross-Realm Conqueror",
-    desc: "Your Cloudpeak banner has resolved a sovereign conflict beyond Azure Mist Valley.",
+    label: "Beyond Azure Mist",
+    desc: "Cloudpeak's banner has settled the fate of a domain beyond its own ridge, and a Son of Destiny's luck has come loose.",
   },
   secret_pavilion_pact: {
     label: "Lantern Pavilion Host",
-    desc: "You hosted multiple guests together inside the Crimson-Jade Inner Pavilion.",
+    desc: "You hosted several guests together in the Crimson-Jade Inner Pavilion, and kept the peace among them.",
   },
   crimson_envoy_debt: {
-    label: "Envoy's Debt",
-    desc: "A mysterious Upper-Realm courier owes your courtyard a silent favor.",
+    label: "A Debt above the Clouds",
+    desc: "An Upper Realm courier owes you his life, and repays it in quiet warnings.",
   },
   pill_vault_monopoly: {
-    label: "Pill Vault Leverage",
-    desc: "You cornered rare spirit herbs during an auction dispute in Qingyun Market.",
+    label: "Owner of the Dusty Box",
+    desc: "You bought out an auction before its fated hero could find the hidden treasure.",
   },
   crowned_inner_favorite: {
-    label: "Crowned Inner-Court Favorite",
-    desc: "You bestowed the Golden Lotus Hairpin upon your favored lady of the Crimson-Jade Pavilion.",
+    label: "Crowned Favorite",
+    desc: "You gave the Golden Lotus Hairpin to the companion closest to your heart.",
   },
   velvet_court_truce: {
     label: "Velvet Court Accord",
-    desc: "You forged a delicate sisterhood pact among your concubines and partners beneath one roof.",
+    desc: "The rivalries of your household have settled into something close to sisterhood, at least for now.",
   },
   lantern_festival_sovereign: {
-    label: "Lord of the Ten-Thousand Lanterns",
-    desc: "You presided over the Cloudpeak Sky-Lantern Festival with your inner court beside you.",
+    label: "Lord of Ten Thousand Lanterns",
+    desc: "You wrote your own wish to the heavens at the Cloudpeak Sky-Lantern Festival, knowing who reads them.",
   },
   blood_moon_harvester: {
-    label: "Blood-Moon Eclipse Master",
-    desc: "You harnessed the crimson eclipse tide to temper your dantian and shield your pavilions.",
+    label: "Master of the Blood Moon",
+    desc: "You faced the cinnabar moon, the scar beyond the sky bleeding through, and made its tide serve Cloudpeak.",
   },
   humiliated_young_master: {
-    label: "Crusher of Arrogant Suitors",
-    desc: "You shattered a rival clan heir who dared send betrothal gifts toward your Cloudpeak maidens.",
+    label: "Breaker of Betrothal Caravans",
+    desc: "A young master came certain he was the hero of the scene. He went home on foot.",
   },
   ancient_sword_tomb_heir: {
-    label: "Keeper of the Buried Sword Tomb",
-    desc: "You unlocked the subterranean sword-mound beneath Cloudpeak's back cliff.",
+    label: "Keeper of the Turned Blades",
+    desc: "You opened the tomb of the swords that betrayed you when Cloudpeak burned, and decided what they would become.",
+  },
+  freed_a_fated_thread: {
+    label: "Thread Cutter",
+    desc: "You took a life the Script had written for someone else's story and gave it back to its owner.",
+  },
+  nurtured_destiny_leek: {
+    label: "Letting the Leeks Grow",
+    desc: "You are raising a young bearer of Heaven's favor as your own disciple, so that his destiny ripens in your garden.",
+  },
+  eternal_dao_crowned: {
+    label: "The Pen of Heaven",
+    desc: "You stood before the author of the Heavenly Script and decided how the last page would read.",
   },
 };
 
@@ -137,11 +153,11 @@ export function checkOptionRequirements(
 
 export const ENCOUNTER_DECK: Encounter[] = [
   {
-    title: "The Arrogant 'Chosen One'",
-    text: "Lin Feng, a loud outer prodigy wearing an ancient ring, demands you surrender your Spirit Plot before the watching Cloudpeak elders.",
+    title: "The Genius at the Gate",
+    text: "Lin Feng, the exiled genius of Azure Mist, stands at the Grand Mountain Gate with an old ring on his finger and the easy certainty of a man who has never lost a scene. \"Cloudpeak's master is a fraud,\" he tells the gathering disciples. \"I will prove it in three moves.\" To Fate Sight his thread is gold and thick as rope. This is the face-slapping the Script wrote for him, and you are the face.",
     choices: [
       {
-        tag: "[Immortal] Humble him in an honorable public spar",
+        tag: "[Immortal] Accept, and win cleanly without shaming him",
         type: "right",
         r: 12,
         d: 0,
@@ -149,10 +165,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 20,
         fame: 14,
         setFlag: "spared_lin_feng",
-        msg: "Your restrained swordsmanship earns thunderous applause across Cloudpeak Sect.",
+        msg: "Three moves, as promised. Just not his. The disciples cheered your restraint, and Lin Feng left with his pride bruised but whole.",
       },
       {
-        tag: "[Fated Villain] Smile warmly & frame him for sect theft",
+        tag: "[Fated Villain] Praise his talent warmly, then let the elders find sect treasures in his bag",
         type: "demon",
         r: 4,
         d: 14,
@@ -161,25 +177,25 @@ export const ENCOUNTER_DECK: Encounter[] = [
         fame: 8,
         infamy: 12,
         setFlag: "framed_lin_feng",
-        msg: "Elders praise your 'forgiving grace' while Lin Feng is dragged away in chains.",
+        msg: "The elders praised your forgiving grace as Lin Feng was led away in chains, shouting about a frame no one believed.",
       },
       {
-        tag: "[Neutral] Ignore his provocation and claim quiet profit",
+        tag: "[Neutral] Decline politely and go back to your meditation",
         type: "neutral",
         r: 4,
         d: 2,
         qi: 24,
         stones: 16,
-        msg: "He shouts at an empty pavilion while you refine Qi undisturbed.",
+        msg: "He shouted at an empty pavilion for an hour. The Script had no page for a villain who simply did not come out.",
       },
     ],
   },
   {
-    title: "The Fallen Elder's Jade Slip",
-    text: "Behind the bamboo ridge above Qingyun Market, a wounded Outer Elder clutches a sealed jade manual stained with demonic frost.",
+    title: "The Elder with a Black Thread",
+    text: "On the bamboo ridge above Qingyun Market lies a wounded outer elder of the Righteous Alliance, clutching a sealed jade slip. The \"bandits\" who cut him down wore Alliance boots. To Fate Sight his thread has gone black: he learned something the Script would rather keep unwritten.",
     choices: [
       {
-        tag: "[Immortal] Tend his wounds & escort him safely",
+        tag: "[Immortal] Tend his wounds and escort him home",
         type: "right",
         r: 10,
         d: 0,
@@ -187,20 +203,20 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 22,
         fame: 10,
         setFlag: "vowed_orthodox_pillar",
-        msg: "The Elder spreads word of your pure filial righteousness throughout Cloudpeak.",
+        msg: "He lived, against the Script's plans. He now tells everyone that Cloudpeak's master is the last honest man in the province.",
       },
       {
-        tag: "[Neutral] Trade a spirit pill for a silent copy",
+        tag: "[Neutral] Trade him a spirit pill for a copy of the slip",
         type: "neutral",
         r: 3,
         d: 3,
         qi: 42,
         stones: 15,
         fame: 3,
-        msg: "A clean transaction. Neither side speaks a word of it afterward.",
+        msg: "A quiet exchange. Neither of you will speak of it, and the slip makes for very interesting reading.",
       },
       {
-        tag: "[Heavenly Demon] Absorb his remnant Qi & bury the trail",
+        tag: "[Heavenly Demon] Take his remnant Qi and lay false tracks toward the Gorge",
         type: "demon",
         r: 0,
         d: 13,
@@ -208,32 +224,32 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 38,
         infamy: 12,
         setFlag: "embraced_fated_villain",
-        msg: "His sealed Qi dissolves into your dantian while false tracks point toward Crimson Gorge.",
+        msg: "The black thread snapped in your hand. His Qi settled in your dantian while the trail pointed somewhere else entirely.",
       },
     ],
   },
   {
-    title: "Moonlit Spirit Spring",
-    text: "Hidden beneath silver mist lies an unguarded spirit pool overflowing with ancient heaven-and-earth aura.",
+    title: "A Spring Meant for Someone Else",
+    text: "Beneath silver mist lies an untouched spirit pool brimming with heaven-and-earth aura. Fate Sight shows golden threads woven through the water, all pointing down the road. Tomorrow, some lucky young hero was supposed to stumble in here by \"accident.\" You are a day early.",
     choices: [
       {
-        tag: "[Immortal] Share the spring with your inner companions",
+        tag: "[Immortal] Share the spring with your companions",
         type: "right",
         r: 10,
         d: 0,
         qi: 32,
         stones: 14,
         fame: 9,
-        msg: "Warm laughter and gratitude ripple across your sect courtyard.",
+        msg: "Laughter and gratitude rippled across the courtyard. The hero, wherever he is, will have to find his own miracle.",
       },
       {
-        tag: "[Neutral] Meditate quietly in the shallow mist",
+        tag: "[Neutral] Meditate quietly in the shallows",
         type: "neutral",
         r: 2,
         d: 2,
         qi: 58,
         stones: 14,
-        msg: "Your meridians gleam softly after an hour of undisturbed stillness.",
+        msg: "An hour of perfect stillness. Your meridians gleamed afterward.",
       },
       {
         tag: "[Heavenly Demon] Drain the spring's heart-core alone",
@@ -243,26 +259,26 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 92,
         stones: 30,
         infamy: 10,
-        msg: "You swallow the spirit core whole, leaving cracked jade stone behind.",
+        msg: "You swallowed the core whole and left cracked jade behind. Somewhere a Son of Destiny is going to be very confused.",
       },
     ],
   },
   {
-    title: "The Velvet Auction Conspiracy",
-    text: "Two merchant houses bid furiously over a crate of rare spirit herbs while a masked broker catches your eye.",
+    title: "The Shabby Youth at the Auction",
+    text: "Two merchant houses bid furiously over a crate of rare spirit herbs. At the back of the hall, a young man in patched robes keeps glancing at a dusty box no one else has noticed. You know this scene. The shabby youth always buys the dusty box. The box always holds a treasure. A masked broker catches your eye.",
     choices: [
       {
-        tag: "[Immortal] Expose the counterfeit herbs to protect honest buyers",
+        tag: "[Immortal] Expose the counterfeit herbs before honest buyers are cheated",
         type: "right",
         r: 9,
         d: 0,
         qi: 24,
         stones: 28,
         fame: 12,
-        msg: "Guilds salute your integrity and gift you a token of pure silver.",
+        msg: "The guilds saluted your integrity. You also bought the dusty box, at a fair price, before anyone else thought to.",
       },
       {
-        tag: "[Fated Villain] Buy both houses' debts & seize the crate",
+        tag: "[Fated Villain] Buy up both houses' debts and walk out owning the crate",
         type: "demon",
         r: 3,
         d: 11,
@@ -270,26 +286,26 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 65,
         infamy: 8,
         setFlag: "pill_vault_monopoly",
-        msg: "With one whispered signature, you walk out owning both the herbs and their vaults.",
+        msg: "With one whispered signature you owned the herbs, the vaults, and the dusty box. The shabby youth is still staring at the empty table.",
       },
       {
-        tag: "[Neutral] Quietly broker a truce for a finder's fee",
+        tag: "[Neutral] Broker a truce between the houses for a fee",
         type: "neutral",
         r: 4,
         d: 3,
         qi: 28,
         stones: 40,
         fame: 5,
-        msg: "Both merchants bow and leave half the commission in your sleeve.",
+        msg: "Both merchants bowed and left half their commission in your sleeve.",
       },
     ],
   },
   {
-    title: "Upper-Realm Courier in Distress",
-    text: "A battered astral courier carrying sealed imperial dispatches collapses outside your Mountain Gate.",
+    title: "A Courier Falls from the Clouds",
+    text: "A battered courier in cloud-white livery tumbles from the sky and collapses at your gate, clutching dispatches sealed with an Upper Realm sigil. Something hunted him all the way down. His thread is black at the tip, and fading toward grey.",
     choices: [
       {
-        tag: "[Immortal] Heal him and protect the sealed letter unread",
+        tag: "[Immortal] Heal him and guard the letters unread",
         type: "right",
         r: 11,
         d: 0,
@@ -297,10 +313,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 25,
         fame: 12,
         setFlag: "crimson_envoy_debt",
-        msg: "Grateful beyond words, the courier pledges a silent Upper-Realm favor.",
+        msg: "He wept when he saw the seals intact, and swore a quiet favor from above the clouds.",
       },
       {
-        tag: "[Fated Villain] Memorize the cipher, reseal it, and claim thanks",
+        tag: "[Fated Villain] Memorize the cipher, reseal the letters and accept his thanks",
         type: "demon",
         r: 4,
         d: 12,
@@ -308,35 +324,35 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 48,
         infamy: 9,
         setFlag: "crimson_envoy_debt",
-        msg: "He thanks you tearfully—never realizing his clan's secrets now sit in your head.",
+        msg: "He thanked you tearfully, never knowing his masters' secrets now live in your head.",
       },
       {
-        tag: "[Neutral] Point him toward the nearest merchant post",
+        tag: "[Neutral] Point him to the nearest merchant post",
         type: "neutral",
         r: 3,
         d: 1,
         qi: 26,
         stones: 22,
-        msg: "You avoid court entanglements and collect a modest travel toll.",
+        msg: "You stayed clear of court affairs and collected a modest toll for the directions.",
       },
     ],
   },
   {
-    title: "Midnight Assassin at the Inner Wall",
-    text: "Steel glints across the roof tiles—an infiltrator sent by a jealous clan elder freezes beneath your gaze.",
+    title: "Steel on the Roof Tiles",
+    text: "Steel glints on the roof of the Crimson-Jade Inner Pavilion. An assassin freezes under your gaze, contract slip in his teeth. It names you \"the villain of Cloudpeak\" in a hand that is far too elegant for a rival clan's bookkeeper.",
     choices: [
       {
-        tag: "[Immortal] Disarm and hand him cleanly to the Law Pavilion",
+        tag: "[Immortal] Disarm him and hand him to the Law Hall",
         type: "right",
         r: 10,
         d: 0,
         qi: 25,
         stones: 26,
         fame: 11,
-        msg: "Order prevails; even strict elders admire your spotless restraint.",
+        msg: "Even the strictest elders admired how little force you needed.",
       },
       {
-        tag: "[Heavenly Demon] Turn him into a double agent with a Soul Seal",
+        tag: "[Heavenly Demon] Put a soul seal on him and send him home",
         type: "demon",
         r: 0,
         d: 14,
@@ -344,25 +360,25 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 45,
         infamy: 12,
         setFlag: "embraced_fated_villain",
-        msg: "By sunrise, the rival elder receives false intelligence straight from your palm.",
+        msg: "By sunrise his employer was receiving false reports straight from your hand.",
       },
       {
-        tag: "[Neutral] Confiscate his pouch and toss him down the ridge",
+        tag: "[Neutral] Empty his pouch and toss him down the ridge",
         type: "neutral",
         r: 2,
         d: 4,
         qi: 32,
         stones: 38,
-        msg: "A tidy profit for minimal midnight effort.",
+        msg: "A tidy profit for very little lost sleep.",
       },
     ],
   },
   {
-    title: "The Rival Young Master's Betrothal Caravan",
-    text: "Young Master Zhao of the Golden-Roc Clan arrives at your Mountain Gate with eight palanquins of silk, demanding that one of Cloudpeak's peerless female disciples be wed to his house.",
+    title: "The Betrothal Caravan",
+    text: "Young Master Gongsun of the Golden-Roc Clan arrives with eight palanquins of silk and a speech about how one of Cloudpeak's women is destined to marry into his house. He clearly believes he is the hero of this scene. He has not checked the Script.",
     choices: [
       {
-        tag: "[Immortal] Duel him before the gate & send him packing in disgrace",
+        tag: "[Immortal] Duel him at the gate and send him home with his dignity, barely",
         type: "right",
         r: 12,
         d: 0,
@@ -370,10 +386,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 45,
         fame: 15,
         setFlag: "humiliated_young_master",
-        msg: "One flick of your sleeve shattered his ceremonial halberd; every maiden in Cloudpeak cheered your protective stance.",
+        msg: "One flick of your sleeve shattered his ceremonial halberd. Every woman on the mountain cheered.",
       },
       {
-        tag: "[Fated Villain] Keep all eight palanquins of dowry silk & break his meridians",
+        tag: "[Fated Villain] Keep the dowry as 'compensation for the insult' and send him home on foot",
         type: "demon",
         r: 2,
         d: 15,
@@ -381,42 +397,42 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 88,
         infamy: 14,
         setFlag: "humiliated_young_master",
-        msg: "You distributed his luxury silks among your own concubines while Zhao crawled back down the mountain.",
+        msg: "The silks went to the outer disciples' winter robes. Young Master Gongsun walked the whole way down.",
       },
       {
-        tag: "[Neutral] Charge him an absurd 'Gate Inspection Fee' until he flees",
+        tag: "[Neutral] Charge him a 'gate inspection fee' until he gives up",
         type: "neutral",
         r: 4,
         d: 4,
         qi: 30,
         stones: 65,
-        msg: "Bankrupted before reaching the inner courtyard, his caravan retreated in humiliation.",
+        msg: "His caravan ran out of silver before it reached the inner courtyard, and turned back in shame.",
       },
     ],
   },
   {
-    title: "Overheated Nine-Dragon Cauldron",
-    text: "Thick violet-gold smoke billows from the Alchemy Hall—a batch of Nine-Turn Spirit Pills is resonating with subterranean fire veins and threatening to burst the bronze tripod!",
+    title: "The Overheated Cauldron",
+    text: "Violet-gold smoke billows from the Nine-Tripod Alchemy Hall. A batch of spirit pills has caught a subterranean fire vein and the bronze tripod is ringing like a bell about to crack.",
     choices: [
       {
-        tag: "[Immortal] Seal the furnace vents with pure frost-jade Qi",
+        tag: "[Immortal] Seal the vents with frost-jade Qi",
         type: "right",
         r: 10,
         d: 0,
         qi: 48,
         stones: 32,
         fame: 10,
-        msg: "The cauldron chimed like a temple bell, condensing flawless golden elixirs.",
+        msg: "The cauldron chimed once, sweetly, and gave up a batch of flawless golden pills.",
       },
       {
-        tag: "[Heavenly Demon] Inhale the volatile pill-fire straight into your dantian",
+        tag: "[Heavenly Demon] Inhale the pill-fire into your own dantian",
         type: "demon",
         r: 0,
         d: 13,
         qi: 96,
         stones: 25,
         infamy: 9,
-        msg: "Scorching medicinal essence surged violently through your veins, expanding your Qi sea.",
+        msg: "Scorching medicinal essence tore through your veins and left your Qi sea wider.",
       },
       {
         tag: "[Neutral] Vent the fragrant steam into the Inner Pavilion baths",
@@ -425,86 +441,86 @@ export const ENCOUNTER_DECK: Encounter[] = [
         d: 3,
         qi: 52,
         stones: 44,
-        msg: "Your companions enjoyed an afternoon of spirit-infused hot baths (+52 Qi, +44 Stones).",
+        msg: "Everyone who bathed that evening came out glowing.",
       },
     ],
   },
   {
-    title: "Silk Merchant of the Velvet Caravan",
-    text: "A veiled merchant from Jade Harbor unrolls bolts of sheer Moon-Gauze and Phoenix Brocade outside the Crimson-Jade Inner Pavilion, offering first pick to the Sovereign.",
+    title: "Silk from the Velvet Caravan",
+    text: "A veiled merchant from Jade Harbor unrolls bolts of moon-gauze and phoenix brocade outside the Crimson-Jade Inner Pavilion. \"First pick to the master of the mountain,\" she says, and adds, more quietly, \"they say you are a gentle young master. I wonder.\"",
     choices: [
       {
-        tag: "[Immortal] Gift matching snow-silk vestments to your entire inner court",
+        tag: "[Immortal] Gift matching snow-silk robes to everyone in your household",
         type: "right",
         r: 11,
         d: 0,
         qi: 38,
         stones: 30,
         fame: 12,
-        msg: "Your generosity turned the evening promenade into a breathtaking vision of harmony.",
+        msg: "The evening promenade turned into a vision of quiet harmony.",
       },
       {
-        tag: "[Fated Villain] Commission sheer midnight-crimson robes for private chamber trysts",
+        tag: "[Fated Villain] Commission midnight-crimson robes, and smile so she stops wondering",
         type: "demon",
         r: 2,
         d: 12,
         qi: 64,
         stones: 48,
         infamy: 8,
-        msg: "Whispers and blushes echoed behind the Crimson-Jade curtains all night.",
+        msg: "She stopped wondering. She also never overcharged Cloudpeak again.",
       },
       {
-        tag: "[Neutral] Resell half the rare bolts at Cinnabar Valley for profit",
+        tag: "[Neutral] Resell half the rare bolts in Cinnabar Pill Valley",
         type: "neutral",
         r: 3,
         d: 3,
         qi: 28,
         stones: 78,
-        msg: "Clean arbitrage padded your sect coffers by 78 Spirit Stones.",
+        msg: "Clean arbitrage padded the sect's coffers.",
       },
     ],
   },
   {
-    title: "The Weeping Spirit-Fox at the Gate",
-    text: "A three-tailed silver spirit fox limps through the mountain mist with a barbed hunter's talisman embedded in its shoulder, seeking sanctuary beneath your gate.",
+    title: "A Wounded Fox at the Gate",
+    text: "A three-tailed silver fox limps out of the mountain mist with a hunter's barbed talisman in its shoulder and lies down beneath your gate, as if it knew this was the place to come.",
     choices: [
       {
-        tag: "[Immortal] Extract the barb & heal its spirit core with pure Qi",
+        tag: "[Immortal] Draw out the barb and heal its spirit core",
         type: "right",
         r: 13,
         d: 0,
         qi: 54,
         stones: 35,
         fame: 13,
-        msg: "The grateful fox left a cache of rare mountain spirit stones at your threshold.",
+        msg: "Next morning a cache of spirit stones sat neatly on your threshold.",
       },
       {
-        tag: "[Heavenly Demon] Bind the fox as a shadow-scout for your intelligence hall",
+        tag: "[Heavenly Demon] Bind it as a scout for the Shadow Intelligence Hall",
         type: "demon",
         r: 0,
         d: 13,
         qi: 46,
         stones: 62,
         infamy: 11,
-        msg: "With a crimson contract rune on its brow, the fox now spies on rival elders for you.",
+        msg: "With a crimson contract rune on its brow, the fox now watches rival elders for you.",
       },
       {
-        tag: "[Neutral] Let your female companions adopt and pamper it in the garden",
+        tag: "[Neutral] Let the herb disciples adopt it",
         type: "neutral",
         r: 6,
         d: 2,
         qi: 44,
         stones: 40,
-        msg: "Delighted laughter filled the herb terrace as the fox curled in their laps.",
+        msg: "The fox now rules the Mystic Herb Terrace and is fed far too many spirit peaches.",
       },
     ],
   },
   {
-    title: "Blood-Moon Eclipse Over the Nine Peaks",
-    text: "Once everythree years, the moon turns deep cinnabar red above Cloudpeak, awakening dormant Yin-veins and stirring restless ambition in every cultivator's heart.",
+    title: "The Blood Moon",
+    text: "Once every three years the moon turns cinnabar red above Cloudpeak. Old women in Qingyun say it is the scar beyond the sky, bleeding through. Every cultivator on the mountain feels it: dormant Yin veins stirring, ambition sharpening, Heart Demons whispering louder.",
     choices: [
       {
-        tag: "[Immortal] Erect a Nine-Lotus Purification Array over the sect",
+        tag: "[Immortal] Raise a Nine-Lotus Purification Array over the sect",
         type: "right",
         r: 14,
         d: 0,
@@ -512,10 +528,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 36,
         fame: 15,
         setFlag: "blood_moon_harvester",
-        msg: "Golden lotus light shielded every disciple from heart-demons through the eclipse.",
+        msg: "Golden lotus light kept every disciple safe from their Heart Demons through the long red night.",
       },
       {
-        tag: "[Heavenly Demon] Drink the crimson moon-tide & dual-cultivate until dawn",
+        tag: "[Heavenly Demon] Drink the moon-tide until dawn",
         type: "demon",
         r: 0,
         d: 16,
@@ -523,25 +539,25 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 55,
         infamy: 14,
         setFlag: "blood_moon_harvester",
-        msg: "Beneath blood-red lantern light, your dantian surged with intoxicating abyssal power.",
+        msg: "Under the red light your dantian surged with cold, intoxicating abyssal power.",
       },
       {
-        tag: "[Neutral] Harvest the eclipse-blooming Blood Orchids along the cliff",
+        tag: "[Neutral] Harvest the eclipse-blooming Blood Orchids on the cliff",
         type: "neutral",
         r: 3,
         d: 5,
         qi: 50,
         stones: 68,
-        msg: "Rare midnight blossoms filled your apothecary baskets (+50 Qi, +68 Stones).",
+        msg: "Rare midnight blossoms filled your baskets.",
       },
     ],
   },
   {
-    title: "Subterranean Sword-Mound Tremor",
-    text: "An earthquake splits the ivy behind the Martial Arena, revealing stone steps descending into a forgotten Sword Tomb humming with ancient slaughter-intent.",
+    title: "The Tomb of Turned Blades",
+    text: "An earthquake splits the ivy behind the Celestial Martial Arena and reveals steps down into a forgotten sword tomb. Three hundred rusted blades stand in rows below. You know every one of them. They belonged to the disciples who turned on you, the night Cloudpeak burned.",
     choices: [
       {
-        tag: "[Immortal] Pay homage to the fallen sword-saints & inherit their clarity",
+        tag: "[Immortal] Kneel, forgive them, and accept what clarity remains",
         type: "right",
         r: 12,
         d: 0,
@@ -549,10 +565,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 40,
         fame: 14,
         setFlag: "ancient_sword_tomb_heir",
-        msg: "Three hundred rusted blades bowed in unison as pure sword-intent entered your meridian.",
+        msg: "The blades bowed in unison. Whatever the Script made of them, the sword-intent they left behind was honest.",
       },
       {
-        tag: "[Fated Villain] Melt the ancient spirit-blades into raw Starsteel & tribute",
+        tag: "[Fated Villain] Melt them down into Starsteel and tribute",
         type: "demon",
         r: 1,
         d: 14,
@@ -560,26 +576,26 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 95,
         infamy: 12,
         setFlag: "ancient_sword_tomb_heir",
-        msg: "Your forge roared all night, turning antique relics into sovereign wealth.",
+        msg: "Your forge roared all night. Betrayal makes a surprisingly fine alloy.",
       },
       {
-        tag: "[Neutral] Seal the entrance as a private training ground for your vanguard",
+        tag: "[Neutral] Seal the tomb as a private training ground for your vanguard",
         type: "neutral",
         r: 5,
         d: 4,
         qi: 58,
         stones: 52,
         setFlag: "ancient_sword_tomb_heir",
-        msg: "Your party's blade discipline sharpened noticeably within the sealed cavern.",
+        msg: "Your vanguard trains among the old blades now. Their discipline has never been sharper.",
       },
     ],
   },
   {
-    title: "Jealous Whisper in the Inner Corridor",
-    text: "Two of your female companions cross paths outside your study bearing late-night trays—one with snow-lotus soup, the other with spiced plum wine—neither willing to yield the doorway.",
+    title: "Two Trays in the Corridor",
+    text: "Two of your companions meet outside your study at the same late hour, one with snow-lotus soup, the other with spiced plum wine. Neither is willing to yield the doorway, and both are pretending this is a coincidence.",
     choices: [
       {
-        tag: "[Immortal] Invite both inside to share tea and poetry until the rain stops",
+        tag: "[Immortal] Invite both in for tea and poetry until the rain stops",
         type: "right",
         r: 10,
         d: 0,
@@ -587,35 +603,35 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 35,
         fame: 8,
         setFlag: "velvet_court_truce",
-        msg: "Warm conversation melted their rivalry into sisterly warmth.",
+        msg: "Warm conversation melted the rivalry into something close to friendship.",
       },
       {
-        tag: "[Fated Villain] Pull both through the silk screen and lock the study latch",
+        tag: "[Fated Villain] Invite both in, and close the door",
         type: "demon",
         r: 2,
         d: 12,
         qi: 88,
         stones: 45,
         infamy: 8,
-        msg: "Soft gasps and tangled silk robes turned the rivalry into a breathless midnight memory.",
+        msg: "What was said behind that door stayed there. Both of them were smiling in the morning.",
       },
       {
-        tag: "[Neutral] Taste both trays, praise their devotion, and walk them to their pavilions",
+        tag: "[Neutral] Taste both, praise both, and walk each home",
         type: "neutral",
         r: 5,
         d: 3,
         qi: 48,
         stones: 50,
-        msg: "Each returned to her quarters with a contented smile and a lingering kiss.",
+        msg: "Each returned to her pavilion content, with a lingering goodnight.",
       },
     ],
   },
   {
-    title: "Sky-Lantern Festival Over Cloudpeak",
-    text: "Thousands of paper lanterns drift upward from the mountain terraces as outer disciples and inner-court beauties gather to write wishes to the heavens.",
+    title: "The Sky-Lantern Festival",
+    text: "Thousands of paper lanterns drift up from the mountain terraces as disciples, servants and companions write their wishes to the heavens. You have read the heavens' reply to most wishes. You write one anyway.",
     choices: [
       {
-        tag: "[Immortal] Inscribe a vow of eternal protection over Cloudpeak & your beloveds",
+        tag: "[Immortal] Write a vow to protect Cloudpeak and everyone in it",
         type: "right",
         r: 13,
         d: 0,
@@ -623,10 +639,10 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 42,
         fame: 16,
         setFlag: "lantern_festival_sovereign",
-        msg: "Your golden lantern rose highest of all, watched by adoring eyes across the terrace.",
+        msg: "Your lantern rose highest of all, watched by many fond eyes.",
       },
       {
-        tag: "[Fated Villain] Write 'The Nine Heavens Belong to Me' in bold vermilion ink",
+        tag: "[Fated Villain] Write 'Heaven will read what I write' in bold vermilion",
         type: "demon",
         r: 3,
         d: 14,
@@ -634,163 +650,163 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 60,
         infamy: 14,
         setFlag: "lantern_festival_sovereign",
-        msg: "Your domineering calligraphy made every watching maiden's heart skip a beat.",
+        msg: "Your calligraphy drew more than a few long looks, and one or two worried ones.",
       },
       {
-        tag: "[Neutral] Slip away from the crowd with your favorite consort to watch from the roof",
+        tag: "[Neutral] Slip away with your favorite to watch from the roof",
         type: "neutral",
         r: 6,
         d: 4,
         qi: 68,
         stones: 45,
         setFlag: "lantern_festival_sovereign",
-        msg: "High above the glowing sea of lanterns, she leaned into your embrace until midnight.",
+        msg: "High above a sea of lanterns, she leaned into your shoulder until midnight.",
       },
     ],
   },
   {
-    title: "Corrupt Tax Envoy from the Imperial Capital",
-    text: "An arrogant censor wearing an Imperial Ministry seal demands an 'inspection tribute' of Spirit Stones from your Spirit Vein Pavilion.",
+    title: "The Imperial Censor",
+    text: "A censor bearing the old Imperial Court's seal demands an \"inspection tribute\" of Spirit Stones from your Spirit Vein. He speaks to you the way men speak to minor villains in other people's stories: slowly, loudly, and with great confidence.",
     choices: [
       {
-        tag: "[Immortal] Present an immaculate orthodox charter that forces him to bow and apologize",
+        tag: "[Immortal] Present Cloudpeak's charter and let him read it aloud",
         type: "right",
         r: 11,
         d: 0,
         qi: 44,
         stones: 48,
         fame: 13,
-        msg: "Faced with your spotless renown, the censor paid a fine for disturbing your peak.",
+        msg: "Faced with spotless records and many witnesses, he paid a fine for wasting your morning.",
       },
       {
-        tag: "[Fated Villain] Wine him, photograph his compromises, and blackmail his entire ministry",
+        tag: "[Fated Villain] Wine him, record his indiscretions on memory-jade, and smile",
         type: "demon",
         r: 2,
         d: 14,
         qi: 50,
         stones: 96,
         infamy: 12,
-        msg: "Not only did he waive the tax—he left his own purse behind with trembling hands.",
+        msg: "He waived the tax and left his own purse behind, hands shaking.",
       },
       {
-        tag: "[Neutral] Show him the Martial Arena vanguard until he politely excuses himself",
+        tag: "[Neutral] Give him a tour of the Martial Arena",
         type: "neutral",
         r: 4,
         d: 5,
         qi: 40,
         stones: 58,
-        msg: "One look at your armed formations convinced him to tax a softer mountain.",
+        msg: "One look at your vanguard convinced him to tax a softer mountain.",
       },
     ],
   },
   {
-    title: "Runaway Heart-Demon in the Scripture Tower",
-    text: "An ancient ink-painting on the third floor of the Scripture Tower begins exuding bewitching pink illusion-mist, trapping junior scholars in waking dreams.",
+    title: "The Painting That Remembers",
+    text: "An old ink painting on the Scripture Tower's third floor begins to bleed pink mist. Junior scholars who breathe it fall into waking dreams of Cloudpeak burning, ten thousand years ago. The painting was made by one of your first disciples. It remembers the night better than you do.",
     choices: [
       {
-        tag: "[Immortal] Dispel the illusion with a resonant clap of Sword-Heart Qi",
+        tag: "[Immortal] Shatter the illusion with a single clap of sword-heart Qi",
         type: "right",
         r: 12,
         d: 0,
         qi: 56,
         stones: 38,
         fame: 12,
-        msg: "The mist shattered like glass; the awakened scholars bowed deeply to your clarity.",
+        msg: "The mist broke like glass. The scholars woke and bowed, and did not ask why your hands were shaking.",
       },
       {
-        tag: "[Heavenly Demon] Refine the painting's illusion-spirit into a charm talisman",
+        tag: "[Heavenly Demon] Refine the painting's memory-spirit into a talisman",
         type: "demon",
         r: 0,
         d: 14,
         qi: 82,
         stones: 54,
         infamy: 11,
-        msg: "You bound the ancient mirage into your sleeve, deepening your captivating aura.",
+        msg: "You bound the old memory into your sleeve. It whispers sometimes, about who held the torch.",
       },
       {
-        tag: "[Neutral] Lock the painting in the private Inner Pavilion gallery",
+        tag: "[Neutral] Move the painting to the Inner Pavilion and seal it",
         type: "neutral",
         r: 4,
         d: 6,
         qi: 62,
         stones: 46,
-        msg: "Moved to your private chambers, its warm dream-aura enhances evening dual cultivation.",
+        msg: "In your private gallery its dreams are gentle, and only of the good years.",
       },
     ],
   },
   {
-    title: "Wandering Zither Immortal at Dusk",
-    text: "A blind lutist pauses beneath your mountain pine, plucking a seven-stringed melody that makes the ambient Qi of Cloudpeak ripple like golden water.",
+    title: "The Blind Zither Player",
+    text: "A blind musician pauses beneath your mountain pine and plucks a seven-string melody that makes Cloudpeak's ambient Qi ripple like golden water. \"Strange,\" he murmurs. \"Most men have a destiny I can hear. You sound like silence.\"",
     choices: [
       {
-        tag: "[Immortal] Offer warm wine & listen in respectful silence until the final note",
+        tag: "[Immortal] Offer warm wine and listen in silence until the last note",
         type: "right",
         r: 11,
         d: 0,
         qi: 72,
         stones: 30,
         fame: 11,
-        msg: "Touched by your comprehension, the elder left a jade tuning-peg humming with Dao insight.",
+        msg: "Moved, he left you a jade tuning peg humming with Dao insight.",
       },
       {
-        tag: "[Fated Villain] Match his zither with your own domineering Qi-resonance",
+        tag: "[Fated Villain] Answer his zither with your own Qi resonance",
         type: "demon",
         r: 3,
         d: 12,
         qi: 84,
         stones: 48,
         infamy: 10,
-        msg: "His seventh string snapped before your sovereign pressure; he saluted your覇-Dao in awe.",
+        msg: "His seventh string snapped before your pressure. He bowed, smiling, as if he had been hoping for it.",
       },
       {
-        tag: "[Neutral] Pay him to perform a private moonlit concert for your consorts",
+        tag: "[Neutral] Pay him to play a moonlit concert for the household",
         type: "neutral",
         r: 6,
         d: 2,
         qi: 60,
         stones: 42,
-        msg: "Music drifted across the lotus pond while your ladies leaned fondly around your couch.",
+        msg: "Music drifted over the lotus pond late into the night.",
       },
     ],
   },
   {
-    title: "Smuggled Star-Meteor Iron Crate",
-    text: "Night-watch disciples intercept a mule train skirting your western cliff, carrying unrefined Star-Meteor Iron hidden beneath sacks of mountain grain.",
+    title: "Smuggled Meteor Iron",
+    text: "Night-watch disciples stop a mule train sneaking past your western cliff with unrefined meteor iron hidden under sacks of grain. The muleteers kneel, certain they are about to meet the cruel master of the mountain they have heard about.",
     choices: [
       {
-        tag: "[Immortal] Purchase the ore at fair price & hire the miners into Cloudpeak",
+        tag: "[Immortal] Buy the ore at a fair price and hire the miners",
         type: "right",
         r: 10,
         d: 0,
         qi: 40,
         stones: 52,
         fame: 12,
-        msg: "The grateful miners joined your Spirit Vein crew, boosting sect output.",
+        msg: "The miners joined your Spirit Vein crew and still cannot quite believe their luck.",
       },
       {
-        tag: "[Heavenly Demon] Seize the contraband as sovereign forfeiture",
+        tag: "[Heavenly Demon] Seize the contraband as forfeit",
         type: "demon",
         r: 0,
         d: 13,
         qi: 48,
         stones: 92,
         infamy: 12,
-        msg: "Every ingot went straight into your Celestial Artifact Forge vault.",
+        msg: "Every ingot went straight into the Celestial Artifact Forge.",
       },
       {
-        tag: "[Neutral] Tax a thirty-percent transit share and wave them through",
+        tag: "[Neutral] Take a thirty-percent toll and wave them through",
         type: "neutral",
         r: 3,
         d: 3,
         qi: 35,
         stones: 68,
-        msg: "Effortless mountain customs revenue (+68 Stones).",
+        msg: "Effortless mountain customs revenue.",
       },
     ],
   },
   {
-    title: "Thunder-Jade Bamboo Awakening",
-    text: "A lightning bolt strikes the bamboo grove behind your abode, leaving a single stalk of millennia-old Thunder-Jade Bamboo crackling with silver arcs.",
+    title: "Lightning in the Bamboo",
+    text: "Tribulation lightning strikes the bamboo grove behind your abode on a cloudless day. You were meant to be standing there. Instead it leaves a single stalk of ancient Thunder-Jade Bamboo crackling with silver arcs.",
     choices: [
       {
         tag: "[Immortal] Transplant the living stalk beside the Scripture Tower",
@@ -800,175 +816,175 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 66,
         stones: 38,
         fame: 11,
-        msg: "Its gentle thunder-hum clears drowsiness for every meditating disciple.",
+        msg: "Its soft thunder-hum keeps every meditating disciple awake and clear.",
       },
       {
-        tag: "[Heavenly Demon] Strip the lightning marrow to temper your own spine",
+        tag: "[Heavenly Demon] Strip out the lightning marrow to temper your spine",
         type: "demon",
         r: 0,
         d: 14,
         qi: 98,
         stones: 40,
         infamy: 10,
-        msg: "Silver arcs danced across your knuckles as your body-refining surged.",
+        msg: "Silver arcs danced across your knuckles. Heaven's attack, digested.",
       },
       {
-        tag: "[Neutral] Carve the branches into protective hairpins for your inner court",
+        tag: "[Neutral] Carve the branches into lightning-warded hairpins",
         type: "neutral",
         r: 6,
         d: 2,
         qi: 54,
         stones: 55,
-        msg: "Each consort received a lightning-warded jade hairpin from your hand.",
+        msg: "Every member of your household received one from your hand.",
       },
     ],
   },
   {
-    title: "Disgraced Alchemist's Secret Recipe",
-    text: "An exiled Cinnabar Valley apothecary begs for asylum at your gate, offering a tattered scroll for 'Heavenly Blossom Dual-Qi Nectar.'",
+    title: "The Exiled Apothecary",
+    text: "An apothecary expelled from Cinnabar Pill Valley begs for refuge at your gate. In exchange he offers a tattered scroll for \"Heavenly Blossom Dual-Qi Nectar.\" Shen Lian, if she were here, would recognise her own handwriting on it.",
     choices: [
       {
-        tag: "[Immortal] Reform his reckless habits and assign him to the herb terrace",
+        tag: "[Immortal] Take him in, reform his habits and give him the herb terrace",
         type: "right",
         r: 10,
         d: 0,
         qi: 46,
         stones: 44,
         fame: 10,
-        msg: "Under strict oversight, his herbal yields doubled within a week.",
+        msg: "Under firm oversight his herb yields doubled within a week.",
       },
       {
-        tag: "[Fated Villain] Take the forbidden dual-cultivation nectar scroll for your chambers",
+        tag: "[Fated Villain] Keep the nectar scroll for the Inner Pavilion",
         type: "demon",
         r: 2,
         d: 13,
         qi: 86,
         stones: 58,
         infamy: 9,
-        msg: "A single drop of the nectar turned your next pavilion evening into pure wildfire.",
+        msg: "One drop was enough to make an ordinary evening memorable.",
       },
       {
-        tag: "[Neutral] Buy the scroll outright and send him safely to Jade Harbor",
+        tag: "[Neutral] Buy the scroll and send him safely on to Jade Harbor",
         type: "neutral",
         r: 4,
         d: 3,
         qi: 50,
         stones: 52,
-        msg: "A discreet acquisition with zero diplomatic friction.",
+        msg: "A discreet acquisition with no diplomatic friction.",
       },
     ],
   },
   {
-    title: "Mirage of the Nine-Heavens Ladder",
-    text: "At golden hour, clouds part above Cloudpeak to reveal a shimmering phantom staircase of white jade ascending toward the Immortal Plane.",
+    title: "The Ladder in the Clouds",
+    text: "At golden hour the clouds part above Cloudpeak to show a staircase of white jade climbing toward the Upper Realm. It is only a mirage, the elders say. But the people who live at the top of it are real, and someone up there is looking down.",
     choices: [
       {
-        tag: "[Immortal] Lead the entire sect in a synchronized dawn meditation",
+        tag: "[Immortal] Lead the whole sect in a dawn meditation beneath it",
         type: "right",
         r: 14,
         d: 0,
         qi: 80,
         stones: 45,
         fame: 16,
-        msg: "Immortal bells echoed faintly from the clouds, blessing your sect's foundation.",
+        msg: "Faint bells answered from the clouds and blessed the sect's foundation.",
       },
       {
-        tag: "[Fated Villain] Slash your sword-intent at the phantom gate as a promise of conquest",
+        tag: "[Fated Villain] Raise your sword-intent toward it, politely, like a promise",
         type: "demon",
         r: 2,
         d: 15,
         qi: 94,
         stones: 55,
         infamy: 15,
-        msg: "Even the upper-realm mirage trembled before your sovereign ambition.",
+        msg: "The mirage trembled. Somewhere above, a cup of tea was set down very carefully.",
       },
       {
-        tag: "[Neutral] Condense the falling cloud-dew into liquid Spirit Stones",
+        tag: "[Neutral] Collect the falling cloud-dew into jade vats",
         type: "neutral",
         r: 5,
         d: 4,
         qi: 64,
         stones: 76,
-        msg: "Crystalline immortal dew filled three jade vats (+64 Qi, +76 Stones).",
+        msg: "Three vats of crystalline dew, and no questions from above.",
       },
     ],
   },
   {
-    title: "Midnight Hot-Spring Mist Intrigue",
-    text: "Steam rises thick from the Crimson-Jade Pavilion's private hot spring. You hear soft splashes and hushed giggling as several of your consorts bathe together after evening practice.",
+    title: "Laughter in the Hot Spring",
+    text: "Steam rises thick from the Inner Pavilion's private spring. Soft splashing and hushed laughter carry over the bamboo screen; several of your companions are bathing together after evening practice, and someone has just said your name.",
     choices: [
       {
-        tag: "[Immortal] Leave warm towels and honeyed lotus wine on the stone ledge respectfully",
+        tag: "[Immortal] Leave warm towels and lotus wine on the ledge, and go",
         type: "right",
         r: 9,
         d: 0,
         qi: 52,
         stones: 36,
         fame: 8,
-        msg: "Touched by your thoughtfulness, they invited you to join them for moonlit tea afterward.",
+        msg: "Touched, they invited you to moonlit tea afterward, fully dressed and very pleased with you.",
       },
       {
-        tag: "[Fated Villain] Part the bamboo curtain with a wicked smile & step into the water",
+        tag: "[Fated Villain] Clear your throat on the other side of the screen",
         type: "demon",
         r: 2,
         d: 12,
         qi: 90,
         stones: 45,
         infamy: 6,
-        msg: "Playful shrieks quickly melted into warm embraces amidst the rose-petal steam.",
+        msg: "Shrieks, laughter, and then an invitation. The lamps went out early.",
       },
       {
-        tag: "[Neutral] Infuse the spring's spirit-vein array with soothing Yang Qi from outside",
+        tag: "[Neutral] Warm the spring's array with Yang Qi from outside",
         type: "neutral",
         r: 5,
         d: 3,
         qi: 66,
         stones: 42,
-        msg: "The warm spirit current left every maiden glowing and refreshed (+66 Qi).",
+        msg: "Everyone came out glowing, and none of them knew why.",
       },
     ],
   },
   {
-    title: "Challenge from the Hidden Sword Hermit",
-    text: "An old vagabond in a straw cloak taps a bamboo stick against your Mountain Gate boulder, asking to test a single move against the Sovereign of Cloudpeak.",
+    title: "The Straw-Cloak Hermit",
+    text: "An old man in a straw cloak taps a bamboo stick against the boulder at the Grand Mountain Gate. \"I hear the master here is a gentle young man,\" he says. \"I'd like to see if that's true. One move.\"",
     choices: [
       {
-        tag: "[Immortal] Exchange one pure, unembellished palm strike in mutual respect",
+        tag: "[Immortal] Exchange one plain, honest palm strike",
         type: "right",
         r: 13,
         d: 0,
         qi: 78,
         stones: 42,
         fame: 15,
-        msg: "The hermit laughed heartily and tossed you a manual fragment before vanishing into the mist.",
+        msg: "He laughed, tossed you a manual fragment, and was gone into the mist.",
       },
       {
-        tag: "[Heavenly Demon] Unleash your full abyssal domain to force him back three steps",
+        tag: "[Heavenly Demon] Open your full domain and push him back three steps",
         type: "demon",
         r: 0,
         d: 15,
         qi: 88,
         stones: 58,
         infamy: 14,
-        msg: "His straw hat split in two; he bowed deeply to your terrifying cultivation depth.",
+        msg: "His straw hat split in two. He bowed low. 'Not gentle at all,' he said, delighted.",
       },
       {
-        tag: "[Neutral] Offer him a jar of aged spirit wine instead of fighting",
+        tag: "[Neutral] Offer him aged spirit wine instead",
         type: "neutral",
         r: 6,
         d: 3,
         qi: 64,
         stones: 50,
-        msg: "Over shared liquor, he pointed out a hidden spirit-stone seam along the north cliff.",
+        msg: "Over the wine he mentioned a spirit-stone seam along the north cliff.",
       },
     ],
   },
   {
-    title: "Concubines' Culinary Banquet Bet",
-    text: "To settle a friendly wager over who knows your palate best, three ladies of your Inner Pavilion have prepared rival spirit-feast dishes in your dining hall.",
+    title: "A Wager over Dinner",
+    text: "To settle a friendly wager about who knows your tastes best, three of your companions have cooked rival spirit feasts in the Spirit Kitchen. All three are watching you lift your chopsticks. None of them is breathing.",
     choices: [
       {
-        tag: "[Immortal] Praise each dish's unique heart & crown all three winners with jade pins",
+        tag: "[Immortal] Praise each dish's heart and declare a three-way tie",
         type: "right",
         r: 10,
         d: 0,
@@ -976,26 +992,240 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 38,
         fame: 9,
         setFlag: "velvet_court_truce",
-        msg: "Radiant smiles lit the banquet table as you feasted like an emperor.",
+        msg: "Radiant smiles all round. Nobody believed the tie, and nobody minded.",
       },
       {
-        tag: "[Fated Villain] Whisper that the true dessert awaits behind the bedchamber curtains",
+        tag: "[Fated Villain] Announce that dessert will be judged in private",
         type: "demon",
         r: 2,
         d: 11,
         qi: 85,
         stones: 46,
         infamy: 6,
-        msg: "Chopsticks clattered softly as crimson blushes swept around the table.",
+        msg: "Chopsticks clattered. Three faces went pink. The wager was extended indefinitely.",
       },
       {
-        tag: "[Neutral] Judge the spirit-energy density of each dish with scholarly precision",
+        tag: "[Neutral] Judge the Qi density of each dish with scholarly precision",
         type: "neutral",
         r: 5,
         d: 3,
         qi: 72,
         stones: 44,
-        msg: "The rich culinary Qi nourished your meridians for days (+72 Qi, +44 Stones).",
+        msg: "The rich culinary Qi nourished your meridians for days.",
+      },
+    ],
+  },
+  {
+    title: "A Line of the Script",
+    text: "Deep in meditation, you glimpse a single line of the Heavenly Script hanging in the dark behind your eyes: \"On this day, the villain of Cloudpeak loses his temper before the whole sect.\" The day is young. Someone is already walking up the steps to provoke you.",
+    choices: [
+      {
+        tag: "[Immortal] Stay calm all day, whatever comes",
+        type: "right",
+        r: 11,
+        d: 0,
+        qi: 40,
+        stones: 20,
+        fame: 10,
+        msg: "Insults, a spilled teapot, a forged letter. You smiled through all of it. By sunset, the line had faded from the page.",
+      },
+      {
+        tag: "[Fated Villain] Lose your temper exactly once, at the provocateur, on purpose",
+        type: "demon",
+        r: 3,
+        d: 11,
+        qi: 55,
+        stones: 45,
+        infamy: 8,
+        msg: "The Script got its scene. It just had the wrong target. The man who came to provoke you will not be coming back.",
+      },
+      {
+        tag: "[Neutral] Spend the whole day in Closed-door Seclusion",
+        type: "neutral",
+        r: 4,
+        d: 3,
+        qi: 70,
+        stones: 10,
+        msg: "Nobody can provoke a closed door. Your cultivation deepened in the quiet.",
+      },
+    ],
+  },
+  {
+    title: "The Cancelled Engagement",
+    text: "A minor clan's envoy arrives at the gate, flushed with righteous anger, to publicly cancel the engagement between his young mistress and \"the worthless master of Cloudpeak.\" There has never been any such engagement. The Script, it seems, has misfiled a scene.",
+    choices: [
+      {
+        tag: "[Immortal] Gently explain the mistake and send him home with tea",
+        type: "right",
+        r: 10,
+        d: 0,
+        qi: 30,
+        stones: 30,
+        fame: 12,
+        msg: "He left mortified and grateful. His young mistress sent a very apologetic letter, and then another, less apologetic one.",
+      },
+      {
+        tag: "[Fated Villain] Accept the cancellation with tears in your eyes, before witnesses",
+        type: "demon",
+        r: 2,
+        d: 10,
+        qi: 40,
+        stones: 60,
+        infamy: 6,
+        msg: "Half the province now pities you, and his clan is paying 'compensation' to make the story go away.",
+      },
+      {
+        tag: "[Neutral] Charge him for wasting the gatekeeper's afternoon",
+        type: "neutral",
+        r: 4,
+        d: 4,
+        qi: 25,
+        stones: 50,
+        msg: "He paid, still not entirely sure what had happened.",
+      },
+    ],
+  },
+  {
+    title: "Gold in an Outer Disciple's Blood",
+    text: "At the spirit-root test, a scrawny outer disciple cuts his finger and his blood glows faintly gold. Fate Sight shows a thin new thread of Heaven's favor spooling out of him. A hidden bloodline is waking, and a small Son of Destiny with it.",
+    choices: [
+      {
+        tag: "[Immortal] Teach him honestly, and help him cut the thread when he is ready",
+        type: "right",
+        r: 12,
+        d: 0,
+        qi: 35,
+        stones: 20,
+        fame: 10,
+        setFlag: "freed_a_fated_thread",
+        msg: "He will rise on his own strength, not Heaven's. The thread is already thinner.",
+      },
+      {
+        tag: "[Fated Villain] Raise him as your own, and let the leek grow",
+        type: "demon",
+        r: 4,
+        d: 12,
+        qi: 30,
+        stones: 40,
+        infamy: 6,
+        setFlag: "nurtured_destiny_leek",
+        msg: "He calls you Master with shining eyes. When his destiny ripens, it will ripen in your garden.",
+      },
+      {
+        tag: "[Neutral] Note his name and change nothing",
+        type: "neutral",
+        r: 3,
+        d: 3,
+        qi: 45,
+        stones: 25,
+        msg: "Every good player watches the pieces before moving any.",
+      },
+    ],
+  },
+  {
+    title: "A Black Thread in the Market",
+    text: "In Qingyun Border Market a noodle-seller's daughter laughs at a customer's joke. Fate Sight shows her thread black from end to end. In some hero's story, she is the girl who dies so that he can swear vengeance. She has no idea.",
+    choices: [
+      {
+        tag: "[Immortal] Hire her family into Cloudpeak, far from the hero's road",
+        type: "right",
+        r: 13,
+        d: 0,
+        qi: 25,
+        stones: 10,
+        fame: 12,
+        setFlag: "freed_a_fated_thread",
+        msg: "On the third day in Cloudpeak, her thread turned an ordinary, beautiful grey.",
+      },
+      {
+        tag: "[Fated Villain] Save her at the last moment, right in front of the hero",
+        type: "demon",
+        r: 2,
+        d: 12,
+        qi: 50,
+        stones: 55,
+        infamy: 10,
+        msg: "The hero arrived for his tragedy and found you already playing his part. The province now tells the story with you as its savior.",
+      },
+      {
+        tag: "[Neutral] Buy a bowl of noodles and watch",
+        type: "neutral",
+        r: 4,
+        d: 2,
+        qi: 30,
+        stones: 15,
+        msg: "Good noodles. A troubling thread. You will remember both.",
+      },
+    ],
+  },
+  {
+    title: "The Rigged Bracket",
+    text: "The Righteous Alliance posts the bracket for its junior tournament. A Cloudpeak disciple has been drawn, by pure chance, against the Alliance's favorite son in the final round, and the judges are all the favorite son's uncles. Everyone expects a humiliation. They are not wrong. They are only wrong about whose.",
+    choices: [
+      {
+        tag: "[Immortal] Train your disciple to win fairly in front of everyone",
+        type: "right",
+        r: 12,
+        d: 0,
+        qi: 30,
+        stones: 35,
+        fame: 15,
+        msg: "Your disciple won so cleanly that even the uncles had to applaud.",
+      },
+      {
+        tag: "[Fated Villain] Let the judges cheat, loudly, and have it recorded on memory-jade",
+        type: "demon",
+        r: 3,
+        d: 12,
+        qi: 40,
+        stones: 70,
+        infamy: 9,
+        msg: "The recording circulated by nightfall. The favorite son's 'victory' has become a province-wide joke.",
+      },
+      {
+        tag: "[Neutral] Bet heavily on your own disciple",
+        type: "neutral",
+        r: 4,
+        d: 4,
+        qi: 20,
+        stones: 85,
+        msg: "Very long odds. Very satisfying payout.",
+      },
+    ],
+  },
+  {
+    title: "Devotion, Unrequested",
+    text: "Three of your disciples kneel outside your study at dawn. A slanderer who spread lies about you in Qingyun Market has, they report, 'decided to leave the province.' They do not say how. They look up at you with shining, terrifying devotion, waiting to be praised.",
+    choices: [
+      {
+        tag: "[Immortal] Thank their loyalty, then teach them where the line is",
+        type: "right",
+        r: 11,
+        d: 0,
+        qi: 35,
+        stones: 20,
+        fame: 8,
+        msg: "They listened closely. Devotion with a conscience is worth ten without.",
+      },
+      {
+        tag: "[Fated Villain] Praise them softly, and give them their next name",
+        type: "demon",
+        r: 0,
+        d: 13,
+        qi: 50,
+        stones: 50,
+        infamy: 11,
+        setFlag: "embraced_fated_villain",
+        msg: "They left glowing. By evening, a second slanderer had also decided to travel.",
+      },
+      {
+        tag: "[Neutral] Say nothing, and let them wonder what you think",
+        type: "neutral",
+        r: 3,
+        d: 4,
+        qi: 40,
+        stones: 30,
+        msg: "Your silence frightened them more than any order could. Good.",
       },
     ],
   },
@@ -1853,6 +2083,18 @@ export type DispositionArchetype =
   | "temptress_schemer"
   | "honor_vanguard";
 
+/** Each heroine's courting style (docs/STORY_BIBLE.md): devoted, slow-burn, proud, or a seductive power player. */
+const COURTING_STYLE: Record<string, DispositionArchetype> = {
+  linyue: "eager_devoted", sutang: "eager_devoted", yaoling: "eager_devoted", shuyao: "eager_devoted", yingxue: "eager_devoted",
+  qingxue: "hesitant_aloof", yunxi: "hesitant_aloof", xiuyin: "hesitant_aloof", huaqian: "hesitant_aloof", lengshuang: "hesitant_aloof",
+  shenyi: "hesitant_aloof", qingmo: "hesitant_aloof", xinglan: "hesitant_aloof",
+  ruoxi: "forced_defiant", qinshuang: "forced_defiant", duguxue: "forced_defiant", huaqing: "forced_defiant",
+  waner: "temptress_schemer", qingcheng: "temptress_schemer", chilian: "temptress_schemer", mingyue: "temptress_schemer",
+  liuqing: "temptress_schemer", zhaolinyu: "temptress_schemer", fengzhi: "temptress_schemer", meiying: "temptress_schemer",
+  yemo: "temptress_schemer", chiyue: "temptress_schemer", yanming: "temptress_schemer", shenlian: "temptress_schemer",
+  xuanji: "temptress_schemer", fengling: "temptress_schemer",
+};
+
 export type TailoredGiftKey =
   | "qiPill"
   | "lotusIncense"
@@ -1971,11 +2213,15 @@ export function getCompanionCourtingProfile(
     state?.realmStatus?.[companion.homeRealmId] === "dominated";
 
   let archetype: DispositionArchetype = "eager_devoted";
+  const authored = COURTING_STYLE[companion.id];
   if (companion.gender === "male") {
     archetype = "honor_vanguard";
+  } else if (domainDominated || hallMode === "ordered") {
+    // Taken by force or ordered into a hall: proud and defiant, whatever her nature.
+    archetype = "forced_defiant";
+  } else if (authored) {
+    archetype = authored;
   } else if (
-    domainDominated ||
-    hallMode === "ordered" ||
     companion.id === "hongling" ||
     /captive|defiant|proud|rival|demon|blood|conquered|haughty|fierce|empress|tyrant/.test(bioText)
   ) {
@@ -2136,7 +2382,7 @@ export function getCompanionCourtingProfile(
       ? `Quest Ch. ${questStage}/${maxQuestStages} · Guard Thawed`
       : `Slow-Burn · Build Trust 36+ & complete Quest Ch. I first`;
   } else if (archetype === "forced_defiant") {
-    archetypeLabel = "Reluctant → Won Over";
+    archetypeLabel = "Proud → Won Over";
     arcanaTitle = "Sovereign's Conquest";
     lovedGifts = ["flameberry", "orchid"];
     likedGifts = ["lotusIncense", "ginseng", "qiPill"];
@@ -2145,8 +2391,8 @@ export function getCompanionCourtingProfile(
     aweMult = 1.1;
     trustMult = 1.0;
     if (hearts < 3) {
-      dispositionStage = "Bound by Decree · Testing Your Worth";
-      dispositionDesc = `${companion.name} bows out of necessity rather than affection. Prove your Sovereign greatness and help her settle in (Quest Ch. I) to win her respect.`;
+      dispositionStage = "Proud · Testing Your Worth";
+      dispositionDesc = `${companion.name} gives respect only to strength she has measured herself. Prove your greatness and stand by her in her personal quest (Ch. I) to win it.`;
     } else if (hearts < 5) {
       dispositionStage = "Reluctant Admiration";
       dispositionDesc = `She tried to resent your authority, yet watching you restore Cloudpeak and honor her pride has left her secretly fascinated.`;
@@ -2155,7 +2401,7 @@ export function getCompanionCourtingProfile(
       dispositionDesc = `Having proven yourself through her personal quests, her defiance has turned into breathless romantic tension.`;
     } else {
       dispositionStage = "Fiercely Loyal Imperial Consort";
-      dispositionDesc = `What began as reluctant submission is now unbreakable devotion; she takes pride in belonging to you.`;
+      dispositionDesc = `What began as a proud challenge is now unbreakable devotion; she takes pride in having chosen you.`;
     }
     pacingHint = wonOver
       ? `Quest Ch. ${questStage}/${maxQuestStages} · Pride Won Over`
@@ -2971,10 +3217,13 @@ export function getDynamicConversationBeat(
   const progress = state.companionStoryProgress?.[companion.id];
   const completedSet = new Set(progress?.completedEpisodes ?? []);
   const uncompletedEpisodes = episodes.filter((e) => !completedSet.has(e.id));
-  const activeEpisode =
-    uncompletedEpisodes.length > 0
-      ? uncompletedEpisodes[0]
-      : episodes[(state.day + companion.affection) % episodes.length];
+  // Authored conversations (one new talk per day) come before the generic episodes.
+  const authoredTalk = nextAuthoredTalk(companion, state, completedSet);
+  const activeEpisode: StoryEpisodeDef = authoredTalk
+    ? { id: authoredTalk.id, title: authoredTalk.title, stages: authoredTalk.stages, conclusionSummary: authoredTalk.conclusion }
+    : uncompletedEpisodes.length > 0
+    ? uncompletedEpisodes[0]
+    : episodes[(state.day + companion.affection) % episodes.length];
 
   const alreadyFinishedToday = progress?.lastCompletedEpisodeDay === state.day;
   const isConcluded = alreadyFinishedToday || beatStep >= 3;
@@ -3011,7 +3260,72 @@ export function getDynamicConversationBeat(
   };
 }
 
+/** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
+export function isTalkUnlocked(talk: CompanionTalk, companion: Companion, state: GameState, completed: Set<string>): boolean {
+  const u = talk.unlock;
+  const joined = companion.recruited || (companion.staysInDomain === true && u.recruited === false);
+  if (u.recruited !== false && !companion.recruited) return false;
+  if (!joined && !companion.recruited) return false;
+  if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return false;
+  if (u.minAffection && companion.affection < u.minAffection) return false;
+  if (u.minTrust && companion.trust < u.minTrust) return false;
+  if (u.flag && !state.storyFlags.includes(u.flag)) return false;
+  if (u.notFlag && state.storyFlags.includes(u.notFlag)) return false;
+  if (u.afterTalk && !completed.has(u.afterTalk)) return false;
+  if (u.minQuestStage && (state.companionQuests?.[companion.id] ?? 0) < u.minQuestStage) return false;
+  if (u.alignment && !u.alignment.includes(getAlignmentTypeFromState(state))) return false;
+  if (u.minMilestones && milestonesDone(companion, state) < u.minMilestones) return false;
+  if (u.restHours) {
+    const last = state.companionStoryProgress?.[companion.id]?.lastCompletedAt ?? 0;
+    if (last && Date.now() - last < u.restHours * 3_600_000) return false;
+  }
+  if (u.pastLife && !pastLifeBond(companion.id, state, u.pastLife)) return false;
+  if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
+  return true;
+}
+
+/** Her bond scenes completed (a wedded domain maiden counts as all five). */
+export function milestonesDone(companion: Companion, state: GameState): number {
+  const n = companion.completedMilestones?.length ?? 0;
+  const wed = state.storyFlags.includes(`wed_${companion.id}`);
+  return wed ? Math.max(n, 5) : n;
+}
+
+/** Her arrival scene; a déjà-vu version if she was close to you in your last life. */
+export function getArrivalScene(c: Companion, state: GameState): string | undefined {
+  if (ECHO_ARRIVALS[c.id] && pastLifeBond(c.id, state, "bonded")) return ECHO_ARRIVALS[c.id];
+  return getCompanionPack(c.id)?.arrivalScene;
+}
+
+/** Was she close to you in your last life? */
+export function pastLifeBond(id: string, state: GameState, level: "met" | "bonded" | "elevated"): boolean {
+  const life = state.pastLives?.[state.pastLives.length - 1];
+  const b = life?.bonds[id];
+  if (!b) return false;
+  if (level === "met") return b.recruited || b.affection >= 20;
+  if (level === "bonded") return b.affection >= 60;
+  return b.elevated || b.wed;
+}
+
+/** The next authored talk for this companion, or null (then a generic episode plays). */
+export function nextAuthoredTalk(companion: Companion, state: GameState, completed?: Set<string>): CompanionTalk | null {
+  const done = completed ?? new Set(state.companionStoryProgress?.[companion.id]?.completedEpisodes ?? []);
+  return (COMPANION_TALKS[companion.id] ?? []).find((t) => !done.has(t.id) && isTalkUnlocked(t, companion, state, done)) ?? null;
+}
+
 export function getCompanionMilestones(c: Companion): MilestoneSceneDef[] {
+  // Authored milestone scenes from the companion's story pack come first.
+  const pack = getCompanionPack(c.id);
+  const authored = pack?.milestones;
+  if (authored && authored.length > 0) {
+    // Never ask for more bond-quest steps than the companion's quest has.
+    const steps = pack.bondQuest.steps.length;
+    return authored.map((m) => (m.reqQuestStage && m.reqQuestStage > steps ? { ...m, reqQuestStage: steps } : m));
+  }
+  return genericMilestones(c);
+}
+
+function genericMilestones(c: Companion): MilestoneSceneDef[] {
   const fav = c.favoriteThings?.[0] ?? "spirit tea";
   const quirk =
     c.spicyQuirk ??
@@ -3365,6 +3679,23 @@ export function generateProactiveReachOut(state: GameState): {
     if (fresh.length === 0) return null;
     return fresh[Math.floor(Math.random() * fresh.length)];
   };
+
+  // Authored notes first: the closest band she qualifies for that wasn't sent recently.
+  const notes = (REACH_OUTS[chosen.id] ?? []).filter(
+    (n) => n.minAffection <= chosen.affection && (n.minChapter ?? 0) <= state.storyChapterIndex + 1 && !recentTexts.has(n.text.trim())
+  );
+  if (notes.length > 0) {
+    const top = notes.sort((a, b) => b.minAffection - a.minAffection).slice(0, 3);
+    const note = top[Math.floor(Math.random() * top.length)];
+    return {
+      companionId: chosen.id,
+      companionName: chosen.name,
+      text: note.text,
+      innerThought: note.thought,
+      affectionDelta: 1,
+      trustDelta: 1,
+    };
+  }
 
   const favThing = chosen.favoriteThings?.[0] ?? "warm spirit tea";
   const quirk =

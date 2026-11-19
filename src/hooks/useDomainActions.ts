@@ -1,0 +1,245 @@
+// Domain court actions: hold court (tribute + news + a petition), judge petitions,
+// swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
+
+import type { Dispatch, SetStateAction } from "react";
+import type { Companion, DomainCourtProgress, GameState, PillKey, ResourceKey } from "../types/game";
+import { computeRomanceStage } from "../data/gameData";
+import {
+  DOMAIN_TUNING,
+  courtProgress,
+  courtReadyIn,
+  courtTribute,
+  domainStage,
+  getDomainCourt,
+  nextDomainNews,
+  nextDomainPetition,
+  petitionOptionVisible,
+  pick,
+  shortName,
+} from "../data/domains";
+import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
+import { sound } from "../utils/sound";
+
+const addFlag = (flags: string[], f?: string) => (f && !flags.includes(f) ? [...flags, f] : flags);
+
+function patchCourt(prev: GameState, realmId: string, patch: Partial<DomainCourtProgress>): GameState["domainCourts"] {
+  return { ...(prev.domainCourts ?? {}), [realmId]: { ...courtProgress(prev, realmId), ...patch } };
+}
+
+function updateCompanion(list: Companion[], id: string, fn: (c: Companion) => Companion): Companion[] {
+  return list.map((c) => {
+    if (c.id !== id) return c;
+    const next = fn(c);
+    next.romanceStage = computeRomanceStage(next);
+    return next;
+  });
+}
+
+export function useDomainActions(game: GameState, setGame: Dispatch<SetStateAction<GameState>>) {
+  void game;
+
+  const handleHoldCourt = (realmId: string) => {
+    setGame((prev) => {
+      const court = getDomainCourt(realmId);
+      const stage = domainStage(prev, realmId);
+      const now = Date.now();
+      if (!court || !stage || prev.currentLocationId !== realmId || prev.activeTravel) return prev;
+      if (courtReadyIn(prev, realmId, now) > 0) return prev;
+      const her = prev.companions.find((c) => c.id === court.companionId);
+      if (!her) return prev;
+      sound.harvest();
+
+      const p = courtProgress(prev, realmId);
+      const tribute = courtTribute(prev, realmId, now);
+      const news = nextDomainNews(prev, court);
+      const petition = p.openPetition ? null : nextDomainPetition(prev, court);
+      const missedYou = p.lastVisitAt > 0 && now - p.lastVisitAt >= 8 * 3_600_000;
+      const greeting = pick(court.greetings[stage], p.visits + prev.day) ?? "";
+
+      const parts = [
+        greeting,
+        `Tribute laid before you: +${tribute.stones} Spirit Stones${tribute.resourceKey && tribute.resourceQty > 0 ? ` and ${tribute.resourceQty} realm goods` : ""}.`,
+      ];
+      if (news) parts.push(`News of the realm — ${news.title}: ${news.text}`);
+      if (missedYou) parts.push(`${shortName(her.name)} missed you (+${DOMAIN_TUNING.missedYouAffection} Affection).`);
+
+      queueRewardBurst("stones", tribute.stones, 0);
+      const resources = { ...prev.resources };
+      if (tribute.resourceKey && tribute.resourceQty > 0) {
+        const k = tribute.resourceKey as ResourceKey;
+        resources[k] = (resources[k] ?? 0) + tribute.resourceQty;
+      }
+
+      return {
+        ...prev,
+        stones: prev.stones + tribute.stones,
+        resources,
+        insightPoints: prev.insightPoints + (news ? 1 : 0),
+        companions: missedYou
+          ? updateCompanion(prev.companions, her.id, (c) => ({ ...c, affection: clampStat(c.affection + DOMAIN_TUNING.missedYouAffection) }))
+          : prev.companions,
+        domainCourts: patchCourt(prev, realmId, {
+          visits: p.visits + 1,
+          lastVisitAt: now,
+          newsRead: news ? [...p.newsRead, news.id] : p.newsRead,
+          openPetition: p.openPetition ?? petition?.id ?? null,
+          lastScene: { title: `Court at ${court.courtName}`, text: parts.filter(Boolean).join("\n\n") },
+        }),
+        log: appendLog(prev.log, prev.day, `Held court at ${court.courtName} (+${tribute.stones} Stones${news ? `, news: ${news.title}` : ""}).`),
+      };
+    });
+  };
+
+  const handleResolveDomainPetition = (realmId: string, optionIndex: number) => {
+    setGame((prev) => {
+      const court = getDomainCourt(realmId);
+      if (!court || prev.currentLocationId !== realmId) return prev;
+      const p = courtProgress(prev, realmId);
+      const pet = court.petitions.find((x) => x.id === p.openPetition);
+      if (!pet) return prev;
+      const her = prev.companions.find((c) => c.id === court.companionId);
+      const opt = pet.options[optionIndex];
+      if (!opt || !petitionOptionVisible(opt, her, prev)) return prev;
+      sound.breakthrough();
+      if (opt.stones && opt.stones > 0) queueRewardBurst("stones", opt.stones, 0);
+      return {
+        ...prev,
+        stones: Math.max(0, prev.stones + (opt.stones ?? 0)),
+        righteous: prev.righteous + (opt.righteous ?? 0),
+        demon: prev.demon + (opt.demon ?? 0),
+        storyFlags: addFlag(addFlag(prev.storyFlags, opt.setFlag), `petition_${pet.id}`),
+        companions: updateCompanion(prev.companions, court.companionId, (c) => ({
+          ...c,
+          affection: clampStat(c.affection + (opt.affection ?? 0)),
+          trust: clampStat(c.trust + (opt.trust ?? 0)),
+          awe: clampStat(c.awe + (opt.awe ?? 0)),
+          corruption: clampStat(c.corruption + (opt.corruption ?? 0), -100, 100),
+        })),
+        domainCourts: patchCourt(prev, realmId, {
+          openPetition: null,
+          resolvedPetitions: [...p.resolvedPetitions, pet.id],
+          lastScene: { title: pet.title, text: `${opt.label}\n\n${opt.outcome}` },
+        }),
+        log: appendLog(prev.log, prev.day, `Judged "${pet.title}" at ${court.courtName}: ${opt.label}.`),
+      };
+    });
+  };
+
+  const handleSwearPact = (realmId: string) => {
+    setGame((prev) => {
+      const court = getDomainCourt(realmId);
+      if (!court || prev.currentLocationId !== realmId || domainStage(prev, realmId) !== "sworn") return prev;
+      const her = prev.companions.find((c) => c.id === court.companionId);
+      const r = court.pact.req;
+      if (!her || her.affection < r.affection || her.trust < r.trust || prev.stones < r.stones) return prev;
+      const res = { ...prev.resources };
+      for (const [k, n] of Object.entries(r.resources ?? {}) as [ResourceKey, number][]) {
+        if ((res[k] ?? 0) < n) return prev;
+        res[k] -= n;
+      }
+      sound.breakthrough();
+      return {
+        ...prev,
+        stones: prev.stones - r.stones,
+        resources: res,
+        insightPoints: prev.insightPoints + 2,
+        storyFlags: addFlag(prev.storyFlags, `pact_${court.companionId}`),
+        companions: updateCompanion(prev.companions, court.companionId, (c) => ({
+          ...c,
+          affection: clampStat(c.affection + 6),
+          trust: clampStat(c.trust + 8),
+        })),
+        domainCourts: patchCourt(prev, realmId, {
+          pact: true,
+          lastScene: { title: court.pact.name, text: `${court.pact.scene}\n\n"${court.pact.vowLine.replace(/^"|"$/g, "")}"` },
+        }),
+        log: appendLog(prev.log, prev.day, `Swore the ${court.pact.name} with ${her.name}. Her realm's tribute rises.`),
+      };
+    });
+  };
+
+  const handleWedDomain = (realmId: string, residence: "domain" | "sect") => {
+    setGame((prev) => {
+      const court = getDomainCourt(realmId);
+      if (!court || prev.currentLocationId !== realmId || domainStage(prev, realmId) !== "pact") return prev;
+      const her = prev.companions.find((c) => c.id === court.companionId);
+      const r = court.wedding.req;
+      if (!her || her.affection < r.affection || her.trust < r.trust || prev.stones < r.stones) return prev;
+      const res = { ...prev.resources };
+      for (const [k, n] of Object.entries(r.resources ?? {}) as [ResourceKey, number][]) {
+        if ((res[k] ?? 0) < n) return prev;
+        res[k] -= n;
+      }
+      const pills = { ...prev.pills };
+      for (const [k, n] of Object.entries(r.pills ?? {}) as [PillKey, number][]) {
+        if ((pills[k] ?? 0) < n) return prev;
+        pills[k] -= n;
+      }
+      sound.breakthrough();
+      const line = residence === "domain" ? court.wedding.stayLine : court.wedding.comeHomeLine;
+      return {
+        ...prev,
+        stones: prev.stones - r.stones,
+        resources: res,
+        pills,
+        insightPoints: prev.insightPoints + 5,
+        storyFlags: addFlag(addFlag(prev.storyFlags, `wed_${court.companionId}`), "wed_any_domain"),
+        companions: updateCompanion(prev.companions, court.companionId, (c) => ({
+          ...c,
+          affection: clampStat(c.affection + 10),
+          trust: clampStat(c.trust + 10),
+          recruited: true,
+          staysInDomain: residence === "domain",
+        })),
+        domainCourts: patchCourt(prev, realmId, {
+          wed: true,
+          lastScene: {
+            title: court.wedding.name,
+            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n"${line.replace(/^"|"$/g, "")}"`,
+          },
+        }),
+        log: appendLog(prev.log, prev.day, `Wed ${her.name}. You are now ${court.playerTitle}.`),
+      };
+    });
+  };
+
+  /** After the wedding: she keeps her court, or comes home to Cloudpeak with you. */
+  const handleSetDomainResidence = (realmId: string, residence: "domain" | "sect") => {
+    setGame((prev) => {
+      const court = getDomainCourt(realmId);
+      if (!court || prev.currentLocationId !== realmId || !courtProgress(prev, realmId).wed) return prev;
+      const her = prev.companions.find((c) => c.id === court.companionId);
+      if (!her) return prev;
+      const farewell = pick(court.farewells, prev.day) ?? "";
+      return {
+        ...prev,
+        partyIds: residence === "domain" ? prev.partyIds.filter((id) => id !== her.id) : prev.partyIds,
+        companions: prev.companions.map((c) => (c.id === her.id ? { ...c, staysInDomain: residence === "domain" } : c)),
+        domainCourts: patchCourt(prev, realmId, {
+          lastScene: {
+            title: residence === "domain" ? `${her.name} keeps her court` : `${her.name} comes home`,
+            text: residence === "domain" ? farewell : court.wedding.comeHomeLine,
+          },
+        }),
+        log: appendLog(
+          prev.log,
+          prev.day,
+          residence === "domain" ? `${her.name} returned to rule ${court.courtName}.` : `${her.name} travels home with you to Cloudpeak.`
+        ),
+      };
+    });
+  };
+
+  const handleDismissCourtScene = (realmId: string) => {
+    setGame((prev) => ({ ...prev, domainCourts: patchCourt(prev, realmId, { lastScene: null }) }));
+  };
+
+  return {
+    handleHoldCourt,
+    handleResolveDomainPetition,
+    handleSwearPact,
+    handleWedDomain,
+    handleSetDomainResidence,
+    handleDismissCourtScene,
+  };
+}

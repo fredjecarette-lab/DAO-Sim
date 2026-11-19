@@ -340,6 +340,11 @@ export interface SectPulseChoice {
   stones?: number;
   breakInterRomance?: boolean;
   deepenInterRomance?: boolean;
+  /** Remember this choice (e.g. a joint scene happened). */
+  setFlag?: string;
+  /** Full scene text shown after choosing (e.g. an invitation accepted); cut away at the explicit moment. */
+  sceneText?: string;
+  isFadeToBlack?: boolean;
 }
 
 export interface SectPulseEvent {
@@ -355,6 +360,8 @@ export interface SectPulseEvent {
   resolved: boolean;
   resolutionText?: string;
   choices: SectPulseChoice[];
+  /** Authored scene id (court_<id> / joint_<id>) recorded in sceneLog when resolved. */
+  sceneKey?: string;
 }
 
 export interface TrainingMissionDef {
@@ -828,7 +835,18 @@ export type StoryObjectiveType =
   | "conquered"
   | "groves"
   | "gather_level"
-  | "affection";
+  | "affection"
+  /** Phase 8: total layers climbed = realmIndex × 9 + layer (e.g. Golden Core layer 5 = 5×9+5 = 50). */
+  | "layer"
+  | "acupoints"
+  /** Sum of all twelve life-skill levels. */
+  | "life_total"
+  /** Heart Demon trials passed. */
+  | "heart_demons"
+  /** Affection with one companion (targetId = companion id). */
+  | "bond"
+  /** A story flag is set (targetId = flag); target 1. */
+  | "flag";
 
 export interface MainStoryChoice {
   label: string;
@@ -858,6 +876,8 @@ export interface MainStoryBeatDef {
   rewardScrolls?: Partial<Record<ScrollKey, number>>;
   rewardPills?: Partial<Record<PillKey, number>>;
   choices?: MainStoryChoice[];
+  /** Extra conditions that must also be met (shown as part of the objective label). */
+  also?: { objectiveType: StoryObjectiveType; target: number; targetId?: string }[];
 }
 
 export interface MainStoryChapterDef {
@@ -1029,7 +1049,11 @@ export interface GameState {
   /** Daily gift quota per companion (max 2 tailored gifts per companion per sect day). */
   companionGiftQuota?: Record<string, { day: number; count: number }>;
   /** Completed scripted story episodes and last completed sect day per companion. */
-  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; completedEpisodes: string[] }>;
+  companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; lastCompletedAt?: number; completedEpisodes: string[] }>;
+  /** Entwined Fates: questlines between two companions (arc id → progress). */
+  pairArcs?: Record<string, PairArcProgress>;
+  /** Memories of earlier lives, saved at each Samsara (newest last). */
+  pastLives?: PastLife[];
   /** Crowned Favorite Consort / Lady inside the Inner Court */
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */
@@ -1045,6 +1069,12 @@ export interface GameState {
   realmOutposts: Record<string, RealmOutpostProgress>;
   /** Phase 7: life skills & inner arts (mastery, tools, dishes, buffs, pets, blessings…). */
   lifeSkills: import("./skills").SkillsState;
+  /** Scenes you have seen (court scenes, invitations): how often and when last, so they rest before repeating. */
+  sceneLog?: Record<string, { count: number; last: number }>;
+  /** Domain courts you have visited / sworn / married into (realm id → progress). */
+  domainCourts?: Record<string, DomainCourtProgress>;
+  /** Gate visitors who have arrived (companion id → time). Visitors trickle in one at a time. */
+  gateArrivals?: Record<string, number>;
   /** Phase 8: layers, spirit roots, meridians, seclusion, toxicity, Dao Heart… */
   cultivation: import("./cultivation").CultivationState;
   /** Assigned Companion Hall Masters overseeing each restored Sect Hall */
@@ -1052,6 +1082,41 @@ export interface GameState {
   /** Active petition from a Companion requesting to oversee a specific Sect Hall */
   activeHallPetition?: HallPetition | null;
   lastTickAt: number;
+}
+
+export interface PairArcProgress {
+  /** Steps completed. */
+  step: number;
+  /** When the last step was completed (steps rest before the next one opens). */
+  lastAt: number;
+  /** Choice index taken at each step. */
+  choices: number[];
+  /** Outcome text of the latest step, shown until the next one. */
+  lastOutcome?: string;
+}
+
+/** What the soul remembers of a past life (Samsara). */
+export interface PastLife {
+  cycle: number;
+  /** Per companion: how close you were. */
+  bonds: Record<string, { affection: number; recruited: boolean; elevated: boolean; wed: boolean }>;
+  /** Story flags of that life (who you spared, harvested, married…). */
+  flags: string[];
+  /** Highest main-story chapter reached (1-based). */
+  chapter: number;
+}
+
+export interface DomainCourtProgress {
+  visits: number;
+  lastVisitAt: number;
+  pact: boolean;
+  wed: boolean;
+  newsRead: string[];
+  /** Petition currently before the court (id), shown after holding court. */
+  openPetition?: string | null;
+  resolvedPetitions: string[];
+  /** Last scene played at court (greeting + report, pact, wedding…), shown until the next one. */
+  lastScene?: { title: string; text: string } | null;
 }
 
 export interface HallMasterAssignment {

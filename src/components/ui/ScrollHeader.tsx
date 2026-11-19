@@ -2,7 +2,7 @@ import React from "react";
 import { cx } from "./cx";
 
 export interface ScrollHeaderProps {
-  /** Section title (Shippori Mincho). */
+  /** Section title (brush heading face). */
   title: React.ReactNode;
   /** Small muted text right after the title (e.g. "38 / 60"). */
   meta?: React.ReactNode;

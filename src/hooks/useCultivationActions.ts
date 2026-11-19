@@ -256,7 +256,10 @@ export function useCultivationActions(
         const pulse = generateSectPulseEvent(
           nextState.companions,
           nextDay,
-          nextState.favoriteCompanionId
+          nextState.favoriteCompanionId,
+          nextState.storyChapterIndex + 1,
+          nextState.storyFlags,
+          nextState.sceneLog
         );
         if (pulse) {
           nextState.lastPulseAt = Date.now();
@@ -531,6 +534,10 @@ export function useCultivationActions(
           ...prev.maidenQuests,
           [companionId]: nextStage,
         },
+        storyFlags:
+          completed && !prev.storyFlags.includes(`maiden_done_${companionId}`)
+            ? [...prev.storyFlags, `maiden_done_${companionId}`]
+            : prev.storyFlags,
         companions: prev.companions.map((c) => {
           if (c.id !== companionId) return c;
           const next: Companion = {
@@ -539,8 +546,8 @@ export function useCultivationActions(
             trust: clampStat(c.trust + (step.trustGain ?? 0)),
             awe: clampStat(c.awe + (step.aweGain ?? 0)),
             corruption: clampStat(c.corruption + (step.corruptionGain ?? 0), -100, 100),
+            // Her questline done: she is sworn to you but keeps ruling her domain (pact & wedding next).
             recruited: completed ? true : c.recruited,
-            staysInDomain: completed ? false : c.staysInDomain,
           };
           next.romanceStage = computeRomanceStage(next);
           return next;
@@ -549,7 +556,7 @@ export function useCultivationActions(
           prev.log,
           prev.day,
           completed
-            ? `Maiden Quest Complete! ${comp.name} stepped out of her domain to join your Sect Party (+${step.insightGain} Dao Insight)!`
+            ? `Maiden questline complete! ${comp.name} has sworn herself to you. Travel to her court to hold court, swear a pact and, one day, wed her (+${step.insightGain} Dao Insight).`
             : `Completed "${step.title}" for ${comp.name} (+${step.insightGain} Dao Insight).`
         ),
       };
@@ -588,6 +595,26 @@ export function useCultivationActions(
           attunedSpots: prev.cultivation.attunedSpots,
         },
         samsaraCount: prev.samsaraCount + 1,
+        // The soul remembers who it loved (and what it did) — echoes in the next life.
+        pastLives: [
+          ...(prev.pastLives ?? []),
+          {
+            cycle: prev.samsaraCount + 1,
+            bonds: Object.fromEntries(
+              prev.companions.map((c) => [
+                c.id,
+                {
+                  affection: c.affection,
+                  recruited: c.recruited,
+                  elevated: (c.completedMilestones?.length ?? 0) >= 5,
+                  wed: prev.storyFlags.includes(`wed_${c.id}`),
+                },
+              ])
+            ),
+            flags: prev.storyFlags,
+            chapter: prev.storyChapterIndex + 1,
+          },
+        ].slice(-5),
         daoMarks: prev.daoMarks + marksEarned,
         insightPoints: 3 + marksEarned,
         log: [

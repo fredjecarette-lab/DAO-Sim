@@ -84,34 +84,18 @@ const TUTORIAL_BUILDING_ID = "herb_terrace";
 const TUTORIAL_GROVE_ID = "grove_mist_den";
 const TUTORIAL_RECIPE = FORGE_RECIPES[0];
 
-const MENTOR_SHENLIAN: TutorialSpeaker = {
-  name: "Elder Shen Lian",
-  role: "Starfall Alchemist Elder",
-  portraitUrl: "/src/assets/images/char_shenlian_base_1794906494588.webp",
+/** Your Fate Sight: the memory of your first life, ten thousand years ago, speaking in your head. */
+const FATE_SIGHT: TutorialSpeaker = {
+  name: "Fate Sight",
+  role: "Memory of your first life",
+  portraitUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
 };
 
-const MENTOR_QINGCHENG: TutorialSpeaker = {
-  name: "Elder Gu Qingcheng",
-  role: "Phoenix Pavilion Matriarch",
-  portraitUrl: "/src/assets/images/char_qingcheng_base_1794906496558.webp",
-};
-
-const MENTOR_YANMING: TutorialSpeaker = {
-  name: "Master Yan Ming",
-  role: "Grandmaster Forge Smith",
-  portraitUrl: "/src/assets/images/char_yanming_forge_1794843250025.webp",
-};
-
+/** Lin Yue: the first soul to climb to your ruined gate (story chapter 1). */
 const MENTOR_LINYUE: TutorialSpeaker = {
   name: "Lin Yue",
-  role: "Lotus Gate Visitor",
+  role: "Lotus healer · Lin Feng's sister",
   portraitUrl: "/src/assets/images/char_linyue_base_1794906396551.webp",
-};
-
-const MENTOR_RUOXI: TutorialSpeaker = {
-  name: "Bai Ruoxi",
-  role: "Frostveil Vanguard",
-  portraitUrl: "/src/assets/images/char_ruoxi_base_1794906494014.webp",
 };
 
 const SCENES = {
@@ -198,13 +182,13 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll I · Cloudpeak Gate",
     title: "Return to Cloudpeak Ridge",
-    speaker: MENTOR_SHENLIAN,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.gate,
     visualKey: "status",
     storyQuote:
-      "\"The mountain mist parts for its rightful heir. Take heart—our spirit veins still pulse beneath these ancient eaves.\"",
+      "\"Ten thousand years ago you founded this sect and read the Heavenly Script—the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.\"",
     body:
-      "The top bar shows your Realm, your Qi bar and your Spirit Stones. The scroll button opens your Dao Journal, and your sect keeps cultivating even while you are away.",
+      "You are the Sovereign, reborn. The top bar shows your Realm, your Qi and your Spirit Stones. The scroll button opens your Dao Journal, where the main story lives. Cloudpeak keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "status-bar" }],
     buttonLabel: "Begin Initiation",
@@ -214,11 +198,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll II · Awakening the Dantian",
     title: "Draw Heaven & Earth Qi",
-    speaker: MENTOR_SHENLIAN,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.cave,
     visualKey: "meditate",
     storyQuote:
-      "\"Steady your breath inside the meditation cave. Gather ambient Qi, then release your palm right as the meridian turns gold.\"",
+      "\"This body is mortal and weak, but your hands still remember the old breathing. Gather the mist's Qi, and let it go the moment the meridian turns gold.\"",
     body:
       "Meditating grants an immediate surge of Qi. Timing your release inside the golden zone yields bonus essence.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -236,11 +220,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll III · Endless Spirit Vein",
     title: "The Vein Flows Unceasingly",
-    speaker: MENTOR_SHENLIAN,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.cave,
     visualKey: "idle_qi",
     storyQuote:
-      "\"Even when you step away from the peak, Cloudpeak's veins never sleep—they pour essence into your dantian day and night.\"",
+      "\"The great vein beneath Cloudpeak survived the fire. It still remembers its master—it will feed you day and night, even while you sleep.\"",
     body:
       "Every realm has 9 layers. Qi flows in every second, even offline, and each full layer stamps the next one by itself. Fill Layer 9 (the peak) and you are ready to shatter your bottleneck.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -252,11 +236,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll IV · Tribulation Sky",
     title: "Shatter the Mortal Shackle",
-    speaker: MENTOR_SHENLIAN,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.arena,
     visualKey: "breakthrough",
     storyQuote:
-      "\"Heaven tests every rising sovereign with thunder. Raise your jade ward when lightning falls, and step into a higher realm!\"",
+      "\"Every breakthrough is a page Heaven did not write for you. Expect its Corrections: thunder, heart demons, 'accidents'. Raise your ward when the lightning falls.\"",
     body:
       "Breakthroughs raise your Realm and Power and unlock new systems. Withstand the tribulation to boost your odds; from Foundation on, a Heart Demon tests you first.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -272,7 +256,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       if (g.qi >= max) return null;
       return {
         patch: { qi: max },
-        note: "Elder Shen Lian channels pure spirit Qi until your dantian brims.",
+        note: "The old vein beneath Cloudpeak surges, remembering its master, until your dantian brims.",
       };
     },
     measure: (g) => g.realmIndex * 1e13 + (g.injuryUntil ?? 0),
@@ -283,11 +267,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll V · Starlight Dao Manual",
     title: "Awaken a Dao Constellation",
-    speaker: MENTOR_QINGCHENG,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.pavilion,
     visualKey: "skills",
     storyQuote:
-      "\"Raw Qi fades without scripture to shape it. Inscribe your breakthrough insight upon our Starlight Manual, Sovereign.\"",
+      "\"Insight is what remains when Qi becomes understanding. Inscribe it into the Dao Tree—every branch is a choice the Script cannot take back from you.\"",
     body:
       "Layers 3, 6 and 9 and every breakthrough award Dao Insight. Spend it on permanent passives in five branches; deeper ranks cost more and open at higher realms.",
     nav: { tab: "character", sub: "skills" },
@@ -305,11 +289,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll VI · Restoring the Mountain",
     title: "Rebuild the Spirit Garden",
-    speaker: MENTOR_QINGCHENG,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.panorama,
     visualKey: "build",
     storyQuote:
-      "\"A single cave cannot nourish a dynasty. Let us first restore the terraced herb beds below the waterfall.\"",
+      "\"A sect is more than one cave. Your first life began with herb terraces below the waterfall—begin there again. Halls keep building while you are away.\"",
     body:
       "Sect halls grant passive bonuses and unlock new arts. Construction runs on real time and completes even while offline.",
     nav: { tab: "sect", sub: "city" },
@@ -332,11 +316,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll VII · Dew & Spirit Flora",
     title: "Sow & Tend Spirit Grass",
-    speaker: MENTOR_SHENLIAN,
+    speaker: MENTOR_LINYUE,
     sceneUrl: SCENES.garden,
     visualKey: "garden",
     storyQuote:
-      "\"Every immortal elixir begins as a humble sprout. Press seeds into warm loam and draw mountain dew across the beds.\"",
+      "*She kneels in the black earth, sleeves tied back, already pulling weeds.* \"You gave me a room by the herbs, so let me be useful. Seeds go in warm loam—and tending them makes them grow faster.\"",
     body:
       "Plant seeds to grow herbs for pills and breakthroughs. Tending speeds growth and raises yield; gold plots are ready to harvest.",
     nav: { tab: "sect", sub: "farm" },
@@ -365,11 +349,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll VIII · Bronze Cauldron",
     title: "Refine Elixirs & Focus Fire",
-    speaker: MENTOR_SHENLIAN,
+    speaker: MENTOR_LINYUE,
     sceneUrl: SCENES.alchemy,
     visualKey: "alchemy",
     storyQuote:
-      "\"Come to the bronze cauldron. Drop the herbs in strict harmony—a true alchemist cuts the brew time in half.\"",
+      "\"My brother's master taught me to brew; he never once thanked me for it.\" *She feeds the cauldron fire carefully.* \"Watch the flame with me—a steady hand halves the brewing time.\"",
     body:
       "Pills heal you in battle, fuel breakthroughs, and win allies' hearts. Timed jobs run offline, or you can play Focus to speed them up by 50%.",
     nav: { tab: "sect", sub: "alchemy" },
@@ -391,11 +375,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll IX · Celestial Anvil",
     title: "Temper Your First Spirit Blade",
-    speaker: MENTOR_YANMING,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.arena,
     visualKey: "forge",
     storyQuote:
-      "\"A cultivator without steel walks bare-handed into ambush! Toss spirit iron into the kiln—let us ring the anvil.\"",
+      "\"The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared—start smaller. Ore, wood and beast cores become steel.\"",
     body:
       "Use ores, wood, and beast cores to forge weapons, armor, and relics. Equipped gear permanently boosts Power and Qi flow.",
     nav: { tab: "sect", sub: "forge" },
@@ -422,9 +406,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "companions",
     storyQuote:
-      "\"Senior! I heard Cloudpeak's lantern was relit and hurried up the stone steps. Might I walk this cultivation path beside you?\"",
+      "*Torches below the steps; a girl with a medicine basket and frightened eyes.* \"Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea—anything. Just don't send me back.\"",
     body:
-      "Talented maidens and sworn brothers arrive at your Mountain Gate as your renown spreads. Recruit them, converse, and gift elixirs to deepen bonds.",
+      "Your Fate Sight shows her thread: red, tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day—each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows.",
     nav: (g) => ({
       tab: "companions",
       sub: tutorialCompanion(g)?.recruited ? "active" : "visitors",
@@ -464,11 +448,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll XI · Secret Beast Groves",
     title: "Blood-Test Your Blade",
-    speaker: MENTOR_RUOXI,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.frontier,
     visualKey: "groves",
     storyQuote:
-      "\"Mist beasts prowl the outer valleys hoarding spirit ores. Let your squad duel while you command—or take up the sword yourself.\"",
+      "\"Beasts have nested in the outer valleys since Cloudpeak fell. Clear them, take what they hoard, and let your companions fight at your side.\"",
     body:
       "Hunt Secret Groves to farm Spirit Stones, monster cores, and rare gear. Battles continue automatically even as you browse other halls.",
     nav: { tab: "expeditions", sub: "groves" },
@@ -483,11 +467,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll XII · Drawing Cold Steel",
     title: "Equip Your Forged Gear",
-    speaker: MENTOR_YANMING,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.arena,
     visualKey: "equip",
     storyQuote:
-      "\"A blade left cooling in the vault saves no one. Bind it to your waist and feel your martial aura surge!\"",
+      "\"Steel in a chest protects no one. Bind it to you—and to the ones who fight beside you.\"",
     body:
       "Forged weapons, armor, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
     nav: { tab: "character", sub: "hero" },
@@ -514,13 +498,13 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll XIII · Nine Provinces",
     title: "Cities, Realms & Sovereignty",
-    speaker: MENTOR_QINGCHENG,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.frontier,
     visualKey: "world",
     storyQuote:
-      "\"Beyond these peaks lie nine bustling cities and ten rival realms. Trade rare blueprints, or conquer their thrones under your banner.\"",
+      "\"Ten realms lie beyond these peaks, each ruled by a woman the Script has promised to some fated hero. Ally with them, subdue them—or plunder them. Then travel to their courts.\"",
     body:
-      "The World tab holds the map of cities and merchants, Campaigns to ally, dominate or plunder the 10 Outer Realms, the Secret Groves and Training.",
+      "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact—and one day wed its ruler.",
     nav: { tab: "expeditions", sub: "raids" },
     targets: [{ id: "exp-tabs" }],
     buttonLabel: "Continue",
@@ -530,13 +514,13 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll XIV · Chronicle of Fate",
     title: "Follow the Dao Path",
-    speaker: MENTOR_QINGCHENG,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.pavilion,
     visualKey: "dao_path",
     storyQuote:
-      "\"Whenever the mountain mist leaves you unsure where to tread next, unroll the Dao Path—destiny marks every milestone there.\"",
+      "\"The Script has its chapters; so will your defiance. When you are unsure where to tread, unroll the Dao Path—every thread you cut is written there.\"",
     body:
-      "Your Main Story lives in the Dao Journal (the scroll button in the top bar), with daily Mandates, the Bestiary and Lore. Reach each objective to unlock the next twist and claim rewards.",
+      "The Main Story lives in the Dao Journal (scroll button, top bar): twelve chapters against the Sons of Destiny, with daily Mandates, the Bestiary and Lore beside it. Reach each objective to unlock the next twist.",
     nav: { tab: "journal", sub: "path" },
     targets: [{ id: "story-panel" }],
     buttonLabel: "Continue",
@@ -546,11 +530,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll XV · The Hundred Arts",
     title: "Learn the Life Skills",
-    speaker: MENTOR_YANMING,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.panorama,
     visualKey: "life",
     storyQuote:
-      "\"A sovereign who cannot swing a pick, cast a line or tend a fire depends on others for everything. Learn the hundred arts—each one feeds your cultivation.\"",
+      "\"In your first life you never needed to swing a pick. This life starts from nothing—learn every art, and each will feed your cultivation.\"",
     body:
       "Character › Life holds 12 skills that level to 99: Meditation, Tempering and Rites, five gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
     nav: { tab: "character", sub: "life" },
@@ -567,11 +551,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll XVI · The Closed Door",
     title: "Layers, Spots & Seclusion",
-    speaker: MENTOR_SHENLIAN,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.cave,
     visualKey: "idle_qi",
     storyQuote:
-      "\"A true cultivator seals the cave door and lets a night pass like a breath. Only guard against your Qi turning on you.\"",
+      "\"Seal the cave door and let a night pass like a single breath. Only guard against your Qi turning on you.\"",
     body:
       "Pick a denser meditation spot, Breathe for bonus Qi, or absorb Spirit Stones. From Qi Condensation, Seclusion (1–8 hours) multiplies your Qi: perfect overnight. Path shows your roots and next goals; Meridians opens acupoints.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -583,13 +567,13 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "info",
     chapterLabel: "Scroll XVII · Seal of Cloudpeak",
     title: "Your Legend Begins",
-    speaker: MENTOR_SHENLIAN,
+    speaker: MENTOR_LINYUE,
     sceneUrl: SCENES.gate,
     visualKey: "finish",
     storyQuote:
-      "\"The cauldron burns, the garden blooms, and your banner flies once more over Cloudpeak. Walk the Immortal or Heavenly Demon path—as Sovereign.\"",
+      "*Lin Yue sets a cup of tea by your hand.* \"The lanterns are lit on the gate again. People will come now—some to serve you, some to love you, some to kill you.\" *A small smile.* \"Walk whichever path you like. I'll stay.\"",
     body:
-      "You have mastered the essentials of cultivation, sect craft, bonds, and battle. You can replay this initiation any time from the menu (top right).",
+      "You know the essentials. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain—the Script reacts to your path. Replay this initiation any time from the menu (top right).",
     nav: { tab: "cultivate", sub: "abode" },
     buttonLabel: "Complete Initiation",
   },

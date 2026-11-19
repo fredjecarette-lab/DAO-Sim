@@ -31,7 +31,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll III",
     title: "Welcome Gate Visitors & Deepen Bonds",
-    desc: "Talented maidens and sworn brothers arrive as your Sect & Realm rise. Converse in fullscreen scenes, fulfill personal commissions, and host Pavilion Gatherings.",
+    desc: "Visitors arrive at your gate one at a time as your name spreads. Talk every day (each companion has her own story, choices she remembers and secrets that open with trust), give gifts, follow her personal quest and bond scenes, and watch the Inner Court: rivalries, romances between the women, letters and invitations.",
     sceneUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     icon: Users,
     tone: "text-vermilion",
@@ -47,7 +47,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll V",
     title: "Explore Cities & Conquer Ten Realms",
-    desc: "Form a combat squad with auto-battle and tactical Focus dodges. In the World tab, farm Secret Beast Groves, visit cities for rare manuals, and rule all 10 Outer Realms.",
+    desc: "Form a combat squad with auto-battle and tactical Focus dodges. In the World tab, farm Secret Beast Groves and visit cities. Win the 10 Outer Realms, then travel to each ruler's court: hold court for tribute and news, judge petitions, swear a pact and wed her to rule the domain.",
     sceneUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     icon: Swords,
     tone: "text-[#593b8b]",

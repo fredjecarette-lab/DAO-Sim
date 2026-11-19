@@ -52,6 +52,8 @@ import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, in
 import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
+import { loadCompanionTalks } from "./data/companions";
+import { useDomainActions } from "./hooks/useDomainActions";
 import { useWorldActions } from "./hooks/useWorldActions";
 import { useCompanionActions } from "./hooks/useCompanionActions";
 import { autoEatProvision, meditationTapXp } from "./game/skillsEngine";
@@ -61,6 +63,7 @@ import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { LevelUpToast } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
+import { stepGateVisitors } from "./game/engine";
 import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
@@ -74,6 +77,11 @@ import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
+  // Authored conversations load in the background; re-render once they're in.
+  const [, setTalksReady] = useState(false);
+  useEffect(() => {
+    loadCompanionTalks().then(() => setTalksReady(true)).catch(() => undefined);
+  }, []);
   // Action handlers that only touch the game state live in src/hooks/.
   const {
     handleSpiritWalkStride,
@@ -147,11 +155,13 @@ export default function App() {
     handleClaimMission,
     handleReapDomainBenefit,
   } = useWorldActions(game, setGame);
+  const domainActions = useDomainActions(game, setGame);
   const {
     handleUseIncense,
     handleMentorCompanion,
     handleGeneratePulse,
     handleResolvePulse,
+    handleAdvancePairArc,
     handleToggleFavoriteCompanion,
     handleGiftTailoredItem,
   } = useCompanionActions(game, setGame);
@@ -324,7 +334,7 @@ export default function App() {
             next = runCombatRound(next, undefined, true);
           }
         }
-        const finalState = stepTravel(completeFinishedJobs(next, now), now);
+        const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
         if (elapsedSec >= 60 || combatSummary) {
           awaySummaryRef.current = buildAwaySummary(prev, finalState, elapsedText, now, combatSummary);
         }
@@ -356,7 +366,7 @@ export default function App() {
         // Life skills, then Phase 8 cultivation (idle Qi, layer-ups, seclusion, acupoints, toxicity).
         return stepTravel(
           completeFinishedJobs(
-            stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow),
+            stepGateVisitors(stepCultivation(stepGatheringAndStewards(baseTick, 1000, runSteward), 1000, tickNow), tickNow),
             tickNow
           ),
           tickNow
@@ -383,7 +393,10 @@ export default function App() {
         const ev = generateSectPulseEvent(
           prev.companions,
           prev.day,
-          prev.favoriteCompanionId
+          prev.favoriteCompanionId,
+          prev.storyChapterIndex + 1,
+          prev.storyFlags,
+          prev.sceneLog
         );
         if (!ev) return prev;
         return {
@@ -569,6 +582,10 @@ export default function App() {
     game.realmStatus,
     game.inventoryGear.length,
     game.skillXp,
+    // Phase 8 story objectives: layers (qi), acupoints & heart demons (cultivation), flags.
+    game.qi,
+    game.cultivation,
+    game.storyFlags,
     economy.playerPower,
   ]);
 
@@ -653,10 +670,11 @@ export default function App() {
             c,
             game.buildings,
             game.realmIndex,
-            game.realmStatus
+            game.realmStatus,
+            game.gateArrivals ?? {}
           ).arrived
       ).length,
-    [game.companions, game.buildings, game.realmIndex, game.realmStatus]
+    [game.companions, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals]
   );
 
   // --- Cultivation Actions & Spirit Walk ---
@@ -1737,7 +1755,8 @@ export default function App() {
       comp,
       game.buildings,
       game.realmIndex,
-      game.realmStatus
+      game.realmStatus,
+      game.gateArrivals ?? {}
     );
     if (!arrival.arrived) return;
 
@@ -2368,6 +2387,7 @@ export default function App() {
             ...(prev.companionStoryProgress ?? {}),
             [companionId]: {
               lastCompletedEpisodeDay: prev.day,
+              lastCompletedAt: Date.now(),
               completedEpisodes: prevProg.completedEpisodes.includes(episodeMeta.episodeId)
                 ? prevProg.completedEpisodes
                 : [...prevProg.completedEpisodes, episodeMeta.episodeId],
@@ -2713,7 +2733,7 @@ export default function App() {
   };
 
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
-    const cleanName = name.trim().slice(0, 28) || "Gu Changge";
+    const cleanName = name.trim().slice(0, 28) || "Mo Xuanye";
     const origin = ORIGINS.find((o) => o.id === originId) ?? ORIGINS[0];
     const trait = TRAITS.find((t) => t.id === traitId) ?? TRAITS[0];
     const isOpeningCreation = !game.protagonist.customized;
@@ -2813,6 +2833,7 @@ export default function App() {
     const chosen =
       beat.choices && choiceIndex !== undefined ? beat.choices[choiceIndex] : undefined;
     if (beat.choices && !chosen) return;
+    const isChapterEnd = game.storyBeatIndex >= chapter.beats.length - 1;
 
     sound.breakthrough();
 
@@ -2899,7 +2920,7 @@ export default function App() {
       setPivotalScene({
         id: `story_${beat.id}_${Date.now()}`,
         kind: "breakthrough",
-        title: `${chapter.title} Complete`,
+        title: isChapterEnd ? `${chapter.title} Complete` : chapter.title,
         subtitle: beat.title,
         backdropUrl: SCENE_BACKDROPS.dragon,
         protagonistPortrait: protagonistPortraitUrl,
@@ -2909,14 +2930,16 @@ export default function App() {
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
           chosen.setFlag ? ` · Flag: ${getFlagDisplayName(chosen.setFlag)}` : ""
         }`,
-        sealText: `Chapter ${chapter.chapterNum} Complete`,
+        sealText: isChapterEnd
+          ? `Chapter ${chapter.chapterNum} Complete`
+          : `Chapter ${chapter.chapterNum} · Stage ${game.storyBeatIndex + 1}`,
       });
     }
   };
 
   const handleAdvanceCompanionBondQuest = (companionId: string) => {
     const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || !comp.recruited || comp.staysInDomain) return;
+    if (!comp || !comp.recruited) return;
     const questDef = getCompanionBondQuest(comp, game);
     const totalStages = questDef.steps.length;
 
@@ -3386,7 +3409,7 @@ export default function App() {
       >
         <div
           aria-hidden="true"
-          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 opacity-[0.18]"
+          className="ink-mountains pointer-events-none absolute inset-x-0 top-0 -z-10 aspect-[20/9] opacity-50"
         />
 
         {currentTab !== "cultivate" && notices}
@@ -3614,6 +3637,7 @@ export default function App() {
             onStartMission={handleStartMission}
             onClaimMission={handleClaimMission}
             onVisitDomain={handleVisitDomain}
+            domainActions={domainActions}
             onReapDomainBenefit={handleReapDomainBenefit}
             gameState={game}
             onStartTravel={handleStartTravel}
@@ -3671,6 +3695,7 @@ export default function App() {
             onEndGathering={handleEndGathering}
             onGeneratePulse={handleGeneratePulse}
             onResolvePulse={handleResolvePulse}
+            onAdvancePairArc={handleAdvancePairArc}
             onEquipCompanionGear={handleEquipCompanion}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}

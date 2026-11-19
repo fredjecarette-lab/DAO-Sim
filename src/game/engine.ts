@@ -2,6 +2,7 @@
 // Moved out of App.tsx unchanged.
 
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
+import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
@@ -228,6 +229,15 @@ export function stepGatheringAndStewards(
   };
   // Phase 7: your gathering action, overseers, meditation, blessings and buffs.
   return stepLifeSkills(merged, elapsedMs);
+}
+
+/** Visitors trickle in to the Mountain Gate one at a time (see GATE_TUNING). */
+export function stepGateVisitors(prev: GameState, now: number): GameState {
+  const next = admitGateVisitors(prev, now);
+  if (next === prev) return prev;
+  const newId = Object.keys(next.gateArrivals ?? {}).find((id) => !(prev.gateArrivals ?? {})[id]);
+  const comp = newId ? prev.companions.find((c) => c.id === newId) : undefined;
+  return comp ? { ...next, log: appendLog(next.log, next.day, `${comp.name} has arrived at the Mountain Gate.`) } : next;
 }
 
 export function stepTravel(prev: GameState, now: number): GameState {

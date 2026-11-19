@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { shortName } from "../data/domains";
 import { REALM_TARGETS, TRAINING_MISSIONS } from "../data/gameData";
 import { WorldTravelView } from "./WorldTravelView";
 import { CampaignPrepCard, CampaignStageRunner } from "./CampaignRunnerPanel";
@@ -90,6 +91,7 @@ interface ExpeditionsViewProps {
   onStartMission: (missionId: string) => void;
   onClaimMission: (missionIndex: number) => void;
   onVisitDomain: (companionId: string) => void;
+  domainActions?: import("./world/DomainCourtPanel").DomainActions;
   onReapDomainBenefit: (realmId: string) => void;
   gameState: GameState;
   onStartTravel: (targetId: string, kind: "sect" | "city" | "realm") => void;
@@ -151,6 +153,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onStartMission,
   onClaimMission,
   onVisitDomain,
+  domainActions,
   onReapDomainBenefit,
   gameState,
   onStartTravel,
@@ -236,6 +239,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
     const cooldownSec = Math.max(0, Math.ceil((nextBenefitAt - now) / 1000));
     const questDef = MAIDEN_QUESTLINES.find((q) => q.companionId === target.linkedCompanionId);
     const questStage = questDef ? maidenQuests[questDef.companionId] ?? 0 : 0;
+    const courtP = gameState.domainCourts?.[target.id] ?? { pact: false, wed: false };
 
     return (
       <Panel key={target.id} padding="sm">
@@ -256,9 +260,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               {rStatus === "dominated" && <Tag tone="violet">Vassal +{target.tributePerSec}/s</Tag>}
               {rStatus === "allied" && <Tag tone="jade">Allied</Tag>}
               {rStatus === "destroyed" && <Tag tone="vermilion">Ruins</Tag>}
-              {questDef && (
-                <Tag tone="violet">{questStage >= 3 ? "Questline done" : `Quest ${questStage}/3`}</Tag>
+              {questDef && !courtP.pact && (
+                <Tag tone="violet">{questStage >= 3 ? "Sworn to you" : `Quest ${questStage}/3`}</Tag>
               )}
+              {courtP.wed ? <Tag tone="vermilion">Wed · you rule</Tag> : courtP.pact ? <Tag tone="jade">Pact bound</Tag> : null}
               {localsLeft > 0 && <Tag>{localsLeft} to recruit</Tag>}
             </div>
           </div>
@@ -291,7 +296,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               <Button variant="ghost" size="sm" onClick={() => onVisitDomain(rulerComp.id)}>
-                {questDef && questStage < 3 ? `Visit · quest ${questStage}/3` : `Visit ${rulerComp.name.split(" ").pop()}`}
+                {questDef && questStage < 3 ? `Talk · quest ${questStage}/3` : `Talk to ${shortName(rulerComp.name)}`}
               </Button>
               <Button
                 variant="jade"
@@ -338,6 +343,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             onCompleteSideQuest={onCompleteSideQuest}
             onToggleRealmOutpost={onToggleRealmOutpost}
             onVisitDomain={onVisitDomain}
+            domainActions={domainActions}
           />
         )}
 

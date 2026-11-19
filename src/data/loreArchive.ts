@@ -1,3 +1,4 @@
+import { DOMAIN_STAGE_LABEL, courtProgress, domainStage, getDomainCourt } from "./domains";
 import {
   CROPS,
   PILLS,
@@ -33,6 +34,7 @@ import {
   getScrollIllustration,
 } from "./itemIllustrations";
 import { BUILDING_GALLERY_PLATES } from "./buildingIllustrations";
+import { CULTIVATION_TUNING } from "./cultivation/tuning";
 
 export type LoreCategoryId =
   | "art_gallery"
@@ -85,25 +87,25 @@ export const LORE_CATEGORY_META: {
     subtitle: "Spirit Beasts, Secret Grove Alphas & Sovereign Realm Bosses",
     bannerUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     loreIntro:
-      "Across the mist-choked ridges of the Nine Provinces, ancient spirit veins birth both Territorial Alpha Beasts and rival Sect Patriarchs. Recording their Qi signatures, elemental weaknesses, and core drops in the Cloudpeak Bestiary sharpens your vanguard's strikes.",
+      "Across the mist-choked ridges of the Nine Provinces, ancient spirit veins breed territorial beasts, and Heaven breeds heroes. Recording their Qi signatures, weaknesses and spoils in the Cloudpeak Bestiary sharpens your vanguard's strikes, whichever kind you are hunting.",
   },
   {
     id: "world",
     label: "Nine Provinces & Sects",
     shortLabel: "World & Sects",
-    subtitle: "Cloudpeak Sanctuary, Trade Metropolises & Ten Sovereign Domains",
+    subtitle: "Cloudpeak, Factions, Cities & Ten Domains",
     bannerUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     loreIntro:
-      "Eight centuries after the Blood-Moon Sundering, the mortal and immortal territories are divided between five bustling trade hubs and ten warring Sovereign Realms—with Cloudpeak Sect rising above Qingyun Border Market as the fulcrum of fate.",
+      "Ten thousand years after Cloudpeak burned, the Nine Provinces lie beneath the floating Upper Realm, divided among orthodox sects, demonic powers, merchant cities and the domains of ten sovereigns. Every era, Heaven writes its story over them. This era, Cloudpeak has risen again on its ridge, and the story has begun to go wrong.",
   },
   {
     id: "companions",
     label: "Inner Court & Bloodlines",
     shortLabel: "Companions",
-    subtitle: "Fated Maidens, Harem Consorts, Realm Sovereigns & Sworn Brothers",
+    subtitle: "Companions, Domain Sovereigns & Sworn Brothers",
     bannerUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     loreIntro:
-      "Every maiden who enters the Crimson-Jade Inner Pavilion is bound by oath and heart solely to the Sovereign of Cloudpeak. Here lie the private dossiers, noble bloodlines, secret quirks, and sworn fellowships of all forty-one fated figures.",
+      "Many of them were written into someone else's story: a hero's first love, a hero's patroness, a hero's tragic sister, the villain's assassin. They found their way to Cloudpeak instead. Here lie the dossiers, bloodlines, quirks and sworn fellowships of all forty-one.",
   },
   {
     id: "alchemy_relics",
@@ -121,7 +123,7 @@ export const LORE_CATEGORY_META: {
     subtitle: "Fourteen Realms, Cultivation Manuals, Samsara & Recorded Decisions",
     bannerUrl: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
     loreIntro:
-      "To ascend from a Mortal Vessel to a Dao Ancestor requires mastering the Five Elements, walking the razor edge between Righteous Immortal and Heavenly Demon, and etching your choices into the Wheel of Samsara.",
+      "The laws of cultivation, the Heavenly Script that bends them, and the choices you have already written into this era. Every realm you climb is a page Heaven did not intend you to turn.",
   },
   {
     id: "art_gallery",
@@ -146,7 +148,7 @@ const GROVE_ECOLOGY_LORE: Record<
   grove_mist_den: {
     habitat: "Whispering Bamboo Hollow · Lower Cloudpeak Mist-Veins",
     ecology:
-      "Born where moonlit spirit-fog pools around century-old iron-bamboo roots, the Nine-Tail Ironclaw Fox weaves mirrored illusions to disorient trespassers before raking their meridians with metallic claws.",
+      "Born where moonlit spirit-fog pools around century-old iron-bamboo roots, the Ironclaw Mist Fox weaves mirrored illusions to disorient trespassers before raking their meridians with metallic claws.",
     weakness: "Metal & Fire Techniques · Crisp Bell-Sound Dispersion",
     combatTraits: [
       "Mirage Double-Strike (evades sluggish openings)",
@@ -375,23 +377,23 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     id: "world_cloudpeak_sect",
     category: "world",
     subCategory: "Sovereign Sanctuary",
-    title: "Cloudpeak Sect & Crimson-Jade Inner Pavilion",
-    subtitle: "Ancestral Seat of the Fated Sovereign",
+    title: "Cloudpeak Sect",
+    subtitle: "The Ruined Sect, Rising Again",
     regionOrOrigin: "Cloudpeak Mountain Range · Above Qingyun Border Market",
     threatOrTier: `Sect Style: ${state.sectStyle.toUpperCase()} · Day ${state.day}`,
     unlocked: true,
     unlockHint: "Starting Sanctuary",
     summary:
-      "Perched atop three converging spirit veins high above Qingyun Border Market, Cloudpeak Sect is your sovereign stronghold, alchemy sanctuary, and private Inner Court.",
+      "Perched on three converging spirit veins high above Qingyun Border Market, Cloudpeak was the first great sect of its age, then a ruin for ten thousand years, and now yours again.",
     loreText:
-      "Founded eight hundred years ago during the Blood-Moon Sundering, Cloudpeak Sect fell into quiet slumber until your awakening. Its upper terraces house the Immortal Cave Abode, Spirit Herb Garden, Nine-Tripod Alchemy Hall, Artifact Forge, Scribe Workshop, and the lantern-lit Crimson-Jade Inner Pavilion where your sworn consorts reside.",
+      "Ten thousand years ago Sovereign Mo Xuanye founded Cloudpeak on this ridge and became the first cultivator to see the Heavenly Script. When he refused the villain's role it wrote for him, Heaven answered with a Correction: his disciples turned on him, the sect burned, and his name was scraped from every record.\n\nThe ruins slept until a weak mortal woke among them with fragments of memory and Fate Sight. Now the Spirit Vein flows again, the Mystic Herb Terrace and Nine-Tripod Alchemy Hall are lit, the Scripture Tower is filling, and the Crimson-Jade Inner Pavilion is full of people the Script meant for other stories.",
     traitsOrSpecs: [
       "Converging Triple Spirit-Vein Foundation",
       "Direct Mountain Road to Qingyun Border Market",
       "Protected by the Grand Mountain Gate & Scripture Tower Arrays",
     ],
     spoilsOrEffects:
-      "Generates passive Spirit Qi, Spirit Stones, Herb harvests, and Crowned Favorite Consort resonance.",
+      "Generates passive Spirit Qi, Spirit Stones and herb harvests, and shelters everyone who chose Cloudpeak over their written fate.",
     imageUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     galleryImages: SCENE_BACKDROP_GALLERY.map((plate) => ({
       label: plate.title,
@@ -400,6 +402,101 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     })),
     accentColor: "jade",
   });
+
+  const realmIdx = state.realmIndex;
+  const worldLore: {
+    id: string;
+    title: string;
+    subtitle: string;
+    region: string;
+    unlockAt: number;
+    hint: string;
+    summary: string;
+    text: string;
+    specs: string[];
+    img: string;
+    accent: LoreArchiveEntry["accentColor"];
+  }[] = [
+    {
+      id: "world_fall_of_cloudpeak",
+      title: "The Fall of Cloudpeak",
+      subtitle: "Ten Thousand Years Ago",
+      region: "Cloudpeak Ridge",
+      unlockAt: 0,
+      hint: "Known from the start",
+      summary: "The night Heaven turned a sect against its founder.",
+      text: "No history records it. The steles have their names scraped away, and the graves are blank. But you remember the torches coming up the mountain, carried by your own disciples, and the strange calm on their faces, as if they were reading lines.\n\nThat was the first Correction anyone ever suffered for refusing the Script. Cloudpeak burned for nine days. When it was over, the world forgot there had ever been a Sovereign on the ridge.",
+      specs: ["Founder: Sovereign Mo Xuanye (erased)", "Cause: refusal of the villain's role", "Survivors: none on record"],
+      img: SCENE_BACKDROPS.village,
+      accent: "crimson",
+    },
+    {
+      id: "world_righteous_alliance",
+      title: "The Righteous Alliance",
+      subtitle: "Orthodox Sects of the Nine Provinces",
+      region: "Azure Peak, Bamboo Sanctuary & the Orthodox Sects",
+      unlockAt: 0,
+      hint: "Known from the start",
+      summary: "The orthodox sects that revere Heaven's chosen heroes.",
+      text: "Azure Peak, the Bamboo Sanctuary and a hundred lesser sects make up the Righteous Alliance. They are not wicked. They believe, honestly, that the young geniuses Heaven showers with luck are heroes, and that whoever stands against such a hero must be a villain.\n\nThat belief makes them the Script's most useful instrument. Rumor in the Alliance already calls Cloudpeak's master a demon in a gentle young master's robes.",
+      specs: ["Stance: reveres the Sons of Destiny", "View of Cloudpeak: suspicious", "Notable: Su Qingxue, Saintess of Azure Peak"],
+      img: SCENE_BACKDROPS.arena,
+      accent: "jade",
+    },
+    {
+      id: "world_upper_tribunal",
+      title: "The Upper Tribunal",
+      subtitle: "Rulers of the Upper Realm",
+      region: "The Floating Citadel",
+      unlockAt: 4,
+      hint: "Learn of the powers above the clouds (Foundation Establishment)",
+      summary: realmIdx >= 4 ? "The council that judges the Nine Provinces from above the clouds." : "Not yet recorded.",
+      text:
+        realmIdx >= 9
+          ? "The Upper Tribunal rules the floating Citadel of the Upper Realm and passes verdicts on every sect below. It is led by Patriarch Cang, who has lived far longer than any cultivator should, because he made a bargain: he serves the Heavenly Script knowingly, and in exchange the Script keeps him alive.\n\nHis enforcer, Cardinal Yin, arranges the accidents. His grandson, the Saint-Son Jiang Wuya, was raised to be Heaven's final hero. Empress Hua Qing of the Upper Heavens has distrusted all three for three thousand years."
+          : realmIdx >= 4
+          ? "Word has come down from the Upper Court, carried by people who left it in a hurry: the Tribunal has started asking about Cloudpeak. It rules the floating Citadel above the Nine Provinces and judges the sects below. Its Patriarch, Cang, is very old. Its enforcer, Cardinal Yin, writes beautiful letters.\n\nNo one alive has seen the Tribunal lose."
+          : "Above the clouds, someone is watching. You do not yet know who.",
+      specs: realmIdx >= 4 ? ["Leader: Patriarch Cang", "Enforcer: Cardinal Yin", "Seat: the Upper Realm Sovereign Citadel"] : ["Unrecorded"],
+      img: SCENE_BACKDROPS.dragon,
+      accent: "amber",
+    },
+    {
+      id: "world_crimson_eclipse",
+      title: "The Crimson Eclipse",
+      subtitle: "The Scar beyond the Sky",
+      region: "Beyond the Starfall Court",
+      unlockAt: 10,
+      hint: "Climb beyond the Starfall Court (Mahayana Ascension)",
+      summary: realmIdx >= 10 ? "The wound in the sky, and the rebel who made it." : "Not yet recorded.",
+      text:
+        realmIdx >= 10
+          ? "Thirty thousand years ago someone refused the Script so violently that the sky itself tore. The scar never closed. Matriarch Chi Yue has ruled it ever since, and has outlived three Immortal Monarchs while Heaven pretended she did not exist.\n\nNow Heaven has stopped pretending. It is sending back every hero it ever favored, as Echoes with borrowed faces, to finish the story by force."
+          : "Old women in Qingyun say the blood moon is the scar beyond the sky, bleeding through. Nobody knows what scar they mean.",
+      specs: realmIdx >= 10 ? ["Ruler: Matriarch Chi Yue", "Age of the scar: 30,000 years", "Threat: Heaven's Echoes"] : ["Unrecorded"],
+      img: SCENE_BACKDROPS.dragon,
+      accent: "crimson",
+    },
+  ];
+  for (const w of worldLore) {
+    entries.push({
+      id: w.id,
+      category: "world",
+      subCategory: "Factions & Histories",
+      title: w.title,
+      subtitle: w.subtitle,
+      regionOrOrigin: w.region,
+      threatOrTier: realmIdx >= w.unlockAt ? "Recorded" : "Unrecorded",
+      unlocked: realmIdx >= w.unlockAt,
+      unlockHint: w.hint,
+      summary: w.summary,
+      loreText: w.text,
+      traitsOrSpecs: w.specs,
+      spoilsOrEffects: "World lore",
+      imageUrl: w.img,
+      accentColor: w.accent,
+    });
+  }
 
   const cityBackdrops = [
     SCENE_BACKDROPS.village,
@@ -415,7 +512,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     entries.push({
       id: `world_city_${city.id}`,
       category: "world",
-      subCategory: "Five Great Trade Metropolises",
+      subCategory: "Trade Cities",
       title: city.name,
       subtitle: city.subtitle,
       regionOrOrigin: "Nine Provinces Caravan Network",
@@ -440,6 +537,10 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   for (const realmTarget of REALM_TARGETS) {
     const status = state.realmStatus?.[realmTarget.id];
     const ruler = state.companions.find((c) => c.id === realmTarget.linkedCompanionId);
+    const court = getDomainCourt(realmTarget.id);
+    const courtP = courtProgress(state, realmTarget.id);
+    const courtStage = domainStage(state, realmTarget.id);
+    const chronicle = court ? court.news.filter((n) => courtP.newsRead.includes(n.id)) : [];
     entries.push({
       id: `world_realm_${realmTarget.id}`,
       category: "world",
@@ -453,12 +554,28 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: true,
       unlockHint: "Known across the Nine Provinces",
       summary: realmTarget.desc,
-      loreText: `${realmTarget.miniStory}\n\nWhether you Ally with ${
-        ruler?.name ?? realmTarget.rulerName
-      } as an Immortal Sovereign or Dominate her halls as a Fated Villain shapes the tribute flowing back to Cloudpeak.`,
+      loreText: [
+        realmTarget.miniStory,
+        court ? `${court.courtName}. ${court.courtDesc}` : "",
+        `Whether you Ally with ${
+          ruler?.name ?? realmTarget.rulerName
+        }, win her trust as a better player than Heaven, or burn the domain for its spoils shapes what flows back to Cloudpeak, and what becomes of the luck its hero leaves behind.`,
+        chronicle.length > 0
+          ? `Chronicle of the realm, as heard at her court:\n${chronicle.map((n) => `· ${n.title}: ${n.text}`).join("\n")}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
       traitsOrSpecs: [
         `Domain Sovereign: ${ruler?.name ?? realmTarget.rulerName}`,
         `Current Allegiance: ${status ? status.toUpperCase() : "Unconquered"}`,
+        ...(court
+          ? [
+              `Her court: ${court.courtName}`,
+              `Your bond: ${courtStage ? DOMAIN_STAGE_LABEL[courtStage] : "not yet aligned"}${courtP.wed ? ` · you rule as ${court.playerTitle}` : ""}`,
+              `Court visits: ${courtP.visits} · Chronicle ${courtP.newsRead.length}/${court.news.length}`,
+            ]
+          : []),
         `Tribute Pact: ${realmTarget.domainBenefitDesc ?? `+${realmTarget.tributePerSec} Stones/s`}`,
       ],
       spoilsOrEffects: `${realmTarget.domainBenefitDesc ?? "Domain Tribute"} · +${realmTarget.rewardStones.toLocaleString()} Conquest Stones`,
@@ -522,8 +639,8 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         comp.gender === "male"
           ? "Sworn Martial Brothers"
           : comp.staysInDomain
-          ? "Realm Sovereign Consorts"
-          : "Inner Court Maidens & Concubines",
+          ? "Domain Sovereigns"
+          : "Inner Court Companions",
       title: `${comp.name}${isFav ? " ★ Crowned Favorite" : ""}`,
       subtitle: `${comp.title} · ${comp.formalRank ?? comp.romanceStage}`,
       regionOrOrigin: homeRealm?.name ?? "Cloudpeak & Nine Provinces",
@@ -531,13 +648,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         comp.gender === "male" ? `Brotherhood ${comp.affection}` : `Affection ${comp.affection}`
       }/100`,
       unlocked: true,
-      unlockHint: comp.recruited ? "Recruited into Cloudpeak" : "Meet at the Mountain Gate or Home Realm",
+      unlockHint: comp.recruited ? "Joined Cloudpeak" : "Meet at the Grand Mountain Gate or in their home domain",
       summary: comp.bio,
       loreText: `${comp.backstory ?? comp.bio}${
         comp.gender === "female"
-          ? `\n\nInner Court Devotion: Bound exclusively to the Sovereign of Cloudpeak. ${
-              comp.spicyQuirk ? `Private Quirk: ${comp.spicyQuirk}` : ""
-            }`
+          ? comp.spicyQuirk
+            ? `\n\nPrivate Quirk: ${comp.spicyQuirk}`
+            : ""
           : `\n\nSworn Brother Note: ${comp.spicyQuirk ?? "Loyal vanguard comrade of Cloudpeak Sect."}`
       }`,
       traitsOrSpecs: [
@@ -548,7 +665,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         ...(dislikeNames ? [`Rivals: ${dislikeNames}`] : []),
       ],
       spoilsOrEffects: isFav
-        ? "Crowned Favorite Consort (+16% Passive Qi · +85 Power · +0.8 Stones/s)"
+        ? "Crowned Favorite (+16% Passive Qi · +85 Power · +0.8 Stones/s)"
         : isKnown
         ? `Trust ${comp.trust}/100 · Awe ${comp.awe}/100 · Milestones ${(comp.completedMilestones ?? []).length}/5`
         : "Awaiting deeper acquaintance in the Inner Pavilion",
@@ -601,12 +718,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       regionOrOrigin: "Nine-Tripod Alchemy Cauldron",
       threatOrTier: `Recipe: ${recipeText} · Owned: ${state.pills[pill.key] ?? 0}`,
       unlocked: isUnlocked || pill.minAlchemyLevel <= 1,
-      unlockHint: `Brew in Alchemy Hall (Lv.${pill.minAlchemyLevel})`,
+      unlockHint: `Learn it at Alchemy Lv.${pill.reqSkillLevel}`,
       summary: pill.desc,
       loreText: `Refined over earth-fire in the Nine-Tripod Cauldron Hall using ${recipeText}, ${pill.name} condenses volatile herb essences into a fragrant, shelf-stable immortal elixir.`,
       traitsOrSpecs: [
         `Reagents: ${recipeText}`,
-        `Required Alchemy Hall: Lv.${pill.minAlchemyLevel}`,
+        `Alchemy skill: Lv.${pill.reqSkillLevel}`,
+        `Pill toxicity: ${CULTIVATION_TUNING.pillToxicity[pill.key] ?? 6}`,
       ],
       spoilsOrEffects: pill.desc,
       imageUrl: getPillIllustration(pill.key),
@@ -696,16 +814,16 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     id: "law_14_realms",
     category: "chronicles",
     subCategory: "Heavenly Cultivation Ladder",
-    title: "The Fourteen Immortal Realms",
+    title: "The Fourteen Realms",
     subtitle: `Current Realm: ${REALMS[state.realmIndex]?.name ?? "Mortal Body"} (${state.realmIndex + 1}/${REALMS.length})`,
     regionOrOrigin: "Universal Heavenly Dao",
     threatOrTier: `Stage ${state.realmIndex + 1} of ${REALMS.length}`,
     unlocked: true,
     unlockHint: "Innate Heavenly Law",
     summary:
-      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Dao Integration, Tribulation Transcendence, Mahayana, and True Immortal.",
+      "From Mortal Body and Qi Condensation through Golden Core, Nascent Soul, Void Tribulation, Dao Sovereign and Mahayana Ascension to True Immortal and Eternal Dao Monarch.",
     loreText:
-      "Every cultivator begins with mortal meridians clogged by worldly dust. By drawing ambient Qi into the dantian and surviving the Heavenly Lightning Tribulations at each bottleneck, a Sovereign sheds mortality step by step:\n\n" +
+      "Every cultivator begins with mortal meridians clogged by worldly dust. Qi is drawn into the dantian, refined through nine layers per realm, and forced through a bottleneck at each breakthrough. For most cultivators the tribulations and Heart Demons at those bottlenecks are simply the price of climbing. For someone the Script has cast as a villain, they are where Heaven pushes hardest.\n\n" +
       REALMS.map(
         (r, i) =>
           `${i + 1}. ${r.name} (${r.titlePrefix}) — Max Qi ${r.maxQi.toLocaleString()}${
@@ -721,6 +839,133 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     imageUrl: SCENE_BACKDROPS.abode,
     accentColor: "jade",
   });
+
+  const harvested = Object.keys(state.realmStatus ?? {}).length >= 1;
+  const sonsKnown: [number, string][] = [
+    [1, "Lin Feng (Azure Mist): the exiled genius. An ancient soul who calls himself Elder Mo sleeps in his ring. His sister Lin Yue is his luck anchor, and the Script means for her to die so that he can awaken in grief."],
+    [3, "Chu Tianming (Crimson Lotus Gorge): the charming wanderer, the 'flower-reaper's heir,' trailing peach-blossom luck and red threads."],
+    [4, "Fang Yi (Jade Merchant Metropolis): the 'trash young master' whose heavenly eye sees treasure through rust."],
+    [4, "Mu Qingyang (Emerald Bamboo Sanctuary): the quiet alchemist who woke holding a heaven-sent cauldron."],
+    [5, "Qin Haoran (Frostveil): the wandering swordsman named the Snow Queen's 'destined consort' by the star-readers."],
+    [6, "Duan Lie (Ashen Blade Wastes): a slave-pit fighter who remembered a past life as a god of war."],
+    [7, "Ye Xuan (Velvet Abyss): a demon-blooded hero raised by Cardinal Yin to overthrow Empress Ye Mo."],
+    [8, "Jiang Wuya (Upper Citadel): the Tribunal's Saint-Son, grandson of Patriarch Cang, groomed as Heaven's final hero."],
+    [10, "Saintess Xing Lan (Starfall Court): Heaven's Daughter of Destiny, who can read the Script as you can, and hates it."],
+  ];
+  const sonsLines = sonsKnown.filter(([at]) => realmIdx >= at).map(([, line]) => `• ${line}`);
+  const scriptLore: {
+    id: string;
+    title: string;
+    subtitle: string;
+    unlocked: boolean;
+    hint: string;
+    summary: string;
+    text: string;
+    specs: string[];
+    accent: LoreArchiveEntry["accentColor"];
+  }[] = [
+    {
+      id: "law_heavenly_script",
+      title: "The Heavenly Script",
+      subtitle: "天書 · The Story Heaven Writes",
+      unlocked: true,
+      hint: "Known from the start",
+      summary: "The hidden story the Heavenly Dao writes for every era.",
+      text: "Every era, the Heavenly Dao writes a story over the Nine Provinces. In it a few young geniuses are chosen as Sons of Destiny and showered with luck: ancient spirits in rings, hidden bloodlines, treasures falling from the sky, miraculous survivals. Their rise is fed by villains, people the Script casts to humiliate them, oppose them, and finally die to them on schedule.\n\nAlmost no one can see the Script. You could, ten thousand years ago. You can again. And once again it has cast you as the villain.\n\nThe question is what you will do about it.",
+      specs: [
+        "Immortal path: free people from their written fates",
+        "Heavenly Demon path: devour the destiny Heaven hands out",
+        "Fated Villain path: play the Script better than its author",
+      ],
+      accent: "amethyst",
+    },
+    {
+      id: "law_fate_sight",
+      title: "Fate Sight",
+      subtitle: "The Gift You Woke With",
+      unlocked: true,
+      hint: "Known from the start",
+      summary: "You see the threads the Script ties to every person.",
+      text: "Since your rebirth you see a thread trailing from every living person, and its color tells you what Heaven intends for them.\n\nGold: favored by Heaven. Red: bound to a Son of Destiny's story. Grey: ordinary, free, unwritten. Black: marked for Correction.\n\nMost of the people you love have, at one time or another, had a thread that was not grey.",
+      specs: ["Gold: Heaven-favored", "Red: bound to a Son of Destiny", "Grey: ordinary", "Black: marked for Correction"],
+      accent: "amber",
+    },
+    {
+      id: "law_corrections",
+      title: "Corrections",
+      subtitle: "How Heaven Pushes Back",
+      unlocked: realmIdx >= 1,
+      hint: "Stray from the Script (Qi Condensation I)",
+      summary: realmIdx >= 1 ? "Accidents, coincidences and tribulations aimed at those who stray." : "Not yet recorded.",
+      text:
+        realmIdx >= 1
+          ? "When someone strays from the Script, Heaven corrects the story. It is rarely dramatic at first: a falling tile, a beast tide on the night of your breakthrough, an elder who suddenly remembers a grudge, an envoy with a summons. It grows less subtle the further you stray.\n\nMajor breakthroughs are where the Script pushes hardest. That is why your tribulations strike harder than they should, and why your Heart Demons speak in a voice that sounds like someone reading aloud."
+          : "Something about the way accidents happen near you feels deliberate.",
+      specs: ["Minor: coincidences and accidents", "Major: envoys, tribulations and Heart Demons", "First recorded victim: Cloudpeak"],
+      accent: "crimson",
+    },
+    {
+      id: "law_sons_of_destiny",
+      title: "The Sons of Destiny",
+      subtitle: "天命之子 · This Era's Heroes",
+      unlocked: realmIdx >= 1,
+      hint: "Meet this era's first hero (Qi Condensation I)",
+      summary: realmIdx >= 1 ? "The young geniuses Heaven has chosen in this era." : "Not yet recorded.",
+      text:
+        realmIdx >= 1
+          ? "Each arc of the Script has its hero, someone Heaven loves without reason. Each is certain he is the protagonist, and each has a page where the villain of Cloudpeak is humiliated before him. Those you have learned of:\n\n" +
+            sonsLines.join("\n")
+          : "Heaven has chosen its heroes for this era. You have not met them yet.",
+      specs: [`Known: ${sonsLines.length} of this era's chosen`],
+      accent: "amber",
+    },
+    {
+      id: "law_fate_harvest",
+      title: "Fate Harvest",
+      subtitle: "What Is Left When a Hero Falls",
+      unlocked: harvested,
+      hint: "Defeat, outwit or redeem a Son of Destiny in a domain campaign",
+      summary: harvested ? "Borrowed luck snaps free, and someone must decide where it goes." : "Not yet recorded.",
+      text: harvested
+        ? "When a Son of Destiny is defeated, outwitted or redeemed, part of the luck Heaven lent him snaps free. You can harvest it into yourself, release it back into the world, or redirect it to an ally. It is why the sect's fortunes leap after every campaign.\n\nSome villains of old learned to spare a rising hero so there would be more to reap later. They called it letting the leeks grow."
+        : "Heaven's favor is only lent. You have not yet seen what happens when the borrower falls.",
+      specs: ["Harvest (Heavenly Demon)", "Release (Immortal)", "Redirect (Fated Villain)"],
+      accent: "jade",
+    },
+    {
+      id: "law_scribe",
+      title: "The Scribe of Ten Thousand Fates",
+      subtitle: "The Author",
+      unlocked: realmIdx >= 10,
+      hint: "Learn the truth at the Starfall Court (Mahayana Ascension)",
+      summary: realmIdx >= 10 ? "The hand that holds Heaven's pen." : "Not yet recorded.",
+      text:
+        realmIdx >= 10
+          ? "The Script has an author: the Scribe of Ten Thousand Fates, avatar of the Heavenly Dao, who has written every era's story and every villain's death, including yours. Xing Lan has read its handwriting for five hundred years. Somewhere beyond the sky it is holding the pen over your page, and hesitating."
+          : "Every story has an author.",
+      specs: realmIdx >= 10 ? ["Seat: beyond the sky", "Instrument: the Pen of Heaven"] : ["Unrecorded"],
+      accent: "amethyst",
+    },
+  ];
+  for (const l of scriptLore) {
+    entries.push({
+      id: l.id,
+      category: "chronicles",
+      subCategory: "The Heavenly Script",
+      title: l.title,
+      subtitle: l.subtitle,
+      regionOrOrigin: "Chronicles of the Fated Dao",
+      threatOrTier: l.unlocked ? "Recorded" : "Unrecorded",
+      unlocked: l.unlocked,
+      unlockHint: l.hint,
+      summary: l.summary,
+      loreText: l.text,
+      traitsOrSpecs: l.specs,
+      spoilsOrEffects: "Core lore",
+      imageUrl: SCENE_BACKDROPS.abode,
+      accentColor: l.accent,
+    });
+  }
 
   for (const tech of TECHNIQUES) {
     const unlocked =
@@ -778,7 +1023,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlockHint: "Make pivotal choices in Sect Encounters, Conquests, or Companion Chambers",
       summary: meta.desc,
       loreText: recorded
-        ? `${meta.desc}\n\nThis decree has been permanently inscribed into your timeline. Companions across the Inner Pavilion and rulers throughout the Nine Provinces remember this deed when speaking with you.`
+        ? `${meta.desc}\n\nThis choice is written into your story now, in your own hand rather than Heaven's. Your companions and the rulers of the Nine Provinces remember it.`
         : `A fated juncture not yet inscribed in this cycle: "${meta.desc}"`,
       traitsOrSpecs: [
         recorded ? "Active in Companion & World Dialogue" : "Locked Fate Branch",

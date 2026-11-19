@@ -26,7 +26,7 @@ const LEGACY_RESOURCES = {
     name: "Spirit Copper Ore",
     category: "Ore",
     tier: 1,
-    desc: "Ductile spirit-infused copper mined from shallow mountain veins.",
+    desc: "Soft, Qi-warm copper from shallow mountain seams; the first metal a sect smith learns on. For starter gear, tools and tempering.",
     color: "#b36b2c",
   },
   cold_iron: {
@@ -34,7 +34,7 @@ const LEGACY_RESOURCES = {
     name: "Cold Iron Ore",
     category: "Ore",
     tier: 2,
-    desc: "Frost-tempered ore prized by swordsmiths for flying blades.",
+    desc: "Ore that stays frost-cold even in the furnace, prized for flying swords. For gear, Cold Iron tools and tempering baths.",
     color: "#4a6c7a",
   },
   starsteel: {
@@ -42,7 +42,7 @@ const LEGACY_RESOURCES = {
     name: "Astral Starsteel",
     category: "Ore",
     tier: 3,
-    desc: "Meteoric alloy shimmering with condensed starlight Qi.",
+    desc: "Meteoric metal still humming with starlight Qi. For mid-tier weapons, armor and Starsteel tools.",
     color: "#593b8b",
   },
   heaven_jade: {
@@ -50,7 +50,7 @@ const LEGACY_RESOURCES = {
     name: "Nine-Heavens Jade",
     category: "Ore",
     tier: 4,
-    desc: "Immortal mineral crystallized inside ancient dragon veins.",
+    desc: "Jade that crystallized for ages inside a dragon vein. For high-tier gear, Heaven Jade tools and marrow-washing.",
     color: "#1b7a58",
   },
   spirit_quartz: {
@@ -58,7 +58,7 @@ const LEGACY_RESOURCES = {
     name: "Spirit Quartz",
     category: "Arcane",
     tier: 1,
-    desc: "Translucent crystal used in talisman cores and jade pendants.",
+    desc: "Clear crystal that holds a charge of Qi. Set into rings, talisman cores, herb sickles and garden beds.",
     color: "#2d7888",
   },
   runic_sand: {
@@ -66,7 +66,7 @@ const LEGACY_RESOURCES = {
     name: "Cinnabar Runic Sand",
     category: "Arcane",
     tier: 2,
-    desc: "Ground crimson cinnabar mixed into talisman ink.",
+    desc: "Cinnabar ground fine and blessed for talisman ink. Used in talismans, gear, garden beds and tempering.",
     color: "#9e2433",
   },
   spirit_bamboo: {
@@ -74,7 +74,7 @@ const LEGACY_RESOURCES = {
     name: "Cloudpeak Bamboo",
     category: "Timber",
     tier: 1,
-    desc: "Flexible emerald bamboo for scroll shafts and starter scabbards.",
+    desc: "Springy green bamboo from Cloudpeak's own slopes. Becomes scroll rods, starter blades, fishing rods and garden beds.",
     color: "#28784f",
   },
   ironwood: {
@@ -82,7 +82,7 @@ const LEGACY_RESOURCES = {
     name: "Black Ironwood",
     category: "Timber",
     tier: 2,
-    desc: "Dense dark timber resilient enough to channel sword Qi.",
+    desc: "Dark timber hard enough to carry sword Qi. For hafts, array scrolls, Cold Iron tools and garden beds.",
     color: "#5a4632",
   },
   thunder_wood: {
@@ -90,7 +90,7 @@ const LEGACY_RESOURCES = {
     name: "Thunder-Peach Wood",
     category: "Timber",
     tier: 3,
-    desc: "Heartwood struck by heavenly lightning, brimming with yang fury.",
+    desc: "Peach heartwood split by tribulation lightning, still crackling with yang Qi. For thunder gear, manuals and tools.",
     color: "#a46a10",
   },
   immortal_wood: {
@@ -98,7 +98,7 @@ const LEGACY_RESOURCES = {
     name: "Immortal Mulberry",
     category: "Timber",
     tier: 4,
-    desc: "Ancient spirit bark used for celestial scrolls and sovereign staves.",
+    desc: "Golden-veined mulberry that has outlived empires. For celestial regalia, feather robes and Heaven Jade tools.",
     color: "#7a5218",
   },
   beast_hide: {
@@ -106,15 +106,15 @@ const LEGACY_RESOURCES = {
     name: "Spirit Beast Hide",
     category: "Monster",
     tier: 1,
-    desc: "Supple hide cured into combat robes and scroll bindings.",
+    desc: "Tough hide from Qi-fed beasts. Cured into coats, bow grips and drill weights; also a rough tempering scrub.",
     color: "#805a3b",
   },
   spirit_ink: {
     key: "spirit_ink",
-    name: "Shadow-Fox Ink",
+    name: "Spirit Ink",
     category: "Arcane",
     tier: 1,
-    desc: "Concentrated essence ground for talismans and sword manuals.",
+    desc: "Black ink pressed from mist-fox glands and bamboo soot; it holds a written seal. Needed for nearly every talisman.",
     color: "#36302a",
   },
   beast_core: {
@@ -122,7 +122,7 @@ const LEGACY_RESOURCES = {
     name: "Demon-Beast Core",
     category: "Monster",
     tier: 2,
-    desc: "Condensed inner core harvested from armored spirit beasts.",
+    desc: "The hard Qi pearl that grows in a spirit beast's chest. Used in pills, talismans, gear, tempering and drills.",
     color: "#9e2433",
   },
   dragon_scale: {
@@ -130,7 +130,7 @@ const LEGACY_RESOURCES = {
     name: "Crimson Wyrm Scale",
     category: "Monster",
     tier: 3,
-    desc: "Indestructible scale shed by subterranean flame wyrms.",
+    desc: "A scale from the flame wyrms of the deep fissures; mortal blades cannot scratch it. For high-tier gear.",
     color: "#9c2f24",
   },
   demon_core: {
@@ -138,7 +138,7 @@ const LEGACY_RESOURCES = {
     name: "Abyssal Fiend Core",
     category: "Monster",
     tier: 3,
-    desc: "Pulsing dark core radiating ferocious demonic Qi.",
+    desc: "A core torn from a rift fiend, still pulsing with demonic Qi. Used in pills, talismans, gear and forbidden study.",
     color: "#593b8b",
   },
   void_essence: {
@@ -146,7 +146,7 @@ const LEGACY_RESOURCES = {
     name: "Void Crystal Essence",
     category: "Arcane",
     tier: 4,
-    desc: "Rare spatial dust distilled from void-tier ruins.",
+    desc: "Glittering dust from places where space has cracked. For void-tier gear, Void tools and void-pressure tempering.",
     color: "#452d6e",
   },
   refining_essence: {
@@ -154,7 +154,7 @@ const LEGACY_RESOURCES = {
     name: "Refining Essence",
     category: "Arcane",
     tier: 2,
-    desc: "Salvaged from dismantled gear to temper weapons (+1 to +10).",
+    desc: "Distilled from salvaged gear. Spent at the Forge to temper any equipment from +1 up to +10.",
     color: "#a46a10",
   },
 };
@@ -192,7 +192,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 0,
     },
     affinityTag: "sword",
-    desc: "Lightweight bamboo-core sword inlaid with Spirit Copper.",
+    desc: "A light bamboo-core blade edged with Spirit Copper, the sword every Cloudpeak disciple starts with. Quick, with a small crit edge.",
   },
   {
     id: "hide_vestment",
@@ -214,7 +214,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 0,
     },
     affinityTag: "robe",
-    desc: "Stitched spirit-beast hide offering steady Qi insulation.",
+    desc: "Stitched spirit-beast hide that keeps Qi from bleeding away. A steady first robe for cultivation.",
   },
   {
     id: "copper_ring",
@@ -236,7 +236,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 4,
     },
     affinityTag: "jade",
-    desc: "Simple storage ring set with shimmering quartz.",
+    desc: "A plain copper band set with spirit quartz. Small boosts to Qi and breakthroughs, and a little extra loot.",
   },
 
   // Tier 2 (Forge Lv. 1+)
@@ -260,7 +260,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 0,
     },
     affinityTag: "sword",
-    desc: "Keen Cold-Iron sword humming with crisp frost intent.",
+    desc: "A cold-iron flying sword that leaves frost on the air behind it. A sharp step up in power and crits.",
   },
   {
     id: "iron_silk_robe",
@@ -282,7 +282,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 0,
     },
     affinityTag: "robe",
-    desc: "Woven with Cold-Iron threads to deflect spirit backlash.",
+    desc: "A Dao robe woven with cold-iron thread to turn aside spirit backlash. Good Qi flow and a touch of lifesteal.",
   },
   {
     id: "jade_hairpin",
@@ -304,7 +304,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 8,
     },
     affinityTag: "silk",
-    desc: "Carved hairpin favored by inner-court beauties and tacticians.",
+    desc: "A carved cloud hairpin favored by inner-court ladies and strategists alike. Rich in Qi, breakthrough luck and spoils.",
   },
 
   // Tier 3 (Forge Lv. 2+)
@@ -328,7 +328,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 5,
     },
     affinityTag: "crimson",
-    desc: "Heavy crescent polearm inlaid with a pulsing beast core.",
+    desc: "A heavy crescent halberd with a beast core pulsing in its socket. Hits hard and drinks a little blood.",
   },
   {
     id: "wyrmscale_mantle",
@@ -350,7 +350,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 6,
     },
     affinityTag: "crimson",
-    desc: "Overlapping wyrm scales that drink ambient spirit fire.",
+    desc: "Overlapping wyrm scales that drink stray spirit fire. Strong Qi, breakthrough and lifesteal bonuses.",
   },
   {
     id: "blood_pendant",
@@ -372,7 +372,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 12,
     },
     affinityTag: "silk",
-    desc: "Subtle bronze bell resonating with demonic and courtly intrigue.",
+    desc: "A small bronze bell with a beast core for a clapper; only its wearer hears it ring. Strong Qi, meditation and spoils.",
   },
 
   // Tier 4 (Forge Lv. 3+)
@@ -396,7 +396,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 8,
     },
     affinityTag: "sword",
-    desc: "Crackling heavenly sword forged from tribulation peachwood and starsteel.",
+    desc: "Starsteel folded around lightning-split peachwood. A sovereign's sword: high power and crits.",
   },
   {
     id: "thunder_robe",
@@ -418,7 +418,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 10,
     },
     affinityTag: "robe",
-    desc: "Embroidered with lightning sigils that stabilize Nascent Soul tribulations.",
+    desc: "Thunder-silk embroidered with lightning sigils that steady the wearer through tribulation. Strong Qi and breakthrough bonuses.",
   },
   {
     // Second Tier 4 option from earlier materials (Thunder-Peach Wood + Starsteel), so the
@@ -442,7 +442,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 8,
     },
     affinityTag: "sword",
-    desc: "A storm-forged glaive of thunder-struck peach wood bound in starsteel.",
+    desc: "Thunder-peach wood bound in starsteel, for smiths with few wyrm scales to spare. Reliable Tier 4 power.",
   },
   {
     id: "astral_crown",
@@ -464,7 +464,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 18,
     },
     affinityTag: "jade",
-    desc: "Sovereign seal radiating imperial majesty across nearby domains.",
+    desc: "A starsteel seal stamped with a phoenix and set with a fiend core. Imperial presence: strong Qi, breakthroughs and spoils.",
   },
 
   // Tier 5 (Forge Lv. 4+)
@@ -488,7 +488,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 15,
     },
     affinityTag: "sword",
-    desc: "Immortal-tier divine blade capable of cleaving realm barriers.",
+    desc: "Heaven jade over a spine of wyrm scale and void essence, sharp enough to cut the seams between realms. Top power and crits.",
   },
   {
     id: "void_regalia",
@@ -510,7 +510,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 15,
     },
     affinityTag: "robe",
-    desc: "Flowing immortal silk woven from mulberry essence and void dust.",
+    desc: "Immortal-mulberry silk shot with void dust: it flows like water and stops blades like a wall. Huge Qi and breakthrough bonuses.",
   },
   {
     id: "samsara_bell",
@@ -532,7 +532,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 25,
     },
     affinityTag: "jade",
-    desc: "Primordial chime echoing across cycles of reincarnation.",
+    desc: "A bell whose chime is said to carry past death into the next life. The richest Qi, breakthrough and spoils of its tier.",
   },
   // City-Exclusive Blueprints (learned from City Guild Masters)
   {
@@ -556,7 +556,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 6,
     },
     affinityTag: "silk",
-    desc: "Qingyun Guild blueprint: an ivory-ribbed scholar fan hiding razor Qi threads.",
+    desc: "Qingyun Border Market blueprint: a bamboo-ribbed scholar's fan hiding razor Qi threads. Outclasses any starter blade.",
   },
   {
     id: "harbor_gilded_saber",
@@ -579,7 +579,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 10,
     },
     affinityTag: "sword",
-    desc: "Jade Harbor Guild blueprint: curved sea-iron blade favored by caravan marshals.",
+    desc: "Jade Metropolis Harbor blueprint: a curved sea-iron cleaver carried by caravan marshals. Good power and spoils.",
   },
   {
     id: "cinnabar_pill_censer",
@@ -602,7 +602,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 10,
     },
     affinityTag: "jade",
-    desc: "Cinnabar Valley blueprint: resonant bronze censer that purifies meridians and alchemy fumes.",
+    desc: "Cinnabar Pill Valley blueprint: a nine-flame bronze censer that clears pill fumes from the meridians. Strong Qi and breakthroughs.",
   },
   {
     id: "starfall_astral_mantle",
@@ -625,7 +625,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 14,
     },
     affinityTag: "robe",
-    desc: "Starfall Citadel blueprint: woven midnight silk threaded with meteorite dust.",
+    desc: "Starfall Citadel blueprint: midnight silk threaded with meteor dust, cut for the court's astronomers. Strong Qi, breakthroughs and spoils.",
   },
 ];
 
@@ -639,7 +639,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 30,
     materials: { spirit_bamboo: 2, spirit_ink: 1 },
     costStones: 14,
-    desc: "Combat: Absorbs the enemy's next strike and restores 18% Max HP.",
+    desc: "A bell-seal whose chime hardens the air. Battle: blocks the next strike and heals 18% HP. Seclusion: −3% deviation risk.",
   },
   {
     key: "lightningScroll",
@@ -650,7 +650,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 34,
     materials: { spirit_bamboo: 2, runic_sand: 1, spirit_ink: 2 },
     costStones: 30,
-    desc: "Combat: Unleashes condensed sword-lightning for 1.65x Party Power damage.",
+    desc: "Nine sword-lightnings folded into one sheet of paper. Battle: strikes for 1.65× your power.",
   },
   {
     key: "bloodSeal",
@@ -661,7 +661,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 56,
     materials: { beast_core: 1, runic_sand: 2, spirit_ink: 2 },
     costStones: 55,
-    desc: "Combat: Strikes for 1.25x Power and drains 35% of damage dealt as HP.",
+    desc: "An abyssal seal that drinks what it wounds. Battle: strikes for 1.25× your power and heals 35% of the damage dealt.",
   },
   {
     key: "breakTalisman",
@@ -672,7 +672,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 40,
     materials: { spirit_quartz: 2, spirit_ink: 2, runic_sand: 1 },
     costStones: 45,
-    desc: "Utility: Adds +16% Breakthrough Success to your next ascension. One is also required for every breakthrough from Golden Core on.",
+    desc: "A ward that pins heaven's pressure in place. Use: +16% on your next breakthrough. Every breakthrough from Golden Core on consumes one.",
   },
   {
     key: "spiritArrayScroll",
@@ -683,7 +683,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 62,
     materials: { ironwood: 2, spirit_quartz: 2, runic_sand: 2 },
     costStones: 70,
-    desc: "Utility: Instantly channels +40% Max Qi and grants +1 Dao Insight Point.",
+    desc: "A pocket array on ironwood rods. Use: 40% of the realm's Qi (max 80 min idle) and +1 Dao Insight. Seclusion: −3% risk, +10% density.",
   },
   {
     key: "companionManual",
@@ -694,7 +694,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
     xp: 95,
     materials: { thunder_wood: 2, demon_core: 1, spirit_ink: 3 },
     costStones: 110,
-    desc: "Companion Gift: Grants +1 Companion Level, +6 Affection, and +5 Trust.",
+    desc: "A cultivation manual annotated in your own hand. Give it to a companion: +1 level, +6 Affection and +5 Trust.",
   },
 ];
 
@@ -714,7 +714,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     id: "grove_mist_den",
     name: "Misty Bamboo Beast-Den",
     tierLabel: "Tier I · Repeatable Farm",
-    enemyName: "Nine-Tail Ironclaw Fox",
+    enemyName: "Ironclaw Mist Fox",
     recommendedPower: 95,
     enemyMaxHp: 220,
     enemyAtk: 18,
@@ -727,7 +727,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     ],
     gearDropChance: 0.25,
     gearDropTier: 1,
-    desc: "Repeatable beast lair ideal for farming early hides, ink, and copper ore.",
+    desc: "Bamboo hollows below Cloudpeak where an Ironclaw Mist Fox leads her pack, weaving fog illusions around steel-hard claws. Farm hides, Spirit Ink and copper.",
   },
   {
     id: "grove_cold_cavern",
@@ -746,7 +746,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     ],
     gearDropChance: 0.32,
     gearDropTier: 2,
-    desc: "Frozen quarry guarding Cold Iron seams and Spirit-grade forged relics.",
+    desc: "A frozen quarry under Cloudpeak. Its golem of cold iron and quartz was raised as a sentry by the old sect and still obeys orders no one remembers. Cold Iron, cores, sand.",
   },
   {
     id: "grove_wyrm_trench",
@@ -765,7 +765,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     ],
     gearDropChance: 0.38,
     gearDropTier: 3,
-    desc: "Molten fissure yielding Wyrm Scales, Starsteel, and Earth-grade gear.",
+    desc: "A magma fissure beneath the Crimson Lotus Gorge. A wingless flame wyrm has soaked in its earth-fire for four centuries; its breath melts bronze. Wyrm scales, Starsteel.",
   },
   {
     id: "grove_immortal_ruins",
@@ -784,7 +784,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     ],
     gearDropChance: 0.45,
     gearDropTier: 4,
-    desc: "Shattered celestial vault dropping Immortal-tier crafting treasures.",
+    desc: "A celestial vault that fell in an older age's Correction. Its pagoda guardian, chained to the void, kills every visitor it cannot name. Immortal-tier materials.",
   },
 ];
 
@@ -798,13 +798,13 @@ export const STEWARD_STATIONS: {
     id: "garden",
     name: "Spirit Garden Keeper",
     roleLabel: "Auto-Garden",
-    desc: "Automatically harvests ripe herbs, replants your selected seed, and waters plots every cycle.",
+    desc: "A companion who tends the Mystic Herb Terrace: harvests ripe plots, replants your chosen seed and waters every cycle.",
   },
   {
     id: "workshop",
-    name: "Forge & Scribe Steward",
-    roleLabel: "+20% Speed & Quality",
-    desc: "Speeds up gathering by 20% and boosts Forge Quality & Double-Craft odds. (Mining and wilds overseers now live on each gathering skill's screen.)",
+    name: "Forge & Work-Crew Steward",
+    roleLabel: "+20% Gathering · Rarer Gear",
+    desc: "A companion who runs the work crews: +20% gathering speed and better odds of rare forged gear. Each gathering skill also has its own overseer.",
   },
 ];
 

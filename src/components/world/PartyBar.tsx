@@ -1,4 +1,5 @@
 import React from "react";
+import { shortName } from "../../data/domains";
 import type { Companion } from "../../types/game";
 import { DaoImg } from "../DaoImg";
 import { Panel, ScrollHeader, Seal, cx } from "../ui";
@@ -109,7 +110,7 @@ export const PartyBar: React.FC<PartyBarProps> = ({
                   selected ? "font-bold text-ink" : "font-medium text-ink-3"
                 )}
               >
-                {busy ? "Training" : c.name.split(" ").pop()}
+                {busy ? "Training" : shortName(c.name)}
               </span>
             </button>
           );

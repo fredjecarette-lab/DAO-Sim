@@ -4,7 +4,7 @@ import { cx } from "./cx";
 export interface ScrollCardProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
   /** Small vermilion caps line, e.g. "Chapter III · Stage 2 of 5". */
   kicker?: React.ReactNode;
-  /** Large Shippori title. */
+  /** Large brush-face title. */
   title?: React.ReactNode;
   children?: React.ReactNode;
 }

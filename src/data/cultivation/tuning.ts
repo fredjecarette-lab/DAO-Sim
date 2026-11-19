@@ -127,8 +127,8 @@ export const CULTIVATION_TUNING = {
   riskPerFoundationGrade: 0.01,
   /** Protective items (burned on entering). */
   wardItems: [
-    { key: "shieldTalisman", kind: "scroll", risk: 0.03, label: "Jade Shield Talisman" },
-    { key: "spiritArrayScroll", kind: "scroll", risk: 0.03, density: 0.1, label: "Spirit-Gathering Array" },
+    { key: "shieldTalisman", kind: "scroll", risk: 0.03, label: "Jade Bell Shield Talisman" },
+    { key: "spiritArrayScroll", kind: "scroll", risk: 0.03, density: 0.1, label: "Spirit-Gathering Array Scroll" },
   ] as { key: string; kind: "scroll"; risk: number; density?: number; label: string }[],
   /** A companion guard: −X risk, plus −Y per point of affection. */
   guardRisk: 0.03,

@@ -1,16 +1,63 @@
 import React from "react";
-import { CROPS } from "../../data/gameData";
+import { BUILDINGS, CROPS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import {
   MAIN_STORY_CHAPTERS,
   evaluateStoryObjective,
   getCompanionBondQuest,
+  storyObjectiveProgress,
 } from "../../data/storyQuests";
-import type { CropKey, GameState, ResourceKey, ScrollKey, StoryDispatchEvent } from "../../types/game";
+import type {
+  CropKey,
+  GameState,
+  MainStoryBeatDef,
+  ResourceKey,
+  ScrollKey,
+  StoryDispatchEvent,
+  StoryObjectiveType,
+} from "../../types/game";
 import { DaoImg } from "../DaoImg";
+import { CHAPTER_ECHOES } from "../../data/companions";
 import { Button, EmptyState, Panel, ProgressBar, ScrollCard, ScrollHeader, Seal } from "../ui";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+/** Short names for a beat's extra conditions (`also`), shown under the objective bar. */
+const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {
+  realm: "Realm",
+  power: "Power",
+  building: "Hall level",
+  recruited: "Companions",
+  forged: "Artifacts",
+  scribed: "Scrolls",
+  brewed: "Pills brewed",
+  harvested: "Herbs harvested",
+  meditates: "Meditations",
+  chats: "Conversations",
+  conquered: "Domains",
+  groves: "Groves cleared",
+  gather_level: "Gathering level",
+  affection: "Best affection",
+  layer: "Layers climbed",
+  acupoints: "Acupoints",
+  life_total: "Life skill total",
+  heart_demons: "Heart Demons",
+  bond: "Affection",
+  flag: "Story mark",
+};
+
+function extraConditions(beat: MainStoryBeatDef, game: GameState, playerPower: number) {
+  return (beat.also ?? []).map((c) => {
+    const current = storyObjectiveProgress(c.objectiveType, c.targetId, game, playerPower);
+    const name =
+      c.objectiveType === "building"
+        ? BUILDINGS.find((b) => b.id === c.targetId)?.name ?? OBJECTIVE_NAMES.building
+        : c.objectiveType === "bond"
+          ? `${game.companions.find((x) => x.id === c.targetId)?.name ?? ""} affection`.trim()
+          : OBJECTIVE_NAMES[c.objectiveType];
+    return { name, current: Math.min(current, c.target), target: c.target, met: current >= c.target };
+  });
+}
 
 interface DaoPathTabProps {
   game: GameState;
@@ -85,6 +132,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
   const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
   const beat = chapter ? chapter.beats[game.storyBeatIndex] ?? null : null;
   const progress = beat ? evaluateStoryObjective(beat, game, playerPower) : null;
+  const extras = beat ? extraConditions(beat, game, playerPower) : [];
   const bonds = bondQuestRows(game, playerPower);
   const dispatches = game.pendingDispatches ?? [];
 
@@ -114,6 +162,12 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           <p className="-mt-1 mb-2 text-[11.5px] font-semibold text-gold">
             {chapter.title} · {chapter.realmTheme}
           </p>
+          {(game.samsaraCount ?? 0) > 0 && game.storyBeatIndex === 0 && CHAPTER_ECHOES[chapter.chapterNum] && (
+            <p className="mb-2 border-l-2 border-vermilion/50 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
+              <span className="font-semibold not-italic text-vermilion">The Script remembers · </span>
+              {CHAPTER_ECHOES[chapter.chapterNum]}
+            </p>
+          )}
           <p>{beat.narrator}</p>
           <div className="mt-3">
             <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
@@ -123,6 +177,21 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
               </span>
             </div>
             <ProgressBar tone="gold" value={progress.current / Math.max(1, progress.target)} label="Story objective" />
+            {extras.length > 0 && (
+              <ul className="mt-1.5 space-y-0.5 text-[11.5px] text-ink-2">
+                {extras.map((x, i) => (
+                  <li key={i} className="flex justify-between gap-2">
+                    <span className={x.met ? "text-jade" : undefined}>
+                      {x.met ? "\u2713 " : "\u00b7 "}
+                      {x.name}
+                    </span>
+                    <span className="shrink-0 tabular-nums">
+                      {x.current}/{x.target}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine}</p>
           </div>
           {progress.met &&
@@ -159,7 +228,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           <EmptyState
             glyph="道"
             title="Chronicles complete"
-            body="You have forged a legend across all ten chapters. Deepen your bonds, master every artifact, or turn the Samsara Wheel."
+            body="You have written your own ending across all twelve chapters. Deepen your bonds, master every artifact, or turn the Samsara Wheel."
           />
         </Panel>
       )}

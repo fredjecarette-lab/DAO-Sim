@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <radialGradient id="furnace" cx=".5" cy=".85" r=".55">
+      <stop offset="0" stop-color="#c9a227" stop-opacity=".42"/>
+      <stop offset=".38" stop-color="#b4322a" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#b4322a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="basalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".86"/>
+      <stop offset=".55" stop-color="#22211e" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15151a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#15151a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="smoke" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4f4c46" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#4f4c46" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rising furnace glow from deep chasm floor -->
+  <ellipse cx="600" cy="340" rx="460" ry="180" fill="url(#furnace)"/>
+  <ellipse cx="600" cy="190" rx="220" ry="120" fill="url(#smoke)"/>
+
+  <!-- Jagged black-sand chasm cliffs plunging left and right -->
+  <path fill="url(#basalt)" stroke="url(#edge)" stroke-width="1.6" d="M40 390 L65 104 L245 148 L368 242 L486 358 L486 390 Z"/>
+  <path fill="url(#basalt)" stroke="url(#edge)" stroke-width="1.6" d="M1160 390 L1135 98 L955 144 L832 242 L714 358 L714 390 Z"/>
+
+  <!-- Basalt ledges & glowing magma fissure cracks -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M180 182 L286 212 L364 282 M1020 178 L914 210 L836 282" stroke="#171614" stroke-width="2" opacity=".48"/>
+    <path d="M236 226 L342 308 L434 368 M964 224 L858 308 L766 368" stroke="#b4322a" stroke-width="1.8" opacity=".62"/>
+    <path d="M412 344 C495 316 705 316 788 344" stroke="#c9a227" stroke-width="2.2" opacity=".52"/>
+  </g>
+
+  <!-- Rising glowing embers -->
+  <g>
+    <circle cx="540" cy="236" r="2.6" fill="#b4322a" opacity=".82"/>
+    <circle cx="634" cy="186" r="2.2" fill="#c9a227" opacity=".85"/>
+    <circle cx="586" cy="138" r="2" fill="#b4322a" opacity=".72"/>
+    <circle cx="678" cy="252" r="2.4" fill="#c9a227" opacity=".78"/>
+    <circle cx="496" cy="176" r="1.6" fill="#b4322a" opacity=".65"/>
+  </g>
+</svg>

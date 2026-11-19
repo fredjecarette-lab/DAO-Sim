@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="leftMount" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".68"/>
+      <stop offset=".55" stop-color="#2d2b28" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2d2b28" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="redInk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b4322a" stop-opacity=".12"/>
+      <stop offset=".35" stop-color="#b4322a" stop-opacity=".65"/>
+      <stop offset=".85" stop-color="#b4322a" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#b4322a" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="voidMist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Half-finished ink mountains on left dissolving into dashed sketch lines on right -->
+  <path fill="url(#leftMount)" d="M70 375 L206 154 L334 274 L462 128 L584 288 L584 375 Z"/>
+  <path d="M206 154 L334 274 L462 128 L584 288" fill="none" stroke="#171614" stroke-width="1.6" opacity=".68"/>
+  <path d="M584 288 L694 168 L792 268 L890 186 L970 256" fill="none" stroke="#7a756c" stroke-width="1.4" stroke-dasharray="10 8" opacity=".62"/>
+
+  <!-- Crimson wound in the sky & bold red-ink Correction stroke -->
+  <path d="M396 76 C514 106 692 64 812 106" fill="none" stroke="url(#redInk)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M236 248 C460 226 734 252 996 212" fill="none" stroke="url(#redInk)" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Drifting burned manuscript pages & wet crimson ink drops -->
+  <g fill="#f4f2ec" stroke="#171614" stroke-width="1.2" opacity=".78">
+    <polygon points="326,166 374,148 388,184 340,202"/>
+    <polygon points="782,154 832,140 842,176 792,190"/>
+  </g>
+  <polygon fill="#f4f2ec" opacity=".45" stroke="#7a756c" stroke-width="1.1" stroke-dasharray="5 4" points="932,244 984,230 994,266 942,280"/>
+  <g fill="#b4322a" opacity=".78">
+    <circle cx="622" cy="270" r="2.8"/><circle cx="854" cy="230" r="2.4"/><circle cx="718" cy="242" r="1.8"/>
+  </g>
+  <ellipse cx="600" cy="348" rx="460" ry="38" fill="url(#voidMist)"/>
+</svg>

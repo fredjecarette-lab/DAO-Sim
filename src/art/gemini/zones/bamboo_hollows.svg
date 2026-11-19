@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a756c" stop-opacity=".30"/>
+      <stop offset=".55" stop-color="#7a756c" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#7a756c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22211e" stop-opacity=".46"/>
+      <stop offset=".35" stop-color="#22211e" stop-opacity=".18"/>
+      <stop offset=".78" stop-color="#22211e" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".68"/>
+      <stop offset=".45" stop-color="#171614" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#171614" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stalk" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#3f7d63" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#2e5646" stop-opacity=".68"/>
+      <stop offset=".85" stop-color="#3f7d63" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#3f7d63" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="stalkDark" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#171614" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#1d2b24" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#171614" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="mist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".86"/>
+      <stop offset=".55" stop-color="#f4f2ec" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Distant Cloudpeak terraces veiled in mist -->
+  <path fill="url(#far)" d="M40 310 C150 230 260 155 370 142 C460 132 540 205 630 198 C725 188 810 112 915 126 C1015 140 1095 215 1170 295 L1170 390 L40 390 Z"/>
+
+  <!-- Ruined Cloudpeak burned pavilion silhouette far in the saddle -->
+  <g fill="#22211e" opacity=".32">
+    <path d="M558 178 C584 176 616 176 642 178 L628 164 L572 164 Z"/>
+    <path d="M570 194 L570 178 M594 194 L594 178 M628 194 L628 178" stroke="#22211e" stroke-width="2.2"/>
+    <path d="M546 196 L652 196" stroke="#22211e" stroke-width="2.4" opacity=".6"/>
+  </g>
+
+  <!-- Midground misty ridges with fine cun brushstrokes -->
+  <path fill="url(#peak)" stroke="url(#edge)" stroke-width="1.5" d="M60 390 C130 285 210 195 290 172 C350 156 410 218 470 250 C525 278 585 256 645 270 C720 286 785 205 875 186 C965 168 1065 245 1140 390 Z"/>
+  <g fill="none" stroke="#171614" stroke-linecap="round">
+    <path d="M276 184 C258 216 244 244 232 278" stroke-width="1.3" opacity=".28"/>
+    <path d="M306 186 C322 214 338 236 356 262" stroke-width="1.1" opacity=".22"/>
+    <path d="M866 198 C846 230 832 260 818 294" stroke-width="1.3" opacity=".28"/>
+    <path d="M892 200 C912 228 932 254 952 284" stroke-width="1.1" opacity=".22"/>
+  </g>
+
+  <!-- Milk-white mist pooling in the hollow -->
+  <ellipse cx="600" cy="296" rx="460" ry="54" fill="url(#mist)"/>
+  <ellipse cx="340" cy="316" rx="260" ry="38" fill="url(#mist)"/>
+  <ellipse cx="860" cy="312" rx="260" ry="40" fill="url(#mist)"/>
+
+  <!-- Background pale bamboo stalks fading into mist -->
+  <g stroke="url(#stalk)" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M268 380 C266 280 272 175 282 46" stroke-width="5.5"/>
+    <path d="M332 375 C328 285 322 195 316 88" stroke-width="4.5"/>
+    <path d="M846 378 C852 285 858 188 866 74" stroke-width="5"/>
+    <path d="M902 380 C896 280 888 180 878 52" stroke-width="5.5"/>
+  </g>
+
+  <!-- Foreground bamboo groves flanking left and right (bamboo joints + delicate leaf blades) -->
+  <g stroke="url(#stalkDark)" fill="none" stroke-linecap="round">
+    <path d="M138 395 C144 278 154 162 168 24" stroke-width="9"/>
+    <path d="M198 395 C196 290 190 185 182 38" stroke-width="7"/>
+    <path d="M236 392 C244 300 256 205 266 96" stroke-width="5.5"/>
+    <path d="M1054 395 C1046 278 1036 162 1022 26" stroke-width="9"/>
+    <path d="M994 395 C998 290 1004 185 1012 42" stroke-width="7"/>
+    <path d="M952 392 C944 300 932 205 924 102" stroke-width="5.5"/>
+  </g>
+  <!-- Bamboo node ticks -->
+  <g stroke="#171614" stroke-width="1.8" stroke-linecap="round" opacity=".55">
+    <path d="M144 268 H155 M151 196 H162 M158 122 H169 M188 242 H198 M184 168 H194"/>
+    <path d="M1037 268 H1048 M1030 196 H1041 M1024 122 H1035 M998 242 H1008 M1004 168 H1014"/>
+  </g>
+  <!-- Delicate tapered bamboo leaf silhouettes -->
+  <g fill="#2e5646" opacity=".78">
+    <path d="M161 124 C186 108 214 106 236 116 C210 124 184 128 161 124 Z"/>
+    <path d="M161 124 C190 126 218 136 234 152 C206 146 182 138 161 124 Z"/>
+    <path d="M150 194 C124 176 96 174 74 186 C100 194 126 198 150 194 Z"/>
+    <path d="M192 168 C218 152 248 156 268 172 C240 176 214 176 192 168 Z"/>
+    <path d="M1028 122 C1002 106 974 104 952 114 C978 122 1004 126 1028 122 Z"/>
+    <path d="M1028 122 C998 124 970 134 954 150 C982 144 1006 136 1028 122 Z"/>
+    <path d="M1038 194 C1064 176 1092 174 1114 186 C1088 194 1062 198 1038 194 Z"/>
+    <path d="M1000 168 C974 152 944 156 924 172 C952 176 978 176 1000 168 Z"/>
+  </g>
+  <!-- Subtle gold Qi motes & fox-mist wisps -->
+  <g fill="#b8923a" opacity=".55">
+    <circle cx="520" cy="138" r="1.8"/><circle cx="668" cy="118" r="1.4"/><circle cx="430" cy="164" r="1.5"/><circle cx="764" cy="152" r="1.6"/>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".82"/>
+      <stop offset=".6" stop-color="#22211e" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".7"/>
+      <stop offset=".5" stop-color="#2d2b28" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#2d2b28" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="quartz" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#7a756c" stop-opacity=".18"/>
+      <stop offset=".6" stop-color="#d4cfc4" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="lake" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#171614" stop-opacity=".55"/>
+      <stop offset=".7" stop-color="#2d2b28" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#2d2b28" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cavern ceiling wash & fading stalactite curtains -->
+  <path fill="url(#ceil)" d="M40 24 L1160 24 L1150 154 L1045 104 L975 182 L885 96 L795 162 L715 84 L625 144 L545 86 L455 168 L365 98 L265 178 L165 106 L55 164 Z"/>
+
+  <!-- Subterranean stone pillars & stepped quarry walls fading to floor -->
+  <path fill="url(#pillar)" d="M412 104 L452 104 L444 358 L420 358 Z"/>
+  <path fill="url(#pillar)" d="M748 98 L788 98 L780 358 L756 358 Z"/>
+  <path fill="url(#pillar)" d="M60 390 L60 176 L216 208 L314 282 L440 326 L440 390 Z"/>
+  <path fill="url(#pillar)" d="M1140 390 L1140 168 L984 204 L884 282 L758 326 L758 390 Z"/>
+
+  <!-- Fine rock texture strokes & glittering cold-iron veins -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M126 218 L224 276 M1064 214 L966 276 M430 144 L430 278 M770 138 L770 272" stroke="#171614" stroke-width="1.3" opacity=".35"/>
+    <path d="M168 228 L254 282 M1024 224 L938 280" stroke="#b8923a" stroke-width="1.6" opacity=".52"/>
+  </g>
+
+  <!-- Faceted pale spirit-quartz clusters -->
+  <g fill="url(#quartz)" stroke="#171614" stroke-width="1.4" stroke-linejoin="round">
+    <polygon points="264,264 282,196 308,248 326,214 340,278"/>
+    <polygon points="862,270 882,202 908,248 930,212 946,282"/>
+  </g>
+
+  <!-- Underground black lake & rising frost mist -->
+  <ellipse cx="600" cy="342" rx="240" ry="26" fill="url(#lake)"/>
+  <ellipse cx="600" cy="306" rx="340" ry="34" fill="url(#mist)"/>
+  <!-- Tiny heartstone gold glint in deep hall -->
+  <circle cx="600" cy="238" r="2.6" fill="#c9a227"/>
+  <circle cx="520" cy="186" r="1.4" fill="#c9a227" opacity=".7"/>
+  <circle cx="678" cy="194" r="1.4" fill="#c9a227" opacity=".7"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="invertCity" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".86"/>
+      <stop offset=".55" stop-color="#22211e" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22211e" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ghostLantern" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#c9a227" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#b4322a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#b4322a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Upside-down Citadel spires & hanging pagodas descending from abyss ceiling -->
+  <path fill="url(#invertCity)" d="M70 28 L1130 28 L1085 138 L990 92 L912 192 L834 94 L710 226 L600 108 L490 218 L372 98 L286 184 L208 98 L115 144 Z"/>
+  <!-- Fine upturned eaves of hanging inverted pavilions -->
+  <g fill="#171614" opacity=".68">
+    <path d="M342 184 L424 184 L404 218 L362 218 Z"/>
+    <path d="M664 210 L756 210 L734 248 L686 248 Z"/>
+    <path d="M876 178 L948 178 L930 210 L894 210 Z"/>
+  </g>
+
+  <!-- Gossamer black-silk web filaments draped across galleries -->
+  <g fill="none" stroke="#171614" stroke-linecap="round">
+    <path d="M120 112 C300 202 470 204 650 132 C810 214 960 208 1090 118" stroke-width="1.6" opacity=".46"/>
+    <path d="M210 170 C380 258 570 258 750 186 C870 246 980 240 1055 166" stroke-width="1.2" opacity=".38"/>
+    <path d="M394 218 V276 M710 248 V304 M912 210 V268" stroke-width="1.2" opacity=".45"/>
+  </g>
+
+  <!-- Hanging Dark Market ghost-lanterns -->
+  <g>
+    <circle cx="394" cy="280" r="28" fill="url(#ghostLantern)"/>
+    <circle cx="394" cy="280" r="3.4" fill="#b4322a"/>
+    <circle cx="710" cy="308" r="32" fill="url(#ghostLantern)"/>
+    <circle cx="710" cy="308" r="3.8" fill="#c9a227"/>
+    <circle cx="912" cy="272" r="26" fill="url(#ghostLantern)"/>
+    <circle cx="912" cy="272" r="3" fill="#b4322a"/>
+  </g>
+
+  <!-- Lower gallery walkway fading into mist -->
+  <path fill="url(#bridge)" d="M180 356 C380 318 820 318 1020 356 L1020 390 L180 390 Z"/>
+  <ellipse cx="600" cy="356" rx="420" ry="32" fill="url(#haze)"/>
+</svg>

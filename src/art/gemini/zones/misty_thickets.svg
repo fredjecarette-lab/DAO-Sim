@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a756c" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#7a756c" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#7a756c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1e1c" stop-opacity=".48"/>
+      <stop offset=".42" stop-color="#1e1e1c" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#1e1e1c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".65"/>
+      <stop offset=".45" stop-color="#171614" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#171614" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#171614" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#22211e" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#171614" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="mist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".88"/>
+      <stop offset=".55" stop-color="#f4f2ec" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lanternGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#b4322a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#b4322a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Distant Azure Mist Valley ranges -->
+  <path fill="url(#far)" d="M20 330 C160 210 290 135 430 165 C550 190 650 110 780 128 C910 146 1030 220 1180 320 L1180 395 L20 395 Z"/>
+  <!-- Mid valley slopes & thorn hollows -->
+  <path fill="url(#ridge)" stroke="url(#edge)" stroke-width="1.4" d="M80 390 C190 275 305 215 415 245 C500 268 565 295 620 272 C700 238 800 182 910 218 C1005 250 1085 305 1150 390 Z"/>
+  <!-- Fine cun strokes along valley slopes -->
+  <g fill="none" stroke="#171614" stroke-linecap="round">
+    <path d="M402 246 C382 268 364 294 348 322" stroke-width="1.2" opacity=".25"/>
+    <path d="M894 218 C872 246 854 274 838 304" stroke-width="1.2" opacity=".25"/>
+    <path d="M922 224 C942 250 962 278 980 306" stroke-width="1" opacity=".2"/>
+  </g>
+
+  <!-- Winding road fading softly into valley mist -->
+  <path d="M510 385 C548 338 572 308 594 274 C606 306 628 338 672 385" fill="none" stroke="#f4f2ec" stroke-width="26" stroke-linecap="round" opacity=".52"/>
+
+  <!-- Small weathered roadside shrine & warm vermilion lantern -->
+  <g transform="translate(745,248)">
+    <path d="M12 72 L16 26 L44 26 L48 72 Z" fill="url(#ridge)"/>
+    <path d="M2 28 C16 14 44 14 58 28 L46 31 L14 31 Z" fill="#171614" opacity=".68"/>
+    <circle cx="30" cy="48" r="14" fill="url(#lanternGlow)"/>
+    <circle cx="30" cy="48" r="2.8" fill="#b4322a" opacity=".88"/>
+    <circle cx="30" cy="48" r="1.2" fill="#c9a227"/>
+  </g>
+
+  <!-- Thick rolling valley fog layers -->
+  <ellipse cx="590" cy="285" rx="480" ry="48" fill="url(#mist)"/>
+  <ellipse cx="280" cy="230" rx="230" ry="30" fill="url(#mist)"/>
+  <ellipse cx="920" cy="235" rx="230" ry="30" fill="url(#mist)"/>
+
+  <!-- Ancient gnarled cedars framing foreground -->
+  <g fill="none" stroke="url(#trunk)" stroke-linecap="round">
+    <path d="M194 395 C192 308 212 226 246 138" stroke-width="8.5"/>
+    <path d="M214 236 C178 206 144 196 108 198" stroke-width="4.5"/>
+    <path d="M230 184 C272 158 312 156 352 170" stroke-width="4.2"/>
+    <path d="M1006 395 C1008 308 986 220 950 132" stroke-width="8.5"/>
+    <path d="M984 230 C940 198 898 192 858 202" stroke-width="4.5"/>
+    <path d="M966 178 C1004 156 1044 156 1082 172" stroke-width="4"/>
+  </g>
+  <!-- Layered pine-needle ink clouds (soft watercolor patches + dian dots) -->
+  <g fill="#22211e" opacity=".48">
+    <ellipse cx="248" cy="128" rx="88" ry="22"/><ellipse cx="122" cy="192" rx="64" ry="18"/>
+    <ellipse cx="336" cy="166" rx="66" ry="18"/><ellipse cx="948" cy="124" rx="86" ry="22"/>
+    <ellipse cx="872" cy="196" rx="64" ry="18"/><ellipse cx="1068" cy="168" rx="60" ry="16"/>
+  </g>
+  <g fill="#2e5646" opacity=".32">
+    <ellipse cx="256" cy="134" rx="68" ry="14"/><ellipse cx="942" cy="130" rx="68" ry="14"/>
+  </g>
+</svg>

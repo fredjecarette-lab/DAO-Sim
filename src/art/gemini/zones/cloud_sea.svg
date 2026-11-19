@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="citadel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22211e" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#22211e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jadeIsle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f4c46" stop-opacity=".55"/>
+      <stop offset=".6" stop-color="#4f4c46" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#4f4c46" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="billow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f4f2ec" stop-opacity=".92"/>
+      <stop offset=".55" stop-color="#e5dfd1" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#f4f2ec" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Faint distant Floating Citadel & Verdict Stair chains high in sky -->
+  <g>
+    <path fill="url(#citadel)" d="M466 106 L526 68 L674 68 L734 106 L690 132 L510 132 Z"/>
+    <path fill="#171614" opacity=".42" d="M566 68 L600 38 L634 68 Z"/>
+    <path d="M532 132 L522 204 M668 132 L678 204 M600 132 L600 218" stroke="#b8923a" stroke-width="1.6" stroke-dasharray="6 5" opacity=".68"/>
+  </g>
+
+  <!-- White-jade celestial plinth islands flanking the cloud sea -->
+  <polygon fill="url(#jadeIsle)" stroke="#171614" stroke-width="1.2" opacity=".78" points="210,282 324,264 374,292 246,312"/>
+  <polygon fill="url(#jadeIsle)" stroke="#171614" stroke-width="1.2" opacity=".78" points="826,278 938,260 986,290 858,308"/>
+
+  <!-- Rolling horizontal Sea of Clouds billows (multi-layered radial fades) -->
+  <ellipse cx="260" cy="316" rx="260" ry="64" fill="url(#billow)"/>
+  <ellipse cx="600" cy="304" rx="340" ry="74" fill="url(#billow)"/>
+  <ellipse cx="940" cy="318" rx="260" ry="64" fill="url(#billow)"/>
+  <g fill="none" stroke="#7a756c" stroke-linecap="round" opacity=".38">
+    <path d="M120 326 C240 288 390 318 520 296 C660 274 820 316 970 288 C1030 278 1080 290 1120 304" stroke-width="1.6"/>
+    <path d="M210 352 C370 326 530 350 710 330 C850 314 960 338 1040 326" stroke-width="1.2"/>
+  </g>
+
+  <!-- Gold Verdict Stair ascent line & stardust -->
+  <path d="M558 338 L588 214 M642 338 L612 214" stroke="#b8923a" stroke-width="1.4" opacity=".58"/>
+  <g fill="#b8923a" opacity=".55">
+    <circle cx="430" cy="96" r="1.5"/><circle cx="772" cy="84" r="1.6"/><circle cx="600" cy="24" r="1.8"/>
+  </g>
+</svg>

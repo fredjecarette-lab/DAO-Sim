@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400">
+  <defs>
+    <linearGradient id="mound" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3834" stop-opacity=".46"/>
+      <stop offset=".5" stop-color="#4f4c46" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#4f4c46" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171614" stop-opacity=".6"/>
+      <stop offset=".5" stop-color="#171614" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#171614" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="banner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b4322a" stop-opacity=".72"/>
+      <stop offset=".7" stop-color="#b4322a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#b4322a" stop-opacity=".12"/>
+    </linearGradient>
+    <radialGradient id="ashMist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#e8e3d6" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#e8e3d6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Grey ash burial mounds fading downward into plain -->
+  <path fill="url(#mound)" stroke="url(#edge)" stroke-width="1.4" d="M50 380 C180 250 340 238 485 305 C615 215 765 218 905 302 C1005 248 1085 262 1155 380 Z"/>
+  <path fill="url(#mound)" d="M190 385 C330 295 490 315 620 340 C750 315 910 295 1040 385 Z"/>
+
+  <!-- Half-buried blades, spears & broken war standards (delicate tapered silhouettes) -->
+  <g fill="#171614" opacity=".68">
+    <path d="M254 328 L278 188 L286 190 L262 330 Z"/>
+    <path d="M268 220 L292 225 L290 230 L266 225 Z"/>
+    <path d="M388 326 L360 144 L367 142 L395 324 Z"/>
+    <path d="M568 334 L604 138 L612 140 L576 336 Z"/>
+    <path d="M582 184 L616 190 L614 196 L580 190 Z"/>
+    <path d="M776 326 L746 172 L753 170 L783 324 Z"/>
+    <path d="M918 334 L946 192 L953 194 L925 336 Z"/>
+  </g>
+
+  <!-- Tattered vermilion War-Queen banner whipping in ashen wind -->
+  <path fill="url(#banner)" d="M366 150 C406 156 440 172 478 164 C462 186 452 200 472 218 C436 226 404 224 374 214 Z"/>
+  <path d="M366 150 C406 156 440 172 478 164" fill="none" stroke="#171614" stroke-width="1.2" opacity=".48"/>
+
+  <!-- Drifting battlefield ash mist & faint embers -->
+  <ellipse cx="600" cy="316" rx="460" ry="38" fill="url(#ashMist)"/>
+  <g fill="#4f4c46" opacity=".45">
+    <circle cx="310" cy="118" r="1.4"/><circle cx="496" cy="96" r="1.6"/><circle cx="696" cy="114" r="1.5"/><circle cx="854" cy="104" r="1.3"/>
+  </g>
+  <circle cx="712" cy="138" r="1.8" fill="#b4322a" opacity=".7"/>
+  <circle cx="534" cy="154" r="1.5" fill="#b8923a" opacity=".65"/>
+</svg>

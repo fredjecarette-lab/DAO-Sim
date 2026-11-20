@@ -67,7 +67,7 @@ export const DISCOVERIES: Discovery[] = [
     tone: "vermilion",
     title: "Something has changed",
     quote: "“There's a moment when a bond stops being a question.”",
-    body: "Someone is ready to be closer to you: a first kiss, or for the brothers, a sworn oath over a shared jar. It happens once, the way only they would do it. Find it on their page under Spend the day.",
+    body: "Someone is ready to be closer to you: a kiss she starts herself, or for the brothers, a first shared jar. It happens once, the way only they would do it. Find it on their page under Spend the day.",
     when: (g) => g.companions.some((c) => closenessKinds(g, c).length > 0),
     cta: { label: "Go to them", companion: (g) => g.companions.find((c) => closenessKinds(g, c).length > 0)?.id },
   },

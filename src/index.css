@@ -6,6 +6,16 @@
  * Use the CSS variables directly (var(--paper)) or the Tailwind colour names
  * mapped below (bg-paper, text-ink-2, border-gold, bg-lacquer …).
  * ========================================================================= */
+/* Arrows and chevrons only (→ ← ↑ ↓ › ▸): Spectral draws them below the middle of the line. They come from a
+   tiny bundled subset of Liberation Sans (SIL OFL 1.1, see art/fonts/OFL.txt), which centres them.
+   Every other character still uses Spectral. */
+@font-face {
+  font-family: "Dao Arrows";
+  src: url("./art/fonts/dao-arrows.woff2") format("woff2");
+  font-display: block;
+  unicode-range: U+2039-203A, U+2190-21FF, U+25B6, U+25B8, U+25BA, U+27F5-27FF;
+}
+
 :root {
   --paper: #f2f0ea;
   --paper-2: #f8f7f3;
@@ -25,8 +35,8 @@
   --thread: rgba(168, 133, 58, 0.5);
   --hairline: rgba(30, 30, 40, 0.13);
 
-  --font-heading: "Yuji Syuku", "Shippori Mincho", Georgia, serif;
-  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-heading: "Dao Arrows", "Yuji Syuku", "Shippori Mincho", Georgia, serif;
+  --font-body: "Dao Arrows", "Spectral", Georgia, "Times New Roman", serif;
   --font-seal: "Ma Shan Zheng", "Yuji Syuku", serif;
 
   /* Shell metrics (top bar / bottom nav) used by layout + tutorial spotlight. */

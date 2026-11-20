@@ -1,5 +1,5 @@
 // Living Together (docs/LIVING_TOGETHER.md): spending the day with a companion, closeness that
-// grows (first kiss / first night for the women, a sworn-brother oath for the men), and companions
+// grows (after the bond story's firsts for the women, a shared jar for the men), and companions
 // reacting to big moments in your life. Content lives in src/data/companions/living*.ts.
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
@@ -107,8 +107,10 @@ export function spendTime(state: GameState, id: string, activity: HangoutId, opt
 
 /** Has her bond story reached this milestone (the canonical first kiss / first intimate scene)? */
 export function milestoneDone(c: Companion, kind: "kiss" | "intimate"): boolean {
-  const ms = getCompanionPack(c.id)?.milestones ?? [];
-  const m = ms.find((x) => x.kind === kind);
+  const ms = (getCompanionPack(c.id)?.milestones ?? []).filter((x) => x.kind === kind);
+  // Several bond stories tag a tender, non-romantic milestone "intimate" before the real first
+  // night, so for "intimate" use the fade-to-black one (or the last one tagged so).
+  const m = kind === "intimate" ? ms.find((x) => x.isFadeToBlack) ?? ms[ms.length - 1] : ms[0];
   return !m || Boolean(c.completedMilestones?.includes(m.id));
 }
 

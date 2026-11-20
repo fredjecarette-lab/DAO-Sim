@@ -1,5 +1,5 @@
 // Living Together on a companion's page: spend the day on an activity, and closeness that grows
-// (first kiss / nights for the women, a sworn-brother jar for the men). Scenes open in a sheet;
+// (kisses and nights for the women, a shared jar for the men). Scenes open in a sheet;
 // the choice applies when you close it, so their answer stays on screen.
 
 import React, { useState } from "react";
@@ -132,7 +132,7 @@ export const LivingPanel: React.FC<{
             <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">{court.intimacyGateReason}</p>
           )}
           {c.gender === "male" && kinds.length === 0 && (
-            <p className="text-[11.5px] leading-relaxed text-ink-3">Sworn brothers are made over time: 50 Brotherhood and 40 Trust.</p>
+            <p className="text-[11.5px] leading-relaxed text-ink-3">A shared jar comes with time: 50 Brotherhood and 40 Trust.</p>
           )}
         </div>
       )}

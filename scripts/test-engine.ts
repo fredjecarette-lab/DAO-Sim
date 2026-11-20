@@ -282,6 +282,17 @@ test("the social clock runs on real time: whispers, messages and conversations a
   assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
 });
 
+test("nothing stacks: an old save with a pile of unread scenes and rumours keeps only the newest", () => {
+  const base = JSON.parse(JSON.stringify(defaultState())) as GameState;
+  const ev = (n: number, resolved = false) => ({ id: `e${n}`, title: `Scene ${n}`, summary: `s${n}`, resolved }) as unknown as SectPulseEvent;
+  base.livingEvents = [ev(5), ev(4), ev(3), ev(2, true), ev(1, true)];
+  base.pendingDispatches = [{ id: "d1" }, { id: "d2" }, { id: "d3" }] as unknown as GameState["pendingDispatches"];
+  const s = normalizeState(base);
+  assert.deepEqual(s.livingEvents.filter((e) => !e.resolved).map((e) => e.id), ["e5"]);
+  assert.equal(s.livingEvents.filter((e) => e.resolved).length, 2, "answered scenes stay in the history");
+  assert.deepEqual(s.pendingDispatches.map((d) => d.id), ["d3"]);
+});
+
 // ----------------------------------------------------------------------------- re-forging
 test("re-forging raises rarity step by step, costs what it says, and re-rolls bonus stats", () => {
   const recipe = GEAR_LINE_RECIPES.find((r) => r.line === 3 && r.slot === "armor")!;

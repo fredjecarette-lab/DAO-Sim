@@ -13,7 +13,8 @@ export const SOCIAL_PACING = {
   /** Messages companions send you each real day, at least this far apart. */
   messagesPerDay: 3,
   minMessageGapMs: 2 * 3600 * 1000,
-  /** Mending a strained bond: the daily limits reset each real day. */
+  /** Story rumours that arrive on their own each real day (seeking one yourself is always allowed). */
+  rumorsPerDay: 2,
 };
 
 /** Local calendar day, e.g. "2026-11-20". */
@@ -27,6 +28,7 @@ export interface SocialDay {
   whispers: number;
   observed: number;
   messages: number;
+  rumors?: number;
   lastMessageAt?: number;
 }
 
@@ -43,18 +45,23 @@ export function canAutoWhisper(state: GameState, now = Date.now()) {
 export function canObserve(state: GameState, now = Date.now()) {
   return socialToday(state, now).observed < SOCIAL_PACING.observedWhispersPerDay;
 }
+export function canRumor(state: GameState, now = Date.now()) {
+  return (socialToday(state, now).rumors ?? 0) < SOCIAL_PACING.rumorsPerDay;
+}
 export function canMessage(state: GameState, now = Date.now()) {
   const t = socialToday(state, now);
   return t.messages < SOCIAL_PACING.messagesPerDay && (!t.lastMessageAt || now - t.lastMessageAt >= SOCIAL_PACING.minMessageGapMs);
 }
 
-export function countSocial(state: GameState, kind: "whisper" | "observed" | "message", now = Date.now()): GameState {
+export function countSocial(state: GameState, kind: "whisper" | "observed" | "message" | "rumor", now = Date.now()): GameState {
   const t = socialToday(state, now);
   const next: SocialDay =
     kind === "whisper"
       ? { ...t, whispers: t.whispers + 1 }
       : kind === "observed"
       ? { ...t, observed: t.observed + 1 }
+      : kind === "rumor"
+      ? { ...t, rumors: (t.rumors ?? 0) + 1 }
       : { ...t, messages: t.messages + 1, lastMessageAt: now };
   return { ...state, socialDay: next };
 }

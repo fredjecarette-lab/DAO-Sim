@@ -2272,9 +2272,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0,
     storyBeatIndex:
       typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0,
-    pendingDispatches: Array.isArray(parsed.pendingDispatches)
-      ? parsed.pendingDispatches
-      : [],
+    // One waiting rumour at most (the newest); the others come back later as usual.
+    pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-1) : [],
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)
       ? parsed.seenDispatchIds
       : [],
@@ -2351,10 +2350,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     chatHistory: mergedChat,
     gathering: parsed.gathering ?? null,
     // Drop repeated courtyard scenes left over from older versions (same scene, same pair).
+    // Drop repeated courtyard scenes left over from older versions, and keep only the newest
+    // unanswered one (nothing stacks up while you're away).
     livingEvents: Array.isArray(parsed.livingEvents)
-      ? parsed.livingEvents.filter(
-          (e, i, all) => all.findIndex((x) => x.title === e.title && x.summary === e.summary) === i
-        )
+      ? parsed.livingEvents
+          .filter((e, i, all) => all.findIndex((x) => x.title === e.title && x.summary === e.summary) === i)
+          .filter((e, i, all) => e.resolved || all.findIndex((x) => !x.resolved) === i)
       : [],
     storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),

@@ -1679,7 +1679,7 @@ export function generateSectPulseEvent(
   const now = Date.now();
   const recentKeys = new Set(recent.slice(0, 10).map((e) => e.sceneKey ?? `gen_${e.title}`));
   const lastKinds = recent.slice(0, 2).map((e) => templateName(e.title));
-  for (let attempt = 0; attempt < 16; attempt++) {
+  for (let attempt = 0; attempt < 40; attempt++) {
     const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, sceneLog);
     if (!ev) return null;
     const key = ev.sceneKey ?? `gen_${ev.title}`;

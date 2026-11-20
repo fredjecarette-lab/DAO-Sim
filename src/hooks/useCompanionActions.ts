@@ -116,6 +116,8 @@ export function useCompanionActions(
     setGame((prev) => {
       // Observing finds a few more scenes a day; after that the courtyard has settled.
       if (!canObserve(prev)) return prev;
+      // Nothing stacks: answer the waiting scene first.
+      if (prev.livingEvents.some((e) => !e.resolved)) return prev;
       const ev = generateSectPulseEvent(
         prev.companions,
         prev.day,

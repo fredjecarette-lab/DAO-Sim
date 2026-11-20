@@ -1216,7 +1216,7 @@ export interface GameState {
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
   /** Real-day counters for court whispers and companion messages (see src/game/socialClock.ts). */
-  socialDay?: { date: string; whispers: number; observed: number; messages: number; lastMessageAt?: number };
+  socialDay?: { date: string; whispers: number; observed: number; messages: number; rumors?: number; lastMessageAt?: number };
   /** Recently seen random events (Seek Fate, Spirit Walk…), so they don't come back too soon. */
   recentEventIds?: string[];
   /** First-time feature cards already shown, and when the last one was. */

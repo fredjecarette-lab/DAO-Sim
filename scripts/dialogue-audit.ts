@@ -179,7 +179,7 @@ async function main() {
     // shared: same normalised sentence for many companions
     const groups = new Map<string, Set<string>>();
     for (const x of xs) if (x.who) groups.set(normalise(x.text), (groups.get(normalise(x.text)) ?? new Set()).add(x.who));
-    const shared = [...groups.entries()].filter(([, w]) => w.size >= 4).sort((a, b) => b[1].size - a[1].size);
+    const shared = [...groups.entries()].filter(([, w]) => w.size >= 5).sort((a, b) => b[1].size - a[1].size);
     // jank
     const jank: string[] = [];
     for (const x of new Set(xs.map((x) => x.text))) {

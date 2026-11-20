@@ -35,18 +35,19 @@ const PAIR_TONE: Record<string, string> = {
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
   // If Observe finds nothing new, say so instead of silently doing nothing.
-  const [quiet, setQuiet] = useState(false);
+  const [quiet, setQuiet] = useState<false | "quiet" | "waiting">(false);
   const pending = useRef<string | null>(null);
   // A new scene arrived: not quiet.
   useEffect(() => {
     if (pending.current !== null && (events[0]?.id ?? "") !== pending.current) pending.current = null;
   }, [events]);
   const observe = () => {
+    if (waiting > 0) return setQuiet("waiting");
     setQuiet(false);
     pending.current = events[0]?.id ?? "";
     onGenerate();
     window.setTimeout(() => {
-      if (pending.current !== null) setQuiet(true);
+      if (pending.current !== null) setQuiet("quiet");
       pending.current = null;
     }, 400);
   };
@@ -64,8 +65,9 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         />
         {quiet && (
           <p className="mb-3 rounded-md bg-paper-4 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-3">
-            Everyone is busy with their own lives right now. Come back later; new moments come with new days, new
-            companions and closer bonds.
+            {quiet === "waiting"
+              ? "A scene is still waiting for you below. Answer it first; the courtyard will move on after."
+              : "Everyone is busy with their own lives right now. Come back later; new moments come with new days, new companions and closer bonds."}
           </p>
         )}
         {events.length === 0 ? (

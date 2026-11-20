@@ -23,7 +23,7 @@ import { CompanionsView, CompSubTab, RosterFilter } from "./components/Companion
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
-import { canAutoWhisper, canMessage, canRumor, countSocial } from "./game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial } from "./game/socialClock";
 import { encounterFits } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
@@ -473,7 +473,7 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
-        if (unresolved > 0) return prev;
+        if (unresolved >= SOCIAL_PACING.maxWaitingWhispers) return prev;
         const now = Date.now();
         // A couple of court whispers per real day, a few hours apart (see socialClock).
         if (!canAutoWhisper(prev, now)) return prev;
@@ -503,8 +503,7 @@ export default function App() {
     const id = window.setInterval(() => {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
-        // Nothing stacks: no new message while one is still unread.
-        if ((prev.unreadCompanionIds?.length ?? 0) >= 1) return prev;
+        // One unread per companion (the generator skips anyone who already has one).
         const now = Date.now();
         // A few messages per real day, hours apart (see socialClock).
         if (!canMessage(prev, now)) return prev;
@@ -552,7 +551,7 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         // One waiting at a time, a couple a day (see socialClock).
-        if ((prev.pendingDispatches?.length ?? 0) >= 1) return prev;
+        if ((prev.pendingDispatches?.length ?? 0) >= SOCIAL_PACING.maxWaitingRumors) return prev;
         if (!canRumor(prev)) return prev;
         const ev = pickEligibleDispatch(prev);
         if (!ev) return prev;
@@ -988,7 +987,7 @@ export default function App() {
             `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+2 Dao Insight).`
           ),
         };
-        if ((nextState.pendingDispatches?.length ?? 0) === 0) {
+        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
           const ev = pickEligibleDispatch(nextState);
           if (ev) {
             nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
@@ -1947,7 +1946,7 @@ export default function App() {
         ),
       };
 
-      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) === 0) {
+      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];

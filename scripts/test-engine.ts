@@ -282,15 +282,26 @@ test("the social clock runs on real time: whispers, messages and conversations a
   assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
 });
 
-test("nothing stacks: an old save with a pile of unread scenes and rumours keeps only the newest", () => {
+test("one waiting slot per companion: old saves trimmed, busy companions skipped", () => {
   const base = JSON.parse(JSON.stringify(defaultState())) as GameState;
-  const ev = (n: number, resolved = false) => ({ id: `e${n}`, title: `Scene ${n}`, summary: `s${n}`, resolved }) as unknown as SectPulseEvent;
-  base.livingEvents = [ev(5), ev(4), ev(3), ev(2, true), ev(1, true)];
+  const ev = (n: number, a: string, b: string, resolved = false) =>
+    ({ id: `e${n}`, title: `Scene ${n}`, summary: `s${n}`, actorId: a, targetId: b, resolved }) as unknown as SectPulseEvent;
+  // Newest first: e6 and e5 share Lin Yue, so e5 goes; e4, e3 fit; e2 would be a 4th waiting.
+  base.livingEvents = [ev(6, "linyue", "sutang"), ev(5, "linyue", "waner"), ev(4, "qingxue", "shenlian"), ev(3, "ruoxi", "mingyue"), ev(2, "yunxi", "huaqian"), ev(1, "a", "b", true)];
   base.pendingDispatches = [{ id: "d1" }, { id: "d2" }, { id: "d3" }] as unknown as GameState["pendingDispatches"];
   const s = normalizeState(base);
-  assert.deepEqual(s.livingEvents.filter((e) => !e.resolved).map((e) => e.id), ["e5"]);
-  assert.equal(s.livingEvents.filter((e) => e.resolved).length, 2, "answered scenes stay in the history");
-  assert.deepEqual(s.pendingDispatches.map((d) => d.id), ["d3"]);
+  assert.deepEqual(s.livingEvents.filter((e) => !e.resolved).map((e) => e.id), ["e6", "e4", "e3"]);
+  assert.equal(s.livingEvents.filter((e) => e.resolved).length, 1, "answered scenes stay in the history");
+  assert.deepEqual(s.pendingDispatches.map((d) => d.id), ["d2", "d3"]);
+  // A companion already in a waiting scene never appears in a new one.
+  const ids = ["linyue", "sutang", "waner", "qingxue"];
+  const comps = fresh().companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection: 60, trust: 50 } : { ...c, recruited: false, staysInDomain: false }));
+  const waiting = [ev(9, "linyue", "sutang")];
+  for (let i = 0; i < 20; i++) {
+    const e = generateSectPulseEvent(comps, 3, null, 3, [], {}, waiting);
+    if (!e) continue;
+    assert.ok(!["linyue", "sutang"].includes(e.actorId) && !["linyue", "sutang"].includes(e.targetId), `busy companion in "${e.title}"`);
+  }
 });
 
 // ----------------------------------------------------------------------------- re-forging

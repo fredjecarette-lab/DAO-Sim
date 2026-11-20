@@ -4,6 +4,7 @@ import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../.
 import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, PulseEventView } from "./shared";
 import { PairArcsPanel } from "./PairArcsPanel";
+import { SOCIAL_PACING } from "../../game/socialClock";
 
 export interface CourtPair {
   a: Companion;
@@ -42,7 +43,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
     if (pending.current !== null && (events[0]?.id ?? "") !== pending.current) pending.current = null;
   }, [events]);
   const observe = () => {
-    if (waiting > 0) return setQuiet("waiting");
+    if (waiting >= SOCIAL_PACING.maxWaitingWhispers) return setQuiet("waiting");
     setQuiet(false);
     pending.current = events[0]?.id ?? "";
     onGenerate();
@@ -66,7 +67,7 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
         {quiet && (
           <p className="mb-3 rounded-md bg-paper-4 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-3">
             {quiet === "waiting"
-              ? "A scene is still waiting for you below. Answer it first; the courtyard will move on after."
+              ? "Several scenes are already waiting for you below. Answer one, and the courtyard will move on."
               : "Everyone is busy with their own lives right now. Come back later; new moments come with new days, new companions and closer bonds."}
           </p>
         )}

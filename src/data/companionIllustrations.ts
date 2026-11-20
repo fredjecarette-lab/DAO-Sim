@@ -988,14 +988,15 @@ export function resolveConversationMoodIllustration(
   let poseIndex = 0;
   let moodReason = "Morning Courtyard";
 
-  if (
-    c.gender === "female" &&
-    (isFade ||
-      effectiveTone === "intimate" ||
-      effectiveTone === "sultry" ||
-      ctx.beatTheme === "covenant" ||
-      INTIMATE_CUES.test(combinedText))
-  ) {
+  // The sensual art (pose 4) only for intimacy the player chose: an intimate/sultry reply, a
+  // fade to black or a covenant scene. Romantic-sounding words alone get the tender evening art.
+  const chosenIntimacy =
+    isFade || effectiveTone === "intimate" || effectiveTone === "sultry" || ctx.beatTheme === "covenant";
+  if (c.gender === "female" && !chosenIntimacy && INTIMATE_CUES.test(combinedText) && midBond) {
+    targetMood = "pavilion";
+    poseIndex = 3;
+    moodReason = "Warming Evening Glow";
+  } else if (c.gender === "female" && chosenIntimacy) {
     if (effectiveTone === "sultry") {
       targetMood = "candlelight";
       poseIndex = 4;
@@ -1064,9 +1065,9 @@ export function resolveConversationMoodIllustration(
     }
   } else {
     if (c.gender === "female" && c.affection >= 75 && c.trust >= 65) {
-      targetMood = "candlelight";
-      poseIndex = 4;
-      moodReason = "Candlelit Devotion";
+      targetMood = "pavilion";
+      poseIndex = 3;
+      moodReason = "Tender Devotion";
     } else if (highBond || (c.affection >= 50 && c.trust >= 40)) {
       targetMood = "pavilion";
       poseIndex = 3;
@@ -1091,16 +1092,18 @@ export function resolveConversationMoodIllustration(
   const companionTurns = messages.filter((m) => m.role === "companion").length;
 
   // Determine how far up the pose ladder this companion's bond & moment unlock
+  // The last pose of a full set (5 poses) is the sensual one: only for intimacy the player chose.
+  const sensualPose = poseCount >= 5 ? poseCount - 1 : -1;
+  const everydayMax = sensualPose >= 0 ? sensualPose - 1 : poseCount - 1;
   const maxStage =
     c.gender === "female"
-      ? isFade ||
-        effectiveTone === "intimate" ||
-        effectiveTone === "sultry" ||
-        (c.affection >= 55 && c.trust >= 45)
+      ? chosenIntimacy
         ? poseCount - 1
+        : c.affection >= 55 && c.trust >= 45
+        ? everydayMax
         : c.affection >= 35 && c.trust >= 25
-        ? Math.min(poseCount - 1, poseCount >= 4 ? 3 : 1)
-        : Math.min(poseCount - 1, 1)
+        ? Math.min(everydayMax, poseCount >= 4 ? 3 : 1)
+        : Math.min(everydayMax, 1)
       : poseCount - 1;
 
   // Loop smoothly across unlocked poses across conversation turns while escalating spiciness for females

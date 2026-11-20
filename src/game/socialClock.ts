@@ -11,8 +11,12 @@ export const SOCIAL_PACING = {
   /** …and how many more the player can find by tapping Observe. */
   observedWhispersPerDay: 3,
   /** Messages companions send you each real day, at least this far apart. */
-  messagesPerDay: 3,
-  minMessageGapMs: 2 * 3600 * 1000,
+  messagesPerDay: 4,
+  minMessageGapMs: 90 * 60 * 1000,
+  /** At most this many court whispers waiting at once (never two with the same companion). */
+  maxWaitingWhispers: 3,
+  /** At most this many story rumours waiting at once (always different storylines). */
+  maxWaitingRumors: 2,
   /** Story rumours that arrive on their own each real day (seeking one yourself is always allowed). */
   rumorsPerDay: 2,
 };

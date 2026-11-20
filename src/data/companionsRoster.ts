@@ -1678,12 +1678,15 @@ export function generateSectPulseEvent(
 ): SectPulseEvent | null {
   const now = Date.now();
   const recentKeys = new Set(recent.slice(0, 10).map((e) => e.sceneKey ?? `gen_${e.title}`));
+  // One waiting scene per companion: nobody already in an unanswered scene appears in a new one.
+  const busy = new Set(recent.filter((e) => !e.resolved).flatMap((e) => [e.actorId, e.targetId]));
   const lastKinds = recent.slice(0, 2).map((e) => templateName(e.title));
   for (let attempt = 0; attempt < 40; attempt++) {
     const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, sceneLog);
     if (!ev) return null;
     const key = ev.sceneKey ?? `gen_${ev.title}`;
     if (recentKeys.has(key)) continue;
+    if (busy.has(ev.actorId) || busy.has(ev.targetId)) continue;
     if (!ev.sceneKey) {
       const seen = sceneLog?.[key];
       if (seen && now - seen.last < PULSE_TEMPLATE_REST_MS) continue;

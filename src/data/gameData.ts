@@ -2272,8 +2272,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0,
     storyBeatIndex:
       typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0,
-    // One waiting rumour at most (the newest); the others come back later as usual.
-    pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-1) : [],
+    // At most two waiting rumours (the newest); the others come back later as usual.
+    pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-2) : [],
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)
       ? parsed.seenDispatchIds
       : [],
@@ -2355,7 +2355,13 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     livingEvents: Array.isArray(parsed.livingEvents)
       ? parsed.livingEvents
           .filter((e, i, all) => all.findIndex((x) => x.title === e.title && x.summary === e.summary) === i)
-          .filter((e, i, all) => e.resolved || all.findIndex((x) => !x.resolved) === i)
+          .reduce<typeof parsed.livingEvents>((kept, e) => {
+            if (e.resolved) return [...kept, e];
+            // Newest first: keep up to 3 waiting scenes, never two with the same companion.
+            const waiting = kept.filter((x) => !x.resolved);
+            const busy = new Set(waiting.flatMap((x) => [x.actorId, x.targetId]));
+            return waiting.length < 3 && !busy.has(e.actorId) && !busy.has(e.targetId) ? [...kept, e] : kept;
+          }, [])
       : [],
     storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),

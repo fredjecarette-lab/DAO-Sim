@@ -5,7 +5,7 @@ import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsigh
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { remember } from "../game/freshPick";
-import { canAutoWhisper, canRumor, countSocial } from "../game/socialClock";
+import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
 import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
@@ -245,7 +245,7 @@ export function useCultivationActions(
           "Dawn breaks over the mountain peak. Fresh rotating daily mandates & morning chronicles issued."
         ),
       };
-      if ((nextState.pendingDispatches?.length ?? 0) === 0 && canRumor(nextState)) {
+      if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
@@ -253,7 +253,7 @@ export function useCultivationActions(
         }
       }
       if (
-        nextState.livingEvents.filter((e) => !e.resolved).length === 0 &&
+        nextState.livingEvents.filter((e) => !e.resolved).length < SOCIAL_PACING.maxWaitingWhispers &&
         canAutoWhisper(nextState) &&
         (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 3 * 3600_000)
       ) {

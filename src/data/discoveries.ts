@@ -8,6 +8,7 @@ import { CHOICE_CONSEQUENCES } from "./consequences/choices";
 import { PAIR_ARCS } from "./companions";
 import { ZONES } from "./martial/zones";
 import { MARTIAL_TUNING } from "./martial/tuning";
+import { canSpendTime, closenessKinds } from "../game/livingTogether";
 
 export interface Discovery {
   id: string;
@@ -49,6 +50,26 @@ export const DISCOVERIES: Discovery[] = [
     body: "Someone was hurt by a choice you made. It can always be mended: over a few days, give gifts (ones they love count more), talk every day and bring them to a Pavilion gathering. When the bar on their page is full, make amends.",
     when: (g) => g.companions.some((c) => c.strained),
     cta: { label: "Go to them", companion: (g) => g.companions.find((c) => c.strained)?.id },
+  },
+  {
+    id: "spendtime",
+    glyph: "伴",
+    tone: "jade",
+    title: "Spend the day together",
+    quote: "“Not every hour has to be cultivation. Some of them can just be ours.”",
+    body: "On a companion's page, invite them to tea, sparring, an herb walk, cooking, stargazing or the valley market: one activity each a day. Everyone loves different things, and their page remembers what you've learned.",
+    when: (g) => g.companions.some((c) => canSpendTime(c)),
+    cta: { label: "Go to them", companion: (g) => g.companions.find((c) => canSpendTime(c))?.id },
+  },
+  {
+    id: "closeness",
+    glyph: "緣",
+    tone: "vermilion",
+    title: "Something has changed",
+    quote: "“There's a moment when a bond stops being a question.”",
+    body: "Someone is ready to be closer to you: a first kiss, or for the brothers, a sworn oath over a shared jar. It happens once, the way only they would do it. Find it on their page under Spend the day.",
+    when: (g) => g.companions.some((c) => closenessKinds(g, c).length > 0),
+    cta: { label: "Go to them", companion: (g) => g.companions.find((c) => closenessKinds(g, c).length > 0)?.id },
   },
   {
     id: "meridians",

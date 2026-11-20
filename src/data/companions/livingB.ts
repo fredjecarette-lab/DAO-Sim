@@ -234,31 +234,31 @@ const QINGCHENG: LivingTogetherPack = {
     ),
   ],
   firstKiss: c(
-    "An Offer She Can't Calculate",
-    "*Her lantern wing, past the third watch. Qingcheng has been pricing a stack of reports aloud, and stops mid-sentence with the brush lifted.* “I have priced everything in this room, Sect Master. The lamp, the ink, the man who sold me the ink.” *She turns her ledger toward you: a single column, every figure struck through.* “I have been trying to price you for a month, and every number is wrong. So. Make me an offer I can't calculate.”",
+    "No Terms, in Open Council",
+    "*Morning council in the Shadow Hall, every steward and informant on the mountain present, and Qingcheng in the middle of a report on grain prices.* *She stops mid-figure, sets down her ledger, and walks the length of the hall to your seat.* “The night we discussed terms, my lord, I set a price and you overpaid on purpose.” *She lifts your chin with two fingers before the whole council.* “This one is free. No terms, no price, no receipt. Let them enter it in the minutes.”",
     [
       o(
         "noble",
         "Tell her some things should never carry a price",
-        "Then stop. Some things aren't for sale, and you know that better than anyone.",
-        "*She sets the brush down very carefully.* “The last man who told me that was selling me.” *She rises, rounds the desk and takes your face in both hands.* “You're the first who meant it.” *Her kiss is slow and certain, as if rehearsed, and then, at the very end, not certain at all.*",
-        "He refused to name a price. I've never been so sure of a man's value.",
+        "Free suits you. Some things should never carry a price, and you know that better than anyone.",
+        "*Her smile is slow and dangerous.* “The last man who told me that was selling me. You're the one who meant it.” *She kisses you slowly and certainly, in front of every steward in the hall, and only at the very end not certain at all.* *Then she turns back to the council.* “Grain prices. Where was I.”",
+        "I gave something away for nothing in front of witnesses. Every ledger I ever kept would call it madness. It was the best trade I've ever made.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Write one word at the bottom of her column",
-        "*You take her brush and write a single character at the foot of the column: 'Yours'.* That's my offer.",
-        "*She reads it, then reads it again, as if checking for forgery.* “Unquantified. Unsecured. Terrible terms.” *She pulls you across the desk by your collar and kisses you over the ledger, spilling the ink.* “...Accepted. Don't you dare ask for a receipt.”",
-        "One word in a column of numbers, and every figure above it stopped mattering.",
+        "Ask how the clerk should minute it",
+        "And how shall the clerk minute it? Gift, or debt?",
+        "*She laughs, low and delighted, while the whole hall holds its breath.* “Neither. Write 'settled'.” *She pulls you up by your collar and kisses you over the council table, scattering the grain reports.* “...Settled,” *she repeats, for the clerk's benefit.* *The clerk writes it down with shaking hands.*",
+        "Settled. One word in the minutes, and every steward on the mountain knows exactly whose I am. And whose he is.",
         { affection: 4, awe: 2 }
       ),
       o(
         "intimate",
-        "Close the ledger and kiss her before she can count",
-        "*You close the ledger gently, lean across the desk and kiss her before she can finish the sentence.*",
-        "*For one heartbeat she is entirely still, a woman auditing a sensation.* *Then her hand slides to the back of your neck and she kisses you back as if collecting years of interest.* “...You didn't make an offer,” *she breathes.* “You took the deal off the table. Do that again.”",
-        "No terms, no price, no countersignature. I'll be calculating that kiss for the rest of my life.",
+        "Rise and meet her halfway down the hall",
+        "*You rise from your seat and meet her halfway down the hall.*",
+        "*For one heartbeat she is entirely still, a woman auditing a sensation in public.* *Then her hand slides to the back of your neck and she kisses you as if collecting years of interest, in full view of the council.* “...You came to meet me,” *she breathes.* “Unpaid. Write that in the minutes too.”",
+        "No terms, no price, no countersignature, and forty witnesses. I'll be calculating that kiss for the rest of my life.",
         { affection: 4, trust: 2 }
       ),
     ]
@@ -281,31 +281,31 @@ const QINGCHENG: LivingTogetherPack = {
     ),
   ],
   firstNight: c(
-    "The Key She Never Gave",
-    "*Qingcheng meets you at the door of her bedchamber with a small iron key on a red cord, and does not open the door.* “Seventeen years, my lord, and I have never given anyone a key. Things that are given can't be taken back. I know; I was given away once.” *She presses the key into your palm and closes your fingers over it, one by one.* “So I'm not giving you myself. I'm giving you the door. What you do with it is your side of the contract.”",
+    "Clause Four",
+    "*Near midnight Qingcheng sets a single fresh page on your pillow, sealed in red wax, and stands back with her arms folded while you read.* *'Clause four: the party of the second part does not leave before morning. The council may wonder. The council may wait.'* “That night, my lord, I sent you off to your council at dawn so they'd wonder why you were late.” *Her voice is lighter than her eyes.* “I've revised. I'd like to wake and find you still here. Sign, or counter.”",
     [
       o(
         "noble",
-        "Put the key back in her hand so she opens it herself",
-        "*You fold the key back into her hand.* Then you open it. I'll only ever walk through doors you choose.",
-        "*She looks at the key, then at you, and something in her face comes unlocked first.* “Every clause you write is better than mine.” *She opens the door herself, draws you through by the sash and turns the lock behind you.* *The last thing you hear before the lamp goes out is her hairpins, one by one, falling onto the ledger.*",
-        "I opened the door with my own hand. I'll remember that longer than anything that came after.",
+        "Sign it without changing a word",
+        "*You take her brush and sign beneath clause four without changing a word.*",
+        "*She reads your signature twice, as if checking for forgery, and something in her face comes unlocked.* “No counter. No amendment.” *She draws you down by the sash and pinches out the lamp herself.* *At dawn the council bell rings, and rings again, and she only pulls the quilt higher.*",
+        "He signed without reading the fine print twice. He's the only man alive I'd let do that.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Unlock it and bow her through like an honoured guest",
-        "*You unlock the door and bow her through her own doorway.* After you, Lady Gu.",
-        "*She laughs, low and surprised, and sweeps past you like an empress entering a throne room.* “A guest in my own room. The terms are getting very creative.” *At the bed she turns, unclasps her collar and crooks one finger.* “Now come and sign.” *The red silk curtains fall closed behind you.*",
-        "He made me a guest in my own life, and somehow it felt like a coronation.",
-        { affection: 4, awe: 2 }
+        "Counter: breakfast to be served in bed",
+        "*You add a line beneath hers, 'breakfast to be served in bed', and sign.*",
+        "*She laughs, low and surprised.* “Amendments, at this hour. Shameless.” *She initials it with a flourish.* “Accepted. You'll pour.” *She unclasps her collar and crooks one finger, and the red silk curtains fall closed behind you.*",
+        "He negotiated breakfast. I've signed treaties with less charm. I've never signed one I wanted so badly to keep.",
+        { affection: 4, awe: 1 }
       ),
       o(
         "intimate",
-        "Turn the key and carry her across the threshold",
-        "*You turn the key, sweep her up and carry her across the threshold.*",
-        "*For once Gu Qingcheng has no counter-offer.* *Her arms go around your neck; her lips find your jaw, your ear, and stay there.* “No terms tonight,” *she whispers.* “Not one.” *The door swings shut on its own weight, and the lamp, very conveniently, gutters out.*",
-        "Seventeen years of locked doors, and I let him carry me through one. No ledger will ever hold this.",
+        "Set the page aside unsigned and kiss her",
+        "*You set the page aside unsigned, draw her down beside you, and kiss her.*",
+        "*For once Gu Qingcheng has no counter-offer.* *Her arms go around your neck; her lips find your jaw and stay there.* “Unsigned,” *she whispers.* “I'll take that as a yes in person, and hold you to every hour until morning.” *The lamp, very conveniently, gutters out.*",
+        "No signature, and I've never been surer of a contract. He'll be here at dawn. I know it the way I know a ledger balances.",
         { affection: 4, trust: 2 }
       ),
     ]
@@ -541,31 +541,31 @@ const SUTANG: LivingTogetherPack = {
     ),
   ],
   firstKiss: c(
-    "Five Coppers on the Counter",
-    "*The gate kitchen after closing. Su Tang has been talking for an hour about absolutely nothing, and then, mid-sentence, she stops.* *She sets five coppers in a neat row on the counter between you, one at a time.* “That's five cups. Most I've ever paid for anything.” *Short. Flat. Her hands are shaking.* “I'm buying something. Don't move. If you move I'll lose my nerve and start talking again, and you know how long that takes.”",
+    "Given Away for Nothing",
+    "*Midmorning at the tea station, and half the outer court is crowded round her counter for the day's gossip.* *Su Tang pours the last cup, sets down the pot and climbs onto her stool.* “Big news, everyone. Biggest of the year. I've got a secret I swore I'd never sell.” *She hops down, marches round the counter and grabs your collar in front of all of them.* “I'm still not selling it. I'm giving it away. Free, to everyone, just this once.”",
     [
       o(
         "noble",
-        "Stay perfectly still and let her choose",
-        "*You stay exactly where you are.* I'm not moving.",
-        "*She climbs onto the flour crate to reach, takes a breath, and kisses you, quick and fierce and a little crooked.* *Then she stays there, forehead against yours.* “There. Bought it. It's mine.” *Very small:* “Nobody else gets to sell that one. Not ever.”",
-        "Twenty years of selling secrets and I finally bought one. Best five cups I ever spent.",
+        "Stand still and let her make her announcement",
+        "*You stand perfectly still in the middle of the crowd and let her.*",
+        "*She climbs onto the flour crate to reach and kisses you, in broad daylight, in front of every gossip on the mountain.* *The outer court erupts.* *She turns round, flaming to the ears, hands on her hips.* “There. Now it's everyone's. Nobody can sell it, because everybody's got it.”",
+        "Best trick I ever played. You can't sell a secret the whole mountain saw. It's mine forever now.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Push the coins back: this one's on the house",
-        "*You slide the five coppers back across the counter.* Put those away. This one's on the house.",
-        "*She stares at the coins, then at you, outraged.* “On the house? You can't—that's not how—” *She gives up arguing and kisses you instead, hard enough to knock the ladle off its hook.* “Fine,” *she breathes.* “But I'm paying for the next one. I keep accounts.”",
-        "He refused my money. Nobody refuses my money. I'll have to kiss him forty more times to feel square.",
+        "Ask what she would have charged for it",
+        "Out of interest, what would you have charged for it?",
+        "*She thinks about it, honestly thinks, with the crowd hanging on every word.* “Everything,” *she says.* “Every copper on the mountain.” *Then she kisses you, hard enough to knock a cup off the counter.* “Lucky for you, it's a free day.”",
+        "Twenty years of keeping accounts, and I just gave away the most valuable thing I own in front of everybody. Worth it.",
         { affection: 4, awe: 1 }
       ),
       o(
         "intimate",
-        "Close the distance before she can finish",
-        "*You lean across the counter and kiss her before she can finish the sentence.*",
-        "*Five coppers scatter to the floor. Su Tang makes a small, astonished sound against your mouth, and then her hands are fisted in your collar and she isn't talking at all.* *When she finally pulls back she's laughing, breathless.* “You didn't even let me pay!”",
-        "He didn't wait for me to finish. Good. I never would have.",
+        "Lift her onto the counter so she can reach",
+        "*You lift her onto the counter so she doesn't need the crate.*",
+        "*Su Tang makes a small, astonished squeak, then takes your face in both hands and kisses you from up there, in front of everyone, slowly, like she's got all day.* *When she finally pulls back she's laughing, breathless.* “Well? Somebody write it down! Get the date right!”",
+        "I told the whole court myself. For once I'm the gossip and the story at the same time.",
         { affection: 4, trust: 2 }
       ),
     ]
@@ -589,21 +589,21 @@ const SUTANG: LivingTogetherPack = {
   ],
   firstNight: c(
     "Not Here to Pour",
-    "*Late, Su Tang knocks at your door with a tray: tea, two cups, a single osmanthus cake. She sets it down. She doesn't pour.* “I'm not here to pour.” *Short. Flat. She looks at the tray instead of at you.* “I've stood outside a hundred doors with a tray, Sect Master, and gone away when they were done with me. I don't want to go away.” *Her fingers find the ribbon at her collar and stay there.*",
+    "*Late, Su Tang knocks at your door with a tray: tea, two cups, a single osmanthus cake. She sets it down. She doesn't pour.* “I'm not here to pour.” *Short. Flat. She looks at the tray instead of at you.* “Last time, come dawn, I was back behind the counter serving the whole outer court. Tomorrow I'd like to sleep late like a lady and let somebody else light the stove.” *Her fingers find the ribbon at her collar and stay there.* “Can I stay, Sect Master? Till it's properly light?”",
     [
       o(
         "noble",
         "Pour her tea yourself, and ask her to stay",
-        "*You pour a cup and set it in her hands.* Then stay. Drink it here. Stay as long as you like.",
-        "*She holds the cup in both hands and laughs, a little wet.* “Somebody pouring for me. At night. In the Sect Master's own room.” *She drinks it all, sets the cup down very precisely, and pulls the ribbon loose.* “Right. I'm staying.” *She blows out the lamp herself, and for once Su Tang doesn't say another word.*",
-        "Nobody's ever poured for me after dark. Nobody's ever asked me to stay. Both in one night.",
+        "*You pour a cup and set it in her hands.* Then stay. Drink it here. Stay till it's light, and after.",
+        "*She holds the cup in both hands and laughs, a little wet.* “Somebody pouring for me. At night. In the Sect Master's own room.” *She drinks it all, sets the cup down very precisely, and pulls the ribbon loose.* “Right. I'm staying.” *She blows out the lamp herself, and for once Su Tang doesn't say another word until long after sunrise.*",
+        "Nobody's ever poured for me after dark. And then the sun came up and I just... stayed. Like a lady.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
         "Set the tray outside the door for good",
         "*You lift the tray, set it outside the door and close it.* That tray never comes in here again. You do.",
-        "*She stares at the closed door, then at you, and her face does something complicated.* “That's a very good tray. It's a perfectly nice tray.” *Her voice cracks into a giggle.* “...Fine. The tray's dismissed.” *She tugs you down by the collar, and the rest of her chatter drowns, slow and sweet, in the dark.*",
+        "*She stares at the closed door, then at you, and her face does something complicated.* “That's a very good tray. It's a perfectly nice tray.” *Her voice cracks into a giggle.* “...Fine. The tray's dismissed till morning.” *She tugs you down by the collar, and the rest of her chatter drowns, slow and sweet, in the dark.*",
         "He put the maid outside the door and kept the girl. I'll never forget that he knew the difference.",
         { affection: 4, awe: 1 }
       ),
@@ -611,8 +611,8 @@ const SUTANG: LivingTogetherPack = {
         "intimate",
         "Untie the ribbon at her collar for her",
         "*You cover her hand with yours and gently draw the ribbon free.*",
-        "*Her breath catches, and the chatter she never runs out of is simply gone.* *She takes your hand and presses it flat over her racing heart.* “Hear that? That's the only secret I've got left.” *The lamp gutters, and the cake on the tray is still there at dawn, untouched.*",
-        "I didn't say a single clever thing all night. I didn't need to.",
+        "*Her breath catches, and the chatter she never runs out of is simply gone.* *She takes your hand and presses it flat over her racing heart.* “Hear that? That's the only secret I've got left.” *The lamp gutters, and at dawn the cake on the tray is still there, untouched, and so is she.*",
+        "I didn't say a single clever thing all night, and I didn't get up at dawn. I didn't need to.",
         { affection: 4, trust: 2 }
       ),
     ]
@@ -848,31 +848,31 @@ const LUCHEN: LivingTogetherPack = {
     ),
   ],
   firstOath: c(
-    "Break the Jar",
-    "*Lu Chen turns up at your door at dusk hugging a fat clay jar of clear wine to his chest, red to the ears.* “Big Brother! Master said errants who share a jar must break it afterwards, so it can never hold anything else. A brothers' jar! Once only!” *He sets it down between you very carefully.* “I've never done it. Master never had anyone to do it with but me, and I was too small to drink.” *He swallows.* “Will you? With me?”",
+    "A Jar from His Own Stipend",
+    "*Lu Chen turns up at your door at dusk hugging a small clay jar to his chest, red to the ears.* “Big Brother! I bought it with my own stipend. Cheapest wine in the valley; the seller said so himself.” *He sets it down between you very carefully.* “Master always said you share a jar with a man before you trust him with your back. I already trust you with my back. So I'm doing it backwards.” *He swallows.* “Will you drink with me anyway? Not Sect Master and junior. Just two friends and a jar.”",
     [
       o(
         "noble",
-        "Drink, and swear to stand behind whoever he guards",
-        "*You drink and pass him the jar.* Whoever you stand in front of, I stand behind. That's my half.",
-        "*He drinks so fast he chokes, then sets the jar on the flagstones and lifts his sword-hilt.* “And whoever stands in front of you goes through me first! That's my half!” *The jar breaks clean in two.* *He stares at it, then at you, glowing.* “Big Brother. That's done. That's done forever.”",
-        "Master, I broke the jar. I finally had someone to break it with.",
+        "Drink, and tell him he can set down more than his back",
+        "*You drink and pass him the jar.* Your back, and anything else you need to set down. I'm listening.",
+        "*He drinks so fast he chokes, then sits holding the jar in both hands.* “...There is one thing.” *And he tells you, haltingly, about the nights he wakes sure he's too slow, too loud, too foolish to deserve a place at your side.* *When he's done he looks lighter.* “I never told Master that. Huh. Master was right about the jar.”",
+        "I said the scared thing out loud and Big Brother just poured me more. I think that's what trust tastes like. Cheap. Perfect.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Point out it's the cook's best pickling jar",
-        "Gladly. But this is the cook's best pickling jar, isn't it?",
-        "*He freezes.* “...It might be the cook's best pickling jar.” *A long, agonised pause.* *Then he drinks, hands it to you, and when you have drunk he smashes it anyway with a whoop.* “Brotherhood is worth one jar! I'll confess tomorrow! You'll come with me, right, Big Brother? Brothers face the cook together!”",
-        "We drank, we broke it, and tomorrow we face the cook together. That's what brothers are for.",
+        "Pronounce it the worst wine you've ever had",
+        "*You take a sip and consider it seriously.* This is genuinely the worst wine I've ever tasted.",
+        "*He freezes, then roars with laughter and nearly falls off the step.* “It's terrible! It's so terrible! I tasted it in the shop and bought it anyway!” *He takes a swig, grimaces heroically, and passes it back.* “Next stipend I'll buy a good one. We'll do this properly, Big Brother. Lots of times.”",
+        "Big Brother drank my terrible wine to the bottom. Next time it'll be good wine. There's going to be a next time!",
         { affection: 4, awe: 1 }
       ),
       o(
         "villain",
-        "Make him swear to come to you if anyone turns him",
+        "Ask him to come to you first if anyone tries to turn him",
         "Before we drink. If anyone ever gives you a reason to draw your sword on me, come and tell me first. Any reason. Anyone.",
-        "*He goes still and formal, the way he does when something hurts.* “Nobody could give me a reason.” *Then, seeing your face, more quietly:* “...But if anybody tries, I'll come straight to you. I swear it on this jar.” *He drinks, passes it, and breaks it with both hands.* “There. Now it can't hold a lie either.”",
-        "Big Brother thinks someone will try to turn me. He doesn't know me yet. He will.",
+        "*He goes still and formal, the way he does when something hurts.* “Nobody could give me a reason.” *Then, seeing your face, more quietly:* “...But if anybody tries, I'll come straight to you, before anything. You don't need it in writing. You can just know it.” *He drinks, and hands you the jar.*",
+        "Big Brother thinks someone will try to turn me. Let them try. I'll be at his door before they finish asking.",
         { affection: 3, trust: 4 }
       ),
     ]
@@ -1113,31 +1113,31 @@ const HANFENG: LivingTogetherPack = {
     ),
   ],
   firstOath: c(
-    "Half the Gourd",
-    "*Han Feng sits down across from you, sets his old wine gourd on the table and taps it twice. The room goes quiet out of habit.* “Twenty years this thing's held nobody's wine but mine, Commander. Through three provinces and two prison cells.” *He uncorks it and pushes it across to you.* “In the old guard, a man shared his gourd with one other man. His captain. Whatever's in it from now on is half yours. Good wine, bad nights, all of it.” *He waits, and does not look away.*",
+    "No Contest Tonight",
+    "*After the night bell Han Feng sits down beside you on the gate steps with two cups and a squat jar of sorghum, and taps his gourd twice out of habit, though there's nobody around to go quiet.* “Last time we drank, kid, I was trying to put you under the table in front of the whole outer court. Lost, too. Heh.” *He pours, slow, one cup each.* “No contest tonight. No crowd. Just a jar.” *He drinks, looks out at the dark road below the gate, and says, more quietly:* “Twenty years I've kept my kit packed by the door. Unpacked it this morning. Thought you should hear it from me.”",
     [
       o(
         "noble",
-        "Drink, then refill it with your own wine",
-        "*You drink, then fill the gourd from your own jar and hand it back.* Half mine. And half of mine is yours.",
-        "*He takes it, weighs it in his palm as if it has grown heavier, and drinks.* “Mixed. Your wine and mine.” *Gruffly:* “Never be able to tell 'em apart again.” *He corks it and sets it on his knee.* “That's the oath, then. No incense, no speeches. Heh. The young ones can keep the speeches.”",
-        "Two wines in one gourd. Can't be unmixed. Same as brothers.",
+        "Drink, and tell him the room is his as long as he likes",
+        "*You drink, and refill his cup.* Then leave it unpacked. That room is yours as long as you want it.",
+        "*He takes the cup, weighs it in his palm as if it has grown heavier, and drinks.* “As long as I want it.” *Gruffly:* “Dangerous thing to say to an old guard. Might take you up on it for good.” *He taps the jar twice.* “...Good sorghum, this. Better with company. Heh.”",
+        "Kit on the shelf. Boots by the hearth. Haven't felt like a man with a place since the legion.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Drink deep and complain it's barely a quarter",
-        "*You take a long pull and shake the gourd.* Half mine, you said. This is barely a quarter.",
-        "*He roars, slapping the table.* “Haggling over an oath! Heh! You're worse than a quartermaster!” *He fills it to the neck from his jar and slams it down in front of you.* “There. Half. Exactly half. Drink your share, I'll drink mine, and if you ever short me a sip, I'll know.”",
-        "He haggled over my oath like it was worth something. It is. He knew it.",
+        "Offer him a rematch anyway",
+        "*You knock your cup against the jar.* No contest? Pity. I was looking forward to winning again.",
+        "*He roars, slapping his knee.* “Thirteen jars weren't enough for you? Heh! You're worse than a quartermaster!” *He fills your cup to the brim and then, deliberately, his own only halfway.* “No. Tonight I drink slow and remember it. You can win next feast day.”",
+        "Twenty years I drank to forget. Tonight I drank slow so I'd remember. Funny what changes.",
         { affection: 4, awe: 1 }
       ),
       o(
         "villain",
-        "Ask if he'd still drink if you led him somewhere dark",
-        "Before I drink. What if I lead you somewhere no honest guard should go?",
-        "*Two taps on the table, not the gourd.* “Then I go first and check it for traps.” *He holds your eye.* “I followed a prince who was lucky and rotten. I'll take a commander who's dark and true any day, and twice on feast days.” *He pushes the gourd an inch closer.* “Drink, Commander. Question's answered.”",
-        "He asked me the hard question first. The prince never did. That's how I knew.",
+        "Ask what if you lead him somewhere dark",
+        "Before you unpack for good. What if I lead you somewhere no honest guard should go?",
+        "*Two taps on the jar, not the gourd.* “Then I go first and check it for traps.” *He holds your eye.* “I followed a prince who was lucky and rotten. I'll take a commander who's dark and true any day, and twice on feast days.” *He pushes your cup an inch closer.* “Drink, Commander. Question's answered. Kit stays unpacked.”",
+        "He asked me the hard question before I'd settled in. The prince never asked me anything. That's how I knew.",
         { affection: 3, trust: 4 }
       ),
     ]
@@ -1378,31 +1378,31 @@ const YUNXI: LivingTogetherPack = {
     ),
   ],
   firstKiss: c(
-    "Two Hands on One Lamp",
-    "*At dusk on the top terrace Yun Xi kneels at the spring with a paper lamp, as she does every evening, and holds it out to you instead of setting it down.* “Help me set it on the water, Sect Master. Both hands.” *Your hands close around it with hers, and the flame trembles between your faces.* “In Azure Mist, a lamp set down by two hands is a promise.” *She does not let go.* “I did not tell you that before you agreed. A guardian of a hundred years is permitted one small deceit.”",
+    "No Mist at Noon",
+    "*Noon on the lowest tea terrace, where every family in the valley is out among the bushes with their baskets.* *Yun Xi has walked the rows beside you all morning, and the mist that always gathers at her shoulders has been thinning, deliberately, until the sun falls on her plainly.* “Until now I have kept us inside my mist, Sect Master. A guardian's habit. Nobody sees the guardian.” *She stops in the middle of the row, in full view of the terraces above.* “I find I would rather the valley saw.”",
     [
       o(
         "noble",
-        "Tell her you'd have agreed anyway",
-        "You didn't need the deceit. I'd have set it down with you if you'd told me.",
-        "*She lowers the lamp onto the spring with you and watches it drift.* “I know,” *she says.* “That is why I did not tell you. I wanted to be the one who chose first.” *Then, with grave, unhurried certainty, she leans across the water's edge and kisses you, cool as mist at first, and then not cool at all.*",
-        "I chose first. For once in a hundred years, I chose first.",
+        "Tell her you've nothing to hide, and neither has she",
+        "Then let them see. I've nothing to hide, and neither have you.",
+        "*She regards you with grave, unhurried certainty, then turns your face to hers with two cool fingers and kisses you in the full noon sun, slow as a scholar reading aloud.* *Along every terrace, baskets are lowered.* “There,” *she says.* “A hundred and twenty years of being seen only as the guardian. Now they have seen this.”",
+        "No mist. No curtain. The whole valley watched their guardian kiss a man, and the tea still got picked.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Ask exactly what you've promised, before letting go",
-        "And what exactly have I promised, Saintess?",
-        "*A faint, ironic smile.* “That is the deceit, Sect Master. The promise is whatever the two who set it down mean by it.” *She lets the lamp go onto the water.* “I meant this.” *And she kisses you, slow and deliberate, a scholar reaching a line she has waited a very long time to read.*",
-        "He asked for the terms. Of course he did. I gave him the only answer I had.",
+        "Ask whether the valley needs a proclamation",
+        "Will the valley need a proclamation, or will this do?",
+        "*A faint, ironic smile.* “This will do. These terraces have gossiped about nothing for a century; let them have something.” *And she kisses you, slow and deliberate, while a basket of leaves spills down the slope behind her.*",
+        "He asked if it needed a proclamation. It did not. It needed one noon and no mist.",
         { affection: 4, awe: 1 }
       ),
       o(
         "intimate",
-        "Set the lamp afloat and kiss her over the water",
-        "*You guide the lamp gently onto the spring and, before she can speak, draw her close over the water and kiss her.*",
-        "*Her breath catches. All around you the evening mist rises from the whole valley at once, thick and warm, until the terraces vanish and there is only the small lamp drifting below.* *When she draws back, her eyes are bright.* “The valley saw that. Every family on every terrace will know by morning.” *She does not let go.* “I find I do not mind in the least.”",
-        "The whole valley's mist rose at once. I have never lost hold of it like that. I would like to do it again.",
+        "Draw her the last step out of the shade",
+        "*You take her hand and draw her the last step out of the shade, into the full sun.*",
+        "*Her breath catches. For one moment her mist rises out of old habit, and then, visibly, she lets it fall.* *She kisses you in plain sunlight, her hand fisted in your robe.* “Every family on every terrace will know by evening,” *she murmurs.* *She does not let go.* “I find I do not mind in the least.”",
+        "My mist rose to hide us and I told it no. A century of reflex, set down in one breath.",
         { affection: 4, trust: 2 }
       ),
     ]
@@ -1426,30 +1426,30 @@ const YUNXI: LivingTogetherPack = {
   ],
   firstNight: c(
     "The Guardian's Hairpin",
-    "*Late in the Lotus Pavilion, Yun Xi stands before her mirror and draws out the long white-jade hairpin every guardian of Azure Mist has worn for a thousand years.* *She lays it in a cedar box and closes the lid.* “For one night, Sect Master, the valley has no guardian. Only a woman who has slept alone in this room for a hundred and twenty years.” *Her hair falls loose to her waist; her mist, quietly, draws every curtain in the pavilion.* “I would like that to end. Tonight. With you.”",
+    "*Late in the Lotus Pavilion, Yun Xi stands before her mirror and draws out the long white-jade hairpin every guardian of Azure Mist has worn for a thousand years.* *She lays it in a cedar box and closes the lid.* “The spring pavilion was a secret, Sect Master, and the valley never knew. This is the room where its guardian sleeps, and rises before every dawn to walk the terraces.” *Her hair falls loose to her waist; her mist, quietly, draws every curtain in the pavilion.* “Tomorrow I would like the valley to wake without me. Stay until morning. Let the sun find us here.”",
     [
       o(
         "noble",
-        "Ask her, once, whether she is certain",
-        "*You take her hands.* Only if you're certain. A century is a great deal to set down in one night.",
-        "*She smiles, and it is the least serene expression you have ever seen on her.* “I have been certain for weeks. I have been patient for a century.” *She draws your hands to the ties of her robe.* “I am finished with patience, Sect Master. Be certain with me.” *The last lamp goes out, and the mist folds over the bed like a closing hand.*",
-        "He asked. A century, and the first man I chose asked whether I was sure. Of course I was.",
+        "Ask her, once, whether the valley can spare her",
+        "*You take her hands.* Only if you're certain. You've not missed a dawn on the terraces in a century.",
+        "*She smiles, and it is the least serene expression you have ever seen on her.* “Not one. I have been very patient with the valley.” *She draws your hands to the ties of her robe.* “It can be patient with me, for one morning. Be certain with me, Sect Master.” *The last lamp goes out, and the mist folds over the bed like a closing hand.*",
+        "He asked whether I was sure. A century of dawns, and I chose to miss one with him. Of course I was sure.",
         { affection: 4, trust: 3 }
       ),
       o(
         "charm",
-        "Assure her the valley will survive one night",
-        "The valley managed for a thousand years before you. It can manage one night.",
-        "*A low, surprised laugh.* “How very reassuring. How very impertinent.” *She steps close and unties your sash with unhurried, certain fingers.* “Then let us see whether its guardian survives.” *The mist dims the lamps one by one, and the pavilion is lost in silver dark.*",
-        "He made me laugh on the edge of the most serious night of my life. I did not know that was allowed.",
+        "Assure her the valley will survive one morning",
+        "The valley managed for a thousand years before you. It can manage one morning.",
+        "*A low, surprised laugh.* “How very reassuring. How very impertinent.” *She steps close and unties your sash with unhurried, certain fingers.* “Then let us see whether its guardian can manage to sleep late.” *The mist dims the lamps one by one, and the pavilion is lost in silver dark.*",
+        "He made me laugh about my own dawn rounds. I have not slept past sunrise since I was a girl. I intend to.",
         { affection: 4, awe: 1 }
       ),
       o(
         "intimate",
         "Gather her loose hair in your hands and kiss her",
         "*You gather her loose hair in both hands, tip her face up, and kiss her.*",
-        "*A hundred years of cool composure melts against your mouth.* *Her hands find your collar, her mist warms until it is like breath on the skin, and she draws you back toward the bed without once breaking the kiss.* “Slowly,” *she whispers.* “I have waited too long to hurry.” *The curtains settle, and the pavilion goes quiet as snowfall.*",
-        "I thought I had outgrown wanting. I was only waiting for the right night to remember how.",
+        "*A hundred years of cool composure melts against your mouth.* *Her hands find your collar, her mist warms until it is like breath on the skin, and she draws you back toward the bed without once breaking the kiss.* “Slowly,” *she whispers.* “We have until morning, and I mean to use all of it.” *The curtains settle, and the pavilion goes quiet as snowfall.*",
+        "Sunlight on the pillow, and him still in it. A century of dawns on the terraces, and this is the one I wanted to stay for.",
         { affection: 4, trust: 2 }
       ),
     ]

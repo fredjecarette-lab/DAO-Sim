@@ -1,5 +1,5 @@
 // All companion story packs, keyed by companion id.
-import type { CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
+import type { CompanionMoment, CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
 import { PAIR_ARCS_A } from "./pairArcsA";
 import { PAIR_ARCS_B } from "./pairArcsB";
 import { PACKS as A } from "./packA";
@@ -23,6 +23,8 @@ export { COURT_SCENES } from "./courtScenes";
  * game opens fast on phones; until then generic talks play.
  */
 export const COMPANION_TALKS: Record<string, CompanionTalk[]> = {};
+/** Everyday moments per companion (filled by loadCompanionTalks). */
+export const COMPANION_MOMENTS: Record<string, CompanionMoment[]> = {};
 /** Samsara echoes (filled by loadCompanionTalks). */
 export const ECHO_ARRIVALS: Record<string, string> = {};
 export const CHAPTER_ECHOES: Record<number, string> = {};
@@ -39,7 +41,9 @@ export function loadCompanionTalks(): Promise<void> {
       import("./lifeC"),
       import("./echoes"),
       Promise.all([import("./lifeD"), import("./lifeE"), import("./lifeF"), import("./lifeG"), import("./lifeH")]),
-    ]).then(([a, b, c, la, lb, lc, e, more]) => {
+      Promise.all([import("./momentsA"), import("./momentsB"), import("./momentsC"), import("./momentsD")]),
+    ]).then(([a, b, c, la, lb, lc, e, more, moments]) => {
+      for (const m of moments) Object.assign(COMPANION_MOMENTS, m.MOMENTS);
       const ECHO_TALKS = e.ECHO_TALKS;
       Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
       Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);

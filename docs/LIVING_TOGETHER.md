@@ -34,6 +34,14 @@ This replaces the generic "Kiss" and "Tryst" buttons. They played the same text 
 - **The men:** "Share a jar" opens a one-time sworn-brother scene, then three short vignettes (drinking, sparring, keeping watch together).
 - **Gates:** the existing unlocks stay (kiss at 5♥ and Chapter II, the first night at 7♥ and Chapter III).
 
+> **Order with the bond story (director's note).** Every woman's bond story already has the canonical
+> *first kiss* (milestone 2) and *first intimate night* (milestone 4), and every man's ends with the
+> formal *sworn-brother* milestone. The scenes here come **after** those, never instead of them:
+> - "First kiss" here = the first time *she* starts it, in daylight, unhidden; it opens after milestone 2.
+> - "First night" here = the first night she asks you to stay until morning; it opens after milestone 4.
+> - For the men, the first shared jar is a step of trust *toward* brotherhood: no formal oath, no "sworn".
+>   (Those who already call you "Brother" from the start may keep doing so.)
+
 ### 3. They notice what you do (reactivity)
 A companion who loves you notices your life. After big moments, the two or three closest companions send you a short message in their own voice:
 

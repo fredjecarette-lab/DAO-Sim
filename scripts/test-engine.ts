@@ -34,6 +34,7 @@ import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -132,17 +133,20 @@ test("a straining choice can always be mended through gifts and talks over a few
   assert.ok(strained().strained, "should be strained after the choice");
   assert.ok(!mendReady(strained()));
   // Not ready after one day's worth of attention; the daily limits hold.
-  for (let i = 0; i < 5; i++) s = addMendProgress(s, target.companionId, "gift");
-  s = addMendProgress(s, target.companionId, "talk");
-  s = addMendProgress(s, target.companionId, "talk");
+  const DAY = 86_400_000;
+  const t0 = Date.UTC(2026, 0, 10, 12);
+  for (let i = 0; i < 5; i++) s = addMendProgress(s, target.companionId, "gift", t0);
+  s = addMendProgress(s, target.companionId, "talk", t0);
+  s = addMendProgress(s, target.companionId, "talk", t0);
   assert.equal(strained().strained!.progress, MEND_TUNING.gift * MEND_TUNING.giftsPerDay + MEND_TUNING.talk);
   let days = 1;
   while (!mendReady(strained()) && days < 20) {
     s = { ...s, day: s.day + 1 };
     days++;
-    s = addMendProgress(s, target.companionId, "lovedGift");
-    s = addMendProgress(s, target.companionId, "gift");
-    s = addMendProgress(s, target.companionId, "talk");
+    const t = t0 + (days - 1) * DAY;
+    s = addMendProgress(s, target.companionId, "lovedGift", t);
+    s = addMendProgress(s, target.companionId, "gift", t);
+    s = addMendProgress(s, target.companionId, "talk", t);
   }
   assert.ok(mendReady(strained()), "mending never completed");
   assert.ok(days >= 2 && days <= 8, `mending took ${days} days (aim: a few)`);
@@ -256,6 +260,26 @@ test("gathering guests never share a line, and a gathering never repeats one", (
       history.push(...lines);
     }
   }
+});
+
+test("the social clock runs on real time: whispers, messages and conversations are paced per real day", () => {
+  const t0 = new Date(2026, 4, 3, 9, 0).getTime();
+  let s: GameState = fresh();
+  for (let i = 0; i < SOCIAL_PACING.autoWhispersPerDay; i++) {
+    assert.ok(canAutoWhisper(s, t0));
+    s = countSocial(s, "whisper", t0);
+  }
+  assert.ok(!canAutoWhisper(s, t0), "no more whispers on their own today");
+  for (let i = 0; i < SOCIAL_PACING.observedWhispersPerDay; i++) s = countSocial(s, "observed", t0);
+  assert.ok(!canObserve(s, t0), "Observe is capped for the day");
+  assert.ok(canAutoWhisper(s, t0 + 24 * 3600_000) && canObserve(s, t0 + 24 * 3600_000), "a new day resets the counters");
+  s = countSocial(s, "message", t0);
+  assert.ok(!canMessage(s, t0 + 3600_000), "messages are hours apart");
+  assert.ok(canMessage(s, t0 + SOCIAL_PACING.minMessageGapMs + 1));
+  // Sect days don't matter: a conversation 1 hour ago still counts, however many sect days passed.
+  s = { ...s, day: s.day + 30, companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, lastCompletedAt: t0, completedEpisodes: [] } } };
+  assert.ok(talkedRecently(s, "linyue", t0 + 3600_000));
+  assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
 });
 
 // ----------------------------------------------------------------------------- re-forging

@@ -23,6 +23,7 @@ import { CompanionsView, CompSubTab, RosterFilter } from "./components/Companion
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
+import { canAutoWhisper, canMessage, countSocial } from "./game/socialClock";
 import { encounterFits } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
@@ -474,8 +475,9 @@ export default function App() {
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
         if (unresolved > 0) return prev;
         const now = Date.now();
-        if (prev.lastPulseAt && now - prev.lastPulseAt < 240_000) return prev;
-        if (Math.random() > 0.4) return prev;
+        // A couple of court whispers per real day, a few hours apart (see socialClock).
+        if (!canAutoWhisper(prev, now)) return prev;
+        if (prev.lastPulseAt && now - prev.lastPulseAt < 3 * 3600_000) return prev;
         const ev = generateSectPulseEvent(
           prev.companions,
           prev.day,
@@ -487,7 +489,7 @@ export default function App() {
         );
         if (!ev) return prev;
         return {
-          ...prev,
+          ...countSocial(prev, "whisper", now),
           lastPulseAt: now,
           livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
         };
@@ -503,8 +505,8 @@ export default function App() {
         if (!prev.protagonist.customized) return prev;
         if ((prev.unreadCompanionIds?.length ?? 0) >= 2) return prev;
         const now = Date.now();
-        if (prev.lastReachOutAt && now - prev.lastReachOutAt < 240_000) return prev;
-        if (Math.random() > 0.55) return prev;
+        // A few messages per real day, hours apart (see socialClock).
+        if (!canMessage(prev, now)) return prev;
         const reach = generateProactiveReachOut(prev);
         if (!reach) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
@@ -519,7 +521,7 @@ export default function App() {
         };
         sound.message();
         return {
-          ...prev,
+          ...countSocial(prev, "message", now),
           lastReachOutAt: now,
           unreadCompanionIds: [
             reach.companionId,

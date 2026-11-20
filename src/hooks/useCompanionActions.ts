@@ -1,5 +1,6 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { canObserve, countSocial } from "../game/socialClock";
 import {
   COMPANION_GIFT_CATALOG,
   TailoredGiftKey,
@@ -113,6 +114,8 @@ export function useCompanionActions(
   const handleGeneratePulse = () => {
     sound.message();
     setGame((prev) => {
+      // Observing finds a few more scenes a day; after that the courtyard has settled.
+      if (!canObserve(prev)) return prev;
       const ev = generateSectPulseEvent(
         prev.companions,
         prev.day,
@@ -124,7 +127,7 @@ export function useCompanionActions(
       );
       if (!ev) return prev;
       return {
-        ...prev,
+        ...countSocial(prev, "observed"),
         lastPulseAt: Date.now(),
         livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
       };

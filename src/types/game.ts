@@ -266,6 +266,8 @@ export interface Companion {
     need?: number;
     /** Day of the last mending action of each kind (one talk / gathering per day, two gifts). */
     day?: number;
+    /** Real calendar day of the counts below. */
+    date?: string;
     giftsToday?: number;
     talkedToday?: boolean;
     gatheredToday?: boolean;
@@ -1213,6 +1215,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
+  /** Real-day counters for court whispers and companion messages (see src/game/socialClock.ts). */
+  socialDay?: { date: string; whispers: number; observed: number; messages: number; lastMessageAt?: number };
   /** Recently seen random events (Seek Fate, Spirit Walk…), so they don't come back too soon. */
   recentEventIds?: string[];
   /** First-time feature cards already shown, and when the last one was. */

@@ -37,6 +37,7 @@ import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
+import { dateKey } from "../../game/socialClock";
 import { Prose } from "../journal/FateLedger";
 import {
   Button,
@@ -995,7 +996,7 @@ const MendBanner: React.FC<{ c: Companion; day: number; onMend: (optionIndex: nu
   const need = s.need ?? MEND_TUNING.baseNeed;
   const progress = Math.min(need, s.progress ?? 0);
   const ready = mendReady(c);
-  const today = s.day === day;
+  const today = s.date === dateKey();
   const her = c.gender === "male" ? "him" : "her";
   const checks = [
     { label: `Gifts today ${today ? s.giftsToday ?? 0 : 0}/${MEND_TUNING.giftsPerDay}`, done: today && (s.giftsToday ?? 0) >= MEND_TUNING.giftsPerDay },

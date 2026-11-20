@@ -11,6 +11,7 @@ import {
 import { getCompanionBondQuest } from "./storyQuests";
 import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
+import { nextTalkIn, talkedRecently } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionMoment, CompanionTalk } from "../types/companionStory";
@@ -2719,8 +2720,8 @@ export function getDynamicConversationBeat(
 
   // One conversation a day. Right after it, show how it ended; later, say so plainly
   // (and never preview the next one).
-  if (progress?.lastCompletedEpisodeDay === state.day) {
-    const lastId = progress.completedEpisodes?.[progress.completedEpisodes.length - 1];
+  if (talkedRecently(state, companion.id)) {
+    const lastId = progress?.completedEpisodes?.[(progress?.completedEpisodes?.length ?? 0) - 1];
     const talk = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === lastId);
     const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId);
     const title = talk?.title ?? moment?.title;
@@ -2738,7 +2739,11 @@ export function getDynamicConversationBeat(
         options: [],
       };
     }
-    return restBeat(companion, `*You've already spent time with ${companion.name} today.* New conversations come with a new day.`, nextGoalHint);
+    return restBeat(
+      companion,
+      `*You've already spent time with ${companion.name} today.* Your next conversation is ready ${nextTalkIn(state, companion.id)}.`,
+      nextGoalHint
+    );
   }
 
   // What to talk about, in order: a strained bond, a new authored talk, then an everyday moment.

@@ -1,4 +1,5 @@
 import React from "react";
+import { talkedRecently } from "../../game/socialClock";
 import { Heart, MessageSquare } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
 import { getCompanionCourtingProfile } from "../../data/gameData";
@@ -42,7 +43,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const showStats = canTalk;
   // A new authored conversation today (not finished yet on this sect day).
   const talk = canTalk ? nextAuthoredTalk(c, gameState) : null;
-  const talkedToday = gameState.companionStoryProgress?.[c.id]?.lastCompletedEpisodeDay === gameState.day;
+  const talkedToday = talkedRecently(gameState, c.id);
   const status = c.strained
     ? "Strained — make amends"
     : unread

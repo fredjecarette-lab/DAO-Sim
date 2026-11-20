@@ -5,6 +5,7 @@ import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsigh
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
 import { remember } from "../game/freshPick";
+import { canAutoWhisper, countSocial } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
 import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
@@ -252,8 +253,8 @@ export function useCultivationActions(
       }
       if (
         nextState.livingEvents.filter((e) => !e.resolved).length === 0 &&
-        (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 180_000) &&
-        Math.random() < 0.45
+        canAutoWhisper(nextState) &&
+        (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 3 * 3600_000)
       ) {
         const pulse = generateSectPulseEvent(
           nextState.companions,
@@ -265,6 +266,7 @@ export function useCultivationActions(
           nextState.livingEvents
         );
         if (pulse) {
+          nextState.socialDay = countSocial(nextState, "whisper").socialDay;
           nextState.lastPulseAt = Date.now();
           nextState.livingEvents = [pulse, ...nextState.livingEvents].slice(0, 10);
         }

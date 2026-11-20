@@ -3468,7 +3468,7 @@ export default function App() {
       <Seal glyph="閉" tone="vermilion" size={26} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-bold text-ink">In seclusion · {formatDuration(game.cultivation.seclusion.endsAt - Date.now())} left</span>
-        <span className="block truncate text-[11.5px] text-ink-3">Battles, expeditions and your gathering wait. Crafting keeps going.</span>
+        <span className="block text-[11.5px] leading-snug text-ink-3">Battles, expeditions and your gathering wait. Crafting keeps going.</span>
       </span>
       <span className="shrink-0 text-[13px] font-bold text-vermilion">Abode ›</span>
     </button>

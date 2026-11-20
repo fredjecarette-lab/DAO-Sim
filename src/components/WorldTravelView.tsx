@@ -216,7 +216,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             <li key={item.id} className="flex items-center gap-3 py-2.5 last:pb-0">
               <ItemIcon kind={MERCHANT_KIND[item.kind]} itemKey={item.itemKey} size={44} count={item.qty} />
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[13px] font-semibold text-ink">{item.name}</div>
+                <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{item.name}</div>
                 <div className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{item.desc}</div>
               </div>
               <Button
@@ -249,7 +249,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             <li key={npc.id} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-baseline gap-1.5">
                 <span className="font-heading text-[14.5px] font-extrabold text-ink">{npc.name}</span>
-                <span className="truncate text-[11.5px] text-ink-3">{npc.title}</span>
+                <span className="text-[11.5px] leading-snug text-ink-3">{npc.title}</span>
               </div>
               <p className="mt-0.5 text-[12.5px] italic leading-snug text-ink-2">&ldquo;{npc.greeting}&rdquo;</p>
               <About label="Lore & rumour">
@@ -583,7 +583,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
             <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-3">
               {activeTravel ? "Travelling to" : "You are at"}
             </div>
-            <div className="truncate font-heading text-[15.5px] font-extrabold leading-tight text-ink">
+            <div className="line-clamp-2 font-heading text-[15.5px] font-extrabold leading-snug text-ink">
               {getLocationDisplayName(activeTravel ? activeTravel.targetId : here)}
             </div>
           </div>
@@ -630,7 +630,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                   <h4 className="min-w-0 flex-1 font-heading text-[15px] font-extrabold leading-snug text-ink">{city.name}</h4>
                   {isHere && <Tag tone="vermilion">Here</Tag>}
                 </div>
-                <p className="truncate text-[11.5px] font-medium text-[#8a6418]">{city.subtitle}</p>
+                <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">{city.subtitle}</p>
                 <div className="mt-2">
                   {isHere ? (
                     <Button variant="primary" size="sm" block onClick={() => setInside(true)}>
@@ -807,7 +807,7 @@ const SellPanel: React.FC<{
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
                 <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-semibold text-ink">{r.name}</div>
+                  <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">
                     ×{r.have.toLocaleString()} · {price} stones each
                   </div>

@@ -90,7 +90,7 @@ export const Sheet: React.FC<SheetProps> = ({
                 <h2 id={titleId} className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">
                   {title}
                 </h2>
-                {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
+                {subtitle && <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-3">{subtitle}</p>}
               </div>
               <button
                 type="button"
@@ -173,7 +173,7 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
         className="ui-lacquer shrink-0 border-b-2 border-gold"
         style={{ paddingTop: "var(--safe-top)" }}
       >
-        <div className="mx-auto flex h-[var(--topbar-h)] w-full max-w-3xl items-center gap-2 px-2">
+        <div className="mx-auto flex min-h-[var(--topbar-h)] py-1.5 w-full max-w-3xl items-center gap-2 px-2">
           <button
             type="button"
             onClick={onClose}
@@ -183,8 +183,8 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
             <InkIcon name="back" size={22} />
           </button>
           <div className="min-w-0 flex-1 leading-tight">
-            <div className="truncate font-heading text-[17px] font-bold tracking-[0.02em]">{title}</div>
-            {subtitle && <div className="truncate text-[11px] text-gold-2">{subtitle}</div>}
+            <div className="line-clamp-2 font-heading text-[17px] font-bold leading-snug tracking-[0.02em]">{title}</div>
+            {subtitle && <div className="line-clamp-2 text-[11px] leading-snug text-gold-2">{subtitle}</div>}
           </div>
           <button
             type="button"

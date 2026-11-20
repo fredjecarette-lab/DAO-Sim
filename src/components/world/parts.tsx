@@ -101,7 +101,7 @@ export const SupplyChips: React.FC<{ lines: CostLine[] }> = ({ lines }) => (
           )}
         >
           {icon && <ItemIcon kind={icon.kind} itemKey={icon.key} size={20} className="rounded-full" />}
-          <span className="max-w-[110px] truncate">{l.label}</span>
+          <span>{l.label}</span>
           {Math.min(l.have, 99999).toLocaleString()}/{l.need.toLocaleString()}
         </span>
       );
@@ -129,7 +129,7 @@ export const LockedList: React.FC<{
         <li key={r.id} className="anim-stagger flex items-center gap-3 py-2.5" style={{ ["--i" as string]: i }}>
           <div className="min-w-0 flex-1">
             <div className="truncate text-[13px] font-semibold text-ink-2">{r.name}</div>
-            <div className="truncate text-[11.5px] text-ink-3">{r.sub}</div>
+            <div className="text-[11.5px] leading-snug text-ink-3">{r.sub}</div>
           </div>
           <Tag className="shrink-0">{r.req}</Tag>
         </li>

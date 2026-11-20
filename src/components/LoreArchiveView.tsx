@@ -381,8 +381,8 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                       <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
                         <div className="flex items-center gap-2">
                           <div className="min-w-0 flex-1">
-                            <div className="truncate font-heading text-[14.5px] font-extrabold text-ink">{entry.title}</div>
-                            <div className="truncate text-[11.5px] text-ink-3">
+                            <div className="line-clamp-2 leading-snug font-heading text-[14.5px] font-extrabold text-ink">{entry.title}</div>
+                            <div className="text-[11.5px] leading-snug text-ink-3">
                               {entry.subtitle} · {plates.length} plates
                             </div>
                           </div>
@@ -448,9 +448,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                         <Seal glyph="錄" tone="muted" size={48} />
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-heading text-[14px] font-extrabold text-ink">{entry.title}</span>
-                        <span className="block truncate text-[11.5px] font-medium text-[#8a6418]">{entry.subtitle}</span>
-                        <span className="block truncate text-[11.5px] text-ink-3">{entry.summary}</span>
+                        <span className="line-clamp-2 leading-snug font-heading text-[14px] font-extrabold text-ink">{entry.title}</span>
+                        <span className="block text-[11.5px] font-medium leading-snug text-[#8a6418]">{entry.subtitle}</span>
+                        <span className="block text-[11.5px] leading-snug text-ink-3">{entry.summary}</span>
                       </span>
                       <span className="shrink-0 text-ink-3">
                         {entry.unlocked ? <Seal glyph="錄" tone="jade" size={20} label="Recorded" /> : <InkIcon name="lock" size={18} />}

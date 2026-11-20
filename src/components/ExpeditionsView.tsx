@@ -258,7 +258,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           />
           <div className="min-w-0 flex-1">
             <h4 className="font-heading text-[15px] font-extrabold leading-snug text-ink">{target.name}</h4>
-            <p className="truncate text-[11.5px] font-medium text-[#8a6418]">
+            <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">
               {target.realmTier} · {target.rulerName}
             </p>
             <PowerCheck rec={target.recommendedPower} yours={playerPower} className="mt-0.5 block" />
@@ -451,7 +451,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                         <ArtThumb src={groveArt(grove.id)} alt={grove.enemyName} className="h-[72px] w-[72px]" />
                         <div className="min-w-0 flex-1">
                           <h4 className="font-heading text-[15px] font-extrabold leading-snug text-ink">{grove.name}</h4>
-                          <p className="truncate text-[11.5px] font-medium text-[#8a6418]">
+                          <p className="text-[11.5px] font-medium leading-snug text-[#8a6418]">
                             {grove.tierLabel} · {grove.enemyName}
                           </p>
                           <PowerCheck rec={grove.recommendedPower} yours={playerPower} className="mt-0.5 block" />
@@ -514,8 +514,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       <li key={`${m.missionId}_${idx}`} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                         <Seal glyph={done ? "歸" : "巡"} tone={done ? "gold" : "ink"} size={28} stamp={done} />
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-semibold text-ink">{def.name}</div>
-                          <div className="truncate text-[11.5px] text-ink-3">{names}</div>
+                          <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{def.name}</div>
+                          <div className="text-[11.5px] leading-snug text-ink-3">{names}</div>
                           {!done && (
                             <div className="mt-1 flex items-center gap-2">
                               <ProgressBar value={1 - remSec / total} size="sm" className="flex-1" label="Patrol progress" />
@@ -566,7 +566,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                           {formatDuration(dur * 1000)}
                         </span>
                       </div>
-                      <p className="truncate text-[11.5px] text-ink-3">
+                      <p className="text-[11.5px] leading-snug text-ink-3">
                         {mission.location} · {mission.desc}
                       </p>
                       <div className="mt-1.5 flex items-center gap-2">

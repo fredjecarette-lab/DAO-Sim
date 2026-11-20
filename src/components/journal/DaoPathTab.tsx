@@ -262,8 +262,8 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                 >
                   <Seal glyph="訊" tone="vermilion" size={26} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-semibold text-ink">{d.title}</span>
-                    <span className="block truncate text-[11.5px] text-ink-3">{d.subtitle}</span>
+                    <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{d.title}</span>
+                    <span className="block text-[11.5px] leading-snug text-ink-3">{d.subtitle}</span>
                   </span>
                   <span className="shrink-0 text-[13px] font-bold text-vermilion">Open ›</span>
                 </button>
@@ -293,12 +293,11 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                     className="h-10 w-10 shrink-0 rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-semibold text-ink">
-                      {comp.name} · {quest.title}
-                    </div>
-                    <div className="truncate text-[11.5px] text-ink-3">
+                    <div className="text-[13px] font-semibold leading-snug text-ink">{comp.name}</div>
+                    <div className="text-[12px] font-medium leading-snug text-gold">{quest.title}</div>
+                    <div className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
                       {step
-                        ? `Chapter ${stage + 1}/${quest.steps.length}: ${step.title}`
+                        ? `Chapter ${stage + 1} of ${quest.steps.length} · ${step.title.replace(/^[IVXL]+\.\s*/, "")}`
                         : `All ${quest.steps.length} chapters complete`}
                     </div>
                   </div>

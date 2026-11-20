@@ -25,7 +25,7 @@ export const ScrollHeader: React.FC<ScrollHeaderProps> = ({
   return (
     <div className={cx("mb-3 flex min-h-[28px] items-center gap-2", className)}>
       <div className="ui-brush flex min-w-0 flex-1 items-center gap-2">
-        <H className="min-w-0 truncate font-heading text-[16px] font-extrabold leading-tight text-ink">
+        <H className="min-w-0 font-heading text-[16px] font-extrabold leading-snug text-ink [text-wrap:balance]">
           {title}
         </H>
         {meta != null && (

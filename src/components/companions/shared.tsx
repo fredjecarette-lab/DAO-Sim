@@ -148,7 +148,7 @@ export const Collapse: React.FC<{
 }> = ({ title, meta, children, defaultOpen, className }) => (
   <details className={cx("group", className)} open={defaultOpen}>
     <summary className="pressable flex min-h-[44px] cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
-      <span className="min-w-0 flex-1 truncate font-heading text-[15px] font-extrabold text-ink">{title}</span>
+      <span className="min-w-0 flex-1 line-clamp-2 leading-snug font-heading text-[15px] font-extrabold text-ink">{title}</span>
       {meta != null && <span className="shrink-0 text-[11.5px] font-medium tabular-nums text-ink-3">{meta}</span>}
       <ChevronDown className="h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
     </summary>

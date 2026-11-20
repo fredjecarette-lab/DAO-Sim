@@ -72,7 +72,7 @@ export const Lightbox: React.FC<LightboxProps> = ({ plates, index, onIndex, onCl
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0 flex-1">
-              <h4 className="truncate font-heading text-[16px] font-bold text-[#fbfaf6]">{plate.title}</h4>
+              <h4 className="line-clamp-2 leading-snug font-heading text-[16px] font-bold text-[#fbfaf6]">{plate.title}</h4>
               <p className="truncate text-[12px] text-[#cbc7be]">{plate.subtitle}</p>
             </div>
             {count > 1 && (

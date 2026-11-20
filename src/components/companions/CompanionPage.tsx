@@ -716,7 +716,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             {done.map((ms) => (
               <li key={ms.id} className="flex items-center gap-2 py-1">
                 <Check className="h-4 w-4 shrink-0 text-jade" aria-hidden="true" />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">{ms.title}</span>
+                <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{ms.title}</span>
                 {p.onReplayMilestone && (
                   <Button variant="quiet" size="sm" onClick={() => p.onReplayMilestone?.(c.id, ms)}>
                     Replay
@@ -832,7 +832,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               {isFavorite && <Seal glyph="后" size={24} label="Crowned Favorite" stamp />}
             </div>
             <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
-            <p className="mt-0.5 truncate text-[11.5px] text-ink-3">
+            <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
               Lv.{c.level} · {c.combatRole}
               {c.formalRank ? <span className="font-semibold text-jade"> · {c.formalRank}</span> : null}
             </p>
@@ -933,7 +933,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                       marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favored" /> : undefined}
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-semibold text-ink">
+                      <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                         {g.name}
                         {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
                       </div>

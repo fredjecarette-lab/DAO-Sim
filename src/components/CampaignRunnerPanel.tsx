@@ -173,7 +173,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
             Campaign · Stage {Math.min(3, campaign.stageIndex + 1)} of 3
           </div>
-          <h3 className="truncate font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
+          <h3 className="line-clamp-2 font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
         </div>
         <Button variant="quiet" size="sm" onClick={onAbandonCampaign} className="-mr-1 shrink-0 text-ink-3">
           Withdraw

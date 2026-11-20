@@ -100,7 +100,7 @@ export const InnerCourtPanel: React.FC<InnerCourtPanelProps> = ({
           <span className="block text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#593b8b]">
             Overheard · Day {latestEvent.day}
           </span>
-          <span className="block truncate text-[13px] font-semibold text-ink">{latestEvent.title}</span>
+          <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{latestEvent.title}</span>
         </span>
         {!latestEvent.resolved && (
           <span className="shrink-0 rounded-full bg-vermilion px-2 py-0.5 text-[10.5px] font-bold text-[#fffaf2]">

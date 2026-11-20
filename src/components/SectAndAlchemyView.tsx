@@ -371,7 +371,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
               <span className="block text-[13px] font-bold text-ink">
                 {arrivedVisitorsCount} visitor{arrivedVisitorsCount > 1 ? "s" : ""} at the gate
               </span>
-              <span className="block truncate text-[11.5px] text-ink-3">Greet them to recruit companions</span>
+              <span className="block text-[11.5px] leading-snug text-ink-3">Greet them to recruit companions</span>
             </span>
             <span className="shrink-0 text-[13px] font-bold text-vermilion">Greet ›</span>
           </button>
@@ -432,10 +432,10 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-heading text-[14.5px] font-bold leading-snug text-ink">
+                    <span className="line-clamp-2 font-heading text-[14.5px] font-bold leading-snug text-ink">
                       {BUILDING_SHORT_NAME[b.id] ?? b.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11.5px] text-ink-3">
+                    <span className="mt-0.5 block text-[11.5px] leading-snug text-ink-3">
                       <span className={cx("font-bold tabular-nums", usable ? "text-gold" : "text-ink-3")}>Lv.{lvl}</span>
                       {" · "}
                       {lvl > 0 ? b.effectSummary(lvl) : usable ? "Works before restoring" : "In ruins"}

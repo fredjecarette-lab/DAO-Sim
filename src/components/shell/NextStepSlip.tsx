@@ -50,7 +50,7 @@ export const NextStepSlip: React.FC<NextStepSlipProps> = ({
       <Seal key={step.id} glyph={step.glyph} tone={step.tone} size={28} stamp />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13.5px] font-bold text-ink">{step.title}</span>
-        <span className="block truncate text-[11.5px] text-ink-3">{step.sub}</span>
+        <span className="block text-[11.5px] leading-snug text-ink-3">{step.sub}</span>
       </span>
       <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">
         {step.cta} ›

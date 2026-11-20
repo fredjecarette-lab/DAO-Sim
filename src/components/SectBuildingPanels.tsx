@@ -217,7 +217,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                 <span className="truncate text-[13.5px] font-bold text-ink">{assignedCompanion.name}</span>
                 <TierBadge tier={assignedFit.tier} />
               </div>
-              <div className="truncate text-[11.5px] text-ink-3">
+              <div className="text-[11.5px] leading-snug text-ink-3">
                 {assignedFit.specialtyTitle} · {assignedMasterSlot?.mode === "ordered" ? "By decree" : "Asked kindly"}
               </div>
               <div className="truncate text-[11.5px] font-semibold text-jade">{assignedFit.effectLabel}</div>
@@ -257,11 +257,11 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-[13px] font-semibold text-ink">{comp.name}</span>
+                          <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{comp.name}</span>
                           <TierBadge tier={fitAsked.tier} />
                           <span className="shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{comp.level}</span>
                         </div>
-                        <div className="truncate text-[11.5px] text-ink-3">
+                        <div className="text-[11.5px] leading-snug text-ink-3">
                           {otherHallName ? `In ${otherHallName} · ` : ""}
                           {fitAsked.effectLabel}
                         </div>
@@ -419,7 +419,7 @@ export const SoilUpgradesSection: React.FC<{
                   <div className="text-[13px] font-semibold text-ink">
                     Plot {i + 1} · Soil {lvl}/{MAX_SOIL_LEVEL}
                   </div>
-                  <div className="truncate text-[11.5px] text-ink-3">
+                  <div className="text-[11.5px] leading-snug text-ink-3">
                     {plot.crop ? `Growing · expected ${grade.grade}` : "Empty"}
                   </div>
                 </div>
@@ -761,7 +761,7 @@ export const BuildingHeader: React.FC<{
         )}
         <div className="absolute inset-x-3.5 bottom-3">
           <div className="flex items-end gap-2">
-            <h2 className="min-w-0 truncate font-heading text-[22px] font-extrabold leading-tight text-[#f9f8f3]">
+            <h2 className="min-w-0 line-clamp-2 font-heading text-[22px] font-extrabold leading-snug text-[#f9f8f3]">
               {name}
             </h2>
             <span

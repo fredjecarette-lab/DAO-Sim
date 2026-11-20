@@ -86,7 +86,7 @@ export const LivingPanel: React.FC<{
                 <span className="block text-[12.5px] font-semibold leading-snug text-ink">{h.name}</span>
                 <span
                   className={cx(
-                    "mt-0.5 block truncate text-[11px]",
+                    "mt-0.5 block text-[11px] leading-snug",
                     known === "loves" ? "font-semibold text-vermilion" : known === "dislikes" ? "text-ink-3" : "text-ink-3"
                   )}
                 >

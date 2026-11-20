@@ -129,6 +129,70 @@ export interface CompanionMoment {
   }[];
 }
 
+// ---------------------------------------------------------------- Living Together (docs/LIVING_TOGETHER.md)
+
+export type HangoutId = "tea" | "spar" | "herbwalk" | "cooking" | "stargazing" | "market";
+
+/** One reply in a short scene (same shape as an everyday moment's options). */
+export interface SceneOption {
+  tone: "noble" | "charm" | "villain" | "intimate";
+  /** What you choose (max ~60 chars). */
+  label: string;
+  /** What you say, as spoken. */
+  prompt: string;
+  /** Their answer, in their voice (1–3 sentences). */
+  reply: string;
+  /** Their private thought afterwards (one line). */
+  thought: string;
+  deltas?: { affection?: number; trust?: number; awe?: number };
+}
+
+/** Spending the day on an activity together: one scene per companion per activity. */
+export interface HangoutScene {
+  activity: HangoutId;
+  /** How they feel about this activity (2 loves, 1 dislikes, the rest likes). */
+  feeling: "loves" | "likes" | "dislikes";
+  /** Max ~40 chars. */
+  title: string;
+  /** 2–4 sentences, *actions* in asterisks, speech in “curly quotes”. */
+  scene: string;
+  /** Exactly three. */
+  options: SceneOption[];
+}
+
+/** A one-time turning point (first kiss, first night, sworn-brother oath). */
+export interface CloseScene {
+  title: string;
+  scene: string;
+  options: SceneOption[];
+}
+
+/** A short repeatable moment (a kiss, a night, a shared jar). */
+export interface Vignette {
+  title: string;
+  /** 2–4 sentences. */
+  text: string;
+  thought: string;
+}
+
+export type ReactionEvent = "breakthrough" | "breakthroughFailed" | "welcomeBack" | "guardianWon";
+
+export interface LivingTogetherPack {
+  companionId: string;
+  /** Exactly six, one per HangoutId. */
+  hangouts: HangoutScene[];
+  /** Women: the first kiss, then three kiss vignettes; the first night, then two night vignettes. */
+  firstKiss?: CloseScene;
+  kisses?: Vignette[];
+  firstNight?: CloseScene;
+  nights?: Vignette[];
+  /** Men: the sworn-brother scene, then three vignettes. */
+  firstOath?: CloseScene;
+  drinks?: Vignette[];
+  /** Short messages after big moments in your life. */
+  reactions: Record<ReactionEvent, { text: string; thought: string }>;
+}
+
 export interface CompanionTalk {
   id: string;
   title: string;

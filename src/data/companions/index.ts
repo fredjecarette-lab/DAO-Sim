@@ -1,5 +1,5 @@
 // All companion story packs, keyed by companion id.
-import type { CompanionMoment, CompanionStoryPack, CompanionTalk } from "../../types/companionStory";
+import type { CompanionMoment, CompanionStoryPack, CompanionTalk, LivingTogetherPack } from "../../types/companionStory";
 import { PAIR_ARCS_A } from "./pairArcsA";
 import { PAIR_ARCS_B } from "./pairArcsB";
 import { PACKS as A } from "./packA";
@@ -25,6 +25,8 @@ export { COURT_SCENES } from "./courtScenes";
 export const COMPANION_TALKS: Record<string, CompanionTalk[]> = {};
 /** Everyday moments per companion (filled by loadCompanionTalks). */
 export const COMPANION_MOMENTS: Record<string, CompanionMoment[]> = {};
+/** Living Together: hangouts, closeness scenes and reactions per companion (filled by loadCompanionTalks). */
+export const COMPANION_LIVING: Record<string, LivingTogetherPack> = {};
 /** Samsara echoes (filled by loadCompanionTalks). */
 export const ECHO_ARRIVALS: Record<string, string> = {};
 export const CHAPTER_ECHOES: Record<number, string> = {};
@@ -42,8 +44,13 @@ export function loadCompanionTalks(): Promise<void> {
       import("./echoes"),
       Promise.all([import("./lifeD"), import("./lifeE"), import("./lifeF"), import("./lifeG"), import("./lifeH")]),
       Promise.all([import("./momentsA"), import("./momentsB"), import("./momentsC"), import("./momentsD")]),
-    ]).then(([a, b, c, la, lb, lc, e, more, moments]) => {
+      Promise.all([
+        import("./livingA"), import("./livingB"), import("./livingC"), import("./livingD"),
+        import("./livingE"), import("./livingF"), import("./livingG"), import("./livingH"),
+      ]),
+    ]).then(([a, b, c, la, lb, lc, e, more, moments, living]) => {
       for (const m of moments) Object.assign(COMPANION_MOMENTS, m.MOMENTS);
+      for (const l of living) for (const p of l.LIVING) COMPANION_LIVING[p.companionId] = p;
       const ECHO_TALKS = e.ECHO_TALKS;
       Object.assign(ECHO_ARRIVALS, e.ECHO_ARRIVALS);
       Object.assign(CHAPTER_ECHOES, e.CHAPTER_ECHOES);

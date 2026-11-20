@@ -9,6 +9,7 @@ import {
 } from "../types/game";
 import { COURT_SCENES, JOINT_SCENES, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
+import { GATHERING_LINES, GATHERING_NARRATION, GATHERING_REPLIES, GATHERING_THOUGHTS, pickLine, type LineCase } from "./companions/gatheringLines";
 
 const IMG = {
   // 6 Early Sect Arrivals (Unified 3:4 Gufeng Ink-Brush & Watercolor Style)
@@ -1656,7 +1657,44 @@ export function computePartySynergy(party: Companion[]): {
   return { bonusPct: 5, label: `Coordinated Pair` };
 }
 
+/** Template scenes (no hand-written text for the pair) rest this long before the same pair gets one again. */
+export const PULSE_TEMPLATE_REST_MS = 4 * 24 * 3600 * 1000;
+
+const templateName = (title: string) => title.split(":")[0].replace(/\s*\(again\)\s*$/, "").trim();
+
+/**
+ * A new courtyard scene that isn't a repeat: never one already in the list, never a template scene
+ * the same pair had recently, and never the same kind of scene twice in a row. If nothing fresh is
+ * left, the courtyard is simply quiet (null).
+ */
 export function generateSectPulseEvent(
+  companions: Companion[],
+  day: number,
+  favoriteCompanionId?: string | null,
+  storyChapter?: number,
+  storyFlags?: string[],
+  sceneLog?: Record<string, { count: number; last: number }>,
+  recent: SectPulseEvent[] = []
+): SectPulseEvent | null {
+  const now = Date.now();
+  const recentKeys = new Set(recent.slice(0, 10).map((e) => e.sceneKey ?? `gen_${e.title}`));
+  const lastKinds = recent.slice(0, 2).map((e) => templateName(e.title));
+  for (let attempt = 0; attempt < 16; attempt++) {
+    const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, sceneLog);
+    if (!ev) return null;
+    const key = ev.sceneKey ?? `gen_${ev.title}`;
+    if (recentKeys.has(key)) continue;
+    if (!ev.sceneKey) {
+      const seen = sceneLog?.[key];
+      if (seen && now - seen.last < PULSE_TEMPLATE_REST_MS) continue;
+      if (lastKinds.includes(templateName(ev.title))) continue;
+    }
+    return ev.sceneKey ? ev : { ...ev, sceneKey: key };
+  }
+  return null;
+}
+
+function generateSectPulseEventOnce(
   companions: Companion[],
   day: number,
   favoriteCompanionId?: string | null,
@@ -1667,15 +1705,8 @@ export function generateSectPulseEvent(
   /** Which authored scenes were seen and when (they rest before repeating). */
   sceneLog?: Record<string, { count: number; last: number }>
 ): SectPulseEvent | null {
-  const recruited = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
-  // If the player only has 1 recruited companion early on, allow pairing with a gate visitor lady so Inner Court conversations work from Day 1
-  const fallbackVisitors = companions
-    .filter((c) => !c.recruited && c.gender === "female")
-    .slice(0, 2);
-  const active =
-    recruited.length >= 2
-      ? recruited
-      : [...recruited, ...fallbackVisitors].slice(0, 3);
+  // Only people who have joined (or rulers of allied courts) appear in courtyard scenes.
+  const active = companions.filter((c) => c.recruited || (c.staysInDomain && c.affection >= 30));
   if (active.length < 2) return null;
 
   const activeMap = new Map(active.map((c) => [c.id, c]));
@@ -1835,8 +1866,6 @@ export function generateSectPulseEvent(
 
   const { actor, target, kind } = pair;
   const id = `pulse_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-  const actorFav = actor.favoriteThings?.[0] ?? "spirit tea";
-  const targetFav = target.favoriteThings?.[0] ?? "lotus incense";
 
   // ===== CONCUBINE / HAREM MINI-EVENTS DRIVEN BY AFFECTION & TRUST WITH THE PROTAGONIST =====
   if (
@@ -1845,9 +1874,21 @@ export function generateSectPulseEvent(
     target.gender === "female"
   ) {
     const involvesFav = favComp && (actor.id === favComp.id || target.id === favComp.id);
+    const highTrustComp = actor.trust >= target.trust ? actor : target;
+    const lowTrustComp = actor.trust >= target.trust ? target : actor;
+    const highAffComp = actor.affection >= target.affection ? actor : target;
+    const lowAffComp = actor.affection >= target.affection ? target : actor;
+    // Every scene that fits these two is a candidate; one is chosen at random (no single template
+    // wins every time once affection is high).
+    const fits: ("fav" | "pact" | "melt" | "favor" | "banter")[] = ["banter"];
+    if (involvesFav && favComp) fits.push("fav");
+    if (actor.affection >= 50 && target.affection >= 50 && actor.trust >= 40 && target.trust >= 40) fits.push("pact");
+    if (highTrustComp.trust - lowTrustComp.trust >= 10 || (highTrustComp.trust >= 38 && lowTrustComp.trust < 38)) fits.push("melt");
+    if (highAffComp.affection - lowAffComp.affection >= 12) fits.push("favor");
+    const pick = fits[Math.floor(Math.random() * fits.length)];
 
     // Sub-case A: Crowned Favorite & Fellow Consort
-    if (involvesFav && favComp) {
+    if (pick === "fav" && favComp) {
       const rival = actor.id === favComp.id ? target : actor;
       const bothHighTrust = favComp.trust >= 45 && rival.trust >= 40;
       return {
@@ -1874,7 +1915,7 @@ export function generateSectPulseEvent(
                 speakerId: favComp.id,
                 speakerName: favComp.name,
                 emotion: `Crowned Favorite · Affection ${favComp.affection}`,
-                text: `"You know his heart is vast enough for both of us, ${rival.name}. Come—help me steep his favorite ${actorFav}. When he finishes meditating, neither of us is letting him sleep early."`,
+                text: `"You know his heart is vast enough for both of us, ${rival.name}. Come—help me steep his tea. When he finishes meditating, neither of us is letting him sleep early."`,
               },
               {
                 speakerId: rival.id,
@@ -1888,7 +1929,7 @@ export function generateSectPulseEvent(
                 speakerId: rival.id,
                 speakerName: rival.name,
                 emotion: `Affection ${rival.affection} · Vying for Favor`,
-                text: `"Another Bolt of Cloud-Silk for the Crowned Favorite? Careful, Sister ${favComp.name}—if I brew my ${actorFav} for him tonight, he might forget whose pavilion he meant to visit."`,
+                text: `"Another Bolt of Cloud-Silk for the Crowned Favorite? Careful, Sister ${favComp.name}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit."`,
               },
               {
                 speakerId: favComp.id,
@@ -1943,7 +1984,7 @@ export function generateSectPulseEvent(
     }
 
     // Sub-case B: Both High Affection (>= 50) & High Trust (>= 40) -> Deep Sisterly Conspiracy
-    if (actor.affection >= 50 && target.affection >= 50 && actor.trust >= 40 && target.trust >= 40) {
+    if (pick === "pact") {
       return {
         id,
         actorId: actor.id,
@@ -1969,7 +2010,7 @@ export function generateSectPulseEvent(
             speakerId: actor.id,
             speakerName: actor.name,
             emotion: "Whispered Conspiracy",
-            text: `"I'll bring the ${actorFav}, and you light the ${targetFav}. The moment he steps inside, we lock the lattice behind him."`,
+            text: `"I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him."`,
           },
         ],
         day,
@@ -2011,9 +2052,7 @@ export function generateSectPulseEvent(
     }
 
     // Sub-case C: Trust Gap (One companion trusts you deeply >= 38, the other is still guarded < 38)
-    const highTrustComp = actor.trust >= target.trust ? actor : target;
-    const lowTrustComp = actor.trust >= target.trust ? target : actor;
-    if (highTrustComp.trust - lowTrustComp.trust >= 10 || (highTrustComp.trust >= 38 && lowTrustComp.trust < 38)) {
+    if (pick === "melt") {
       return {
         id,
         actorId: lowTrustComp.id,
@@ -2033,7 +2072,7 @@ export function generateSectPulseEvent(
             speakerId: highTrustComp.id,
             speakerName: highTrustComp.name,
             emotion: `Deep Trust · ${highTrustComp.affection}♥ / ${highTrustComp.trust} Trust`,
-            text: `"I wondered the same thing at first. Then I watched him remember my favorite ${highTrustComp.favoriteThings?.[0] ?? "spirit tea"} and shield our halls in person. Once you let him past your guard, you'll realize no one in the Nine Heavens protects his own like he does."`,
+            text: `"I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realize no one in the Nine Heavens protects his own like he does."`,
           },
           {
             speakerId: lowTrustComp.id,
@@ -2081,9 +2120,7 @@ export function generateSectPulseEvent(
     }
 
     // Sub-case D: Affection Disparity (One companion is much more smitten than the other)
-    const highAffComp = actor.affection >= target.affection ? actor : target;
-    const lowAffComp = actor.affection >= target.affection ? target : actor;
-    if (highAffComp.affection - lowAffComp.affection >= 12) {
+    if (pick === "favor") {
       return {
         id,
         actorId: lowAffComp.id,
@@ -2103,7 +2140,7 @@ export function generateSectPulseEvent(
             speakerId: highAffComp.id,
             speakerName: highAffComp.name,
             emotion: `Smitten Glow · ${highAffComp.affection}♥`,
-            text: `"A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of ${highAffComp.favoriteThings?.[0] ?? "spirit tea"} after cultivating."`,
+            text: `"A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of tea after cultivating."`,
           },
           {
             speakerId: lowAffComp.id,
@@ -2292,7 +2329,7 @@ export function generateSectPulseEvent(
           speakerId: actor.id,
           speakerName: actor.name,
           emotion: `Jealous Spark · ${actor.affection}♥`,
-          text: `"Step aside from the stove, ${target.name}. You already monopolized the Sovereign's veranda yesterday—tonight's ${actorFav} belongs to me."`,
+          text: `"Step aside from the stove, ${target.name}. You already monopolized the Sovereign's veranda yesterday—tonight's tea is mine to pour."`,
         },
         {
           speakerId: target.id,
@@ -2427,7 +2464,11 @@ export function buildLocalGatheringTurn(
   occasion: GatheringOccasion,
   playerLine: string | undefined,
   alignType: AlignmentType,
-  favoriteCompanionId?: string | null
+  favoriteCompanionId?: string | null,
+  /** Lines already said this gathering (never repeated). */
+  history: string[] = [],
+  /** How many turns came before (rotates narration and replies). */
+  turnIndex = 0
 ): {
   turn: GatheringTurn;
   followUpChoices: DialogueOption[];
@@ -2439,6 +2480,9 @@ export function buildLocalGatheringTurn(
     { affection: number; trust: number; awe: number; jealousy: number }
   > = {};
   const favInRoom = invited.find((g) => g.id === favoriteCompanionId);
+  const used = new Set(history);
+  const usedThoughts = new Set<string>();
+  const seed = Date.now() + turnIndex * 7;
 
   const beats: GatheringBeat[] = invited.slice(0, 4).map((c, idx) => {
     const other = invited[(idx + 1) % invited.length];
@@ -2452,64 +2496,47 @@ export function buildLocalGatheringTurn(
     const isFav = c.id === favoriteCompanionId;
     const reactsToFav = Boolean(favInRoom && favInRoom.id !== c.id && c.gender === "female");
 
-    let text = "";
-    let innerThought = "";
-
-    if (isTryst && c.gender === "female") {
-      text = isFav
-        ? `*As your Crowned Favorite, she rests smoothly against your bare chest as the crimson canopy falls, brushing ${other?.name ?? "her sister"}'s hand away playfully.* "Right beside your heart is my seat tonight—even when we share the velvet cushions."`
-        : reactsToFav && favInRoom
-        ? `*She glances across the silk pillows at your Crowned Favorite, ${favInRoom.name}, before kissing softly below your jaw.* "Don't think ${favInRoom.name} owns all of tonight, Sovereign—watch what happens when you hold me too..."`
-        : idx === 0
-        ? `*She leans close against your shoulder as the silk canopy lowers, her fingertips tracing your collar.* "If we're sharing tonight, then don't hold back..."`
-        : dislikesOther
-        ? `*Glancing across the cushions at ${other.name}, she smiles wickedly and steals your chin with two fingers.* "Look at me first—let ${other.name} wait her turn."`
-        : `*Her breath warms your cheek beside ${other?.name ?? "the lantern"}.* "Together beneath one veil... you truly know how to spoil us."`;
-      innerThought = isFav
-        ? "Being his Crowned Favorite makes every rival's jealous gaze feel sweeter."
-        : "My heart is hammering—even with the others here, I can't look away from him.";
-      deltas[c.id] = { affection: 8, trust: 3, awe: 2, jealousy: dislikesOther ? 4 : -4 };
-    } else if (occasion === "hotspring") {
-      text = isFav
-        ? `*She glides straight through the warm spirit mist to drape her wet sleeves across your shoulders, glancing smugly toward ${other?.name ?? "the pool"}.* "The spring was heated for your Crowned Favorite first—though I suppose they may watch."`
-        : reactsToFav && favInRoom
-        ? `*Stepping lightly down the jade steps, she pauses beside ${favInRoom.name}.* "Warm water washes rank aside, Favorite—let's see who wins our Sovereign's cup tonight."`
-        : dislikesOther
-        ? `*Steam curls over her shoulders as she eyes ${other.name} across the spirit pool.* "The spring is wide enough, ${other.name}—though some of us clearly came to monopolize our host."`
-        : likesOther
-        ? `*She splashes warm spirit water gently toward ${other.name} with a playful laugh.* "Careful, Sovereign—if you relax too much between us, you'll never leave this pool."`
-        : `*Resting her arms along the carved jade rim, she watches mist drift across your collarbone.* "Every meridian feels reborn in this spring."`;
-      innerThought = "The heat of the spring has nothing on the way he's watching us.";
-      deltas[c.id] = { affection: 6, trust: 3, awe: 1, jealousy: dislikesOther || reactsToFav ? 3 : -2 };
-    } else if (occasion === "council") {
-      text =
-        c.gender === "male"
-          ? `*He sets down his porcelain cup with steady resolve.* "Say the word, Brother, and our Cloudpeak vanguard will crush their outer gates before dawn—even ${other?.name ?? "the elders"} won't slow us."`
-          : dislikesOther
-          ? `*Tapping her sleeve thoughtfully, she smirks at ${other.name}.* "Brute force is charming, ${other.name}, yet intelligence still wins provinces."`
-          : `*She traces the Nine Provinces map beside your hand.* "With this alliance seated at one table, no rival sect can touch Cloudpeak."`;
-      innerThought = "With him commanding the table, victory feels inevitable.";
-      deltas[c.id] = { affection: 2, trust: 5, awe: 4, jealousy: 0 };
-    } else {
-      text =
-        c.gender === "male"
-          ? `*Raising a brimming jade goblet toward you and ${other?.name ?? "the hall"}.* "To Cloudpeak rising above every arrogant elder in the Nine Provinces—drink!"`
-          : isFav
-          ? `*Seated at your immediate right, your Crowned Favorite clinks her porcelain cup against yours with luminous poise.* "Let the courtyard drink deep tonight—none can dispute whose hand stays beside the throne."`
-          : dislikesOther
-          ? `*Swirling crimson wine in her cup while casting a sidelong glance at ${other.name}.* "Interesting guest list tonight... Tell me, which of us poured the sweeter cup?"`
-          : likesOther
-          ? `*Clinking her jade cup softly against ${other.name}'s before smiling at you.* "When our sisterhood gathers beneath these lanterns, even cultivating feels effortless."`
-          : alignType === "villain"
-          ? `*She lowers her lashes over the candlelight.* "Half the provinces think you're a saint, yet here we sit drinking to your next conquest."`
-          : `*Warm lantern light softens her expression.* "Moments like this make every bitter tribulation worth enduring."`;
-      innerThought = dislikesOther
-        ? `Why does ${other?.name} always try to sit closest to him?`
-        : isFav
-        ? "He placed me right beside him before the whole hall."
-        : "I'm genuinely glad I accepted this invitation tonight.";
-      deltas[c.id] = { affection: 5, trust: 3, awe: 1, jealousy: dislikesOther ? 4 : -2 };
-    }
+    const vars = {
+      other: other && other.id !== c.id ? other.name : "the others",
+      fav: favInRoom?.name ?? "",
+    };
+    const occ = isTryst ? "tryst" : occasion;
+    const pools = GATHERING_LINES[occ];
+    const male = c.gender === "male";
+    const lineCase: LineCase = male
+      ? "male"
+      : isFav
+      ? "fav"
+      : reactsToFav
+      ? "reactsFav"
+      : isTryst && idx === 0
+      ? "first"
+      : dislikesOther
+      ? "dislikes"
+      : likesOther
+      ? "likes"
+      : "neutral";
+    const s0 = seed + idx * 13 + c.id.length;
+    // Their own situation first, then the general pool, and only then (a long evening) a repeat.
+    const text =
+      pickLine(pools[lineCase], used, vars, s0, false) ??
+      (male ? null : pickLine(pools.neutral, used, vars, s0, false)) ??
+      pickLine(pools[lineCase] ?? pools.neutral, used, vars, s0) ??
+      `*${c.name} raises a cup to you.*`;
+    const thoughtPools = GATHERING_THOUGHTS[occ];
+    const thoughtCase = male && thoughtPools.male ? "male" : isFav ? "fav" : dislikesOther ? "dislikes" : "neutral";
+    const innerThought =
+      pickLine(thoughtPools[thoughtCase] ?? thoughtPools.neutral, usedThoughts, vars, s0 + 3) ??
+      pickLine(thoughtPools.neutral, usedThoughts, vars, s0 + 5) ??
+      "";
+    deltas[c.id] = isTryst
+      ? { affection: 8, trust: 3, awe: 2, jealousy: dislikesOther ? 4 : -4 }
+      : occasion === "hotspring"
+      ? { affection: 6, trust: 3, awe: 1, jealousy: dislikesOther || reactsToFav ? 3 : -2 }
+      : occasion === "council"
+      ? { affection: 2, trust: 5, awe: 4, jealousy: 0 }
+      : { affection: 5, trust: 3, awe: 1, jealousy: dislikesOther ? 4 : -2 };
+    void alignType;
 
     return {
       id: `beat_${Date.now()}_${idx}`,
@@ -2521,33 +2548,18 @@ export function buildLocalGatheringTurn(
     };
   });
 
-  const narratorNote = isTryst
-    ? "*The fragrant lotus candles gutter low behind layers of embroidered crimson silk. Outside, mountain wind sweeps softly over Cloudpeak's bamboo eaves until golden dawn warms the pillows... (Fade to Black)*"
-    : occasion === "hotspring"
-    ? "Warm mineral mist drifts across Cloudpeak's moonlit Jade Spring as teasing laughter and velvet whispers mingle."
-    : occasion === "council"
-    ? "Lanterns illuminate Nine Provinces maps, jade tallies, and steel resolve across the war table."
-    : "Spiced lotus wine flows freely beneath swaying golden lanterns in your Crimson-Jade Inner Pavilion.";
-
-  const followUpChoices: DialogueOption[] = [
-    {
-      tone: "charm",
-      label: "Toast everyone & harmonize old rivalries",
-      prompt: "Leave sect feuds outside my door tonight. Drink with me, and let's see who laughs loudest by dawn.",
-    },
-    {
-      tone: "intimate",
-      label: favInRoom
-        ? `Pull ${favInRoom.name} close for a slow velvet kiss`
-        : "Pull the closest lady into a slow kiss",
-      prompt: "Actions speak truer than wine. Come closer—let me reward the devotion in your eyes.",
-    },
-    {
-      tone: "villain",
-      label: "Unveil your next Nine Provinces scheme over wine",
-      prompt: "Before sunrise, our rivals will tear each other apart while Cloudpeak claims their spirit veins.",
-    },
-  ];
+  const occKey: GatheringOccasion = isTryst ? "tryst" : occasion;
+  const notes = GATHERING_NARRATION[occKey];
+  const narratorNote = notes[turnIndex % notes.length];
+  // Three replies, rotating through the pool as the evening goes on (always one intimate option).
+  const replies = GATHERING_REPLIES[occKey];
+  const start = (turnIndex * 2) % replies.length;
+  const picked = [0, 1, 2].map((k) => replies[(start + k) % replies.length]);
+  const followUpChoices: DialogueOption[] = picked.map((r) => ({
+    tone: r.tone,
+    label: r.tone === "intimate" && favInRoom ? r.label.replace("the closest guest", favInRoom.name).replace("someone", favInRoom.name) : r.label,
+    prompt: r.prompt,
+  }));
 
   return {
     turn: {

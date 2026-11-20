@@ -32,6 +32,8 @@ import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patr
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
+import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
+import type { SectPulseEvent } from "../src/types/game";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -211,6 +213,49 @@ test("discovery cards: none during the tutorial, one at a time, each only once",
   const second = nextDiscovery(s, 1e12 + DISCOVERY_COOLDOWN_MS + 1);
   assert.ok(second && second.id !== first!.id, "the next card is a different one");
   assert.equal(markDiscoverySeen(s, first!.id), s, "marking twice changes nothing");
+});
+
+test("the Living Pulse doesn't repeat itself and only shows people who joined", () => {
+  const ids = ["linyue", "sutang", "waner", "qingxue"];
+  const base = fresh();
+  const comps = base.companions.map((c) =>
+    ids.includes(c.id) ? { ...c, recruited: true, affection: 66, trust: 58 } : { ...c, recruited: false, staysInDomain: false }
+  );
+  let events: SectPulseEvent[] = [];
+  let log: Record<string, { count: number; last: number }> = {};
+  const keys: string[] = [];
+  for (let i = 0; i < 25; i++) {
+    const ev = generateSectPulseEvent(comps, 8, null, 3, [], log, events);
+    if (!ev) break;
+    for (const id of [ev.actorId, ev.targetId]) assert.ok(ids.includes(id), `${id} hasn't joined but appears in "${ev.title}"`);
+    const key = ev.sceneKey!;
+    assert.ok(!keys.includes(key), `repeated scene: ${ev.title}`);
+    const kind = (t: string) => t.split(":")[0];
+    if (events[0]) assert.notEqual(kind(ev.title), kind(events[0].title), `same kind twice in a row: ${ev.title}`);
+    keys.push(key);
+    events = [{ ...ev, resolved: true }, ...events].slice(0, 10);
+    log = { ...log, [key]: { count: 1, last: Date.now() } };
+  }
+  assert.ok(keys.length >= 6, `only ${keys.length} distinct scenes before the courtyard went quiet`);
+  const solo = base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : { ...c, recruited: false, staysInDomain: false }));
+  assert.equal(generateSectPulseEvent(solo, 1, null, 1, [], {}, []), null, "one companion: no courtyard scenes with gate visitors");
+});
+
+test("gathering guests never share a line, and a gathering never repeats one", () => {
+  const ids = ["waner", "sutang", "linyue"];
+  const guests = fresh().companions.filter((c) => ids.includes(c.id));
+  for (const occ of ["hotspring", "banquet", "council", "tryst"] as const) {
+    const history: string[] = [];
+    for (let turn = 0; turn < 4; turn++) {
+      const { turn: t, followUpChoices } = buildLocalGatheringTurn(guests, occ, undefined, "neutral", null, history, turn);
+      const lines = t.beats.map((b) => b.text);
+      assert.equal(new Set(lines).size, lines.length, `${occ} turn ${turn}: two guests said the same thing`);
+      for (const l of lines) assert.ok(!history.includes(l), `${occ}: repeated "${l.slice(0, 50)}"`);
+      assert.ok(!lines.some((l) => /\{\w+\}/.test(l)), `${occ}: unfilled placeholder`);
+      assert.equal(followUpChoices.length, 3);
+      history.push(...lines);
+    }
+  }
 });
 
 // ----------------------------------------------------------------------------- re-forging

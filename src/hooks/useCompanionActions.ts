@@ -119,7 +119,8 @@ export function useCompanionActions(
         prev.favoriteCompanionId,
         prev.storyChapterIndex + 1,
         prev.storyFlags,
-        prev.sceneLog
+        prev.sceneLog,
+        prev.livingEvents
       );
       if (!ev) return prev;
       return {

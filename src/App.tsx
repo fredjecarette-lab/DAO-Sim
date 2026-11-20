@@ -480,7 +480,8 @@ export default function App() {
           prev.favoriteCompanionId,
           prev.storyChapterIndex + 1,
           prev.storyFlags,
-          prev.sceneLog
+          prev.sceneLog,
+          prev.livingEvents
         );
         if (!ev) return prev;
         return {
@@ -2298,7 +2299,9 @@ export default function App() {
         isCurtainTurn ? "tryst" : occasion,
         option.prompt,
         alignment.type,
-        game.favoriteCompanionId
+        game.favoriteCompanionId,
+        (game.gathering?.turns ?? []).flatMap((t) => t.beats.map((b) => b.text)),
+        game.gathering?.turns.length ?? 0
       );
       sound.message();
       setGame((prev) => {

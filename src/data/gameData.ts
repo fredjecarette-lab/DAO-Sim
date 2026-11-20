@@ -2350,7 +2350,12 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
         : base.unlockedTechniques,
     chatHistory: mergedChat,
     gathering: parsed.gathering ?? null,
-    livingEvents: Array.isArray(parsed.livingEvents) ? parsed.livingEvents : [],
+    // Drop repeated courtyard scenes left over from older versions (same scene, same pair).
+    livingEvents: Array.isArray(parsed.livingEvents)
+      ? parsed.livingEvents.filter(
+          (e, i, all) => all.findIndex((x) => x.title === e.title && x.summary === e.summary) === i
+        )
+      : [],
     storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,

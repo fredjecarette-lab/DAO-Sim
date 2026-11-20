@@ -259,7 +259,8 @@ export function useCultivationActions(
           nextState.favoriteCompanionId,
           nextState.storyChapterIndex + 1,
           nextState.storyFlags,
-          nextState.sceneLog
+          nextState.sceneLog,
+          nextState.livingEvents
         );
         if (pulse) {
           nextState.lastPulseAt = Date.now();

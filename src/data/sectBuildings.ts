@@ -1,3 +1,4 @@
+import { pickFresh, remember } from "../game/freshPick";
 // Sect buildings (Phase 4): upgrade costs (stones + materials + time), what each level
 // unlocks, and the Library / Training Grounds activities. Tune numbers freely.
 
@@ -687,30 +688,70 @@ export function computeAllHallMasterBonuses(state: GameState): {
   };
 }
 
-const PETITION_PITCHES: Record<string, string> = {
-  spirit_kitchen:
+/** What a companion says when asking to run a hall (several per hall; rotated so it doesn't repeat). */
+const PETITION_PITCHES: Record<string, string[]> = {
+  spirit_kitchen: [
     "A sect that eats cold rice cultivates cold Qi. Give me the kitchen and the koi pond, and every disciple will train on a warm spirit meal.",
-  herb_terrace:
-    "The Mystic Herb Terrace soil is parched and overgrown with weeds. Appoint me to oversee its restoration, and I will coax double harvests from the mountain dew for you.",
-  alchemy_hall:
-    "The Nine-Tripod Alchemy Hall's earth-fire still smolders beneath the rubble. Let me take charge of the cauldrons—I've already prepared a tribute of Spirit Stones and refined Qi for your breakthrough.",
-  artifact_forge:
-    "A Sovereign reclaiming his sect cannot let the Celestial Artifact Forge sit cold. Place the Forge under my watch, and our vanguard blades will ring across the Nine Provinces.",
-  scripture_tower:
-    "Half the ancestral jade slips in the Scripture Tower are buried under fallen beams. Entrust the archives to me, and I will restore our lost cultivation canons.",
-  martial_arena:
-    "The flagstones of the Celestial Martial Arena still carry ancient sword intent. Give me the Marshal's seal to drill our disciples, and watch our sect's combat power soar.",
-  talisman_pavilion:
-    "Vermilion ink and runic sand lie scattered in the Talisman Workshop. Let me organize the scribing tables—I'll ward our sect gates and enrich our treasury.",
-  spirit_vein:
-    "The subterranean Dragon-Vein beneath Cloudpeak is choked by shattered arrays. Appoint me as Dragon-Vein Chancellor, and Spirit Stones will flow like mountain springwater.",
-  grand_gate:
-    "Every sect in the province watches our Mountain Gate to see if Cloudpeak truly rises again. Let me stand as Gate Warden under your banner!",
-  jade_pavilion:
-    "The Crimson-Jade Inner Pavilion deserves silk lanterns and warm incense worthy of a Sovereign's court. Let me tend the inner chambers for you tonight.",
-  shadow_hall:
-    "Whispers travel faster than flying swords. Appoint me over the Shadow Intelligence Hall, and no rival elder will move a single Spirit Stone without our knowledge.",
+    "I've watched the cooks burn the same congee three mornings running. Let me run the kitchen, and nobody will meditate on an empty stomach again.",
+    "Good food is the cheapest elixir in the world. Put me in charge of the Spirit Kitchen and I'll prove it by the next new moon.",
+  ],
+  herb_terrace: [
+    "The Mystic Herb Terrace is parched and overgrown with weeds. Let me oversee it, and I'll coax double harvests from the mountain dew.",
+    "Someone has to talk to those herbs, and the gardeners won't. Give me the terrace and I'll have spirit grass coming up by the next rain.",
+    "The terraces face the wrong way for half the year. Let me replant them properly, and the alchemists will stop complaining.",
+  ],
+  alchemy_hall: [
+    "The Alchemy Hall's earth-fire still smoulders beneath the rubble. Let me take charge of the cauldrons, and your next breakthrough will have the pills it needs.",
+    "Three cauldrons, no records, and a cracked furnace. Give me the Alchemy Hall and I'll have it brewing cleanly within the month.",
+    "Pills are only as good as the hands that watch the fire. Let mine be the hands on the Alchemy Hall.",
+  ],
+  artifact_forge: [
+    "A sect reclaiming its name can't let its forge sit cold. Put the Forge under my watch, and our blades will ring across the Nine Provinces.",
+    "The bellows are rotten and the anvils are rusted, but the fire-vein is still alive. Let me wake the Forge.",
+    "Every disciple carrying a dull sword is a disciple waiting to die. Give me the Forge and I'll fix that.",
+  ],
+  scripture_tower: [
+    "Half the ancestral jade slips in the Scripture Tower are buried under fallen beams. Entrust the archives to me, and I'll restore our lost canons.",
+    "The Tower's catalogue is ten thousand years out of date. Let me rebuild it, and you'll find any technique in an afternoon.",
+    "Knowledge left in the dark rots like anything else. Let me air out the Scripture Tower.",
+  ],
+  martial_arena: [
+    "The Arena's flagstones still carry old sword intent. Give me the drill master's seal, and watch our disciples' strength soar.",
+    "Our disciples spar like they're afraid of bruising each other. Give me the Arena and I'll cure them of that.",
+    "A sect is only as safe as its weakest fighter. Let me train them in the Arena until there is no weakest fighter.",
+  ],
+  talisman_pavilion: [
+    "Vermilion ink and runic sand lie scattered all over the Talisman Workshop. Let me organise the scribing tables, and I'll ward our gates.",
+    "Half our talismans fail because the paper is damp. Give me the workshop and I'll have them firing true by the end of the week.",
+    "Every gate, every wall and every robe could carry a ward. Let me run the Talisman Workshop and make Cloudpeak hard to touch.",
+  ],
+  spirit_vein: [
+    "The Spirit Vein beneath Cloudpeak is choked by shattered arrays. Let me tend it, and Spirit Stones will flow like springwater.",
+    "I can feel the vein from my room at night; it's straining against the broken arrays. Let me take care of it.",
+    "The vein is the sect's heartbeat. Let me keep it steady for you.",
+  ],
+  grand_gate: [
+    "Every sect in the province watches our Mountain Gate to see whether Cloudpeak truly rises again. Let me stand as Gate Warden under your banner.",
+    "Visitors judge a sect by its gate before they meet its master. Let me make ours worth judging.",
+    "Whoever holds the gate decides who comes in. Let that be someone you trust.",
+  ],
+  jade_pavilion: [
+    "The Inner Pavilion deserves silk lanterns and warm incense worthy of a Sovereign's court. Let me see to it.",
+    "Guests remember how they were received long after they forget what was said. Let me run the Inner Pavilion.",
+    "The Pavilion is where the court gathers. Let me make it a place people want to be.",
+  ],
+  shadow_hall: [
+    "Whispers travel faster than flying swords. Give me the Shadow Hall, and no rival elder will move a single Spirit Stone without our knowledge.",
+    "Our enemies know more about us than we know about them. Give me the Shadow Hall for a season and that will change.",
+    "Secrets are a currency. Let me keep our treasury full.",
+  ],
 };
+
+/** Remember a petition (who asked for which hall, and the words), so it doesn't come back soon. */
+export function rememberPetition(recent: string[] | undefined, pet: HallPetition | null): string[] | undefined {
+  if (!pet) return recent;
+  return remember(remember(recent, `petition:${pet.companionId}|${pet.buildingId}`), `pitch:${pet.pitch.slice(0, 40)}`);
+}
 
 export function generateHallPetition(state: GameState): HallPetition | null {
   const roster = state.companions.filter((c) => c.recruited && !c.staysInDomain);
@@ -721,6 +762,7 @@ export function generateHallPetition(state: GameState): HallPetition | null {
 
   // Prefer companions not yet overseeing a hall, or companions whose Tier-S hall has a weaker/no master
   const candidates: { comp: Companion; buildingId: string; score: number }[] = [];
+  const recent = new Set(state.recentEventIds ?? []);
   for (const comp of roster) {
     for (const b of BUILDINGS) {
       const currentMaster = masters[b.id];
@@ -734,6 +776,8 @@ export function generateHallPetition(state: GameState): HallPetition | null {
         (isUnmanned ? 25 : 0) +
         (isRuined ? 18 : 0) +
         (isUnbusyComp ? 20 : 0) +
+        // Don't bring the same person back with the same hall too soon.
+        (recent.has(`petition:${comp.id}|${b.id}`) ? -60 : 0) +
         Math.random() * 15;
       candidates.push({ comp, buildingId: b.id, score });
     }
@@ -749,7 +793,7 @@ export function generateHallPetition(state: GameState): HallPetition | null {
     companionId: picked.comp.id,
     buildingId: picked.buildingId,
     pitch:
-      PETITION_PITCHES[picked.buildingId] ??
+      pickFresh(PETITION_PITCHES[picked.buildingId] ?? [], (p) => `pitch:${p.slice(0, 40)}`, state.recentEventIds, 24) ??
       "Appoint me to oversee this hall's restoration, and I will make sure it brings glory and tribute to your name.",
     rewardStones,
     rewardQiPct: 18,

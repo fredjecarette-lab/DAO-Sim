@@ -13,7 +13,8 @@
     "optimize-images": "node scripts/optimize-images.mjs",
     "bake-art": "node scripts/bake-art.mjs",
     "art-guide": "tsx scripts/art-manifest.ts",
-    "test": "tsx scripts/test-engine.ts"
+    "test": "tsx scripts/test-engine.ts",
+    "audit:dialogue": "tsx scripts/dialogue-audit.ts"
   },
   "dependencies": {
     "@google/genai": "^3.3.0",

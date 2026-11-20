@@ -550,6 +550,8 @@ export interface SpiritWalkChoice {
 
 export interface SpiritWalkEncounter {
   id: string;
+  /** Which kind of encounter it was (for "recently seen"). */
+  templateKey?: string;
   kind: "companion" | "stele" | "forage" | "skirmish" | "omen";
   title: string;
   subtitle: string;
@@ -1211,6 +1213,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
+  /** Recently seen random events (Seek Fate, Spirit Walk…), so they don't come back too soon. */
+  recentEventIds?: string[];
   /** First-time feature cards already shown, and when the last one was. */
   seenDiscoveries?: string[];
   lastDiscoveryAt?: number;

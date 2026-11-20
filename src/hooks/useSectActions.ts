@@ -8,7 +8,7 @@ import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, 
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
 import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
-import { LIBRARY_STUDIES, canPay, generateHallPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
+import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
 import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
@@ -785,6 +785,7 @@ export function useSectActions(
       return {
         ...prev,
         activeHallPetition: pet,
+        recentEventIds: rememberPetition(prev.recentEventIds, pet),
       };
     });
   };

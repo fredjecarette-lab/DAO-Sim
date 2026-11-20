@@ -2429,6 +2429,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
     patronage: parsed.patronage && typeof parsed.patronage === "object" ? parsed.patronage : {},
     seenDiscoveries: Array.isArray(parsed.seenDiscoveries) ? parsed.seenDiscoveries : [],
+    recentEventIds: Array.isArray(parsed.recentEventIds) ? parsed.recentEventIds : [],
     lastDiscoveryAt: typeof parsed.lastDiscoveryAt === "number" ? parsed.lastDiscoveryAt : 0,
     martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };

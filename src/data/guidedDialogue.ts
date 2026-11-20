@@ -9,11 +9,11 @@ import {
   MilestoneSceneDef,
 } from "../types/game";
 import { getCompanionBondQuest } from "./storyQuests";
-import { COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
+import { COMPANION_MOMENTS, COMPANION_TALKS, ECHO_ARRIVALS, JOINT_SCENES, PAIR_ARCS, REACH_OUTS, getCompanionPack } from "./companions";
 import { missingCostars } from "./companions/costars";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
-import type { CompanionTalk } from "../types/companionStory";
+import type { CompanionMoment, CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
@@ -222,6 +222,14 @@ export function checkOptionRequirements(
     return { met: false, reason: `Already Chosen` };
   }
   return { met: true };
+}
+
+/** Seek Fate cards tied to the story only appear while they still make sense. */
+export function encounterFits(e: Encounter, g: GameState): boolean {
+  if (e.title === "The Genius at the Gate")
+    return g.storyChapterIndex <= 1 && !g.storyFlags.some((f) => f.startsWith("lin_feng_"));
+  if (e.title === "The Exiled Apothecary") return !g.companions.find((c) => c.id === "shenlian")?.recruited;
+  return true;
 }
 
 export const ENCOUNTER_DECK: Encounter[] = [
@@ -2687,7 +2695,7 @@ interface StoryEpisodeStage {
 interface StoryEpisodeDef {
   id: string;
   title: string;
-  stages: [StoryEpisodeStage, StoryEpisodeStage, StoryEpisodeStage];
+  stages: StoryEpisodeStage[];
   conclusionSummary: string;
 }
 
@@ -2704,637 +2712,146 @@ export function getDynamicConversationBeat(
   _usedIds: string[],
   beatStep: number
 ): DynamicConversationBeat {
-  const isMale = companion.gender === "male";
-  const fav = companion.favoriteThings?.[0] ?? "spirit tea";
-  const peeve = companion.petPeeves?.[0] ?? "arrogant elders";
-  const quirk =
-    companion.spicyQuirk ??
-    (isMale
-      ? "He rests a hand on his weapon hilt with steady loyalty."
-      : "Her composure wavers slightly whenever you step within arm's reach.");
   const profile = getCompanionCourtingProfile(companion, state);
-  const bondQuest = getCompanionBondQuest(companion, state);
-  const activeQuestStep = bondQuest.steps[profile.questStage] ?? null;
-
-  // Check Hall assignment
-  const assignedHallEntry = Object.entries(state.buildingMasters ?? {}).find(
-    ([, m]) => m?.companionId === companion.id
-  );
-  const assignedHallId = assignedHallEntry?.[0];
-  const assignedHallMode = assignedHallEntry?.[1]?.mode;
-  const hallNames: Record<string, string> = {
-    spirit_vein: "Spirit Vein Pavilion",
-    herb_terrace: "Mystic Herb Terrace",
-    alchemy_hall: "Nine-Tripod Alchemy Hall",
-    scripture_tower: "Scripture & Technique Tower",
-    martial_arena: "Celestial Martial Arena",
-    jade_pavilion: "Crimson-Jade Inner Pavilion",
-    shadow_hall: "Shadow Intelligence Hall",
-    grand_gate: "Grand Sect Mountain Gate",
-    artifact_forge: "Celestial Artifact Forge",
-    talisman_pavilion: "Scribe & Talisman Workshop",
-  };
-  const assignedHallName = assignedHallId ? hallNames[assignedHallId] ?? assignedHallId : null;
-
-  // Resolve named ally & rival in the courtyard
-  const allyComp = state.companions.find((c) => companion.likes.includes(c.id));
-  const rivalComp = state.companions.find((c) => companion.dislikes.includes(c.id));
-  const allyName = allyComp?.name ?? "Lin Yue";
-  const rivalName = rivalComp?.name ?? "Ye Wan'er";
-
-  // Build adaptive library of 3-Part Scripted Story Episodes
-  const episodes: StoryEpisodeDef[] = [
-    // EPISODE 1: Arrival & First Footing at Ruined Cloudpeak
-    {
-      id: "ep_arrival",
-      title: `Chapter of Arrival · Footsteps in Ruined Cloudpeak`,
-      conclusionSummary: `You and ${companion.name} finished discussing ${isMale ? "his" : "her"} arrival at Cloudpeak and how ${isMale ? "he" : "she"} is settling into the restored quarters.`,
-      stages: [
-        {
-          narrative: `Part 1 of 3 (Opening) — ${companion.name} pauses beside the moss-covered pillars of Cloudpeak Courtyard, looking out over the misted valley where she first arrived (${companion.bio}). ${quirk}`,
-          options: [
-            {
-              id: `${companion.id}_ep1_s1_noble`,
-              tone: "noble",
-              label: `Ask how ${isMale ? "he" : "she"} is settling into ${isMale ? "his" : "her"} new quarters`,
-              prompt: `Cloudpeak was little more than ruined stone when I reclaimed it, ${companion.name}. Are your new quarters warm enough against the mountain mist?`,
-              localReply: `*${companion.name} turns toward you, ${profile.archetype === "forced_defiant" ? "her proud gaze softening by a fraction" : "a quiet warmth entering her eyes"}.* "The roof holds the rain and the spirit vein hums beneath the floorboards. Honestly... it is calmer here than anywhere I've lived before."`,
-              localThought: "He has an entire sect to rebuild, yet he checks on my room first.",
-              deltas: { affection: 2, trust: 2 },
-            },
-            {
-              id: `${companion.id}_ep1_s1_charm`,
-              tone: "charm",
-              label: `Pour warm ${fav} to welcome ${isMale ? "him" : "her"} properly`,
-              prompt: `I remembered you had a fondness for ${fav}. Sit with me on the veranda and tell me what brought you to my mountain gate.`,
-              localReply: `*${companion.name} accepts the cup, surprised you noticed ${isMale ? "his" : "her"} taste for ${fav}.* *${quirk}* "You observe people far too closely, Sovereign... Few leaders bother learning what their followers actually enjoy."`,
-              localThought: "Just one cup of tea with him makes the whole courtyard feel warmer.",
-              deltas: { affection: 2, trust: 1, awe: 1 },
-            },
-            {
-              id: `${companion.id}_ep1_s1_villain`,
-              tone: "villain",
-              label: `Speak of your past-life Sovereign vision for this ruined sect`,
-              prompt: `Outsiders see collapsed walls, ${companion.name}. I see the throne that will soon overshadow all Nine Provinces—and I chose you to help me raise it.`,
-              localReply: `*${companion.name} studies your unwavering posture.* "When you speak like that, it's impossible to believe you're merely a mortal cultivator. Let's see how high your banner rises."`,
-              localThought: "His ambition carries the weight of an ancient immortal.",
-              deltas: { awe: 2, affection: 1, trust: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — Warming ${isMale ? "his" : "her"} fingers over the cup of ${fav}, ${companion.name} reflects on what ${isMale ? "he" : "she"} left behind before walking through Cloudpeak's gate (${companion.backstory ?? companion.bio}).`,
-          options: [
-            {
-              id: `${companion.id}_ep1_s2_noble`,
-              tone: "noble",
-              label: `Promise that ${peeve} will never trouble ${isMale ? "him" : "her"} under your roof`,
-              prompt: `I know you despise ${peeve}. Whatever grievances chased you in the outside world stop at my Mountain Gate.`,
-              localReply: `*${companion.name} exhales a long breath ${isMale ? "and nods firmly" : "as her shoulders relax"}.* "In the orthodox clans, everyone promises sanctuary while counting your price. Hearing it from you... I actually believe it."`,
-              localThought: "For the first time in years, I don't have to sleep with one hand on my blade.",
-              deltas: { trust: 2, affection: 2 },
-            },
-            {
-              id: `${companion.id}_ep1_s2_charm`,
-              tone: "charm",
-              label: `Tease ${isMale ? "him" : "her"} about ${isMale ? "his" : "her"} first impression of you`,
-              prompt: `Be honest, ${companion.name}—when you first saw me standing in these ruins, did you think I was mad for reclaiming a dead sect?`,
-              localReply: `*A faint smile tugs at ${companion.name}'s lips.* "Mad? No... dangerous, perhaps. Nobody wears a smile that calm in a ruined courtyard unless they hold a trump card."`,
-              localThought: "The more we talk, the harder it is to look away from him.",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-            {
-              id: `${companion.id}_ep1_s2_villain`,
-              tone: "villain",
-              label: `Remind ${isMale ? "him" : "her"} that your enemies will soon regret crossing you both`,
-              prompt: `Those who wronged you before you came to Cloudpeak are already on my ledger. When we march out, we settle every debt with interest.`,
-              localReply: `*${companion.name}'s eyes glint in the lantern light.* "Careful, Sovereign—make promises like that and you'll never get rid of me."`,
-              localThought: "A man who avenges his own without hesitation... my kind of leader.",
-              deltas: { awe: 2, affection: 2, demon: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — Evening bells echo softly across the valley as the conversation reaches its quiet close. ${companion.name} lingers at the steps, waiting for your parting word.`,
-          options: [
-            {
-              id: `${companion.id}_ep1_s3_noble`,
-              tone: "noble",
-              label: `Walk ${isMale ? "him" : "her"} back to ${isMale ? "his" : "her"} courtyard by lantern light`,
-              prompt: `The mountain steps are slick with night mist. Let me walk you back to your quarters before I return to my meditation.`,
-              localReply: `*Walking side by side beneath the eaves, ${companion.name} pauses at ${isMale ? "his" : "her"} threshold and looks back warmly.* "Thank you for tonight, Sovereign. Come visit me again tomorrow."`,
-              localThought: "I'm already looking forward to our next talk.",
-              deltas: { affection: 2, trust: 2, righteous: 1 },
-            },
-            {
-              id: `${companion.id}_ep1_s3_charm`,
-              tone: "charm",
-              label: `Ask ${isMale ? "him" : "her"} to save tomorrow's ${fav} for the two of you`,
-              prompt: `Next time you brew ${fav}, don't drink it alone—save a cup for me, ${companion.name}.`,
-              localReply: `*${quirk}* "A cup will be waiting whenever your footsteps cross my threshold."`,
-              localThought: "Tomorrow can't come soon enough.",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-          ],
-        },
-      ],
-    },
-
-    // EPISODE 2: Duty in the Restored Halls
-    {
-      id: "ep_hall_duty",
-      title: assignedHallName
-        ? `Stewardship of the ${assignedHallName}`
-        : `Restoring Cloudpeak's Ancient Halls`,
-      conclusionSummary: `You reviewed sect restoration work and ${companion.name}'s role in rebuilding Cloudpeak's halls.`,
-      stages: [
-        {
-          narrative: assignedHallName
-            ? `Part 1 of 3 (Opening) — Inside the newly restored ${assignedHallName}, ${companion.name} (${assignedHallMode === "ordered" ? "appointed by your Sovereign Decree" : "serving at your personal request"}) inspects the glowing formation lines as you enter.`
-            : `Part 1 of 3 (Opening) — ${companion.name} stands beside the Sect Map table, studying the blueprints for Cloudpeak's ten ancient halls and waiting to hear where ${isMale ? "his" : "her"} talents are needed most.`,
-          options: [
-            {
-              id: `${companion.id}_ep2_s1_noble`,
-              tone: "noble",
-              label: assignedHallName
-                ? `Praise ${isMale ? "his" : "her"} tireless work in the ${assignedHallName}`
-                : `Ask how ${isMale ? "his" : "her"} ${companion.sectRole} skills can best serve the sect`,
-              prompt: assignedHallName
-                ? `The ancient arrays of the ${assignedHallName} haven't hummed this cleanly in centuries. Your stewardship is bringing Cloudpeak back to life, ${companion.name}.`
-                : `As ${companion.sectRole}, your eye for detail is sharper than mine. Which of our ruined halls should we prioritize next?`,
-              localReply: `*${companion.name} straightens with unmistakable pride.* "A ruined sect doesn't come back through stones alone—it needs people who care about every beam and rune. I won't let your trust go to waste."`,
-              localThought: "He treats my work as the backbone of his sect.",
-              deltas: { trust: 2, affection: 2 },
-            },
-            {
-              id: `${companion.id}_ep2_s1_charm`,
-              tone: "charm",
-              label: `Bring ${fav} so ${isMale ? "he" : "she"} doesn't overwork`,
-              prompt: `You've been reviewing sect ledgers and formations since dawn. Set the scroll down for ten breaths and share this ${fav} with me.`,
-              localReply: `*${quirk}* "Bribed with ${fav} by the Sovereign himself? ...Fine, I suppose the formations won't collapse if I sit with you for a while."`,
-              localThought: "He notices even when I skip rest to work for him.",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-            {
-              id: `${companion.id}_ep2_s1_villain`,
-              tone: "villain",
-              label: `Remind ${isMale ? "him" : "her"} that every restored hall fuels your conquest`,
-              prompt: `Every pill, blade, and spirit stone these halls produce brings us one step closer to making the great clans kneel.`,
-              localReply: `*${companion.name} nods slowly, a spark of awe in ${isMale ? "his" : "her"} eyes.* "Then I'll make sure our output doubles before the next moon."`,
-              localThought: "His drive is relentless—and contagious.",
-              deltas: { awe: 2, trust: 1, affection: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — A minor dispute over spirit stone allocations surfaces on the work ledger, testing how you and ${companion.name} handle sect discipline together.`,
-          options: [
-            {
-              id: `${companion.id}_ep2_s2_noble`,
-              tone: "noble",
-              label: `Back ${companion.name}'s judgment openly before the outer disciples`,
-              prompt: `Tell the outer stewards that any word from ${companion.name} carries the exact weight of my own seal.`,
-              localReply: `*${companion.name}'s eyes widen slightly before warming with deep gratitude.* "With your seal behind me, not a single steward will dare slack off again."`,
-              localThought: "Being trusted this completely makes me want to give him everything I have.",
-              deltas: { trust: 2, affection: 2, awe: 1 },
-            },
-            {
-              id: `${companion.id}_ep2_s2_villain`,
-              tone: "villain",
-              label: `Cut off the complainers' rations to set an iron example`,
-              prompt: `Anyone who questions how ${companion.name} runs this hall can spend three nights mining cold iron on half rations.`,
-              localReply: `*${companion.name} lets out a quiet laugh.* "Harsh—yet undeniably effective. Nobody crosses your favored steward twice."`,
-              localThought: "He protects my authority even more fiercely than I do.",
-              deltas: { awe: 2, affection: 2, demon: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — With the hall's work settled for the evening, ${companion.name} locks the ledger cabinet and turns back to you beneath the lantern glow.`,
-          options: [
-            {
-              id: `${companion.id}_ep2_s3_noble`,
-              tone: "noble",
-              label: `Thank ${isMale ? "him" : "her"} for being an indispensable pillar of Cloudpeak`,
-              prompt: `Rebuilding Cloudpeak from ruins would be a lonely road without you beside me, ${companion.name}. Rest well tonight.`,
-              localReply: `*${companion.name} offers a sincere, lingering smile.* "You're never walking that road alone while I'm here, Sovereign."`,
-              localThought: "Every day we build this place together, our bond grows deeper.",
-              deltas: { affection: 2, trust: 2 },
-            },
-            {
-              id: `${companion.id}_ep2_s3_charm`,
-              tone: "charm",
-              label: `Brush dust from ${isMale ? "his" : "her"} sleeve before parting`,
-              prompt: `*You step close and brush a speck of stone dust from ${companion.name}'s collar.* Next time, leave the heavy lifting to the juniors.`,
-              localReply: `*${companion.name} freezes for a heartbeat as your fingers brush ${isMale ? "his" : "her"} collar.* *${quirk}* "I... I'll remember that, Sovereign."`,
-              localThought: "My pulse is still racing from how close he stood.",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-          ],
-        },
-      ],
-    },
-
-    // EPISODE 3: Courtyard Bonds & Rivals
-    {
-      id: "ep_courtyard_rivals",
-      title: `Courtyard Life · Between ${allyName} & ${rivalName}`,
-      conclusionSummary: `You and ${companion.name} talked through ${isMale ? "his" : "her"} friendship with ${allyName} and friction with ${rivalName} inside the living sect.`,
-      stages: [
-        {
-          narrative: `Part 1 of 3 (Opening) — As you cross the inner terrace, you find ${companion.name} finishing a conversation with ${allyName} while casting an exasperated glance toward ${rivalName}'s pavilion across the pond.`,
-          options: [
-            {
-              id: `${companion.id}_ep3_s1_noble`,
-              tone: "noble",
-              label: `Ask what ${companion.name} and ${allyName} were discussing`,
-              prompt: `It brings me peace seeing you and ${allyName} getting along so well. What were the two of you plotting over tea?`,
-              localReply: `*${companion.name}'s expression softens immediately.* "${allyName} and I were just comparing notes on the courtyard arrays. At least someone in this sect has sensible manners—unlike ${rivalName}."`,
-              localThought: "He pays attention to who I get along with in the courtyard.",
-              deltas: { trust: 2, affection: 1 },
-            },
-            {
-              id: `${companion.id}_ep3_s1_charm`,
-              tone: "charm",
-              label: `Tease ${companion.name} about ${rivalName} getting under ${isMale ? "his" : "her"} skin`,
-              prompt: `You've been glaring toward ${rivalName}'s eaves for five minutes, ${companion.name}. Did ${rivalName} steal your favorite ${fav} again?`,
-              localReply: `*${companion.name} huffs softly, cheeks coloring.* "It's not about the ${fav}! ${rivalName} just knows how to test my patience whenever you aren't looking..."`,
-              localThought: "Why does he look so amused when I'm complaining to him?",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — ${companion.name} walks beside you along the lotus bridge, opening up about how different life in a bustling sect feels compared to wandering alone.`,
-          options: [
-            {
-              id: `${companion.id}_ep3_s2_noble`,
-              tone: "noble",
-              label: `Assure ${companion.name} that ${isMale ? "his" : "her"} place beside you is irreplaceable`,
-              prompt: `No matter how many talented cultivators join Cloudpeak—whether ${allyName} or ${rivalName}—none of them could ever replace what you mean to me.`,
-              localReply: `*${companion.name} stops on the bridge, looking up at you with quiet intensity.* *${quirk}* "Do you mean that? ...Keep saying things like that and I won't care who else walks these halls."`,
-              localThought: "Hearing him say I'm irreplaceable melts every bit of doubt in my chest.",
-              deltas: { affection: 2, trust: 2, jealousy: -4 },
-            },
-            {
-              id: `${companion.id}_ep3_s2_villain`,
-              tone: "villain",
-              label: `Tell ${isMale ? "him" : "her"} a little rivalry keeps the inner court sharp`,
-              prompt: `Let ${rivalName} compete with you, ${companion.name}. Iron sharpens iron—and I enjoy watching you prove why you stand first.`,
-              localReply: `*A competitive fire lights in ${companion.name}'s eyes.* "Fine! Watch closely then, Sovereign—I have no intention of losing to ${rivalName} in combat or in your eyes."`,
-              localThought: "I'll outshine every rival in this courtyard for him.",
-              deltas: { awe: 2, affection: 2, jealousy: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — Lanterns begin reflecting across the lotus pond as the courtyard settles into evening calm.`,
-          options: [
-            {
-              id: `${companion.id}_ep3_s3_noble`,
-              tone: "noble",
-              label: `Invite ${companion.name} and ${allyName} for courtyard tea tomorrow`,
-              prompt: `Tomorrow evening, let's have ${fav} prepared on the main terrace with ${allyName}. Tonight, rest your mind.`,
-              localReply: `*${companion.name} smiles warmly as ${isMale ? "he clasps your wrist" : "her fingers brush your sleeve"}.* "I'd like that very much, Sovereign. Goodnight."`,
-              localThought: "This sect truly feels like a living family around him.",
-              deltas: { trust: 2, affection: 2 },
-            },
-            {
-              id: `${companion.id}_ep3_s3_charm`,
-              tone: "charm",
-              label: `Whisper that tonight your attention belongs only to ${isMale ? "him" : "her"}`,
-              prompt: `Forget ${rivalName} and the rest of the courtyard for tonight. Right now, I'm only looking at you.`,
-              localReply: `*${companion.name}'s breath catches softly beneath the lantern light.* *${quirk}* "Unfair... how am I supposed to argue when you look at me like that?"`,
-              localThought: "One look from him and the whole world disappears.",
-              deltas: { affection: 2, trust: 1, jealousy: -3 },
-            },
-          ],
-        },
-      ],
-    },
-
-    // EPISODE 4: Personal Quest & Shadows of the Past
-    {
-      id: "ep_personal_quest",
-      title: activeQuestStep
-        ? `Personal Saga · ${activeQuestStep.title}`
-        : `Personal Saga · Reflections on a Shared Path`,
-      conclusionSummary: activeQuestStep
-        ? `You discussed ${companion.name}'s active personal quest (${activeQuestStep.title}) and promised to help ${isMale ? "him" : "her"} fulfill it.`
-        : `You reflected with ${companion.name} on all five chapters of ${isMale ? "his" : "her"} completed personal saga.`,
-      stages: [
-        {
-          narrative: activeQuestStep
-            ? `Part 1 of 3 (Opening) — ${companion.name} seems lost in thought over an old matter (${activeQuestStep.storyPrompt}). When you approach, ${isMale ? "he" : "she"} hesitates before speaking.`
-            : `Part 1 of 3 (Opening) — Having resolved every shadow from ${isMale ? "his" : "her"} past with your help, ${companion.name} gazes out from the high pavilion with serene confidence.`,
-          options: [
-            {
-              id: `${companion.id}_ep4_s1_noble`,
-              tone: "noble",
-              label: activeQuestStep
-                ? `Ask ${companion.name} to share the burden of "${activeQuestStep.title}"`
-                : `Reflect on how far the two of you have come since ${isMale ? "his" : "her"} arrival`,
-              prompt: activeQuestStep
-                ? `You've been carrying this quietly on your own, ${companion.name}. Tell me what you need for "${activeQuestStep.title}"—we'll handle it together.`
-                : `Look at you now, ${companion.name}. Every shadow that once weighed on your heart is gone.`,
-              localReply: activeQuestStep
-                ? `*${companion.name} looks up at you with quiet relief.* "I didn't want to trouble you while you were busy restoring the sect... Knowing you're willing to help me with this means more than you know."`
-                : `*${companion.name} smiles with deep emotion.* "Because you stood beside me through every chapter, Sovereign."`,
-              localThought: "Whenever I'm troubled, he is the first to notice.",
-              deltas: { trust: 2, affection: 2 },
-            },
-            {
-              id: `${companion.id}_ep4_s1_charm`,
-              tone: "charm",
-              label: `Remind ${isMale ? "him" : "her"} that your shoulders are broad enough for both of you`,
-              prompt: `What kind of Patriarch would I be if I let my favorite ${companion.title} worry alone in the dark?`,
-              localReply: `*${quirk}* "Always so confident... Yet whenever you say it, I find myself believing everything will work out."`,
-              localThought: "Leaning on him feels dangerously addictive.",
-              deltas: { affection: 2, trust: 1, awe: 1 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — ${companion.name} speaks more candidly about ${isMale ? "his" : "her"} deepest fears and hopes (${companion.backstory ?? companion.bio}).`,
-          options: [
-            {
-              id: `${companion.id}_ep4_s2_noble`,
-              tone: "noble",
-              label: `Listen without interrupting & clasp ${isMale ? "his" : "her"} hand in support`,
-              prompt: `*You listen in quiet understanding and rest a steady hand over ${companion.name}'s.* Take all the time you need. I'm right here.`,
-              localReply: `*${companion.name} does not pull ${isMale ? "his" : "her"} hand away, fingers tightening slightly around yours.* "I never told anyone in my old clan about this... Thank you for listening without judging me."`,
-              localThought: "His warmth reaches places in my heart I thought were locked forever.",
-              deltas: { trust: 2, affection: 2 },
-            },
-            {
-              id: `${companion.id}_ep4_s2_villain`,
-              tone: "villain",
-              label: `Swear that anyone who hurt ${isMale ? "him" : "her"} in the past will answer to you`,
-              prompt: `Your past is under my protection now. Whoever thinks they still hold leverage over you will learn what a Sovereign's wrath looks like.`,
-              localReply: `*A fierce tremor runs through ${companion.name}'s gaze.* "With you behind me, I'm not afraid of any ghost from my past."`,
-              localThought: "No one has ever stood up for me this fiercely.",
-              deltas: { awe: 2, affection: 2 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — The heavy mood lifts, replaced by a quiet, hard-earned closeness between the two of you.`,
-          options: [
-            {
-              id: `${companion.id}_ep4_s3_noble`,
-              tone: "noble",
-              label: activeQuestStep
-                ? `Pledge to gather what is needed for "${activeQuestStep.title}" soon`
-                : `Share a quiet toast to your unbreakable bond`,
-              prompt: activeQuestStep
-                ? `Leave the preparations to me, ${companion.name}. Soon we'll put this matter to rest for good.`
-                : `To every trial we've overcome—and the long road ahead of us.`,
-              localReply: `*${companion.name} nods with shining eyes.* "I'll be waiting for your word, Sovereign."`,
-              localThought: "Step by step, he's earning every piece of my trust.",
-              deltas: { trust: 2, affection: 2 },
-            },
-          ],
-        },
-      ],
-    },
-  ];
-
-  // EPISODE 5: Unlocked once Flirting is earned (3+ Hearts & Quest Ch. I complete)
-  if (profile.flirtUnlocked && !isMale) {
-    episodes.push({
-      id: "ep_first_flirt",
-      title: `Moonlit Veranda · Lingering Glances (${profile.hearts}♥)`,
-      conclusionSummary: `You and ${companion.name} shared a tender evening of unspoken romantic tension on the moonlit veranda.`,
-      stages: [
-        {
-          narrative: `Part 1 of 3 (Opening) — Having helped ${companion.name} through her arrival and earned her trust, the air between you feels different tonight. She lingers by the moonlit railing with ${fav}, her gaze softening as you step close.`,
-          options: [
-            {
-              id: `${companion.id}_ep5_s1_charm`,
-              tone: "charm",
-              label: `Stand close beside her at the railing & compliment her in the moonlight`,
-              prompt: `The mountain moon is bright tonight, ${companion.name}—though it still pales beside you in evening silk.`,
-              localReply: `*A rosy flush climbs ${companion.name}'s neck as she glances sideways at you.* *${quirk}* "Flattery like that didn't work on me when I first arrived... Why does it make my heart race now?"`,
-              localThought: "Because he's proven with actions—not just words—how much he cares for me.",
-              deltas: { affection: 2, trust: 1, jealousy: -2 },
-            },
-            {
-              id: `${companion.id}_ep5_s1_noble`,
-              tone: "noble",
-              label: `Drape your outer cloak across her shoulders against the night breeze`,
-              prompt: `Your hands are cool from the night mist. Wear my cloak while we talk.`,
-              localReply: `*${companion.name} pulls your warm cloak closer around her shoulders, breathing in the faint scent of your Qi.* "You always notice before I even say a word..."`,
-              localThought: "His cloak is so warm... I don't want to give it back.",
-              deltas: { affection: 2, trust: 2 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — Beneath the swaying red lanterns, her fingers rest just an inch from yours on the carved balustrade.`,
-          options: [
-            {
-              id: `${companion.id}_ep5_s2_charm`,
-              tone: "charm",
-              label: `Lace your fingers gently through hers`,
-              prompt: `*You slide your palm over hers and lace your fingers together without breaking eye contact.* Your pulse is racing, ${companion.name}.`,
-              localReply: `*Her breath hitches softly, yet she twines her fingers back with yours instead of pulling away.* "And whose fault is that, Sovereign...?"`,
-              localThought: "Just holding his hand makes my whole meridian tingle.",
-              deltas: { affection: 2, trust: 2, jealousy: -2 },
-            },
-            {
-              id: `${companion.id}_ep5_s2_villain`,
-              tone: "villain",
-              label: `Tilt her chin up lightly so she can't hide her blush`,
-              prompt: `Don't look away at the pond when you're blushing on my account. Let me see your eyes.`,
-              localReply: `*${companion.name} meets your gaze with flushed defiance, her eyelashes fluttering.* "Careful... keep testing my restraint and you'll see how bold I can be."`,
-              localThought: "If we were only a little closer, I'd ask him to kiss me right now.",
-              deltas: { affection: 2, awe: 2 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — The night watch bell tolls in the distance. ${companion.name} stands reluctant to let go of your hand.`,
-          options: [
-            {
-              id: `${companion.id}_ep5_s3_charm`,
-              tone: "charm",
-              label: `Press a gentle kiss to her knuckles as a promise of more to come`,
-              prompt: `*You lift her hand and press a warm kiss against her knuckles.* We don't need to rush tonight, ${companion.name}. When I claim your lips, you'll know you're ready.`,
-              localReply: `*${companion.name} watches you with parted lips and a racing heart.* *${quirk}* "Then don't keep me waiting too long, my Sovereign..."`,
-              localThought: "He makes every step closer feel completely earned.",
-              deltas: { affection: 2, trust: 2, jealousy: -3 },
-            },
-          ],
-        },
-      ],
-    });
-  }
-
-  // EPISODE 6: Unlocked once First Kiss is earned (5+ Hearts & Quest Ch. II complete)
-  if (profile.kissUnlocked && !isMale) {
-    episodes.push({
-      id: "ep_earned_kiss",
-      title: `Beneath the Falling Petals · Earned Devotion (${profile.hearts}♥)`,
-      conclusionSummary: `After all the talks, gifts, and quests you shared, you and ${companion.name} sealed your deepening bond with a passionate moonlit kiss.`,
-      stages: [
-        {
-          narrative: `Part 1 of 3 (Opening) — Every barrier that once stood between you and ${companion.name} has melted through your patient support and completed quests. She waits for you alone beneath the blossom eaves, eyes bright with unmistakable longing.`,
-          options: [
-            {
-              id: `${companion.id}_ep6_s1_charm`,
-              tone: "charm",
-              label: `Step inside her guard and wrap an arm around her waist`,
-              prompt: `We've come a long way from the day you first walked through Cloudpeak's gate, ${companion.name}. Tonight I'm not keeping a polite distance.`,
-              localReply: `*${companion.name} rests both hands against your chest, looking up with a soft, breathless smile.* *${quirk}* "Who asked you to keep a polite distance anymore...?"`,
-              localThought: "He earned every piece of my heart—I'm done hiding it.",
-              deltas: { affection: 2, trust: 2 },
-            },
-            {
-              id: `${companion.id}_ep6_s1_noble`,
-              tone: "noble",
-              label: `Brush a fallen blossom from her hair & confess how much she means to you`,
-              prompt: `Through restoring these halls and facing your past together, you became the person I look for first every evening.`,
-              localReply: `*Her eyes shimmer warmly as she leans her cheek into your palm.* "Hearing you say that makes every trial I ever endured worth it."`,
-              localThought: "My heart belongs completely to him.",
-              deltas: { affection: 2, trust: 2 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — Her breath brushes warm against your collar as the mountain wind stills around the pavilion.`,
-          options: [
-            {
-              id: `${companion.id}_ep6_s2_intimate`,
-              tone: "intimate",
-              label: `Tilt her chin up and claim her lips in a slow, lingering kiss`,
-              prompt: `*You cup ${companion.name}'s cheek and capture her lips in a slow, deeply earned kiss beneath the drifting petals.*`,
-              localReply: `*A soft gasp escapes ${companion.name} before her eyes flutter shut, her fingers curling tightly into your silk lapels as she kisses you back with all the longing she held back for weeks.* "Sovereign..."`,
-              localThought: "Everything in the world went dizzy the moment his lips touched mine.",
-              deltas: { affection: 3, trust: 2, jealousy: -4 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — When you finally part, ${companion.name}'s cheeks are radiant crimson and her forehead rests against your shoulder.`,
-          options: [
-            {
-              id: `${companion.id}_ep6_s3_intimate`,
-              tone: "intimate",
-              label: `Hold her close in your arms until the lanterns dim`,
-              prompt: `Stay in my arms a little longer before the night ends, ${companion.name}.`,
-              localReply: `*She nestles closer against your throat, her heartbeat steady against yours.* "As long as you want me beside you, I'm never leaving."`,
-              localThought: "Soon... I want to belong to him completely behind the crimson curtains.",
-              deltas: { affection: 2, trust: 2, jealousy: -4 },
-            },
-          ],
-        },
-      ],
-    });
-  }
-
-  // EPISODE 7: Unlocked once Bedchamber Tryst is earned (7+ Hearts & Quest Ch. III complete)
-  if (profile.trystUnlocked && !isMale) {
-    episodes.push({
-      id: "ep_crimson_chamber",
-      title: `Behind the Crimson Canopy · Inner-Court Intimacy (${profile.hearts}♥)`,
-      conclusionSummary: `You and ${companion.name} shared an intimate, deeply devoted evening inside the Crimson-Jade Inner Pavilion.`,
-      stages: [
-        {
-          narrative: `Part 1 of 3 (Opening) — Lotus incense curls lazily inside ${companion.name}'s private chamber. Dressed in light evening silk, she welcomes you with the unmistakable warmth of a lover who trusts you with body and soul.`,
-          options: [
-            {
-              id: `${companion.id}_ep7_s1_intimate`,
-              tone: "intimate",
-              label: `Pull her into your lap beside the warm incense brazier`,
-              prompt: `The sect decrees are finished for the day, ${companion.name}. Tonight belongs only to us.`,
-              localReply: `*${companion.name} settles gracefully into your embrace, looping her arms around your neck.* *${quirk}* "I was hoping you'd say that from the moment I heard your footsteps in the corridor."`,
-              localThought: "Being held like this in our private chamber is pure bliss.",
-              deltas: { affection: 2, trust: 2, jealousy: -4 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 2 of 3 (Deepening) — Her lips brush your jawline as she whispers softly about your life together atop Cloudpeak.`,
-          options: [
-            {
-              id: `${companion.id}_ep7_s2_intimate`,
-              tone: "intimate",
-              label: `Loosen her silk hairpin and kiss down her neck`,
-              prompt: `*You slide the jade hairpin from her tresses, letting her hair cascade over your fingers as you press warm kisses along her throat.*`,
-              localReply: `*A soft shiver runs through ${companion.name} as she arches closer into your touch.* "My Lord... when you touch me like that, I forget how to breathe..."`,
-              localThought: "Body and soul, he owns every part of me.",
-              deltas: { affection: 3, trust: 2, jealousy: -5 },
-            },
-          ],
-        },
-        {
-          narrative: `Part 3 of 3 (Resolution) — The crimson silk bedchamber curtains sway gently in the warm breeze.`,
-          options: [
-            {
-              id: `${companion.id}_ep7_s3_intimate`,
-              tone: "intimate",
-              label: `Draw the crimson curtains shut together until dawn (Fade to Black)`,
-              prompt: `*You extinguish the outer lantern and draw the crimson silk curtains shut, pulling ${companion.name} onto the warm cushions until golden dawn crests the mountain.*`,
-              localReply: `*Soft sighs and tangled silk robes fade peacefully behind the crimson canopy as the two of you share the night until sunrise.*\n\n(Story Episode Concluded — Fade to Black)`,
-              localThought: "Not even ten thousand immortals could rival a single night in his arms.",
-              isFadeToBlack: true,
-              deltas: { affection: 3, trust: 2, jealousy: -6 },
-            },
-          ],
-        },
-      ],
-    });
-  }
-
-  // Pick which episode is active for this companion today (preferring uncompleted episodes first!)
+  const nextGoalHint = `${profile.intimacyGateReason} · Loved Gifts: ${profile.lovedGiftNames.join(", ")}`;
   const progress = state.companionStoryProgress?.[companion.id];
   const completedSet = new Set(progress?.completedEpisodes ?? []);
-  const uncompletedEpisodes = episodes.filter((e) => !completedSet.has(e.id));
-  // Authored conversations (one new talk per day) come before the generic episodes.
-  const authoredTalk = nextAuthoredTalk(companion, state, completedSet);
-  // While a choice of yours still hurts, the daily talk is about that (and counts toward mending).
+
+  // One conversation a day. Right after it, show how it ended; later, say so plainly
+  // (and never preview the next one).
+  if (progress?.lastCompletedEpisodeDay === state.day) {
+    const lastId = progress.completedEpisodes?.[progress.completedEpisodes.length - 1];
+    const talk = (COMPANION_TALKS[companion.id] ?? []).find((t) => t.id === lastId);
+    const moment = (COMPANION_MOMENTS[companion.id] ?? []).find((m) => m.id === lastId);
+    const title = talk?.title ?? moment?.title;
+    const ending = talk?.conclusion ?? (moment ? `A quiet moment with ${companion.name}.` : null);
+    if (beatStep > 0 && title && ending) {
+      return {
+        episodeId: lastId!,
+        sceneTitle: `${title} · Scene Complete`,
+        sceneNarrative: ending,
+        nextGoalHint,
+        beatNumber: 1,
+        totalBeats: 1,
+        episodeConcluded: true,
+        conclusionSummary: ending,
+        options: [],
+      };
+    }
+    return restBeat(companion, `*You've already spent time with ${companion.name} today.* New conversations come with a new day.`, nextGoalHint);
+  }
+
+  // What to talk about, in order: a strained bond, a new authored talk, then an everyday moment.
   const strainedTalk = companion.strained ? strainedEpisode(companion, state.day) : null;
-  const activeEpisode: StoryEpisodeDef = strainedTalk
+  const authoredTalk = strainedTalk ? null : nextAuthoredTalk(companion, state, completedSet);
+  const moment = strainedTalk || authoredTalk ? null : nextMoment(companion, state, completedSet);
+  const activeEpisode: StoryEpisodeDef | null = strainedTalk
     ? strainedTalk
     : authoredTalk
     ? { id: authoredTalk.id, title: authoredTalk.title, stages: authoredTalk.stages, conclusionSummary: authoredTalk.conclusion }
-    : uncompletedEpisodes.length > 0
-    ? uncompletedEpisodes[0]
-    : episodes[(state.day + companion.affection) % episodes.length];
+    : moment
+    ? momentEpisode(companion, moment)
+    : null;
 
-  const alreadyFinishedToday = progress?.lastCompletedEpisodeDay === state.day;
-  const isConcluded = alreadyFinishedToday || beatStep >= 3;
-  const clampedStageIdx = Math.min(2, Math.max(0, beatStep)) as 0 | 1 | 2;
-  const currentStage = activeEpisode.stages[clampedStageIdx];
+  if (!activeEpisode) {
+    const next = (COMPANION_TALKS[companion.id] ?? []).find((t) => !completedSet.has(t.id));
+    const when = next ? talkLockHint(next, companion, state, completedSet) : null;
+    return restBeat(
+      companion,
+      `*You've caught up with ${companion.name} for now.*${when ? ` Your next real conversation opens ${when}.` : ""} Gifts, gatherings and time together still bring you closer.`,
+      nextGoalHint
+    );
+  }
 
-  const nextGoalHint = !isMale
-    ? `${profile.intimacyGateReason} · Loved Gifts: ${profile.lovedGiftNames.join(", ")}`
-    : `${profile.intimacyGateReason} · Loved Gifts: ${profile.lovedGiftNames.join(", ")}`;
-
-  if (isConcluded) {
+  const total = activeEpisode.stages.length;
+  if (beatStep >= total) {
     return {
       episodeId: activeEpisode.id,
       sceneTitle: `${activeEpisode.title} · Scene Complete`,
       sceneNarrative: activeEpisode.conclusionSummary,
       nextGoalHint,
-      beatNumber: 3,
-      totalBeats: 3,
+      beatNumber: total,
+      totalBeats: total,
       episodeConcluded: true,
-      conclusionSummary: `${activeEpisode.conclusionSummary} To grow closer, advance ${companion.name}'s Personal Quest (${profile.questStage}/${profile.maxQuestStages}), offer a favored gift, return on a new Sect Day, or switch to Free AI Chat for casual conversation.`,
+      conclusionSummary: activeEpisode.conclusionSummary,
       options: [],
     };
   }
-
+  const idx = Math.min(total - 1, Math.max(0, beatStep));
+  const stage = activeEpisode.stages[idx];
   return {
     episodeId: activeEpisode.id,
-    sceneTitle: `${activeEpisode.title} · Part ${clampedStageIdx + 1} of 3`,
-    sceneNarrative: currentStage.narrative,
+    sceneTitle: total > 1 ? `${activeEpisode.title} · Part ${idx + 1} of ${total}` : activeEpisode.title,
+    sceneNarrative: stage.narrative,
     nextGoalHint,
-    beatNumber: clampedStageIdx + 1,
-    totalBeats: 3,
+    beatNumber: idx + 1,
+    totalBeats: total,
     episodeConcluded: false,
-    options: currentStage.options,
+    options: stage.options,
   };
+}
+
+function restBeat(companion: Companion, text: string, nextGoalHint: string): DynamicConversationBeat {
+  return {
+    episodeId: `rest_${companion.id}`,
+    sceneTitle: companion.name,
+    sceneNarrative: text,
+    nextGoalHint,
+    beatNumber: 1,
+    totalBeats: 1,
+    episodeConcluded: true,
+    conclusionSummary: text,
+    options: [],
+  };
+}
+
+/** The next everyday moment they haven't shared with you yet (each plays once). */
+export function nextMoment(companion: Companion, state: GameState, completed: Set<string>): CompanionMoment | null {
+  return (
+    (COMPANION_MOMENTS[companion.id] ?? []).find(
+      (m) =>
+        !completed.has(m.id) &&
+        (m.minAffection ?? 0) <= companion.affection &&
+        (m.minChapter ?? 0) <= state.storyChapterIndex + 1
+    ) ?? null
+  );
+}
+
+function momentEpisode(companion: Companion, m: CompanionMoment): StoryEpisodeDef {
+  return {
+    id: m.id,
+    title: m.title,
+    stages: [
+      {
+        narrative: m.scene,
+        options: m.options.map((o, i) => ({
+          id: `${m.id}_o${i}`,
+          tone: o.tone,
+          label: o.label,
+          prompt: o.prompt,
+          localReply: o.reply,
+          localThought: o.thought,
+          deltas: o.deltas,
+        })),
+      },
+    ],
+    conclusionSummary: `A quiet moment with ${companion.name}.`,
+  };
+}
+
+/** Why a talk is still locked, in plain words (shared with the Journey panel). */
+export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): string {
+  const u = t.unlock;
+  if (u.recruited !== false && !c.recruited) return "after they join your sect";
+  if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return `when the story reaches Chapter ${u.minChapter}`;
+  if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
+  if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
+  if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
+  if (u.minQuestStage) return `after step ${u.minQuestStage} of their personal quest`;
+  if (u.minMilestones) return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
+  if (u.restHours) return "after a little time has passed";
+  if (u.pastLife || u.pastFlag) return "only in a life after Samsara";
+  return "soon";
 }
 
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */
@@ -3850,166 +3367,6 @@ export function generateProactiveReachOut(state: GameState): {
     };
   }
 
-  const favThing = chosen.favoriteThings?.[0] ?? "warm spirit tea";
-  const quirk =
-    chosen.spicyQuirk ??
-    "She lingers close beside your doorway with a soft blush.";
-  const isFav = state.favoriteCompanionId === chosen.id;
-  const favComp = state.favoriteCompanionId
-    ? state.companions.find((x) => x.id === state.favoriteCompanionId)
-    : null;
-  const profile = getCompanionCourtingProfile(chosen, state);
-
-  if (chosen.gender === "male") {
-    const maleLines = [
-      {
-        text: `*${chosen.name} raps knuckles against your courtyard pillar, holding up two jars of ${favThing}.* "You've been locked in meditation for hours, Brother! Drink a bowl with me—I just scouted fresh movement along the outer ridge."`,
-        thought: "Wanted to check on my sworn brother before night watch.",
-      },
-      {
-        text: `*${chosen.name} drops by your threshold after drilling in the Martial Arena.* "The vanguard's morale is sky-high today. Say the word whenever you want to march on the next realm!"`,
-        thought: "Following his banner keeps my blade sharp.",
-      },
-      {
-        text: `*${chosen.name} tosses a newly sharpened whetstone onto your veranda table with a grin.* "Cleared a pack of ridge beasts at dawn and saved the cleanest spirit cores for your treasury, Brother."`,
-        thought: "A true Sovereign deserves a vanguard that pulls its weight.",
-      },
-      {
-        text: `*${chosen.name} leans on his weapon outside your study as evening drums sound.* "Rival scouts were sniffing near the lower gate—I sent them rolling down the cliff without waking your inner pavilion."`,
-        thought: "No one disturbs my brother's peace while I'm on watch.",
-      },
-    ];
-    const pick = pickFreshScene(maleLines);
-    if (!pick) return null;
-    return {
-      companionId: chosen.id,
-      companionName: chosen.name,
-      text: pick.text,
-      innerThought: pick.thought,
-      affectionDelta: 3,
-      trustDelta: 3,
-    };
-  }
-
-  if (isFav) {
-    const favScenes = [
-      {
-        text: `*Wearing your Golden Lotus Hairpin, ${chosen.name} slips into your study unannounced with ${favThing} on a lacquer tray.* *${quirk}* "I didn't wait for you to summon me tonight, Sovereign—your Crowned Favorite missed your voice."`,
-        thought: "Why wait in my pavilion when I have every right to walk straight into his arms?",
-      },
-      {
-        text: `*${chosen.name} steps behind your meditation cushion, her warm palms resting gently over your shoulders as the Golden Lotus Hairpin gleams in her hair.* "The other sisters were asking when you'd finish cultivating... I told them tonight belongs to your Favorite Consort first."`,
-        thought: "Being his Crowned Favorite makes every breath feel intoxicating.",
-      },
-      {
-        text: `*A soft knock precedes ${chosen.name} entering in sheer evening silk, carrying a warm brazier of lotus incense.* *${quirk}* "I had the inner chamber warmed for us, my Lord. Leave the sect ledgers for tomorrow morning."`,
-        thought: "No woman in the Nine Provinces is luckier—or more devoted to him—than I am.",
-      },
-    ];
-    const pick = pickFreshScene(favScenes);
-    if (!pick) return null;
-    return {
-      companionId: chosen.id,
-      companionName: chosen.name,
-      text: pick.text,
-      innerThought: pick.thought,
-      affectionDelta: 4,
-      trustDelta: 3,
-    };
-  }
-
-  if (chosen.jealousy >= 15 && favComp && favComp.id !== chosen.id) {
-    const jealousScenes = [
-      {
-        text: `*${chosen.name} intercepts you beneath the moonlit corridor, her fingers catching your sleeve.* "You've spent enough evenings spoiling ${favComp.name} lately... Tonight I brewed ${favThing} in my quarters, and I'm not taking no for an answer."`,
-        thought: "I refuse to let him forget how warmly my pavilion welcomes him.",
-      },
-      {
-        text: `*Leaning against your doorway with a sultry, sidelong pout, ${chosen.name} twirls a silk tassel around her finger.* "Must I wear a golden lotus hairpin like ${favComp.name} just to steal an hour of your undivided attention, Sovereign?"`,
-        thought: "One kiss from him right now and I'll forgive him for keeping me waiting.",
-      },
-    ];
-    const pick = pickFreshScene(jealousScenes);
-    if (!pick) return null;
-    return {
-      companionId: chosen.id,
-      companionName: chosen.name,
-      text: pick.text,
-      innerThought: pick.thought,
-      affectionDelta: 4,
-      trustDelta: 2,
-    };
-  }
-
-  if (chosen.affection >= 55) {
-    const highAffScenes = [
-      {
-        text: `*A scented silk note slides beneath your lattice door—followed by ${chosen.name} leaning against the doorframe in evening silk.* *${quirk}* "The lanterns in my room felt cold without you. Come talk with me for a while?"`,
-        thought: "Even half an hour away from him feels too long now.",
-      },
-      {
-        text: `*Holding an oiled-paper umbrella against the mountain drizzle, ${chosen.name} waits on your veranda steps with ${favThing} tucked warm inside her sleeve.* "I knew you'd forget to eat while cultivating... Let me stay and warm your hands."`,
-        thought: "My heart belongs solely to him—rain or shine.",
-      },
-      {
-        text: `*${chosen.name} slips into your courtyard beneath the starlight, cheeks faintly rosy.* *${quirk}* "I just finished bathing at the jade spring and my meridians are still warm... Would you check my pulse before I sleep, Sovereign?"`,
-        thought: "I hope he pulls me behind the silk screen tonight.",
-      },
-    ];
-    const pick = pickFreshScene(highAffScenes);
-    if (!pick) return null;
-    return {
-      companionId: chosen.id,
-      companionName: chosen.name,
-      text: pick.text,
-      innerThought: pick.thought,
-      affectionDelta: 4,
-      trustDelta: 3,
-    };
-  }
-
-  const warmScenes = [
-    {
-      text: `*${chosen.name} pauses outside your courtyard carrying ${favThing}, offering a warm sidelong smile.* "I was passing the Spirit Vein terrace and thought of you. Have a moment to spare for me, Sovereign?"`,
-      thought: "I found myself walking toward his courtyard before I even realized it.",
-    },
-    {
-      text: `*${chosen.name} leaves a freshly gathered sprig of spirit-blossom on your windowsill before lingering shyly by the steps.* "The mountain breeze felt lovely today... I hoped we might share a cup of tea."`,
-      thought: "Every conversation with him makes Cloudpeak feel more like home.",
-    },
-    {
-      text: `*${chosen.name} knocks lightly on your open lattice door with a scroll of sect notes tucked under her arm.* "I finished inspecting the lower terraces early. Did you need an extra pair of hands—or someone to keep you company?"`,
-      thought: "Any excuse to hear his voice for a few minutes is worth the walk.",
-    },
-    {
-      text: `*Lantern light catches ${chosen.name}'s sleeves as she lingers near your courtyard archway.* *${quirk}* "Your spirit aura felt stronger across the mountain just now. I came to see your progress for myself."`,
-      thought: "Watching him rebuild Cloudpeak makes my heart beat faster.",
-    },
-    ...(profile.archetype === "forced_defiant"
-      ? [
-          {
-            text: `*${chosen.name} stands outside your threshold with arms folded, though a porcelain pot of ${favThing} steams in her hand.* "Don't get the wrong idea—I brewed too much ${favThing} and refused to waste it. Are you going to invite me in or not?"`,
-            thought: "Why is my heart racing just bringing him tea?",
-          },
-        ]
-      : []),
-    ...(profile.archetype === "hesitant_aloof"
-      ? [
-          {
-            text: `*${chosen.name} stands quietly beside the stone lantern outside your study, holding a warm cup of ${favThing}.* "The night mist was growing cold... I brought this so your meridians wouldn't chill while you meditated."`,
-            thought: "With him, stepping outside my guard feels strangely natural.",
-          },
-        ]
-      : []),
-  ];
-  const pick = pickFreshScene(warmScenes);
-  if (!pick) return null;
-  return {
-    companionId: chosen.id,
-    companionName: chosen.name,
-    text: pick.text,
-    innerThought: pick.thought,
-    affectionDelta: 3,
-    trustDelta: 3,
-  };
+  // No fresh authored note: stay quiet rather than send a generic one.
+  return null;
 }

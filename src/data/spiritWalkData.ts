@@ -1,3 +1,5 @@
+import { getCompanionPack } from "./companions";
+import { pickFresh } from "../game/freshPick";
 import { GameState, SpiritWalkEncounter } from "../types/game";
 import { REALMS } from "./gameData";
 
@@ -9,6 +11,9 @@ interface WalkTemplate {
 }
 
 const isRecruited = (s: GameState, id: string) => s.companions.some((c) => c.id === id && c.recruited);
+/** Met on the ridge: already in your sect, or the story has reached the chapter they arrive in. */
+const canMeet = (s: GameState, id: string) =>
+  isRecruited(s, id) || s.storyChapterIndex + 1 >= (getCompanionPack(id)?.chapter ?? 1);
 
 const WALK_TEMPLATES: WalkTemplate[] = [
   // ---------------------------------------------------------------------------
@@ -17,7 +22,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_linyue_trail",
     kind: "companion",
-    condition: (s) => s.companions.some((c) => c.id === "linyue"),
+    condition: (s) => canMeet(s, "linyue"),
     build: (s) => {
       const linyue = s.companions.find((c) => c.id === "linyue");
       const recruited = Boolean(linyue?.recruited);
@@ -66,7 +71,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_waner_lantern",
     kind: "companion",
-    condition: (s) => s.companions.some((c) => c.id === "waner"),
+    condition: (s) => canMeet(s, "waner"),
     build: (s) => {
       const waner = s.companions.find((c) => c.id === "waner");
       const recruited = Boolean(waner?.recruited);
@@ -116,7 +121,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_qingxue_sword",
     kind: "companion",
-    condition: (s) => s.realmIndex >= 1 && s.companions.some((c) => c.id === "qingxue"),
+    condition: (s) => s.realmIndex >= 1 && canMeet(s, "qingxue"),
     build: () => ({
       kind: "companion",
       title: "Frost Sword in the Morning Fog",
@@ -192,7 +197,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_shenlian_cauldron_herbs",
     kind: "companion",
-    condition: (s) => s.companions.some((c) => c.id === "shenlian"),
+    condition: (s) => canMeet(s, "shenlian"),
     build: (s) => {
       const sl = s.companions.find((c) => c.id === "shenlian");
       const recruited = Boolean(sl?.recruited);
@@ -241,7 +246,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_ruoxi_glaive_waterfall",
     kind: "companion",
-    condition: (s) => s.companions.some((c) => c.id === "ruoxi"),
+    condition: (s) => canMeet(s, "ruoxi"),
     build: () => ({
       kind: "companion",
       title: "Cleaving the Cataract",
@@ -283,7 +288,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
   {
     id: "walk_qingcheng_pavilion_scroll",
     kind: "companion",
-    condition: (s) => s.companions.some((c) => c.id === "qingcheng"),
+    condition: (s) => canMeet(s, "qingcheng"),
     build: () => ({
       kind: "companion",
       title: "Ciphers under the Red Maples",
@@ -1077,12 +1082,13 @@ const WALK_TEMPLATES: WalkTemplate[] = [
 export function generateSpiritWalkEncounter(state: GameState): SpiritWalkEncounter {
   const eligible = WALK_TEMPLATES.filter((t) => !t.condition || t.condition(state));
   const picked =
-    eligible[Math.floor(Math.random() * eligible.length)] ??
+    pickFresh(eligible, (t) => `walk:${t.id}`, state.recentEventIds, 10) ??
     WALK_TEMPLATES.find((t) => t.id === "walk_dao_stele") ??
     WALK_TEMPLATES[0];
   const built = picked.build(state);
   return {
     ...built,
     id: `walk_${picked.id}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+    templateKey: `walk:${picked.id}`,
   };
 }

@@ -9,9 +9,10 @@
 
 import { defaultState, normalizeState, ENCOUNTERS } from "../src/data/gameData";
 import { loadCompanionTalks } from "../src/data/companions";
-import { getDynamicConversationBeat, generateProactiveReachOut } from "../src/data/guidedDialogue";
+import { encounterFits, getDynamicConversationBeat, generateProactiveReachOut } from "../src/data/guidedDialogue";
+import { pickFresh, remember } from "../src/game/freshPick";
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
-import { generateHallPetition } from "../src/data/sectBuildings";
+import { generateHallPetition, rememberPetition } from "../src/data/sectBuildings";
 import { pickEligibleDispatch } from "../src/data/storyQuests";
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { Companion, GameState, SectPulseEvent } from "../src/types/game";
@@ -37,36 +38,63 @@ function court(n: number, affection = 66): GameState {
 }
 
 async function main() {
-  // ---------------------------------------------------------------- generic conversations (before talks load)
-  // Authored talks load lazily; with none loaded, every conversation is a generic "episode".
-  {
-    const s = court(12);
-    for (const c of s.companions.filter((x) => x.recruited)) {
-      for (let day = 1; day <= 12; day++) {
-        for (let step = 0; step < 3; step++) {
-          const b = getDynamicConversationBeat(c, { ...s, day }, [], step);
-          add("conversation (generic episodes)", b.sceneNarrative, day, c.id);
-          for (const o of b.options) {
-            add("conversation options", o.label, day, c.id);
-            add("conversation replies", o.localReply, day, c.id);
-          }
-        }
-      }
-    }
-  }
   await loadCompanionTalks();
 
+  // ---------------------------------------------------------------- daily conversations
+  // Two weeks of one conversation a day with each of 12 companions, choosing the first reply.
+  {
+    let s = court(12, 40);
+    let restDays = 0;
+    let realDays = 0;
+    for (const c0 of s.companions.filter((x) => x.recruited)) {
+      for (let day = 1; day <= 14; day++) {
+        s = { ...s, day };
+        const c = s.companions.find((x) => x.id === c0.id)!;
+        let step = 0;
+        let beat = getDynamicConversationBeat(c, s, [], step);
+        if (beat.episodeId.startsWith("rest_")) {
+          restDays++;
+          continue;
+        }
+        realDays++;
+        while (!beat.episodeConcluded && step < 6) {
+          add("daily conversations", beat.sceneNarrative, day, c.id);
+          beat.options.forEach((o) => {
+            add("conversation options", o.label, day, c.id);
+            add("conversation replies", o.localReply, day, c.id);
+          });
+          step++;
+          beat = getDynamicConversationBeat(c, s, [], step);
+        }
+        const prog = s.companionStoryProgress?.[c.id] ?? { completedEpisodes: [] };
+        s = {
+          ...s,
+          companionStoryProgress: {
+            ...s.companionStoryProgress,
+            [c.id]: { ...prog, completedEpisodes: [...(prog.completedEpisodes ?? []), beat.episodeId], lastCompletedEpisodeDay: day },
+          } as GameState["companionStoryProgress"],
+        };
+      }
+    }
+    console.log(`daily conversations: ${realDays} days with a scene, ${restDays} quiet days (of ${realDays + restDays})`);
+  }
+
   // ---------------------------------------------------------------- Seek Fate (Cultivate)
-  for (let i = 0; i < 30; i++) {
-    const e = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
-    add("Seek Fate", `${e.title} :: ${e.text}`, i);
+  {
+    let s = court(4);
+    for (let i = 0; i < 30; i++) {
+      const e = pickFresh(ENCOUNTERS.filter((x) => encounterFits(x, s)), (x) => `fate:${x.title}`, s.recentEventIds, 12)!;
+      add("Seek Fate", `${e.title} :: ${e.text}`, i);
+      s = { ...s, recentEventIds: remember(s.recentEventIds, `fate:${e.title}`) };
+    }
   }
   // ---------------------------------------------------------------- Spirit Walk
   {
-    const s = court(4);
+    let s = court(4);
     for (let i = 0; i < 40; i++) {
       const e = generateSpiritWalkEncounter(s);
       add("Spirit Walk encounters", `${e.title} :: ${e.text}`, i);
+      if (e.templateKey) s = { ...s, recentEventIds: remember(s.recentEventIds, e.templateKey) };
     }
   }
   // ---------------------------------------------------------------- companion messages
@@ -88,10 +116,11 @@ async function main() {
   }
   // ---------------------------------------------------------------- hall petitions
   {
-    const s = court(6);
+    let s = court(6);
     for (let i = 0; i < 30; i++) {
-      const p = generateHallPetition(s) as unknown as { title?: string; text?: string; plea?: string; summary?: string } | null;
-      if (p) add("hall petitions", [p.title, p.plea ?? p.text ?? p.summary].filter(Boolean).join(" :: "), i);
+      const p = generateHallPetition(s);
+      if (p) add("hall petitions", p.pitch, i, p.companionId);
+      s = { ...s, recentEventIds: rememberPetition(s.recentEventIds, p) };
     }
   }
   // ---------------------------------------------------------------- dispatches (rumours)
@@ -160,7 +189,11 @@ async function main() {
     }
     for (const x of xs) {
       const c = x.who ? byId.get(x.who) : undefined;
-      if (c?.gender === "male" && /\b(she|her|herself|lady|sister)\b/i.test(x.text) && !/\b(he|his|him)\b/i.test(x.text))
+      const otherWoman =
+        names.some((n) => n !== c?.name && x.text.includes(n)) ||
+        /\b(heiress|saintess|girl|woman|women|lady|ladies|disciple|empress|queen|mother|sister|daughter|maid|matriarch|widow|aunt)\b/i.test(x.text);
+      const ownLines = !/options|replies/.test(sys);
+      if (ownLines && c?.gender === "male" && !otherWoman && /\b(she|her|herself)\b/i.test(x.text) && !/\b(he|his|him)\b/i.test(x.text))
         jank.push(`female words for ${c.name}: ${x.text.slice(0, 90)}`);
     }
     const jankU = [...new Set(jank)];

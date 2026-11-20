@@ -22,6 +22,8 @@ import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
+import { pickFresh, remember } from "./game/freshPick";
+import { encounterFits } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
@@ -1033,8 +1035,10 @@ export default function App() {
   const handleSeekFate = () => {
     if (game.activeEvent) return;
     setFateError(null);
-    const chosen = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
-    setGame((prev) => ({ ...prev, activeEvent: chosen }));
+    // Something you haven't seen lately, and nothing that no longer fits the story.
+    const pool = ENCOUNTERS.filter((e) => encounterFits(e, game));
+    const chosen = pickFresh(pool, (e) => `fate:${e.title}`, game.recentEventIds, 12) ?? ENCOUNTERS[0];
+    setGame((prev) => ({ ...prev, activeEvent: chosen, recentEventIds: remember(prev.recentEventIds, `fate:${chosen.title}`) }));
   };
 
   const handleWeaveDynamicFate = async () => {

@@ -87,7 +87,7 @@ export const Sheet: React.FC<SheetProps> = ({
             <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-5 pb-3.5 pt-3">
               {leading}
               <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="truncate font-heading text-[17px] font-extrabold text-ink">
+                <h2 id={titleId} className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">
                   {title}
                 </h2>
                 {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}

@@ -9,12 +9,12 @@ import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
 
 export const HANGOUTS: { id: HangoutId; name: string; glyph: string; blurb: string }[] = [
-  { id: "tea", name: "Tea on the terrace", glyph: "茶", blurb: "Quiet talk and confidences" },
-  { id: "spar", name: "Sparring in the arena", glyph: "武", blurb: "Playful, competitive, physical" },
-  { id: "herbwalk", name: "An herb walk on the ridge", glyph: "草", blurb: "Wandering and small discoveries" },
-  { id: "cooking", name: "Cooking together", glyph: "膳", blurb: "Domestic, funny, messy" },
-  { id: "stargazing", name: "Stargazing from the roof", glyph: "星", blurb: "Night, wonder, closeness" },
-  { id: "market", name: "The valley market", glyph: "市", blurb: "Errands, haggling, people" },
+  { id: "tea", name: "Tea", glyph: "茶", blurb: "On the terrace" },
+  { id: "spar", name: "Sparring", glyph: "武", blurb: "In the arena" },
+  { id: "herbwalk", name: "Herb walk", glyph: "草", blurb: "Along the ridge" },
+  { id: "cooking", name: "Cooking", glyph: "膳", blurb: "In the kitchen" },
+  { id: "stargazing", name: "Stargazing", glyph: "星", blurb: "From the rooftops" },
+  { id: "market", name: "Market", glyph: "市", blurb: "Down in the valley" },
 ];
 
 export const FEELING_LABEL = { loves: "Loves this", likes: "Enjoys this", dislikes: "Not their favourite" } as const;

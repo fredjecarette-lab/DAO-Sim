@@ -35,6 +35,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             type="button"
             onClick={() => onSelect(item.id)}
             aria-current={active ? "page" : undefined}
+            aria-label={badge > 0 ? `${item.label}, ${badge} new` : item.label}
             className={cx(
               "pressable relative flex min-w-0 flex-col items-center justify-center gap-1 transition-colors",
               active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f1eee6]"
@@ -49,7 +50,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
             <span key={active ? "on" : "off"} className={cx("relative", active && "nav-pop")}>
               <InkIcon name={item.icon} size={23} />
               {badge > 0 && (
-                <span className="nav-badge absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-vermilion px-1 text-[9.5px] font-bold leading-none text-white">
+                <span aria-hidden="true" className="nav-badge absolute -right-2 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-vermilion px-1 text-[9.5px] font-bold leading-none text-white">
                   {badge > 9 ? "9+" : badge}
                 </span>
               )}

@@ -77,6 +77,7 @@ export const LivingPanel: React.FC<{
               key={h.id}
               type="button"
               disabled={spentToday || !scene}
+              aria-label={`${h.name}, ${h.blurb}${known ? `, ${FEELING_LABEL[known]}` : ""}`}
               onClick={() => scene && setOpen({ kind: "hangout", activity: h.id, title: scene.title, scene: scene.scene, options: scene.options })}
               className="pressable flex min-h-[64px] items-center gap-2.5 rounded-md border border-ink/12 bg-paper-4/80 px-3 py-2.5 text-left disabled:opacity-50"
             >
@@ -173,7 +174,9 @@ export const LivingPanel: React.FC<{
                     className="pressable block w-full rounded-lg border border-ink/15 bg-paper-4/80 px-3.5 py-3 text-left hover:border-gold"
                   >
                     <span className="block text-[13.5px] font-semibold leading-snug text-ink">{o.label}</span>
-                    <span className="mt-1 block text-[12px] italic leading-relaxed text-ink-3">“{o.prompt}”</span>
+                    <span className="mt-1 block text-[12px] italic leading-relaxed text-ink-3">
+                      {/^[*“"]/.test(o.prompt.trim()) ? o.prompt.replace(/\*/g, "") : `“${o.prompt}”`}
+                    </span>
                   </button>
                 ))}
               </div>

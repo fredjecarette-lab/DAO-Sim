@@ -1,4 +1,5 @@
 import { ChatMessage, Companion, DialogueTone } from "../types/game";
+import { artFor } from "./artRegistry";
 
 export type CharacterIllustrationMood =
   | "courtyard"
@@ -66,16 +67,23 @@ export const SCENE_BACKDROPS = {
 
 export const MILESTONE_SCENE_CGS = {
   lanternTerrace: "/src/assets/images/ms_lantern_terrace_1794996034684.jpg",
-  moonlitKiss: "/src/assets/images/ms_moonlit_kiss_1794996034554.jpg",
-  crimsonCanopy: "/src/assets/images/ms_crimson_canopy_1795077239853.jpg",
-  imperialConcubine: "/src/assets/images/ms_imperial_concubine_1795077240489.jpg",
-  daoPartner: "/src/assets/images/ms_dao_partner_1794996037687.jpg",
-  corruptedDevotee: "/src/assets/images/ms_corrupted_devotee_1795077241095.jpg",
-  bridalDawn: "/src/assets/images/ms_bridal_dawn_1795077240796.jpg",
+  moonlitKiss: "/src/assets/images/cg_moonlit_kiss.webp",
+  crimsonCanopy: "/src/assets/images/cg_crimson_canopy.webp",
+  imperialConcubine: "/src/assets/images/cg_imperial_concubine.webp",
+  daoPartner: "/src/assets/images/cg_dao_partner.webp",
+  corruptedDevotee: "/src/assets/images/cg_corrupted_devotee.webp",
+  bridalDawn: "/src/assets/images/cg_bridal_dawn.webp",
   brotherTavernSpar: "/src/assets/images/ms_brother_tavern_spar_1794996039409.jpg",
   brotherBloodPact: "/src/assets/images/ms_brother_blood_pact_1794996038611.jpg",
-  jointCandlelight: "/src/assets/images/ms_joint_candlelight_1795077240193.jpg",
-  jointLotusBath: "/src/assets/images/ms_joint_lotus_bath_1795077240796.jpg",
+  jointCandlelight: "/src/assets/images/cg_joint_qingcheng_waner.webp",
+  jointLotusBath: "/src/assets/images/cg_joint_chilian_mingyue.webp",
+  jointWanerQingxue: "/src/assets/images/cg_joint_waner_qingxue.webp",
+  jointMingyueLiuqing: "/src/assets/images/cg_joint_mingyue_liuqing.webp",
+  jointMeiyingShuyao: "/src/assets/images/cg_joint_meiying_shuyao.webp",
+  jointYaolingXiuyin: "/src/assets/images/cg_joint_yaoling_xiuyin.webp",
+  jointSutangLinyue: "/src/assets/images/cg_joint_sutang_linyue.webp",
+  jointShenlianYaoling: "/src/assets/images/cg_joint_shenlian_yaoling.webp",
+  jointChiyueYemo: "/src/assets/images/cg_joint_chiyue_yemo.webp",
 } as const;
 
 export interface ArtGalleryPlate {
@@ -95,37 +103,37 @@ export const MILESTONE_CG_GALLERY: ArtGalleryPlate[] = [
   {
     id: "cg_moonlit_kiss",
     title: "Cherry-Mist Bridge Kiss",
-    subtitle: "Milestone II · First Kiss Under Petals",
+    subtitle: "Milestone II · Sovereign & Su Qingxue Under Petals",
     imageUrl: MILESTONE_SCENE_CGS.moonlitKiss,
   },
   {
     id: "cg_crimson_canopy",
     title: "Behind the Crimson Canopy",
-    subtitle: "Milestone III · Intimate Lotus Chamber Tryst",
+    subtitle: "Milestone III · Sovereign & Ye Wan'er Lotus Chamber",
     imageUrl: MILESTONE_SCENE_CGS.crimsonCanopy,
   },
   {
     id: "cg_imperial_concubine",
     title: "Imperial Inner Palace",
-    subtitle: "Milestone IV · Crowned Imperial Concubine",
+    subtitle: "Milestone IV · Crowning Gu Qingcheng",
     imageUrl: MILESTONE_SCENE_CGS.imperialConcubine,
   },
   {
     id: "cg_dao_partner",
     title: "Starlit Dao Vow Terrace",
-    subtitle: "Milestone IV · Eternal Dao Partner Covenant",
+    subtitle: "Milestone IV · Eternal Covenant with Fairy Yun Xi",
     imageUrl: MILESTONE_SCENE_CGS.daoPartner,
   },
   {
     id: "cg_corrupted_devotee",
     title: "Obsidian Lotus Sanctum",
-    subtitle: "Milestone IV · Corrupted Devotee",
+    subtitle: "Milestone IV · Demoness Chi Lian's Devotion",
     imageUrl: MILESTONE_SCENE_CGS.corruptedDevotee,
   },
   {
     id: "cg_bridal_dawn",
     title: "Bridal Dawn Sanctuary",
-    subtitle: "Milestone V · Velvet Morning After",
+    subtitle: "Milestone V · Morning After with Lin Yue",
     imageUrl: MILESTONE_SCENE_CGS.bridalDawn,
   },
   {
@@ -142,17 +150,220 @@ export const MILESTONE_CG_GALLERY: ArtGalleryPlate[] = [
   },
   {
     id: "cg_joint_candlelight",
-    title: "Candlelit Silk Pavilion (Three-Way)",
-    subtitle: "Inner Court · Shared Chamber Tryst",
+    title: "Terms and Conditions (Three-Way)",
+    subtitle: "Shared Night · Gu Qingcheng & Ye Wan'er",
     imageUrl: MILESTONE_SCENE_CGS.jointCandlelight,
   },
   {
     id: "cg_joint_lotus_bath",
-    title: "Lotus-Petal Hot Spring (Three-Way)",
-    subtitle: "Inner Court · Moonlit Bathhouse Night",
+    title: "The Nightingale in the Steam (Three-Way)",
+    subtitle: "Shared Night · Demoness Chi Lian & Ming Yue",
     imageUrl: MILESTONE_SCENE_CGS.jointLotusBath,
   },
+  {
+    id: "cg_joint_waner_qingxue",
+    title: "Moon on the Railing (Three-Way)",
+    subtitle: "Shared Night · Ye Wan'er & Su Qingxue",
+    imageUrl: MILESTONE_SCENE_CGS.jointWanerQingxue,
+  },
+  {
+    id: "cg_joint_mingyue_liuqing",
+    title: "The Unsent Songs (Three-Way)",
+    subtitle: "Shared Night · Ming Yue & Liu Qing",
+    imageUrl: MILESTONE_SCENE_CGS.jointMingyueLiuqing,
+  },
+  {
+    id: "cg_joint_meiying_shuyao",
+    title: "Foxfire and Cold Hands (Three-Way)",
+    subtitle: "Shared Night · Mei Ying & Shu Yao",
+    imageUrl: MILESTONE_SCENE_CGS.jointMeiyingShuyao,
+  },
+  {
+    id: "cg_joint_yaoling_xiuyin",
+    title: "Rain on the Bamboo (Three-Way)",
+    subtitle: "Shared Night · Yao Ling & Xiu Yin",
+    imageUrl: MILESTONE_SCENE_CGS.jointYaolingXiuyin,
+  },
+  {
+    id: "cg_joint_sutang_linyue",
+    title: "The Kettle for Three (Three-Way)",
+    subtitle: "Shared Night · Su Tang & Lin Yue",
+    imageUrl: MILESTONE_SCENE_CGS.jointSutangLinyue,
+  },
+  {
+    id: "cg_joint_shenlian_yaoling",
+    title: "The Dual-Qi Lesson (Three-Way)",
+    subtitle: "Shared Night · Shen Lian & Yao Ling",
+    imageUrl: MILESTONE_SCENE_CGS.jointShenlianYaoling,
+  },
+  {
+    id: "cg_joint_chiyue_yemo",
+    title: "Only Chairs (Three-Way)",
+    subtitle: "Shared Night · Matriarch Chi Yue & Empress Ye Mo",
+    imageUrl: MILESTONE_SCENE_CGS.jointChiyueYemo,
+  },
+  ...(
+    [
+      ["two_who_walked_out", "Two Who Walked Out (Three-Way)", "Shared Night · Princess Feng Zhi & Gu Qingcheng"],
+      ["two_furs_one_fire", "Two Furs, One Fire (Three-Way)", "Shared Night · Ying Xue & Qin Shuang"],
+      ["first_snow_spar", "First Snow Spar (Three-Way)", "Shared Night · Bai Ruoxi & Su Qingxue"],
+      ["sparks_off_the_anvil", "Sparks off the Anvil (Three-Way)", "Shared Night · Yan Ming & Dugu Xue"],
+      ["tribute_on_the_tiger_pelt", "Tribute on the Tiger Pelt (Three-Way)", "Shared Night · War-Queen Feng Ling & Yan Ming"],
+      ["nine_masks_at_the_lantern_festival", "Nine Masks at the Lantern Festival (Three-Way)", "Shared Night · Mei Ying & Ye Wan'er"],
+      ["peaches_and_old_wine", "Peaches and Old Wine (Three-Way)", "Shared Night · Matron Xuan Ji & Shen Lian"],
+      ["two_fated_brides", "Two Fated Brides (Three-Way)", "Shared Night · Shen Yi & Su Qingxue"],
+      ["the_unwritten_page", "The Unwritten Page (Three-Way)", "Shared Night · Qing Mo & Saintess Xing Lan"],
+      ["the_contract_she_bought", "The Contract She Bought (Three-Way)", "Shared Night II · Liu Qing & Ming Yue"],
+      ["the_veil_lifted", "The Veil Lifted (Three-Way)", "Shared Night II · Shu Yao & Mei Ying"],
+      ["leaves_and_ink", "Leaves and Ink (Three-Way)", "Shared Night II · Yao Ling & Xiu Yin"],
+      ["the_saint_falls_on_purpose", "The Saint Falls on Purpose (Three-Way)", "Shared Night II · Su Qingxue & Ye Wan'er"],
+      ["the_rematch", "The Rematch (Three-Way)", "Shared Night II · Qin Shuang & Ying Xue"],
+    ] as const
+  )
+    .map(([sceneId, title, subtitle]): ArtGalleryPlate | null => {
+      const imageUrl = artFor("joint", sceneId);
+      return imageUrl ? { id: `cg_joint_${sceneId}`, title, subtitle, imageUrl } : null;
+    })
+    .filter((entry): entry is ArtGalleryPlate => entry !== null),
+  ...(
+    [
+      ["linyue_m5", "A Thread No Script Can Read", "Milestone V · Lin Yue (Dao Partner)"],
+      ["waner_m5", "The Devotee in Crimson", "Milestone V · Ye Wan'er (Corrupted Devotee)"],
+      ["qingxue_m4", "Sword Set Aside", "Milestone IV · Su Qingxue (Intimate)"],
+      ["qingxue_m5", "Two Swords, One Path", "Milestone V · Su Qingxue (Dao Partner)"],
+      ["shenlian_m4", "Twin Cauldron, After Midnight", "Milestone IV · Shen Lian (Intimate)"],
+      ["shenlian_m5", "Consort of the Nine Tripods", "Milestone V · Shen Lian (Imperial Concubine)"],
+      ["ruoxi_m4", "Winner Chooses", "Milestone IV · Bai Ruoxi (Intimate)"],
+      ["ruoxi_m5", "Right Flank", "Milestone V · Bai Ruoxi (Dao Partner)"],
+      ["qingcheng_m4", "Clause Three", "Milestone IV · Gu Qingcheng (Intimate)"],
+      ["yunxi_m4", "The Mist Bath Pavilion", "Milestone IV · Fairy Yun Xi (Intimate)"],
+      ["fengzhi_m4", "The Observatory After Midnight", "Milestone IV · Princess Feng Zhi (Intimate)"],
+      ["fengzhi_m5", "The Shadow Empress", "Milestone V · Princess Feng Zhi (Corrupted Devotee)"],
+      ["xuanji_m4", "Warm Spring, Late Hour", "Milestone IV · Matron Xuan Ji (Intimate)"],
+      ["xuanji_m5", "One Scandal, Allowed", "Milestone V · Matron Xuan Ji (Imperial Concubine)"],
+      ["chilian_m4", "Crimson Silk, Rising Steam", "Milestone IV · Demoness Chi Lian (Intimate)"],
+      ["huaqing_m4", "Crown Off", "Milestone IV · Empress Hua Qing (Intimate)"],
+      ["huaqing_m5", "Two Thrones, One Gate", "Milestone V · Empress Hua Qing (Dao Partner)"],
+      ["xinglan_m4", "Unforeseen", "Milestone IV · Saintess Xing Lan (Intimate)"],
+      ["xinglan_m5", "A Story With Two Authors", "Milestone V · Saintess Xing Lan (Dao Partner)"],
+      ["chiyue_m4", "Eclipse", "Milestone IV · Matriarch Chi Yue (Intimate)"],
+      ["chiyue_m5", "Partner at the Edge of Heaven", "Milestone V · Matriarch Chi Yue (Dao Partner)"],
+      ["fengling_m4", "The Tiger-Pelt Divan", "Milestone IV · War-Queen Feng Ling (Intimate)"],
+      ["fengling_m5", "Thirteen Banners, One Oath", "Milestone V · War-Queen Feng Ling (Elevation)"],
+      ["lengshuang_m4", "The Hearth in the Ice Palace", "Milestone IV · Queen Leng Shuang (Intimate)"],
+      ["lengshuang_m5", "Two Thrones, One Winter", "Milestone V · Queen Leng Shuang (Elevation)"],
+      ["yemo_m4", "The Empress Dismisses Her Court", "Milestone IV · Empress Ye Mo (Intimate)"],
+      ["yemo_m5", "Consort, Both Ways", "Milestone V · Empress Ye Mo (Elevation)"],
+      ["linyue_m1", "The Bitterest Tea in Cloudpeak", "Milestone I · Lin Yue"],
+      ["linyue_m2", "Rain on the Herb Terrace", "Milestone II · Lin Yue (First Kiss)"],
+      ["linyue_m3", "Night Watch in the Sickroom", "Milestone III · Lin Yue"],
+      ["waner_m1", "Commentary From the Balcony", "Milestone I · Ye Wan'er"],
+      ["waner_m2", "A Kiss for the Critic", "Milestone II · Ye Wan'er (First Kiss)"],
+      ["waner_m3", "Without the Fan", "Milestone III · Ye Wan'er"],
+      ["qingxue_m1", "The Inspection Notebook", "Milestone I · Su Qingxue"],
+      ["qingxue_m3", "The Girl Under the Well-Lid", "Milestone III · Su Qingxue"],
+      ["shenlian_m1", "A Thorough Examination", "Milestone I · Shen Lian"],
+      ["shenlian_m2", "Taste Test", "Milestone II · Shen Lian (First Kiss)"],
+      ["shenlian_m3", "How Old Are You, Really?", "Milestone III · Shen Lian"],
+      ["ruoxi_m1", "Forty-Seven Marks on the Wall", "Milestone I · Bai Ruoxi"],
+      ["ruoxi_m2", "The Prize for One Point", "Milestone II · Bai Ruoxi (First Kiss)"],
+      ["ruoxi_m3", "Bandages", "Milestone III · Bai Ruoxi"],
+      ["qingcheng_m1", "An Audit of the Sect", "Milestone I · Gu Qingcheng"],
+      ["qingcheng_m2", "Terms of a Kiss", "Milestone II · Gu Qingcheng (First Kiss)"],
+      ["qingcheng_m3", "A Gift at Sixteen", "Milestone III · Gu Qingcheng"],
+      ["sutang_m1", "Gossip Hour", "Milestone I · Su Tang"],
+      ["sutang_m2", "The Secret She Doesn't Sell", "Milestone II · Su Tang (First Kiss)"],
+      ["sutang_m3", "What the Maid Remembers", "Milestone III · Su Tang"],
+      ["sutang_m4", "The Kettle Can Wait", "Milestone IV · Su Tang (Intimate)"],
+      ["sutang_m5", "Lady of the Teacup Court", "Milestone V · Su Tang (Imperial Concubine)"],
+      ["yunxi_m1", "The Tea Ceremony Correction", "Milestone I · Fairy Yun Xi"],
+      ["yunxi_m2", "A Hundred Years Without a Kiss", "Milestone II · Fairy Yun Xi (First Kiss)"],
+      ["yunxi_m3", "The Orphans She Raised", "Milestone III · Fairy Yun Xi"],
+      ["chilian_m1", "Whoever Looks Away Pours", "Milestone I · Demoness Chi Lian"],
+      ["chilian_m2", "Kneel, Boy", "Milestone II · Demoness Chi Lian (First Kiss)"],
+      ["chilian_m3", "Everyone in My Line Leaves", "Milestone III · Demoness Chi Lian"],
+      ["fengzhi_m1", "Weiqi at Dusk", "Milestone I · Princess Feng Zhi"],
+      ["fengzhi_m2", "The Seal Pressed Twice", "Milestone II · Princess Feng Zhi (First Kiss)"],
+      ["fengzhi_m3", "Unpinned", "Milestone III · Princess Feng Zhi"],
+    ] as const
+  )
+    .map(([milestoneId, title, subtitle]): ArtGalleryPlate | null => {
+      const imageUrl = artFor("milestones", milestoneId);
+      return imageUrl ? { id: `cg_ms_${milestoneId}`, title, subtitle, imageUrl } : null;
+    })
+    .filter((entry): entry is ArtGalleryPlate => entry !== null),
 ];
+
+const JOINT_PAIR_CGS: Record<string, { url: string; badge: string }> = {
+  "qingxue+waner": {
+    url: MILESTONE_SCENE_CGS.jointWanerQingxue,
+    badge: "Plum-Blossom Moon Terrace",
+  },
+  "liuqing+mingyue": {
+    url: MILESTONE_SCENE_CGS.jointMingyueLiuqing,
+    badge: "Lantern Lotus River Boat",
+  },
+  "meiying+shuyao": {
+    url: MILESTONE_SCENE_CGS.jointMeiyingShuyao,
+    badge: "Twilight Soul-Lantern Hall",
+  },
+  "xiuyin+yaoling": {
+    url: MILESTONE_SCENE_CGS.jointYaolingXiuyin,
+    badge: "Rain-Swept Bamboo Pavilion",
+  },
+  "linyue+sutang": {
+    url: MILESTONE_SCENE_CGS.jointSutangLinyue,
+    badge: "Hearth-Lit Tea Terrace Loft",
+  },
+  "shenlian+yaoling": {
+    url: MILESTONE_SCENE_CGS.jointShenlianYaoling,
+    badge: "Nine-Tripod Dual-Qi Hall",
+  },
+  "chilian+mingyue": {
+    url: MILESTONE_SCENE_CGS.jointLotusBath,
+    badge: "Lotus-Petal Hot Spring",
+  },
+  "qingcheng+waner": {
+    url: MILESTONE_SCENE_CGS.jointCandlelight,
+    badge: "Phoenix Pavilion Inner Chamber",
+  },
+  "chiyue+yemo": {
+    url: MILESTONE_SCENE_CGS.jointChiyueYemo,
+    badge: "Blood-Moon Eclipse Throne",
+  },
+};
+
+export function resolveJointSceneCg(
+  actorId: string,
+  targetId: string,
+  isBathOrWater: boolean,
+  sceneId?: string,
+  sceneTitle?: string
+): { backdropUrl: string; sceneBadge: string } {
+  if (sceneId) {
+    const bespokeSceneCg = artFor("joint", sceneId);
+    if (bespokeSceneCg) {
+      return {
+        backdropUrl: bespokeSceneCg,
+        sceneBadge: sceneTitle || "Shared Night",
+      };
+    }
+  }
+  const key = [actorId, targetId].sort().join("+");
+  const matched = JOINT_PAIR_CGS[key];
+  if (matched) {
+    return { backdropUrl: matched.url, sceneBadge: matched.badge };
+  }
+  return isBathOrWater
+    ? {
+        backdropUrl: MILESTONE_SCENE_CGS.jointLotusBath,
+        sceneBadge: "Lotus-Petal Hot Spring",
+      }
+    : {
+        backdropUrl: MILESTONE_SCENE_CGS.jointCandlelight,
+        sceneBadge: "Candlelit Silk Pavilion",
+      };
+}
 
 export const SCENE_BACKDROP_GALLERY: ArtGalleryPlate[] = [
   {
@@ -211,6 +422,7 @@ export const COMPANION_LOOK_LABELS = [
   "Sect Craft",
   "Evening Glow",
   "Candlelit Silk",
+  "Domain Sovereign",
 ] as const;
 
 export function getCompanionLookLabel(index: number, total: number, gender?: "female" | "male"): string {
@@ -312,145 +524,277 @@ export const COMPANION_ART_SETS: Partial<Record<string, string[]>> = {
     "/src/assets/images/char_linyue_alt1_1794906626971.webp",
     "/src/assets/images/linyue_healer_alt2_1794995943443.jpg",
     "/src/assets/images/linyue_evening_alt3_1794995943942.jpg",
-    "/src/assets/images/linyue_candlelight_alt4_1794995945748.jpg",
+    "/src/assets/images/linyue_lingerie_alt4.webp",
   ],
   waner: [
     "/src/assets/images/char_waner_base_1794906402409.webp",
     "/src/assets/images/char_waner_alt1_1794906627171.webp",
     "/src/assets/images/waner_shadow_alt2_1794995945314.jpg",
     "/src/assets/images/waner_evening_alt3_1794995946921.jpg",
-    "/src/assets/images/waner_candlelight_alt4_1794995948234.jpg",
+    "/src/assets/images/waner_lingerie_alt4.webp",
   ],
   qingxue: [
     "/src/assets/images/char_qingxue_base_1794906492930.webp",
     "/src/assets/images/char_qingxue_alt1_1794906631592.webp",
     "/src/assets/images/qingxue_sword_alt2_1794995948738.jpg",
     "/src/assets/images/qingxue_evening_alt3_1794995948846.jpg",
-    "/src/assets/images/qingxue_candlelight_alt4_1794995950469.jpg",
+    "/src/assets/images/qingxue_lingerie_alt4.webp",
   ],
   shenlian: [
     "/src/assets/images/char_shenlian_mature_1795075696432.jpg",
     "/src/assets/images/char_shenlian_alt1_1794906628206.webp",
     "/src/assets/images/shenlian_alchemy_alt2_1794995950157.jpg",
     "/src/assets/images/shenlian_evening_alt3_1794995952761.jpg",
-    "/src/assets/images/shenlian_candlelight_alt4_1794995953748.jpg",
+    "/src/assets/images/shenlian_lingerie_alt4.webp",
   ],
   ruoxi: [
     "/src/assets/images/char_ruoxi_base_1794906494014.webp",
     "/src/assets/images/char_ruoxi_alt1_1794906630066.webp",
     "/src/assets/images/ruoxi_arena_alt2_1794995954365.jpg",
     "/src/assets/images/ruoxi_evening_alt3_1794995955597.jpg",
-    "/src/assets/images/ruoxi_candlelight_alt4_1794995956160.jpg",
+    "/src/assets/images/ruoxi_lingerie_alt4.webp",
   ],
   qingcheng: [
     "/src/assets/images/char_qingcheng_mature_1795076763209.jpg",
     "/src/assets/images/char_qingcheng_alt1_1794906632189.webp",
     "/src/assets/images/qingcheng_scheme_alt2_1794995957948.jpg",
     "/src/assets/images/qingcheng_evening_alt3_1794996033162.jpg",
-    "/src/assets/images/qingcheng_candlelight_alt4_1794996034622.jpg",
+    "/src/assets/images/qingcheng_lingerie_alt4.webp",
   ],
   sutang: [
     "/src/assets/images/char_sutang_base_1794906497247.webp",
     "/src/assets/images/char_sutang_alt1_1794906632438.webp",
-    "/src/assets/images/sutang_lingerie_alt2_1795077240003.jpg",
+    "/src/assets/images/sutang_flirty_alt2.webp",
+    "/src/assets/images/sutang_bashful_alt3.webp",
+    "/src/assets/images/sutang_lingerie_alt4.webp",
   ],
   yunxi: [
     "/src/assets/images/char_yunxi_base_1794906499492.webp",
     "/src/assets/images/char_yunxi_alt1_1794906634168.webp",
-    "/src/assets/images/yunxi_lingerie_alt2_1795077956723.jpg",
+    "/src/assets/images/yunxi_flirty_alt2.webp",
+    "/src/assets/images/yunxi_bashful_alt3.webp",
+    "/src/assets/images/yunxi_lingerie_alt4.webp",
+    "/src/assets/images/yunxi_sovereign_alt5.webp",
   ],
   chilian: [
     "/src/assets/images/char_chilian_base_1794906497864.webp",
     "/src/assets/images/char_chilian_alt1_1794906634554.webp",
-    "/src/assets/images/chilian_lingerie_alt2_1795077240123.jpg",
+    "/src/assets/images/chilian_flirty_alt2.webp",
+    "/src/assets/images/chilian_bashful_alt3.webp",
+    "/src/assets/images/chilian_lingerie_alt4.webp",
+    "/src/assets/images/chilian_sovereign_alt5.webp",
   ],
   huaqing: [
     "/src/assets/images/char_huaqing_mature_1795075694013.jpg",
     "/src/assets/images/char_huaqing_base_1794906406923.webp",
-    "/src/assets/images/huaqing_lingerie_alt2_1795077956666.jpg",
+    "/src/assets/images/huaqing_flirty_alt2.webp",
+    "/src/assets/images/huaqing_bashful_alt3.webp",
+    "/src/assets/images/huaqing_lingerie_alt4.webp",
+    "/src/assets/images/huaqing_sovereign_alt5.webp",
   ],
   xinglan: [
     "/src/assets/images/char_xinglan_base_1794906495925.webp",
     "/src/assets/images/char_xinglan_alt1_1794906637550.webp",
-    "/src/assets/images/xinglan_lingerie_alt2_1795077956106.jpg",
+    "/src/assets/images/xinglan_flirty_alt2.webp",
+    "/src/assets/images/xinglan_bashful_alt3.webp",
+    "/src/assets/images/xinglan_lingerie_alt4.webp",
+    "/src/assets/images/xinglan_sovereign_alt5.webp",
   ],
   chiyue: [
     "/src/assets/images/char_chiyue_mature_1795075694743.jpg",
     "/src/assets/images/char_chiyue_alt1_1794906638184.webp",
-    "/src/assets/images/chiyue_lingerie_alt2_1795077955684.jpg",
+    "/src/assets/images/chiyue_flirty_alt2.webp",
+    "/src/assets/images/chiyue_bashful_alt3.webp",
+    "/src/assets/images/chiyue_lingerie_alt4.webp",
+    "/src/assets/images/chiyue_sovereign_alt5.webp",
   ],
   mingyue: [
     "/src/assets/images/char_mingyue_pipa_1794843147043.webp",
     "/src/assets/images/char_mingyue_alt1_1794906638935.webp",
-    "/src/assets/images/mingyue_lingerie_alt2_1795077242425.jpg",
+    "/src/assets/images/mingyue_flirty_alt2.webp",
+    "/src/assets/images/mingyue_bashful_alt3.webp",
+    "/src/assets/images/mingyue_lingerie_alt4.webp",
   ],
   huaqian: [
     "/src/assets/images/char_huaqian_assassin_1794843149017.webp",
     "/src/assets/images/char_huaqian_alt1_1794906642234.webp",
-    "/src/assets/images/huaqian_lingerie_alt2_1795077242118.jpg",
+    "/src/assets/images/huaqian_flirty_alt2.webp",
+    "/src/assets/images/huaqian_bashful_alt3.webp",
+    "/src/assets/images/huaqian_lingerie_alt4.webp",
   ],
   zhaolinyu: [
     "/src/assets/images/char_zhaolinyu_heiress_1794843147891.webp",
     "/src/assets/images/char_zhaolinyu_alt1_1794906881039.webp",
-    "/src/assets/images/zhaolinyu_lingerie_alt2_1795077956659.jpg",
+    "/src/assets/images/zhaolinyu_flirty_alt2.webp",
+    "/src/assets/images/zhaolinyu_bashful_alt3.webp",
+    "/src/assets/images/zhaolinyu_lingerie_alt4.webp",
   ],
   liuqing: [
     "/src/assets/images/char_liuqing_courtesan_1794843149745.webp",
     "/src/assets/images/char_liuqing_alt1_1794906881562.webp",
-    "/src/assets/images/liuqing_lingerie_alt2_1795077956049.jpg",
+    "/src/assets/images/liuqing_flirty_alt2.webp",
+    "/src/assets/images/liuqing_bashful_alt3.webp",
+    "/src/assets/images/liuqing_lingerie_alt4.webp",
   ],
   fengzhi: [
     "/src/assets/images/char_fengzhi_princess_1794843150016.webp",
     "/src/assets/images/char_fengzhi_alt1_1794906883078.webp",
-    "/src/assets/images/fengzhi_lingerie_alt2_1795077955200.jpg",
+    "/src/assets/images/fengzhi_flirty_alt2.webp",
+    "/src/assets/images/fengzhi_bashful_alt3.webp",
+    "/src/assets/images/fengzhi_lingerie_alt4.webp",
+    "/src/assets/images/fengzhi_sovereign_alt5.webp",
   ],
   yaoling: [
     "/src/assets/images/char_yaoling_herbfairy_1794843152426.webp",
     "/src/assets/images/char_yaoling_alt1_1794906882943.webp",
-    "/src/assets/images/yaoling_lingerie_alt2_1795077955504.jpg",
+    "/src/assets/images/yaoling_flirty_alt2.webp",
+    "/src/assets/images/yaoling_bashful_alt3.webp",
+    "/src/assets/images/yaoling_lingerie_alt4.webp",
   ],
   xuanji: [
     "/src/assets/images/char_xuanji_matron_1794843149640.webp",
     "/src/assets/images/char_xuanji_alt1_1794906885662.webp",
-    "/src/assets/images/xuanji_lingerie_alt2_1795077956379.jpg",
+    "/src/assets/images/xuanji_flirty_alt2.webp",
+    "/src/assets/images/xuanji_bashful_alt3.webp",
+    "/src/assets/images/xuanji_lingerie_alt4.webp",
+    "/src/assets/images/xuanji_sovereign_alt5.webp",
   ],
   xiuyin: [
     "/src/assets/images/char_xiuyin_flute_1794843152350.webp",
     "/src/assets/images/xiuyin_pavilion_alt1_1795077999659.jpg",
-    "/src/assets/images/xiuyin_lingerie_alt2_1795078006244.jpg",
+    "/src/assets/images/xiuyin_flirty_alt2.webp",
+    "/src/assets/images/xiuyin_bashful_alt3.webp",
+    "/src/assets/images/xiuyin_lingerie_alt4.webp",
   ],
   qinshuang: [
     "/src/assets/images/char_qinshuang_thunder_1794843151889.webp",
     "/src/assets/images/qinshuang_pavilion_alt1_1795078006632.jpg",
-    "/src/assets/images/qinshuang_lingerie_alt2_1795078007947.jpg",
+    "/src/assets/images/qinshuang_flirty_alt2.webp",
+    "/src/assets/images/qinshuang_bashful_alt3.webp",
+    "/src/assets/images/qinshuang_lingerie_alt4.webp",
   ],
   yingxue: [
     "/src/assets/images/char_yingxue_ranger_1794843151059.webp",
     "/src/assets/images/yingxue_pavilion_alt1_1795078006672.jpg",
+    "/src/assets/images/yingxue_flirty_alt2_test.webp",
+    "/src/assets/images/yingxue_bashful_alt3.webp",
+    "/src/assets/images/yingxue_lingerie_alt4.webp",
   ],
   duguxue: [
     "/src/assets/images/char_duguxue_woman_1794843248970.webp",
     "/src/assets/images/duguxue_pavilion_alt1_1795078008059.jpg",
-    "/src/assets/images/duguxue_lingerie_alt2_1795078007268.jpg",
+    "/src/assets/images/duguxue_flirty_alt2.webp",
+    "/src/assets/images/duguxue_bashful_alt3.webp",
+    "/src/assets/images/duguxue_lingerie_alt4.webp",
   ],
   yanming: [
     "/src/assets/images/char_yanming_mature_1795076763928.jpg",
     "/src/assets/images/yanming_pavilion_alt1_1795078007044.jpg",
-    "/src/assets/images/yanming_lingerie_alt2_1795078007150.jpg",
+    "/src/assets/images/yanming_flirty_alt2.webp",
+    "/src/assets/images/yanming_bashful_alt3.webp",
+    "/src/assets/images/yanming_lingerie_alt4.webp",
+  ],
+  fengling: [
+    "/src/assets/images/char_fengling_mature_1795076763391.jpg",
+    "/src/assets/images/fengling_fancy_alt1.webp",
+    "/src/assets/images/fengling_flirty_alt2.webp",
+    "/src/assets/images/fengling_bashful_alt3.webp",
+    "/src/assets/images/fengling_lingerie_alt4_test.webp",
+    "/src/assets/images/fengling_sovereign_alt5.webp",
   ],
   lengshuang: [
     "/src/assets/images/char_lengshuang_queen_1794843153139.webp",
-    "/src/assets/images/lengshuang_lingerie_alt2_1795078046164.jpg",
+    "/src/assets/images/lengshuang_fancy_alt1.webp",
+    "/src/assets/images/lengshuang_flirty_alt2.webp",
+    "/src/assets/images/lengshuang_bashful_v4.webp",
+    "/src/assets/images/lengshuang_lingerie_alt4.webp",
+    "/src/assets/images/lengshuang_sovereign_alt5.webp",
+  ],
+  yemo: [
+    "/src/assets/images/char_yemo_mature_1795076764051.jpg",
+    "/src/assets/images/yemo_fancy_alt1.webp",
+    "/src/assets/images/yemo_flirty_alt2.webp",
+    "/src/assets/images/yemo_bashful_alt3.webp",
+    "/src/assets/images/yemo_lingerie_alt4.webp",
+    "/src/assets/images/yemo_sovereign_alt5.webp",
+  ],
+  shenyi: [
+    "/src/assets/images/char_shenyi_fairy_1794843253223.webp",
+    "/src/assets/images/shenyi_fancy_alt1.webp",
+    "/src/assets/images/shenyi_flirty_alt2.webp",
+    "/src/assets/images/shenyi_bashful_alt3.webp",
+    "/src/assets/images/shenyi_lingerie_alt4.webp",
+  ],
+  qingmo: [
+    "/src/assets/images/char_qingmo_scholar_1794843251487.webp",
+    "/src/assets/images/qingmo_fancy_alt1.webp",
+    "/src/assets/images/qingmo_flirty_alt2.webp",
+    "/src/assets/images/qingmo_bashful_alt3.webp",
+    "/src/assets/images/qingmo_lingerie_alt4.webp",
   ],
   meiying: [
     "/src/assets/images/char_meiying_fox_1794843250799.webp",
     "/src/assets/images/meiying_pavilion_alt1_1795078044342.jpg",
-    "/src/assets/images/meiying_lingerie_alt2_1795078044647.jpg",
+    "/src/assets/images/meiying_flirty_alt2.webp",
+    "/src/assets/images/meiying_bashful_alt3.webp",
+    "/src/assets/images/meiying_lingerie_alt4.webp",
   ],
   shuyao: [
     "/src/assets/images/char_shuyao_ghost_1794843251126.webp",
     "/src/assets/images/shuyao_pavilion_alt1_1795078044470.jpg",
-    "/src/assets/images/shuyao_lingerie_alt2_1795078046112.jpg",
+    "/src/assets/images/shuyao_flirty_alt2.webp",
+    "/src/assets/images/shuyao_bashful_alt3.webp",
+    "/src/assets/images/shuyao_lingerie_alt4.webp",
+  ],
+  luchen: [
+    "/src/assets/images/char_luchen_base_1794906499752.webp",
+    "/src/assets/images/luchen_pavilion_alt1.webp",
+    "/src/assets/images/luchen_martial_alt2.webp",
+  ],
+  hanfeng: [
+    "/src/assets/images/char_hanfeng_base_1794906498030.webp",
+    "/src/assets/images/hanfeng_pavilion_alt1.webp",
+    "/src/assets/images/hanfeng_martial_alt2.webp",
+  ],
+  xiewuyou: [
+    "/src/assets/images/char_xiewuyou_base_1794906501590.webp",
+    "/src/assets/images/xiewuyou_pavilion_alt1.webp",
+    "/src/assets/images/xiewuyou_martial_alt2.webp",
+  ],
+  baizhan: [
+    "/src/assets/images/char_baizhan_spear_1794843254540.webp",
+    "/src/assets/images/baizhan_pavilion_alt1.webp",
+    "/src/assets/images/baizhan_martial_alt2.webp",
+  ],
+  guwen: [
+    "/src/assets/images/char_guwen_mature_1795076764286.jpg",
+    "/src/assets/images/guwen_pavilion_alt1.webp",
+    "/src/assets/images/guwen_martial_alt2.webp",
+  ],
+  yanfeiyan: [
+    "/src/assets/images/char_yanfeiyan_base_1794906499912.webp",
+    "/src/assets/images/yanfeiyan_pavilion_alt1.webp",
+    "/src/assets/images/yanfeiyan_martial_alt2.webp",
+  ],
+  tieshan: [
+    "/src/assets/images/char_tieshan_bastion_1794843254303.webp",
+    "/src/assets/images/tieshan_pavilion_alt1.webp",
+    "/src/assets/images/tieshan_martial_alt2.webp",
+  ],
+  yanluo: [
+    "/src/assets/images/char_yanluo_mature_1795075694323.jpg",
+    "/src/assets/images/yanluo_pavilion_alt1.webp",
+    "/src/assets/images/yanluo_martial_alt2.webp",
+  ],
+  lingxiao: [
+    "/src/assets/images/char_lingxiao_marshal_1794843254553.webp",
+    "/src/assets/images/lingxiao_pavilion_alt1.webp",
+    "/src/assets/images/lingxiao_martial_alt2.webp",
+  ],
+  moqing: [
+    "/src/assets/images/char_moqing_mature_1795075696556.jpg",
+    "/src/assets/images/moqing_pavilion_alt1.webp",
+    "/src/assets/images/moqing_martial_alt2.webp",
   ],
 };
 
@@ -477,6 +821,7 @@ export function resolveMilestoneIllustration(
   c: Companion,
   milestone: {
     id: string;
+    title?: string;
     kind: string;
     isFadeToBlack?: boolean;
     elevationRank?: string;
@@ -487,17 +832,45 @@ export function resolveMilestoneIllustration(
   sceneBadge: string;
   isFullEventCg: boolean;
 } {
+  const customMilestoneCg = artFor("milestones", milestone.id);
+  if (customMilestoneCg) {
+    const stageIdx =
+      c.gender === "male"
+        ? milestone.elevationRank || milestone.id.endsWith("_m4") || milestone.id.endsWith("_m5")
+          ? 2
+          : milestone.id.endsWith("_m1")
+          ? 0
+          : 1
+        : milestone.isFadeToBlack || milestone.id.endsWith("_m4")
+        ? 4
+        : milestone.elevationRank || milestone.id.endsWith("_m5")
+        ? 5
+        : milestone.id.endsWith("_m3")
+        ? 3
+        : milestone.id.endsWith("_m2")
+        ? 2
+        : 1;
+    return {
+      backdropUrl: customMilestoneCg,
+      companionPortrait: getCompanionArtByStage(c, stageIdx),
+      sceneBadge: milestone.title || "Fated Milestone",
+      isFullEventCg: true,
+    };
+  }
+
   if (c.gender === "male") {
     const isWarPact =
       milestone.id === "m3" ||
       milestone.id === "m4_brother" ||
       milestone.id === "m4_marshal" ||
+      milestone.id.endsWith("_m4") ||
+      milestone.id.endsWith("_m5") ||
       Boolean(milestone.elevationRank);
     return {
       backdropUrl: isWarPact
         ? MILESTONE_SCENE_CGS.brotherBloodPact
         : MILESTONE_SCENE_CGS.brotherTavernSpar,
-      companionPortrait: getCompanionArtByStage(c, isWarPact ? 1 : 0),
+      companionPortrait: getCompanionArtByStage(c, isWarPact ? 2 : 1),
       sceneBadge: isWarPact ? "Blood-Banner War Altar" : "Moonlit Martial Terrace",
       isFullEventCg: true,
     };

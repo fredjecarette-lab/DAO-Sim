@@ -14,11 +14,11 @@ export const PivotalSceneModal: React.FC<PivotalSceneModalProps> = ({
   scene,
   onClose,
 }) => {
-  const [showPortraits, setShowPortraits] = useState(true);
+  const [showPortraits, setShowPortraits] = useState(() => !Boolean(scene?.isFullEventCg));
 
   useEffect(() => {
-    setShowPortraits(true);
-  }, [scene?.id]);
+    setShowPortraits(!Boolean(scene?.isFullEventCg));
+  }, [scene?.id, scene?.isFullEventCg]);
 
   // Keep the last scene while the dialog animates out.
   const lastRef = React.useRef<PivotalSceneData | null>(scene);

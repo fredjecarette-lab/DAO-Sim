@@ -1,30 +1,36 @@
 # Master Illustrations Plan — *Sovereign of the Fated Dao*
 
-**Last Updated:** 2026-11-19  
+**Last Updated:** 2026-11-20  
 **Non-Negotiable Targets:**
-- **Every Woman (`31` total) → `5` Illustrations Each (`155` total):** `Normal / Courtyard` · `Fancy / Pavilion` · `Flirty / Bold Craft` · `Bashful / Tender Evening` · `Sexy in Lingerie / Candlelit Silk` — fitted faithfully to her updated *Story Bible* (`docs/STORY_BIBLE.md`) canon age, maturity, and personality.
-- **Every Man (`10` total) → `3` Illustrations Each (`30` total):** `Normal / Courtyard` · `Pavilion / Off-Duty` · `Martial / Command Poise`.
-- **Every Sect Building (`11 × 3`) → `33` Stage Plates** (`8` remaining).
+- **Every Woman (`31` total) → `5` Illustrations Each (`155` total) + `10` Heavenly Maidens' 6th "Domain Sovereign" Portraits (`165` total):** ✅ **100% Complete!**
+- **Every Man (`10` total) → `3` Illustrations Each (`30` total):** ✅ **100% Complete!** (`Normal / Courtyard` · `Pavilion / Off-Duty` · `Martial / Command Poise`)
+- **Character-Specific Milestone & Joint Event CGs (`228` total `16:9` plates):** Every single milestone conversation event (`41` companions × `5` milestones = `205` events) and every single multi-heroine Joint Scene (`23` events) must have its **own custom `16:9` Event CG depicting the exact named character(s) + Protagonist** in that specific story beat — no generic stand-in CGs! Auto-wired via `src/art/gemini/milestones/<milestoneId>.webp` and `src/art/gemini/joint/<jointSceneId>.webp`.
+- **Every Sect Building (`11 × 3`) → `33` Stage Plates:** ✅ **100% Complete!**
 - **Drop-In World, Gear, Items & Bestiary (`src/art/gemini/`):** High-craft painted artwork ONLY (zero crude geometric SVGs). Auto-wired via `src/data/artRegistry.ts` and tracked in `docs/ART_GUIDE.md`.
 
 ---
 
-## 1. Current Baseline Snapshot
+## 1. Current Baseline Snapshot (2026-11-20)
 
 | Category | Done | Remaining | Target | Notes |
 |---|---:|---:|---:|---|
-| **Female Portraits (31 women × 5)** | **95** | **60** | **155** | 6 at `5/5`, 19 at `3/5` (`+2` each), 2 at `2/5` (`+3` each), 4 at `1/5` (`+4` each) |
-| **Male Portraits (10 men × 3)** | **10** | **20** | **30** | All 10 men currently at `1/3` (`+2` each) |
-| **Milestone & Joint Event CGs** | **11** | **0** | **11** | ✅ Complete (`crimsonCanopy`..`jointLotusBath` all include MC + partner/partners) |
-| **Sect Building Stages (11 × 3)** | **25** | **8** | **33** | `scripture_tower` (2), `shadow_hall` (2), `talisman_pavilion` (2), `martial_arena` (1), `jade_pavilion` (1) |
-| **Zone Banners (`zones/*.svg`)** | **14** | **0** | **14** | ✅ Complete (Song-dynasty *shuimo* gradient-wash landscapes) |
-| **Gear Slots (`gear/slot/*`)** | **3 legacy** | **8** | **11** | Keep painted `weapon`, `armor`, `treasure`; paint `offhand`, `head`, `cape`, `hands`, `belt`, `legs`, `feet`, `ring` |
-| **Legendary Artifacts (`gear/recipe/*`)** | **0** | **14** | **14** | Guardian boss drops (`legendary_bamboo_hollows` → `legendary_unwritten_edge`) |
-| **Spirit Pets (`items/pet/*`)** | **0** | **13** | **13** | 13 life-skill companion beasts |
-| **Crops & Seeds (`items/crop/*`)** | **3 legacy** | **13** | **16** | `grass`, `lotus`, `orchid` exist; **Seeds auto-reuse Crop icons** |
-| **Scrolls & Pills** | **12 legacy** | **36** | **48** | `17` missing scrolls + `19` missing pills |
+| **Female Portraits (31 women × 5)** | **155** | **0** | **155** | ✅ **100% Complete** (Pro `gemini-3-pro-image`, including upgraded `[4]` silk boudoir portraits for all 31 women) |
+| **Heavenly Maidens `[5]` Sovereign** | **10** | **0** | **10** | ✅ **100% Complete** (`yunxi`, `fengzhi`, `xuanji`, `chilian`, `huaqing`, `xinglan`, `chiyue`, `fengling`, `lengshuang`, `yemo`) |
+| **Male Portraits (10 men × 3)** | **30** | **0** | **30** | ✅ **100% Complete** (all 10 men at `3/3`, including blindfolded Mo Qing & canon-aged Yan Feiyan / Xie Wuyou) |
+| **Solo Milestone Event CGs (`41 × 5`)** | **64** | **141** | **205** | **1 bespoke `16:9` Pro CG per milestone** (`64` done: **100% of all `16` Flagship & Heavenly Maiden `m4`/`m5` climaxes**, **100% of Ch. 1–3 Heroines `5/5`** (`linyue`, `waner`, `qingxue`, `shenlian`, `ruoxi`, `qingcheng`, `sutang`), plus **3 Heavenly Maidens `5/5`** (`yunxi`, `chilian`, `fengzhi`)! `91` female + `50` male remaining). Drop-in path: `src/art/gemini/milestones/<milestoneId>.webp` |
+| **Multi-Heroine Joint Scene CGs** | **23** | **0** | **23** | ✅ **100% Complete!** Every named `JOINT_SCENES` event has its own bespoke Pro `16:9` CG (9 original + 14 newly completed in `src/art/gemini/joint/`) |
+| **Sect Building Stages (`11 × 3`)** | **33** | **0** | **33** | ✅ **100% Complete** |
+| **Zone Banners (`zones/*.svg`)** | **14** | **0** | **14** | ✅ **100% Complete** (Song-dynasty *shuimo* gradient-wash landscapes) |
+| **Gear Slots (`gear/slot/*`)** | **11** | **0** | **11** | ✅ **100% Covered** (8 new *gongbi* icons + 3 painted legacy icons) |
+| **Legendary Artifacts (`gear/recipe/*`)** | **14** | **0** | **14** | ✅ **100% Complete** (`legendary_bamboo_hollows` → `legendary_unwritten_edge`) |
+| **Spirit Pets (`items/pet/*`)** | **13** | **0** | **13** | ✅ **100% Complete** (`pet_meditation` → `pet_cooking`) |
+| **Crops & Seeds (`items/crop/*`)** | **16** | **0** | **16** | ✅ **100% Complete** (13 new + 3 legacy; **Seeds auto-reuse Crop icons**) |
+| **Zone Guardian Bosses (`creatures/*`)** | **14** | **0** | **14** | ✅ **100% Complete** (Zones 1–14 transparent `512×512` cutouts) |
+| **Zone Elites (`creatures/*`)** | **14** | **0** | **14** | ✅ **100% Complete** (Zones 1–14 left-facing transparent `512×512` cutouts) |
+| **Common Zone Creatures (`creatures/*`)** | **0** | **112** | **112** | `8` common zone mobs × `14` zones (`512×512` left-facing transparent cutouts) |
+| **Scrolls & Talismans (`items/scroll/*`)** | **23** | **0** | **23** | ✅ **100% Complete** (`17` new *gongbi* icons + `6` legacy) |
+| **Pills & Elixirs (`items/pill/*`)** | **23** | **2** | **25** | `17` new *gongbi* icons + `6` legacy (`furyPill` & `treasureHoundPill` left) |
 | **Dishes / Materials / Tools** | **17 legacy** | **181** | **198** | `36` dishes + `85` materials + `60` tools (6 skills × 10 tiers) |
-| **Hunting-Grounds Creatures** | **0** | **140** | **140** | 14 zones × 10 (`14` Guardians, `14` Elites, `112` common zone mobs) |
 
 ---
 
@@ -38,9 +44,10 @@
 - **`[3]` Bashful / Tender (`Evening Glow` / `Bashful`):** Guard softened in moonlight — loosened outer robe/hairpin, warm blush, caught off-guard shyness or tender vulnerability authentic to her character (e.g., stiff frozen saintess blushing scarlet to her ears; proud warlord pausing mid-spar; quiet scholar missing a flute note).
 - **`[4]` Sexy in Lingerie (`Candlelit Silk`):** Authentic, unapologetically sensual adult-romance boudoir lingerie in warm amber candlelight — fitted two-piece embroidered silk & lace *dudou* halter / plunging satin corset-camisole paired with tie-side silk briefs or slit thigh-high silk stockings, **bare midriff, bare shoulders, and bare thighs**, lounging or leaning provocatively on silk bedding/cushions with loose tousled hair, flushed skin, and half-lidded seductive gaze. **STRICTLY NO** full-length dresses, wrapped bathrobes, armor, or teacups/props hiding the body (sheer silk gauze, if present, stays open off the elbows/hips). *(Non-explicit — no exposed genitalia/nipples — so it fits the game's steamy fade-to-black romance tone cleanly.)*
 
-> **CRITICAL Ordering & Spice Audit Notes:**  
-> 1. **Ordering:** Most 3-pose women currently have `[0: Base, 1: Fancy/Pavilion, 2: Lingerie]`, and `lengshuang` has `[0: Base, 1: Lingerie]`. When adding **Flirty (`[2]`)** and **Bashful (`[3]`)**, move Lingerie to **index `[4]`** so `[0, 1, 2, 3, 4]` escalates properly in conversations!  
-> 2. **PG-13 Lingerie Replacement Queue:** Several earlier `"lingerie"` portraits (e.g. `lengshuang_lingerie_alt2`, `yunxi_lingerie_alt2`, `linyue_candlelight_alt4`, `qingxue_candlelight_alt4`, `zhaolinyu_lingerie_alt2` — which look like floor-length gowns or covered bathrobes holding teacups/fans) should be **upgraded/replaced** using the new Sensual Boudoir Lingerie template once all 31 women hit 5/5!
+> **CRITICAL Ordering, Spice Audit & Pose Variety Rules:**  
+> 1. **Ordering:** Most 3-pose women currently have `[0: Base, 1: Fancy/Pavilion, 2: Lingerie]`. When adding **Flirty (`[2]`)** and **Bashful (`[3]`)**, move Lingerie to **index `[4]`** so `[0, 1, 2, 3, 4]` escalates properly in conversations!  
+> 2. **PG-13 Lingerie Replacement Queue:** Almost all earlier `"lingerie"` portraits (19+ of 26, e.g., `qingxue`, `linyue`, `shenlian`, `fengzhi`, `xuanji`, `huaqing`, `xinglan`, `mingyue`, `liuqing`, `zhaolinyu`, etc.) are covered robes/dresses and should be replaced with true bespoke two-piece lingerie.  
+> 3. **Spicy `[4]` Pose Variety & Situation Rotation (NO repeated cushion reclining!):** Never generate two women in a row with the same reclining-on-bed pose. Rotate every `[4]` render deliberately across distinct sensual situations: **(a) Seated/Kneeling forward on shins** across brocade bedding or tiger pelt leaning toward the viewer, **(b) Standing hip-tilted in a moonlit bed-curtain doorway or lacquered pillar** clutching sheer drapes overhead, **(c) Hot-spring / bath-pavilion stone edge** with legs angled into steam and wet translucent silk, **(d) Vanity mirror / dressing-stool over-shoulder twist** adjusting a garter or hairpin, **(e) High-backed sovereign throne / daybed** leaning over the armrest with crossed thigh-high silk legs, **(f) Propped on elbows / cat-stretch across velvet rug**, and **(g) Mid-undress by lantern light** slowly loosening a silk sash over embroidered two-piece lingerie.
 
 ### Male Pose Structure (`[0..2]`)
 - **`[0]` Normal (`Courtyard`):** Signature daily robe/armor.
@@ -134,30 +141,39 @@ All new portraits MUST preserve the character's base likeness (pass base portrai
 
 ---
 
-## 4. Remaining Non-Character Art Queues
+## 4. Remaining Art Queues (Updated 2026-11-20)
 
-### A. 8 Missing Sect Building Plates (`16:9` in `src/data/buildingIllustrations.ts`)
-1. `scripture_tower` Stage 1 — *Restored Archive Pavilion (Lv.1–3)*
-2. `scripture_tower` Stage 2 — *Imperial Celestial Library (Lv.4+)*
-3. `martial_arena` Stage 0 — *Weathered Dueling Stones (Lv.0 Ruins)*
-4. `jade_pavilion` Stage 0 — *Faded Cliffside Pavilion (Lv.0 Ruins)*
-5. `shadow_hall` Stage 0 — *Mist-Shrouded Watchtower (Lv.0 Ruins)*
-6. `shadow_hall` Stage 2 — *Obsidian Moon Sanctum (Lv.4+)*
-7. `talisman_pavilion` Stage 1 — *Restored Rune Workshop (Lv.1–3)*
-8. `talisman_pavilion` Stage 2 — *Imperial Ward Sanctum (Lv.4+)*
+### A. Character-Specific Milestone & Joint Event CGs (`141` Remaining · `16:9` Bespoke)
+Every milestone conversation event and shared-night joint event must depict the **exact named companion(s) + Protagonist** (NEVER generic stand-in CGs). Both drop-in folders are **already auto-wired** in `src/data/companionIllustrations.ts` via `artFor()`:
+
+#### 1. Multi-Heroine Joint Scene CGs — **23 / 23 ✅ 100% Complete!**
+All 9 original flagship pairs + all 14 remaining pairs & sequel beats (`two_who_walked_out`, `two_furs_one_fire`, `first_snow_spar`, `sparks_off_the_anvil`, `tribute_on_the_tiger_pelt`, `nine_masks_at_the_lantern_festival`, `peaches_and_old_wine`, `two_fated_brides`, `the_unwritten_page`, `the_contract_she_bought`, `the_veil_lifted`, `leaves_and_ink`, `the_saint_falls_on_purpose`, `the_rematch`) are complete and live!
+
+#### 2. Individual Companion Milestone Conversation CGs (`141` Remaining of `205` → `src/art/gemini/milestones/<companionId>_m1..m5.webp`)
+Every one of the **41 companions** has **5 bespoke milestone conversation events** (`m1` through `m5`), totaling **`205` scenes** (`155` Female + `50` Male):
+- **Completed (`64` total):**
+  - **Phase M1 — ✅ 100% Complete!** All `6` Core Heroines + all `10` Heavenly Maidens have **100% of their Climax (`m4`) & Elevation Vow (`m5`) CGs!** (`32/32`)
+  - **Ch. 1–3 Early Sect Heroines — ✅ 100% Complete (`5/5` each)!** `linyue`, `waner`, `qingxue`, `shenlian`, `ruoxi`, `qingcheng`, and `sutang` now have every single milestone conversation illustrated!
+  - **First `3` Heavenly Maidens — ✅ `5/5` Complete!** `yunxi`, `chilian`, and `fengzhi` now have all 5 milestones complete!
+- **Recommended Next Order for the Remaining `141` Solo Milestone CGs:**
+  - **Phase M2A — Remaining `7` Heavenly Maidens (`m1`–`m3` = `21` CGs):** `xuanji`, `lengshuang`, `fengling`, `yemo`, `huaqing`, `xinglan`, `chiyue` → brings **ALL 10/10 Realm Sovereigns to 5/5!**
+  - **Phase M2B — Remaining `14` Supporting Heroines (`m1`–`m5` = `70` CGs):** `mingyue`, `huaqian`, `zhaolinyu`, `liuqing`, `yaoling`, `xiuyin`, `qinshuang`, `yingxue`, `duguxue`, `yanming`, `meiying`, `shuyao`, `shenyi`, `qingmo` → **ALL 31/31 Women 5/5!**
+  - **Phase M3 — All 10 Male Companions' Brotherhood & Oath Milestones (`50` CGs):** `luchen`, `hanfeng`, `xiewuyou`, `baizhan`, `guwen`, `yanfeiyan`, `tieshan`, `yanluo`, `lingxiao`, `moqing` (`m1`–`m5` each).
 
 ### B. Track B Auto-Wired Drop-Ins (`src/art/gemini/` & `docs/ART_GUIDE.md`)
 - **Zones (`zones/*.svg`):** **14 / 14 ✅ Complete**
-- **Gear Slots (`gear/slot/<slot>`):** **8 missing** (`offhand`, `head`, `cape`, `hands`, `belt`, `legs`, `feet`, `ring`; keep existing painted `weapon`, `armor`, `treasure`)
-- **Legendary Guardian Drops (`gear/recipe/legendary_<zone>`):** **14 missing** (`legendary_bamboo_hollows` → `legendary_unwritten_edge`)
-- **Spirit Pets (`items/pet/<id>`):** **13 missing** (`pet_meditation` → `pet_cooking`)
-- **Crops & Herbs (`items/crop/<key>`):** **13 missing** (`ginseng` → `chaoslotus` — **Seeds reuse these automatically!**)
-- **Scrolls (`items/scroll/<key>`):** **17 missing** (`gatherWard` → `unwrittenEdict`)
-- **Pills (`items/pill/<key>`):** **19 missing** (`gatheringPill` → `chaosLotusPill`)
-- **Dishes (`items/dish/<id>`):** **36 missing** (`grilled_minnow` → `unwritten_banquet`)
-- **Materials (`items/resource/<key>`):** **85 missing** (`mistfox_fang` → `celestial_venison`)
-- **Tools (`items/tool/<id>`):** **60 missing** (`6 skills × 10 tiers`)
-- **Creatures (`creatures/<id>`):** **140 missing** (`14 zones × 10`: 14 Guardians, 14 Elites, 112 zone mobs — **face LEFT, clean transparent cutout `.webp`/`.png` over `ink-mountains.webp` in `HuntStage.tsx`**)
+- **Gear Slots (`gear/slot/<slot>`):** **11 / 11 ✅ Complete**
+- **Legendary Guardian Drops (`gear/recipe/legendary_<zone>`):** **14 / 14 ✅ Complete**
+- **Spirit Pets (`items/pet/<id>`):** **13 / 13 ✅ Complete**
+- **Crops & Herbs (`items/crop/<key>`):** **16 / 16 ✅ Complete** *(Seeds reuse these automatically!)*
+- **Zone Guardian Bosses (`creatures/*`):** **14 / 14 ✅ Complete**
+- **Zone Elites (`creatures/*`):** **14 / 14 ✅ Complete** (Zones 1–14 left-facing transparent cutouts)
+- **Common Hunting-Ground Creatures (`creatures/*`):** **112 remaining** (8 per zone × 14 zones, `512×512` left-facing transparent cutouts)
+- **Scrolls & Talismans (`items/scroll/<key>`):** **23 / 23 ✅ Complete** (`17` new + `6` legacy)
+- **Pills & Elixirs (`items/pill/<key>`):** **23 / 25** (`17` new + `6` legacy; only `2` remaining: `furyPill`, `treasureHoundPill`)
+- **Dishes (`items/dish/<id>`):** **36 remaining** (`grilled_minnow` → `unwritten_banquet`)
+- **Materials (`items/resource/<key>`):** **85 remaining** (`mistfox_fang` → `celestial_venison`)
+- **Tools (`items/tool/<id>`):** **60 remaining** (`6 skills × 10 tiers`)
 
 ---
 
@@ -176,6 +192,13 @@ Classical xianxia guofeng digital ink-and-mineral painted boudoir character illu
 Wardrobe: Unmistakably seductive two-piece embroidered silk & sculpted gold-filigree xianxia lingerie — a low-cut filigree balconette / halter dudou bra paired with matching low-slung filigree briefs/hip-chain and thigh-high silk stockings with gold garters, leaving bare collarbone, bare shoulders, full bare midriff/navel, and bare thighs/hips clearly visible (optional sheer translucent gauze scarf pushed completely open off the elbows/hips, NEVER a full gown, bathrobe, or covered skirt).
 Pose & Lighting: Reclining or leaning provocatively across plush silk cushions on a carved bedstead in warm golden candlelight, tousled hair spilling over bare shoulders, flushed cheeks, parted crimson lips, half-lidded sultry gaze directly at the viewer. No teacups, fans, or props hiding her figure; non-explicit tasteful glamour. No text, no seals.
 Character & Age: <Name, canon adult age/maturity, signature color palette>
+```
+
+### Track A3 — Character-Specific Milestone & Joint Event CGs (`16:9`, Pass MC Ref + Exact Companion Ref(s))
+*Always pass `refPaths` containing the Protagonist's portrait + the exact 1 or 2 named companion portrait(s) so faces, hair, scars, blindfolds, canon ages, and wardrobes match 100%.*
+```text
+Hand-drawn 2D Chinese xianxia guofeng ink-and-watercolor widescreen 16:9 narrative event CG illustration. Match the EXACT faces, hair, eyes, scars/accessories, canon ages, and painterly 2D ink-and-watercolor art style of the Protagonist (Reference 1) and <Companion Name(s)> (Reference 2 / Reference 3) — NO 3D CGI, NO elf ears, NO generic lookalikes, NO text, NO borders.
+Scene (<Milestone Title or Joint Scene Title>): <Exact physical action, unique camera angle & staging, authentic facial expressions, lore-grounded props, lighting, and xianxia environment matching the written beat in src/data/companions/>
 ```
 
 ### Track B1 — Items, Gear, Pets & Crops (`1:1` Rice Paper *Gongbi*)

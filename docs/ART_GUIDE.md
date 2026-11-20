@@ -51,9 +51,9 @@ Square art is shown inside a rounded tile at 34–70 px, so keep the subject cen
 
 ## 3. Order of work
 
-1. **Creatures** (0/140 done). Each zone's guardian and elite first, then the rest zone by zone. These are the most visible.
+1. **Creatures** (28/140 done). Each zone's guardian and elite first, then the rest zone by zone. These are the most visible.
 2. **Zone banners** (14/14).
-3. **Legendary artifacts** (0/14) and the **11 gear slots**.
+3. **Legendary artifacts** (14/14) and the **11 gear slots**.
 4. **Items** that still show a glyph (marked *glyph* below).
 
 ### Prompt template
@@ -86,9 +86,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A man-sized training puppet of lashed bamboo and talisman paper, still walking its patrol through the hollows. It strikes in the stiff forms of an old sparring manual.
 - ⬜ `creatures/bamboo_hollows_greytail_fox` — **Grey-Tail Mist Fox**, *Hunter in the Fog*.
   A spirit beast, natural anatomy with one uncanny feature. A grown mist fox, lean and grey, that hunts by wrapping prey in fog and striking from three directions at once. Two of the three are illusions.
-- ⬜ `creatures/bamboo_hollows_withered_shade` — **Withered Disciple's Shade**, *Who Still Waits for Roll-Call* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/bamboo_hollows_withered_shade` — **Withered Disciple's Shade**, *Who Still Waits for Roll-Call* — **elite**, a bigger, scarred or crowned version.
   An undead creature, gaunt and tattered, ink bleeding at the edges. A thin grey shade in the tatters of an outer disciple's robe, drifting between the ruined dormitories. It fights with a broken practice sword and a scream that freezes the meridians.
-- ⬜ `creatures/bamboo_hollows_ironclaw_fox` — **Ironclaw Mist Fox**, *Matriarch of the Bamboo Fog* — **guardian**, make it grand.
+- ✅ `creatures/bamboo_hollows_ironclaw_fox` — **Ironclaw Mist Fox**, *Matriarch of the Bamboo Fog* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. The great vixen who leads every fox in the hollows, her claws as hard as tempered iron and her fog thick enough to swallow a hunting party. She fights alone, as a duel, and expects the same of you.
 
 ### 2. The Misty Thickets (Qi Condensation I)
@@ -111,9 +111,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. A former Azure Peak outer disciple, expelled for losing a duel he was always meant to lose. He haunts the thickets with a beautifully kept sword and a terrible temper.
 - ⬜ `creatures/misty_thickets_jade_stag` — **Jade-Antlered Mist Stag**, *Crown of Green Light*.
   A spirit beast, natural anatomy with one uncanny feature. A towering white stag whose antlers crystallize the forest's Wood Qi into translucent green jade. It is docile until hunted, then terrifying.
-- ⬜ `creatures/misty_thickets_shrine_lion` — **Moss-Eyed Shrine Lion**, *Guardian of the Roadside Altar* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/misty_thickets_shrine_lion` — **Moss-Eyed Shrine Lion**, *Guardian of the Roadside Altar* — **elite**, a bigger, scarred or crowned version.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A stone guardian lion that stepped down from a ruined roadside shrine and never went back. It moves with a grinding slowness that turns suddenly fast.
-- ⬜ `creatures/misty_thickets_antler_king` — **Antler-King of the Thousand Fogs**, *Sovereign of the Valley Mist* — **guardian**, make it grand.
+- ✅ `creatures/misty_thickets_antler_king` — **Antler-King of the Thousand Fogs**, *Sovereign of the Valley Mist* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. An ancient jade stag the size of a war elephant, whose antlers have grown into a forest of green crystal tangled with fog. It rules the thickets and meets one challenger at a time.
 
 ### 3. Ironback Ravine (Qi Condensation II)
@@ -136,9 +136,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A bronze-and-iron ox construct built to haul ore carts, still walking the ravine's old rail grooves alone. It charges anything on its tracks.
 - ⬜ `creatures/ironback_ravine_ironback_boar` — **Ironback Boar**, *Bull of the Gravel*.
   A spirit beast, natural anatomy with one uncanny feature. A boar as heavy as an ox, its back armoured in plates of iron-hard hide. It charges straight through rock walls.
-- ⬜ `creatures/ironback_ravine_gravecrag_ghoul` — **Gravecrag Ghoul**, *Eater of the Buried* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/ironback_ravine_gravecrag_ghoul` — **Gravecrag Ghoul**, *Eater of the Buried* — **elite**, a bigger, scarred or crowned version.
   An undead creature, gaunt and tattered, ink bleeding at the edges. A gaunt undead miner with skin turned to grey shale, which crawls out of the ravine's collapsed tunnels to feed. It hits with the weight of a falling rock.
-- ⬜ `creatures/ironback_ravine_mountain_splitter` — **Ironback Mountain-Splitter**, *Patriarch of the Ravine* — **guardian**, make it grand.
+- ✅ `creatures/ironback_ravine_mountain_splitter` — **Ironback Mountain-Splitter**, *Patriarch of the Ravine* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. The patriarch of the ironback herd, a boar the size of a house whose back-plates have fused with raw cold-iron ore. When it charges, the whole ravine trembles.
 
 ### 4. The Blood-Lotus Marshes (Qi Condensation III)
@@ -161,9 +161,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A spirit beast, natural anatomy with one uncanny feature. A crimson-crested heron taller than a man, which spears fish and frogs with a beak like a lance. It strikes from perfect stillness and takes wing at the first glint of a blade.
 - ⬜ `creatures/lotus_marshes_rotjaw_crocodile` — **Rot-Jaw Mud Crocodile**, *The Log That Wasn't*.
   A spirit beast, natural anatomy with one uncanny feature. A crocodile as long as a boat, its hide caked in red mud and blood-lotus roots. It lies like a log in the shallows for days.
-- ⬜ `creatures/lotus_marshes_crow_mother` — **Crow-Mother of the Third Eye**, *Queen of the Carrion Flock* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/lotus_marshes_crow_mother` — **Crow-Mother of the Third Eye**, *Queen of the Carrion Flock* — **elite**, a bigger, scarred or crowned version.
   A spirit beast, natural anatomy with one uncanny feature. A blood-lotus crow grown to the size of an eagle, her third eye wide open and burning red. She commands every flock in the marsh.
-- ⬜ `creatures/lotus_marshes_nine_petal_lotus` — **Nine-Petal Blood Lotus**, *Demon Bloom of the Sunken Pool* — **guardian**, make it grand.
+- ✅ `creatures/lotus_marshes_nine_petal_lotus` — **Nine-Petal Blood Lotus**, *Demon Bloom of the Sunken Pool* — **guardian**, make it grand.
   A demon, sharp angular silhouette, a little vermilion in the eyes or wounds. A demon lotus as wide as a courtyard, rooted in the marsh's deepest pool, whose nine crimson petals each hide a mouth. Its roots drag down whatever the crows have marked.
 
 ### 5. The Cold-Iron Caverns (Foundation Establishment)
@@ -186,9 +186,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A spirit beast, natural anatomy with one uncanny feature. A centipede longer than a dragon boat, armoured in grey plates, which hangs from the cave roof disguised as a stalactite and drops onto its prey. Its plates turn aside flying swords.
 - ⬜ `creatures/coldiron_caverns_sentry_golem` — **Cold-Iron Sentry Golem**, *Watcher of the Sealed Halls*.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A golem of cold iron and quartz, taller than a gate, which stands motionless until something crosses its line. Then it does not stop.
-- ⬜ `creatures/coldiron_caverns_old_silt_coil` — **Old Silt-Coil**, *Cave Wyrm of the Black Lake* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/coldiron_caverns_old_silt_coil` — **Old Silt-Coil**, *Cave Wyrm of the Black Lake* — **elite**, a bigger, scarred or crowned version.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. An ancient cave wyrm coiled in the underground lake at the bottom of the quarries, pale, blind and as long as a city street. It surges out of the black water without warning.
-- ⬜ `creatures/coldiron_caverns_frost_golem` — **Frost-Armored Stone Golem**, *Sentinel of the Forgotten Order* — **guardian**, make it grand.
+- ✅ `creatures/coldiron_caverns_frost_golem` — **Frost-Armored Stone Golem**, *Sentinel of the Forgotten Order* — **guardian**, make it grand.
   A made thing (puppet, golem, array-guardian), joints and seams visible. The great guardian of the caverns, a golem of cold iron and quartz rimed in permanent frost, raised as a sentry by the old sect. It still obeys orders no one remembers.
 
 ### 6. The Frostveil Steppe (Golden Core)
@@ -211,9 +211,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A spirit beast, natural anatomy with one uncanny feature. A grey shrike the size of a hawk that impales its prey on spikes of ice it raises from the snow. Its cry calls blizzards.
 - ⬜ `creatures/frostveil_steppe_greatfang_wolf` — **Greatfang Frost Wolf**, *Alpha of the White Pack*.
   A spirit beast, natural anatomy with one uncanny feature. A frost wolf the size of a horse, alpha of its pack, with ivory fangs as long as daggers. It howls and the snow answers.
-- ⬜ `creatures/frostveil_steppe_frozen_bannerman` — **Frozen Bannerman of the Uncles**, *Who Never Lowered the Flag* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/frostveil_steppe_frozen_bannerman` — **Frozen Bannerman of the Uncles**, *Who Never Lowered the Flag* — **elite**, a bigger, scarred or crowned version.
   An undead creature, gaunt and tattered, ink bleeding at the edges. A frozen standard-bearer wrapped in ice, his banner still raised, marching the steppe at the head of a column of the dead. He fights with the banner-pole and the cold of a hundred winters.
-- ⬜ `creatures/frostveil_steppe_white_calamity` — **White Calamity**, *Moon-Swallowing Wolf of Frostveil* — **guardian**, make it grand.
+- ✅ `creatures/frostveil_steppe_white_calamity` — **White Calamity**, *Moon-Swallowing Wolf of Frostveil* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. The great frost wolf of the steppe, white as the void between stars and large enough to blot out the moon when she leaps. Every pack on the steppe answers her howl.
 
 ### 7. The Ashen Blade Wastes (Nascent Soul)
@@ -236,9 +236,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A siege construct of bronze and talisman-iron in the shape of a mantis, three storeys tall, built to cut down city walls. A few still stalk the Wastes.
 - ⬜ `creatures/ashen_wastes_cinder_howl` — **Cinder-Howl Demon**, *Voice of the Burning Wind*.
   A demon, sharp angular silhouette, a little vermilion in the eyes or wounds. A demon of hot ash and bone that rides the Wastes' firestorms, howling in the voices of the burned. It moves in gusts too fast to follow.
-- ⬜ `creatures/ashen_wastes_blood_trial_revenant` — **Revenant of the Blood Trial**, *One of the Ninety-Nine* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/ashen_wastes_blood_trial_revenant` — **Revenant of the Blood Trial**, *One of the Ninety-Nine* — **elite**, a bigger, scarred or crowned version.
   An undead creature, gaunt and tattered, ink bleeding at the edges. A dead swordsman in the red sash of the Dugu clan, still fighting the duel that killed him. He is one of the ninety-nine who fell in the clan's blood trial.
-- ⬜ `creatures/ashen_wastes_unburied_marshal` — **The Unburied Marshal**, *General of Ten Thousand Graves* — **guardian**, make it grand.
+- ✅ `creatures/ashen_wastes_unburied_marshal` — **The Unburied Marshal**, *General of Ten Thousand Graves* — **guardian**, make it grand.
   An undead creature, gaunt and tattered, ink bleeding at the edges. The ghost-general of the Ashen Blade Wastes, a towering figure in ash-steel armour who commands the dead of every war fought here. His sabre is said to have taken ten thousand lives.
 
 ### 8. Crimson Wyrm Trench (Soul Transformation)
@@ -261,9 +261,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. Deserters from the old war-banners who came down into the trench to eat wyrm-hearts raw. It makes them strong.
 - ⬜ `creatures/wyrm_trench_pyre_fiend` — **Pyre Fiend**, *Smelter of Souls*.
   A demon, sharp angular silhouette, a little vermilion in the eyes or wounds. A demon of white-hot iron with a furnace burning where its chest should be. It drags its victims into its own belly and smelts them for their Qi.
-- ⬜ `creatures/wyrm_trench_ashwing_matriarch` — **Ashwing Matriarch**, *Mother of the Updraft* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/wyrm_trench_ashwing_matriarch` — **Ashwing Matriarch**, *Mother of the Updraft* — **elite**, a bigger, scarred or crowned version.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. The great she-drake who rules the trench's rising winds, with wings broad enough to shade a war tent. When she screams, every drake in the trench takes flight at once.
-- ⬜ `creatures/wyrm_trench_huoluan` — **Huoluan, the Trench Sovereign**, *Heart of the Crimson Fissure* — **guardian**, make it grand.
+- ✅ `creatures/wyrm_trench_huoluan` — **Huoluan, the Trench Sovereign**, *Heart of the Crimson Fissure* — **guardian**, make it grand.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. The ancient flame wyrm coiled at the bottom of the trench, the furnace that keeps every forge in the Wastes alive. Its breath is the heat of the Wastes; when it wakes, the black sand runs like water.
 
 ### 9. The Abyss Underways (Void Tribulation)
@@ -286,9 +286,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. Courtiers who lost the Empress's favour and fled downward instead of upward. They kept their masks, their knives and their manners, and they kill with all three.
 - ⬜ `creatures/abyss_underways_nether_marquis` — **Nether Marquis**, *Fiend of the Lower Courts*.
   A demon, sharp angular silhouette, a little vermilion in the eyes or wounds. A tall fiend in rotting court silk with a smile that splits its head in half. The marquises hold court in the deepest halls, judging lesser demons with all the cruelty of the court above.
-- ⬜ `creatures/abyss_underways_nine_mirror_vixen` — **Nine-Mirror Vixen**, *Mother of False Corridors* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/abyss_underways_nine_mirror_vixen` — **Nine-Mirror Vixen**, *Mother of False Corridors* — **elite**, a bigger, scarred or crowned version.
   A translucent spirit, drawn in thin wisps and pale washes. A great fox of mirror-silver fire with nine tails, each reflecting a different corridor. Hunters who chase her follow the wrong tail and walk into walls, pits and each other.
-- ⬜ `creatures/abyss_underways_yinsi` — **Yinsi, the Underweaver**, *Regent of the Hanging Dark* — **guardian**, make it grand.
+- ✅ `creatures/abyss_underways_yinsi` — **Yinsi, the Underweaver**, *Regent of the Hanging Dark* — **guardian**, make it grand.
   A demon, sharp angular silhouette, a little vermilion in the eyes or wounds. The spider-demoness who rules the Underways from a palace of hanging silk, older than the Velvet throne itself. Every thread in the dark ends in her fingers.
 
 ### 10. Thunder Roc Peaks (Dao Sovereign)
@@ -311,9 +311,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A translucent spirit, drawn in thin wisps and pale washes. A shape of white lightning that wears the outline of a cultivator mid-scream. Remnants haunt the high passes, and anyone close to a breakthrough can feel them gathering.
 - ⬜ `creatures/roc_peaks_thunder_roc` — **Thunder Roc**, *Wing Over the Peaks*.
   A spirit beast, natural anatomy with one uncanny feature. A grown roc, its wingspan wide enough to darken a village and its feathers crackling with stored storm. It hunts storm-pilgrims, ibex and, when hungry, Tribunal patrols.
-- ⬜ `creatures/roc_peaks_tribunal_skyrider` — **Tribunal Sky-Rider**, *Cloud-Lancer of the Ascent* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/roc_peaks_tribunal_skyrider` — **Tribunal Sky-Rider**, *Cloud-Lancer of the Ascent* — **elite**, a bigger, scarred or crowned version.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. Armoured lancers of the Upper Tribunal on grey roc-back, guarding the last ascent to the Citadel. Their lances throw lightning, and they deliver their verdicts at a gallop.
-- ⬜ `creatures/roc_peaks_kunlei` — **Kunlei, the Storm-Roc Ancestor**, *Lord of Nine Thunders* — **guardian**, make it grand.
+- ✅ `creatures/roc_peaks_kunlei` — **Kunlei, the Storm-Roc Ancestor**, *Lord of Nine Thunders* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. The eldest roc of the peaks, its feathers black as thunderheads and its eyes two forked bolts. When Kunlei spreads its wings, the whole range becomes a storm.
 
 ### 11. The Sea of Clouds (Mahayana Ascension)
@@ -336,9 +336,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. A pale sea-dragon of the clouds, long as a river, that coils among the Citadel's foundations. The cloud fishermen pray to it and leave it koi.
 - ⬜ `creatures/cloud_sea_cloud_wall_celestial` — **Cloud-Wall Celestial**, *Rampart of the Upper Realm*.
   A celestial being, serene and vast, gold-leaf highlights. Towering armoured celestials of light who stand where the Cloud Sea meets the Citadel's walls. They do not speak, sleep or retreat.
-- ⬜ `creatures/cloud_sea_hound_lord` — **Moon-Baying Hound Lord**, *Alpha of the Citadel Kennels* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/cloud_sea_hound_lord` — **Moon-Baying Hound Lord**, *Alpha of the Citadel Kennels* — **elite**, a bigger, scarred or crowned version.
   A spirit beast, natural anatomy with one uncanny feature. The great white hound who leads the Heavenly Hounds, large as a war-horse and three thousand years old. When it bays at the moon, the moon dims.
-- ⬜ `creatures/cloud_sea_taixu` — **Taixu, the Cloud-Sea Whale**, *Bearer of the Floating Citadel* — **guardian**, make it grand.
+- ✅ `creatures/cloud_sea_taixu` — **Taixu, the Cloud-Sea Whale**, *Bearer of the Floating Citadel* — **guardian**, make it grand.
   A spirit beast, natural anatomy with one uncanny feature. A whale of cloud and pearl so vast that its back is a mountain range, swimming beneath the Upper Realm. Some say the Citadel floats by magic.
 
 ### 12. Ruins of the Starfall Court (Half-Step Immortal)
@@ -361,9 +361,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A towering figure of stars joined by lines of silver, shaped like the Archer constellation. It steps down from the dark charts and looses arrows of starfire across the ruins.
 - ⬜ `creatures/starfall_ruins_leviathan_ray` — **Starlit Leviathan Ray**, *Swimmer of the Uncharted Night*.
   A spirit beast, natural anatomy with one uncanny feature. A ray as wide as a courtyard whose back mirrors a night sky no one has ever charted. It swims the void between the Court's broken rings, feeding on falling starlight.
-- ⬜ `creatures/starfall_ruins_stardrake` — **Stardrake of the Dark Charts**, *Devourer of Dimmed Stars* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/starfall_ruins_stardrake` — **Stardrake of the Dark Charts**, *Devourer of Dimmed Stars* — **elite**, a bigger, scarred or crowned version.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. A sinuous drake of black scales studded with stars that feeds on the light of dimmed chart-stars. When it coils around a fallen star, the star goes out.
-- ⬜ `creatures/starfall_ruins_mandate_orrery` — **The Mandate Orrery**, *Engine That Read Heaven* — **guardian**, make it grand.
+- ✅ `creatures/starfall_ruins_mandate_orrery` — **The Mandate Orrery**, *Engine That Read Heaven* — **guardian**, make it grand.
   A made thing (puppet, golem, array-guardian), joints and seams visible. The great orrery at the heart of the ruins, a machine of brass rings and captive stars a mile across, turning slowly in the void. It once drove every mandate chart at once.
 
 ### 13. Nine-Heavens Relic Ruins (True Immortal)
@@ -386,9 +386,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A translucent spirit, drawn in thin wisps and pale washes. A pale soldier of ink and ash wearing the face of Duan Lie, war-god of the Ashen Wastes, at the head of a column of Echo soldiers. It calls on its enemies to kneel as written.
 - ⬜ `creatures/relic_ruins_remnant_dragon` — **Remnant True Dragon**, *Coil of the Dragon Graveyard*.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. An enormous dragon, half flesh and half bone, risen from the graveyard beneath the pagoda. It remembers being a sovereign of the sky and fights like one.
-- ⬜ `creatures/relic_ruins_exiled_genius_echo` — **Echo of the Exiled Genius**, *The Boy with the Ring* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/relic_ruins_exiled_genius_echo` — **Echo of the Exiled Genius**, *The Boy with the Ring* — **elite**, a bigger, scarred or crowned version.
   A translucent spirit, drawn in thin wisps and pale washes. An Echo of Lin Feng, the first Son of Destiny of this era: young, furious and lit by a ring on his finger that holds an old man's ghost. Every time, it shouts the speech the Script wrote for his triumph.
-- ⬜ `creatures/relic_ruins_three_crowned_revenant` — **The Three-Crowned Revenant**, *What the Monarchs Became* — **guardian**, make it grand.
+- ✅ `creatures/relic_ruins_three_crowned_revenant` — **The Three-Crowned Revenant**, *What the Monarchs Became* — **guardian**, make it grand.
   An undead creature, gaunt and tattered, ink bleeding at the edges. Three Immortal Monarchs who each swore to end the Matriarch of the Eclipse, raised by Heaven and fused into a single towering revenant with three crowned heads. It guards the pagoda's ninth floor, where the sky is thinnest.
 
 ### 14. The Unwritten Edge (Eternal Dao Monarch)
@@ -411,9 +411,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A translucent spirit, drawn in thin wisps and pale washes. Moths of white paper the size of eagles that settle on people and eat their names. The victims are not hurt; they are simply forgotten, by everyone, all at once.
 - ⬜ `creatures/unwritten_edge_discarded_villain` — **Discarded Villain**, *A Draft of You*.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. A tall, handsome cultivator in black and gold, with a courteous smile and dead eyes, who wanders the edge alone. He fights with your techniques, and is always a little worse at them.
-- ⬜ `creatures/unwritten_edge_proofreader` — **The Proofreader**, *Keeper of the Red Ink* — **elite**, a bigger, scarred or crowned version.
+- ✅ `creatures/unwritten_edge_proofreader` — **The Proofreader**, *Keeper of the Red Ink* — **elite**, a bigger, scarred or crowned version.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A many-armed figure of brass and paper with a red brush in every hand, moving through the margins correcting things. It corrects mountains, rivers and passing cultivators with the same indifference.
-- ⬜ `creatures/unwritten_edge_last_correction` — **The Last Correction**, *Heaven's Red Ink Made Flesh* — **guardian**, make it grand.
+- ✅ `creatures/unwritten_edge_last_correction` — **The Last Correction**, *Heaven's Red Ink Made Flesh* — **guardian**, make it grand.
   A celestial being, serene and vast, gold-leaf highlights. The final guardian between the world and the Scribe's desk: a vast figure of red ink and burning pages whose face becomes that of whoever it is correcting. When it raises its brush, whatever stands before it is struck through.
 
 ## 5. Zone banners (3 : 1)
@@ -437,32 +437,32 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
 
 ### Slots (generic, used by every piece of that kind)
 - ⬜ `gear/slot/weapon` — a cultivator's **weapon**, unadorned, spirit-touched.
-- ⬜ `gear/slot/offhand` — a cultivator's **off-hand**, unadorned, spirit-touched.
-- ⬜ `gear/slot/head` — a cultivator's **crown**, unadorned, spirit-touched.
+- ✅ `gear/slot/offhand` — a cultivator's **off-hand**, unadorned, spirit-touched.
+- ✅ `gear/slot/head` — a cultivator's **crown**, unadorned, spirit-touched.
 - ⬜ `gear/slot/armor` — a cultivator's **robe**, unadorned, spirit-touched.
-- ⬜ `gear/slot/cape` — a cultivator's **mantle**, unadorned, spirit-touched.
-- ⬜ `gear/slot/hands` — a cultivator's **bracers**, unadorned, spirit-touched.
-- ⬜ `gear/slot/belt` — a cultivator's **sash**, unadorned, spirit-touched.
-- ⬜ `gear/slot/legs` — a cultivator's **greaves**, unadorned, spirit-touched.
-- ⬜ `gear/slot/feet` — a cultivator's **boots**, unadorned, spirit-touched.
-- ⬜ `gear/slot/ring` — a cultivator's **ring**, unadorned, spirit-touched.
+- ✅ `gear/slot/cape` — a cultivator's **mantle**, unadorned, spirit-touched.
+- ✅ `gear/slot/hands` — a cultivator's **bracers**, unadorned, spirit-touched.
+- ✅ `gear/slot/belt` — a cultivator's **sash**, unadorned, spirit-touched.
+- ✅ `gear/slot/legs` — a cultivator's **greaves**, unadorned, spirit-touched.
+- ✅ `gear/slot/feet` — a cultivator's **boots**, unadorned, spirit-touched.
+- ✅ `gear/slot/ring` — a cultivator's **ring**, unadorned, spirit-touched.
 - ⬜ `gear/slot/treasure` — a cultivator's **pendant**, unadorned, spirit-touched.
 
 ### Legendary artifacts (guardian drops)
-- ⬜ `gear/recipe/legendary_bamboo_hollows` — **Ink-Thief's Fang** (weapon, from Ironclaw Mist Fox). A flying sword ground from the Matriarch's longest fang, pale grey and never quite solid at the edge. It leaves a curl of mist wherever it passes and returns to the hand like a pet coming home. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_misty_thickets` — **Crown of the Thousand Fogs** (crown, from Antler-King of the Thousand Fogs). A circlet grown from the Antler-King's crown-tine, green jade veined with living mist. Its wearer never loses the path, even in fog thick enough to drown in. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_ironback_ravine` — **Hauberk of the Last Rider** (robe, from Ironback Mountain-Splitter). Plate hammered from the Mountain-Splitter's fused back-armour and the rusted war-saddle beneath it. It is impossibly heavy until its wearer stands their ground; then it weighs nothing at all. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_lotus_marshes` — **Ninth-Petal Brush** (weapon, from Nine-Petal Blood Lotus). A talisman brush whose shaft is a petrified lotus stem and whose bristles are crow plume steeped in the demon's sap. Characters written with it bleed into the paper and keep bleeding. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_coldiron_caverns` — **Heart of the Forgotten Order** (pendant, from Frost-Armored Stone Golem). The Frost-Armored Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_frostveil_steppe` — **Mantle of the White Calamity** (mantle, from White Calamity). A cloak of the great wolf's own white fur, edged with frost that never melts. Its wearer feels no cold and leaves no tracks in snow, and wolves lower their heads as it passes. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_ashen_wastes` — **Ten-Thousand-Grave Sabre** (weapon, from The Unburied Marshal). The Unburied Marshal's sabre, broad and grey, its edge notched once for every life it took. It was meant to be a reborn war-god's first treasure. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_wyrm_trench` — **Huoluan's Molten Fang** (weapon, from Huoluan, the Trench Sovereign). A sabre ground from one of the trench-wyrm's fangs, its edge still glowing like a banked coal. It hisses when drawn in the rain, and the forges of the Wastes flare as its bearer passes. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_abyss_underways` — **The Underweaver's Fate-Veil** (mantle, from Yinsi, the Underweaver). A mantle of Yinsi's own fate-silk, black until it moves and then every colour of a fate thread at once. Blows aimed at its wearer drift a finger's width aside, as if the threads had other plans. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_roc_peaks` — **Ninth-Thunder Pinion** (weapon, from Kunlei, the Storm-Roc Ancestor). A flying sword grown from Kunlei's longest flight-feather, which it shed at your feet after the duel. It leaves the hand before it is thrown and returns like a bird to its keeper. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_cloud_sea` — **Taixu's Pearl-Hide Robe** (robe, from Taixu, the Cloud-Sea Whale). A robe cut from hide Taixu sloughed around an old chain-wound, pale as pearl and cool as rain. Its wearer feels a vast, slow heartbeat beneath their own. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_starfall_ruins` — **The Orrery's Last Star** (pendant, from The Mandate Orrery). A pendant holding the star that once burned at the heart of the Mandate Orrery, now small enough to close a hand around. It shows its wearer a sky that has not happened yet, and keeps changing its mind. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_relic_ruins` — **Crown of the Three Monarchs** (crown, from The Three-Crowned Revenant). The Revenant's three crowns, fused into one dark circlet by the force of its fall. It whispers in three voices, each certain the other two are lying. Gold leaf and a faint vermilion glow.
-- ⬜ `gear/recipe/legendary_unwritten_edge` — **Nib of the Correcting Pen** (weapon, from The Last Correction). The broken nib of the Last Correction's brush, still wet with red ink after ten thousand years of striking out lives. In your hand it writes in your ink, not Heaven's. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_bamboo_hollows` — **Ink-Thief's Fang** (weapon, from Ironclaw Mist Fox). A flying sword ground from the Matriarch's longest fang, pale grey and never quite solid at the edge. It leaves a curl of mist wherever it passes and returns to the hand like a pet coming home. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_misty_thickets` — **Crown of the Thousand Fogs** (crown, from Antler-King of the Thousand Fogs). A circlet grown from the Antler-King's crown-tine, green jade veined with living mist. Its wearer never loses the path, even in fog thick enough to drown in. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_ironback_ravine` — **Hauberk of the Last Rider** (robe, from Ironback Mountain-Splitter). Plate hammered from the Mountain-Splitter's fused back-armour and the rusted war-saddle beneath it. It is impossibly heavy until its wearer stands their ground; then it weighs nothing at all. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_lotus_marshes` — **Ninth-Petal Brush** (weapon, from Nine-Petal Blood Lotus). A talisman brush whose shaft is a petrified lotus stem and whose bristles are crow plume steeped in the demon's sap. Characters written with it bleed into the paper and keep bleeding. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_coldiron_caverns` — **Heart of the Forgotten Order** (pendant, from Frost-Armored Stone Golem). The Frost-Armored Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_frostveil_steppe` — **Mantle of the White Calamity** (mantle, from White Calamity). A cloak of the great wolf's own white fur, edged with frost that never melts. Its wearer feels no cold and leaves no tracks in snow, and wolves lower their heads as it passes. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_ashen_wastes` — **Ten-Thousand-Grave Sabre** (weapon, from The Unburied Marshal). The Unburied Marshal's sabre, broad and grey, its edge notched once for every life it took. It was meant to be a reborn war-god's first treasure. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_wyrm_trench` — **Huoluan's Molten Fang** (weapon, from Huoluan, the Trench Sovereign). A sabre ground from one of the trench-wyrm's fangs, its edge still glowing like a banked coal. It hisses when drawn in the rain, and the forges of the Wastes flare as its bearer passes. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_abyss_underways` — **The Underweaver's Fate-Veil** (mantle, from Yinsi, the Underweaver). A mantle of Yinsi's own fate-silk, black until it moves and then every colour of a fate thread at once. Blows aimed at its wearer drift a finger's width aside, as if the threads had other plans. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_roc_peaks` — **Ninth-Thunder Pinion** (weapon, from Kunlei, the Storm-Roc Ancestor). A flying sword grown from Kunlei's longest flight-feather, which it shed at your feet after the duel. It leaves the hand before it is thrown and returns like a bird to its keeper. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_cloud_sea` — **Taixu's Pearl-Hide Robe** (robe, from Taixu, the Cloud-Sea Whale). A robe cut from hide Taixu sloughed around an old chain-wound, pale as pearl and cool as rain. Its wearer feels a vast, slow heartbeat beneath their own. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_starfall_ruins` — **The Orrery's Last Star** (pendant, from The Mandate Orrery). A pendant holding the star that once burned at the heart of the Mandate Orrery, now small enough to close a hand around. It shows its wearer a sky that has not happened yet, and keeps changing its mind. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_relic_ruins` — **Crown of the Three Monarchs** (crown, from The Three-Crowned Revenant). The Revenant's three crowns, fused into one dark circlet by the force of its fall. It whispers in three voices, each certain the other two are lying. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_unwritten_edge` — **Nib of the Correcting Pen** (weapon, from The Last Correction). The broken nib of the Last Correction's brush, still wet with red ink after ten thousand years of striking out lives. In your hand it writes in your ink, not Heaven's. Gold leaf and a faint vermilion glow.
 
 Zone gear sets (13 pieces each) use the slot art. If you want to give a whole set its own look, name the files `gear/recipe/<recipe id>` (the ids are in `src/data/martial/gearLines.ts`).
 
@@ -581,25 +581,25 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - 🖼️ `items/pill/meridianPill` — **Nine-Star Meridian Pill**: Nine star-points of medicine that force the channels open.
 - 🖼️ `items/pill/lotusIncense` — **Velvet Lotus Incense**: Smoke of jade lotus and blood orchid.
 - 🖼️ `items/pill/tribulationPill` — **Heaven-Defying Pill**: Brewed to defy heaven's lightning.
-- ⬜ `items/pill/gatheringPill` — **Dew Qi-Gathering Powder**: Dawn dew ground with spirit grass. *(glyph)*
-- ⬜ `items/pill/clarityPill` — **Cloudcap Clarity Pill**: Cloudcap spores that clear a fogged mind. *(glyph)*
-- ⬜ `items/pill/ginsengPill` — **Thousand-Year Ginseng Pill**: A thousand years of ginseng in one pill. *(glyph)*
-- ⬜ `items/pill/frostMarrowPill` — **Frost Lotus Marrow Pill**: Frost lotus and eel marrow, cold as a glacier. *(glyph)*
-- ⬜ `items/pill/flameCorePill` — **Flame-Lily Core Pill**: A lily-fire core that burns in the blood. *(glyph)*
-- ⬜ `items/pill/foundationPill` — **Snow-Lotus Foundation Pill**: Snow lotus folded around a spirit-crystal seed. *(glyph)*
-- ⬜ `items/pill/bloodvineElixir` — **Nether Bloodvine Elixir**: Bloodvine and a fiend's core, drunk hot. *(glyph)*
-- ⬜ `items/pill/daoFruitPill` — **Dao Fruit Ascension Pill**: A Dao Fruit sealed in snow lotus and moonlight. *(glyph)*
-- ⬜ `items/pill/purifyPill` — **Clear-Spring Purification Pill**: Clear spring water and a river pearl. *(glyph)*
-- ⬜ `items/pill/ginsengVigorPill` — **Golden Ginseng Vigor Pill**: Dragon ginseng rolled around a beast core. *(glyph)*
+- ✅ `items/pill/gatheringPill` — **Dew Qi-Gathering Powder**: Dawn dew ground with spirit grass.
+- ✅ `items/pill/clarityPill` — **Cloudcap Clarity Pill**: Cloudcap spores that clear a fogged mind.
+- ✅ `items/pill/ginsengPill` — **Thousand-Year Ginseng Pill**: A thousand years of ginseng in one pill.
+- ✅ `items/pill/frostMarrowPill` — **Frost Lotus Marrow Pill**: Frost lotus and eel marrow, cold as a glacier.
+- ✅ `items/pill/flameCorePill` — **Flame-Lily Core Pill**: A lily-fire core that burns in the blood.
+- ✅ `items/pill/foundationPill` — **Snow-Lotus Foundation Pill**: Snow lotus folded around a spirit-crystal seed.
+- ✅ `items/pill/bloodvineElixir` — **Nether Bloodvine Elixir**: Bloodvine and a fiend's core, drunk hot.
+- ✅ `items/pill/daoFruitPill` — **Dao Fruit Ascension Pill**: A Dao Fruit sealed in snow lotus and moonlight.
+- ✅ `items/pill/purifyPill` — **Clear-Spring Purification Pill**: Clear spring water and a river pearl.
+- ✅ `items/pill/ginsengVigorPill` — **Golden Ginseng Vigor Pill**: Dragon ginseng rolled around a beast core.
 - ⬜ `items/pill/furyPill` — **Flameberry Fury Pill**: Flameberry and blood orchid, bitter and burning. *(glyph)*
-- ⬜ `items/pill/bastionPill` — **Frost-Plum Bastion Pill**: Ice plum and frost lotus set hard as a city wall. *(glyph)*
+- ✅ `items/pill/bastionPill` — **Frost-Plum Bastion Pill**: Ice plum and frost lotus set hard as a city wall.
 - ⬜ `items/pill/treasureHoundPill` — **Ash-Pepper Treasure-Hound Pill**: Battlefield pepper and a fiend's core sharpen the nose for loot. *(glyph)*
-- ⬜ `items/pill/dreamPill` — **Velvet Dreamshade Pill**: Night lotus and dreamshade: you learn in your sleep. *(glyph)*
-- ⬜ `items/pill/thunderWarPill` — **Thunder-Marrow War Pill**: Storm bamboo, thunder moss and a roc's talon. *(glyph)*
-- ⬜ `items/pill/cloudGatherPill` — **Cloud-Ambergris Gathering Pill**: Cloud rice and whale ambergris: the Upper Realm's gathering powder. *(glyph)*
-- ⬜ `items/pill/starPurifyPill` — **Star-Chrysanthemum Clearwater Pill**: Starfall chrysanthemum washed in moonlight. *(glyph)*
-- ⬜ `items/pill/pantaoPill` — **Peach of Immortality Pill**: A peach of immortality folded around Kun fry and nine-leaf grass. *(glyph)*
-- ⬜ `items/pill/chaosLotusPill` — **Chaos Lotus Primordial Pill**: A seed of the Chaos Green Lotus and a Hundun heart. *(glyph)*
+- ✅ `items/pill/dreamPill` — **Velvet Dreamshade Pill**: Night lotus and dreamshade: you learn in your sleep.
+- ✅ `items/pill/thunderWarPill` — **Thunder-Marrow War Pill**: Storm bamboo, thunder moss and a roc's talon.
+- ✅ `items/pill/cloudGatherPill` — **Cloud-Ambergris Gathering Pill**: Cloud rice and whale ambergris: the Upper Realm's gathering powder.
+- ✅ `items/pill/starPurifyPill` — **Star-Chrysanthemum Clearwater Pill**: Starfall chrysanthemum washed in moonlight.
+- ✅ `items/pill/pantaoPill` — **Peach of Immortality Pill**: A peach of immortality folded around Kun fry and nine-leaf grass.
+- ✅ `items/pill/chaosLotusPill` — **Chaos Lotus Primordial Pill**: A seed of the Chaos Green Lotus and a Hundun heart.
 
 ### Talismans and scrolls
 - 🖼️ `items/scroll/shieldTalisman` — **Jade Bell Shield Talisman**: A bell-seal whose chime hardens the air.
@@ -608,23 +608,23 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - 🖼️ `items/scroll/breakTalisman` — **Heaven-Stabilizing Ward**: A ward that pins heaven's pressure in place.
 - 🖼️ `items/scroll/spiritArrayScroll` — **Spirit-Gathering Array Scroll**: A pocket array on ironwood rods.
 - 🖼️ `items/scroll/companionManual` — **Dao-Heart Cultivation Manual**: A cultivation manual annotated in your own hand.
-- ⬜ `items/scroll/gatherWard` — **Swift-Harvest Talisman**: A resin-and-ink charm tied to a tool handle. *(glyph)*
-- ⬜ `items/scroll/insightScroll` — **Epiphany Scroll**: Ghost-willow paper that shows one line of the Dao, then fades. *(glyph)*
-- ⬜ `items/scroll/meditationScroll` — **Still-Water Mandala**: A mandala lacquered on jade shell that stills the mind. *(glyph)*
-- ⬜ `items/scroll/thunderWard` — **Thunder-Warding Seal**: Roc feathers and cinnabar bound around peachwood; lightning slides off it. *(glyph)*
-- ⬜ `items/scroll/phoenixScroll` — **Phoenix Rebirth Scroll**: A phoenix feather burned on wutong paper. *(glyph)*
-- ⬜ `items/scroll/worldTreeScroll` — **World-Tree Covenant**: A pact sealed in World-Tree bark and dragon bone. *(glyph)*
-- ⬜ `items/scroll/huntersMark` — **Hunter's Mark Talisman**: A vermilion mark painted on hide and pinned to the bowstring. *(glyph)*
-- ⬜ `items/scroll/ironBellWard` — **Iron-Bell Body Ward**: An ironwood bell-seal worn over the heart. *(glyph)*
-- ⬜ `items/scroll/bountySeal` — **Golden Bounty Seal**: A cinnabar seal around a river pearl that draws a little fortune from every kill. *(glyph)*
-- ⬜ `items/scroll/ashenBanner` — **Ashen War-Banner Talisman**: A banner-seal of an army that died in the Ashen Wastes, still marching. *(glyph)*
-- ⬜ `items/scroll/nightVeilTalisman` — **Nether-Cypress Veil**: Cypress smoke sealed in panther hide; blows lose you in the dark. *(glyph)*
-- ⬜ `items/scroll/thunderDrumTalisman` — **Thunder-Kui Drum Talisman**: A drum-skin talisman on a storm-pine frame. *(glyph)*
-- ⬜ `items/scroll/cloudIncense` — **Cloud-Ambergris Focus Incense**: Ambergris incense in a skystone burner. *(glyph)*
-- ⬜ `items/scroll/starCompass` — **Astral-Gold Star Compass**: A gold seal inked with seven-star grass that always points to the richest vein. *(glyph)*
-- ⬜ `items/scroll/pixiuSeal` — **Pixiu Treasure-Devouring Seal**: Written in ink-koi ink with a pixiu claw. *(glyph)*
-- ⬜ `items/scroll/jianmuLadder` — **Jianmu Heaven-Ladder Scroll**: A ladder drawn on ladder-wood, rung by rung, into the unwritten. *(glyph)*
-- ⬜ `items/scroll/unwrittenEdict` — **Edict of the Unwritten Page**: An edict written where the Script has not reached. *(glyph)*
+- ✅ `items/scroll/gatherWard` — **Swift-Harvest Talisman**: A resin-and-ink charm tied to a tool handle.
+- ✅ `items/scroll/insightScroll` — **Epiphany Scroll**: Ghost-willow paper that shows one line of the Dao, then fades.
+- ✅ `items/scroll/meditationScroll` — **Still-Water Mandala**: A mandala lacquered on jade shell that stills the mind.
+- ✅ `items/scroll/thunderWard` — **Thunder-Warding Seal**: Roc feathers and cinnabar bound around peachwood; lightning slides off it.
+- ✅ `items/scroll/phoenixScroll` — **Phoenix Rebirth Scroll**: A phoenix feather burned on wutong paper.
+- ✅ `items/scroll/worldTreeScroll` — **World-Tree Covenant**: A pact sealed in World-Tree bark and dragon bone.
+- ✅ `items/scroll/huntersMark` — **Hunter's Mark Talisman**: A vermilion mark painted on hide and pinned to the bowstring.
+- ✅ `items/scroll/ironBellWard` — **Iron-Bell Body Ward**: An ironwood bell-seal worn over the heart.
+- ✅ `items/scroll/bountySeal` — **Golden Bounty Seal**: A cinnabar seal around a river pearl that draws a little fortune from every kill.
+- ✅ `items/scroll/ashenBanner` — **Ashen War-Banner Talisman**: A banner-seal of an army that died in the Ashen Wastes, still marching.
+- ✅ `items/scroll/nightVeilTalisman` — **Nether-Cypress Veil**: Cypress smoke sealed in panther hide; blows lose you in the dark.
+- ✅ `items/scroll/thunderDrumTalisman` — **Thunder-Kui Drum Talisman**: A drum-skin talisman on a storm-pine frame.
+- ✅ `items/scroll/cloudIncense` — **Cloud-Ambergris Focus Incense**: Ambergris incense in a skystone burner.
+- ✅ `items/scroll/starCompass` — **Astral-Gold Star Compass**: A gold seal inked with seven-star grass that always points to the richest vein.
+- ✅ `items/scroll/pixiuSeal` — **Pixiu Treasure-Devouring Seal**: Written in ink-koi ink with a pixiu claw.
+- ✅ `items/scroll/jianmuLadder` — **Jianmu Heaven-Ladder Scroll**: A ladder drawn on ladder-wood, rung by rung, into the unwritten.
+- ✅ `items/scroll/unwrittenEdict` — **Edict of the Unwritten Page**: An edict written where the Script has not reached.
 
 ### Dishes
 - ⬜ `items/dish/grilled_minnow` — **Grilled Spirit Minnow**: Crisp minnows on a bamboo skewer. *(glyph)*
@@ -730,31 +730,31 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - 🖼️ `items/crop/grass` — **Spirit Grass**: Hardy Qi-bearing grass, the base of nearly every pill.
 - 🖼️ `items/crop/lotus` — **Jade Lotus**: A pure jade-white lotus for breakthrough elixirs.
 - 🖼️ `items/crop/orchid` — **Blood Orchid**: A crimson bloom for demonic pills and lotus incense.
-- ⬜ `items/crop/ginseng` — **Golden Dragon Ginseng**: A gold-skinned root coiled like a sleeping dragon. *(glyph)*
-- ⬜ `items/crop/dewflower` — **Moonlight Dewflower**: Opens only under the moon and closes at dawn around a single drop of night dew. *(glyph)*
-- ⬜ `items/crop/flameberry` — **Phoenix Flameberry**: A crimson berry that bursts hot on the tongue. *(glyph)*
-- ⬜ `items/crop/goldmillet` — **Golden Spirit Millet**: Heavy golden grain that has fed sects through sieges. *(glyph)*
-- ⬜ `items/crop/frostplum` — **Frostveil Ice Plum**: Plums that ripen under snow, sour and cold enough to steady a shaking sword hand. *(glyph)*
-- ⬜ `items/crop/ashpepper` — **Ash-Ember Pepper**: A pepper grown in battlefield ash. *(glyph)*
-- ⬜ `items/crop/wyrmfruit` — **Wyrm-Scale Dragonfruit**: Scaled like a wyrm and sweet as a summer night. *(glyph)*
-- ⬜ `items/crop/nightlotus` — **Velvet Night Lotus**: A black lotus of the Velvet Abyss that opens only in the dark. *(glyph)*
-- ⬜ `items/crop/thundershoot` — **Thunder-Shoot Bamboo**: Bamboo shoots that spring up after storms, still crackling with stray lightning. *(glyph)*
-- ⬜ `items/crop/cloudrice` — **Cloud-Sea Jade Rice**: Rice grown in paddies of cloud. *(glyph)*
-- ⬜ `items/crop/chrysanthemum` — **Starfall Chrysanthemum**: Silver-gold blooms from the Starfall Court's gardens. *(glyph)*
-- ⬜ `items/crop/pantao` — **Peach of Immortality**: A cutting from the Queen Mother's orchard. *(glyph)*
-- ⬜ `items/crop/chaoslotus` — **Chaos Green Lotus**: The lotus that bloomed before heaven and earth parted. *(glyph)*
+- ✅ `items/crop/ginseng` — **Golden Dragon Ginseng**: A gold-skinned root coiled like a sleeping dragon.
+- ✅ `items/crop/dewflower` — **Moonlight Dewflower**: Opens only under the moon and closes at dawn around a single drop of night dew.
+- ✅ `items/crop/flameberry` — **Phoenix Flameberry**: A crimson berry that bursts hot on the tongue.
+- ✅ `items/crop/goldmillet` — **Golden Spirit Millet**: Heavy golden grain that has fed sects through sieges.
+- ✅ `items/crop/frostplum` — **Frostveil Ice Plum**: Plums that ripen under snow, sour and cold enough to steady a shaking sword hand.
+- ✅ `items/crop/ashpepper` — **Ash-Ember Pepper**: A pepper grown in battlefield ash.
+- ✅ `items/crop/wyrmfruit` — **Wyrm-Scale Dragonfruit**: Scaled like a wyrm and sweet as a summer night.
+- ✅ `items/crop/nightlotus` — **Velvet Night Lotus**: A black lotus of the Velvet Abyss that opens only in the dark.
+- ✅ `items/crop/thundershoot` — **Thunder-Shoot Bamboo**: Bamboo shoots that spring up after storms, still crackling with stray lightning.
+- ✅ `items/crop/cloudrice` — **Cloud-Sea Jade Rice**: Rice grown in paddies of cloud.
+- ✅ `items/crop/chrysanthemum` — **Starfall Chrysanthemum**: Silver-gold blooms from the Starfall Court's gardens.
+- ✅ `items/crop/pantao` — **Peach of Immortality**: A cutting from the Queen Mother's orchard.
+- ✅ `items/crop/chaoslotus` — **Chaos Green Lotus**: The lotus that bloomed before heaven and earth parted.
 
 ### Spirit pets
-- ⬜ `items/pet/pet_meditation` — **Lotus Toad**: Croaks once per breath cycle. *(glyph)*
-- ⬜ `items/pet/pet_tempering` — **Iron Mantis**: Shadow-boxes beside you at dawn. *(glyph)*
-- ⬜ `items/pet/pet_rites` — **Incense Fox**: Sits by the shrine and sniffs the smoke. *(glyph)*
-- ⬜ `items/pet/pet_mining` — **Ore Pangolin**: Rolls into a ball when the cave shakes. *(glyph)*
-- ⬜ `items/pet/pet_logging` — **Bamboo Panda Cub**: Eats more bamboo than you cut. *(glyph)*
-- ⬜ `items/pet/pet_foraging` — **Ginseng Sprite**: A ginseng root that got up and walked. *(glyph)*
-- ⬜ `items/pet/pet_fishing` — **Pearl Otter**: Steals one fish in ten. *(glyph)*
-- ⬜ `items/pet/pet_hunting` — **Thunder Falcon**: Dives faster than a flying sword. *(glyph)*
-- ⬜ `items/pet/pet_farming` — **Jade Rabbit**: Pounds herbs in a tiny mortar by moonlight. *(glyph)*
-- ⬜ `items/pet/pet_alchemy` — **Cauldron Salamander**: Sleeps in the furnace ashes. *(glyph)*
-- ⬜ `items/pet/pet_forging` — **Anvil Tortoise**: Its shell rings like a bell when struck. *(glyph)*
-- ⬜ `items/pet/pet_scribing` — **Ink Carp**: Swims through the inkstone. *(glyph)*
-- ⬜ `items/pet/pet_cooking` — **Dumpling Piglet**: Guards the larder. *(glyph)*
+- ✅ `items/pet/pet_meditation` — **Lotus Toad**: Croaks once per breath cycle.
+- ✅ `items/pet/pet_tempering` — **Iron Mantis**: Shadow-boxes beside you at dawn.
+- ✅ `items/pet/pet_rites` — **Incense Fox**: Sits by the shrine and sniffs the smoke.
+- ✅ `items/pet/pet_mining` — **Ore Pangolin**: Rolls into a ball when the cave shakes.
+- ✅ `items/pet/pet_logging` — **Bamboo Panda Cub**: Eats more bamboo than you cut.
+- ✅ `items/pet/pet_foraging` — **Ginseng Sprite**: A ginseng root that got up and walked.
+- ✅ `items/pet/pet_fishing` — **Pearl Otter**: Steals one fish in ten.
+- ✅ `items/pet/pet_hunting` — **Thunder Falcon**: Dives faster than a flying sword.
+- ✅ `items/pet/pet_farming` — **Jade Rabbit**: Pounds herbs in a tiny mortar by moonlight.
+- ✅ `items/pet/pet_alchemy` — **Cauldron Salamander**: Sleeps in the furnace ashes.
+- ✅ `items/pet/pet_forging` — **Anvil Tortoise**: Its shell rings like a bell when struck.
+- ✅ `items/pet/pet_scribing` — **Ink Carp**: Swims through the inkstone.
+- ✅ `items/pet/pet_cooking` — **Dumpling Piglet**: Guards the larder.

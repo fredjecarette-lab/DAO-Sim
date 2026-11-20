@@ -9,6 +9,7 @@ import {
   MILESTONE_SCENE_CGS,
   PivotalSceneData,
   getCompanionArtByStage,
+  resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
 import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
@@ -188,18 +189,22 @@ export default function App() {
         statParts.push(`+${choice.actorTrust ?? choice.targetTrust} Trust`);
       }
 
+      const jointCg = resolveJointSceneCg(
+        actor.id,
+        target.id,
+        isBathOrWater,
+        event.id,
+        event.title
+      );
+
       setPivotalScene({
         id: `joint_${event.id}_${Date.now()}`,
         kind: "joint",
         title: event.title,
         subtitle: `${actor.name} & ${target.name} · Shared Night`,
-        backdropUrl: isBathOrWater
-          ? MILESTONE_SCENE_CGS.jointLotusBath
-          : MILESTONE_SCENE_CGS.jointCandlelight,
+        backdropUrl: jointCg.backdropUrl,
         isFullEventCg: true,
-        sceneBadge: isBathOrWater
-          ? "Lotus-Petal Hot Spring"
-          : "Candlelit Silk Pavilion",
+        sceneBadge: jointCg.sceneBadge,
         companionId: actor.id,
         companionName: actor.name,
         companionPortrait: getCompanionArtByStage(actor, 4),

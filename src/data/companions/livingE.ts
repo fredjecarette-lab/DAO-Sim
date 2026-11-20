@@ -127,33 +127,33 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstOath: cs(
-      "The Wrist Offered",
-      "*Late in the clinic, after the last patient, Gu Wen sets a squat jar of wine between two cups and does something you have never seen him do: he rolls up his own sleeve.* “Hm. Twenty years I have taken everyone's pulse and let nobody take mine.” *He lays his bare wrist on the table, palm up.* “A physician reads. A brother is read. Take it, and tell me what you find. Then we drink.”",
-      o("noble", "Take his pulse and tell him the truth", "Steady. A little tired. A heart that has carried something alone for too long.",
-        "*He doesn't take his wrist back.* “Hm. Accurate.” *He pours two cups with his free hand.* “That's the last time I carry anything alone, then.” *He touches his cup to yours.* “Brother. I'll get used to the word. Give me a week.”",
-        "He read me right and said it plainly. I've written that sentence on other men's charts for twenty years. It's different in my own.", { affection: 3, trust: 2 }),
-      o("charm", "Diagnose him with an incurable brother", "Diagnosis: a man who has just acquired a brother. Prognosis: incurable.",
-        "*For a moment he simply looks at you over his own bare wrist.* “Incurable.” *He pours, slowly, and slides a cup across.* “Then I'll manage the symptoms. One jar at a time, Brother.”",
-        "Prognosis: incurable. I've given that word to dying men. He gave it to me as a gift. I'm keeping it.", { affection: 3, trust: 1 }),
-      o("villain", "Warn him what he's handing over", "You know what you're giving me. A man who knows your pulse knows when you lie.",
-        "“Hm. Yes.” *His wrist doesn't move an inch.* “That's the point. I refused an emperor because I couldn't lie to him. I'd like one man alive who can tell when I'm lying to myself.” *He pours.* “Brother. Read carefully.”",
-        "He named the danger, and I handed it over anyway. That's what an oath is, I think. The rest is wine.", { affection: 2, trust: 2, awe: 1 })
+      "Not for Medicinal Use",
+      "*Late in the clinic, after the last patient, Gu Wen reaches down a dusty jar from the top shelf. The label, in his own cramped hand, reads: not for medicinal use.* “Hm. Shelved it the year I came to the Sanctuary. There was never anyone to open it with who wasn't a patient.” *He sets out two cups, then, very deliberately, folds his hands in his lap.* “For the length of this jar I won't take your pulse. You'll tell me how you are, Patient, and I'll take your word for it. Novel treatment. Untested.”",
+      o("noble", "Tell him honestly how you are", "Tired. Glad to be here. Better than my pulse would tell you.",
+        "*His fingers twitch toward your wrist, and he sits on his hand.* “Hm. Better than the pulse would say.” *He pours, and studies you over the cup.* “I believe you. That's harder than it sounds, for a physician.” *He drinks.* “Same again in a month. That's a follow-up, not a prescription.”",
+        "Took a man's word over his pulse. Twenty years of medicine, and I've never once done that. The jar was worth the wait.", { affection: 3, trust: 2 }),
+      o("charm", "Ask what his folio prescribes for this", "What does the folio prescribe for two men and an unopened jar?",
+        "“Hm. Nothing. There's no entry.” *He takes out his brush, writes a single line, and turns the folio round so you can read it: wine, shared, unmeasured; dose as needed.* *Then he uncorks the jar.* “Peer review welcome, Patient.”",
+        "A new page in the folio with no patient's name on it. I'll have to think of a heading. Something dry.", { affection: 3, awe: 1 }),
+      o("villain", "Lie to him, and see if he reaches for your wrist", "Never better. Meridians like a child's.",
+        "*His hand gets halfway to your wrist before he stops it and lays it flat on the table.* “Hm. That was a lie. I'm almost certain.” *He pours anyway.* “I said I'd take your word. I didn't say it would be easy.” *He drinks.* “Lie again after the second cup. I'm told it gets easier.”",
+        "He lied to test me, and I didn't check. That's trust, I suppose. It itches like a wound closing.", { affection: 2, trust: 2, awe: 1 })
     ),
     drinks: [
       v(
         "One Jar, Measured",
-        "*Gu Wen pours the wine in exact half-cups and writes the date on the jar in ink.* “Hm. Two cups each, Brother. Physician's orders.” *By the third he has stopped measuring, and by the fourth he is telling you about a goat that once ate an entire medicine chest at Cinnabar Pill Valley.*",
-        "Folio entry: wine with a brother. Measured at first, unmeasured after. Both correct."
+        "*Gu Wen pours the wine in exact half-cups and writes the date on the jar in ink.* “Hm. Two cups each. Physician's orders.” *By the third he has stopped measuring, and by the fourth he is telling you about a goat that once ate an entire medicine chest at Cinnabar Pill Valley.*",
+        "Folio entry: wine, shared. Measured at first, unmeasured after. Both correct."
       ),
       v(
         "Needles at Dawn",
-        "*He turns up at the arena with his roll of silver needles and a rare gleam in his eye.* “Hm. Seven points this time, Brother. I've been practising on the dummy.” *He reaches six before you catch his wrist, and he laughs the whole time you are twisting him into the sand.*",
-        "Six. Next week, seven. I'll set his shoulder afterwards either way. That's brotherhood, with a physician."
+        "*He turns up at the arena with his roll of silver needles and a rare gleam in his eye.* “Hm. I've been practising on the dummy.” *He has three of your sleeves pinned to the posts before you catch his wrist, and he laughs the whole time you are twisting him into the sand.*",
+        "Three sleeves before he caught me. I'll set his shoulder afterwards either way. That's friendship, with a physician."
       ),
       v(
         "The Fever Watch",
         "*Third watch in a full fever ward. You trim the lamps while Gu Wen dozes upright on a stool, ten minutes at a time.* *Each time a patient stirs, his eyes open before yours do.* “Hm. Still breathing. All of them.” *He passes you the tea and goes back to sleep sitting up.*",
-        "He kept watch over twelve fevers with me. Didn't ask to. Brothers don't."
+        "He kept watch over twelve fevers with me. Didn't ask to. Didn't need to."
       ),
     ],
     reactions: {
@@ -276,17 +276,17 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstKiss: cs(
-      "One Sand-Glass Long",
-      "*Night at the Sanctuary. On the moon-viewing pavilion over the springs, Xuan Ji sets fresh leaves steeping in a single cup and turns the little sand-glass beside it.* “Mm. Three minutes, young man. That's how long good tea needs.” *She rises, unhurried, and comes to stand so close her sleeve brushes yours.* “I've been patient for two hundred and thirty years. I find I'd like to spend the next three minutes not being patient at all.”",
-      o("noble", "Stand still and let her decide", "Stand still. Let her choose.",
-        "*She takes your face in both hands as if it were porcelain she has decided never to sell, and kisses you slowly and thoroughly while the sand runs.* *When the glass empties she draws back exactly on time.* “Mm. Perfectly steeped.” *Her thumb lingers on your lower lip.* “We'll see about a second cup, young man.”",
-        "He let me choose. Old women are so rarely let to choose anything but the tea. It tasted better than tea.", { affection: 3, trust: 2 }),
-      o("charm", "Turn the sand-glass over before it empties", "Reach past her and turn the glass over again.",
-        "*She watches the sand begin to fall again and laughs, low and delighted, against your mouth.* “Cheating, young man.” *She kisses you anyway, for the whole of the second glass, and the third.* “The tea is stewed now. Ruined. I find I don't mind in the least.”",
-        "He turned the glass. I've never let a pot stew in my life. Tonight I let three.", { affection: 3, awe: 1 }),
-      o("intimate", "Kiss her before the first grain falls", "Three minutes is a long time. Don't make me wait for them.",
-        "*She has half a heartbeat to look surprised before your mouth finds hers.* *Then her hand slides up into your hair, slow and certain, and she kisses you back like a woman who has had two centuries to learn how.* “Mm,” *she says at last, breathless and very pleased.* “Bold. I'll allow it. Once a century.”",
-        "He didn't wait. Nobody has ever been impatient for me. It turns out I like it rather a lot.", { affection: 3, trust: 1 })
+      "Served Hot, in Daylight",
+      "*Morning on the Sanctuary's open tea terrace, where pilgrims queue for a cup from the Matron's own hand.* *Xuan Ji pours yours in front of all of them, unhurried, the way she pours everyone's.* “Mm. The last time, young man, I let the tea go cold.” *She sets the cup aside, rounds the counter, and stops so close her sleeve brushes yours.* “This time it's hot, and it's morning, and I find I'm too old to keep good things in back rooms.”",
+      o("noble", "Stand still and let her decide", "Stand still, in front of everyone, and let her choose.",
+        "*She takes your face in both hands, in full sight of forty pilgrims and two scandalised disciples, and kisses you slowly, as if there were no queue at all.* *Then she goes back behind the counter and pours the next cup without spilling a drop.* “Mm. Next.”",
+        "Two hundred years they called me the widow at the springs. Let them find a new name. I'll answer to it.", { affection: 3, trust: 2 }),
+      o("charm", "Ask whether every cup comes with one", "Is this included with every cup, Matron?",
+        "*Laughter runs down the queue.* “Mm. Certainly not.” *She kisses you anyway, unhurried, while the whole terrace watches.* “Tea is for pilgrims, young man.” *She hands you the cup, still hot.* “That was for regulars. There's only the one.”",
+        "He made them laugh first, so they were laughing with me. Clever young man. I'll keep him.", { affection: 3, awe: 1 }),
+      o("intimate", "Meet her halfway, and take your time", "Meet her halfway, in the open, and take your time about it.",
+        "*You meet her halfway, and she laughs low against your mouth.* *Her hand comes to rest over your heart, exactly where it rested over the cold pot.* “Mm. Still jumps like a boy's,” *she murmurs, for your ears only, while the pilgrims pretend not to look.*",
+        "In daylight, at my own springs, in front of everyone. I should have done it decades ago. He wasn't here decades ago.", { affection: 3, trust: 1 })
     ),
     kisses: [
       v(
@@ -307,16 +307,16 @@ export const LIVING: LivingTogetherPack[] = [
     ],
     firstNight: cs(
       "Rain on the Bamboo Roof",
-      "*Night at the Sanctuary, and rain is drumming softly on the bamboo roof of her private chambers.* *Xuan Ji draws the pins from her hair one by one and lays them in a row on the lacquer table, never hurrying, until only one is left.* “Mm. I was married a long time, young man. I've mourned it properly. Tonight I'd like to stop being a widow for a while.” *She turns her head, offering you the last pin.* “Take it out. Slowly. I've always believed the best things deserve to steep.”",
-      o("noble", "Ask if she's certain", "Only if you're certain. I can wait as long as you need.",
-        "*She smiles at that and takes both your hands in hers.* “Young man, I'm two hundred and thirty years old. I've been certain since the second pot.” *She draws the last pin herself, and her hair falls loose.* *Then she leans over and turns down the lamp, and there is only the sound of the rain.*",
-        "He asked. Of course he asked; he's the kind who asks. I'd have married him for that alone, once.", { affection: 3, trust: 2 }),
-      o("charm", "Draw out the last pin as slowly as she asked", "Take the pin out a finger's width at a time.",
-        "*You draw it out a finger's width at a time, and her hair slides loose down her back.* *She lets out a breath she seems to have been holding for a very long time.* “Mm. Good. You can be taught.” *She reaches over and pinches out the lamp, and the dark comes in soft as the rain.*",
-        "He took the slow way, every step. Some men are worth waiting for. I should know; I waited long enough.", { affection: 3, trust: 1 }),
-      o("intimate", "Kiss her before you touch the pin", "Forget the pin. Kiss her first.",
-        "*You kiss her first; the pin slips free on its own somewhere along the way and rings on the floorboards.* *She laughs into your mouth, low and warm.* “So much for patience, young man.” *Her fingers find your sash, unhurried but no longer waiting. The lamp gutters, and neither of you reaches to save it.*",
-        "Patience is a virtue. I've had two centuries of virtue. Tonight I wanted something else.", { affection: 3, trust: 1 })
+      "*Night at the Sanctuary, and rain is drumming softly on the bamboo roof of her own chambers.* *Xuan Ji draws the pins from her hair one by one and lays them in a row on the lacquer table, never hurrying, until only one is left.* “Mm. At the warm spring, young man, the night belonged to the spring.” *She turns the last pin in her fingers.* “I have woken alone in this bed for a very long time. I'd like to find out whether I still remember how to wake beside someone. Stay until morning.”",
+      o("noble", "Promise to be there when she wakes", "I'll be here when you wake. However early that is.",
+        "*She smiles at that and takes both your hands in hers.* “Early. Two centuries of habit.” *She leans over and turns down the lamp.* “I may reach for the springs out of habit, and find you instead. Let me.” *Then there is only the sound of the rain.*",
+        "He promised me the morning. Mornings are the hardest part of being alone. I'd never told anyone that.", { affection: 3, trust: 2 }),
+      o("charm", "Ask where breakfast is served", "And breakfast? Served in bed, or at the springs?",
+        "*She laughs, low and warm.* “Mm. In bed, young man, and late, and I'll pour.” *She pinches out the lamp, and the dark comes in soft as the rain.* “Don't expect it every morning. Only the ones you stay for.”",
+        "Breakfast for two. I'll have to remember how many leaves. I used to know.", { affection: 3, trust: 1 }),
+      o("intimate", "Take the last pin from her fingers", "Take the last pin from her fingers and lay it with the others.",
+        "*You set it at the end of the row, and her hair slides loose down her back.* *She lets out a breath she seems to have held for years.* “Mm. Good. Now I can't put it up again until morning.” *Her fingers find your sash, unhurried, and the lamp gutters; neither of you reaches to save it.*",
+        "My hair down till morning, my pins in a row, and him still here at dawn. The Sanctuary will survive one late sunrise.", { affection: 3, trust: 1 })
     ),
     nights: [
       v(
@@ -449,17 +449,17 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstKiss: cs(
-      "One Lesson, Then I Win",
-      "*At dusk on the empty arena steps, Qin Shuang sits down beside you, sabre across her knees, and doesn't look at you.* “I've decided something.” *Her ears are scarlet.* “You're better than me at everything. Fine. I'll learn. So you're going to show me how to—” *She stops, jaw working, then says it like a challenge.* “Kiss. Properly. Once. Then I'll do it better than you. Got it?”",
-      o("noble", "Show her, gently, once", "Once, then. Slowly. Pay attention.",
-        "*You tip her chin up and kiss her slowly, and she goes completely still; her sabre slides off her knees into the sand.* *When you draw back she is staring at you, eyes huge.* “...Again,” *she says hoarsely.* “I wasn't paying attention. That doesn't count. Again.”",
-        "One lesson, I said. One. I've asked for nine more. I'm a terrible student. He's a terrible teacher. Too good.", { affection: 3, trust: 2 }),
-      o("charm", "Make it a duel: first to pull away loses", "Make it a duel. First one to pull away loses.",
-        "*Her eyes flash with pure competitive fire.* *She grabs your collar and kisses you like she's charging a shield wall, and refuses to give an inch until you're both gasping.* “Ha— you pulled back first!” *You didn't, and she knows it.* “...It's a draw. A draw. I'm writing it down.”",
-        "Kissed him like a duel. Neither of us gave ground. Best draw in my whole tally.", { affection: 3, awe: 1 }),
-      o("intimate", "Don't teach. Wait, and let her try first", "Don't teach. Just wait, and let her try first.",
-        "*She glares at you, then lunges; it's clumsy and fierce and lands half on the corner of your mouth.* *You catch her face before she can flee and kiss her back, properly, until her fist unclenches.* “...Oh,” *she says, very small.* “Oh. That's how.” *She stays silent and red, and doesn't leave your side all evening.*",
-        "I tried. It was terrible. He fixed it. I have no words. Me. No words.", { affection: 3, trust: 1 })
+      "Not a Feint",
+      "*Midday in the arena, the galleries half full of disciples watching drills.* *Qin Shuang finishes her bout, sheathes her sabre, and marches across the sand straight at you, jaw set.* “Everyone keeps saying it. That time I pinned you. They say it wasn't a feint.” *She stops a pace away, ears scarlet, glaring up at the whole gallery.* “They're right. So I'm doing it again. In daylight. With witnesses. Hold still.”",
+      o("noble", "Hold still and let her land it", "Holding still. Your move.",
+        "*She grabs your collar and kisses you, hard and deliberate and not clumsy at all this time, while the gallery goes dead silent.* *Then she rounds on them.* “That was not a feint! Anyone who calls it one fights me!” *Nobody does.*",
+        "Kissed him in front of the whole sect. On purpose. Called it what it was. My hands only shook after.", { affection: 3, trust: 2 }),
+      o("charm", "Ask if this one goes in the tally", "Does this one go in the tally?",
+        "“Obviously.” *She kisses you, fierce and thorough, then pulls out her battered notebook right there on the sand and makes a mark while forty disciples watch.* “One to me. Witnessed.” *She snaps it shut.* “Nobody gets to say it didn't count.”",
+        "Witnessed. Counted. In ink. Let them talk. I want them to.", { affection: 3, awe: 1 }),
+      o("intimate", "Pull her back when she turns away", "Catch her wrist as she turns, and pull her back for another.",
+        "*She kisses you, quick and fierce, and turns to stalk off; you catch her wrist and pull her back.* *For a moment she just stares at you, red to the hairline.* “...In front of everyone,” *she says, very small, and kisses you again, slowly, until the gallery starts cheering.*",
+        "He pulled me back. In public. I didn't run. I didn't say feint. I didn't say anything. Me.", { affection: 3, trust: 1 })
     ),
     kisses: [
       v(
@@ -479,17 +479,17 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstNight: cs(
-      "A Score Not Kept",
-      "*Late, at your door. Qin Shuang stands on the threshold in a plain linen robe instead of her storm-leather, and for the first time since you've known her, her sabre is somewhere else.* *She holds up her battered tally notebook, tears out a page, and drops it into your brazier.* “That was tonight's score. Blank. I don't want to count tonight.” *Her voice cracks, and she squares her jaw like she's stepping into the ring.* “I'm not winning and I'm not losing. I'm just... staying. If you want.”",
-      o("noble", "Take her hand and draw her in", "I want. Come in.",
-        "*She steps in on the word, as if she's been holding her breath at the door for an hour.* *Her hands shake when they find your sash; she laughs at herself, a small cracked sound, and you cover her hands with yours until they're steady.* “...Better,” *she whispers.* *She reaches back and slides the door shut herself.*",
-        "No sabre. No tally. No score. Just him. I was so scared. I'm not anymore.", { affection: 3, trust: 2 }),
-      o("charm", "Ask which of you is teaching tonight", "So. Am I teaching tonight, or are you?",
-        "*She goes scarlet to the hairline, and then, astonishingly, she laughs.* “Neither. Both. Equal.” *She grabs your collar and walks you backwards into the room, kicking the door shut.* “Stop talking, my rival.” *She knocks the lamp shade askew on the way past; the room goes dim, and neither of you fixes it.*",
-        "Equal. That's the only way I wanted it. That's what it was.", { affection: 3, awe: 1 }),
-      o("intimate", "Kiss the top of her lightning scar", "Draw her in and kiss the nape of her neck, where the scar begins.",
-        "*Your lips find the first branch of the scar just below her hairline, and her whole body shivers so hard she has to grab your arm.* “That's— cheating,” *she breathes.* “I've got no guard for that.” *She turns in your arms, her mouth finds yours, and somewhere behind her the door slides shut.*",
-        "He went to the scar first. Of everything. As if it were the best part. I didn't know you could cry and want someone at the same time.", { affection: 3, trust: 1 })
+      "No Storm Tonight",
+      "*A clear, still night, not a cloud over Cloudpeak.* *Qin Shuang is waiting outside her own quarters in a plain linen robe, no armour, no sabre, the door open behind her.* “Last time there was a storm. I came to you soaked, in full armour, like I was walking into a duel.” *She glares at the stars as if they've cheated.* “No storm tonight. Nothing to blame. My room. I'm asking.” *Her voice cracks, and she squares her jaw.* “Stay. All night. I want to wake up first and win.”",
+      o("noble", "Take her hand and step inside", "No storm needed. I'm staying.",
+        "*She lets out a breath like she's been holding it since dusk.* *She pulls you in by the hand and shuts the door herself, then stands there, suddenly unsure what to do with her arms.* “...I didn't plan this part.” *You help. She laughs, small and cracked, and the lamp goes out.*",
+        "No storm. No armour. I asked, out loud, and he said yes. That's braver than any duel I've fought.", { affection: 3, trust: 2 }),
+      o("charm", "Ask if she ordered the clear sky specially", "Did you order the clear sky specially?",
+        "*She goes scarlet to the hairline, and then, astonishingly, she laughs.* “Waited nine days for one.” *She grabs your collar and walks you backwards into the room, kicking the door shut.* “Stop talking, my rival.” *She knocks the lamp shade askew on the way past, and neither of you fixes it.*",
+        "Nine days waiting for a clear sky. He'll never know I counted. He knows. Of course he knows.", { affection: 3, awe: 1 }),
+      o("intimate", "Kiss the top of her lightning scar", "Step in behind her and kiss the nape of her neck, where the scar begins.",
+        "*Your lips find the first branch of the scar just below her hairline, and her whole body shivers so hard she has to grab your arm.* “That's— cheating,” *she breathes.* “Still no guard for that.” *She turns in your arms, her mouth finds yours, and behind her the door slides shut.*",
+        "He went to the scar again. As if it's the best part. My own room, no storm to hide in, and I didn't want to hide.", { affection: 3, trust: 1 })
     ),
     nights: [
       v(
@@ -622,17 +622,17 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstKiss: cs(
-      "Marked",
-      "*Dusk at the ranger's lodge. Ying Xue has been circling you all evening the way she circles a trail, sniffing, frowning, never quite saying why.* *Now she stops in front of you by the brazier and leans in until her nose nearly touches your throat.* “Wind's turned.” *Her voice is low.* “You smell different around me, Big Cat. Started three days ago. Want to know what it smells like?”",
-      o("noble", "Ask her to tell you", "Tell me. What does it smell like?",
-        "*She breathes you in, eyes half closed.* “Like a man who wants something and won't take it till it's offered.” *She lifts her face to yours.* “Offered.” *Her kiss is cold-lipped and fierce, and when she pulls back her amber eyes are blazing.* “Rangers mark what's theirs, Big Cat. You're marked.”",
-        "He waited for me to say it. Big predator, waiting. That's how I knew it was real.", { affection: 3, trust: 2 }),
-      o("charm", "Say it probably smells like her", "Probably smells like you. You've been sitting on me for weeks.",
-        "*Something that might be a laugh catches in her throat.* “Mine, then.” *She closes the last finger's width and kisses you, slow and thorough, as if committing a trail to memory.* *Then she bites your lower lip, very lightly.* “Marked. Now everyone on this mountain will smell it.”",
-        "Bit him. Lightly. Rangers' mark. He laughed, and didn't wipe it off.", { affection: 3, awe: 1 }),
+      "Marked Before the Pack",
+      "*Morning muster at the rangers' camp, a dozen hard-faced trackers stamping their feet in the snow.* *Ying Xue walks down the line sniffing the wind, then stops in front of you instead of the trail map.* “Last time was after a kill. Blood on the snow, no audience.” *Sniff.* “Rangers keep talking. Saying the Big Cat's only passing through.” *She looks back at the line, then at you.* “Wind's turned. Time they knew.”",
+      o("noble", "Stand still and let her decide", "Stand still in front of them all, and let her decide.",
+        "*She grabs your collar and kisses you, cold-lipped and unhurried, in front of every ranger in the band.* *When she pulls back she turns to them.* “Marked. Anyone wants to argue, take it up with my knives.” *Nobody does. Somebody whistles.*",
+        "Showed the pack. He didn't flinch, didn't preen. Just stood there being mine. Good.", { affection: 3, trust: 2 }),
+      o("charm", "Ask if this makes you a ranger now", "Does this make me a ranger now?",
+        "*Sniff.* “No. Rangers can track.” *She kisses you anyway, brisk and thorough, then bites your lower lip, very lightly.* “Makes you mine. Different rank. Higher.” *Somebody in the line laughs. She doesn't look round.*",
+        "Bit him in front of the band. Rangers' mark. He laughed, and didn't wipe it off.", { affection: 3, awe: 1 }),
       o("intimate", "Say nothing; tilt your head back and bare your throat", "Say nothing. Tilt your head back and let her decide.",
-        "*She goes perfectly still.* *Then her lips touch your throat, just once, where your pulse beats, before they climb to your mouth and claim it.* *When she finally pulls back she's breathing hard.* “Big Cat showed his throat,” *she whispers.* “To me. Nobody's ever—” *She kisses you again instead of finishing.*",
-        "He bared his throat to a killer. On purpose. I've never been trusted like that. Never.", { affection: 3, trust: 2 })
+        "*She goes perfectly still.* *Then her lips touch your throat, just once, where your pulse beats, before they climb to your mouth, in full view of the line.* “Big Cat showed his throat,” *she says, low, to the rangers rather than to you.* “To me. In the open. Remember it.”",
+        "He bared his throat with a dozen knives watching. Trusts me more than they do. Now they've seen it.", { affection: 3, trust: 2 })
     ),
     kisses: [
       v(
@@ -653,16 +653,16 @@ export const LIVING: LivingTogetherPack[] = [
     ],
     firstNight: cs(
       "Rule Seven",
-      "*Her ranger's lodge, deep in the night, the brazier banked to a red glow.* *Ying Xue stands before it and recites the rules like a ranger at council.* “Furs off. Boots off. Nobody talks about the dead.” *She unclasps her heavy wolf-fur and lets it fall, then kicks her boots into the corner one after the other.* “New rule, Big Cat. Rule seven.” *Her amber eyes catch the coals.* “Nobody leaves before morning.”",
-      o("noble", "Swear to rule seven on the brazier", "Rule seven. Agreed. I'll swear it on the brazier.",
-        "*Something fierce and soft crosses her face.* “Sworn.” *She steps in close and unlaces your collar with steady, practical fingers, then not so practical ones.* “Rangers keep their oaths, Big Cat,” *she murmurs, drawing you down onto the furs.* *The brazier settles, and the last red glow goes dim.*",
-        "He swore on the fire. Rangers' oath. Didn't know that, or maybe he did. Either way, he's bound.", { affection: 3, trust: 2 }),
+      "*Her ranger's lodge on a clear, still night, the brazier banked to a red glow.* *Ying Xue recites the rules like a ranger at council.* “Furs off. Boots off. Nobody talks about the dead.” *She kicks her boots into the corner, one after the other.* “Last time a blizzard did the deciding. Not tonight. Sky's clear, Big Cat. Door's unbarred. You could walk out any time.” *Her amber eyes catch the coals.* “New rule. Rule seven. Nobody leaves before morning.”",
+      o("noble", "Agree to rule seven, no blizzard needed", "Rule seven. Agreed. No blizzard needed.",
+        "*Something fierce and soft crosses her face.* “No blizzard needed,” *she repeats, like she's testing a trail.* *She unlaces your collar with steady, practical fingers, then not so practical ones.* “Rangers keep their word, Big Cat,” *she murmurs, drawing you down onto the furs.* *The last red glow goes dim.*",
+        "Clear sky. Open door. He stayed anyway. Snow kept him last time. Tonight he chose.", { affection: 3, trust: 2 }),
       o("charm", "Ask the penalty for breaking it", "And the penalty for breaking rule seven?",
         "*She considers it seriously, head tilted.* “Tracked. Caught. Brought back.” *A slow, wolfish smile.* “I always catch what I track.” *She pushes you down onto the furs and follows, cold hands warming fast, and the brazier pops once in the dark.*",
         "He asked the penalty. Wasn't planning to run. Just wanted to hear me say I'd catch him.", { affection: 3, awe: 1 }),
       o("intimate", "Catch her by the waist and pull her down", "Catch her by the waist and pull her down into the furs.",
-        "*She lets herself be caught, which she has never let anyone do.* *She lands on top of you laughing low in her throat, her loose white hair falling around both your faces like a curtain of snow.* “Big Cat hunts too,” *she breathes.* “Good.” *She leans down, the coals hiss, and the rest is dark.*",
-        "Let him catch me. First time I ever let anything catch me. Best hunt of my life.", { affection: 3, trust: 1 })
+        "*She lets herself be caught, which she has never let anyone do.* *She lands on top of you laughing low in her throat, her loose white hair falling around both your faces like a curtain of snow.* “Big Cat hunts too,” *she breathes.* “Good. Hunt till morning.” *She leans down, the coals hiss, and the rest is dark.*",
+        "Let him catch me. Never let anything catch me before. Woke up still caught. Best hunt of my life.", { affection: 3, trust: 1 })
     ),
     nights: [
       v(
@@ -796,33 +796,33 @@ export const LIVING: LivingTogetherPack[] = [
       ),
     ],
     firstOath: cs(
-      "Half the Last Bun",
-      "*On the barracks wall at dusk, Yan Feiyan uncorks a jar of rough millet spirit, then takes a dried bun from his pocket, the one he always keeps for the line, and tears it in two.* “Iron Legion custom, My Lord. Last bun in the pack, you split it with the man you'd starve beside.” *He holds out half.* “Never had to explain that to a lord. Never had one who'd take it.”",
-      o("noble", "Eat your half slowly, then pass him the jar", "Eat your half beside him, slowly, then hand him the jar.",
-        "*You eat together, watching the light go off the peaks, and only when the last crumb is gone does he drink and pass the jar back.* “That's it, then.” *His voice is a ruin.* “Brother.” *He tries the word again, quieter.* “Feels strange in my mouth. Good strange. Like bread.”",
-        "Ate the last bun beside me like it was a feast. Brother. I'll say it until it stops feeling strange. Might take years.", { affection: 3, trust: 2 }),
-      o("charm", "Swap halves: a brother gets the bigger one", "Your half's smaller. Swap. A brother gets the bigger half.",
-        "*He stares at the two halves, then barks a laugh so loud the sentries turn.* “Bigger half. Gods.” *He swaps them anyway.* “Ten years I gave away the big half. Nobody ever gave it back.” *He drinks to that.* “Brother.”",
-        "He gave me the bigger half. Small thing. Biggest thing anyone's done for me since the Gate.", { affection: 3, trust: 1 }),
-      o("villain", "Ask what's owed when one brother goes hungry", "And when one brother has bread and the other doesn't? What's owed?",
-        "*He doesn't hesitate.* “Everything. You give it, or you take it for him from whoever's holding it.” *He meets your eyes.* “That's how I ended up a traitor, My Lord.” *He holds out the jar.* “Brother. I'd do it again. For you too.”",
-        "He asked what the oath costs. I told him: what it cost me last time. He didn't blink.", { affection: 2, trust: 2, awe: 1 })
+      "Grain Enough to Waste",
+      "*Dusk on the barracks wall. Yan Feiyan sets down a clay jar still sticky from the mash, and two chipped cups.* “Legion brewed it, My Lord. From what your granary swept off the floor. First time in ten years we've had grain enough to waste on drink.” *He pours one, holds it out, then stops, frowning at his own hand.* “Habit. Was about to ask if you'd eaten.” *He sets the jar down between you instead, square in the middle.* “Tonight nobody serves anybody. We just drink. If you'll sit with an old traitor that long.”",
+      o("noble", "Sit beside him and pour your own", "Then nobody serves. Pour your own, Marshal. I'll pour mine.",
+        "*He stares at the jar a moment, then laughs, hoarse, and pours his own cup first.* *The sky goes dark while you talk about nothing: boots, weather, a mule that once bit a general.* “Ten years,” *he says at the bottom of the jar,* “since I talked about nothing. Forgot I could.”",
+        "Poured my own cup first. Sky didn't fall. My Lord didn't even notice. That was the point.", { affection: 3, trust: 2 }),
+      o("charm", "Tell him it tastes like boiled boots", "Tastes like boiled boots, Marshal.",
+        "*He barks a laugh so loud the sentries turn.* “Boots'd be an improvement. Quartermaster brewed it. Man can't count past forty.” *He drinks anyway, grimacing.* “Still. Grain in a jar instead of a grave.” *He refills both cups.* “Noted, carry on, My Lord. It gets worse.”",
+        "Made me laugh about grain. Didn't think anybody could. Bad drink, good company. I'll take that trade.", { affection: 3, trust: 1 }),
+      o("villain", "Ask what he'd do if your granary ran dry", "And if my granary ran dry, Marshal? What then?",
+        "*He doesn't hesitate.* “Same as last time, My Lord. Go and get some from whoever's sitting on it.” *He turns his cup slowly.* “Difference is, I'd come back and tell you which door I broke.” *He drinks.* “Never told the last one anything. Look where that got us both.”",
+        "He asked the hard question over the first good jar. I gave the true answer. He poured again.", { affection: 2, trust: 2, awe: 1 })
     ),
     drinks: [
       v(
         "Thumbnail Tally",
-        "*He drinks like a soldier, fast and grimacing, and keeps count of the cups with his thumbnail on the tabletop.* “Seven, Brother. Legion record was eleven.” *He frowns at the marks.* “Man who set it couldn't find the latrine for a day. We'll stop at nine.”",
+        "*He drinks like a soldier, fast and grimacing, and keeps count of the cups with his thumbnail on the tabletop.* “Seven. Legion record was eleven.” *He frowns at the marks.* “Man who set it couldn't find the latrine for a day. We'll stop at nine.”",
         "Stopped at nine. First time I've stopped at anything. Didn't need the drink to stop thinking."
       ),
       v(
         "Break the Line",
-        "*At dawn he throws you a practice spear and forms up the front rank of his veterans behind him.* “Brother breaks the line, the legion buys breakfast.” *You break it on the fourth charge, and forty grey-haired men groan and dig in their pockets for coin.* *He's laughing louder than any of them.*",
+        "*At dawn he throws you a practice spear and forms up the front rank of his veterans behind him.* “He breaks the line, the legion buys breakfast.” *You break it on the fourth charge, and forty grey-haired men groan and dig in their pockets for coin.* *He's laughing louder than any of them.*",
         "Lost the bet. Paid for breakfast. Best money I've spent in years."
       ),
       v(
         "Counting Lights",
         "*You stand the second watch together on the north wall, with nothing but a brazier and the wind.* *He doesn't talk much; every quarter hour he asks how many lights are burning in the valley, you tell him, and he nods.* “Same as last count. Good.” *By dawn the count hasn't changed once, and that seems to be the whole point.*",
-        "Counted lights with my brother all night. Nothing happened. Best kind of watch."
+        "Counted lights with him all night. Nothing happened. Best kind of watch."
       ),
     ],
     reactions: {

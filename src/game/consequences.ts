@@ -7,6 +7,7 @@ import type { EndingFlag, EndingTier } from "../types/consequence";
 import { CHOICE_CONSEQUENCES } from "../data/consequences/choices";
 import { MEND_SCENES } from "../data/consequences/mends";
 import { COMPANION_ENDINGS } from "../data/consequences/endings";
+import { dateKey } from "./socialClock";
 
 export const CONSEQUENCE_BY_FLAG = new Map(CHOICE_CONSEQUENCES.map((c) => [c.flag, c]));
 
@@ -87,11 +88,13 @@ export function mendNeed(affectionDelta: number): number {
 export type MendSource = "gift" | "lovedGift" | "talk" | "gathering";
 
 /** Count an act of attention toward mending (respects the daily limits). */
-export function addMendProgress(state: GameState, companionId: string, source: MendSource): GameState {
+export function addMendProgress(state: GameState, companionId: string, source: MendSource, now = Date.now()): GameState {
   const comp = state.companions.find((c) => c.id === companionId);
   const s = comp?.strained;
   if (!comp || !s) return state;
-  const fresh = s.day !== state.day;
+  // Daily limits reset each real day (sect days can be fast-forwarded).
+  const today = dateKey(now);
+  const fresh = s.date !== today;
   let giftsToday = fresh ? 0 : s.giftsToday ?? 0;
   let talkedToday = fresh ? false : Boolean(s.talkedToday);
   let gatheredToday = fresh ? false : Boolean(s.gatheredToday);
@@ -112,7 +115,7 @@ export function addMendProgress(state: GameState, companionId: string, source: M
   return {
     ...state,
     companions: state.companions.map((c) =>
-      c.id === companionId ? { ...c, strained: { ...s, day: state.day, giftsToday, talkedToday, gatheredToday, progress, need } } : c
+      c.id === companionId ? { ...c, strained: { ...s, day: state.day, date: today, giftsToday, talkedToday, gatheredToday, progress, need } } : c
     ),
     log:
       progress >= need && (s.progress ?? 0) < need

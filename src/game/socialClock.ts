@@ -1,0 +1,86 @@
+// The social clock: how fast companion content arrives, in REAL time (not sect days, which Seek
+// Fate and breakthroughs can fast-forward). Written scenes then last weeks instead of an evening.
+
+import type { GameState } from "../types/game";
+
+export const SOCIAL_PACING = {
+  /** A new conversation with each companion at most this often (two check-ins a day). */
+  conversationEveryMs: 12 * 3600 * 1000,
+  /** Court whispers that appear on their own each real day. */
+  autoWhispersPerDay: 2,
+  /** …and how many more the player can find by tapping Observe. */
+  observedWhispersPerDay: 3,
+  /** Messages companions send you each real day, at least this far apart. */
+  messagesPerDay: 4,
+  minMessageGapMs: 90 * 60 * 1000,
+  /** At most this many court whispers waiting at once (never two with the same companion). */
+  maxWaitingWhispers: 3,
+  /** At most this many story rumours waiting at once (always different storylines). */
+  maxWaitingRumors: 2,
+  /** Story rumours that arrive on their own each real day (seeking one yourself is always allowed). */
+  rumorsPerDay: 2,
+};
+
+/** Local calendar day, e.g. "2026-11-20". */
+export function dateKey(t = Date.now()): string {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export interface SocialDay {
+  date: string;
+  whispers: number;
+  observed: number;
+  messages: number;
+  rumors?: number;
+  lastMessageAt?: number;
+}
+
+/** Today's counters (fresh at local midnight). */
+export function socialToday(state: GameState, now = Date.now()): SocialDay {
+  const s = state.socialDay;
+  const today = dateKey(now);
+  return s && s.date === today ? s : { date: today, whispers: 0, observed: 0, messages: 0, lastMessageAt: s?.lastMessageAt };
+}
+
+export function canAutoWhisper(state: GameState, now = Date.now()) {
+  return socialToday(state, now).whispers < SOCIAL_PACING.autoWhispersPerDay;
+}
+export function canObserve(state: GameState, now = Date.now()) {
+  return socialToday(state, now).observed < SOCIAL_PACING.observedWhispersPerDay;
+}
+export function canRumor(state: GameState, now = Date.now()) {
+  return (socialToday(state, now).rumors ?? 0) < SOCIAL_PACING.rumorsPerDay;
+}
+export function canMessage(state: GameState, now = Date.now()) {
+  const t = socialToday(state, now);
+  return t.messages < SOCIAL_PACING.messagesPerDay && (!t.lastMessageAt || now - t.lastMessageAt >= SOCIAL_PACING.minMessageGapMs);
+}
+
+export function countSocial(state: GameState, kind: "whisper" | "observed" | "message" | "rumor", now = Date.now()): GameState {
+  const t = socialToday(state, now);
+  const next: SocialDay =
+    kind === "whisper"
+      ? { ...t, whispers: t.whispers + 1 }
+      : kind === "observed"
+      ? { ...t, observed: t.observed + 1 }
+      : kind === "rumor"
+      ? { ...t, rumors: (t.rumors ?? 0) + 1 }
+      : { ...t, messages: t.messages + 1, lastMessageAt: now };
+  return { ...state, socialDay: next };
+}
+
+/** Has the player already had this companion's conversation for now? (real time) */
+export function talkedRecently(state: GameState, companionId: string, now = Date.now()): boolean {
+  const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt;
+  return Boolean(at && now - at < SOCIAL_PACING.conversationEveryMs);
+}
+
+/** When their next conversation is ready, in plain words ("in about 5 hours"). */
+export function nextTalkIn(state: GameState, companionId: string, now = Date.now()): string {
+  const at = state.companionStoryProgress?.[companionId]?.lastCompletedAt ?? 0;
+  const left = at + SOCIAL_PACING.conversationEveryMs - now;
+  if (left <= 0) return "now";
+  const h = Math.ceil(left / 3600_000);
+  return h <= 1 ? "within the hour" : `in about ${h} hours`;
+}

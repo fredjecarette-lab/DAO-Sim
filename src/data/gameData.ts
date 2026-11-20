@@ -2272,9 +2272,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       typeof parsed.storyChapterIndex === "number" ? parsed.storyChapterIndex : 0,
     storyBeatIndex:
       typeof parsed.storyBeatIndex === "number" ? parsed.storyBeatIndex : 0,
-    pendingDispatches: Array.isArray(parsed.pendingDispatches)
-      ? parsed.pendingDispatches
-      : [],
+    // At most two waiting rumours (the newest); the others come back later as usual.
+    pendingDispatches: Array.isArray(parsed.pendingDispatches) ? parsed.pendingDispatches.slice(-2) : [],
     seenDispatchIds: Array.isArray(parsed.seenDispatchIds)
       ? parsed.seenDispatchIds
       : [],
@@ -2350,7 +2349,20 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
         : base.unlockedTechniques,
     chatHistory: mergedChat,
     gathering: parsed.gathering ?? null,
-    livingEvents: Array.isArray(parsed.livingEvents) ? parsed.livingEvents : [],
+    // Drop repeated courtyard scenes left over from older versions (same scene, same pair).
+    // Drop repeated courtyard scenes left over from older versions, and keep only the newest
+    // unanswered one (nothing stacks up while you're away).
+    livingEvents: Array.isArray(parsed.livingEvents)
+      ? parsed.livingEvents
+          .filter((e, i, all) => all.findIndex((x) => x.title === e.title && x.summary === e.summary) === i)
+          .reduce<typeof parsed.livingEvents>((kept, e) => {
+            if (e.resolved) return [...kept, e];
+            // Newest first: keep up to 3 waiting scenes, never two with the same companion.
+            const waiting = kept.filter((x) => !x.resolved);
+            const busy = new Set(waiting.flatMap((x) => [x.actorId, x.targetId]));
+            return waiting.length < 3 && !busy.has(e.actorId) && !busy.has(e.targetId) ? [...kept, e] : kept;
+          }, [])
+      : [],
     storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
@@ -2424,6 +2436,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     pastLives: Array.isArray(parsed.pastLives) ? parsed.pastLives : [],
     patronage: parsed.patronage && typeof parsed.patronage === "object" ? parsed.patronage : {},
     seenDiscoveries: Array.isArray(parsed.seenDiscoveries) ? parsed.seenDiscoveries : [],
+    recentEventIds: Array.isArray(parsed.recentEventIds) ? parsed.recentEventIds : [],
+    socialDay: parsed.socialDay && typeof parsed.socialDay === "object" ? parsed.socialDay : undefined,
     lastDiscoveryAt: typeof parsed.lastDiscoveryAt === "number" ? parsed.lastDiscoveryAt : 0,
     martial: parsed.martial && typeof parsed.martial === "object" ? { ...defaultMartial(), ...parsed.martial } : defaultMartial(),
   };

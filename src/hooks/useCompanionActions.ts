@@ -1,5 +1,6 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { SOCIAL_PACING, canObserve, countSocial } from "../game/socialClock";
 import {
   COMPANION_GIFT_CATALOG,
   TailoredGiftKey,
@@ -113,17 +114,22 @@ export function useCompanionActions(
   const handleGeneratePulse = () => {
     sound.message();
     setGame((prev) => {
+      // Observing finds a few more scenes a day; after that the courtyard has settled.
+      if (!canObserve(prev)) return prev;
+      // Never more than a few waiting, and never two with the same companion (see the generator).
+      if (prev.livingEvents.filter((e) => !e.resolved).length >= SOCIAL_PACING.maxWaitingWhispers) return prev;
       const ev = generateSectPulseEvent(
         prev.companions,
         prev.day,
         prev.favoriteCompanionId,
         prev.storyChapterIndex + 1,
         prev.storyFlags,
-        prev.sceneLog
+        prev.sceneLog,
+        prev.livingEvents
       );
       if (!ev) return prev;
       return {
-        ...prev,
+        ...countSocial(prev, "observed"),
         lastPulseAt: Date.now(),
         livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
       };

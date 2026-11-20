@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { STORY_FLAG_META, getFlagDisplayName } from "../../data/gameData";
 import type { Companion, GameState, SectPulseChoice, SectPulseEvent } from "../../types/game";
 import { Button, EmptyState, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, PulseEventView } from "./shared";
 import { PairArcsPanel } from "./PairArcsPanel";
+import { SOCIAL_PACING } from "../../game/socialClock";
 
 export interface CourtPair {
   a: Companion;
@@ -34,6 +35,23 @@ const PAIR_TONE: Record<string, string> = {
 /** Living Pulse: autonomous courtyard scenes, court bonds and recorded story flags. */
 export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, compMap, onGenerate, onResolve, onAdvanceArc }) => {
   const waiting = events.filter((e) => !e.resolved).length;
+  // If Observe finds nothing new, say so instead of silently doing nothing.
+  const [quiet, setQuiet] = useState<false | "quiet" | "waiting">(false);
+  const pending = useRef<string | null>(null);
+  // A new scene arrived: not quiet.
+  useEffect(() => {
+    if (pending.current !== null && (events[0]?.id ?? "") !== pending.current) pending.current = null;
+  }, [events]);
+  const observe = () => {
+    if (waiting >= SOCIAL_PACING.maxWaitingWhispers) return setQuiet("waiting");
+    setQuiet(false);
+    pending.current = events[0]?.id ?? "";
+    onGenerate();
+    window.setTimeout(() => {
+      if (pending.current !== null) setQuiet("quiet");
+      pending.current = null;
+    }, 400);
+  };
   return (
     <div className="space-y-4">
       <Panel animate>
@@ -41,11 +59,18 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
           title="Living Pulse"
           meta={waiting > 0 ? `${waiting} waiting` : undefined}
           right={
-            <Button variant="primary" size="sm" onClick={onGenerate}>
+            <Button variant="primary" size="sm" onClick={observe}>
               Observe
             </Button>
           }
         />
+        {quiet && (
+          <p className="mb-3 rounded-md bg-paper-4 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-3">
+            {quiet === "waiting"
+              ? "Several scenes are already waiting for you below. Answer one, and the courtyard will move on."
+              : "Everyone is busy with their own lives right now. Come back later; new moments come with new days, new companions and closer bonds."}
+          </p>
+        )}
         {events.length === 0 ? (
           <EmptyState
             glyph="靜"

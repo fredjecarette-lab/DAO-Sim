@@ -4,9 +4,11 @@ import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanc
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
+import { remember } from "../game/freshPick";
+import { SOCIAL_PACING, canAutoWhisper, canRumor, countSocial } from "../game/socialClock";
 import { pickEligibleDispatch } from "../data/storyQuests";
 import { CITIES, REALM_OUTPOSTS, getCampaignStages } from "../data/worldData";
-import { generateHallPetition } from "../data/sectBuildings";
+import { generateHallPetition, rememberPetition } from "../data/sectBuildings";
 import { Companion, CropKey, IdleSkillId, PillKey, ResourceKey } from "../types/game";
 import { sound } from "../utils/sound";
 import type { GameState } from "../types/game";
@@ -44,6 +46,7 @@ export function useCultivationActions(
         stones: prev.stones + foundStone,
         spiritWalkSteps: nextSteps,
         activeWalkEvent: encounter,
+        recentEventIds: encounter?.templateKey ? remember(prev.recentEventIds, encounter.templateKey) : prev.recentEventIds,
         log: encounter
           ? appendLog(prev.log, prev.day, `Spirit Walk (${nextSteps} li): ${encounter.title}.`)
           : prev.log,
@@ -242,16 +245,17 @@ export function useCultivationActions(
           "Dawn breaks over the mountain peak. Fresh rotating daily mandates & morning chronicles issued."
         ),
       };
-      if ((nextState.pendingDispatches?.length ?? 0) < 2) {
+      if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+          nextState.socialDay = countSocial(nextState, "rumor").socialDay;
         }
       }
       if (
-        nextState.livingEvents.filter((e) => !e.resolved).length === 0 &&
-        (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 180_000) &&
-        Math.random() < 0.45
+        nextState.livingEvents.filter((e) => !e.resolved).length < SOCIAL_PACING.maxWaitingWhispers &&
+        canAutoWhisper(nextState) &&
+        (!nextState.lastPulseAt || Date.now() - nextState.lastPulseAt >= 3 * 3600_000)
       ) {
         const pulse = generateSectPulseEvent(
           nextState.companions,
@@ -259,15 +263,18 @@ export function useCultivationActions(
           nextState.favoriteCompanionId,
           nextState.storyChapterIndex + 1,
           nextState.storyFlags,
-          nextState.sceneLog
+          nextState.sceneLog,
+          nextState.livingEvents
         );
         if (pulse) {
+          nextState.socialDay = countSocial(nextState, "whisper").socialDay;
           nextState.lastPulseAt = Date.now();
           nextState.livingEvents = [pulse, ...nextState.livingEvents].slice(0, 10);
         }
       }
       if (!nextState.activeHallPetition) {
         nextState.activeHallPetition = generateHallPetition(nextState);
+        nextState.recentEventIds = rememberPetition(nextState.recentEventIds, nextState.activeHallPetition);
       }
       return nextState;
     });

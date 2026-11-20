@@ -32,6 +32,9 @@ import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patr
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
 import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
+import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
+import type { SectPulseEvent } from "../src/types/game";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -130,17 +133,20 @@ test("a straining choice can always be mended through gifts and talks over a few
   assert.ok(strained().strained, "should be strained after the choice");
   assert.ok(!mendReady(strained()));
   // Not ready after one day's worth of attention; the daily limits hold.
-  for (let i = 0; i < 5; i++) s = addMendProgress(s, target.companionId, "gift");
-  s = addMendProgress(s, target.companionId, "talk");
-  s = addMendProgress(s, target.companionId, "talk");
+  const DAY = 86_400_000;
+  const t0 = Date.UTC(2026, 0, 10, 12);
+  for (let i = 0; i < 5; i++) s = addMendProgress(s, target.companionId, "gift", t0);
+  s = addMendProgress(s, target.companionId, "talk", t0);
+  s = addMendProgress(s, target.companionId, "talk", t0);
   assert.equal(strained().strained!.progress, MEND_TUNING.gift * MEND_TUNING.giftsPerDay + MEND_TUNING.talk);
   let days = 1;
   while (!mendReady(strained()) && days < 20) {
     s = { ...s, day: s.day + 1 };
     days++;
-    s = addMendProgress(s, target.companionId, "lovedGift");
-    s = addMendProgress(s, target.companionId, "gift");
-    s = addMendProgress(s, target.companionId, "talk");
+    const t = t0 + (days - 1) * DAY;
+    s = addMendProgress(s, target.companionId, "lovedGift", t);
+    s = addMendProgress(s, target.companionId, "gift", t);
+    s = addMendProgress(s, target.companionId, "talk", t);
   }
   assert.ok(mendReady(strained()), "mending never completed");
   assert.ok(days >= 2 && days <= 8, `mending took ${days} days (aim: a few)`);
@@ -211,6 +217,91 @@ test("discovery cards: none during the tutorial, one at a time, each only once",
   const second = nextDiscovery(s, 1e12 + DISCOVERY_COOLDOWN_MS + 1);
   assert.ok(second && second.id !== first!.id, "the next card is a different one");
   assert.equal(markDiscoverySeen(s, first!.id), s, "marking twice changes nothing");
+});
+
+test("the Living Pulse doesn't repeat itself and only shows people who joined", () => {
+  const ids = ["linyue", "sutang", "waner", "qingxue"];
+  const base = fresh();
+  const comps = base.companions.map((c) =>
+    ids.includes(c.id) ? { ...c, recruited: true, affection: 66, trust: 58 } : { ...c, recruited: false, staysInDomain: false }
+  );
+  let events: SectPulseEvent[] = [];
+  let log: Record<string, { count: number; last: number }> = {};
+  const keys: string[] = [];
+  for (let i = 0; i < 25; i++) {
+    const ev = generateSectPulseEvent(comps, 8, null, 3, [], log, events);
+    if (!ev) break;
+    for (const id of [ev.actorId, ev.targetId]) assert.ok(ids.includes(id), `${id} hasn't joined but appears in "${ev.title}"`);
+    const key = ev.sceneKey!;
+    assert.ok(!keys.includes(key), `repeated scene: ${ev.title}`);
+    const kind = (t: string) => t.split(":")[0];
+    if (events[0]) assert.notEqual(kind(ev.title), kind(events[0].title), `same kind twice in a row: ${ev.title}`);
+    keys.push(key);
+    events = [{ ...ev, resolved: true }, ...events].slice(0, 10);
+    log = { ...log, [key]: { count: 1, last: Date.now() } };
+  }
+  assert.ok(keys.length >= 6, `only ${keys.length} distinct scenes before the courtyard went quiet`);
+  const solo = base.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : { ...c, recruited: false, staysInDomain: false }));
+  assert.equal(generateSectPulseEvent(solo, 1, null, 1, [], {}, []), null, "one companion: no courtyard scenes with gate visitors");
+});
+
+test("gathering guests never share a line, and a gathering never repeats one", () => {
+  const ids = ["waner", "sutang", "linyue"];
+  const guests = fresh().companions.filter((c) => ids.includes(c.id));
+  for (const occ of ["hotspring", "banquet", "council", "tryst"] as const) {
+    const history: string[] = [];
+    for (let turn = 0; turn < 4; turn++) {
+      const { turn: t, followUpChoices } = buildLocalGatheringTurn(guests, occ, undefined, "neutral", null, history, turn);
+      const lines = t.beats.map((b) => b.text);
+      assert.equal(new Set(lines).size, lines.length, `${occ} turn ${turn}: two guests said the same thing`);
+      for (const l of lines) assert.ok(!history.includes(l), `${occ}: repeated "${l.slice(0, 50)}"`);
+      assert.ok(!lines.some((l) => /\{\w+\}/.test(l)), `${occ}: unfilled placeholder`);
+      assert.equal(followUpChoices.length, 3);
+      history.push(...lines);
+    }
+  }
+});
+
+test("the social clock runs on real time: whispers, messages and conversations are paced per real day", () => {
+  const t0 = new Date(2026, 4, 3, 9, 0).getTime();
+  let s: GameState = fresh();
+  for (let i = 0; i < SOCIAL_PACING.autoWhispersPerDay; i++) {
+    assert.ok(canAutoWhisper(s, t0));
+    s = countSocial(s, "whisper", t0);
+  }
+  assert.ok(!canAutoWhisper(s, t0), "no more whispers on their own today");
+  for (let i = 0; i < SOCIAL_PACING.observedWhispersPerDay; i++) s = countSocial(s, "observed", t0);
+  assert.ok(!canObserve(s, t0), "Observe is capped for the day");
+  assert.ok(canAutoWhisper(s, t0 + 24 * 3600_000) && canObserve(s, t0 + 24 * 3600_000), "a new day resets the counters");
+  s = countSocial(s, "message", t0);
+  assert.ok(!canMessage(s, t0 + 3600_000), "messages are hours apart");
+  assert.ok(canMessage(s, t0 + SOCIAL_PACING.minMessageGapMs + 1));
+  // Sect days don't matter: a conversation 1 hour ago still counts, however many sect days passed.
+  s = { ...s, day: s.day + 30, companionStoryProgress: { linyue: { lastCompletedEpisodeDay: 1, lastCompletedAt: t0, completedEpisodes: [] } } };
+  assert.ok(talkedRecently(s, "linyue", t0 + 3600_000));
+  assert.ok(!talkedRecently(s, "linyue", t0 + SOCIAL_PACING.conversationEveryMs + 1));
+});
+
+test("one waiting slot per companion: old saves trimmed, busy companions skipped", () => {
+  const base = JSON.parse(JSON.stringify(defaultState())) as GameState;
+  const ev = (n: number, a: string, b: string, resolved = false) =>
+    ({ id: `e${n}`, title: `Scene ${n}`, summary: `s${n}`, actorId: a, targetId: b, resolved }) as unknown as SectPulseEvent;
+  // Newest first: e6 and e5 share Lin Yue, so e5 goes; e4, e3 fit; e2 would be a 4th waiting.
+  base.livingEvents = [ev(6, "linyue", "sutang"), ev(5, "linyue", "waner"), ev(4, "qingxue", "shenlian"), ev(3, "ruoxi", "mingyue"), ev(2, "yunxi", "huaqian"), ev(1, "a", "b", true)];
+  base.pendingDispatches = [{ id: "d1" }, { id: "d2" }, { id: "d3" }] as unknown as GameState["pendingDispatches"];
+  const s = normalizeState(base);
+  assert.deepEqual(s.livingEvents.filter((e) => !e.resolved).map((e) => e.id), ["e6", "e4", "e3"]);
+  assert.equal(s.livingEvents.filter((e) => e.resolved).length, 1, "answered scenes stay in the history");
+  assert.deepEqual(s.pendingDispatches.map((d) => d.id), ["d2", "d3"]);
+  // A companion already in a waiting scene never appears in a new one.
+  const ids = ["linyue", "sutang", "waner", "qingxue"];
+  const comps = fresh().companions.map((c) => (ids.includes(c.id) ? { ...c, recruited: true, affection: 60, trust: 50 } : { ...c, recruited: false, staysInDomain: false }));
+  const waiting = [ev(9, "linyue", "sutang")];
+  for (let i = 0; i < 20; i++) {
+    const e = generateSectPulseEvent(comps, 3, null, 3, [], {}, waiting);
+    if (!e) continue;
+    assert.ok(!["linyue", "sutang"].includes(e.actorId) && !["linyue", "sutang"].includes(e.targetId), `busy companion in "${e.title}"`);
+  }
 });
 
 // ----------------------------------------------------------------------------- re-forging

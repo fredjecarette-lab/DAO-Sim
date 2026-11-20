@@ -8,11 +8,17 @@
 //   gear/recipe/<recipeId>.svg       a specific piece (e.g. legendary_<zoneId>)
 //   items/<kind>/<key>.svg           resource, pill, scroll, dish, tool, crop, pet
 
-const FILES = import.meta.glob("../art/gemini/**/*.{svg,webp,png,jpg}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>;
+// Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
+let FILES: Record<string, string> = {};
+try {
+  FILES = import.meta.glob("../art/gemini/**/*.{svg,webp,png,jpg}", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }) as Record<string, string>;
+} catch {
+  FILES = {};
+}
 
 const BY_KEY = new Map<string, string>();
 for (const [path, url] of Object.entries(FILES)) {

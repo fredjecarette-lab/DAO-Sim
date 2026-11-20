@@ -99,6 +99,36 @@ export interface TalkStage {
  * Three stages: opening → deepening → turning point. Later talks can require flags set
  * by earlier choices, main-story chapters, or bond-quest stages.
  */
+/**
+ * An everyday moment: a short, one-beat scene with a companion, written in their own voice.
+ * Plays on days with no new authored talk; each is seen once.
+ */
+export interface CompanionMoment {
+  /** `${companionId}_m01` … */
+  id: string;
+  /** Unlocks at this affection (0 / 35 / 60 tiers). */
+  minAffection?: number;
+  /** Optional: only from this main-story chapter. */
+  minChapter?: number;
+  /** Short title, e.g. "Rain on the Herb Terrace" (max ~40 chars). */
+  title: string;
+  /** 2–4 sentences: where you find them and what they say. *Actions* in asterisks. */
+  scene: string;
+  /** Exactly three replies, one per tone. */
+  options: {
+    tone: "noble" | "charm" | "villain" | "intimate";
+    /** What you choose (max ~60 chars). */
+    label: string;
+    /** What you say, as spoken. */
+    prompt: string;
+    /** Their answer, in their voice (1–3 sentences). */
+    reply: string;
+    /** Their private thought afterwards (one line). */
+    thought: string;
+    deltas?: { affection?: number; trust?: number; awe?: number };
+  }[];
+}
+
 export interface CompanionTalk {
   id: string;
   title: string;

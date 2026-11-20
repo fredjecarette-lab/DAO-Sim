@@ -22,6 +22,9 @@ import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
+import { pickFresh, remember } from "./game/freshPick";
+import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial } from "./game/socialClock";
+import { encounterFits } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
@@ -470,21 +473,23 @@ export default function App() {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
         const unresolved = prev.livingEvents.filter((e) => !e.resolved).length;
-        if (unresolved > 0) return prev;
+        if (unresolved >= SOCIAL_PACING.maxWaitingWhispers) return prev;
         const now = Date.now();
-        if (prev.lastPulseAt && now - prev.lastPulseAt < 240_000) return prev;
-        if (Math.random() > 0.4) return prev;
+        // A couple of court whispers per real day, a few hours apart (see socialClock).
+        if (!canAutoWhisper(prev, now)) return prev;
+        if (prev.lastPulseAt && now - prev.lastPulseAt < 3 * 3600_000) return prev;
         const ev = generateSectPulseEvent(
           prev.companions,
           prev.day,
           prev.favoriteCompanionId,
           prev.storyChapterIndex + 1,
           prev.storyFlags,
-          prev.sceneLog
+          prev.sceneLog,
+          prev.livingEvents
         );
         if (!ev) return prev;
         return {
-          ...prev,
+          ...countSocial(prev, "whisper", now),
           lastPulseAt: now,
           livingEvents: [ev, ...prev.livingEvents].slice(0, 10),
         };
@@ -498,10 +503,10 @@ export default function App() {
     const id = window.setInterval(() => {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
-        if ((prev.unreadCompanionIds?.length ?? 0) >= 2) return prev;
+        // One unread per companion (the generator skips anyone who already has one).
         const now = Date.now();
-        if (prev.lastReachOutAt && now - prev.lastReachOutAt < 240_000) return prev;
-        if (Math.random() > 0.55) return prev;
+        // A few messages per real day, hours apart (see socialClock).
+        if (!canMessage(prev, now)) return prev;
         const reach = generateProactiveReachOut(prev);
         if (!reach) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
@@ -516,7 +521,7 @@ export default function App() {
         };
         sound.message();
         return {
-          ...prev,
+          ...countSocial(prev, "message", now),
           lastReachOutAt: now,
           unreadCompanionIds: [
             reach.companionId,
@@ -545,11 +550,13 @@ export default function App() {
     const id = window.setInterval(() => {
       setGame((prev) => {
         if (!prev.protagonist.customized) return prev;
-        if ((prev.pendingDispatches?.length ?? 0) >= 1) return prev;
+        // One waiting at a time, a couple a day (see socialClock).
+        if ((prev.pendingDispatches?.length ?? 0) >= SOCIAL_PACING.maxWaitingRumors) return prev;
+        if (!canRumor(prev)) return prev;
         const ev = pickEligibleDispatch(prev);
         if (!ev) return prev;
         return {
-          ...prev,
+          ...countSocial(prev, "rumor"),
           pendingDispatches: [...(prev.pendingDispatches ?? []), ev],
         };
       });
@@ -980,7 +987,7 @@ export default function App() {
             `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+2 Dao Insight).`
           ),
         };
-        if ((nextState.pendingDispatches?.length ?? 0) < 3) {
+        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
           const ev = pickEligibleDispatch(nextState);
           if (ev) {
             nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
@@ -1032,8 +1039,10 @@ export default function App() {
   const handleSeekFate = () => {
     if (game.activeEvent) return;
     setFateError(null);
-    const chosen = ENCOUNTERS[Math.floor(Math.random() * ENCOUNTERS.length)];
-    setGame((prev) => ({ ...prev, activeEvent: chosen }));
+    // Something you haven't seen lately, and nothing that no longer fits the story.
+    const pool = ENCOUNTERS.filter((e) => encounterFits(e, game));
+    const chosen = pickFresh(pool, (e) => `fate:${e.title}`, game.recentEventIds, 12) ?? ENCOUNTERS[0];
+    setGame((prev) => ({ ...prev, activeEvent: chosen, recentEventIds: remember(prev.recentEventIds, `fate:${chosen.title}`) }));
   };
 
   const handleWeaveDynamicFate = async () => {
@@ -1937,7 +1946,7 @@ export default function App() {
         ),
       };
 
-      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < 3) {
+      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
@@ -2298,7 +2307,9 @@ export default function App() {
         isCurtainTurn ? "tryst" : occasion,
         option.prompt,
         alignment.type,
-        game.favoriteCompanionId
+        game.favoriteCompanionId,
+        (game.gathering?.turns ?? []).flatMap((t) => t.beats.map((b) => b.text)),
+        game.gathering?.turns.length ?? 0
       );
       sound.message();
       setGame((prev) => {

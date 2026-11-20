@@ -1215,6 +1215,8 @@ export interface GameState {
   pairArcs?: Record<string, PairArcProgress>;
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
+  /** Living Together progress per companion (see src/game/livingTogether.ts). */
+  living?: Record<string, import("../game/livingTogether").LivingProgress>;
   /** Real-day counters for court whispers and companion messages (see src/game/socialClock.ts). */
   socialDay?: { date: string; whispers: number; observed: number; messages: number; rumors?: number; lastMessageAt?: number };
   /** Recently seen random events (Seek Fate, Spirit Walk…), so they don't come back too soon. */

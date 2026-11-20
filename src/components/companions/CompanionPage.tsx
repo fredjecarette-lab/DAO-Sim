@@ -37,6 +37,9 @@ import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
+import { LivingPanel } from "./LivingPanel";
+import type { HangoutId } from "../../types/companionStory";
+import type { ClosenessKind } from "../../game/livingTogether";
 import { dateKey } from "../../game/socialClock";
 import { Prose } from "../journal/FateLedger";
 import {
@@ -105,6 +108,8 @@ export interface CompanionPageProps {
   /** Make amends with a strained companion (always possible). */
   onMendBond?: (companionId: string, optionIndex: number) => void;
   onFundVenture?: (companionId: string) => void;
+  onSpendTime?: (companionId: string, activity: HangoutId, optionIndex: number) => void;
+  onCloseness?: (companionId: string, kind: ClosenessKind, optionIndex: number) => void;
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
@@ -403,33 +408,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             </Button>
           </div>
 
-          {c.gender === "female" && (
-            <div className="mt-3 border-t border-[color:var(--hairline)] pt-3">
-              <div className="grid grid-cols-2 gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={!court.kissUnlocked}
-                  title={court.intimacyGateReason}
-                  onClick={() => p.onKissCompanion(c.id)}
-                  icon={<Heart className="h-4 w-4 text-vermilion" />}
-                >
-                  {court.kissUnlocked ? "Kiss Her" : "Kiss (5♥ & Ch. II)"}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={!court.trystUnlocked}
-                  title={court.intimacyGateReason}
-                  onClick={() => p.onFadeToBlackTryst(c.id)}
-                  icon={<Moon className="h-4 w-4 text-[#593b8b]" />}
-                >
-                  {court.trystUnlocked ? "Tryst" : "Tryst (7♥ & Ch. III)"}
-                </Button>
-              </div>
-              <p className="mt-2 text-[11.5px] leading-relaxed text-ink-3">{court.intimacyGateReason}</p>
-            </div>
-          )}
 
           {c.staysInDomain && domainOpen && (
             <Button
@@ -910,6 +888,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       </Panel>
 
       {c.strained && p.onMendBond && <MendBanner c={c} day={gameState.day} onMend={(i) => p.onMendBond?.(c.id, i)} />}
+
+      {p.onSpendTime && p.onCloseness && (
+        <LivingPanel c={c} game={gameState} onSpendTime={p.onSpendTime} onCloseness={p.onCloseness} />
+      )}
 
       <RibbonTabs<CompanionPageTab>
         tabs={tabs}

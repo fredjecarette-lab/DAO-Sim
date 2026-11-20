@@ -23,6 +23,7 @@ import { CompanionsView, CompSubTab, RosterFilter } from "./components/Companion
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
+import { queueReactions, shareCloseness, spendTime } from "./game/livingTogether";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canRumor, countSocial } from "./game/socialClock";
 import { encounterFits } from "./data/guidedDialogue";
 import { fundVenture } from "./game/patronage";
@@ -91,8 +92,15 @@ export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
   // Authored conversations load in the background; re-render once they're in.
   const [, setTalksReady] = useState(false);
+  // Away two real days or more: the closest companions say welcome back (once content has loaded).
+  const awayOnLoadMs = useRef(Date.now() - (game.lastTickAt ?? Date.now()));
   useEffect(() => {
-    loadCompanionTalks().then(() => setTalksReady(true)).catch(() => undefined);
+    loadCompanionTalks()
+      .then(() => {
+        setTalksReady(true);
+        if (awayOnLoadMs.current >= 2 * 86_400_000) setGame((prev) => queueReactions(prev, "welcomeBack"));
+      })
+      .catch(() => undefined);
   }, []);
   // Action handlers that only touch the game state live in src/hooks/.
   const {
@@ -994,14 +1002,18 @@ export default function App() {
           }
         }
         // Phase 8: dantian reserve pours in, Golden Core grade, heart demon, Dao Heart.
-        return afterBreakthroughSuccess(nextState, { targetRealm: nextRealmIdx, clean: cleanTrib, heart: perf.heart ?? null });
+        // The people closest to you notice (Living Together reactions).
+        return queueReactions(
+          afterBreakthroughSuccess(nextState, { targetRealm: nextRealmIdx, clean: cleanTrib, heart: perf.heart ?? null }),
+          "breakthrough"
+        );
       });
     } else {
       sound.backlash();
       setGame((prev) => {
         const nextDay = prev.day + 1;
         return {
-          ...afterBreakthroughFailure(prev, perf.heart ?? null),
+          ...queueReactions(afterBreakthroughFailure(prev, perf.heart ?? null), "breakthroughFailed"),
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(
@@ -3851,6 +3863,8 @@ export default function App() {
             onAutoEquipCompanion={handleAutoEquipCompanion}
             onMendBond={(id, i) => setGame((prev) => mendBond(prev, id, i))}
             onFundVenture={(id) => setGame((prev) => fundVenture(prev, id))}
+            onSpendTime={(id, activity, i) => setGame((prev) => spendTime(prev, id, activity, i))}
+            onCloseness={(id, kind, i) => setGame((prev) => shareCloseness(prev, id, kind, i))}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
             onTriggerMilestone={handleTriggerMilestone}

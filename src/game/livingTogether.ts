@@ -1,0 +1,189 @@
+// Living Together (docs/LIVING_TOGETHER.md): spending the day with a companion, closeness that
+// grows (first kiss / first night for the women, a sworn-brother oath for the men), and companions
+// reacting to big moments in your life. Content lives in src/data/companions/living*.ts.
+
+import type { ChatMessage, Companion, GameState } from "../types/game";
+import type { CloseScene, HangoutId, HangoutScene, ReactionEvent, SceneOption, Vignette } from "../types/companionStory";
+import { COMPANION_LIVING } from "../data/companions";
+import { getCompanionCourtingProfile } from "../data/gameData";
+import { dateKey } from "./socialClock";
+
+export const HANGOUTS: { id: HangoutId; name: string; glyph: string; blurb: string }[] = [
+  { id: "tea", name: "Tea on the terrace", glyph: "茶", blurb: "Quiet talk and confidences" },
+  { id: "spar", name: "Sparring in the arena", glyph: "武", blurb: "Playful, competitive, physical" },
+  { id: "herbwalk", name: "An herb walk on the ridge", glyph: "草", blurb: "Wandering and small discoveries" },
+  { id: "cooking", name: "Cooking together", glyph: "膳", blurb: "Domestic, funny, messy" },
+  { id: "stargazing", name: "Stargazing from the roof", glyph: "星", blurb: "Night, wonder, closeness" },
+  { id: "market", name: "The valley market", glyph: "市", blurb: "Errands, haggling, people" },
+];
+
+export const FEELING_LABEL = { loves: "Loves this", likes: "Enjoys this", dislikes: "Not their favourite" } as const;
+
+export interface LivingProgress {
+  /** Real day of the last activity together. */
+  hangoutDate?: string;
+  /** Activities tried (so their page remembers what they love). */
+  tried?: HangoutId[];
+  firstKiss?: boolean;
+  firstNight?: boolean;
+  firstOath?: boolean;
+  kissDate?: string;
+  nightDate?: string;
+  drinkDate?: string;
+  /** How many vignettes of each kind were played (they rotate). */
+  kisses?: number;
+  nights?: number;
+  drinks?: number;
+}
+
+export type ClosenessKind = "kiss" | "night" | "oath";
+
+export function livingPack(id: string) {
+  return COMPANION_LIVING[id];
+}
+
+export function livingProgress(state: GameState, id: string): LivingProgress {
+  return state.living?.[id] ?? {};
+}
+
+const withProgress = (state: GameState, id: string, patch: Partial<LivingProgress>): GameState => ({
+  ...state,
+  living: { ...(state.living ?? {}), [id]: { ...livingProgress(state, id), ...patch } },
+});
+
+const clamp = (v: number) => Math.max(0, Math.min(100, v));
+
+function applyDeltas(state: GameState, id: string, d: SceneOption["deltas"] | undefined): GameState {
+  if (!d) return state;
+  return {
+    ...state,
+    companions: state.companions.map((c) =>
+      c.id === id
+        ? { ...c, affection: clamp(c.affection + (d.affection ?? 0)), trust: clamp(c.trust + (d.trust ?? 0)), awe: clamp(c.awe + (d.awe ?? 0)) }
+        : c
+    ),
+  };
+}
+
+function remember(state: GameState, id: string, text: string, thought: string, now: number, extra?: Partial<ChatMessage>): GameState {
+  const msg: ChatMessage = { id: `living_${now}`, role: "companion", text, innerThought: thought, timestamp: now, ...extra };
+  return {
+    ...state,
+    chatHistory: { ...state.chatHistory, [id]: [...(state.chatHistory?.[id] ?? []), msg].slice(-60) },
+  };
+}
+
+const logLine = (state: GameState, text: string) => [`Day ${state.day}: ${text}`, ...state.log].slice(0, 30);
+
+// ---------------------------------------------------------------------------- spending the day
+
+/** Who you can spend time with: they've joined (or rule an allied court and like you). */
+export function canSpendTime(c: Companion): boolean {
+  return Boolean(livingPack(c.id)) && (c.recruited || (Boolean(c.staysInDomain) && c.affection >= 30)) && !c.strained;
+}
+
+export function hangoutToday(state: GameState, id: string, now = Date.now()): boolean {
+  return livingProgress(state, id).hangoutDate === dateKey(now);
+}
+
+export function hangoutScene(id: string, activity: HangoutId): HangoutScene | undefined {
+  return livingPack(id)?.hangouts.find((h) => h.activity === activity);
+}
+
+/** Spend today's activity with them; the reply you chose decides how it goes. */
+export function spendTime(state: GameState, id: string, activity: HangoutId, optionIndex: number, now = Date.now()): GameState {
+  const c = state.companions.find((x) => x.id === id);
+  const h = hangoutScene(id, activity);
+  if (!c || !h || !canSpendTime(c) || hangoutToday(state, id, now)) return state;
+  const o = h.options[optionIndex] ?? h.options[0];
+  const tried = [...new Set([...(livingProgress(state, id).tried ?? []), activity])];
+  let next = withProgress(state, id, { hangoutDate: dateKey(now), tried });
+  next = applyDeltas(next, id, o.deltas);
+  next = remember(next, id, `${h.scene}\n\n${o.reply}`, o.thought, now);
+  return { ...next, log: logLine(state, `${h.title}, with ${c.name}.`) };
+}
+
+// ---------------------------------------------------------------------------- closeness
+
+/** What closeness looks like with them right now (null if not yet). */
+export function closenessKinds(state: GameState, c: Companion): ClosenessKind[] {
+  const pack = livingPack(c.id);
+  if (!pack || !c.recruited || c.strained) return [];
+  if (c.gender === "male") return pack.firstOath && c.affection >= 50 && c.trust >= 40 ? ["oath"] : [];
+  const court = getCompanionCourtingProfile(c, state);
+  const out: ClosenessKind[] = [];
+  if (pack.firstKiss && court.kissUnlocked) out.push("kiss");
+  if (pack.firstNight && court.trystUnlocked && livingProgress(state, c.id).firstKiss) out.push("night");
+  return out;
+}
+
+const DATE_FIELD = { kiss: "kissDate", night: "nightDate", oath: "drinkDate" } as const;
+const FIRST_FIELD = { kiss: "firstKiss", night: "firstNight", oath: "firstOath" } as const;
+const COUNT_FIELD = { kiss: "kisses", night: "nights", oath: "drinks" } as const;
+
+export function closenessUsedToday(state: GameState, id: string, kind: ClosenessKind, now = Date.now()): boolean {
+  return livingProgress(state, id)[DATE_FIELD[kind]] === dateKey(now);
+}
+
+/** The first time: a turning-point scene with choices. After that: a short vignette (rotating). */
+export function closenessContent(
+  state: GameState,
+  id: string,
+  kind: ClosenessKind
+): { first: true; scene: CloseScene } | { first: false; vignette: Vignette } | null {
+  const pack = livingPack(id);
+  if (!pack) return null;
+  const p = livingProgress(state, id);
+  const firstScene = kind === "kiss" ? pack.firstKiss : kind === "night" ? pack.firstNight : pack.firstOath;
+  if (!p[FIRST_FIELD[kind]]) return firstScene ? { first: true, scene: firstScene } : null;
+  const pool = (kind === "kiss" ? pack.kisses : kind === "night" ? pack.nights : pack.drinks) ?? [];
+  if (pool.length === 0) return null;
+  return { first: false, vignette: pool[(p[COUNT_FIELD[kind]] ?? 0) % pool.length] };
+}
+
+export function shareCloseness(state: GameState, id: string, kind: ClosenessKind, optionIndex = 0, now = Date.now()): GameState {
+  const c = state.companions.find((x) => x.id === id);
+  const content = closenessContent(state, id, kind);
+  if (!c || !content || !closenessKinds(state, c).includes(kind) || closenessUsedToday(state, id, kind, now)) return state;
+  const p = livingProgress(state, id);
+  let next = withProgress(state, id, {
+    [DATE_FIELD[kind]]: dateKey(now),
+    [FIRST_FIELD[kind]]: true,
+    ...(content.first ? {} : { [COUNT_FIELD[kind]]: (p[COUNT_FIELD[kind]] ?? 0) + 1 }),
+  });
+  if (content.first) {
+    const o = content.scene.options[optionIndex] ?? content.scene.options[0];
+    next = applyDeltas(next, id, { affection: (o.deltas?.affection ?? 0) + 3, trust: (o.deltas?.trust ?? 0) + 2, awe: o.deltas?.awe });
+    next = remember(next, id, `${content.scene.scene}\n\n${o.reply}`, o.thought, now, { isFadeToBlack: kind === "night" });
+  } else {
+    next = applyDeltas(next, id, { affection: 1, trust: 1 });
+    next = remember(next, id, content.vignette.text, content.vignette.thought, now, { isFadeToBlack: kind === "night" });
+  }
+  if (kind === "kiss") next = { ...next, companions: next.companions.map((x) => (x.id === id ? { ...x, kissCount: (x.kissCount ?? 0) + 1 } : x)) };
+  const title = content.first ? content.scene.title : content.vignette.title;
+  return { ...next, log: logLine(state, `${title} (${c.name}).`) };
+}
+
+// ---------------------------------------------------------------------------- reactions
+
+/**
+ * After a big moment, the closest few companions send a short message in their own voice.
+ * One unread per companion (nothing stacks); only people who have joined.
+ */
+export function queueReactions(state: GameState, event: ReactionEvent, now = Date.now(), howMany = 3): GameState {
+  const unread = new Set(state.unreadCompanionIds ?? []);
+  const who = state.companions
+    .filter((c) => c.recruited && !c.strained && !unread.has(c.id) && livingPack(c.id)?.reactions?.[event])
+    .sort((a, b) => b.affection - a.affection)
+    .slice(0, howMany);
+  if (who.length === 0) return state;
+  let next = state;
+  who.forEach((c, i) => {
+    const r = livingPack(c.id)!.reactions[event];
+    next = remember(next, c.id, r.text, r.thought, now + i, { isProactive: true });
+  });
+  return {
+    ...next,
+    unreadCompanionIds: [...who.map((c) => c.id), ...(state.unreadCompanionIds ?? [])],
+  };
+}

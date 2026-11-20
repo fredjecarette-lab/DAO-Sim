@@ -4,7 +4,7 @@
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
 import type { CloseScene, HangoutId, HangoutScene, ReactionEvent, SceneOption, Vignette } from "../types/companionStory";
-import { COMPANION_LIVING } from "../data/companions";
+import { COMPANION_LIVING, getCompanionPack } from "../data/companions";
 import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
 
@@ -105,6 +105,13 @@ export function spendTime(state: GameState, id: string, activity: HangoutId, opt
 
 // ---------------------------------------------------------------------------- closeness
 
+/** Has her bond story reached this milestone (the canonical first kiss / first intimate scene)? */
+export function milestoneDone(c: Companion, kind: "kiss" | "intimate"): boolean {
+  const ms = getCompanionPack(c.id)?.milestones ?? [];
+  const m = ms.find((x) => x.kind === kind);
+  return !m || Boolean(c.completedMilestones?.includes(m.id));
+}
+
 /** What closeness looks like with them right now (null if not yet). */
 export function closenessKinds(state: GameState, c: Companion): ClosenessKind[] {
   const pack = livingPack(c.id);
@@ -112,8 +119,10 @@ export function closenessKinds(state: GameState, c: Companion): ClosenessKind[] 
   if (c.gender === "male") return pack.firstOath && c.affection >= 50 && c.trust >= 40 ? ["oath"] : [];
   const court = getCompanionCourtingProfile(c, state);
   const out: ClosenessKind[] = [];
-  if (pack.firstKiss && court.kissUnlocked) out.push("kiss");
-  if (pack.firstNight && court.trystUnlocked && livingProgress(state, c.id).firstKiss) out.push("night");
+  // Her bond story owns the real firsts (the kiss and intimate milestones); these scenes are what
+  // comes after, so they open once the matching milestone has happened.
+  if (pack.firstKiss && court.kissUnlocked && milestoneDone(c, "kiss")) out.push("kiss");
+  if (pack.firstNight && court.trystUnlocked && milestoneDone(c, "intimate") && livingProgress(state, c.id).firstKiss) out.push("night");
   return out;
 }
 

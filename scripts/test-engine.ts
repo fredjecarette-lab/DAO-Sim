@@ -323,7 +323,7 @@ test("living together: one activity a day, first kiss then vignettes, reactions 
   try {
     const t0 = new Date(2026, 5, 1, 10).getTime();
     let s: GameState = { ...fresh(), storyChapterIndex: 4, companionQuests: { linyue: 4 } };
-    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80, trust: 70, completedMilestones: ["1", "2", "3"] } : c)) };
+    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80, trust: 70, completedMilestones: ["linyue_m1", "linyue_m2", "linyue_m3", "linyue_m4"] } : c)) };
     const aff = () => s.companions.find((c) => c.id === "linyue")!.affection;
     const a0 = aff();
     s = spendTime(s, "linyue", "tea", 1, t0);

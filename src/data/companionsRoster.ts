@@ -2518,9 +2518,14 @@ export function buildLocalGatheringTurn(
       : "neutral";
     const s0 = seed + idx * 13 + c.id.length;
     // Their own situation first, then the general pool, and only then (a long evening) a repeat.
+    // Any other unused line that suits them before repeating anything.
+    const others = male
+      ? []
+      : (["neutral", "likes", "first"] as LineCase[]).flatMap((k) => pools[k] ?? []);
     const text =
       pickLine(pools[lineCase], used, vars, s0, false) ??
       (male ? null : pickLine(pools.neutral, used, vars, s0, false)) ??
+      pickLine(others, used, vars, s0, false) ??
       pickLine(pools[lineCase] ?? pools.neutral, used, vars, s0) ??
       `*${c.name} raises a cup to you.*`;
     const thoughtPools = GATHERING_THOUGHTS[occ];

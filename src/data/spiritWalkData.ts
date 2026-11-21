@@ -33,7 +33,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         speakerId: "linyue",
         text: recruited
           ? "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm. When she sees you come through the mist her shoulders loosen. “I keep thinking someone is following me,” she admits. “Then you appear, and I stop thinking it.”"
-          : "A slender girl in pale green linen shelters beneath an old pine, clutching a healer's satchel and glancing back down the mountain road as if something might be coming up it. Fate Sight shows her thread: pale gold, with a small black knot near the end.",
+          : "A slender girl in pale green linen shelters beneath an old pine, clutching a healer's satchel and glancing back down the mountain road as if something might be coming up it. Fate Sight shows her thread: a soft red, tied to someone far away, with a small black knot near the end.",
         choices: [
           {
             label: "Share your gourd of spirit tea and walk together",

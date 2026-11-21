@@ -220,7 +220,7 @@ const BASE_CITIES: CityDef[] = [
     travelSec: 22,
     minGateLevel: 2,
     accentColor: "#9e2433",
-    desc: "An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom they expelled and then kept buying from.",
+    desc: "An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom the Bamboo Sanctuary expelled and the valley never stopped buying from.",
     exclusiveRecipeId: "cinnabar_pill_censer",
     exclusiveRecipeCost: 260,
     exclusiveTechniqueId: "vermilion_cauldron_sutra",

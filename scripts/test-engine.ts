@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
-import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
@@ -471,6 +471,14 @@ async function costarTests() {
     for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);
   });
 }
+
+test("each chapter recalls every outcome of the last chapter's decisive choice", () => {
+  MAIN_STORY_CHAPTERS.forEach((ch, ci) => {
+    if (ci === MAIN_STORY_CHAPTERS.length - 1) return;
+    const last = [...ch.beats].reverse().find((b) => b.choices?.length)!;
+    for (const c of last.choices!) assert.ok(CHAPTER_RECALLS[ci + 2]?.[c.setFlag!], `chapter ${ci + 2} has no recall for ${c.setFlag}`);
+  });
+});
 
 test("older saves get a flag for every milestone already reached", () => {
   const s0 = defaultState();

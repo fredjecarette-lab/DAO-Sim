@@ -72,7 +72,7 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
       title: "Brew a Pill or Forge Your First Weapon",
       storyHint: "“Your first life carried a sword the Heavens feared. Start with a cauldron and an anvil.”",
       whyItMatters:
-        "Pills heal you in battle and raise Companion Affection. Forged Weapons & Armor permanently raise your Combat Power.",
+        "Pills heal you in battle and raise Companion Affection. Forged Weapons & Armour permanently raise your Combat Power.",
       actionLabel: "Visit Artifact Forge",
       sceneUrl: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
       done:

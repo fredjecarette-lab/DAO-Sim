@@ -39,7 +39,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll IV",
     title: "Bind Spirit Gear & Follow the Dao Path",
-    desc: "Equip forged weapons, armor, and treasures in Character › Hero (everything you own is in the Bag). Your Main Story, daily Mandates, Bestiary and Lore live in the Dao Journal—the scroll button in the top bar.",
+    desc: "Equip forged weapons, armour and treasures in Character › Hero (everything you own is in the Bag). Your Main Story, daily Mandates, Bestiary and Lore live in the Dao Journal—the scroll button in the top bar.",
     sceneUrl: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
     icon: Castle,
     tone: "text-jade",

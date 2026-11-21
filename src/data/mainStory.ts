@@ -1453,7 +1453,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 18,
             setFlag: "xing_lan_harvested",
             outcomeText:
-              "'Take it,' she says. “All of it.” You do. Heaven's favourite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
+              "“Take it,” she says. “All of it.” You do. Heaven's favourite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
           },
           {
             label: "[Fated Villain] Propose a partnership: two readers, one Script",
@@ -1858,3 +1858,107 @@ export const MAIN_STORY_FLAG_META: Record<string, { label: string; desc: string 
   ending_script_devoured: { label: "Ending: The New Dao", desc: "You devoured the Script and became the Dao." },
   ending_pen_kept: { label: "Ending: The Hidden Author", desc: "You kept the pen, and every story now ends well for you." },
 };
+
+/**
+ * The main story remembers (Session 6). At the start of each chapter, one line recalls how the last
+ * chapter's decisive choice turned out, keyed by that choice's flag. Shown in the Dao Path on the
+ * chapter's first beat. Each line reads true whatever else the player chose.
+ */
+export const CHAPTER_RECALLS: Record<number, Record<string, string>> = {
+  2: {
+    lin_yue_sheltered:
+      "Lin Yue has stopped flinching at footsteps on the stair. The evening the Script set for her death came and went while she was grinding herbs in your kitchen, and she never knew.",
+    lin_yue_anchor_held:
+      "There is a lamp in the quiet room beside the vein every night now. Lin Yue tends it, and her brother's luck, tethered to your courtyard, tugs at the edge of your Fate Sight whenever he draws his sword.",
+    lin_yue_rescued_by_villain:
+      "The valley still tells the story of the 'demon' who saved Lin Feng's sister, and every telling makes you a little kinder. Lin Yue tells it best. The Script, which wrote her evening very differently, has gone quiet about her for now.",
+  },
+  3: {
+    lin_feng_released:
+      "Azure Mist's lotus springs still run clear where Lin Feng's luck fell on them, and the ring on his finger has not said a word since. The Script has noticed the gap where its first hero stood, and it is already writing the next.",
+    lin_feng_harvested:
+      "The first Son of Destiny's fortune still hums in your meridians like a second pulse. Below Azure Mist an ordinary young man is learning to live with an empty ring, and the Script has smeared his name and moved on.",
+    lin_feng_exploited:
+      "Lin Yue walks in her brother's luck now: the sick she tends recover a little faster than they should. Lin Feng is climbing again, grateful and hungry, and you have marked his thread for a later season.",
+  },
+  4: {
+    chu_tianming_released:
+      "Every lotus in the Gorge bloomed at once the day you let Chu Tianming's charm go, and the springs still smell faintly of peach. He has gone to court someone the slow way, and for once the Script has nothing to say about it.",
+    chu_tianming_harvested:
+      "The peach-blossom fortune you inhaled in the Gorge has not quite settled: envoys lose their place mid-sentence when you smile, and you have learned to smile carefully. Chu Tianming sings for his supper in border taverns, and is sometimes refused.",
+    chu_tianming_exploited:
+      "The first of Chu Tianming's lucky finds arrived this month: a sealed manual from a sect that once laughed at Cloudpeak, wrapped in a grateful letter. He has no idea whose doorstep his luck keeps tripping over.",
+  },
+  5: {
+    fang_yi_released:
+      "Fang Yi weighs silk for the guilds now, honestly, with his debts paid and his heavenly eye shut. The Metropolis has already forgotten the trash young master's great revenge, because it never happened.",
+    fang_yi_harvested:
+      "Since the Metropolis you can tell a forgery across a room; the appraiser's luck sits behind your eyes like a jeweller's loupe. Fang Yi has gone home to be the Fang clan's third son again.",
+    fang_yi_exploited:
+      "Fang Yi's appraisals arrive every week in a trembling hand, every forgery in the Metropolis marked in red. He thinks you saved him. In a sense you did; you simply kept the receipt.",
+  },
+  6: {
+    correction_shielded:
+      "Your Golden Core formed around the scar the Correction left, and it aches before storms. Everyone who stood behind you that day remembers it, and so, you suspect, does the sky.",
+    correction_devoured:
+      "The word sealed in your black-gold core turns over in the night, in a script only Heaven and you can read. The sky has not tried another Correction since. It is thinking.",
+    correction_inverted:
+      "Somewhere in Heaven's ledger a betrayal at Cloudpeak is entered in good faith, and it never happened. The one the sky chose for it has not left your side since, and Heaven is still waiting for a knife that will never come.",
+  },
+  7: {
+    qin_haoran_released:
+      "Frostveil's destined consort went home engaged to no one, and the wedding the Script wrote for this spring will not take place. The lake has frozen smooth again over the place where his story ended.",
+    qin_haoran_harvested:
+      "A destined consort's luck still lies cold along your meridians, like frost that will not melt. Qin Haoran guards a border fort now, ordinary and dry, and the Script has crossed out his wedding.",
+    qin_haoran_exploited:
+      "Qin Haoran writes every month to ask where you would like his destiny pointed next. Frostveil's court calls you the most gracious man alive; the life-debt in his letters says otherwise, very politely.",
+  },
+  8: {
+    duan_lie_released:
+      "Duan Lie wrote to ask what grows in stony ground. His ten thousand remembered battles are at rest, and the Wastes are quieter than they have been in a generation.",
+    duan_lie_harvested:
+      "Sometimes, on the edge of sleep, you remember a battle you never fought: the war-god's victories, still settling in your soul. Duan Lie has gone home mortal and empty, and his twelve banners have scattered.",
+    duan_lie_exploited:
+      "Duan Lie drills a war-god's army in your name now, against the sky that used him. He thinks the war was his idea. You have not corrected him.",
+  },
+  9: {
+    ye_xuan_released:
+      "Ye Xuan eats at the Empress's table now, a young man with his mother's eyes and no destiny at all. The Velvet Abyss has one ruler again, and a guest it will not forget.",
+    ye_xuan_harvested:
+      "The Abyss still bows when your name is spoken, to the guest who walked out of the eclipse carrying a bloodline Heaven spent nineteen years growing. The hidden emperor is only a foundling again.",
+    ye_xuan_exploited:
+      "The Velvet Abyss has two thrones and one master, and both crowned heads write to you before they write to each other. Ye Xuan wears his prince's crown carefully, as if it might be taken back.",
+  },
+  10: {
+    cang_released:
+      "Your first disciple died very old, an hour after you broke his bargain, holding your sleeve. You have told no one what he said in that hour. The Tribunal's stair stands open to anyone who climbs.",
+    cang_devoured:
+      "Ten thousand years of stolen time sit heavy in your soul, and every clock in the Tribunal stopped at the hour Cang crumbled. Heaven has lost the hand that ruled the Upper Realm for it.",
+    cang_kept:
+      "The Upper Tribunal still sits and still judges, and does not know whose verdicts it reads aloud. Cang knows. He signs each one with a hand that has stopped shaking.",
+  },
+  11: {
+    xing_lan_unbound:
+      "Xing Lan has found her first grey hair and shown it to everyone. Heaven's favourite daughter is five hundred years old and, for the first time, getting older, and she has never been happier about anything.",
+    xing_lan_harvested:
+      "The brightest fortune the Script ever wrote burns in you now, and Xing Lan, free and sharp-tongued, has taken to correcting your posture. Heaven has no favourite daughter any more.",
+    xing_lan_allied:
+      "Xing Lan still wears her golden thread and lies to Heaven with it daily on your behalf. She reports that the Script suspects nothing, and that this is the funniest thing she has ever done.",
+  },
+  12: {
+    echoes_released:
+      "Eight young men who were once heroes are scattered across the provinces, free, and none of them knows why spring came early this year. The Script has spent its last heroes. Only the author is left.",
+    echoes_harvested:
+      "Eight heroes' stories are folded into your soul, and some nights you dream their endings. The Script has spent its last heroes. Only the author is left.",
+    echoes_exploited:
+      "Heaven's perfect heroes march ahead of your banner, silent and unwritten. The Script has spent its last heroes on you. Only the author is left.",
+  },
+};
+
+/** The recall line for a chapter (1-based), from the flags the player set, or null. */
+export function chapterRecall(chapterNum: number, flags: string[]): string | null {
+  const lines = CHAPTER_RECALLS[chapterNum];
+  if (!lines) return null;
+  const f = flags.find((x) => lines[x]);
+  return f ? lines[f] : null;
+}

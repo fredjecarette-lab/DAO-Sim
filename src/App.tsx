@@ -1012,8 +1012,11 @@ export default function App() {
       sound.backlash();
       setGame((prev) => {
         const nextDay = prev.day + 1;
+        const failed = queueReactions(afterBreakthroughFailure(prev, perf.heart ?? null), "breakthroughFailed");
         return {
-          ...queueReactions(afterBreakthroughFailure(prev, perf.heart ?? null), "breakthroughFailed"),
+          ...failed,
+          // Remembered by the story: some talks recall the night a breakthrough went wrong.
+          storyFlags: failed.storyFlags.includes("breakthrough_failed") ? failed.storyFlags : [...failed.storyFlags, "breakthrough_failed"],
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(

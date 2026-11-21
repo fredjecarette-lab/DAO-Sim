@@ -38,6 +38,7 @@ import {
   Panel,
   ProgressBar,
   ScrollHeader,
+  ArtSeal,
   Seal,
   Stagger,
   cx,
@@ -156,7 +157,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                   data-tutorial={`vein-skill-${id}`}
                   className="pressable flex min-h-[52px] w-full items-center gap-3 py-2 text-left"
                 >
-                  <Seal glyph={SKILL_DEFS[id].glyph} tone={SKILL_DEFS[id].tone} size={32} />
+                  <ArtSeal category="skills" id={id} glyph={SKILL_DEFS[id].glyph} tone={SKILL_DEFS[id].tone} size={32} />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
                       <span className="truncate text-[13.5px] font-bold text-ink">{SKILL_DEFS[id].name}</span>

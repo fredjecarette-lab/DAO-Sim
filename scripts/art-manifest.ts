@@ -16,6 +16,10 @@ import { RESOURCES, SCROLL_RECIPES } from "../src/data/craftingData";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
 import { SPIRIT_PETS } from "../src/data/skills/milestones";
+import { SKILL_DEFS } from "../src/data/skills/skillDefs";
+import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
+import { ELEMENTS } from "../src/data/cultivation/roots";
+import { TECHNIQUES as ARTS } from "../src/data/gameData";
 import { getNewItemArt, isLegacyItem } from "../src/data/itemIllustrations";
 import type { MonsterDef } from "../src/types/martial";
 
@@ -101,6 +105,11 @@ out("| `items/tool/<id>.svg` | Tools (pickaxes, sickles, hoes…) | square | |")
 out("| `items/crop/<id>.svg` | Crops and herbs | square | |");
 out("| `items/seed/<id>.svg` | Seeds (one per crop key; without one, the crop art is shown smaller) | square | |");
 out("| `items/pet/<id>.svg` | Spirit pets | square | |");
+out("| `skills/<id>.svg` | Life-skill icons (Character › Life, hunting styles) | square | An emblem of the craft (a tool, a gesture, an object), not a portrait. |");
+out("| `techniques/<id>.svg` | Cultivation arts (Character › Arts) | square | An emblem of the art: a scroll, a symbol or an effect in its element’s colour. |");
+out("| `spots/<id>.svg` | Meditation spots (Cultivate, Meditation) | square | A small landscape vignette of the place. |");
+out("| `roots/<element>.svg` | Spirit roots (Cultivate › Path) | square | The element as a living root or seed of energy. |");
+out("| `blessings/<id>.svg` | Dao Rites blessings (shrine) | square | A votive emblem: incense, a talisman, a sacred object. |");
 out();
 out("Square art is shown inside a rounded tile at 34–70 px, so keep the subject centred, with about 8% padding.");
 out();
@@ -114,6 +123,7 @@ out(`1. **Creatures** (${creatureDone}/${creatures.length} done). Each zone's gu
 out(`2. **Zone banners** (${ZONES.filter((z) => present.has(`zones/${z.id}`)).length}/${ZONES.length}).`);
 out(`3. **Legendary artifacts** (${LEGENDARY_RECIPES.filter((r) => present.has(`gear/recipe/${r.id}`)).length}/${LEGENDARY_RECIPES.length}) and the **11 gear slots**.`);
 out("4. **Items** that still show a glyph (marked *glyph* below).");
+out("5. **Icons** (section 8): life skills, cultivation arts, meditation spots, spirit roots and blessings. They show an ink seal until their art exists.");
 out();
 out("### Prompt template");
 out("```");
@@ -207,6 +217,31 @@ section(
   Object.entries(CROPS).map(([key, c]) => ({ key, name: c.name, desc: c.desc, hasArt: ["grass", "lotus", "orchid"].includes(key) }))
 );
 section("Spirit pets", "pet", SPIRIT_PETS.map((p) => ({ key: p.id, name: p.name, desc: p.desc, hasArt: Boolean(getNewItemArt("pet", p.id)) })));
+section(
+  "Seeds (one per crop; without one the crop art is shown smaller)",
+  "seed",
+  Object.entries(CROPS).map(([key, c]) => ({ key, name: `${c.name} seed`, desc: c.desc, hasArt: false }))
+);
+
+// ----------------------------------------------------------------------------- icons
+const iconSection = (title: string, folder: string, rows: { key: string; name: string; desc?: string }[]) => {
+  const done = rows.filter((r) => present.has(`${folder}/${r.key}`)).length;
+  out(`### ${title} (${done}/${rows.length})`);
+  for (const r of rows) {
+    const k = `${folder}/${r.key}`;
+    out(`- ${present.has(k) ? "✅" : "⬜"} \`${k}\` — **${r.name}**${r.desc ? `: ${firstSentences(r.desc, 1)}` : ""}`);
+  }
+  out();
+};
+out("## 8. Icons");
+out();
+out("Small square emblems shown at 26–44 px in lists, so one bold, simple subject with lots of empty space. Same house style. Until a file exists the game shows an ink seal with a glyph.");
+out();
+iconSection("Life skills", "skills", Object.values(SKILL_DEFS).map((d) => ({ key: d.id, name: d.name, desc: d.blurb })));
+iconSection("Cultivation arts", "techniques", ARTS.map((t) => ({ key: t.id, name: `${t.name} (${t.element})`, desc: t.desc })));
+iconSection("Meditation spots", "spots", MEDITATION_SPOTS.map((sp) => ({ key: sp.id, name: sp.name, desc: sp.desc })));
+iconSection("Spirit roots", "roots", Object.values(ELEMENTS).map((e) => ({ key: e.id, name: `${e.name} root`, desc: e.desc })));
+iconSection("Dao Rites blessings", "blessings", BLESSINGS.map((b) => ({ key: b.id, name: b.name, desc: b.effectText })));
 
 const file = path.join(ROOT, "docs/ART_GUIDE.md");
 fs.writeFileSync(file, lines.join("\n"));

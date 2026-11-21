@@ -4,7 +4,7 @@ import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { levelProgress } from "../../data/skills/xp";
 import { SKILL_TUNING } from "../../data/skills/tuning";
-import { Chip, ProgressBar, Seal, cx } from "../ui";
+import { Chip, ProgressBar, ArtSeal, Seal, cx } from "../ui";
 import type { SealTone } from "../ui";
 
 export function fmtNum(n: number): string {
@@ -21,7 +21,7 @@ export function fmtSec(ms: number): string {
   return r ? `${m}m ${r}s` : `${m}m`;
 }
 
-/** The skill's icon: an ink seal with its glyph (art can replace it later). */
+/** The skill's icon: drop-in art (skills/<id>) when it exists, else an ink seal with its glyph. */
 export const SkillSeal: React.FC<{ skill: IdleSkillId; size?: number; muted?: boolean; stamp?: boolean }> = ({
   skill,
   size = 40,
@@ -29,7 +29,7 @@ export const SkillSeal: React.FC<{ skill: IdleSkillId; size?: number; muted?: bo
   stamp,
 }) => {
   const def = SKILL_DEFS[skill];
-  return <Seal glyph={def.glyph} tone={muted ? "muted" : (def.tone as SealTone)} size={size} stamp={stamp} />;
+  return <ArtSeal category="skills" id={skill} glyph={def.glyph} tone={muted ? "muted" : (def.tone as SealTone)} size={size} stamp={stamp} />;
 };
 
 /** Level + XP bar + XP to next level. */

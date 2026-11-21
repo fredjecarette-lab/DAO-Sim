@@ -1,0 +1,32 @@
+import React from "react";
+import { artFor } from "../../data/artRegistry";
+import { Seal, type SealProps } from "./Seal";
+import { cx } from "./cx";
+
+/**
+ * An icon that shows drop-in art when it exists (src/art/gemini/<category>/<id>.webp, see
+ * docs/ART_GUIDE.md) and the ink seal otherwise. Same size either way, so art can arrive any time.
+ * A "muted" tone (locked) shows the art greyed out.
+ */
+export const ArtSeal: React.FC<SealProps & { category: string; id: string }> = ({ category, id, ...seal }) => {
+  const src = artFor(category, id);
+  if (!src) return <Seal {...seal} />;
+  const size = seal.size ?? 28;
+  return (
+    <img
+      src={src}
+      alt={seal.label ?? ""}
+      aria-hidden={seal.label ? undefined : true}
+      width={size}
+      height={size}
+      draggable={false}
+      className={cx(
+        "shrink-0 rounded-md object-cover shadow-[0_0_0_1px_var(--thread)]",
+        seal.tone === "muted" && "opacity-55 grayscale",
+        seal.stamp && "anim-seal-stamp",
+        seal.className
+      )}
+      style={{ width: size, height: size }}
+    />
+  );
+};

@@ -10,7 +10,7 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
 import type { OfferKind } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, StatTile, cx } from "../ui";
+import { Button, FilterChips, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, StatTile, cx } from "../ui";
 import type { ItemKind } from "../ui";
 import { fmtNum } from "./skillUi";
 
@@ -47,7 +47,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
             const isHere = current.id === s.id;
             return (
               <li key={s.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
-                <Seal glyph={s.glyph} tone={isHere ? "jade" : open ? "ink" : "muted"} size={36} />
+                <ArtSeal category="spots" id={s.id} glyph={s.glyph} tone={isHere ? "jade" : open ? "ink" : "muted"} size={36} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[14px] font-bold leading-tight text-ink">{s.name}</div>
                   <div className="text-[11.5px] font-semibold text-gold">
@@ -162,7 +162,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
               const full = !on && active.length >= slots;
               return (
                 <li key={b.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
-                  <Seal glyph={b.glyph} tone={on ? "gold" : open ? "ink" : "muted"} size={36} stamp={on} />
+                  <ArtSeal category="blessings" id={b.id} glyph={b.glyph} tone={on ? "gold" : open ? "ink" : "muted"} size={36} stamp={on} />
                   <div className="min-w-0 flex-1">
                     <div className="text-[14px] font-bold leading-tight text-ink">{b.name}</div>
                     <div className="text-[11.5px] font-semibold text-jade">{b.effectText}</div>

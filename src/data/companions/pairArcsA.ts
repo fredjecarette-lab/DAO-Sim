@@ -95,6 +95,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             romance: "spark",
             req: { minAffection: 55 },
           },
+          {
+            label: "[Dread] Send the Grand Elder one line on Cloudpeak paper.",
+            outcome:
+              "You write only: “I hear your grandson is to marry.” By dawn the Grand Elder has answered in his own hand, three pages of courtesies, and his grandson will come to the banquet knowing exactly whose guest Wan'er is. Wan'er is delighted: he will be sweating before she says a word. Qingxue is appalled at how well it worked, and keeps a copy of the letter in her sleeve.",
+            aAff: 3,
+            bAff: 1,
+            demon: 2,
+            req: { minDread: 40 },
+          },
         ],
       },
       {
@@ -268,7 +277,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "The Prince's Bracket",
         hook: "At Qingyun Border Market the bracket is drawn: Lu Chen faces the prince's own champion in the final, a gold-threaded young guard who has never lost a bout. Han Feng is in the crowd with his hood up, which no one believes is a disguise.",
         scene:
-          "*A ring of packed earth under snapping imperial banners; the sabre lies on a red cushion beside a fat, smiling prince with a crooked jaw.* *The champion's thread blazes gold: every footing he takes is firm, every gust is at his back.* *Lu Chen takes two cuts in the first exchange and an ‘unlucky’ slip in the second, and the prince's laughter carries across the square.* *Then Han Feng's hood falls back. The prince sees him, and his crooked jaw goes white.* “Guards! The traitor!” *Lu Chen, bleeding, steps between the old man and twenty spears and shouts, “He's my brother! Come through me!”*",
+          "*A ring of packed earth under snapping imperial banners; the sabre lies on a red cushion beside a fat, smiling prince, a cousin of the one Han Feng once guarded, who has never forgiven the family's disgrace.* *The champion's thread blazes gold: every footing he takes is firm, every gust is at his back.* *Lu Chen takes two cuts in the first exchange and an ‘unlucky’ slip in the second, and the prince's laughter carries across the square.* *Then Han Feng's hood falls back. The prince sees him, and his crooked jaw goes white.* “Guards! The traitor!” *Lu Chen, bleeding, steps between the old man and twenty spears and shouts, “He's my brother! Come through me!”*",
         restHours: 36,
         choices: [
           {
@@ -296,6 +305,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             bAff: 3,
             demon: 3,
             stones: 200,
+          },
+          {
+            label: "[Renown] Step up to the rope. Let the square see who stands behind him.",
+            outcome:
+              "You step up to the rope, and a murmur runs through three thousand people: the master of Cloudpeak, the gentle one from the ballads. Someone starts chanting Lu Chen's name, then the whole square does, and the will of a crowd is a kind of luck too: under it the champion's gold thread flickers like a lamp in a draught. Lu Chen wins clean. The prince hands over the sabre to the sound of his own people jeering, and Han Feng laughs until he has to sit down on the steps.",
+            aAff: 5,
+            bAff: 4,
+            righteous: 2,
+            req: { minRenown: 40 },
           },
         ],
       },
@@ -453,6 +471,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             bAff: 4,
             righteous: 1,
             req: { flag: "pa_yl_together" },
+          },
+          {
+            label: "[Golden Core] Stay at Cloudpeak. Let them feel your core from here.",
+            outcome:
+              "You never leave the mountain. You only open your eyes and let the weight of a Golden Core settle over the valley road like snowfall. One by one Lin Hao's torches gutter. He reads his writ aloud to the dark, very fast, and goes home. Lin Yue, alone at the gate stones, laughs out loud: she knows exactly whose silence that was. Yun Xi, beside you, says only, “You have grown,” as if you were a sapling she once watered.",
+            aAff: 3,
+            bAff: 3,
+            aTrust: 2,
+            req: { realmIndex: 5 },
           },
         ],
       },
@@ -892,6 +919,7 @@ export const PAIR_ARCS_A: PairArc[] = [
             demon: 1,
             romance: "break",
             req: { flag: "pa_ml_bell" },
+            setFlag: "pa_ml_broken",
           },
         ],
       },
@@ -909,6 +937,7 @@ export const PAIR_ARCS_A: PairArc[] = [
             aAff: 5,
             bAff: 5,
             romance: "deepen",
+            req: { notFlag: "pa_ml_broken" },
           },
           {
             label: "Kiss Ming Yue's brow and leave them to it.",
@@ -919,6 +948,7 @@ export const PAIR_ARCS_A: PairArc[] = [
             aTrust: 3,
             bTrust: 3,
             romance: "deepen",
+            req: { notFlag: "pa_ml_broken" },
           },
           {
             label: "“Then begin again. From the first song.”",

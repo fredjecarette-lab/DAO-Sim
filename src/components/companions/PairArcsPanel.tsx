@@ -4,7 +4,8 @@
 import React from "react";
 import type { Companion, GameState } from "../../types/game";
 import type { PairArc } from "../../types/companionStory";
-import { arcProgress, arcRestRemaining, choiceVisible, stepGaps, visibleArcs } from "../../data/pairArcs";
+import { arcProgress, arcRestRemaining, choiceLockHint, choiceVisible, stepGaps, visibleArcs } from "../../data/pairArcs";
+import { REALMS } from "../../data/gameData";
 import { formatDuration } from "../../data/timedActions";
 import { Button, Panel, ScrollHeader } from "../ui";
 import { Collapse, PortraitPair, ReqChip } from "./shared";
@@ -110,6 +111,11 @@ export const PairArcsPanel: React.FC<{
                         >
                           {ch.req ? "✦ " : ""}
                           {ch.label}
+                        </Button>
+                      ) : choiceLockHint(gameState, arc, ch, (i) => REALMS[i]?.name ?? "a higher realm") ? (
+                        <Button key={i} variant="ghost" block size="sm" disabled className="!h-auto !min-h-[40px] whitespace-normal py-2 text-left opacity-60">
+                          {"✦ "}
+                          {ch.label} · {choiceLockHint(gameState, arc, ch, (i) => REALMS[i]?.name ?? "a higher realm")}
                         </Button>
                       ) : null
                     )}

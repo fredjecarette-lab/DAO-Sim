@@ -417,7 +417,18 @@ export interface PairArcChoice {
    */
   romance?: "spark" | "deepen" | "break";
   /** Hidden option (skill-check style). */
-  req?: { minAffection?: number; minCorruption?: number; flag?: string; alignment?: AlignmentType[] };
+  req?: {
+    minAffection?: number;
+    minCorruption?: number;
+    flag?: string;
+    /** Hidden unless this flag is NOT set (e.g. a romance broken in an earlier step). */
+    notFlag?: string;
+    alignment?: AlignmentType[];
+    /** Idle-game hooks: the Sovereign's realm index, renown or dread. */
+    realmIndex?: number;
+    minRenown?: number;
+    minDread?: number;
+  };
 }
 
 export interface PairArcStep {

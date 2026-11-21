@@ -94,7 +94,28 @@ export function choiceVisible(state: GameState, arc: PairArc, ch: PairArcChoice)
   if (r.minCorruption && Math.max(a?.corruption ?? 0, b?.corruption ?? 0) < r.minCorruption) return false;
   if (r.flag && !state.storyFlags.includes(r.flag)) return false;
   if (r.alignment && !r.alignment.includes(getAlignmentTypeFromState(state))) return false;
+  if (r.notFlag && state.storyFlags.includes(r.notFlag)) return false;
+  // Idle-game hooks: the Sovereign's realm and name
+  if (r.realmIndex && state.realmIndex < r.realmIndex) return false;
+  if (r.minRenown && (state.fame?.renown ?? 0) < r.minRenown) return false;
+  if (r.minDread && (state.fame?.dread ?? 0) < r.minDread) return false;
   return true;
+}
+
+/**
+ * When a choice is hidden only by an idle-game gate (realm, renown, dread), a short reason to show on
+ * a locked button, so players learn the scene would react to a stronger Sovereign. Null otherwise.
+ */
+export function choiceLockHint(state: GameState, arc: PairArc, ch: PairArcChoice, realmName: (i: number) => string): string | null {
+  const r = ch.req;
+  if (!r || choiceVisible(state, arc, ch)) return null;
+  const { realmIndex, minRenown, minDread, ...rest } = r;
+  if (realmIndex === undefined && minRenown === undefined && minDread === undefined) return null;
+  if (!choiceVisible(state, arc, { ...ch, req: rest })) return null; // something else hides it too
+  if (realmIndex && state.realmIndex < realmIndex) return `Req ${realmName(realmIndex)}`;
+  if (minRenown && (state.fame?.renown ?? 0) < minRenown) return `Req Renown ${minRenown}`;
+  if (minDread && (state.fame?.dread ?? 0) < minDread) return `Req Dread ${minDread}`;
+  return null;
 }
 
 export function arcsFor(companionId: string): PairArc[] {

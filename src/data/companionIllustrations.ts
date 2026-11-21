@@ -829,7 +829,39 @@ export const LINGERIE_MIN_MILESTONES = 4;
  * Extra lingerie portraits per woman (up to 3), rotated with her ladder's pose 4 in intimate moments.
  * Files: /src/assets/images/<id>_lingerie_<n>.webp, 3:4, women only.
  */
-export const COMPANION_LINGERIE: Partial<Record<string, string[]>> = {};
+export const COMPANION_LINGERIE: Partial<Record<string, string[]>> = {
+  chilian: ["/src/assets/images/chilian_lingerie_2.webp"],
+  chiyue: ["/src/assets/images/chiyue_lingerie_2.webp"],
+  duguxue: ["/src/assets/images/duguxue_lingerie_2.webp"],
+  fengling: ["/src/assets/images/fengling_lingerie_2.webp"],
+  fengzhi: ["/src/assets/images/fengzhi_lingerie_2.webp"],
+  huaqian: ["/src/assets/images/huaqian_lingerie_2.webp"],
+  huaqing: ["/src/assets/images/huaqing_lingerie_2.webp"],
+  lengshuang: ["/src/assets/images/lengshuang_lingerie_2.webp"],
+  linyue: ["/src/assets/images/linyue_lingerie_2.webp"],
+  liuqing: ["/src/assets/images/liuqing_lingerie_2.webp"],
+  meiying: ["/src/assets/images/meiying_lingerie_2.webp"],
+  mingyue: ["/src/assets/images/mingyue_lingerie_2.webp"],
+  qingcheng: ["/src/assets/images/qingcheng_lingerie_2.webp"],
+  qingmo: ["/src/assets/images/qingmo_lingerie_2.webp"],
+  qingxue: ["/src/assets/images/qingxue_lingerie_2.webp"],
+  qinshuang: ["/src/assets/images/qinshuang_lingerie_2.webp"],
+  ruoxi: ["/src/assets/images/ruoxi_lingerie_2.webp"],
+  shenlian: ["/src/assets/images/shenlian_lingerie_2.webp"],
+  shenyi: ["/src/assets/images/shenyi_lingerie_2.webp"],
+  shuyao: ["/src/assets/images/shuyao_lingerie_2.webp"],
+  sutang: ["/src/assets/images/sutang_lingerie_2.webp"],
+  waner: ["/src/assets/images/waner_lingerie_2.webp"],
+  xinglan: ["/src/assets/images/xinglan_lingerie_2.webp"],
+  xiuyin: ["/src/assets/images/xiuyin_lingerie_2.webp"],
+  xuanji: ["/src/assets/images/xuanji_lingerie_2.webp"],
+  yanming: ["/src/assets/images/yanming_lingerie_2.webp"],
+  yaoling: ["/src/assets/images/yaoling_lingerie_2.webp"],
+  yemo: ["/src/assets/images/yemo_lingerie_2.webp"],
+  yingxue: ["/src/assets/images/yingxue_lingerie_2.webp"],
+  yunxi: ["/src/assets/images/yunxi_lingerie_2.webp"],
+  zhaolinyu: ["/src/assets/images/zhaolinyu_lingerie_2.webp"],
+};
 
 export function hasLingeriePose(c: Pick<Companion, "id" | "gender">): boolean {
   return c.gender === "female" && (COMPANION_ART_SETS[c.id]?.length ?? 0) > LINGERIE_POSE_INDEX;

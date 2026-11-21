@@ -9,6 +9,7 @@ import {
   MILESTONE_SCENE_CGS,
   PivotalSceneData,
   getCompanionArtByStage,
+  lingeriePortrait,
   resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
@@ -66,6 +67,7 @@ import { useMiscActions } from "./hooks/useMiscActions";
 import "./data/nameVariables";
 import { loadCompanionTalks } from "./data/companions";
 import { setPlayerName } from "./game/playerName";
+import { onArtSeen, seedSeenArt } from "./game/artSeen";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
@@ -96,6 +98,13 @@ export default function App() {
   const [, setTalksReady] = useState(false);
   // Away two real days or more: the closest companions say welcome back (once content has loaded).
   const awayOnLoadMs = useRef(Date.now() - (game.lastTickAt ?? Date.now()));
+  // The gallery fills up with what has been shown (src/game/artSeen.ts): load the save's list, and
+  // save each newly seen picture.
+  useEffect(() => {
+    seedSeenArt(game.seenArt ?? []);
+    onArtSeen((keys) => setGame((prev) => ({ ...prev, seenArt: [...new Set([...(prev.seenArt ?? []), ...keys])] })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     loadCompanionTalks()
       .then(() => {
@@ -220,10 +229,10 @@ export default function App() {
         sceneBadge: jointCg.sceneBadge,
         companionId: actor.id,
         companionName: actor.name,
-        companionPortrait: getCompanionArtByStage(actor, 4),
+        companionPortrait: lingeriePortrait(actor, actor.trystCount ?? 0),
         secondCompanionId: target.id,
         secondCompanionName: target.name,
-        secondCompanionPortrait: getCompanionArtByStage(target, 4),
+        secondCompanionPortrait: lingeriePortrait(target, target.trystCount ?? 0),
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: game.protagonist.name,
@@ -3090,7 +3099,8 @@ export default function App() {
       isFullEventCg: nextStage >= 4 && comp.gender === "female",
       companionId: comp.id,
       companionName: comp.name,
-      companionPortrait: getCompanionArtByStage(comp, Math.min(4, Math.max(0, nextStage - 1))),
+      // Bond-quest steps never show lingerie (pose 4): the first night belongs to milestone 4.
+      companionPortrait: getCompanionArtByStage(comp, Math.min(3, Math.max(0, nextStage - 1))),
       protagonistPortrait: protagonistPortraitUrl,
       protagonistFilter: economy.costume.portraitFilter,
       protagonistName: game.protagonist.name,

@@ -1,5 +1,6 @@
 import { artFor } from "./artRegistry";
 import { installNameVariables } from "../game/playerName";
+import { artKey } from "../game/artSeen";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
@@ -23,6 +24,11 @@ import { CITIES } from "./worldData";
 import { Companion, CropKey, GameState } from "../types/game";
 import {
   COMPANION_ART_SETS,
+  COMPANION_LINGERIE,
+  LINGERIE_POSE_INDEX,
+  hasLingeriePose,
+  lingeriePortraits,
+  lingerieUnlocked,
   MILESTONE_CG_GALLERY,
   SCENE_BACKDROPS,
   SCENE_BACKDROP_GALLERY,
@@ -73,6 +79,8 @@ export interface LoreArchiveEntry {
   imageUrl?: string;
   imageFilter?: string;
   galleryImages?: LoreGalleryPlate[];
+  /** Art gallery: how many plates this entry can hold in all (seen or not). */
+  galleryTotal?: number;
   accentColor?: "jade" | "amber" | "crimson" | "amethyst";
   companionRef?: Companion;
 }
@@ -260,7 +268,37 @@ const GROVE_ART_MAP: Record<string, string> = {
   grove_immortal_ruins: ITEM_ART.arcane,
 };
 
+/**
+ * A companion's portraits for the galleries: her everyday poses, and her lingerie portraits (pose 4
+ * and COMPANION_LINGERIE) only once her first night has happened (Session 7).
+ */
+function galleryPoses(comp: GameState["companions"][number]): { url: string; label: string }[] {
+  const ladder = COMPANION_ART_SETS[comp.id] ?? [];
+  const everyday = ladder
+    .map((url, i) => ({ url, label: getCompanionLookLabel(i, ladder.length, comp.gender), i }))
+    .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
+    .map(({ url, label }) => ({ url, label }));
+  if (!lingerieUnlocked(comp)) return everyday;
+  const silk = lingeriePortraits(comp);
+  return [...everyday, ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" }))];
+}
+
+/** Every picture the gallery can hold (artSeen records only these). */
+export function galleryUniverse(): string[] {
+  return [
+    ...Object.values(COMPANION_ART_SETS).flat(),
+    ...Object.values(COMPANION_LINGERIE).flat(),
+    ...MILESTONE_CG_GALLERY.map((p) => p.imageUrl),
+    ...SCENE_BACKDROP_GALLERY.map((p) => p.imageUrl),
+    ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
+    ...BUILDING_GALLERY_PLATES.map((p) => p.imageUrl),
+  ].filter((u): u is string => typeof u === "string" && u.length > 0);
+}
+
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
+  // The gallery fills up (Session 7): a plate shows once its picture has been shown in the game.
+  const seenArt = new Set((state.seenArt ?? []).map(artKey));
+  const seenPlate = (url: string | undefined) => Boolean(url && seenArt.has(artKey(url)));
   const discovered = new Set(state.discoveredIds ?? []);
   const entries: LoreArchiveEntry[] = [];
 
@@ -663,13 +701,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       .filter(Boolean)
       .join(", ");
 
-    const artSet = COMPANION_ART_SETS[comp.id];
+    const artSet = galleryPoses(comp).filter((p) => seenPlate(p.url));
     const galleryImages: LoreGalleryPlate[] | undefined =
-      artSet && artSet.length > 0
-        ? artSet.map((url, idx) => ({
-            label: getCompanionLookLabel(idx, artSet.length),
-            imageUrl: url,
-            caption: `${comp.name} · ${getCompanionLookLabel(idx, artSet.length)}`,
+      artSet.length > 0
+        ? artSet.map((p) => ({
+            label: p.label,
+            imageUrl: p.url,
+            caption: `${comp.name} · ${p.label}`,
           }))
         : comp.portraitUrl
         ? [{ label: "Portrait", imageUrl: comp.portraitUrl, caption: comp.title }]
@@ -1081,12 +1119,15 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
   // =========================================================================
   for (const comp of state.companions) {
-    const artSet = COMPANION_ART_SETS[comp.id];
-    const poses = artSet && artSet.length > 0 ? artSet : [comp.portraitUrl];
-    const galleryImages: LoreGalleryPlate[] = poses.map((url, idx) => ({
-      label: getCompanionLookLabel(idx, poses.length),
-      imageUrl: url,
-      caption: `${comp.name} · ${comp.title} (${getCompanionLookLabel(idx, poses.length)})`,
+    const artSet = galleryPoses(comp);
+    const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
+    // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).
+    const total = (COMPANION_ART_SETS[comp.id]?.length ?? 1) - (hasLingeriePose(comp) && !lingerieUnlocked(comp) ? 1 : 0) + (lingerieUnlocked(comp) ? COMPANION_LINGERIE[comp.id]?.length ?? 0 : 0);
+    const poses = all.filter((p) => seenPlate(p.url));
+    const galleryImages: LoreGalleryPlate[] = poses.map((p) => ({
+      label: p.label,
+      imageUrl: p.url,
+      caption: `${comp.name} · ${comp.title} (${p.label})`,
     }));
 
     entries.push({
@@ -1094,18 +1135,19 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       category: "art_gallery",
       subCategory: "Companion Portraits & Attire",
       title: comp.name,
-      subtitle: `${comp.title} · ${poses.length} Illustration${poses.length > 1 ? "s" : ""}`,
+      subtitle: `${comp.title} · ${poses.length}/${total} seen`,
       regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
       threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
-      unlocked: true,
-      unlockHint: "Cataloged in the Archive Pavilion",
+      unlocked: poses.length > 0,
+      unlockHint: "Her portraits appear here once you have seen them",
+      galleryTotal: total,
       summary: comp.bio,
       loreText: comp.backstory ?? comp.bio,
       traitsOrSpecs: poses.map(
-        (_, idx) => `Plate ${idx + 1}: ${getCompanionLookLabel(idx, poses.length)}`
+        (p, idx) => `Plate ${idx + 1}: ${p.label}`
       ),
       spoilsOrEffects: `${poses.length} curated character plate${poses.length > 1 ? "s" : ""}`,
-      imageUrl: comp.portraitUrl,
+      imageUrl: poses[0]?.url,
       galleryImages,
       accentColor: comp.gender === "female" ? "amethyst" : "jade",
       companionRef: comp,
@@ -1121,8 +1163,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: cg.subtitle,
       regionOrOrigin: "Inner Court & Brotherhood Chronicles",
       threatOrTier: "16:9 Event CG Plate",
-      unlocked: true,
-      unlockHint: "Unlocked in Archive Pavilion",
+      unlocked: seenPlate(cg.imageUrl),
+      galleryTotal: 1,
+      unlockHint: "Appears here once you have seen it in the game",
       summary: `${cg.subtitle} — full-scene milestone painting from your companionship journey.`,
       loreText: `${cg.title} (${cg.subtitle}). Rendered in classic gufeng ink-and-silk colour for pivotal heart milestones.`,
       traitsOrSpecs: [cg.subtitle],
@@ -1142,8 +1185,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: scene.subtitle,
       regionOrOrigin: "Cloudpeak Sanctuary & Frontier",
       threatOrTier: "Atmospheric Backdrop",
-      unlocked: true,
-      unlockHint: "Unlocked in Archive Pavilion",
+      unlocked: seenPlate(scene.imageUrl),
+      galleryTotal: 1,
+      unlockHint: "Appears here once you have seen it in the game",
       summary: `${scene.subtitle} — environmental backdrop displayed during cultivation, sect life, and dialogues.`,
       loreText: `${scene.title} captures ${scene.subtitle.toLowerCase()} across shifting mists and lantern light.`,
       traitsOrSpecs: [scene.subtitle],
@@ -1163,8 +1207,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: itemPlate.subtitle,
       regionOrOrigin: "Treasury & Workshop Specimen",
       threatOrTier: "Cataloged Item Plate",
-      unlocked: true,
-      unlockHint: "Unlocked in Archive Pavilion",
+      unlocked: seenPlate(itemPlate.imageUrl),
+      galleryTotal: 1,
+      unlockHint: "Appears here once you have seen it in the game",
       summary: `${itemPlate.subtitle} — illustrated specimen from Cloudpeak's herb terraces, cauldrons, and anvils.`,
       loreText: `${itemPlate.title} (${itemPlate.subtitle}). Documented in the Archive Pavilion's material ledger.`,
       traitsOrSpecs: [itemPlate.subtitle],
@@ -1184,8 +1229,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: bldgPlate.subtitle,
       regionOrOrigin: "Ancient Cloudpeak Mountain",
       threatOrTier: "Architectural Plate",
-      unlocked: true,
-      unlockHint: "Cataloged in the Archive Pavilion",
+      unlocked: seenPlate(bldgPlate.imageUrl),
+      galleryTotal: 1,
+      unlockHint: "Appears here once you have seen it in the game",
       summary: `${bldgPlate.subtitle} — architectural plate recording Cloudpeak Sect's ruins, restorations, and imperial sanctums.`,
       loreText: `${bldgPlate.title} (${bldgPlate.subtitle}). Architectural study preserved inside the Archive Pavilion.`,
       traitsOrSpecs: [bldgPlate.subtitle],

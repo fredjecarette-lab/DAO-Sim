@@ -25,6 +25,7 @@ import {
 } from "./ui";
 import { About, ArtThumb } from "./world/parts";
 import { Lightbox, LightboxPlate } from "./world/Lightbox";
+import { pauseArtSeen } from "../game/artSeen";
 
 interface LoreArchiveViewProps {
   game: GameState;
@@ -38,6 +39,18 @@ interface LoreArchiveViewProps {
 }
 
 /** One illustrated plate tile (gallery grids and entry folios). */
+/** A plate not yet seen in the game: a blank sheet that fills in once you have seen it (Session 7). */
+const LockedTile: React.FC<{ aspect: string; count: number; className?: string }> = ({ aspect, count, className }) => (
+  <div className={cx("block overflow-hidden rounded-lg border border-dashed border-ink-2/25 bg-paper-3/60", className)}>
+    <span className={cx("relative grid w-full place-items-center", aspect)}>
+      <span className="font-heading text-[22px] text-ink-3/60" aria-hidden="true">?</span>
+    </span>
+    <span className="block px-2 py-1.5 text-[11px] font-semibold text-ink-3">
+      {count === 1 ? "1 more to discover" : `${count} more to discover`}
+    </span>
+  </div>
+);
+
 const PlateTile: React.FC<{
   src: string;
   alt: string;
@@ -104,6 +117,11 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   }, [initialCategory]);
 
   const allEntries = useMemo(() => buildLoreArchiveEntries(game), [game]);
+  // Browsing the archive never counts as seeing a picture (game/artSeen.ts).
+  useEffect(() => {
+    pauseArtSeen(true);
+    return () => pauseArtSeen(false);
+  }, []);
   const milestone = getCompendiumMilestones(compendiumCount(game.discoveredIds));
   const canSamsara = game.realmIndex >= 7;
 
@@ -144,12 +162,16 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const sheetEntry = selectedEntry ?? lastEntry.current;
 
   const unlockedInCategory = categoryEntries.filter((e) => e.unlocked).length;
+  // The gallery fills up: plates seen so far, of all it can hold.
+  const galleryTotal = categoryEntries.reduce((n, e) => n + (e.galleryTotal ?? 0), 0);
+  const gallerySeen = categoryEntries.reduce((n, e) => n + (e.unlocked ? e.galleryImages?.length ?? 1 : 0), 0);
 
   // Flattened plates list for the currently filtered Art Gallery view so Lightbox arrows browse everything smoothly
   const galleryAllPlates = useMemo<LightboxPlate[]>(() => {
     if (activeCategory !== "art_gallery") return [];
     const out: LightboxPlate[] = [];
     for (const entry of filteredEntries) {
+      if (!entry.unlocked) continue;
       const plates = entry.galleryImages?.length
         ? entry.galleryImages
         : entry.imageUrl
@@ -251,9 +273,9 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   ) =>
     entries.length > 0 && (
       <Panel>
-        <ScrollHeader title={title} meta={`${entries.length} ${unit}`} />
+        <ScrollHeader title={title} meta={`${entries.filter((e) => e.unlocked).length}/${entries.length} ${unit}`} />
         <Stagger className={gridClass}>
-          {entries.map((entry) =>
+          {entries.filter((e) => e.unlocked).map((entry) =>
             entry.imageUrl ? (
               <PlateTile
                 key={entry.id}
@@ -267,6 +289,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               />
             ) : null
           )}
+          {entries.some((e) => !e.unlocked) && <LockedTile key="locked" aspect={aspect} count={entries.filter((e) => !e.unlocked).length} />}
         </Stagger>
       </Panel>
     );
@@ -274,7 +297,8 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
   const catIndex = Math.max(0, categoryList.findIndex((c) => c.id === activeCategory));
 
   return (
-    <div className="space-y-4">
+    // data-no-art-seen: browsing the archive never counts as having seen a picture (game/artSeen.ts).
+    <div className="space-y-4" data-no-art-seen>
       {!hideHeader && (
         <Panel>
           <ScrollHeader
@@ -328,7 +352,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
               </div>
               <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/60 px-2.5 py-1 text-[11.5px] font-semibold tabular-nums text-gold-2">
                 {activeCategory === "art_gallery"
-                  ? `${galleryAllPlates.length} plates`
+                  ? `${gallerySeen}/${galleryTotal} plates seen`
                   : `${unlockedInCategory}/${categoryEntries.length} recorded`}
               </span>
             </div>
@@ -371,11 +395,11 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
             )}
             {gallerySection("Milestone scenes", artMilestoneEntries, "scenes", "grid grid-cols-1 gap-2.5 sm:grid-cols-2", "aspect-video")}
 
-            {artCompanionEntries.length > 0 && (
+            {artCompanionEntries.some((e) => e.unlocked) && (
               <Panel>
-                <ScrollHeader title="Companion folios" meta={`${artCompanionEntries.length} characters`} />
+                <ScrollHeader title="Companion folios" meta={`${artCompanionEntries.filter((e) => e.unlocked).length} characters`} />
                 <ul className="divide-y divide-[color:var(--hairline)]">
-                  {artCompanionEntries.map((entry) => {
+                  {artCompanionEntries.filter((e) => e.unlocked).map((entry) => {
                     const plates = entry.galleryImages ?? [];
                     return (
                       <li key={entry.id} className="py-3 first:pt-0 last:pb-0">
@@ -383,7 +407,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                           <div className="min-w-0 flex-1">
                             <div className="line-clamp-2 leading-snug font-heading text-[14.5px] font-extrabold text-ink">{entry.title}</div>
                             <div className="text-[11.5px] leading-snug text-ink-3">
-                              {entry.subtitle} · {plates.length} plates
+                              {entry.subtitle}
                             </div>
                           </div>
                           {canConverse(entry) && (
@@ -404,13 +428,16 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                               src={plate.imageUrl}
                               alt={`${entry.title}: ${plate.label}`}
                               title={plate.label}
-                              sub={`Plate ${pIdx + 1}/${plates.length}`}
+                              sub={`Plate ${pIdx + 1}/${entry.galleryTotal ?? plates.length}`}
                               aspect="aspect-[3/4]"
                               top
                               className="w-[104px] shrink-0 snap-start"
                               onOpen={() => openPlateInGalleryLightbox(plate.imageUrl, `${entry.title} · ${plate.label}`)}
                             />
                           ))}
+                          {(entry.galleryTotal ?? 0) > plates.length && (
+                            <LockedTile aspect="aspect-[3/4]" count={(entry.galleryTotal ?? 0) - plates.length} className="w-[104px] shrink-0 snap-start" />
+                          )}
                         </div>
                       </li>
                     );

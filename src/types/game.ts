@@ -1222,6 +1222,8 @@ export interface GameState {
   companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; lastCompletedAt?: number; completedEpisodes: string[] }>;
   /** Entwined Fates: questlines between two companions (arc id → progress). */
   pairArcs?: Record<string, PairArcProgress>;
+  /** Gallery pictures shown to the player at least once (paths; see src/game/artSeen.ts). */
+  seenArt?: string[];
   /** Memories of earlier lives, saved at each Samsara (newest last). */
   pastLives?: PastLife[];
   /** Living Together progress per companion (see src/game/livingTogether.ts). */

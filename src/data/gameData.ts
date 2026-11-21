@@ -2379,6 +2379,10 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
           }, [])
       : [],
     storyFlags: withMilestoneFlags(Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [], mergedCompanions),
+    // Saves from before the gallery filled up: count the portraits of everyone who has joined as seen.
+    seenArt: Array.isArray(parsed.seenArt)
+      ? parsed.seenArt.filter((x): x is string => typeof x === "string")
+      : mergedCompanions.filter((c) => c.recruited).map((c) => c.portraitUrl),
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),

@@ -2484,6 +2484,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
           ["noble", `Publish it. Let every province read.`, `Publish it. Copy it a hundred times and send it to every province, so no one can ever burn it again.`, `*She nods once, sharply.* "A hundred copies." *She's already planning.* "Qing Mo's ink. The Annals will bind it." *She looks at you.* "The Tribunal will never be able to say this did not happen." *Her voice cracks on "happen."* "It happened."`, `It happened. Everyone will know it happened. No more secret verdicts.`, { trust: 4, affection: 1, righteous: 3 }, { setFlag: "shenyi_ledger_published" }],
           ["villain", `Keep it. Make him beg for every page.`, `Keep it close. Make the Patriarch know you have it, and make him beg for every page.`, `*She considers it with a judge's cold eye.* "Leverage." *She tucks the ledger more tightly under her arm.* "The Tribunal kept this secret to rule. This one will keep it to break them." *She looks at you.* "Is that different, Sect Master? Or is it the same?"`, `I'm keeping a secret to hurt them. Like they did. It's different. It has to be different.`, { awe: 3, affection: 1, corruption: 4, demon: 2 }, { setFlag: "shenyi_ledger_leverage" }],
           ["intimate", `Lay it before your Empress. She deserves to choose.`, `Lay it at Empress Hua Qing's feet. You swore your sword to her at twelve. Let her choose with you.`, `*She goes very still.* "The Empress." *Something in her face softens.* "This one has not seen her since she came here." *She nods.* "Yes. Before the throne. Witnesses." *Softly:* "And you, beside this one."`, `My Empress, and him. The two people I'd trust with this. I'll stand between them.`, { trust: 3, affection: 3 }, { setFlag: "shenyi_ledger_published" }],
+          ["noble", `[Renown] Publish it under Cloudpeak's name.`, `Publish it under Cloudpeak's name. Ask in any market below the clouds: it carries further now than the Tribunal's.`, `*She looks at you, then at the ledger, weighing it like evidence.* "Further than the Tribunal's." *A pause.* "In the archive, the clerks lower their voices when they say your name. They used to lower them for the Patriarch's." *She sets the ledger in your hands, formally, both palms flat.* "Then let his verdicts go out under yours. This one would like the whole sky to see who answered them."`, `His name carries further than Heaven's court now. I will use it for the farmers. He'd want that.`, { trust: 4, awe: 2 }, { req: { renown: 60 }, setFlag: "shenyi_ledger_published" }],
         ],
       ]
     ),
@@ -2491,7 +2492,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "shenyi_t07",
       "The Saint-Son",
       "reaction",
-      { minChapter: 9, minAffection: 54, afterTalk: "shenyi_t06" },
+      { minChapter: 10, minAffection: 54, afterTalk: "shenyi_t06" },
       "The Saint-Son's story is over. Shen Yi refused to stand at his side, and she has decided what she owes him now.",
       [
         [
@@ -2519,7 +2520,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "shenyi_t08",
       "The Man Who Raised Her",
       "reaction",
-      { minChapter: 9, minAffection: 62, afterTalk: "shenyi_t07" },
+      { minChapter: 10, minAffection: 62, afterTalk: "shenyi_t07" },
       "Shen Yi has heard how the Patriarch's story ended. She has chosen what kind of judge his foundling will be.",
       [
         [
@@ -2530,7 +2531,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
           ["intimate", `Sit with me first. Then I'll tell you.`, `Come in out of the doorway. Sit with me. Then I'll tell you everything.`, `*She hesitates at the threshold, the rites visibly warring in her face.* *Then she steps inside and sits beside you, very straight.* "Tell this one." *She doesn't look at you.* "She is ready. She is not ready. Tell her anyway."`, `I crossed the threshold at the third bell. Against four rites. He was waiting.`, { affection: 3, trust: 2 }],
         ],
         [
-          `*She looks at the Correction Ledger, which she has carried everywhere since the archive.* "He raised this one to be the Tribunal's purest blade. His perfect judge." *She looks at you.* "Now he is gone, and the Tribunal is broken, and the judge remains. What does she judge now?"`,
+          `*She looks at the Correction Ledger, which she has carried everywhere since the archive.* "He raised this one to be the Tribunal's purest blade. His perfect judge." *She looks at you.* "Now he is finished, whatever is left of him, and the Tribunal is broken, and the judge remains. What does she judge now?"`,
           ["noble", `The living. With mercy, as your rite says.`, `The living. With mercy, where mercy makes them better. You wrote it yourself.`, `*She nods slowly.* "With mercy." *She touches the ledger.* "Three thousand, one hundred people never received any." *She looks up.* "This one will give it. As much as she can. To everyone the Tribunal would have marked black."`, `Mercy. The thing he never gave. I'll give it in his place. That's my sentence for him.`, { trust: 3, righteous: 3 }, { setFlag: "shenyi_merciful_judge" }],
           ["villain", `Everyone who served him. Without exception.`, `Everyone who served him. Every elder who sealed a warrant, every clerk who filed one. Without exception.`, `*Her eyes go cold and clear as the cloud-sea at dawn.* "Without exception." *She stands, ledger under her arm.* "The Tribunal taught this one to strike the innocent. She will spend her life striking those who taught her." *She looks at you.* "You will not stop her?" *You won't.*`, `A judge of judges. Without mercy. It feels clean. It feels like ice. I'm choosing it.`, { awe: 3, affection: 1, corruption: 5, demon: 2 }, { setFlag: "shenyi_merciless_judge" }],
           ["intimate", `Herself, less harshly.`, `Herself, for a start. A great deal less harshly.`, `*She stares at you.* "Herself." *Her composure cracks, and she laughs, short and shocked.* "The Pavilion would never—" *She stops.* "...The Pavilion is gone." *She looks at you, wondering.* "This one is permitted to judge herself less harshly?"`, `Permitted. To be gentle with myself. Nobody ever permitted that.`, { affection: 3, trust: 3 }, { setFlag: "shenyi_merciful_judge" }],
@@ -2775,7 +2776,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "qingmo_t07",
       "The Last Entry",
       "reaction",
-      { minChapter: 9, minAffection: 54, afterTalk: "qingmo_t06" },
+      { minChapter: 10, minAffection: 54, afterTalk: "qingmo_t06" },
       "Six hundred years of the Patriarch's corrections are over. Qing Mo has written his final entry, and it is the first one he did not dictate.",
       [
         [
@@ -2858,7 +2859,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "qingmo_t10",
       "Entered in the Annals",
       "romance",
-      { minAffection: 86, flag: "bond_qingmo_complete", afterTalk: "qingmo_t09" },
+      { minAffection: 86, flag: "bond_qingmo_complete", afterTalk: "qingmo_t08" },
       "The blot is lifted and the world remembers your name. Tomorrow Qing Mo will record her own elevation, and she has already drafted a footnote you're to read in private.",
       [
         [

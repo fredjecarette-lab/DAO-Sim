@@ -1748,7 +1748,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sheathes the sword.* “If you go again, this one— I— will stand guard at your side. Not behind. That is my rite now.”",
         o("noble", "Accept her rite", "I accept your rite, Shen Yi.", "*She bows, perfectly, then spoils it by kissing your cheek.* “Rite concluded.” *Mortified:* “...Irregularly.”", "Concluded. Irregularly. The best kind.", { affection: 4, trust: 3 }),
-        o("intimate", "Let her finish the apology tonight", "Then finish your apology tonight. All of it.", "*She takes a breath.* “I apologise for nothing,” she says, and kisses you, and doesn't stop.", "Finished. At last. Two lives to finish one sentence.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Let her finish the apology tonight", "Then finish your apology tonight. All of it.", "*She takes a breath.* “I apologise for nothing,” she says, and kisses you, and then stops, with visible effort, a hand flat on your chest. “This one remembers how the sentence ended last time.” *Scarlet, very straight:* “She would like to earn the ending in this life, not recite it from the last. The verdict is pending.”", "Two lives to finish one sentence. I'll finish it properly this time, on the record.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1793,7 +1793,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She writes a line and shows you.* “‘He did not go alone.’ For the record. Do you dispute it?”",
         o("noble", "No dispute", "No dispute. Enter it.", "*She blots it.* “Entered.” *She closes the Annals with great care.* “Indelibly.”", "Indelible. My best hand. My truest line.", { affection: 4, trust: 3 }),
-        o("intimate", "Ask her to annotate it on me instead", "Annotate it on me instead. Heaven can't reach me either.", "*She lays down the Annals and takes up her brush.* “Hold still,” she murmurs, and begins at your collar.", "Annotated. Everywhere. For the record.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask her to annotate it on me instead", "Annotate it on me instead. Heaven can't reach me either.", "*She lays down the Annals and takes up her brush.* “Hold still,” she murmurs, and paints one small lotus at your collar, and stops there, brush trembling. “Strictly speaking, I remember where the rest of them went.” *She caps the ink with great precision.* “That was a different edition. I'd like to write this one from the first page.”", "One lotus. I know exactly where the forty-first goes. Not yet. Not from memory.", { affection: 4, awe: 1 })
       )
     ),
   ],

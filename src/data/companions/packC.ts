@@ -1882,7 +1882,7 @@ const shenyi: CompanionStoryPack = {
         title: "III. The Coronation Trial",
         chapterTheme: "crisis",
         storyPrompt:
-          "Jiang Wuya's coronation trial before the whole Citadel. The Script's climax: he breaks her sword-heart with a speech about destiny and she falls into his arms. You have already told her the speech, word for word. Bring Qilin Horn and Phoenix Feathers for her sword's new temper, and be in the crowd when he begins.",
+          "Jiang Wuya's coronation trial in the Jade Hall, before the whole Citadel. The Script's climax: he breaks her sword-heart with a speech about destiny and she falls into his arms. You have already told her the speech, word for word. Bring Qilin Horn and Phoenix Feathers for her sword's new temper, and be in the crowd when he begins.",
         completionReply:
           "*Jiang Wuya reaches the line — \"Heaven wrote us together, Shen Yi; even your sword knows it\" — and she finishes it with him, word for word, in perfect unison.* *The Citadel goes deathly silent.* *She lowers her sword to his throat.* \"Heaven wrote it. I am declining to read it aloud.\" *She turns her back on the Saint-Son and walks through the stunned crowd to you.* \"This one has a verdict, Sovereign. Do you want to hear it?\"",
         innerThought: "He said every word you said he would. I've never been so sure of anything as I was walking away.",
@@ -1925,15 +1925,15 @@ const shenyi: CompanionStoryPack = {
     {
       id: "shenyi_m1",
       stageNum: 1,
-      title: "Rules of the Tea Ceremony",
-      subtitle: "A fairy discovers dumplings",
+      title: "Item One",
+      subtitle: "A list of forbidden things, and a witness",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She arrives at the Spirit Kitchen for tea in full ceremonial order and asks which of the forty-two forms the sect observes.* *Tie Shan hands her a dumpling.* *She studies it like a forbidden technique, eats it with immense care, and goes very quiet.* \"...The Pavilion only served cloud-dew and rice gruel.\" *She eats eleven more. You don't comment. Later she asks, gravely, whether there is a rite for requesting seconds.*",
-      innerThought: "Twenty-five years of cloud-dew. Nobody told me dumplings existed. Nobody told me a lot of things.",
+        "*She finds you at the edge of the arena in her white Pavilion robes, every ribbon in perfect order but one: a single red ribbon tied at her left wrist, the colour the Pavilion forbids its saintesses.* \"This one has made a list.\" *She unfolds it: forty-one things the Pavilion forbade, in her flawless hand, each with an empty box beside it.* \"Item one: a colour.\" *She holds up the wrist, very straight, scarlet to the ears.* \"The rites require a witness to any change of vow. You are the nearest person of standing.\" *You witness it gravely, and ask what item two is.* *She folds the list at once.* \"Item two is not suitable to be read aloud in an arena.\" *She leaves at a dignified pace. The ribbon stays on her wrist all day; three disciples ask about it and are told, solemnly, that it is evidence.*",
+      innerThought: "Forty-one boxes. One ticked. He didn't laugh. He asked for the next one, which is much worse.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2001,7 +2001,7 @@ const shenyi: CompanionStoryPack = {
     "Jiang Wuya sent a letter. It begins 'Destiny cannot be refused'. Filed under 'refused'.",
     "Yan Luo's warrant is still in my sleeve. He asked to read it. He corrected the spelling.",
     "The Sovereign is gentle with everyone. With his enemies he is gentle a little too long. I noticed.",
-    "Qingxue says being a saintess is like wearing a crown made of other people's expectations. Yes.",
+    "Su Qingxue says being a saintess is like wearing a crown made of other people's expectations. Yes.",
     "Practised the kiss rite. On a crane. The crane did not consent. I apologised to it.",
     "The farmer's name was Li Dahe. I say it before I draw my sword now.",
   ],
@@ -2107,7 +2107,7 @@ const qingmo: CompanionStoryPack = {
         title: "III. The Correction Order",
         chapterTheme: "crisis",
         storyPrompt:
-          "Patriarch Cang sends Qing Mo a direct order: record the Sect Master of Cloudpeak as a demon who will die at Jiang Wuya's coronation. Her brush lifts by itself. Bring Moonlight Pearls and talisman seals to break the binding on her hand, and stay with her while she decides what to write instead.",
+          "A Correction order reaches Qing Mo in Patriarch Cang's seal, whether or not his hand can still hold a brush: record the Sect Master of Cloudpeak as a demon who dies at the Saint-Son's feet. Her brush lifts by itself. Bring Moonlight Pearls and talisman seals to break the binding on her hand, and stay with her while she decides what to write instead.",
         completionReply:
           "*Her hand fights the brush for an hour. Then she sets it down, picks up a cheap reed pen from your desk — no star-dust, no Tribunal ink — and writes one plain line: 'He is not a demon. I was there.'* *The Annals shudder and accept it.* *She laughs, shaky.* \"Six hundred years and I never once thought to use a different pen.\"",
         innerThought: "Their ink binds the world. Mine, it seems, binds only me. That's enough.",
@@ -2150,15 +2150,15 @@ const qingmo: CompanionStoryPack = {
     {
       id: "qingmo_m1",
       stageNum: 1,
-      title: "A Disputed Footnote",
-      subtitle: "Midnight debate, no quarter",
+      title: "Disputed",
+      subtitle: "The one line the Annals hold about her",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She has written a footnote calling your first Fate Harvest 'opportunistic'. You dispute 'opportunistic'. She cites three sources. You cite a fourth she's never seen.* *By the third bell she's standing on her chair to reach a shelf, robes hitched, arguing with real heat.* \"Strictly speaking —\" *You point out she's said 'strictly speaking' nine times tonight. She stops, looks down at you, and her mouth twitches.* \"Ten. I'm saving one for when I win.\"",
-      innerThought: "Nobody has argued with me properly in two centuries. I'd forgotten it was so much like flirting.",
+        "*At the third bell she sets a single page before you: the Annals' entry on the Chronicler herself, six hundred years long and one line deep. 'Qing Mo, of the hereditary line. No personal history of note.'* \"I wrote that,\" *she says.* \"In my second year. It seemed accurate.\" *She slides a correction slip across the desk, the Tribunal's own form, with a space for the primary source's seal.* \"You dispute every footnote I write about you. It seemed only fair to let you dispute one I wrote about me.\" *You take the brush and write a single word in the margin: 'Disputed.'* *She looks at it for a long time. Her mouth twitches.* \"Strictly speaking, that isn't a correction. It's an opinion.\" *She files it in the Annals anyway, beside the line, and blots it with great care.*",
+      innerThought: "No personal history of note. Disputed. I have never been so pleased to be contradicted.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2178,15 +2178,15 @@ const qingmo: CompanionStoryPack = {
     {
       id: "qingmo_m3",
       stageNum: 3,
-      title: "The Coward's Calligraphy",
-      subtitle: "What she can't forgive",
+      title: "A Debt for a Brush",
+      subtitle: "Proof that someone remembers",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*She's practising her sister's name, over and over, on scrap paper. Every version is flawless and every version she crumples.* \"My hand is too elegant. Yan's was terrible — she wrote like a crab with opinions.\" *Her voice catches.* \"I made her beautiful and false, like everything else.\" *You take the brush and write the name badly, crab-like, on purpose. She stares at it, then laughs and cries at once and leans her whole weight against you, ink smearing on both your sleeves, and doesn't care.*",
-      innerThought: "He ruined good paper to make me laugh. I'm keeping the page.",
+        "*She asks you to walk with her down to the lower terraces, where the Citadel's ink-sellers keep their stalls, and will not say why.* \"Three hundred years,\" *she says on the stair.* \"If what I wrote has taken, someone down here will remember her today. If not, I'm only a woman with a very expensive pen.\" *At the third stall an old ink-seller squints at her and grunts.* \"You're the quiet one. Where's your sister? She still owes me for a brush.\" *Qing Mo pays for the brush, with interest, and thanks him with perfect courtesy. Then she turns into your shoulder in the middle of the market and cries without a sound for a long time; and when she is finished she does not let go of your sleeve all the way home.*",
+      innerThought: "Three hundred years she owed for a brush. Someone remembered her before I said her name. I settled the debt. I'm keeping the receipt.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
     {
@@ -2755,9 +2755,9 @@ const huaqing: CompanionStoryPack = {
         title: "III. The Crown on the Floor",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial the Script wrote for its Saint-Son is still on the Citadel's calendar, and it is held. Jiang Wuya, with whatever destiny the Jade Hall left him, kneels before the Cloud Throne for the crown he was raised to expect. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
+          "The coronation trial in the Jade Hall, before the duel the Script wrote to end it. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
         completionReply:
-          "*She rises, lifts the crown from her own head — and sets it on the floor between Jiang Wuya and you.* \"Heaven expects me to give this away. Very well. Whoever wants it may pick it up.\" *Jiang Wuya reaches for it, the way he was raised to. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* \"You didn't reach for it.\" *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
+          "*She rises, lifts the crown from her own head — and sets it on the floor between Jiang Wuya and you.* \"Heaven expects me to give this away. Very well. Whoever wants it may pick it up.\" *Jiang Wuya lunges. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* \"You didn't reach for it.\" *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
         innerThought: "He let the boy have the crown so the whole Citadel could watch him hold it wrong. I've never wanted to kiss a man more.",
         reqAffection: 60,
         reqTrust: 46,

@@ -16,7 +16,7 @@ export const COMPANION_PACKS: Record<string, CompanionStoryPack> = Object.fromEn
  * her own chapter and whose narration names no one who might not have joined (so it never
  * waits on a co-star): the ceremony is delayed by a day at most (see scripts/narrative/eves.ts).
  */
-const EVE_OF_THE_CEREMONY = ["qingcheng", "zhaolinyu", "xuanji", "qinshuang", "yingxue", "lengshuang", "huaqing", "chiyue"];
+const EVE_OF_THE_CEREMONY = ["qingcheng", "qingmo", "zhaolinyu", "xuanji", "qinshuang", "yingxue", "lengshuang", "huaqing", "chiyue"];
 for (const id of EVE_OF_THE_CEREMONY) {
   const m5 = COMPANION_PACKS[id]?.milestones.find((m) => m.stageNum === 5);
   if (m5) m5.reqTalk = `${id}_t10`;

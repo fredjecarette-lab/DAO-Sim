@@ -110,11 +110,14 @@ story has got there:
 
 ## Leftovers
 
-1. **The player's chosen name.** The character creator lets the player rename the Sovereign, but 127 lines
-   say "Xuanye" (and some "Mo Xuanye") literally, so a renamed Sovereign is still called Xuanye. Either
-   substitute the chosen name at render time (one helper used in the talk, pair-arc, court and dispatch views;
-   the given name is the last word of the Dao name) or drop renaming. Cost M. This is the owner's call: it
-   touches the character creator.
+1. **The player's chosen name: done** at the owner's request. Every place the story used the Sovereign's
+   name (205 in 21 files: "Xuanye", "Mo Xuanye", "Sect Master Mo", "Big Brother Mo", "Young Master Mo",
+   "Sovereign Mo") is now a variable, `{name}`, `{fullName}` or `{surname}`, filled from the name chosen in
+   character creation (`src/game/playerName.ts`; registries in `src/data/nameVariables.ts`). A rename updates
+   every view at once; the companion texts copied into the save are refreshed; old saved chat that still says
+   "Xuanye" is filled in when shown. "Elder Mo" (the voice in Lin Feng's ring), Ye Mo and Qing Mo are other
+   people and are untouched. The new `player-name` lint rule stops the name coming back; a test checks that no
+   registry holds an unresolved variable after a rename, and `audit:dialogue` catches one in generated messages.
 2. **The full read** in the order `docs/AUDIT_PLAN.md` gives (the 17 later pair arcs first).
 3. **A human playtest of the first week**, which no script replaces.
 4. **The breakthrough mini-game in the tutorial** may be hard for new players (the automated hold failed the

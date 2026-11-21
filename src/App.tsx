@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget } from "./game/martialEngine";
 import { gatherNodeId } from "./data/skills/state";
-import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, saveState, trimChatHistory } from "./data/gameData";
+import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
@@ -63,7 +63,9 @@ import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, in
 import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
+import "./data/nameVariables";
 import { loadCompanionTalks } from "./data/companions";
+import { setPlayerName } from "./game/playerName";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
@@ -2735,10 +2737,13 @@ export default function App() {
     const trait = TRAITS.find((t) => t.id === traitId) ?? TRAITS[0];
     const isOpeningCreation = !game.protagonist.customized;
     sound.harvest();
+    // The story calls the Sovereign by this name from now on (game/playerName.ts).
+    setPlayerName(cleanName);
     setGame((prev) => {
       const firstCustom = !prev.protagonist.customized;
       return {
         ...prev,
+        companions: withFreshCompanionText(prev.companions),
         stones: firstCustom
           ? prev.stones + Math.max(0, origin.startingStones - 20)
           : prev.stones,

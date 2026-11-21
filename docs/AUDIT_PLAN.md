@@ -14,7 +14,7 @@ owner keeps control of their usage limits.
 
 | Command | What it catches |
 |---|---|
-| `npm run audit:text` | typos and doubled words, unclosed `*actions*` and “quotes”, spacing, leftover placeholders, misspelt companion names, American spellings (the house style is British) |
+| `npm run audit:text` | the Sovereign's name written out instead of `{name}`/`{fullName}`/`{surname}`, typos and doubled words, unclosed `*actions*` and “quotes”, spacing, leftover placeholders, misspelt companion names, American spellings (the house style is British) |
 | `npm run audit:dialogue` | repeated lines, shared templates across companions, pasted profile phrases, wrong pronouns, men in romance lines |
 | `npm test` | engine rules (pacing, no stacking, unlocks) |
 | `npx tsx scripts/narrative/dump.ts <outDir> <ids…>` | readable per-companion text: pack, talks with gates and flags, moments, Living Together |
@@ -115,8 +115,9 @@ the talks (6% → 11% of talks notice the idle game, every companion has one), 2
 2), one new court scene a day, later outcomes once the bond story has got there (`outcomeAfter`/`msgAfter`);
 dispatch outcomes are now shown on screen, and rumours stop once their chapter is decided.
 
-**Open:** the player's chosen name (127 lines say "Xuanye"; the owner's call, see the Session 7 leftovers), a
-human playtest of the first week, and the tutorial's breakthrough mini-game.
+The Sovereign's name now follows character creation everywhere (`{name}`, `{fullName}`, `{surname}`; bible §2).
+
+**Open:** a human playtest of the first week, and the tutorial's breakthrough mini-game.
 
 **Optional later: a full read.** If budget allows, read in full what was only sampled, file group by file
 group. It costs roughly five to ten times a normal session, so do it only where the samples showed problems.

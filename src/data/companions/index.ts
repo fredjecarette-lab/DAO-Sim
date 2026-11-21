@@ -1,3 +1,4 @@
+import { installNameVariables } from "../../game/playerName";
 // All companion story packs, keyed by companion id.
 import type { CompanionMoment, CompanionStoryPack, CompanionTalk, LivingTogetherPack } from "../../types/companionStory";
 import { PAIR_ARCS_A } from "./pairArcsA";
@@ -76,6 +77,8 @@ export function loadCompanionTalks(): Promise<void> {
       );
       const ids = new Set([...Object.keys(main), ...Object.keys(life), ...Object.keys(ECHO_TALKS)]);
       for (const id of ids) COMPANION_TALKS[id] = [...(ECHO_TALKS[id] ?? []), ...(main[id] ?? []), ...(life[id] ?? [])];
+      // The Sovereign's name in these texts is a variable (see game/playerName.ts).
+      for (const root of [COMPANION_TALKS, COMPANION_MOMENTS, COMPANION_LIVING, ECHO_ARRIVALS, CHAPTER_ECHOES]) installNameVariables(root);
     });
   }
   return talksLoading;

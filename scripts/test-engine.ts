@@ -8,6 +8,8 @@ import { calculateEconomyRates, defaultState, normalizeState } from "../src/data
 import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
+import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
+import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
@@ -485,6 +487,35 @@ async function costarTests() {
     const late: GameState = { ...s0, storyChapterIndex: 3, storyBeatIndex: 0 };
     assert.equal(flagClosed("lin_feng_harvested", late), true);
     assert.equal(flagClosed("lin_feng_harvested", s0), false);
+  });
+  test("the Sovereign's name follows character creation everywhere", () => {
+    assert.deepEqual(nameParts("Li Wei"), { full: "Li Wei", surname: "Li", given: "Wei" });
+    assert.deepEqual(nameParts("Kai"), { full: "Kai", surname: "Kai", given: "Kai" });
+    assert.equal(personalize("“{name}.” Sect Master {surname}. {fullName}.", nameParts("Li Wei")), "“Wei.” Sect Master Li. Li Wei.");
+    assert.equal(personalize("Big Brother Mo! Xuanye!", nameParts("Li Wei")), "Big Brother Li! Wei!", "old saved text is filled in too");
+    for (const root of [COMPANION_TALKS, REACH_OUTS]) installNameVariables(root);
+    setPlayerName("Li Wei");
+    try {
+      // Nothing left unresolved, and the old name nowhere, in any registry.
+      const left: string[] = [];
+      const scan = (node: unknown, path: string, depth = 0) => {
+        if (depth > 12 || left.length > 5) return;
+        if (typeof node === "string") {
+          if (/\{(name|fullName|surname)\}|\bXuanye\b/.test(node)) left.push(`${path}: ${node.slice(0, 60)}`);
+        } else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) scan(v, `${path}.${k}`, depth + 1);
+      };
+      [...NAME_VARIABLE_ROOTS, COMPANION_TALKS, REACH_OUTS].forEach((r, i) => scan(r, `root${i}`));
+      assert.deepEqual(left, [], "unresolved name variables");
+      // A talk that used to say "Xuanye" now says the chosen name.
+      const spoken = JSON.stringify(COMPANION_TALKS.linyue);
+      assert.ok(spoken.includes("Wei") && !spoken.includes("{name}"), "Lin Yue's talks use the chosen name");
+      // A save loads with its own name, and the companions' copied texts follow it.
+      const loaded = normalizeState(JSON.parse(JSON.stringify({ ...defaultState(), protagonist: { ...defaultState().protagonist, name: "Zhao Ren" } })));
+      const backstories = JSON.stringify(loaded.companions.map((c) => [c.bio, c.backstory, c.recruitSteps]));
+      assert.ok(!/\bXuanye\b|\{name\}/.test(backstories), "companion texts copied into the save use the save's name");
+    } finally {
+      setPlayerName(DEFAULT_PLAYER_NAME);
+    }
   });
   test("every companion note can be checked for who it names", () => {
     for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);

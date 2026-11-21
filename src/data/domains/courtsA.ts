@@ -15,7 +15,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       aligned: [
         "*The mist parts a step before you reach the top terrace, as if it had been told to.* “Sect Master. The valley has been expecting you. I merely happened to be standing here.” *She has clearly been standing here for some time.*",
         "*Fairy Yun Xi does not stop sweeping the terrace with her broom of mist.* “Sit. The tea is on the brazier. I will pretend not to notice you reading me, and you will pretend not to notice that I let you.”",
-        "“Young Master Mo.” *A faint, wry pause.* “No. Sect Master. Every time I call you young, the mist laughs at me.”",
+        "“Young Master {surname}.” *A faint, wry pause.* “No. Sect Master. Every time I call you young, the mist laughs at me.”",
       ],
       sworn: [
         "*Her mist drifts down the stair to meet you halfway and winds about your wrists like silk.* “I told it not to do that. It no longer listens to me where you are concerned.” *She does not call it back.*",
@@ -184,7 +184,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Speak to it in the old tongue and ask it your own name.",
-            outcome: "The shard falls silent, then whispers 'Mo Xuanye' and crumbles to dust in your palm, as if afraid. Yun Xi has gone very still. “It knew you,” she says. “It was afraid of you.” She pours tea with a steady hand and asks nothing at all.",
+            outcome: "The shard falls silent, then whispers '{fullName}' and crumbles to dust in your palm, as if afraid. Yun Xi has gone very still. “It knew you,” she says. “It was afraid of you.” She pours tea with a steady hand and asks nothing at all.",
             trust: 3,
             awe: 7,
             req: { minAwe: 30 },

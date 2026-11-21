@@ -2,6 +2,7 @@ import { PAIR_ARCS_A } from "./companions/pairArcsA";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
+import { DEFAULT_PLAYER_NAME, setPlayerName } from "../game/playerName";
 import {
   AlignmentInfo,
   BuildingDef,
@@ -2141,6 +2142,8 @@ function scrubNonFinite(parsed: Partial<GameState>): Partial<GameState> {
 
 export function normalizeState(input: Partial<GameState>): GameState {
   const parsed = scrubNonFinite(input);
+  // The story's name variables read the save's name, before any text is copied (Session 7).
+  setPlayerName(parsed.protagonist?.name ?? DEFAULT_PLAYER_NAME);
   let next = normalizeStateCore(parsed);
   // Phase 8: saves from before Deeper Cultivation: Qi → layer, meridian ranks → acupoints.
   if (!parsed.cultivation || typeof parsed.cultivation !== "object") {
@@ -2245,7 +2248,9 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       homeRealmId: def.homeRealmId,
       recruitCostStones: def.recruitCostStones,
       recruitHint: def.recruitHint,
+      bio: def.bio,
       backstory: def.backstory,
+      recruitSteps: def.recruitSteps,
       personalityTags: def.personalityTags,
       favoriteThings: def.favoriteThings,
       petPeeves: def.petPeeves,
@@ -2493,6 +2498,15 @@ export function withMilestoneFlags(flags: string[], companions: Companion[]): st
       if (!have.has(f)) add.push(f);
     }
   return add.length ? [...flags, ...add] : flags;
+}
+
+/** Re-copy the companion texts that carry the Sovereign's name, after a rename (Session 7). */
+export function withFreshCompanionText(companions: Companion[]): Companion[] {
+  const fresh = new Map(createFullCompanionRoster().map((c) => [c.id, c]));
+  return companions.map((c) => {
+    const f = fresh.get(c.id);
+    return f ? { ...c, bio: f.bio, backstory: f.backstory, recruitSteps: f.recruitSteps } : c;
+  });
 }
 
 export function loadState(): GameState {

@@ -23,7 +23,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Remembered, Twenty-Four Years Late",
         hook: "A red-sealed letter arrives for Ye Wan'er: the Crimson Moon marquis who never acknowledged her has remembered she exists, long enough to betroth her to a grandson of Azure Peak's Grand Elder. Su Qingxue read it over her shoulder.",
         scene:
-          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Remembered at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master Mo. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
+          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Remembered at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master {surname}. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
         choices: [
           {
             label: "“She goes nowhere she doesn't choose to go.”",
@@ -210,7 +210,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Prize Number Nine",
         hook: "A notice from Qingyun Border Market: the Imperial Guard's recruiting tourney offers, as ninth prize, “the sabre of the traitor Han Feng”. Lu Chen has already signed up, and Han Feng has already found out.",
         scene:
-          "*Han Feng hurls the notice into the Spirit Kitchen fire, then fishes it out again with his bare hand, swearing.* “Thirty-one men died holding that pass, and the blade that held it with 'em is a door prize. Heh. Fitting.” *Lu Chen plants himself in the doorway, fists clenched.* “Then I'll win it back! Master always said a sword belongs to the hand that earned it, and you earned it, Elder Han!” “You'll get your head handed to you, kid. That tourney belongs to the prince. His household picks the winners.” *Lu Chen turns to you, chin up, eyes much too bright.* “Big Brother Mo! Tell him I can do it!”",
+          "*Han Feng hurls the notice into the Spirit Kitchen fire, then fishes it out again with his bare hand, swearing.* “Thirty-one men died holding that pass, and the blade that held it with 'em is a door prize. Heh. Fitting.” *Lu Chen plants himself in the doorway, fists clenched.* “Then I'll win it back! Master always said a sword belongs to the hand that earned it, and you earned it, Elder Han!” “You'll get your head handed to you, kid. That tourney belongs to the prince. His household picks the winners.” *Lu Chen turns to you, chin up, eyes much too bright.* “Big Brother {surname}! Tell him I can do it!”",
         choices: [
           {
             label: "“You can. But not alone.”",
@@ -538,7 +538,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "A Fly in the Wrong Boot",
         hook: "Lu Chen found a dead fly in his boot this morning, as usual. Wrapped around it was a Blood-Lotus contract slip with his own name on it, which is not usual at all.",
         scene:
-          "*Lu Chen bursts into your hall holding the slip at arm's length like a snake.* “Big Brother Mo! She's taken a contract on me! After everything!” *Hua Qian is already in the rafters.* “Didn't take it.” *She drops down without a sound.* “Someone did. Warning you.” *Lu Chen blinks, slowly.* “...You were warning me. With a fly.” “Fly was habit.” *She looks at you, not at him.* “New guild. Old poison. Three moons. The one who took it is young.”",
+          "*Lu Chen bursts into your hall holding the slip at arm's length like a snake.* “Big Brother {surname}! She's taken a contract on me! After everything!” *Hua Qian is already in the rafters.* “Didn't take it.” *She drops down without a sound.* “Someone did. Warning you.” *Lu Chen blinks, slowly.* “...You were warning me. With a fly.” “Fly was habit.” *She looks at you, not at him.* “New guild. Old poison. Three moons. The one who took it is young.”",
         choices: [
           {
             label: "“Then we find her before the moon does.”",
@@ -639,7 +639,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "[Dread] Sit in the guild's branch hall. Say nothing.",
             outcome:
-              "You sit in the guild's branch hall at noon for one cup of tea, unarmed, saying nothing, and by dusk the contract comes back to Cloudpeak torn in half with the antidote folded inside. Hua Qian turns the pieces over twice. “Guild doesn't return contracts. Ever.” Lu Chen looks from her to you, delighted and a little unnerved. “Big Brother Mo! You didn't even say anything!”",
+              "You sit in the guild's branch hall at noon for one cup of tea, unarmed, saying nothing, and by dusk the contract comes back to Cloudpeak torn in half with the antidote folded inside. Hua Qian turns the pieces over twice. “Guild doesn't return contracts. Ever.” Lu Chen looks from her to you, delighted and a little unnerved. “Big Brother {surname}! You didn't even say anything!”",
             aAff: 3,
             bAff: 2,
             demon: 1,

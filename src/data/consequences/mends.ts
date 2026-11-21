@@ -26,7 +26,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Apologise by name: “Lin Yue, I was wrong.”",
-      "“You said my name.” *Her chin wobbles, and she scowls at it.* “That's cheating, Xuanye. You know being thanked by name is my weakness, and being apologised to by name is worse.” *She rests her forehead on your shoulder, just for a moment.*",
+      "“You said my name.” *Her chin wobbles, and she scowls at it.* “That's cheating, {name}. You know being thanked by name is my weakness, and being apologised to by name is worse.” *She rests her forehead on your shoulder, just for a moment.*",
       3
     ),
     o(
@@ -64,7 +64,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Kneel and beg the critic's pardon, theatrically",
-      "*She stares at you on one knee, then laughs, delighted and a little helpless.* “Overacted. Shamelessly. Perfect.” *She tips your chin up with the fan, and for one breath the purr is gone.* “The critic forgives you. The woman wants you not to do it again, Xuanye.”",
+      "*She stares at you on one knee, then laughs, delighted and a little helpless.* “Overacted. Shamelessly. Perfect.” *She tips your chin up with the fan, and for one breath the purr is gone.* “The critic forgives you. The woman wants you not to do it again, {name}.”",
       4
     ),
     o(
@@ -75,10 +75,10 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "qingxue",
-    "*Su Qingxue waits in the Martial Arena with two practice swords, frost creeping along both edges.* “Mo Xuanye. I have three things to say. First: I trusted you. Second: you did not trust me.” *She tosses you a sword.* “Third, I will say after I have hit you.”",
+    "*Su Qingxue waits in the Martial Arena with two practice swords, frost creeping along both edges.* “{fullName}. I have three things to say. First: I trusted you. Second: you did not trust me.” *She tosses you a sword.* “Third, I will say after I have hit you.”",
     o(
       "Fight her properly, without a single trick",
-      "*Nine exchanges, no feints. On the tenth she stops her blade a finger from your throat and holds it there.* “You did not hold back to flatter me. Good.” *She lowers it.* “Third: I am still angry. But I am not leaving, Sect Master Mo. That is also a point.”",
+      "*Nine exchanges, no feints. On the tenth she stops her blade a finger from your throat and holds it there.* “You did not hold back to flatter me. Good.” *She lowers it.* “Third: I am still angry. But I am not leaving, Sect Master {surname}. That is also a point.”",
       4
     ),
     o(
@@ -94,7 +94,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "luchen",
-    "*Lu Chen bows to you in the courtyard: the full, correct bow a junior gives a sect master he has never met.* “Sect Master Mo.” *No ‘Big Brother’. No grin.* “Master always said a sworn brother should state his grievance to your face. So. This disciple is grieved.”",
+    "*Lu Chen bows to you in the courtyard: the full, correct bow a junior gives a sect master he has never met.* “Sect Master {surname}.” *No ‘Big Brother’. No grin.* “Master always said a sworn brother should state his grievance to your face. So. This disciple is grieved.”",
     o(
       "Drop the formality: “Brother, you were right.”",
       "*His mouth wobbles.* “You can't just say I was right, I had a whole speech prepared!” *He gives up on the bow and hugs you hard enough to crack a rib.* “Big Brother! Don't ever do that to me again!”",
@@ -549,7 +549,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Admit the flaw plainly, and ask her to temper it",
-      "*She stares at you, then the big laugh finally comes, startled out of her.* “Asking a smith to fix you!” *She grabs your collar and kisses you, soot and all.* “Fine. Folded, tempered, mended. You'll ring true again, Xuanye.”",
+      "*She stares at you, then the big laugh finally comes, startled out of her.* “Asking a smith to fix you!” *She grabs your collar and kisses you, soot and all.* “Fine. Folded, tempered, mended. You'll ring true again, {name}.”",
       4
     ),
     o(
@@ -665,7 +665,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Speak to her as a friend, not an empress",
-      "*Something unguarded crosses her face, and she looks away too late to hide it.* “Friend. You would say that word to me.” *A long silence.* “I was hurt, Xuanye. I am told that is what friends do to each other. Don't make a habit of it.”",
+      "*Something unguarded crosses her face, and she looks away too late to hide it.* “Friend. You would say that word to me.” *A long silence.* “I was hurt, {name}. I am told that is what friends do to each other. Don't make a habit of it.”",
       4
     ),
     o(

@@ -38,6 +38,7 @@ import {
 } from "../data/gameData";
 import { DAILY_GIFT_LIMIT } from "../game/engine";
 import { isChoiceFlag } from "../data/guidedDialogue";
+import { personalize } from "../game/playerName";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, Chip, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
@@ -1289,7 +1290,8 @@ interface BubbleProps {
 /** House style: *asterisks* mark actions; show them as italics instead of raw markup (Session 6). */
 const Actions: React.FC<{ text: string }> = ({ text }) => (
   <>
-    {text.split(/(\*[^*\n]+\*)/g).map((seg, i) =>
+    {/* Saved chat history may predate the name variables: fill in the chosen name here too. */}
+    {personalize(text).split(/(\*[^*\n]+\*)/g).map((seg, i) =>
       seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
         <em key={i} className="opacity-80">
           {seg.slice(1, -1)}
@@ -1383,7 +1385,7 @@ const Bubble: React.FC<BubbleProps> = ({
         <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}><Actions text={text} /></p>
         {thought && (
           <p className="mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-[12.5px] italic leading-relaxed text-[#593b8b]">
-            {thoughtLabel ?? "Inner thought"}: {thought}
+            {thoughtLabel ?? "Inner thought"}: {personalize(thought)}
           </p>
         )}
         {stats && <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-jade">{stats}</p>}

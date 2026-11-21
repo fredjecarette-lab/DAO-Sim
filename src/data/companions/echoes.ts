@@ -93,7 +93,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*Lin Yue's voice steadies, the way it does at a sickbed.* “One question, then I'll stop being strange. In the other life... did I live? Not survive. Live. Did I get old enough to be annoying?”",
         o("noble", "You lived. You scolded the whole sect", "You lived. You scolded every disciple in Cloudpeak about their posture, and me most of all.", "*She laughs out loud, startled.* “Good. Good! I'll start now, then, so I don't fall behind.” *She pokes your shoulder.* “Sit up straight, Senior Brother.”", "I lived. Long enough to be a nuisance. That's the most beautiful thing anyone has ever told me.", { affection: 3, trust: 2 }),
-        o("charm", "Long enough to call me Xuanye without blushing", "Long enough to call me Xuanye without blushing. Mostly.", "*She opens her mouth, tries it, and turns crimson halfway through.* “Xuan— no. Not yet. I'll get there.” *Firmly:* “I got there once. I can get there twice.”", "Xuanye. It sits on my tongue like a word I learned before I could read.", { affection: 4 }),
+        o("charm", "Long enough to call me {name} without blushing", "Long enough to call me {name} without blushing. Mostly.", "*She opens her mouth, tries it, and turns crimson halfway through.* “Xuan— no. Not yet. I'll get there.” *Firmly:* “I got there once. I can get there twice.”", "{name}. It sits on my tongue like a word I learned before I could read.", { affection: 4 }),
         o("villain", "Say it doesn't matter; this life she'll live", "That life is finished. In this one you'll live because I've decided it.", "*She looks at you, then nods once, small and serious.* “All right. Then I'll stop asking about her.” *A beat.* “...She was lucky, I think. The other me.”", "He won't give me the old life. Only this one. Maybe that's what keeping someone means.", { trust: 2, awe: 2 })
       )
     ),
@@ -136,7 +136,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("villain", "Say you made sure of it, whatever it cost", "I made sure of it. Whatever it cost the Script.", "*She goes quiet, then nods.* “Then I'm in your debt in two lives.” *A tiny, fierce smile.* “Healers always collect.”", "Whatever it cost. I won't ask what. Not tonight.", { trust: 2, awe: 2 })
       ),
       st(
-        "*Lin Yue reaches out and, for the first time, holds your hand rather than your wrist.* “Then make me a new promise, Xuanye. Not 'find me'. Something for after.”",
+        "*Lin Yue reaches out and, for the first time, holds your hand rather than your wrist.* “Then make me a new promise, {name}. Not 'find me'. Something for after.”",
         o("noble", "Promise she'll never count alone again", "You will never count alone again. Whatever happens, I'll say goodbye first.", "*She squeezes your hand hard enough to hurt.* “That's the right promise. That's the one I needed.” *She doesn't let go.*", "Not alone. Not again. I believe him the way I believe in a clean wound healing.", { affection: 4, trust: 3 }),
         o("intimate", "Promise to grow old enough to annoy her", "I promise to grow old enough that you'll complain about me.", "*She laughs, leaning her forehead against your shoulder.* “You don't grow old. You're ten thousand years old and you look twenty.” *Muffled:* “...I'll complain anyway. Promise accepted.”", "He'll stay. Long enough to be a nuisance. I'll hold him to every year.", { affection: 4 })
       )
@@ -202,7 +202,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("villain", "Warn her a rehearsed audience bores you", "A spectator who already knows the ending is a bore, Wan'er.", "*Her eyes narrow, pleased.* “Then rewrite it, my saint. Surprise me twice.” *Softer:* “I'll still applaud.”", "He dares me to stay interesting. He has no idea how interesting I'm going to be.", { awe: 3, corruption: 1 })
       ),
       st(
-        "*She slides off the desk and circles you slowly.* “In my dream there's a balcony and a crimson curtain, and I'm watching you take a bow. Everyone else is crying.” *She tilts her head.* “I'm not. I'm the only one clapping. Why would I clap, Xuanye?”",
+        "*She slides off the desk and circles you slowly.* “In my dream there's a balcony and a crimson curtain, and I'm watching you take a bow. Everyone else is crying.” *She tilts her head.* “I'm not. I'm the only one clapping. Why would I clap, {name}?”",
         o("noble", "Because you understood why I bowed", "Because you were the only one who understood why I was bowing.", "*Her fan stops.* “...Oh.” *Very quiet.* “That's worse than any answer you could have flattered me with.”", "He said my name back to me, without the mockery. The dream-me knew something I don't yet.", { affection: 3, trust: 2 }),
         o("charm", "Because the performance was magnificent", "Because it was a magnificent performance, and you have taste.", "*She laughs, low and genuine.* “Of course I do~ I'll have to see it again to be sure.” *She sits on your lap without asking.* “From closer.”", "Closer. Always closer. That's the only seat I want in this theatre.", { affection: 3, awe: 1 })
       ),
@@ -228,7 +228,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("intimate", "Then step out of the wings now", "Then step out of the wings. The stage is yours.", "*She rises, slow and deliberate, and sits in your chair instead of your lap.* “Mine.” *Delighted:* “Oh, I like the view from here.”", "He gave me his chair. That's a better line than any he's ever written.", { affection: 4, awe: 1 })
       ),
       st(
-        "*She leans in until her forehead touches yours.* “No more final acts without me, Xuanye. Say it.”",
+        "*She leans in until her forehead touches yours.* “No more final acts without me, {name}. Say it.”",
         o("intimate", "No more final acts without you", "No more final acts without you.", "*She closes her eyes.* “Good.” *The ~ comes back, soft:* “Then I'll let you have as many intermissions as you like~” *She brushes your lips with hers, barely, the way you'd mark a page to come back to, and leaves the lamp burning.* “Not tonight. In this life you haven't even seen my second act.”", "Intermission. Only ever intermission now. And this life gets its own first night. I won't spend it on a memory.", { affection: 4, trust: 2 }),
         o("villain", "Say she'll be written into the finale itself", "You won't be watching the finale. You'll be in it, beside me.", "*Her smile is very sharp and very happy.* “Beside you.” *She purrs.* “Then Heaven had better buy a bigger theatre.”", "In the finale. Beside him. Let Heaven weep in the cheap seats.", { affection: 3, awe: 2, corruption: 1 })
       )
@@ -242,10 +242,10 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       "The Angle Already Learned",
       "Su Qingxue has added a page to her inspection notebook titled ‘Irregularities: Personal’. It contains one entry. It is your name.",
       st(
-        "*Frost on the arena flagstones. Su Qingxue finishes a form and stops, sword raised, with her wrist at a precise and unusual angle.* “Sect Master Mo. Point one: no one at Azure Peak teaches this angle. Point two: I have never seen it. Point three:” *Her voice tightens.* “My sword went there on its own, and then it looked at you.”",
+        "*Frost on the arena flagstones. Su Qingxue finishes a form and stops, sword raised, with her wrist at a precise and unusual angle.* “Sect Master {surname}. Point one: no one at Azure Peak teaches this angle. Point two: I have never seen it. Point three:” *Her voice tightens.* “My sword went there on its own, and then it looked at you.”",
         o("noble", "Tell her you taught her that angle once", "I taught you that angle. In another life, on this arena, in the snow.", "*She lowers the sword very slowly.* “Another life.” *A long silence.* “That is not in any treatise I have read.” *Quieter:* “It is also the only explanation that fits.”", "He taught me. My hands believe it before I do. That is unacceptable. And it is warm.", { affection: 2, trust: 3 }),
         o("charm", "Correct it by touch, the way she remembers", "*You step in and adjust her wrist half a finger.* There. You always drifted.", "*Her ears go scarlet.* “I do not drift.” *She holds the stance.* “...Do that again. I must memorise the angle.”", "He knew exactly where to touch. I did not tell him. I must find out how.", { affection: 3, awe: 1 }),
-        o("villain", "Suggest Azure Peak's training is lacking", "Perhaps Azure Peak simply teaches you badly and your sword knows better.", "*Frost cracks under her heel.* “Mo Xuanye.” *Then, reluctantly:* “...Point four. That is possibly correct.”", "He insulted my sect and I agreed. Something is very wrong with me today.", { awe: 3, trust: -1 })
+        o("villain", "Suggest Azure Peak's training is lacking", "Perhaps Azure Peak simply teaches you badly and your sword knows better.", "*Frost cracks under her heel.* “{fullName}.” *Then, reluctantly:* “...Point four. That is possibly correct.”", "He insulted my sect and I agreed. Something is very wrong with me today.", { awe: 3, trust: -1 })
       ),
       st(
         "*She sheathes the sword with care.* “I have dreamed of snow. A blade at your throat. Mine. And you did not move.” *She meets your eyes.* “You smiled. And I lowered the sword. I do not lower my sword, Sect Master. Explain.”",
@@ -269,11 +269,11 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She looks at your joined hands.* “Before you went, I said something unforgivable. I called you a coward for leaving.” *Then:* “You laughed. You said, ‘Then come and drag me back.’ I have been angry about it for an entire lifetime.”",
-        o("noble", "Admit she was right to call it cowardice", "You were right. Leaving was easier than staying. That was the coward's road.", "*She stares at you.* “You... concede the point.” *Something in her face eases.* “Then I concede that I would have done it too.”", "He conceded. Mo Xuanye conceded. I will record the date.", { affection: 3, trust: 3 }),
+        o("noble", "Admit she was right to call it cowardice", "You were right. Leaving was easier than staying. That was the coward's road.", "*She stares at you.* “You... concede the point.” *Something in her face eases.* “Then I concede that I would have done it too.”", "He conceded. {fullName} conceded. I will record the date.", { affection: 3, trust: 3 }),
         o("charm", "Say she did drag me back: here I am", "You did drag me back. Here I am.", "*Her mouth twitches.* “I did not do anything.” *Then, very softly:* “...I would have. I want you to know I would have.”", "He says I brought him back. Absurd. I want it to be true so badly.", { affection: 4 })
       ),
       st(
-        "*She lets go and draws her sword, laying it flat across both palms, the way she first came to your door.* “Then I make you an inspection finding, Xuanye. Point one: you will not go first again.”",
+        "*She lets go and draws her sword, laying it flat across both palms, the way she first came to your door.* “Then I make you an inspection finding, {name}. Point one: you will not go first again.”",
         o("noble", "Accept the finding", "The finding is accepted. I won't go first again.", "*She sheathes the blade with a click.* “Good. Point two:” *She pauses, crimson.* “...Point two is classified. I will tell you later.”", "Point two is that I love him. I will tell him in my own time.", { affection: 4, trust: 3 }),
         o("intimate", "Ask for point two", "And point two?", "*She steps close, very close, quick as a sword-draw, and stops a breath away.* “Point two is: not yet.” *She turns on her heel and walks off, ears burning.*", "I nearly said it without words. Next time I will say it properly, in this life, numbered.", { affection: 4, awe: 1 })
       )
@@ -287,7 +287,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       "A Salute Before Meeting",
       "Lu Chen salutes the gate lions, the cook and the goose as always. He salutes you differently now, with a pause after, as if waiting for an answer he once got.",
       st(
-        "*Lu Chen bursts into the courtyard red-faced.* “Big Brother Mo! I have to confess something shameful! When I knelt at the gate, I said ‘Big Brother’ before you told me your name!” *He stands rigid.* “I've never called anyone that! It just came out! Master always said a sword that moves on its own is a cursed sword!”",
+        "*Lu Chen bursts into the courtyard red-faced.* “Big Brother {surname}! I have to confess something shameful! When I knelt at the gate, I said ‘Big Brother’ before you told me your name!” *He stands rigid.* “I've never called anyone that! It just came out! Master always said a sword that moves on its own is a cursed sword!”",
         o("noble", "Tell him he called me that for years once", "You called me that for years, in another life. Your mouth just remembered first.", "*His jaw drops.* “Another... life?” *He thinks hard, frowning.* “Then I was your sworn brother then too?” *He beams.* “I knew it! I knew I'd picked right!”", "Another life and I still picked him. Master, did you see? I was right twice!", { affection: 3, trust: 3 }),
         o("charm", "Say it suits him, whatever the reason", "It suits you, Chen. Keep saying it.", "*He salutes so hard he staggers.* “Yes, Big Brother! I'll say it every day!” *He pauses.* “...I already do, don't I.”", "He called me Chen. Just Chen. Like he'd done it a thousand times.", { affection: 4 }),
         o("villain", "Warn him the Script plants words in mouths", "Be careful. The Script likes to put words in people's mouths.", "*He goes pale and formal.* “Then... then I will check every word against my heart, Senior.” *Stiffly:* “This one was true. I checked.”", "Big Brother warned me against myself. He must have a reason. He always has a reason.", { trust: 1, awe: 2 })
@@ -425,7 +425,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("intimate", "Step into her mist and hold her", "*You step into her mist and draw her close.* I'm here now.", "*She stiffens, then, very slowly, leans in.* “You are.” *Barely a whisper:* “Stay a moment. Do not speak.”", "A hundred and twenty years and I have never asked anyone to stay. I asked.", { affection: 4 })
       ),
       st(
-        "*Her mist curls around both of you.* “You promised me something, before. You said I would not wait a hundred years again.” *Faint irony.* “I am very good at waiting a hundred years, Xuanye. I am bad at waiting less. Less is unbearable.”",
+        "*Her mist curls around both of you.* “You promised me something, before. You said I would not wait a hundred years again.” *Faint irony.* “I am very good at waiting a hundred years, {name}. I am bad at waiting less. Less is unbearable.”",
         o("noble", "Promise she will not wait at all", "Then you won't wait at all. I'll come to you first, every time.", "*She opens her eyes.* “That is an unreasonable promise.” *Softly:* “I accept it.”", "He called himself unreasonable for me. I will make him keep it.", { affection: 4, trust: 3 }),
         o("charm", "Say less is how you know it matters", "Less is how you know it matters, Fairy.", "*She looks at you a long time.* “That is a young man's wisdom.” *A faint smile.* “From a very old young man. I will allow it.”", "Less waiting is how I know it matters. He is right. I hate that he is right.", { affection: 3 })
       ),
@@ -475,7 +475,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("noble", "Say she'll find it; she's the best there is", "You'll find it. You're the finest alchemist in the Nine Provinces.", "*She snorts.* “Flattery won't open my meridians.” *A pause.* “...It might help.”", "Finest in the Nine Provinces. He's said it twice in two lives. I'll start believing it.", { affection: 3, trust: 2 })
       ),
       st(
-        "*She steps close, two warm fingers resting at your collar.* “No more pills for leaving, Xuanye. That's my condition.”",
+        "*She steps close, two warm fingers resting at your collar.* “No more pills for leaving, {name}. That's my condition.”",
         o("noble", "Agree: no more leaving pills", "Agreed. No more pills for leaving.", "*She nods sharply.* “Good. Doctor's orders.” *Her fingers stay where they are.* “Now hold still. I'm checking your heart rate.”", "Doctor's orders. He'll obey them. He always obeyed mine, the brat.", { affection: 4, trust: 2 }),
         o("intimate", "Ask what she'll brew instead", "What will you brew instead?", "*She leans in, lips near your ear.* “Something very warm.” *Then she straightens and pats your cheek.* “Not tonight, child. In this life I haven't even examined you properly, and I refuse to skip to the last stage of a formula.” *She leaves the inner door ajar, which is worse.*", "Twin cauldron. After midnight. Second edition. This time I'll brew it from the first step.", { affection: 4, awe: 1 })
       )
@@ -521,7 +521,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She lets go.* “No more empty flanks. If you go, I go. That is the order.”",
-        o("noble", "Accept her order", "Accepted. If I go, you go.", "*She salutes with her fist to her chest.* “Right flank.” *Then, very quietly:* “...Xuanye.”", "His name. Said once. That was the compliment.", { affection: 4, trust: 3 }),
+        o("noble", "Accept her order", "Accepted. If I go, you go.", "*She salutes with her fist to her chest.* “Right flank.” *Then, very quietly:* “...{name}.”", "His name. Said once. That was the compliment.", { affection: 4, trust: 3 }),
         o("villain", "Say she'll go only if she's strong enough", "You'll come if you're strong enough to keep up.", "*Her eyes blaze.* “Then I will be.” *She stalks off toward the arena at midnight.*", "Strong enough. He gave me a target. I will hit it.", { affection: 2, awe: 3 })
       )
     ),
@@ -1398,7 +1398,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       "Banked Coals",
       "Yan Ming's forge never goes out now, not even on festival nights. She banks the coals herself before bed. If you ask, she says a smith keeps a fire for whoever's coming home.",
       st(
-        "*The forge is dim; she sits by the banked coals.* “I remember how it ended, Xuanye. You went into that wheel. And I came back here and banked the fire.” *No laugh tonight.* “Twenty years. I never let it go out. Not once. Smiths say a banked fire is waiting for someone.”",
+        "*The forge is dim; she sits by the banked coals.* “I remember how it ended, {name}. You went into that wheel. And I came back here and banked the fire.” *No laugh tonight.* “Twenty years. I never let it go out. Not once. Smiths say a banked fire is waiting for someone.”",
         o("noble", "Thank her for keeping it", "You kept a fire for me for twenty years. Thank you.", "*She sniffs.* “Wasn't for you. Was for the forge.” *A beat.* “...Was for you.”", "For him. Every night. Every coal.", { affection: 3, trust: 3 }),
         o("intimate", "Sit beside her in the warm", "*You sit beside her in the glow of the coals.*", "*She leans her head on your shoulder, soot and all.* “Warm,” she says. “Still warm.”", "Still warm. The fire. Him. Both.", { affection: 4 })
       ),
@@ -1410,7 +1410,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets the poker down.* “Next time you go, Sovereign, you take a coal. A banked one. And you bring it back lit.”",
         o("noble", "Promise to bring it back", "I'll bring it back lit. Every time.", "*She wraps a coal in fireproof cloth and presses it into your hand.* “Good. Smith's contract.”", "Smith's contract. He'll honour it. He honours everything.", { affection: 4, trust: 3 }),
-        o("intimate", "Say she's all the fire I need", "You're all the fire I need.", "*She groans.* “Worse line.” *She drags you up by the collar, close enough to share the heat off the coals, and then stops, laughing at herself.* “Last time that line got you a whole night by this forge. I remember every coal of it.” *She plants a sooty kiss on your forehead and turns you towards the door.* “This time you earn the fire, Xuanye. Go on. Before I forget I said that.”", "Banked coals. Banked one more night. Not for long.", { affection: 4, awe: 1 })
+        o("intimate", "Say she's all the fire I need", "You're all the fire I need.", "*She groans.* “Worse line.” *She drags you up by the collar, close enough to share the heat off the coals, and then stops, laughing at herself.* “Last time that line got you a whole night by this forge. I remember every coal of it.” *She plants a sooty kiss on your forehead and turns you towards the door.* “This time you earn the fire, {name}. Go on. Before I forget I said that.”", "Banked coals. Banked one more night. Not for long.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1540,7 +1540,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*Her tail curls round your wrist.* “You told me before you went: ‘Next time, greet me as yourself.’ So at the gate I...” *She winces.* “I sent three of me. Habit.” *Theatrical despair:* “I failed, darling.”",
         o("charm", "You stood a little behind. That was you", "The real one stood slightly behind. That was you, greeting me.", "*She stares.* “...It was, wasn't it.” *A slow, astonished laugh.* “Oh, you clever, wicked man.”", "I was greeting him. In my own way. He saw it. He always sees.", { affection: 4, awe: 1 }),
-        o("noble", "Greet me as yourself now", "Then greet me as yourself now.", "*She sits up, smooths her hair, and says, plainly:* “Hello, Xuanye. I missed you.” *She bursts into tears.* “That was horrible. Never make me do that again.”", "Hello. I missed you. Simplest words in nine hundred years. Hardest.", { affection: 4, trust: 2 })
+        o("noble", "Greet me as yourself now", "Then greet me as yourself now.", "*She sits up, smooths her hair, and says, plainly:* “Hello, {name}. I missed you.” *She bursts into tears.* “That was horrible. Never make me do that again.”", "Hello. I missed you. Simplest words in nine hundred years. Hardest.", { affection: 4, trust: 2 })
       ),
       st(
         "*She wipes her eyes on your sleeve, unashamed.* “If you go again, take me. No copies. Just me.”",
@@ -1624,7 +1624,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       "A Name Already Entered",
       "Yan Luo's ledger has one entry that does not record a death. He has read it many times. He has not crossed it out.",
       st(
-        "*Yan Luo opens his iron-bound ledger and turns it toward you.* “I write every head I take. I do not write anything else.” *His finger rests on a line in his own hand.* “‘Mo Xuanye. Verdict: brother.’ ” *Low, unhurried:* “I have no memory of this sentence, Sect Master. Yet it is in my hand, and my hand does not lie.”",
+        "*Yan Luo opens his iron-bound ledger and turns it toward you.* “I write every head I take. I do not write anything else.” *His finger rests on a line in his own hand.* “‘{fullName}. Verdict: brother.’ ” *Low, unhurried:* “I have no memory of this sentence, Sect Master. Yet it is in my hand, and my hand does not lie.”",
         o("noble", "You passed that verdict in another life", "You passed that verdict in another life, Yan Luo. Willingly.", "*He closes the ledger.* “Then the court of another life has ruled.” *A long silence.* “I do not appeal it.”", "Brother. Verdict entered. I will not overturn my own judgement.", { affection: 3, trust: 3 }),
         o("charm", "Say it's the kindest thing he's ever written", "It's the kindest sentence you've ever written.", "*His mouth twitches, which unnerves everyone in the room.* “It is the only kind sentence I have written.” *Dry:* “I must have been drunk.”", "Drunk. Or happy. The two are hard to tell apart in a headsman.", { affection: 3, awe: 1 }),
         o("villain", "Ask if the Script forged his hand", "Perhaps the Script forged your hand to soften you.", "*He considers this with judicial seriousness.* “The Script does not write ‘brother’. It writes ‘lackey’.” *Flat:* “This is not the Script.”", "Not the Script. Mine. The only page in my ledger that is truly mine.", { trust: 2, awe: 2 })
@@ -1701,7 +1701,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
         o("charm", "[Seated Ye Xuan] The boy already sits by your throne", "The boy already sits beside your throne, in my debt. Shall we finish the set?", "*She laughs aloud.* “Consort, Usurper and Empress. What a court.” *Softly:* “Yes. Finish it.”", "Consort, usurper, empress. A court worth keeping. With a ring this time.", { affection: 3, awe: 2 }, { req: { flag: "ye_xuan_exploited" } })
       ),
       st(
-        "*She sets aside the tablets.* “Then no more wheels, Xuanye. Unless I am bored again. Then you may take me with you.”",
+        "*She sets aside the tablets.* “Then no more wheels, {name}. Unless I am bored again. Then you may take me with you.”",
         o("noble", "Promise she'll never be bored again", "You'll never be bored again. I promise.", "*She smiles, slow and rare.* “Arrogant.” *A pause.* “Correct.”", "Correct. He's never once been boring. Twelve centuries. Finally.", { affection: 4, trust: 3 }),
         o("intimate", "Dismiss the last guard and kiss her", "*You wave the last guard out and lean in.*", "*She laughs a breath from your mouth, and then, to your surprise, steps back and sets one gilded nail on your chest.* “No. Last life we made you wait for twenty marks on a tablet before you stayed the night. We remember every one.” *She presses the blank ivory tablet into your hand.* “This life we'd like to watch the number climb again. Make the first mark yourself, villain. Then go.”", "I remember the night. I want to earn it again, slowly. Twelve centuries taught me nothing worth having is rushed.", { affection: 4, awe: 1 })
       )
@@ -1984,7 +1984,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       "Saintess Xing Lan has stopped reading ahead. She says she wants to find out what happens to you at the same speed you do, for once. She is terrible at it, and trying very hard.",
       st(
         "*On the last stair of the Starfall Court.* “I remember how it ended. I read ahead, the way I always do. Your page ended at the wheel.” *Her voice is crisp and very thin.* “The next page was blank. For the first time in five hundred years, I didn't know what came next. I hated it. I waited anyway.”",
-        o("noble", "Thank her for waiting on a blank page", "You waited on a blank page for me. That's the bravest thing you've ever read.", "*She looks away.* “Brave.” *Unplanned:* “...I was terrified, Xuanye.”", "Terrified. I said it. I've never said it. Not even to Heaven.", { affection: 4, trust: 3 }),
+        o("noble", "Thank her for waiting on a blank page", "You waited on a blank page for me. That's the bravest thing you've ever read.", "*She looks away.* “Brave.” *Unplanned:* “...I was terrified, {name}.”", "Terrified. I said it. I've never said it. Not even to Heaven.", { affection: 4, trust: 3 }),
         o("intimate", "Kiss her, the move she can't foresee", "*You lean in before she can predict it.*", "*She makes a small, startled sound and catches your sleeve, a breath away.* “...Still can't see it coming,” she whispers. “Good. Then save it. I want to not see it coming in this life, too.”", "Still can't see it. Two lives. The only surprise left in the world, and I'm making him keep it.", { affection: 4, awe: 1 })
       ),
       st(
@@ -2007,7 +2007,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       "Burned Out Twice",
       "Matriarch Chi Yue has started telling her stories of the old sky in a new order. Some of them now feature you. She says they're the funniest ones.",
       st(
-        "*On her scarlet throne over nothing, Chi Yue smiles the slow smile.* “Mo Xuanye. Ten thousand years, and you still bow like a schoolboy.” *Then she laughs, crimson-eyed.* “Oh, but you're interesting now. Heaven burned your name out of the world twice, boy. Once ten thousand years ago. Once just now, when you turned the Wheel.” *She taps her temple.* “Missed me both times.”",
+        "*On her scarlet throne over nothing, Chi Yue smiles the slow smile.* “{fullName}. Ten thousand years, and you still bow like a schoolboy.” *Then she laughs, crimson-eyed.* “Oh, but you're interesting now. Heaven burned your name out of the world twice, boy. Once ten thousand years ago. Once just now, when you turned the Wheel.” *She taps her temple.* “Missed me both times.”",
         o("noble", "Thank her for remembering me twice", "Then you're the only one who's kept me through both. Thank you.", "*She lifts an ancient brow.* “Gratitude. How novel.” *A pause.* “I was bored. You're the least boring thing in thirty thousand years. That's all.”", "That's all. It isn't all. He knows it isn't all.", { affection: 3, trust: 3 }),
         o("charm", "Ask what I was like last life", "And what was I like, last life? Better or worse?", "*She considers.* “Taller in the shoulders. Ruder at dinner.” *A slow, decadent smile.* “Better in my throne.”", "Better in my throne. True. I'll find out if it's still true.", { affection: 4, awe: 1 }),
         o("villain", "Say she's Heaven's oversight, and my weapon", "You're Heaven's oversight. Which makes you my weapon.", "*She laughs, delighted.* “Your weapon? Boy, I tore the sky.” *She pulls you onto the throne beside her.* “Let's argue about who's whose weapon.”", "Argue. On my throne. His favourite seat in two lives. Mine too.", { awe: 3, corruption: 1 })
@@ -2078,11 +2078,11 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   sutang:
     "The morning after Lin Yue arrives, a girl appears at the gate with a bamboo tea chest on her back and a wooden ladle raised like a sword. “Where is she? If you've hurt Little Mushroom I'll—” She stops, lowers the ladle, and stares at you. “...Osmanthus. One leaf. First pour thrown out.” She goes pale. “I don't know why I said that. Do you need a maid? I'm very cheap, and I already know how you take your tea.”",
   waner:
-    "On your first night as Sect Master, a woman in crimson silk sits on your half-collapsed gate wall, swinging one bare foot and eating your only peach. “Everyone says the new Sect Master is a kind, gentle young man,” Ye Wan'er begins, and then her voice falters on a line she seems to have delivered before. “...Xuanye.” She stares at the peach in her hand. “Oh, how strange. I came to see the liar for myself, and I already know how this act ends~”",
+    "On your first night as Sect Master, a woman in crimson silk sits on your half-collapsed gate wall, swinging one bare foot and eating your only peach. “Everyone says the new Sect Master is a kind, gentle young man,” Ye Wan'er begins, and then her voice falters on a line she seems to have delivered before. “...{name}.” She stares at the peach in her hand. “Oh, how strange. I came to see the liar for myself, and I already know how this act ends~”",
   qingxue:
-    "Frost creeps across the flagstones of the Scripture Tower before you hear her footsteps. Su Qingxue stands at your door with a sealed writ of inspection and a frost sword laid across her palm, and then, without meaning to, she lowers the blade. “Sect Master Mo,” she says, and frowns at her own wrist. “Point one: I do not lower my sword. Point two: I have just done so.” The red thread to Lin Feng is there in your Fate Sight, bright as ever, but this time it trembles as if it already knows how it was cut.",
+    "Frost creeps across the flagstones of the Scripture Tower before you hear her footsteps. Su Qingxue stands at your door with a sealed writ of inspection and a frost sword laid across her palm, and then, without meaning to, she lowers the blade. “Sect Master {surname},” she says, and frowns at her own wrist. “Point one: I do not lower my sword. Point two: I have just done so.” The red thread to Lin Feng is there in your Fate Sight, bright as ever, but this time it trembles as if it already knows how it was cut.",
   luchen:
-    "A young swordsman in a patched blue robe kneels at your gate, sword laid flat before him. “Big Brother Mo!” bursts out of him, and he goes scarlet, because you have not given him your name. “I mean, Senior! I saw you shelter Miss Lin Yue!” His grey thread does not lean toward Lin Feng this time; it leans toward you, like a plant that remembers the window.",
+    "A young swordsman in a patched blue robe kneels at your gate, sword laid flat before him. “Big Brother {surname}!” bursts out of him, and he goes scarlet, because you have not given him your name. “I mean, Senior! I saw you shelter Miss Lin Yue!” His grey thread does not lean toward Lin Feng this time; it leans toward you, like a plant that remembers the window.",
   hanfeng:
     "A big man with a wine gourd and a broken imperial badge sits on your gate steps, eating your only chicken. He looks up, and his arm jerks halfway into a guard's salute before he stops it and stares at his own hand. “...Commander?” The drunkenness leaves his eyes entirely. “Huh. Never met you in my life, kid, and my arm says otherwise. Heh. Got a spare room for an old guard?”",
   yunxi:
@@ -2154,7 +2154,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   xinglan:
     "The Starfall Court's silver spires hum with falling light, and a girl in white stands at the top of the last stair. Saintess Xing Lan opens her mouth to recite your next line, and for the first time in five hundred years the words don't come. Instead she says, very softly, a line from a page Heaven deleted: “Oh. There you are. Again.”",
   chiyue:
-    "At the edge of the Crimson Eclipse Abyss a throne of scarlet stone hangs over nothing, and Matriarch Chi Yue watches you climb toward her across the floating rubble of a broken sky. “Mo Xuanye,” she says, and her eyes go crimson and delighted. “Heaven burned your name out of the world. Twice now, boy, I can count.” She leans her cheek on one hand. “It forgot to burn it out of me both times.”",
+    "At the edge of the Crimson Eclipse Abyss a throne of scarlet stone hangs over nothing, and Matriarch Chi Yue watches you climb toward her across the floating rubble of a broken sky. “{fullName},” she says, and her eyes go crimson and delighted. “Heaven burned your name out of the world. Twice now, boy, I can count.” She leans her cheek on one hand. “It forgot to burn it out of me both times.”",
 };
 
 /** "The Script remembers": shown under each main-story chapter (1–12) after a rebirth. */

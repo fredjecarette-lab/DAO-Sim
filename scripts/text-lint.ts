@@ -167,6 +167,15 @@ const CHECKS: Check[] = [
     },
   },
   {
+    id: "player-name",
+    about: "The Sovereign's name written out: use {name}, {fullName} or {surname} (it follows character creation)",
+    test: (s) => {
+      if (s === "Mo Xuanye") return null; // the default name itself
+      const m = s.match(/\bXuanye\b|\b(Sect Master|Big Brother|Young Master|Sovereign) Mo\b|\{(Name|fullname|FullName|givenName|firstName|player|playerName|sovereign|Surname|lastName)\}/);
+      return m ? m[0] : null;
+    },
+  },
+  {
     id: "name-spelling",
     about: "Looks like a misspelt companion name",
     test: (s) => {

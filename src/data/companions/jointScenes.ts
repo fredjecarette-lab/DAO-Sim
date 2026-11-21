@@ -311,7 +311,7 @@ export const JOINT_SCENES: JointScene[] = [
     invitation:
       "Su Qingxue asks you, very formally, to her chamber at the first snow. She has invited Ye Wan'er too. She says she has a request for the both of you, and that she has thought about it for nine days.",
     hostLine:
-      "Mo Xuanye. Ye Wan'er. I have been the Alliance's shining example since I was six. I would like, tonight, to be shown something else. By the two of you. That is my request.",
+      "{fullName}. Ye Wan'er. I have been the Alliance's shining example since I was six. I would like, tonight, to be shown something else. By the two of you. That is my request.",
     guestLine:
       "*Wan'er actually goes pale under her rouge.* Saintess... are you asking me to corrupt you? Me? With him watching? I — give me a moment. I didn't write this scene. I'm not prepared~",
     scene:
@@ -359,7 +359,7 @@ export const JOINT_SCENES: JointScene[] = [
     hostLine:
       "Between you and me, she's been working up to this for a month, and I've been working up to it for a year, and you're the only one who's been calm about any of it, which is extremely annoying, so come be calm at us.",
     guestLine:
-      "*Lin Yue clutches her teacup with both hands.* I... I asked Su Tang if it would be strange. She said it would be the least strange thing on this mountain. ...I'm sorry. I mean — I'm not sorry. Senior Brother. Xuanye. Please come.",
+      "*Lin Yue clutches her teacup with both hands.* I... I asked Su Tang if it would be strange. She said it would be the least strange thing on this mountain. ...I'm sorry. I mean — I'm not sorry. Senior Brother. {name}. Please come.",
     scene:
       "*Su Tang's room is tiny and warm, crowded with kettles and ledgers and a quilt she stitched from old tea-house aprons.* *For once she doesn't chatter; she pours three cups and sits on the bed with her knees drawn up, and it is Lin Yue, of all people, who sets her cup down first.* *“I was written to die,” the little healer says, very firmly. “So I'm not going to waste anything,” and she kisses Su Tang on the mouth, quick and brave, and then turns, scarlet to the ears, and kisses you.* *Su Tang makes a sound halfway between a laugh and a sob, says “Little Mushroom, you absolute thief,” and pulls both of you down into the quilt.* *There is a great deal of giggling, a knocked-over kettle, Lin Yue's fingers solemnly checking your pulse and then Su Tang's and losing count of both, and two best friends discovering, with delight, how much they had never said.* *When the lamp finally goes out, Su Tang's voice in the dark is short and steady and certain: “Stay. Both of you.”*",
     declineText:
@@ -521,7 +521,7 @@ export const JOINT_SCENES: JointScene[] = [
     invitation:
       "Princess Feng Zhi invites you to her spire observatory for the New Year fireworks over the harbour. Gu Qingcheng will be there; the two of them toast every year to walking out of palaces. This year they want a third cup.",
     hostLine:
-      "We — I — have kept this toast for years with one friend. It is decreed that this year it has three. Come up the spire, Xuanye. Dismiss your guards. I've dismissed mine.",
+      "We — I — have kept this toast for years with one friend. It is decreed that this year it has three. Come up the spire, {name}. Dismiss your guards. I've dismissed mine.",
     guestLine:
       "*Qingcheng raises her cup, eyes glinting.* To walking out with our heads high, my lord. And, tonight, to being carried back in.",
     scene:
@@ -903,7 +903,7 @@ export const JOINT_SCENES: JointScene[] = [
         invitation:
           "Xing Lan is hosting, in Qing Mo's archive, at the locked page where Qing Mo's erased sister Qing Yan is kept. Tonight, she says, the three of you are going to write Qing Yan back into history. Then celebrate.",
         hostLine:
-          "*Xing Lan, ink on her fingers.* I've read every version of tonight. In every one, she cries. I want you here for it, Xuanye. And after.",
+          "*Xing Lan, ink on her fingers.* I've read every version of tonight. In every one, she cries. I want you here for it, {name}. And after.",
         guestLine:
           "*Qing Mo, holding the locked page with both hands.* Strictly speaking, this is the most illegal act in the history of the Upper Court. I've never wanted anything more.",
         scene:
@@ -915,7 +915,7 @@ export const JOINT_SCENES: JointScene[] = [
         hostLine:
           "Strictly speaking, she was born under a falling star. I've written five hundred years of footnotes on it. Tonight I'd like to discuss them in person. On the roof. Without clothing, ideally.",
         guestLine:
-          "*Xing Lan, lying back on the roof tiles.* I've seen this shower five hundred times. Never with anyone. Don't recite anything, Xuanye. Just come lie down.",
+          "*Xing Lan, lying back on the roof tiles.* I've seen this shower five hundred times. Never with anyone. Don't recite anything, {name}. Just come lie down.",
         scene:
           "*The observatory roof is cold and smooth, the Starfall Court glittering far below, and the sky above is raining stars, hundreds and hundreds of them, streaking silver across the dark.* *Qing Mo begins her dissertation and gets exactly three sentences in before Xing Lan pulls her down and kisses her quiet.* *The Saintess who has known every ending for five centuries lies between you both under the falling stars and admits, startled, that she has no idea what happens next.* *You show her, slowly, and the chronicler helps, and the stars keep falling, uncounted and unrecorded.* *For once, nobody writes anything down at all.*",
       },
@@ -934,7 +934,7 @@ export const JOINT_SCENES: JointScene[] = [
     hostLine:
       "Boy. Twelve hundred years ago I told this one thrones are only chairs. She's never forgiven me. Tonight we'll prove it to her. Both of you, up here.",
     guestLine:
-      "*Ye Mo, without her crown, arms folded.* We are not here because she summoned us. I am here because I wanted to see if the old witch could still surprise me. ...Xuanye. Come stand by me.",
+      "*Ye Mo, without her crown, arms folded.* We are not here because she summoned us. I am here because I wanted to see if the old witch could still surprise me. ...{name}. Come stand by me.",
     scene:
       "*The throne sits at the edge of the torn sky, scarlet stone above a void full of stars, and Chi Yue lounges across it like a cat across a crown.* *Ye Mo climbs the steps slowly, two empresses face to face for the first time in a thousand years, all old grudges and perfect posture.* *“It's only a chair,” Chi Yue says, and pulls her down onto it, and Ye Mo — who has never once sat comfortably on any throne — laughs, genuinely, shockingly, and kisses her.* *It's a kiss like a war between two powers that have outlived every war, and it ends with both of them reaching for you, ancient, wicked and utterly delighted.* *Gilded nails and scarlet silk, a crown kicked down the steps and left there; they unmake your robes between them with thirty-one thousand years of combined patience and none of it spent on hurry.* *Beyond the rim, Heaven's Echoes gather for the next assault, and on the scarlet throne nobody gives them a single thought.*",
     declineText:
@@ -944,7 +944,7 @@ export const JOINT_SCENES: JointScene[] = [
         invitation:
           "Empress Ye Mo has summoned you and Matriarch Chi Yue to her obsidian throne in the Velvet Abyss. It's her turn, she says, to prove something. Chi Yue has, for the first time in thirty thousand years, accepted an invitation instead of issuing one.",
         hostLine:
-          "You taught me thrones are only chairs, old woman. Now I'll teach you something. Sit down, Xuanye. You too, Matriarch. On mine.",
+          "You taught me thrones are only chairs, old woman. Now I'll teach you something. Sit down, {name}. You too, Matriarch. On mine.",
         guestLine:
           "*Chi Yue, amused, settling onto the obsidian.* The pupil instructs the master. I've waited twelve centuries for her to be this insolent, boy. Let's see if she's earned it.",
         scene:
@@ -956,7 +956,7 @@ export const JOINT_SCENES: JointScene[] = [
         hostLine:
           "Boy. Thirty thousand years and I've never once sat on grass. Ye Mo says it's beneath us. Come and prove her wrong.",
         guestLine:
-          "*Ye Mo, eyeing the meadow suspiciously, crownless.* It is beneath us. That is precisely the point. ...Hold my hand, Xuanye. It's very soft. I don't trust it.",
+          "*Ye Mo, eyeing the meadow suspiciously, crownless.* It is beneath us. That is precisely the point. ...Hold my hand, {name}. It's very soft. I don't trust it.",
         scene:
           "*The meadow lies in a hollow at the Abyss's rim, impossibly green under a sky torn with stars, wildflowers nodding in a warm wind from nowhere.* *Chi Yue sits down in the grass like a girl, and laughs at herself, and Ye Mo, after a long imperial pause, kicks off her golden slippers and joins her.* *Two of the oldest women in the world lie back in the flowers with no thrones, no crowns and no courts, and find it, to their own astonishment, wonderful.* *They pull you down between them, silk and starlight and grass-stains on imperial robes, and nobody gives the torn sky above a single glance.* *By morning both empresses are covered in flower petals, and both declare it the finest seat in all the realms.*",
       },

@@ -259,7 +259,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch2_b5",
         title: "Elder Mo Wakes",
         narrator:
-          "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “Mo Xuanye,” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page: the old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
+          "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “{fullName},” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page: the old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
         objectiveLabel: "Reach 30 affection with Lin Yue and open 8 acupoints",
         objectiveType: "bond",
         targetId: "linyue",

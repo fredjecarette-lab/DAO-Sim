@@ -102,7 +102,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "qingxue",
     name: "The Frozen Well Sword Hall",
     pitch:
-      "“Sect Master Mo. I have three points. First: the border villages still burn. Second: their children are found the way I was found. Third: someone should hand them a sword before anyone hands them a creed.” *She does not look away.* “I am asking you to fund a hall. I do not ask twice.”",
+      "“Sect Master {surname}. I have three points. First: the border villages still burn. Second: their children are found the way I was found. Third: someone should hand them a sword before anyone hands them a creed.” *She does not look away.* “I am asking you to fund a hall. I do not ask twice.”",
     tiers: [
       {
         title: "A Hall Beside a Well",
@@ -412,7 +412,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "luchen",
     name: "The Wandering Master's Hall",
     pitch:
-      "“Big Brother Mo! Master always said a sword-errant needs three things: a road, a bowl, and somewhere to sleep that doesn't ask questions! I want to build that place, for everyone like him!” *He bows so low his topknot nearly hits the table.* “Please!”",
+      "“Big Brother {surname}! Master always said a sword-errant needs three things: a road, a bowl, and somewhere to sleep that doesn't ask questions! I want to build that place, for everyone like him!” *He bows so low his topknot nearly hits the table.* “Please!”",
     tiers: [
       {
         title: "A Hall With an Open Door",

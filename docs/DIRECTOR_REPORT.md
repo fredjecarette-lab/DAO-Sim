@@ -11,7 +11,7 @@ The four open items of the top ten (4, 7, 9 and 10) were done in a follow-up ses
 `docs/AUDIT_SESSION7.md`. Talks that notice the idle game: 6% → 11%. Dispatches that read the player's story:
 2 → 20 of 50. A typical playthrough's scenes that react to the player: 37% → 41%. Two more faults found on the
 way are fixed: dispatch outcomes were shown only in the sect log, and nine rumours could be told as news after
-their chapter was decided. The open question is now the player's chosen name (127 lines say "Xuanye").
+their chapter was decided. The Sovereign's name now follows character creation everywhere (it was written out in 205 places).
 
 ## The verdict
 

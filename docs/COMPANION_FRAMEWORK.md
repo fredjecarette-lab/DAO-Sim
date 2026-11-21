@@ -120,6 +120,7 @@ Win her realm (World › campaign: ally or subdue)
   - add her base entry in `companionsRoster.ts`;
   - give her a courting style.
 - **New talk:** add to `COMPANION_TALKS[id]` in a talks file. Use `unlock` to place it in time, and `setFlag` and `req` for consequences.
+- **The Sovereign's name:** write `{name}`, `{fullName}` or `{surname}`, never the name itself (bible §2). A new data registry with story text must be added to `NAME_VARIABLE_ROOTS` in `src/data/nameVariables.ts`.
 - **New court scene, reach-out or invitation:** add to the matching file in `src/data/companions/`. Use only real ids from the packs.
 
 ## 10. Long-term content (keeps characters alive after the last milestone)

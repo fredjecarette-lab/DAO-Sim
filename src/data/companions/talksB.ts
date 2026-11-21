@@ -3839,8 +3839,8 @@ const xuanji: CompanionTalk[] = [
     ),
     S(
       "*She sets down her cup and looks at you—once, slowly, the way she did on the first day.* “On the first day I said you'd tell me your age eventually. Over my tea.” *She folds her hands.* “Everyone does. Before I take any title, young man, I'd like to know who I'm taking it from.”",
-      o("noble", "Tell her now: ten thousand years, and a founder's name", "Ten thousand years. I was Mo Xuanye, founder of Cloudpeak. My disciples killed me, and Heaven erased my name.",
-        "*She doesn't flinch.* *She pours you another cup, exactly to the rim.* “Mo Xuanye.” *She says it carefully, as though returning something lost.* “Mm. I'll say it sometimes. When we're alone. Someone should.”",
+      o("noble", "Tell her now: ten thousand years, and a founder's name", "Ten thousand years. I was {fullName}, founder of Cloudpeak. My disciples killed me, and Heaven erased my name.",
+        "*She doesn't flinch.* *She pours you another cup, exactly to the rim.* “{fullName}.” *She says it carefully, as though returning something lost.* “Mm. I'll say it sometimes. When we're alone. Someone should.”",
         "He told me his name. His real one. Ten thousand years old. Everyone tells me eventually. He did.", { trust: 4, affection: 3, awe: 3 },
         { req: { flag: "xuanji_age_kept" } }),
       o("intimate", "Remind her she already knows", "You already know. I told you over your tea. You laughed and said you were a girl.",

@@ -143,11 +143,11 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Jiang Wuya kept his halo and turned it on the Tribunal, tearing down his grandfather's house with the righteous fury Heaven had grown for you. The heavens remember him as the hero who cleansed the Citadel, which is true, as far as it goes.",
 
     cang_released:
-      "Patriarch Cang was buried beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still.",
+      "Patriarch Cang was buried beneath Cloudpeak's gate, the first disciple brought home after ten thousand years. His stopped clocks were given to the sect's children, who wound them, and they run still. Cardinal Yin stood trial on the Verdict Stair, the first trial the Tribunal ever lost, and spends his years copying out the ledgers he once falsified.",
     cang_devoured:
-      "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks.",
+      "Ten millennia of stolen time settled in your soul like silt. In long seclusions you sometimes catch yourself remembering a life you never lived, and an old man's apology in a hall of stopped clocks. Cardinal Yin, who saw what became of his master, confessed to everything before anyone asked, and was sent to the Abyss to answer to Empress Ye Mo.",
     cang_kept:
-      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: 'Thank you, Master.'",
+      "Cang sat his throne for centuries more, serving his new author with the same quiet diligence. Every year his report on the Tribunal's affairs reaches your desk, and every year it ends the same way: 'Thank you, Master.' Cardinal Yin copies it out for him on a lower stool, and has learned to hide your initial in the first stroke of every order.",
 
     // ── Chapter X · The Starfall Oracle ───────────────────────────────────────
     xing_lan_unbound:

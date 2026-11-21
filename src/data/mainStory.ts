@@ -1379,7 +1379,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b7",
         title: "Dao Sovereign",
         narrator:
-          "With the Tribunal broken, you sit in seclusion on the Citadel's highest terrace and let the Dao settle into your bones. When you rise as a Dao Sovereign, the stars above the Upper Realm rearrange themselves into a single line of the Script's characters, in the small star-shaped hand you first saw in a ledger in the Metropolis: 'Come to Starfall. I have read your page. It is time someone told you what was on it.' Mo Qing touches his blindfold and smiles. Empress Hua Qing orders the Citadel's last gate opened.",
+          "With the Tribunal broken, Ling Xiao brings Cardinal Yin down the Verdict Stair in chains. He was caught, of all places, in Qing Mo's archive, scraping his own name out of the ledgers. Then you sit in seclusion on the Citadel's highest terrace and let the Dao settle into your bones. When you rise as a Dao Sovereign, the stars above the Upper Realm rearrange themselves into a single line of the Script's characters, in the small star-shaped hand you first saw in a ledger in the Metropolis: 'Come to Starfall. I have read your page. It is time someone told you what was on it.' Mo Qing touches his blindfold and smiles. Empress Hua Qing orders the Citadel's last gate opened.",
         objectiveLabel: "Break through to Dao Sovereign",
         objectiveType: "realm",
         target: 9,

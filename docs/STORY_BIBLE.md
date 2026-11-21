@@ -19,7 +19,7 @@ humiliate, oppose and finally die to them, so that the Son of Destiny rises.
 Mo Xuanye refused his role. The Script answered with a **Correction**: his disciples were
 turned against him, Cloudpeak burned, and his name was erased from history.
 
-The player is Mo Xuanye **reborn** (default name; the player may rename him) in a weak
+The player is Mo Xuanye **reborn** (the name is fixed: the story addresses him as Mo Xuanye or Xuanye) in a weak
 mortal body among the ruins of Cloudpeak, with fragments of memory and one gift:
 **Fate Sight** — he sees people's **fate threads** (gold = Heaven-favoured, red = bound to
 a Son of Destiny, grey = ordinary, black = marked for Correction). He can see that this
@@ -176,7 +176,7 @@ twelve life skills, Spirit Walk, the travel map, Shrink the Earth.
 
 ## 7. The cast (41 companions)
 
-Ages are canon. "Looks" is apparent age for long-lived cultivators. Nature: **pure** (can be
+Ages are canon. "Looks" is apparent age for long-lived cultivators. For Empress Ye Mo and Empress Hua Qing the figure is also the length of their reign: both were crowned within a few decades of birth, and the text rounds the two together ("twelve centuries", "three thousand years"). Nature: **pure** (can be
 corrupted or kept pure), **grey**, **wicked** (already ruthless/evil). Ch = chapter in which
 she or he first appears at the gate or in the story. ✦ = domain sovereign (stays in her
 domain; joins through her maiden questline).

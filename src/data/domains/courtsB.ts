@@ -695,7 +695,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_n_founders",
         title: "The Two Founders",
-        text: `Three thousand years ago the young Empress and a brilliant young cultivator named Cang founded the Upper Tribunal together, so that neither throne nor court could rule the Nine Provinces alone. The founding charter still hangs in the Cloud Hall, two signatures side by side. The Empress has had a black ribbon tied across Cang's.`,
+        text: `Three thousand years ago the young Empress and a brilliant, young-faced cultivator named Cang founded the Upper Tribunal together, so that neither throne nor court could rule the Nine Provinces alone. The founding charter still hangs in the Cloud Hall, two signatures side by side. The Empress has had a black ribbon tied across Cang's.`,
       },
       {
         id: "huaqing_n_stair",

@@ -30,7 +30,11 @@ and `consequences/` (choices, endings, mends, epilogue), against `STORY_BIBLE.md
 - About 250 lines across `src/data` are fixed. Property names (`rumor`, `customized`) and ids were left alone.
 - Four UI labels are fixed as well: Jade Harbour, "Rumours & Dispatches", and "mountain rumour" in two places.
 
-## Needs your approval (bigger changes)
+## Bigger changes: director's decisions (all done in this PR unless marked)
+
+The owner asked for these to be decided and committed. What was decided is noted under each item.
+
+## The original list
 
 1. **Cardinal Yin is never resolved.** He flees in ch8_b5, steps aside in ch9_b1, and Yan Luo's ledger keeps him "pending". After that, only the Scribe wears his face (ch12_b3). *Suggest:* one sentence in ch9_b6 or ch12_b3, plus an epilogue line, that settles him on each path.
 2. **Hua Qing's pack contradicts ch9_b6.** Her backstory (packC) says Cang was "young" 3,000 years ago, then grew old and afraid and only later bargained with the Script. The main story says he was your first disciple and bargained on the night Cloudpeak burned, 10,000 years ago. *Suggest:* "…with Cang, who wore a young face over a very old soul. She has smelled a bargain on him for a thousand years without proof."
@@ -67,3 +71,17 @@ and `consequences/` (choices, endings, mends, epilogue), against `STORY_BIBLE.md
   - All realm and layer targets match the chapter headers.
   - The objective lines read naturally at the end of each narration.
   - "Raise your Mountain Gate so your banner can…" closes five beats. That's fine, but a little samey.
+
+## Decisions taken
+
+1. **Cardinal Yin: resolved.** In ch9_b7 Ling Xiao brings him down the Verdict Stair in chains. He was caught in Qing Mo's archive, scraping his own name from the ledgers. Each of the three epilogue fates for Cang now also settles the Cardinal:
+   - forgiven: tried and set to copying the ledgers he once falsified;
+   - devoured: confesses and is sent to Ye Mo;
+   - kept: copies Cang's reports on a lower stool.
+2. **Cang's age and bargain now match the main story.** Hua Qing's pack backstory says Cang "wore a young face even then, over a soul far older". The Upper Realm court lore calls him "young-faced". The main story wins.
+3. **The Fang Yi rumour now comes before ch4.** It is gossip about the coming engagement banquet, and the Sovereign recognises the page. It plays from Qi Condensation III until the banquet beat is done, so it foreshadows chapter 4 instead of spoiling it.
+4. **[Fated Villain] now means the Villain path.** All 16 options are retyped `neutral`, with their alignment points split evenly. The total weight is the same, with a one-point demon lean, as in the main story's villain choices. Every [Fated Villain] option now scores the same way (21 of 21).
+5. **The unused bond quests are deleted.** All 41 companions have authored pack quests. The 12 old quests and the code that padded them out are removed (about 750 lines). The generic fallback stays for future companions.
+6–8. **Endings rewrite (in progress, follow-up commit).** Planned in endings.ts: more varied strained endings, fewer repeated openers and rescue devices, path-neutral lines for the four Script-readers, one Blood Marshal, and clearer Hua Qing, Yan Ming and Feng Zhi lines.
+9. **Echo War: kept as written.** It is the climax, and the six heroines it names are all met in the main story itself. A recruitment-gated version would weaken the payoff.
+10. **Bible updated, not the game.** The name is fixed as Mo Xuanye (a rename feature would touch about 40 lines for little gain). For Ye Mo and Hua Qing the bible now notes that the age figure is also the length of their reign, since both were crowned young. That keeps more than 20 existing lines true.

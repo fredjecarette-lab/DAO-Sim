@@ -62,6 +62,10 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   maiden "falls" because she *chooses* the player's path, and the text shows her agency.
 - **Male companions** are sworn brothers, rivals, mentors — loyalty and brotherhood, no romance.
 - Female companions may have bonds, rivalries and (where listed) romances with each other.
+- **The bond story sets the order of firsts.** For every woman, milestone 2 is the first kiss and
+  milestone 4 is the first night. A talk, moment or Living Together scene may come before them only
+  as a near miss; one that comes after (gate it with `unlock.minMilestones`) should remember them,
+  not repeat them. The milestone-5 ceremony belongs to milestone 5; a talk before it is the eve.
 - Show the world reacting to the player's rising name (renown/dread).
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).
@@ -207,7 +211,7 @@ domain; joins through her maiden questline).
 |---|---|---|---|---|---|
 | qingcheng | Gu Qingcheng | 34 | grey | Former imperial concubine-designate turned spymaster; walked out of the Upper Court with its cipher ledgers | old enmity with Empress Hua Qing; friend of Wan'er |
 | zhaolinyu | Zhao Linyu | 29 | grey | Auction-house heiress; Fang Yi's "fated" patroness | rival of Princess Feng Zhi |
-| liuqing | Liu Qing | 31 | grey | Courtesan information broker who bought her own freedom | "sister" of Ming Yue |
+| liuqing | Liu Qing | 31 | grey | Courtesan information broker who bought her own freedom, and secretly Ming Yue's | "sister" of Ming Yue |
 | baizhan | Bai Zhan | 33 (m) | pure | Caravan spear captain, Zhao Linyu's guardian | Zhao Linyu |
 | fengzhi ✦ | Princess Feng Zhi | 27 | grey | Exiled princess ruling the Metropolis | rival of Zhao Linyu |
 
@@ -262,6 +266,23 @@ domain; joins through her maiden questline).
 Allowed and encouraged pairs: Ming Yue ♥ Liu Qing (long-time "sisters" who are more),
 Shu Yao ♥ Mei Ying (ghost and fox, bickering devotion), Xiu Yin ♥ Yao Ling (shy scholar,
 bright fairy), Ye Wan'er ✕ Su Qingxue (rivalry that may become attraction).
+
+**Ming Yue and Liu Qing, one history.** Both were sold at nine onto Madam Rong's pleasure boat
+on the Crimson river (Rong also ran the Jade Pavilion in the Metropolis). Liu Qing, four years
+older, taught Ming Yue the pipa and hid her from the worst customers. Four years ago Liu Qing
+bought both their contracts, Ming Yue's partly with blackmail she never confessed, and let Ming
+Yue believe they had paid together. They quarrelled on the dock that day and have not spoken
+since: Liu Qing went back to the Metropolis as a free broker, Ming Yue stayed at the Gorge. They
+have known each other eighteen years. Their scenes together (pair arc, court and joint scenes)
+wait until Ming Yue's bond story reunites them (`bond_mingyue_complete`).
+
+**Close friends, not pairs.** The "close" invitations in `jointScenes.ts` (for example Bai Ruoxi
+and Su Qingxue, Chi Lian and Ming Yue, Yan Ming and Dugu Xue) are nights both women share *with
+the Sovereign* because they trust each other. They are player-centred and do not make the two a
+romance pair; only the pairs above court each other.
+
+**Bai Ruoxi and Qin Shuang.** Fourteen duels since they were girls, seven wins each, and one draw
+on a frozen river that neither will admit was a draw.
 
 ## 8. Pacing targets
 

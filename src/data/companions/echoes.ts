@@ -275,7 +275,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*She lets go and draws her sword, laying it flat across both palms, the way she first came to your door.* “Then I make you an inspection finding, Xuanye. Point one: you will not go first again.”",
         o("noble", "Accept the finding", "The finding is accepted. I won't go first again.", "*She sheathes the blade with a click.* “Good. Point two:” *She pauses, crimson.* “...Point two is classified. I will tell you later.”", "Point two is that I love him. I will tell him in my own time.", { affection: 4, trust: 3 }),
-        o("intimate", "Ask for point two", "And point two?", "*She steps close and kisses you, quick and fierce as a sword-draw.* “Point two.” *She turns on her heel and walks off, ears burning.*", "I said it without words. That counts. It counts.", { affection: 4, awe: 1 })
+        o("intimate", "Ask for point two", "And point two?", "*She steps close, very close, quick as a sword-draw, and stops a breath away.* “Point two is: not yet.” *She turns on her heel and walks off, ears burning.*", "I nearly said it without words. Next time I will say it properly, in this life, numbered.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -567,7 +567,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*She sets her fingers on the final bar.* “Let me finish it, darling. For both lives. Will you listen?”",
         o("noble", "Listen to the end", "I'll listen to every note.", "*She plays the final bar for the first time, and the lanterns on the whole wall flare silver.* *She lets the last chord ring until it is gone.* “There. Finished.”", "Finished. Not an ending. A cadence. There's a difference, darling.", { affection: 4, trust: 2 }),
-        o("intimate", "Ask her to leave it unfinished for now", "Leave it unfinished. We'll write another verse together.", "*She smiles, slow and radiant.* “A second verse.” *She leans to kiss you with the pipa still in her arms, and strings hum between you.*", "Another verse. With him. The song goes on.", { affection: 4, awe: 1 })
+        o("intimate", "Ask her to leave it unfinished for now", "Leave it unfinished. We'll write another verse together.", "*She smiles, slow and radiant.* “A second verse.” *She leans toward you with the pipa still in her arms, close enough that the strings hum between you, and stops.* “Not the last verse's ending, darling. I'd like to hear how this one goes before I sing it.”", "Another verse with him. I know how the old one ended. I want to write this one.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -759,7 +759,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*Late, in the Shadow Intelligence Hall, she closes the door herself.* “My lord. I remember how it ended. You went into the Wheel. I closed every account you had: debts, loyalties, secrets. All neatly.” *Her voice is precise and thin.* “Except one. I could not close mine. I kept it open for twenty years.”",
         o("noble", "Thank her for keeping it open", "You kept it open for me. Thank you.", "*She sits, carefully.* “It was not sentiment. It was accounting.” *A long pause.* “...It was sentiment.”", "Sentiment. I said it. I never say it in this room.", { affection: 3, trust: 3 }),
-        o("intimate", "Tell her the account is due", "Then the account is due, Qingcheng. Collect.", "*She stands, slowly, and crosses to you.* “With interest,” she says, and kisses you like a signature.", "Twenty years of interest. I'll take it nightly.", { affection: 4, awe: 1 })
+        o("intimate", "Tell her the account is due", "Then the account is due, Qingcheng. Collect.", "*She stands, slowly, and crosses to you.* “With interest,” she says, and lays one finger on your lips instead. “An account this large isn't settled on the first evening, my lord. I'll present the bill in instalments.”", "I remember the old account to the last copper. This one I'll collect properly. In instalments.", { affection: 4, awe: 1 })
       ),
       st(
         "*She opens the ledger to the last page.* “You wrote one line here, before you went. Your hand, not mine. ‘Clause Four: I come back.’ ” *She looks up.* “I thought you were mocking my clauses.”",
@@ -1703,7 +1703,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets aside the tablets.* “Then no more wheels, Xuanye. Unless I am bored again. Then you may take me with you.”",
         o("noble", "Promise she'll never be bored again", "You'll never be bored again. I promise.", "*She smiles, slow and rare.* “Arrogant.” *A pause.* “Correct.”", "Correct. He's never once been boring. Twelve centuries. Finally.", { affection: 4, trust: 3 }),
-        o("intimate", "Dismiss the last guard and kiss her", "*You wave the last guard out and kiss her.*", "*She laughs against your mouth, and then, to your surprise, steps back and sets one gilded nail on your chest.* “No. Last life we made you wait for twenty marks on a tablet before you stayed the night. We remember every one.” *She presses the blank ivory tablet into your hand.* “This life we'd like to watch the number climb again. Make the first mark yourself, villain. Then go.”", "I remember the night. I want to earn it again, slowly. Twelve centuries taught me nothing worth having is rushed.", { affection: 4, awe: 1 })
+        o("intimate", "Dismiss the last guard and kiss her", "*You wave the last guard out and lean in.*", "*She laughs a breath from your mouth, and then, to your surprise, steps back and sets one gilded nail on your chest.* “No. Last life we made you wait for twenty marks on a tablet before you stayed the night. We remember every one.” *She presses the blank ivory tablet into your hand.* “This life we'd like to watch the number climb again. Make the first mark yourself, villain. Then go.”", "I remember the night. I want to earn it again, slowly. Twelve centuries taught me nothing worth having is rushed.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1748,7 +1748,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sheathes the sword.* “If you go again, this one— I— will stand guard at your side. Not behind. That is my rite now.”",
         o("noble", "Accept her rite", "I accept your rite, Shen Yi.", "*She bows, perfectly, then spoils it by kissing your cheek.* “Rite concluded.” *Mortified:* “...Irregularly.”", "Concluded. Irregularly. The best kind.", { affection: 4, trust: 3 }),
-        o("intimate", "Let her finish the apology tonight", "Then finish your apology tonight. All of it.", "*She takes a breath.* “I apologise for nothing,” she says, and kisses you, and then stops, with visible effort, a hand flat on your chest. “This one remembers how the sentence ended last time.” *Scarlet, very straight:* “She would like to earn the ending in this life, not recite it from the last. The verdict is pending.”", "Two lives to finish one sentence. I'll finish it properly this time, on the record.", { affection: 4, awe: 1 })
+        o("intimate", "Let her finish the apology tonight", "Then finish your apology tonight. All of it.", "*She takes a breath.* “I apologise for nothing,” she says, and very nearly kisses you, and then stops, with visible effort, a hand flat on your chest. “This one remembers how the sentence ended last time.” *Scarlet, very straight:* “She would like to earn the ending in this life, not recite it from the last. The verdict is pending.”", "Two lives to finish one sentence. I'll finish it properly this time, on the record.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1985,7 +1985,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*On the last stair of the Starfall Court.* “I remember how it ended. I read ahead, the way I always do. Your page ended at the wheel.” *Her voice is crisp and very thin.* “The next page was blank. For the first time in five hundred years, I didn't know what came next. I hated it. I waited anyway.”",
         o("noble", "Thank her for waiting on a blank page", "You waited on a blank page for me. That's the bravest thing you've ever read.", "*She looks away.* “Brave.” *Unplanned:* “...I was terrified, Xuanye.”", "Terrified. I said it. I've never said it. Not even to Heaven.", { affection: 4, trust: 3 }),
-        o("intimate", "Kiss her, the move she can't foresee", "*You kiss her before she can predict it.*", "*She makes a small, startled sound.* “...Still can't see it coming,” she whispers. “Good.”", "Still can't see it. Two lives. The only surprise left in the world.", { affection: 4, awe: 1 })
+        o("intimate", "Kiss her, the move she can't foresee", "*You lean in before she can predict it.*", "*She makes a small, startled sound and catches your sleeve, a breath away.* “...Still can't see it coming,” she whispers. “Good. Then save it. I want to not see it coming in this life, too.”", "Still can't see it. Two lives. The only surprise left in the world, and I'm making him keep it.", { affection: 4, awe: 1 })
       ),
       st(
         "*She holds out a blank page.* “You wrote one line on it before you went: ‘Next page: I come back.’ The ink faded. I didn't know if you'd meant it.”",

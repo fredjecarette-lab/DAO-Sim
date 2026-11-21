@@ -20,8 +20,9 @@ lingerie portraits must go in **one specific place**.
 
 - Each must be a **new** picture. Her existing lingerie portrait (`<id>_lingerie_alt4.webp`, pose 4) is
   already in the rotation; a copy of it under another name is refused by `npm test`.
-- Keep files small: WebP, at most 1200 px tall (about 150–300 KB). Large JPGs can exceed AI Studio's snapshot
-  limit; `npm run optimize-images` converts and shrinks anything in `src/assets/images/`.
+- Keep files small: WebP, longest side at most 900 px, quality 72 (about 60–120 KB). Run
+  `npm run optimize-images` before committing: it converts JPG/PNG to WebP, shrinks anything over that
+  budget, and updates the references. Big files break AI Studio's sync (see "Repo size" below).
 - The images must reach the GitHub repo (in `src/assets/images/`) for the game to use them; files that exist
   only in an AI Studio workspace are not part of the game.
 
@@ -62,6 +63,36 @@ npm test               # two tests check that every path exists, that pose 4 is 
                        # and that lingerie never shows before milestone 4 or in ordinary talks
 bash scripts/narrative/check-all.sh    # must print the all-clear
 ```
+
+## Repo size and AI Studio sync (read this first)
+
+AI Studio refuses to sync the GitHub repo when the workspace is too big ("Failed to create user snapshot").
+Keep `src/` around 50 MB or less: every new picture goes through `npm run optimize-images` first.
+
+### What happened (21 November 2026)
+1. AI Studio could not sync from GitHub. The repo's `src/` was about **121 MB**, of which 106 MB were
+   pictures (106 full-size JPGs and many WebPs of 1200 px and more).
+2. The 31 images uploaded to `src/assets/images/recovered_lingerie/` were **byte-identical copies** of the
+   lingerie portraits already in the game (each woman's `<id>_lingerie_alt4.webp`, which is pose 4 of her
+   ladder in `COMPANION_ART_SETS`). Nothing had been lost on GitHub. As you asked, they were converted with
+   sharp to compact WebP, saved as `src/assets/images/<id>_lingerie_2.webp`, added to `COMPANION_LINGERIE`,
+   and the `recovered_lingerie/` folder was removed (PR #26).
+3. To make the repo fit, **every game picture was shrunk** to WebP with a longest side of 900 px at quality 72
+   (106 JPGs converted to WebP, 436 WebPs re-encoded; the `_lingerie_2` files too). Every reference in the code
+   was updated (the 106 converted files keep their names with `.webp` instead of `.jpg`). `src/` is now about
+   **51 MB** (pictures 40 MB). The originals stay in git history if a full-size version is ever needed.
+4. `COMPANION_LINGERIE` on GitHub now holds one entry per woman: her `_lingerie_2.webp`. Your new
+   `_lingerie_v2.webp` images were never on GitHub, so they are not in it yet.
+
+### What to do now
+- Pull the latest `main` into AI Studio (it should now fit).
+- Add your new lingerie images next to the existing entry (at most 3 per woman), for example
+  `linyue: ["/src/assets/images/linyue_lingerie_2.webp", "/src/assets/images/linyue_lingerie_v2.webp"]`.
+- If your AI Studio copy of the `<id>_lingerie_alt4.webp` files is the **original** art (not new art you
+  replaced it with), each `_lingerie_2` shows the same picture as pose 4: drop that `_lingerie_2` entry so she
+  doesn't rotate the same picture twice.
+- Run `npm run optimize-images`, `npm test` and `bash scripts/narrative/check-all.sh`, then commit on a new
+  branch and open a pull request.
 
 ## Git rules (please follow them: they protect everyone's work)
 - Work on a **new branch** (for example `gemini/lingerie-portraits`), commit there, and open a pull request.

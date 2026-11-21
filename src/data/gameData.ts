@@ -2373,7 +2373,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
             return waiting.length < 3 && !busy.has(e.actorId) && !busy.has(e.targetId) ? [...kept, e] : kept;
           }, [])
       : [],
-    storyFlags: Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [],
+    storyFlags: withMilestoneFlags(Array.isArray(parsed.storyFlags) ? parsed.storyFlags : [], mergedCompanions),
     aiFreshProse: Boolean(parsed.aiFreshProse ?? false),
     gatheringAiProse: parsed.gatheringAiProse !== undefined ? Boolean(parsed.gatheringAiProse) : true,
     techniqueMastery: sanitizeNumberRecord(parsed.techniqueMastery),
@@ -2478,6 +2478,21 @@ export function lastSaveExport(): number {
   } catch {
     return 0;
   }
+}
+
+/** `ms_<id>_<n>`: set when her n-th milestone is reached, so side scenes can follow the bond story. */
+export const milestoneFlag = (companionId: string, n: number) => `ms_${companionId}_${n}`;
+
+/** Older saves: derive the milestone flags from the milestones already completed (Session 6). */
+export function withMilestoneFlags(flags: string[], companions: Companion[]): string[] {
+  const have = new Set(flags);
+  const add: string[] = [];
+  for (const c of companions)
+    for (let n = 1; n <= (c.completedMilestones?.length ?? 0); n++) {
+      const f = milestoneFlag(c.id, n);
+      if (!have.has(f)) add.push(f);
+    }
+  return add.length ? [...flags, ...add] : flags;
 }
 
 export function loadState(): GameState {

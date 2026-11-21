@@ -25,6 +25,10 @@ const BASE_CITIES: CityDef[] = [
     minGateLevel: 0,
     accentColor: "#1b7a58",
     desc: "Lantern-strung stalls at the foot of Cloudpeak Ridge, where wandering cultivators trade herbs, beast hides and gossip. Every tea house here has a theory about the gentle young master who rebuilt the ruins on the ridge.",
+    descLater: [
+      { minChapter: 4, text: "Lantern-strung stalls at the foot of Cloudpeak Ridge, busier every season since the sect above them rose again. The tea houses have stopped arguing about who the master of Cloudpeak really is and started arguing about which of them he once drank in." },
+      { minChapter: 9, text: "Lantern-strung stalls at the foot of Cloudpeak Ridge, now the busiest market in the south. Envoys from realms that once had never heard of the ridge haggle over herbs beside its porters, and every storyteller keeps a Cloudpeak tale ready, priced by how few people believe it." },
+    ],
     exclusiveRecipeId: "qingyun_jade_fan",
     exclusiveRecipeCost: 55,
     exclusiveTechniqueId: "qingyun_cloud_step",
@@ -123,6 +127,9 @@ const BASE_CITIES: CityDef[] = [
     minGateLevel: 1,
     accentColor: "#a46a10",
     desc: "A river port of gilded barges, swordsmith halls and auction spires below the Jade Merchant Metropolis. Lately every auction ends the same way: a shabby young master walks out with the one lot everyone else ignored.",
+    descLater: [
+      { minChapter: 5, text: "A river port of gilded barges, swordsmith halls and auction spires below the Jade Merchant Metropolis. The auctions have gone back to ending the ordinary way, with the highest bid, and the old dealers find they rather miss the excitement." },
+    ],
     exclusiveRecipeId: "harbor_gilded_saber",
     exclusiveRecipeCost: 140,
     exclusiveTechniqueId: "golden_abacus_sutra",
@@ -321,6 +328,9 @@ const BASE_CITIES: CityDef[] = [
     minGateLevel: 3,
     accentColor: "#593b8b",
     desc: "Marble terraces floating above meteoric clouds, in the shadow of the Upper Realm. Old cultivators trade Starsteel, Wyrm Scales, Void Essence and forbidden manuals here, and speak of the Upper Tribunal only in whispers.",
+    descLater: [
+      { minChapter: 10, text: "Marble terraces floating above meteoric clouds, in the shadow of the Upper Realm. Old cultivators trade Starsteel, Wyrm Scales, Void Essence and forbidden manuals here, and speak of the Upper Tribunal in the past tense, a little too loudly, as if to be sure." },
+    ],
     exclusiveRecipeId: "starfall_astral_mantle",
     exclusiveRecipeCost: 520,
     exclusiveTechniqueId: "astral_void_mirror",

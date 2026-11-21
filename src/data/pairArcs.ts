@@ -34,6 +34,8 @@ export function arcOpen(state: GameState, arc: PairArc): boolean {
   if ((arc.minChapter ?? 0) > state.storyChapterIndex + 1) return false;
   if (arc.minAffection && (a!.affection < arc.minAffection || b!.affection < arc.minAffection)) return false;
   if (arc.flag && !state.storyFlags.includes(arc.flag)) return false;
+  // A co-star who hasn't joined: the arc waits (others go ahead).
+  if (arc.withCompanions?.some((id) => !state.companions.find((c) => c.id === id)?.recruited)) return false;
   return true;
 }
 

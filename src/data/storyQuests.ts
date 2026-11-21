@@ -2368,7 +2368,9 @@ export function evaluateStoryObjective(
   state: GameState,
   playerPower: number
 ): { current: number; target: number; met: boolean } {
-  const current = storyObjectiveProgress(beat.objectiveType, beat.targetId, state, playerPower);
+  let current = storyObjectiveProgress(beat.objectiveType, beat.targetId, state, playerPower);
+  // "Resolve 2 domains (Crimson Lotus Gorge)": with a targetId, that realm must be among them (Session 6).
+  if (beat.objectiveType === "conquered" && beat.targetId && !state.realmStatus?.[beat.targetId]) current = Math.min(current, beat.target - 1);
   const extraMet = (beat.also ?? []).every(
     (c) => storyObjectiveProgress(c.objectiveType, c.targetId, state, playerPower) >= c.target
   );

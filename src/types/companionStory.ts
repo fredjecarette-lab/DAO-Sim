@@ -480,6 +480,8 @@ export interface PairArc {
   minAffection?: number;
   /** Optional: arc opens only after this story flag. */
   flag?: string;
+  /** Other companions the scenes bring in: the arc waits until they have joined (Session 6). */
+  withCompanions?: string[];
   /** 3–5 steps. */
   steps: PairArcStep[];
   /** Shown when the arc is complete (1–2 sentences). */

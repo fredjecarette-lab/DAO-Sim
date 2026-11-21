@@ -245,6 +245,7 @@ export const PAIR_ARCS_B: PairArc[] = [
   /* ------------------------------------------------------------------ Yan Ming × Dugu Xue */
   {
     id: "b_temper_and_edge",
+    withCompanions: ["tieshan"],
     a: "yanming",
     b: "duguxue",
     title: "Temper and Edge",

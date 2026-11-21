@@ -472,6 +472,14 @@ async function costarTests() {
   });
 }
 
+test("older saves get a flag for every milestone already reached", () => {
+  const s0 = defaultState();
+  const saved = { ...s0, companions: s0.companions.map((c) => (c.id === "linyue" ? { ...c, completedMilestones: ["a", "b", "c", "d"] } : c)) };
+  const loaded = normalizeState(JSON.parse(JSON.stringify(saved)));
+  for (const n of [1, 2, 3, 4]) assert.ok(loaded.storyFlags.includes(`ms_linyue_${n}`), `ms_linyue_${n} missing`);
+  assert.ok(!loaded.storyFlags.includes("ms_linyue_5"));
+});
+
 test("a shared night waits for the first night with both women (order of firsts)", () => {
   const all = defaultState().companions.map((c) => ({ ...c, recruited: true, affection: 100, strained: undefined }));
   const none = eligibleJointScenes(all.map((c) => ({ ...c, completedMilestones: ["a", "b", "c"] })), 12, [], {}, Date.now());

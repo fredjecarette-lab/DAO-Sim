@@ -1,5 +1,6 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { laterText } from "../data/storyQuests";
 import { SOCIAL_PACING, canObserve, countSocial } from "../game/socialClock";
 import {
   COMPANION_GIFT_CATALOG,
@@ -288,7 +289,7 @@ export function useCompanionActions(
         }),
         pairArcs: {
           ...(prev.pairArcs ?? {}),
-          [arcId]: { step: p.step + 1, lastAt: Date.now(), choices: [...p.choices, choiceIdx], lastOutcome: ch.outcome },
+          [arcId]: { step: p.step + 1, lastAt: Date.now(), choices: [...p.choices, choiceIdx], lastOutcome: laterText(ch.outcome, ch.outcomeAfter, prev.storyFlags) },
         },
         log: appendLog(prev.log, prev.day, `${arc.title} · ${step.title}: ${ch.label}.`),
       };

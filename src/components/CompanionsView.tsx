@@ -58,8 +58,6 @@ interface CompanionsViewProps {
   onGiftPill: (companionId: string) => void;
   onUseIncense: (companionId: string) => void;
   onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
-  onKissCompanion: (companionId: string) => void;
-  onFadeToBlackTryst: (companionId: string) => void;
   onAdvanceRecruitQuest: (companionId: string) => void;
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;
@@ -113,8 +111,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onGiftPill,
   onUseIncense,
   onMentorCompanion,
-  onKissCompanion,
-  onFadeToBlackTryst,
   onAdvanceRecruitQuest,
   onReapDomainBenefit,
   onAdvanceMaidenQuest,
@@ -515,8 +511,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onGiftPill={onGiftPill}
       onUseIncense={onUseIncense}
       onMentorCompanion={onMentorCompanion}
-      onKissCompanion={onKissCompanion}
-      onFadeToBlackTryst={onFadeToBlackTryst}
       onAdvanceRecruitQuest={onAdvanceRecruitQuest}
       onReapDomainBenefit={onReapDomainBenefit}
       onAdvanceMaidenQuest={onAdvanceMaidenQuest}

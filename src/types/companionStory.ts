@@ -319,6 +319,8 @@ export interface DomainPetitionOption {
   label: string;
   /** What happens (2–3 sentences, may include her reaction). */
   outcome: string;
+  /** A later outcome once a flag is set (e.g. `ms_<id>_2`, her milestone), so a near miss can land (Session 7). */
+  outcomeAfter?: { flag: string; text: string };
   affection?: number;
   trust?: number;
   awe?: number;
@@ -345,6 +347,15 @@ export interface DomainPetition {
   options: DomainPetitionOption[];
 }
 
+export interface DomainGrowthGreeting {
+  id: string;
+  realmIndex?: number;
+  minRenown?: number;
+  minDread?: number;
+  minStage?: DomainStage;
+  text: string;
+}
+
 export interface DomainCourtDef {
   realmId: string;
   companionId: string;
@@ -358,6 +369,11 @@ export interface DomainCourtDef {
   consortTitle: string;
   /** How she greets you when you arrive, by stage (2–3 each, *actions* allowed). */
   greetings: Record<DomainStage, string[]>;
+  /**
+   * Greetings that notice the Sovereign's growth (Session 6). Each plays once, in place of the stage
+   * greeting, on the first visit at which its gate holds (realm index, renown or dread, and stage).
+   */
+  growthGreetings?: DomainGrowthGreeting[];
   /** Her goodbye when you leave (3–4). */
   farewells: string[];
   /** 8–10 news/lore items, unlocked one per visit. */
@@ -402,6 +418,8 @@ export interface PairArcChoice {
   label: string;
   /** What happens (2–4 sentences, both companions react). */
   outcome: string;
+  /** A later outcome once a flag is set (e.g. a milestone flag), so a near miss can land (Session 7). */
+  outcomeAfter?: { flag: string; text: string };
   /** Approval changes for companion a and b. */
   aAff?: number;
   bAff?: number;
@@ -466,6 +484,8 @@ export interface PairArc {
   minAffection?: number;
   /** Optional: arc opens only after this story flag. */
   flag?: string;
+  /** Other companions the scenes bring in: the arc waits until they have joined (Session 6). */
+  withCompanions?: string[];
   /** 3–5 steps. */
   steps: PairArcStep[];
   /** Shown when the arc is complete (1–2 sentences). */

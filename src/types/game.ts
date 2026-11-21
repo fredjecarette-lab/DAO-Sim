@@ -168,6 +168,8 @@ export interface EncounterChoice {
   infamy?: number;
   setFlag?: string;
   msg: string;
+  /** A later outcome once a flag is set, e.g. her milestone (`ms_<id>_4`): the bond story has got there (Session 7). */
+  msgAfter?: { flag: string; text: string };
 }
 
 export interface Encounter {
@@ -1300,6 +1302,8 @@ export interface DomainCourtProgress {
   resolvedPetitions: string[];
   /** Last scene played at court (greeting + report, pact, wedding…), shown until the next one. */
   lastScene?: { title: string; text: string } | null;
+  /** Growth greetings already played (ids, see DomainCourtDef.growthGreetings). */
+  growthSeen?: string[];
 }
 
 export interface HallMasterAssignment {
@@ -1379,6 +1383,11 @@ export interface CityDef {
   minRealmIndex?: number;
   accentColor: string;
   desc: string;
+  /**
+   * Later descriptions (Session 6): the last one whose gate holds replaces `desc`, so a city moves on
+   * after its chapter. `minChapter` is 1-based; `flag` needs a story flag.
+   */
+  descLater?: { minChapter?: number; flag?: string; text: string }[];
   exclusiveRecipeId: string;
   exclusiveRecipeCost: number;
   exclusiveTechniqueId: string;

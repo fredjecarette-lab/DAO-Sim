@@ -40,7 +40,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Xuanye.” *The name is underlined twice, crossed out, and written again, firmer.* “I've warmed the healing oils. Your shoulders are a terrible knot of meridians and I refuse to let anyone else untie them.”",
+      text: "“{name}.” *The name is underlined twice, crossed out, and written again, firmer.* “I've warmed the healing oils. Your shoulders are a terrible knot of meridians and I refuse to let anyone else untie them.”",
       thought: "Yun Xi would faint. Su Tang would cheer. I'm not asking either of them.",
     },
     {
@@ -127,7 +127,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Xuanye.” *No tilde. That's how you know.* “Every other man I've played was an audience. Come be my co-author. All night. And don't you dare be gentle with the script.”",
+      text: "“{name}.” *No tilde. That's how you know.* “Every other man I've played was an audience. Come be my co-author. All night. And don't you dare be gentle with the script.”",
       thought: "I climbed his wall the first night. I'd climb every wall in the Nine Provinces to stay.",
     },
   ],
@@ -135,7 +135,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   qingxue: [
     {
       minAffection: 0,
-      text: "“Sect Master Mo. The Alliance requires a report on your conduct. One: you were courteous. Two: you were suspicious for being courteous. Three: I will be watching. That is all.”",
+      text: "“Sect Master {surname}. The Alliance requires a report on your conduct. One: you were courteous. Two: you were suspicious for being courteous. Three: I will be watching. That is all.”",
       thought: "He answered every question. No one answers every question. What is he hiding in plain sight?",
     },
     {
@@ -168,7 +168,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Xuanye. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three — come and hear the third point in person.”",
+      text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three — come and hear the third point in person.”",
       thought: "I cut my red thread myself. I am choosing where to tie the next one.",
     },
   ],
@@ -176,7 +176,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   luchen: [
     {
       minAffection: 0,
-      text: "“Big Brother Mo! I swept the whole east stair before dawn! Master always said a hero starts with the steps nobody else wants to climb!”",
+      text: "“Big Brother {surname}! I swept the whole east stair before dawn! Master always said a hero starts with the steps nobody else wants to climb!”",
       thought: "He rebuilt a ruined mountain and sheltered a hunted girl. That's a hero. I don't care what anyone says.",
     },
     {
@@ -260,7 +260,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   yunxi: [
     {
       minAffection: 0,
-      text: "“Young Master Mo, the mist over Azure Mist has been restless since you rebuilt that gate of yours; I thought you ought to know that the valley has noticed you, and so, regrettably, have I.”",
+      text: "“Young Master {surname}, the mist over Azure Mist has been restless since you rebuilt that gate of yours; I thought you ought to know that the valley has noticed you, and so, regrettably, have I.”",
       thought: "He speaks as though he were older than me. He cannot be. And yet.",
     },
     {
@@ -336,7 +336,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“My fingers at your collar, yours at mine. No lesson, no ledger, no excuse about research. Come to bed, Xuanye. I'll call it medicine in the morning.”",
+      text: "“My fingers at your collar, yours at mine. No lesson, no ledger, no excuse about research. Come to bed, {name}. I'll call it medicine in the morning.”",
       thought: "Twenty years of being called shameful. One night with him and I've never felt less ashamed in my life.",
     },
   ],
@@ -415,7 +415,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“No pipa tonight. Just a silk robe slipping off one shoulder and the only song I know by heart. Come and hear it played on you, Xuanye.”",
+      text: "“No pipa tonight. Just a silk robe slipping off one shoulder and the only song I know by heart. Come and hear it played on you, {name}.”",
       thought: "Perfectly in tune. Bottomless. I've stopped trying to find the floor.",
     },
   ],
@@ -733,7 +733,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“It is decreed — no. I. I want you here tonight. Not as a subject, not as an ally. Come up the spire, Xuanye. The star maps can wait until dawn.”",
+      text: "“It is decreed — no. I. I want you here tonight. Not as a subject, not as an ally. Come up the spire, {name}. The star maps can wait until dawn.”",
       thought: "A predator with excellent manners, just like me. Tonight neither of us needs the manners.",
     },
   ],
@@ -894,7 +894,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“I've buried enough. I'd like to want something again, and I do. Come to my springs tonight, Xuanye. Don't make me pour the tea first.”",
+      text: "“I've buried enough. I'd like to want something again, and I do. Come to my springs tonight, {name}. Don't make me pour the tea first.”",
       thought: "Mm. We'll see. No — I've seen. That's the point.",
     },
   ],
@@ -936,7 +936,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Xuanye.” *His name, quietly, for once.* “No sabre tonight. I'm scared. I want to anyway. Come here.”",
+      text: "“{name}.” *His name, quietly, for once.* “No sabre tonight. I'm scared. I want to anyway. Come here.”",
       thought: "Forty-two losses. This one I'm counting as a win.",
     },
   ],
@@ -1056,7 +1056,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“In Frostveil a bare hand offered is very nearly a proposal. I am offering both. And the rest. Melt it, Xuanye. That is all.”",
+      text: "“In Frostveil a bare hand offered is very nearly a proposal. I am offering both. And the rest. Melt it, {name}. That is all.”",
       thought: "Not a destined swordsman. Not a prophecy. A choice. Mine.",
     },
   ],
@@ -1131,7 +1131,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. Xuanye... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
+      text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. {name}... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
       thought: "'Then let's give it a flaw.' Nobody else ever said that. I'd give him anything for that sentence.",
       minChapter: 7,
     },
@@ -1386,7 +1386,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Even an empress enjoys kneeling in private. I have dismissed the court and taken off the crown. Come here, Xuanye. I am being interesting.”",
+      text: "“Even an empress enjoys kneeling in private. I have dismissed the court and taken off the crown. Come here, {name}. I am being interesting.”",
       thought: "I. Not We. He has made me singular.",
     },
     {

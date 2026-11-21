@@ -144,6 +144,8 @@ export async function worldUnits(): Promise<WorldUnit[]> {
       const opts = s.choices.map((c) => ({ text: [c.label, c.outcome].join("\n"), req: c.req, flag: c.setFlag }));
       add({ src: "pair", id: `${a.id}#${i + 1}`, cast: [a.a, a.b], chapter: Math.max(base, s.req?.minChapter ?? 0), aff: s.req?.minAffection ?? a.minAffection ?? 0,
         narr: [i === 0 ? a.summary : "", s.hook, s.scene].join("\n"), text: [i === 0 ? `${a.title}\n${a.summary}` : "", s.title, s.hook, s.scene, ...opts.map((o) => o.text), i === a.steps.length - 1 ? a.epilogue : ""].join("\n"), opts, flag: a.flag ?? s.req?.flag });
+      // Later outcomes (outcomeAfter, Session 7) are their own units, gated by their flag.
+      s.choices.forEach((c, k) => c.outcomeAfter && add({ src: "pair", id: `${a.id}#${i + 1}:after${k + 1}`, cast: [a.a, a.b], chapter: base, text: c.outcomeAfter.text, flag: c.outcomeAfter.flag }));
     });
   }
   for (const c of COURT_SCENES) {
@@ -160,11 +162,13 @@ export async function worldUnits(): Promise<WorldUnit[]> {
   for (const d of DOMAIN_COURTS as any[]) {
     const ch = chOf(d.companionId), cast = [d.companionId];
     for (const [stage, gs] of Object.entries(d.greetings as Record<string, string[]>)) gs.forEach((g, i) => add({ src: "domain", id: `${d.companionId}:greet:${stage}${i + 1}`, cast, chapter: ch, text: g }));
+    for (const g of (d.growthGreetings ?? []) as any[]) add({ src: "domain", id: `${d.companionId}:grow:${g.id}`, cast, chapter: ch, text: g.text });
     (d.farewells as string[]).forEach((f, i) => add({ src: "domain", id: `${d.companionId}:farewell${i + 1}`, cast, chapter: ch, text: f }));
     for (const n of d.news) add({ src: "domain", id: `${d.companionId}:news:${n.id}`, cast, chapter: Math.max(ch, n.minChapter ?? 0), text: [n.title, n.text].join("\n"), flag: n.flag });
     for (const p of d.petitions) {
       const opts = p.options.map((o: any) => ({ text: [o.label, o.outcome].join("\n"), req: o.req, flag: o.setFlag }));
       add({ src: "domain", id: `${d.companionId}:petition:${p.id}`, cast, chapter: Math.max(ch, p.minChapter ?? 0), narr: [p.title, p.petitioner, p.text].filter(Boolean).join("\n"), text: [p.title, p.petitioner, p.text, ...opts.map((o: any) => o.text)].filter(Boolean).join("\n"), opts });
+      p.options.forEach((o: any, k: number) => o.outcomeAfter && add({ src: "domain", id: `${d.companionId}:petition:${p.id}:after${k + 1}`, cast, chapter: ch, text: o.outcomeAfter.text, flag: o.outcomeAfter.flag }));
     }
     add({ src: "domain", id: `${d.companionId}:pact`, cast, chapter: ch, text: [d.pact.desc, d.pact.scene, d.pact.vowLine].join("\n") });
     add({ src: "domain", id: `${d.companionId}:wedding`, cast, chapter: ch, text: [d.wedding.desc, d.wedding.ceremony, d.wedding.vowLine].filter(Boolean).join("\n") });
@@ -180,6 +184,7 @@ export async function worldUnits(): Promise<WorldUnit[]> {
     const opts = (d.choices ?? []).map((c: any) => ({ text: [c.tag, c.msg].join("\n") }));
     const flag = cond.match(/storyFlags\.includes\("(\w+)"\)/)?.[1];
     add({ src: "dispatch", id: d.id, cast, chapter: Math.max(1, realmChapter(realm), ...cast.map(chOf)), narr: body, text: [d.title, d.subtitle, body, ...opts.map((o: any) => o.text)].join("\n"), opts, flag });
+    (d.choices ?? []).forEach((c: any, k: number) => c.msgAfter && add({ src: "dispatch", id: `${d.id}:after${k + 1}`, cast, chapter: Math.max(1, ...cast.map(chOf)), text: c.msgAfter.text, flag: c.msgAfter.flag }));
   }
   wcache = out;
   return out;

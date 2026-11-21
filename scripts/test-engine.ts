@@ -6,7 +6,10 @@
 import assert from "node:assert/strict";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
-import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
+import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
+import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
@@ -26,7 +29,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { nextAuthoredTalk } from "../src/data/guidedDialogue";
+import { flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
@@ -220,6 +223,24 @@ test("discovery cards: none during the tutorial, one at a time, each only once",
   const second = nextDiscovery(s, 1e12 + DISCOVERY_COOLDOWN_MS + 1);
   assert.ok(second && second.id !== first!.id, "the next card is a different one");
   assert.equal(markDiscoverySeen(s, first!.id), s, "marking twice changes nothing");
+});
+
+test("at most one new authored court scene a day", () => {
+  const ids = ["linyue", "sutang", "waner", "qingxue", "shenlian", "ruoxi", "mingyue", "qingcheng"];
+  const comps = fresh().companions.map((c) =>
+    ids.includes(c.id) ? { ...c, recruited: true, affection: 70, trust: 60 } : { ...c, recruited: false, staysInDomain: false }
+  );
+  let events: SectPulseEvent[] = [];
+  let log: Record<string, { count: number; last: number }> = {};
+  let fresh_ = 0;
+  for (let i = 0; i < 40; i++) {
+    const ev = generateSectPulseEvent(comps, 8, null, 5, [], log, events);
+    if (!ev) break;
+    if (ev.sceneKey?.startsWith("court_") && !log[ev.sceneKey]) fresh_++;
+    events = [{ ...ev, resolved: true }, ...events].slice(0, 10);
+    log = { ...log, [ev.sceneKey!]: { count: (log[ev.sceneKey!]?.count ?? 0) + 1, last: Date.now() } };
+  }
+  assert.ok(fresh_ <= 1, `${fresh_} new authored court scenes in one day`);
 });
 
 test("the Living Pulse doesn't repeat itself and only shows people who joined", () => {
@@ -447,10 +468,83 @@ async function costarTests() {
       if (waiting.length) assert.ok(nextAuthoredTalk(comp, s, done), `${self.id}: waiting talks never open once everyone joins`);
     }
   });
+  test("a locked option that remembers a road not taken is hidden; one that can still open stays", () => {
+    // Lin Yue's thread: a talk option sets a flag; a later option calls back to it.
+    let setter: { cid: string; talk: string; flag: string } | null = null;
+    for (const [cid, talks] of Object.entries(COMPANION_TALKS))
+      for (const t of talks) for (const st of t.stages) for (const o of st.options) if (!setter && o.setFlag && !t.unlock.pastLife) setter = { cid, talk: t.id, flag: o.setFlag };
+    assert.ok(setter, "no talk sets a flag");
+    const s0 = fresh();
+    assert.equal(flagClosed(setter!.flag, s0), false, "a flag whose talk hasn't played is still open");
+    const done: GameState = { ...s0, companionStoryProgress: { [setter!.cid]: { lastCompletedEpisodeDay: 1, completedEpisodes: [setter!.talk] } } };
+    assert.equal(flagClosed(setter!.flag, done), true, "a flag whose talk ended without it is closed");
+    const chosen: GameState = { ...done, storyFlags: [setter!.flag] };
+    assert.equal(flagClosed(setter!.flag, chosen), false, "a flag that was set is not closed");
+    const opts = [{ label: "plain" }, { label: "callback", req: { flag: setter!.flag } }, { label: "stat", req: { affection: 99 } }];
+    assert.deepEqual(openOptions(opts, "x", 0, done).map((o) => o.label), ["plain", "stat"]);
+    assert.deepEqual(openOptions(opts, "x", 0, chosen).map((o) => o.label), ["plain", "callback", "stat"]);
+    // A main-story choice is closed once its beat is behind you.
+    const late: GameState = { ...s0, storyChapterIndex: 3, storyBeatIndex: 0 };
+    assert.equal(flagClosed("lin_feng_harvested", late), true);
+    assert.equal(flagClosed("lin_feng_harvested", s0), false);
+  });
+  test("the Sovereign's name follows character creation everywhere", () => {
+    assert.deepEqual(nameParts("Li Wei"), { full: "Li Wei", surname: "Li", given: "Wei" });
+    assert.deepEqual(nameParts("Kai"), { full: "Kai", surname: "Kai", given: "Kai" });
+    assert.equal(personalize("“{name}.” Sect Master {surname}. {fullName}.", nameParts("Li Wei")), "“Wei.” Sect Master Li. Li Wei.");
+    assert.equal(personalize("Big Brother Mo! Xuanye!", nameParts("Li Wei")), "Big Brother Li! Wei!", "old saved text is filled in too");
+    for (const root of [COMPANION_TALKS, REACH_OUTS]) installNameVariables(root);
+    setPlayerName("Li Wei");
+    try {
+      // Nothing left unresolved, and the old name nowhere, in any registry.
+      const left: string[] = [];
+      const scan = (node: unknown, path: string, depth = 0) => {
+        if (depth > 12 || left.length > 5) return;
+        if (typeof node === "string") {
+          if (/\{(name|fullName|surname)\}|\bXuanye\b/.test(node)) left.push(`${path}: ${node.slice(0, 60)}`);
+        } else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) scan(v, `${path}.${k}`, depth + 1);
+      };
+      [...NAME_VARIABLE_ROOTS, COMPANION_TALKS, REACH_OUTS].forEach((r, i) => scan(r, `root${i}`));
+      assert.deepEqual(left, [], "unresolved name variables");
+      // A talk that used to say "Xuanye" now says the chosen name.
+      const spoken = JSON.stringify(COMPANION_TALKS.linyue);
+      assert.ok(spoken.includes("Wei") && !spoken.includes("{name}"), "Lin Yue's talks use the chosen name");
+      // A save loads with its own name, and the companions' copied texts follow it.
+      const loaded = normalizeState(JSON.parse(JSON.stringify({ ...defaultState(), protagonist: { ...defaultState().protagonist, name: "Zhao Ren" } })));
+      const backstories = JSON.stringify(loaded.companions.map((c) => [c.bio, c.backstory, c.recruitSteps]));
+      assert.ok(!/\bXuanye\b|\{name\}/.test(backstories), "companion texts copied into the save use the save's name");
+    } finally {
+      setPlayerName(DEFAULT_PLAYER_NAME);
+    }
+  });
   test("every companion note can be checked for who it names", () => {
     for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);
   });
 }
+
+test("each chapter recalls every outcome of the last chapter's decisive choice", () => {
+  MAIN_STORY_CHAPTERS.forEach((ch, ci) => {
+    if (ci === MAIN_STORY_CHAPTERS.length - 1) return;
+    const last = [...ch.beats].reverse().find((b) => b.choices?.length)!;
+    for (const c of last.choices!) assert.ok(CHAPTER_RECALLS[ci + 2]?.[c.setFlag!], `chapter ${ci + 2} has no recall for ${c.setFlag}`);
+  });
+});
+
+test("a rumour about a Son of Destiny stops once his chapter is decided", () => {
+  const rumour = DISPATCH_TEMPLATES.find((d) => d.id === "pop_rumor_peach_blossom")!;
+  const s0 = { ...defaultState(), realmIndex: 4, storyChapterIndex: 2 };
+  assert.ok(rumour.condition(s0), "the rumour plays during chapter 3");
+  assert.ok(!rumour.condition({ ...s0, storyFlags: ["chu_tianming_released"] }), "not after the climax");
+  assert.ok(!rumour.condition({ ...s0, storyChapterIndex: 3 }), "not in a later chapter");
+});
+
+test("older saves get a flag for every milestone already reached", () => {
+  const s0 = defaultState();
+  const saved = { ...s0, companions: s0.companions.map((c) => (c.id === "linyue" ? { ...c, completedMilestones: ["a", "b", "c", "d"] } : c)) };
+  const loaded = normalizeState(JSON.parse(JSON.stringify(saved)));
+  for (const n of [1, 2, 3, 4]) assert.ok(loaded.storyFlags.includes(`ms_linyue_${n}`), `ms_linyue_${n} missing`);
+  assert.ok(!loaded.storyFlags.includes("ms_linyue_5"));
+});
 
 test("a shared night waits for the first night with both women (order of firsts)", () => {
   const all = defaultState().companions.map((c) => ({ ...c, recruited: true, affection: 100, strained: undefined }));

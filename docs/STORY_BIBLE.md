@@ -76,6 +76,12 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   milestone 4 with every guest; a domain wedding and its night wait for milestone 4. Pair arcs, court
   scenes, dispatches and court petitions have no milestone gate, so a kiss or night with the Sovereign
   there is always a near miss.
+- **The Sovereign's name is a variable.** The player names him in character creation, so story text never
+  spells it out: write `{name}` for the given name companions use in private ("{name}" → Xuanye),
+  `{fullName}` for the whole Dao name ("Mo Xuanye"), and `{surname}` with a title ("Sect Master {surname}",
+  "Big Brother {surname}"). Titles without the name ("Sect Master", "my lord", "Sovereign") need nothing.
+  `npm run audit:text` flags the name written out (`player-name`). The family name comes first; a one-word
+  name is used for all three. Engine: `src/game/playerName.ts`.
 - Show the world reacting to the player's rising name (renown/dread).
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).

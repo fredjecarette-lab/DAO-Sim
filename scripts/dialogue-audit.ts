@@ -7,6 +7,7 @@
 //   jank         profile phrases pasted into prose, unfilled placeholders, undefined/NaN,
 //                "she/her" written about a male companion
 
+import "../src/data/nameVariables"; // the app installs the Sovereign's name variables before any text is used
 import { defaultState, normalizeState, ENCOUNTERS } from "../src/data/gameData";
 import { COMPANION_LIVING, loadCompanionTalks } from "../src/data/companions";
 import { encounterFits, getDynamicConversationBeat, generateProactiveReachOut } from "../src/data/guidedDialogue";

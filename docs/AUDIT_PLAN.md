@@ -14,7 +14,7 @@ owner keeps control of their usage limits.
 
 | Command | What it catches |
 |---|---|
-| `npm run audit:text` | typos and doubled words, unclosed `*actions*` and “quotes”, spacing, leftover placeholders, misspelt companion names, American spellings (the house style is British) |
+| `npm run audit:text` | the Sovereign's name written out instead of `{name}`/`{fullName}`/`{surname}`, typos and doubled words, unclosed `*actions*` and “quotes”, spacing, leftover placeholders, misspelt companion names, American spellings (the house style is British) |
 | `npm run audit:dialogue` | repeated lines, shared templates across companions, pasted profile phrases, wrong pronouns, men in romance lines |
 | `npm test` | engine rules (pacing, no stacking, unlocks) |
 | `npx tsx scripts/narrative/dump.ts <outDir> <ids…>` | readable per-companion text: pack, talks with gates and flags, moments, Living Together |
@@ -34,6 +34,7 @@ owner keeps control of their usage limits.
 | `npx tsx scripts/narrative/apply-patches.ts <file.jsonl> [--dry]` | applies exact patches, refusing any `old` that isn't unique |
 | `npx tsx scripts/narrative/quotes.ts [--fix]` | speech in straight "quotes" in any string or template in `src/data`; `--fix` curls them (run lint after) |
 | `npx tsx scripts/narrative/dumpworld.ts <outDir> [group…]` | readable dump of the world files: pairs, court, joint, gather, echoes, domains, maiden, dispatch, lore, world, walk, tutorial, chapters |
+| `npx tsx scripts/narrative/measure.ts` | Session 6 measurements: scenes that react to choices and to the idle game, locked-option reasons, epilogue length, content and cadence per system |
 | `npx tsx scripts/narrative/world.ts [TAG…] [--src pair,court,…]` | the Session 4 checks over the world text (`lib.ts` `worldUnits`): COSTAR, SOD, PARTNER, LATE, PAST, KISS (no milestone gate there), REUNION |
 | `codespell src/data -L empress,ore,…` | dictionary misspellings |
 
@@ -68,6 +69,12 @@ owner keeps control of their usage limits.
   the bond story (joint scenes, the pavilion, domain weddings); realm campaigns open with their chapter
   and leave the Son of Destiny to the climax; 12 new maiden steps; pair-arc choices react to realm,
   renown and dread; every Session 4 leftover cleared.
+- **Session 6, the director's report:** `docs/DIRECTOR_REPORT.md` (also published as a page). Played the
+  first hour, a talk, a pair arc, a court and the epilogue in the browser and measured reactivity
+  (`measure.ts`). Fixed what the player saw: *actions* render in italics, locked callbacks to a choice made
+  the other way are hidden, the main story recalls each chapter's decisive choice (33 lines), breakthroughs
+  speak in the Script's voice, the epilogue groups each companion's fates under her ending. Idle hooks in
+  all 25 pair arcs and all 10 courts; every Session 5 leftover cleared or decided.
 
 **Session 4 (done): script sweep of all text, then the other 31 companions' core**
 - First, sweep everything with the machine checks, plus small new scripts for the patterns found so far:
@@ -98,12 +105,28 @@ owner keeps control of their usage limits.
 - Re-read the main-story beats changed since Session 1.
 - Any pattern a sample shows gets a script and a fix across all files.
 
-**Session 6: director's report**
+**Session 6 (done): director's report**
 - How well the game uses the visual-novel / dating-sim format, and how well it ties into the idle game.
 - What's strongest, what's missing, and the top 10 improvements by impact. Implement the cheap ones.
 - Publish the report as a page for the owner.
 
-**Optional later: a full read.** If budget allows after Session 6, read in full what was only sampled, file group by file group. It costs roughly five to ten times a normal session, so do it only where the samples showed problems.
+**Session 7 (done): the four open items of the top ten:** `docs/AUDIT_SESSION7.md`. 41 growth options in
+the talks (6% → 11% of talks notice the idle game, every companion has one), 20 of 50 dispatches remember (was
+2), one new court scene a day, later outcomes once the bond story has got there (`outcomeAfter`/`msgAfter`);
+dispatch outcomes are now shown on screen, and rumours stop once their chapter is decided.
+
+The Sovereign's name now follows character creation everywhere (`{name}`, `{fullName}`, `{surname}`; bible §2).
+
+**Open:** a human playtest of the first week, and the tutorial's breakthrough mini-game.
+
+**Optional later: a full read.** If budget allows, read in full what was only sampled, file group by file
+group. It costs roughly five to ten times a normal session, so do it only where the samples showed problems.
+Cover first, in this order (the report explains why):
+1. the 17 pair arcs of chapters 6–11 not read in full, with the idle choice Session 6 added to each;
+2. the central ten's life talks (100), the most-read late-game text and the source of most epilogue fates;
+3. the 20 dispatches Session 5 did not read, together with item 7;
+4. court news and petitions of courts 3–10 (only the openings were read);
+5. moments and Living Together (1,077 scenes, sampled one per companion).
 
 ## Saving tokens
 
@@ -113,28 +136,17 @@ owner keeps control of their usage limits.
 - Only use browser tests if a fix changes how something is shown on screen.
 - One PR per session, merged by the owner.
 
-## Prompt for the next session (Session 6)
+## Prompt for the next session (optional)
 
-Paste this into a fresh chat (after merging the previous session's PR):
+The planned sessions and the follow-up are done. If you want to continue with the full read, paste this into a
+fresh chat (after merging the open PR):
 
-> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run **Session 6 of `docs/AUDIT_PLAN.md`**: the director's report.
+> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run the **optional full read in `docs/AUDIT_PLAN.md`**, in the order it gives (the 17 later pair arcs first), as far as one session allows.
 >
-> **Your mandate:** you are the director, not a reviewer. Judge the whole experience, then implement the cheap improvements yourself. Only escalate a choice that would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason.
+> **Your mandate:** you are the director, not a reviewer. Fix small things directly and make the bigger calls yourself; escalate only what would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason in `docs/AUDIT_SESSION8.md`.
 >
-> **The question:** how well does the game use the visual-novel / dating-sim form (branching that matters, choices remembered, reactivity, pacing), and how well does the writing tie into the idle game, so the player feels they grow (realm, sect, deeds, breakthroughs, time away)? The bar is AAA: narrative sense, grammar and style (British spelling, “curly quotes” for speech, *asterisks* for actions), and game fit (text matches what the player did; the order of firsts in bible §2 holds).
+> **Read first:** `docs/DIRECTOR_REPORT.md`, `docs/AUDIT_SESSION7.md`, the tools table above, `docs/STORY_BIBLE.md` §2 and §7.
 >
-> **Read first:**
-> - `docs/AUDIT_PLAN.md` (Session 6 scope and the tools table);
-> - the "Notes on the medium", "Models to copy" and leftovers sections of `docs/AUDIT_SESSION2.md` to `docs/AUDIT_SESSION5.md` (they are the raw material for the report);
-> - `docs/STORY_BIBLE.md` §2 and §7, `docs/COMPANION_FRAMEWORK.md`, `docs/LIVING_TOGETHER.md`.
+> **The bar is AAA:** narrative sense; British spelling, “curly quotes” for speech, *asterisks* for actions; the text matches what the player did, and the order of firsts in bible §2 holds.
 >
-> **Scope:**
-> - **Play it as a player would:** use the `run` skill or Playwright to start the app, follow the tutorial, and take screenshots (deviceScaleFactor 1) of the first hour, a talk with a locked option, a pair arc, a court and the epilogue screen. Judge what the player actually sees, not only the data.
-> - **Measure:** how many lines of a typical playthrough react to the player's choices and to the idle game; how many locked options say what they need; how long the epilogue is (Session 4, leftover 8); how often a player meets each system.
-> - **Write the report:** what's strongest (with the models to copy), what's missing, and the **top 10 improvements by impact**, each with a cost estimate.
-> - **Implement the cheap ones** (an hour or less each), starting with the Session 5 leftovers in `docs/AUDIT_SESSION5.md`.
-> - **Publish the report as a page for the owner** (an Artifact; follow the `artifact-design` skill), and keep a Markdown copy in `docs/DIRECTOR_REPORT.md`.
->
-> **Tools:** everything in the tools table; `bash scripts/narrative/check-all.sh` before every commit (it must print the all-clear; if `node_modules` is missing, run `npm install` first and don't commit the lockfile). Edit with exact, unique replacements (`scripts/narrative/apply-patches.ts`). Use at most two helper agents, each with a narrow brief, writing patches to their own scratch files. Commit and push as you go on the session branch. Engine changes are allowed when the experience needs them; keep them small and opt-in.
->
-> **Output:** the published report and `docs/DIRECTOR_REPORT.md`; update `docs/AUDIT_PLAN.md` (mark Session 6 done, and say what an optional full read should cover first). Then stop, give me a short summary, and offer to open a PR.
+> **Tools:** everything in the tools table; `bash scripts/narrative/check-all.sh` before every commit (it must print the all-clear; if `node_modules` is missing, run `npm install` first and don't commit the lockfile). Edit with exact, unique replacements (`apply-patches.ts`). At most two helper agents, each with a narrow brief, writing patches to their own scratch files. Commit and push as you go on the session branch. Then stop, summarise, and offer to open a PR.

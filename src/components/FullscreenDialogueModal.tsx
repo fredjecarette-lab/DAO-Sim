@@ -37,6 +37,8 @@ import {
   getDynamicConversationBeat,
 } from "../data/gameData";
 import { DAILY_GIFT_LIMIT } from "../game/engine";
+import { isChoiceFlag } from "../data/guidedDialogue";
+import { personalize } from "../game/playerName";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, Chip, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
@@ -811,7 +813,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <span
                   className={`mt-1.5 block text-[12.5px] leading-relaxed text-ink-2 ${sceneExpanded ? "" : "line-clamp-3"}`}
                 >
-                  {dynamicBeat.sceneNarrative}
+                  <Actions text={dynamicBeat.sceneNarrative} />
                 </span>
               </button>
 
@@ -825,11 +827,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       ? `${companion.name} waits for your answer.`
                       : getCompanionLine(companion, alignment.type)
                   }
-                  thought={
-                    showThoughts
-                      ? companion.lastThought || courtingProfile.dispositionStage
-                      : undefined
-                  }
+                  thought={showThoughts ? companion.lastThought || courtingProfile.dispositionStage : undefined}
+                  // Her last real thought is an inner thought; the fallback is a mood label (Session 7).
+                  thoughtLabel={companion.lastThought ? "Inner thought" : "Mood"}
                   italic
                   isLastCompanionBubble={!isSendingChat}
                   isResponseOpen={isResponseOpen}
@@ -1131,6 +1131,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                       Bedchamber Tryst
                                     </span>
                                   )}
+                                  {/* An option that exists because of an earlier choice says so (Session 6). */}
+                                  {check.met && opt.req?.flag && isChoiceFlag(opt.req.flag) && (
+                                    <span className="rounded border border-gold/50 bg-gold/15 px-1.5 py-px text-[10px] font-semibold text-[#7c5410]">
+                                      Remembers your choice
+                                    </span>
+                                  )}
                                 </>
                               }
                               label={opt.label}
@@ -1138,7 +1144,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                 <>
                                   {opt.prompt && (
                                     <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
-                                      “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                                      {/* An action (*…*) is shown as narration; speech gets its quotes. */}
+                                      {/^\*[^*]+\*$/.test(opt.prompt.trim()) ? opt.prompt.trim().slice(1, -1) : `“${opt.prompt.replace(/^\*|\*$/g, "")}”`}
                                     </span>
                                   )}
                                   {!check.met && check.reason && (
@@ -1263,6 +1270,8 @@ interface BubbleProps {
   tone: "user" | "companion" | "fade";
   text: string;
   thought?: string;
+  /** Prefix for the thought line (default "Inner thought"). */
+  thoughtLabel?: string;
   stats?: string;
   italic?: boolean;
   isProactive?: boolean;
@@ -1278,11 +1287,28 @@ interface BubbleProps {
 }
 
 /** One chat message as a paper note (companion), jade-ink note (you) or crimson note (fade to black). */
+/** House style: *asterisks* mark actions; show them as italics instead of raw markup (Session 6). */
+const Actions: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {/* Saved chat history may predate the name variables: fill in the chosen name here too. */}
+    {personalize(text).split(/(\*[^*\n]+\*)/g).map((seg, i) =>
+      seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
+        <em key={i} className="opacity-80">
+          {seg.slice(1, -1)}
+        </em>
+      ) : (
+        <React.Fragment key={i}>{seg}</React.Fragment>
+      )
+    )}
+  </>
+);
+
 const Bubble: React.FC<BubbleProps> = ({
   speaker,
   tone,
   text,
   thought,
+  thoughtLabel,
   stats,
   italic,
   isProactive,
@@ -1356,10 +1382,10 @@ const Bubble: React.FC<BubbleProps> = ({
             <Moon className="h-3.5 w-3.5" /> Fade to Black
           </div>
         )}
-        <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}>{text}</p>
+        <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}><Actions text={text} /></p>
         {thought && (
           <p className="mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-[12.5px] italic leading-relaxed text-[#593b8b]">
-            Inner thought: {thought}
+            {thoughtLabel ?? "Inner thought"}: {personalize(thought)}
           </p>
         )}
         {stats && <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-jade">{stats}</p>}

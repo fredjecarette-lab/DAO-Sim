@@ -219,7 +219,10 @@ const zhaolinyu: CompanionTalk[] = [
         "Heaven miscast me. I'll make it pay for the costume.", { affection: 2, awe: 1 }),
       o("villain", "Let her wait at the Gate an hour", "Let her wait an hour at the Gate. She made you wait longer.",
         `*Linyu looks at the window, at the long stair down to the Gate.* “An hour.” *She pours tea she doesn't drink.* “She made me wait nine years for an apology. An hour is a discount.” *She doesn't call for the old woman until the incense burns down.*`,
-        "I waited the whole hour. I counted it. I felt nothing, and then I felt everything.", { awe: 2, corruption: 1 })
+        "I waited the whole hour. I counted it. I felt nothing, and then I felt everything.", { awe: 2, corruption: 1 }),
+      o("noble", "[Dread] Ask why an eighty-one-year-old climbed the stair on foot", "Eighty-one, and on foot. Her family kept carriages. Why did she walk?",
+        `*Click.* “Because no one would drive her.” *She says it like a closing price.* “I asked at the harbour. Three carriage houses turned her away. Not her money. Your stair. The Metropolis has decided that anyone who climbs to Cloudpeak with a grievance comes back down in pieces, or not at all.” *Another click, slower.* “Let's call it a tax on rumour. She paid it in blisters.” *She looks at her own hands.* “I thought that would please me more. Noted: it doesn't.”`,
+        "Half the city's too frightened of his name to drive an old woman to his gate. She came anyway. I hate that I respect it.", { trust: 2, awe: 2 }, { req: { dread: 60 } })
     ),
     S(
       `*Great-Aunt Zhao is tiny, upright and wearing her best silk, three seasons out of fashion. She does not kneel.* “Linyu. You have your father's chin and his gift for arithmetic.” *Her eyes go to you.* “And his weakness for men who promise everything. I came to ask for my house. I have nowhere else to die.”`,
@@ -722,7 +725,10 @@ const liuqing: CompanionTalk[] = [
         "One copper over a madam's bid. Revenge, with arithmetic.", { affection: 2, awe: 1 }),
       o("villain", "Buy it—and the madams' debts with it", "Buy the site, and buy the three madams' debts while you're at it.",
         `*Her eyes go cool and glittering.* “All three.” *She considers the letter.* “One of them held my contract for a year. She used to count my teeth.” *Softly:* “I'll count her debts, then. Very carefully.”`,
-        "He handed me the madams. Twenty-two years I've waited to be the one holding the paper.", { awe: 2, corruption: 2 })
+        "He handed me the madams. Twenty-two years I've waited to be the one holding the paper.", { awe: 2, corruption: 2 }),
+      o("villain", "[Dread] Send one line: the Sovereign has taken an interest", "Don't bid yet. Send the auctioneer one line: the Sovereign of Cloudpeak has taken an interest in the site.",
+        `*She laughs, low and delighted, then stops and considers it properly.* “One line.” *She turns her brush over.* “Shall we say... the auction closes by evening, two of the madams remember urgent business in the south, and the third sends me the girls' contracts with a very long letter about her health?” *A soft hum.* “That's what your name does in the Metropolis now, my dear. People hear it and start apologising for things you haven't mentioned.” *She writes the line in her best hand and leaves a space beneath it for your seal.* “I'll still pay full price. I want a receipt. I'd just like them frightened while I count it out.”`,
+        "One line with his name, and three madams who counted my teeth will be counting their own sins. I'll pay full price. It's the fear I'm buying.", { affection: 2, awe: 3 }, { req: { dread: 60 } })
     ),
     S(
       `*Standing in the burned shell of the Jade Pavilion a week later, she pushes a blackened beam with her shoe.* “Madam Rong taught me to read here. To pour. To listen.” *She looks up at the open sky where the roof was.* “Everything I am was built here. Everything I hate, too.”`,
@@ -1459,7 +1465,10 @@ const fengzhi: CompanionTalk[] = [
         "He still offers me the clean road. Every time. I don't take it, and he doesn't stop offering.", { trust: 2, affection: 1, righteous: 1 }),
       o("charm", "Ask where you appear on the list", "Am I on the list? Somewhere near the bottom, perhaps?",
         `“Last page.” *She doesn't look up.* “Line one: 'the Sovereign's composure.'” *She finally glances up, eyes glinting.* “We've been working on it for months. We are making excellent progress.”`,
-        "He found himself on my list. He was pleased. Dangerous man.", { affection: 3 })
+        "He found himself on my list. He was pleased. Dangerous man.", { affection: 3 }),
+      o("villain", "[Renown] Point out half these courts sent gifts to your gate", "Half the courts on this list sent gifts to my gate this year. Some of them twice.",
+        `*She doesn't look surprised; she looks pleased with herself.* “We know. We have the inventory.” *She draws a second scroll from her sleeve, much shorter.* “Seventeen courts have sent tribute to Cloudpeak since the spring. Eleven are on Our list.” *She taps the jade seal against her lips.* “That is the trouble with being famous, Sovereign. Everyone who means to betray you sends a horse first.” *She lays the short list across the long one.* “It is decreed that We begin with whoever sent the finest horse. Gratitude is the easiest disguise to see through.”`,
+        "His name brings courts to the gate with gifts, and I get to read the gifts like confessions. Being his is the best intelligence post in the Nine Provinces.", { affection: 2, awe: 2 }, { req: { renown: 60 } })
     ),
     S(
       `*She sets the list aside and sits on the edge of your desk, not in a chair, which she would never do in her own court.* “In the Spire, We have attendants for everything. In your court, I find I don't want them.” *She looks at her own hands.* “I woke this morning and had no one to dismiss. I lay there for an hour not knowing how to begin a day without giving an order.”`,
@@ -1948,7 +1957,10 @@ const yaoling: CompanionTalk[] = [
         "He wanted my way. Nobody ever wants the herb's way. He did.", { trust: 3, affection: 1 }),
       o("charm", "Agree, if she promises to wear shoes", "Every morning. On one condition: shoes.",
         `*She gasps.* “That's Gu Wen talking!” *She narrows her eyes.* “Socks. Maybe. On Tuesdays.” *She holds out her pinky.* “That's my final offer, Sunlight.”`,
-        "He's bargaining with my feet. I'll win. I always win the shoes argument.", { affection: 3 })
+        "He's bargaining with my feet. I'll win. I always win the shoes argument.", { affection: 3 }),
+      o("intimate", "[Soul Transformation] Take one breath, and let her hear how long", "*You take one breath, the slow way your Soul Transformation taught you, and let it go on for as long as it needs.*",
+        `*She waits. And waits. Her own breath runs out twice before yours turns.* “Sunlight.” *She presses her ear to your chest, then her palm, then, after a moment's thought, one bare foot.* “That's not a breath. That's a season.” *Every leaf in her hair rustles at once.* “When I was a sprout there was a cedar on the ridge that breathed like that. Eight hundred years old. It let me sleep in its roots.” *She grins up at you.* “Mm-hm! New plan. You breathe, I'll count in leaves, and we'll meet in the middle by winter.”`,
+        "He breathes like the old cedar. One breath, one season. I'll have to grow a lot to keep pace. Good. I like growing.", { affection: 3, awe: 2 }, { req: { realmIndex: 7 } })
     )
   ),
 
@@ -2518,7 +2530,10 @@ const xiuyin: CompanionTalk[] = [
         "He saw it at once. They're not angry. They're afraid.", { awe: 2, trust: 1 }),
       o("intimate", "Sit with her and read it together", "Sit down beside her and read it with her.",
         `*She lets you take one edge of the paper. You read it together, silently, and when you reach Elder Pei's signature her hand shakes.* *You hold the paper steady.* “…Thank you,” *she whispers.*`,
-        "He held the paper. I couldn't. He could.", { affection: 3 })
+        "He held the paper. I couldn't. He could.", { affection: 3 }),
+      o("noble", "[Renown] Tell her travellers stop to read the carving now", "They want it gone because people read it. Half the travellers who climb to see Cloudpeak stop at the Tower door now. They come for my name. They leave with his.",
+        `*She looks up from the letter for the first time in an hour.* “…They stop?” *She counts something under her breath.* “The gate-steward said the step was wearing. I thought it was the rain.” *She smooths the white paper flat, the way she flattens a damaged array.* “Teacher was condemned in a closed hall. No one else heard.” *Her voice steadies by a hair.* “Now every caravan that comes to see the Sovereign reads 'Innocent' on the way in. That isn't a carving any more. That's a—mm. A verdict. Read aloud. Every day.”`,
+        "His name brings the provinces to our door, and they read Teacher's on the way in. Elder Pei can't erase a thing that many people have read.", { affection: 2, trust: 3 }, { req: { renown: 60 } })
     ),
     S(
       `*She stands and goes to the window.* “At the tribunal I said nothing. They asked me if Teacher's arrays were demonic, and I—” *She stops.* “I was twenty-two and I said *nothing*. Gu Wen spoke. I didn't.” *She turns.* “I want to answer this one myself. In front of them. Out loud.” *Her voice shakes.* “I don't know if I can.”`,

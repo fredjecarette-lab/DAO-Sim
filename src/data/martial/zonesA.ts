@@ -39,7 +39,7 @@ export const ZONES_A: ZoneDef[] = [
         lore: [
           "A slender green viper striped with pale rings, almost invisible against the bamboo. Its venom numbs rather than kills, which is how it swallows prey larger than its own head. Mortal woodcutters fear it more than any fox.",
           "The viper hunts by Qi, not sight; a cultivator who stills their meridians can walk right past one. It swallows fox kits whole and coughs up the fangs a day later, so its nests glitter with them. A cut close behind the head kills it before it can strike.",
-          "Its venom was once harvested on purpose. In his first life Mo Xuanye used it to dull the pain of disciples opening their meridians too fast, and the vipers still coil thickest around the ruined Hall of First Breath. In their slow-blooded way, they are waiting for the next class.",
+          "Its venom was once harvested on purpose. In his first life {fullName} used it to dull the pain of disciples opening their meridians too fast, and the vipers still coil thickest around the ruined Hall of First Breath. In their slow-blooded way, they are waiting for the next class.",
         ],
         drops: [d("mistfox_fang", 1, 1, 0.15), d("game_meat", 1, 1, 0.3), d("beast_hide", 1, 1, 0.2)],
       },
@@ -157,7 +157,7 @@ export const ZONES_A: ZoneDef[] = [
       lore: [
         "The great vixen who leads every fox in the hollows, her claws as hard as tempered iron and her fog thick enough to swallow a hunting party. She fights alone, as a duel, and expects the same of you. Defeat her and the foxes will let you pass deeper into the world.",
         "Her illusions devour spell-forms, so talismans tend to strike a phantom. Her claws are real iron: for three hundred years she has gnawed the copper and iron fittings of Cloudpeak's ruins, and the metal has grown into her. Only a flying sword fast enough to find the real fox earns her respect.",
-        "Her line descends from a white fox kit that once slept on the Founder's desk. Mo Xuanye named it Ink-Thief and fed it from his own bowl. When she falls she does not snarl; she lowers her head as her ancestor did when he came home, and the fog over the hollows lifts for the first time in ten thousand years.",
+        "Her line descends from a white fox kit that once slept on the Founder's desk. {fullName} named it Ink-Thief and fed it from his own bowl. When she falls she does not snarl; she lowers her head as her ancestor did when he came home, and the fog over the hollows lifts for the first time in ten thousand years.",
       ],
       drops: [d("mistfox_fang", 2, 4, 1), d("beast_hide", 2, 3, 1), d("spirit_ink", 1, 3, 0.9), d("beast_core", 1, 1, 0.5)],
     },

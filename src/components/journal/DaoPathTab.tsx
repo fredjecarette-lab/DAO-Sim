@@ -19,6 +19,7 @@ import type {
 import { DaoImg } from "../DaoImg";
 import { CourtReactions, EpiloguePanel, FateLedgerPanel } from "./FateLedger";
 import { CHAPTER_ECHOES } from "../../data/companions";
+import { chapterRecall } from "../../data/mainStory";
 import { Button, EmptyState, Panel, ProgressBar, ScrollCard, ScrollHeader, Seal } from "../ui";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -178,6 +179,13 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
               {CHAPTER_ECHOES[chapter.chapterNum]}
             </p>
           )}
+          {/* The main story remembers the last chapter's decisive choice (Session 6). */}
+          {game.storyBeatIndex === 0 && chapterRecall(chapter.chapterNum, game.storyFlags) && (
+            <p className="mb-2 border-l-2 border-gold/60 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
+              <span className="font-semibold not-italic text-[#8a6418]">Remembered · </span>
+              {chapterRecall(chapter.chapterNum, game.storyFlags)}
+            </p>
+          )}
           <p>{beat.narrator}</p>
           <div className="mt-3">
             <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
@@ -273,7 +281,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           </ul>
         )}
         <Button variant="ghost" size="sm" block className="mt-2" onClick={onTriggerManualDispatch}>
-          Seek a mountain rumor
+          Seek a mountain rumour
         </Button>
       </Panel>
 

@@ -11,6 +11,7 @@ import {
   checkBreakthrough,
   describeRealmGains,
   getBoltCount,
+  BREAKTHROUGH_LINES,
 } from "../data/breakthrough";
 import { formatDuration } from "../data/timedActions";
 import { MINIGAMES } from "./minigames/MinigameHost";
@@ -528,6 +529,11 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                     {gains.realm.name}
                   </h2>
                   <p className="mt-0.5 text-[13px] text-[#b6b3aa]">{gains.realm.titlePrefix}</p>
+                  {BREAKTHROUGH_LINES.success[outcome.fromRealmIndex + 1] && (
+                    <p className="mt-2 max-w-[34ch] text-[13px] italic leading-relaxed text-[#d8d2c4]">
+                      {BREAKTHROUGH_LINES.success[outcome.fromRealmIndex + 1]}
+                    </p>
+                  )}
                 </div>
                 <DarkPanel>
                   <DarkHeader title="Meridians widened" />
@@ -572,6 +578,11 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
                   <h2 className="mt-1 font-heading text-[24px] font-bold text-[#f1eee6]">Qi Backlash</h2>
                   <p className="mt-0.5 text-[13px] text-[#b6b3aa]">
                     You remain at {REALMS[outcome.fromRealmIndex]?.name}. Recover and try again.
+                  </p>
+                  <p className="mt-2 max-w-[34ch] text-[13px] italic leading-relaxed text-[#d8d2c4]">
+                    {perf?.heart && perf.heart !== "win"
+                      ? BREAKTHROUGH_LINES.heartDemon
+                      : BREAKTHROUGH_LINES.failure[outcome.fromRealmIndex % BREAKTHROUGH_LINES.failure.length]}
                   </p>
                 </div>
                 <DarkPanel>

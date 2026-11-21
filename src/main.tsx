@@ -1,5 +1,7 @@
 import {createRoot} from 'react-dom/client';
 import {MotionConfig} from 'motion/react';
+// The Sovereign's name variables are installed before any module copies story text (playerName.ts).
+import './data/nameVariables';
 import App from './App.tsx';
 import './index.css';
 

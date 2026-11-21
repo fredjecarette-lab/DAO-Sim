@@ -96,8 +96,6 @@ export interface CompanionPageProps {
   onGiftPill: (companionId: string) => void;
   onUseIncense: (companionId: string) => void;
   onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
-  onKissCompanion: (companionId: string) => void;
-  onFadeToBlackTryst: (companionId: string) => void;
   onAdvanceRecruitQuest: (companionId: string) => void;
   onReapDomainBenefit: (realmId: string) => void;
   onAdvanceMaidenQuest: (companionId: string) => void;

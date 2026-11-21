@@ -23,7 +23,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Remembered, Twenty-Four Years Late",
         hook: "A red-sealed letter arrives for Ye Wan'er: the Crimson Moon marquis who never acknowledged her has remembered she exists, long enough to betroth her to a grandson of Azure Peak's Grand Elder. Su Qingxue read it over her shoulder.",
         scene:
-          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Remembered at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master Mo. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
+          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Remembered at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master {surname}. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
         choices: [
           {
             label: "“She goes nowhere she doesn't choose to go.”",
@@ -210,7 +210,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Prize Number Nine",
         hook: "A notice from Qingyun Border Market: the Imperial Guard's recruiting tourney offers, as ninth prize, “the sabre of the traitor Han Feng”. Lu Chen has already signed up, and Han Feng has already found out.",
         scene:
-          "*Han Feng hurls the notice into the Spirit Kitchen fire, then fishes it out again with his bare hand, swearing.* “Thirty-one men died holding that pass, and the blade that held it with 'em is a door prize. Heh. Fitting.” *Lu Chen plants himself in the doorway, fists clenched.* “Then I'll win it back! Master always said a sword belongs to the hand that earned it, and you earned it, Elder Han!” “You'll get your head handed to you, kid. That tourney belongs to the prince. His household picks the winners.” *Lu Chen turns to you, chin up, eyes much too bright.* “Big Brother Mo! Tell him I can do it!”",
+          "*Han Feng hurls the notice into the Spirit Kitchen fire, then fishes it out again with his bare hand, swearing.* “Thirty-one men died holding that pass, and the blade that held it with 'em is a door prize. Heh. Fitting.” *Lu Chen plants himself in the doorway, fists clenched.* “Then I'll win it back! Master always said a sword belongs to the hand that earned it, and you earned it, Elder Han!” “You'll get your head handed to you, kid. That tourney belongs to the prince. His household picks the winners.” *Lu Chen turns to you, chin up, eyes much too bright.* “Big Brother {surname}! Tell him I can do it!”",
         choices: [
           {
             label: "“You can. But not alone.”",
@@ -538,7 +538,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "A Fly in the Wrong Boot",
         hook: "Lu Chen found a dead fly in his boot this morning, as usual. Wrapped around it was a Blood-Lotus contract slip with his own name on it, which is not usual at all.",
         scene:
-          "*Lu Chen bursts into your hall holding the slip at arm's length like a snake.* “Big Brother Mo! She's taken a contract on me! After everything!” *Hua Qian is already in the rafters.* “Didn't take it.” *She drops down without a sound.* “Someone did. Warning you.” *Lu Chen blinks, slowly.* “...You were warning me. With a fly.” “Fly was habit.” *She looks at you, not at him.* “New guild. Old poison. Three moons. The one who took it is young.”",
+          "*Lu Chen bursts into your hall holding the slip at arm's length like a snake.* “Big Brother {surname}! She's taken a contract on me! After everything!” *Hua Qian is already in the rafters.* “Didn't take it.” *She drops down without a sound.* “Someone did. Warning you.” *Lu Chen blinks, slowly.* “...You were warning me. With a fly.” “Fly was habit.” *She looks at you, not at him.* “New guild. Old poison. Three moons. The one who took it is young.”",
         choices: [
           {
             label: "“Then we find her before the moon does.”",
@@ -635,6 +635,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             bAff: 1,
             demon: 1,
             req: { alignment: ["villain"] },
+          },
+          {
+            label: "[Dread] Sit in the guild's branch hall. Say nothing.",
+            outcome:
+              "You sit in the guild's branch hall at noon for one cup of tea, unarmed, saying nothing, and by dusk the contract comes back to Cloudpeak torn in half with the antidote folded inside. Hua Qian turns the pieces over twice. “Guild doesn't return contracts. Ever.” Lu Chen looks from her to you, delighted and a little unnerved. “Big Brother {surname}! You didn't even say anything!”",
+            aAff: 3,
+            bAff: 2,
+            demon: 1,
+            req: { minDread: 40 },
           },
         ],
       },
@@ -762,6 +771,14 @@ export const PAIR_ARCS_A: PairArc[] = [
             stones: 300,
             req: { flag: "pa_qs_lie" },
           },
+          {
+            label: "[Soul Transformation] Let your soul stand at his shoulder.",
+            outcome:
+              "Your soul slips half out of your body and stands at the officer's shoulder, a pale shape only he and Qingcheng can see, and the counter-offer goes back into his sleeve unread. Su Tang sees only a Phoenix Guard turning grey. “Between you and me, sir, you look like you've seen a ghost.” In the next booth Qingcheng turns a page. “My lord,” she murmurs to no one visible, “you were not enrolled in this examination,” and she is smiling.",
+            aAff: 2,
+            bAff: 3,
+            req: { realmIndex: 7 },
+          },
         ],
       },
       {
@@ -881,6 +898,14 @@ export const PAIR_ARCS_A: PairArc[] = [
               "Ming Yue decides: she'll play for clerks and smugglers sometimes, if she likes them least. “But not for you, Qing-jie. You, I just want to hear.” Liu Qing has to look out of the window for a while.",
             aAff: 3,
             bAff: 3,
+          },
+          {
+            label: "[Renown] Take the tenth meeting yourself, by name.",
+            outcome:
+              "The tenth guildmaster knows your face from the ballads and offers honest terms before anyone at the table has told a single lie, and for one whole meeting Ming Yue's strings are silent. “Darling,” she breathes afterwards, “that's the first quiet hour I've had all day.” Liu Qing taps her ledger, rueful. “Shall we say... a dangerous precedent, patron? If honesty pays this well, I'm out of a trade.” She is smiling at Ming Yue as she says it.",
+            aAff: 4,
+            bAff: 2,
+            req: { minRenown: 40 },
           },
         ],
       },
@@ -1127,6 +1152,14 @@ export const PAIR_ARCS_A: PairArc[] = [
             aTrust: 2,
             bTrust: 2,
           },
+          {
+            label: "[Renown] Let the house refuse to take anyone's money.",
+            outcome:
+              "The proprietor bows to the floor and will not take a copper from the Sovereign of Cloudpeak's table: the honour, he swears, will fill his rooms for a year. Both queens are outraged. “A debt to a restaurateur,” Linyu says faintly. “Noted. Unacceptable.” Feng Zhi taps her seal against her lips. “Then We shall simply have to dine here again until it is paid.”",
+            aAff: 3,
+            bAff: 3,
+            req: { minRenown: 40 },
+          },
         ],
       },
     ],
@@ -1214,6 +1247,14 @@ export const PAIR_ARCS_A: PairArc[] = [
             bAff: 4,
             bTrust: 2,
             req: { minAffection: 60 },
+          },
+          {
+            label: "[Nascent Soul] Let them feel the second self you grew.",
+            outcome:
+              "You let your Nascent Soul stir once behind your eyes, so both of them feel it: a small second self that will outlast your body by centuries. Yao Ling presses both palms to your chest like a gardener testing soil. “There's somebody in there, Sunlight! Mm-hm! A little you!” Shen Lian's cup stops halfway. “Insufferable child,” she says, and then, more slowly, “...but if a little Sovereign can grow one, an old woman can grow spite.”",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 6 },
           },
         ],
       },
@@ -1379,6 +1420,14 @@ export const PAIR_ARCS_A: PairArc[] = [
             bAff: 4,
             aTrust: 2,
           },
+          {
+            label: "[Void Tribulation] Hold every spore still in the air.",
+            outcome:
+              "You let your realm out like a held breath, and across the terrace every golden spore stops where it hangs, a snowfall frozen in mid-air. Yao Ling pokes one, delighted. “Sunlight, you've stopped the weather!” Xiu Yin plants the last stake in the stillness, reaches through the hanging gold for Yao Ling's hand and says, quite steadily, “...Careful,” and Yao Ling, glowing, counts it twice.",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 8 },
+          },
         ],
       },
       {
@@ -1536,6 +1585,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             aAff: 4,
             bAff: -1,
             righteous: 3,
+          },
+          {
+            label: "[Dread] Let the guards see whose physicians these are.",
+            outcome:
+              "The Alliance guards see your face and very carefully find reasons to stand further down the corridor; Mu Qingyang watches them go, stops arguing mid-word and holds out his wrist. Gu Wen takes the pulse. “Hm. Frightened patients make poor witnesses to their own symptoms.” Shen Lian is already rolling up her sleeves. “Frightened patients also stop talking, Gu Wen. I'll take it.”",
+            aAff: -1,
+            bAff: 3,
+            demon: 1,
+            req: { minDread: 40 },
           },
         ],
       },
@@ -1770,6 +1828,14 @@ export const PAIR_ARCS_A: PairArc[] = [
             aAff: 1,
             bAff: 4,
           },
+          {
+            label: "[Renown] Enter the tally in Cloudpeak's annals, sealed.",
+            outcome:
+              "You copy the whole tally into Cloudpeak's annals under your own seal, and Ruoxi observes that anything in the Sovereign's annals will be read in every province for a thousand years. Qin Shuang goes pale. “Everyone? Even the river?” “Everyone,” says Ruoxi, “will read that you were my best opponent.” Qin Shuang hides her face in the notebook and does not come out for some time.",
+            aAff: 3,
+            bAff: 3,
+            req: { minRenown: 40 },
+          },
         ],
       },
     ],
@@ -1931,6 +1997,15 @@ export const PAIR_ARCS_A: PairArc[] = [
               "The brazier hisses and flares. Yan Feiyan stands and salutes the flame; after a moment Bai Zhan stands beside him and does the same. They sit down again a little closer together than before.",
             aAff: 4,
             bAff: 3,
+          },
+          {
+            label: "[Renown] Tell them of the stone rising at the Iron Gate.",
+            outcome:
+              "No court would raise a stone to a ‘traitor’ legion's dead, but the border towns are raising one now because the Sovereign of Cloudpeak asked, and no magistrate dares pull down a stone with your name on it: twenty-two hundred names, and Bai Ke's first. Bai Zhan's cup stops halfway. “First. He'd have hated that. He put himself last.” Yan Feiyan drinks, for the first time anyone can remember, before everyone else. “Then for once the list is in the right order.”",
+            aAff: 4,
+            bAff: 3,
+            righteous: 1,
+            req: { minRenown: 40 },
           },
         ],
       },

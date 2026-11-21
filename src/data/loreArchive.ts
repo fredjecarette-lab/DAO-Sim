@@ -1,4 +1,5 @@
 import { artFor } from "./artRegistry";
+import { installNameVariables } from "../game/playerName";
 import { ZONES } from "./martial/zones";
 import type { ResourceKey } from "../types/game";
 import { bestiaryTier, monsterStats, zoneCreatures } from "../game/martialEngine";
@@ -428,7 +429,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     summary:
       "Perched on three converging spirit veins high above Qingyun Border Market, Cloudpeak was the first great sect of its age, then a ruin for ten thousand years, and now yours again.",
     loreText:
-      "Ten thousand years ago Sovereign Mo Xuanye founded Cloudpeak on this ridge and became the first cultivator to see the Heavenly Script. When he refused the villain's role it wrote for him, Heaven answered with a Correction: his disciples turned on him, the sect burned, and his name was scraped from every record.\n\nThe ruins slept until a weak mortal woke among them with fragments of memory and Fate Sight. Now the Spirit Vein flows again, the Mystic Herb Terrace and Nine-Tripod Alchemy Hall are lit, the Scripture Tower is filling, and the Crimson-Jade Inner Pavilion is full of people the Script meant for other stories.",
+      "Ten thousand years ago Sovereign {fullName} founded Cloudpeak on this ridge and became the first cultivator to see the Heavenly Script. When he refused the villain's role it wrote for him, Heaven answered with a Correction: his disciples turned on him, the sect burned, and his name was scraped from every record.\n\nThe ruins slept until a weak mortal woke among them with fragments of memory and Fate Sight. Now the Spirit Vein flows again, the Mystic Herb Terrace and Nine-Tripod Alchemy Hall are lit, the Scripture Tower is filling, and the Crimson-Jade Inner Pavilion is full of people the Script meant for other stories.",
     traitsOrSpecs: [
       "Converging Triple Spirit-Vein Foundation",
       "Direct Mountain Road to Qingyun Border Market",
@@ -468,7 +469,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       hint: "Known from the start",
       summary: "The night Heaven turned a sect against its founder.",
       text: "No history records it. The steles have their names scraped away, and the graves are blank. But you remember the torches coming up the mountain, carried by your own disciples, and the strange calm on their faces, as if they were reading lines.\n\nThat was the first Correction anyone ever suffered for refusing the Script. Cloudpeak burned for nine days. When it was over, the world forgot there had ever been a Sovereign on the ridge.",
-      specs: ["Founder: Sovereign Mo Xuanye (erased)", "Cause: refusal of the villain's role", "Survivors: none on record"],
+      specs: ["Founder: Sovereign {fullName} (erased)", "Cause: refusal of the villain's role", "Survivors: none on record"],
       img: SCENE_BACKDROPS.village,
       accent: "crimson",
     },
@@ -1195,6 +1196,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
     });
   }
 
+  installNameVariables(entries); // the founder's name is the player's (Session 7)
   return entries;
 }
 

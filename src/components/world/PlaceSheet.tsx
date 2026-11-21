@@ -1,6 +1,6 @@
 import React from "react";
 import type { GameState } from "../../types/game";
-import { CITIES, REALM_OUTPOSTS } from "../../data/worldData";
+import { CITIES, REALM_OUTPOSTS, cityDesc } from "../../data/worldData";
 import { REALM_TARGETS, REALMS } from "../../data/gameData";
 import { formatDuration } from "../../data/timedActions";
 import { TRAVEL_TUNING, TravelPlan } from "../../data/worldTravel";
@@ -81,7 +81,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
           {node.kind === "realm" && realm && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">{realm.desc}</p>
           )}
-          {node.kind === "city" && city && <p className="text-[12.5px] leading-relaxed text-ink-2">{city.desc}</p>}
+          {node.kind === "city" && city && <p className="text-[12.5px] leading-relaxed text-ink-2">{cityDesc(game, city)}</p>}
 
           {isHere ? (
             <div className="flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2">

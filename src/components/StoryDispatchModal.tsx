@@ -4,10 +4,22 @@ import { DaoImg } from "./DaoImg";
 import { Button, Seal } from "./ui";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
+import { laterText } from "../data/storyQuests";
+
+/** *Actions* in italics (house style). */
+const Actions: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split(/(\*[^*\n]+\*)/g).map((seg, i) =>
+      seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? <em key={i}>{seg.slice(1, -1)}</em> : <React.Fragment key={i}>{seg}</React.Fragment>
+    )}
+  </>
+);
 
 interface StoryDispatchModalProps {
   dispatch: StoryDispatchEvent | null;
   companions: Companion[];
+  /** For outcomes that read the player's story (msgAfter). */
+  storyFlags?: string[];
   onResolve: (dispatchId: string, choiceIndex: number) => void;
   onDefer: () => void;
 }
@@ -23,9 +35,12 @@ const CATEGORY_GLYPH: Record<StoryDispatchEvent["category"], string> = {
 export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
   dispatch,
   companions,
+  storyFlags = [],
   onResolve,
   onDefer,
 }) => {
+  // After a decree the dialog shows how it turned out, until the player closes it (Session 7).
+  const [picked, setPicked] = React.useState<{ id: string; idx: number; flags: string[] } | null>(null);
   // Keep the last dispatch around while the dialog animates out.
   const lastRef = React.useRef<StoryDispatchEvent | null>(dispatch);
   if (dispatch) lastRef.current = dispatch;
@@ -52,20 +67,38 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
         )
       }
       footer={
-        <Button variant="quiet" size="sm" block onClick={onDefer}>
-          Keep it in the Journal for later
-        </Button>
+        picked && picked.id === d?.id ? (
+          <Button variant="primary" size="sm" block onClick={onDefer}>
+            Close
+          </Button>
+        ) : (
+          <Button variant="quiet" size="sm" block onClick={onDefer}>
+            Keep it in the Journal for later
+          </Button>
+        )
       }
     >
       {d && (
         <>
-          <p className="text-[13.5px] leading-relaxed text-ink-2">{d.text}</p>
-          <ChoiceList
-            className="mt-3"
-            prompt="Your decree"
-            choices={d.choices.map((c) => ({ label: c.tag, tone: c.type }))}
-            onChoose={(idx) => onResolve(d.id, idx)}
-          />
+          <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-ink-2"><Actions text={d.text} /></p>
+          {picked && picked.id === d.id ? (
+            <div className="mt-3 border-l-2 border-gold/60 pl-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">{d.choices[picked.idx]?.tag}</p>
+              <p className="mt-1 text-[13.5px] leading-relaxed text-ink">
+                <Actions text={laterText(d.choices[picked.idx]?.msg ?? "", d.choices[picked.idx]?.msgAfter, picked.flags)} />
+              </p>
+            </div>
+          ) : (
+            <ChoiceList
+              className="mt-3"
+              prompt="Your decree"
+              choices={d.choices.map((c) => ({ label: c.tag, tone: c.type }))}
+              onChoose={(idx) => {
+                setPicked({ id: d.id, idx, flags: storyFlags });
+                onResolve(d.id, idx);
+              }}
+            />
+          )}
         </>
       )}
     </ParchmentDialog>

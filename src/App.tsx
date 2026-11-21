@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget } from "./game/martialEngine";
 import { gatherNodeId } from "./data/skills/state";
-import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, saveState, trimChatHistory } from "./data/gameData";
+import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch } from "./data/storyQuests";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
   SCENE_BACKDROPS,
   MILESTONE_SCENE_CGS,
@@ -63,7 +63,9 @@ import { ACTION_TUNING, JobStation, STATION_MINIGAME, formatDuration, getJob, in
 import { useCultivationActions } from "./hooks/useCultivationActions";
 import { useSectActions } from "./hooks/useSectActions";
 import { useMiscActions } from "./hooks/useMiscActions";
+import "./data/nameVariables";
 import { loadCompanionTalks } from "./data/companions";
+import { setPlayerName } from "./game/playerName";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
@@ -1998,134 +2000,6 @@ export default function App() {
     setCurrentTab("companions");
   };
 
-  const handleKissCompanion = (companionId: string) => {
-    const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || comp.gender !== "female") return;
-    const court = getCompanionCourtingProfile(comp, game);
-    if (!court.kissUnlocked) return;
-    sound.message();
-
-    const kissNarrative = `*After every quiet talk, shared tea, and hard-won step together, you step close and cup ${comp.name}'s cheek before capturing her lips in a slow, lingering kiss. When you finally part, her lashes tremble and her palm rests flush against your chest.* "You—shameless as ever..."`;
-    const kissThought = "You earned every beat of my heart...";
-
-    const msg: ChatMessage = {
-      id: `kiss_${Date.now()}`,
-      role: "companion",
-      text: kissNarrative,
-      innerThought: kissThought,
-      timestamp: Date.now(),
-      statSummary: "+2 Affection · +1 Trust · -3 Jealousy",
-    };
-
-    setGame((prev) => ({
-      ...prev,
-      companions: prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
-        const next = {
-          ...c,
-          affection: clampStat(c.affection + 2),
-          trust: clampStat(c.trust + 1),
-          jealousy: clampStat(c.jealousy - 3),
-          kissCount: (c.kissCount ?? 0) + 1,
-        };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      }),
-      chatHistory: {
-        ...prev.chatHistory,
-        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), msg]),
-      },
-      log: appendLog(prev.log, prev.day, `Shared a lingering kiss with ${comp.name}.`),
-    }));
-
-    setPivotalScene({
-      id: `kiss_${comp.id}_${Date.now()}`,
-      kind: "kiss",
-      title: `Beneath the Lanterns with ${comp.name}`,
-      subtitle: `${comp.title} · Lingering Kiss`,
-      backdropUrl: MILESTONE_SCENE_CGS.moonlitKiss,
-      isFullEventCg: true,
-      sceneBadge: "Cherry-Mist Bridge",
-      companionId: comp.id,
-      companionName: comp.name,
-      companionPortrait: getCompanionArtByStage(comp, 3),
-      protagonistPortrait: protagonistPortraitUrl,
-      protagonistFilter: economy.costume.portraitFilter,
-      protagonistName: game.protagonist.name,
-      narrative: kissNarrative,
-      innerThought: kissThought,
-      statLine: "+2 Affection · +1 Trust · -3 Jealousy",
-      sealText: "Stolen Kiss",
-    });
-  };
-
-  const handleFadeToBlackTryst = (companionId: string) => {
-    const comp = game.companions.find((c) => c.id === companionId);
-    if (!comp || comp.gender !== "female") return;
-    const court = getCompanionCourtingProfile(comp, game);
-    if (!court.trystUnlocked) return;
-    sound.message();
-
-    const trystNarrative = `*${comp.name} exhales softly as you untie the crimson silk canopy and draw the curtains shut against the moonlight. Heated kisses trail from her lips down to her bare shoulder while the lotus candles flicker low... Outside, night drifts peacefully across the eaves until dawn warms the chamber.*\n\n(Tryst Concluded — Fade to Black)`;
-    const trystThought = "Not even heaven could tear me away from him after tonight.";
-
-    const msg: ChatMessage = {
-      id: `tryst_${Date.now()}`,
-      role: "companion",
-      isFadeToBlack: true,
-      text: trystNarrative,
-      innerThought: trystThought,
-      timestamp: Date.now(),
-      statSummary: "+3 Affection · +2 Trust · -5 Jealousy",
-    };
-
-    setGame((prev) => ({
-      ...prev,
-      companions: prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
-        const next = {
-          ...c,
-          affection: clampStat(c.affection + 3),
-          trust: clampStat(c.trust + 2),
-          jealousy: clampStat(c.jealousy - 5),
-          trystCount: (c.trystCount ?? 0) + 1,
-        };
-        next.romanceStage = computeRomanceStage(next);
-        return next;
-      }),
-      chatHistory: {
-        ...prev.chatHistory,
-        [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), msg]),
-      },
-      log: appendLog(
-        prev.log,
-        prev.day,
-        `Spent a private moonlit night behind crimson curtains with ${comp.name}.`
-      ),
-    }));
-
-    setPivotalScene({
-      id: `tryst_${comp.id}_${Date.now()}`,
-      kind: "tryst",
-      title: `Velvet Night with ${comp.name}`,
-      subtitle: `${comp.title} · Behind Crimson Curtains`,
-      backdropUrl: MILESTONE_SCENE_CGS.crimsonCanopy,
-      isFullEventCg: true,
-      sceneBadge: "Behind the Crimson Canopy",
-      companionId: comp.id,
-      companionName: comp.name,
-      companionPortrait: getCompanionArtByStage(comp, 4),
-      protagonistPortrait: protagonistPortraitUrl,
-      protagonistFilter: economy.costume.portraitFilter,
-      protagonistName: game.protagonist.name,
-      narrative: trystNarrative,
-      innerThought: trystThought,
-      statLine: "+3 Affection · +2 Trust · -5 Jealousy",
-      sealText: "Crimson Canopy",
-      isFadeToBlack: true,
-    });
-  };
-
   const applyGatheringDeltas = (
     companions: Companion[],
     deltas: Record<string, { affection: number; trust: number; awe: number; jealousy: number }>,
@@ -2409,7 +2283,7 @@ export default function App() {
     if (deltas.awe) statParts.push(`${deltas.awe > 0 ? "+" : ""}${deltas.awe} Awe`);
     if (deltas.jealousy) statParts.push(`${deltas.jealousy > 0 ? "+" : ""}${deltas.jealousy} Jealousy`);
     if (deltas.corruption) statParts.push(`${deltas.corruption > 0 ? "+" : ""}${deltas.corruption} Corruption`);
-    if (option.setFlag) statParts.push(`Flag: ${getFlagDisplayName(option.setFlag)}`);
+    if (option.setFlag) statParts.push(`Remembered: ${getFlagDisplayName(option.setFlag)}`);
 
     const userMsg: ChatMessage = {
       id: `u_${Date.now()}`,
@@ -2602,6 +2476,7 @@ export default function App() {
       ...prev,
       righteous: prev.righteous + (d.righteous ?? 0),
       demon: prev.demon + (d.demon ?? 0),
+      storyFlags: [...prev.storyFlags, milestoneFlag(companionId, (comp.completedMilestones?.length ?? 0) + 1)],
       companions: prev.companions.map((c) => {
         if (c.id !== companionId) return c;
         const next: Companion = {
@@ -2862,10 +2737,13 @@ export default function App() {
     const trait = TRAITS.find((t) => t.id === traitId) ?? TRAITS[0];
     const isOpeningCreation = !game.protagonist.customized;
     sound.harvest();
+    // The story calls the Sovereign by this name from now on (game/playerName.ts).
+    setPlayerName(cleanName);
     setGame((prev) => {
       const firstCustom = !prev.protagonist.customized;
       return {
         ...prev,
+        companions: withFreshCompanionText(prev.companions),
         stones: firstCustom
           ? prev.stones + Math.max(0, origin.startingStones - 20)
           : prev.stones,
@@ -2912,7 +2790,7 @@ export default function App() {
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: cleanName,
         narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet—but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
-        innerThought: `My name is ${cleanName}. From this single courtyard, all Nine Realms will remember my Dao.`,
+        innerThought: `My name is ${cleanName}. From this single courtyard, the Nine Provinces will remember my Dao.`,
         statLine: `${origin.bonusLabel} · Trait: ${trait.name}`,
         sealText: "Prologue Begins",
       });
@@ -3055,7 +2933,7 @@ export default function App() {
         protagonistName: game.protagonist.name,
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
-          chosen.setFlag ? ` · Flag: ${getFlagDisplayName(chosen.setFlag)}` : ""
+          chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""
         }`,
         sealText: isChapterEnd
           ? `Chapter ${chapter.chapterNum} Complete`
@@ -3232,7 +3110,7 @@ export default function App() {
     if (!ch) return;
 
     sound.harvest();
-    setActiveDispatch(null);
+    // The dialog stays open to show how the decree turned out; closing it is the player's (Session 7).
 
     setGame((prev) => {
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
@@ -3272,7 +3150,7 @@ export default function App() {
           }
           return c;
         }),
-        log: appendLog(prev.log, prev.day, `[${dispatch.title}] ${ch.msg}`),
+        log: appendLog(prev.log, prev.day, `[${dispatch.title}] ${laterText(ch.msg, ch.msgAfter, prev.storyFlags)}`),
       };
     });
   };
@@ -3847,8 +3725,6 @@ export default function App() {
             onGiftPill={handleGiftPill}
             onUseIncense={handleUseIncense}
             onMentorCompanion={handleMentorCompanion}
-            onKissCompanion={handleKissCompanion}
-            onFadeToBlackTryst={handleFadeToBlackTryst}
             onAdvanceRecruitQuest={handleAdvanceRecruitQuest}
             onReapDomainBenefit={handleReapDomainBenefit}
             onAdvanceMaidenQuest={handleAdvanceMaidenQuest}
@@ -4018,6 +3894,7 @@ export default function App() {
       <StoryDispatchModal
         dispatch={activeDispatch}
         companions={game.companions}
+        storyFlags={game.storyFlags}
         onResolve={handleResolveDispatch}
         onDefer={() => setActiveDispatch(null)}
       />

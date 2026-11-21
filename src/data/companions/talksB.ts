@@ -1240,7 +1240,10 @@ const baizhan: CompanionTalk[] = [
         "Taught a market brat the frontier grip. Haven't felt that light in years.", { affection: 3, trust: 1 }),
       o("villain", "A legend is a weapon. Let it grow", "A legend is a weapon. Let them exaggerate. Bandits will surrender to your name.",
         "*He frowns.* “Don't like lies.” *Then, reluctantly:* “…Did happen at the passes. Two chiefs surrendered to the banner.” *He sighs.* “Fine. Let it grow. But I'm not telling it.”",
-        "Captain uses everything. Even a child's game. Can't argue with fewer graves.", { awe: 2, corruption: 1 })
+        "Captain uses everything. Even a child's game. Can't argue with fewer graves.", { awe: 2, corruption: 1 }),
+      o("charm", "[Renown] Ask what the children shout when they play you", "And when they play me? What does the Captain shout?",
+        "*A nod first. He watches a second child chase the first, arms spread wide like a robe.* “Nothing.” *He almost smiles.* “That's the game. Captain doesn't shout. Captain walks up. Lucky boy falls over.” *He shifts the spear.* “Whole Harbour knows your name now. Fishwives. Porters. Kids who can't spell it.” *A pause.* “Road's long. Names travel it faster than men.”",
+        "Kids play him walking up and Heaven's boy falling over. Best game in the Harbour. They got it more right than the grown-ups.", { affection: 2, awe: 2 }, { req: { renown: 40 } })
     )
   ),
 
@@ -3264,7 +3267,11 @@ const guwen: CompanionTalk[] = [
         "My choice, and it suited him too. Both can be true. I'll make my peace with it. Slowly.", { awe: 3, corruption: 1, affection: -1 }),
       o("charm", "Offer him a Qi Pill as consolation", "Here. A Qi Pill. Brewed by the second-best alchemist in Cinnabar Pill Valley.",
         "*He stares at it, then you, then laughs—short, helpless.* “Second-best.” *He takes it.* “Hm. You're a terrible man.” *He swallows it.* “It's a good pill. Mine's better.”",
-        "Second-best alchemist. He made me laugh about the worst bow of my life. Damn him. Bless him.", { affection: 3, trust: 1 })
+        "Second-best alchemist. He made me laugh about the worst bow of my life. Damn him. Bless him.", { affection: 3, trust: 1 }),
+      o("noble", "[Renown] Ask whether the clinic's been busy since the contest", "Has the clinic been quiet since the contest? Or busier?",
+        "*He stops polishing.* “Busier. Hm.” *He nods at the door, where strangers wait on the clinic steps in the cold.* “Three provinces. They didn't come because Gu Wen lost gracefully at Cinnabar Pill Valley. They came because word's gone round that the Sovereign of Cloudpeak keeps a physician who bows to his own student.” *He sets the ladle down.* “Your name sent me forty patients in two days, Brother. I lost a contest and gained a waiting list.” *Dryly:* “I'll treat every one of them. I'm merely noting that a lord's reputation shouldn't do this much for his physician's caseload. It's unhygienic.”",
+        "Forty strangers climbed the mountain on the strength of his name. I bowed, and the credit went to him. Fine. It's the queue that matters.", { awe: 2, affection: 2 },
+        { req: { renown: 50 } })
     ),
     S(
       "“Here's the part I can't settle.” *He sits.* “Afterward Qingyang came to me. Quietly. He said, 'Teacher, your pill was better. Why did you let me win?'” *He looks at his hands.* “I didn't know what to tell him. Honesty is my one rule. And the honest answer was: 'Because Heaven wanted me disgraced, and losing was the only way to refuse it.'”",
@@ -3632,7 +3639,11 @@ const xuanji: CompanionTalk[] = [
         "Proud of me. At two hundred and thirty. I'll keep that one somewhere warm.", { trust: 3, affection: 2 }),
       o("villain", "Note he'll be back, hungrier", "He'll be back. Refused heroes come back hungrier.",
         "“Mm. I know.” *She sets down her cup.* “Heroes don't hear 'no' as an answer. Only as a delay.” *She looks at you.* “Which is why I'd like to know what you've done with him since.”",
-        "He doesn't let me enjoy it long. He's right not to. I'll enjoy it later.", { awe: 2, trust: 1 })
+        "He doesn't let me enjoy it long. He's right not to. I'll enjoy it later.", { awe: 2, trust: 1 }),
+      o("charm", "[Renown] Ask whether the carts still come", "And the delegations with their carts? Have they stopped coming, now that you say no?",
+        "*She laughs into her tea.* “Mm. They still come. But they've changed.” *She sets the cup down.* “Yesterday a sect elder walked up from the valley on foot, carrying his own gift, and asked very nicely whether the springs were under the protection of the Sovereign of Cloudpeak. He'd heard you take tea here.” *Her eyes dance.* “I said I couldn't possibly say. He apologised for troubling me and left with nothing at all.” *She pours you a second cup without asking.* “Two hundred years I couldn't teach my guests manners, young man. Your name has done it in a season.” *A pause.* “I'm not sure whether to be grateful or offended. Grateful, I think. I'll be offended later.”",
+        "My guests mind their manners now because of his name. I refused the hero on my own. But I won't pretend the quiet isn't lovely.", { affection: 2, awe: 2 },
+        { req: { renown: 45 } })
     ),
     S(
       "“The young ones tell me things have changed for Mu Qingyang. His cauldron.” *She pours, slowly.* “Tell me, young man. The springs feed a thousand people. I'd like to know whether they'll keep flowing.”",
@@ -3828,8 +3839,8 @@ const xuanji: CompanionTalk[] = [
     ),
     S(
       "*She sets down her cup and looks at you—once, slowly, the way she did on the first day.* “On the first day I said you'd tell me your age eventually. Over my tea.” *She folds her hands.* “Everyone does. Before I take any title, young man, I'd like to know who I'm taking it from.”",
-      o("noble", "Tell her now: ten thousand years, and a founder's name", "Ten thousand years. I was Mo Xuanye, founder of Cloudpeak. My disciples killed me, and Heaven erased my name.",
-        "*She doesn't flinch.* *She pours you another cup, exactly to the rim.* “Mo Xuanye.” *She says it carefully, as though returning something lost.* “Mm. I'll say it sometimes. When we're alone. Someone should.”",
+      o("noble", "Tell her now: ten thousand years, and a founder's name", "Ten thousand years. I was {fullName}, founder of Cloudpeak. My disciples killed me, and Heaven erased my name.",
+        "*She doesn't flinch.* *She pours you another cup, exactly to the rim.* “{fullName}.” *She says it carefully, as though returning something lost.* “Mm. I'll say it sometimes. When we're alone. Someone should.”",
         "He told me his name. His real one. Ten thousand years old. Everyone tells me eventually. He did.", { trust: 4, affection: 3, awe: 3 },
         { req: { flag: "xuanji_age_kept" } }),
       o("intimate", "Remind her she already knows", "You already know. I told you over your tea. You laughed and said you were a girl.",
@@ -4219,7 +4230,11 @@ const qinshuang: CompanionTalk[] = [
         "I want him to say it. Just once. I've said it forty-one times.", { awe: 2, corruption: 2 }),
       o("charm", "Kiss someone in front of the elders afterward", "Win, then do something so scandalous the elders forget the duel entirely.",
         "*She stares at you.* *Then goes crimson from collar to hair.* “SCANDALOUS.” *She points her sabre at you.* “Are you suggesting—in front of the CLAN—” *She can't finish.* *She turns away, shoulders shaking—with laughter, or something like it.* “…Maybe. Maybe I will. Don't read into it.”",
-        "He basically asked me to kiss him in front of the elders. I'm going to. I'm absolutely going to.", { affection: 4 })
+        "He basically asked me to kiss him in front of the elders. I'm going to. I'm absolutely going to.", { affection: 4 }),
+      o("noble", "[Renown] The clan will be watching me as closely as you", "The elders know my name now. On that day they'll be watching me as much as you.",
+        "*She snorts.* “Watching you? They're building you a viewing stand.” *She stabs the sand.* “The elders wrote. Polite letter. Very polite. Asking whether 'the esteemed Sovereign of Cloudpeak' will grace the forty-second duel.” *Her voice climbs.* “GRACE. The same old men who called me the whetstone for fourteen years. Now they want to know what tea you drink.” *She glares at the line in the sand, and then, slowly, grins.* “So when my blade's at his throat, every elder will be looking at you to see if you nod.” *She points the sabre at you.* “Don't nod. Don't do anything. Stand at the edge and let them sweat. What happens next is mine.”",
+        "They'll look at him for permission. He won't give it. That's when they'll finally have to look at me.", { trust: 2, affection: 2 },
+        { req: { renown: 50 } })
     ),
     S(
       "*She sheathes her sabre and faces you.* “Okay. Decide with me. When I win—do I give Haoran his dignity back, or do I take it? Because I can do either. I've been thinking about both for fourteen years.”",
@@ -4619,7 +4634,11 @@ const yingxue: CompanionTalk[] = [
         "He'd wait with wine. With cloves. I'll come out of any tomb for that.", { affection: 3 }),
       o("villain", "Say the thing waking there might be worth eating", "Whatever's waking might be worth hunting. We'll go when it's fattest.",
         "*A slow grin.* “When it's fattest.” *She looks north, eyes bright.* “Beast that ate my brother. Waking up hungry. Getting bigger.” *Very soft:* “Let it grow, Big Cat. Then we eat it. Together.”",
-        "Let it grow. Then eat it. The beast that took Lu. With him. I can wait for that.", { awe: 3, corruption: 2 })
+        "Let it grow. Then eat it. The beast that took Lu. With him. I can wait for that.", { awe: 3, corruption: 2 }),
+      o("intimate", "[Void Tribulation] Say whatever's waking will smell me coming now", "Whatever's waking up north, it'll smell me coming. I'm not the man who stood in that last chamber.",
+        "*She turns from the fork and sniffs you, close and slow, the way she checks a trail.* “Smell different, Big Cat. Since the lightning.” *Sniff.* “Like the air after a strike. Like the sky got into you and couldn't find the way out.” *She looks north.* “Wolves came down the ridge this morning. Didn't run from you. Ran around you. Like you were weather.” *A slow, wolfish grin.* “Beast'll smell it too. Good. Let it wake up scared.” *She bumps your shoulder, hard.* “Still deciding if I ask you in. Getting easier.”",
+        "He came back from Heaven's lightning smelling like a storm. The wolves went round him. I didn't. I walked closer.", { awe: 3, affection: 2 },
+        { req: { realmIndex: 8 } })
     )
   ),
 
@@ -5096,7 +5115,11 @@ const yanfeiyan: CompanionTalk[] = [
         "My Lord farms heroes like I farmed millet. Patiently. Then all at once.", { awe: 3, corruption: 2 }),
       o("charm", "Depends on whether he brings his own rations", "Depends. Does he bring his own rations?",
         "*A bark of laughter.* “Ha! If he brings rations, he's a guest!” *He wipes his eyes.* “If he eats ours, he's a recruit.” *He salutes, grinning.* “Clear orders, My Lord. Best I've had.”",
-        "Rations decide. Best rule of engagement I've ever heard. Han Feng will love it.", { affection: 3 })
+        "Rations decide. Best rule of engagement I've ever heard. Han Feng will love it.", { affection: 3 }),
+      o("villain", "[Dread] They've stopped coming north. Tell the officers why", "Tell your officers the truth: the lucky boys have started riding the long way round my mountain.",
+        "*A grim bark of a laugh.* “Noticed, My Lord.” *He lays a chopstick across the bowls like a border.* “Scouts saw two this season. Fine horses, fine swords, destinies you could smell from the ridge. Both turned at the border stone when they read whose mountain it was.” *He looks at the bowls a long moment.* “Iron Gate never scared anyone. We starved, and they laughed.” *Flat:* “Don't mind you being feared, My Lord. Long as it's you they fear, and not your soldiers' hunger.” *He salutes.* “I'll tell the lads. They'll sleep better. Then they'll sharpen everything, in case the brave one comes anyway.”",
+        "Heroes turn their horses at his border stone. Nobody ever turned at mine. Don't know if it's pride I feel. It's close.", { awe: 3, trust: 1 },
+        { req: { dread: 45 } })
     )
   ),
 
@@ -5554,7 +5577,11 @@ const lengshuang: CompanionTalk[] = [
         "He would bend my rival. Perhaps bed her. I will not ask. I will freeze her banners anyway.", { awe: 2, jealousy: 3, corruption: 1 }),
       o("charm", "Offer to deliver Feng Ling's next envoy back frozen", "I'll personally escort her next envoy home. Frozen, if you like.",
         "*The faintest exhalation.* “Frozen.” *She considers.* “…Partially.” *She almost smiles.* “Ying Xue insults them daily now. They are already very cold.” *A pause.* “You may help. It is a pleasant duty.”",
-        "He offered to freeze an envoy for me. As a courtship gesture. It worked. I hate that it worked.", { affection: 3 })
+        "He offered to freeze an envoy for me. As a courtship gesture. It worked. I hate that it worked.", { affection: 3 }),
+      o("villain", "[Dread] Her captains already know whose ally you are", "Wherever I stand, her captains already know it. Ask your scouts.",
+        "*Her finger stops on the map.* “We have heard what your name does in the south.” *She taps a red flag.* “This probe turned back from the pass a day early. Our scouts say her captains asked a shepherd whether it was true the Sovereign of Cloudpeak had wintered in Frostveil.” *A pause.* “The shepherd lied and said yes. We have rewarded him.” *Glacial, and not displeased:* “For ten years Frostveil has been feared because We froze Our own uncles. We find We do not mind sharing the distinction.” *The 'I', very low:* “Stand beside Us, then. Where they can see you.”",
+        "His name turned back a war-queen's probe before he ever set foot on the pass. I have never borrowed anyone's fear. It fits better than I expected.", { awe: 3, affection: 2 },
+        { req: { dread: 50 } })
     ),
     S(
       "*She turns from the map.* “Qin Shuang fought her cousin. The forty-second duel. We had the bells rung.” *A pause.* “She cried. We did not.” *Another pause.* “Much.” *She looks at you.* “She told Us you taught her to see Heaven lean. You did for my vanguard what We could not.” *Very cold, very sincere:* “What do We owe you?”",

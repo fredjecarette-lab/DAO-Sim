@@ -48,7 +48,7 @@ const LINYUE: CompanionStoryPack = {
     { id: "waner", kind: "rival", note: "Wan'er watches her like a cat watches a songbird. Lin Yue keeps her distance." },
   ],
   voice:
-    "Soft, polite, a little breathless; trails off with '...' and apologises too often. Uses healer's metaphors (pulse, fever, binding). Calls the player 'Senior Brother' early, 'Xuanye' only when she is very brave. As the arc goes on her sentences get shorter and firmer.",
+    "Soft, polite, a little breathless; trails off with '...' and apologises too often. Uses healer's metaphors (pulse, fever, binding). Calls the player 'Senior Brother' early, '{name}' only when she is very brave. As the arc goes on her sentences get shorter and firmer.",
   arrivalScene:
     "Rain hisses on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's robe stumbles up the last steps, a bruised wrist pressed to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. Through your Fate Sight her thread is not gold, nor red, nor grey. It is black, and it is very short.",
   recruitSteps: [
@@ -187,7 +187,7 @@ const LINYUE: CompanionStoryPack = {
       subtitle: "She keeps watch over your wounds. You keep watch over her thread.",
       kind: "fun",
       sceneText:
-        "*After the lightning at the lotus rites she refuses to leave your bedside. Near the third watch she gives up pretending and curls against your good shoulder.* “Senior Brother... Xuanye. When you look at people, you see how their stories end, don't you?” *You do not deny it.* “Then don't tell me mine. I want to find out with you.” *She falls asleep holding your wrist, two fingers still resting on your pulse.*",
+        "*After the lightning at the lotus rites she refuses to leave your bedside. Near the third watch she gives up pretending and curls against your good shoulder.* “Senior Brother... {name}. When you look at people, you see how their stories end, don't you?” *You do not deny it.* “Then don't tell me mine. I want to find out with you.” *She falls asleep holding your wrist, two fingers still resting on your pulse.*",
       innerThought: "He has the steadiest pulse I have ever felt. Like a man who has already died once and isn't afraid of it.",
       deltas: { affection: 3, trust: 3, awe: 1 },
     },
@@ -469,7 +469,7 @@ const WANER: CompanionStoryPack = {
     note: "Mocks the frost saintess at every meal and has memorised all nine of her sword forms. Will deny everything.",
   },
   voice:
-    "Purring, amused, theatrical. Trails sentences with '~'. Calls the player 'my saint' when mocking his mask, 'Xuanye' when she means it. Talks about life as a play: audiences, acts, curtain calls, bad scripts. Never raises her voice; gets quieter when she is truly dangerous.",
+    "Purring, amused, theatrical. Trails sentences with '~'. Calls the player 'my saint' when mocking his mask, '{name}' when she means it. Talks about life as a play: audiences, acts, curtain calls, bad scripts. Never raises her voice; gets quieter when she is truly dangerous.",
   arrivalScene:
     "On your first night as Sect Master, a woman in crimson silk is sitting on your half-collapsed gate wall, swinging one bare foot and eating your only peach. “Everyone in the valley says the new Sect Master of Cloudpeak is a kind, gentle young man,” she says. “I came to see the liar for myself.” She smiles. “Oh, you're even better up close.”",
   recruitSteps: [
@@ -682,7 +682,7 @@ const QINGXUE: CompanionStoryPack = {
     note: "Calls Ye Wan'er a disgrace to womanhood twice a day and has never once failed to watch her leave a room.",
   },
   voice:
-    "Formal and clipped; no contractions while she's on guard. Sword and frost imagery; numbers her points. Addresses the player as 'Sect Master Mo', switches to the full 'Mo Xuanye' when angry, and to 'Xuanye' only very late. When moved she goes quiet rather than emotional. Slow burn: early scenes are resistance and reluctant admiration.",
+    "Formal and clipped; no contractions while she's on guard. Sword and frost imagery; numbers her points. Addresses the player as 'Sect Master {surname}', switches to the full '{fullName}' when angry, and to '{name}' only very late. When moved she goes quiet rather than emotional. Slow burn: early scenes are resistance and reluctant admiration.",
   arrivalScene:
     "Frost creeps across the flagstones of the Scripture Tower before you hear her footsteps. Su Qingxue of Azure Peak stands at your door with a sealed writ of inspection and a frost sword laid across her palm, as if you might attack her. Your Fate Sight shows a red thread running from her heart toward the valley where Lin Feng trains. It is very bright, and she has no idea it is there.",
   recruitSteps: [
@@ -702,7 +702,7 @@ const QINGXUE: CompanionStoryPack = {
       dialogueLine:
         "Offering a jade waist-tally: “Stay as long as your inspection needs. Watch me every day, if you like. I'd rather be watched by an honest sword than whispered about by dishonest elders.”",
       replyLine:
-        "*Her fingers close on the cold jade.* “Do not mistake this for trust. I am staying to watch you, Sect Master Mo. Closely. ...For the Alliance.”",
+        "*Her fingers close on the cold jade.* “Do not mistake this for trust. I am staying to watch you, Sect Master {surname}. Closely. ...For the Alliance.”",
       innerThought: "For the Alliance. Of course for the Alliance. Why did I have to say it twice?",
     },
   ],
@@ -718,7 +718,7 @@ const QINGXUE: CompanionStoryPack = {
         storyPrompt:
           "Qingxue's frost sword is chipping under her training, and Azure Peak has not answered her request for a smith. Bring Cold Iron and Copper Ore so the sect forge can rebuild her scabbard and temper the blade.",
         completionReply:
-          "*She tests the edge against a falling snowflake and watches it part cleanly.* “Azure Peak's own artisans have never balanced it this well. ...Thank you, Sect Master Mo. This changes nothing about my inspection.”",
+          "*She tests the edge against a falling snowflake and watches it part cleanly.* “Azure Peak's own artisans have never balanced it this well. ...Thank you, Sect Master {surname}. This changes nothing about my inspection.”",
         innerThought: "The elders have not answered my letters in a month. He fixed my sword in a day. I must not compare them. I am comparing them.",
         reqAffection: 30,
         reqTrust: 24,
@@ -831,7 +831,7 @@ const QINGXUE: CompanionStoryPack = {
       kind: "intimate",
       isFadeToBlack: true,
       sceneText:
-        "*In her quarters she unbuckles her frost sword and, after a long moment, lays it on the far side of the room.* “I have slept with a blade in reach since the night of the raid. Tonight I want my hands free.” *She pulls the pins from her hair one by one, the way she has drilled every form of her life: precise, deliberate, eyes on yours.* “I am choosing this, Xuanye. Not the Alliance. Not any Script.” *Her fingers are steady on your sash; her breath is not. Frost blooms on the windowpane, then melts to running dew as her robe slips from her shoulders.* *At dawn you find her at the window in your inner shirt, practising the seventh form badly and smiling at nothing.*",
+        "*In her quarters she unbuckles her frost sword and, after a long moment, lays it on the far side of the room.* “I have slept with a blade in reach since the night of the raid. Tonight I want my hands free.” *She pulls the pins from her hair one by one, the way she has drilled every form of her life: precise, deliberate, eyes on yours.* “I am choosing this, {name}. Not the Alliance. Not any Script.” *Her fingers are steady on your sash; her breath is not. Frost blooms on the windowpane, then melts to running dew as her robe slips from her shoulders.* *At dawn you find her at the window in your inner shirt, practising the seventh form badly and smiling at nothing.*",
       innerThought: "Cold all my life, and burning in one night. The elders said passion would ruin me. I have never felt so precisely myself.",
       deltas: { affection: 4, trust: 4 },
     },
@@ -888,7 +888,7 @@ const LUCHEN: CompanionStoryPack = {
     { id: "huaqian", kind: "rival", note: "Keeps trying to 'redeem' the assassin. She keeps leaving dead flies in his boots." },
   ],
   voice:
-    "Loud, earnest, exclamation marks. Calls the player 'Big Brother Mo' with total sincerity. Quotes his late master ('Master always said...'). Never sarcastic; when hurt he turns formal and stiff.",
+    "Loud, earnest, exclamation marks. Calls the player 'Big Brother {surname}' with total sincerity. Quotes his late master ('Master always said...'). Never sarcastic; when hurt he turns formal and stiff.",
   arrivalScene:
     "A young swordsman in a patched blue robe kneels at your gate, sword laid flat before him, and refuses to rise. “I saw you shelter Miss Lin Yue when Azure Peak would not! Master always said a true hero needs no audience. Please, Senior, let me carry your banner!” His thread is honest grey, except for one red strand leading toward Lin Feng. You remember other young disciples who knelt like this. You remember how they ended.",
   recruitSteps: [
@@ -1300,7 +1300,7 @@ const YUNXI: CompanionStoryPack = {
     { id: "chilian", kind: "rival", note: "Neighbouring sovereigns, mist against steam, a century of sharp politeness." },
   ],
   voice:
-    "Calm, unhurried, long flowing sentences with gentle irony; the patience of someone who has outlived everyone. Calls Lin Yue 'Little Yue'. Addresses the player first as 'Young Master Mo', then, with growing unease, 'Sect Master', since he speaks like someone older than her. Never raises her voice; her anger is a drop in temperature. Cold until thawed; her desire, once woken, is slow and certain.",
+    "Calm, unhurried, long flowing sentences with gentle irony; the patience of someone who has outlived everyone. Calls Lin Yue 'Little Yue'. Addresses the player first as 'Young Master {surname}', then, with growing unease, 'Sect Master', since he speaks like someone older than her. Never raises her voice; her anger is a drop in temperature. Cold until thawed; her desire, once woken, is slow and certain.",
   arrivalScene:
     "You find Fairy Yun Xi on the broken lotus terraces of Azure Mist, sweeping away bandit boot-prints with a broom of pure mist. She does not look up. “Little Yue wrote that a young master sheltered her at Cloudpeak. She says you look at people as though reading them.” Now she does look up, and her eyes are very old. “Read me, then, Young Master. What do you see?” You see a red thread she did not choose, and you tell her so.",
   bondQuest: {

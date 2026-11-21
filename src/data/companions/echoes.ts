@@ -229,7 +229,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She leans in until her forehead touches yours.* “No more final acts without me, Xuanye. Say it.”",
-        o("intimate", "No more final acts without you", "No more final acts without you.", "*She closes her eyes.* “Good.” *The ~ comes back, soft:* “Then I'll let you have as many intermissions as you like~” *She kisses you, slow, and the lamp gutters out on its own.*", "Intermission. Only ever intermission now.", { affection: 4, trust: 2 }, { isFadeToBlack: true }),
+        o("intimate", "No more final acts without you", "No more final acts without you.", "*She closes her eyes.* “Good.” *The ~ comes back, soft:* “Then I'll let you have as many intermissions as you like~” *She brushes your lips with hers, barely, the way you'd mark a page to come back to, and leaves the lamp burning.* “Not tonight. In this life you haven't even seen my second act.”", "Intermission. Only ever intermission now. And this life gets its own first night. I won't spend it on a memory.", { affection: 4, trust: 2 }),
         o("villain", "Say she'll be written into the finale itself", "You won't be watching the finale. You'll be in it, beside me.", "*Her smile is very sharp and very happy.* “Beside you.” *She purrs.* “Then Heaven had better buy a bigger theatre.”", "In the finale. Beside him. Let Heaven weep in the cheap seats.", { affection: 3, awe: 2, corruption: 1 })
       )
     ),
@@ -477,7 +477,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*She steps close, two warm fingers resting at your collar.* “No more pills for leaving, Xuanye. That's my condition.”",
         o("noble", "Agree: no more leaving pills", "Agreed. No more pills for leaving.", "*She nods sharply.* “Good. Doctor's orders.” *Her fingers stay where they are.* “Now hold still. I'm checking your heart rate.”", "Doctor's orders. He'll obey them. He always obeyed mine, the brat.", { affection: 4, trust: 2 }),
-        o("intimate", "Ask what she'll brew instead", "What will you brew instead?", "*She leans in, lips near your ear.* “Something very warm.” *She tugs you toward the inner room and the door slides shut.*", "Twin cauldron. After midnight. Second edition.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask what she'll brew instead", "What will you brew instead?", "*She leans in, lips near your ear.* “Something very warm.” *Then she straightens and pats your cheek.* “Not tonight, child. In this life I haven't even examined you properly, and I refuse to skip to the last stage of a formula.” *She leaves the inner door ajar, which is worse.*", "Twin cauldron. After midnight. Second edition. This time I'll brew it from the first step.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -718,7 +718,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She stares at the steam.* “You told me, before. ‘I'll come back through the front gate, and you'll make me kneel.’ ” *A short, wet laugh.* “And you did. And I didn't make you kneel. I looked away.”",
-        o("charm", "Make me kneel now, then", "Make me kneel now, then. I owe you.", "*Her eyes glint.* “Kneel, boy.” *You do, and she cups your face and kisses you, and the steam rises like a curtain.*", "He knelt. Of his own will. That's the only kind I want.", { affection: 4, awe: 1 }, { isFadeToBlack: true }),
+        o("charm", "Make me kneel now, then", "Make me kneel now, then. I owe you.", "*Her eyes glint.* “Kneel, boy.” *You do. She cups your face and leans down until her breath is on your mouth, and stops there.* “...Not yet,” *she whispers.* “Not with a dead life watching. Ask me again in this one.”", "He knelt. Of his own will. That's the only kind I want, and I want it in this life.", { affection: 4, awe: 1 }),
         o("noble", "Say looking away was the bravest thing", "Looking away was braver than any staring contest.", "*She snorts.* “Don't make a virtue of my losses.” *A pause.* “...It was, though.”", "Brave. Not weak. I'll take it, from him.", { affection: 3, trust: 2 })
       ),
       st(

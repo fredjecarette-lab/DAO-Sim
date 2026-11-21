@@ -191,6 +191,15 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ruoxi_life_queen_unforgiven:
       "Bai Ruoxi made her Queen earn forgiveness the way she had earned everything: in battle, on the right flank, one winter at a time. Some years the Queen is ahead on the tally. Ruoxi is keeping count.",
 
+    hanfeng_life_court_refused:
+      "The old Court offered Han Feng his name back if he would kneel with his banner. He never answered the letter. The Blood Banner marched under Cloudpeak's colours to the end, and its first rule is still carved over the hall door: nobody gets left on the field.",
+    chilian_life_nightingale_tested:
+      "The Nightingale Clause still hangs framed over the Demoness's bed. In all the years since, Liu Qing has never once had to read it again, and Ming Yue has never once found out it exists.",
+    chilian_life_rim_conquered:
+      "The six rim sects fell to the Crimson Gorge in a single month, and the Gorge kept them. Their seals still sit on a cushion beside the lotus-stone throne, and their masters still lower their voices when the steam turns red.",
+    chilian_life_art_refused:
+      "Chi Lian gave the art that tore the sky back to her grandmother and asked her to put it down. Chi Yue never used it again. Nobody in the Gorge knows whether that was obedience or love, and both women refuse to say.",
+
     // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",

@@ -289,9 +289,9 @@ export const PAIR_ARCS_A: PairArc[] = [
             req: { flag: "pa_lh_luckread" },
           },
           {
-            label: "Pull the prince's thread. Let his luck drain.",
+            label: "Pull the champion's thread. Let Heaven's lean drain out of him.",
             outcome:
-              "You reach through Fate Sight and draw the gold out of him like a splinter. His banner pole snaps, his horse bolts, his champion trips over nothing, and the sabre slides off its cushion and lands at Han Feng's feet. Lu Chen cheers. Han Feng only watches you, and pours himself a long drink.",
+              "You reach through Fate Sight and draw the gold out of the champion like a splinter. His footing goes soft, the wind turns in his face, he trips over nothing, and the prince's banner pole snaps as he falls; the sabre slides off its cushion and lands at Han Feng's feet. Lu Chen cheers. Han Feng only watches you, and pours himself a long drink.",
             aAff: -1,
             bAff: 3,
             demon: 3,

@@ -205,7 +205,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("luchen", "Again! Senior Han, again — I almost had you that time!", "Fired Up"),
       l("hanfeng", "You almost had the ground. Ground's undefeated, boy.", "Dry"),
       l("luchen", "Big Brother! Tell him the Lu family sword doesn't need body tempering. It's a sword art of the spirit!", "Indignant"),
-      l("hanfeng", "*A long swallow.* I guarded an Emperor twenty years with a body like a brick and a sword like a kitchen knife. The men with sword arts of the spirit are the ones I buried.", "Weary"),
+      l("hanfeng", "*A long swallow.* I stood guard in the old court ten years with a body like a brick and a sword like a kitchen knife. The men with sword arts of the spirit are the ones I buried.", "Weary"),
       l("luchen", "...That's a terrible thing to say.", "Stung"),
       l("hanfeng", "It was a terrible thing to do. Up.", "Gruff"),
     ],
@@ -834,7 +834,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "The caravan captain and the disgraced guard have found the Spirit Kitchen's cooking wine. Both refuse to admit it's the second jar.",
     lines: [
-      l("hanfeng", "Twenty years guarding an Emperor who never learned my name.", "Maudlin"),
+      l("hanfeng", "Four years guarding a prince who never learned my name.", "Maudlin"),
       l("baizhan", "Fourteen years guarding a little mistress who learned everyone's price.", "Mellow"),
       l("hanfeng", "To bad masters.", "Raising the Gourd"),
       l("baizhan", "*Lifts the jar.* To good ones. Late.", "Warm"),
@@ -2561,7 +2561,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Matriarch Chi Yue, who tore the sky thirty thousand years ago, has finally come to see her granddaughter. Chi Lian has made the hot spring boil.",
     lines: [
       l("chiyue", "Little ember. You've grown. Last I saw you, you fit in a teacup.", "Fond"),
-      l("chilian", "Last I saw you, you were walking into the sky. You didn't look back. Not once in three hundred years.", "Seething"),
+      l("chilian", "You walked into the sky before I was born, and you never looked back. Not once in three hundred years.", "Seething"),
       l("chiyue", "Heaven was hunting our line. I tore a hole in its face and drew every eye to it, so nobody would remember a little demoness in a gorge.", "Calm"),
       l("chilian", "*The water hisses.* You could have told me.", "Raw"),
       l("chiyue", "Then it wouldn't have worked, child. *She steps into the boiling spring as if it were bathwater.* I'm telling you now. Late. As grandmothers are.", "Gentle"),

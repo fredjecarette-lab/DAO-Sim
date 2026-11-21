@@ -567,8 +567,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. Whose Wrist the Ribbon Binds",
-        desc: "Light Velvet Lotus Incense in her crimson chamber. The Script wrote a silk ribbon for her wrist, to be tied by a fated hero; she means to tie one round yours instead. Whoever ends up wearing it, Chi Lian swears herself to you from her own throne, and keeps the Gorge in both your names.",
+        title: "III. A Ribbon Before the Court",
+        desc: "Light Velvet Lotus Incense before her throne. The Script wrote a silk leash for her wrist, to be tied by a fated hero; she means to bind a ribbon round yours instead, before her whole court, and call it an oath. Whoever ends up wearing it, Chi Lian swears herself to you from her own throne, and keeps the Gorge in both your names.",
         reqAffection: 62,
         reqIncense: 1,
         rewardText: "Sworn to you! Chi Lian rules the Gorge in your name · +14 Affection · +10 Corruption · +2 Dao Insight",

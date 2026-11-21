@@ -244,8 +244,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "*Two taps.* “That fan-waving scholar Xie Wuyou looks at me like he owes me something. I don't like being owed. You know anything about that, Sect Master?”",
-      thought: "He knows. He always knows. And he's not saying. That means it's something I need to hear sober.",
+      text: "*Two taps.* “Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
+      thought: "Some silences you keep because the words would cost too much. Can't tell yet whether that one's his or mine.",
       minChapter: 3,
     },
     {
@@ -523,7 +523,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“One leg over the rim. Water's hot. I've been beckoning you for a very long time, boy, and I'm still deciding whether you've earned the reason why.”",
-      thought: "Who looks away first, who kneels, who asks. I have never lost. I am losing.",
+      thought: "Who looks away first, who kneels, who asks. I never used to lose. I am losing.",
     },
     {
       minAffection: 90,

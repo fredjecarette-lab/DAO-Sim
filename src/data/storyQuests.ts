@@ -1961,7 +1961,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     speakerId: "hanfeng",
     condition: (s) => hasRecruited(s, "luchen") && hasRecruited(s, "hanfeng"),
     text: () =>
-      `Han Feng and Lu Chen sit on the training ground steps, passing a wine gourd. Lu Chen's knuckles are bloody from the morning's body-tempering; Han Feng's are scarred from twenty years of imperial service.
+      `Han Feng and Lu Chen sit on the training ground steps, passing a wine gourd. Lu Chen's knuckles are bloody from the morning's body-tempering; Han Feng's are scarred from the imperial guard and twenty years of brawling since.
 
 "The boy wants to know why I left the Imperial Guard," Han Feng says. "I told him I'd tell him when he could knock me down." Lu Chen grins. "So, Big Brother. Help me knock him down."`,
     choices: [
@@ -1973,7 +1973,7 @@ The brush hesitates. It has been hesitating for some time now.`,
         qi: 80,
         stones: 40,
         fame: 6,
-        msg: "Han Feng went down laughing. The story he told afterward was about a prince, an order, and the day he refused it (+80 Qi).",
+        msg: "Han Feng went down laughing. The story he told afterward was about a prince, a pass, and a broken jaw (+80 Qi).",
       },
       {
         tag: "[Cunning] Get Han Feng drunk first",

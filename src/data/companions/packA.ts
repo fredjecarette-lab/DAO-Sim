@@ -1131,8 +1131,8 @@ const HANFENG: CompanionStoryPack = {
         storyPrompt:
           "Every month Han Feng pours thirty-one cups of sorghum wine on the ground, and the sect's stores can't keep up. Supply Spirit Grass and Stones so he can brew a proper batch in the Spirit Kitchen.",
         completionReply:
-          "*He pours the first cup on the earth without a word, then hands you the second.* “That one's for Little Bao. Drank like a fish, sang like a dying goose. ...Heh. Thanks, kid. They'd have liked you.”",
-        innerThought: "Twenty years I've poured alone. Didn't know how heavy the jar was till someone else held it.",
+          "*The first batch out of the Spirit Kitchen is rough as a forced march. He tastes it, spits, calls it terrible, and fills thirty-one cups from it anyway.* “Old Ma brewed worse in a helmet.” *He scratches a mark on the jar for every cup, then one more, a little apart from the rest.* “That one's yours, kid. For hauling the grass. ...Heh. Pouring night's got a proper jar now.”",
+        innerThought: "Thirty-one cups from a jar I didn't have to beg, steal or water. Twenty years, and the first time the dead got the good stuff.",
         reqAffection: 30,
         reqHerbs: { grass: 3 },
         reqStones: 70,
@@ -1267,7 +1267,7 @@ const HANFENG: CompanionStoryPack = {
     "The kid drinks like a legion and fights like a mountain. And he's what, twenty? Sure.",
     "Su Tang's tea is better than wine. Don't repeat that.",
     "Bai Ruoxi pushed me back a full step today. Proudest I've been since my first promotion.",
-    "Still don't trust the fan man. Owe him, though. Worst kind of debt.",
+    "Still don't trust the fan man. He looks at me like a debt nobody's told me about.",
     "Thirty-one names. Not one more. Not on my watch.",
   ],
 };
@@ -2567,7 +2567,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "II. The Flower-Reaper Returns",
         chapterTheme: "duty",
         storyPrompt:
-          "Chu Tianming comes back to the Gorge with more peach-blossom luck and a new plan: the Script's page where he wins the demoness's heart in her own hot spring. Chi Lian invites him. She also invites you. Supply Blood Orchids and Lotus Incense, and enjoy the show.",
+          "The Script hasn't let go of its page. Whatever you did with his luck, Heaven lends Chu Tianming one more season of peach-blossom charm, and he comes back to the Gorge with a new plan: the Script's page where he wins the demoness's heart in her own hot spring. Chi Lian invites him. She also invites you. Supply Blood Orchids and Lotus Incense, and enjoy the show.",
         completionReply:
           "*Chu Tianming arrives with petals in his hair and finds the Sovereign of Cloudpeak already in the spring, Chi Lian's head on his shoulder. She makes the fated hero pour wine for you both for an hour while his peach blossoms wilt in the steam.* “Fated to tame me, darling?” *she purrs as he flees.* “You couldn't tame a kettle.” *She turns to you, eyes gleaming.* “That was the best evening I've had in a century.”",
         innerThought: "Heaven wrote me a leash with a pretty face. I fed it wine and sent it home. Now let's see what I do with the man who didn't need to try.",
@@ -2587,7 +2587,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "III. The Voice in the Steam",
         chapterTheme: "crisis",
         storyPrompt:
-          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or an Echo of it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
+          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or something wearing it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
         completionReply:
           "*The enforcers lie broken on the lotus-stones. Chi Lian stands over the crack, steam curling around her ankles, and answers the voice at last.* “Three hundred years you said nothing, Grandmother, and now you want me alone? No. When I come to the Eclipse, I come with him, and you will receive us both.” *The crack hisses shut. Her hands are shaking. She hides them in your sleeves.*",
         innerThought: "Everyone in my line leaves. I am going to be the first who stays, and makes the sky come to me.",
@@ -2633,7 +2633,7 @@ const CHILIAN: CompanionStoryPack = {
       subtitle: "Her favourite game. Nobody has beaten her in two hundred years.",
       kind: "fun",
       sceneText:
-        "*Across the steaming spring she sets the rules: whoever looks away first pours the wine. Rival sect masters have poured for her for two centuries.* *You hold her gaze. An hour passes. The wine goes cold. Mutinous guards come and go. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
+        "*She has wanted a proper game since the night you first walked into her steam, and tonight she has one set: the spring cleared, the wine warming on the rim, two of her guards to judge.* “Whoever looks away first pours. No excuses. No interruptions.” *You hold her gaze. An hour passes. The wine goes cold. The judges change shifts twice. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
       innerThought: "He outwaited me. Me. What is he, a mountain? I want to find out how long he can last at other things.",
       deltas: { affection: 2, trust: 2, awe: 3 },
     },

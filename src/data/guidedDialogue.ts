@@ -2844,7 +2844,9 @@ export function flagClosed(flag: string, state: GameState, here?: { talk: string
   const beat = mainFlagIndex().get(flag);
   if (beat !== undefined) return state.storyChapterIndex * 1000 + state.storyBeatIndex > beat;
   const done = new Set(Object.values(state.companionStoryProgress ?? {}).flatMap((p) => p.completedEpisodes ?? []));
-  return (setterIndex().get(flag) ?? []).some((w) => done.has(w.talk) || (here && w.talk === here.talk && w.stage < here.stage));
+  // Closed only once every talk that could set it has passed (a flag may be offered in two talks).
+  const ws = setterIndex().get(flag) ?? [];
+  return ws.length > 0 && ws.every((w) => done.has(w.talk) || (here && w.talk === here.talk && w.stage < here.stage));
 }
 
 /** A stage's options without the roads not taken (never empties a stage). */

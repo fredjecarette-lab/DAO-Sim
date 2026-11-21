@@ -109,7 +109,7 @@ const US_UK: [RegExp, string][] = [
   [/\b(travel|duel)(ed|ing|er|ers|ist|ists)\b/i, "travelled, duelling, duellist"],
   [/\bfulfill(s)?\b/i, "fulfil"],
   [/\bskeptic(al|s)?\b/i, "sceptic"],
-  [/\b(recogni|apologi|stabili|memori|scandali|crystalli|harmoni|summari|priori|personali|customi|organi|civili|sympathi|critici|emphasi|tantali|mesmeri)z(e|ed|es|ing)\b/i, "-ise (recognise, apologise…)"],
+  [/\b(recogni|apologi|stabili|memori|scandali|crystalli|harmoni|summari|priori|personali|customi|organi|civili|sympathi|critici|emphasi|tantali|mesmeri|monopoli|weaponi|itemi|agoni|terrori|scrutini|patroni|characteri|immortali|neutrali|energi|visuali)z(e|ed|es|ing)\b/i, "-ise (recognise, apologise…)"],
 ];
 
 const CHECKS: Check[] = [

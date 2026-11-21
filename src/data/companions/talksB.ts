@@ -1054,7 +1054,7 @@ const baizhan: CompanionTalk[] = [
         "*He considers that without offense.* “Honest.” *He nods.* “A man who knows what loyalty's worth won't waste it.” *A pause.* “Don't.”",
         "Collected. Like a spear on a rack. Fine. Good racks keep spears oiled.", { awe: 2, trust: 1, corruption: 1 }),
       o("charm", "Because Linyu threatened to fine me if you got hurt", "Because Linyu said she'd fine me a thousand stones per scratch on you.",
-        "*The laugh startles both of you—a short bark that sends a crow off the parapet.* “She would.” *He shakes his head.* “She'd itemize it.” *For the first time he looks at you like a man and not a lord.*",
+        "*The laugh startles both of you—a short bark that sends a crow off the parapet.* “She would.” *He shakes his head.* “She'd itemise it.” *For the first time he looks at you like a man and not a lord.*",
         "Made me laugh on watch. Twice in a month. Something's happening to me.", { affection: 3, trust: 1 })
     )
   ),
@@ -3318,7 +3318,7 @@ const guwen: CompanionTalk[] = [
       o("intimate", "Ask whether he ever told her the rest", "Did you tell her the rest? The line in your folio you never finished?",
         "*He goes very still.* “…'Heart of—'” *He looks at the bottle.* “No.” *A long pause.* “Hm. Some things one says sober. In daylight.” *He corks the bottle firmly.* “Tomorrow. Perhaps. If my nerve holds.”",
         "He remembered the unfinished line. I'll finish it someday. To her. Sober.", { affection: 3, trust: 2 }),
-      o("villain", "Note kindness can be weaponized too", "Careful. Kindness is a medicine too. In the wrong dose, it poisons.",
+      o("villain", "Note kindness can be weaponised too", "Careful. Kindness is a medicine too. In the wrong dose, it poisons.",
         "*He frowns, then nods.* “True. I've seen men killed by too much care.” *He considers you.* “Hm. You'd know about that. You're very careful with your doses.” *Dryly:* “I've noticed.”",
         "He warned me off kindness. He doesn't mean it. He means 'use it well'. I'll use it well.", { awe: 2 })
     ),

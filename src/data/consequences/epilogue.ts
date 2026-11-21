@@ -381,6 +381,119 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "The Fourth Monarch never died for Heaven. Shen Tianxu went home, or stayed to pour, depending on who tells it, and either way Azure Peak has a story it would rather not tell.",
     chiyue_life_law_kept:
       "The Crimson Eclipse keeps one law still: never pity the Matriarch. A white hall stands on the rim beside it, and only one person has ever been allowed inside.",
+    luchen_reassured:
+      "Years later, when Lu Chen's students ask what the Sovereign was thinking with Lin Feng beaten at his feet, he tells them the answer he was given: his sister. He has never once wondered whether it was the whole truth.",
+
+    yunxi_kissed_again:
+      "Yun Xi annotated every love poem in the Azure Mist library in a small, precise hand. Most margins say 'overstated'. A few, near the back, say only 'second reading: understated'.",
+    yunxi_mo_destroyed:
+      "Nothing of Elder Mo was left to bind or bury. Lin Feng's ring sits in a dish on Yun Xi's windowsill, an ordinary band of old jade, and she dusts it every morning without once looking inside.",
+    yunxi_life_chilian_truce:
+      "The Fairy of Azure Mist and the Demoness of the Gorge take tea together every spring now, at the border where the steam meets the mist. They still quarrel. They quarrel like sisters, and nobody in either valley dares point it out.",
+    yunxi_life_chilian_frost:
+      "Every year a jar of improper steam goes south from Azure Mist, frozen solid, and every year it comes back thawed with a ruder shape in it. Both women would be devastated if the other stopped.",
+    yunxi_life_school:
+      "The school in Azure Mist takes the orphans of every province. Lan'er wears the white-jade hairpin now and runs the mist-step classes, and the children call Yun Xi by her name, which was the whole point.",
+    yunxi_life_valley_shared:
+      "Yun Xi never gave up her valley. She shares it instead: the mist rises an hour late whenever the Sovereign is home, and the villagers have learned to plan their markets by it.",
+    yunxi_life_feng_refused:
+      "Lin Feng never climbed the hundred and eight terraces again. Every winter a parcel of medicinal roots arrives at the valley mouth in falling, downhill handwriting, and Yun Xi plants them without reading the card.",
+    yunxi_life_stele_named:
+      "The oldest stele in Azure Mist carries a name again, freshly cut and a little uneven. The children trace it with their fingers on festival days, and none of them believe it is ten thousand years old.",
+    yunxi_life_stele_blank:
+      "The blank place on the oldest stele in Azure Mist was never filled. Yun Xi sweeps around it every morning, and if a child asks whose name belongs there, she says it is being kept.",
+
+    huaqian_kissed:
+      "Attempt twenty-one is the only one Hua Qian ever wrote down. The slip of paper is folded inside her mask, behind the poem, and nobody has ever been allowed to read it.",
+    huaqian_first_night:
+      "There is still a knife under the Sovereign's pillow, engraved with his name. In all the years since, Hua Qian has never once had to use it, and she still checks it is there every night.",
+    huaqian_life_cabal:
+      "Ye Wan'er and Hua Qian never did deal with the saintess. They formed a society to discuss it instead, which meets on the roof once a month, has two members, and has never once kept minutes.",
+    huaqian_life_sister_killed:
+      "Hua Qian never speaks of the other Blood-Lotus girl. There are two plum trees on the cliff ledge now, and she waters only one of them, and visits both.",
+    huaqian_life_yin_dead:
+      "Cardinal Yin died in a white-jade cell with a petal blade, quickly, which was more than he gave anyone. Hua Qian never cleaned that blade again. She hung it over the Shadow Hall door, and the Hall's new disciples learn on their first day whose it was.",
+    huaqian_life_yin_spared:
+      "Cardinal Yin lived out his years in a white-jade cell, waiting for a blade that never came. Hua Qian never went back. She says not coming was the cruellest thing she ever did, and the only one she is proud of.",
+
+    xiewuyou_fire_refused:
+      "The Azure Peak granary near Qingyun still stands. It is Cloudpeak's now, and every spring it sells rice to the three villages at cost, under a sign Xie Wuyou wrote himself: 'Outbid.'",
+    xiewuyou_column_redirected:
+      "The last column of the Ledger of Fortunate Men is headed 'Redirected', and it is the longest. Half the courts of the Nine Provinces owe Cloudpeak something, and Xie Wuyou still knows exactly what.",
+    xiewuyou_life_evening_plots:
+      "Every evening the Sovereign and his strategist share a jar of wine and a plot. Most of the plots are never used, and both men prefer it that way.",
+    xiewuyou_life_play_private:
+      "The play that laughed at Heaven's heroes was never staged before the court. It ran in forty teahouses instead, and the children of the Nine Provinces still act out the scene where the lucky boy trips over his own destiny.",
+    xiewuyou_life_capital_spy:
+      "Xie Wuyou went back to the court that burned his house and served it as Grand Secretary for many years, magnificently. Every decree reached Cloudpeak before it reached the Emperor, and he came home every month to lose at weiqi.",
+    xiewuyou_life_capital_refused:
+      "The Imperial Court's offer of a Grand Secretary's seal was answered with a recipe for pickled radish. The court has never asked again. Its censors still check every letter from Cloudpeak for vegetables.",
+    xiewuyou_life_pawns_told:
+      "Xie Wuyou never again spent a person without telling his brother first. Ruan Ji, the talisman scribe he once risked, runs the Talisman Pavilion now, and still beats him at weiqi on the twenty-ninth day of every month.",
+    xiewuyou_life_receipt_burned:
+      "Heaven's receipt for the lightning on a cloudless night was burned in the Upper Citadel, two hands on one slip. Xie Wuyou has slept facing the window ever since, and says the view is better.",
+    xiewuyou_life_annals_true:
+      "The Annals of Ash were published in one true edition, unflattering where they had to be. Scholars still argue over the chapters where the Sovereign was wrong, which is exactly what their author intended.",
+    xiewuyou_life_annals_two_books:
+      "The Annals of Ash exist in two editions: a public legend sold in every province, and a sealed history in Cloudpeak's vault. Somewhere, a clever archivist has just found both, and has not slept for a week.",
+
+    zhaolinyu_life_two_purses:
+      "The Inner Pavilion still keeps two chests, as Zhao Linyu's mother once did, and both keys hang at Linyu's hip. Unlike her mother, she has never once had to ask, and she opens the Sovereign's chest whenever she likes.",
+    zhaolinyu_life_bridge_refused:
+      "Princess Feng Zhi waited on the Pearl Bridge until the lanterns burned out, and never invited the Concubine again. The two queens of the Metropolis still trade insults by tariff, and both of them keep the letters.",
+    zhaolinyu_life_silver_hunted:
+      "Zhao Linyu followed Cardinal Yin's silver all the way up, and the old men who minted it learned, one by one, what it is to be audited. Her father's page in the Ledger now ends in a second line of red ink.",
+    zhaolinyu_life_silver_closed:
+      "Zhao Linyu closed the account on the Cardinal's silver and never reopened it. She says it is the only debt she ever wrote off on purpose, and that it bought her more mornings than it cost.",
+
+    liuqing_secret_bought:
+      "The worst secret ever sold at the Pavilion's going rate, that the Sovereign plays the flute like a goose with a grievance, hangs framed in the Silk-Lantern Wing. Liu Qing has never let him near a flute since, and calls it the best bargain of her career.",
+    liuqing_secret_gifted:
+      "Liu Qing kept giving the Sovereign things for the rest of her life, as she warned him she would: secrets, mornings, a plain answer now and then. She never sent an invoice. She kept count anyway.",
+    liuqing_life_listening_house:
+      "Where the Jade Pavilion burned there stands a house that only listens. Nobody is sold there, everybody is paid, and every word spoken under its roof in the Metropolis reaches Liu Qing before dawn.",
+    liuqing_life_network_private:
+      "Liu Qing's lantern network never opened its books. Every lie told in the Nine Provinces is still told to her first, and she wears the whole whispering world like a necklace, for an audience of one.",
+
+    baizhan_life_letter_burned:
+      "Every year on the day the food came late at the Iron Gate, Bai Zhan writes a letter in his own hand and burns it at the crossroads shrine. The smoke goes north, where the road goes.",
+    baizhan_life_letter_kept:
+      "Bai Ke's last letter is no longer alone. A new one joins it every year, in big, careful, steadily better characters, and the bundle is wrapped in the same oilcloth as the spear.",
+    baizhan_life_marshal_friend:
+      "Bai Zhan and Yan Feiyan drink together once a year, under the rewoven banner, to the youngest name on the list. Neither has ever said more than ten words on the night. Neither has ever missed it.",
+    baizhan_life_marshal_cold:
+      "Bai Zhan and the marshal of the Iron Legion never drank together. They ride side by side when the banner calls, and nod once at the gate, and that is the whole of it, and it is enough.",
+
+    fengzhi_life_bridge_crossed:
+      "The brass line on the Pearl Bridge is worn smooth in the middle now, where two queens of the Metropolis have dinner on it once a month and argue about the wine.",
+    fengzhi_life_bridge_held:
+      "No queen ever crossed the Pearl Bridge. The brass line at its centre is polished every morning by guild order, and both halves of the Metropolis grew rich watching each other across it.",
+    fengzhi_life_huaqing_pupil:
+      "Every winter the Princess of the Metropolis goes up to the Cloud Palace to sit at the Empress's weiqi board. She has never once won a game there, and she has never once been happier to lose.",
+    fengzhi_life_huaqing_rival:
+      "Feng Zhi and Empress Hua Qing never became teacher and pupil. They became rivals instead, by letter and by tariff, and the two courts that study them still cannot say who is ahead.",
+
+    yaoling_life_xiuyin_waiting:
+      "Yao Ling waited, as she promised, and Xiu Yin said it first in the end: a single line of flute music, played very badly, under the herb terrace at dawn. The bamboo outside the Scripture Tower has been allowed to dry out ever since.",
+
+    xiuyin_life_edit_restraint:
+      "Xiu Yin can still read Heaven's grammar, and she still keeps her rule. In all the years since, she has written only lines she could sign beside her teacher's name, and told the people she loves before the ink was dry.",
+    xiuyin_life_yaoling_unsaid:
+      "The grey stone with the white ring still sits on Xiu Yin's desk beside the unfinished third movement. She finished the music, eventually. Yao Ling cried at the first bar and has never let her play it to anyone else.",
+
+    guwen_life_apprentice_linyue:
+      "Lin Yue learned the field medic's craft at Gu Wen's elbow, and kept crying at amputations, as he hoped she would. Her students still find his cramped notes in the margins of every text she hands them.",
+    guwen_life_apprentice_orphan:
+      "Ah Shu learned to read before she learned a single cauldron, on her teacher's orders. She runs the clinic at Cloudpeak's gate now, and lectures every patient exactly as long as he did.",
+    guwen_life_cosigned:
+      "The forbidden formula went out under two names, Shen Lian's and Gu Wen's, and the signature that once condemned her now vouches for her. A dried mushroom wrapped in silk sits framed in his clinic, and nobody is allowed to ask about it.",
+    guwen_life_refused_sign:
+      "Gu Wen never signed Shen Lian's formula. She published it anyway, under her own name alone, and it saved a great many lives without him. He keeps a copy on his desk, annotated in the margin: 'Correct. I was too proud to say so.'",
+    guwen_life_ledger_kept:
+      "Mu Qingyang never learned that a forged ledger once named his teacher a thief. The key to the drawer that holds it hangs on Gu Wen's belt to the end, and he never decided whether keeping it was kindness or a lie.",
+    guwen_life_recipe_burned:
+      "Three hundred and twelve blood recipes from the Tribunal's archive went into a bronze brazier, title by title. Every cure that survived was copied for the Scripture Tower in Gu Wen's cramped hand, and physicians below the clouds still call them 'the Refused Volumes'.",
+
     // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",

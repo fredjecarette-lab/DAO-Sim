@@ -153,7 +153,7 @@ const guwen: CompanionTalk[] = [
         "Lin Yue. Good hands, gentle heart. I'll guard both.", { trust: 2, affection: 2 }, { setFlag: "guwen_life_apprentice_linyue" }),
       o("intimate", "Write 'Ah Shu'. Do it over, and do it right", "Write: Ah Shu. Then tell him: do it over, and this time stay.",
         `*He stares at the slate for a long time.* "Stay." *He takes the chalk from you and adds, under her name, in his cramped hand: 'Teach to read first.'* "Mu Qingyang never learned to read properly. I was too busy teaching him cauldrons." *Quietly:* "Thank you, Brother."`,
-        "Do it over and stay. Twenty years too late for one student. Not for this one.", { affection: 3, trust: 2 }, { setFlag: "guwen_life_apprentice_orphan" }),
+        "Do it over and stay. Fourteen years too late for one student. Not for this one.", { affection: 3, trust: 2 }, { setFlag: "guwen_life_apprentice_orphan" }),
       o("charm", "Write both. Make Yao Ling teach the second", "Write both, and tell Yao Ling she's teaching the second one herbs.",
         `*He looks at the slate, then out at the herb beds where Yao Ling is singing to a mandrake.* "Hm. Two apprentices and a three-hundred-year-old fairy who won't wear shoes." *He sighs.* "Ah Shu goes to the clinic. Lin Yue comes when she can. Entry forty-four: 'Overruled me. Correctly.'"`,
         "Two students. Three hundred-year-old co-teacher. I'm going to die of this. Happily.", { affection: 3 }, { setFlag: "guwen_life_apprentice_orphan" })

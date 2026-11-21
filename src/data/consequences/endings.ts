@@ -111,7 +111,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "xiewuyou",
-    "Xie Wuyou, your Sworn Brother, keeps the ledger titled ‘The Harvest’ in his finest hand and plays blind Go with Mo Qing, cheating without ever being caught. He has been proven right about nearly everything and still smiles at the worst moments. In your presence, alone among all men, he sits with his back to the door. He calls it his greatest triumph.",
+    "Xie Wuyou, your Sworn Brother, keeps the Ledger of Fortunate Men in his finest hand, its last column closed and plays blind Go with Mo Qing, cheating without ever being caught. He has been proven right about nearly everything and still smiles at the worst moments. In your presence, alone among all men, he sits with his back to the door. He calls it his greatest triumph.",
     "Xie Wuyou became the master strategist of the Shadow Hall, whose schemes are so elegant his enemies applaud them. His invented quotations from the Annals of Ash are now cited as genuine. One reads: ‘A lord who listens to a madman is either a fool or a sovereign.’ He never says which you are. He smiles.",
     "Xie Wuyou returned to the court that disgraced him, as an adviser nobody dares dismiss, and spent a decade watching old enemies discover they had been the scheme. Every month he sends you a weiqi problem. You have never failed to solve one, and he considers it the purest friendship of his life.",
     "Xie Wuyou retired, very politely, to a small house with a weiqi board, and stopped calling you ‘my lord’. But every season a courier brings you a half-played position, your colour to move. He has left one liberty open. A strategist does not leave openings by accident.",
@@ -137,7 +137,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "zhaolinyu",
-    "Zhao Linyu, keeper of the Golden Seal of the Inner Pavilion, runs the treasuries of Cloudpeak and the Golden Vault both, and prices nothing about you at all. She still clicks an abacus bead before she answers you, and still takes a commission on every lucky boy's ledger she closes. Bai Zhan still guards her door, and Princess Feng Zhi still taxes her. She pays slowly, in protest, and happily.",
+    "Zhao Linyu, your Imperial Concubine and keeper of the Golden Seal of the Inner Pavilion, runs the treasuries of Cloudpeak and the Golden Vault both, and prices nothing about you at all. She still clicks an abacus bead before she answers you, and still takes a commission on every lucky boy's ledger she closes. Bai Zhan still guards her door, and Princess Feng Zhi still taxes her. She pays slowly, in protest, and happily.",
     "Zhao Linyu built the Golden Vault into the greatest auction house in the Nine Provinces and sends you the first look at every lot. She keeps one ledger she shows no one. It has a single line, about you: ‘Priceless. Noted.’",
     "Zhao Linyu collected her father's debt, closed the book on Heaven's luck, and ran the Golden Vault for forty profitable years. Bai Zhan kept her alive through all of them. She remembers you as the only partner whose accounts always balanced.",
     "Zhao Linyu marked your account ‘suspended’, never ‘closed’. Every new year she sends Cloudpeak an itemised invoice of your faults, every line accurate. At the bottom, in red ink: ‘Outstanding balance may be settled in person.’",
@@ -187,7 +187,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "guwen",
-    "Gu Wen, Physician of the Sworn Hall, still takes your pulse every morning without asking. ‘Steady, Brother,’ he says, and it always is. His folio is now the standard text of every field medic in the Nine Provinces. Every new year he and Shen Lian argue over the same bottle, laugh until their eyes are red, and blame the wine.",
+    "Gu Wen, your Sworn Brother and Physician of the Sworn Hall, still takes your pulse every morning without asking. ‘Steady, Brother,’ he says, and it always is. His folio is now the standard text of every field medic in the Nine Provinces. Every new year he and Shen Lian argue over the same bottle, laugh until their eyes are red, and blame the wine.",
     "Gu Wen runs Cloudpeak's infirmary with dry wit and exact dosages, and has never betrayed anyone, whatever the Script once claimed. He drinks bitter tea with you on the terrace in the evenings. ‘Hm,’ he says, which you have learned means content.",
     "Gu Wen went back to the field, healing soldiers on every border and refusing every emperor's poison. He made his peace with Shen Lian at last. He remembers you as the patient who followed instructions once, and still finds it remarkable.",
     "Gu Wen left with his folio and a frown, and has not written. But when spotted fever reached the villages below Cloudpeak, a physician arrived before your own healers did, treated every house and was gone by the time you rode down. The dosage cards were in his hand. The last one read: ‘For the Patient's people. Consultations resume on request.’",

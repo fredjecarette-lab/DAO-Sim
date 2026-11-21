@@ -498,7 +498,7 @@ const XIEWUYOU: LivingTogetherPack = {
   firstOath: {
     title: "A Cup That Is Not a Move",
     scene:
-      "*Xie Wuyou arrives at your door near midnight with a jar of old yellow wine, two cups and, for once, no fan in his hand.* “My lord. At court I drank with ministers for twenty years, and every cup was a move: a compliment, a test, a poison declined with thanks.” *He glances at the seat facing the door, as he always does, then quite deliberately takes the other one, his back to it.* “This cup is not a move. I have checked. Will you drink with me?”",
+      "*Xie Wuyou arrives at your door near midnight with a jar of old yellow wine, two cups and, for once, no fan in his hand.* “My lord. At court I drank with ministers for ten years, and every cup was a move: a compliment, a test, a poison declined with thanks.” *He glances at the seat facing the door, as he always does, then quite deliberately takes the other one, his back to it.* “This cup is not a move. I have checked. Will you drink with me?”",
     options: [
       o("noble", "Take the seat facing the door for him", "*You settle where you can see the door.* I'll watch it. Pour.",
         "*He pours, and his shoulders, which have been set against the world for twelve years, come down a fraction.* “The Annals of Ash say a man is known by whom he lets stand behind him.” *He drinks.* “I have just invented that, my lord. It is nonetheless true.”",
@@ -519,7 +519,7 @@ const XIEWUYOU: LivingTogetherPack = {
       "*A dawn spar in the empty arena, his fan against your open hand, and neither of you trying very hard to win.* *He calls out each move a breath before he makes it, like a patient tutor, and then makes a different one.* “Old habits, my lord.” *He bows, entirely unrepentant.*",
       "I told him every lie and he caught every one. Excellent morning exercise."),
     v("Back to Back on the Wall",
-      "*A night on the gate wall when the scouts report lights on the ridge. Xie Wuyou sits back to back with you on the parapet, each of you facing one road.* “For thirty years I have sat with my back to stone, my lord.” *His shoulders settle against yours.* “This is considerably warmer.”",
+      "*A night on the gate wall when the scouts report lights on the ridge. Xie Wuyou sits back to back with you on the parapet, each of you facing one road.* “For twenty years I have sat with my back to stone, my lord.” *His shoulders settle against yours.* “This is considerably warmer.”",
       "No door before me, no wall behind. Only my lord's back. It is enough."),
   ],
   reactions: {
@@ -740,7 +740,7 @@ const ZHAOLINYU: LivingTogetherPack = {
           "He went off the board and still landed within two silver. I want him at my next auction. Also elsewhere.", 3, 0, 1),
         o("intimate", "Ask what the prize is for five out of five", "And the prize for five out of five?",
           "*Click.* “There isn't one. Nobody's ever got there.” *She leans across the low table, slow, and taps a gold abacus bead against your lower lip.* “Let's call it negotiable, Sovereign. Taste the first one again. Carefully.”",
-          "Bribing a taster with kisses. Father would be appalled. Father would understand.", 3, 1),
+          "Bribing a taster with promises. Father would be appalled. Father would understand.", 3, 1),
       ]
     ),
     h(
@@ -804,8 +804,8 @@ const ZHAOLINYU: LivingTogetherPack = {
           "*She's quiet for a while.* “Father used to say that. About me.” *Her hand finds the abacus in her lap and, very deliberately, sets it aside.* “...Let's call it a long-term holding. I'll stop counting.”",
           "He said Father's line without knowing it. Or he knew. With him I can never tell.", 2, 2),
         o("charm", "Offer to sell her the bright star by the ridge", "I'll sell you that bright one over the ridge. Fair price. One kiss.",
-          "*She considers the star, then you, with narrowed eyes.* “Do you hold the deed?” *You don't.* *She kisses you anyway, briskly, a deposit.* “Noted. I'll expect the paperwork by morning, Sovereign.”",
-          "Bought a star without a deed. Worst purchase of my career. Already delighted with it.", 2),
+          "*She considers the star, then you, with narrowed eyes.* “Do you hold the deed?” *You don't.* *She touches two fingers to her own lips, then to yours, briskly: a deposit.* “The balance on delivery of the paperwork, Sovereign. Not before.”",
+          "Bought a star without a deed and paid the deposit with two fingers. Worst purchase of my career. Already delighted with it.", 2),
         o("intimate", "Draw her shawl around both your shoulders", "*You lift the edge of her shawl and draw it around both your shoulders.*",
           "*She leans into you at once, as if she'd already calculated the angle.* “Shared overhead,” *she murmurs.* “Very sensible.” *Her head settles on your shoulder, warm and heavy, and around the third watch she falls asleep halfway through a sentence about interest rates.*",
           "Fell asleep on him under the stars, explaining compound interest. He let me. Romance, apparently.", 2, 1),

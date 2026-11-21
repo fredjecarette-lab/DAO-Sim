@@ -960,7 +960,7 @@ const LUCHEN: CompanionStoryPack = {
         title: "III. The Face Beneath the Smile",
         chapterTheme: "crisis",
         storyPrompt:
-          "Lu Chen watches you deal with Lin Hao's hired killers: not cruel, but cold, precise and utterly without mercy. That night Lin Feng's companions find him in a tavern and offer him a righteous cause: Cloudpeak's master is a villain, and heroes must stop him. Arm the juniors and fund his road, then let him choose.",
+          "Lu Chen watches you deal with Lin Hao's hired killers: not cruel, but cold, precise and utterly without mercy. That night the Script, which is not finished with its first hero, re-inks him for one more scene: men who still call themselves Lin Feng's companions find Lu Chen in a tavern with a letter in Lin Feng's name, whoever held the brush, and offer him a righteous cause. Cloudpeak's master is a villain, and heroes must stop him. Arm the juniors and fund his road, then let him choose.",
         completionReply:
           "*He comes back at dawn with a split lip and Lin Feng's offer torn in half.* “They said you're a villain. Maybe you are. I saw your face last night.” *He wipes the blood away and grins.* “But I've also seen who you protect. Master said judge a man by who sleeps safely because of him. Everyone on this mountain sleeps safely. That's my answer.”",
         innerThought: "Big Brother isn't a gentle man. He's a man who chooses to be gentle. That's harder. That's better.",
@@ -1000,12 +1000,12 @@ const LUCHEN: CompanionStoryPack = {
     {
       id: "luchen_m1",
       ...STAGE[1],
-      title: "Speeches for a Training Dummy",
-      subtitle: "Su Tang wasn't lying. He practises heroic speeches.",
+      title: "Lesson One Is Not a Strike",
+      subtitle: "Twelve juniors, twelve bamboo swords, and the first thing he learned at your gate.",
       kind: "fun",
       sceneText:
-        "*Behind the Martial Arena you catch Lu Chen pointing his sword at a straw dummy.* “Villain! Your reign of terror ends—” *He sees you and goes scarlet to the hairline.* “Big Brother! It's for morale! For when we face real villains!” *You suggest a few edits. Twenty minutes later you are both shouting dramatic lines at the dummy, and Han Feng laughs so hard he falls off the fence.*",
-      innerThought: "He fixed my speech. It's much more menacing now. How does Big Brother know so much about villains?",
+        "*Lu Chen's juniors have their bamboo swords at last, and he is teaching them the most important technique he knows. It is not a strike.* “Hilt first! A sword handed back blade-first is a threat. Hilt-first is a promise!” *Twelve juniors pass bamboo swords to each other with enormous care. The smallest one, overcome, hands his to you.* *You turn it and hand it back hilt-first. The boy nearly faints. For the rest of the morning all twelve do it exactly your way, with your little turn of the wrist, and not his.* “That's—that's where I learned it!” *Lu Chen tells them, delighted and slightly betrayed.* “Lesson two is footwork. Lesson two is footwork, stop handing Big Brother things!”",
+      innerThought: "They copied him, not me. Master said that's how it works: the sword goes hand to hand. I just didn't expect to be the hand in the middle so soon.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1022,12 +1022,12 @@ const LUCHEN: CompanionStoryPack = {
     {
       id: "luchen_m3",
       ...STAGE[3],
-      title: "The Duel That Killed His Master",
-      subtitle: "He tells you how one hero died to feed another.",
+      title: "Teach Me That Face",
+      subtitle: "He asks for the one lesson you won't be sorry he fails.",
       kind: "fun",
       sceneText:
-        "*By a small fire he finally tells it: the young genius who challenged his master in a market square, the cheering crowd, the old man who could have won and chose not to kill a boy.* “The boy won. Everyone called it destiny. I've hated that word since.” *You tell him what destiny is, and what it eats. He listens without interrupting, for once.* “...So Master was a stepping stone. Then I'll be a wall.”",
-      innerThought: "Big Brother sees the strings on everything. It must be so lonely. I'll just stand next to him, then.",
+        "*He is waiting at the arena before dawn, sword drawn, very serious.* “Big Brother. The night of Lin Hao's killers. Teach me to fight like that. No wasted steps. No mercy. If anyone comes for the juniors, I want to be that cold.” *So you show him: the shortest line from a blade to a throat, the half-step that ends things.* *He copies it perfectly, stops a finger's width from your neck, and goes white.* “Sorry! Sorry, Big Brother, are you all right?” *Seven times he tries it. Seven times he stops to apologise.* *You sheathe your sword and tell him the lesson is over: he has failed it, and you are glad.* “Failed?” *He thinks about that for a long time.* “...Then I'll be the warm one, and you be the cold one. Between us, nobody gets through.”",
+      innerThought: "He looked relieved when I couldn't do it. Proud, almost. I think it's the only lesson he ever wanted me to fail.",
       deltas: { affection: 3, trust: 3, awe: 2 },
     },
     {
@@ -1050,7 +1050,7 @@ const LUCHEN: CompanionStoryPack = {
       elevationRank: "Sworn Brother",
       sceneText:
         "*Before every banner of Cloudpeak you clasp Lu Chen's forearm and name him your Sworn Brother. He tries to make a speech, gets three words in, and starts crying.* “I had it all written, Big Brother. Every line.” *You tell him to throw the script away. He laughs through the tears.* “Right. Right! No scripts. Not for us. Never for us!”",
-      innerThought: "Ten thousand years from now they'll say Lu Chen stood at the Sovereign's side. I hope they spell it right.",
+      innerThought: "I cried in front of every banner on the mountain. Master cried at weddings. I think this counts. Don't tell Big Brother I said that.",
       deltas: { affection: 4, trust: 4, awe: 3, righteous: 5 },
     },
   ],
@@ -1351,9 +1351,9 @@ const YUNXI: CompanionStoryPack = {
         title: "III. The Boy at the Gate",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script's scene arrives: Lin Feng, newly awakened and urged on by the voice in his ring, comes to Cloudpeak's gate to 'take back' his fairy, certain the villain will be humiliated before her. Yun Xi asks you to stand beside her and say nothing. Prepare a Spirit Array Scroll in case the ring does something foolish, and prove your power.",
+          "The page tries again. Whatever you made of Lin Feng in the wet grass, Heaven lends him one more scene: a borrowed scrap of luck, the old ache for 'his' fairy, and a voice he takes for his own heart walk him to Cloudpeak's gate to 'take back' Yun Xi, certain the villain will be humiliated before her. Yun Xi asks you to stand beside her and say nothing. Prepare a Spirit Array Scroll in case the page does something foolish, and prove your power.",
         completionReply:
-          "*She answers him herself, gently, before the whole gate.* “I bandaged your knees when you were nine, Feng'er. What you feel was put in you by the voice on your finger.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost.* “No one bewitches me. I chose to stand here.” *Lin Feng flees. She does not watch him go.*",
+          "*She answers him herself, gently, before the whole gate.* “I bandaged your knees when you were nine, Feng'er. What you feel was written into you. It was never yours.” *When he shouts that the villain has bewitched her, she lets the temperature fall until the gate-lanterns frost.* “No one bewitches me. I chose to stand here.” *Lin Feng flees. She does not watch him go.*",
         innerThought: "I loved that boy as a child. I will not let anything wear his face and call it destiny.",
         reqAffection: 60,
         reqTrust: 44,
@@ -1368,12 +1368,12 @@ const YUNXI: CompanionStoryPack = {
       },
       {
         id: "yunxi_b4",
-        title: "IV. The Voice in the Ring",
+        title: "IV. The Oldest Ward",
         chapterTheme: "covenant",
         storyPrompt:
-          "Yun Xi has sensed the old soul in Lin Feng's ring for years: ancient, patient, and not kind. She asks what it is and what you mean to do about the boy. Bring lotuses and stones for her valley's rites, and give her your honest answer.",
+          "The old soul in Lin Feng's ring has been quiet since the night in the wet grass, but Yun Xi felt it hum at the gate, and she is done waiting for it to hum again. Before anyone decides its fate, she means to recast the oldest ward of Azure Mist, so that nothing in any ring can ever whisper in her valley again. Bring lotuses and stones for the rites, and stand inside the circle with her.",
         completionReply:
-          "*She hears your answer without flinching.* “Spare him or break him. I ask only that you deal with the thing in the ring first, and with Feng'er last.” *She rests her forehead against your shoulder, a gesture a century out of practice.* “I have guarded others all my life. Let someone guard me for a while. Let it be you.”",
+          "*The ward closes over the valley like a held breath, and for the first time in years the mist is entirely her own.* “Whatever becomes of the thing in the ring, it will never whisper here again. Not to Feng'er. Not to any child I take in after him.” *She rests her forehead against your shoulder, a gesture a century out of practice.* “I have guarded others all my life. Let someone guard me for a while. Let it be you.”",
         innerThought: "A century of being needed. One evening of being wanted. I know which I would rather keep.",
         reqAffection: 75,
         reqTrust: 55,
@@ -1391,12 +1391,12 @@ const YUNXI: CompanionStoryPack = {
     {
       id: "yunxi_m1",
       ...STAGE[1],
-      title: "The Tea Ceremony Correction",
-      subtitle: "She serves tea with a century of practice. You serve it with ten thousand years.",
+      title: "The Mist Misbehaves",
+      subtitle: "In a hundred years her mist has never once been rude to a guest.",
       kind: "fun",
       sceneText:
-        "*Yun Xi performs the full Azure Mist tea ceremony for you, every motion perfect and perfectly distant. Then you pour her a cup in return, with a wrist-turn she has only seen painted on a ruined temple wall.* *She stares at the cup.* “Where did you learn that?” *An old friend taught you, you say. She laughs, the first full laugh you have heard from her.* “Your old friends must be very old indeed, Young Master.”",
-      innerThought: "I have been the eldest at every tea table for eighty years. It is delightful to be out-steeped.",
+        "*Offering day in Azure Mist. Yun Xi receives the villagers' rice on her terrace with a century of grave courtesy, and her mist, for the first time in living memory, does not stay where it is put. It drifts off the terrace, over the queue, and settles round your shoulders where you are pretending to admire the lotuses.* *Granny Wen turns to look. So does the whole queue.* “It is... surveying the guests,” *the Fairy says, with tremendous dignity.* *The mist curls under your chin like a cat.* “Thoroughly.” *She recalls it with a flick of her sleeve. It is back on you before she has finished thanking Granny Wen for the rice.* *At last she gives up, crosses the terrace, and receives the rest of the queue standing at your side, as though that had always been the custom.*",
+      innerThought: "Granny Wen winked at me. No one has winked at me in a century. My own mist has made me a scandal in my own valley, and I find I do not mind.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
     {
@@ -2171,9 +2171,9 @@ const HUAQIAN: CompanionStoryPack = {
         title: "II. The Second Moon",
         chapterTheme: "duty",
         storyPrompt:
-          "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. She tells you, in eleven words, what it is. Bring Blood Orchids, Spirit Ginseng and Qi Pills so Shen Lian can slow it.",
+          "You find Hua Qian on the roof, coughing blood into a black sleeve: the contract poison, waking with the second full moon. She tells you, in eleven words, what it is. Bring Blood Orchids, Spirit Ginseng and Qi Pills so the Alchemy Hall can slow it.",
         completionReply:
-          "*Shen Lian's tonic steadies her breathing. Hua Qian sits on the alchemy bench, watching you over the rim of the cup.* “Could have let it take me. Problem solved.” *You tell her that's not the kind of problem you solve. She looks away.* “...Stupid target.”",
+          "*The Alchemy Hall's tonic steadies her breathing. Hua Qian sits on the alchemy bench, watching you over the rim of the cup.* “Could have let it take me. Problem solved.” *You tell her that's not the kind of problem you solve. She looks away.* “...Stupid target.”",
         innerThought: "Nobody has ever paid to keep me alive. Only to keep me useful. I don't know the difference yet. I want to learn it.",
         reqAffection: 45,
         reqTrust: 30,
@@ -2192,7 +2192,7 @@ const HUAQIAN: CompanionStoryPack = {
         title: "III. Who Paid for Your Death",
         chapterTheme: "crisis",
         storyPrompt:
-          "Hua Qian and Xie Wuyou decode the contract's gold-threaded seal: it belongs to the Upper Tribunal, the private mark of Cardinal Yin, the Script's enforcer. That same night her guild master comes to finish both of you, the failed blade and the unkillable target. Supply Spirit Ink for the cipher work and match the guild master's power.",
+          "A night of cipher work in the Shadow Hall breaks the contract's gold-threaded seal: it belongs to the Upper Tribunal, the private mark of Cardinal Yin, the Script's enforcer. That same night her guild master comes to finish both of you, the failed blade and the unkillable target. Supply Spirit Ink for the cipher work and match the guild master's power.",
         completionReply:
           "*The guild master falls on your courtyard stones with Hua Qian's petal blade in his throat. She wipes it clean, slowly.* “Cardinal Yin. Upper Realm. Paid to kill you before you were anyone.” *She looks up at you, and for the first time there is something hot under the ice.* “He knew what you'd become. I want to meet him. Very much.”",
         innerThought: "Someone in the sky wanted him dead early. Then the sky is my new target.",
@@ -2255,12 +2255,12 @@ const HUAQIAN: CompanionStoryPack = {
     {
       id: "huaqian_m3",
       ...STAGE[3],
-      title: "The Face Under the Mask",
-      subtitle: "She takes off the mask. Then she tells you her number.",
+      title: "Where the Blossoms Come From",
+      subtitle: "Every attempt leaves a plum blossom. She finally shows you the tree.",
       kind: "fun",
       sceneText:
-        "*She sits across from you and unties her mask. Her face is younger than her voice; there is an old scar through one eyebrow.* “Forty-one. That was my name. Until fifteen.” *She tells you about the Pavilion, the training yard, the handler. Twenty words, maybe. It's the longest you've ever heard her speak.* “Hua Qian. Picked it myself. Off a poem.” *She waits.* *You tell her it suits her. She looks down, and very faintly, she smiles.* “Better than forty-one.”",
-      innerThought: "Never showed anyone my face. He looked at it like it was the poem.",
+        "*She wakes you before dawn with two fingers on your collar, not a blade.* “Come.” *She leads you up the back of the ridge by a goat-path you did not know Cloudpeak had, to a ledge where a young plum tree grows out of bare rock, its roots wedged in a crack and its trunk tied up against the wind with old blade-wrap.* “First week. Before attempt three.” *She touches a branch.* “Every blossom. From here.” *In two lives on this mountain you have never seen this tree.* “Nobody plants things on cliffs.” *A pause.* “Planted one anyway. Wanted something that stayed.” *She does not look at you. She does not let go of your sleeve, either.*",
+      innerThought: "Showed him the tree. Only thing I ever planted. He didn't ask what it means. Good. He knows.",
       deltas: { affection: 3, trust: 4 },
     },
     {
@@ -2292,7 +2292,7 @@ const HUAQIAN: CompanionStoryPack = {
     "Attempt thirty-one. He was asleep. Watched him for an hour. Didn't count it.",
     "Lu Chen left a book on 'redemption' outside my door. Used it to press plum blossoms.",
     "Xie Wuyou smiled at me. Smiled back. He flinched. Good.",
-    "Shen Lian's tonic tastes like punishment. Drinking it anyway.",
+    "Alchemy Hall tonic tastes like punishment. Drinking it anyway.",
     "Wan'er asked if I've kissed him. Left a dead fly in her wine.",
     "Cardinal Yin. Upper Realm. Gold thread. Patience.",
     "Twenty-three knives. Twenty-two now. One's under his pillow.",
@@ -2314,7 +2314,7 @@ const XIEWUYOU: CompanionStoryPack = {
   sectRole: "Shadow Advisor",
   bio: "A disgraced Grand Secretary who once proved, from court archives, that Heaven rigs every generation for a lucky few. Everyone called him mad. You are the first person who agreed, and he has never forgiven anyone else.",
   backstory:
-    "Xie Wuyou was the youngest Grand Secretary the old Imperial Court ever had, a brilliant archivist who noticed a pattern no one else would: every generation one fortunate youth rises impossibly, and every minister who opposes him dies in an accident. He compiled the proof in a document he called the Ledger of Fortunate Men. The night he presented it, his house burned with his wife and son inside: a lightning strike, the coroner said, on a cloudless night. The court declared him mad. Before he fled he quietly altered one last order, changing a disgraced guard captain's execution to exile, because that guard's case was in his Ledger; then he burned the entire archive so Heaven's favourites would have no record to be proud of. For twelve years he has schemed in the Crimson Gorge for anyone who paid, despising them all. Then a reborn Sovereign looked at his fan, his ledger and his ruin, and said 'you were right'. He has been yours since that sentence, in the way a blade is a hand's.",
+    "Xie Wuyou was the youngest Grand Secretary the old Imperial Court ever had, a brilliant archivist who noticed a pattern no one else would: every generation one fortunate youth rises impossibly, and every minister who opposes him dies in an accident. He compiled the proof in a document he called the Ledger of Fortunate Men. The night he presented it, his house burned with his wife and son inside: a lightning strike, the coroner said, on a cloudless night. The court declared him mad. Years before, as an eighteen-year-old clerk of that archive, he had quietly altered one order, changing a disgraced guard captain's execution to exile, because that guard's case was the first entry in his Ledger. On the night he fled he burned the entire archive so Heaven's favourites would have no record to be proud of. For twelve years he has schemed in the Crimson Gorge for anyone who paid, despising them all. Then a reborn Sovereign looked at his fan, his ledger and his ruin, and said 'you were right'. He has been yours since that sentence, in the way a blade is a hand's.",
   personalityTags: ["Smiling Schemer", "Vindicated Madman", "Unnervingly Devoted"],
   favoriteThings: ["Weiqi games that end in a trap", "Bitter oolong", "Being proven right"],
   petPeeves: ["Short-sighted brawlers", "Heroes who call luck virtue", "Clumsy spies"],
@@ -2364,7 +2364,7 @@ const XIEWUYOU: CompanionStoryPack = {
         storyPrompt:
           "Xie Wuyou needs special ink that fades in daylight and returns under moonlight, and sleeves lined for carrying it. Supply Spirit Ink and Stones, and he will begin rebuilding the Ledger of Fortunate Men from memory.",
         completionReply:
-          "*Three nights later he presents twelve pages, blank by day.* “Two hundred years of fortunate young men, my lord, and every accident that cleared their path.” *He taps the newest entry: Lin Feng.* “I've left space below him. For whatever you choose to write.”",
+          "*Three nights later he lays the oldest page before you, blank by day and silver under the moon: a fortunate young man of two centuries ago, and the minister who fell from his horse the week after.* “I began at the beginning, my lord. The newest pages I could write in my sleep.” *He watches you read, and stops breathing when your finger pauses on a date.* “...That one is wrong. Isn't it.”",
         innerThought: "My lord read every page and corrected two dates. From memory. He was there. Heaven help me, he was there for some of them.",
         reqAffection: 30,
         reqResources: { spirit_ink: 8 },
@@ -2403,7 +2403,7 @@ const XIEWUYOU: CompanionStoryPack = {
           "Han Feng storms into the Shadow Hall with an old exile order bearing Xie Wuyou's seal, and 'execution' crossed out beneath it. The schemer does not reach for his fan. Imperial censors are also at the gate with a twelve-year-old warrant for the 'madman who burned the archive'. Prepare a Spirit Array Scroll for the censors and stand between your two brothers.",
         completionReply:
           "*The censors leave with a forged death certificate. Han Feng stays, staring at Xie Wuyou.* “Why?” *The schemer answers without a smile, for once.* “Because your case was in my Ledger, Captain. You were one of the few who struck a fortunate man and lived. I wanted one to live.” *Han Feng hands him the gourd. After a long moment, Xie Wuyou drinks.*",
-        innerThought: "Twelve years I told no one. My lord made it safe to tell. That is a power the Emperor never had.",
+        innerThought: "Twenty years I told no one. My lord made it safe to tell. That is a power the Emperor never had.",
         reqAffection: 60,
         reqTrust: 42,
         reqScrolls: { spiritArrayScroll: 1 },
@@ -2422,7 +2422,7 @@ const XIEWUYOU: CompanionStoryPack = {
         storyPrompt:
           "Xie Wuyou asks for a final rite: to strike his name from the Imperial registry in his own hand and write it into Cloudpeak's. He wants the Ledger completed too, with a new column: the fortunes you will harvest, release or redirect. Supply ink, sand and Stones for the binding.",
         completionReply:
-          "*He writes his name into Cloudpeak's registry, then turns the Ledger to a fresh page and titles it in his finest hand: 'The Harvest'.* “Two hundred years they fed on people like my wife and son, my lord. Now we keep the accounts.” *He kneels, fan laid flat before you.* “Point at any board in the Nine Provinces. I will make it yours.”",
+          "*He writes his name into Cloudpeak's registry, then turns the Ledger to the new column and inks its heading again, larger, in his finest hand.* “Two hundred years they fed on households like Lan's and Ming's, my lord. Now we keep the accounts.” *He kneels, fan laid flat before you.* “Point at any board in the Nine Provinces. I will make it yours.”",
         innerThought: "A madman serves no one. A man who was right serves the only one who saw it. Until the end of every board.",
         reqAffection: 75,
         reqTrust: 55,

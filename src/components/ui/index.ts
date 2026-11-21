@@ -53,7 +53,7 @@ export { cx } from "./cx";
  *  <Reveal>                motion-based scroll-unroll for any block on mount.
  *  <Stagger as="ul">       staggers its direct children (25ms apart, ≤250ms).
  *  <TickNumber value>      number that ticks to its new value.
- *  RibbonTabs              sliding vermilion indicator (motion layoutId).
+ *  RibbonTabs              sliding vermilion indicator (CSS transform, measured on tab change).
  *  Sheet / FullScreenPage  slide up + backdrop fade, animated close (AnimatePresence).
  *  App root is wrapped in <MotionConfig reducedMotion="user">.
  */

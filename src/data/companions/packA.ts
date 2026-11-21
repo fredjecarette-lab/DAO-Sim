@@ -1679,11 +1679,11 @@ const RUOXI: CompanionStoryPack = {
   nature: "pure",
   chapter: 3,
   title: "Frostveil Martial Prodigy",
-  sectRole: "Blade Duelist",
+  sectRole: "Blade Duellist",
   bio: "The disinherited heiress of Frostveil's Bai clan, who walked south fighting every master on the road. She respects strength and nothing else, and she has not yet admitted she respects you.",
   backstory:
     "Bai Ruoxi was raised to inherit the Bai clan and its ancestral Shattered Glacier art. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. Qin Haoran's cousin Qin Shuang is the only opponent who ever fought her to a draw, and they have exchanged insulting challenge letters for three years. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
-  personalityTags: ["Blunt Duelist", "Proud to a Fault", "Slow to Bend"],
+  personalityTags: ["Blunt Duellist", "Proud to a Fault", "Slow to Bend"],
   favoriteThings: ["First-rate steel", "Unflinching eye contact", "Rematches"],
   petPeeves: ["Cowardice", "Flowery excuses", "Being let win"],
   spicyQuirk:
@@ -2080,7 +2080,7 @@ const MINGYUE: CompanionStoryPack = {
   ],
   idleThoughts: [
     "Bai Ruoxi clanged straight through my afternoon practice again. I've written her a very passive-aggressive étude.",
-    "Su Tang says Liu Qing has become the best information broker in Jade Harbor. Of course she has.",
+    "Su Tang says Liu Qing has become the best information broker in Jade Harbour. Of course she has.",
     "Chu Tianming's charm sounds like honey poured over a broken string. How do other women stand it?",
     "Wan'er hums when she schemes. Always in a minor key. I find it adorable. Don't tell her.",
     "Every lie in the hall below sounds like a flat note. The Azure Peak envoy was practically a dirge.",
@@ -2798,7 +2798,7 @@ const QINGCHENG: CompanionStoryPack = {
         title: "III. Two Buyers for One Ledger",
         chapterTheme: "crisis",
         storyPrompt:
-          "Both Empress Hua Qing's Phoenix Guard and Cardinal Yin's enforcers descend on Jade Metropolis Harbor to retrieve the stolen ledgers, each unaware of the other. Qingcheng proposes to sell the same ledger to both and let them settle the bill with each other. Prove your power for the harbour and fund the 'auction'.",
+          "Both Empress Hua Qing's Phoenix Guard and Cardinal Yin's enforcers descend on Jade Metropolis Harbour to retrieve the stolen ledgers, each unaware of the other. Qingcheng proposes to sell the same ledger to both and let them settle the bill with each other. Prove your power for the harbour and fund the 'auction'.",
         completionReply:
           "*From a rooftop you watch the Empress's guards and the Cardinal's enforcers discover each other over a counterfeit ledger and set the harbour alight.* *Qingcheng sips her wine.* “The Empress gave me away to buy ten years of peace with the Patriarch. Tonight I've sold her ten years of war with him.” *She tilts her cup to you.* “Consider that interest paid.”",
         innerThought: "Seventeen years I waited to send Hua Qing a bill. He held the ladder while I climbed up to deliver it.",

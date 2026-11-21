@@ -244,12 +244,12 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
 
       <Panel>
         <ScrollHeader
-          title="Rumors & Dispatches"
+          title="Rumours & Dispatches"
           meta={dispatches.length > 0 ? `${dispatches.length} waiting` : undefined}
         />
         {dispatches.length === 0 ? (
           <p className="text-[12.5px] leading-relaxed text-ink-3">
-            Side stories wait here quietly. Seek a mountain rumor whenever you want a scene.
+            Side stories wait here quietly. Seek a mountain rumour whenever you want a scene.
           </p>
         ) : (
           <ul className="divide-y divide-[color:var(--hairline)]">

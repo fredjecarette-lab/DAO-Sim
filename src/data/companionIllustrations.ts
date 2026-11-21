@@ -399,7 +399,7 @@ export const SCENE_BACKDROP_GALLERY: ArtGalleryPlate[] = [
   {
     id: "scene_arena",
     title: "Celestial Martial Arena",
-    subtitle: "Bagua Dueling Court & Forge Terrace",
+    subtitle: "Bagua Duelling Court & Forge Terrace",
     imageUrl: SCENE_BACKDROPS.arena,
   },
   {
@@ -978,7 +978,7 @@ export function resolveConversationMoodIllustration(
   const effectiveTone = ctx.explicitTone ?? lastMsg?.tone ?? lastToneMsg?.tone ?? null;
   const isFade = Boolean(ctx.isFadeToBlack || lastMsg?.isFadeToBlack);
 
-  // Evaluate Affection + Trust together so intimacy/candor visually feel earned
+  // Evaluate Affection + Trust together so intimacy/candour visually feel earned
   const highBond = c.affection >= 60 && c.trust >= 50;
   const midBond = c.affection >= 35 && c.trust >= 30;
   const solidTrust = c.trust >= 45;

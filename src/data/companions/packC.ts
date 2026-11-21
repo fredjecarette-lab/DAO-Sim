@@ -70,7 +70,7 @@ const duguxue: CompanionStoryPack = {
         title: "I. Whetstone and Wine",
         chapterTheme: "arrival",
         storyPrompt:
-          "Dugu Xue has worn through three practice posts in the Arena and started on the walls. Fund real dueling dummies of cold iron and a jar of Ashen sorghum spirit, and spend a night letting her tell you how she fights — which is the only way she knows how to tell you who she is.",
+          "Dugu Xue has worn through three practice posts in the Arena and started on the walls. Fund real duelling dummies of cold iron and a jar of Ashen sorghum spirit, and spend a night letting her tell you how she fights — which is the only way she knows how to tell you who she is.",
         completionReply:
           "*She drinks straight from the jar and points at the iron dummy with her chin.* \"That one's you. I gave it a smug face.\" *A pause, quieter.* \"In the Tomb there was a boy who hummed when he was scared. I remember the tune. I don't remember his name. Funny, the things you keep.\"",
         innerThought: "I've never told anyone about the humming. He listened like it mattered more than the killing.",
@@ -228,7 +228,7 @@ const duguxue: CompanionStoryPack = {
     "He told me where Duan Lie would step. I'd have found it myself. Eventually. Probably.",
     "Yan Ming says I break swords because I'm angry. I break them because they're weak.",
     "Four notes. I keep getting the fifth wrong.",
-    "Kissing is like dueling. You learn more from the ones you lose.",
+    "Kissing is like duelling. You learn more from the ones you lose.",
     "Ninety-nine names. I've remembered thirty-one so far.",
     "If Heaven wants me kneeling, it'll have to cut my legs off first. And then I'll bite.",
     "He looks so gentle in the main hall. I like knowing what he looks like when he isn't.",
@@ -474,7 +474,7 @@ const tieshan: CompanionStoryPack = {
   bio: "He held a volcanic breach alone for three days so a forge town could run. Heaven has already written the day he dies shielding the war-god. He has other plans.",
   backstory:
     "Tie Shan was shield-captain of Yan Feiyan's legion during the starving siege of Grey Ford, where the throne they served forgot to send rations and two thirds of his men died holding a wall nobody came to relieve. He walked away from soldiering and took a little forge town in the Ashen Wastes as his charge, and when a beast tide came out of the Emberthroat breach he held it for three days so every family could leave. Duan Lie, then an orphan in that town, calls him Uncle Shan. In the Script, Uncle Shan dies at Ashfall Pass taking the arrow meant for the war-god, and his death is the spark that wakes Duan Lie's divine blood. Your Fate Sight shows his thread knotted to the boy's like a rope tied to an anchor. When you tell him plainly — 'Heaven needs you to die for him; I would prefer you lived' — he takes a long time to answer, and what he finally says is: 'Then who holds the wall?'",
-  personalityTags: ["Patient as Bedrock", "Dry Camp Humor", "Will Not Leave a Man Behind"],
+  personalityTags: ["Patient as Bedrock", "Dry Camp Humour", "Will Not Leave a Man Behind"],
   favoriteThings: ["A pot of stew that feeds twenty", "Walls built by people who meant it", "Quiet watches before dawn"],
   petPeeves: ["Rations that don't come", "Commanders who send others to die first", "Shoddy rivets"],
   spicyQuirk: "Knocks twice on every wall, door and shield before he trusts it. Has started knocking twice on your shoulder, too.",
@@ -487,7 +487,7 @@ const tieshan: CompanionStoryPack = {
     { id: "yanluo", kind: "rival", note: "Calls him 'the butcher'. Has never once turned his back on him." },
   ],
   voice:
-    "Few words, plain words. Soldier's dry humor delivered completely deadpan. Calls the player 'Sect Master' until the brotherhood is sealed, then 'little brother' (he is older and doesn't care how many lives you've had). Food is love.",
+    "Few words, plain words. Soldier's dry humour delivered completely deadpan. Calls the player 'Sect Master' until the brotherhood is sealed, then 'little brother' (he is older and doesn't care how many lives you've had). Food is love.",
   arrivalScene:
     "A towering man with a door-sized shield on his back arrives leading a column of soot-faced smiths, children and goats. \"Forge town of Redcinder,\" Tie Shan says. \"The mountain's waking and the warlords are recruiting. I heard Cloudpeak takes in people nobody else wants.\" He knocks twice on your gatepost, listens, and nods. \"Good wall. I'll help you make it better.\"",
   recruitSteps: [
@@ -1153,7 +1153,7 @@ const shuyao: CompanionStoryPack = {
     note: "Ghost and fox: she has kept every one of Mei Ying's lanterns, all four hundred years of them, in a locked room.",
   },
   voice:
-    "Soft, brief, formal, with archaic courtesy from four centuries ago ('if it please you', 'this one'). Very dry humor delivered so quietly people miss it. Never raises her voice; when furious she goes perfectly still and the lanterns go out.",
+    "Soft, brief, formal, with archaic courtesy from four centuries ago ('if it please you', 'this one'). Very dry humour delivered so quietly people miss it. Never raises her voice; when furious she goes perfectly still and the lanterns go out.",
   arrivalScene:
     "On a moonless night every lantern on the Mountain Gate goes out at once, and then relights, one by one, in a soft silver. A woman in a faded bridal veil stands among them, feet not quite touching the stones. \"Forgive this one's intrusion,\" says Shu Yao. \"A boy named Ye Xuan wishes to marry me, and I am told you are the only man under Heaven who knows how that story ends. I would like to read it before I am in it.\"",
   recruitSteps: [
@@ -1377,7 +1377,7 @@ const yanluo: CompanionStoryPack = {
     { id: "xiewuyou", kind: "friend", note: "A disgraced minister and a disgraced headsman. They drink to the people who disgraced them, at length." },
   ],
   voice:
-    "Measured, low, unhurried, with gallows humor dry enough to cut. Uses judicial language (sentence, verdict, ledger, mercy) with complete seriousness. Rarely smiles; when he laughs it unnerves everyone.",
+    "Measured, low, unhurried, with gallows humour dry enough to cut. Uses judicial language (sentence, verdict, ledger, mercy) with complete seriousness. Rarely smiles; when he laughs it unnerves everyone.",
   arrivalScene:
     "A tall man in grey-black robes walks up to the Mountain Gate with a long blood-red blade wrapped in cloth and an iron-bound ledger under one arm. He opens the ledger, makes a mark, and closes it. \"Yan Luo. Formerly of the Velvet Abyss. Cardinal Yin has put a price on the Empress's throne and another on my neck.\" He studies you. \"They say you see the threads. Tell me, Sect Master — is my name in your ledger, or am I in Heaven's?\"",
   recruitSteps: [
@@ -2689,7 +2689,7 @@ const huaqing: CompanionStoryPack = {
   sectRole: "Domain Empress",
   bio: "Three thousand years on the Cloud Throne. The Script expects her to crown Jiang Wuya and abdicate. She looked at the reborn villain bowing in her hall, saw straight through him, and decided to find out what he wanted more.",
   backstory:
-    "Hua Qing was crowned Empress of the Upper Heavens three thousand years ago, and helped found the Upper Tribunal with a young, brilliant cultivator named Cang, as a check on each other's power. Over the centuries Cang grew old and frightened of dying, and somewhere in that fear he made a bargain with the Script; Hua Qing has smelled it for a thousand years without proof. Her Dao partner died in a 'tribulation accident' a millennium ago — the same week he began asking the Tribunal awkward questions. She keeps a court of consorts and ladies; one of them, the concubine-designate Gu Qingcheng, vanished nine years ago with the Empress's private cipher ledgers, and Hua Qing has believed ever since that she sold them to Cang. In the Script, Jiang Wuya passes his coronation trial and the Empress, moved by his destiny, sets her crown on his head and retires. Ancient and sharp, she sees through your courtly mask the moment you bow — and is far more intrigued by what's behind it than by anything Heaven has sent her in three thousand years. She does not intend to make it easy for you.",
+    "Hua Qing was crowned Empress of the Upper Heavens three thousand years ago, and helped found the Upper Tribunal with a brilliant cultivator named Cang, as a check on each other's power. He wore a young face even then, over a soul far older than it had any right to be, and he never once spoke of where his years came from; Hua Qing has smelled a bargain with the Script on him for a thousand years without proof. Her Dao partner died in a 'tribulation accident' a millennium ago — the same week he began asking the Tribunal awkward questions. She keeps a court of consorts and ladies; one of them, the concubine-designate Gu Qingcheng, vanished nine years ago with the Empress's private cipher ledgers, and Hua Qing has believed ever since that she sold them to Cang. In the Script, Jiang Wuya passes his coronation trial and the Empress, moved by his destiny, sets her crown on his head and retires. Ancient and sharp, she sees through your courtly mask the moment you bow — and is far more intrigued by what's behind it than by anything Heaven has sent her in three thousand years. She does not intend to make it easy for you.",
   personalityTags: ["Proud as the Cloud Throne", "Three Millennia of Patience", "Dry Imperial Wit"],
   favoriteThings: ["Opponents who don't flatter", "Celestial nectar in plain cups", "Being right about Cang"],
   petPeeves: ["Flattery", "Tribunal arrogance", "Anyone who assumes she's tired"],
@@ -2704,7 +2704,7 @@ const huaqing: CompanionStoryPack = {
     { id: "lingxiao", kind: "liege", note: "Her marshal before the Patriarch's. She blessed his defection with a look he's still decoding." },
   ],
   voice:
-    "Crisp, regal, economical. Three thousand years of dry humor delivered with a perfectly straight face. Never says what she feels directly; says what she'd do about it. Slow to warm, and devastating when she does.",
+    "Crisp, regal, economical. Three thousand years of dry humour delivered with a perfectly straight face. Never says what she feels directly; says what she'd do about it. Slow to warm, and devastating when she does.",
   arrivalScene:
     "The Cloud Throne's hall is so vast that clouds drift between its pillars. Empress Hua Qing does not rise. She watches you cross the whole length of it, then says, in a voice that carries without effort, \"You bow like a scholar and walk like a man pricing my palace. The Patriarch thinks you are a demon. I think you are something much more irritating: a man with a plan.\" She gestures, and a single chair appears below the throne. \"Sit. Do not flatter me. I'll know.\"",
   bondQuest: {

@@ -302,7 +302,7 @@ const liuqing: CompanionStoryPack = {
       title: "II. The Lantern Network",
       chapterTheme: "duty",
       storyPrompt:
-        "Liu Qing begins weaving a web of silk-lantern informants from Jade Metropolis Harbor to Cinnabar Pill Valley. Her first catch is chilling: Upper Tribunal envoys are buying news of the Sovereign too—exactly as Gu Qingcheng warned. She needs cipher ink and a purse.",
+        "Liu Qing begins weaving a web of silk-lantern informants from Jade Metropolis Harbour to Cinnabar Pill Valley. Her first catch is chilling: Upper Tribunal envoys are buying news of the Sovereign too—exactly as Gu Qingcheng warned. She needs cipher ink and a purse.",
       reqAffection: 45,
       reqTrust: 34,
       reqStones: 130,
@@ -443,7 +443,7 @@ const baizhan: CompanionStoryPack = {
       title: "I. Seven Passes",
       chapterTheme: "arrival",
       storyPrompt:
-        "Bai Zhan takes his first Cloudpeak convoy over the seven passes to Jade Metropolis Harbor. He wants proper tack and saddle-hides for the horses—'the road takes the animals first'.",
+        "Bai Zhan takes his first Cloudpeak convoy over the seven passes to Jade Metropolis Harbour. He wants proper tack and saddle-hides for the horses—'the road takes the animals first'.",
       reqAffection: 30,
       reqStones: 90,
       reqResources: { beast_hide: 6 },
@@ -461,7 +461,7 @@ const baizhan: CompanionStoryPack = {
       title: "II. The Spear That Doesn't Break",
       chapterTheme: "duty",
       storyPrompt:
-        "The Script's scene arrives on schedule: in the Harbor market, Fang Yi provokes Bai Zhan, and Fate Sight shows the gilded spear snapping on a 'lucky' counter. Before the fight, have the spear's haft reforged in cold iron at the Celestial Artifact Forge. Then let Fang Yi swing.",
+        "The Script's scene arrives on schedule: in the Harbour market, Fang Yi provokes Bai Zhan, and Fate Sight shows the gilded spear snapping on a 'lucky' counter. Before the fight, have the spear's haft reforged in cold iron at the Celestial Artifact Forge. Then let Fang Yi swing.",
       reqAffection: 45,
       reqTrust: 34,
       reqStones: 130,
@@ -1333,7 +1333,7 @@ const qinshuang: CompanionStoryPack = {
   bio: "Frostveil's loudest thunder-sabre, who has lost forty-one duels to her cousin Qin Haoran and has started to suspect none of them were fair. She came to Cloudpeak to fight the Sovereign. She did not come to like him, and she resents that she does.",
   backstory:
     "Struck by astral thunder at seven, Qin Shuang survived with a lightning-shaped scar down her spine and a sabre arm no Frostveil elder could match—except her cousin Qin Haoran, the clan's golden wanderer. She has fought him forty-one times since they were children; she has lost forty-one times, always to a slip on the ice, a cracked blade, a gust of wind at the wrong moment. The clan calls her the whetstone that sharpens their hero, and they mean it kindly. In the Heavenly Script that is exactly what she is: the loyal cousin who loses every duel and finally dies shielding him at the Frostveil destined duel, so that grief wakes his Frost-Thunder sword intent before the Snow Queen's eyes. She has kept a tally of every 'accident' in a battered notebook, and when Fate Sight shows the Sovereign a red thread tying her sabre to her cousin's luck, he tells her she is not imagining it. She doesn't thank him. She challenges him to a duel instead.",
-  personalityTags: ["Thunder Sabre", "Proud Duelist", "Stubborn Heart"],
+  personalityTags: ["Thunder Sabre", "Proud Duellist", "Stubborn Heart"],
   favoriteThings: ["A full-strength spar", "Spicy mutton skewers", "Storms over the ice"],
   petPeeves: ["Poison and tricks", "Being told to wait", "'Bad luck' as an excuse"],
   spicyQuirk:

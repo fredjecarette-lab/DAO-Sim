@@ -314,7 +314,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           companionId: "qingcheng",
           trust: 6,
           affection: 4,
-          msg: "Together you found a Jade Harbor route nobody else has noticed (+6 Trust, +55 Stones).",
+          msg: "Together you found a Jade Harbour route nobody else has noticed (+6 Trust, +55 Stones).",
         },
         {
           label: "Gather fallen spirit-maple timber and resin",
@@ -386,7 +386,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           companionId: "sutang",
           trust: 5,
           affection: 3,
-          msg: "Three names, one rumor, and a basket of tea (+30 Stones, +2 Grass, +5 Trust).",
+          msg: "Three names, one rumour, and a basket of tea (+30 Stones, +2 Grass, +5 Trust).",
         },
         {
           label: "Tell her she is the best scout on the mountain",
@@ -398,7 +398,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           msg: "Su Tang pretended not to be pleased. She failed (+6 Affection, +20 Qi).",
         },
         {
-          label: "Ask her to send the Alliance disciples a better rumor",
+          label: "Ask her to send the Alliance disciples a better rumour",
           tone: "demon",
           d: 4,
           stones: 40,
@@ -707,7 +707,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
     condition: (s) => s.realmIndex >= 2,
     build: () => ({
       kind: "omen",
-      title: "A Lucky Traveler",
+      title: "A Lucky Traveller",
       subtitle: "Fate Sight · Minor Son of Fortune",
       text: "A young porter climbing toward Qingyun trips on a root, falls, and lands with his hand on a buried pouch of Spirit Stones. He is the third such accident you have watched him have today. To Fate Sight his thread is a thin, bright gold: not a Son of Destiny, but a minor favourite, something Heaven is practicing on.",
       choices: [
@@ -921,7 +921,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
           d: 5,
           stones: 52,
           resources: { beast_core: 2, spirit_ink: 3, refining_essence: 2 },
-          msg: "He decided the rumors were wrong and handed over his best wares (+52 Stones, +2 Cores, +3 Ink).",
+          msg: "He decided the rumours were wrong and handed over his best wares (+52 Stones, +2 Cores, +3 Ink).",
         },
       ],
     }),

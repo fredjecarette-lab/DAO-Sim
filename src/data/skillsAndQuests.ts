@@ -129,7 +129,7 @@ export const DAO_SKILLS: DaoSkillDef[] = [
   {
     id: "blood_rejuvenation",
     branch: "martial",
-    name: "Abyssal Vigor Recovery",
+    name: "Abyssal Vigour Recovery",
     desc: "Each strike you land draws back a little vitality, carrying you through long battles.",
     effectPerRank: "+4% Max HP healed per Strike / rank",
     maxRank: 5,

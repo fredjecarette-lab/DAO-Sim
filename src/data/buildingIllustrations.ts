@@ -114,7 +114,7 @@ const BUILDING_STAGE_ART: Record<
   martial_arena: [
     {
       stageIndex: 0,
-      stageLabel: "Weathered Dueling Stones",
+      stageLabel: "Weathered Duelling Stones",
       reqDesc: "Lv.0 (In Ruins)",
       imageUrl: "/src/assets/images/bldg_arena_ruins.webp",
     },
@@ -414,7 +414,7 @@ export const BUILDING_GALLERY_PLATES: {
   {
     id: "bldg_arena_ruins",
     title: "Celestial Martial Arena — Weathered Ruins",
-    subtitle: "Sect Architecture · Lv.0 Overgrown Dueling Stones",
+    subtitle: "Sect Architecture · Lv.0 Overgrown Duelling Stones",
     imageUrl: "/src/assets/images/bldg_arena_ruins.webp",
   },
   {

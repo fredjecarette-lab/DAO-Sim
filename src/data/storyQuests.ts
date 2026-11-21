@@ -15,684 +15,9 @@ import { levelForXp } from "./skills/xp";
 // The main story (12 chapters) lives in ./mainStory; re-exported here for existing imports.
 export { MAIN_STORY_CHAPTERS } from "./mainStory";
 
-export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
-  {
-    companionId: "linyue",
-    title: "Threads Beneath Her Brother's Shadow",
-    subtitle: "Gentle Dew Healing & Quiet Courage",
-    steps: [
-      {
-        id: "ly_q1",
-        title: "I. Dew-Steeped Remedy",
-        storyPrompt:
-          "Lin Yue mixes trembling herbal poultices for wounded outer disciples—yet lacks fresh Spirit Grass and a Spirit Qi Pill to stabilize her Gentle Dew vein.",
-        completionReply:
-          "*She breathes out softly as the warm pill melts between her palms.* 'My brother always called healing arts weak... Yet with you beside me, I feel strong enough to guard the whole courtyard.'",
-        innerThought: "Every stone and herb he spares for me feels heavier than gold.",
-        reqAffection: 26,
-        reqHerbs: { grass: 2 },
-        reqPills: 1,
-        rewardInsight: 1,
-        rewardStones: 60,
-        affGain: 8,
-        trustGain: 8,
-        xpBonus: { skill: "hunting", amount: 40 },
-      },
-      {
-        id: "ly_q2",
-        title: "II. Carve a Sanctuary Hairpin",
-        storyPrompt:
-          "Before rival disciples intimidate her again, forge an artifact in the sect anvil and bring Spirit Bamboo so Lin Yue carries your sect's quiet protection.",
-        completionReply:
-          "*Her fingers trace the warm spirit-bamboo carving before tucking it into her hair.* 'If anyone from Lin Feng's faction dares threaten me again, I'll show them whose courtyard protects me now.'",
-        innerThought: "I'm done hiding behind my brother's loud name.",
-        reqAffection: 38,
-        reqResources: { spirit_bamboo: 10 },
-        reqForgedCount: 1,
-        rewardInsight: 1,
-        rewardStones: 95,
-        affGain: 9,
-        trustGain: 8,
-        aweGain: 6,
-      },
-      {
-        id: "ly_q3",
-        title: "III. Midnight Lantern Promise",
-        storyPrompt:
-          "Share a quiet Spirit Array Scroll or warm companionship by the lotus terrace so Lin Yue steps past her brother's shadow forever.",
-        completionReply:
-          "*She leans softly against your shoulder beneath the rain-soaked eaves.* 'Brother swore you were ruthless... Maybe I prefer being spoiled by a ruthless man who never lets me cry alone.'",
-        innerThought: "Whatever path he chooses next, my Gentle Dew meridian belongs to him.",
-        reqAffection: 52,
-        reqTrust: 42,
-        reqStones: 110,
-        rewardInsight: 2,
-        rewardStones: 150,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_linyue_complete",
-      },
-    ],
-  },
-  {
-    companionId: "waner",
-    title: "The Crimson Cipher & Velvet Stakes",
-    subtitle: "Shadow Intrigue & Wicked Games",
-    steps: [
-      {
-        id: "wn_q1",
-        title: "I. Ink of Three Elders",
-        storyPrompt:
-          "Ye Wan'er taps her silk fan impatiently—she needs fresh Spirit Ink and Spirit Stones to forge counterfeit debt seals against two greedy Law Hall elders.",
-        completionReply:
-          "*Her crimson eyes dance as she blots the forged seal.* 'Two greedy elders ruined before breakfast~ Care to guess whose names land in your treasury ledger tonight, Master?'",
-        innerThought: "No man in the Nine Provinces plays dirty with half his elegance.",
-        reqAffection: 28,
-        reqStones: 70,
-        reqResources: { spirit_ink: 6 },
-        rewardInsight: 1,
-        rewardStones: 100,
-        affGain: 8,
-        trustGain: 6,
-        aweGain: 6,
-        xpBonus: { skill: "scribing", amount: 50 },
-      },
-      {
-        id: "wn_q2",
-        title: "II. Blood-Siphon Betrothal",
-        storyPrompt:
-          "Scribe a Blood-Siphon Seal in the Talisman Workshop so Wan'er can test your boldest shadow craftsmanship.",
-        completionReply:
-          "*She catches your wrist and presses the talisman playfully against your chest.* 'Ooh, dark crimson runes~ Tell me, Sovereign—are you sealing enemies, or trying to bind me a little tighter?'",
-        innerThought: "Even his talismans carry his scent. I want more.",
-        reqAffection: 42,
-        reqScrolls: { bloodSeal: 1 },
-        rewardInsight: 1,
-        rewardStones: 140,
-        affGain: 10,
-        trustGain: 7,
-        aweGain: 6,
-      },
-      {
-        id: "wn_q3",
-        title: "III. Unmask the Crimson Moon",
-        storyPrompt:
-          "Light Velvet Lotus Incense in a private pavilion chamber to hear what Ye Wan'er truly left behind when she climbed your mountain wall.",
-        completionReply:
-          "*For once her teasing fan drops beside the velvet cushions as she curls against your throat.* 'I spent years wearing masks to survive my father's house... With you, I finally don't have to pretend.'",
-        innerThought: "If the world burns around us, I'll pour the wine while we watch.",
-        reqAffection: 56,
-        reqIncense: 1,
-        rewardInsight: 2,
-        rewardStones: 210,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_waner_complete",
-      },
-    ],
-  },
-  {
-    companionId: "qingxue",
-    title: "Tempering the Frost Sword-Heart",
-    subtitle: "Orthodox Doubt & Thawing Steel",
-    steps: [
-      {
-        id: "qx_q1",
-        title: "I. Cold Iron Scabbard",
-        storyPrompt:
-          "Su Qingxue's frost blade is chipping under mounting tribulation pressure. Bring Copper Ore or Cold Iron to reinforce her sheath.",
-        completionReply:
-          "*She runs gloved fingers over the newly balanced scabbard.* 'Even the Sword Pavilion artisans rarely temper cold edges this cleanly. Thank you... Senior Brother.'",
-        innerThought: "Why does his attention feel steadier than all of Azure Peak's elders?",
-        reqAffection: 26,
-        reqTrust: 30,
-        reqResources: { copper_ore: 12 },
-        rewardInsight: 1,
-        rewardStones: 80,
-        affGain: 8,
-        trustGain: 8,
-        xpBonus: { skill: "mining", amount: 50 },
-      },
-      {
-        id: "qx_q2",
-        title: "II. Proof Beneath Falling Snow",
-        storyPrompt:
-          "Prove your martial & crafting foundation (2+ Artifacts forged, 250+ Party Power) in a moonlit spar beside the Pavilion.",
-        completionReply:
-          "*Snow swirls around her breathless silhouette as she lowers her frost sword.* 'You matched my seventh stance without drawing blood... Perhaps I judged your silent smile too harshly.'",
-        innerThought: "When he stands that close, my sword-heart forgets how to freeze.",
-        reqAffection: 40,
-        reqPower: 250,
-        reqForgedCount: 2,
-        rewardInsight: 1,
-        rewardStones: 145,
-        affGain: 10,
-        trustGain: 8,
-        aweGain: 8,
-      },
-      {
-        id: "qx_q3",
-        title: "III. Snow-Petal Oath",
-        storyPrompt:
-          "Present 2 Jade Lotuses in quiet candor—asking the Frost Saintess to choose your side over Azure Peak's stale decrees.",
-        completionReply:
-          "*Her pale cheeks warm crimson as she accepts the frost-white lotus.* 'If the Grand Elders ever force my sword between duty and your pavilion... I already know where I will stand.'",
-        innerThought: "Even orthodoxy bends when a single heart refuses to let go.",
-        reqAffection: 55,
-        reqTrust: 45,
-        reqHerbs: { lotus: 2 },
-        rewardInsight: 2,
-        rewardStones: 220,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_qingxue_complete",
-      },
-    ],
-  },
-  {
-    companionId: "shenlian",
-    title: "The Forbidden Twin-Cauldron",
-    subtitle: "Alchemical Heat & Unspoken Longing",
-    steps: [
-      {
-        id: "sl_q1",
-        title: "I. Stabilizing the Emerald Flame",
-        storyPrompt:
-          "Grand Alchemist Shen Lian needs Jade Lotuses and Spirit Stones to restore her banned Dual-Harmony cauldron notes.",
-        completionReply:
-          "*Steam curls against her flushed collar as the cauldron hums smoothly.* 'Sixty years of elders calling my research reckless—and one night with you brings it alive.'",
-        innerThought: "My hands haven't trembled at an alchemy bench since I was twenty.",
-        reqAffection: 26,
-        reqStones: 75,
-        reqHerbs: { lotus: 1 },
-        rewardInsight: 1,
-        rewardStones: 95,
-        affGain: 8,
-        trustGain: 7,
-      },
-      {
-        id: "sl_q2",
-        title: "II. Crimson Orchid Infusion",
-        storyPrompt:
-          "Deliver 2 Blood Orchids so Shen Lian can refine a potent meridian-awakening tonic—testing its warmth on your pulse.",
-        completionReply:
-          "*Her warm palm lingers right beneath your throat while she checks your pulse.* 'Your Qi surges remarkably fast... Careful, little Sovereign—this tonic heats more than meridians.'",
-        innerThought: "Every 'pulse check' is just an excuse to touch him longer.",
-        reqAffection: 40,
-        reqHerbs: { orchid: 2 },
-        rewardInsight: 1,
-        rewardStones: 155,
-        affGain: 10,
-        trustGain: 8,
-        aweGain: 5,
-      },
-      {
-        id: "sl_q3",
-        title: "III. Sealed Apothecary Chamber",
-        storyPrompt:
-          "Bring Velvet Lotus Incense after midnight to finish the forbidden Twin-Cauldron refinement together.",
-        completionReply:
-          "*She locks the alchemy hall latch with a soft click and loosens her emerald outer sash.* 'Tonight no disciples enter this furnace room... Let your senior alchemist tend your meridians personally.'",
-        innerThought: "Sixty lonely winters burned to ash in a single glance.",
-        reqAffection: 54,
-        reqIncense: 1,
-        rewardInsight: 2,
-        rewardStones: 240,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_shenlian_complete",
-      },
-    ],
-  },
-  {
-    companionId: "ruoxi",
-    title: "Steel, Sweat & Northern Frost",
-    subtitle: "A Warrior's Pride Won Fairly",
-    steps: [
-      {
-        id: "rx_q1",
-        title: "I. Heavy Glaive Whetstone",
-        storyPrompt:
-          "Bai Ruoxi's northern glaive craves denser metal. Bring 15 Copper Ore & prove 180 Party Power.",
-        completionReply:
-          "*Sparks fly off the grindstone before she flashes a sharp grin.* 'Good weight! You don't hand out flimsy ceremonial trinkets—that already puts you ahead of ten outer elders.'",
-        innerThought: "Strength and steel—this man speaks my language.",
-        reqAffection: 22,
-        reqPower: 180,
-        reqResources: { copper_ore: 15 },
-        rewardInsight: 1,
-        rewardStones: 90,
-        affGain: 8,
-        trustGain: 7,
-        aweGain: 8,
-        xpBonus: { skill: "forging", amount: 55 },
-      },
-      {
-        id: "rx_q2",
-        title: "II. Five Hundred Blows",
-        storyPrompt:
-          "Meet Bai Ruoxi in the Martial Arena at 450+ Party Power and bring a Jade Shield Talisman to match her fiercest storm thrust.",
-        completionReply:
-          "*Chest heaving beside the stone railing, she tosses back a swig of liquor and glares up flushed.* 'You actually held the ring cleanly! Fine... if anyone orders me around, it might as well be you.'",
-        innerThought: "My knees are shaking—and not just from the spar.",
-        reqAffection: 36,
-        reqPower: 450,
-        reqScrolls: { shieldTalisman: 1 },
-        rewardInsight: 1,
-        rewardStones: 165,
-        affGain: 10,
-        trustGain: 8,
-        aweGain: 9,
-      },
-      {
-        id: "rx_q3",
-        title: "III. Reclaiming the Northern Banner",
-        storyPrompt:
-          "Provide 10 Starsteel to reforge her fallen clan's crest beside yours.",
-        completionReply:
-          "*She kneels on one knee, clasping your hand to her brow—before rising swiftly to steal a bold kiss.* 'My clan's glaive and my stubborn heart both answer to Cloudpeak now.'",
-        innerThought: "Let those treacherous elders wait—their reckoning comes with us.",
-        reqAffection: 52,
-        reqResources: { starsteel: 10 },
-        rewardInsight: 2,
-        rewardStones: 260,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_ruoxi_complete",
-      },
-    ],
-  },
-  {
-    companionId: "qingcheng",
-    title: "Phoenix Ledger of the Upper Court",
-    subtitle: "Blackmail, Wine & Shared Ambition",
-    steps: [
-      {
-        id: "qc_q1",
-        title: "I. Greasing the Courier Guilds",
-        storyPrompt:
-          "Fund Gu Qingcheng's Phoenix courier network with 100 Spirit Stones & 8 Spirit Ink.",
-        completionReply:
-          "*She seals three midnight dispatches in one fluent motion.* 'By sunrise we'll know which elder owes gambling debts to Crimson Gorge. Careful, darling—competence makes you terribly attractive.'",
-        innerThought: "He funds empires without blinking. My kind of predator.",
-        reqAffection: 26,
-        reqStones: 100,
-        reqResources: { spirit_ink: 8 },
-        rewardInsight: 1,
-        rewardStones: 120,
-        affGain: 8,
-        trustGain: 7,
-        aweGain: 6,
-      },
-      {
-        id: "qc_q2",
-        title: "II. Amber Wine & Rival Ledger",
-        storyPrompt:
-          "Prove your court stature (350+ Party Power) and bring 2 Blood Orchids for a quiet intelligence toast.",
-        completionReply:
-          "*She pours amber wine across her own ring-adorned fingers, smiling lazily.* 'Still think you're merely a mountain sect master? Half the provinces are already dancing to our tune.'",
-        innerThought: "With him, I don't need an emperor's cage—we'll build our own throne.",
-        reqAffection: 42,
-        reqPower: 350,
-        reqHerbs: { orchid: 2 },
-        rewardInsight: 1,
-        rewardStones: 190,
-        affGain: 10,
-        trustGain: 8,
-        aweGain: 7,
-      },
-      {
-        id: "qc_q3",
-        title: "III. Two Halves of One Crown",
-        storyPrompt:
-          "Light Velvet Lotus Incense inside her upper ledger wing to seal an unspoken sovereign pact.",
-        completionReply:
-          "*Her golden hairpin clinks softly against the lacquered table as she guides your hand to her waist.* 'Let the others play at loyalty, Sovereign. You and I share the entire chessboard.'",
-        innerThought: "Nobody else gets to stand beside him at the summit.",
-        reqAffection: 58,
-        reqIncense: 1,
-        rewardInsight: 2,
-        rewardStones: 300,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_qingcheng_complete",
-      },
-    ],
-  },
-  {
-    companionId: "luchen",
-    title: "Oath of Cloud & Iron",
-    subtitle: "Brotherhood Tested in Battle",
-    steps: [
-      {
-        id: "lc_q1",
-        title: "I. Bamboo Sword-Frames",
-        storyPrompt:
-          "Lu Chen drills the outer vanguard daily. Bring 12 Spirit Bamboo to rebuild training dummies.",
-        completionReply:
-          "*He wipes sweat from his brow with a bright grin.* 'With proper bamboo frames, our junior disciples won't break wrists on day one. Much obliged, Brother!'",
-        innerThought: "A senior brother who actually equips his front line is worth dying for.",
-        reqAffection: 24,
-        reqTrust: 28,
-        reqResources: { spirit_bamboo: 12 },
-        rewardInsight: 1,
-        rewardStones: 80,
-        affGain: 8,
-        trustGain: 8,
-        xpBonus: { skill: "logging", amount: 50 },
-      },
-      {
-        id: "lc_q2",
-        title: "II. Vanguard Shieldwall",
-        storyPrompt:
-          "Reach 320 Party Power & deliver 1 Lightning Scroll so Lu Chen can practice breaking enemy arrays.",
-        completionReply:
-          "*Thunder crackles across his sword edge cleanly.* 'That lightning talisman split the practice boulder clean in two! Wherever you point our banner next, I charge first.'",
-        innerThought: "No hypocrite elder could ever inspire steel like this.",
-        reqAffection: 36,
-        reqPower: 320,
-        reqScrolls: { lightningScroll: 1 },
-        rewardInsight: 1,
-        rewardStones: 140,
-        affGain: 9,
-        trustGain: 9,
-        aweGain: 8,
-      },
-      {
-        id: "lc_q3",
-        title: "III. Twin Swords Under Dawn",
-        storyPrompt:
-          "Provide 10 Starsteel and 120 Spirit Stones to forge Lu Chen's sworn vanguard edge.",
-        completionReply:
-          "*He slams his fist to his chestplate, eyes shining.* 'From Azure Peak to the Nine Heavens—alive or dead, my sword guards your flank, Brother!'",
-        innerThought: "May heaven witness this brotherhood never rusts.",
-        reqAffection: 50,
-        reqTrust: 45,
-        reqResources: { starsteel: 10 },
-        reqStones: 120,
-        rewardInsight: 2,
-        rewardStones: 230,
-        affGain: 12,
-        trustGain: 12,
-        setFlag: "bond_luchen_complete",
-      },
-    ],
-  },
-  {
-    companionId: "hanfeng",
-    title: "The Broken Legion's Wine-Gourd",
-    subtitle: "Old Scars & Unyielding Fists",
-    steps: [
-      {
-        id: "hf_q1",
-        title: "I. Spiced Sorghum & Herbs",
-        storyPrompt:
-          "Han Feng misses frontier liquor steeped with 3 Spirit Grass and 70 Spirit Stones.",
-        completionReply:
-          "*He takes one roaring gulp and laughs till the rafters shake.* 'Hah! That burns just like the northern frontier! You've got good taste, kid!'",
-        innerThought: "First warm cup since my old platoon fell.",
-        reqAffection: 24,
-        reqStones: 70,
-        reqHerbs: { grass: 3 },
-        rewardInsight: 1,
-        rewardStones: 95,
-        affGain: 8,
-        trustGain: 8,
-      },
-      {
-        id: "hf_q2",
-        title: "II. Beast-Hide Gauntlets",
-        storyPrompt:
-          "Gather 12 Beast Hide from Hunting so Han Feng can wrap fresh knuckle-straps for body tempering.",
-        completionReply:
-          "*He cracks his knuckles with a deafening snap.* 'Solid hide! Come on—let me teach you three body-tempering stances that crack iron gates.'",
-        innerThought: "This young master doesn't shrink from real sweat.",
-        reqAffection: 36,
-        reqResources: { beast_hide: 12 },
-        rewardInsight: 1,
-        rewardStones: 145,
-        affGain: 9,
-        trustGain: 8,
-        xpBonus: { skill: "hunting", amount: 65 },
-      },
-      {
-        id: "hf_q3",
-        title: "III. Toast to Fallen Brothers",
-        storyPrompt:
-          "Pour 150 Spirit Stones' worth of memorial spirit-liquor beside the gate ridge at 48+ Brotherhood.",
-        completionReply:
-          "*He pours half the gourd onto the mountain stone before gripping your shoulder hard.* 'My old platoon's banner died in snow... Today Cloudpeak gives me a reason to carry fists again.'",
-        innerThought: "Count on this old iron mountain whenever storms roll in.",
-        reqAffection: 48,
-        reqStones: 150,
-        rewardInsight: 2,
-        rewardStones: 220,
-        affGain: 12,
-        trustGain: 12,
-        setFlag: "bond_hanfeng_complete",
-      },
-    ],
-  },
-  {
-    companionId: "xiewuyou",
-    title: "Ten-Thousand Schemes on the Weiqi Board",
-    subtitle: "Obsidian Strategy & Ruthless Trust",
-    steps: [
-      {
-        id: "xw_q1",
-        title: "I. Cipher Ink & Sleeves",
-        storyPrompt:
-          "Xie Wuyou needs 8 Spirit Ink and 80 Spirit Stones to map rival sect supply routes.",
-        completionReply:
-          "*His gilded fan snaps shut cleanly.* 'Every trade lane mapped down to the mule cart. Watching you fund shadow-work without preaching makes serving you effortless, Sovereign.'",
-        innerThought: "Finally, a master who understands weiqi requires sacrificing pawns.",
-        reqAffection: 22,
-        reqStones: 80,
-        reqResources: { spirit_ink: 8 },
-        rewardInsight: 1,
-        rewardStones: 110,
-        affGain: 7,
-        trustGain: 8,
-        aweGain: 7,
-      },
-      {
-        id: "xw_q2",
-        title: "II. Runic Sand Counter-Seals",
-        storyPrompt:
-          "Bring 12 Runic Sand from Mining to forge untraceable shadow dispatches.",
-        completionReply:
-          "*He smiles thinly as silver-flecked sand seals the scroll.* 'By dawn, two rival elders will blame each other for missing spirit ores—while our vaults grow fatter.'",
-        innerThought: "We think in the exact same shadows.",
-        reqAffection: 36,
-        reqResources: { runic_sand: 12 },
-        rewardInsight: 1,
-        rewardStones: 160,
-        affGain: 8,
-        trustGain: 9,
-        aweGain: 8,
-      },
-      {
-        id: "xw_q3",
-        title: "III. Burning the Past Archives",
-        storyPrompt:
-          "Deliver 1 Companion Manual (or 180 Stones) when Trust reaches 44+ to cement an unbreakable strategist covenant.",
-        completionReply:
-          "*He folds his obsidian fan and bows deeply—rare sincerity replacing his courtly mask.* 'I burned my academy rather than kneel to fools. For you, I'll lay the Nine Provinces at your boots.'",
-        innerThought: "My sharpest moves belong exclusively to Cloudpeak's Sovereign.",
-        reqAffection: 48,
-        reqTrust: 44,
-        reqStones: 180,
-        rewardInsight: 2,
-        rewardStones: 250,
-        affGain: 12,
-        trustGain: 12,
-        setFlag: "bond_xiewuyou_complete",
-      },
-    ],
-  },
-  {
-    companionId: "sutang",
-    title: "Lanterns Along the Mist Terrace",
-    subtitle: "Sweet Tea, Gossip & Secret Devotion",
-    steps: [
-      {
-        id: "st_q1",
-        title: "I. New Bamboo Tea-Screens",
-        storyPrompt:
-          "Su Tang wants 10 Spirit Bamboo to mend the breezy tea veranda where she gathers outer-sect rumors.",
-        completionReply:
-          "*She claps delightedly as you set down the emerald bamboo.* 'Now nobody will eavesdrop on us while I tell you everything the elders whispered over breakfast~'",
-        innerThought: "He actually listens to every tiny wish I mention.",
-        reqAffection: 28,
-        reqResources: { spirit_bamboo: 10 },
-        rewardInsight: 1,
-        rewardStones: 75,
-        affGain: 8,
-        trustGain: 7,
-      },
-      {
-        id: "st_q2",
-        title: "II. Osmanthus Spirit Tea",
-        storyPrompt:
-          "Bring 2 Spirit Grass & 1 Spirit Qi Pill so Su Tang can steep sweet calming tea for your late evenings.",
-        completionReply:
-          "*She kneels beside your cushion, pouring steaming tea before leaning close.* 'Careful, Master—this batch is extra sweet. Drink too much and you'll have to stay till sunrise~'",
-        innerThought: "Every cup I pour pulls him back to my veranda.",
-        reqAffection: 42,
-        reqHerbs: { grass: 2 },
-        reqPills: 1,
-        rewardInsight: 1,
-        rewardStones: 120,
-        affGain: 10,
-        trustGain: 8,
-      },
-      {
-        id: "st_q3",
-        title: "III. Embroidered Ribbon Vow",
-        storyPrompt:
-          "Gift 130 Spirit Stones for silk bolts to weave matching courtyard lantern sashes.",
-        completionReply:
-          "*She loops a soft autumn-pink ribbon around your wrist and kisses your knuckles shyly.* 'I may just be a tea maid to outsiders—but here in your pavilion, I'm yours first.'",
-        innerThought: "Never letting go of this sleeve.",
-        reqAffection: 56,
-        reqStones: 130,
-        rewardInsight: 2,
-        rewardStones: 185,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_sutang_complete",
-      },
-    ],
-  },
-  {
-    companionId: "huaqian",
-    title: "Plum Ink on Rooftop Steel",
-    subtitle: "Shadow Assassin's Quiet Warmth",
-    steps: [
-      {
-        id: "hq_q1",
-        title: "I. Oiled Dagger Wraps",
-        storyPrompt:
-          "Hua Qian needs 10 Beast Hide to re-wrap her concealed wrist sheaths.",
-        completionReply:
-          "*She tests a silent draw so swift the lantern flame doesn't flicker.* 'Supple hide. Most masters fear an assassin's blades; you upgrade them.'",
-        innerThought: "Strange... I feel safest leaving my back unguarded near him.",
-        reqAffection: 24,
-        reqResources: { beast_hide: 10 },
-        rewardInsight: 1,
-        rewardStones: 95,
-        affGain: 8,
-        trustGain: 8,
-      },
-      {
-        id: "hq_q2",
-        title: "II. Coded Plum Verse",
-        storyPrompt:
-          "Deliver 10 Spirit Ink & 1 Blood Orchid so she can transcribe her shadow-guild escape ciphers.",
-        completionReply:
-          "*She tucks the crimson petal behind her mask ribbon before glancing sideways.* 'One line of poetry for my freedom... and another just for tonight.'",
-        innerThought: "No guild contract ever felt worth keeping until now.",
-        reqAffection: 40,
-        reqResources: { spirit_ink: 10 },
-        reqHerbs: { orchid: 1 },
-        rewardInsight: 1,
-        rewardStones: 155,
-        affGain: 10,
-        trustGain: 8,
-      },
-      {
-        id: "hq_q3",
-        title: "III. Mask Off at Midnight",
-        storyPrompt:
-          "Meet her atop the Pavilion eaves with 420+ Party Power & 54+ Affection.",
-        completionReply:
-          "*For the first time, she unhooks her dark silk veil and rests her warm forehead against yours.* 'Only one name stays in my ledger now, Sovereign—and I guard it with every shadow I cast.'",
-        innerThought: "Nobody else will ever see my face behind moonlight.",
-        reqAffection: 54,
-        reqPower: 420,
-        rewardInsight: 2,
-        rewardStones: 235,
-        affGain: 12,
-        trustGain: 11,
-        setFlag: "bond_huaqian_complete",
-      },
-    ],
-  },
-  {
-    companionId: "yaoling",
-    title: "Bloom of the Nine-Leaf Spirit",
-    subtitle: "Sunlit Herb Fairy & Gentle Touch",
-    steps: [
-      {
-        id: "yl_q1",
-        title: "I. Morning-Dew Planters",
-        storyPrompt:
-          "Yao Ling wants 3 Spirit Grass & 10 Spirit Bamboo to nurture rare spirit seedlings.",
-        completionReply:
-          "*Tiny green buds unfurl straight into her palms as she beams.* 'Look! Even the seedlings adore your Qi aura!'",
-        innerThought: "His hands are so warm whenever we tend the terraces together.",
-        reqAffection: 26,
-        reqHerbs: { grass: 3 },
-        reqResources: { spirit_bamboo: 10 },
-        rewardInsight: 1,
-        rewardStones: 85,
-        affGain: 8,
-        trustGain: 8,
-      },
-      {
-        id: "yl_q2",
-        title: "II. Twin-Lotus Salve",
-        storyPrompt:
-          "Bring 2 Jade Lotuses so Yao Ling can blend cooling meridian balm for your post-combat bruises.",
-        completionReply:
-          "*She kneels softly to smooth fragrant lotus salve across your collarbone, cheeks bright pink.* 'Hold still... if you move closer like that, my Wood-Spirit Qi goes all dizzy!'",
-        innerThought: "Why does healing him make my heart beat faster than fighting?",
-        reqAffection: 42,
-        reqHerbs: { lotus: 2 },
-        rewardInsight: 1,
-        rewardStones: 145,
-        affGain: 10,
-        trustGain: 9,
-      },
-      {
-        id: "yl_q3",
-        title: "III. Sanctuary Blossom Promise",
-        storyPrompt:
-          "Deliver 180 Spirit Stones & reach 56+ Affection to plant an eternal spirit-lotus grove in her name.",
-        completionReply:
-          "*She twines emerald blossoms around your wrist and hugs your arm tightly.* 'Wherever your sect marches, I'll bloom beside you forever!'",
-        innerThought: "My favourite season is whichever one he stays near the garden.",
-        reqAffection: 56,
-        reqStones: 180,
-        rewardInsight: 2,
-        rewardStones: 225,
-        affGain: 12,
-        trustGain: 10,
-        setFlag: "bond_yaoling_complete",
-      },
-    ],
-  },
-];
+// The original 12 hand-written bond quests were superseded by the story packs (every companion
+// now has an authored bondQuest), so they were removed. getCompanionBondQuest keeps a generic
+// fallback for any future companion added without a pack.
 
 interface DispatchTemplate {
   id: string;
@@ -725,7 +50,7 @@ const DISPATCH_TEMPLATES: DispatchTemplate[] = [
 
 "You missed the evening meal again." She lifts the lid; lotus root and ginger. "My brother used to forget to eat whenever he was sulking at the sky. I suppose all great men are alike."
 
-To your Fate Sight her thread is pale gold, and near its end sits a small black knot you have not yet told her about.`,
+To your Fate Sight her thread is a soft red, and near its end sits a small black knot you have not yet told her about.`,
     choices: [
       {
         tag: "[Warmth] Bring her in out of the rain and share the broth",
@@ -771,9 +96,9 @@ To your Fate Sight her thread is pale gold, and near its end sits a small black 
     choices: [
       {
         tag: "[Fated Villain] Copy his treasury seal and return the ring before dawn",
-        type: "demon",
-        r: 2,
-        d: 6,
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 30,
         stones: 85,
         infamy: 5,
@@ -938,13 +263,13 @@ To your Fate Sight her thread is pale gold, and near its end sits a small black 
     text: () =>
       `Gu Qingcheng slides two black-gold auction passes across your desk.
 
-"An unappraised relic box surfaces at the Jade Harbor river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures." She smiles. "Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?"`,
+"An unappraised relic box surfaces at the Jade Harbour river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures." She smiles. "Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?"`,
     choices: [
       {
         tag: "[Fated Villain] Tip off his creditors and buy the box at half price",
-        type: "demon",
-        r: 2,
-        d: 6,
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 32,
         stones: 110,
         infamy: 6,
@@ -988,9 +313,9 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
     choices: [
       {
         tag: "[Fated Villain] Leak Lin Hao's own gambling slips to the Law Hall",
-        type: "demon",
-        r: 2,
-        d: 8,
+        type: "neutral",
+        r: 5,
+        d: 5,
         qi: 36,
         stones: 95,
         infamy: 9,
@@ -1007,7 +332,7 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
         msg: "The elders wept at your magnanimity. Lin Hao's friends could not meet his eyes afterward.",
       },
       {
-        tag: "[Neutral] Double the night patrols and let the rumor starve",
+        tag: "[Neutral] Double the night patrols and let the rumour starve",
         type: "neutral",
         r: 4,
         d: 2,
@@ -1022,7 +347,10 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
     title: "Lin Feng's Bow",
     subtitle: "Flag Event · Merciful Restraint",
     category: "rival",
-    condition: (s) => s.storyFlags.includes("spared_lin_feng"),
+    condition: (s) =>
+      s.storyFlags.includes("spared_lin_feng") &&
+      !s.storyFlags.includes("lin_feng_released") &&
+      !s.storyFlags.includes("lin_feng_harvested"),
     text: () =>
       `Lin Feng waits outside your gate without shouting this time. He holds a box of Spirit Stones in both hands.
 
@@ -1057,7 +385,7 @@ Fate Sight shows his gold thread fat with borrowed luck, and still growing.`,
         d: 1,
         qi: 35,
         stones: 80,
-        msg: "A clean end to an outer-sect feud (+80 Stones).",
+        msg: "A clean end to an old grudge (+80 Stones).",
       },
     ],
   },
@@ -1085,9 +413,9 @@ Neither has moved in some time. The disciples sweeping the courtyard have swept 
       },
       {
         tag: "[Fated Villain] Drink one cup in a single swallow and tease them both",
-        type: "demon",
-        r: 1,
-        d: 6,
+        type: "neutral",
+        r: 3,
+        d: 4,
         qi: 45,
         stones: 45,
         infamy: 5,
@@ -1127,9 +455,9 @@ Neither has moved in some time. The disciples sweeping the courtyard have swept 
       },
       {
         tag: "[Fated Villain] Ask, gently, who exactly was asking",
-        type: "demon",
-        r: 2,
-        d: 7,
+        type: "neutral",
+        r: 4,
+        d: 5,
         qi: 50,
         stones: 145,
         infamy: 8,
@@ -1298,13 +626,13 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
         qi: 40,
         stones: 70,
         fame: 10,
-        msg: "The caravan master sang Cloudpeak's praises all the way to Jade Harbor (+10 Renown).",
+        msg: "The caravan master sang Cloudpeak's praises all the way to Jade Harbour (+10 Renown).",
       },
       {
         tag: "[Fated Villain] Levy a courteous 'mountain fog maintenance toll'",
-        type: "demon",
-        r: 2,
-        d: 6,
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 30,
         stones: 135,
         infamy: 6,
@@ -1331,7 +659,7 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     text: () =>
       `Two exhausted outer disciples kneel outside your hall with conflicting herb ledgers. One accuses a senior deacon of skimming the morning harvest from the Mystic Herb Terrace.
 
-Neither dares look up. Rumor says the master of Cloudpeak never raises his voice. Rumor also says he never needs to.`,
+Neither dares look up. Rumour says the master of Cloudpeak never raises his voice. Rumour also says he never needs to.`,
     choices: [
       {
         tag: "[Immortal] Audit the ledger and restore the stolen share",
@@ -1345,9 +673,9 @@ Neither dares look up. Rumor says the master of Cloudpeak never raises his voice
       },
       {
         tag: "[Fated Villain] Fine the deacon double and keep half",
-        type: "demon",
-        r: 3,
-        d: 6,
+        type: "neutral",
+        r: 4,
+        d: 5,
         qi: 35,
         stones: 125,
         infamy: 5,
@@ -1466,7 +794,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
       );
       return `${other?.name ?? "One of your companions"} meets you beneath the plum-blossom arch with a jar of spiced peach wine and a carefully casual expression.
 
-"${fav?.name ?? "Your favorite"} has a hairpin now, I hear." She uncorks the jar. "I don't want a hairpin. I want an evening."`;
+"${fav?.name ?? "Your favourite"} has a hairpin now, I hear." She uncorks the jar. "I don't want a hairpin. I want an evening."`;
     },
     choices: [
       {
@@ -1680,7 +1008,7 @@ She sees you at the edge of the ring and does not stop. "Frostveil rule," she ca
     text: () =>
       `Gu Qingcheng sits on the edge of your desk after hours, a gilded abacus in her lap.
 
-"I cornered three spirit-silk futures in Jade Harbor today, using a cipher the Upper Court still thinks nobody can read." She clicks a bead into place. "Guess the margin, Sovereign, and you may name my reward."`,
+"I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read." She clicks a bead into place. "Guess the margin, Sovereign, and you may name my reward."`,
     choices: [
       {
         tag: "[Intimate] Guess correctly, and name it",
@@ -1867,9 +1195,9 @@ You have read this scene before, in the Script. In it, a visiting prodigy humili
       },
       {
         tag: "[Fated Villain] Let their champion speak his piece, then end it in one breath",
-        type: "demon",
-        r: 1,
-        d: 10,
+        type: "neutral",
+        r: 5,
+        d: 6,
         qi: 120,
         stones: 155,
         infamy: 12,
@@ -1915,9 +1243,9 @@ Heaven is not subtle. It is merely patient.`,
       },
       {
         tag: "[Fated Villain] Thank the heavens loudly for their kind attention",
-        type: "demon",
-        r: 1,
-        d: 6,
+        type: "neutral",
+        r: 3,
+        d: 4,
         qi: 75,
         stones: 40,
         infamy: 4,
@@ -1957,9 +1285,9 @@ Your Shadow Intelligence Hall scout lays out the reports in a neat row. "My lord
       },
       {
         tag: "[Fated Villain] Let each 'accident' land on someone who deserves it",
-        type: "demon",
-        r: 1,
-        d: 8,
+        type: "neutral",
+        r: 4,
+        d: 5,
         qi: 80,
         stones: 125,
         infamy: 7,
@@ -2021,12 +1349,12 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   },
 
   // ---------------------------------------------------------------------------
-  // Rumors of the Sons of Destiny (gated by realm so they arrive with their arcs)
+  // Rumours of the Sons of Destiny (gated by realm so they arrive with their arcs)
   // ---------------------------------------------------------------------------
   {
     id: "pop_rumor_ring_grandpa",
     title: "The Exile with the Talking Ring",
-    subtitle: "Rumor · Azure Mist Spirit Valley",
+    subtitle: "Rumour · Azure Mist Spirit Valley",
     category: "rival",
     condition: (s) => s.realmIndex >= 1,
     text: () =>
@@ -2068,11 +1396,11 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   {
     id: "pop_rumor_peach_blossom",
     title: "The Peach-Blossom Wanderer",
-    subtitle: "Rumor · Crimson Lotus Gorge",
+    subtitle: "Rumour · Crimson Lotus Gorge",
     category: "rival",
     condition: (s) => s.realmIndex >= 3,
     text: () =>
-      `A traveling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
+      `A travelling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
 
 "They call him the flower-reaper's heir," she says. "Peach blossoms follow him wherever he walks." Your Fate Sight agrees. So many red threads trail from him that he looks like a man caught in a net.`,
     choices: [
@@ -2088,9 +1416,9 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
       },
       {
         tag: "[Fated Villain] Make sure he hears that Cloudpeak's master mocked him",
-        type: "demon",
-        r: 1,
-        d: 7,
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 55,
         stones: 70,
         infamy: 6,
@@ -2131,9 +1459,9 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
       },
       {
         tag: "[Fated Villain] Suggest she accept the money and deliver a corpse that isn't yours",
-        type: "demon",
-        r: 1,
-        d: 8,
+        type: "neutral",
+        r: 4,
+        d: 5,
         qi: 55,
         stones: 150,
         infamy: 7,
@@ -2152,50 +1480,52 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   },
   {
     id: "pop_rumor_trash_young_master",
-    title: "The Trash Young Master's Rusted Pot",
-    subtitle: "Rumor · Jade Merchant Metropolis",
+    title: "The Trash Young Master's Banquet",
+    subtitle: "Rumour · Jade Merchant Metropolis",
     category: "rival",
-    condition: (s) => s.realmIndex >= 4,
+    // Gossip before the engagement banquet (ch4_b1): from Qi Condensation III until that beat is done.
+    condition: (s) =>
+      s.realmIndex >= 3 && (s.storyChapterIndex < 3 || (s.storyChapterIndex === 3 && s.storyBeatIndex === 0)),
     text: () =>
-      `The talk of Jade Harbor: Fang Yi, the useless third son of a fallen merchant clan, bought a rusted cooking pot at a roadside stall for three coppers. Under the rust was a Heaven-grade cauldron.
+      `The talk of Jade Harbour: the House of Zhao means to cancel its daughter's engagement to Fang Yi, the useless third son of a fallen merchant clan, at a banquet before half the city. Tickets to the back gallery are already changing hands.
 
-Last month it was a cracked jade that held a sword spirit. The month before, a "worthless" scroll. Heiress Zhao Linyu has started following him to every auction. The appraisers have started crying.`,
+You have read this page. The boy will be mocked, swear that the whole hall will one day kneel to him, and go home to find a heavenly eye opening in his head. By next season he will be buying rusted junk for three coppers and walking out with treasures.`,
     choices: [
       {
-        tag: "[Immortal] Buy out the roadside stalls so honest sellers aren't cheated",
+        tag: "[Immortal] Send the Fang clan a quiet warning, so the boy is spared the worst of it",
         type: "right",
         r: 7,
         d: 0,
         qi: 45,
         stones: 70,
         fame: 9,
-        msg: "Stall keepers were paid fair prices for once. Fang Yi found nothing that week (+9 Renown).",
+        msg: "The banquet will go ahead; the Script insists. But Fang Yi will walk in forewarned, with his chin up (+9 Renown).",
       },
       {
-        tag: "[Fated Villain] Plant a 'treasure' in his path that you want him to find",
-        type: "demon",
-        r: 1,
-        d: 7,
+        tag: "[Fated Villain] Buy a seat at the banquet, and learn his speech by heart",
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 50,
         stones: 95,
         infamy: 6,
-        msg: "His heavenly eye found exactly what you put there. Where it leads him is your business (+95 Stones).",
+        msg: "You will know every word before he says it. Let the leek have its moment (+95 Stones).",
       },
       {
-        tag: "[Shrewd] Hire someone to follow him and buy whatever he looks at twice",
+        tag: "[Shrewd] Hire someone to shadow him once the eye opens, and buy whatever he looks at twice",
         type: "neutral",
         r: 3,
         d: 4,
         qi: 40,
         stones: 120,
-        msg: "Heaven gave him the eye. It never said anything about the purse (+120 Stones).",
+        msg: "Heaven will give him the eye. It never said anything about the purse (+120 Stones).",
       },
     ],
   },
   {
     id: "pop_rumor_heaven_cauldron",
     title: "A Cauldron That Fell from the Sky",
-    subtitle: "Rumor · Emerald Bamboo Sanctuary",
+    subtitle: "Rumour · Emerald Bamboo Sanctuary",
     category: "rival",
     condition: (s) => s.realmIndex >= 4,
     text: () =>
@@ -2279,7 +1609,7 @@ The disciples have started calling it "the Watching Sky." The bold ones call it 
   {
     id: "pop_rumor_destined_consort",
     title: "The Snow Queen's Destined Consort",
-    subtitle: "Rumor · Frostveil Shattered Star Domain",
+    subtitle: "Rumour · Frostveil Shattered Star Domain",
     category: "rival",
     condition: (s) => s.realmIndex >= 5,
     text: () =>
@@ -2299,9 +1629,9 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
       },
       {
         tag: "[Fated Villain] Send Qin Haoran a congratulatory gift, and a tailor's bill",
-        type: "demon",
-        r: 1,
-        d: 7,
+        type: "neutral",
+        r: 4,
+        d: 4,
         qi: 65,
         stones: 95,
         infamy: 6,
@@ -2321,7 +1651,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
   {
     id: "pop_rumor_war_god",
     title: "The War-God Remembers",
-    subtitle: "Rumor · Ashen Blade Wastes",
+    subtitle: "Rumour · Ashen Blade Wastes",
     category: "rival",
     condition: (s) => s.realmIndex >= 6,
     text: () =>
@@ -2385,9 +1715,9 @@ The handwriting is beautiful. The thread attached to the letter is black.`,
       },
       {
         tag: "[Fated Villain] Write back warmly, agree to everything, and keep the letter",
-        type: "demon",
-        r: 1,
-        d: 9,
+        type: "neutral",
+        r: 5,
+        d: 5,
         qi: 110,
         stones: 160,
         infamy: 8,
@@ -2757,7 +2087,7 @@ Liu Qing sees you first and does not let go. "Twelve years we've called each oth
     speakerId: "qinshuang",
     condition: (s) => hasRecruited(s, "qinshuang") && hasRecruited(s, "ruoxi"),
     text: () =>
-      `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been dueling since dawn and have agreed on nothing except that the other is cheating.
+      `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been duelling since dawn and have agreed on nothing except that the other is cheating.
 
 "My cousin Haoran says it's my destiny to be the best sabre in the north," Qin Shuang pants. "Your cousin," Ruoxi answers, "says a lot of things."`,
     choices: [
@@ -2805,7 +2135,7 @@ Liu Qing sees you first and does not let go. "Twelve years we've called each oth
 "She hid my tails' combs," Mei Ying says. "She put an illusion on my soul-lantern," Shu Yao whispers from above. "It's been showing butterflies for a week." Neither of them sounds truly angry. Both of them sound like they want you to take a side.`,
     choices: [
       {
-        tag: "[Harmonious] Make them apologize to each other, properly",
+        tag: "[Harmonious] Make them apologise to each other, properly",
         type: "right",
         r: 7,
         d: 0,
@@ -2859,9 +2189,9 @@ Liu Qing sees you first and does not let go. "Twelve years we've called each oth
       },
       {
         tag: "[Fated Villain] Suggest she write you into someone else's story instead",
-        type: "demon",
-        r: 1,
-        d: 8,
+        type: "neutral",
+        r: 4,
+        d: 5,
         qi: 160,
         stones: 150,
         infamy: 6,
@@ -2895,7 +2225,7 @@ export const REALM_UNLOCK_ROADMAP: {
     realmIndex: 2,
     title: "Qi Condensation II",
     unlocks:
-      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Traveling Comet Events · Small Intestine & Bladder Meridians",
+      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Travelling Comet Events · Small Intestine & Bladder Meridians",
   },
   {
     realmIndex: 3,
@@ -3117,7 +2447,6 @@ export function getCompanionBondQuest(
   // Authored personal quest from the companion's story pack comes first.
   const packQuest = getCompanionPack(companion.id)?.bondQuest;
   if (packQuest && packQuest.steps.length > 0) return packQuest;
-  const baseDef = COMPANION_BOND_QUESTS.find((q) => q.companionId === companion.id);
   const isMale = companion.gender === "male";
   const fav = companion.favoriteThings?.[0] ?? "spirit tea";
   const peeve = companion.petPeeves?.[0] ?? "arrogant sect elders";
@@ -3144,83 +2473,6 @@ export function getCompanionBondQuest(
     : companion.combatRole === "Tactician"
     ? "Scripture & Shadow Halls"
     : "Mystic Herb & Alchemy Terraces";
-
-  if (baseDef) {
-    // Normalize existing 3 bespoke steps to slow-burn stat gains and append Chapters IV & V
-    // so every bespoke companion also has a complete 5-stage saga!
-    const tunedBaseSteps: CompanionBondStepDef[] = baseDef.steps.map((s, idx) => ({
-      ...s,
-      chapterTheme: idx === 0 ? "arrival" : idx === 1 ? "duty" : "crisis",
-      reqAffection: idx === 0 ? 20 : idx === 1 ? 34 : 60,
-      reqTrust: idx === 0 ? 18 : idx === 1 ? 26 : 48,
-      affGain: idx === 0 ? 4 : idx === 1 ? 5 : 6,
-      trustGain: idx === 0 ? 4 : idx === 1 ? 4 : 5,
-      aweGain: idx === 0 ? 2 : idx === 1 ? 3 : 4,
-    }));
-
-    const step3Courtyard: CompanionBondStepDef = {
-      id: `${companion.id}_q_courtyard`,
-      title: `III. Courtyard Friction & ${allyName}'s Counsel`,
-      chapterTheme: "courtyard",
-      storyPrompt: `${companion.name} is finding ${isMale ? "his" : "her"} footing among the other disciples—warming to ${allyName} while clashing with ${rivalName}'s habits. Share 80 Spirit Stones and 2 Spirit Grass over an evening courtyard mediation so ${companion.name} truly feels at home in Cloudpeak.`,
-      completionReply: isMale
-        ? `*${companion.name} clinks his cup against yours after settling the dispute with ${rivalName}.* "A sect where brothers and sisters actually watch each other's backs... You've built more than stone halls here, Sovereign."`
-        : `*${companion.name} exhales softly as the courtyard lanterns glow, leaning closer to your sleeve.* *${quirk}* "Between ${allyName}'s kindness and your steady hand over ${rivalName}, this mountain finally feels like my real home."`,
-      innerThought: isMale
-        ? "No matter how many experts gather under Cloudpeak, his word holds us together."
-        : "He didn't just give me a roof—he gave me a place beside his heart.",
-      reqAffection: 46,
-      reqTrust: 36,
-      reqStones: 80,
-      reqHerbs: { grass: 2 },
-      rewardInsight: 1,
-      rewardStones: 135,
-      affGain: 5,
-      trustGain: 5,
-      aweGain: 3,
-    };
-
-    const step5Covenant: CompanionBondStepDef = {
-      id: `${companion.id}_q_covenant`,
-      title: isMale
-        ? "V. Eternal Banner of the Risen Peak"
-        : "V. Red-Thread Covenant Under Ten-Thousand Lanterns",
-      chapterTheme: "covenant",
-      storyPrompt: isMale
-        ? `At 74+ Brotherhood and 62+ Trust, forge a final blood-and-spirit oath with ${companion.name} (160 Spirit Stones & 1 Spirit Qi Pill) as Cloudpeak's halls stand fully restored.`
-        : `At 74+ Affection and 62+ Trust, bring 160 Spirit Stones and 1 Velvet Lotus Incense (or Spirit Qi Pill) to seal your Red-Thread Covenant with ${companion.name} beneath the restored eaves of Cloudpeak.`,
-      completionReply: isMale
-        ? `*${companion.name} kneels on one knee before the risen sect banner, blade across his palms.* "When I first walked through your ruined gate, I only hoped for a fair fight. Now my life, my blade, and my name belong to Cloudpeak forever!"`
-        : `*${companion.name} presses her palm over your heart as lantern light dances across her eyes.* *${quirk}* "From the day I stepped into your mossy ruins to tonight beneath these golden eaves—every step of my Dao led me into your arms, my Sovereign."`,
-      innerThought: isMale
-        ? "Through ten thousand tribulations, this brotherhood is unbreakable."
-        : "Body, meridian, and soul—I am his across every lifetime.",
-      reqAffection: 74,
-      reqTrust: 62,
-      reqStones: 160,
-      reqPills: 1,
-      rewardInsight: 2,
-      rewardStones: 280,
-      affGain: 6,
-      trustGain: 6,
-      aweGain: 5,
-      setFlag: `covenant_${companion.id}_complete`,
-    };
-
-    return {
-      ...baseDef,
-      steps: [
-        tunedBaseSteps[0],
-        tunedBaseSteps[1],
-        step3Courtyard,
-        {
-          ...tunedBaseSteps[2],
-          title: tunedBaseSteps[2].title.replace(/^III\./, "IV."),
-        },
-        step5Covenant,
-      ],
-    };
-  }
 
   // Dynamic 5-Stage Personal Saga for all other companions in the 46-character roster
   const steps: CompanionBondStepDef[] = [

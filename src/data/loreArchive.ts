@@ -224,9 +224,9 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
     threatOrTier: "Docile Guardian · Tier 2",
     unlockHint: "Tracked in the Spirit Beast Hunting Grounds",
     summary:
-      "A towering white stag whose antlers crystallize ambient Wood Qi into translucent green jade.",
+      "A towering white stag whose antlers crystallise ambient Wood Qi into translucent green jade.",
     loreText:
-      "Hunted only with restraint by Cloudpeak's outer stewards. Every autumn, Jade-Antlered Stags shed their crystallized horn-tips near spirit cedar groves, providing prime reagent powder for talisman ink and bow-string reinforcement.",
+      "Hunted only with restraint by Cloudpeak's outer stewards. Every autumn, Jade-Antlered Stags shed their crystallised horn-tips near spirit cedar groves, providing prime reagent powder for talisman ink and bow-string reinforcement.",
     traitsOrSpecs: ["Wood-Qi Aura", "Bounding Mist Leap", "Sheds Jade Antler Velvet"],
     spoilsOrEffects: "Beast Hides · Spirit Ink · Beast Cores",
     imageUrl: ITEM_ART.timber,
@@ -480,7 +480,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlockAt: 0,
       hint: "Known from the start",
       summary: "The orthodox sects that revere Heaven's chosen heroes.",
-      text: "Azure Peak, the Bamboo Sanctuary and a hundred lesser sects make up the Righteous Alliance. They are not wicked. They believe, honestly, that the young geniuses Heaven showers with luck are heroes, and that whoever stands against such a hero must be a villain.\n\nThat belief makes them the Script's most useful instrument. Rumor in the Alliance already calls Cloudpeak's master a demon in a gentle young master's robes.",
+      text: "Azure Peak, the Bamboo Sanctuary and a hundred lesser sects make up the Righteous Alliance. They are not wicked. They believe, honestly, that the young geniuses Heaven showers with luck are heroes, and that whoever stands against such a hero must be a villain.\n\nThat belief makes them the Script's most useful instrument. Rumour in the Alliance already calls Cloudpeak's master a demon in a gentle young master's robes.",
       specs: ["Stance: reveres the Sons of Destiny", "View of Cloudpeak: suspicious", "Notable: Su Qingxue, Saintess of Azure Peak"],
       img: SCENE_BACKDROPS.arena,
       accent: "jade",

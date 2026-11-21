@@ -122,7 +122,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "qingxue", affection: -3, line: "“That was not a duel, Mo Xuanye. That was butchery with manners. I will remember it.”" },
       { companionId: "luchen", affection: -3, line: "*Stiffly formal.* “Master always said... No. I do not want to say what Master always said, Sect Master.”" },
       { companionId: "hanfeng", affection: 2, line: "“I've seen that boy's kind get good men killed. Still, kid — a broken hand's a long debt. Don't make it a habit. Heh.”" },
-      { companionId: "waner", affection: 5, line: "“Two little victories, then the fall from on high~ My saint, that was the best act I've seen in a century.”" },
+      { companionId: "waner", affection: 5, line: "“Two little victories, then the fall from on high~ My saint, that was the best act I've seen in years.”" },
     ],
   },
   {
@@ -353,7 +353,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+4% idle Qi, +2% double-drop chance, −2% Heart Demon ward",
     reactions: [
       { companionId: "qingcheng", affection: 4, line: "“Asset seized, debtor left with his life and his debts. Efficient, my lord.”" },
-      { companionId: "fengzhi", affection: 3, line: "“We have watched that eye price Our city for a year. We are not sorry to see it closed.”" },
+      { companionId: "fengzhi", affection: 3, line: "“We have watched that eye price Our city since the night it opened. We are not sorry to see it closed.”" },
       { companionId: "zhaolinyu", affection: 1, line: "“The man the Script said would own me now owns nothing. Let's call it... even.”" },
       { companionId: "baizhan", affection: -3, line: "“'Left him the rest.' Generous word for it, Captain.”" },
     ],
@@ -639,7 +639,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "fengling", affection: 7, line: "*She watches you with open hunger.* “We — I have taken twelve banners and never once wanted to kneel. Do that again where I can see.”" },
       { companionId: "tieshan", affection: -5, strain: true, line: "*He looks at the kneeling boy a long time.* “Heaven wrote me dying to shield him. Didn't want that. Didn't want this either. ...No stew tonight, Sect Master.”" },
       { companionId: "duguxue", affection: 3, line: "“Strong ate strong. Fair.”" },
-      { companionId: "yanfeiyan", affection: -2, line: "“He's kneeling in an empty field with nobody to feed. I know that look, My Lord. Noted.”" },
+      { companionId: "yanfeiyan", affection: -2, line: "“He's kneeling in an empty field with nobody to feed. I know that look, my lord. Noted.”" },
       { companionId: "yanming", affection: -2, line: "“You quenched him in one breath, Sovereign. Steel quenched that fast cracks. Be careful what cracks in you.”" },
     ],
   },
@@ -945,7 +945,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effectText: "+3% skill XP, +2% breakthrough chance",
     reactions: [
       { companionId: "chiyue", affection: 4, line: "“You're lying, and you're good at it. Boy, I'll enjoy watching you try.”" },
-      { companionId: "chilian", affection: 2, line: "“You lied to her face and she *laughed*. Nobody's made her laugh in two hundred years. I don't know whether to slap you or kiss you, boy.”" },
+      { companionId: "chilian", affection: 2, line: "“You lied to her face and she *laughed*. Nobody's made her laugh in three hundred years. I don't know whether to slap you or kiss you, boy.”" },
       { companionId: "xiewuyou", affection: 6, line: "“To bluff the oldest player at the table, and have her enjoy losing. My lord, I am in awe.”" },
       { companionId: "xinglan", affection: 3, line: "“You promised her the pen in the exact tone the Script uses for prophecies. I noticed. She noticed. Delicious.”" },
       { companionId: "meiying", affection: 4, line: "“Lying to the oldest liar in creation. Darling liar, I'm swooning.”" },

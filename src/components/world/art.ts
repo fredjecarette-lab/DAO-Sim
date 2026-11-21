@@ -36,7 +36,7 @@ export function groveArt(groveId: string): string {
 /** Short plaque names for the painted map (falls back to the first two words). */
 const SHORT_NAMES: Record<string, string> = {
   qingyun_market: "Qingyun Market",
-  jade_harbor: "Jade Harbor",
+  jade_harbor: "Jade Harbour",
   cinnabar_valley: "Cinnabar Valley",
   starfall_citadel: "Starfall Citadel",
 };

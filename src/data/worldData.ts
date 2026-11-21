@@ -20,7 +20,7 @@ const BASE_CITIES: CityDef[] = [
   {
     id: "qingyun_market",
     name: "Qingyun Border Market",
-    subtitle: "Border Crossroads below Cloudpeak · Herbs, Bamboo & Rumors",
+    subtitle: "Border Crossroads below Cloudpeak · Herbs, Bamboo & Rumours",
     travelSec: 12,
     minGateLevel: 0,
     accentColor: "#1b7a58",
@@ -88,7 +88,7 @@ const BASE_CITIES: CityDef[] = [
           "Heading out into the Nine Provinces, young master? Don't walk into a domain blind. Pack pills, forge real steel, and remember that the 'heroes' out there are luckier than they are good.",
         lore: "Qingyun once paid half its taxes to Azure Mist. Then Lin Feng came home with that ring of his, fenced off the upper lotus springs for his followers, and called it destiny.",
         rumor:
-          "Rumor from Azure Mist: Lin Feng never fights his own vanguard battles. He waits for his ring to whisper the perfect moment. A Shield Talisman takes the first blow, and then the moment is yours.",
+          "Rumour from Azure Mist: Lin Feng never fights his own vanguard battles. He waits for his ring to whisper the perfect moment. A Shield Talisman takes the first blow, and then the moment is yours.",
         rumorRealmId: "azure_mist_valley",
         quest: {
           id: "sq_qingyun_lanterns",
@@ -117,7 +117,7 @@ const BASE_CITIES: CityDef[] = [
   },
   {
     id: "jade_harbor",
-    name: "Jade Metropolis Harbor",
+    name: "Jade Metropolis Harbour",
     subtitle: "Grand Canal Port · Ore Guilds & Auction Spires",
     travelSec: 18,
     minGateLevel: 1,
@@ -184,31 +184,31 @@ const BASE_CITIES: CityDef[] = [
         title: "Canal Guild Inspector",
         greeting:
           "Half the quay curses Fang Yi's name, and the other half wants to be him. Three coppers for a rusted pot, and it turns out to be a Heaven-grade cauldron. Again.",
-        lore: "Jade Harbor's auction houses fund half the flying-sword smiths between Cloudpeak and Frostveil.",
+        lore: "Jade Harbour's auction houses fund half the flying-sword smiths between Cloudpeak and Frostveil.",
         rumor:
           "Intel on the Metropolis: Fang Yi's heavenly eye can see a treasure through rust, but not a trap through silk. Heiress Zhao Linyu's caravan guards follow him everywhere. Break their formation and he is only a boy with good eyes.",
         rumorRealmId: "jade_merchant_city",
         quest: {
           id: "sq_harbor_escort",
           npcName: "Quartermaster Pei",
-          title: "Arm the Harbor Watch",
+          title: "Arm the Harbour Watch",
           prompt: "Supply 3 Cold Iron Ore and 2 Beast Cores to reinforce the canal patrol blades.",
           reqResources: { cold_iron: 3, beast_core: 2 },
           rewardStones: 195,
           rewardInsight: 1,
           rewardInfluence: 14,
           completionLine:
-            "\"The Harbor Guild won't forget this. Here is your fee, and our seal. They say Cloudpeak's master is soft. I'll tell them otherwise.\"",
+            "\"The Harbour Guild won't forget this. Here is your fee, and our seal. They say Cloudpeak's master is soft. I'll tell them otherwise.\"",
         },
       },
       {
         id: "npc_harbor_smith",
         name: "Master Forger Iron-Hand",
-        title: "Traveling Guild Armorer",
+        title: "Travelling Guild Armorer",
         greeting: "A dull blade kills its wielder faster than any rival. Temper your weapon before you march, whatever the star-readers promise you.",
         lore: "Every era the sky picks a few young men to be lucky. The rest of us have to forge. I have outlived four 'chosen heroes' by keeping my steel honest.",
         rumor:
-          "Rumor from the Ashen Blade Wastes: the war-god Duan Lie broke his slave chains with his bare hands, and his legions wear iron plate. Bring Tier 3 forged weapons or Lightning Scrolls.",
+          "Rumour from the Ashen Blade Wastes: the war-god Duan Lie broke his slave chains with his bare hands, and his legions wear iron plate. Bring Tier 3 forged weapons or Lightning Scrolls.",
         rumorRealmId: "ashen_blade_wastes",
       },
     ],
@@ -269,7 +269,7 @@ const BASE_CITIES: CityDef[] = [
         id: "cv_breakward",
         kind: "scroll",
         itemKey: "breakTalisman",
-        name: "Heaven-Stabilizing Ward",
+        name: "Heaven-Stabilising Ward",
         qty: 1,
         costStones: 105,
         desc: "Grants +16% Breakthrough chance; required from Golden Core on.",
@@ -290,7 +290,7 @@ const BASE_CITIES: CityDef[] = [
           id: "sq_cinnabar_elixir",
           npcName: "Elder Vermilion",
           title: "Cool the Twin Cauldrons",
-          prompt: "Deliver 3 Jade Lotus and 2 Spirit Qi Pills to stabilize an overheating furnace.",
+          prompt: "Deliver 3 Jade Lotus and 2 Spirit Qi Pills to stabilise an overheating furnace.",
           reqHerbs: { lotus: 3 },
           reqPills: { qiPill: 2 },
           rewardStones: 280,
@@ -586,8 +586,8 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   frostveil_domain: {
     s1Sub: "The Star-Readers' Pylons",
     s1: "Blue relay pylons hum across the glacier, carrying the star-readers' proclamation to every hall in Frostveil: Qin Haoran is the Snow Queen's destined consort. The nobles who backed him guard the passes.",
-    s2Sub: "The Ice Citadel's Dueling Floor",
-    s2: "Qin Haoran waits on the frozen dueling floor in a wedding robe, as the prophecy instructed. Queen Leng Shuang watches from her throne with the face of a woman who killed three uncles for less. The stars have scheduled a duel. They did not schedule you.",
+    s2Sub: "The Ice Citadel's Duelling Floor",
+    s2: "Qin Haoran waits on the frozen duelling floor in a wedding robe, as the prophecy instructed. Queen Leng Shuang watches from her throne with the face of a woman who killed three uncles for less. The stars have scheduled a duel. They did not schedule you.",
   },
   ashen_blade_wastes: {
     s1Sub: "The Black-Sand Front",
@@ -1007,7 +1007,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         name: "Nine-Heavens Jade",
         qty: 1,
         costStones: 230,
-        desc: "Immortal mineral crystallized in celestial dragon veins.",
+        desc: "Immortal mineral crystallised in celestial dragon veins.",
       },
       {
         id: "ic_trib",
@@ -1055,7 +1055,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         name: "Immortal Mulberry",
         qty: 2,
         costStones: 210,
-        desc: "Celestial bark humming with thousand-year spirit vigor.",
+        desc: "Celestial bark humming with thousand-year spirit vigour.",
       },
     ],
     npcs: [

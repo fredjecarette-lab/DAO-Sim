@@ -391,7 +391,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       ["noble", "Sit nearby and simply keep her company", "Sit two steps below her and say nothing while she works.",
         "*She works in silence for a long while, then grunts.* “...You're not going to tell me how to do it.” *It isn't a question. She finishes the last turn and holds it up.* “Good grip. Look. Don't touch. Look.”",
         "He sat there. Didn't help. Didn't talk. I didn't know I wanted that until he did it.", { affection: 2, trust: 2 }],
-      ["charm", "Admire her knotwork", "That's a Frostveil ranger's knot. I didn't know duelists learned it.",
+      ["charm", "Admire her knotwork", "That's a Frostveil ranger's knot. I didn't know duellists learned it.",
         "*She looks up, startled and pleased.* “You know it?” *She turns the hilt so you can see.* “Learned it from a tracker. Holds when wet. Holds when bloody.” *She glances at her knuckles and scowls.* “Holds better than my hands, apparently.”",
         "He knew my knot. Nobody here knows my knot. I talked for ages. Stupid. Nice.", { affection: 3 }],
       ["villain", "Point out the third turn is loose", "Your third turn is loose. It'll slip in a long fight.",

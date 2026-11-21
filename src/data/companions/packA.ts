@@ -522,7 +522,7 @@ const WANER: CompanionStoryPack = {
         title: "II. The Page With My Name",
         chapterTheme: "duty",
         storyPrompt:
-          "Wan'er corners you: why do you look at her like she's already dead? Scribe a Blood Seal so she can swear secrecy, then tell her about the Script: the seductress who drugs Lin Feng and dies on his sword in Chapter Two.",
+          "Wan'er corners you: why do you look at her like she's already dead? Scribe a Blood Seal so she can swear secrecy, then tell her about the Script: the seductress written to drug Lin Feng and die on his sword, a scene Heaven still means to stage, whatever has become of its hero.",
         completionReply:
           "*She is silent for a long moment. Then she laughs until she has to hold the desk.* “Killed by Lin Feng? That boy? As a moral lesson? Oh, I am going to make Heaven regret its pen.” *The laughter stops.* “Thank you for telling me. Nobody has ever told me the truth for free.”",
         innerThought: "Some invisible author wrote me a stupid little death. I've never hated anyone so much, and I've never been so happy to know who to hate.",
@@ -541,9 +541,9 @@ const WANER: CompanionStoryPack = {
         title: "III. The Poisoned Cup, Reversed",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script tries to deliver her scene anyway: Lin Feng's party lodges in Qingyun Border Market and Elder Mo whispers to the boy that a demoness will try to drug him. Wan'er wants to walk into the trap and turn it around. Supply Velvet Lotus Incense and Blood Orchids, and back her play.",
+          "The Script tries to deliver her scene anyway, late and clumsy, as Corrections are: whatever you did with his luck, Heaven lends Lin Feng one more night of a hero's certainty. His party lodges in Qingyun Border Market, and a voice he takes for his conscience warns him that a demoness will try to drug him. Wan'er wants to walk into the trap and turn it around. Supply Velvet Lotus Incense and Blood Orchids, and back her play.",
         completionReply:
-          "*She returns at dawn without a scratch, Lin Feng's jade token swinging from her finger.* “He drew his righteous sword exactly on cue. Then he found his own cup was the drugged one, and that his ring spirit had picked the wrong woman to warn him about. He fell asleep mid-speech. I left him a love letter signed in your sect's name. He'll hate you forever~ You're welcome.”",
+          "*She returns at dawn without a scratch, Lin Feng's jade token swinging from her finger.* “He drew his righteous sword exactly on cue. Then he found his own cup was the drugged one, and that the voice in his ear had picked the wrong woman to warn him about. He fell asleep mid-speech. I left him a love letter signed in your sect's name. He'll hate you forever~ You're welcome.”",
         innerThought: "My scene, my rules, my curtain call. And the one I wanted applause from was the only one watching.",
         reqAffection: 60,
         reqTrust: 42,

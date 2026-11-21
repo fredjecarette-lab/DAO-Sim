@@ -161,7 +161,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("linyue", "He's resting. He's been coughing blood since the tournament and he won't let anyone say so.", "Stubborn"),
       l("waner", "Mm. And you'd stop me with... broth?", "Amused"),
       l("linyue", "With whatever I have. I saw your eyes in the tournament gallery. You watch people like they're a play.", "Defiant"),
-      l("waner", "Sweet child, they are. *She tilts the tray level with one finger.* You're the scene where the sister dies so the hero can weep. I've read it. I'd rather not watch it.", "Quiet"),
+      l("waner", "Sweet child, they are. *She tilts the tray level with one finger.* You're the scene where the sister dies so the hero can weep. Every bad play has one. I'd rather not watch it.", "Quiet"),
       l("linyue", "*The tray rattles.* ...What?", "Shaken"),
     ],
     choices: [
@@ -291,7 +291,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("qingxue", "You were in the tournament gallery. You laughed when Lin Feng's ring began to glow.", "Icy"),
       l("waner", "Because it was funny, Saintess. An old ghost in a ring whispering him the answers, and all of Azure Peak calling it talent.", "Amused"),
       l("qingxue", "*Frost creeps along the railing toward Wan'er's fingers.* You speak as if you knew how the day would end.", "Suspicious"),
-      l("waner", "I knew how it was written to end. Then our Sovereign wrote over it. Didn't you feel the page tear? *She leans close enough to fog the frost.* You looked lovely, confused.", "Teasing"),
+      l("waner", "I know how days like that are always written to end. Then our Sovereign wrote over it. Didn't you feel the page tear? *She leans close enough to fog the frost.* You looked lovely, confused.", "Teasing"),
       l("qingxue", "The Sovereign is a gentle man. He would never— *Wan'er laughs.* ...Get off my railing.", "Flustered"),
     ],
     choices: [

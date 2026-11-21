@@ -98,9 +98,9 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I could poison the boy, my saint, but how vulgar. Let him walk into your trap smiling. The audience adores a smile before the fall~”",
+      text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I counted. I could have poisoned the boy, my saint, but how vulgar, when watching you take him apart was so much better theatre. The audience adores a smile before the fall~”",
       thought: "The Script wrote me to drug that boy and die for it. I'd rather watch him trip over his own luck.",
-      minChapter: 2,
+      minChapter: 3,
     },
     {
       minAffection: 30,

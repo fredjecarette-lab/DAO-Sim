@@ -20,10 +20,10 @@ export const PAIR_ARCS_A: PairArc[] = [
     minAffection: 45,
     steps: [
       {
-        title: "Acknowledged, Twenty-Four Years Late",
-        hook: "A red-sealed letter arrives for Ye Wan'er: the Crimson Moon marquis who never acknowledged her now names her his daughter and betroths her to a grandson of Azure Peak's Grand Elder. Su Qingxue read it over her shoulder.",
+        title: "Remembered, Twenty-Four Years Late",
+        hook: "A red-sealed letter arrives for Ye Wan'er: the Crimson Moon marquis who never acknowledged her has remembered she exists, long enough to betroth her to a grandson of Azure Peak's Grand Elder. Su Qingxue read it over her shoulder.",
         scene:
-          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Acknowledged at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master Mo. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
+          "*Wan'er reads the letter aloud at breakfast in her best theatre voice, one foot up on the bench, as if it were a comedy sent for her amusement.* “Remembered at last~ and sold in the same sentence. Father always did love an economical plot.” *Qingxue sets down her chopsticks very precisely.* “The groom is Lan Qi. I have met him. He beats his servants with a scabbard because it leaves no cut.” *Wan'er's smile does not move, but her knuckles whiten on the paper.* “Then he and I will have so much to talk about~” *Qingxue turns to you, formal as a drawn blade.* “Sect Master Mo. One: this is a Crimson Moon and Azure Peak alliance against Cloudpeak. Two: she is going to do something unforgivable. I would like to know which of those concerns you more.”",
         choices: [
           {
             label: "“She goes nowhere she doesn't choose to go.”",

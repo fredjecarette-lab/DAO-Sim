@@ -3553,7 +3553,10 @@ const xuanji: CompanionTalk[] = [
         "I don't refill. I've been draining for two centuries. He saw it in a month.", { trust: 3, affection: 2 }),
       o("villain", "Say generosity is a tax the strong pay to the weak", "Generosity is a tax the strong pay to the weak. You're allowed to stop paying.",
         "*Her eyes narrow, thoughtful.* \"A tax.\" *She turns the cup.* \"I'd always thought of it as a gift.\" *Long pause.* \"…The weak don't usually come with three carts, though. Mm.\"",
-        "A tax I never voted for. He's dangerous with words. He's right too often.", { awe: 2, corruption: 1 })
+        "A tax I never voted for. He's dangerous with words. He's right too often.", { awe: 2, corruption: 1 }),
+      o("charm", "[Golden Core] Start with me. My core needs tending.", "Start with me. My Golden Core formed this season, and nobody on Cloudpeak knows how to brew for one.",
+        "*She looks at you over the rim of her cup for a long, amused moment.* \"A garden that asks to be tended.\" *She sets the cup down and lays two fingers on your wrist, listening, the way she listens to a spring.* \"Mm. It hums like new water. Too hot, too fast, very proud of itself.\" *She is already reaching for a different tea.* \"Sit. You'll drink what I give you for a month, young man, and you won't argue.\"",
+        "He asked me to tend him. Not the Sanctuary. Him. My own garden came to me and sat down at my table.", { affection: 3, trust: 2 }, { req: { realmIndex: 5 } }),
     ),
     S(
       "*A messenger appears at the spring gate: Mu Qingyang, the young hero of the Sanctuary, requests an audience with the Matron next week. On a matter of 'great importance to the Sanctuary's future'.* *Xuan Ji goes very still.* \"Mm,\" *she says.* \"That will be the Spring Heart.\" *She looks at you.* \"I've never said no to a guest. Tell me how.\"",

@@ -534,7 +534,7 @@ export const EPILOGUE_TEXT: EpilogueText = {
     chiyue_pact_feast:
       "Chi Yue came to collect her share of the Scribe's remains exactly as promised, and went home to the wound with the look of a woman who had finally finished dinner. Thirty thousand years of hunger made her a gracious guest, and a terrible enemy to anyone who forgot it.",
     chiyue_pact_pen:
-      "Chi Yue never got the pen, and never once complained. 'He lied beautifully,' she tells Chi Lian, 'and I got to see the ending,' and she counts it the best bargain of her thirty thousand years.",
+      "Chi Yue never got the pen, and never once complained. “He lied beautifully,” she tells Chi Lian, “and I got to see the ending,” and she counts it the best bargain of her thirty thousand years.",
 
     echoes_released:
       "The eight young men who were once heroes lived out their lives across the Nine Provinces and never met. On the same spring morning every year, all eight wake early for no reason they can name, and go outside to look at the sky.",

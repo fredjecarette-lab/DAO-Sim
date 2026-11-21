@@ -339,7 +339,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         title: `${fav.name}'s Ridge Picnic`,
         subtitle: "Crowned Favourite · Private Trail",
         speakerId: fav.id,
-        text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. "No disciples, no petitions, no heavens," she says. "Just this, for an hour."`,
+        text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. “No disciples, no petitions, no heavens,” she says. “Just this, for an hour.”`,
         choices: [
           {
             label: "Rest your head in her lap and let the hour run long",

@@ -1066,7 +1066,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       summary: meta.desc,
       loreText: recorded
         ? `${meta.desc}\n\nThis choice is written into your story now, in your own hand rather than Heaven's. Your companions and the rulers of the Nine Provinces remember it.`
-        : `A fated juncture not yet inscribed in this cycle: "${meta.desc}"`,
+        : `A fated juncture not yet inscribed in this cycle: “${meta.desc}”`,
       traitsOrSpecs: [
         recorded ? "Active in Companion & World Dialogue" : "Locked Fate Branch",
       ],

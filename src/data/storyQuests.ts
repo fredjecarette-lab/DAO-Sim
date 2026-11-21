@@ -45,12 +45,18 @@ export const DISPATCH_TEMPLATES: DispatchTemplate[] = [
     category: "companion",
     speakerId: "linyue",
     condition: (s) => hasRecruited(s, "linyue"),
-    text: () =>
+    text: (s) =>
       `Rain drums on the eaves of your cave abode. Lin Yue waits beneath them with a covered tureen, her hems soaked to the ankle.
 
 “You missed the evening meal again.” She lifts the lid; lotus root and ginger. “My brother used to forget to eat whenever he was sulking at the sky. I suppose all great men are alike.”
 
-To your Fate Sight her thread is a soft red, and near its end sits a small black knot you have not yet told her about.`,
+${
+  s.storyFlags.includes("bond_linyue_complete")
+    ? "To your Fate Sight her thread is a warm, unbroken red. The black knot is gone, and she still brings soup."
+    : s.storyFlags.includes("linyue_told_thread")
+      ? "To your Fate Sight her thread is a soft red, and near its end sits the small black knot you told her about. She knows it is there. She brings soup anyway."
+      : "To your Fate Sight her thread is a soft red, and near its end sits a small black knot you have not yet told her about."
+}`,
     choices: [
       {
         tag: "[Warmth] Bring her in out of the rain and share the broth",
@@ -178,7 +184,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `Shen Lian steps out of the Nine-Tripod Alchemy Hall with two jade cups, hairpins askew from the furnace heat.
 
-“Dual-Lotus cordial. The same recipe that got me thrown out of Cinnabar Valley.” She offers one cup and keeps the other. “The elders called it forbidden. They also bought it by the crate. Drink before it cools, my lord. I need a second opinion that isn't a coward.”`,
+“Dual-Lotus cordial. The same recipe that got me thrown out of the Sanctuary.” She offers one cup and keeps the other. “The elders called it forbidden. They also bought it by the crate. Drink before it cools, my lord. I need a second opinion that isn't a coward.”`,
     choices: [
       {
         tag: "[Intimate] Drink from her cup instead of your own",
@@ -187,7 +193,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
         d: 5,
         qi: 68,
         stones: 25,
-        msg: "She arched one brow, then laughed low. The furnace embers were long dim before either of you left (+68 Qi).",
+        msg: "She arched one brow, laughed low, and drank from yours in turn. “Bold, my lord. Ask me again when you mean it.” (+68 Qi)",
       },
       {
         tag: "[Immortal] Circulate it slowly through both your meridians, safely",
@@ -240,7 +246,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
         qi: 40,
         stones: 55,
         infamy: 4,
-        msg: "Flushed and furious, she demanded a rematch after dinner. You suspect she will lose on purpose to get it.",
+        msg: "Flushed and furious, she demanded a rematch after dinner, and another at dawn. Ruoxi has never lost on purpose in her life; she means to make you regret not letting her win.",
       },
       {
         tag: "[Tactical] Drill vanguard counter-steps together until dark",
@@ -259,7 +265,8 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     subtitle: "Companion Encounter · Gu Qingcheng",
     category: "companion",
     speakerId: "qingcheng",
-    condition: (s) => hasRecruited(s, "qingcheng"),
+    // The ch4 auction: only while Fang Yi is still the Script's to settle.
+    condition: (s) => hasRecruited(s, "qingcheng") && !["fang_yi_released", "fang_yi_harvested", "fang_yi_exploited"].some((f) => s.storyFlags.includes(f)),
     text: () =>
       `Gu Qingcheng slides two black-gold auction passes across your desk.
 
@@ -794,7 +801,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
       );
       return `${other?.name ?? "One of your companions"} meets you beneath the plum-blossom arch with a jar of spiced peach wine and a carefully casual expression.
 
-"${fav?.name ?? "Your favourite"} has a hairpin now, I hear." She uncorks the jar. "I don't want a hairpin. I want an evening."`;
+“${fav?.name ?? "Your favourite"} has a hairpin now, I hear.” She uncorks the jar. “I don't want a hairpin. I want an evening.”`;
     },
     choices: [
       {
@@ -888,7 +895,7 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
         d: 7,
         qi: 125,
         stones: 55,
-        msg: "Steam, low laughter, and a lamp that went out early (+125 Qi).",
+        msg: "Steam, low laughter, and her hand on your wrist when you rose to leave. “Not tonight, my lord. I want you to wonder.” (+125 Qi)",
       },
       {
         tag: "[Refined] Listen to her zither by the warm pool and circulate Qi together",
@@ -1017,7 +1024,7 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
         d: 7,
         qi: 115,
         stones: 110,
-        msg: "The abacus slid off the desk. Neither of you picked it up for some time (+115 Qi, +110 Stones).",
+        msg: "The abacus slid off the desk. She caught your collar, leaned in until you could count her lashes, then laughed and picked it up herself. “Reward deferred, Sovereign. With interest.” (+115 Qi, +110 Stones)",
       },
       {
         tag: "[Sovereign] Reinvest half into the Spirit Vein and reward her with a jade seal",
@@ -1095,7 +1102,7 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
       const maiden = s.companions.find((c) => c.staysInDomain && c.recruited);
       return `A gilded palanquin arrives from ${maiden?.name ?? "one of your allied domain rulers"}, bearing tribute chests and a jade voice-slip that plays only against your ear.
 
-"My domain is quiet. The Script has stopped sending heroes to my door since you came." A pause, and a softer voice. "It is strange how quiet a throne can be."`;
+“My domain is quiet. The Script has stopped sending heroes to my door since you came.” A pause, and a softer voice. “It is strange how quiet a throne can be.”`;
     },
     choices: [
       {
@@ -2001,7 +2008,8 @@ The brush hesitates. It has been hesitating for some time now.`,
     subtitle: "Pavilion Secret · Liu Qing & Ming Yue",
     category: "companion",
     speakerId: "liuqing",
-    condition: (s) => hasRecruited(s, "liuqing") && hasRecruited(s, "mingyue"),
+    // Bible §7: their scenes together wait for Ming Yue's bond story to reunite them.
+    condition: (s) => hasRecruited(s, "liuqing") && hasRecruited(s, "mingyue") && s.storyFlags.includes("bond_mingyue_complete"),
     text: () =>
       `Late at night you pass the music room and see Liu Qing and Ming Yue on the window bench, foreheads together, her hand over the other's on the pipa's neck.
 
@@ -2089,7 +2097,7 @@ Liu Qing sees you first and does not let go. “Eighteen years we've called each
     text: () =>
       `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been duelling since dawn and have agreed on nothing except that the other is cheating.
 
-“My cousin Haoran says it's my destiny to be the best sabre in the north,” Qin Shuang pants. “Your cousin,” Ruoxi answers, “says a lot of things.”`,
+“Haoran used to say I'd be the second-best sabre in the north,” Qin Shuang pants. “After him. Destiny.” “Your cousin,” Ruoxi answers, “said a lot of things.”`,
     choices: [
       {
         tag: "[Immortal] Referee fairly and point out each of their openings",
@@ -2185,7 +2193,7 @@ Liu Qing sees you first and does not let go. “Eighteen years we've called each
         qi: 180,
         stones: 90,
         fame: 8,
-        msg: "Qing Mo put down her brush. 'Then I will remember you,' she said, 'the old way.' (+180 Qi)",
+        msg: "Qing Mo put down her brush. “Then I will remember you,” she said, “the old way.” (+180 Qi)",
       },
       {
         tag: "[Fated Villain] Suggest she write you into someone else's story instead",
@@ -2483,8 +2491,8 @@ export function getCompanionBondQuest(
       chapterTheme: "arrival",
       storyPrompt: `${companion.name} (${companion.title}) has only recently settled into Cloudpeak's recovering quarters. Prepare ${isMale ? "his" : "her"} residence with 50 Spirit Stones and 2 Spirit Grass so ${isMale ? "he" : "she"} knows your sect honours its own.`,
       completionReply: isMale
-        ? `*${companion.name} surveys the repaired timber and fresh spirit mats with a slow nod.* "Most patriarchs treat newcomers like expendable pawns. You actually care how your vanguard lives, Brother."`
-        : `*${companion.name} runs her fingers along the freshly swept lattice window, a soft warmth softening her gaze.* *${quirk}* "I expected a cold, crumbling ruin when I arrived... Thank you for making a place for me beside you, Sovereign."`,
+        ? `*${companion.name} surveys the repaired timber and fresh spirit mats with a slow nod.* “Most patriarchs treat newcomers like expendable pawns. You actually care how your vanguard lives, Brother.”`
+        : `*${companion.name} runs her fingers along the freshly swept lattice window, a soft warmth softening her gaze.* *${quirk}* “I expected a cold, crumbling ruin when I arrived... Thank you for making a place for me beside you, Sovereign.”`,
       innerThought: isMale
         ? "This Sovereign leads with action, not empty bragging."
         : "Perhaps coming to Cloudpeak was the luckiest turn of my fate.",
@@ -2504,8 +2512,8 @@ export function getCompanionBondQuest(
       chapterTheme: "duty",
       storyPrompt: `As ${companion.sectRole}, ${companion.name} is working late to restore the ${assignedHallName}. Deliver 1 Spirit Qi Pill and 75 Spirit Stones to support ${isMale ? "his" : "her"} hall duties and prove your trust.`,
       completionReply: isMale
-        ? `*${companion.name} catches the elixir vial and grins.* "With your backing, the ${assignedHallName} is running twice as fast. Say the word and I'll push our output even higher!"`
-        : `*${companion.name} accepts the warm elixir as lantern light flickers across the ${assignedHallName}.* *${quirk}* "Working under your banner doesn't feel like a chore when you come check on me yourself..."`,
+        ? `*${companion.name} catches the elixir vial and grins.* “With your backing, the ${assignedHallName} is running twice as fast. Say the word and I'll push our output even higher!”`
+        : `*${companion.name} accepts the warm elixir as lantern light flickers across the ${assignedHallName}.* *${quirk}* “Working under your banner doesn't feel like a chore when you come check on me yourself...”`,
       innerThought: isMale
         ? "Serving a leader who notices hard work makes every drop of sweat worthwhile."
         : "Whenever he visits my hall, my heart beats faster than my Qi.",
@@ -2525,8 +2533,8 @@ export function getCompanionBondQuest(
       chapterTheme: "courtyard",
       storyPrompt: `Living inside the sect means navigating other strong personalities: ${companion.name} enjoys sharing ${fav} with ${allyName}, but bristles at ${rivalName} and ${peeve}. Bring 1 Jade Lotus and 95 Spirit Stones to host a private reconciliation tea.`,
       completionReply: isMale
-        ? `*${companion.name} laughs after clearing the air.* "You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!"`
-        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper any more—so long as you keep saving your warmest smile for me."`,
+        ? `*${companion.name} laughs after clearing the air.* “You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!”`
+        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* “I don't mind ${rivalName}'s temper any more—so long as you keep saving your warmest smile for me.”`,
       innerThought: isMale
         ? "He commands both strength and wisdom."
         : "I'm not just a guest in his sect any more; I want to be the one closest to him.",
@@ -2546,8 +2554,8 @@ export function getCompanionBondQuest(
       chapterTheme: "crisis",
       storyPrompt: `Old troubles from ${companion.name}'s past (${companion.backstory ? companion.backstory.slice(0, 90) + "..." : companion.bio.slice(0, 90) + "..."}) resurface at the mountain gate. Stand with ${isMale ? "him" : "her"} at 300+ Party Power and provide 125 Spirit Stones to settle the score permanently.`,
       completionReply: isMale
-        ? `*${companion.name} sheathes his weapon as the last remnants of his old grievance scatter into the mountain mist.* "For years I carried that weight alone. Today, you helped me bury it for good, Brother!"`
-        : `*${companion.name} steps straight into your embrace, hiding her flushed face against your collar as the crisis passes.* *${quirk}* "No one has ever protected me like that without demanding a price... My heart is yours, Sovereign."`,
+        ? `*${companion.name} sheathes his weapon as the last remnants of his old grievance scatter into the mountain mist.* “For years I carried that weight alone. Today, you helped me bury it for good, Brother!”`
+        : `*${companion.name} steps straight into your embrace, hiding her flushed face against your collar as the crisis passes.* *${quirk}* “No one has ever protected me like that without demanding a price... My heart is yours, Sovereign.”`,
       innerThought: isMale
         ? "My past is dead; my future belongs to Cloudpeak's Sovereign."
         : "Every wall around my heart just crumbled completely.",
@@ -2572,8 +2580,8 @@ export function getCompanionBondQuest(
         ? `At 74+ Brotherhood and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to toast ${companion.name}'s unbreakable place at the summit of your restored sect.`
         : `At 74+ Affection and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to seal an intimate, lifelong vow with ${companion.name} in the Crimson-Jade Pavilion.`,
       completionReply: isMale
-        ? `*${companion.name} drains the crimson spirit wine and clasps your forearm with fierce pride.* "Let the Nine Heavens send whatever tribulations they dare—we'll break them together!"`
-        : `*${companion.name} tilts her chin up for a slow, breathless kiss beneath the crimson silk lanterns.* *${quirk}* "You rebuilt this sect from ruins, and you rebuilt my life along with it. Keep me beside you forever, my Lord."`,
+        ? `*${companion.name} drains the crimson spirit wine and clasps your forearm with fierce pride.* “Let the Nine Heavens send whatever tribulations they dare—we'll break them together!”`
+        : `*${companion.name} tilts her chin up for a slow, breathless kiss beneath the crimson silk lanterns.* *${quirk}* “You rebuilt this sect from ruins, and you rebuilt my life along with it. Keep me beside you forever, my Lord.”`,
       innerThought: isMale
         ? "One banner, one brotherhood, for ten thousand years."
         : "Nothing in the three thousand worlds could part me from him now.",

@@ -1768,102 +1768,102 @@ const TEA_ARRIVES = [
 ];
 /** Templated lines of the generic pulse events: several per line, picked per pair. */
 const HAIRPIN_ENVY = [
-  (n: string) => `"The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand—until I saw how tirelessly you help him restore Cloudpeak."`,
-  (n: string) => `"Your hairpin is crooked, Sister ${n}. Let me fix it. I'd hate the Sovereign to think his favourite can't dress herself."`,
-  (n: string) => `"I came to quarrel with you over that hairpin, Sister ${n}, and you poured me tea first. That's cheating."`,
-  (n: string) => `"Sister ${n}, I watched you sit up with the sect ledgers all night so he could sleep. I've stopped envying you. Mostly."`,
-  (n: string) => `"The hairpin suits you, ${n}. I'd say so to his face, if he ever stopped looking at you long enough to hear me."`,
+  (n: string) => `“The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand—until I saw how tirelessly you help him restore Cloudpeak.”`,
+  (n: string) => `“Your hairpin is crooked, Sister ${n}. Let me fix it. I'd hate the Sovereign to think his favourite can't dress herself.”`,
+  (n: string) => `“I came to quarrel with you over that hairpin, Sister ${n}, and you poured me tea first. That's cheating.”`,
+  (n: string) => `“Sister ${n}, I watched you sit up with the sect ledgers all night so he could sleep. I've stopped envying you. Mostly.”`,
+  (n: string) => `“The hairpin suits you, ${n}. I'd say so to his face, if he ever stopped looking at you long enough to hear me.”`,
 ];
 const HEART_VAST = [
-  (n: string) => `"You know his heart is vast enough for both of us, ${n}. Come—help me steep his tea. When he finishes meditating, neither of us is letting him sleep early."`,
-  (n: string) => `"There's room at his table for both of us, ${n}. Sit. If we're going to compete, we'll do it over decent tea."`,
-  (n: string) => `"Envy me if you like, ${n}. Then help me. He hasn't slept properly since the east hall went up."`,
-  (n: string) => `"He never once asked me to be the only one, ${n}. Come. Two pots are better than one."`,
-  (n: string) => `"Keep your envy, ${n}, and bring your best tea. We'll see which of us he thanks first."`,
+  (n: string) => `“You know his heart is vast enough for both of us, ${n}. Come—help me steep his tea. When he finishes meditating, neither of us is letting him sleep early.”`,
+  (n: string) => `“There's room at his table for both of us, ${n}. Sit. If we're going to compete, we'll do it over decent tea.”`,
+  (n: string) => `“Envy me if you like, ${n}. Then help me. He hasn't slept properly since the east hall went up.”`,
+  (n: string) => `“He never once asked me to be the only one, ${n}. Come. Two pots are better than one.”`,
+  (n: string) => `“Keep your envy, ${n}, and bring your best tea. We'll see which of us he thanks first.”`,
 ];
 const SILK_TEASE = [
-  (n: string) => `"Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit."`,
-  (n: string) => `"More silk, Sister ${n}? Careful. A favourite who wins everything gets very dull to watch."`,
-  (n: string) => `"Enjoy the Cloud-Silk, ${n}. I've taken the evening he was going to spend admiring it."`,
-  (n: string) => `"Cloud-Silk again, ${n}. I'll have to think of something he can't buy. Like my company."`,
-  (n: string) => `"That bolt of silk is lovely, Sister ${n}. I'm told he chose it himself. I'm told he asked me what colour."`,
+  (n: string) => `“Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit.”`,
+  (n: string) => `“More silk, Sister ${n}? Careful. A favourite who wins everything gets very dull to watch.”`,
+  (n: string) => `“Enjoy the Cloud-Silk, ${n}. I've taken the evening he was going to spend admiring it.”`,
+  (n: string) => `“Cloud-Silk again, ${n}. I'll have to think of something he can't buy. Like my company.”`,
+  (n: string) => `“That bolt of silk is lovely, Sister ${n}. I'm told he chose it himself. I'm told he asked me what colour.”`,
 ];
 const HAIRPIN_BOAST = [
-  (n: string) => `"He placed this Golden Lotus Hairpin in my hair with his own hands, ${n}. If you want a taste of his favour tonight, you'll have to impress us both."`,
-  (n: string) => `"He tied this ribbon himself, ${n}, and badly. I'm never letting anyone retie it."`,
-  (n: string) => `"Impress me, ${n}. He's been easy to impress lately. I haven't."`,
-  (n: string) => `"Favour isn't kept by the jewellery, ${n}. It's kept by being there when he comes back tired."`,
-  (n: string) => `"Try, by all means, ${n}. I'll even tell you which tea he likes. I'm that sure of myself."`,
+  (n: string) => `“He placed this Golden Lotus Hairpin in my hair with his own hands, ${n}. If you want a taste of his favour tonight, you'll have to impress us both.”`,
+  (n: string) => `“He tied this ribbon himself, ${n}, and badly. I'm never letting anyone retie it.”`,
+  (n: string) => `“Impress me, ${n}. He's been easy to impress lately. I haven't.”`,
+  (n: string) => `“Favour isn't kept by the jewellery, ${n}. It's kept by being there when he comes back tired.”`,
+  (n: string) => `“Try, by all means, ${n}. I'll even tell you which tea he likes. I'm that sure of myself.”`,
 ];
 const WARM_HANDS = [
-  (n: string) => `"Have you noticed how warm his hands are when he checks our meridians after dusk, ${n}? I can never keep my pulse steady around him."`,
-  (n: string) => `"Have you noticed how he hums when he thinks nobody's listening, ${n}? Off-key. I find it unbearable. I find it lovely."`,
-  (n: string) => `"${n}, when he looks at you during council, do you lose your place too? Tell me it's not only me."`,
-  (n: string) => `"Has he ever walked you back to your door, ${n}? He waits until the lamp is lit. Every time."`,
-  (n: string) => `"He remembered the name of my old teacher, ${n}. I said it once, months ago. I can't stop thinking about it."`,
+  (n: string) => `“Have you noticed how warm his hands are when he checks our meridians after dusk, ${n}? I can never keep my pulse steady around him.”`,
+  (n: string) => `“Have you noticed how he hums when he thinks nobody's listening, ${n}? Off-key. I find it unbearable. I find it lovely.”`,
+  (n: string) => `“${n}, when he looks at you during council, do you lose your place too? Tell me it's not only me.”`,
+  (n: string) => `“Has he ever walked you back to your door, ${n}? He waits until the lamp is lit. Every time.”`,
+  (n: string) => `“He remembered the name of my old teacher, ${n}. I said it once, months ago. I can't stop thinking about it.”`,
 ];
 const ORNAMENT_ASK = [
-  (n: string) => `"Tell me honestly, ${n}... A man with such terrifying cultivation and ambition—does he truly treasure the women in his inner court, or are we merely ornaments to his throne?"`,
-  (n: string) => `"Be honest, ${n}. When a man that powerful smiles at you, how do you know it isn't strategy?"`,
-  (n: string) => `"${n}, you trust him. I can see it. What did it take? I'd like to know the price before I pay it."`,
-  (n: string) => `"Tell me, ${n}, have you ever seen him angry? Truly angry? I'd like to know what I'm sharing a mountain with."`,
-  (n: string) => `"${n}. You've been here longer. Does he keep his promises, or only the ones that suit him?"`,
+  (n: string) => `“Tell me honestly, ${n}... A man with such terrifying cultivation and ambition—does he truly treasure the women in his inner court, or are we merely ornaments to his throne?”`,
+  (n: string) => `“Be honest, ${n}. When a man that powerful smiles at you, how do you know it isn't strategy?”`,
+  (n: string) => `“${n}, you trust him. I can see it. What did it take? I'd like to know the price before I pay it.”`,
+  (n: string) => `“Tell me, ${n}, have you ever seen him angry? Truly angry? I'd like to know what I'm sharing a mountain with.”`,
+  (n: string) => `“${n}. You've been here longer. Does he keep his promises, or only the ones that suit him?”`,
 ];
 const CHARM_ASK = [
-  (n: string) => `"Don't think I haven't noticed, ${n}! Every time the Sovereign walks past the courtyard, his eyes linger on you first. What secret charm are you using on him?"`,
-  (n: string) => `"${n}! He laughed at your joke at supper. He never laughs at mine. What's your secret?"`,
-  (n: string) => `"Don't pretend, ${n}. He saved you the seat beside him again. Tell me how."`,
-  (n: string) => `"${n}, you've been humming all morning. Does he have anything to do with that?"`,
-  (n: string) => `"Every time you walk into the hall, ${n}, he stops reading. Every time. Explain yourself."`,
+  (n: string) => `“Don't think I haven't noticed, ${n}! Every time the Sovereign walks past the courtyard, his eyes linger on you first. What secret charm are you using on him?”`,
+  (n: string) => `“${n}! He laughed at your joke at supper. He never laughs at mine. What's your secret?”`,
+  (n: string) => `“Don't pretend, ${n}. He saved you the seat beside him again. Tell me how.”`,
+  (n: string) => `“${n}, you've been humming all morning. Does he have anything to do with that?”`,
+  (n: string) => `“Every time you walk into the hall, ${n}, he stops reading. Every time. Explain yourself.”`,
 ];
 const TERRACE_ASK = [
-  (n: string) => `"Be honest with me, ${n}—since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?"`,
-  (n: string) => `"Confess it, ${n}: you walked the long way past the new hall this morning, didn't you? Because he was on the scaffold."`,
-  (n: string) => `"${n}, do you ever stand on the old gate at dusk and think about how this place was ash when he came?"`,
-  (n: string) => `"Tell the truth, ${n}. When he carried that beam up the stair himself, did you stop breathing too?"`,
-  (n: string) => `"Be honest, ${n}: you've started keeping a list of the halls he's raised. I've seen your notebook."`,
+  (n: string) => `“Be honest with me, ${n}—since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?”`,
+  (n: string) => `“Confess it, ${n}: you walked the long way past the new hall this morning, didn't you? Because he was on the scaffold.”`,
+  (n: string) => `“${n}, do you ever stand on the old gate at dusk and think about how this place was ash when he came?”`,
+  (n: string) => `“Tell the truth, ${n}. When he carried that beam up the stair himself, did you stop breathing too?”`,
+  (n: string) => `“Be honest, ${n}: you've started keeping a list of the halls he's raised. I've seen your notebook.”`,
 ];
 const ORCHID_PIN = [
-  (n: string) => `"Hold still, ${n}—let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts."`,
-  (n: string) => `"Sit still, ${n}, I'm nearly done with your hair. When he walks in tonight I want to watch him forget his own name."`,
-  (n: string) => `"Turn your head, ${n}. There. If he says one sensible word tonight, I've failed you."`,
-  (n: string) => `"Let me lend you my earrings, ${n}. He noticed them on me. He'll notice them twice on you."`,
-  (n: string) => `"Hold the mirror, ${n}. Tonight we're going to make the Sovereign of Cloudpeak stammer."`,
+  (n: string) => `“Hold still, ${n}—let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts.”`,
+  (n: string) => `“Sit still, ${n}, I'm nearly done with your hair. When he walks in tonight I want to watch him forget his own name.”`,
+  (n: string) => `“Turn your head, ${n}. There. If he says one sensible word tonight, I've failed you.”`,
+  (n: string) => `“Let me lend you my earrings, ${n}. He noticed them on me. He'll notice them twice on you.”`,
+  (n: string) => `“Hold the mirror, ${n}. Tonight we're going to make the Sovereign of Cloudpeak stammer.”`,
 ];
 const CUSHIONS_TOO = [
-  (n: string) => `"Only if you stay beside me on the silk cushions too, Sister ${n}. Serving him together feels ten times sweeter than waiting alone."`,
-  (n: string) => `"Only if you sit beside me when he comes, ${n}. I'm braver with company."`,
-  (n: string) => `"And then you'll let me return the favour, ${n}. It's only fair if we both ruin his evening."`,
-  (n: string) => `"Stay, ${n}. Waiting is easier with two of us, and so is being looked at."`,
-  (n: string) => `"Fine, ${n}, but if he stammers, I'm claiming half the credit."`,
+  (n: string) => `“Only if you stay beside me on the silk cushions too, Sister ${n}. Serving him together feels ten times sweeter than waiting alone.”`,
+  (n: string) => `“Only if you sit beside me when he comes, ${n}. I'm braver with company.”`,
+  (n: string) => `“And then you'll let me return the favour, ${n}. It's only fair if we both ruin his evening.”`,
+  (n: string) => `“Stay, ${n}. Waiting is easier with two of us, and so is being looked at.”`,
+  (n: string) => `“Fine, ${n}, but if he stammers, I'm claiming half the credit.”`,
 ];
 const STOVE_CLAIM = [
-  (n: string) => `"Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday—tonight's tea is mine to pour."`,
-  (n: string) => `"Out of my kitchen, ${n}. You had him all yesterday afternoon. Tonight's pot is mine."`,
-  (n: string) => `"Hand me the kettle, ${n}. You poured last time and he's still talking about it. My turn to be talked about."`,
-  (n: string) => `"That's my tea caddy, ${n}, and that's my evening. You'll have to fight me for both."`,
-  (n: string) => `"${n}, move. I've been planning tonight's tea for a week."`,
+  (n: string) => `“Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday—tonight's tea is mine to pour.”`,
+  (n: string) => `“Out of my kitchen, ${n}. You had him all yesterday afternoon. Tonight's pot is mine.”`,
+  (n: string) => `“Hand me the kettle, ${n}. You poured last time and he's still talking about it. My turn to be talked about.”`,
+  (n: string) => `“That's my tea caddy, ${n}, and that's my evening. You'll have to fight me for both.”`,
+  (n: string) => `“${n}, move. I've been planning tonight's tea for a week.”`,
 ];
 const STOVE_FIGHT = [
-  (n: string) => `"If you think I'm surrendering a single evening with him without a fight, ${n}, you underestimate how fiercely I guard what's mine."`,
-  (n: string) => `"Fight you for it, ${n}? Gladly. Loser carries the tray and pretends she wanted to."`,
-  (n: string) => `"Plan all you like, ${n}. I've been planning since the moon was full."`,
-  (n: string) => `"Then we'll both pour, ${n}, and let him choose. I'm not afraid of a fair contest."`,
-  (n: string) => `"Take the kettle, ${n}. I'll take the seat beside him. We'll see which matters more."`,
+  (n: string) => `“If you think I'm surrendering a single evening with him without a fight, ${n}, you underestimate how fiercely I guard what's mine.”`,
+  (n: string) => `“Fight you for it, ${n}? Gladly. Loser carries the tray and pretends she wanted to.”`,
+  (n: string) => `“Plan all you like, ${n}. I've been planning since the moon was full.”`,
+  (n: string) => `“Then we'll both pour, ${n}, and let him choose. I'm not afraid of a fair contest.”`,
+  (n: string) => `“Take the kettle, ${n}. I'll take the seat beside him. We'll see which matters more.”`,
 ];
 const FOOTWORK_ASK = [
-  (n: string) => `"Show me the footwork the Sovereign taught you, ${n}! If we're to guard Cloudpeak's vanguard, our strikes must be sharper than lightning!"`,
-  (n: string) => `"Spar with me, ${n}! He fixed my stance this morning and I want to see if it holds."`,
-  (n: string) => `"${n}, show me that turn he taught you. Slowly, then fast. I'm going to steal it."`,
-  (n: string) => `"Again, ${n}! If the Script sends anything up this mountain, I want us both ready for it."`,
-  (n: string) => `"${n}, he says your footwork is better than mine. I refuse to accept that until you prove it."`,
+  (n: string) => `“Show me the footwork the Sovereign taught you, ${n}! If we're to guard Cloudpeak's vanguard, our strikes must be sharper than lightning!”`,
+  (n: string) => `“Spar with me, ${n}! He fixed my stance this morning and I want to see if it holds.”`,
+  (n: string) => `“${n}, show me that turn he taught you. Slowly, then fast. I'm going to steal it.”`,
+  (n: string) => `“Again, ${n}! If the Script sends anything up this mountain, I want us both ready for it.”`,
+  (n: string) => `“${n}, he says your footwork is better than mine. I refuse to accept that until you prove it.”`,
 ];
 const ARRAYS_BRIGHTER = [
-  (n: string) => `"The ancient arrays of Cloudpeak feel brighter every day under his hand, ${n}."`,
-  (n: string) => `"Can you feel the vein waking up under the terrace, ${n}? It hums when he walks over it."`,
-  (n: string) => `"The old wards are singing again, ${n}. I heard them last night for the first time."`,
-  (n: string) => `"Cloudpeak smells different this spring, ${n}. Like a place someone means to stay in."`,
-  (n: string) => `"Every week another hall opens, ${n}. I keep forgetting this mountain was ash."`,
+  (n: string) => `“The ancient arrays of Cloudpeak feel brighter every day under his hand, ${n}.”`,
+  (n: string) => `“Can you feel the vein waking up under the terrace, ${n}? It hums when he walks over it.”`,
+  (n: string) => `“The old wards are singing again, ${n}. I heard them last night for the first time.”`,
+  (n: string) => `“Cloudpeak smells different this spring, ${n}. Like a place someone means to stay in.”`,
+  (n: string) => `“Every week another hall opens, ${n}. I keep forgetting this mountain was ash.”`,
 ];
 function pairHash(a: string, b: string): number {
   let h = 0;
@@ -2914,12 +2914,12 @@ export function getCompanionRecruitSteps(
       desc: `${c.name} (${c.title}) has heard rumours of your rising sect and seeks an audience beneath the gate lanterns.`,
       dialogueLine:
         c.gender === "male"
-          ? `Stepping forward with a firm salute: "Your blade reputation precedes you, ${c.name}. Tell me what oath you seek inside my sect."`
-          : `Welcoming ${c.name} into the courtyard: "You travelled far from your province. Speak plainly—what draws you to my Mountain Gate?"`,
+          ? `Stepping forward with a firm salute: “Your blade reputation precedes you, ${c.name}. Tell me what oath you seek inside my sect.”`
+          : `Welcoming ${c.name} into the courtyard: “You travelled far from your province. Speak plainly—what draws you to my Mountain Gate?”`,
       replyLine:
         c.gender === "male"
-          ? `*${c.name} returns a sharp martial fist-salute.* "I'm tired of serving spineless elders. Show me a Sovereign with real ambition, and my ${c.signatureSkill} is yours."`
-          : `*${c.name} studies you through lowered lashes with an intrigued smile.* "Every province whispers your name lately. Let's see if you're truly worthy of my ${c.signatureSkill}."`,
+          ? `*${c.name} returns a sharp martial fist-salute.* “I'm tired of serving spineless elders. Show me a Sovereign with real ambition, and my ${c.signatureSkill} is yours.”`
+          : `*${c.name} studies you through lowered lashes with an intrigued smile.* “Every province whispers your name lately. Let's see if you're truly worthy of my ${c.signatureSkill}.”`,
       innerThought: c.bio,
     },
     {
@@ -2934,8 +2934,8 @@ export function getCompanionRecruitSteps(
           : `“Accept this jade sect token and courtyard keys. Stand beside me, and the Nine Provinces will remember our name.”`,
       replyLine:
         c.gender === "male"
-          ? `*${c.name} claps your shoulder firmly.* "Say no more—wherever your banner points, I'll clear the vanguard!"`
-          : `*${c.name} tucks the jade token gently into her sleeve.* "A wise invitation. You won't regret keeping me close~"`,
+          ? `*${c.name} claps your shoulder firmly.* “Say no more—wherever your banner points, I'll clear the vanguard!”`
+          : `*${c.name} tucks the jade token gently into her sleeve.* “A wise invitation. You won't regret keeping me close~”`,
       innerThought: `${c.name} has formally joined Cloudpeak Sect and can now join raids or training expeditions.`,
     },
   ];

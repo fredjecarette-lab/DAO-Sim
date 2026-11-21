@@ -139,7 +139,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch1_b5",
         title: "The Woman Who Came to Watch",
         narrator:
-          "A red parasol arrives at your broken gate the next morning. Ye Wan'er of the Crimson Moon folds it, studies your borrowed face, and laughs. 'The valley calls you a gentle young master. I have killed gentle young masters. You are not one.' Her thread is grey and perfectly calm — no Script binds her — and she has come for the best seat in the house. Talk with your people; learn who believes the mask, and who likes what is under it.",
+          "A red parasol arrives at your broken gate the next morning. Ye Wan'er of the Crimson Moon folds it, studies your borrowed face, and laughs. “The valley calls you a gentle young master. I have killed gentle young masters. You are not one.” Her thread is grey and perfectly calm — no Script binds her — and she has come for the best seat in the house. Talk with your people; learn who believes the mask, and who likes what is under it.",
         objectiveLabel: "Hold 2 conversations with companions",
         objectiveType: "chats",
         target: 2,
@@ -151,7 +151,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch1_b6",
         title: "First Breath of Qi",
         narrator:
-          "The vein answers you at last. Qi pours through your new meridians in a cold, bright flood, and the mortal shell cracks like an eggshell. Far away in Azure Mist, a ring on a young man's finger grows warm, and an old voice inside it mutters, 'Something has come back that should not have.' Your black thread does not fade. But now it hums, like a blade that has found its scabbard.",
+          "The vein answers you at last. Qi pours through your new meridians in a cold, bright flood, and the mortal shell cracks like an eggshell. Far away in Azure Mist, a ring on a young man's finger grows warm, and an old voice inside it mutters, “Something has come back that should not have.” Your black thread does not fade. But now it hums, like a blade that has found its scabbard.",
         objectiveLabel: "Break through to Qi Condensation I",
         objectiveType: "realm",
         target: 1,
@@ -258,7 +258,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch2_b5",
         title: "Elder Mo Wakes",
         narrator:
-          "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. 'Mo Xuanye,' he whispers. 'I watched them burn your mountain. You were erased.' Then the Script turns a page: the old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
+          "That night the ring speaks without its host. Elder Mo rises out of it, an old cultivator made of smoke, and stares at you for a long time. “Mo Xuanye,” he whispers. “I watched them burn your mountain. You were erased.” Then the Script turns a page: the old soul seizes Lin Feng's body, and Lin Yue's thread goes black from end to end. The Correction has decided she dies tonight, by her own brother's hand, so that his grief will make him a hero. Stand beside her.",
         objectiveLabel: "Reach 30 affection with Lin Yue and open 8 acupoints",
         objectiveType: "bond",
         targetId: "linyue",
@@ -329,7 +329,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b1",
         title: "Strays at the Gate",
         narrator:
-          "Word of the Azure Mist tournament travels faster than you do, and it brings strays. Bai Ruoxi, a Frostveil heiress sold out by her own elders, climbs your stair to duel the man who 'won by smiling', loses in three exchanges, and stays so she can lose again tomorrow. Shen Lian, an alchemist expelled from her sect for forbidden dual-qi elixirs, arrives with a cracked cauldron on her back and inspects your ruined Alchemy Hall like a debt collector. 'Show me you can do something useful with your hands,' she says. Give her a hall worth her temper.",
+          "Word of the Azure Mist tournament travels faster than you do, and it brings strays. Bai Ruoxi, a Frostveil heiress sold out by her own elders, climbs your stair to duel the man who 'won by smiling', loses in three exchanges, and stays so she can lose again tomorrow. Shen Lian, an alchemist expelled from her sect for forbidden dual-qi elixirs, arrives with a cracked cauldron on her back and inspects your ruined Alchemy Hall like a debt collector. “Show me you can do something useful with your hands,” she says. Give her a hall worth her temper.",
         objectiveLabel: "Build the Alchemy Hall and brew 3 pills",
         objectiveType: "brewed",
         target: 3,
@@ -355,7 +355,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b3",
         title: "A Knife in the Lantern Light",
         narrator:
-          "The assassin comes on the night of the lantern festival, exactly when the Script promised your death. Hua Qian of the Blood-Lotus slips through your window with a knife that has never missed, and finds the lamp lit, two cups poured, and you reading her contract. 'Your client pays in jade seals from above the clouds,' you observe. 'He doesn't expect you to come back.' Her thread is crimson and black at once — she is carrying your Correction like a parcel. The knife stays very still.",
+          "The assassin comes on the night of the lantern festival, exactly when the Script promised your death. Hua Qian of the Blood-Lotus slips through your window with a knife that has never missed, and finds the lamp lit, two cups poured, and you reading her contract. “Your client pays in jade seals from above the clouds,” you observe. “He doesn't expect you to come back.” Her thread is crimson and black at once — she is carrying your Correction like a parcel. The knife stays very still.",
         objectiveLabel: "Open 15 acupoints",
         objectiveType: "acupoints",
         target: 15,
@@ -399,7 +399,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b4",
         title: "The Demoness of the Hot Springs",
         narrator:
-          "Demoness Chi Lian has ruled the Crimson Lotus Gorge for nearly three hundred years, and she receives you in the steam of her own hot spring with a cup of wine and no intention of being tamed. 'A boy with peach blossoms in his hair is coming to save me from you,' she says. 'Heaven keeps sending me boys.' At night the old red scar across the sky — the Crimson Eclipse — glows above her valley, and she will not look at it. 'My grandmother put that there,' is all she will say. Settle the Gorge before Chu Tianming settles it for you.",
+          "Demoness Chi Lian has ruled the Crimson Lotus Gorge for nearly three hundred years, and she receives you in the steam of her own hot spring with a cup of wine and no intention of being tamed. “A boy with peach blossoms in his hair is coming to save me from you,” she says. “Heaven keeps sending me boys.” At night the old red scar across the sky — the Crimson Eclipse — glows above her valley, and she will not look at it. “My grandmother put that there,” is all she will say. Settle the Gorge before Chu Tianming settles it for you.",
         objectiveLabel: "Resolve 2 domains (Crimson Lotus Gorge)",
         objectiveType: "conquered",
         target: 2,
@@ -455,7 +455,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b6",
         title: "Foundation Under a Bleeding Moon",
         narrator:
-          "At the threshold of Foundation the Script pushes back in earnest for the first time. Your Heart Demon wears the shape of Cloudpeak burning, and of a young disciple holding the torch who says 'Forgive me, Master' in a voice you almost remember. You walk through the fire anyway. When you open your eyes, a fan-wielding scholar is sitting on your steps: Xie Wuyou, a disgraced minister who has followed your name across two provinces. 'Every hero they send you loses,' he says, bowing. 'I would like to serve whoever keeps winning.'",
+          "At the threshold of Foundation the Script pushes back in earnest for the first time. Your Heart Demon wears the shape of Cloudpeak burning, and of a young disciple holding the torch who says “Forgive me, Master” in a voice you almost remember. You walk through the fire anyway. When you open your eyes, a fan-wielding scholar is sitting on your steps: Xie Wuyou, a disgraced minister who has followed your name across two provinces. “Every hero they send you loses,” he says, bowing. “I would like to serve whoever keeps winning.”",
         objectiveLabel: "Break through to Foundation Establishment",
         objectiveType: "realm",
         target: 4,
@@ -492,7 +492,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch4_b2",
         title: "Ledgers in a Spymaster's Sleeve",
         narrator:
-          "A woman in plain grey is waiting in your guest room when you return, though no guard saw her enter. Gu Qingcheng was once chosen as a concubine for the Upper Court; she walked out of it instead, carrying its cipher ledgers in her sleeves. 'Every accident in the Nine Provinces has a line in here,' she says, opening one. 'Who paid, who died, which hero profited.' Your name is on the newest page in black ink, beside a seal you have seen before — on Hua Qian's contract. The payer is the Upper Tribunal, and the hand that signs is Patriarch Cang's.",
+          "A woman in plain grey is waiting in your guest room when you return, though no guard saw her enter. Gu Qingcheng was once chosen as a concubine for the Upper Court; she walked out of it instead, carrying its cipher ledgers in her sleeves. “Every accident in the Nine Provinces has a line in here,” she says, opening one. “Who paid, who died, which hero profited.” Your name is on the newest page in black ink, beside a seal you have seen before — on Hua Qian's contract. The payer is the Upper Tribunal, and the hand that signs is Patriarch Cang's.",
         objectiveLabel: "Build the Shadow Hall and recruit 4 companions",
         objectiveType: "recruited",
         target: 4,
@@ -605,7 +605,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch4_b6",
         title: "Ink from Above the Clouds",
         narrator:
-          "Gu Qingcheng spends three nights decoding the last ledger, then brings it to you without a word. Beside Patriarch Cang's seal, in the margin, someone has written in a second hand — small, neat, shaped like falling stars — not in the Tribunal's cipher but in the Script's own characters: 'This one is not where he was written.' Someone else reads the Script. Someone else annotates it. Above the clouds the Upper Tribunal is balancing its books, and your column is in deficit. Climb to the peak of Foundation; you will need it.",
+          "Gu Qingcheng spends three nights decoding the last ledger, then brings it to you without a word. Beside Patriarch Cang's seal, in the margin, someone has written in a second hand — small, neat, shaped like falling stars — not in the Tribunal's cipher but in the Script's own characters: “This one is not where he was written.” Someone else reads the Script. Someone else annotates it. Above the clouds the Upper Tribunal is balancing its books, and your column is in deficit. Climb to the peak of Foundation; you will need it.",
         objectiveLabel: "Reach Foundation Peak (Layer 9) and open 20 acupoints",
         objectiveType: "layer",
         target: 45,
@@ -644,7 +644,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch5_b2",
         title: "The Herb Spirit's Question",
         narrator:
-          "A barefoot girl with leaves in her hair is hiding in your herb terrace, chatting with your spirit grass. Yao Ling was a lingzhi for three hundred years before she became a person, and she ran from the Sanctuary because Mu Qingyang's cauldron dreams about her. 'It wants me as an ingredient,' she says brightly, as if discussing the weather. 'He doesn't know yet. Heaven's gifts are always hungry for someone.' Gu Wen, the Sanctuary's master physician, arrives an hour later to fetch her, listens, and quietly asks whether he may stay too.",
+          "A barefoot girl with leaves in her hair is hiding in your herb terrace, chatting with your spirit grass. Yao Ling was a lingzhi for three hundred years before she became a person, and she ran from the Sanctuary because Mu Qingyang's cauldron dreams about her. “It wants me as an ingredient,” she says brightly, as if discussing the weather. “He doesn't know yet. Heaven's gifts are always hungry for someone.” Gu Wen, the Sanctuary's master physician, arrives an hour later to fetch her, listens, and quietly asks whether he may stay too.",
         objectiveLabel: "Raise your life skills to a combined level 70",
         objectiveType: "life_total",
         target: 70,
@@ -784,7 +784,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch6_b1",
         title: "A Letter Written in Starlight",
         narrator:
-          "On the first night of your Golden Core a star falls into your courtyard and leaves a letter in the snow, written in the Script's own characters, in the same small star-shaped hand you saw in the Tribunal's ledger. 'Frostveil. The Snow Queen's wedding is written for the ninth snowfall. She has killed three men to avoid it. You are not the only reader.' The letter melts as you finish it. Bai Ruoxi, reading over your shoulder, goes pale: Frostveil is the home that sold her.",
+          "On the first night of your Golden Core a star falls into your courtyard and leaves a letter in the snow, written in the Script's own characters, in the same small star-shaped hand you saw in the Tribunal's ledger. “Frostveil. The Snow Queen's wedding is written for the ninth snowfall. She has killed three men to avoid it. You are not the only reader.” The letter melts as you finish it. Bai Ruoxi, reading over your shoulder, goes pale: Frostveil is the home that sold her.",
         objectiveLabel: "Reach Golden Core, Layer 3",
         objectiveType: "layer",
         target: 48,
@@ -853,7 +853,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch6_b4",
         title: "The Snow Queen",
         narrator:
-          "Queen Leng Shuang receives you in a throne room so cold your breath falls as small crystals. She took her crown by killing three treacherous uncles, and she has no intention of handing it to a husband Heaven picked from a list. 'Everyone tells me he is my destiny,' she says. 'I have outlived three people who told me what my destiny was.' War-Queen Feng Ling of the Ashen Wastes is massing on her southern border, hoping the wedding will distract her. Stand with Frostveil, on whatever terms you choose.",
+          "Queen Leng Shuang receives you in a throne room so cold your breath falls as small crystals. She took her crown by killing three treacherous uncles, and she has no intention of handing it to a husband Heaven picked from a list. “Everyone tells me he is my destiny,” she says. “I have outlived three people who told me what my destiny was.” War-Queen Feng Ling of the Ashen Wastes is massing on her southern border, hoping the wedding will distract her. Stand with Frostveil, on whatever terms you choose.",
         objectiveLabel: "Resolve 5 domains (Frostveil Shattered Star Domain)",
         objectiveType: "conquered",
         target: 5,
@@ -948,7 +948,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch7_b2",
         title: "Forge-Mistress of the Volcano",
         narrator:
-          "Yan Ming runs the last free forge in the Wastes, inside a volcano, and refuses to arm either side of a war she calls 'two boys shouting'. She changes her mind when you sketch, on the back of her own invoice, a blade that should not be possible, and ask how she would temper it. Her laugh is as loud as her bellows. 'Finally, a customer with taste,' she says, and moves into your Artifact Forge the same week, bringing her own anvil and a great many opinions about your furnace.",
+          "Yan Ming runs the last free forge in the Wastes, inside a volcano, and refuses to arm either side of a war she calls 'two boys shouting'. She changes her mind when you sketch, on the back of her own invoice, a blade that should not be possible, and ask how she would temper it. Her laugh is as loud as her bellows. “Finally, a customer with taste,” she says, and moves into your Artifact Forge the same week, bringing her own anvil and a great many opinions about your furnace.",
         objectiveLabel: "Artifact Forge Lv.4 and forge 12 artifacts in total",
         objectiveType: "forged",
         target: 12,
@@ -975,7 +975,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch7_b4",
         title: "The Dugu Blood Trial",
         narrator:
-          "Dugu Xue is the only survivor of the Dugu clan's blood trial, where a hundred cousins fought until one remained, and the Script has written her as Duan Lie's sword-wife. She has other plans. She walks into your camp at midnight with her sword drawn and announces that she will follow no one she has not failed to kill. 'He is strong,' she says of the war-god. 'You are something else. I want to know what.' Her thread is red, but it is not tied to him; it is tied to her own blade.",
+          "Dugu Xue is the only survivor of the Dugu clan's blood trial, where a hundred cousins fought until one remained, and the Script has written her as Duan Lie's sword-wife. She has other plans. She walks into your camp at midnight with her sword drawn and announces that she will follow no one she has not failed to kill. “He is strong,” she says of the war-god. “You are something else. I want to know what.” Her thread is red, but it is not tied to him; it is tied to her own blade.",
         objectiveLabel: "Open 36 acupoints",
         objectiveType: "acupoints",
         target: 36,
@@ -991,7 +991,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 14,
             setFlag: "dugu_xue_tempered",
             outcomeText:
-              "You fight until dawn and never once strike to kill. She is furious, then curious, then — at sunrise — quiet. 'Again tomorrow,' she says, which from her is a vow.",
+              "You fight until dawn and never once strike to kill. She is furious, then curious, then — at sunrise — quiet. “Again tomorrow,” she says, which from her is a vow.",
           },
           {
             label: "[Heavenly Demon] Fight to the edge of death, hers and yours",
@@ -1063,7 +1063,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch7_b6",
         title: "An Invitation in Black Lacquer",
         narrator:
-          "Your soul transforms in the ash of the battlefield, and in the heat of it another memory surfaces: the young disciple with the torch, ten thousand years ago, had an old man's eyes. When you open your own, an envoy in white is kneeling at the edge of camp, holding a box of black lacquer. Inside is an invitation from Cardinal Yin of the Upper Tribunal, Patriarch Cang's enforcer, to attend a coronation in the Velvet Abyss. Feng Ling reads it over your shoulder and laughs. 'Whose coronation?' The invitation does not say.",
+          "Your soul transforms in the ash of the battlefield, and in the heat of it another memory surfaces: the young disciple with the torch, ten thousand years ago, had an old man's eyes. When you open your own, an envoy in white is kneeling at the edge of camp, holding a box of black lacquer. Inside is an invitation from Cardinal Yin of the Upper Tribunal, Patriarch Cang's enforcer, to attend a coronation in the Velvet Abyss. Feng Ling reads it over your shoulder and laughs. “Whose coronation?” The invitation does not say.",
         objectiveLabel: "Break through to Soul Transformation",
         objectiveType: "realm",
         target: 7,
@@ -1101,7 +1101,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch8_b2",
         title: "A Fox in the Velvet Court",
         narrator:
-          "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too kind. She drops the illusion, laughing. 'Nine hundred years, and you are the first man who did not flinch.' She is the Empress's courtier and her rival, and the Script has written her as Ye Xuan's first conquest, which she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
+          "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too kind. She drops the illusion, laughing. “Nine hundred years, and you are the first man who did not flinch.” She is the Empress's courtier and her rival, and the Script has written her as Ye Xuan's first conquest, which she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
         objectiveLabel: "Hold 30 conversations in total and recruit 13 companions",
         objectiveType: "chats",
         target: 30,
@@ -1158,7 +1158,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch8_b4",
         title: "Dinner with the Empress",
         narrator:
-          "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. 'You and I,' she says, pouring the wine herself, 'are the only two people in this city who have read the ending. The difference is that I intend to survive it.' Yan Luo says nothing at all, but his thread leans toward you like a blade toward a whetstone.",
+          "Empress Ye Mo invites you to dinner on the night before the eclipse, with her executioner Yan Luo standing silent behind her chair. She knows about the coup. She knows about the boy. She has known for nineteen years and let it grow, because she wanted to see who held the leash. “You and I,” she says, pouring the wine herself, 'are the only two people in this city who have read the ending. The difference is that I intend to survive it.' Yan Luo says nothing at all, but his thread leans toward you like a blade toward a whetstone.",
         objectiveLabel: "Open 42 acupoints",
         objectiveType: "acupoints",
         target: 42,
@@ -1254,7 +1254,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b2",
         title: "The Purest Blade",
         narrator:
-          "Shen Yi, the Nine-Heavens sword fairy, is sent to arrest you before you reach the Tribunal's hall. She is the purest blade in the Upper Realm, the Script's chosen bride for its final hero, and she has never once disobeyed. She searches the Tribunal's registry for your crimes and finds that your page is blank. 'You do not exist,' she says, sword raised. 'Then I cannot be arrested,' you answer mildly, and for the first time in her life she hesitates. Hesitation, in a perfect blade, is a crack — and you have always known what to do with cracks.",
+          "Shen Yi, the Nine-Heavens sword fairy, is sent to arrest you before you reach the Tribunal's hall. She is the purest blade in the Upper Realm, the Script's chosen bride for its final hero, and she has never once disobeyed. She searches the Tribunal's registry for your crimes and finds that your page is blank. “You do not exist,” she says, sword raised. “Then I cannot be arrested,” you answer mildly, and for the first time in her life she hesitates. Hesitation, in a perfect blade, is a crack — and you have always known what to do with cracks.",
         objectiveLabel: "Raise your Power to 4,500",
         objectiveType: "power",
         target: 4500,
@@ -1266,7 +1266,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b3",
         title: "The Chronicler and the Blind Oracle",
         narrator:
-          "In the Tribunal's archive, the chronicler Qing Mo keeps history in an ink that binds whatever it records. She shows you a shelf where one volume has been scraped so thoroughly the paper is thin as breath: the founding of Cloudpeak. Beside her sits Mo Qing, a blindfolded star-oracle who has not spoken in a century, and who speaks now. 'The Starfall Saintess read this page before it was scraped,' he says. 'She has waited five hundred years for the man who was on it.' Then he turns his blindfold toward you, and bows.",
+          "In the Tribunal's archive, the chronicler Qing Mo keeps history in an ink that binds whatever it records. She shows you a shelf where one volume has been scraped so thoroughly the paper is thin as breath: the founding of Cloudpeak. Beside her sits Mo Qing, a blindfolded star-oracle who has not spoken in a century, and who speaks now. “The Starfall Saintess read this page before it was scraped,” he says. “She has waited five hundred years for the man who was on it.” Then he turns his blindfold toward you, and bows.",
         objectiveLabel: "Open 48 acupoints",
         objectiveType: "acupoints",
         target: 48,
@@ -1335,7 +1335,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b6",
         title: "The First Disciple",
         narrator:
-          "Patriarch Cang receives you alone in a hall full of clocks, every one of them stopped. He is very old beneath a young face, and he does not pretend. 'Master,' he says. He was your first disciple, ten thousand years ago — the boy with the torch. On the night you reached for the page, the Script offered him a bargain: betray the villain, and live for as long as you serve the story. He has served it ever since, planting heroes, paying assassins, feeding it other people's lives. 'I am sorry,' he says, and draws his sword, because the Script has written this scene too.",
+          "Patriarch Cang receives you alone in a hall full of clocks, every one of them stopped. He is very old beneath a young face, and he does not pretend. “Master,” he says. He was your first disciple, ten thousand years ago — the boy with the torch. On the night you reached for the page, the Script offered him a bargain: betray the villain, and live for as long as you serve the story. He has served it ever since, planting heroes, paying assassins, feeding it other people's lives. “I am sorry,” he says, and draws his sword, because the Script has written this scene too.",
         objectiveLabel: "Resolve 8 domains (Upper Realm Sovereign Citadel)",
         objectiveType: "conquered",
         target: 8,
@@ -1379,7 +1379,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b7",
         title: "Dao Sovereign",
         narrator:
-          "With the Tribunal broken, Ling Xiao brings Cardinal Yin down the Verdict Stair in chains. He was caught, of all places, in Qing Mo's archive, scraping his own name out of the ledgers. Then you sit in seclusion on the Citadel's highest terrace and let the Dao settle into your bones. When you rise as a Dao Sovereign, the stars above the Upper Realm rearrange themselves into a single line of the Script's characters, in the small star-shaped hand you first saw in a ledger in the Metropolis: 'Come to Starfall. I have read your page. It is time someone told you what was on it.' Mo Qing touches his blindfold and smiles. Empress Hua Qing orders the Citadel's last gate opened.",
+          "With the Tribunal broken, Ling Xiao brings Cardinal Yin down the Verdict Stair in chains. He was caught, of all places, in Qing Mo's archive, scraping his own name out of the ledgers. Then you sit in seclusion on the Citadel's highest terrace and let the Dao settle into your bones. When you rise as a Dao Sovereign, the stars above the Upper Realm rearrange themselves into a single line of the Script's characters, in the small star-shaped hand you first saw in a ledger in the Metropolis: “Come to Starfall. I have read your page. It is time someone told you what was on it.” Mo Qing touches his blindfold and smiles. Empress Hua Qing orders the Citadel's last gate opened.",
         objectiveLabel: "Break through to Dao Sovereign",
         objectiveType: "realm",
         target: 9,
@@ -1418,7 +1418,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b2",
         title: "Daughter of Destiny",
         narrator:
-          "Saintess Xing Lan looks twenty-two and has looked twenty-two for five hundred years, because the Script cannot write her older until her story ends, and it has never let her story end. She is Heaven's Daughter of Destiny, the most beloved character it has ever written — and she can read every page, and she hates every line. 'The margin in the ledger was mine,' she says. 'And the letter in the snow, and the stars. I have been searching for the one character it could not finish.' Her thread is the brightest gold you have ever seen, and it is a chain.",
+          "Saintess Xing Lan looks twenty-two and has looked twenty-two for five hundred years, because the Script cannot write her older until her story ends, and it has never let her story end. She is Heaven's Daughter of Destiny, the most beloved character it has ever written — and she can read every page, and she hates every line. “The margin in the ledger was mine,” she says. “And the letter in the snow, and the stars. I have been searching for the one character it could not finish.” Her thread is the brightest gold you have ever seen, and it is a chain.",
         objectiveLabel: "Resolve 9 domains (Starfall Celestial Court)",
         objectiveType: "conquered",
         target: 9,
@@ -1444,7 +1444,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 18,
             setFlag: "xing_lan_harvested",
             outcomeText:
-              "'Take it,' she says. 'All of it.' You do. Heaven's favourite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
+              "'Take it,' she says. “All of it.” You do. Heaven's favourite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
           },
           {
             label: "[Fated Villain] Propose a partnership: two readers, one Script",
@@ -1462,7 +1462,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b3",
         title: "The Page With No Name",
         narrator:
-          "Xing Lan opens the oldest volume in her tower and shows you what she read before Cang's scribes scraped it. Ten thousand years ago you did not merely refuse your role. You climbed beyond the sky to the desk where the Script is written, and laid your hand on the pen. The Scribe of Ten Thousand Fates — the hand behind every Correction — burned Cloudpeak for it and erased your name not only from history but from the Script itself. 'That is why your thread is black and your page is blank,' she says. 'You are the only person in the world it cannot write. It has been trying to write you back in ever since.'",
+          "Xing Lan opens the oldest volume in her tower and shows you what she read before Cang's scribes scraped it. Ten thousand years ago you did not merely refuse your role. You climbed beyond the sky to the desk where the Script is written, and laid your hand on the pen. The Scribe of Ten Thousand Fates — the hand behind every Correction — burned Cloudpeak for it and erased your name not only from history but from the Script itself. “That is why your thread is black and your page is blank,” she says. “You are the only person in the world it cannot write. It has been trying to write you back in ever since.”",
         objectiveLabel: "Open 54 acupoints",
         objectiveType: "acupoints",
         target: 54,
@@ -1486,7 +1486,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b5",
         title: "The Scribe Answers",
         narrator:
-          "The next night every star in the Court goes out at once. When they return, they hang in eight new constellations, each shaped like a young man with a sword: Lin Feng, Chu Tianming, Fang Yi, Mu Qingyang, Qin Haoran, Duan Lie, Ye Xuan, Jiang Wuya. 'Echoes,' Xing Lan whispers. 'It is going to write them all again — flawless, untouched by whatever you did to them. One last sentence.' Your court gathers without being called: healers checking their medicine chests, assassins sharpening knives, and Ye Wan'er smiling as if she has finally been promised a good seat.",
+          "The next night every star in the Court goes out at once. When they return, they hang in eight new constellations, each shaped like a young man with a sword: Lin Feng, Chu Tianming, Fang Yi, Mu Qingyang, Qin Haoran, Duan Lie, Ye Xuan, Jiang Wuya. “Echoes,” Xing Lan whispers. “It is going to write them all again — flawless, untouched by whatever you did to them. One last sentence.” Your court gathers without being called: healers checking their medicine chests, assassins sharpening knives, and Ye Wan'er smiling as if she has finally been promised a good seat.",
         objectiveLabel: "Raise your Power to 8,000 and recruit 20 companions",
         objectiveType: "power",
         target: 8000,
@@ -1499,7 +1499,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b6",
         title: "Mahayana Ascension",
         narrator:
-          "You ascend to Mahayana beneath eight hostile constellations, and as the breakthrough ends the old scar across the sky — the Crimson Eclipse, the wound you have looked at every night since Chi Lian's hot springs — opens a fraction wider. Out of it comes a woman's laughter, very old and very pleased. 'Thirty thousand years,' says a voice that makes Chi Lian, far below in her Gorge, drop her wine cup. 'Thirty thousand years I have waited for someone else to get this far. Come up, little villain. Bring my granddaughter.'",
+          "You ascend to Mahayana beneath eight hostile constellations, and as the breakthrough ends the old scar across the sky — the Crimson Eclipse, the wound you have looked at every night since Chi Lian's hot springs — opens a fraction wider. Out of it comes a woman's laughter, very old and very pleased. “Thirty thousand years,” says a voice that makes Chi Lian, far below in her Gorge, drop her wine cup. “Thirty thousand years I have waited for someone else to get this far. Come up, little villain. Bring my granddaughter.”",
         objectiveLabel: "Break through to Mahayana Ascension",
         objectiveType: "realm",
         target: 10,
@@ -1524,7 +1524,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch11_b1",
         title: "The Grandmother's Door",
         narrator:
-          "Chi Lian has not spoken to her grandmother in three hundred years, and on the road she tells you why. Matriarch Chi Yue tore the sky open thirty thousand years ago trying to reach the Scribe, failed, and has lived in the wound ever since, outliving three Immortal Monarchs largely out of spite. 'She will like you,' Chi Lian says darkly. 'That is the problem.' The road to the Eclipse begins at your own Mountain Gate. Raise it to the sky.",
+          "Chi Lian has not spoken to her grandmother in three hundred years, and on the road she tells you why. Matriarch Chi Yue tore the sky open thirty thousand years ago trying to reach the Scribe, failed, and has lived in the wound ever since, outliving three Immortal Monarchs largely out of spite. “She will like you,” Chi Lian says darkly. “That is the problem.” The road to the Eclipse begins at your own Mountain Gate. Raise it to the sky.",
         objectiveLabel: "Mountain Gate Lv.7 and Mahayana Ascension, Layer 3",
         objectiveType: "building",
         targetId: "grand_gate",
@@ -1550,7 +1550,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch11_b3",
         title: "Matriarch Chi Yue",
         narrator:
-          "Matriarch Chi Yue receives you on a throne of cooled red lightning at the bottom of the wound in the sky. She looks forty, has lived thirty thousand years, and examines you like a jeweller who has seen too many fakes. 'Everyone who reaches me wants the road to the Scribe,' she says. 'Few survive the first step.' Then she sees Chi Lian behind you, and for one moment the oldest rebel in the world forgets to be terrifying. She names her price for the road: not treasure, not power, but a promise about what you will do when you hold the pen.",
+          "Matriarch Chi Yue receives you on a throne of cooled red lightning at the bottom of the wound in the sky. She looks forty, has lived thirty thousand years, and examines you like a jeweller who has seen too many fakes. “Everyone who reaches me wants the road to the Scribe,” she says. “Few survive the first step.” Then she sees Chi Lian behind you, and for one moment the oldest rebel in the world forgets to be terrifying. She names her price for the road: not treasure, not power, but a promise about what you will do when you hold the pen.",
         objectiveLabel: "Resolve all 10 domains (Crimson Eclipse Abyss)",
         objectiveType: "conquered",
         target: 10,
@@ -1566,7 +1566,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 22,
             setFlag: "chiyue_pact_free",
             outcomeText:
-              "'Fool,' she says, almost fondly. 'I made the same promise once.' She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
+              "'Fool,' she says, almost fondly. “I made the same promise once.” She opens the road. Chi Lian takes her grandmother's hand for the first time in three centuries.",
           },
           {
             label: "[Heavenly Demon] Promise her a share of the Scribe's remains",
@@ -1576,7 +1576,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 20,
             setFlag: "chiyue_pact_feast",
             outcomeText:
-              "Her laughter shakes the Abyss. 'At last, someone honest.' She opens the road and follows you up it, as hungry as the day she tore the sky.",
+              "Her laughter shakes the Abyss. “At last, someone honest.” She opens the road and follows you up it, as hungry as the day she tore the sky.",
           },
           {
             label: "[Fated Villain] Promise her the pen — and let her believe you",
@@ -1586,7 +1586,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             influence: 20,
             setFlag: "chiyue_pact_pen",
             outcomeText:
-              "She studies your smile for a long time, then laughs in delight. 'You are lying, and you are good at it. Fine. I want to see how this ends.' She opens the road.",
+              "She studies your smile for a long time, then laughs in delight. “You are lying, and you are good at it. Fine. I want to see how this ends.” She opens the road.",
           },
         ],
       },
@@ -1607,7 +1607,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch11_b5",
         title: "The Hero of Ten Thousand Fates",
         narrator:
-          "When seven Echoes have fallen, the eighth — Jiang Wuya's — gathers their broken destinies into itself and becomes something new: the Hero of Ten Thousand Fates, every Son of Destiny in a single body, the Script's last and finest sentence. It speaks with all their voices at once. 'The villain dies,' it says. 'It is written.' You heard those words once before, in a burning hall ten thousand years ago. This time you answer them. When it falls, eight destinies spill across the Abyss like a broken string of suns.",
+          "When seven Echoes have fallen, the eighth — Jiang Wuya's — gathers their broken destinies into itself and becomes something new: the Hero of Ten Thousand Fates, every Son of Destiny in a single body, the Script's last and finest sentence. It speaks with all their voices at once. “The villain dies,” it says. “It is written.” You heard those words once before, in a burning hall ten thousand years ago. This time you answer them. When it falls, eight destinies spill across the Abyss like a broken string of suns.",
         objectiveLabel: "Life skills at combined level 400 and all 60 acupoints",
         objectiveType: "life_total",
         target: 400,
@@ -1689,7 +1689,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch12_b2",
         title: "Your Book",
         narrator:
-          "On a lectern at the centre of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: 'And the villain, having come at last to the Pen's door, fell there, and was written.' Your final Heart Demon rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
+          "On a lectern at the centre of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: “And the villain, having come at last to the Pen's door, fell there, and was written.” Your final Heart Demon rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
         objectiveLabel: "Overcome 3 Heart Demons and reach True Immortal, Layer 6",
         objectiveType: "heart_demons",
         target: 3,
@@ -1702,7 +1702,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch12_b3",
         title: "The Scribe of Ten Thousand Fates",
         narrator:
-          "The Scribe waits at its desk. It has no face of its own; it wears borrowed ones that flicker as it speaks — Elder Mo, Cardinal Yin, Patriarch Cang, a younger Xing Lan, and, longest of all, yours. Its voice is the scratch of a pen. 'I gave every era a hero,' it says. 'I gave every hero a villain. A world without a story does not know what it is for, Sovereign. You have read my work. Tell me you could have written it better.' Behind you, your whole court fills the aisle and does not move.",
+          "The Scribe waits at its desk. It has no face of its own; it wears borrowed ones that flicker as it speaks — Elder Mo, Cardinal Yin, Patriarch Cang, a younger Xing Lan, and, longest of all, yours. Its voice is the scratch of a pen. “I gave every era a hero,” it says. “I gave every hero a villain. A world without a story does not know what it is for, Sovereign. You have read my work. Tell me you could have written it better.” Behind you, your whole court fills the aisle and does not move.",
         objectiveLabel: "Gather 25 companions in your sect",
         objectiveType: "recruited",
         target: 25,
@@ -1726,7 +1726,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch12_b5",
         title: "Ink Runs Dry",
         narrator:
-          "The Scribe does not fall like a hero or a villain. It simply runs out — of words, of heroes, of Corrections — and sits back from its desk, smaller than it was: a tired hand that has been writing for longer than the world has had a name. 'Then you write it,' it says, and the borrowed faces fade until there is no face at all. On the desk lies the Pen of Heaven, a plain brush of black bamboo, still wet. Your Qi climbs toward the peak of True Immortality, and the brush leans toward your hand.",
+          "The Scribe does not fall like a hero or a villain. It simply runs out — of words, of heroes, of Corrections — and sits back from its desk, smaller than it was: a tired hand that has been writing for longer than the world has had a name. “Then you write it,” it says, and the borrowed faces fade until there is no face at all. On the desk lies the Pen of Heaven, a plain brush of black bamboo, still wet. Your Qi climbs toward the peak of True Immortality, and the brush leans toward your hand.",
         objectiveLabel: "Reach True Immortal Peak (Layer 9)",
         objectiveType: "layer",
         target: 117,

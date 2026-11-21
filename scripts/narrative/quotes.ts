@@ -41,9 +41,13 @@ export function curl(text: string): string | null {
   return o === cl ? out : null;
 }
 
-/** Every string literal's body (raw source between the quotes) with its offsets; template ${…} are skipped. */
-function literals(code: string): { q: string; raw: string; start: number; end: number }[] {
-  const out: { q: string; raw: string; start: number; end: number }[] = [];
+/**
+ * Every string literal's body (raw source between the quotes) with its offsets. In a template the
+ * ${…} expressions are blanked to § in `raw` (same length elsewhere is not kept, so `quotes` lists
+ * the source offsets of the straight quotes in the static text).
+ */
+function literals(code: string): { q: string; raw: string; start: number; end: number; quotes: number[] }[] {
+  const out: { q: string; raw: string; start: number; end: number; quotes: number[] }[] = [];
   let i = 0;
   while (i < code.length) {
     const ch = code[i];
@@ -51,19 +55,22 @@ function literals(code: string): { q: string; raw: string; start: number; end: n
     if (ch === "/" && code[i + 1] === "*") { i = code.indexOf("*/", i + 2) + 2; continue; }
     if (ch === '"' || ch === "'" || ch === "`") {
       const start = ++i;
-      let tpl = false;
+      let raw = "";
+      const quotes: number[] = [];
       while (i < code.length && code[i] !== ch) {
-        if (code[i] === "\\") { i += 2; continue; }
+        if (code[i] === "\\") { if (code[i + 1] === '"') quotes.push(i); raw += code.slice(i, i + 2); i += 2; continue; }
         if (ch === "`" && code[i] === "$" && code[i + 1] === "{") {
           // skip the ${…} expression by balanced braces (it may hold strings and templates of its own)
-          tpl = true;
           let depth = 0;
+          i++; // onto the {
           do { if (code[i] === "{") depth++; else if (code[i] === "}") depth--; i++; } while (i < code.length && depth > 0);
+          raw += "§";
           continue;
         }
-        i++;
+        if (code[i] === '"') quotes.push(i);
+        raw += code[i++];
       }
-      if (!tpl) out.push({ q: ch, raw: code.slice(start, i), start, end: i });
+      out.push({ q: ch, raw, start, end: i, quotes });
       i++;
       continue;
     }
@@ -86,8 +93,10 @@ for (const file of walk(path.join(ROOT, "src/data"))) {
     n++;
     const line = code.slice(0, lit.start).split("\n").length;
     const fixed = curl(body);
-    if (!fixed) manual.push(`${path.relative(ROOT, file)}:${line}  ${body.replace(/\s+/g, " ").slice(0, 160)}`);
-    else edits.push({ start: lit.start, end: lit.end, text: fixed });
+    if (!fixed) { manual.push(`${path.relative(ROOT, file)}:${line}  ${body.replace(/\s+/g, " ").slice(0, 160)}`); continue; }
+    // the curled marks, in order, replace the straight quotes (and their escapes) at their source offsets
+    const marks = [...fixed].filter((c, k) => body[k] === '"' && (c === "“" || c === "”"));
+    lit.quotes.forEach((pos, k) => edits.push({ start: pos, end: code[pos] === "\\" ? pos + 2 : pos + 1, text: marks[k] }));
   }
   if (n) {
     total += n;

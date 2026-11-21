@@ -140,7 +140,7 @@ const CHECKS: Check[] = [
   {
     id: "straight-quotes",
     about: "Speech in straight \"quotes\" (the house style is “curly”; fix with scripts/narrative/quotes.ts --fix)",
-    test: (s) => (/"/.test(s) && !/=>|\)\.\w+\(|§/.test(s) ? s.slice(0, 70) : null),
+    test: (s) => (/"/.test(s) && !/=>|\)\.\w+\(/.test(s) ? s.slice(0, 70) : null),
   },
   {
     id: "spacing",

@@ -656,7 +656,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch5_b3",
         title: "The Flute in the Formation",
         narrator:
-          "The Sanctuary's healing springs lie sealed behind a formation no one can open, and Matron Xuan Ji, who has guarded them since her husband died, is too proud to ask a stranger for help. Her spirit-granddaughter Xiu Yin asks instead, in a voice so soft you have to lean in. She has mapped the whole formation on a single sheet of paper, flute tunings in the margins, and found its flaw: it was drawn to open only for Mu Qingyang. Raise your Mountain Gate so your banner can stand at the Sanctuary's door.",
+          "The Sanctuary's healing springs lie sealed behind a formation no one can open, and Matron Xuan Ji, who has guarded them for two centuries and buried her husband three years ago, is too proud to ask a stranger for help. Her spirit-granddaughter Xiu Yin asks instead, in a voice so soft you have to lean in. She has mapped the whole formation on a single sheet of paper, flute tunings in the margins, and found its flaw: it was drawn to open only for Mu Qingyang. Raise your Mountain Gate so your banner can stand at the Sanctuary's door.",
         objectiveLabel: "Mountain Gate Lv.2 and recruit 6 companions",
         objectiveType: "building",
         targetId: "grand_gate",

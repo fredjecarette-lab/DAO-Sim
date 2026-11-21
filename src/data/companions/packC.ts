@@ -779,13 +779,13 @@ const fengling: CompanionStoryPack = {
       },
       {
         id: "fengling_q4",
-        title: "IV. Sewn by Her Own Hand",
+        title: "IV. The Banner's First March",
         chapterTheme: "covenant",
         storyPrompt:
-          "Before the march on the Upper Tribunal, Feng Ling sews a thirteenth banner herself — badly, by lamplight, refusing all help. Bring Thunder Roc Feathers for the tassels and the strength to carry it into the Citadel at her side.",
+          "The Script has sent its next Correction marching on the Wastes, and Feng Ling takes down the crooked thirteenth banner she sewed the night she swore to you. She refuses to have it remade: this, she says, is the first battle it gets to see. Bring Thunder Roc Feathers for new tassels, the only part she'll let anyone else touch, and the strength to carry it into the field at her side.",
         completionReply:
-          "*The banner is crooked. The stitching is terrible. It is your sigil beside hers.* “Twelve banners I took. This one I made.” *She plants it in front of her legions and turns to you, chin up.* “We march on the Upper Tribunal together, as equals. If anyone in that Citadel calls me your vassal, I'm allowed one beheading. That's the treaty.”",
-        innerThought: "No one gave me this. No one forced me into it. I sewed it myself, and I'd sew it again.",
+          "*The banner is still crooked. The stitching is still terrible. The new tassels are perfect, which she resents.* “Twelve banners I took. This one I made, and now it's been somewhere.” *She plants it in front of her legions and turns to you, chin up.* “We march on the Upper Tribunal together, as equals. If anyone in that Citadel calls me your vassal, I'm allowed one beheading. That's the treaty.”",
+        innerThought: "No one gave me this. No one forced me into it. I sewed it, I carried it into battle, and I'd do both again.",
         reqAffection: 75,
         reqTrust: 60,
         reqStones: 950,

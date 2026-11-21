@@ -4,7 +4,7 @@ import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -379,7 +379,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   data-tutorial="spot-chip"
                   className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
                 >
-                  <Seal glyph={spot.glyph} tone="ink" size={26} />
+                  <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone="ink" size={26} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[12px] font-semibold text-ink">{spot.name}</span>
                     <span className="block truncate text-[11px] text-ink-3">

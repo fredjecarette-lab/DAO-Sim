@@ -16,7 +16,7 @@ import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { useNow } from "../JobProgressCard";
 import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 
 export type GatherTab = "locations" | "tools" | "overseer";
@@ -126,7 +126,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
         </Panel>
       ) : (
         <Panel padding="sm" className="flex items-center gap-3">
-          <Seal glyph={def.glyph} tone="muted" size={30} />
+          <ArtSeal category="skills" id={def.id} glyph={def.glyph} tone="muted" size={30} />
           <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
             {otherActive
               ? otherActive === "hunt"

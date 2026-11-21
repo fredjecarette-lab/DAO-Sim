@@ -25,6 +25,7 @@ export type { RibbonTab } from "./RibbonTabs";
 export { Button } from "./Button";
 export type { ButtonVariant } from "./Button";
 export { Seal } from "./Seal";
+export { ArtSeal } from "./ArtSeal";
 export type { SealTone } from "./Seal";
 export { StatTile } from "./StatTile";
 export { ProgressBar } from "./ProgressBar";

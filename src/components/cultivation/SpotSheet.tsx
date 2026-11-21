@@ -3,7 +3,7 @@ import type { GameState, ResourceKey } from "../../types/game";
 import { MEDITATION_SPOTS } from "../../data/skills/inner";
 import { spotDensity, spotElementLabel, spotLock } from "../../data/cultivation/spots";
 import { RESOURCES } from "../../data/craftingData";
-import { Button, Seal, Sheet, cx } from "../ui";
+import { Button, ArtSeal, Seal, Sheet, cx } from "../ui";
 
 interface SpotSheetProps {
   open: boolean;
@@ -33,7 +33,7 @@ export const SpotSheet: React.FC<SpotSheetProps> = ({ open, onClose, game, onCho
             !lock.ok && lock.needsAttune && spot.attune?.every((a) => (game.resources[a.key as ResourceKey] ?? 0) >= a.qty);
           return (
             <li key={spot.id} className="flex items-start gap-2.5 py-2.5">
-              <Seal glyph={spot.glyph} tone={isCur ? "vermilion" : lock.ok ? "jade" : "muted"} size={32} />
+              <ArtSeal category="spots" id={spot.id} glyph={spot.glyph} tone={isCur ? "vermilion" : lock.ok ? "jade" : "muted"} size={32} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">
                   <span className={cx("truncate text-[13.5px] font-bold", lock.ok ? "text-ink" : "text-ink-3")}>{spot.name}</span>

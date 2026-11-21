@@ -20,7 +20,7 @@ import type {
 import { CITIES } from "../data/worldData";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { daoAffordableCount } from "../data/skillsAndQuests";
-import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger, cx } from "./ui";
+import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, ArtSeal, Seal, StatTile, Stagger, cx } from "./ui";
 
 const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
@@ -212,7 +212,7 @@ const ArtsTab: React.FC<CharacterViewProps> = ({ game, onSelectTechnique, onJump
             return (
               <li key={tech.id} className={cx("py-3 first:pt-0 last:pb-0", !unlocked && "opacity-75")}>
                 <div className="flex items-start gap-2.5">
-                  <Seal glyph={el.glyph} tone={unlocked ? el.tone : "muted"} size={34} />
+                  <ArtSeal category="techniques" id={tech.id} glyph={el.glyph} tone={unlocked ? el.tone : "muted"} size={34} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="font-heading text-[14.5px] font-bold leading-snug text-ink">{tech.name}</span>

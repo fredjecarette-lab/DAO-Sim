@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import type { Element, SpiritRoot } from "../../types/cultivation";
 import { BASIC_ELEMENTS, ELEMENTS, PURITY_NAMES, chosenRoot, rollRoots } from "../../data/cultivation/roots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
-import { Button, Seal, Sheet, cx } from "../ui";
+import { Button, ArtSeal, Seal, Sheet, cx } from "../ui";
 
 interface RootChoiceSheetProps {
   open: boolean;
@@ -49,7 +49,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
           <ul className="space-y-2">
             {rolled.map((r) => (
               <li key={r.element} className="anim-unroll flex items-center gap-2.5 rounded-lg bg-paper-4 px-3 py-2 text-left">
-                <Seal glyph={ELEMENTS[r.element].glyph} tone={ELEMENTS[r.element].rare ? "vermilion" : "ink"} size={34} stamp />
+                <ArtSeal category="roots" id={r.element} glyph={ELEMENTS[r.element].glyph} tone={ELEMENTS[r.element].rare ? "vermilion" : "ink"} size={34} stamp />
                 <div className="min-w-0 flex-1">
                   <p className="text-[14px] font-bold text-ink">
                     {PURITY_NAMES[r.purity]} {ELEMENTS[r.element].name} root
@@ -79,7 +79,7 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
                   pick === e ? "border-vermilion bg-paper-4" : "border-ink/15 bg-paper-2"
                 )}
               >
-                <Seal glyph={ELEMENTS[e].glyph} tone={pick === e ? "vermilion" : "ink"} size={28} />
+                <ArtSeal category="roots" id={e} glyph={ELEMENTS[e].glyph} tone={pick === e ? "vermilion" : "ink"} size={28} />
                 <span className="text-[11px] font-semibold text-ink-2">{ELEMENTS[e].name}</span>
               </button>
             ))}

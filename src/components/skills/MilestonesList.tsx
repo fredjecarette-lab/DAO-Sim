@@ -16,7 +16,7 @@ import { SKILL_DEFS, isGatheringSkill } from "../../data/skills/skillDefs";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS } from "../../data/skills/tools";
 import { skillLevel } from "../../game/skillsEngine";
-import { ItemIcon, Panel, ScrollHeader, Seal, Stagger, cx } from "../ui";
+import { ItemIcon, Panel, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 
 function unlocksFor(skill: IdleSkillId): Map<number, string[]> {
   const m = new Map<number, string[]>();
@@ -64,7 +64,7 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
       <Panel animate>
         <ScrollHeader title="Dao Seal & spirit pet" />
         <div className="flex items-start gap-3">
-          <Seal glyph={def.glyph} tone={lvl >= SKILL_TUNING.maxLevel ? "gold" : "muted"} size={44} stamp={lvl >= SKILL_TUNING.maxLevel} />
+          <ArtSeal category="skills" id={def.id} glyph={def.glyph} tone={lvl >= SKILL_TUNING.maxLevel ? "gold" : "muted"} size={44} stamp={lvl >= SKILL_TUNING.maxLevel} />
           <div className="min-w-0 flex-1">
             <div className="text-[13.5px] font-bold text-ink">Dao Seal of {def.name}</div>
             <p className="text-[12px] leading-snug text-ink-2">

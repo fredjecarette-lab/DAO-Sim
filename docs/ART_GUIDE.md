@@ -47,6 +47,11 @@ Every file goes under `src/art/gemini/`:
 | `items/crop/<id>.svg` | Crops and herbs | square | |
 | `items/seed/<id>.svg` | Seeds (one per crop key; without one, the crop art is shown smaller) | square | |
 | `items/pet/<id>.svg` | Spirit pets | square | |
+| `skills/<id>.svg` | Life-skill icons (Character › Life, hunting styles) | square | An emblem of the craft (a tool, a gesture, an object), not a portrait. |
+| `techniques/<id>.svg` | Cultivation arts (Character › Arts) | square | An emblem of the art: a scroll, a symbol or an effect in its element’s colour. |
+| `spots/<id>.svg` | Meditation spots (Cultivate, Meditation) | square | A small landscape vignette of the place. |
+| `roots/<element>.svg` | Spirit roots (Cultivate › Path) | square | The element as a living root or seed of energy. |
+| `blessings/<id>.svg` | Dao Rites blessings (shrine) | square | A votive emblem: incense, a talisman, a sacred object. |
 
 Square art is shown inside a rounded tile at 34–70 px, so keep the subject centred, with about 8% padding.
 
@@ -56,6 +61,7 @@ Square art is shown inside a rounded tile at 34–70 px, so keep the subject cen
 2. **Zone banners** (14/14).
 3. **Legendary artifacts** (14/14) and the **11 gear slots**.
 4. **Items** that still show a glyph (marked *glyph* below).
+5. **Icons** (section 8): life skills, cultivation arts, meditation spots, spirit roots and blessings. They show an ink seal until their art exists.
 
 ### Prompt template
 ```
@@ -759,3 +765,102 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - ✅ `items/pet/pet_forging` — **Anvil Tortoise**: Its shell rings like a bell when struck.
 - ✅ `items/pet/pet_scribing` — **Ink Carp**: Swims through the inkstone.
 - ✅ `items/pet/pet_cooking` — **Dumpling Piglet**: Guards the larder.
+
+### Seeds (one per crop; without one the crop art is shown smaller)
+- ✅ `items/seed/grass` — **Spirit Grass seed**: Hardy Qi-bearing grass, the base of nearly every pill.
+- ✅ `items/seed/lotus` — **Jade Lotus seed**: A pure jade-white lotus for breakthrough elixirs.
+- ✅ `items/seed/orchid` — **Blood Orchid seed**: A crimson bloom for demonic pills and lotus incense.
+- ✅ `items/seed/ginseng` — **Golden Dragon Ginseng seed**: A gold-skinned root coiled like a sleeping dragon.
+- ✅ `items/seed/dewflower` — **Moonlight Dewflower seed**: Opens only under the moon and closes at dawn around a single drop of night dew.
+- ✅ `items/seed/flameberry` — **Phoenix Flameberry seed**: A crimson berry that bursts hot on the tongue.
+- ✅ `items/seed/goldmillet` — **Golden Spirit Millet seed**: Heavy golden grain that has fed sects through sieges.
+- ✅ `items/seed/frostplum` — **Frostveil Ice Plum seed**: Plums that ripen under snow, sour and cold enough to steady a shaking sword hand.
+- ✅ `items/seed/ashpepper` — **Ash-Ember Pepper seed**: A pepper grown in battlefield ash.
+- ✅ `items/seed/wyrmfruit` — **Wyrm-Scale Dragonfruit seed**: Scaled like a wyrm and sweet as a summer night.
+- ✅ `items/seed/nightlotus` — **Velvet Night Lotus seed**: A black lotus of the Velvet Abyss that opens only in the dark.
+- ✅ `items/seed/thundershoot` — **Thunder-Shoot Bamboo seed**: Bamboo shoots that spring up after storms, still crackling with stray lightning.
+- ✅ `items/seed/cloudrice` — **Cloud-Sea Jade Rice seed**: Rice grown in paddies of cloud.
+- ✅ `items/seed/chrysanthemum` — **Starfall Chrysanthemum seed**: Silver-gold blooms from the Starfall Court's gardens.
+- ✅ `items/seed/pantao` — **Peach of Immortality seed**: A cutting from the Queen Mother's orchard.
+- ✅ `items/seed/chaoslotus` — **Chaos Green Lotus seed**: The lotus that bloomed before heaven and earth parted.
+
+## 8. Icons
+
+Small square emblems shown at 26–44 px in lists, so one bold, simple subject with lots of empty space. Same house style. Until a file exists the game shows an ink seal with a glyph.
+
+### Life skills (0/17)
+- ⬜ `skills/blade` — **Blade Arts**: Sword, saber and spear.
+- ⬜ `skills/flyingsword` — **Flying Sword**: Swords guided by intent, striking from afar.
+- ⬜ `skills/spellcraft` — **Spellcraft**: Talismans, seals and spells.
+- ⬜ `skills/ironbody` — **Iron Body**: Every blow you take while hunting hardens you.
+- ⬜ `skills/meditation` — **Meditation**: Grows on its own while you cultivate.
+- ⬜ `skills/tempering` — **Body Tempering**: Temper flesh and bone with hides, ores and cores.
+- ⬜ `skills/rites` — **Dao Rites**: Offer items at the Ancestral Shrine for Devotion, which keeps your chosen Blessings burning.
+- ⬜ `skills/mining` — **Mining**: Ores, spirit crystals and raw Spirit Stones from mountain veins.
+- ⬜ `skills/logging` — **Woodcutting**: Spirit timber, resin, feathers and rare fruit from sacred groves.
+- ⬜ `skills/foraging` — **Herb Foraging**: Wild herbs and mushrooms for pills and dishes.
+- ⬜ `skills/fishing` — **Spirit Fishing**: Spirit fish for cooking and pills, plus pearls and shells.
+- ⬜ `skills/hunting` — **Beast Hunting**: Hides, cores, meat, feathers, horns and scales from spirit beasts.
+- ⬜ `skills/farming` — **Farming**: Grow spirit herbs on the Herb Terraces.
+- ⬜ `skills/alchemy` — **Alchemy**: Brew pills for Qi, breakthroughs and timed buffs.
+- ⬜ `skills/forging` — **Forging**: Forge weapons, robes, treasures and gathering tools.
+- ⬜ `skills/scribing` — **Scribing**: Scribe talismans for battle, breakthroughs, seclusion and timed buffs.
+- ⬜ `skills/cooking` — **Cooking**: Spirit dishes that heal in combat and give timed buffs.
+
+### Cultivation arts (0/21)
+- ⬜ `techniques/basic_breath` — **Primordial Breath Scripture (Earth)**: Cloudpeak's first lesson: slow, even breaths that gather Qi without strain.
+- ⬜ `techniques/azure_sword_sutra` — **Azure Sword Heart Sutra (Metal)**: The orthodox sword-heart art of Azure Peak.
+- ⬜ `techniques/nine_nether_art` — **Nine-Nether Devouring Art (Water)**: A forbidden vortex in the dantian that devours Qi greedily.
+- ⬜ `techniques/myriad_illusion` — **Myriad Illusion Sovereign Mask (Fire)**: Saintly radiance outside, demonic Qi within: the Fated Villain's own art.
+- ⬜ `techniques/taiyi_harmony` — **Taiyi Dual-Harmony Method (Wood)**: Cultivates through your bonds: each point of total companion Affection adds +0.4% idle Qi (in place of the Inner Pavilion aura).
+- ⬜ `techniques/qingyun_cloud_step` — **Qingyun Mist-Step Art (Wood)**: Footwork and breath taught in the Qingyun Border Market.
+- ⬜ `techniques/golden_abacus_sutra` — **Golden Abacus Star-Sutra (Metal)**: A merchant lord's inner art from Jade Metropolis Harbour: every breath counted like coin.
+- ⬜ `techniques/vermilion_cauldron_sutra` — **Vermilion Furnace Heart Sutra (Fire)**: Taught in Cinnabar Pill Valley: the dantian refines Qi like a roaring cauldron.
+- ⬜ `techniques/astral_void_mirror` — **Astral Void-Mirror Canon (Water)**: A secret Starfall Citadel scripture that turns the dantian into a mirror of the night sky.
+- ⬜ `techniques/mountain_bulwark` — **Mountain-Bearing Bulwark Canon (Earth)**: The Righteous Alliance's foundation art: slow, heavy breaths that make the body a mountain.
+- ⬜ `techniques/clear_lake_mirror` — **Clear-Lake Mirror Heart (Water)**: Still the heart like a lake at dawn and heaven's Qi reflects into you.
+- ⬜ `techniques/evergreen_spring` — **Evergreen Spring Sutra (Wood)**: Qi rises through you like spring sap, gentle on the meridians.
+- ⬜ `techniques/poison_peony` — **Poison Peony Smiling Art (Wood)**: A gentle smile over a venomous heart; the art feeds on the trust of those around you.
+- ⬜ `techniques/corpse_earth` — **Corpse-Earth Burial Art (Earth)**: Sinks your breath into graveyard soil and devours the Qi of the long dead.
+- ⬜ `techniques/blood_furnace` — **Nine-Hells Blood Furnace (Fire)**: Turns the dantian into a furnace fed with blood essence.
+- ⬜ `techniques/blade_devouring` — **Ten-Thousand Blade Devouring (Metal)**: Swallow the intent of every blade you break and make it your Qi.
+- ⬜ `techniques/frost_mirror_deceit` — **Frost-Mirror Heart Deceit (Ice)**: A rare Ice art: show the world a mirror while your true heart stays frozen and hidden.
+- ⬜ `techniques/purple_thunder` — **Purple Thunder Heaven Canon (Thunder)**: The orthodox Thunder art.
+- ⬜ `techniques/calamity_thunder` — **Calamity Thunder Devourer (Thunder)**: Swallow heaven's lightning whole.
+- ⬜ `techniques/moonfrost_lotus` — **Moonfrost Lotus Scripture (Ice)**: A lotus blooms on a frozen lake under the moon: clarity without end.
+- ⬜ `techniques/phoenix_nirvana` — **Phoenix Nirvana Scripture (Fire)**: Burn the old self to ash and rise again, a little closer to immortality each time.
+
+### Meditation spots (0/13)
+- ⬜ `spots/quiet_cave` — **Quiet Cave**: Your old meditation cave behind the sect.
+- ⬜ `spots/sect_vein` — **Sect Spirit Vein**: Sit directly on the dragon vein beneath Cloudpeak.
+- ⬜ `spots/misty_waterfall` — **Misty Waterfall**: The roar of water drowns out distraction.
+- ⬜ `spots/pine_grove` — **Whispering Pine Grove**: Burn pine resin to wake the grove's old spirit.
+- ⬜ `spots/moon_peak` — **Moon-Gazing Peak**: Moonlight polishes your understanding of your art.
+- ⬜ `spots/azure_spring` — **Azure Mist Spring**: A hidden spring in the valley you claimed.
+- ⬜ `spots/thunder_cliff` — **Thunder-Struck Cliff**: Lightning tempers the will before tribulation.
+- ⬜ `spots/frost_cave` — **Frostveil Glacier Cave**: Inside the glacier, thought itself slows and sharpens.
+- ⬜ `spots/ashen_pit` — **Ashen Forge-Pit**: Sit at the lip of a molten pit where ancient blades were born.
+- ⬜ `spots/starlit_void` — **Starlit Void Terrace**: Between the stars, the Dao whispers.
+- ⬜ `spots/phoenix_roost` — **Phoenix Wutong Roost**: Offer a phoenix feather on the old wutong tree and the roost accepts you.
+- ⬜ `spots/starfall_court` — **Starfall Observatory**: The celestial court's observatory, now yours.
+- ⬜ `spots/dao_heart` — **Heart of the Dao**: Where heaven and earth meet in your own chest.
+
+### Spirit roots (0/7)
+- ⬜ `roots/metal` — **Metal root**: Sharp and unyielding.
+- ⬜ `roots/wood` — **Wood root**: Living Qi that heals and grows.
+- ⬜ `roots/water` — **Water root**: Patient and deep.
+- ⬜ `roots/fire` — **Fire root**: Fierce and refining.
+- ⬜ `roots/earth` — **Earth root**: Steady as the mountain.
+- ⬜ `roots/thunder` — **Thunder root**: A rare mutated root.
+- ⬜ `roots/ice` — **Ice root**: A rare mutated root.
+
+### Dao Rites blessings (0/9)
+- ⬜ `blessings/ancestor_breath` — **Ancestors' Breath**: +4% idle Qi
+- ⬜ `blessings/diligent_hands` — **Diligent Hands**: +10% gathering speed
+- ⬜ `blessings/iron_skin` — **Iron Skin**: +8% combat power
+- ⬜ `blessings/clear_mind` — **Clear Mind**: +6% all skill XP
+- ⬜ `blessings/purifying_rite` — **Purifying Rite**: Pill toxicity fades 150% faster
+- ⬜ `blessings/heaven_favour` — **Heaven's Favour**: +8% breakthrough chance · +5% against Heart Demons
+- ⬜ `blessings/bountiful_earth` — **Bountiful Earth**: +8% double gathering drops
+- ⬜ `blessings/thunder_ward` — **Thunder Ward**: +12% breakthrough · injuries 20% shorter
+- ⬜ `blessings/sovereign_mandate` — **Sovereign's Mandate**: +12% idle Qi · +10% combat power

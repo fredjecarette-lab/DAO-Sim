@@ -1,4 +1,4 @@
-import React from "react";
+import React, { startTransition, useEffect, useState } from "react";
 import type { TabId } from "../../types/game";
 import { InkIcon, InkIconName, cx } from "../ui";
 
@@ -17,8 +17,19 @@ interface BottomNavProps {
   badges?: Partial<Record<TabId, number>>;
 }
 
-/** Dark lacquered-wood bottom navigation with ink icons and a gold active state. */
-export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges = {} }) => (
+/**
+ * Dark lacquered-wood bottom navigation with ink icons and a gold active state.
+ * The tapped tab lights up at once; the (heavier) new screen renders as a transition, so the gold
+ * marker never waits for it and the tap feels instant.
+ */
+export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges = {} }) => {
+  const [shown, setShown] = useState(current);
+  useEffect(() => setShown(current), [current]);
+  const select = (tab: TabId) => {
+    setShown(tab);
+    startTransition(() => onSelect(tab));
+  };
+  return (
   <nav
     aria-label="Mobile Navigation"
     data-app-bottomnav=""
@@ -27,13 +38,13 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
   >
     <div className="mx-auto grid h-[var(--nav-h)] w-full max-w-3xl grid-cols-5">
       {ITEMS.map((item) => {
-        const active = current === item.id;
+        const active = shown === item.id;
         const badge = badges[item.id] ?? 0;
         return (
           <button
             key={item.id}
             type="button"
-            onClick={() => onSelect(item.id)}
+            onClick={() => select(item.id)}
             aria-current={active ? "page" : undefined}
             aria-label={badge > 0 ? `${item.label}, ${badge} new` : item.label}
             className={cx(
@@ -63,4 +74,5 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
       })}
     </div>
   </nav>
-);
+  );
+};

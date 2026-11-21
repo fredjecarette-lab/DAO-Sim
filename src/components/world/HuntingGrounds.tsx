@@ -247,7 +247,14 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   const ms = monsterStats(zi, mon.rank);
   const fp = fightPreview(prof, mon, ms, m.kills[mon.id] ?? 0);
   const cycle = fp.fightMs + T.respawnMs;
-  const hpShare = Math.max(0, Math.min(1, (m.hp || prof.maxHp) / prof.maxHp));
+  // The engine settles a fight's damage when the fight ends (martialEngine.ts). Show it as it lands
+  // instead: health drains through the fight, then recovers a little while the next creature comes.
+  const storedHp = Math.min(m.hp || prof.maxHp, prof.maxHp);
+  const fightShare = Math.min(1, hunt.progressMs / fp.fightMs);
+  const restShare = Math.max(0, Math.min(1, (hunt.progressMs - fp.fightMs) / T.respawnMs));
+  const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare + prof.maxHp * T.respawnRegen * restShare);
+  const shownHp = Math.max(0, liveHp);
+  const hpShare = Math.max(0, Math.min(1, shownHp / prof.maxHp));
   return (
     <Panel animate className="border-l-4 border-vermilion">
       <div className="flex items-center gap-3">
@@ -277,7 +284,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         <div className="flex justify-between text-[11px] text-ink-3">
           <span>Your health</span>
           <span className="tabular-nums">
-            {n(m.hp || prof.maxHp)} / {n(prof.maxHp)}
+            {n(shownHp)} / {n(prof.maxHp)}
           </span>
         </div>
         <ProgressBar value={hpShare} tone={hpShare < m.eatAt ? "vermilion" : "jade"} size="sm" label="Your health" />

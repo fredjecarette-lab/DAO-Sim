@@ -120,11 +120,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(qiPct)}
-        className="relative h-[var(--qibar-h)] bg-[#18191e]"
+        className="relative h-[var(--qibar-h)] overflow-hidden bg-[#18191e]"
       >
         <div
-          className="absolute inset-y-0 left-0 bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] transition-[width] duration-300 ease-out"
-          style={{ width: `${qiPct}%` }}
+          className="absolute inset-y-0 left-0 bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] w-full transition-transform duration-300 ease-out"
+          style={{ transform: `translateX(${qiPct - 100}%)` }}
         />
       </div>
     </header>

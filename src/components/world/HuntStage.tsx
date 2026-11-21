@@ -79,7 +79,7 @@ export const HuntStage: React.FC<{
       {/* Its health */}
       <div className="absolute right-3 top-2 w-[42%]">
         <div className="h-1.5 overflow-hidden rounded-full bg-ink/15">
-          <div className="h-full rounded-full bg-vermilion transition-[width] duration-700 ease-out" style={{ width: `${foeHp * 100}%` }} />
+          <div className="h-full rounded-full bg-vermilion w-full transition-transform duration-700 ease-out" style={{ transform: `translateX(${foeHp * 100 - 100}%)` }} />
         </div>
       </div>
     </div>

@@ -120,8 +120,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
             <div data-reward-target="qi" className="mt-2 flex items-center gap-2.5 rounded-md">
               <div className="dao-progress-track h-2 flex-1 overflow-hidden rounded-full">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2ea077] to-[#6ad2a6] transition-[width] duration-150 ease-out"
-                  style={{ width: `${qiPct}%` }}
+                  className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2ea077] to-[#6ad2a6] w-full transition-transform duration-150 ease-out"
+                  style={{ transform: `translateX(${qiPct - 100}%)` }}
                 />
               </div>
               <span className="shrink-0 font-mono text-[10.5px] tabular-nums text-[#5c5243]">
@@ -238,8 +238,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
         </div>
         <div className="dao-progress-track h-2.5 w-full overflow-hidden rounded-full">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2fa379] to-[#74d6af] transition-[width] duration-150 ease-out"
-            style={{ width: `${qiPct}%` }}
+            className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] via-[#2fa379] to-[#74d6af] w-full transition-transform duration-150 ease-out"
+            style={{ transform: `translateX(${qiPct - 100}%)` }}
           />
         </div>
       </div>
@@ -255,8 +255,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
           </div>
           <div className="dao-progress-track h-2 w-full overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#b57a1c] transition-[width] duration-150 ease-out"
-              style={{ width: `${rightPct}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-[#1b7a58] to-[#b57a1c] w-full transition-transform duration-150 ease-out"
+              style={{ transform: `translateX(${rightPct - 100}%)` }}
             />
           </div>
         </div>
@@ -270,8 +270,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
           </div>
           <div className="dao-progress-track h-2 w-full overflow-hidden rounded-full">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#9e2433] transition-[width] duration-150 ease-out"
-              style={{ width: `${demonPct}%` }}
+              className="h-full rounded-full bg-gradient-to-r from-[#593b8b] to-[#9e2433] w-full transition-transform duration-150 ease-out"
+              style={{ transform: `translateX(${demonPct - 100}%)` }}
             />
           </div>
         </div>

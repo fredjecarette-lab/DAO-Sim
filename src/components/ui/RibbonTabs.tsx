@@ -1,5 +1,4 @@
-import React, { useEffect, useId, useRef } from "react";
-import { motion } from "motion/react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cx } from "./cx";
 
 export interface RibbonTab<T extends string> {
@@ -25,7 +24,9 @@ export interface RibbonTabsProps<T extends string> {
 /**
  * Silk-ribbon tab bar. Tabs share the width evenly; when labels do not fit they keep
  * their natural width and the row scrolls horizontally with snap (text never squashes).
- * Active tab: vermilion label; the vermilion underline slides between tabs (motion layoutId).
+ * Active tab: vermilion label; one vermilion underline slides between tabs (CSS transform). It is
+ * measured only when the tab or the row size changes, never on the game's per-second re-renders,
+ * so it stays smooth and costs nothing while idle.
  * Pair with <FadeSwitch switchKey={value} index={…}> around the content for the page-flip.
  */
 export function RibbonTabs<T extends string>({
@@ -38,7 +39,24 @@ export function RibbonTabs<T extends string>({
   tabTutorialPrefix,
 }: RibbonTabsProps<T>) {
   const rowRef = useRef<HTMLDivElement | null>(null);
-  const indicatorId = `ribbon-${useId()}`;
+  const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
+  const tabsKey = tabs.map((t) => `${t.id}:${t.label}`).join("|");
+
+  // Place the underline under the active tab (and again whenever the row is resized).
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const place = () => {
+      const el = row.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!el) return setBar(null);
+      setBar((prev) => (prev && prev.x === el.offsetLeft && prev.w === el.offsetWidth ? prev : { x: el.offsetLeft, w: el.offsetWidth }));
+    };
+    place();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(place);
+    ro.observe(row);
+    return () => ro.disconnect();
+  }, [value, tabsKey]);
 
   // Keep the active ribbon in view without scrolling the page vertically.
   useEffect(() => {
@@ -57,7 +75,7 @@ export function RibbonTabs<T extends string>({
       aria-label={label}
       data-tutorial={tutorialId}
       className={cx(
-        "no-scrollbar smooth-scroll -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
+        "no-scrollbar smooth-scroll relative -mx-1 mb-3 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-1",
         className
       )}
     >
@@ -93,17 +111,16 @@ export function RibbonTabs<T extends string>({
               </span>
             )}
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-ink-2/20" />
-            {active && (
-              <motion.span
-                aria-hidden="true"
-                layoutId={indicatorId}
-                transition={{ type: "spring", stiffness: 520, damping: 40, mass: 0.8 }}
-                className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-vermilion"
-              />
-            )}
           </button>
         );
       })}
+      {bar && (
+        <span
+          aria-hidden="true"
+          className="ribbon-bar pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-vermilion"
+          style={{ width: bar.w, transform: `translateX(${bar.x}px)` }}
+        />
+      )}
     </div>
   );
 }

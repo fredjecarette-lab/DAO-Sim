@@ -35,6 +35,9 @@ interface DispatchTemplate {
 const hasRecruited = (s: GameState, id: string) => s.companions.some((c) => c.id === id && c.recruited);
 // Dispatches that remember (Session 7): small readers for the player's story and growth.
 const has = (s: GameState, f: string) => s.storyFlags.includes(f);
+/** A rumour about a Son of Destiny is news only until his chapter is decided (Session 7). */
+const beforeClimax = (s: GameState, chapterIdx: number, son: string) =>
+  s.storyChapterIndex <= chapterIdx && !["released", "harvested", "exploited", "devoured", "kept", "unbound", "allied"].some((o) => has(s, `${son}_${o}`));
 const renownOf = (s: GameState) => s.fame?.renown ?? 0;
 const dreadOf = (s: GameState) => s.fame?.dread ?? 0;
 const lovers = (s: GameState, a: string, b: string) =>
@@ -1442,7 +1445,7 @@ It is warm to the touch, and it hums with stories that will now never happen.${
     title: "The Exile with the Talking Ring",
     subtitle: "Rumour · Azure Mist Spirit Valley",
     category: "rival",
-    condition: (s) => s.realmIndex >= 1,
+    condition: (s) => s.realmIndex >= 1 && beforeClimax(s, 1, "lin_feng"),
     text: () =>
       `Tea-house talk from Qingyun Market: Lin Feng, the Azure Mist genius whose meridians were crippled and whose clan cast him out, has suddenly recovered. He mutters to his ring when he thinks no one is listening. The ring, people swear, mutters back.
 
@@ -1484,7 +1487,7 @@ It is warm to the touch, and it hums with stories that will now never happen.${
     title: "The Peach-Blossom Wanderer",
     subtitle: "Rumour · Crimson Lotus Gorge",
     category: "rival",
-    condition: (s) => s.realmIndex >= 3,
+    condition: (s) => s.realmIndex >= 3 && beforeClimax(s, 2, "chu_tianming"),
     text: () =>
       `A travelling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
 
@@ -1613,7 +1616,7 @@ You have read this page. The boy will be mocked, swear that the whole hall will 
     title: "A Cauldron That Fell from the Sky",
     subtitle: "Rumour · Emerald Bamboo Sanctuary",
     category: "rival",
-    condition: (s) => s.realmIndex >= 4,
+    condition: (s) => s.realmIndex >= 4 && beforeClimax(s, 4, "mu_qingyang"),
     text: () =>
       `A herb peddler from the south has been gossiping with your terrace disciples: in the Emerald Bamboo Sanctuary, a quiet young alchemist named Mu Qingyang was struck by a falling star and woke holding a cauldron that refines pills by itself.
 
@@ -1697,7 +1700,7 @@ The disciples have started calling it “the Watching Sky.” The bold ones call
     title: "The Snow Queen's Destined Consort",
     subtitle: "Rumour · Frostveil Shattered Star Domain",
     category: "rival",
-    condition: (s) => s.realmIndex >= 5,
+    condition: (s) => s.realmIndex >= 5 && beforeClimax(s, 5, "qin_haoran"),
     text: () =>
       `Frostveil's couriers bring a story the whole north is singing: a wandering swordsman named Qin Haoran was found frozen in a glacier, thawed, and declared by three star-readers to be the “destined consort” of Queen Leng Shuang.
 
@@ -1739,7 +1742,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
     title: "The War-God Remembers",
     subtitle: "Rumour · Ashen Blade Wastes",
     category: "rival",
-    condition: (s) => s.realmIndex >= 6,
+    condition: (s) => s.realmIndex >= 6 && beforeClimax(s, 6, "duan_lie"),
     text: () =>
       `Refugees from the Ashen Blade Wastes speak of Duan Lie, a slave-pit fighter who woke one morning remembering a past life as a god of war. He broke his chains with his bare hands and has been winning battles he has no right to win ever since.
 
@@ -1781,7 +1784,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
     title: "A Letter Sealed in Violet Wax",
     subtitle: "Intrigue · The Upper Tribunal",
     category: "rival",
-    condition: (s) => s.realmIndex >= 7,
+    condition: (s) => s.realmIndex >= 7 && beforeClimax(s, 8, "cang"),
     text: () =>
       `A letter arrives on a black kite, sealed in violet wax with the sigil of the Upper Tribunal. It is signed “Yin, Cardinal of the Tribunal.”
 
@@ -1825,7 +1828,7 @@ The handwriting is beautiful. The thread attached to the letter is black.`,
     title: "Summons from the Upper Tribunal",
     subtitle: "Intrigue · Patriarch Cang",
     category: "sect",
-    condition: (s) => s.realmIndex >= 8,
+    condition: (s) => s.realmIndex >= 8 && beforeClimax(s, 8, "cang"),
     text: () =>
       `A herald descends on a column of white light and unrolls a scroll before the Grand Mountain Gate.
 
@@ -1870,7 +1873,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     title: "A Reader in Your Dream",
     subtitle: "Omen · Starfall Celestial Court",
     category: "wilds",
-    condition: (s) => s.realmIndex >= 9,
+    condition: (s) => s.realmIndex >= 9 && beforeClimax(s, 9, "xing_lan"),
     text: () =>
       `You dream of a library made of starlight. A young woman in silver sits at its centre, reading a thick book with your face painted on its cover. She turns a page, and you feel it in your spine.
 
@@ -1912,7 +1915,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     title: "A Face You Already Defeated",
     subtitle: "Heavenly Script · Echo",
     category: "rival",
-    condition: (s) => s.realmIndex >= 10,
+    condition: (s) => s.realmIndex >= 10 && beforeClimax(s, 10, "echoes"),
     text: () =>
       `On the mountain road, a young man steps out of the mist wearing Lin Feng's face, Lin Feng's ring and Lin Feng's arrogant half-smile. But his eyes are empty white, and he does not cast a shadow.
 

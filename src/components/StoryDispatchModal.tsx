@@ -80,7 +80,7 @@ export const StoryDispatchModal: React.FC<StoryDispatchModalProps> = ({
     >
       {d && (
         <>
-          <p className="text-[13.5px] leading-relaxed text-ink-2"><Actions text={d.text} /></p>
+          <p className="whitespace-pre-line text-[13.5px] leading-relaxed text-ink-2"><Actions text={d.text} /></p>
           {picked && picked.id === d.id ? (
             <div className="mt-3 border-l-2 border-gold/60 pl-3">
               <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">{d.choices[picked.idx]?.tag}</p>

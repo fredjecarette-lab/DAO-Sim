@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
+import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
 import { COMPANION_ENDINGS } from "../src/data/consequences/endings";
@@ -496,6 +497,14 @@ test("each chapter recalls every outcome of the last chapter's decisive choice",
     const last = [...ch.beats].reverse().find((b) => b.choices?.length)!;
     for (const c of last.choices!) assert.ok(CHAPTER_RECALLS[ci + 2]?.[c.setFlag!], `chapter ${ci + 2} has no recall for ${c.setFlag}`);
   });
+});
+
+test("a rumour about a Son of Destiny stops once his chapter is decided", () => {
+  const rumour = DISPATCH_TEMPLATES.find((d) => d.id === "pop_rumor_peach_blossom")!;
+  const s0 = { ...defaultState(), realmIndex: 4, storyChapterIndex: 2 };
+  assert.ok(rumour.condition(s0), "the rumour plays during chapter 3");
+  assert.ok(!rumour.condition({ ...s0, storyFlags: ["chu_tianming_released"] }), "not after the climax");
+  assert.ok(!rumour.condition({ ...s0, storyChapterIndex: 3 }), "not in a later chapter");
 });
 
 test("older saves get a flag for every milestone already reached", () => {

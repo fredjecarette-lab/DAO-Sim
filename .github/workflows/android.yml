@@ -1,0 +1,75 @@
+# Builds the Android app (APK) of the game.
+# - Every push: builds the APK and keeps it as a workflow artifact (checks the build still works).
+# - Push to main, or "Run workflow" by hand: also publishes it as a GitHub Release, so it can be
+#   downloaded straight onto the phone from the repo's Releases page.
+name: Android APK
+
+on:
+  push:
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_VERSION_CODE: ${{ github.run_number }}
+      APP_VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Install packages
+        run: npm install --no-audit --no-fund
+
+      - name: Check the game
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build the game for the app and copy it into the Android project
+        run: npm run android:sync
+
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          mkdir -p ../out
+          cp app/build/outputs/apk/release/app-release.apk "../out/FatedDao-${APP_VERSION_NAME}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FatedDao-${{ env.APP_VERSION_NAME }}
+          path: out/*.apk
+          retention-days: 14
+
+      - name: Publish as a release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "app-${APP_VERSION_NAME}" out/*.apk \
+            --target "${GITHUB_SHA}" \
+            --title "Fated Dao ${APP_VERSION_NAME}" \
+            --notes "Android app built from ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). On the phone: download the .apk below, open it, and allow installing from this source if asked. It installs over the previous version and keeps your saves." \
+            --latest

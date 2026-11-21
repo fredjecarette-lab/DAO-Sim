@@ -38,6 +38,7 @@ import {
 } from "../data/gameData";
 import { DAILY_GIFT_LIMIT } from "../game/engine";
 import { isChoiceFlag } from "../data/guidedDialogue";
+import { AI_AVAILABLE } from "../utils/platform";
 import { personalize } from "../game/playerName";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
@@ -980,7 +981,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               <div className="anim-panel-enter space-y-2">
                 <div className="flex items-center gap-1.5">
                   <div
-                    className="grid min-w-0 flex-1 grid-cols-2 gap-0.5 rounded-full border border-ink/20 bg-paper-4 p-0.5"
+                    className={`grid min-w-0 flex-1 ${AI_AVAILABLE ? "grid-cols-2" : "grid-cols-1"} gap-0.5 rounded-full border border-ink/20 bg-paper-4 p-0.5`}
                     role="tablist"
                     aria-label="Conversation mode"
                   >
@@ -989,7 +990,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         { id: "scripted", label: "Story choices", Icon: MessageSquare },
                         { id: "ai", label: "AI chat", Icon: Sparkles },
                       ] as const
-                    ).map(({ id, label, Icon }) => (
+                    ).filter(({ id }) => AI_AVAILABLE || id === "scripted").map(({ id, label, Icon }) => (
                       <button
                         key={id}
                         type="button"
@@ -1045,7 +1046,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           ? "Scene complete"
                           : `Part ${dynamicBeat.beatNumber}/${dynamicBeat.totalBeats}`}
                       </span>
-                      <button
+                      {AI_AVAILABLE && <button
                         type="button"
                         onClick={onToggleAiFreshProse}
                         aria-pressed={gameState.aiFreshProse}
@@ -1062,7 +1063,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           <Sparkles className="h-3 w-3" />
                           AI prose {gameState.aiFreshProse ? "on" : "off"}
                         </span>
-                      </button>
+                      </button>}
                     </div>
                     <p className="flex items-start gap-1.5 text-[11.5px] leading-snug text-ink-2">
                       <Heart className="mt-0.5 h-3 w-3 shrink-0 fill-vermilion text-vermilion" />

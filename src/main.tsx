@@ -9,7 +9,18 @@ import {galleryUniverse} from './data/loreArchive';
 // The gallery records each picture the first time it is shown (src/game/artSeen.ts).
 setGalleryUniverse(galleryUniverse());
 installArtSeenCapture();
+// Fonts ship with the game (no Google Fonts request), so it looks the same offline and in the Android app.
+import '@fontsource/spectral/400.css';
+import '@fontsource/spectral/500.css';
+import '@fontsource/spectral/600.css';
+import '@fontsource/spectral/700.css';
+import '@fontsource/spectral/800.css';
+import '@fontsource/spectral/400-italic.css';
+import '@fontsource/spectral/500-italic.css';
+import '@fontsource/yuji-syuku/400.css';
+import '@fontsource/ma-shan-zheng/400.css';
 import './index.css';
+import {IS_APP_BUILD} from './utils/platform';
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.
 createRoot(document.getElementById('root')!).render(
@@ -21,10 +32,16 @@ createRoot(document.getElementById('root')!).render(
 // PWA: offline shell + one-time download of game art. Production only - in dev
 // (incl. the AI Studio preview on the Vite dev server) a service worker would
 // serve stale code.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// The Android app has every file on the device already, so it skips the service worker.
+if (import.meta.env.PROD && !IS_APP_BUILD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js', {scope: '/'}).catch((err) => {
       console.warn('Service worker registration failed:', err);
     });
   });
+}
+
+// Android app: back button closes dialogs instead of quitting (src/utils/nativeApp.ts).
+if (IS_APP_BUILD) {
+  void import('./utils/nativeApp').then((m) => m.installNativeApp());
 }

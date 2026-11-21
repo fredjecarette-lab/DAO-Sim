@@ -91,6 +91,7 @@ import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakMod
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
+import { AI_AVAILABLE } from "./utils/platform";
 
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
@@ -2045,7 +2046,7 @@ export default function App() {
       flags.includes("secret_pavilion_pact") ? flags : [...flags, "secret_pavilion_pact"];
 
     try {
-      if (!(game.gatheringAiProse ?? true)) {
+      if (!AI_AVAILABLE || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
       const res = await fetch("/api/companion/gathering", {
@@ -2144,7 +2145,7 @@ export default function App() {
     setIsHostingGathering(true);
 
     try {
-      if (!(game.gatheringAiProse ?? true)) {
+      if (!AI_AVAILABLE || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
       const res = await fetch("/api/companion/gathering", {
@@ -2307,7 +2308,7 @@ export default function App() {
       "She meets your gaze for a long moment before answering softly.";
     let thoughtText = option.localThought;
 
-    if (game.aiFreshProse) {
+    if (AI_AVAILABLE && game.aiFreshProse) {
       setIsSendingChat(true);
       setChatError(null);
       try {
@@ -3834,7 +3835,7 @@ export default function App() {
           isSendingChat={isSendingChat}
           chatError={chatError}
           artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
-          chatMode={game.companionChatMode}
+          chatMode={AI_AVAILABLE ? game.companionChatMode : "scripted"}
           aiStatChatsLimit={AI_CHAT_STAT_LIMIT}
           aiStatChatsLeft={(() => {
             const q = game.aiChatStatQuota?.[activeDialogueCompanion.id];

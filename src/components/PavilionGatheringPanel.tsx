@@ -12,6 +12,7 @@ import {
 import { DaoImg } from "./DaoImg";
 import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
 import { InkChoice, Portrait } from "./companions/shared";
+import { AI_AVAILABLE } from "../utils/platform";
 
 interface PavilionGatheringPanelProps {
   availableCompanions: Companion[];
@@ -311,7 +312,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-1.5 border-b border-[color:var(--hairline)] px-3.5 pb-2.5">
-          <button
+          {AI_AVAILABLE && <button
             type="button"
             onClick={onToggleAiFreshProse}
             aria-pressed={gameState.gatheringAiProse ?? true}
@@ -331,7 +332,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               <Sparkles className="h-3.5 w-3.5" />
               {(gameState.gatheringAiProse ?? true) ? "AI prose on" : "Prebaked"}
             </span>
-          </button>
+          </button>}
           <button
             type="button"
             onClick={() => setShowThoughts((v) => !v)}
@@ -418,7 +419,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
       <Panel>
         <ScrollHeader
           title="Your move"
-          meta={(gameState.gatheringAiProse ?? true) ? "AI varies reactions" : "Prebaked canon"}
+          meta={AI_AVAILABLE && (gameState.gatheringAiProse ?? true) ? "AI varies reactions" : "Prebaked canon"}
         />
         <div className="space-y-1.5">
           {guidedChoices.map((opt: DialogueOption, idx: number) => {

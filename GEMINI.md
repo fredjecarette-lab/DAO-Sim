@@ -94,6 +94,14 @@ Keep `src/` around 50 MB or less: every new picture goes through `npm run optimi
 - Run `npm run optimize-images`, `npm test` and `bash scripts/narrative/check-all.sh`, then commit on a new
   branch and open a pull request.
 
+## Android app (do not break it)
+The game also ships as an Android app (Capacitor). GitHub Actions builds it on every push
+(`.github/workflows/android.yml`) and publishes the APK as a release when `main` changes.
+- Leave `android/`, `capacitor.config.ts` and `src/utils/platform.ts` as they are.
+- The app has no game server, so in it the AI features are hidden (`AI_AVAILABLE` is false) and
+  every scene uses its written text. New AI features must check `AI_AVAILABLE` and keep a written fallback.
+- New pictures need nothing extra: everything in `src/assets/` and `src/art/` goes into the app.
+
 ## Git rules (please follow them: they protect everyone's work)
 - Work on a **new branch** (for example `gemini/lingerie-portraits`), commit there, and open a pull request.
 - **Never push to `main` directly, never force-push (`--force`), and never rewrite history** (no rebase or

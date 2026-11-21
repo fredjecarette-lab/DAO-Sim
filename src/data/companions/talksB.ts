@@ -3883,7 +3883,10 @@ const qinshuang: CompanionTalk[] = [
         "He laughed at my notebook. I wanted to hit him. I wanted to laugh too. I did both.", { affection: 3 }),
       o("villain", "Note that she kept score, but Heaven cheated", "You kept score. Heaven cheated forty-one times. That's not losing—that's being robbed.",
         "*She goes very still.* “Robbed.” *Her hand tightens on her sabre hilt.* “Fourteen years they called me the whetstone. Sharpening their hero.” *Low, dangerous:* “I want it back. Every one.”",
-        "Robbed. Not beaten. Robbed. I've been angry at myself for fourteen years. Now I know who to be angry at.", { awe: 2, corruption: 1 })
+        "Robbed. Not beaten. Robbed. I've been angry at myself for fourteen years. Now I know who to be angry at.", { awe: 2, corruption: 1 }),
+      o("charm", "[Ruoxi's letter] Ask whether she came to lose in person", "Bai Ruoxi sent you four characters. Did you come to lose in person?",
+        "*She goes red from the collar up.* “*She* sent that? It wasn't signed.” *She snatches the notebook back.* “...Nobody else writes 'lose' like a sword cut. I knew. I burned it. I kept the ash.” *She glares.* “I came for Haoran's notebook. I am staying to settle the draw. Don't you dare tell her.”",
+        "Come lose in person. I've read it a hundred times. She wrote it in her duelling hand. She wanted me to know it was her.", { affection: 3, awe: 1 }, { req: { flag: "ruoxi_invited_qinshuang" } })
     ),
     S(
       "“You say Heaven leans on the fight.” *She scowls at the sky like it owes her money.* “How? I've never felt anything. Just—slip, crack, gust. Bad luck.” *She jabs a finger at you.* “And don't say 'it's complicated'. Elders say that when they don't know.”",

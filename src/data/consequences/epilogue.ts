@@ -242,6 +242,40 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Bai Ruoxi crushed the Bai clan's seal and built her own school instead. Its first rule is carved over the door: lose to someone stronger, learn, do not stop. Half its students are girls the north once threw away.",
     ruoxi_life_queen_forgiven:
       "Bai Ruoxi forgave her Queen. The Snow Queen and her once-disgraced swordswoman spar every winter in the Frozen Citadel, and the court has stopped trying to guess who will win.",
+    linyue_told_thread:
+      "Lin Yue kept the first diagnosis you ever gave her, a black thread said plainly on a cold night, and in all her years of practice she never once hid a hard truth from a patient who asked for it. She learned that from you, she says, and every healer she trains learns it from her.",
+    linyue_kept_pure:
+      "Kind when you can be, honest when you can't. Lin Yue asked it of you with a brush in her hand, and later stitched it into the curtain of her clinic, where it still hangs, faded, over the bench where the poorest patients wait.",
+    linyue_letter_warned:
+      "Lin Feng kept the letter about the dumplings and the crane folded inside his sleeve for the rest of his life. Whatever the old voice in his ring told him afterwards, it never again told him lies about his sister that he believed.",
+    linyue_learned_ward:
+      "Every apprentice in Lin Yue's clinic learns the poisoner's thumb before the pulse points: it goes white first. She learned it one evening from the man the Script called a villain, and caught him at it on the fifth try.",
+    linyue_said_name:
+      "Lin Yue said your name for the first time with a cracked voice and her face in her hands. After that it came easily, at court, before envoys, in front of Heaven itself, and she never had to practise it again.",
+    linyue_saving_the_night:
+      "The night the Script set for Lin Yue's death, she spent with you, as she had asked to on a narrow cot in the rain. She kept the date ever after, not as a mourning but as an anniversary, and planted something new every year on the morning after.",
+    linyue_life_no_secrets:
+      "Under 'Treatments' in Lin Yue's herb book there is one entry in a hand that isn't hers: every danger, told before you go. Whenever you came home late, she would open the book, tap the line, and wait.",
+    linyue_life_waner_truce:
+      "Lin Yue and Ye Wan'er never became friends. They became something more useful: two women who had said everything to each other's faces once, alone, and so never needed to say it again. At banquets they sit at opposite ends of the table and pass each other the salt.",
+    linyue_echo_promise_brother:
+      "In this life, too, Lin Yue held you to a promise made for a brother who did not remember the last one. Whatever you did with his sword, she never let either of you forget that you had promised.",
+    sutang_chooses_the_rain:
+      "Su Tang kept a count after all: every time she might have sold someone and didn't. The tally fills four pages of a ledger nobody else may open, and the first entry, underlined twice, is Lin Yue.",
+    sutang_kissed:
+      "Su Tang kept the receipt, as she had sworn to: a scrap of tea paper reading 'the whole order, no refunds, no returns', pinned inside the lid of her kettle box. Lin Yue is the only other person who has seen it. She squealed.",
+    sutang_life_double_maid:
+      "Azure Peak's spy maid went home in the end with a good reference and a head full of nonsense about the Sovereign's bedchamber. Her elders planned for a decade around it. Su Tang still has the chart.",
+    sutang_life_hard:
+      "Lin Hao left the valley with the clothes he stood in and never came back for his receipts. Su Tang keeps them in a drawer she does not open, as a reminder of how cold she can be, and how rarely she needs to.",
+    ruoxi_kissed:
+      "Bai Ruoxi never conceded that the sixty-second spar was anything but a duel. The score is still chalked on the arena wall: two circles, then a great many more, and beside the second, in very small characters, 'prize claimed'.",
+    ruoxi_life_flank_rivals:
+      "Bai Ruoxi and Su Qingxue took the first cup of the morning on alternate days for the rest of their lives, by treaty, after a draw at eleven apiece. The Spirit Kitchen keeps the calendar of whose day it is, and guards it more carefully than the treasury.",
+    mingyue_life_aubade:
+      "Ming Yue was awake at dawn every day for the rest of her life, cross about it, and played you a dawn song in a key she called 'furious major'. Cloudpeak's disciples learned to cultivate to it. Nobody has ever heard her admit she likes the sunrise.",
+    mingyue_life_own_key:
+      "Ming Yue kept a cipher of her own, in music, that not even you could read, and played it at dinner for years. Some nights the whole court laughed and you never learned why. She says that was the point.",
     ruoxi_life_queen_unforgiven:
       "Bai Ruoxi made her Queen earn forgiveness the way she had earned everything: in battle, on the right flank, one winter at a time. Some years the Queen is ahead on the tally. Ruoxi is keeping count.",
 

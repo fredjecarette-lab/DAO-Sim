@@ -146,7 +146,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Snow on the Crimson Eaves",
         hook: "Back at Cloudpeak, Wan'er has climbed onto the Inner Pavilion roof with a jar of wine and has not come down. Qingxue has been standing under the eaves for an hour, pretending to guard it.",
         scene:
-          "*Snow drifts onto the tiles; Wan'er's crimson sleeve is the only colour on the roof.* “Father wrote again~ He says I've disgraced the family. It's the first letter of his I'll keep.” *Qingxue climbs up, badly, refusing your hand, and sits a careful foot away from her.* “You were not acting at the banquet. When he touched your face.” “I am always acting, Saintess.” “No,” Qingxue says. “You are not. I have watched you for a year. I would know.” *The wine jar stops halfway to Wan'er's lips, and both of them, very slowly, look at you.*",
+          "*Snow drifts onto the tiles; Wan'er's crimson sleeve is the only colour on the roof.* “Father wrote again~ He says I've disgraced the family. It's the first letter of his I'll keep.” *Qingxue climbs up, badly, refusing your hand, and sits a careful foot away from her.* “You were not acting at the banquet. When he touched your face.” “I am always acting, Saintess.” “No,” Qingxue says. “You are not. I have watched you since the day I came up this mountain. I would know.” *The wine jar stops halfway to Wan'er's lips, and both of them, very slowly, look at you.*",
         restHours: 24,
         req: { minAffection: 55 },
         choices: [
@@ -161,7 +161,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Sit between them. “Then say it to us both.”",
             outcome:
-              "Wan'er laughs and says Qingxue's name properly for the first time, no title, no mockery. Qingxue says she has never, with anyone, and then says nothing at all, because Wan'er has kissed her, and then you, and then her again, snow melting on three sets of lips. The wine jar rolls down the roof. The rest of the night is nobody's business but the eaves'.",
+              "Wan'er laughs and says Qingxue's name properly for the first time, no title, no mockery. Qingxue says she has never, with anyone, and then says nothing at all, because Wan'er has kissed her. When Wan'er turns to you with snow on her lashes, she stops a breath short, laughs, and taps your lips with one cold finger instead: “Later, my saint. Tonight is hers.” The wine jar rolls down the roof. You climb down alone, and the eaves keep the rest.",
             aAff: 4,
             bAff: 4,
             aTrust: 2,
@@ -383,7 +383,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Spring That Stopped",
-        hook: "The first trial: the lotus spring of Azure Mist, drained three years ago by Lin Feng on his ring's advice, is a dry stone bowl. If Lin Yue can wake it with her Gentle Dew vein, the valley will listen to her. Bring dew grass for the rite.",
+        hook: "The first trial: the high lotus spring above the valley gate, the first Lin Feng drained on his ring's advice three years ago, is still a dry stone bowl, whatever became of his luck since. If Lin Yue can wake it with her Gentle Dew vein, the valley will listen to her. Bring dew grass for the rite.",
         scene:
           "*The spring is a cracked bowl of white stone, dead lotus stems standing in it like burnt-out incense.* *Lin Yue kneels in the dust and lays her palms flat, as she would on a fevered chest, and the Gentle Dew vein glows soft green beneath her skin.* “It's like a pulse that stopped... not dead. Waiting for someone to ask.” *Hours pass; sweat runs down her temples; the stone stays dry.* *Twice Yun Xi's hand drifts toward her shoulder, and twice she draws it back.* *Then, deep in the bowl, something trickles, and Lin Yue's knees buckle.*",
         restHours: 24,
@@ -419,7 +419,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "The Valley Without Its Fairy",
         hook: "Yun Xi is spending her season at Cloudpeak, and Lin Yue keeps the mist alone. On the seventh night her cousin Lin Hao comes up the valley road with torches and a writ: the fairy's ward is to be ‘brought home’.",
         scene:
-          "*The mist lies thin and nervous over the valley road; Lin Yue stands at the gate stones in Yun Xi's spare white robe, the hem rolled up three times.* *Torches. Lin Hao laughs when he sees her.* “Little cousin, playing guardian? Your brother wants you home, and his teacher says you're overdue.” *Through Fate Sight her black thread pulls taut, as if the Script has turned back to an old page.* *Far off at Cloudpeak, Yun Xi rises mid-sentence, already feeling the mist tremble, and turns to you with a face of ice.* “I am going.” *Lin Yue's voice comes faintly through the mist-link, small and absolutely steady:* “Don't. Please. Let me.”",
+          "*The mist lies thin and nervous over the valley road; Lin Yue stands at the gate stones in Yun Xi's spare white robe, the hem rolled up three times.* *Torches. Lin Hao laughs when he sees her.* “Little cousin, playing guardian? The clan elders want you home. A girl with your thread belongs to the family, whatever your brother says about it.” *Through Fate Sight her black thread pulls taut, as if the Script has turned back to an old page.* *Far off at Cloudpeak, Yun Xi rises mid-sentence, already feeling the mist tremble, and turns to you with a face of ice.* “I am going.” *Lin Yue's voice comes faintly through the mist-link, small and absolutely steady:* “Don't. Please. Let me.”",
         restHours: 36,
         choices: [
           {
@@ -482,7 +482,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Ask Yun Xi what she did with her season off.",
             outcome:
-              "The guardian colours to the ears. “I learned that ‘rest’ at Cloudpeak means something rather different, Sect Master.” Lin Yue claps both hands over her ears. “I don't want to know! I don't want to know!”",
+              "The guardian colours to the ears. “I learned that ‘rest’ at Cloudpeak means tea with the Sect Master until the lamps burn down, Sect Master, and one evening when it very nearly meant something else.” Lin Yue claps both hands over her ears. “I don't want to know! I don't want to know!”",
             aAff: 5,
             bAff: 2,
             req: { minAffection: 70 },
@@ -542,7 +542,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Redemption Speech",
-        hook: "Lu Chen has decided to meet the assassin and talk her out of it, the way he has been trying to talk Hua Qian out of things for a year. Hua Qian has decided he is an idiot and is coming anyway.",
+        hook: "Lu Chen has decided to meet the assassin and talk her out of it, the way he has been trying to talk Hua Qian out of things since the night she failed to kill you. Hua Qian has decided he is an idiot and is coming anyway.",
         scene:
           "*Midnight on the outer wall; Lu Chen sits cross-legged on the parapet with two cups of tea, no sword, and a lantern beside him like a target.* *Hua Qian crouches in the shadow of the bell tower, counting breaths.* *A shape slips over the wall: thin, nineteen at most, in a borrowed black robe, a throat-petal blade shaking in her hand.* “Seventeen,” *Hua Qian whispers, and it is the first time you have heard her sound afraid.* *Lu Chen holds out a cup.* “It's jasmine. You look cold. Sit down. I want to hear why.”",
         restHours: 20,
@@ -577,7 +577,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "Number Seventeen",
-        hook: "The girl's contract poison wakes with the second moon. Shen Lian can slow it, as she can for Hua Qian, but the only cure is the old one: the contract must end, one way or another. Bring bloodvine and spirit ginseng.",
+        hook: "The girl's contract poison wakes with the second moon. The Alchemy Hall can slow it, as it can Hua Qian's, but the only cure is the old one: the contract must end, one way or another. Bring bloodvine and spirit ginseng.",
         scene:
           "*The girl lies on a cot in the sickroom, lips black, gripping Lu Chen's sleeve because it is the nearest thing.* *Hua Qian stands at the foot of the bed with her arms folded so tightly her knuckles are white.* “Guild bought her at six. Same as me. Number on her wrist. Same as me.” *Lu Chen looks up, raw.* “Then there's a way. There was a way for you.” “There was him.” *She jerks her chin at you.* “Can't buy every one of us out. Guild breeds more.”",
         restHours: 36,
@@ -640,6 +640,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             aAff: 4,
             bAff: 1,
             req: { flag: "pa_hl_bait" },
+          },
+          {
+            label: "Ask Chen Hua why she sat down that night.",
+            outcome:
+              "“He held out tea,” she says, as if that settles it. “Nobody ever held out anything but a knife.” Lu Chen goes red to the ears and cannot find a single word, which has never happened. Up on the rafters, Hua Qian pretends to be asleep, and smiles in it.",
+            aAff: 2,
+            bAff: 4,
+            bTrust: 2,
+            req: { flag: "pa_hl_talked" },
           },
         ],
       },
@@ -896,7 +905,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Stay. Keep score, as promised.",
             outcome:
-              "You lose count somewhere around the third sash. Ming Yue hums against your throat, perfectly in tune; Liu Qing murmurs true things, one after another, and none of them ring sour. The lamp gutters, and nobody gets up to trim it.",
+              "You keep count as far as the third sash. Then Liu Qing, true to the evening's rule, says the truest thing yet: “Not him. Not tonight. Tonight I want her to myself, and I want him to mind.” The chord is so sweet that Ming Yue laughs and kisses your hand at the door. You do mind. It rings true, and they hear it.",
             aAff: 5,
             bAff: 5,
             romance: "deepen",
@@ -943,7 +952,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Nine Junks of Salt",
         hook: "Nine junks have docked at Jade Metropolis Harbour under a merchant flag nobody knows, and every crate is worth ten times its manifest. Zhao Linyu wants to buy the fleet; Feng Zhi wants to tax it; both have come to Cloudpeak to make you choose.",
         scene:
-          "*They arrive within the same hour and are seated, by Su Tang's mischief, at the same tea table.* *Zhao Linyu clicks an abacus bead.* “Nine junks, manifested as salt. Actual contents: three heaven-grade cauldrons and a dragon-bone screen. Noted. I'll buy them before lunch.” *Feng Zhi taps her jade seal against her lips.* “We are drafting a tariff on goods that appear by accident. Whatever you buy, you will pay Us half.” “Half of nothing, Highness, once I buy it at a loss.” *Through Fate Sight every crate glitters with borrowed gold, and every thread leads back to one lucky young master who should have stayed ruined.*",
+          "*They arrive within the same hour and are seated, by Su Tang's mischief, at the same tea table.* *Zhao Linyu clicks an abacus bead.* “Nine junks, manifested as salt. Actual contents: three heaven-grade cauldrons and a dragon-bone screen. Noted. I'll buy them before lunch.” *Feng Zhi taps her jade seal against her lips.* “We are drafting a tariff on goods that appear by accident. Whatever you buy, you will pay Us half.” “Half of nothing, Highness, once I buy it at a loss.” *Through Fate Sight every crate glitters with borrowed gold, and every thread leads back to one young master whom Heaven has plainly re-inked for another scene, whatever you made of him in the Metropolis.*",
         choices: [
           {
             label: "“It's Fang Yi's luck. Nobody touch it yet.”",
@@ -979,7 +988,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Same Letter Twice",
-        hook: "Fang Yi is back in a fine new robe, his heavenly eye glowing again. He has visited both women in secret with the same offer: help him ruin the other, and he will share the windfall.",
+        hook: "Fang Yi is back in a fine new robe, and the Script has lent his heavenly eye its gold again. He has visited both women in secret with the same offer: help him ruin the other, and he will share the windfall.",
         scene:
           "*Zhao Linyu lays his letter on the table. A heartbeat later Feng Zhi lays down hers.* *They are identical to the brushstroke, except for the name at the top.* *The two women look at each other across the table for a long moment.* “He paid me the same compliment,” Linyu says. “About my eyes.” “About Our eyes,” Feng Zhi agrees, icily. “He has... a template.” *For the first time since you have known them they are on the same side of something, and both look faintly sick about it.*",
         restHours: 20,
@@ -1248,6 +1257,15 @@ export const PAIR_ARCS_A: PairArc[] = [
             aTrust: 3,
             bAff: 2,
             bTrust: 3,
+          },
+          {
+            label: "“I promised to see to her cultivation. Both of yours.”",
+            outcome:
+              "Shen Lian snorts. “So you did, little Sovereign. I remember every promise made in my hall, and I invoice for most of them.” She taps the newest name on the scroll. “Hers first. I've had my centuries.” Yao Ling, who heard every word, will not let go of either of you for some time.",
+            aAff: 3,
+            aTrust: 2,
+            bAff: 3,
+            req: { flag: "pa_sy_promise" },
           },
         ],
       },
@@ -1579,16 +1597,16 @@ export const PAIR_ARCS_A: PairArc[] = [
     a: "ruoxi",
     b: "qinshuang",
     title: "The Fifteenth Duel",
-    summary: "Fourteen duels, seven wins each. The fifteenth is set for the new moon, and the Script wants it to end in a tragedy.",
+    summary: "Fourteen duels, seven wins each, and a fifteenth on a frozen river that neither will call a draw. Now it is to be fought again, and the Script wants it to end in a tragedy.",
     kind: "rivals",
     minChapter: 6,
     minAffection: 45,
     steps: [
       {
         title: "Fourteen Duels, Seven Each",
-        hook: "A challenge letter is pinned to the arena gate with a thunder-sabre: Qin Shuang demands the fifteenth duel, to settle three years of insults. Bai Ruoxi wants you to judge. So does Qin Shuang. Neither will say why it has to be you.",
+        hook: "A challenge letter is pinned to the arena gate with a thunder-sabre: Qin Shuang demands the fifteenth duel be fought again, properly this time, to settle three years of insults about a frozen river. Bai Ruoxi wants you to judge. So does Qin Shuang. Neither will say why it has to be you.",
         scene:
-          "*Ruoxi reads the letter aloud in the Celestial Martial Arena, without inflection.* “‘Fourteen bouts. Seven each. You fight like a frozen fish. Fifteenth at the new moon. Bring the Sovereign. He judges. Nobody else.’” *Qin Shuang sits on the arena wall, swinging her boots.* “What? He's the only judge on this mountain who can see Heaven cheat!” “One,” Ruoxi says, “that is a compliment to him. Two: you have never once paid me a compliment.” “That doesn't count! You're not him!” *Both of them look at you, then quickly away from each other.*",
+          "*Ruoxi reads the letter aloud in the Celestial Martial Arena, without inflection.* “‘Fourteen bouts. Seven each. The river does not count. You fight like a frozen fish. Fifteenth again at the new moon. Bring the Sovereign. He judges. Nobody else.’” *Qin Shuang sits on the arena wall, swinging her boots.* “What? He's the only judge on this mountain who can see Heaven cheat!” “One,” Ruoxi says, “that is a compliment to him. Two: you have never once paid me a compliment.” “That doesn't count! You're not him!” *Both of them look at you, then quickly away from each other.*",
         choices: [
           {
             label: "“I'll judge. Fairly, and nothing else.”",
@@ -1718,7 +1736,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“The fifteenth goes to Qin Shuang. Rules are rules.”",
             outcome:
-              "Qin Shuang crows so loudly that Gu Wen comes running. Ruoxi accepts the verdict with a curt nod. “Eight to seven. Noted. The sixteenth will be short.” It sounds like a threat, and like a promise.",
+              "Qin Shuang crows so loudly that the physician comes running. Ruoxi accepts the verdict with a curt nod. “Eight to seven. Noted. The sixteenth will be short.” It sounds like a threat, and like a promise.",
             aAff: 1,
             bAff: 4,
           },
@@ -1778,7 +1796,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "Rations for One",
-        hook: "Since the letter, Yan Feiyan has been giving away every meal he's handed. On the fourth day he collapsed in the barracks yard, and it was Bai Zhan who carried him to Gu Wen's clinic.",
+        hook: "Since the letter, Yan Feiyan has been giving away every meal he's handed. On the fourth day he collapsed in the barracks yard, and it was Bai Zhan who carried him to the sect clinic.",
         scene:
           "*Bai Zhan sits beside the clinic cot with his spear across his knees, watching the marshal breathe.* “He'd starve himself to square it. Like that pays anyone.” *Yan Feiyan opens one eye.* “How many?” “What?” “How many have eaten. Before me.” *Bai Zhan stares at him, then laughs, short and ugly and wet.* “All of them. Every one of your eight hundred. Eat your damn porridge, Marshal.”",
         restHours: 24,

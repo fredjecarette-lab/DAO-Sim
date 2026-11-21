@@ -2,7 +2,8 @@
 
 How well the game uses the visual-novel / dating-sim form, and how well the writing ties into the
 idle game. I played it as a player would, measured it, implemented the cheap improvements, and
-ranked the rest. This is the Markdown copy of the published report page.
+ranked the rest. This is the Markdown copy of the published report page
+(https://claude.ai/artifact/M1RRFcd4iU6t6U4gRfiwrA, private to the owner until shared).
 
 ## The verdict
 

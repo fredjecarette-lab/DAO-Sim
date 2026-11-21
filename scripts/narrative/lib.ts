@@ -178,7 +178,8 @@ export async function worldUnits(): Promise<WorldUnit[]> {
     let body = "";
     try { body = d.text(st); } catch { body = ""; }
     const opts = (d.choices ?? []).map((c: any) => ({ text: [c.tag, c.msg].join("\n") }));
-    add({ src: "dispatch", id: d.id, cast, chapter: Math.max(1, realmChapter(realm), ...cast.map(chOf)), narr: body, text: [d.title, d.subtitle, body, ...opts.map((o: any) => o.text)].join("\n"), opts });
+    const flag = cond.match(/storyFlags\.includes\("(\w+)"\)/)?.[1];
+    add({ src: "dispatch", id: d.id, cast, chapter: Math.max(1, realmChapter(realm), ...cast.map(chOf)), narr: body, text: [d.title, d.subtitle, body, ...opts.map((o: any) => o.text)].join("\n"), opts, flag });
   }
   wcache = out;
   return out;

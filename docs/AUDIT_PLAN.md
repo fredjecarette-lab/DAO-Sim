@@ -32,6 +32,9 @@ owner keeps control of their usage limits.
 | `npx tsx scripts/narrative/reachouts.ts [ids]` | reach-outs about time-bound events with no upper gate |
 | `npx tsx scripts/narrative/eves.ts` | each t10 against milestone 5; which ceremonies wait for their eve |
 | `npx tsx scripts/narrative/apply-patches.ts <file.jsonl> [--dry]` | applies exact patches, refusing any `old` that isn't unique |
+| `npx tsx scripts/narrative/quotes.ts [--fix]` | speech in straight "quotes" in any string or template in `src/data`; `--fix` curls them (run lint after) |
+| `npx tsx scripts/narrative/dumpworld.ts <outDir> [group…]` | readable dump of the world files: pairs, court, joint, gather, echoes, domains, maiden, dispatch, lore, world, walk, tutorial, chapters |
+| `npx tsx scripts/narrative/world.ts [TAG…] [--src pair,court,…]` | the Session 4 checks over the world text (`lib.ts` `worldUnits`): COSTAR, SOD, PARTNER, LATE, PAST, KISS (no milestone gate there), REUNION |
 | `codespell src/data -L empress,ore,…` | dictionary misspellings |
 
 ## What the reader checks (every session)
@@ -60,6 +63,11 @@ owner keeps control of their usage limits.
   chapter; small engine gates (moment `minMilestones`, reach-out `maxChapter`/`flag`, milestone
   `reqTalk` for the eve, `breakthrough_failed`); every unread choice of the 31 paid off; an idle hook
   in every arc; `audit:dialogue` no longer flaky.
+- **Session 5, the world around the companions:** `docs/AUDIT_SESSION5.md`. Curly quotes game-wide
+  (8,147 strings) and in the main story; a world sweep script; the order of firsts enforced outside
+  the bond story (joint scenes, the pavilion, domain weddings); realm campaigns open with their chapter
+  and leave the Son of Destiny to the climax; 12 new maiden steps; pair-arc choices react to realm,
+  renown and dread; every Session 4 leftover cleared.
 
 **Session 4 (done): script sweep of all text, then the other 31 companions' core**
 - First, sweep everything with the machine checks, plus small new scripts for the patterns found so far:
@@ -84,7 +92,7 @@ owner keeps control of their usage limits.
 - Give each companion's never-read choices a payoff (`unread-flags.sh`), and add at least one realm, renown or dread option inside an existing scene where it reacts to the Sovereign's growth.
 - Also clear the Session 3 leftovers in `docs/AUDIT_SESSION3.md`.
 
-**Session 5: the world around the companions (sampled, script-led)**
+**Session 5 (done): the world around the companions (sampled, script-led)**
 - Pair arcs, court scenes, joint scenes, gatherings and echoes: read about 15%, choosing the most-seen first.
 - Domains and courts, lore, the world, Spirit Walk, dispatches and tutorial text: read about 15%.
 - Re-read the main-story beats changed since Session 1.
@@ -105,56 +113,28 @@ owner keeps control of their usage limits.
 - Only use browser tests if a fix changes how something is shown on screen.
 - One PR per session, merged by the owner.
 
-## Prompt for the next session (Session 5)
+## Prompt for the next session (Session 6)
 
 Paste this into a fresh chat (after merging the previous session's PR):
 
-> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run **Session 5 of `docs/AUDIT_PLAN.md`**: the world around the companions, sampled and script-led.
+> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run **Session 6 of `docs/AUDIT_PLAN.md`**: the director's report.
 >
-> **Your mandate:** you are the director, not a reviewer. Make the best creative and structural choices yourself, and implement them:
-> - fix what's wrong;
-> - rewrite weak scenes;
-> - add gates, options, callbacks and epilogue lines;
-> - write new material wherever it makes the experience better.
+> **Your mandate:** you are the director, not a reviewer. Judge the whole experience, then implement the cheap improvements yourself. Only escalate a choice that would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason.
 >
-> Don't wait for approval. Only escalate a choice that would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason in the report.
->
-> **The bar is AAA**, from three angles:
-> 1. **Narrative:** the story makes sense; events follow on and motives are clear. Characters fit the story and feel part of the world. Side content and dialogue make sense in the game, the story and the lore. No contradictions with `docs/STORY_BIBLE.md` or `docs/CONTINUITY_NOTES.md`, and no spoilers before their chapter.
-> 2. **Grammar and style:** British spelling, clean punctuation, the house style (“curly quotes” for speech, *asterisks* for actions), distinct voices, no filler, no clichés, no repetition across scenes.
-> 3. **Game:** text matches what the player actually did, the unlock gates, the stats and the realm, sect and deeds. Choices are real and remembered later. The order of firsts holds: milestone 2 = first kiss, milestone 4 = first night, milestone 5 = the ceremony (bible §2, which covers echoes and moments too).
->
-> **Also judge the medium.** Are we using the visual-novel / dating-sim form to its limit: branching that matters, choices remembered, reactivity, pacing? Does the writing tie into the idle game, so the player feels they grow (realm, sect, deeds, breakthroughs, time away)? Where it doesn't, add the hooks. Note the best scenes as models to copy.
+> **The question:** how well does the game use the visual-novel / dating-sim form (branching that matters, choices remembered, reactivity, pacing), and how well does the writing tie into the idle game, so the player feels they grow (realm, sect, deeds, breakthroughs, time away)? The bar is AAA: narrative sense, grammar and style (British spelling, “curly quotes” for speech, *asterisks* for actions), and game fit (text matches what the player did; the order of firsts in bible §2 holds).
 >
 > **Read first:**
-> - `docs/AUDIT_PLAN.md` (the Session 5 list is the scope, and the tools table);
-> - `docs/AUDIT_SESSION4.md` (its decisions and leftovers), and skim `docs/AUDIT_SESSION3.md`;
-> - `docs/STORY_BIBLE.md` (§2, §5 and the §7 timelines, including Session 4's) and `docs/CONTINUITY_NOTES.md`;
-> - `docs/COMPANION_FRAMEWORK.md` and `docs/LIVING_TOGETHER.md`.
+> - `docs/AUDIT_PLAN.md` (Session 6 scope and the tools table);
+> - the "Notes on the medium", "Models to copy" and leftovers sections of `docs/AUDIT_SESSION2.md` to `docs/AUDIT_SESSION5.md` (they are the raw material for the report);
+> - `docs/STORY_BIBLE.md` §2 and §7, `docs/COMPANION_FRAMEWORK.md`, `docs/LIVING_TOGETHER.md`.
 >
 > **Scope:**
-> - **Pair arcs, court scenes, joint scenes, gatherings and echoes** (`pairArcsA/B`, `courtScenes`, `jointScenes`, `gatheringLines`, `echoes`): read about 15%, the most-seen first (early chapters, common pairs). Check them against the Session 4 rules: co-stars, set-pieces after their chapter, partners assumed, the order of firsts, Ming Yue and Liu Qing before their reunion.
-> - **Domains and courts, lore, the world, Spirit Walk, dispatches and tutorial text** (`domains/courtsA/B`, `skillsAndQuests` maiden steps, `loreArchive`, `worldData`, `spiritWalkData`, `storyQuests` dispatches, `tutorialSteps`): read about 15%. Pay special attention to how each sovereign's court opens against her chapter's climax (Session 4, leftover 2).
-> - **Re-read the main-story beats changed since Session 1** (`git log -p src/data/mainStory.ts`).
-> - **Clear the Session 4 leftovers**, starting with the 20 never-read flags of Lin Yue, Su Tang, Bai Ruoxi and Ming Yue.
-> - Any pattern a sample shows gets a script (keep it in `scripts/narrative/`) and a fix across all files.
+> - **Play it as a player would:** use the `run` skill or Playwright to start the app, follow the tutorial, and take screenshots (deviceScaleFactor 1) of the first hour, a talk with a locked option, a pair arc, a court and the epilogue screen. Judge what the player actually sees, not only the data.
+> - **Measure:** how many lines of a typical playthrough react to the player's choices and to the idle game; how many locked options say what they need; how long the epilogue is (Session 4, leftover 8); how often a player meets each system.
+> - **Write the report:** what's strongest (with the models to copy), what's missing, and the **top 10 improvements by impact**, each with a cost estimate.
+> - **Implement the cheap ones** (an hour or less each), starting with the Session 5 leftovers in `docs/AUDIT_SESSION5.md`.
+> - **Publish the report as a page for the owner** (an Artifact; follow the `artifact-design` skill), and keep a Markdown copy in `docs/DIRECTOR_REPORT.md`.
 >
-> **Tools** (all in `docs/AUDIT_PLAN.md`):
-> - `npx tsx scripts/narrative/dump.ts <your scratchpad> <ids…>` for a companion's readable text; write a small dumper for pair arcs, courts and dispatches if you need one;
-> - `costars.ts`, `pathwords.ts`, `latewords.ts`, `fuzzy.ts`, `firsts.ts`, `reachouts.ts`, `years.ts`, `petphrases.ts`, `overlap.ts`, `unread-flags.sh` for the known patterns (extend `lib.ts` to load the file groups above);
-> - `bash scripts/narrative/check-all.sh` before every commit; it must print the all-clear. If `node_modules` is missing, run `npm install` first and don't commit the lockfile it creates.
+> **Tools:** everything in the tools table; `bash scripts/narrative/check-all.sh` before every commit (it must print the all-clear; if `node_modules` is missing, run `npm install` first and don't commit the lockfile). Edit with exact, unique replacements (`scripts/narrative/apply-patches.ts`). Use at most two helper agents, each with a narrow brief, writing patches to their own scratch files. Commit and push as you go on the session branch. Engine changes are allowed when the experience needs them; keep them small and opt-in.
 >
-> **How to work:**
-> - Edit with exact, unique replacements (`scripts/narrative/apply-patches.ts`) so every change is auditable.
-> - Use at most two helper agents, each with a narrow brief. They write patches to their own scratch files and do not edit `src`; you review and apply them, so no two editors touch the same file.
-> - Commit and push as you go on the session branch.
-> - Engine changes are allowed when the story needs them; keep them small and opt-in.
->
-> **Output:** `docs/AUDIT_SESSION5.md`, with:
-> - what you sampled and why, file group by file group;
-> - each script you wrote, what it found and what you fixed;
-> - the director's decisions;
-> - leftovers for Session 6;
-> - notes on the medium (Session 6 writes the director's report from them).
->
-> Update `docs/AUDIT_PLAN.md`: mark Session 5 done, and replace this prompt with the one for Session 6. Then stop, give me a short summary, and offer to open a PR.
+> **Output:** the published report and `docs/DIRECTOR_REPORT.md`; update `docs/AUDIT_PLAN.md` (mark Session 6 done, and say what an optional full read should cover first). Then stop, give me a short summary, and offer to open a PR.

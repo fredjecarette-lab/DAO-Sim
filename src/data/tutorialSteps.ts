@@ -48,7 +48,7 @@ export interface TutorialTarget {
 
 export interface TutorialGrant {
   patch: Partial<GameState>;
-  /** Shown on the scroll card when the sect elders gift starter supplies. */
+  /** Shown on the scroll card when the ruins give up starter supplies. */
   note: string;
 }
 
@@ -164,7 +164,7 @@ class Gift {
       this.parts.length === 1
         ? this.parts[0]
         : `${this.parts.slice(0, -1).join(", ")} and ${this.parts[this.parts.length - 1]}`;
-    return { patch: this.patch, note: `The Cloudpeak elders gift you ${list}.` };
+    return { patch: this.patch, note: `Old Cloudpeak's buried stores give up ${list}.` };
   }
 }
 
@@ -315,11 +315,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll VII · Dew & Spirit Flora",
     title: "Sow & Tend Spirit Grass",
-    speaker: MENTOR_LINYUE,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.garden,
     visualKey: "garden",
     storyQuote:
-      "*She kneels in the black earth, sleeves tied back, already pulling weeds.* “You gave me a room by the herbs, so let me be useful. Seeds go in warm loam—and tending them makes them grow faster.”",
+      "“Seeds go into warm loam, and a tended plot grows faster. Somewhere under this black earth are the roots of the herbs your first disciples planted. A few of them are still alive.”",
     body:
       "Plant seeds to grow herbs for pills and breakthroughs. Tending speeds growth and raises yield; gold plots are ready to harvest.",
     nav: { tab: "sect", sub: "farm" },
@@ -348,11 +348,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     kind: "action",
     chapterLabel: "Scroll VIII · Bronze Cauldron",
     title: "Refine Elixirs & Focus Fire",
-    speaker: MENTOR_LINYUE,
+    speaker: FATE_SIGHT,
     sceneUrl: SCENES.alchemy,
     visualKey: "alchemy",
     storyQuote:
-      "“My brother's master taught me to brew; he never once thanked me for it.” *She feeds the cauldron fire carefully.* “Watch the flame with me—a steady hand halves the brewing time.”",
+      "“The old cauldron is cracked, not dead. Watch the flame and keep your hand steady; a careful fire halves the brewing time. You taught that to a hundred disciples once. Teach it to yourself.”",
     body:
       "Pills heal you in battle, fuel breakthroughs, and win allies' hearts. Timed jobs run offline, or you can play Focus to speed them up by 50%.",
     nav: { tab: "sect", sub: "alchemy" },
@@ -504,7 +504,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.frontier,
     visualKey: "world",
     storyQuote:
-      "“Ten realms lie beyond these peaks, each ruled by a woman the Script has promised to some fated hero. Ally with them, subdue them—or plunder them. Then travel to their courts.”",
+      "“Ten realms lie beyond these peaks, and the Script has written a part for each of their rulers: a bride for some fated hero, a throne for him to take, a crown for him to win. Ally with them, subdue them, or plunder them. Then travel to their courts.”",
     body:
       "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact—and one day wed its ruler.",
     nav: { tab: "expeditions", sub: "raids" },

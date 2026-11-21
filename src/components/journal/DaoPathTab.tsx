@@ -171,9 +171,10 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
           <p className="-mt-1 mb-2 text-[11.5px] font-semibold text-gold">
             {chapter.title} · {chapter.realmTheme}
           </p>
-          {(game.samsaraCount ?? 0) > 0 && game.storyBeatIndex === 0 && CHAPTER_ECHOES[chapter.chapterNum] && (
+          {/* Only a chapter the last life reached can be remembered. */}
+          {(game.samsaraCount ?? 0) > 0 && game.storyBeatIndex === 0 && CHAPTER_ECHOES[chapter.chapterNum] && (game.pastLives?.[game.pastLives.length - 1]?.chapter ?? 0) >= chapter.chapterNum && (
             <p className="mb-2 border-l-2 border-vermilion/50 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
-              <span className="font-semibold not-italic text-vermilion">The Script remembers · </span>
+              <span className="font-semibold not-italic text-vermilion">Samsara echo · </span>
               {CHAPTER_ECHOES[chapter.chapterNum]}
             </p>
           )}

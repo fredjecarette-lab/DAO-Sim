@@ -3774,7 +3774,7 @@ const QINGCHENG_TALKS: CompanionTalk[] = [
     "qingcheng_t10",
     "The Draft",
     "romance",
-    { minAffection: 80, flag: "bond_qingcheng_complete", afterTalk: "qingcheng_t09", minMilestones: 4 },
+    { minAffection: 80, flag: "bond_qingcheng_complete", afterTalk: "qingcheng_t08", minMilestones: 4 },
     "Gu Qingcheng has drafted a contract for the Shadow Hall. It has two spaces for seals, both still empty. She calls the ceremony a formality, and has rewritten the formality eleven times.",
     st(
       "*Her office in the lantern wing, past midnight. A phoenix ribbon lies coiled in a lacquered box on the desk, sent up by the court's protocol office with a polite note about the customary rank. Beside it, Qingcheng is drafting something else entirely.* “The court expects me to accept a concubine's ribbon.” *She does not look up from her brush.* “I'm drafting my reply. It is considerably longer than the ribbon.” *She turns the page so you can read the heading, and the two empty spaces at the foot of it.* “I'd like your opinion on the draft, my lord, before I take it to the Shadow Hall.”",

@@ -2570,6 +2570,9 @@ export default function App() {
     ) {
       return;
     }
+    if (milestone.reqTalk && !(game.companionStoryProgress?.[companionId]?.completedEpisodes ?? []).includes(milestone.reqTalk)) {
+      return;
+    }
 
     sound.breakthrough();
 

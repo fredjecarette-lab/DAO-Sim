@@ -339,6 +339,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       companion.trust >= m.reqTrust &&
       (m.reqQuestStage === undefined ||
         (gameState.companionQuests?.[companion.id] ?? 0) >= m.reqQuestStage) &&
+      (!m.reqTalk || (gameState.companionStoryProgress?.[companion.id]?.completedEpisodes ?? []).includes(m.reqTalk)) &&
       (m.reqAwe === undefined || companion.awe >= m.reqAwe) &&
       (m.reqRenown === undefined || gameState.fame.renown >= m.reqRenown) &&
       (m.reqDread === undefined || gameState.fame.dread >= m.reqDread) &&

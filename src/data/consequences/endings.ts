@@ -301,7 +301,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Ye Mo returned to her obsidian throne, but it is only a chair now, as an old enemy once told her. Every year she leaves it to walk the Citadel stairs on your arm, slowly, because she wants to remember the day. She suspects she is happy. She is still getting used to it.",
     "Ye Mo survived the coup written as her ending and turned it into her greatest joke. She rules the Velvet Abyss with renewed interest, and whenever she is bored she sends a black orchid to the only opponent who ever surprised her.",
     "Ye Mo declared herself bored of you, publicly, and for once there was no orchid, no hint and no door left ajar. Twelve centuries of court have taught her how to end a thing cleanly. Mei Ying only laughs about it. The Empress, she says, never troubles to lock a door unless she is afraid she will open it.",
-    "Without you, Ye Mo met Cardinal Yin's coup alone, bored and magnificent, and survived it the way she survives everything: by being crueller than her enemies expected. She rules still. Only Mei Ying and Shu Yao know she was lonely, and they make a point of being very annoying about it."
+    "Ye Mo thanked you for the eclipse with a single black orchid and a closed door, and never came to Cloudpeak. She dealt with the Cardinal's leftover ministers alone, bored and magnificent, the way she deals with everything: by being crueller than her enemies expected. She rules still. Only Mei Ying and Shu Yao know she was lonely, and they make a point of being very annoying about it."
   ),
 
   // ---------------------------------------------------------------- Upper Citadel
@@ -340,10 +340,10 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   e(
     "huaqing",
     "Empress Hua Qing, your Dao Partner, rules from the Cloud Throne in the Upper Realm and comes down to Cloudpeak far more often than any empress should, to say with a perfectly straight face that she is still watching you closely. She has been watching for a very long time. She never says what she feels, only what she will do about it, and what she does is come back. Shen Yi minds the court while she is away, and once a year, against all odds, she dines with Gu Qingcheng.",
-    "Hua Qing rules the Upper Heavens, and the Patriarch's old seat is a library now. She visits Cloudpeak in plain robes and drinks nectar from plain cups. She has never said she loves you. She has rearranged her entire calendar around you, which is worse.",
+    "Hua Qing rules the Upper Heavens, and nobody on the Tribunal speaks before she does now. She visits Cloudpeak in plain robes and drinks nectar from plain cups. She has never said she loves you. She has rearranged her entire calendar around you, which is worse.",
     "Hua Qing kept her throne, and no grandson of the Patriarch ever wore her crown. She learned the truth about Gu Qingcheng's ledgers, and it cost her pride as dearly as she feared. In three thousand years of courtiers she has kept the words of exactly one man who never flattered her, and has them read aloud when the court grows too sweet.",
     "Hua Qing sealed her gate to Cloudpeak by edict. Then she drafted a second edict, unsigned, revoking the first. It has lain on her desk for years. Shen Yi says the Empress is waiting for someone to come and sign it with her.",
-    "The Script expected Hua Qing to crown Jiang Wuya and abdicate. Without you, she did neither; she pried out Patriarch Cang's secrets herself, slowly, with three thousand years of patience. She keeps her throne still, proud and alone, and right about Cang, as she always knew she was."
+    "The Script expected Hua Qing to crown Jiang Wuya and abdicate. She did neither. Once the ledgers had been read in the Jade Hall she thanked you, correctly, and never needed anyone again, least of all a sect master from below the clouds. She keeps her throne still, proud and alone, and right about Cang, as she always knew she was."
   ),
 
   // ---------------------------------------------------------------- Starfall & Eclipse

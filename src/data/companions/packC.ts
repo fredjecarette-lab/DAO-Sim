@@ -1614,10 +1614,10 @@ const yemo: CompanionStoryPack = {
         title: "I. An Audience Worth Her Time",
         chapterTheme: "arrival",
         storyPrompt:
-          "Ye Mo does not grant second audiences to the boring. Bring a tribute that is not gold — Moonlight Pearls and Spirit Ink, enough to rewrite her court's spy ciphers — and spend a night at her chessboard, where she intends to learn exactly how dangerous you are.",
+          "Ye Mo does not grant second audiences to the boring. Cardinal Yin read her court's spy ciphers for nineteen years; bring a tribute that is not gold, Moonlight Pearls and Spirit Ink, and spend a night writing new ones with her at the table where the undecided game still stands.",
         completionReply:
-          "*Three games. She wins the first, you win the second, the third she knocks off the board with one gilded nail before either of you can finish.* \"No. We'll leave that one undecided. It's been nine hundred years since I had an undecided game.\" *She marks something on a small ivory tablet.* \"One.\"",
-        innerThought: "He lost the first on purpose and made sure I'd notice. Then he won the second honestly. Delicious.",
+          "*You build the new cipher together until the lamps gutter: every spy's name, every key the Cardinal ever stole, rewritten in a hand only two people can read.* *She hides the master key in the one move neither of you made in the third game.* \"There. The only copy of my secrets is a game nobody won.\" *She marks something on a small ivory tablet.* \"One.\"",
+        innerThought: "He could have kept a copy. He watched me hide the key and looked at the ceiling instead. Delicious.",
         reqAffection: 30,
         reqTrust: 22,
         reqStones: 480,
@@ -1633,9 +1633,9 @@ const yemo: CompanionStoryPack = {
         title: "II. The Cardinal's Letters",
         chapterTheme: "duty",
         storyPrompt:
-          "Your Shadow Hall intercepts Cardinal Yin's letters to Ye Xuan: the date of the coup, the names of the bought ministers, and the Tribunal's promise of her court as the hero's reward. Ye Mo reads them over wine. Prove your power to her ministers, because she has a question: why not simply stop it?",
+          "The eclipse was only the Cardinal's first page. Your Shadow Hall decodes the letters he left behind when he fled through the sky: eleven ministers who knelt to the Empress at dawn are still in his pay, and the Tribunal has promised them her court if they finish the job, with a new boy on the throne, any boy, in the name of a bloodline Heaven no longer has. Ye Mo reads them over wine. Prove your power to her ministers, because she has a question: why not simply have all eleven strangled?",
         completionReply:
-          "*She sets the letters in the brazier, one by one.* \"You want me to let it happen.\" *Not a question.* \"Let the boy sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.\" *Her smile is slow and wicked.* \"You are proposing that I lose on purpose. No one has had the nerve in twelve hundred years.\"",
+          "*She sets the letters in the brazier, one by one.* \"You want me to let it happen.\" *Not a question.* \"Let their puppet sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.\" *Her smile is slow and wicked.* \"You are proposing that I lose on purpose. No one has had the nerve in twelve hundred years.\"",
         innerThought: "I thought I was tired of ruling. I was only tired of being predictable.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1653,9 +1653,9 @@ const yemo: CompanionStoryPack = {
         title: "III. Coup Night",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coup comes exactly as written: Ye Xuan on the obsidian throne, Cardinal Yin's men in the halls, Ye Mo in silver chains. Except the chains are hers, the guards are Yan Luo's, and the throne is wired with a void-crystal array. Supply the array and the strength to turn the night inside out at dawn.",
+          "The second coup comes exactly as the letters promised: a minister's nephew on the obsidian throne with a drop of forged demon blood in his veins and, to your Fate Sight, a thread already turning gold, because Heaven, short of a hero, has started writing itself a spare. The eleven ministers' men are in the halls; Ye Mo is in silver chains. Except the chains are hers, the guards are Yan Luo's, and the throne is wired with a void-crystal array. Supply the array and the strength to turn the night inside out at dawn.",
         completionReply:
-          "*At sunrise Ye Xuan wakes on the throne to find every bought minister kneeling before Ye Mo — who is sitting at his feet, unchained, drinking tea.* \"Comfortable?\" she asks him sweetly. \"It's a terrible chair. I've always said so.\" *She lets the boy walk out alive, to the horror of the court.* *Later, to you:* \"Letting him live was your idea, I assume. He'll grow. And then you'll harvest him.\" *She laughs, delighted.* \"You're worse than I am.\"",
+          "*At sunrise the nephew wakes on the throne to find all eleven ministers kneeling before Ye Mo, who is sitting at his feet, unchained, drinking tea. His thread has gone grey again in the night.* \"Comfortable?\" she asks him sweetly. \"It's a terrible chair. I've always said so.\" *She lets him walk out alive, to the horror of the court, and keeps every minister at his desk.* *Later, to you:* \"Mercy was your idea, I assume. Eleven men who owe me their necks are worth more than eleven heads on the gate.\" *She laughs, delighted.* \"You're worse than I am.\"",
         innerThought: "Twelve hundred years and the best night of my reign was the one where I lost my throne.",
         reqAffection: 60,
         reqTrust: 46,
@@ -1673,9 +1673,9 @@ const yemo: CompanionStoryPack = {
         title: "IV. The Cardinal's Head",
         chapterTheme: "covenant",
         storyPrompt:
-          "Cardinal Yin has fled to the Upper Tribunal, under Patriarch Cang's protection. Ye Mo leaves her throne to her court for a season — the first time in twelve centuries — and asks to walk beside you into the Citadel to collect what she's owed. Bring Nether Bloodvine and incense for the oath she will swear, and the power to stand before the Patriarch.",
+          "Cardinal Yin fled upward to the Tribunal, and whether he is still hiding in its cloud-halls or already in chains, Ye Mo means to look him in the eye. She leaves her throne to her court for a season, the first time in twelve centuries, and asks to walk beside you up the Citadel stair to collect what she's owed. Bring Nether Bloodvine and incense for the oath she will swear, and the power to stand before the Tribunal.",
         completionReply:
-          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* \"I haven't left the Abyss since I was tribute.\" *She slips her arm through yours.* \"Walk slowly, villain. I want the Patriarch to watch us coming all the way up the stairs.\" *A pause.* \"And I want to remember it. I'm told that's what people do with happy days.\"",
+          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* \"I haven't left the Abyss since I was tribute.\" *She slips her arm through yours.* \"Walk slowly, villain. I want the whole Citadel to watch us coming all the way up the stairs, and the Cardinal most of all.\" *A pause.* \"And I want to remember it. I'm told that's what people do with happy days.\"",
         innerThought: "No throne under me. No chains on me. Only his arm, and a very long staircase.",
         reqAffection: 75,
         reqTrust: 60,
@@ -1771,7 +1771,7 @@ const yemo: CompanionStoryPack = {
     "Three courtiers plotted against me this week. Badly. I'm almost insulted.",
     "The ivory tablet says eleven. He doesn't know what happens at twenty. Neither do I.",
     "The ghost bride said good morning to me. Four hundred years. I nearly dropped my tea.",
-    "Ye Xuan is still alive. The villain says he's 'growing'. Like a leek. I've started calling him that.",
+    "Ye Xuan is still alive and still in my city. The villain calls him a leek. I've started calling him that too. He hates it.",
     "Hua Qing sent a treaty draft. The paper's poisoned. So is mine. Tradition.",
     "Twelve hundred years and I've started looking forward to Tuesdays. Unsettling.",
     "He bows so beautifully. I'm the only one in the room who knows he's counting exits.",
@@ -2736,7 +2736,7 @@ const huaqing: CompanionStoryPack = {
         title: "II. The Cipher Ledgers",
         chapterTheme: "duty",
         storyPrompt:
-          "Your proof against Patriarch Cang is in the Empress's own stolen cipher ledgers — and they're in Gu Qingcheng's keeping, at Cloudpeak. Bring the two women into one room. Prove your power to the Empress's guard, who would rather arrest the spymaster than listen to her.",
+          "Gu Qingcheng carried the Empress's cipher ledgers out of the Upper Court nine years ago. Whatever the spymaster shows the Jade Hall, the Empress wants every page: read with her own eyes, at her own table, before she decides what she owes. Bring the two women into one room, and prove your power to the Empress's guard, who would still rather arrest the spymaster than listen to her.",
         completionReply:
           "*Gu Qingcheng sets the ledgers on the table, every seal intact.* \"I took them the night the Patriarch's men came for them. I didn't sell them. I hid them. From him.\" *The Empress reads one page, then another. Her face does not change.* \"Nine years I thought you a traitor.\" *She closes the ledger.* \"You were the only one in my court who was loyal.\" *To you, later, very quietly:* \"Do not ever let me be that wrong again.\"",
         innerThought: "Pride is a very expensive habit. I paid nine years for it. I'd like the change back.",
@@ -2755,9 +2755,9 @@ const huaqing: CompanionStoryPack = {
         title: "III. The Crown on the Floor",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
+          "The coronation trial the Script wrote for its Saint-Son is still on the Citadel's calendar, and it is held. Jiang Wuya, with whatever destiny the Jade Hall left him, kneels before the Cloud Throne for the crown he was raised to expect. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
         completionReply:
-          "*She rises, lifts the crown from her own head — and sets it on the floor between Jiang Wuya and you.* \"Heaven expects me to give this away. Very well. Whoever wants it may pick it up.\" *Jiang Wuya lunges. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* \"You didn't reach for it.\" *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
+          "*She rises, lifts the crown from her own head — and sets it on the floor between Jiang Wuya and you.* \"Heaven expects me to give this away. Very well. Whoever wants it may pick it up.\" *Jiang Wuya reaches for it, the way he was raised to. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* \"You didn't reach for it.\" *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
         innerThought: "He let the boy have the crown so the whole Citadel could watch him hold it wrong. I've never wanted to kiss a man more.",
         reqAffection: 60,
         reqTrust: 46,

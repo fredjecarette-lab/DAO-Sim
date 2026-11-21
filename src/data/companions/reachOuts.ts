@@ -1591,7 +1591,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Gu Qingcheng. I believed she sold my ledgers to Cang. If I was wrong for nine years, I shall have to apologise. I never have. Teach me. Privately. Tonight.”",
+      text: "“Gu Qingcheng sent me a bottle of wine this morning. One, she writes, for each year I called her a traitor, with eight to follow. I have never been forgiven in instalments. Come and explain it to me. Privately. Tonight.”",
       thought: "I gave her away at sixteen like a jade ornament. I called it statecraft. It was cowardice with a seal on it.",
       minChapter: 9,
     },

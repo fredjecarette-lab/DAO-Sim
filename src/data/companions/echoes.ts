@@ -1703,7 +1703,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets aside the tablets.* “Then no more wheels, Xuanye. Unless I am bored again. Then you may take me with you.”",
         o("noble", "Promise she'll never be bored again", "You'll never be bored again. I promise.", "*She smiles, slow and rare.* “Arrogant.” *A pause.* “Correct.”", "Correct. He's never once been boring. Twelve centuries. Finally.", { affection: 4, trust: 3 }),
-        o("intimate", "Dismiss the last guard and kiss her", "*You wave the last guard out and kiss her.*", "*She laughs against your mouth.* “Even an Empress enjoys kneeling in private,” she murmurs, and the black-glass doors swing shut.", "The tablet can wait. Everything can wait.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Dismiss the last guard and kiss her", "*You wave the last guard out and kiss her.*", "*She laughs against your mouth, and then, to your surprise, steps back and sets one gilded nail on your chest.* “No. Last life we made you wait for twenty marks on a tablet before you stayed the night. We remember every one.” *She presses the blank ivory tablet into your hand.* “This life we'd like to watch the number climb again. Make the first mark yourself, villain. Then go.”", "I remember the night. I want to earn it again, slowly. Twelve centuries taught me nothing worth having is rushed.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1928,7 +1928,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets her crown back on.* “If you go again, Sovereign, you will not walk out of my gate alone. That is not a request.”",
         o("noble", "Accept the decree", "Then I'll walk out with you, Your Majesty.", "*She nods once.* “Two thrones, one gate.” *Then, very nearly warm:* “Good.”", "Good. That is as close as I come to saying it. He knows.", { affection: 4, trust: 3 }),
-        o("intimate", "Ask her to take the crown off again", "Take the crown off again. Just for tonight.", "*She lifts it away, slowly.* “Crown off,” she murmurs, and dismisses the whole hall with one finger.", "Crown off. Three thousand years. One night.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask her to take the crown off again", "Take the crown off again. Just for tonight.", "*Her hand rises to the crown and stops there.* “Again,” she says. “So I did, once.” *She lowers her hand, crown still on, and looks at you with something close to envy.* “You remember the night. I remember only that I was right to wait for it.” *She dismisses the hall with one finger, but not you, and not yet.* “Ask me again when I know your name in this life as well as I knew it in the last.”", "Crown off. I can feel how it felt. I want to earn it again, not borrow it from a dream.", { affection: 4, awe: 1 })
       )
     ),
   ],

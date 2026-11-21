@@ -10,6 +10,18 @@ export const COMPANION_PACKS: Record<string, CompanionStoryPack> = Object.fromEn
   [...A, ...B, ...C].map((p) => [p.id, p])
 );
 
+/**
+ * Her last main talk is written as the eve of milestone 5 ("tomorrow, before everyone…"), so the
+ * ceremony waits until it has been heard. Only where t10's chain has no chapter gate later than
+ * her own chapter and whose narration names no one who might not have joined (so it never
+ * waits on a co-star): the ceremony is delayed by a day at most (see scripts/narrative/eves.ts).
+ */
+const EVE_OF_THE_CEREMONY = ["qingcheng", "zhaolinyu", "xuanji", "qinshuang", "yingxue", "lengshuang", "huaqing", "chiyue"];
+for (const id of EVE_OF_THE_CEREMONY) {
+  const m5 = COMPANION_PACKS[id]?.milestones.find((m) => m.stageNum === 5);
+  if (m5) m5.reqTalk = `${id}_t10`;
+}
+
 export function getCompanionPack(id: string): CompanionStoryPack | undefined {
   return COMPANION_PACKS[id];
 }

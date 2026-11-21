@@ -2105,7 +2105,7 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("huaqing", "Concubine-designate Gu. You left the Upper Court without leave, and with my cipher ledgers.", "Glacial"),
       l("qingcheng", "With Patriarch Cang's cipher ledgers, Your Majesty. Yours were never that interesting.", "Polished"),
-      l("huaqing", "You were promised to the Throne. Do you know what it cost me to explain your absence?", "Cold"),
+      l("huaqing", "You were my gift to the Patriarch. Do you know what it cost me to explain your absence?", "Cold"),
       l("qingcheng", "Less than it would have cost me to stay. I read what the ledgers say about you, too. You were marked for Correction three centuries ago, and never knew.", "Quiet"),
       l("huaqing", "*The teacup frosts over in her hand.* ...Show me.", "Shaken"),
     ],

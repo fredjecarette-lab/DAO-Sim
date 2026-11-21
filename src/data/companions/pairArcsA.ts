@@ -665,7 +665,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Everything Has a Price",
         hook: "Qingcheng has set Su Tang her final examination: sell one true secret to a buyer from the Upper Court, at exactly the right price, and walk away owing no one.",
         scene:
-          "*Qingcheng lays three things on the Shadow Intelligence Hall table: an abacus, a teacup and a blank contract.* “A secret is collateral, little sister. Sell it too cheap and you are a gossip. Too dear and you are a target. Price it exactly, and you are a house.” *Su Tang, for once, isn't talking.* *She is looking at the blank contract the way Lin Yue looks at a wound.* “And if I pick the wrong one, Miss Gu?” “Then you will learn something. Tuition is never refunded.” *Qingcheng glances at you with the smile of a woman who will be disappointed if you interfere, and slightly more disappointed if you don't.*",
+          "*Qingcheng lays three things on the Shadow Intelligence Hall table: an abacus, a teacup and a blank contract.* “A secret is collateral, little sister. Sell it too cheap and you are a gossip. Too dear and you are a target. Price it exactly, and you are a house.” *Su Tang, for once, isn't talking.* *She is looking at the blank contract the way Lin Yue looks at a wound.* “And if I pick the wrong one, Lady Gu?” “Then you will learn something. Tuition is never refunded.” *Qingcheng glances at you with the smile of a woman who will be disappointed if you interfere, and slightly more disappointed if you don't.*",
         choices: [
           {
             label: "“Sell something of mine. I'll choose it.”",
@@ -732,7 +732,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Unpriced",
         hook: "The examination is over. Qingcheng has a verdict and a gift; Su Tang has a question she has been too frightened to ask.",
         scene:
-          "*Qingcheng opens her phoenix ledger to a fresh page and writes in her flawless court hand: ‘Su Tang, senior broker.’* “You may now set your own prices. Including mine.” *Su Tang stares at the page.* “Miss Gu. What's the one thing you never sold? Everyone's got one. Lin Yue's mine.” *Qingcheng's brush pauses. She looks at you for a long moment and does not answer, which is an answer.* “Lesson two,” *she says at last, softly.* “When you find your one thing, guard it with every other secret you own.”",
+          "*Qingcheng opens her phoenix ledger to a fresh page and writes in her flawless court hand: ‘Su Tang, senior broker.’* “You may now set your own prices. Including mine.” *Su Tang stares at the page.* “Lady Gu. What's the one thing you never sold? Everyone's got one. Lin Yue's mine.” *Qingcheng's brush pauses. She looks at you for a long moment and does not answer, which is an answer.* “Lesson two,” *she says at last, softly.* “When you find your one thing, guard it with every other secret you own.”",
         restHours: 24,
         choices: [
           {

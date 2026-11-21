@@ -129,11 +129,11 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   // ---------------------------------------------------------------- Jade Metropolis
   e(
     "qingcheng",
-    "Gu Qingcheng is your Dao Partner, not a concubine, and the contract on her wall says so in clause one; clause three is still non-negotiable. She runs the Phoenix Pavilion's networks from your study, teaches Su Tang to price a secret, and drinks with Ye Wan'er on the last day of every month. She keeps the receipts for everything. The longest ledger she owns records every time you made her laugh.",
+    "Gu Qingcheng is your Dao Partner, not a concubine, and the contract on her wall says so in its first line; the clause about who may touch you is still non-negotiable. She runs the Phoenix Pavilion's networks from your study, teaches Su Tang to price a secret, and drinks with Ye Wan'er on the last day of every month. She keeps the receipts for everything. The longest ledger she owns records every time you made her laugh.",
     "Gu Qingcheng owns a quarter of the Jade Metropolis and all of its secrets, and sends you a quarterly report bound in red silk that is half intelligence and half love letter. She keeps a page for you in her ledgers. It is the only one marked ‘Paid in full’.",
     "Gu Qingcheng became the most dangerous woman in the Jade Metropolis, and the most courteous. Even the Empress of the Upper Heavens writes to her now, in carefully worded letters that are very nearly apologies. She remembers you as the only client who ever made her a counter-offer she didn't see coming.",
     "Gu Qingcheng closed your account with one precise stroke and no longer does business with you. But somewhere in her red-silk ledgers there is a page with your name on it, and it has never been crossed out. Every year she adds one line: ‘Interest waived.’ She is waiting for you to settle it in person.",
-    "Gu Qingcheng walked out of the Upper Court with its cipher ledgers and spent her life selling secrets in the Jade Metropolis, never trusting anyone with her own. The Empress never learned the truth about those ledgers, and the old enmity was never settled. She is rich, feared and alone, and she tells herself it was a good negotiation."
+    "Gu Qingcheng walked out of the Upper Court with its cipher ledgers and spent her life selling secrets in the Jade Metropolis, never trusting anyone with her own. She laid the last of them before the Empress once, bought an evening's alliance with it, and went home before the lanterns were cold. She is rich, feared and alone, and she tells herself it was a good negotiation."
   ),
   e(
     "zhaolinyu",

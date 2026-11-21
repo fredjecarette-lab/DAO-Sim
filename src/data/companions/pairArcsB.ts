@@ -1038,7 +1038,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Folio Thirty-Seven",
         hook: "The Empress has come to Cloudpeak to inspect the stolen ledgers. They are complete except for folio thirty-seven, and she says that page proves Qingcheng sold her to Patriarch Cang.",
         scene:
-          "*The red-bound ledgers lie open on your council table, and Hua Qing turns their pages with one gloved finger, as if they might stain.* “Folio thirty-six. Folio thirty-eight.” *She lifts her eyes.* “Folio thirty-seven recorded my private cipher. Three centuries ago the Patriarch learned it, and I have known ever since who carried it to him.” *Gu Qingcheng sets down the teapot with a click like an abacus bead.* “Your Majesty keeps excellent accounts of her grudges. Less excellent accounts of her pages. I never had folio thirty-seven.” *Neither woman blinks. The tea between them is going cold for the third time today.*",
+          "*The red-bound ledgers lie open on your council table, and Hua Qing turns their pages with one gloved finger, as if they might stain.* “Folio thirty-six. Folio thirty-eight.” *She lifts her eyes.* “Folio thirty-seven recorded my private cipher. Nine years ago the Patriarch learned it, the same season a certain concubine-designate walked out of his house, and I have known ever since who carried it to him.” *Gu Qingcheng sets down the teapot with a click like an abacus bead.* “Your Majesty keeps excellent accounts of her grudges. Less excellent accounts of her pages. I never had folio thirty-seven.” *Neither woman blinks. The tea between them is going cold for the third time today.*",
         choices: [
           {
             label: "“I'll find the page. Until then, neither of you is guilty.”",
@@ -1072,14 +1072,14 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Chronicler Looked Away",
         hook: "Qing Mo's archive in the Upper Court kept a copy of every ledger page. An archivist there will sell the trail of folio thirty-seven, for a price.",
         scene:
-          "*The two women ride in the same lacquered carriage up to the Citadel because you have left them no choice, and the silence inside could cut glass.* “You were sixteen,” says Hua Qing suddenly, looking out of the window. “When you came to court.” “I was sixteen when you gave me to Cang's household like a jade ornament,” says Qingcheng pleasantly, “to buy a decade of peace. Yes.” *The archivist at the Citadel waits with an ink-stained palm held out.* “Folio thirty-seven was removed,” he whispers, “two days after the concubine-designate left. By a Tribunal seal. Not hers.”",
+          "*The two women ride in the same lacquered carriage up to the Citadel because you have left them no choice, and the silence inside could cut glass.* “You were fourteen,” says Hua Qing suddenly, looking out of the window. “When you came to court.” “I was sixteen when you gave me to Cang's household like a jade ornament,” says Qingcheng pleasantly, “to buy a decade of peace. Yes.” *The archivist at the Citadel waits with an ink-stained palm held out.* “Folio thirty-seven was removed,” he whispers, “two days after the concubine-designate left. By a Tribunal seal. Not hers.”",
         req: { stones: 1500 },
         restHours: 24,
         choices: [
           {
             label: "Pay him and let the Empress hear it all.",
             outcome:
-              "He names the seal: Cardinal Yin's, on Patriarch Cang's order. Hua Qing goes utterly still. For three hundred years she has hated the wrong woman, and she is not someone who has ever been wrong for three hundred years. She does not speak for the whole ride home.",
+              "He names the seal: Cardinal Yin's, on Patriarch Cang's order. Hua Qing goes utterly still. For nine years she has hated the wrong woman, and in three thousand years she has never once been wrong for nine. She does not speak for the whole ride home.",
             aTrust: 3,
             bTrust: 3,
             righteous: 2,

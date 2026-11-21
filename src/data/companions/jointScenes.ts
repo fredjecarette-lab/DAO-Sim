@@ -537,7 +537,7 @@ export const JOINT_SCENES: JointScene[] = [
         guestLine:
           "*Qingcheng, lantern in hand, eyes glinting.* Walking into a palace by choice, my lord. I didn't think I'd ever enjoy it. I'm enjoying it already.",
         scene:
-          "*The summer palace is dust and moonlight, curtains hanging in rags, and Feng Zhi leads you both through it by memory to the bedchamber she was dragged out of the night of her exile.* *She stands in the doorway for a long moment, then laughs, and tears the dusty curtains down with her own hands, and tosses her jade seal onto the old bed.* *“Mine,” she says, and Qingcheng kisses her there in the moonlight, and then they both turn to you, regal and unhurried and certain.* *The old bed creaks under three people and a century of dust, and none of you cares in the slightest.* *At dawn the princess leaves the palace with her head high again, and this time she's smiling.*",
+          "*The summer palace is dust and moonlight, curtains hanging in rags, and Feng Zhi leads you both through it by memory to the bedchamber she was dragged out of the night of her exile.* *She stands in the doorway for a long moment, then laughs, and tears the dusty curtains down with her own hands, and tosses her jade seal onto the old bed.* *“Mine,” she says, and Qingcheng kisses her there in the moonlight, and then they both turn to you, regal and unhurried and certain.* *The old bed creaks under three people and eight years of dust, and none of you cares in the slightest.* *At dawn the princess leaves the palace with her head high again, and this time she's smiling.*",
       },
       {
         invitation:

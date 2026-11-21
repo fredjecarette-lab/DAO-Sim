@@ -341,7 +341,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
       { companionId: "zhaolinyu", affection: 4, line: "“You paid a stranger's debts at full price. Noted.” *She stops counting.* “...Thank you. Don't tell anyone I said that.”" },
       { companionId: "baizhan", affection: 4, line: "“Boy just needed the road cleared. You cleared it, Captain.”" },
       { companionId: "fengzhi", affection: 2, line: "“We approve. A solvent merchant pays his tariffs.”" },
-      { companionId: "qingcheng", affection: -2, line: "“Principal *and* interest, paid in full. My lord, please never do my accounts.”" },
+      { companionId: "qingcheng", affection: -2, line: "“Principal *and* interest, paid in full. Sect Master, please never do my accounts.”" },
     ],
   },
   {
@@ -352,7 +352,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { qiMult: 0.04, doubleDrop: 0.02, heartWard: -0.02 },
     effectText: "+4% idle Qi, +2% double-drop chance, −2% Heart Demon ward",
     reactions: [
-      { companionId: "qingcheng", affection: 4, line: "“Asset seized, debtor left with his life and his debts. Efficient, my lord.”" },
+      { companionId: "qingcheng", affection: 4, line: "“Asset seized, debtor left with his life and his debts. Efficient, Sect Master.”" },
       { companionId: "fengzhi", affection: 3, line: "“We have watched that eye price Our city since the night it opened. We are not sorry to see it closed.”" },
       { companionId: "zhaolinyu", affection: 1, line: "“The man the Script said would own me now owns nothing. Let's call it... even.”" },
       { companionId: "baizhan", affection: -3, line: "“'Left him the rest.' Generous word for it, Captain.”" },
@@ -366,7 +366,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     effects: { huntSpoils: 0.04, craftSpeed: 0.03 },
     effectText: "+4% hunting spoils, +3% crafting speed",
     reactions: [
-      { companionId: "qingcheng", affection: 6, line: "“A debtor who thanks you every morning. That is the rarest instrument in finance, my lord.”" },
+      { companionId: "qingcheng", affection: 6, line: "“A debtor who thanks you every morning. That is the rarest instrument in finance, Sect Master.”" },
       { companionId: "zhaolinyu", affection: 3, line: "*Click, click.* “His eye on our side of the table. Noted. My margins thank you.”" },
       { companionId: "fengzhi", affection: -3, line: "“We dislike private leashes on a public market, Sect Master. It is decreed: We are watching.”" },
       { companionId: "xiewuyou", affection: 4, line: "“Gratitude and terror, in equal measure — the only stable alloy, my lord.”" },

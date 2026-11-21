@@ -2801,7 +2801,7 @@ const QINGCHENG: CompanionStoryPack = {
           "Both Empress Hua Qing's Phoenix Guard and Cardinal Yin's enforcers descend on Jade Metropolis Harbour to retrieve the stolen ledgers, each unaware of the other. Qingcheng proposes to sell the same ledger to both and let them settle the bill with each other. Prove your power for the harbour and fund the 'auction'.",
         completionReply:
           "*From a rooftop you watch the Empress's guards and the Cardinal's enforcers discover each other over a counterfeit ledger and set the harbour alight.* *Qingcheng sips her wine.* “The Empress gave me away to buy ten years of peace with the Patriarch. Tonight I've sold her ten years of war with him.” *She tilts her cup to you.* “Consider that interest paid.”",
-        innerThought: "Seventeen years I waited to send Hua Qing a bill. He held the ladder while I climbed up to deliver it.",
+        innerThought: "Eighteen years I waited to send Hua Qing a bill. He held the ladder while I climbed up to deliver it.",
         reqAffection: 60,
         reqTrust: 42,
         reqPower: 360,
@@ -2844,7 +2844,7 @@ const QINGCHENG: CompanionStoryPack = {
       subtitle: "She has read your books. All of them.",
       kind: "fun",
       sceneText:
-        "*Qingcheng lays the sect's account books on your desk, every page annotated in red.* “Three embezzling outer stewards, Sect Master. A quartermaster selling spirit rice to Azure Peak. And you knew about all of them.” *She taps a margin.* “You let them steal just enough to feel clever, so they'd lead you to their buyers.” *Her smile is slow and approving.* “Do you have any idea how attractive that is?”",
+        "*Qingcheng lays the sect's account books on your desk, every page annotated in red, and on top of them a single sheet: a warehouse at Qingyun Border Market, a date, and a deacon's name from Azure Peak.* “The stewards and the quartermaster were the easy part, Sect Master. You knew about them before I arrived.” *She taps the sheet.* “This is where the rice went. You let them steal just enough to feel clever, so they'd walk you to their buyer. I simply walked faster.” *Her smile is slow and approving.* “Do you have any idea how attractive that is? A man who lets thieves do his errands?” *A pause, precise as a seal.* “I've already sold the deacon the news that you know. He'll pay you handsomely to forget it.”",
       innerThought: "He lets thieves steal so he can follow the money. I've met emperors with less sense. I've met none with better hands.",
       deltas: { affection: 2, trust: 2, awe: 3 },
     },
@@ -2862,12 +2862,12 @@ const QINGCHENG: CompanionStoryPack = {
     {
       id: "qingcheng_m3",
       ...STAGE[3],
-      title: "A Gift at Sixteen",
-      subtitle: "She tells you what it was to be given away.",
+      title: "Closed for the Day",
+      subtitle: "Her birthday, which she has told no one about in eighteen years.",
       kind: "fun",
       sceneText:
-        "*She tells you without a single tremor: the Empress's hand on her shoulder, the Patriarch's indifferent eyes, nine years of lamplight and ciphers and being called 'the gift' by servants who never learned her name.* “I learned that a woman who keeps the accounts is never truly owned. Only borrowed.” *She sets her cup down.* “I'll never be property again, my lord. Not even yours.” *You tell her you'd never want her as property. You want her as a partner, which is far more dangerous. She laughs, low and surprised.* “Correct answer.”",
-      innerThought: "He understood the difference instantly. Property can be stolen. A partner has to be earned every day. He'd rather earn me.",
+        "*The harbour has stopped burning. She finds you on the Mountain Gate wall and stands beside you a long while before she speaks.* “Tomorrow is my birthday, my lord. I haven't told anyone in eighteen years.” *Her voice is ledger-flat.* “The Empress presented me to the Patriarch the morning after my sixteenth. She called it my coming of age. I spent the birthday itself being fitted for the ribbon.” *She looks out at the dark.* “A girl who was given away on her birthday learns to distrust presents.” *You don't offer her one. You ask what she wanted that year, before the ribbon. She is quiet so long you think she won't answer.* “...A day off,” *she says at last, and laughs at herself.* “One day with nobody's accounts in it.” *In the morning her desk is bare: no reports, no ledgers, no seals. A single line in your hand is pinned to the door of the Shadow Hall: 'Closed for the day, by order of the Sovereign. Lady Gu is not available.'* *She reads it twice. Then she walks the ridge until noon with her hands empty, and does not once reach for a brush.*",
+      innerThought: "He gave me nothing and called it nothing: an empty desk and a closed door. Eighteen birthdays, and this is the first one I'll remember.",
       deltas: { affection: 3, trust: 4 },
     },
     {

@@ -53,7 +53,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "luchen",
-    "Lu Chen, your Sworn Brother, became the Sword of Cloudpeak, the man every young swordsman in the Nine Provinces wants to be. He still calls you ‘Big Brother’ in front of emperors and still challenges you to dawn duels he still loses. At his master's grave he tells how Heaven wanted him to betray you, and the story gets more dramatic every year. He practises.",
+    "Lu Chen, your Sworn Brother, became the Sword of Cloudpeak, the man every young swordsman in the Nine Provinces wants to be. He still calls you ‘Big Brother’ in front of emperors and challenges you to dawn duels he always loses. At his master's grave he tells how Heaven wanted him to betray you, and the story gets more dramatic every year. He practises.",
     "Lu Chen founded a sword hall for orphans and stray boys and runs it on oaths, loud speeches and clear spring wine. He named the first practice hall after you without asking, and refuses to change it. ‘Master always said honour your brothers,’ he explains. ‘I've only got one I'd name a building after!’",
     "Lu Chen became a sword-errant of the old kind, righting wrongs and making speeches nobody asked for. Every few years he turns up at Cloudpeak with a new scar and the same grin, and tries to drink Han Feng under the table. He still believes in heroes. He has simply decided that some of them wear villains' faces.",
     "Lu Chen left formally, with a full bow, and has been formal ever since: his letters are addressed to ‘Sect Master Mo’ and signed with his whole name. But every one describes a new technique he wants you to see, and every one ends: ‘Master always said a door between brothers is never locked.’ You know exactly which door he means.",
@@ -69,7 +69,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "yunxi",
-    "Fairy Yun Xi, your Dao Partner, still keeps the mists of Azure Mist, but no longer alone. She lets herself be guarded now and then, and lets herself want, which she says took a century and a half to learn and was worth every year. On still mornings she sits beside you at the water's edge cracking lotus seeds, and when you ask what she wants, she always has an answer.",
+    "Fairy Yun Xi, your Dao Partner, still keeps the mists of Azure Mist, but no longer alone. She lets herself be guarded now and then, and lets herself want, which she says took a hundred and twenty years to learn and was worth every year. On still mornings she sits beside you at the water's edge cracking lotus seeds, and when you ask what she wants, she always has an answer.",
     "Fairy Yun Xi returned to her mists, but they were never quite so still again; she visits Cloudpeak more often than any sovereign should, always with a polite excuse. She has stopped pretending to be cold. Asked whether she regrets the century she guarded alone, she says only, ‘Not since someone asked what I wanted.’",
     "Fairy Yun Xi guarded Azure Mist for another century, as she had the one before, and the valley flourished under her care. She speaks of you with gentle irony, as the young master who talked like someone older than she was. Lin Yue visits every new moon, and the two of them laugh about you, fondly.",
     "Fairy Yun Xi withdrew into her mists, and for many years frost lingered on her terrace well into spring. But she never closed the valley to you. Every autumn a basket of lotus seeds, roasted in the shell, arrives at Cloudpeak with one line in her hand: ‘The water is very still this year.’ It is an invitation, and she has the patience to wait until you read it.",
@@ -89,7 +89,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "ruoxi",
     "Bai Ruoxi, your Dao Partner, still counts things: duels won, losses learned from, mornings beside you. Unbowed Frost is taught across the north now, and page nine is still the page she will not let anyone read in front of her. She still does not give compliments. Once a year she gives you one, and it lands like a blow, and you keep it until the next.",
     "Bai Ruoxi returned to Frostveil, reclaimed her clan's hall and rebuilt it around her own art rather than her grandmother's. She never married. A single standing invitation hangs on her wall for you: ‘Rematch. Any day. Any year.’ She keeps a tally of your duels and will not say who leads.",
-    "Bai Ruoxi became the most feared duelist of the north, and the fairest. Qin Shuang still sends her challenge letters, and she still answers every one. When anyone mentions Cloudpeak she says, ‘Strong,’ which from her is an entire speech.",
+    "Bai Ruoxi became the most feared duellist of the north, and the fairest. Qin Shuang still sends her challenge letters, and she still answers every one. When anyone mentions Cloudpeak she says, ‘Strong,’ which from her is an entire speech.",
     "Bai Ruoxi left without a duel, which you know is worse than leaving with one. She walks the north, fighting every master on the road. But once a year a challenge reaches Cloudpeak, three words long: ‘Rematch. When ready.’ She is waiting to see if you come.",
     "Without you, Bai Ruoxi spent years chasing the art her clan gave away, and the swordsman who carried it. Luck always turned his way at the last moment, until one day it simply didn't. She beat him with what came after, then turned her back on the clan that sold her out. She teaches now in a cold northern hall, and lesson one is the same: lose to someone stronger, learn, do not stop."
   ),
@@ -105,7 +105,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "huaqian",
     "Hua Qian, your Corrupted Devotee, is still trying to kill you; somewhere past attempt nine thousand she stopped counting aloud. The guild that owned her is ash, and Cloudpeak's shadows are hers to keep. She sleeps at the foot of your bed with a knife under the pillow, and nobody who means you harm has ever reached the door. ‘Nobody owns me,’ she still says. ‘Chose you anyway.’",
     "Hua Qian went off the books and stayed off them, a ghost on Cloudpeak's rooftops. Every few nights she climbs through your window, and every few nights she is gone before dawn. She never says where she goes. She always comes back.",
-    "Hua Qian burned her contract and her guild and vanished south. Some say she takes contracts only on the guilty; some say she keeps an herb shop. Xie Wuyou still receives coded letters from her that he will decode for no one, and each one ends in the same cipher: your name.",
+    "Hua Qian burned her contract and her guild and vanished south. Some say she takes contracts only on the guilty; some say she keeps a herb shop. Xie Wuyou still receives coded letters from her that he will decode for no one, and each one ends in the same cipher: your name.",
     "Hua Qian left the way she came, through the window, without a word. Months later you woke to a knife in your bedpost with a plum blossom tied to the hilt. Not an attempt. Not a warning. An invitation, in the only language she trusts.",
     "The Blood-Lotus Pavilion sent Hua Qian to kill a man she never met, and when that contract fell through it sent her on the next, and the next. In the years when even a guild's luck ran out, the Pavilion burned, and she walked out of the fire free, the poison finally cured. She lives quietly somewhere now. She counts sunrises instead of attempts."
   ),
@@ -225,7 +225,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Yan Feiyan settled his veterans on the rich land below Cloudpeak, and they farm it with military precision. Bai Zhan finally read his brother's name on the list, and the two of them drank together. Every harvest Yan Feiyan brings you the first sack of rice himself.",
     "Yan Feiyan kept his legion fed and never rebelled against anyone, which disappointed the Script enormously. He remembers you as the lord who asked how many, and then listened to the names.",
     "Yan Feiyan took his men north and sends you formal reports, ‘My Lord’, every one. But every report ends the same way: ‘Granary full. Men fed. One seat at mess kept empty.’ He keeps it for you.",
-    "The Script needed a rebel general for its hero to defeat, and very nearly made one of Yan Feiyan. Without you his legion came close to starving. Then the Snow Queen, who had let them camp on her border and never said why, finally did: she remembered being hungry. The legion farms in Frostveil now, and he counts sacks instead of men."
+    "The Script needed a rebel general for its hero to defeat, and very nearly made one of Yan Feiyan. Without you his legion came close to starving. Then the Snow Queen, who had let them camp on her border and never said why, finally told him: she remembered being hungry. The legion farms in Frostveil now, and he counts sacks instead of men."
   ),
   e(
     "lengshuang",
@@ -361,6 +361,6 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Chi Yue lounges at the edge of her throne in the Crimson Eclipse, watching blood moons she summons whenever she likes. She sends you elixirs older than dynasties and very rude letters. She considers you the only worthy opponent left alive, which, in her vocabulary, is devotion.",
     "Chi Yue went back to the Crimson Eclipse with the wound in the sky finally quiet and thirty thousand years of spite beginning, slowly, to rest. She remembers you as the boy who refused her once, and refused Heaven when it counted.",
     "Chi Yue sealed the Crimson Eclipse and sent no word. But every year, on the night you met, a blood moon rises over Cloudpeak, and she is the only one who can summon it. Thirty thousand years have taught her patience. She is waiting to see whether you call her bluff.",
-    "Chi Yue waited at the wound in the sky for thirty thousand years, outliving monarchs and heroes, and without you she went on waiting. But she felt it when the Scribe's ink ran dry, and laughed until the eclipse shook. Then, for the first time in two hundred years, she wrote a letter to her granddaughter."
+    "Chi Yue waited at the wound in the sky for thirty thousand years, outliving monarchs and heroes, and without you she went on waiting. But she felt it when the Scribe's ink ran dry, and laughed until the eclipse shook. Then, for the first time in three hundred years, she wrote a letter to her granddaughter."
   ),
 ];

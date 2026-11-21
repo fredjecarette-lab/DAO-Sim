@@ -291,7 +291,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Zhao Linyu clicks an abacus bead, then another, without looking up from her ledger.* “Noted: one partner who didn't consult me. Cost: considerable.” *Click.* “I'm working out whether you're still worth the investment, Sovereign. It's close.”",
     o(
       "Lay out the full accounts, every hidden cost",
-      "*She checks every figure twice, then sets the abacus down.* “The numbers hold. Your judgment doesn't always. Your honesty does.” *Short, sincere:* “Good. Keep it.”",
+      "*She checks every figure twice, then sets the abacus down.* “The numbers hold. Your judgement doesn't always. Your honesty does.” *Short, sincere:* “Good. Keep it.”",
       4
     ),
     o(
@@ -404,10 +404,10 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "guwen",
-    "*Gu Wen takes your wrist the moment you walk in, which is normal, and then lets it go without a word, which is not.* “Hm.” *He returns to his mortar.* “Pulse is fine. It's your judgment I'm worried about, Patient. Not Brother. Patient, today.”",
+    "*Gu Wen takes your wrist the moment you walk in, which is normal, and then lets it go without a word, which is not.* “Hm.” *He returns to his mortar.* “Pulse is fine. It's your judgement I'm worried about, Patient. Not Brother. Patient, today.”",
     o(
       "Accept the diagnosis: you made the wrong call",
-      "*He stops grinding.* “Self-diagnosed. Rare in a patient.” *He pours two cups of something bitter.* “Drink. It's for both of us. One dose for the patient's judgment and one for the physician's temper.” *A pause.* “...Brother.”",
+      "*He stops grinding.* “Self-diagnosed. Rare in a patient.” *He pours two cups of something bitter.* “Drink. It's for both of us. One dose for the patient's judgement and one for the physician's temper.” *A pause.* “...Brother.”",
       4
     ),
     o(
@@ -619,7 +619,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "shuyao",
-    "*The soul-lanterns go out one by one as you enter. Shu Yao stands perfectly still among them.* “If it please you, Sect Master, this one would like to be very calm for a while.” *The last lantern dies.* “Once she waited four hundred years for a man who chose his destiny over her. She did not think to wait again.”",
+    "*The soul-lanterns go out one by one as you enter. Shu Yao stands perfectly still among them.* “If it please you, Sovereign, this one would like to be very calm for a while.” *The last lantern dies.* “Once she waited four hundred years for a man who chose his destiny over her. She did not think to wait again.”",
     o(
       "Relight her lanterns one by one, saying her name",
       "*Shu Yao. A lantern glows. Shu Yao. Another.* *By the ninth she has turned to watch you.* “You are saying it aloud.” *Her voice is barely a breath.* “This one forgives you, if it please you. Say it once more.”",
@@ -632,7 +632,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Ring silver spirit bells at dusk outside her door",
-      "*Three evenings of bells. On the fourth the door opens.* “The whole hall can hear you, Sect Master.” *Her lips twitch.* “That was rather the point, wasn't it.” *The lanterns behind her are lit again.*",
+      "*Three evenings of bells. On the fourth the door opens.* “The whole hall can hear you, Sovereign.” *Her lips twitch.* “That was rather the point, wasn't it.” *The lanterns behind her are lit again.*",
       3
     )
   ),
@@ -777,7 +777,7 @@ export const MEND_SCENES: MendScene[] = [
     "xinglan",
     "*Xing Lan doesn't look up from her book.* “Don't. I know how this conversation goes. You'll say—” *She stops, and turns a page she isn't reading.* “No. I don't, actually. You were never in any draft I read. That's the problem. I don't know whether to forgive you, because nobody wrote it.”",
     o(
-      "Tell her: then write it herself, in the margin",
+      "Tell her to write it herself, in the margin",
       "*She stares at the blank margin, brush hovering.* “Write it myself.” *She writes something, small, and hides it with her hand.* “...Done. I'm not showing you.” *A startled almost-smile.* “It ends well. I was surprised too.”",
       4
     ),

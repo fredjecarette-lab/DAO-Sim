@@ -688,7 +688,7 @@ export const ShadowHallPanel: React.FC<{
         </div>
         {onSeekRumor && (
           <Button variant="primary" block className="mt-3" disabled={level === 0} onClick={onSeekRumor}>
-            {level === 0 ? "Restore the Shadow Hall first" : "Gather a mountain rumor"}
+            {level === 0 ? "Restore the Shadow Hall first" : "Gather a mountain rumour"}
           </Button>
         )}
         {onOpenExpeditions && (

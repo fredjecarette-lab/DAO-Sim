@@ -398,7 +398,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "He wept when he saw the seals intact, and swore a quiet favour from above the clouds.",
       },
       {
-        tag: "[Fated Villain] Memorize the cipher, reseal the letters and accept his thanks",
+        tag: "[Fated Villain] Memorise the cipher, reseal the letters and accept his thanks",
         type: "demon",
         r: 4,
         d: 12,
@@ -529,7 +529,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "Silk from the Velvet Caravan",
-    text: "A veiled merchant from Jade Harbor unrolls bolts of moon-gauze and phoenix brocade outside the Crimson-Jade Inner Pavilion. \"First pick to the master of the mountain,\" she says, and adds, more quietly, \"they say you are a gentle young master. I wonder.\"",
+    text: "A veiled merchant from Jade Harbour unrolls bolts of moon-gauze and phoenix brocade outside the Crimson-Jade Inner Pavilion. \"First pick to the master of the mountain,\" she says, and adds, more quietly, \"they say you are a gentle young master. I wonder.\"",
     choices: [
       {
         tag: "[Immortal] Gift matching snow-silk robes to everyone in your household",
@@ -946,7 +946,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "One drop was enough to make an ordinary evening memorable.",
       },
       {
-        tag: "[Neutral] Buy the scroll and send him safely on to Jade Harbor",
+        tag: "[Neutral] Buy the scroll and send him safely on to Jade Harbour",
         type: "neutral",
         r: 4,
         d: 3,
@@ -1395,7 +1395,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
         {
           id: "qx_dread_confront",
           tone: "intimate",
-          label: "Own the rumors of your ruthless reputation",
+          label: "Own the rumours of your ruthless reputation",
           prompt: "They whisper I wear a saint's robes over a demon's heart. Tell me—are you afraid to stay in this chamber with me?",
           localReply: "*She steps right up to your chest, lifting her chin defiantly.* Afraid? If you are truly a demon, then try conquering a Saintess right here.",
           localThought: "Heaven help me—I want him to win.",
@@ -2087,7 +2087,7 @@ export function getGuidedDialogueTopics(
             label: "Brush her hair behind her ear & linger close",
             prompt: "Leave the lanterns low tonight. I want your undivided warmth without a single disciple knocking at the door.",
             localReply: `*She leans lightly into your palm, her voice dropping to a breath.* Then lock the lattice yourself, Sovereign...`,
-            localThought: "One kiss right now and I'd forget every sect rule I ever memorized.",
+            localThought: "One kiss right now and I'd forget every sect rule I ever memorised.",
             req: { affection: 45, trust: 35 },
             deltas: { affection: 7, trust: 3, jealousy: -4 },
           },
@@ -3303,7 +3303,7 @@ export function getPavilionGuidedChoices(
 }
 
 /**
- * Selects a recruited companion to proactively reach out to the player with a personalized
+ * Selects a recruited companion to proactively reach out to the player with a personalised
  * doorstep visit, midnight note, or flirty invitation without the player having to seek them out first.
  */
 export function generateProactiveReachOut(state: GameState): {

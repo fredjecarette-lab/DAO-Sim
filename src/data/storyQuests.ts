@@ -25,7 +25,7 @@ export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
         id: "ly_q1",
         title: "I. Dew-Steeped Remedy",
         storyPrompt:
-          "Lin Yue mixes trembling herbal poultices for wounded outer disciples—yet lacks fresh Spirit Grass and a Spirit Qi Pill to stabilize her Gentle Dew vein.",
+          "Lin Yue mixes trembling herbal poultices for wounded outer disciples—yet lacks fresh Spirit Grass and a Spirit Qi Pill to stabilise her Gentle Dew vein.",
         completionReply:
           "*She breathes out softly as the warm pill melts between her palms.* 'My brother always called healing arts weak... Yet with you beside me, I feel strong enough to guard the whole courtyard.'",
         innerThought: "Every stone and herb he spares for me feels heavier than gold.",
@@ -174,7 +174,7 @@ export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
         id: "qx_q3",
         title: "III. Snow-Petal Oath",
         storyPrompt:
-          "Present 2 Jade Lotuses in quiet candor—asking the Frost Saintess to choose your side over Azure Peak's stale decrees.",
+          "Present 2 Jade Lotuses in quiet candour—asking the Frost Saintess to choose your side over Azure Peak's stale decrees.",
         completionReply:
           "*Her pale cheeks warm crimson as she accepts the frost-white lotus.* 'If the Grand Elders ever force my sword between duty and your pavilion... I already know where I will stand.'",
         innerThought: "Even orthodoxy bends when a single heart refuses to let go.",
@@ -196,7 +196,7 @@ export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
     steps: [
       {
         id: "sl_q1",
-        title: "I. Stabilizing the Emerald Flame",
+        title: "I. Stabilising the Emerald Flame",
         storyPrompt:
           "Grand Alchemist Shen Lian needs Jade Lotuses and Spirit Stones to restore her banned Dual-Harmony cauldron notes.",
         completionReply:
@@ -539,7 +539,7 @@ export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
         id: "st_q1",
         title: "I. New Bamboo Tea-Screens",
         storyPrompt:
-          "Su Tang wants 10 Spirit Bamboo to mend the breezy tea veranda where she gathers outer-sect rumors.",
+          "Su Tang wants 10 Spirit Bamboo to mend the breezy tea veranda where she gathers outer-sect rumours.",
         completionReply:
           "*She claps delightedly as you set down the emerald bamboo.* 'Now nobody will eavesdrop on us while I tell you everything the elders whispered over breakfast~'",
         innerThought: "He actually listens to every tiny wish I mention.",
@@ -725,7 +725,7 @@ const DISPATCH_TEMPLATES: DispatchTemplate[] = [
 
 "You missed the evening meal again." She lifts the lid; lotus root and ginger. "My brother used to forget to eat whenever he was sulking at the sky. I suppose all great men are alike."
 
-To your Fate Sight her thread is pale gold, and near its end sits a small black knot you have not yet told her about.`,
+To your Fate Sight her thread is a soft red, and near its end sits a small black knot you have not yet told her about.`,
     choices: [
       {
         tag: "[Warmth] Bring her in out of the rain and share the broth",
@@ -938,7 +938,7 @@ To your Fate Sight her thread is pale gold, and near its end sits a small black 
     text: () =>
       `Gu Qingcheng slides two black-gold auction passes across your desk.
 
-"An unappraised relic box surfaces at the Jade Harbor river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures." She smiles. "Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?"`,
+"An unappraised relic box surfaces at the Jade Harbour river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures." She smiles. "Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?"`,
     choices: [
       {
         tag: "[Fated Villain] Tip off his creditors and buy the box at half price",
@@ -1007,7 +1007,7 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
         msg: "The elders wept at your magnanimity. Lin Hao's friends could not meet his eyes afterward.",
       },
       {
-        tag: "[Neutral] Double the night patrols and let the rumor starve",
+        tag: "[Neutral] Double the night patrols and let the rumour starve",
         type: "neutral",
         r: 4,
         d: 2,
@@ -1022,7 +1022,10 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
     title: "Lin Feng's Bow",
     subtitle: "Flag Event · Merciful Restraint",
     category: "rival",
-    condition: (s) => s.storyFlags.includes("spared_lin_feng"),
+    condition: (s) =>
+      s.storyFlags.includes("spared_lin_feng") &&
+      !s.storyFlags.includes("lin_feng_released") &&
+      !s.storyFlags.includes("lin_feng_harvested"),
     text: () =>
       `Lin Feng waits outside your gate without shouting this time. He holds a box of Spirit Stones in both hands.
 
@@ -1057,7 +1060,7 @@ Fate Sight shows his gold thread fat with borrowed luck, and still growing.`,
         d: 1,
         qi: 35,
         stones: 80,
-        msg: "A clean end to an outer-sect feud (+80 Stones).",
+        msg: "A clean end to an old grudge (+80 Stones).",
       },
     ],
   },
@@ -1298,7 +1301,7 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
         qi: 40,
         stones: 70,
         fame: 10,
-        msg: "The caravan master sang Cloudpeak's praises all the way to Jade Harbor (+10 Renown).",
+        msg: "The caravan master sang Cloudpeak's praises all the way to Jade Harbour (+10 Renown).",
       },
       {
         tag: "[Fated Villain] Levy a courteous 'mountain fog maintenance toll'",
@@ -1331,7 +1334,7 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     text: () =>
       `Two exhausted outer disciples kneel outside your hall with conflicting herb ledgers. One accuses a senior deacon of skimming the morning harvest from the Mystic Herb Terrace.
 
-Neither dares look up. Rumor says the master of Cloudpeak never raises his voice. Rumor also says he never needs to.`,
+Neither dares look up. Rumour says the master of Cloudpeak never raises his voice. Rumour also says he never needs to.`,
     choices: [
       {
         tag: "[Immortal] Audit the ledger and restore the stolen share",
@@ -1466,7 +1469,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
       );
       return `${other?.name ?? "One of your companions"} meets you beneath the plum-blossom arch with a jar of spiced peach wine and a carefully casual expression.
 
-"${fav?.name ?? "Your favorite"} has a hairpin now, I hear." She uncorks the jar. "I don't want a hairpin. I want an evening."`;
+"${fav?.name ?? "Your favourite"} has a hairpin now, I hear." She uncorks the jar. "I don't want a hairpin. I want an evening."`;
     },
     choices: [
       {
@@ -1680,7 +1683,7 @@ She sees you at the edge of the ring and does not stop. "Frostveil rule," she ca
     text: () =>
       `Gu Qingcheng sits on the edge of your desk after hours, a gilded abacus in her lap.
 
-"I cornered three spirit-silk futures in Jade Harbor today, using a cipher the Upper Court still thinks nobody can read." She clicks a bead into place. "Guess the margin, Sovereign, and you may name my reward."`,
+"I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read." She clicks a bead into place. "Guess the margin, Sovereign, and you may name my reward."`,
     choices: [
       {
         tag: "[Intimate] Guess correctly, and name it",
@@ -2021,12 +2024,12 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   },
 
   // ---------------------------------------------------------------------------
-  // Rumors of the Sons of Destiny (gated by realm so they arrive with their arcs)
+  // Rumours of the Sons of Destiny (gated by realm so they arrive with their arcs)
   // ---------------------------------------------------------------------------
   {
     id: "pop_rumor_ring_grandpa",
     title: "The Exile with the Talking Ring",
-    subtitle: "Rumor · Azure Mist Spirit Valley",
+    subtitle: "Rumour · Azure Mist Spirit Valley",
     category: "rival",
     condition: (s) => s.realmIndex >= 1,
     text: () =>
@@ -2068,11 +2071,11 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   {
     id: "pop_rumor_peach_blossom",
     title: "The Peach-Blossom Wanderer",
-    subtitle: "Rumor · Crimson Lotus Gorge",
+    subtitle: "Rumour · Crimson Lotus Gorge",
     category: "rival",
     condition: (s) => s.realmIndex >= 3,
     text: () =>
-      `A traveling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
+      `A travelling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
 
 "They call him the flower-reaper's heir," she says. "Peach blossoms follow him wherever he walks." Your Fate Sight agrees. So many red threads trail from him that he looks like a man caught in a net.`,
     choices: [
@@ -2153,11 +2156,11 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
   {
     id: "pop_rumor_trash_young_master",
     title: "The Trash Young Master's Rusted Pot",
-    subtitle: "Rumor · Jade Merchant Metropolis",
+    subtitle: "Rumour · Jade Merchant Metropolis",
     category: "rival",
     condition: (s) => s.realmIndex >= 4,
     text: () =>
-      `The talk of Jade Harbor: Fang Yi, the useless third son of a fallen merchant clan, bought a rusted cooking pot at a roadside stall for three coppers. Under the rust was a Heaven-grade cauldron.
+      `The talk of Jade Harbour: Fang Yi, the useless third son of a fallen merchant clan, bought a rusted cooking pot at a roadside stall for three coppers. Under the rust was a Heaven-grade cauldron.
 
 Last month it was a cracked jade that held a sword spirit. The month before, a "worthless" scroll. Heiress Zhao Linyu has started following him to every auction. The appraisers have started crying.`,
     choices: [
@@ -2195,7 +2198,7 @@ Last month it was a cracked jade that held a sword spirit. The month before, a "
   {
     id: "pop_rumor_heaven_cauldron",
     title: "A Cauldron That Fell from the Sky",
-    subtitle: "Rumor · Emerald Bamboo Sanctuary",
+    subtitle: "Rumour · Emerald Bamboo Sanctuary",
     category: "rival",
     condition: (s) => s.realmIndex >= 4,
     text: () =>
@@ -2279,7 +2282,7 @@ The disciples have started calling it "the Watching Sky." The bold ones call it 
   {
     id: "pop_rumor_destined_consort",
     title: "The Snow Queen's Destined Consort",
-    subtitle: "Rumor · Frostveil Shattered Star Domain",
+    subtitle: "Rumour · Frostveil Shattered Star Domain",
     category: "rival",
     condition: (s) => s.realmIndex >= 5,
     text: () =>
@@ -2321,7 +2324,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
   {
     id: "pop_rumor_war_god",
     title: "The War-God Remembers",
-    subtitle: "Rumor · Ashen Blade Wastes",
+    subtitle: "Rumour · Ashen Blade Wastes",
     category: "rival",
     condition: (s) => s.realmIndex >= 6,
     text: () =>
@@ -2757,7 +2760,7 @@ Liu Qing sees you first and does not let go. "Twelve years we've called each oth
     speakerId: "qinshuang",
     condition: (s) => hasRecruited(s, "qinshuang") && hasRecruited(s, "ruoxi"),
     text: () =>
-      `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been dueling since dawn and have agreed on nothing except that the other is cheating.
+      `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been duelling since dawn and have agreed on nothing except that the other is cheating.
 
 "My cousin Haoran says it's my destiny to be the best sabre in the north," Qin Shuang pants. "Your cousin," Ruoxi answers, "says a lot of things."`,
     choices: [
@@ -2805,7 +2808,7 @@ Liu Qing sees you first and does not let go. "Twelve years we've called each oth
 "She hid my tails' combs," Mei Ying says. "She put an illusion on my soul-lantern," Shu Yao whispers from above. "It's been showing butterflies for a week." Neither of them sounds truly angry. Both of them sound like they want you to take a side.`,
     choices: [
       {
-        tag: "[Harmonious] Make them apologize to each other, properly",
+        tag: "[Harmonious] Make them apologise to each other, properly",
         type: "right",
         r: 7,
         d: 0,
@@ -2895,7 +2898,7 @@ export const REALM_UNLOCK_ROADMAP: {
     realmIndex: 2,
     title: "Qi Condensation II",
     unlocks:
-      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Traveling Comet Events · Small Intestine & Bladder Meridians",
+      "Companion Mentoring (Train/Corrupt) · Secret Grove Raids · Travelling Comet Events · Small Intestine & Bladder Meridians",
   },
   {
     realmIndex: 3,

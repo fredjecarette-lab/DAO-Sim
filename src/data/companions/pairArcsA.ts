@@ -695,7 +695,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Buyer in the Teahouse",
-        hook: "The buyer is a soft-spoken Phoenix Guard officer in a Jade Metropolis Harbor teahouse, in Empress Hua Qing's service. He has paid in advance for ‘whatever the maid hears’, which is either a compliment or a trap.",
+        hook: "The buyer is a soft-spoken Phoenix Guard officer in a Jade Metropolis Harbour teahouse, in Empress Hua Qing's service. He has paid in advance for ‘whatever the maid hears’, which is either a compliment or a trap.",
         scene:
           "*Su Tang pours his tea with a maid's invisible grace, chattering about harbour prices and the weather, and slides a folded slip under his saucer as if wiping a ring of tea.* *The officer reads it, and his cup stops at his lips.* “This is worth more than I paid.” “Then pay more, sir. Between you and me, everyone does.” *In the next booth Qingcheng turns a page of a book she is not reading.* *The officer smiles slowly and slides back a second slip: a counter-offer.* “The Empress will pay anything for word of the healer. Lin Yue. The one with the black thread.” *Su Tang's chatter stops dead.*",
         restHours: 20,
@@ -813,7 +813,7 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Broker's Day",
-        hook: "Ming Yue follows Liu Qing through a full day of brokering at Jade Metropolis Harbor, sitting in the corner of every room with her pipa. You come along as the patron who pays for the tea.",
+        hook: "Ming Yue follows Liu Qing through a full day of brokering at Jade Metropolis Harbour, sitting in the corner of every room with her pipa. You come along as the patron who pays for the tea.",
         scene:
           "*Seven meetings by noon: a guildmaster, a smuggler, a magistrate's wife, an Upper Tribunal clerk pretending to be a silk buyer.* *Liu Qing lies to all of them, beautifully, and Ming Yue's strings answer each lie with a faint, unhappy buzz that only she and you can hear.* *By the eighth meeting Ming Yue is pale; by the ninth she has begun, very softly, to play along: a sour chord when the clerk lies, a sweet one when he slips into truth.* *Liu Qing's eyes flick to her and back, reading her like a ledger, and the clerk leaves having sold far more than he meant to.* *In the empty room Liu Qing laughs, astonished.* “My heart. We could own this city.”",
         restHours: 20,
@@ -939,7 +939,7 @@ export const PAIR_ARCS_A: PairArc[] = [
     steps: [
       {
         title: "Nine Junks of Salt",
-        hook: "Nine junks have docked at Jade Metropolis Harbor under a merchant flag nobody knows, and every crate is worth ten times its manifest. Zhao Linyu wants to buy the fleet; Feng Zhi wants to tax it; both have come to Cloudpeak to make you choose.",
+        hook: "Nine junks have docked at Jade Metropolis Harbour under a merchant flag nobody knows, and every crate is worth ten times its manifest. Zhao Linyu wants to buy the fleet; Feng Zhi wants to tax it; both have come to Cloudpeak to make you choose.",
         scene:
           "*They arrive within the same hour and are seated, by Su Tang's mischief, at the same tea table.* *Zhao Linyu clicks an abacus bead.* “Nine junks, manifested as salt. Actual contents: three heaven-grade cauldrons and a dragon-bone screen. Noted. I'll buy them before lunch.” *Feng Zhi taps her jade seal against her lips.* “We are drafting a tariff on goods that appear by accident. Whatever you buy, you will pay Us half.” “Half of nothing, Highness, once I buy it at a loss.” *Through Fate Sight every crate glitters with borrowed gold, and every thread leads back to one lucky young master who should have stayed ruined.*",
         choices: [
@@ -1650,7 +1650,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Thunder Against Frost",
         hook: "New moon. Half the sect lines the arena walls. Fate Sight shows a gold thread from Frostveil reaching for the ring: the Script wants a ‘tragic accident’ this time, and does not care which of them it falls on.",
         scene:
-          "*Thunder-sabre and glacier glaive meet in the centre of the ring, and the first exchange throws frost and sparks over the front rows.* *Qin Shuang counts aloud; Ruoxi counts silently; their tallies match to the strike.* *At the forty-third exchange you see it: a hairline crack opening in the flagstone beneath Ruoxi's lead foot, the kind of crack that kills a duelist with a sabre already swinging.* *Qin Shuang sees it too, one breath early, the way you taught her.* *She has a fraction of a heartbeat to choose: pull the strike, or win.*",
+          "*Thunder-sabre and glacier glaive meet in the centre of the ring, and the first exchange throws frost and sparks over the front rows.* *Qin Shuang counts aloud; Ruoxi counts silently; their tallies match to the strike.* *At the forty-third exchange you see it: a hairline crack opening in the flagstone beneath Ruoxi's lead foot, the kind of crack that kills a duellist with a sabre already swinging.* *Qin Shuang sees it too, one breath early, the way you taught her.* *She has a fraction of a heartbeat to choose: pull the strike, or win.*",
         restHours: 48,
         choices: [
           {

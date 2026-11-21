@@ -163,7 +163,7 @@ Half-Step Immortal, True Immortal, Eternal Dao Monarch. Each realm has 9 layers.
 Domains (campaign targets): Azure Mist Spirit Valley, Crimson Lotus Gorge, Jade Merchant
 Metropolis, Emerald Bamboo Sanctuary, Frostveil Shattered Star Domain, Ashen Blade Wastes,
 Velvet Abyss Citadel, Upper Realm Sovereign Citadel, Starfall Celestial Court, Crimson
-Eclipse Abyss. Cities: Qingyun Border Market, Jade Metropolis Harbor, Cinnabar Pill Valley,
+Eclipse Abyss. Cities: Qingyun Border Market, Jade Metropolis Harbour, Cinnabar Pill Valley,
 Starfall Citadel.
 
 Sect halls: Spirit Vein, Mystic Herb Terrace (Garden), Nine-Tripod Alchemy Hall, Scripture

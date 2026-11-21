@@ -653,7 +653,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Zhao Linyu and Princess Feng Zhi are bidding against each other — at your tea table — for the seat nearest you.",
     lines: [
       l("zhaolinyu", "Three hundred spirit stones for the seat on his left. A thousand for whoever pours his wine after midnight.", "Appraising"),
-      l("fengzhi", "This princess offers the Harbor customs seal for a month — and needs no wine to keep him up past midnight. The seal is worth thirty thousand, and you know it.", "Haughty"),
+      l("fengzhi", "This princess offers the Harbour customs seal for a month — and needs no wine to keep him up past midnight. The seal is worth thirty thousand, and you know it.", "Haughty"),
       l("zhaolinyu", "A seal you haven't been able to use since your exile, Highness. I appraise it at the price of the wax.", "Cutting"),
       l("fengzhi", "And I appraise you at whatever Fang Yi's heavenly eye says you're worth. Last month, I hear, he priced you as a 'patroness'.", "Venomous"),
       l("zhaolinyu", "*Her teacup cracks.* ...He won't price anything again, once the Sovereign is done with him.", "Furious"),

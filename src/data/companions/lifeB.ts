@@ -206,7 +206,7 @@ const zhaolinyu: CompanionTalk[] = [
 
   life(
     "zhaolinyu_life04",
-    "The Villa on the Harbor",
+    "The Villa on the Harbour",
     { afterTalk: "zhaolinyu_life03", restHours: 48 },
     "Linyu's great-aunt came to Cloudpeak asking for her house. The heiress she sold decided what it would cost her.",
     S(

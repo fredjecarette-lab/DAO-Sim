@@ -294,7 +294,7 @@ export const ZONES_A: ZoneDef[] = [
         resist: "flyingsword",
         rank: 8,
         lore: [
-          "A towering white stag whose antlers crystallize the forest's Wood Qi into translucent green jade. It is docile until hunted, then terrifying. Its antlers are the reason most hunters come here.",
+          "A towering white stag whose antlers crystallise the forest's Wood Qi into translucent green jade. It is docile until hunted, then terrifying. Its antlers are the reason most hunters come here.",
           "It bounds through the fog in long arcs that leave flying swords slashing empty air, but it must plant its feet to lower its antlers and charge. A blade waiting for that moment finds its throat. Cloudpeak's stewards hunted it only in autumn, after the shedding, and only with restraint.",
           "The stags shed their antlers pointing east, every year, in a long line aimed at Cloudpeak Ridge. Herders say they are 'repaying a debt.' Ten thousand years ago a sect leader healed the first jade stag of a spear wound, and the herd has been paying him back ever since, one antler at a time, to an empty sect.",
         ],

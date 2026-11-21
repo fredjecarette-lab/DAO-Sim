@@ -98,6 +98,17 @@ const US_UK: [RegExp, string][] = [
   [/\bmold(s|ed|ing)?\b/i, "mould"],
   [/\bjewelry\b/i, "jewellery"],
   [/\btheater\b/i, "theatre"],
+  [/\brumor(s|ed)?\b/i, "rumour"],
+  [/\bharbor(s|ed)?\b/i, "harbour"],
+  [/\bhumor(s|ed|less)?\b/i, "humour"],
+  [/\b(vigor|candor|labor|parlor|savor(s|ed|ing)?)\b/i, "vigour, candour, labour, parlour, savour"],
+  [/\bplow(s|ed|ing|share|shares)?\b/i, "plough"],
+  [/\bgrays\b/i, "greys"],
+  [/\bjeweler(s)?\b/i, "jeweller"],
+  [/\b(travel|duel)(ed|ing|er|ers|ist|ists)\b/i, "travelled, duelling, duellist"],
+  [/\bfulfill(s)?\b/i, "fulfil"],
+  [/\bskeptic(al|s)?\b/i, "sceptic"],
+  [/\b(recogni|apologi|stabili|memori|scandali|crystalli|harmoni|summari|priori|personali|customi|organi|civili|sympathi|critici|emphasi|tantali|mesmeri)z(e|ed|es|ing)\b/i, "-ise (recognise, apologise…)"],
 ];
 
 const CHECKS: Check[] = [

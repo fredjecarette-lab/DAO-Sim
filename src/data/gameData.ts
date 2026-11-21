@@ -135,7 +135,7 @@ export const TRAITS: { id: string; name: string; desc: string }[] = [
   {
     id: "velvet_schemer",
     name: "Velvet Schemer",
-    desc: "Hears every court rumor first and wears a saint's smile without effort.",
+    desc: "Hears every court rumour first and wears a saint's smile without effort.",
   },
   {
     id: "silver_tongue",
@@ -403,7 +403,7 @@ export const TECHNIQUES: TechniqueDef[] = [
     name: "Golden Abacus Star-Sutra",
     path: "villain",
     element: "Metal",
-    desc: "A merchant lord's inner art from Jade Metropolis Harbor: every breath counted like coin. Metal arts add crits.",
+    desc: "A merchant lord's inner art from Jade Metropolis Harbour: every breath counted like coin. Metal arts add crits.",
     unlockRealm: 1,
     unlockTowerLevel: 0,
     cityExclusive: "jade_harbor",
@@ -740,7 +740,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   //     realm tier, brewed from Farming crops, wild herbs and hunting spoils of that tier. ---
   {
     key: "ginsengVigorPill",
-    name: "Golden Ginseng Vigor Pill",
+    name: "Golden Ginseng Vigour Pill",
     desc: "Dragon ginseng rolled around a beast core. +12% hunting health for 30 minutes. Toxicity 4.",
     recipe: { ginseng: 1, grass: 1 },
     materials: { beast_core: 1 },
@@ -1265,7 +1265,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     desc: "An opulent violet citadel of fox illusionists, ghost lanterns and abyssal courts, ruled by Empress Ye Mo.",
     outcomes: {
       help: {
-        title: "Break the Coup & Stabilize the Abyss",
+        title: "Break the Coup & Stabilise the Abyss",
         summary:
           "You expose the hand behind Ye Xuan's rise and break his rebellion before it reaches the throne. Empress Ye Mo, lounging on her obsidian seat, declares her palace forever open to you.",
         stones: 1180,
@@ -1515,7 +1515,7 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "charm",
           label: "Suggest moonlit dual-harmony meditation",
-          prompt: "Solo meditation is tedious. Harmonize your Qi with mine tonight—we'll both break through faster.",
+          prompt: "Solo meditation is tedious. Harmonise your Qi with mine tonight—we'll both break through faster.",
           localReply: "Bold as ever. Let's see if your control is truly as steady as your tongue claims.",
           localThought: "He doesn't even hide what he wants—and somehow that makes it harder to refuse.",
           deltas: { affection: 6, awe: 2 },
@@ -1626,7 +1626,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_meditate",
       title: "Morning Qi Circulation",
-      desc: "Meditate 5 times at the Cave Abode to stabilize your dantian.",
+      desc: "Meditate 5 times at the Cave Abode to stabilise your dantian.",
       action: "meditate",
       target: 5,
       progress: 0,

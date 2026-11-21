@@ -54,7 +54,7 @@ const LEGACY_RESOURCES = {
     name: "Nine-Heavens Jade",
     category: "Ore",
     tier: 4,
-    desc: "Jade that crystallized for ages inside a dragon vein. For high-tier gear, Heaven Jade tools and marrow-washing.",
+    desc: "Jade that crystallised for ages inside a dragon vein. For high-tier gear, Heaven Jade tools and marrow-washing.",
     color: "#1b7a58",
   },
   spirit_quartz: {
@@ -583,7 +583,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 10,
     },
     affinityTag: "sword",
-    desc: "Jade Metropolis Harbor blueprint: a curved sea-iron cleaver carried by caravan marshals. Good power and spoils.",
+    desc: "Jade Metropolis Harbour blueprint: a curved sea-iron cleaver carried by caravan marshals. Good power and spoils.",
   },
   {
     id: "cinnabar_pill_censer",
@@ -669,7 +669,7 @@ const BASE_SCROLL_RECIPES: ScrollDef[] = [
   },
   {
     key: "breakTalisman",
-    name: "Heaven-Stabilizing Ward",
+    name: "Heaven-Stabilising Ward",
     kind: "utility",
     minWorkshopLevel: 1,
     reqSkillLevel: 2,

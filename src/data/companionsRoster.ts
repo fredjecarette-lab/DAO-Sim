@@ -177,7 +177,7 @@ function baseCompanionRoster(): Companion[] {
         },
         {
           title: "2. Seal the Velvet Pact",
-          desc: "Provide Crimson traveling funds (or Blood Orchid essence) to bring her Velvet Nightmare arts into your sect.",
+          desc: "Provide Crimson travelling funds (or Blood Orchid essence) to bring her Velvet Nightmare arts into your sect.",
           reqStones: 25,
           dialogueLine:
             "Tossing her a pouch of Spirit Stones: 'Settle into the east courtyard and keep your eyes on every hypocrite elder.'",
@@ -204,7 +204,7 @@ function baseCompanionRoster(): Companion[] {
       personalityTags: ["Velvet Tease", "Fated Villain Admirer", "Shameless"],
       favoriteThings: ["Watching hypocrites ruined", "Spiced plum wine", "Silk ribbons"],
       petPeeves: ["Preachy moralists", "Dull hesitation", "Timid men"],
-      spicyQuirk: "Deliberately lets one sheer crimson shoulder slip off whenever she leans over your desk to whisper rumors.",
+      spicyQuirk: "Deliberately lets one sheer crimson shoulder slip off whenever she leans over your desk to whisper rumours.",
       likes: ["qingcheng", "xiewuyou", "chilian"],
       dislikes: ["qingxue", "linyue", "luchen"],
     },
@@ -261,7 +261,7 @@ function baseCompanionRoster(): Companion[] {
       backstory:
         "Orphaned during an ancient demonic border raid and raised atop Azure Peak as the sect's frost-hearted beacon of orthodoxy. Though she swore never to fall for courtly flattery, she secretly struggles with how effortlessly you see past her cold sword-veil.",
       personalityTags: ["Frosty Saintess", "Conflicted Loyalist", "Sword-Bound"],
-      favoriteThings: ["Snow-petal jasmine tea", "Midnight sword forms", "Quiet candor"],
+      favoriteThings: ["Snow-petal jasmine tea", "Midnight sword forms", "Quiet candour"],
       petPeeves: ["Hypocritical elders", "Crude bragging", "Being lied to with a smile"],
       spicyQuirk: "Her pale ears flush crimson the moment you pin her wrist beside a lantern, even while her frost sword stays half-drawn.",
       likes: ["ruoxi", "linyue", "luchen"],
@@ -330,7 +330,7 @@ function baseCompanionRoster(): Companion[] {
       id: "ruoxi",
       name: "Bai Ruoxi",
       title: "Frostveil Martial Prodigy",
-      sectRole: "Blade Duelist",
+      sectRole: "Blade Duellist",
       gender: "female",
       recruited: false,
       homeRealmId: "frostveil_domain",
@@ -378,7 +378,7 @@ function baseCompanionRoster(): Companion[] {
       bio: "Fierce, proud martial heiress of Frostveil Clan. Respects overwhelming strength above empty titles.",
       backstory:
         "Eldest heiress of a martial northern clan crushed by treacherous elders. She trains until dusk in sleeveless combat silks, determined never to bow again—unless beaten cleanly or out-commanded by a Sovereign worth kneeling to.",
-      personalityTags: ["Proud Duelist", "Strength Worshipper", "Fierce Loyalty"],
+      personalityTags: ["Proud Duellist", "Strength Worshipper", "Fierce Loyalty"],
       favoriteThings: ["First-rate steel", "Unflinching eye contact", "Post-spar wine"],
       petPeeves: ["Cowardice", "Flowery excuses", "Weak posturing"],
       spicyQuirk: "Only softens after an exhausting spar, letting you wipe sweat from her bare collar while glaring up through tangled hair.",
@@ -433,7 +433,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 15,
       romanceStage: "Stranger",
       level: 1,
-      bio: "Regal, sultry broker of Nine Provinces intelligence. Trades secrets for ambition and recognizes a kindred predator immediately.",
+      bio: "Regal, sultry broker of Nine Provinces intelligence. Trades secrets for ambition and recognises a kindred predator immediately.",
       backstory:
         "Former imperial concubine-designate who walked out of the Upper Court with half its cipher ledgers tucked inside her phoenix sleeves. She treats power as foreplay and only shares her silk-draped bedchamber with someone ruthless enough to match her.",
       personalityTags: ["Regal Spymaster", "Dominant Elegance", "Velvet Strategist"],
@@ -508,7 +508,7 @@ function baseCompanionRoster(): Companion[] {
       level: 1,
       bio: "Noble young swordsman of Cloudpeak Sect who treats you as an inspiring senior brother—unaware of any schemes behind your courteous smile.",
       backstory:
-        "Raised by traveling righteous sword-errants before entering Azure Mist Valley. Honest to a fault and the first shield beside you whenever ambush horns blow.",
+        "Raised by travelling righteous sword-errants before entering Azure Mist Valley. Honest to a fault and the first shield beside you whenever ambush horns blow.",
       personalityTags: ["Sworn Brother", "Orthodox Blade", "Steadfast"],
       favoriteThings: ["Crisp sword dawn", "Clear spring wine", "Keeping oaths"],
       petPeeves: ["Poisoned daggers", "Bully elders", "Abandoning comrades"],
@@ -2309,7 +2309,7 @@ function generateSectPulseEventOnce(
         },
         {
           label: "Leave them rare honeyed pastries & watch their laughter",
-          outcomeText: `Gentle warmth ripples across the inner court—harmonizing the whole pavilion tonight.`,
+          outcomeText: `Gentle warmth ripples across the inner court—harmonising the whole pavilion tonight.`,
           actorAff: 5,
           targetAff: 5,
           stones: 25,
@@ -2445,7 +2445,7 @@ function generateSectPulseEventOnce(
     choices: [
       {
         label: "Join them & share sect plans",
-        outcomeText: `They welcome you warmly at the table, sharing rumors and genuine affection.`,
+        outcomeText: `They welcome you warmly at the table, sharing rumours and genuine affection.`,
         actorAff: 6,
         targetAff: 6,
         actorTrust: 6,
@@ -2706,11 +2706,11 @@ export function getCompanionRecruitSteps(
   return [
     {
       title: "1. Audience at the Mountain Gate",
-      desc: `${c.name} (${c.title}) has heard rumors of your rising sect and seeks an audience beneath the gate lanterns.`,
+      desc: `${c.name} (${c.title}) has heard rumours of your rising sect and seeks an audience beneath the gate lanterns.`,
       dialogueLine:
         c.gender === "male"
           ? `Stepping forward with a firm salute: "Your blade reputation precedes you, ${c.name}. Tell me what oath you seek inside my sect."`
-          : `Welcoming ${c.name} into the courtyard: "You traveled far from your province. Speak plainly—what draws you to my Mountain Gate?"`,
+          : `Welcoming ${c.name} into the courtyard: "You travelled far from your province. Speak plainly—what draws you to my Mountain Gate?"`,
       replyLine:
         c.gender === "male"
           ? `*${c.name} returns a sharp martial fist-salute.* "I'm tired of serving spineless elders. Show me a Sovereign with real ambition, and my ${c.signatureSkill} is yours."`

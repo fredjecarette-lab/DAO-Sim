@@ -29,7 +29,7 @@ export const CROP_DEFS: Record<CropKey, CropDef> = {
   ginseng: {
     name: "Golden Dragon Ginseng", tier: 1, reqLevel: 7, time: 3 * MIN, cost: 24, glyph: "蔘", color: "#d1a23f",
     desc: "A gold-skinned root coiled like a sleeping dragon. Vanguards chew it raw before a fight.",
-    affinity: "Neutral", uses: "Vigor pills, broths, a gift for warriors",
+    affinity: "Neutral", uses: "Vigour pills, broths, a gift for warriors",
   },
   dewflower: {
     name: "Moonlight Dewflower", tier: 2, reqLevel: 14, time: 5 * MIN, cost: 36, glyph: "曇", color: "#c9d6f0",

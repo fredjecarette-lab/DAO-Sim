@@ -60,7 +60,7 @@ const DISH_LIST: DishDef[] = [
   { id: "still_heart_tea", name: "Still-Heart Tea", glyph: "茶", reqLevel: 20, tier: 1, materials: { cloud_mushroom: 1, dew_grass: 2, river_pearl: 1 }, heal: 0.1, sellPrice: 16,
     effect: { buff: { effects: { heartWard: 0.12, meditationXp: 0.1 }, minutes: 60 } }, desc: "Drink before a breakthrough: +12% to overcome a Heart Demon for an hour." },
   { id: "roast_game", name: "Roasted Spirit Game", glyph: "炙", reqLevel: 10, tier: 1, materials: { game_meat: 2 }, heal: 0.25, sellPrice: 10,
-    effect: { buff: { effects: { powerMult: 0.05 }, minutes: 15 } }, desc: "Hearty spit-roast for hunters and duelists." },
+    effect: { buff: { effects: { powerMult: 0.05 }, minutes: 15 } }, desc: "Hearty spit-roast for hunters and duellists." },
   { id: "jade_carp_soup", name: "Jade Carp Soup", glyph: "湯", reqLevel: 15, tier: 1, materials: { jade_carp: 1, dew_grass: 2 }, heal: 0.2, sellPrice: 14,
     effect: { buff: { effects: { gatherSpeed: 0.1 }, minutes: 20 } }, desc: "Clear soup that sharpens hands and eyes." },
   { id: "cloudcap_skewers", name: "Cloudcap Skewers", glyph: "串", reqLevel: 22, tier: 2, materials: { cloud_mushroom: 2, game_meat: 1 }, heal: 0.25, sellPrice: 18,

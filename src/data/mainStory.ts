@@ -177,7 +177,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch2_b1",
         title: "The Ring and the Old Man Inside",
         narrator:
-          "Su Tang brings the gossip with your morning tea: an exiled genius named Lin Feng has camped below Azure Mist, cutting down bandits by day and talking to his ring by night. You do not need Fate Sight to recognize the story — the cast-out prodigy, the cruel clan, the ancient master asleep in a ring — but you look anyway. His thread is gold enough to hurt. Coiled inside the ring sits a second soul, old and patient, and it has already told the boy that Cloudpeak's new master is a demon who stole his sister.",
+          "Su Tang brings the gossip with your morning tea: an exiled genius named Lin Feng has camped below Azure Mist, cutting down bandits by day and talking to his ring by night. You do not need Fate Sight to recognise the story — the cast-out prodigy, the cruel clan, the ancient master asleep in a ring — but you look anyway. His thread is gold enough to hurt. Coiled inside the ring sits a second soul, old and patient, and it has already told the boy that Cloudpeak's new master is a demon who stole his sister.",
         objectiveLabel: "Reach Qi Condensation I, Layer 5",
         objectiveType: "layer",
         target: 14,
@@ -342,7 +342,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b2",
         title: "The Peach-Blossom Wanderer",
         narrator:
-          "Ming Yue the pipa songstress plays at the Qingyun Border Market, and her song carries a rumor: a charming wanderer named Chu Tianming is walking to the Crimson Lotus Gorge to tame the demoness of its hot springs. His thread is gold braided with peach-blossom pink; every woman in his pages is written to fall for him on sight — the songstress herself included, in a scene set for next week. Ming Yue mentions him with a small frown, as if she has dreamed of him and disliked it. Raise the Mountain Gate so Cloudpeak's banner can travel.",
+          "Ming Yue the pipa songstress plays at the Qingyun Border Market, and her song carries a rumour: a charming wanderer named Chu Tianming is walking to the Crimson Lotus Gorge to tame the demoness of its hot springs. His thread is gold braided with peach-blossom pink; every woman in his pages is written to fall for him on sight — the songstress herself included, in a scene set for next week. Ming Yue mentions him with a small frown, as if she has dreamed of him and disliked it. Raise the Mountain Gate so Cloudpeak's banner can travel.",
         objectiveLabel: "Build the Grand Mountain Gate (Lv.1)",
         objectiveType: "building",
         targetId: "grand_gate",
@@ -399,7 +399,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch3_b4",
         title: "The Demoness of the Hot Springs",
         narrator:
-          "Demoness Chi Lian has ruled the Crimson Lotus Gorge for three hundred years, and she receives you in the steam of her own hot spring with a cup of wine and no intention of being tamed. 'A boy with peach blossoms in his hair is coming to save me from you,' she says. 'Heaven keeps sending me boys.' At night the old red scar across the sky — the Crimson Eclipse — glows above her valley, and she will not look at it. 'My grandmother put that there,' is all she will say. Settle the Gorge before Chu Tianming settles it for you.",
+          "Demoness Chi Lian has ruled the Crimson Lotus Gorge for nearly three hundred years, and she receives you in the steam of her own hot spring with a cup of wine and no intention of being tamed. 'A boy with peach blossoms in his hair is coming to save me from you,' she says. 'Heaven keeps sending me boys.' At night the old red scar across the sky — the Crimson Eclipse — glows above her valley, and she will not look at it. 'My grandmother put that there,' is all she will say. Settle the Gorge before Chu Tianming settles it for you.",
         objectiveLabel: "Resolve 2 domains (Crimson Lotus Gorge)",
         objectiveType: "conquered",
         target: 2,
@@ -505,7 +505,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch4_b3",
         title: "Lot Forty-One",
         narrator:
-          "At the Golden Ledger auction house, lot forty-one is a cracked bronze mirror that no one wants. The Script says Fang Yi's new heavenly eye will see through the rust to a Heaven-forged treasure, that he will buy it for three copper coins, and that the room will laugh until it learns what he bought. You arrive early. Liu Qing, a courtesan broker who bought her own freedom and sells everyone else's secrets, tells you the auctioneer's habits for the price of a smile. Bai Zhan, the heiress's spear captain, watches you the way soldiers watch the sky before a storm.",
+          "At the Golden Vault auction house, lot forty-one is a cracked bronze mirror that no one wants. The Script says Fang Yi's new heavenly eye will see through the rust to a Heaven-forged treasure, that he will buy it for three copper coins, and that the room will laugh until it learns what he bought. You arrive early. Liu Qing, a courtesan broker who bought her own freedom and sells everyone else's secrets, tells you the auctioneer's habits for the price of a smile. Bai Zhan, the heiress's spear captain, watches you the way soldiers watch the sky before a storm.",
         objectiveLabel: "Raise your life skills to a combined level 40",
         objectiveType: "life_total",
         target: 40,
@@ -549,7 +549,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch4_b4",
         title: "The Princess and the Heiress",
         narrator:
-          "The Metropolis has two queens and they despise each other: Princess Feng Zhi, exiled from the old Imperial Court, who rules the harbor, and Zhao Linyu, auction-house heiress, who rules the money. The Script has written both into Fang Yi's future — the princess as his patron, the heiress as the girl who scorned him and comes back begging. Neither has read it, and both would be insulted. You take tea with each of them on the same afternoon, in different pavilions, and leave each one certain you came for her. Now settle the Metropolis.",
+          "The Metropolis has two queens and they despise each other: Princess Feng Zhi, exiled from the old Imperial Court, who rules the harbour, and Zhao Linyu, auction-house heiress, who rules the money. The Script has written both into Fang Yi's future: the heiress whose house scorned him, who will pour her fortune at his feet, and the princess he will rescue at the Lantern Festival, who will hand him the city's keys. Neither has read it, and both would be insulted. You take tea with each of them on the same afternoon, in different pavilions, and leave each one certain you came for her. Now settle the Metropolis.",
         objectiveLabel: "Resolve 3 domains (Jade Merchant Metropolis)",
         objectiveType: "conquered",
         target: 3,
@@ -587,7 +587,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 14,
             setFlag: "fang_yi_harvested",
             outcomeText:
-              "You lift the appraiser's luck out of him the way a jeweler lifts a stone from its setting. For a moment every treasure in the city glows in your sight. Then they are simply yours.",
+              "You lift the appraiser's luck out of him the way a jeweller lifts a stone from its setting. For a moment every treasure in the city glows in your sight. Then they are simply yours.",
           },
           {
             label: "[Fated Villain] Make him your appraiser — on a very short leash",
@@ -1101,7 +1101,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch8_b2",
         title: "A Fox in the Velvet Court",
         narrator:
-          "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too kind. She drops the illusion, laughing. 'Nine hundred years at court, and you are the first man who did not flinch.' She is the Empress's courtier and her rival, and the Script has written her as Ye Xuan's first conquest, which she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
+          "Mei Ying, last scion of the nine-tailed foxes, meets you at the city gate wearing your own face, to see what you will do. You compliment the likeness and suggest the eyes are too kind. She drops the illusion, laughing. 'Nine hundred years, and you are the first man who did not flinch.' She is the Empress's courtier and her rival, and the Script has written her as Ye Xuan's first conquest, which she finds deeply insulting. In exchange for your company she offers you the court: every whisper, every knife, every door.",
         objectiveLabel: "Hold 30 conversations in total and recruit 13 companions",
         objectiveType: "chats",
         target: 30,
@@ -1114,7 +1114,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch8_b3",
         title: "The Ghost Bride's Lantern",
         narrator:
-          "Shu Yao died at twenty-six on her wedding night, four centuries ago, and has walked the Abyss ever since with a soul-lantern in her hands. Inside it flicker the people the Script killed off the page: villains who had served their purpose, rivals who were inconvenient, girls who died so a hero could grieve. One light flares when it sees you. It was a disciple of Cloudpeak, she says — one who did not raise a sword against you. He has waited ten thousand years in her lantern to tell you he is sorry he could not stop the others.",
+          "Shu Yao died at twenty-six on her wedding night, four centuries ago, and has walked the Abyss ever since with a soul-lantern in her hands. Inside it flicker the people the Script killed off the page: villains who had served their purpose, rivals who were inconvenient, girls who died so a hero could grieve. One light flares when it sees you. It was a disciple of Cloudpeak, she says — one who did not raise a sword against you. He has waited ten thousand years to tell you he is sorry he could not stop the others.",
         objectiveLabel: "Raise your life skills to a combined level 150",
         objectiveType: "life_total",
         target: 150,
@@ -1291,7 +1291,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch9_b5",
         title: "The Saint-Son",
         narrator:
-          "Jiang Wuya, Patriarch Cang's grandson and the Tribunal's Saint-Son, is the most perfectly written hero you have met: flawless cultivation, flawless manners, and a flawless destiny that ends with him slaying the demon of Cloudpeak before all the heavens. He challenges you in the Jade Hall exactly as the Script intended. He has read none of it — his grandfather made sure — and he believes every word he says about justice. When Shen Yi refuses to stand at his side, he looks at her the way Lin Feng once looked at an empty grove: a man discovering that his story has been rewritten without him.",
+          "Jiang Wuya, Patriarch Cang's grandson and the Tribunal's Saint-Son, is the most perfectly written hero you have met: flawless cultivation, flawless manners, and a flawless destiny that ends with him slaying the demon of Cloudpeak before all the heavens. He challenges you in the Jade Hall exactly as the Script intended. He has read none of it — his grandfather made sure — and he believes every word he says about justice. When Shen Yi refuses to stand at his side, he looks at her the way Lin Feng once looked at a dead beast in the western groves: a man discovering that his story has been rewritten without him.",
         objectiveLabel: "Reach Void Tribulation, Layer 7",
         objectiveType: "layer",
         target: 79,
@@ -1462,7 +1462,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b3",
         title: "The Page With No Name",
         narrator:
-          "Xing Lan opens the oldest volume in her tower and shows you what she read before Cang's masters scraped it. Ten thousand years ago you did not merely refuse your role. You climbed beyond the sky to the desk where the Script is written, and laid your hand on the pen. The Scribe of Ten Thousand Fates — the hand behind every Correction — burned Cloudpeak for it and erased your name, not from history, but from the Script itself. 'That is why your thread is black and your page is blank,' she says. 'You are the only person in the world it cannot write. It has been trying to write you back in ever since.'",
+          "Xing Lan opens the oldest volume in her tower and shows you what she read before Cang's scribes scraped it. Ten thousand years ago you did not merely refuse your role. You climbed beyond the sky to the desk where the Script is written, and laid your hand on the pen. The Scribe of Ten Thousand Fates — the hand behind every Correction — burned Cloudpeak for it and erased your name not only from history but from the Script itself. 'That is why your thread is black and your page is blank,' she says. 'You are the only person in the world it cannot write. It has been trying to write you back in ever since.'",
         objectiveLabel: "Open 54 acupoints",
         objectiveType: "acupoints",
         target: 54,
@@ -1550,7 +1550,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch11_b3",
         title: "Matriarch Chi Yue",
         narrator:
-          "Matriarch Chi Yue receives you on a throne of cooled red lightning at the bottom of the wound in the sky. She looks forty, has lived thirty thousand years, and examines you like a jeweler who has seen too many fakes. 'Everyone who reaches me wants the road to the Scribe,' she says. 'Few survive the first step.' Then she sees Chi Lian behind you, and for one moment the oldest rebel in the world forgets to be terrifying. She names her price for the road: not treasure, not power, but a promise about what you will do when you hold the pen.",
+          "Matriarch Chi Yue receives you on a throne of cooled red lightning at the bottom of the wound in the sky. She looks forty, has lived thirty thousand years, and examines you like a jeweller who has seen too many fakes. 'Everyone who reaches me wants the road to the Scribe,' she says. 'Few survive the first step.' Then she sees Chi Lian behind you, and for one moment the oldest rebel in the world forgets to be terrifying. She names her price for the road: not treasure, not power, but a promise about what you will do when you hold the pen.",
         objectiveLabel: "Resolve all 10 domains (Crimson Eclipse Abyss)",
         objectiveType: "conquered",
         target: 10,

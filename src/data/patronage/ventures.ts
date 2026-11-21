@@ -183,7 +183,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "The Ring Without Heirs",
         scene:
-          "The ring is the seat of a duelists' guild now, and the rule carved over its gate is hers: Every art is earned. *She finds you after the last bout, still breathing hard.* “You were right to build this.” *A beat.* “That was a compliment. Don't make me repeat it.”",
+          "The ring is the seat of a duellists' guild now, and the rule carved over its gate is hers: Every art is earned. *She finds you after the last bout, still breathing hard.* “You were right to build this.” *A beat.* “That was a compliment. Don't make me repeat it.”",
         effects: { powerMult: 0.02 },
         effectText: "+2% combat power",
       },

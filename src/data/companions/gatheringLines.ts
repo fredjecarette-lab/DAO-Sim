@@ -246,7 +246,7 @@ export const GATHERING_NARRATION: Record<GatheringOccasion, string[]> = {
 export const GATHERING_REPLIES: Record<GatheringOccasion, { tone: "noble" | "charm" | "intimate" | "villain"; label: string; prompt: string }[]> = {
   banquet: [
     { tone: "noble", label: "Raise a generous toast praising every guest equally", prompt: "Tonight no sect rank divides this table. Each of you earned your seat beside me. Drink freely and speak plainly." },
-    { tone: "charm", label: "Toast everyone & harmonize old rivalries", prompt: "Leave sect feuds outside my door tonight. Drink with me, and let's see who laughs loudest by dawn." },
+    { tone: "charm", label: "Toast everyone & harmonise old rivalries", prompt: "Leave sect feuds outside my door tonight. Drink with me, and let's see who laughs loudest by dawn." },
     { tone: "charm", label: "Start a game: each guest tells one secret", prompt: "No cultivation talk for the next ten breaths. Every guest must confess one secret before refilling their cup." },
     { tone: "intimate", label: "Pull the closest guest into a slow kiss", prompt: "Actions speak truer than wine. Come closer. Let me reward the devotion in your eyes." },
     { tone: "villain", label: "Unveil your next scheme over wine", prompt: "Before sunrise, our rivals will tear each other apart while Cloudpeak claims their spirit veins." },

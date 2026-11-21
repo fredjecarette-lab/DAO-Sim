@@ -44,7 +44,7 @@ const MINGYUE: LivingTogetherPack = {
           "*She props her chin on her hand and watches you drink, absurdly pleased.* “Most people gulp, darling. You listened to it first.” *She refills your cup before it's half empty.* “Stay until the pot's gone. I'll know if you leave early. The silence changes key.”",
           "He drank it like a slow movement. I could watch that for a whole afternoon. I did.", 3, 1),
         o("charm", "Ask what note you were the day you arrived", "And what note was I, the first time you heard me?",
-          "*She doesn't need to think.* “A low D. Deep as a well. Everyone else at your gate was clattering like a dropped tray.” *She sips.* “Now you're the same D with a little warmth on top. I put it there. Don't argue.”",
+          "*She doesn't need to think.* “A low C. Deep as a well. Everyone else at your gate was clattering like a dropped tray.” *She sips.* “Now you're the same C with a little warmth on top. I put it there. Don't argue.”",
           "Same note. Warmer. My doing. I'm unbearable about it, privately.", 3, 0, 1),
         o("intimate", "Close your eyes and ask her to play while it cools", "*You set the cup down and close your eyes.* Play something while it cools.",
           "*A pause, then a soft rustle as she moves to sit against your side instead of across from you, and the pipa begins very low, close to your ear.* “Only while it cools, darling.” *It cools. She keeps playing.*",
@@ -185,7 +185,7 @@ const MINGYUE: LivingTogetherPack = {
       "*Rain on the tiles all night, and Ming Yue beside you under the quilt, counting the drops against your shoulder with one fingertip.* *Somewhere near dawn she stops counting and simply holds on.* “Stay, darling. The rain's in a lovely key and I don't want to hear it alone.”",
       "Rain and him. The only duet I've ever needed."),
     v("A Lullaby, Unfinished",
-      "*She hums you to sleep, which she swears she has never done for anyone, and falls asleep first, mid-phrase, her head heavy on your chest.* *In the morning she insists she finished the song.* “Every note, darling. You simply weren't listening.”",
+      "*She hums you to sleep, which she swears she has not done for anyone since the boat, and falls asleep first, mid-phrase, her head heavy on your chest.* *In the morning she insists she finished the song.* “Every note, darling. You simply weren't listening.”",
       "Fell asleep on him mid-bar. Never happened before. Will happen again tonight."),
   ],
   reactions: {

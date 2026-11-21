@@ -1891,7 +1891,7 @@ const MINGYUE: CompanionStoryPack = {
   sectRole: "Illusionist & Musician",
   bio: "A pipa songstress of the Crimson Gorge whose music can soothe a qi deviation or stop a heart. She hears lies as sour notes, and Chu Tianming's famous charm sounds to her like a badly tuned string.",
   backstory:
-    "Ming Yue was sold onto a pleasure boat on the Crimson river at nine. An older girl named Liu Qing taught her the pipa, hid her from the worst customers, and promised they would buy their freedom together. They did, at last, and then quarrelled over something Ming Yue has never been brave enough to name; Liu Qing went to the Jade Metropolis and Ming Yue stayed to sing at the hot springs of the Gorge. Her music carries sonic qi, and over the years she discovered it does something stranger: she hears falsehood as dissonance. The Script has written her into Chu Tianming's peach-blossom fortune: at a banquet he 'rescues' her from a lecherous elder, and his charm does the rest. When she first heard that charm it sounded like a cloying, sour chord. When she first heard you, she heard a single deep note, perfectly in tune, and something enormous underneath it that she could not find the bottom of.",
+    "Ming Yue was sold onto a pleasure boat on the Crimson river at nine. An older girl named Liu Qing taught her the pipa, hid her from the worst customers, and promised they would buy their freedom together. They did, at last, and then quarrelled over something Ming Yue has never been brave enough to name; Liu Qing went to the Jade Metropolis and Ming Yue stayed on at the hot springs of the Gorge, where the boat had already been hiring her out to sing for two years. Her music carries sonic qi, and over the years she discovered it does something stranger: she hears falsehood as dissonance. The Script has written her into Chu Tianming's peach-blossom fortune: at a banquet he 'rescues' her from a lecherous elder, and his charm does the rest. When she first heard that charm it sounded like a cloying, sour chord. When she first heard you, she heard a single deep note, perfectly in tune, and something enormous underneath it that she could not find the bottom of.",
   personalityTags: ["Languid Charmer", "Perfect Pitch for Lies", "Hidden Longing"],
   favoriteThings: ["Moonlit rooftops", "Sweet pear wine", "A listener who closes their eyes"],
   petPeeves: ["Tone-deaf brutes", "Broken strings", "Men who think a song is an invitation"],
@@ -1908,7 +1908,7 @@ const MINGYUE: CompanionStoryPack = {
   interRomance: {
     partnerId: "liuqing",
     status: "courting",
-    note: "Twelve years of quarrels, and now the whole court knows they're courting. Every song she writes is for Liu Qing, and these days she plays them where Liu Qing can hear.",
+    note: "Years of 'sisterhood' and one quarrel on a dock. Every song she writes is for Liu Qing, and one day she will play them where Liu Qing can hear.",
   },
   voice:
     "Lazy, musical, lightly teasing. Describes people as notes and chords ('you're a low C, darling'). Long vowels, trailing phrases, sudden precise observations. Flirts as easily as breathing, but goes very quiet and plain-spoken about Liu Qing.",
@@ -1947,7 +1947,7 @@ const MINGYUE: CompanionStoryPack = {
         storyPrompt:
           "Ming Yue's pipa, the one Liu Qing gave her on the pleasure boat, has a cracked neck. She will not replace it. Bring Spirit Bamboo and Stones so the forge-hands can splice it without losing its voice.",
         completionReply:
-          "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, the one character that is Liu Qing's name.* “Thank you for not asking why I wouldn't just buy a new one.”",
+          "*She plays a long scale up the repaired neck and closes her eyes.* “Same voice. Stronger bones.” *She runs a thumb over the old maker's mark, the single character of Liu Qing's name, 'Qing'.* “Thank you for not asking why I wouldn't just buy a new one.”",
         innerThought: "He didn't ask. He knew there was a name on it. He let it stay mine.",
         reqAffection: 30,
         reqResources: { spirit_bamboo: 8 },
@@ -1983,7 +1983,7 @@ const MINGYUE: CompanionStoryPack = {
         title: "III. The Rescue That Rang False",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script's scene at the second banquet: a drunken elder grabs Ming Yue's wrist, and Chu Tianming leaps in to rescue her, peach blossoms falling on cue. You told her the page. She has a counter-melody ready. Scribe a Breaking Talisman to unravel the charm when she plays, and stand where Chu Tianming can see you.",
+          "The Script's scene at the second banquet: a drunken elder grabs Ming Yue's wrist, and Chu Tianming leaps in to rescue her, peach blossoms falling on cue. You told her the page. She has a counter-melody ready. Inscribe a Breaking Talisman to unravel the charm when she plays, and stand where Chu Tianming can see you.",
         completionReply:
           "*She plays one chord. The falling peach blossoms reverse, swirl, and settle thickly on the lecherous elder instead, who is suddenly, helplessly, very much in love with Chu Tianming.* *The banquet hall dissolves into chaos. Ming Yue walks out on your arm, laughing so hard she has to hold her pipa to her chest.* “His face, darling! He was supposed to save me and he got proposed to!”",
         innerThought: "Heaven wrote me a little song where I swoon for a pretty boy. I rewrote it as a farce. Best performance of my life.",

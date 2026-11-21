@@ -1551,15 +1551,15 @@ const yanluo: CompanionStoryPack = {
     {
       id: "yanluo_m5",
       stageNum: 5,
-      title: "Charges Read at the Edge of the Sky",
-      subtitle: "Procedure matters",
+      title: "Counsel for the Defence",
+      subtitle: "Procedure requires one",
       kind: "fun",
       reqAffection: 92,
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*One clear night, Yan Luo finds you on Cloudpeak's highest cliff and sits down without asking, ledger on his knees.* \"I've drafted the charges against whoever writes the Script. Four thousand, two hundred and six counts.\" *He hands you the list.* \"Check my figures. I'd hate to be imprecise in front of Heaven.\" *You check. You find one error. He is delighted; he hasn't been corrected in three hundred years.*",
-      innerThought: "I have a brother who checks my sums. The Abyss would never believe it.",
+        "*The charges are checked and bound. One clear night on the high cliff Yan Luo hands you the first page and folds his hands.* \"Procedure requires a defence, brother. Heaven has never had one. I would hate to convict it unheard.\" *So you argue for Heaven: precedent, necessity, the great many heroes who were also very nice to their mothers.* *He listens with perfect gravity, makes notes, and on the ninth point laughs so hard he has to put the ledger down.* \"Overruled,\" *he manages.* \"All of it. But beautifully argued.\" *He writes at the foot of the page: 'Defended, by the accused's best enemy. Verdict unchanged.'*",
+      innerThought: "My brother defended Heaven to its face, for my sake, and lost on purpose. The court rose in excellent spirits.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
   ],
@@ -2611,15 +2611,15 @@ const moqing: CompanionStoryPack = {
     {
       id: "moqing_m2",
       stageNum: 2,
-      title: "The Girl Who Read the Sky",
-      subtitle: "A teacher's regret",
+      title: "Ask Me in Person",
+      subtitle: "A letter read aloud for a blind man",
       kind: "fun",
       reqAffection: 48,
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*On the ridge he pours tea and speaks of Xing Lan without being asked.* \"She was six when they brought her to me. She read her first star at seven and cried for a week.\" *His tapping slows.* \"I taught Heaven's Daughter to see her own cage. I thought I was giving her truth.\" *You tell him she'd still choose to see. He considers it.* \"...Yes. That's exactly what she'd say. Infuriating girl.\" *He smiles toward the stars, very fondly.*",
-      innerThought: "I've never said that regret aloud. It sounded smaller than it felt.",
+        "*A letter arrives from the Starfall Court, the first in a century he has opened, and he hands it to you because starlight ink cannot be read by touch.* *You read it aloud. It is one line: 'Old man. Are you happy?'* *He laughs, and taps a fast, unsteady rhythm, and dictates his answer: 'It is written.'* *You write something else.* *He asks, mildly, what you wrote.* *You tell him: 'Ask me in person.'* *A very long silence on the ridge.* \"...She'll know the hand isn't mine,\" *he says at last.* \"She'll know exactly whose it is.\" *He folds his hands.* \"Send it.\"",
+      innerThought: "He changed my answer to the truth. I let him. She'll come, and I'll have to say it to her face.",
       deltas: { affection: 3, trust: 3, awe: 1 },
     },
     {
@@ -2632,7 +2632,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*He recites for you what his line passed down, master to pupil, about the founder no one could name: that he poured tea for elders first, that he once spent a whole night carrying an injured outer disciple down the mountain, that he laughed with his whole face.* *He pauses.* \"Is it true?\" *You tell him which parts are and which were improved by ten thousand years of fond disciples.* *He laughs and taps the rhythm of a very old Cloudpeak song.* \"Improved. Of course. We were always terrible at accuracy.\"",
+        "*He recites for you what his line passed down, master to pupil, about the founder no one could name: that he poured tea for elders first, that he once spent a whole night carrying an injured outer disciple down the mountain, that he laughed with his whole face.* *He pauses.* \"Is it true?\" *You tell him which parts are and which were improved by ten thousand years of fond disciples.* *He laughs and taps the rhythm of a very old Cloudpeak song.* \"Improved. Of course. Ten thousand years of fond disciples and not one honest historian among us.\"",
       innerThought: "He remembered the disciple's name. The one he carried down the mountain. Ten thousand years, and he remembered.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
@@ -2647,7 +2647,7 @@ const moqing: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Sworn Brother",
       sceneText:
-        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* \"My line served your memory for ten thousand years. I don't want to serve.\" *He holds out his cup.* \"I'd rather drink with you. As brothers. An old fool and a young master who's older than he is.\" *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* \"Ah,\" he says. \"It approves. I was worried.\"",
+        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* \"My line waited on your memory for a hundred generations. I don't want to wait on you.\" *He holds out his cup.* \"I'd rather drink with you. As brothers. An old fool and a young master who's older than he is.\" *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* \"Ah,\" he says. \"It approves. I was worried.\"",
       innerThought: "The last disciple of the lost line, and the first brother of the new one.",
       deltas: { affection: 3, trust: 4, awe: 3 },
     },
@@ -2661,7 +2661,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*On a clear night on the ridge he takes off his blindfold and spreads a blank star chart across the grass.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Let's draw one of what might. Badly. With improvements.\" *You draw constellations that don't exist: a dumpling, the Spirit Kitchen's crooked chimney, the Drunken Abbot's sober cousin. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
+        "*On a clear night on the ridge he takes off his blindfold and spreads a blank star chart across the grass.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Tonight, one of what might. Badly drawn. With improvements.\" *You draw constellations that don't exist: a dumpling, the Spirit Kitchen's crooked chimney, the Drunken Abbot's sober cousin. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
       innerThought: "For the first time in seven hundred years, I don't know how it ends. It's glorious.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
@@ -2798,15 +2798,15 @@ const huaqing: CompanionStoryPack = {
     {
       id: "huaqing_m1",
       stageNum: 1,
-      title: "Which Ring Is Poisoned?",
-      subtitle: "An empress tests her guest",
+      title: "Nineteen",
+      subtitle: "She keeps him bowing; he keeps count",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*One finger, and the guards vanish. She extends her hand across the table: five rings, each a different jewel.* \"One is poisoned. Kiss the one you think is safe. Courtesy demands it.\" *You study them, then kiss her bare knuckle between two rings instead.* *Her eyebrow rises a fraction.* \"Evasive.\" *She withdraws her hand, unhurried.* \"None of them are poisoned. But I'll remember that you didn't trust a single one.\" *She's almost smiling. Almost.*",
-      innerThought: "He didn't trust the rings and he didn't trust me. Correct on both counts. How very annoying.",
+        "*At the second audience she keeps you bowing at the foot of the Cloud Throne while she reads a report she has plainly read already. The court counts under its breath. At nineteen you straighten, unbidden, and wait.* *A hundred courtiers stop breathing.* *The Empress turns a page.* \"Nineteen,\" *she says, without looking up.* \"I once made the Patriarch wait twenty-two. He bowed for thirty.\" *She sets the report aside.* \"You may approach. You may also stop looking so pleased with yourself.\" *As you climb the steps you hear, very faintly, the sound of an Empress not quite laughing.*",
+      innerThought: "Nineteen. He counted me while I counted him. Nobody has ever risen before I allowed it and been right to.",
       deltas: { affection: 1, trust: 2, awe: 2 },
     },
     {

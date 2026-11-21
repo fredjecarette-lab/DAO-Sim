@@ -1284,9 +1284,9 @@ const xuanji: CompanionStoryPack = {
     },
   ]),
   milestones: [
-    scene("xuanji", false, 1, "fun", "Milestone I: Older Than You Look",
-      "*Over her third pot of tea she begins to guess your age, one decade at a time—\"Forty? No. Two hundred? Closer…\"—watching your face with frank delight.* \"You don't flinch at any of them. That's the tell, you know. The young flinch at 'old'.\" *She tops up your cup.* \"Mm. We'll see. I have two hundred more years to work it out, and I'm very patient.\"",
-      "Something in him is older than my springs. How lovely, to be the younger one for once.",
+    scene("xuanji", false, 1, "fun", "Milestone I: Asleep at the Spring",
+      "*Two days after the new spring rises, you find the Matron asleep on its edge with her feet in the water, an untouched cup at her side: the first time anyone at Cloudpeak has seen her sleep.* *You shoo the cranes off the terrace, keep the pot at temperature, and test the water's heat every hour with your sleeve.* *She wakes at dusk to a fresh pot and a Sect Master wet to the elbow.* \"Mm.\" *She looks at the pot, then at you.* \"Two hundred years of guests, and not one of them ever thought to brew for the brewer.\" *She sips.* \"Too long by a breath.\" *She sips again, and does not complain a second time.*",
+      "Too long by a breath. I'll never tell him it was the best cup I've had in three years.",
       { affection: 2, trust: 2, awe: 2 }),
     scene("xuanji", false, 2, "kiss", "Milestone II: Tea Gone Cold",
       "*For once she forgets to pour. You've been talking—about the Script, about Song Heng, about very old things—and the pot has gone cold between you.* \"Two centuries,\" *she murmurs, \"and I let the tea go cold.\"* *She rises, rounds the table with unhurried grace, settles herself on your knee as if it were her own cushion, and kisses you—slow, thorough, devastatingly patient, one hand sliding inside your collar to rest over your heart as though taking its measure.* *When she finally draws back, she licks her lower lip thoughtfully.* \"Mm. Don't look so surprised, young man. I was married for a hundred and forty years. I know a great many things the young ones haven't thought of yet.\" *A wicked glint.* \"I may show you some. If you're very good.\"",

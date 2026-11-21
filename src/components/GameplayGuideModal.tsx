@@ -1,6 +1,7 @@
-import React from "react";
-import { Flame, Castle, Users, Hammer, Swords } from "lucide-react";
-import { Button, InkIcon, Seal, Stagger } from "./ui";
+import React, { useState } from "react";
+import { Flame, Castle, Users, Hammer, Swords, ChevronDown } from "lucide-react";
+import { Button, InkIcon, RibbonTabs, Seal, Stagger, cx } from "./ui";
+import { HANDBOOK, type HandbookChapter } from "../data/handbook";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { DaoImg } from "./DaoImg";
 
@@ -55,7 +56,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll VI",
     title: "Master the Hundred Life Skills",
-    desc: "Character › Life holds 12 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or hunting) even while away, tap Play live for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery; Lv.99 earns a Dao Seal.",
+    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or hunting) even while away, tap Play live for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery; Lv.99 earns a Dao Seal.",
     sceneUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
     icon: Hammer,
     tone: "text-gold",
@@ -94,16 +95,78 @@ const FLOW_STEPS = [
   },
 ];
 
-export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
-  isOpen,
-  onClose,
-  onReplayTutorial,
-}) => (
+type GuideTab = "overview" | "handbook";
+
+/** `**bold**` inside handbook text. */
+function rich(text: string): React.ReactNode {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-bold text-ink">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
+
+const HandbookChapterRow: React.FC<{ chapter: HandbookChapter; open: boolean; onToggle: () => void }> = ({ chapter, open, onToggle }) => (
+  <li className="py-1">
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      className="pressable flex w-full items-center gap-3 rounded-md py-2 text-left"
+    >
+      <Seal glyph={chapter.glyph} tone={open ? "vermilion" : "ink"} size={34} />
+      <span className="min-w-0 flex-1">
+        <span className="block font-heading text-[15px] font-bold leading-snug text-ink">{chapter.title}</span>
+        <span className="block text-[12px] leading-snug text-ink-3">{chapter.summary}</span>
+      </span>
+      <ChevronDown className={cx("h-4 w-4 shrink-0 text-ink-3 transition-transform duration-200", open && "rotate-180")} />
+    </button>
+    {open && (
+      <div className="anim-panel-enter space-y-3 pb-3 pl-[46px] pr-1">
+        {chapter.sections.map((sec, i) => (
+          <section key={i} className="space-y-1.5">
+            {sec.heading && <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-gold">{sec.heading}</h4>}
+            {sec.paras?.map((p, j) => (
+              <p key={j} className="text-[13px] leading-relaxed text-ink-2">
+                {rich(p)}
+              </p>
+            ))}
+            {sec.items && (
+              <ul className="space-y-1">
+                {sec.items.map((it, j) => (
+                  <li key={j} className="relative pl-3.5 text-[13px] leading-relaxed text-ink-2">
+                    <span aria-hidden="true" className="absolute left-0 top-[0.62em] h-1.5 w-1.5 rounded-full bg-vermilion/70" />
+                    {rich(it)}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {sec.tip && (
+              <p className="rounded-md border-l-2 border-jade bg-paper-3/70 px-2.5 py-1.5 text-[12.5px] leading-relaxed text-ink-2">
+                <span className="font-bold text-jade">Tip · </span>
+                {rich(sec.tip)}
+              </p>
+            )}
+          </section>
+        ))}
+      </div>
+    )}
+  </li>
+);
+
+export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({ isOpen, onClose, onReplayTutorial }) => {
+  const [tab, setTab] = useState<GuideTab>("overview");
+  const [openChapter, setOpenChapter] = useState<string | null>("start");
+  return (
   <ParchmentDialog
     open={isOpen}
     onClose={onClose}
-    title="Cultivator's Initiation Scroll"
-    subtitle="From obscure disciple to Sovereign"
+    title="Cultivator’s Handbook"
+    subtitle="How everything works, and how to play well"
     closeLabel="Close gameplay guide"
     leading={<Seal glyph="道" tone="vermilion" size={30} />}
     hero={
@@ -130,6 +193,16 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
       </div>
     }
   >
+    <RibbonTabs<GuideTab>
+      tabs={[
+        { id: "overview", label: "Overview" },
+        { id: "handbook", label: "Handbook" },
+      ]}
+      value={tab}
+      onChange={setTab}
+      label="Guide sections"
+    />
+    {tab === "overview" ? (
     <Stagger as="ol" className="divide-y divide-[color:var(--hairline)]">
       {FLOW_STEPS.map((item) => {
         const Icon = item.icon;
@@ -155,5 +228,18 @@ export const GameplayGuideModal: React.FC<GameplayGuideModalProps> = ({
         );
       })}
     </Stagger>
+    ) : (
+      <ol className="divide-y divide-[color:var(--hairline)]">
+        {HANDBOOK.map((ch) => (
+          <HandbookChapterRow
+            key={ch.id}
+            chapter={ch}
+            open={openChapter === ch.id}
+            onToggle={() => setOpenChapter((cur) => (cur === ch.id ? null : ch.id))}
+          />
+        ))}
+      </ol>
+    )}
   </ParchmentDialog>
-);
+  );
+};

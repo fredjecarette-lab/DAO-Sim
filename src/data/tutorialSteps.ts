@@ -538,7 +538,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“In your first life you never needed to swing a pick. This life starts from nothing—learn every art, and each will feed your cultivation.”",
     body:
-      "Character › Life holds 12 skills that level to 99: Meditation, Tempering and Rites, five gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
+      "Character › Life holds 17 skills that level to 99: four combat arts, Meditation, Tempering and Rites, six gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
     nav: { tab: "character", sub: "life" },
     targets: [
       { id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." },

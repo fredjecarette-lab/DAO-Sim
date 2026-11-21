@@ -552,10 +552,10 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         </div>
 
         {/* Thin Gold Scroll Progress Strip */}
-        <div className="h-1 w-full bg-[#e6e3dc]">
+        <div className="h-1 w-full overflow-hidden bg-[#e6e3dc]">
           <div
-            className="h-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#e8b954] transition-[width] duration-300"
-            style={{ width: `${((stepIdx + (celebrating ? 1 : 0)) / TUTORIAL_STEPS.length) * 100}%` }}
+            className="h-full bg-gradient-to-r from-[#1b7a58] via-[#a46a10] to-[#e8b954] w-full transition-transform duration-300"
+            style={{ transform: `translateX(${(((stepIdx + (celebrating ? 1 : 0)) / TUTORIAL_STEPS.length) * 100) - 100}%)` }}
           />
         </div>
 

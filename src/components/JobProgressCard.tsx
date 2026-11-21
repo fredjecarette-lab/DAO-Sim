@@ -188,8 +188,8 @@ export const ActiveJobsStrip: React.FC<{
             </span>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-2/15">
               <span
-                className="block h-full rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold-2))] transition-[width] duration-700 ease-linear"
-                style={{ width: `${pct}%` }}
+                className="block h-full rounded-full bg-[linear-gradient(90deg,var(--jade),var(--gold-2))] w-full transition-transform duration-700 ease-linear"
+                style={{ transform: `translateX(${pct - 100}%)` }}
               />
             </span>
             <span className="w-14 shrink-0 text-right text-[11.5px] tabular-nums text-ink-3">

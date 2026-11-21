@@ -1,0 +1,505 @@
+// The Sovereign’s Handbook: the in-game reference for how every system works and what it is for.
+// Shown in the Gameplay Guide (☰ menu › Gameplay Guide › Handbook), GameplayGuideModal.tsx.
+// Numbers follow the code (sources noted per chapter); update them here when tuning changes.
+//
+// Markup: **bold** inside any string. Each section has optional paragraphs, bullet items and a tip.
+
+export interface HandbookSection {
+  heading?: string;
+  paras?: string[];
+  items?: string[];
+  tip?: string;
+}
+
+export interface HandbookChapter {
+  id: string;
+  /** One seal character for the chapter row. */
+  glyph: string;
+  title: string;
+  /** One line under the title: what the chapter answers. */
+  summary: string;
+  sections: HandbookSection[];
+}
+
+export const HANDBOOK: HandbookChapter[] = [
+  {
+    id: "start",
+    glyph: "始",
+    title: "Start here: how to play well",
+    summary: "The loop, and what to do first in a session",
+    sections: [
+      {
+        paras: [
+          "Everything grows from two things: **Qi** (your cultivation, which raises your realm) and **Spirit Stones** (the money that builds your sect and buys almost everything). Both trickle in every second, even while the game is closed (up to 8 hours away).",
+        ],
+      },
+      {
+        heading: "A good session",
+        items: [
+          "**Collect and restart work.** Finished brews, forges and builds wait for you; queue the next ones so the stations never sit idle.",
+          "**Keep your one activity running.** You can gather or hunt one thing at a time, live and offline. Never leave it empty.",
+          "**Spend stones.** Stones sitting in the counter do nothing. The Spirit Vein (more stones and Qi) and the halls your next goal needs come first.",
+          "**Talk to your companions.** Each can have one new conversation every 12 hours, and two gifts per sect day.",
+          "**Claim the daily Mandates** in the Dao Journal (scroll button, top bar). Four a day, 35–125 stones each plus Qi and Renown.",
+          "**Break through** when the Qi bar is full and you have the items.",
+        ],
+      },
+      {
+        heading: "Early priorities",
+        items: [
+          "Raise the **Spirit Vein**: every level adds 0.45 stones per second and +15% idle Qi. It is the best early investment.",
+          "Choose your **spirit root** (Cultivate › Path). One root is the strongest; it also speeds up its life skills.",
+          "Greet **visitors at the gate** and recruit them. From your first companion on, a hall can only be restored or upgraded with a **Hall Master** assigned, so you need people.",
+          "Start **hunting** in the Bamboo Hollows (World › Hunt) with food packed: it gives stones, materials, gear and combat levels.",
+          "Put your first **Dao Insight** into the Dao Tree (Character › Dao Tree), and reach 8 total ranks for the third party slot.",
+        ],
+        tip: "If you are unsure what to do next, the slip on the Cultivate screen always points at the next useful step.",
+      },
+    ],
+  },
+  {
+    id: "stones",
+    glyph: "石",
+    title: "Spirit Stones",
+    summary: "What stones are for, and every way to earn them",
+    sections: [
+      {
+        paras: [
+          "Spirit Stones are the sect’s money (the counter in the top bar). They pay for buildings, seeds, crafting, acupoints, absorbing Qi, recruiting visitors and much more. A new game starts with 60.",
+        ],
+      },
+      {
+        heading: "Steady income (every second, also offline)",
+        items: [
+          "**Spirit Vein**: 0.45 stones/s per level (Lv 15 ≈ 6.75/s).",
+          "**Realms you took over** in a campaign pay tribute forever: 0.45/s for the first realm, rising to 8.5/s for the tenth.",
+          "**Domain pacts and weddings** add to that realm’s tribute (+50% and +150%).",
+          "**Imperial Concubines** +0.6/s each; a **Crowned Favourite** +0.8/s.",
+          "**Hall Masters** in the Spirit Vein, Shadow Hall, Mountain Gate or Inner Pavilion add stones/s.",
+          "The Dao Tree node **Subterranean Vein Mastery** multiplies all of it (+18% per rank).",
+        ],
+      },
+      {
+        heading: "Earned by playing",
+        items: [
+          "**Daily Mandates**: 35–125 each, four a day.",
+          "**Hunting**: every kill pays stones (more in later zones and from tougher creatures); guardian duels pay a large lump.",
+          "**Life-skill milestones**: the first time any skill reaches level 2, 3, 4… you get stones (Lv 10: 80, Lv 20: 220, Lv 50: 1,400, Lv 99: 20,000), plus Insight at some levels. With 17 skills this adds up.",
+          "**Campaigns** (World › Campaigns) and **Training Missions** (World › Training: 28–640 each).",
+          "**Selling** materials, dishes, pills and talismans to city merchants.",
+          "**Domains you won**: Reap Benefit (every 90 s) and Hold Court (tribute piles up for 24 h).",
+          "Story beats, Fate Encounters, rumours, court events, hall petitions and gathering spots such as the Spirit-Stone Vein (mining).",
+          "Meditate taps (25% chance of +2) and Spirit Walk strides (35% chance of +3).",
+        ],
+      },
+      {
+        heading: "Where they go",
+        items: [
+          "**Buildings**: each level costs more (from Lv 2 also materials). Maxing a hall costs roughly 10,000 (Kitchen) to 184,000 (Training Grounds).",
+          "**Absorb Spirit Stones** (Cultivate): instantly gain 10 minutes of idle Qi. The price grows each use and resets daily.",
+          "**Acupoints**, **spirit-root purifying** (600 / 1,800 / 5,400), seeds, tools, gear, tempering and re-forging, Body Tempering sessions, recruiting stipends, city blueprints and techniques.",
+          "**Refine Dao Insight**: buy Insight with stones (110, then 42% more each time).",
+          "**Patronage** (late game): 60,000 / 250,000 / 900,000 per companion venture.",
+        ],
+        tip: "Absorbing stones is best early, when it is cheap and a realm is small. Later, stones are worth more in buildings and acupoints.",
+      },
+    ],
+  },
+  {
+    id: "qi",
+    glyph: "氣",
+    title: "Qi, realms and layers",
+    summary: "What the Qi bar means and how to fill it faster",
+    sections: [
+      {
+        paras: [
+          "Qi is your cultivation. The thin green bar under the top bar is your Qi out of your current realm’s total. Fill it, then break through to the next realm. There are **14 realms**, from Mortal Body to Eternal Dao Monarch.",
+          "“Realm 1/14 · Mortal Body · Early · Layer 1 · 10 / 150 Qi” means: first realm; you are in its first layer; the whole realm needs 150 Qi.",
+        ],
+      },
+      {
+        heading: "Layers",
+        items: [
+          "Each realm has **9 layers** that rise by themselves as Qi fills (Early 1–3, Middle 4–6, Late 7–8, Peak 9).",
+          "Every layer above the first gives **+3% Qi** and **+2.5% of the realm’s base Power**.",
+          "Layers **3, 6 and 9** each give **+1 Dao Insight**.",
+          "Realm sizes jump: Mortal Body 150 Qi, Qi Condensation I 7,000, Foundation Establishment 2.9 million, Golden Core 50 million. The first realms are quick on purpose; later ones take days.",
+        ],
+      },
+      {
+        heading: "What raises idle Qi",
+        items: [
+          "**Your technique** (Character › Arts): ×1 for the starting art up to ×4.8. The biggest single factor; switch to a better art as soon as one unlocks.",
+          "**Technique mastery**: +3% per mastery level, earned just by cultivating with it.",
+          "**Spirit Vein**: +15% per level.",
+          "**Acupoints**: +4% each (Cultivate › Meridians).",
+          "**Meditation spot**: up to ×1.75 (unlocked by Meditation level).",
+          "**Spirit root** matching your technique’s element.",
+          "**Companions**: the Inner Pavilion aura (+8% per level), formal ranks, a Crowned Favourite (×1.16) and dual cultivation (+25% for 45 min).",
+          "**Dao Tree** Qi nodes and keystones, won domains (+8% each), the Compendium, Dao Rites blessings and the Meditation skill (+0.4% per level).",
+        ],
+      },
+      {
+        heading: "Active Qi",
+        items: [
+          "**Meditate** and **Breathe** (Cultivate): small minigames for a burst of Qi; a good result is worth +50% or more.",
+          "**Absorb Spirit Stones**: 10 minutes of idle Qi for stones.",
+          "**Pills**: give a share of the realm, capped so one pill never skips more than about 90 minutes of idle Qi.",
+          "**Seclusion**: ×2 to ×3 Qi for hours (see Spirit roots, spots and seclusion).",
+        ],
+        tip: "Qi past the realm’s peak is not wasted: it goes into your dantian reserve and pours into the next realm after a breakthrough.",
+      },
+    ],
+  },
+  {
+    id: "breakthrough",
+    glyph: "破",
+    title: "Breaking through",
+    summary: "What you need, your odds, and what failure costs",
+    sections: [
+      {
+        heading: "What you need",
+        items: [
+          "A **full Qi bar** for the realm.",
+          "**Items**: into Qi Condensation I, a Qi Pill and 2 Spirit Grass; into II, a Qi Pill and a Jade Lotus; from III on, Breakthrough Elixirs, then Meridian Pills, Heaven-Stabilising Wards and Heaven-Defying Pills, plus an **equipped artifact** of a high enough tier. The breakthrough screen lists what is missing.",
+          "Items are only used up if you succeed. Gear is only checked, never consumed.",
+        ],
+      },
+      {
+        heading: "Your chance",
+        items: [
+          "Starts at **80%** (never above 95% or below 10%), minus 4 points per realm after the third.",
+          "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”.",
+          "**Lowered by** pill toxicity (up to −12).",
+          "**Tribulation**: block the lightning bolts (+6 each, −12 for each miss); letting fate decide costs −10.",
+          "**Heart Demon** trials before some realms: a clear win adds +8 and raises your Dao Heart.",
+        ],
+      },
+      {
+        heading: "Success and failure",
+        items: [
+          "**Success**: the next realm, +2 Insight, Renown and Influence, every companion’s Awe rises, and your dantian reserve pours in.",
+          "**Failure**: Qi falls back to about 60% of the realm, you are **injured** for a while (all Qi gain halved) and your foundation drops a point. Items and pill bonuses are kept.",
+        ],
+        tip: "If your chance is low, brew a breakthrough pill or scribe a ward first; a failure costs far more time than the pill.",
+      },
+    ],
+  },
+  {
+    id: "base",
+    glyph: "基",
+    title: "Your cultivation base",
+    summary: "Foundation, Golden Core, Dao Heart, Comprehension, toxicity",
+    sections: [
+      {
+        items: [
+          "**Foundation** (0–100, starts at 40): grows with acupoints and perfect meditations, clean tribulations and some channels. Its grade (Flawed, Common 35, Heavenly 60, Perfect 80) changes every breakthrough chance from −6 to +10.",
+          "**Golden Core grade** (1–9): set once when you form your core, from your foundation (+1 for a clean tribulation, +1 for a Heart Demon win). Each grade is +3% Qi, +3% Power and +1 breakthrough chance for the rest of that life, so build your foundation before Golden Core.",
+          "**Dao Heart** (0–100): your steadiness. It rises with finished seclusions and won Heart Demon trials and falls with deviations. It raises breakthrough chance and lowers seclusion risk.",
+          "**Comprehension**: “Ponder the Dao” every 15 minutes (a constellation minigame). Each point makes technique mastery 1% faster; good rounds can give Insight.",
+          "**Toxicity** (0–100): every pill adds some. It fades by 8 per hour (also offline), but while high it weakens pills (50 toxicity ≈ 70% strength) and lowers breakthrough chance. Purification pills clear it.",
+          "**Dantian reserve**: Qi beyond the peak is stored (about 20% of the realm, more with acupoints) and added after the next breakthrough.",
+        ],
+        tip: "Space out pills, and purify before an important breakthrough.",
+      },
+    ],
+  },
+  {
+    id: "roots",
+    glyph: "根",
+    title: "Spirit roots, spots and seclusion",
+    summary: "Long-term Qi boosts and the safest big gains",
+    sections: [
+      {
+        heading: "Spirit root (Cultivate › Path)",
+        items: [
+          "Chosen once: pick one element, or roll fate for one to three random roots (8% chance of a rare Thunder or Ice root).",
+          "**Fewer roots are stronger** (one root ×1.25, three ×0.65).",
+          "Each root speeds up its life skills and gives a signature bonus: Metal (mining, forging, +Power), Wood (woodcutting, foraging, toxicity fades faster), Water (fishing, meditation Qi), Fire (alchemy, cooking, stronger pills), Earth (tempering, safer seclusion), Thunder (hunting, mining, breakthrough chance), Ice (scribing, fishing, Comprehension).",
+          "**Purify** it with stones and a rare find (Turbid → Common → Refined → Heavenly → Primordial). Roots are kept through Samsara.",
+        ],
+      },
+      {
+        heading: "Meditation spots",
+        paras: [
+          "Where you sit changes your Qi (×1.0 at the Quiet Cave up to ×1.75 at the Heart of the Dao) and how fast the Meditation skill grows. New spots open with Meditation level, and some need a building, an outpost or a one-time offering. Several also give Insight over time or mastery speed.",
+        ],
+      },
+      {
+        heading: "Closed-door seclusion (from Qi Condensation I)",
+        items: [
+          "Shut yourself away for 1–8 hours for **×2 to ×3 Qi**.",
+          "There is a **deviation risk** (about 5% for an hour, 12% for eight), lowered by Dao Heart, Meditation level, foundation, an Earth root, talismans and a companion standing guard.",
+          "A deviation costs part of the bonus Qi, a short injury and Dao Heart; a clean run adds +1 Dao Heart.",
+          "While secluded you cannot meditate, hunt, travel or fight, and your own gathering pauses (overseers keep working).",
+        ],
+        tip: "Seclusion is ideal before sleeping or a long break: start an 8-hour session with a guard and a talisman.",
+      },
+    ],
+  },
+  {
+    id: "meridians",
+    glyph: "脈",
+    title: "Meridians and techniques",
+    summary: "Acupoints, channels, and choosing your art",
+    sections: [
+      {
+        heading: "Meridians (Cultivate › Meridians)",
+        items: [
+          "**60 acupoints** in 20 channels; more channels open as your realm rises.",
+          "Opening one costs stones (30, then 17% more each), a little Qi and some time; every third point of a channel also needs an item.",
+          "Each acupoint: **+4% Qi, +15 Power**, foundation and reserve.",
+          "A **completed channel** gives its own bonus (more Qi, Dao Heart, breakthrough chance, reserve…).",
+          "Free acupoints come from the Nine-Star Meridian Pill and from Body Tempering levels 20, 40, 60, 80 and 99.",
+        ],
+      },
+      {
+        heading: "Techniques (Character › Arts)",
+        items: [
+          "Your cultivation art sets your Qi multiplier, meditation strength, Power and breakthrough bonus. New arts unlock with realm and the Archive Pavilion level; four are taught only in cities.",
+          "**Mastery** (1–10) grows while you cultivate with an art (about 5.4 hours to Lv 10): Lv 4 +3% breakthrough, Lv 7 counts as a root of its element, Lv 10 cleaner pills and +5% Power.",
+          "An art on your alignment’s path (righteous or demonic) gives +10% Qi; the opposite path −10%.",
+          "Its element also shapes duels: Metal crits, Water drains life, Fire palms, Wood regenerates, Earth blocks.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "power",
+    glyph: "力",
+    title: "Power, combat and gear",
+    summary: "What Power does, hunting, duels and equipment",
+    sections: [
+      {
+        heading: "Power",
+        paras: [
+          "Power is your overall strength. It sets your **health in fights** and your **hunting attack and defence**, gates Training Missions, and is compared with the recommended Power of campaigns and groves.",
+          "It comes from your realm and layer, acupoints (+15 each), technique, the Training Grounds (+45 per level), equipped gear, your party companions, formal ranks, won domains (+55 each) and many smaller bonuses.",
+        ],
+      },
+      {
+        heading: "Hunting (World › Hunt)",
+        items: [
+          "14 zones, one per realm. Each later zone needs its realm **and** the previous zone’s guardian beaten.",
+          "Each zone has 8 regular creatures, an **elite** (after 150 kills in the zone) and a **guardian** (after 12 elite kills). The first guardian win always drops its artifact and opens the next zone.",
+          "Choose a fighting style: **Blade** (steady, strong against beasts), **Flying Sword** (fast, crits, strong against swift creatures) or **Spellcraft** (slow, heavy, strong against spirits and constructs). “Weak ▲” means ×1.5 damage; “Resists ▼” ×0.6.",
+          "Each kill gives stones, zone materials, a chance of gear (1 in 260; 1 in 45 from the elite) and combat XP. Your party companions get 25% of it as levels.",
+          "You recover 5% health between fights. **Pack food**: auto-eat uses dishes below your threshold. Without food, you fall back when health runs low and the hunt stops.",
+          "Killing 100 and 1,000 of a creature adds damage against it and reveals its lore.",
+        ],
+      },
+      {
+        heading: "Duels (guardians, Secret Groves, campaign bosses)",
+        items: [
+          "Turn-based: Strike; Palm (50 Spirit, heavy); Guard (40 Spirit, heals and shields); Dodge (gains Spirit and sets up a counter). Auto-battle is available.",
+          "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
+        ],
+      },
+      {
+        heading: "Gear (Character › Hero)",
+        items: [
+          "12 slots for you (weapon, off-hand, crown, pendant, robe, mantle, bracers, sash, greaves, boots, two rings); companions wear a weapon, robe and pendant. Gear only counts while equipped.",
+          "Rarity: Common, Spirit, Earth, Heaven, Immortal, Legendary (×1 to ×3.2 stats, more bonus stats).",
+          "Wearing pieces from **one zone’s line** gives set bonuses at 2, 4 and 6 pieces.",
+          "**Temper** to +10 (+12% stats per level), **re-forge** for better rolls or rarity, **salvage** spare pieces into Refining Essence.",
+          "A weapon of another style works at only 25% of its attack.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "insight",
+    glyph: "悟",
+    title: "Dao Insight and the Dao Tree",
+    summary: "Your skill points and where to spend them",
+    sections: [
+      {
+        paras: [
+          "**Dao Insight** is your skill-point currency, spent in Character › Dao Tree. You earn it from layers 3, 6 and 9 of every realm (+1 each), every breakthrough (+2), life-skill milestones, Comprehension, Archive studies, conquering a realm for the first time (+2), story beats and bond quests, some meditation spots, and by refining stones.",
+        ],
+      },
+      {
+        heading: "The Dao Tree",
+        items: [
+          "Five branches: **Qi, Guile, Martial, Craft, Inner Arts**, 26 nodes. A rank costs rank × (tier + 1) Insight, so first ranks are cheap.",
+          "Deeper tiers open with your realm.",
+          "**Keystones** reward total ranks: 8 (3rd party slot, +10% Qi), 16 (+15% gathering, rarer forging), 26 (+15% Qi, +20% stones), 40 (4th party slot, +12% breakthrough), 60 (+25% Power and Qi), 85 (+10 foundation, safer seclusion), 115 (+10% life XP, +15% Qi).",
+        ],
+        tip: "Spreading cheap first ranks reaches the keystones fastest; 8 and 26 total ranks are the big early ones.",
+      },
+    ],
+  },
+  {
+    id: "life",
+    glyph: "藝",
+    title: "Life skills and crafting",
+    summary: "17 skills, what they make and what levels give",
+    sections: [
+      {
+        paras: [
+          "Character › Life holds **17 skills**, levelled 1–99: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Hunting, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
+        ],
+      },
+      {
+        heading: "What levels give",
+        items: [
+          "New locations, recipes, tools and seeds.",
+          "A one-time stone (and sometimes Insight) reward at each milestone level.",
+          "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
+          "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill.",
+          "Each level of a skill’s linked building adds +3% speed and XP.",
+        ],
+      },
+      {
+        heading: "Gathering",
+        items: [
+          "**One activity at a time** (hunting shares the slot), running offline too.",
+          "Each skill has 14 locations; deeper tiers need both skill level and realm.",
+          "Working one location builds its **mastery** (faster, more double drops).",
+          "**Tools** from the Forge add up to +75% speed. Win the gathering minigame for an instant bundle of actions.",
+          "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP).",
+        ],
+      },
+      {
+        heading: "Production (timed jobs that finish offline)",
+        items: [
+          "**Alchemy**: pills for Qi, breakthroughs, purification and buffs.",
+          "**Forging**: gear and gathering tools.",
+          "**Scribing**: talismans for duels, breakthroughs and seclusion.",
+          "**Cooking**: dishes that heal during hunts and give buffs. Hunting needs food.",
+          "**Body Tempering**: +0.6% Power and +1% health per level, shorter injuries, and free acupoints.",
+          "Each station has a queue (3 slots, more at building Lv 5 and 10) and makes batches; winning its minigame speeds the job up.",
+        ],
+      },
+      {
+        heading: "Farming and the Inner Arts",
+        items: [
+          "**Farming** (Sect › Garden): 9 plots. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** harvests and replants for you.",
+          "**Meditation** grows by itself at your spot, adds idle Qi and opens new spots.",
+          "**Dao Rites**: offer items at the shrine for Devotion, which keeps **blessings** burning (more Qi, gathering, Power, breakthrough chance…). If Devotion runs dry, every blessing stops.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "sect",
+    glyph: "宗",
+    title: "Your sect: halls and Hall Masters",
+    summary: "What each building does and why people matter",
+    sections: [
+      {
+        heading: "Building",
+        items: [
+          "Halls go from **Ruins** to **Restored** (Lv 1–3) to **Grand** (Lv 4+). One build at a time; builds finish offline.",
+          "**Important:** once you have recruited a companion, a hall can only be restored or upgraded with a **Hall Master** assigned to it.",
+        ],
+      },
+      {
+        heading: "The halls",
+        items: [
+          "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
+          "**Herb Terrace**: faster crops, more double harvests, better soil.",
+          "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
+          "**Archive Pavilion**: stronger meditation, studies, new techniques, the Codex and Gallery.",
+          "**Training Grounds**: +45 Power per level, drills and tempering.",
+          "**Inner Pavilion**: the companion Qi aura and Pavilion Gatherings.",
+          "**Shadow Hall**: bigger raid spoils and rumours.",
+          "**Mountain Gate**: opens campaigns, cities, groves and new visitors from distant realms.",
+        ],
+      },
+      {
+        heading: "Hall Masters",
+        items: [
+          "One companion per hall. Their bonus (stones, Qi, Power or speed) depends on how well they fit the hall (S, A, B), their level, your bond and the hall’s level. They also speed up construction.",
+          "**Ask kindly**: more Qi, and their Affection and Trust rise (you lean Righteous).",
+          "**Order by decree**: ×1.2 output, but they grow Awed and more corrupted (you lean Demonic).",
+          "Companions sometimes **petition** to run a hall; granting it pays stones and Qi.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "companions",
+    glyph: "緣",
+    title: "Visitors and companions",
+    summary: "Recruiting, bonds, and what they give you",
+    sections: [
+      {
+        heading: "Visitors at the gate",
+        items: [
+          "The **first three** visitors come quickly (a couple of minutes apart) so you can staff your first halls; after that, about **one every 6 hours**, never ahead of the story.",
+          "Later visitors come from distant realms as your Mountain Gate grows (or when you win their realm).",
+          "Greet them (Sect › Gate or Companions) and finish their short gate quest: an audience, then a stipend or a small request.",
+        ],
+      },
+      {
+        heading: "Bonds",
+        items: [
+          "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
+          "**Daily**: one new conversation every 12 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
+          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**.",
+          "A strained bond can be mended with gifts, talks and gatherings, then amends.",
+        ],
+      },
+      {
+        heading: "What companions give",
+        items: [
+          "**Party Power** (your party has 2 places, 3 and 4 with Dao Tree keystones); pairs who get along add synergy.",
+          "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Corrupted Devotee (+4% Qi, +85 Power); sworn brothers +110 Power.",
+          "**Crowned Favourite**: +16% Qi, +85 Power, +0.8 stones/s (others may grow jealous).",
+          "**Dual cultivation** (close bonds): +25% Qi for 45 minutes, every 8 hours per companion.",
+          "Work: Hall Masters, gathering overseers, Garden Steward, seclusion guard and Training Missions.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "world",
+    glyph: "界",
+    title: "The wider world",
+    summary: "Campaigns, domains, cities and travel",
+    sections: [
+      {
+        items: [
+          "**Campaigns** (World › Campaigns): ten Outer Realms, opened by Mountain Gate level. Two story stages, then a boss duel. Your verdict matters: **Help** (stones, Renown), **Take over** (stones and permanent tribute per second), **Destroy** (stones, herbs, Dread). The first win of each realm gives +2 Insight.",
+          "**Won realms** give +8% Qi and +55 Power each, Reap Benefit every 90 seconds, an outpost that gathers for you, and a court to visit (Hold Court hourly, then a pact and a wedding for more tribute).",
+          "**Cities**: merchants to buy from and sell to, a unique recipe and technique, and side quests.",
+          "**Travel** takes real time; Sword Flight (from Foundation) halves it.",
+          "**Training Missions**: send two companions not in your party for stones and loot.",
+          "**Secret Groves**: repeatable duels for stones, materials and gear.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "time",
+    glyph: "時",
+    title: "Time, rest and rebirth",
+    summary: "Offline progress, daily resets and Samsara",
+    sections: [
+      {
+        heading: "While you are away",
+        items: [
+          "Stones, Qi, gathering, hunting, overseers, outposts, meditation and blessings keep running for **up to 8 hours**. Come back at least once every 8 hours to lose nothing.",
+          "Timed jobs, builds and travel finish no matter how long you are gone.",
+        ],
+      },
+      {
+        heading: "Resets",
+        items: [
+          "**Mandates**: once per real day (Dao Journal › Mandates). Receiving them also moves the **sect day** forward.",
+          "**Gift quotas** reset when the sect day changes (mandates, Fate Encounters and breakthroughs advance it), not at midnight.",
+          "Conversations every 12 hours; the absorb-stones price and social events each real day.",
+          "Cooldowns: Comprehension 15 min, Reap Benefit 90 s, Hold Court 1 h, dual cultivation 8 h.",
+        ],
+      },
+      {
+        heading: "Samsara (rebirth)",
+        items: [
+          "From Soul Transformation on, you can be reborn for **Dao Marks** (more the higher you reached). Each mark: +20% Qi, +15% Power, +12% gathering, permanently.",
+          "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece and your discoveries. Everything else starts over.",
+        ],
+      },
+    ],
+  },
+];

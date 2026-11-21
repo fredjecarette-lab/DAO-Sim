@@ -50,6 +50,12 @@ All of these were clean on 21 Nov 2026. The reading below is for what scripts ca
   - their Living Together pack, in `companions/living*.ts`.
 - Check the order of their story: talks → milestones → closeness scenes.
 
+**Note after Session 2.** Part of Sessions 3–5's work is already done game-wide: the order of
+firsts (milestone 2 = first kiss, milestone 4 = first night, milestone 5 = the ceremony) was
+fixed in every talk file, and talks no longer restage bond-step replies. When reading the
+remaining companions, check those rewrites read well and look for the leftovers listed at the
+end of `docs/AUDIT_SESSION2.md`.
+
 **Session 5: sampling the rest**
 - The other 31 companions: read each one's first talk, one milestone, one life scene and one Living Together scene.
 - Pair arcs, court and joint scenes, and echoes: sample about 10%.
@@ -59,6 +65,16 @@ All of these were clean on 21 Nov 2026. The reading below is for what scripts ca
 **Session 6: director's report**
 - How well the game uses the visual-novel / dating-sim format, and how well it ties into the idle game.
 - What's strongest, what's missing, and the top 10 improvements by impact. Publish this as a page for the owner.
+
+**Session 7: the director's full audit (requested by the owner before new content)**
+- A full read of *all* text, not a sample, against an AAA bar: story sense, characters who fit the
+  story and the world, side content and dialogue that make sense in the game, story and lore,
+  and clean grammar.
+- Plus a judgement on the medium: are we using the visual-novel and dating-sim form to its limit,
+  and does the writing tie into the idle game so the player feels they grow?
+- Split it across several sessions by file group, with the machine checks and the overlap,
+  fade and unread-flag scripts (see `AUDIT_SESSION2.md`, Method) run first so the reading
+  goes to what scripts can't judge.
 
 ## Saving tokens
 

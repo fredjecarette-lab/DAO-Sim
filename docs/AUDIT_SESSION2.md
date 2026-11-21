@@ -213,3 +213,79 @@ Scratch scripts, kept out of the repo:
 - **Overlap.** Split each milestone `sceneText` and bond `completionReply` into sentences, and list every talk that contains the same sentence. This finds the replays in item 1, item 17 and the Su Tang item.
 - **Fades.** List every main talk (t01–t10) with an `isFadeToBlack` option, with its unlock. All 31 women have one.
 - **Unread flags.** For each `setFlag` in the companion files, count quoted uses of the flag anywhere else in `src`.
+
+## Decisions taken (director's pass)
+
+The owner gave the director the same mandate as in Session 1: decide, implement, and write new
+material where it helps. Everything below is done and pushed.
+
+**1. The order of firsts, game-wide (all 31 women).**
+- Every main talk with a fade-to-black now waits for milestone 4 (`minMilestones: 4`) and reads as a *later* night that remembers the first. Where a talk's other stages only make sense before intimacy, its fade became a near miss that sets the milestone up instead:
+  - Lin Yue t08: "On the night I was written to die."
+  - Ming Yue t08: "I'll write us a duet."
+  - Wan'er t07: "the dress rehearsal".
+  - Shen Lian t09.
+- Talks that replayed the first kiss wait for milestone 2 and are now a second kiss:
+  - Su Tang t08: "it was never a sample".
+  - Ruoxi t08: "Sixty-Two".
+  - Qingxue t08: the second snowfall.
+  - And fifteen more.
+- Talks that staged the milestone-5 ceremony are now its eve:
+  - Ming Yue's song is one bar short until the ribbon is tied.
+  - Qingcheng's seals are still unpressed.
+  - Hua Qing's "Eleven was never a good number" leaves "Twelve" for the ceremony.
+- About 40 talks that opened by repeating a bond step's completion reply now open a beat later. This includes the men.
+- Result: the overlap script finds no woman's main talk repeating her M2, M4 or M5, against 145 overlap rows before.
+- The rule is now in the bible (§2): milestone 2 is the first kiss and milestone 4 the first night; scenes before them are near misses, and scenes after them remember them.
+
+**2. Lin Yue and chapter 2.**
+- t02 is now a letter from her brother that she couldn't bring herself to open until after the wet grass.
+- The lightning comes at the Azure Mist lotus rites, as the Script's second try. Bond step III, M3 and t07 match, and nothing depends on Elder Mo still being in the ring.
+- Bond step IV: "whatever you have done with his luck, let him live."
+
+**3. Two "death days" (Lin Yue).** t10 waits for M4 and is now the morning after the night she was written to die.
+
+**4. Su Tang's gossip hour.** M1 is now the *official* gossip hour, with a bell, new items, and the Sovereign's one secret: he can't whistle.
+
+**5. Ming Yue's banquets.** Bond step II is now a Correction: Heaven lends Chu Tianming one more season of charm, whatever you did with his luck.
+
+**6 and 7. Ming Yue and Liu Qing: one history, and nothing together before they make up.**
+- The shared history (the boat, four years since the dock, eighteen years together) is applied across:
+  - both packs, talksB and lifeB;
+  - the reach-outs, the pair arc, the court and joint scenes;
+  - the roster and storyQuests.
+- New engine features:
+  - `unlock.waitsFor` on talks: the talk waits for a flag without holding up the ones after it, the same way talks already wait for a co-star.
+  - `flag` on court scenes and joint scenes.
+- Liu Qing's talks, court scenes, joint scenes and pair arc that show the two together now wait for `bond_mingyue_complete`.
+- Liu Qing's bond step III now has Ming Yue, four years silent, first through the door of the burning wing.
+- Ming Yue's M3 is now the part of the dock she never said, not a retelling of t03.
+
+**8.** Ming Yue life09's "Every hero I've eaten" became "broken", so it is true on every path. Life10's Echo is "one more copy".
+
+**10.** Ruoxi's life04 waits for chapter 7, so she is not summoned by a Queen she has not yet met.
+
+**11.** Ruoxi and Qin Shuang: fourteen duels, seven each, one draw on a frozen river. This is in the bible, her pack, ch6_b2, lifeF and talksB.
+
+**12.** Ruoxi's t09 no longer invites Qin Shuang to the mountain she may already live on. The note is left on her weapon rack, and the challenge is in the arena.
+
+**13. Joint scenes.** Kept. The bible now explains that "close" invitations are nights two trusted friends share *with the Sovereign*, not a romance between them.
+
+**14 and 15. Choices that now matter later.**
+- New options pick up choices that were never mentioned again:
+  - Lin Yue: spying on the ring, and the letter you once dictated in her voice.
+  - Su Tang: the saint story or the silence in her teahouses, and the acorn plan.
+  - Ming Yue: the tour or the Shadow Hall.
+  - Ruoxi: clan head or her own school, when the Queen summons her.
+- The epilogue's Fate Ledger now has 17 lines for these four companions' life choices: the clinic, the teahouses, the boat, the clan seal, the Queen, and more.
+
+**16.** About 57 of Ming Yue's "darling"s are removed (a third of them in each scene file).
+
+**18. Idle thoughts are shown.** On quiet days the companion card shows one private thought per real day. More open as affection grows, and thoughts naming someone who hasn't joined yet are skipped.
+
+**Left for the next sessions**
+- Some men's talks still share single lines with their milestones (Lu Chen, Han Feng, Gu Wen, Yan Feiyan, Tie Shan, Yan Luo, Mo Qing). These read as echoes, not replays, but they should be checked when those companions are read.
+- **Edge case:** the "eve" talks open at affection 85 and M5 at 92. A very fast player could see the ceremony first. A `maxMilestones` unlock would fix this if it ever shows up in play.
+- Ming Yue's bond step I (mending the pipa) can come before t03, which still shows it cracked.
+- Ruoxi's life01 "Both" option only sets the day-count flag.
+- M1 and M3 overlaps with early talks remain for several companions (Hua Qing t01, Chi Lian t01 and t03, and others). Check them in Sessions 3–5.

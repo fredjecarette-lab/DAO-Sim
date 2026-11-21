@@ -21,6 +21,9 @@ export const DOMAIN_STAGE_LABEL: Record<DomainStage, string> = {
 };
 
 /** Tunables. */
+/** Bond scenes the Sovereign must have shared with a sovereign before the wedding (4: the first night, bible §2). */
+export const WEDDING_BOND_SCENES = 4;
+
 export const DOMAIN_TUNING = {
   /** Minimum time between two court sessions in the same realm. */
   courtCooldownMs: 60 * 60 * 1000,

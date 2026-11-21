@@ -17,6 +17,7 @@ import {
   maidenQuestDone,
   petitionOptionVisible,
   shortName,
+  WEDDING_BOND_SCENES,
 } from "../../data/domains";
 import { Button, EmptyState, Panel, ScrollHeader, Seal, cx } from "../ui";
 import { Collapse, ReqChip } from "../companions/shared";
@@ -87,8 +88,9 @@ export const DomainCourtPanel: React.FC<{
     stones: number;
     resources?: Partial<Record<ResourceKey, number>>;
     pills?: Partial<Record<PillKey, number>>;
-  }) => {
+  }, bondScenes = 0) => {
     const chips = [
+      ...(bondScenes ? [{ label: `Bond scene ${bondScenes}`, met: (her.completedMilestones?.length ?? 0) >= bondScenes }] : []),
       { label: `Affection ${r.affection}`, met: her.affection >= r.affection },
       { label: `Trust ${r.trust}`, met: her.trust >= r.trust },
       { label: `${r.stones.toLocaleString()} Stones`, met: game.stones >= r.stones },
@@ -211,7 +213,7 @@ export const DomainCourtPanel: React.FC<{
 
       {stage === "pact" &&
         (() => {
-          const { chips, ok } = reqChips(court.wedding.req);
+          const { chips, ok } = reqChips(court.wedding.req, WEDDING_BOND_SCENES);
           return (
             <Panel>
               <ScrollHeader title={court.wedding.name} meta="Wedding" />

@@ -5252,7 +5252,7 @@ const yanfeiyan: CompanionTalk[] = [
         "*A slow, fierce grin.* “Blood Banner.” *He turns to the legion and bellows it.* *The roar shakes snow from the eaves.* *He turns back, eyes blazing.* “They'll say it with fear, My Lord. And then they'll say it with respect. In that order.”",
         "Blood Banner. Fear first. Then they'll learn it eats. I'll take it.", { awe: 4, affection: 2, demon: 2 }),
       o("noble", "'The Iron Legion, restored'", "The Iron Legion. Restored. Under its own name.",
-        "*He goes very still.* “Our own name.” *He looks up at the banner.* “…Ministers stripped it. Called us deserters.” *His voice breaks entirely.* “Iron Legion.” *He turns to the men and can't say it. Bai Zhan, at the front rank, says it for him. The men roar it back.*",
+        "*He goes very still.* “Our own name.” *He looks up at the banner.* “…Ministers stripped it. Called us deserters.” *His voice breaks entirely.* “Iron Legion.” *He turns to the men and can't say it. The front rank says it for him, and the men roar it back.*",
         "Our own name back. Two thousand two hundred names and our own. Rest, lads. You're the Iron Legion again.", { trust: 4, affection: 3, righteous: 3 }),
       o("charm", "'The Army That Ate First'", "The Army That Ate First.",
         "*He stares at you.* *Then he laughs—hoarse, helpless—and turns to the legion.* “THE ARMY THAT ATE FIRST!” *Eight hundred veterans dissolve into cheering laughter.* *He wipes his eyes.* “Best name in the Nine Provinces, Brother.”",

@@ -1731,7 +1731,7 @@ const yanfeiyan: CompanionStoryPack = {
       title: "III. The Ration List",
       chapterTheme: "crisis",
       storyPrompt:
-        "Bai Zhan's search through the Shadow Intelligence Hall bears fruit: the Iron Gate ration list, with Yan Feiyan's seal at the top and Bai Ke's name at the bottom. Bai Zhan walks into the barracks with his spear. The Correction would love for two of your brothers to kill each other. Be there.",
+        "Your Shadow Intelligence Hall turns up the Iron Gate ration list: Yan Feiyan's seal at the top, Bai Ke's name at the bottom. Bai Zhan, Bai Ke's brother and Zhao Linyu's caravan spear, has hunted that list for ten years. Word reaches him wherever he is, and he climbs your stair and walks into the barracks with his spear. The Correction would love for two of your brothers to kill each other. Be there.",
       reqAffection: 60,
       reqTrust: 48,
       reqStones: 260,
@@ -1755,7 +1755,7 @@ const yanfeiyan: CompanionStoryPack = {
       reqStones: 340,
       reqResources: { beast_hide: 10 },
       completionReply:
-        "*Two thousand two hundred names in crimson thread. Bai Zhan stitches the last one himself. When the banner rises over the Grand Mountain Gate, eight hundred veterans salute in perfect silence.* *Yan Feiyan turns to you, and for the first time his parade-ground voice fails him entirely.* “…Brother.” *That's all he manages. It's enough.*",
+        "*Two thousand two hundred names in crimson thread. Bai Zhan rides up from the caravan road to stitch the last one himself. When the banner rises over the Grand Mountain Gate, eight hundred veterans salute in perfect silence.* *Yan Feiyan turns to you, and for the first time his parade-ground voice fails him entirely.* “…Brother.” *That's all he manages. It's enough.*",
       innerThought: "Carried them for ten years alone. Now they fly over a mountain where everyone eats. Rest, lads.",
       rewardInsight: 2,
       rewardStones: 340,

@@ -322,8 +322,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“There's a cauldron humming in the Bamboo Sanctuary with my master's notes inside it and a boy named Mu Qingyang stirring it like it's his. Help me take it back, child. I'll make it worth your while. Clinically.”",
-      thought: "They burned my notes and called it decency. Heaven gift-wrapped them for a lucky boy and calls it destiny.",
+      text: "“Gu Wen writes that a boy named Mu Qingyang is boasting of a cauldron that fell from heaven, and that it hums like an old friend. Come and sit with me tonight, child. I'd rather not think about which friend. Clinically.”",
+      thought: "Ling Su's cauldron was lost in a landslide. Lost. Cauldrons don't fall from heaven. I keep telling myself so.",
       minChapter: 5,
     },
     {

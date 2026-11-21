@@ -1498,7 +1498,7 @@ const SHENLIAN: CompanionStoryPack = {
         "Watching her work, then adjusting the fire by a hair: “The third herb goes in on the exhale, Elder Shen. Your master's method, I think. Ling Su's.”",
       replyLine:
         "*Her hands freeze over the cauldron.* “No one alive knows that name, child. No one alive knows that breath.” *A slow, dangerous smile.* “Well. Now I have to stay and find out how you do.”",
-      innerThought: "A century of furnaces, and a boy half my age just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
+      innerThought: "A century of furnaces, and a boy who looks barely twenty just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
     },
     {
       title: "2. Stock Her Apothecary Bench",
@@ -1601,12 +1601,12 @@ const SHENLIAN: CompanionStoryPack = {
     {
       id: "shenlian_m1",
       ...STAGE[1],
-      title: "A Thorough Examination",
-      subtitle: "She has decided your meridians are a disgrace and must be inspected nightly.",
+      title: "Office Hours, Reversed",
+      subtitle: "The seventh nightly inspection. The physician is asleep.",
       kind: "fun",
       sceneText:
-        "*Shen Lian makes you sit on her apothecary bench and lectures you on your 'reckless circulation' while pressing points along your arm, your shoulder, your collarbone.* “Do you have any idea what you're doing to your channels, child? A man of your age—” *You reply mildly that you're older than you look. She snorts.* “Everyone says that. Shirt off. I need the back meridians.” *It is a very long examination.*",
-      innerThought: "Professionally, his channels are the strangest I've ever seen. Unprofessionally, so is everything else.",
+        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *A long silence.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
+      innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A hundred and forty years old, and I've been out-doctored in my own wing.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1623,12 +1623,12 @@ const SHENLIAN: CompanionStoryPack = {
     {
       id: "shenlian_m3",
       ...STAGE[3],
-      title: "How Old Are You, Really?",
-      subtitle: "The teacher finally notices she might be the student.",
+      title: "The Page She Saved",
+      subtitle: "One sheet survived the burning. She has never read it twice.",
       kind: "fun",
       sceneText:
-        "*Late, over cooling cauldrons, she tells you about twenty years of border villages, of being called a witch by the people she cured, of Gu Wen's honest face at her trial.* “I keep calling you child.” *She studies you in the coal-light.* “Your qi is older than mine. Older than the Sanctuary. Older than anything I have a name for.” *You don't deny it. She laughs, low and rueful.* “Heavens. I've been flirting with my elder. How deliciously improper.”",
-      innerThought: "I should be mortified. I am, instead, extremely interested.",
+        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: 'Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.'* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm a hundred and forty, and I'd like to be told to go to bed.”",
+      innerThought: "Twenty years I carried it without reading it. He read it in her rhythm, as if he'd heard her voice. The pill kept. She didn't. I'm going to bed.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
     {
@@ -1651,7 +1651,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Imperial Concubine",
       sceneText:
-        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Yao Ling and Lin Yue throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
+        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
       innerThought: "A hundred and forty years old and blushing at my own ceremony. Disgraceful. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },

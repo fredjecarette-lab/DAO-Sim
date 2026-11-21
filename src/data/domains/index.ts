@@ -49,6 +49,19 @@ export function emptyCourtProgress(): DomainCourtProgress {
   return { visits: 0, lastVisitAt: 0, pact: false, wed: false, newsRead: [], openPetition: null, resolvedPetitions: [] };
 }
 
+/** The first growth greeting (realm, renown, dread) not yet played whose gate now holds, if any. */
+export function nextGrowthGreeting(state: GameState, court: DomainCourtDef, seen: string[] = []) {
+  const stage = domainStage(state, court.realmId);
+  return (court.growthGreetings ?? []).find(
+    (g) =>
+      !seen.includes(g.id) &&
+      stageAtLeast(stage, g.minStage) &&
+      (g.realmIndex === undefined || state.realmIndex >= g.realmIndex) &&
+      (g.minRenown === undefined || (state.fame?.renown ?? 0) >= g.minRenown) &&
+      (g.minDread === undefined || (state.fame?.dread ?? 0) >= g.minDread)
+  );
+}
+
 export function courtProgress(state: GameState, realmId: string): DomainCourtProgress {
   return { ...emptyCourtProgress(), ...(state.domainCourts?.[realmId] ?? {}) };
 }

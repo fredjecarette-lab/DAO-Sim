@@ -15,6 +15,7 @@ import {
   nextDomainPetition,
   petitionOptionVisible,
   pick,
+  nextGrowthGreeting,
   shortName,
   WEDDING_BOND_SCENES,
 } from "../data/domains";
@@ -55,7 +56,9 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const news = nextDomainNews(prev, court);
       const petition = p.openPetition ? null : nextDomainPetition(prev, court);
       const missedYou = p.lastVisitAt > 0 && now - p.lastVisitAt >= 8 * 3_600_000;
-      const greeting = pick(court.greetings[stage], p.visits + prev.day) ?? "";
+      // A greeting that notices how far the Sovereign has come plays once, before the usual ones.
+      const growth = nextGrowthGreeting(prev, court, p.growthSeen);
+      const greeting = growth?.text ?? pick(court.greetings[stage], p.visits + prev.day) ?? "";
 
       const parts = [
         greeting,
@@ -83,6 +86,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           visits: p.visits + 1,
           lastVisitAt: now,
           newsRead: news ? [...p.newsRead, news.id] : p.newsRead,
+          growthSeen: growth ? [...(p.growthSeen ?? []), growth.id] : p.growthSeen,
           openPetition: p.openPetition ?? petition?.id ?? null,
           lastScene: { title: `Court at ${court.courtName}`, text: parts.filter(Boolean).join("\n\n") },
         }),

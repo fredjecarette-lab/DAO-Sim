@@ -16,6 +16,7 @@ import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
 import {
   CITIES,
   MAX_ACTIVE_OUTPOSTS,
+  cityDesc,
   REALM_OUTPOSTS,
   SECT_HOME_TRAVEL_SEC,
   getLocationDisplayName,
@@ -337,7 +338,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       <div className="space-y-4">
         {backRow}
         {interiorHeader(city.name, city.subtitle, cityArt(city.id))}
-        <p className="px-0.5 text-[12.5px] leading-relaxed text-ink-2">{city.desc}</p>
+        <p className="px-0.5 text-[12.5px] leading-relaxed text-ink-2">{cityDesc(game, city)}</p>
         <RibbonTabs<CityTab>
           label="City quarters"
           value={cityTab}

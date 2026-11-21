@@ -456,6 +456,14 @@ export const LIFE_MERCHANT_WARES: Record<string, MerchantStockItem[]> = {
   ],
 };
 
+/** What a city looks like now: its latest `descLater` whose chapter and flag gates hold, else `desc`. */
+export function cityDesc(state: Pick<GameState, "storyChapterIndex" | "storyFlags">, city: CityDef): string {
+  const later = (city.descLater ?? []).filter(
+    (d) => (d.minChapter ?? 0) <= state.storyChapterIndex + 1 && (!d.flag || state.storyFlags.includes(d.flag))
+  );
+  return later.length ? later[later.length - 1].text : city.desc;
+}
+
 export const CITIES: CityDef[] = BASE_CITIES.map((c) => ({
   ...c,
   merchantStock: [...c.merchantStock, ...(LIFE_MERCHANT_WARES[c.id] ?? [])],

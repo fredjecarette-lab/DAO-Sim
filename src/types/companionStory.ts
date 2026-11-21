@@ -345,6 +345,15 @@ export interface DomainPetition {
   options: DomainPetitionOption[];
 }
 
+export interface DomainGrowthGreeting {
+  id: string;
+  realmIndex?: number;
+  minRenown?: number;
+  minDread?: number;
+  minStage?: DomainStage;
+  text: string;
+}
+
 export interface DomainCourtDef {
   realmId: string;
   companionId: string;
@@ -358,6 +367,11 @@ export interface DomainCourtDef {
   consortTitle: string;
   /** How she greets you when you arrive, by stage (2–3 each, *actions* allowed). */
   greetings: Record<DomainStage, string[]>;
+  /**
+   * Greetings that notice the Sovereign's growth (Session 6). Each plays once, in place of the stage
+   * greeting, on the first visit at which its gate holds (realm index, renown or dread, and stage).
+   */
+  growthGreetings?: DomainGrowthGreeting[];
   /** Her goodbye when you leave (3–4). */
   farewells: string[];
   /** 8–10 news/lore items, unlocked one per visit. */

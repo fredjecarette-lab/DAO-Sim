@@ -56,6 +56,7 @@ owner keeps control of their usage limits.
   - milestones that retell an earlier talk in other words (`overlap.ts` only catches exact sentences; a fuzzy check on key nouns and names);
   - reach-outs with present-tense lines about events that end (they have no upper gate);
   - repeated pet phrases per companion;
+  - fixed lines shared by every pair in the generic Inner Court pulse events (`companionsRoster.ts`); give each a small pool picked per pair, which also ends the flaky `audit:dialogue` (Session 3, leftover 9);
   - first kisses or nights outside milestones in moments, Living Together and echoes. Twelve echoes still fade: chiyue, duguxue, fengling, huaqing, liuqing, qingmo, shenyi, shuyao, xinglan, xuanji, yanming, yemo.
 - Fix what they find.
 - Then, for each of the other 31 companions, read in full:

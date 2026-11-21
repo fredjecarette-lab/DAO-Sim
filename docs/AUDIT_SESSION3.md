@@ -296,8 +296,8 @@ Truth Spring; the Living Together first night, "The Queen Asks".
 5. **The eve-before-milestone-5 edge case** from Session 2 is unchanged. Qingcheng t10 opens at
    affection 80 and M5 needs 92. A `maxMilestones` unlock would need to skip rather than block, or the chain stalls.
 6. **Joint scenes where the two women kiss each other** (Qingcheng with Wan'er, and with Feng Zhi).
-   Bible §7 says "close" invitations are player-centred and not a pairing. Decide whether a kiss
-   between them in a shared night fits that, or trim it (Session 5).
+   **Resolved by the owner:** they may kiss in a shared night without becoming a pair. Kept as
+   written; bible §7 updated.
 7. **Hooks for Han Feng and Chi Lian.** No realm, renown or dread option was added for them. The
    helper suggested an option gated on seclusion or a failed breakthrough (the old guard outside your
    door all through it). The engine has no requirement for "after a failed breakthrough"; a flag set by
@@ -307,9 +307,13 @@ Truth Spring; the Living Together first night, "The Queen Asks".
    - Han Feng life05's villain option sets no flag;
    - Ming Yue's reach-out "since she went to your mountain" doesn't check recruitment;
    - Chi Lian's maiden step I still describes the staring game (it is a prompt, not a scene).
-9. **`audit:dialogue` reported "1 system(s) need attention" once and never again** in five reruns. Its
-   simulation reads the clock. Commit 2ab9ac7 went in on that run, and every check has been clean
-   since. Seed the simulation, or print the failing system, so a flake can be diagnosed.
+9. **The flaky `audit:dialogue`, diagnosed.** The generic Inner Court pulse events in
+   `src/data/companionsRoster.ts` give every pair the same fixed lines. The audit samples a random
+   week, so now and then five companions say the same sentence and it fails ("shared by many
+   companions"). The worst one ("You too? Last night he stayed until the incense burned down…") and
+   the plan line after it now draw from pools of six, picked per pair. About ten other fixed lines
+   in those events (`grep -n 'text: `"' src/data/companionsRoster.ts | grep -v '${'`) still need
+   the same treatment. Until then, if the audit fails once and passes on a rerun, note it.
 10. **Sweep other bond steps set at resolved chapter events.** Script a search of bond steps and
     milestones for the tournament, the grove, the auction, the banquet and the duel, and check their
     affection gates against the chapter in which each event resolves.

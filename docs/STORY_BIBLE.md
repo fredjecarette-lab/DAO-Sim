@@ -281,7 +281,9 @@ wait until Ming Yue's bond story reunites them (`bond_mingyue_complete`).
 **Close friends, not pairs.** The "close" invitations in `jointScenes.ts` (for example Bai Ruoxi
 and Su Qingxue, Chi Lian and Ming Yue, Yan Ming and Dugu Xue) are nights both women share *with
 the Sovereign* because they trust each other. They are player-centred and do not make the two a
-romance pair; only the pairs above court each other.
+romance pair; only the pairs above court each other. The two women may kiss each other in a shared
+night (owner's call, Session 3) without becoming a pair: that needs `interRomance` and the scenes
+that court it.
 
 **Bai Ruoxi and Qin Shuang.** Fourteen duels since they were girls, seven wins each, and one draw
 on a frozen river that neither will admit was a draw.

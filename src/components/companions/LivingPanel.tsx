@@ -38,6 +38,17 @@ const deltaText = (d?: SceneOption["deltas"]) =>
     .filter(Boolean)
     .join(" · ");
 
+/** A reply as the player says it: *actions* stay plain, spoken parts get quotes (unless already quoted). */
+export function promptText(prompt: string): string {
+  return prompt
+    .trim()
+    .split(/(\*[^*]+\*)/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => (part.startsWith("*") ? part.replace(/\*/g, "") : /^[“"]/.test(part) ? part : `“${part}”`))
+    .join(" ");
+}
+
 export const LivingPanel: React.FC<{
   c: Companion;
   game: GameState;
@@ -175,7 +186,7 @@ export const LivingPanel: React.FC<{
                   >
                     <span className="block text-[13.5px] font-semibold leading-snug text-ink">{o.label}</span>
                     <span className="mt-1 block text-[12px] italic leading-relaxed text-ink-3">
-                      {/^[*“"]/.test(o.prompt.trim()) ? o.prompt.replace(/\*/g, "") : `“${o.prompt}”`}
+                      {promptText(o.prompt)}
                     </span>
                   </button>
                 ))}

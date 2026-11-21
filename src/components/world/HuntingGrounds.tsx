@@ -184,7 +184,7 @@ export const HuntingGrounds: React.FC<{
               <Seal glyph={open ? String(zi + 1) : "鎖"} tone={huntZone === zi ? "vermilion" : open ? "ink" : "muted"} size={30} />
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
-                <span className="block truncate text-[11.5px] text-ink-3">
+                <span className="block text-[11.5px] leading-snug text-ink-3">
                   Lv {first}–{last} · {open ? `${zoneKills(game, zone).toLocaleString()} slain` : lock}
                 </span>
               </span>
@@ -254,7 +254,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         <CreatureArt monster={mon} tone="vermilion" size={40} />
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
-          <div className="truncate font-heading text-[16px] leading-snug text-ink">{mon.name}</div>
+          <div className="line-clamp-2 font-heading text-[16px] leading-snug text-ink">{mon.name}</div>
           <div className="text-[11.5px] tabular-nums text-ink-3">
             Lv {ms.level} · {(m.kills[mon.id] ?? 0).toLocaleString()} slain · ~{Math.round(fp.killsPerHour)}/h
           </div>

@@ -210,7 +210,7 @@ export const PathView: React.FC<PathViewProps> = ({
               const cd = (c.dualCooldowns[comp.id] ?? 0) - now;
               return (
                 <li key={comp.id} className="flex min-h-[48px] items-center gap-2 py-1">
-                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-ink">
+                  <span className="min-w-0 flex-1 line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                     {comp.name} <span className="font-normal text-ink-3">· {comp.romanceStage}</span>
                   </span>
                   <Button variant="ghost" size="sm" className="shrink-0" disabled={cd > 0 || secluded} onClick={() => onDualCultivate(comp.id)}>
@@ -230,8 +230,8 @@ export const PathView: React.FC<PathViewProps> = ({
             <li key={m.title} className="flex min-h-[44px] items-center gap-2.5 py-1.5">
               <Seal glyph={m.glyph} tone="ink" size={24} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-semibold text-ink">{m.title}</p>
-                {m.sub && <p className="truncate text-[11.5px] text-ink-3">{m.sub}</p>}
+                <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{m.title}</p>
+                {m.sub && <p className="text-[11.5px] leading-snug text-ink-3">{m.sub}</p>}
               </div>
             </li>
           ))}
@@ -245,8 +245,8 @@ const Row: React.FC<{ label: string; value: string; tone?: string; onClick?: () 
   const inner = (
     <>
       <span className="shrink-0 text-ink-3">{label}</span>
-      <span className={cx("flex min-w-0 items-center gap-1 truncate font-semibold", tone ?? "text-ink")}>
-        <span className="truncate">{value}</span>
+      <span className={cx("flex min-w-0 items-center gap-1 py-1.5 font-semibold", tone ?? "text-ink")}>
+        <span className="text-right leading-snug">{value}</span>
         {onClick && <span aria-hidden="true" className="shrink-0 text-vermilion">›</span>}
       </span>
     </>

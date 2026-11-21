@@ -193,7 +193,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     >
                       <Portrait c={c} className="h-10 w-10 border border-[color:var(--thread)]" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[12.5px] font-semibold text-ink">{c.name}</span>
+                        <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">{c.name}</span>
                         <span className="block truncate text-[11px] tabular-nums text-ink-3">
                           {c.gender === "male" ? "Brother" : "Lady"} · ♥ {c.affection}
                         </span>
@@ -300,10 +300,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             })}
           </span>
           <div className="min-w-0 flex-1">
-            <h4 className="truncate font-heading text-[15px] font-bold text-ink">
+            <h4 className="line-clamp-2 leading-snug font-heading text-[15px] font-bold text-ink">
               {OCCASIONS.find((o) => o.id === gathering.occasion)?.label ?? "Private Pavilion"}
             </h4>
-            <p className="truncate text-[11.5px] text-ink-3">
+            <p className="text-[11.5px] leading-snug text-ink-3">
               {gathering.invitedIds.map((id) => compMap.get(id)?.name ?? id).join(", ")}
             </p>
           </div>

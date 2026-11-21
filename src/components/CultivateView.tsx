@@ -95,7 +95,7 @@ const StatusRow: React.FC<{
   <li className="flex min-h-[48px] items-center gap-2.5 py-1.5">
     <Seal glyph={glyph} tone={tone} size={24} />
     <div className="min-w-0 flex-1">
-      <div className="truncate text-[13px] font-semibold text-ink">{title}</div>
+      <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{title}</div>
       {sub && <div className="truncate text-[11.5px] tabular-nums text-ink-3">{sub}</div>}
     </div>
     {right}
@@ -285,7 +285,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-bold text-ink">{unreadComp.name} is waiting</span>
-                  <span className="block truncate text-[11.5px] italic text-ink-3">
+                  <span className="line-clamp-2 text-[11.5px] italic leading-snug text-ink-3">
                     {unreadMsg?.text ?? "A private word outside your lantern screen…"}
                   </span>
                 </span>
@@ -325,8 +325,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/25 to-transparent" />
                 <div className="absolute inset-x-3.5 bottom-3">
-                  <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.1em] text-gold-2">
-                    Active method · {activeTech.name}
+                  <p className="text-[10.5px] font-semibold uppercase leading-snug tracking-[0.1em] text-gold-2">
+                    Method · {activeTech.name}
                   </p>
                   <h2 className="font-heading text-[22px] font-bold leading-tight text-[#faf3e3]">
                     Immortal Cave Abode
@@ -345,8 +345,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-3">
-                      {lp.peakFull ? "Peak · ready to break through" : layerLabel(lp.layer)}
+                    <p className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink-3">
+                      {lp.peakFull ? "Ready to ascend" : layerLabel(lp.layer)}
                     </p>
                     <p className="truncate text-[17px] font-bold leading-tight text-jade tabular-nums">
                       +{formatRate(qiPerSec)} Qi/s

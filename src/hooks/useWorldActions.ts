@@ -1,5 +1,6 @@
 // World actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
+import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { findDuelTarget, getMartial, recordBossVictory, zoneIndexOf } from "../game/martialEngine";
 import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
@@ -505,7 +506,9 @@ export function useWorldActions(
       }
 
       queueRewardBurst("stones", stonesEarned, 0);
-      const afterGuardian = combat.targetId.startsWith("zoneboss_") ? recordBossVictory(prev, combat.targetId) : prev;
+      const afterGuardian = combat.targetId.startsWith("zoneboss_")
+        ? queueReactions(recordBossVictory(prev, combat.targetId), "guardianWon")
+        : prev;
       return {
         ...afterGuardian,
         stones: prev.stones + stonesEarned,

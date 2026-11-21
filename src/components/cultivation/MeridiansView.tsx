@@ -75,7 +75,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
           <div className="mt-2.5 flex items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-2">
             <Seal glyph="穴" tone="jade" size={26} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-semibold text-ink">
+              <p className="line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
                 Opening {opening.acupoints[Number(c.opening.id.split(":")[1])]} · {opening.name}
               </p>
               <ProgressBar
@@ -113,7 +113,7 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
                   size={26}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-semibold text-ink">{name}</p>
+                  <p className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{name}</p>
                   {st === "available" && (
                     <p className="text-[11.5px] leading-snug text-ink-3">
                       <span className={cost.qiAvailable >= cost.qi ? "" : "text-vermilion"}>{formatQi(cost.qi)} Qi</span>

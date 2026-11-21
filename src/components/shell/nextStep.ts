@@ -84,7 +84,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       glyph: "破",
       tone: "gold",
       title: "Breakthrough ready",
-      sub: `Peak layer full · ascend beyond ${realm.name}`,
+      sub: `Ascend beyond ${realm.name}`,
       cta: "Ascend",
       action: { kind: "breakthrough" },
     });

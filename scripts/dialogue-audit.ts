@@ -8,7 +8,7 @@
 //                "she/her" written about a male companion
 
 import { defaultState, normalizeState, ENCOUNTERS } from "../src/data/gameData";
-import { loadCompanionTalks } from "../src/data/companions";
+import { COMPANION_LIVING, loadCompanionTalks } from "../src/data/companions";
 import { encounterFits, getDynamicConversationBeat, generateProactiveReachOut } from "../src/data/guidedDialogue";
 import { pickFresh, remember } from "../src/game/freshPick";
 import { generateSpiritWalkEncounter } from "../src/data/spiritWalkData";
@@ -77,6 +77,20 @@ async function main() {
       }
     }
     console.log(`daily conversations: ${realDays} days with a scene, ${restDays} quiet days (of ${realDays + restDays})`);
+  }
+
+  // ---------------------------------------------------------------- Living Together (all content, every companion)
+  for (const [id, p] of Object.entries(COMPANION_LIVING)) {
+    p.hangouts.forEach((h, i) => {
+      add("living: activities", h.scene, i, id);
+      h.options.forEach((o) => {
+        add("living: replies", o.reply, i, id);
+        add("living: reply buttons", o.label, i, id);
+      });
+    });
+    for (const sc of [p.firstKiss, p.firstNight, p.firstOath]) if (sc) add("living: first moments", sc.scene, 0, id);
+    for (const v of [...(p.kisses ?? []), ...(p.nights ?? []), ...(p.drinks ?? [])]) add("living: vignettes", v.text, 0, id);
+    for (const r of Object.values(p.reactions ?? {})) add("living: reactions", r.text, 0, id);
   }
 
   // ---------------------------------------------------------------- Seek Fate (Cultivate)
@@ -192,7 +206,7 @@ async function main() {
       const otherWoman =
         names.some((n) => n !== c?.name && x.text.includes(n)) ||
         /\b(heiress|saintess|girl|woman|women|lady|ladies|disciple|empress|queen|mother|sister|daughter|maid|matriarch|widow|aunt)\b/i.test(x.text);
-      const ownLines = !/options|replies/.test(sys);
+      const ownLines = !/options|replies|buttons/.test(sys);
       if (ownLines && c?.gender === "male" && !otherWoman && /\b(she|her|herself)\b/i.test(x.text) && !/\b(he|his|him)\b/i.test(x.text))
         jank.push(`female words for ${c.name}: ${x.text.slice(0, 90)}`);
     }

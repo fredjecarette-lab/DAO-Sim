@@ -192,7 +192,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
             return (
               <li key={station.id} className="py-2.5 last:pb-0">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="truncate text-[13px] font-semibold text-ink">{station.name}</span>
+                  <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{station.name}</span>
                   <span className="shrink-0 text-[11px] font-semibold text-jade">{station.roleLabel}</span>
                 </div>
                 <p className="text-[11.5px] leading-snug text-ink-3">{station.desc}</p>
@@ -332,7 +332,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
         <InkIcon name="character" size={20} className="shrink-0 text-ink-2" />
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-bold text-ink">Manage gear in Character</span>
-          <span className="block truncate text-[11.5px] text-ink-3">
+          <span className="block text-[11.5px] leading-snug text-ink-3">
             {gearCount} piece{gearCount === 1 ? "" : "s"} · equip, temper, salvage
           </span>
         </span>

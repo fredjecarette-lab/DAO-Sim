@@ -220,7 +220,7 @@ export const RitesPage: React.FC<{ game: GameState; tab: "offer" | "blessings"; 
               <li key={`${r.kind}-${r.key}`} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
                 <ItemIcon kind={r.icon} itemKey={r.key} size={38} count={r.have} />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[13px] font-semibold text-ink">{r.name}</div>
+                  <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{r.name}</div>
                   <div className="text-[11px] tabular-nums text-ink-3">
                     ×{fmtNum(r.have)} · {r.value} each
                   </div>

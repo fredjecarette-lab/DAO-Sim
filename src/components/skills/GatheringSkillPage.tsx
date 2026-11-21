@@ -323,7 +323,7 @@ const OverseerTab: React.FC<{ game: GameState; skill: GatheringSkillId; actions:
                 <li key={c.id} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
                   <DaoImg src={c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full border border-ink-2/30 object-cover object-top" />
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-semibold text-ink">{c.name}</div>
+                    <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">{c.name}</div>
                     <div className="text-[11.5px] text-ink-3">
                       Lv.{c.level} · {Math.round(overseerSpeed(c.level) * 100)}% speed{elsewhere ? " · has another post" : ""}
                     </div>

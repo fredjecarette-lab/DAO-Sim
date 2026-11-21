@@ -217,7 +217,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
                     <li key={g.uid} className="flex items-center gap-2.5 py-2">
                       <ItemIcon kind="gear" itemKey={g.slot} artKey={g.recipeId} glyph={SLOT_GLYPH[g.slot]} size={44} edgeColor={rarityColor(g)} />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[13px] font-semibold text-ink">
+                        <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                           {g.name}
                           {g.temperLevel > 0 ? ` +${g.temperLevel}` : ""}
                         </div>

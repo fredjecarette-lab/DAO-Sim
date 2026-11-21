@@ -111,7 +111,7 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
           className="pressable mt-2.5 flex min-h-[44px] w-full items-center gap-2 rounded-lg bg-paper-4 px-3 text-left"
         >
           <InkIcon name="wheel" size={18} className={cx("shrink-0", activeNode ? "text-jade" : "text-ink-3")} />
-          <span className="min-w-0 flex-1 truncate text-[12.5px] font-semibold text-ink">
+          <span className="min-w-0 flex-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-ink">
             {activeNode ? `${SKILL_DEFS[activeNode.skill].verb}: ${activeNode.name}` : "No gathering action running"}
           </span>
           {activeNode && <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />}

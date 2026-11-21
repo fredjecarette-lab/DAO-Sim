@@ -119,7 +119,7 @@ export const CommissionsPanel: React.FC<{
               className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
             />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[13px] font-semibold text-ink">
+              <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                 {cm.companionName} · {cm.stepTitle}
               </div>
               <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{cm.stepPrompt}</p>

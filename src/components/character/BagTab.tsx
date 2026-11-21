@@ -509,7 +509,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                       ) : undefined
                     }
                   />
-                  <span className="mt-1 block truncate text-[10.5px] font-medium leading-tight text-ink-2">{it.name}</span>
+                  <span className="mt-1 line-clamp-3 text-[10.5px] font-medium leading-tight text-ink-2">{it.name}</span>
                 </button>
               </li>
             );

@@ -112,7 +112,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
             {target ? "Realm invasion" : "Grove hunt"} · Round {combat.turn}
             {weaken > 0 ? ` · Foe −${weaken}% ATK` : ""}
           </div>
-          <h3 className="truncate font-heading text-[16px] font-extrabold leading-tight text-ink">{placeName}</h3>
+          <h3 className="line-clamp-2 font-heading text-[16px] font-extrabold leading-snug text-ink">{placeName}</h3>
           <p className="truncate text-[12px] text-ink-3">vs. {target ? `${target.enemyName}, ${target.enemyTitle}` : enemyName}</p>
         </div>
       </div>

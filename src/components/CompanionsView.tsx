@@ -76,6 +76,8 @@ interface CompanionsViewProps {
   onAutoEquipCompanion?: (companionId: string) => void;
   onMendBond?: (companionId: string, optionIndex: number) => void;
   onFundVenture?: (companionId: string) => void;
+  onSpendTime?: (companionId: string, activity: import("../types/companionStory").HangoutId, optionIndex: number) => void;
+  onCloseness?: (companionId: string, kind: import("../game/livingTogether").ClosenessKind, optionIndex: number) => void;
   /** Companion whose full page (tabs) is open; null shows the roster list. */
   openCompanionId?: string | null;
   onOpenCompanion?: (companionId: string | null) => void;
@@ -129,6 +131,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onAutoEquipCompanion,
   onMendBond,
   onFundVenture,
+  onSpendTime,
+  onCloseness,
   openCompanionId: controlledOpenId,
   onOpenCompanion,
   onTriggerMilestone,
@@ -521,6 +525,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onAutoEquipCompanion={onAutoEquipCompanion}
       onMendBond={onMendBond}
       onFundVenture={onFundVenture}
+      onSpendTime={onSpendTime}
+      onCloseness={onCloseness}
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}

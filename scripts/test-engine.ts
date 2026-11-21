@@ -35,6 +35,8 @@ import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } 
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
 import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, talkedRecently } from "../src/game/socialClock";
+import { COMPANION_LIVING } from "../src/data/companions";
+import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -301,6 +303,54 @@ test("one waiting slot per companion: old saves trimmed, busy companions skipped
     const e = generateSectPulseEvent(comps, 3, null, 3, [], {}, waiting);
     if (!e) continue;
     assert.ok(!["linyue", "sutang"].includes(e.actorId) && !["linyue", "sutang"].includes(e.targetId), `busy companion in "${e.title}"`);
+  }
+});
+
+test("living together: one activity a day, first kiss then vignettes, reactions never stack", () => {
+  const opt = (tone: "noble" | "charm" | "intimate", a = 2) => ({ tone, label: tone, prompt: "p", reply: `r-${tone}`, thought: "t", deltas: { affection: a } });
+  const scene = (title: string) => ({ title, scene: `s-${title}`, options: [opt("noble"), opt("charm"), opt("intimate")] });
+  const acts = ["tea", "spar", "herbwalk", "cooking", "stargazing", "market"] as const;
+  const saved = COMPANION_LIVING.linyue;
+  COMPANION_LIVING.linyue = {
+    companionId: "linyue",
+    hangouts: acts.map((a, i) => ({ activity: a, feeling: i < 2 ? "loves" : i === 2 ? "dislikes" : "likes", ...scene(a) })),
+    firstKiss: scene("first kiss"),
+    kisses: [{ title: "k1", text: "kiss one", thought: "t" }, { title: "k2", text: "kiss two", thought: "t" }],
+    firstNight: scene("first night"),
+    nights: [{ title: "n1", text: "night one", thought: "t" }],
+    reactions: { breakthrough: { text: "proud", thought: "t" }, breakthroughFailed: { text: "here", thought: "t" }, welcomeBack: { text: "back", thought: "t" }, guardianWon: { text: "won", thought: "t" } },
+  };
+  try {
+    const t0 = new Date(2026, 5, 1, 10).getTime();
+    let s: GameState = { ...fresh(), storyChapterIndex: 4, companionQuests: { linyue: 4 } };
+    s = { ...s, companions: s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true, affection: 80, trust: 70, completedMilestones: ["linyue_m1", "linyue_m2", "linyue_m3", "linyue_m4"] } : c)) };
+    const aff = () => s.companions.find((c) => c.id === "linyue")!.affection;
+    const a0 = aff();
+    s = spendTime(s, "linyue", "tea", 1, t0);
+    assert.ok(aff() > a0 && hangoutToday(s, "linyue", t0));
+    const once = spendTime(s, "linyue", "spar", 0, t0 + 3600_000);
+    assert.equal(once, s, "one activity per real day");
+    assert.ok(!hangoutToday(s, "linyue", t0 + 86_400_000), "tomorrow is a new day");
+    assert.deepEqual(s.living?.linyue?.tried, ["tea"], "their page remembers what you tried");
+    // Closeness: the night only after the first kiss; first a scene, then vignettes, once a day.
+    const c = () => s.companions.find((x) => x.id === "linyue")!;
+    const kinds = closenessKinds(s, c());
+    assert.ok(kinds.includes("kiss") && !kinds.includes("night"), JSON.stringify(kinds));
+    assert.equal(closenessContent(s, "linyue", "kiss")!.first, true);
+    s = shareCloseness(s, "linyue", "kiss", 2, t0);
+    assert.equal(shareCloseness(s, "linyue", "kiss", 0, t0 + 60_000), s, "once a day");
+    const v = closenessContent(s, "linyue", "kiss")!;
+    assert.ok(!v.first && v.vignette.text === "kiss one");
+    assert.ok(closenessKinds(s, c()).includes("night"), "the night opens after the first kiss");
+    // Reactions: closest companions, one unread each, nothing stacks.
+    s = queueReactions(s, "breakthrough", t0);
+    assert.ok(s.unreadCompanionIds?.includes("linyue"));
+    const n = s.chatHistory.linyue.length;
+    s = queueReactions(s, "guardianWon", t0 + 1000);
+    assert.equal(s.chatHistory.linyue.length, n, "no second message while one is unread");
+  } finally {
+    if (saved) COMPANION_LIVING.linyue = saved;
+    else delete COMPANION_LIVING.linyue;
   }
 });
 

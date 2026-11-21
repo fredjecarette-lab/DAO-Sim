@@ -60,7 +60,7 @@ function life(
     conclusion,
     stages: stages.map((s, si) => ({
       narrative: s.narrative,
-      options: s.options.map((op, oi) => ({ id: `${id}_s${si + 1}${"abcdef"[oi]}`, ...op })),
+      options: s.options.map((op, oi) => ({ id: `${id}_s${si + 1}${"abcdefgh"[oi]}`, ...op })),
     })) as [TalkStage, TalkStage, TalkStage],
   };
 }
@@ -683,7 +683,7 @@ const xuanji: CompanionTalk[] = [
         "He made a nephew laugh. The ice cracked. Song Ji hated it. I loved it.", { affection: 2, awe: 1 })
     ),
     S(
-      `*Song Ji finally speaks.* "The groves are Song arrays. Planted by a Song." *His voice is stiff with rehearsal.* "And my brother's widow has married the man the whole Alliance calls a demon. Within three years." *His voice cracks.* "The groves should come home to the clan. You've no right to them anymore, sister-in-law. You've forgotten him."`,
+      `*Song Ji finally speaks.* "The groves are Song arrays. Planted by a Song." *His voice is stiff with rehearsal.* "And my brother's widow has married the man the whole Alliance calls a demon. Within three years." *His voice cracks.* "The groves should come home to the clan. You've no right to them any more, sister-in-law. You've forgotten him."`,
       o("noble", "She cleared his name. You didn't come", "She cleared his name before the Alliance, in public. You didn't come to his funeral.",
         `*Song Ji goes white.* *Xuan Ji sets her cup down very gently.* "That's enough, young man." *But she doesn't sound angry.* *She looks at Song Ji.* "He's right, Ji. You didn't come. I stood at the spring gate alone." *Quietly:* "I know why. You were afraid. So was I. I stood anyway."`,
         "He said it so I didn't have to. Then I said it anyway. Better from my mouth. He knew that.", { trust: 3, affection: 1 }, { req: { flag: "song_heng_cleared" } }),
@@ -938,7 +938,7 @@ const xuanji: CompanionTalk[] = [
     { recruited: false, afterTalk: "xuanji_life09", restHours: 48, minChapter: 12 },
     "With the Pen of Heaven settled, Xuan Ji carved one more line into the stone of her spring and asked you what it should say.",
     S(
-      `*Spring at the Sunken Spring Pavilion, the first after the Library Beyond the Sky. Over the spring gate, Song Heng's 'Live loudly' has weathered a little. Beside it, Xuan Ji has had a fresh stone set, smooth and blank. She stands before it with a carving chisel in one hand and, of course, a cup of tea in the other.* "Mm. I'd like to leave something, young man." *She sips.* "Every spring-keeper of my line has left a saying over the gate. My mother's was 'The water flows out.'" *She looks at the blank stone.* "I'm not sure I agree with her anymore."`,
+      `*Spring at the Sunken Spring Pavilion, the first after the Library Beyond the Sky. Over the spring gate, Song Heng's 'Live loudly' has weathered a little. Beside it, Xuan Ji has had a fresh stone set, smooth and blank. She stands before it with a carving chisel in one hand and, of course, a cup of tea in the other.* "Mm. I'd like to leave something, young man." *She sips.* "Every spring-keeper of my line has left a saying over the gate. My mother's was 'The water flows out.'" *She looks at the blank stone.* "I'm not sure I agree with her any more."`,
       o("noble", "Ask what she believes now", "What do you believe now, Ji? After all of it?",
         `*She thinks for a long time, which she rarely does out loud.* "That water flows out. And comes back as rain." *Mm.* "My mother only knew the first half. She gave everything away and never waited for the rain." *She smiles.* "I waited. It came."`,
         "Out, and back as rain. That's my saying. I didn't know until he asked.", { trust: 3, affection: 1 }),
@@ -1025,7 +1025,7 @@ const qinshuang: CompanionTalk[] = [
       o("intimate", "Start a new book. Count what's yours now", "Start a new book. Count the things that are yours now.",
         `*She stares at you.* *Then she pulls a blank notebook from her pack—she's been carrying one, just in case—and writes on the first page in big, careful strokes:* 'MINE.' *Under it:* '1. Ring.' *She looks up.* "…2. You. Is that allowed? You can't be a thing."`,
         "Mine. Number one, the ring. Number two, him. I'm going to fill this book by spring.", { affection: 3, trust: 2 }, { setFlag: "qinshuang_life_new_tally" }),
-      o("noble", "Stop counting. You don't need the score anymore", "Stop counting. You won. You don't need a score anymore.",
+      o("noble", "Stop counting. You don't need the score any more", "Stop counting. You won. You don't need a score any more.",
         `*She looks at the notebook a long time.* "Don't need the score." *She tries the idea like a new stance.* "…Hard." *She puts the book in the chest at the foot of the bed and shuts the lid.* "Okay. No counting. If I start counting again, stop me." *Pause.* "That's one. Oh no."`,
         "No more tally. I lasted one breath. He laughed. I'll learn. Slowly.", { trust: 3, affection: 1 }, { setFlag: "qinshuang_life_no_tally" }),
       o("charm", "Count your wins against me. You'll need a big book", "Count your wins against me. You'll need a very small book.",
@@ -1365,7 +1365,7 @@ const qinshuang: CompanionTalk[] = [
         "Forty-two and a half. The Queen made a joke. Again. Second one ever. Both at me.", { affection: 3, awe: 1 })
     ),
     S(
-      `*Dawn. The Echo War is turning. Qin Shuang sits on a broken shield at the edge of the field, sabre across her knees, looking at the snow where her cousin's copy fell.* "The real one's alive somewhere," *she says.* "Or what's left of him." *She scrapes the blade with the Queen's whetstone.* "I don't hate him anymore. Haoran. The real one." *She looks up.* "Is that weird? I just beat his copy. I feel like writing him a letter."`,
+      `*Dawn. The Echo War is turning. Qin Shuang sits on a broken shield at the edge of the field, sabre across her knees, looking at the snow where her cousin's copy fell.* "The real one's alive somewhere," *she says.* "Or what's left of him." *She scrapes the blade with the Queen's whetstone.* "I don't hate him any more. Haoran. The real one." *She looks up.* "Is that weird? I just beat his copy. I feel like writing him a letter."`,
       o("noble", "Write it. Tell him you're free. So is he", "Write to him. Tell him you're free now, and so is he, wherever he is.",
         `*She nods slowly.* "He went home engaged to nobody." *A half-smile.* "Bet he's bored. Bet he's terrible at being normal." *She tears a page from the MINE book.* "'Haoran. Beat your copy. Feels weird. Come spar sometime. Bring skewers.'" *She folds it.* "That's a good letter."`,
         "Wrote Haoran. Invited him to spar. Feels like the end of something. Good end.", { trust: 2, affection: 2 }, { req: { flag: "qin_haoran_released" } }),
@@ -1390,7 +1390,7 @@ const qinshuang: CompanionTalk[] = [
     { afterTalk: "qinshuang_life09", restHours: 48, minChapter: 12 },
     "With the Pen of Heaven settled, Qin Shuang brought you both her notebooks, the old one and the new, and asked what goes on the last page.",
     S(
-      `*Dawn, the arena, after everything. Qin Shuang sits on the steps with two notebooks on her knees: the battered old tally with 'FORTY-TWO' scrawled across a page, and a newer one, fat and dog-eared.* "Can't sleep. Heaven's done. Pen's done." *She looks at the sky as if it owes her money and won't pay.* "Nobody's leaning on anything anymore. I keep waiting for the gust." *She holds up the old book.* "One page left. In each."`,
+      `*Dawn, the arena, after everything. Qin Shuang sits on the steps with two notebooks on her knees: the battered old tally with 'FORTY-TWO' scrawled across a page, and a newer one, fat and dog-eared.* "Can't sleep. Heaven's done. Pen's done." *She looks at the sky as if it owes her money and won't pay.* "Nobody's leaning on anything any more. I keep waiting for the gust." *She holds up the old book.* "One page left. In each."`,
       o("charm", "Read me the best entry in the new one", "Read me the best entry in the new book.",
         `*She flips, scarlet, and stops on a page.* "'Fifty-three. He bet on me with an empress.'" *She flips again.* "'Eighty. Qin Lan beat a boy honestly and cried and I cried and he pretended he didn't see.'" *She closes it.* "That's the best one. You didn't see. Thanks."`,
         "Read him eighty. He pretended not to see me cry again. Number two hundred and one.", { affection: 3 }, { req: { flag: "qinshuang_life_new_tally" } }),
@@ -1667,7 +1667,7 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life05", restHours: 30, minChapter: 9 },
     "In the Upper Citadel, Ying Xue killed a Tribunal minister you had wanted alive. Then you had the first real fight of your life together.",
     S(
-      `*The Upper Citadel. You come down the white jade corridor to find Ying Xue crouched over a body in a minister's robes, wiping Lu's knife on his sleeve. Minister Wen of the Tribunal's Ledger Office—the man you had spent a month arranging to turn.* *She looks up, completely calm.* "Smelled him plotting. Third time this week. He was going to poison your wine at the ninth bell." *She stands.* "Not anymore."`,
+      `*The Upper Citadel. You come down the white jade corridor to find Ying Xue crouched over a body in a minister's robes, wiping Lu's knife on his sleeve. Minister Wen of the Tribunal's Ledger Office—the man you had spent a month arranging to turn.* *She looks up, completely calm.* "Smelled him plotting. Third time this week. He was going to poison your wine at the ninth bell." *She stands.* "Not any more."`,
       o("villain", "Tell her coldly she's ruined a month's work", "That man was mine to turn, Xue. A month of work. You've ruined it.",
         `*Her eyes narrow.* "Yours to turn." *Flat.* "He was going to poison you." *She sheathes the knife with a sharp click.* "Next time I'll wait till you've drunk it. Then you can turn him while you die."`,
         "He's angry. At me. For keeping him alive. I don't understand cats.", { awe: 1, affection: -2 }),
@@ -2294,7 +2294,7 @@ const yanfeiyan: CompanionTalk[] = [
         "No bun. Didn't take one. Didn't notice. Eleven years. Brother noticed for me.", { affection: 3, trust: 1 }),
       o("noble", "Ask him what he wants to do with it", "What do you want to do with it, Brother? Now that it's over?",
         `*He turns the list over in his hands.* "Don't know." *Clipped.* "Burn it, maybe. Bury it, maybe. Frame it, like Gu Wen's appointment." *He looks at the names.* "Ten years it was a sin. Then a charge sheet. Now…" *He shakes his head.* "Now I don't know what it is."`,
-        "Don't know what it is anymore. Brother asked. I don't know. That's new. That's peace, maybe.", { trust: 3 }),
+        "Don't know what it is any more. Brother asked. I don't know. That's new. That's peace, maybe.", { trust: 3 }),
       o("villain", "There'll be other wars. Keep it as a reminder", "There'll be other wars. Keep it, as a reminder of what we refuse to do.",
         `*He nods slowly.* "Other wars." *He folds it.* "Always are." *He looks at the full granary.* "Every marshal after me should see this. First day. Before the cloak." *He holds it a moment longer.* "So they know what a list costs."`,
         "Every marshal sees it first. Before the cloak. That's what it's for now. Brother found the use.", { awe: 2, trust: 1 })
@@ -2357,7 +2357,7 @@ const lengshuang: CompanionTalk[] = [
     ),
     S(
       `*Later, dressed, she stands at the hearth with the gauntlets in her bare hands, turning them over.* "Since I was twenty-two I have worn these before anyone. Ministers, envoys, servants. My uncles' graves." *She looks at her own fingers.* "The court saw me take them off for you at the ceremony. Now they are waiting to see whether I put them back on." *She lifts her eyes.* "I have not decided."`,
-      o("noble", "Tell her they hid her hands, not her heart", "They were for the cold, not for hiding. You're not cold anymore.",
+      o("noble", "Tell her they hid her hands, not her heart", "They were for the cold, not for hiding. You're not cold any more.",
         `*She looks at the gauntlets.* "For the cold." *Very quietly:* "That is what I told everyone. It was true. It was also not true." *She sets them on the mantel.* "They hid that my hands shook, the winter I crowned myself. I wore them so no one would see a girl of twenty-two shaking."`,
         "I told him why I wore them. Not the cold. The shaking. No one has ever known.", { trust: 3, affection: 1 }),
       o("villain", "Note that the court reads every gesture", "Your court will read whatever you do with them as policy. Choose like a queen.",

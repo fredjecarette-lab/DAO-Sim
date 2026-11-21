@@ -22,7 +22,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Brother's letters don't sound like him anymore. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
+      text: "“Brother's letters don't sound like him any more. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
       thought: "I keep binding the wound and it keeps opening. Maybe it was never mine to bind.",
       minChapter: 2,
     },
@@ -141,7 +141,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
       minAffection: 15,
       text: "“The ring on Lin Feng's hand spoke during the tournament. I heard it. You did not look surprised. I would like an explanation, at your earliest convenience, in writing.”",
       thought: "The Script says I fall for him in the snow. I felt nothing but cold.",
-      minChapter: 2,
+      minChapter: 3,
     },
     {
       minAffection: 30,

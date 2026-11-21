@@ -1542,7 +1542,7 @@ export const LIVING: LivingTogetherPack[] = [
           "Ask her to describe the old sky, star by star.",
           `Then show me. Every one.`,
           `*She does, for hours: the Lantern of the West, the Twin Swords, a blue star a demon king once tried to steal for his bride.* *Somewhere past midnight her voice goes soft, and her head is on your shoulder.* “No one's ever asked,” she murmurs. “Thirty thousand years, and you're the first.”`,
-          `I gave him a sky that doesn't exist anymore. Now two of us remember it.`,
+          `I gave him a sky that doesn't exist any more. Now two of us remember it.`,
           { affection: 3, trust: 2 },
         ),
         o(

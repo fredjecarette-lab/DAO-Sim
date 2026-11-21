@@ -2525,10 +2525,10 @@ export function getCompanionBondQuest(
       storyPrompt: `Living inside the sect means navigating other strong personalities: ${companion.name} enjoys sharing ${fav} with ${allyName}, but bristles at ${rivalName} and ${peeve}. Bring 1 Jade Lotus and 95 Spirit Stones to host a private reconciliation tea.`,
       completionReply: isMale
         ? `*${companion.name} laughs after clearing the air.* "You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!"`
-        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper anymore—so long as you keep saving your warmest smile for me."`,
+        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper any more—so long as you keep saving your warmest smile for me."`,
       innerThought: isMale
         ? "He commands both strength and wisdom."
-        : "I'm not just a guest in his sect anymore; I want to be the one closest to him.",
+        : "I'm not just a guest in his sect any more; I want to be the one closest to him.",
       reqAffection: 46,
       reqTrust: 36,
       reqStones: 95,

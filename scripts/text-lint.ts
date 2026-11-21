@@ -88,6 +88,7 @@ function lev(a: string, b: string): number {
 
 const US_UK: [RegExp, string][] = [
   [/\bcolor(s|ed|ful)?\b/i, "colour"],
+  [/\banymore\b/i, "any more"],
   [/\bhonor(s|ed|able)?\b/i, "honour"],
   [/\bfavor(s|ed|ite|ites)?\b/i, "favour"],
   [/\barmor(s|ed|y)?\b/i, "armour"],

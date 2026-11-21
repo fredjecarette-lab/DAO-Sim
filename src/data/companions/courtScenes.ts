@@ -2605,7 +2605,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Matriarch Chi Yue has taken a fancy to Su Qingxue. Su Qingxue would like it noted, for the record, that she has not taken a fancy back.",
     lines: [
-      l("chiyue", "Azure Peak. Frost sword. Such posture. Thirty thousand years ago your founder was a skinny boy who sold me dumplings.", "Delighted"),
+      l("chiyue", "Azure Peak. Frost sword. Such posture. Ten thousand years ago your founder was a skinny boy who sold me dumplings.", "Delighted"),
       l("qingxue", "Our founder was Celestial Master Yun of the Pure Frost Lineage.", "Stiff"),
       l("chiyue", "He was a skinny boy who sold me dumplings and cried when it rained. Ask him — oh, he's dead. Pity.", "Wicked"),
       l("qingxue", "*Frost climbs her sleeve.* Senior, with respect—", "Bristling"),

@@ -221,7 +221,7 @@ export const GATHERING_THOUGHTS: Record<GatheringOccasion, Partial<Record<"neutr
 export const GATHERING_NARRATION: Record<GatheringOccasion, string[]> = {
   banquet: [
     "Spiced lotus wine flows freely beneath swaying golden lanterns in your Crimson-Jade Inner Pavilion.",
-    "A zither plays somewhere behind the screens; the dishes keep coming, and nobody is counting cups anymore.",
+    "A zither plays somewhere behind the screens; the dishes keep coming, and nobody is counting cups any more.",
     "Laughter rolls down the pavilion steps into the dark courtyard, and the night guards pretend not to hear.",
     "The candles burn low; someone has started a drinking game whose rules change every round.",
   ],

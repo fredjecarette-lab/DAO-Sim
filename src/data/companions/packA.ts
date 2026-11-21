@@ -143,7 +143,7 @@ const LINYUE: CompanionStoryPack = {
         storyPrompt:
           "Lin Yue knows now: she was written to die so her brother could rise. She asks you one thing: whatever you have done with his luck, and whatever you still mean to do, let him live. Not for his sake, but because she wants to be the one who tells him what he became. Fund her journey to Azure Mist and give her your answer. Whether you mean it as mercy or as patience is yours to know.",
         completionReply:
-          "*She folds your answer into her sleeve like a prescription.* “I'm not his anchor anymore. I'm not anyone's ending. I'm Lin Yue of Cloudpeak, and I choose where I stand.” *A pause; a very small smile.* “Next to you. In case you couldn't tell.”",
+          "*She folds your answer into her sleeve like a prescription.* “I'm not his anchor any more. I'm not anyone's ending. I'm Lin Yue of Cloudpeak, and I choose where I stand.” *A pause; a very small smile.* “Next to you. In case you couldn't tell.”",
         innerThought: "Maybe he spared Brother for my sake, or maybe for some reason darker than I can see. I find I don't mind, as long as he keeps looking at me like that.",
         reqAffection: 75,
         reqTrust: 55,
@@ -734,7 +734,7 @@ const QINGXUE: CompanionStoryPack = {
         title: "II. The Betrothal Letter",
         chapterTheme: "duty",
         storyPrompt:
-          "A letter from Azure Peak's Grand Elder: Qingxue is to attend the Azure Mist tournament and 'lend support' to the rising genius Lin Feng, whom the Alliance 'foresees' as her future husband. She demands a spar until she can think clearly. Prove your power and forge her a second blade for the dual-sword form.",
+          "A letter from Azure Peak's Grand Elder: Qingxue is to attend the Azure Mist lotus rites and 'lend support' to Lin Feng, whom the Alliance still 'foresees' as her future husband, whatever the tournament made of him. She demands a spar until she can think clearly. Prove your power and forge her a second blade for the dual-sword form.",
         completionReply:
           "*Breathless in the snow, she lowers both swords.* “They have never cared whom I marry. Why foresee a husband for me now, and why him?” *She looks at you sharply.* “You are not surprised. Why are you not surprised?”",
         innerThought: "He knows something about my own life that I do not. I should be furious. I am mostly afraid he will not tell me.",
@@ -753,7 +753,7 @@ const QINGXUE: CompanionStoryPack = {
         title: "III. The Rescue That Arrived Too Late",
         chapterTheme: "crisis",
         storyPrompt:
-          "At the tournament, 'demonic cultivators' ambush the Azure Peak delegation: the Script's page where Lin Feng saves her and she falls for him in the falling snow. You do not interfere; you only made sure, weeks ago, that her seventh stance had no opening. Supply a Lightning Scroll and wolf pelts for the wounded, and see what she does with her own blade.",
+          "At the lotus rites, 'demonic cultivators' ambush the Azure Peak delegation: the Script's second try at the page the grove spoiled, where Lin Feng saves her and she falls for him in the falling snow. Corrections are clumsy but persistent; whatever you did with his luck, Heaven lends the boy one more hour of a hero's timing. You do not interfere; you only made sure, weeks ago, that her seventh stance had no opening. Supply a Lightning Scroll and wolf pelts for the wounded, and see what she does with her own blade.",
         completionReply:
           "*She is standing over three disarmed 'demons' when Lin Feng arrives with his heroic speech half spoken. She does not turn.* “I did not need saving.” *Later, white with fury, she lays a captured token on your desk: an Azure Peak elder's seal.* “They were ours. My own elders staged an ambush on me so that boy could rescue me. Did you know?” *You tell her the truth.*",
         innerThought: "In the snow I felt something pull at my heart toward him, like a hook. I cut it. It was the easiest thing I have ever done.",
@@ -2271,7 +2271,7 @@ const HUAQIAN: CompanionStoryPack = {
       kind: "intimate",
       isFadeToBlack: true,
       sceneText:
-        "*She drops from your rafters at midnight and stands at the foot of your bed.* “Never undressed for anyone. Too many knives.” *She starts unbuckling them, one by one, setting each on your table with a soft click, counting under her breath. Wrist. Thigh. Small of the back. Hair-pin. Boot. The slit silk loosens as each sheath comes away.* “Twenty-two.” *She keeps the last one in her hand, kneels over you on the bed, and slides it under your pillow.* “Twenty-three. Yours. In case I bore you.” *Then her mouth is on yours and she is not counting anymore.* *At dawn she is gone. On your pillow, a plum blossom. Under it, the twenty-third knife, engraved with your name.*",
+        "*She drops from your rafters at midnight and stands at the foot of your bed.* “Never undressed for anyone. Too many knives.” *She starts unbuckling them, one by one, setting each on your table with a soft click, counting under her breath. Wrist. Thigh. Small of the back. Hair-pin. Boot. The slit silk loosens as each sheath comes away.* “Twenty-two.” *She keeps the last one in her hand, kneels over you on the bed, and slides it under your pillow.* “Twenty-three. Yours. In case I bore you.” *Then her mouth is on yours and she is not counting any more.* *At dawn she is gone. On your pillow, a plum blossom. Under it, the twenty-third knife, engraved with your name.*",
       innerThought: "Disarmed. Completely. First time in my life. Didn't feel weak. Felt like flying.",
       deltas: { affection: 4, trust: 3 },
     },

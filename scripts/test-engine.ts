@@ -9,6 +9,8 @@ import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
+import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
+import { existsSync } from "node:fs";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
@@ -544,6 +546,40 @@ test("older saves get a flag for every milestone already reached", () => {
   const loaded = normalizeState(JSON.parse(JSON.stringify(saved)));
   for (const n of [1, 2, 3, 4]) assert.ok(loaded.storyFlags.includes(`ms_linyue_${n}`), `ms_linyue_${n} missing`);
   assert.ok(!loaded.storyFlags.includes("ms_linyue_5"));
+});
+
+test("portrait lists keep their shape: lingerie at pose 4, extra lingerie only in COMPANION_LINGERIE", () => {
+  const women = new Map(defaultState().companions.map((c) => [c.id, c.gender]));
+  for (const [id, set] of Object.entries(COMPANION_ART_SETS)) {
+    for (const url of set!) assert.ok(existsSync(`.${url}`), `${id}: missing ${url}`);
+    if (women.get(id) !== "female") continue;
+    assert.ok(set!.length === 5 || set!.length === 6, `${id}: a woman's ladder has 5 poses (6 for a sovereign), not ${set!.length}`);
+    assert.match(set![LINGERIE_POSE_INDEX], /lingerie/, `${id}: pose 4 must be her lingerie portrait`);
+    set!.forEach((url, i) => i !== LINGERIE_POSE_INDEX && assert.doesNotMatch(url, /lingerie/, `${id}: lingerie at pose ${i} would show in ordinary talks; use COMPANION_LINGERIE`));
+  }
+  for (const [id, list] of Object.entries(COMPANION_LINGERIE)) {
+    assert.equal(women.get(id), "female", `${id}: lingerie is for women only`);
+    assert.ok(list!.length <= 3, `${id}: at most 3 extra lingerie portraits`);
+    for (const url of list!) assert.ok(existsSync(`.${url}`), `${id}: missing ${url}`);
+  }
+});
+
+test("lingerie shows only in a chosen intimacy after her first night, and rotates", () => {
+  const base = defaultState().companions.filter((c) => c.gender === "female" && (COMPANION_ART_SETS[c.id]?.length ?? 0) >= 5);
+  for (const c0 of base) {
+    const silk = new Set(lingeriePortraits(c0));
+    for (const ms of [0, 3, 4, 5]) {
+      const c = { ...c0, affection: 100, trust: 100, recruited: true, completedMilestones: Array.from({ length: ms }, (_, i) => `m${i + 1}`) };
+      const msgs = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `${i}`, role: "companion" as const, text: "…", timestamp: i }));
+      for (let n = 0; n < 8; n++) {
+        const everyday = resolveConversationMoodIllustration(c, { messages: msgs(n) }).portraitUrl;
+        assert.ok(!silk.has(everyday), `${c.id}: lingerie in an ordinary talk (milestones ${ms})`);
+        const sultry = resolveConversationMoodIllustration(c, { messages: msgs(n), explicitTone: "sultry", isFadeToBlack: true }).portraitUrl;
+        if (ms < 4) assert.ok(!silk.has(sultry), `${c.id}: lingerie before the first night (milestones ${ms})`);
+        else assert.ok(silk.has(sultry), `${c.id}: no lingerie in a fade after the first night`);
+      }
+    }
+  }
 });
 
 test("a shared night waits for the first night with both women (order of firsts)", () => {

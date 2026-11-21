@@ -813,6 +813,47 @@ export function getCompanionArtByStage(c: Companion, preferredIndex: number): st
   return list[clamped] ?? c.portraitUrl;
 }
 
+// ----------------------------------------------------------------------------- lingerie (Candlelit Silk)
+// A woman's pose ladder in COMPANION_ART_SETS is fixed: 0 Courtyard, 1 Pavilion, 2 Sect Craft,
+// 3 Evening Glow, 4 Candlelit Silk (lingerie), and for domain sovereigns 5 Domain Sovereign.
+// Extra lingerie portraits go in COMPANION_LINGERIE below, NEVER appended to COMPANION_ART_SETS
+// (anything appended there is treated as an everyday pose and would show in ordinary talks).
+// Instructions for image generators: GEMINI.md, "Adding lingerie portraits". (Session 7)
+
+/** The lingerie pose's index in a woman's COMPANION_ART_SETS ladder (sets of 5 or more poses). */
+export const LINGERIE_POSE_INDEX = 4;
+/** Lingerie shows only after her first night: milestone 4 (bible §2, the order of firsts). */
+export const LINGERIE_MIN_MILESTONES = 4;
+
+/**
+ * Extra lingerie portraits per woman (up to 3), rotated with her ladder's pose 4 in intimate moments.
+ * Files: /src/assets/images/<id>_lingerie_<n>.webp, 3:4, women only.
+ */
+export const COMPANION_LINGERIE: Partial<Record<string, string[]>> = {};
+
+export function hasLingeriePose(c: Pick<Companion, "id" | "gender">): boolean {
+  return c.gender === "female" && (COMPANION_ART_SETS[c.id]?.length ?? 0) > LINGERIE_POSE_INDEX;
+}
+
+/** True once her bond story has reached the first night (milestone 4). */
+export function lingerieUnlocked(c: Pick<Companion, "id" | "gender" | "completedMilestones">): boolean {
+  return hasLingeriePose(c) && (c.completedMilestones?.length ?? 0) >= LINGERIE_MIN_MILESTONES;
+}
+
+/** Every lingerie portrait she has: her ladder's pose 4, then the extra ones. */
+export function lingeriePortraits(c: Pick<Companion, "id" | "gender">): string[] {
+  if (c.gender !== "female") return [];
+  const ladder = COMPANION_ART_SETS[c.id] ?? [];
+  const base = ladder.length > LINGERIE_POSE_INDEX ? [ladder[LINGERIE_POSE_INDEX]] : [];
+  return [...base, ...(COMPANION_LINGERIE[c.id] ?? [])];
+}
+
+/** One lingerie portrait, rotating by `seed` (e.g. turns in the talk, or nights shared). */
+export function lingeriePortrait(c: Pick<Companion, "id" | "gender" | "portraitUrl">, seed: number): string {
+  const list = lingeriePortraits(c);
+  return list.length ? list[Math.abs(Math.floor(seed)) % list.length] : c.portraitUrl;
+}
+
 /**
  * Detects which Milestone Scene is occurring and pairs it with the dedicated 16:9 Event CG
  * and the companion's stage-matched portrait.
@@ -850,9 +891,18 @@ export function resolveMilestoneIllustration(
         : milestone.id.endsWith("_m2")
         ? 2
         : 1;
+    // The first night (milestone 4) shows lingerie (rotating); the ceremony (5) shows regalia or the
+    // pavilion pose, never lingerie (Session 7).
+    const ladderLen = COMPANION_ART_SETS[c.id]?.length ?? 1;
+    const portrait =
+      c.gender === "female" && stageIdx === 4
+        ? lingeriePortrait(c, c.trystCount ?? 0)
+        : c.gender === "female" && stageIdx === 5
+        ? getCompanionArtByStage(c, ladderLen > 5 ? 5 : 1)
+        : getCompanionArtByStage(c, stageIdx);
     return {
       backdropUrl: customMilestoneCg,
-      companionPortrait: getCompanionArtByStage(c, stageIdx),
+      companionPortrait: portrait,
       sceneBadge: milestone.title || "Fated Milestone",
       isFullEventCg: true,
     };
@@ -1091,40 +1141,41 @@ export function resolveConversationMoodIllustration(
   const poseCount = getCompanionPoseCount(c.id);
   const companionTurns = messages.filter((m) => m.role === "companion").length;
 
-  // Determine how far up the pose ladder this companion's bond & moment unlock
-  // The last pose of a full set (5 poses) is the sensual one: only for intimacy the player chose.
-  const sensualPose = poseCount >= 5 ? poseCount - 1 : -1;
-  const everydayMax = sensualPose >= 0 ? sensualPose - 1 : poseCount - 1;
-  const maxStage =
-    c.gender === "female"
-      ? chosenIntimacy
-        ? poseCount - 1
-        : c.affection >= 55 && c.trust >= 45
-        ? everydayMax
-        : c.affection >= 35 && c.trust >= 25
-        ? Math.min(everydayMax, poseCount >= 4 ? 3 : 1)
-        : Math.min(everydayMax, 1)
-      : poseCount - 1;
+  // The pose ladder (Session 7): pose 4 is lingerie and is never an everyday pose. It shows only in an
+  // intimacy the player chose, and only after her first night (milestone 4); before that the evening
+  // pose (3) stands in. Everyday poses (every other index, incl. a sovereign's regalia at 5) unlock with
+  // the bond.
+  const female = c.gender === "female";
+  const lingerieIdx = hasLingeriePose(c) ? LINGERIE_POSE_INDEX : -1;
+  const canLingerie = lingerieUnlocked(c);
+  const cap = !female ? Infinity : c.affection >= 55 && c.trust >= 45 ? Infinity : c.affection >= 35 && c.trust >= 25 ? 3 : 1;
+  const allowed = [...Array(poseCount).keys()].filter((i) => i !== lingerieIdx && i <= cap);
+  const nearestAllowed = (want: number) => [...allowed].reverse().find((i) => i <= want) ?? allowed[0] ?? 0;
+  let useLingerie = false;
 
-  // Loop smoothly across unlocked poses across conversation turns while escalating spiciness for females
-  if (poseCount > 1 && maxStage > 0) {
-    if ((isFade || effectiveTone === "sultry") && c.gender === "female") {
-      poseIndex = poseCount - 1;
+  if (poseCount > 1 && allowed.length > 0) {
+    if (female && (isFade || effectiveTone === "sultry")) {
+      if (canLingerie) useLingerie = true;
+      else poseIndex = nearestAllowed(3);
       targetMood = "candlelight";
       moodReason = isFade ? "Candlelit Intimacy" : "Sultry Candlelight";
-    } else if (c.gender === "female" && (effectiveTone === "intimate" || INTIMATE_CUES.test(combinedText)) && maxStage >= 2) {
-      const spicyPool =
-        maxStage >= 3
-          ? [maxStage, maxStage - 1, Math.max(0, maxStage - 2)]
-          : [maxStage, Math.max(0, maxStage - 1)];
-      poseIndex = spicyPool[companionTurns % spicyPool.length];
+    } else if (female && (effectiveTone === "intimate" || INTIMATE_CUES.test(combinedText)) && allowed.length >= 2) {
+      const pool = chosenIntimacy && canLingerie ? [lingerieIdx, nearestAllowed(3), nearestAllowed(2)] : [nearestAllowed(3), nearestAllowed(2)];
+      poseIndex = pool[companionTurns % pool.length];
+      useLingerie = poseIndex === lingerieIdx;
+    } else if (female && poseIndex === lingerieIdx) {
+      // The mood above asked for candlelight (a deep, chosen intimacy).
+      if (canLingerie) useLingerie = true;
+      else poseIndex = nearestAllowed(3);
     } else {
-      const clampedBase = Math.max(0, Math.min(maxStage, poseIndex));
-      poseIndex = (clampedBase + companionTurns) % (maxStage + 1);
+      const base = nearestAllowed(poseIndex);
+      poseIndex = allowed[(allowed.indexOf(base) + companionTurns) % allowed.length];
     }
   } else {
     poseIndex = Math.max(0, Math.min(poseCount - 1, poseIndex));
+    if (poseIndex === lingerieIdx && !canLingerie) poseIndex = 0;
   }
+  if (useLingerie) poseIndex = lingerieIdx;
 
   // Align scene backdrop & lighting with the looped pose tier
   if (poseCount === 3 && poseIndex === 2 && c.gender === "female") {
@@ -1143,7 +1194,7 @@ export function resolveConversationMoodIllustration(
   }
 
   const variant = variants.find((v) => v.mood === targetMood) ?? variants[0];
-  const resolvedUrl = getCompanionArtByStage(c, poseIndex);
+  const resolvedUrl = useLingerie ? lingeriePortrait(c, companionTurns + (c.trystCount ?? 0)) : getCompanionArtByStage(c, poseIndex);
   const clampedIdx = Math.max(0, Math.min(poseCount - 1, poseIndex));
 
   return {
@@ -1177,7 +1228,9 @@ export function getDynamicCompanionOverviewArt(
  */
 export function getRotatingIllustration(c: Companion, openCount: number): IllustrationVariant {
   const variants = getCharacterIllustrationSet(c);
-  const extra = COMPANION_ART_SETS[c.id] ?? [];
+  // Lingerie (pose 4) is not part of the rotation until her first night (Session 7).
+  const ladder = COMPANION_ART_SETS[c.id] ?? [];
+  const extra = hasLingeriePose(c) && !lingerieUnlocked(c) ? ladder.filter((_, i) => i !== LINGERIE_POSE_INDEX) : ladder;
   const totalPoses = extra.length > 0 ? extra.length : variants.length;
   const n = Math.max(0, Math.floor(openCount));
   const poseIdx = n % totalPoses;

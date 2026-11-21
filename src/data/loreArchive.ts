@@ -23,6 +23,10 @@ import { CITIES } from "./worldData";
 import { Companion, CropKey, GameState } from "../types/game";
 import {
   COMPANION_ART_SETS,
+  LINGERIE_POSE_INDEX,
+  hasLingeriePose,
+  lingeriePortraits,
+  lingerieUnlocked,
   MILESTONE_CG_GALLERY,
   SCENE_BACKDROPS,
   SCENE_BACKDROP_GALLERY,
@@ -259,6 +263,21 @@ const GROVE_ART_MAP: Record<string, string> = {
   grove_wyrm_trench: ITEM_ART.monster,
   grove_immortal_ruins: ITEM_ART.arcane,
 };
+
+/**
+ * A companion's portraits for the galleries: her everyday poses, and her lingerie portraits (pose 4
+ * and COMPANION_LINGERIE) only once her first night has happened (Session 7).
+ */
+function galleryPoses(comp: GameState["companions"][number]): { url: string; label: string }[] {
+  const ladder = COMPANION_ART_SETS[comp.id] ?? [];
+  const everyday = ladder
+    .map((url, i) => ({ url, label: getCompanionLookLabel(i, ladder.length, comp.gender), i }))
+    .filter((p) => !hasLingeriePose(comp) || p.i !== LINGERIE_POSE_INDEX)
+    .map(({ url, label }) => ({ url, label }));
+  if (!lingerieUnlocked(comp)) return everyday;
+  const silk = lingeriePortraits(comp);
+  return [...everyday, ...silk.map((url, n) => ({ url, label: silk.length > 1 ? `Candlelit Silk ${["I", "II", "III", "IV"][n] ?? n + 1}` : "Candlelit Silk" }))];
+}
 
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   const discovered = new Set(state.discoveredIds ?? []);
@@ -663,13 +682,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       .filter(Boolean)
       .join(", ");
 
-    const artSet = COMPANION_ART_SETS[comp.id];
+    const artSet = galleryPoses(comp);
     const galleryImages: LoreGalleryPlate[] | undefined =
-      artSet && artSet.length > 0
-        ? artSet.map((url, idx) => ({
-            label: getCompanionLookLabel(idx, artSet.length),
-            imageUrl: url,
-            caption: `${comp.name} · ${getCompanionLookLabel(idx, artSet.length)}`,
+      artSet.length > 0
+        ? artSet.map((p) => ({
+            label: p.label,
+            imageUrl: p.url,
+            caption: `${comp.name} · ${p.label}`,
           }))
         : comp.portraitUrl
         ? [{ label: "Portrait", imageUrl: comp.portraitUrl, caption: comp.title }]
@@ -1081,12 +1100,12 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
   // =========================================================================
   for (const comp of state.companions) {
-    const artSet = COMPANION_ART_SETS[comp.id];
-    const poses = artSet && artSet.length > 0 ? artSet : [comp.portraitUrl];
-    const galleryImages: LoreGalleryPlate[] = poses.map((url, idx) => ({
-      label: getCompanionLookLabel(idx, poses.length),
-      imageUrl: url,
-      caption: `${comp.name} · ${comp.title} (${getCompanionLookLabel(idx, poses.length)})`,
+    const artSet = galleryPoses(comp);
+    const poses = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
+    const galleryImages: LoreGalleryPlate[] = poses.map((p) => ({
+      label: p.label,
+      imageUrl: p.url,
+      caption: `${comp.name} · ${comp.title} (${p.label})`,
     }));
 
     entries.push({
@@ -1102,7 +1121,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       summary: comp.bio,
       loreText: comp.backstory ?? comp.bio,
       traitsOrSpecs: poses.map(
-        (_, idx) => `Plate ${idx + 1}: ${getCompanionLookLabel(idx, poses.length)}`
+        (p, idx) => `Plate ${idx + 1}: ${p.label}`
       ),
       spoilsOrEffects: `${poses.length} curated character plate${poses.length > 1 ? "s" : ""}`,
       imageUrl: comp.portraitUrl,

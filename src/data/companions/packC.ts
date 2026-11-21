@@ -92,7 +92,7 @@ const duguxue: CompanionStoryPack = {
         storyPrompt:
           "You take her back to the sealed Dugu Sword Tomb. Behind the ancestor shrine your Fate Sight finds the tablet: 'The last blade is whetted for the war-god.' Prove your strength against the Tomb's sword-wraiths so she can read it with her own eyes.",
         completionReply:
-          "*She reads it twice. Then she draws her brother's broken sword and drives it through the tablet up to the hilt.* \"A hundred children. Every generation. So some hero could have a wife who fights.\" *Her laugh cracks in the middle.* \"Tell me what Duan Lie says before he strikes. Word for word. I want to hear him say it.\"",
+          "*She reads it twice. Then she draws her brother's broken sword and drives it through the tablet up to the hilt.* \"A hundred children. Every generation. So some hero could have a wife who fights.\" *Her laugh cracks in the middle.* \"Whatever becomes of the war-god, Heaven will march him at me sooner or later to say his line. Tell me what Duan Lie says before he strikes. Word for word. I want to hear him say it.\"",
         innerThought: "So that's what I was for. Good. Now I know exactly what to break.",
         reqAffection: 45,
         reqTrust: 32,
@@ -109,9 +109,9 @@ const duguxue: CompanionStoryPack = {
         title: "III. Ashfall Pass",
         chapterTheme: "crisis",
         storyPrompt:
-          "At Ashfall Pass the Script stages its scene: Duan Lie's war-god blood awakens mid-duel, her sword shatters, and she kneels. Have Yan Ming fold Crater Flame Lily ash and cinnabar into her blade the night before, so that when the Script reaches for the snap, there is nothing there that can break.",
+          "Whatever the plain of banners makes, or has made, of Duan Lie, the Script has never crossed out Ashfall Pass: it lends him the war-god's blood for one more afternoon and stages its scene there. His blood awakens mid-duel, her sword shatters, and she kneels. Have Yan Ming fold Crater Flame Lily ash and cinnabar into her blade the night before, so that when the Script reaches for the snap, there is nothing there that can break.",
         completionReply:
-          "*She comes back with ash in her hair and a split lip, laughing so hard she has to lean on you.* \"He said it! 'Kneel, and I will make you my blade.' Word for word, the way you told me. And the sword didn't break. His face —\" *She wipes her eyes.* \"I didn't kill him. You said a war-god is worth more alive and humiliated. Was I right to listen?\"",
+          "*She comes back with ash in her hair and a split lip, laughing so hard she has to lean on you.* \"He said it! 'Kneel, and I will make you my blade.' Word for word, the way you told me. And the sword didn't break. His face —\" *She wipes her eyes.* \"I didn't kill him. You said there's no honour in killing a man Heaven is only borrowing. Was I right to listen?\"",
         innerThought: "The war-god asked me to kneel. I chose who I'd stand beside instead. It's the first choice I've ever made that wasn't a cut.",
         reqAffection: 60,
         reqTrust: 46,
@@ -159,7 +159,7 @@ const duguxue: CompanionStoryPack = {
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*Dugu Xue bounces off Tie Shan's shield for the forty-first time and lands in the courtyard dust beside you, laughing up at the sky.* \"Bet me. Bet me I break it before the snow comes.\" *You bet her a jar of sorghum spirit that she won't. She narrows her eyes.* \"You already know, don't you? Don't tell me. If you tell me I'll have to stab you, and then who would I drink with?\"",
+        "*Tie Shan is on the mountain this week, and Dugu Xue has not let him rest: she bounces off his shield for the forty-first time and lands in the courtyard dust beside you, laughing up at the sky.* \"Bet me. Bet me I break it before the snow comes.\" *You bet her a jar of sorghum spirit that she won't. She narrows her eyes.* \"You already know, don't you? Don't tell me. If you tell me I'll have to stab you, and then who would I drink with?\"",
       innerThought: "He knows how everything ends and he still makes bets with me. Maybe he likes losing to me. Maybe he never loses.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -317,7 +317,7 @@ const yanming: CompanionStoryPack = {
         title: "II. The Dream on the Drafting Table",
         chapterTheme: "duty",
         storyPrompt:
-          "You find her asleep over a drawing of the Ember Halberd, her own hand, perfect to the last fold. She admits the dream. Your Fate Sight shows the halberd's thread — gold, wound tight to Duan Lie — and her own, black. Bring Crimson Wyrm Scales and prove you can hold back an eruption's worth of fire.",
+          "You find her asleep over a drawing of the Ember Halberd, her own hand, perfect to the last fold. She admits the dream. Your Fate Sight shows the halberd's thread — gold, wound tight to the war-god the Script keeps trying to raise in Duan Lie, lucky or not — and her own, black. Bring Crimson Wyrm Scales and prove you can hold back an eruption's worth of fire.",
         completionReply:
           "*She stares at you for a long time after you tell her.* \"So I make the war-god his toy and the mountain eats me. That's the story?\" *Then, slowly, the old grin.* \"You said 'give it a flaw'. A smith always knows where her own flaws are. Nobody else ever does.\"",
         innerThought: "I've been afraid of that dream for three years. He made it sound like a commission.",
@@ -336,9 +336,9 @@ const yanming: CompanionStoryPack = {
         title: "III. Emberthroat Wakes",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script calls in its debt: Emberthroat erupts over Furnace Town and the halberd demands to be born. Vent the volcano with Flame Lilies and cinnabar talisman-seals while she forges in the heart of it — the Ember Halberd, flawless to every eye but hers, with one hairline fold that will fail the day Duan Lie needs it most.",
+          "The Script calls in its debt: Emberthroat erupts over Furnace Town and the halberd demands to be born. Vent the volcano with Flame Lilies and cinnabar talisman-seals while she forges in the heart of it — the Ember Halberd, flawless to every eye but hers, with one hairline fold that will fail the day its war-god needs it most.",
         completionReply:
-          "*She staggers out of the smoke alive, hair singed, laughing and crying at once, and throws both arms around your neck.* \"It's done. He'll get his halberd. And on the worst day of his life it'll bend like tin.\" *She pulls back, suddenly fierce.* \"Is that wicked? Tell me honestly. Because I don't feel wicked. I feel alive.\"",
+          "*She staggers out of the smoke alive, hair singed, laughing and crying at once, and throws both arms around your neck.* \"It's done. Whoever Heaven hands it to gets his halberd. And on the worst day of his life it'll bend like tin.\" *She pulls back, suddenly fierce.* \"Is that wicked? Tell me honestly. Because I don't feel wicked. I feel alive.\"",
         innerThought: "The mountain was supposed to have me. I walked out of it holding his hand.",
         reqAffection: 60,
         reqTrust: 46,
@@ -387,7 +387,7 @@ const yanming: CompanionStoryPack = {
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*Han Feng challenged her to a drinking contest; Han Feng is now asleep under the quench trough.* *Yan Ming pours you a cup of spiced amber ale and props her boots on the anvil.* \"Your turn, Sovereign. Every cup you drink, you tell me one true thing. Every cup you refuse, I get to guess.\" *You refuse the first cup. She guesses something alarmingly close to the truth, and laughs at your face for a full minute.*",
+        "*Han Feng, on the mountain this week, challenged her to a drinking contest; Han Feng is now asleep under the quench trough.* *Yan Ming pours you a cup of spiced amber ale and props her boots on the anvil.* \"Your turn, Sovereign. Every cup you drink, you tell me one true thing. Every cup you refuse, I get to guess.\" *You refuse the first cup. She guesses something alarmingly close to the truth, and laughs at your face for a full minute.*",
       innerThought: "He keeps his secrets the way I keep my coals — banked, not out. I could warm my hands on that.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -451,7 +451,7 @@ const yanming: CompanionStoryPack = {
     },
   ],
   idleThoughts: [
-    "That Duan Lie boy is going to bend his shiny halberd one day and never know why. I sleep like a baby.",
+    "Somewhere there's a war-god's halberd that's going to bend like tin one day, and nobody will know why. I sleep like a baby.",
     "The Sovereign's swordwork is elegant. His hammer work is a crime. I'm keeping him anyway.",
     "Twelfth bell's cooling. Don't look at it. Don't jinx it.",
     "Qing Mo wrote that I 'converse primarily in volume'. ...Fair.",
@@ -473,7 +473,7 @@ const tieshan: CompanionStoryPack = {
   sectRole: "Shield General",
   bio: "He held a volcanic breach alone for three days so a forge town could run. Heaven has already written the day he dies shielding the war-god. He has other plans.",
   backstory:
-    "Tie Shan was shield-captain of Yan Feiyan's legion during the starving siege of Grey Ford, where the throne they served forgot to send rations and two thirds of his men died holding a wall nobody came to relieve. He walked away from soldiering and took a little forge town in the Ashen Wastes as his charge, and when a beast tide came out of the Emberthroat breach he held it for three days so every family could leave. Duan Lie, then an orphan in that town, calls him Uncle Shan. In the Script, Uncle Shan dies at Ashfall Pass taking the arrow meant for the war-god, and his death is the spark that wakes Duan Lie's divine blood. Your Fate Sight shows his thread knotted to the boy's like a rope tied to an anchor. When you tell him plainly — 'Heaven needs you to die for him; I would prefer you lived' — he takes a long time to answer, and what he finally says is: 'Then who holds the wall?'",
+    "Twenty years ago Tie Shan was shield-captain of the Northern Iron Legion during the starving siege of Grey Ford, where the throne they served forgot to send rations and two thirds of his men died holding a wall nobody came to relieve; a young officer called Yan Feiyan split the last ration with him. Ten years later he held the Iron Gate's breach at Marshal Yan Feiyan's side for nineteen more hungry days. Then he walked away from soldiering and took a little forge town in the Ashen Wastes as his charge, and when a beast tide came out of the Emberthroat breach he held it for three days so every family could leave. Duan Lie, then an orphan in that town, calls him Uncle Shan. In the Script, Uncle Shan dies at Ashfall Pass taking the arrow meant for the war-god, and his death is the spark that wakes Duan Lie's divine blood. Your Fate Sight shows his thread knotted to the boy's like a rope tied to an anchor. When you tell him plainly — 'Heaven needs you to die for him; I would prefer you lived' — he takes a long time to answer, and what he finally says is: 'Then who holds the wall?'",
   personalityTags: ["Patient as Bedrock", "Dry Camp Humour", "Will Not Leave a Man Behind"],
   favoriteThings: ["A pot of stew that feeds twenty", "Walls built by people who meant it", "Quiet watches before dawn"],
   petPeeves: ["Rations that don't come", "Commanders who send others to die first", "Shoddy rivets"],
@@ -498,7 +498,7 @@ const tieshan: CompanionStoryPack = {
       dialogueLine:
         "Stepping up beside his shield with your hands folded in your sleeves: \"Left side is yours, Captain. I'll take the right. The big one comes at the third bell.\"",
       replyLine:
-        "*The big one comes at the third bell. When it's over he looks at you, then at the sky, then back at you.* \"Twenty years since a commander stood on the wall with me instead of behind it.\" *He knocks twice on your shoulder.* \"Solid.\"",
+        "*The big one comes at the third bell. When it's over he looks at you, then at the sky, then back at you.* \"Ten years since a commander stood on the wall with me instead of behind it.\" *He knocks twice on your shoulder.* \"Solid.\"",
       innerThought: "He knew when it would come. Didn't brag about it. Just stood there.",
     },
     {
@@ -542,9 +542,9 @@ const tieshan: CompanionStoryPack = {
         title: "II. Uncle Shan",
         chapterTheme: "duty",
         storyPrompt:
-          "A letter arrives from Duan Lie: the war-god is marching on Ashfall Pass and wants his Uncle Shan beside him. Tie Shan shows it to you without a word. Prove you can guard the pass's flank yourself, so he has a choice that isn't dying.",
+          "A second letter arrives from Duan Lie, and this one has a date. Plain of banners or no plain of banners, the Script still has the boy marching on Ashfall Pass at the new moon, and he still wants his Uncle Shan beside him. Tie Shan lays it on top of the first without a word. Prove you can guard the pass's flank yourself, so he has a choice that isn't dying.",
         completionReply:
-          "*He folds the letter very small.* \"The boy used to steal bread from my kitchen. I let him.\" *A long silence.* \"You say Heaven wants my death to wake him up. What kind of god needs a dead uncle to get out of bed?\" *He knocks twice on the table.* \"I'll go to the pass. I'll stand with your people, not his.\"",
+          "*He folds the letter very small.* \"The boy used to steal bread from my kitchen. I let him.\" *A long silence.* \"Heaven wants an old cook dead so a boy can feel something. Lazy. Even for Heaven.\" *He knocks twice on the table.* \"I'll go to the pass. I'll stand with your people, not his.\"",
         innerThought: "I'd have died for that boy without a thought. Turns out thinking about it changes things.",
         reqAffection: 45,
         reqTrust: 32,
@@ -561,7 +561,7 @@ const tieshan: CompanionStoryPack = {
         title: "III. The Arrow at Ashfall",
         chapterTheme: "crisis",
         storyPrompt:
-          "At Ashfall Pass the Script fires its arrow — the one Uncle Shan was meant to catch with his heart. Tie Shan catches it on a shield of starsteel and Crimson Wyrm scale you had forged for exactly this moment, and Duan Lie's awakening comes late, small and humiliating.",
+          "At Ashfall Pass the Script fires its arrow, on borrowed luck if it must — the one Uncle Shan was meant to catch with his heart. Tie Shan catches it on a shield of starsteel and Crimson Wyrm scale you had forged for exactly this moment, and Duan Lie's awakening comes late, small and humiliating.",
         completionReply:
           "*He comes back with the arrow still stuck in his shield and sets it on your table like a trophy.* \"Boy didn't wake up. Just stood there waiting for me to die. Took him a while to notice I wasn't going to.\" *He rubs his face.* \"Strange, being alive on a day I was supposed to be a story.\"",
         innerThought: "Heaven aimed for my heart. Little brother had already moved the shield.",
@@ -625,7 +625,7 @@ const tieshan: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*On her forty-second attempt Dugu Xue cracks his shield clean through. The courtyard goes silent.* *Tie Shan examines the crack, then looks at you.* \"You knew.\" *You admit you bet her a jar it wouldn't happen before snowfall, and it's the first day of snow.* *He laughs so hard he has to sit down on the broken shield, and Dugu Xue demands her jar from both of you.*",
+        "*On her forty-second attempt (she is on the mountain this week, and has been at it since dawn) Dugu Xue cracks his shield clean through. The courtyard goes silent.* *Tie Shan examines the crack, then looks at you.* \"You knew.\" *You admit you bet her a jar it wouldn't happen before snowfall, and it's the first day of snow.* *He laughs so hard he has to sit down on the broken shield, and Dugu Xue demands her jar from both of you.*",
       innerThought: "Little brother loses bets on purpose to make people happy. Saw it plain as day.",
       deltas: { affection: 3, trust: 2, awe: 1 },
     },
@@ -668,8 +668,8 @@ const tieshan: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*After the siege at the gate, a night where nothing attacks. Tie Shan sits the dawn watch with you anyway, out of habit, carving a wooden goat for one of the Redcinder children.* \"Used to hate quiet watches. Quiet meant waiting for the worst.\" *He blows the shavings off the goat.* \"Now it just means everyone's asleep and safe and fed.\" *He hands you the knife and a second block of wood.* \"Make the kid a Sect Master. Make him thinner than you.\"",
-      innerThought: "Fifty years old and I've finally learned what a wall is for.",
+        "*After the siege at the gate, a night where nothing attacks. Somewhere past the second bell, sitting the watch beside you with his shield across his knees, Tie Shan falls asleep.* *He has never once slept on a wall. You take the shield off his knees, very gently, and stand the rest of the watch with it.* *At dawn he wakes with a start, sees the sun, sees his shield on your arm, and goes grey.* \"Slept on watch.\" *Hoarse.* \"Fifty years. Never once. Court-martial me.\" *You tell him nothing came. Nothing was ever going to come. Everyone behind the wall is asleep and fed.* *He stares at you, then at the quiet terraces, and starts to laugh, softly, so as not to wake the children.*",
+      innerThought: "Slept on the wall. Woke up with my brother holding my shield, and the wall still standing. That's what it was for. Took me fifty years.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
   ],
@@ -743,7 +743,7 @@ const fengling: CompanionStoryPack = {
         title: "II. The Kneeling at Ashfall",
         chapterTheme: "duty",
         storyPrompt:
-          "Duan Lie challenges her to single combat at Ashfall Pass, as written. You tell her the exact moment the war-god's blood will flare. She lets it flare — and at that very moment her twelfth banner, hidden in the ash, falls on his flank. Prove you can hold the pass with her.",
+          "The Script is not finished with Duan Lie. Before the plain of banners or after it, Heaven re-inks the war-god for one more scene and he challenges her to single combat at Ashfall Pass, as written. You tell her the exact moment the war-god's blood will flare. She lets it flare — and at that very moment her twelfth banner, hidden in the ash, falls on his flank. Prove you can hold the pass with her.",
         completionReply:
           "*Duan Lie lies in the ash with her boot on his halberd, the Script's 'destined kneeling' turned exactly upside down.* \"He said, 'Kneel, and be my queen.'\" *She roars with laughter.* \"I told him I'm already promised to a better liar.\" *She looks at you over the battlefield, eyes bright.* \"I'm not, by the way. Yet. Don't get ideas. Get ideas later.\"",
         innerThought: "Heaven wrote me on my knees. I've never stood taller than I did in that ash.",
@@ -762,7 +762,7 @@ const fengling: CompanionStoryPack = {
         title: "III. Mutiny in Gold",
         chapterTheme: "crisis",
         storyPrompt:
-          "Three of her twelve banner captains turn on her, paid in Upper Tribunal gold by Cardinal Yin, who would rather the Wastes kneel to his war-god than to you. Fund her loyal legions and break the Tribunal's coin with your own — then let her decide what happens to the traitors.",
+          "Three of her twelve banner captains turn on her, paid in Upper Tribunal gold by Cardinal Yin, who would rather the Wastes kneel to anyone but you. Fund her loyal legions and break the Tribunal's coin with your own — then let her decide what happens to the traitors.",
         completionReply:
           "*She has the three captains' names cut out of the banner roll, but she doesn't kill them; she sends them home to their widows-to-be with their pay.* \"Dead men are cheap. Living men who know I spared them — those I can use.\" *She smirks at you.* \"I learned that from watching you. Don't look so pleased.\"",
         innerThought: "He'd have let me kill them. He'd have let me do anything. That's why I didn't.",
@@ -805,15 +805,15 @@ const fengling: CompanionStoryPack = {
     {
       id: "fengling_m1",
       stageNum: 1,
-      title: "Arm-Wrestle for the Wine",
-      subtitle: "War tribute is collected",
+      title: "Day One of the Siege",
+      subtitle: "She courts the way she besieges",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She slams her elbow onto the map table hard enough to scatter the army markers.* \"Loser pours.\" *She cheats immediately — a knee under the table, a sudden lunge — and you let her win by exactly the margin that makes it obvious you let her.* *She glares.* \"Insolent. War tribute.\" *She grabs your collar and kisses your cheek, loud as a drumbeat, while her officers studiously inspect the ceiling.*",
-      innerThought: "He let me win and made sure I knew it. Infuriating. Do it again tomorrow.",
+        "*At dawn, war drums roll outside your guest tent. Not an attack: a herald in Feng Ling's colours unrolls a scroll and reads, at parade-ground volume, a list of your military virtues that she has very obviously dictated herself.* \"Item: pretty. Item: lies beautifully. Item: sat down in Our tent without being asked twice.\" *Half the camp is out of its bedrolls to listen.* *Feng Ling leans on the herald's banner pole with a wineskin, grinning up at you.* \"Courting by custom is a waste of a good spring. When a banner-lord wants something, she besieges it.\" *She tosses you the skin.* \"Day one. Surrender whenever you like. We're patient.\"",
+      innerThought: "Sieges take patience. I have twelve banners of patience. He laughed at item two. Day one went well.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -833,15 +833,15 @@ const fengling: CompanionStoryPack = {
     {
       id: "fengling_m3",
       stageNum: 3,
-      title: "Letters to Frostveil",
-      subtitle: "A war-queen who can't spell",
+      title: "The First Page",
+      subtitle: "A war-queen who can't spell keeps a ledger anyway",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*You find her scowling over a half-written letter to Leng Shuang, ink on her nose.* \"I need a word for 'frozen-hearted ice-hag' that sounds dignified.\" *You offer three. She makes you write them, then makes you teach her to write them, her hand under yours on the brush.* *Halfway through she stops pretending it's about the letter, leans back against you, and says quietly,* \"Nobody ever taught me anything without wanting something.\"",
-      innerThought: "He wants something. He wants me to want it too. That's different.",
+        "*Long after midnight she is still at the map table with the widows' ledger open at its very first page. The ink there is brown with age and the characters are a child's, huge and lopsided.* \"Seventeen,\" *she says, without looking up.* \"The night I took the first banner. Eleven of mine died taking it, and I couldn't write a single one of them.\" *She touches the first line.* \"Made the quartermaster spell them out stroke by stroke, and copied them till dawn.\" *A short laugh.* \"Got the first one wrong. Sun. Wrote it with the wrong heart. Eighteen years and I never fixed it.\" *You don't offer to. You sit down beside her, and she leans into your shoulder and reads you all eleven, every one in the wrong shape, exactly as she wrote them.*",
+      innerThought: "He didn't correct it. Everyone wants to correct it. Some things you keep wrong because that's how you loved them.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
     {
@@ -903,7 +903,7 @@ const meiying: CompanionStoryPack = {
   sectRole: "Phantom Enchantress",
   bio: "A nine-hundred-year-old fox who wears nine tails and owns one. She has fooled emperors, saints and Empress Ye Mo. She cannot fool you, and it's driving her wonderfully mad.",
   backstory:
-    "Mei Ying is the last of the Nine-Tails Illusion Clan, a fox who learned human faces before human speech and has spent nine centuries at the Velvet Abyss court as Empress Ye Mo's favourite courtier, rival and occasional thief. Two hundred years ago hunters burned her clan's warren and eight of her nine tails were torn away; the eight she wears now are illusions so perfect even she forgets. In the Script she is Ye Xuan's 'fox heroine': demon-blooded and brave, he rescues her from hunters, she falls for her saviour and betrays Ye Mo's court to his coup. Your Fate Sight shows the hunters' threads tied to Cardinal Yin — the 'rescue' is staged, the same way the warren fire was. She meets you expecting another mark and finds a man who sees through every illusion she casts at him, every time, without even trying. Nine hundred years of being looked at; she has never once been seen. She hates it. She keeps coming back.",
+    "Mei Ying is the last of the Nine-Tails Illusion Clan, a fox who learned human faces before human speech and has spent the last four centuries at the Velvet Abyss court as Empress Ye Mo's favourite courtier, rival and occasional thief. Two hundred years ago hunters burned her clan's warren and eight of her nine tails were torn away; the eight she wears now are illusions so perfect even she forgets. In the Script she is Ye Xuan's 'fox heroine': demon-blooded and brave, he rescues her from hunters, she falls for her saviour and betrays Ye Mo's court to his coup. Your Fate Sight shows the hunters' threads tied to Cardinal Yin — the 'rescue' is staged, the same way the warren fire was. She meets you expecting another mark and finds a man who sees through every illusion she casts at him, every time, without even trying. Nine hundred years of being looked at; she has never once been seen. She hates it. She keeps coming back.",
   personalityTags: ["Theatrical Liar", "Possessive Kit", "Lonelier Than She Plays"],
   favoriteThings: ["Fox-fire lanterns at midnight", "Stealing earrings from empresses", "Being caught (only by him)"],
   petPeeves: ["Prim saints who lecture", "Being ignored for even one cup of tea", "Anyone touching her one real tail"],
@@ -912,7 +912,7 @@ const meiying: CompanionStoryPack = {
   likes: ["chilian", "waner", "shuyao", "yanluo"],
   dislikes: ["qingxue", "shenyi", "duguxue"],
   relations: [
-    { id: "yemo", kind: "rival", note: "Served Ye Mo's court for three centuries; has stolen her lovers, her earrings and once, for an afternoon, her throne." },
+    { id: "yemo", kind: "rival", note: "Served Ye Mo's court for four centuries; has stolen her lovers, her earrings and once, for an afternoon, her throne." },
     { id: "shuyao", kind: "lover", note: "Teases the ghost without mercy. Keeps a fox-fire lantern lit at Shu Yao's door every night and denies it." },
     { id: "waner", kind: "friend", note: "Recognised a fellow mask-wearer at once. They trade gossip the way other people trade poisons." },
     { id: "duguxue", kind: "rival", note: "Dugu Xue cuts through illusions with a straight sword and no manners. Mei Ying finds this personally offensive." },
@@ -978,7 +978,7 @@ const meiying: CompanionStoryPack = {
         title: "II. The Rescue That Was Written",
         chapterTheme: "duty",
         storyPrompt:
-          "Hunters surround Mei Ying on the Abyss road and Ye Xuan arrives, heroically, right on cue. You were already there: you show her the hunters' threads running back to Cardinal Yin's sleeve. Prove your strength, and let her decide what to do with a hero who paid for his own heroics.",
+          "Hunters surround Mei Ying on the Abyss road and Ye Xuan arrives, heroically, right on cue: the oldest page the Script wrote for him, and one Heaven means to play whatever the eclipse makes, or has made, of him. You were already there: you show her the hunters' threads running back to Cardinal Yin's purse. Prove your strength, and let her decide what to do with a hero who paid for his own heroics.",
         completionReply:
           "*Ye Xuan is still kneeling in the road, proposing undying love to a mirror she conjured, while the hunters run for their lives.* *Mei Ying watches with her chin on your shoulder.* \"He's quite sincere, isn't he. It's almost sweet.\" *Her voice turns cold as the Abyss.* \"Cardinal Yin burned my warren to make me grateful. Darling liar — who burned it the first time?\"",
         innerThought: "A staged rescue. All this time I thought I was the only liar in the story.",
@@ -1075,7 +1075,7 @@ const meiying: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*At the second bell you catch her outside Shu Yao's door, relighting a fox-fire lantern with tender care.* *She freezes.* \"It's a trap. For... ghosts. Hostile ones.\" *You say nothing. She deflates and sits on the step, pulling your sleeve until you sit too.* \"She's been cold for four hundred years. I'm not a monster.\" *She rests her head on your shoulder.* \"Don't tell her. And don't you dare be jealous — there's quite enough of me for two.\"",
+        "*For a week your corridor has smelled faintly of plum blossom. Tonight, at the second bell, you catch the reason: Mei Ying on your threshold, weaving fox-fire into the lintel with tender care, so that anything the Script sends looking for you will find an empty passage and a closed door.* *She freezes.* \"It's for the draught.\" *You say nothing. She deflates and sits on your step, pulling your sleeve until you sit too.* \"Everyone I ever loved was found, in the end, by someone with a torch.\" *Plain voice, no purr at all.* \"I am not letting anyone find you.\" *She rests her head on your shoulder.* \"Don't tell anyone. A fox guarding a door like a dog. I'd never live it down.\"",
       innerThought: "I've told him my most dangerous secret and it wasn't the tail.",
       deltas: { affection: 3, trust: 4, jealousy: -3 },
     },
@@ -1208,7 +1208,7 @@ const shuyao: CompanionStoryPack = {
         title: "II. Ye Xuan's Wedding",
         chapterTheme: "duty",
         storyPrompt:
-          "Ye Xuan arrives at the Abyss's ghost altar with red silk and a speech, ready to complete her broken rite and 'free' her — as written. You tell her the exact words he will say. Prove your strength to keep Cardinal Yin's men from forcing the ceremony, and let her answer him herself.",
+          "Ye Xuan arrives at the Abyss's ghost altar with red silk and a speech, ready to complete her broken rite and 'free' her — as written, and the Script means to stage it on either side of the eclipse, whatever the eclipse leaves of him. You tell her the exact words he will say. Prove your strength to keep the Cardinal's hired men from forcing the ceremony, and let her answer him herself.",
         completionReply:
           "*She lets him finish the speech, word for word as you said. Then she blows out her own lantern.* \"Young master, this one was a reward once already. It did not suit her.\" *Every lantern at the altar goes dark at once and Ye Xuan flees down the mountain in the pitch black, tripping over his red silk.* *Later, very quietly, she tells you,* \"That was the first wedding I ever enjoyed.\"",
         innerThought: "I said no. Four hundred years too late for the first one, but just in time for this.",
@@ -1298,15 +1298,15 @@ const shuyao: CompanionStoryPack = {
     {
       id: "shuyao_m3",
       stageNum: 3,
-      title: "The Locked Room",
-      subtitle: "Four hundred years of lanterns",
+      title: "Something to Hold",
+      subtitle: "Four hundred years of a letter, and then empty hands",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*She unlocks a door you didn't know existed. Inside: hundreds of burnt-out fox-fire lanterns, each tagged in tiny archaic script with a date.* \"Every one Mei Ying ever left at my door.\" *She touches one gently.* \"I could not throw them away. I could not tell her I kept them.\" *She looks at you, very worried.* \"Is it wrong, to hold two people in a heart that stopped beating four hundred years ago?\" *You tell her a heart that kept this room was never stopped at all.*",
-      innerThought: "He didn't flinch. He wasn't even jealous. He looked as if he'd known all along.",
+        "*Three nights after the groom's copy crumbled, the bell by your door rings once, very softly.* \"Forgive this one.\" *Shu Yao holds up her hands as if they were evidence against her.* \"Four hundred years they were waiting to give someone a letter. Now it is given, and they do not know what they are for.\" *She has tried, she says, holding a lantern frame, a brush, a cup of tea she could not drink. Nothing fits.* *You hold out your hand. She looks at it for a long time, then lays her cold fingers in your palm, carefully, the way she once held paper.* \"...Oh,\" *she says.* \"This one remembers this shape.\" *She does not let go until the lanterns burn down, and when they do, she does not relight them.*",
+      innerThought: "Not a letter. A hand. It is warmer than paper, and it holds back.",
       deltas: { affection: 3, trust: 4, jealousy: -3 },
     },
     {
@@ -1354,8 +1354,8 @@ const shuyao: CompanionStoryPack = {
 
 const yanluo: CompanionStoryPack = {
   id: "yanluo",
-  age: 300,
-  ageText: "Looks 40 · 300 years",
+  age: 330,
+  ageText: "Looks 40 · 330 years",
   maturity: "ancient",
   nature: "wicked",
   chapter: 8,
@@ -1363,7 +1363,7 @@ const yanluo: CompanionStoryPack = {
   sectRole: "Abyssal Executioner",
   bio: "Two hundred years as the Velvet Abyss's executioner, and a ledger of every head he has taken. Heaven wrote him as the lackey Ye Xuan beheads to prove he's a hero. He'd like to discuss that.",
   backstory:
-    "Three centuries ago Yan Luo was a magistrate's headsman in the Nine Provinces, proud of one rule: never an innocent neck. Then he executed a man the whole province swore was a demonic cultivator, and watched a Son of Destiny pick up the dead man's fortune from the scaffold dust and walk off smiling. The man had been framed so a hero could inherit his treasure. Yan Luo threw his badge into a river, walked into the Velvet Abyss, and offered Empress Ye Mo his blade on one condition — that he judge every sentence himself. He has kept that ledger for two hundred years. Cardinal Yin offers him gold to stand aside during the coup; in the Script, Yan Luo takes it, and Ye Xuan beheads him on the palace steps as the coup's first triumphant flourish. Your Fate Sight shows the thread around his neck already pulled tight. When you tell him, he laughs — the first time anyone in the Abyss has heard it — and asks who, exactly, gets to write a headsman's ending.",
+    "Three centuries ago Yan Luo was a magistrate's headsman in the Nine Provinces, proud of one rule: never an innocent neck. Then he executed a man the whole province swore was a demonic cultivator, and watched a Son of Destiny pick up the dead man's fortune from the scaffold dust and walk off smiling. The man had been framed so a hero could inherit his treasure. Yan Luo threw his badge into a river and walked the roads for a century, and at last came down into the Velvet Abyss and offered Empress Ye Mo his blade on one condition — that he judge every sentence himself. He has kept that ledger for two hundred years. Cardinal Yin offers him gold to stand aside during the coup; in the Script, Yan Luo takes it, and Ye Xuan beheads him on the palace steps as the coup's first triumphant flourish. Your Fate Sight shows the thread around his neck already pulled tight. When you tell him, he laughs — the first time anyone in the Abyss has heard it — and asks who, exactly, gets to write a headsman's ending.",
   personalityTags: ["Judges Every Sentence", "Gallows Wit", "Loyal to a Rule, Not a Throne"],
   favoriteThings: ["A clean ledger", "Abyssal blood-wine, one cup only", "Watching hypocrites realise they've been caught"],
   petPeeves: ["Sanctimonious speeches", "Framed men", "Being called 'just a blade'"],
@@ -1493,15 +1493,15 @@ const yanluo: CompanionStoryPack = {
     {
       id: "yanluo_m1",
       stageNum: 1,
-      title: "Three Hundred Strokes",
-      subtitle: "A nightly ritual, interrupted",
+      title: "The Dare",
+      subtitle: "Hilt, not blade",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "\"...Two hundred and eighty-one. Two hundred and eighty-two.\" *You sit on the step beside him and ask how he's finding the sect.* *He stops. Looks at you.* \"One.\" *He starts again from the beginning. You wait. At three hundred he sheathes the blade and pours two cups of blood-wine.* \"The sect is loud, the food is good, and Tie Shan watches me like I'm about to eat a child. I am content.\"",
-      innerThought: "He waited three hundred strokes to hear the answer. Most men don't wait three.",
+        "*Three outer-court children have dared each other to touch the headsman's sword. The smallest creeps up the steps while Yan Luo sharpens it.* *He does not look up.* \"Hilt, not blade. Procedure.\" *She touches the hilt, shrieks, and flees.* *The next morning there are seven of them. By the end of the week he is teaching them to sharpen the Spirit Kitchen's knives at the correct angle, gravely, by the numbers, and you find him on the step with his ledger open at a new page: 'Disciples instructed: seven. Fingers lost: none.'* \"The sect is loud,\" he tells you, \"the food is good, and I appear to have students. I am content.\"",
+      innerThought: "Three hundred years they ran from my steps. Seven came back. I counted twice.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1544,22 +1544,22 @@ const yanluo: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Blood Marshal",
       sceneText:
-        "*Before the war drums you place the obsidian marshal's cloak on Yan Luo's shoulders, and a hush goes through the sect; half of them are afraid of him.* *He lets them be.* \"I've carried out sentences. I've never handed them down.\" *He turns to the assembled disciples.* \"New rule. Anyone who executes an innocent under this banner answers to me. Anyone who harms one of ours answers to me first.\" *He glances at you.* \"Is that acceptable, Sect Master?\" *It is.*",
+        "*Before the war drums you place the Blood Marshal's cloak, black lined with headsman's red, on Yan Luo's shoulders, and a hush goes through the sect; half of them are afraid of him.* *He lets them be.* \"I've carried out sentences. I've never handed them down.\" *He turns to the assembled disciples.* \"New rule. Anyone who executes an innocent under this banner answers to me. Anyone who harms one of ours answers to me first.\" *He glances at you.* \"Is that acceptable, Sect Master?\" *It is.*",
       innerThought: "A headsman with a legion. Heaven should have kept me on the steps.",
       deltas: { affection: 3, trust: 3, awe: 4, corruption: 3, demon: 2 },
     },
     {
       id: "yanluo_m5",
       stageNum: 5,
-      title: "Charges Read at the Edge of the Sky",
-      subtitle: "Procedure matters",
+      title: "Counsel for the Defence",
+      subtitle: "Procedure requires one",
       kind: "fun",
       reqAffection: 92,
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*One clear night, Yan Luo finds you on Cloudpeak's highest cliff and sits down without asking, ledger on his knees.* \"I've drafted the charges against whoever writes the Script. Four thousand, two hundred and six counts.\" *He hands you the list.* \"Check my figures. I'd hate to be imprecise in front of Heaven.\" *You check. You find one error. He is delighted; he hasn't been corrected in three hundred years.*",
-      innerThought: "I have a brother who checks my sums. The Abyss would never believe it.",
+        "*The charges are checked and bound. One clear night on the high cliff Yan Luo hands you the first page and folds his hands.* \"Procedure requires a defence, brother. Heaven has never had one. I would hate to convict it unheard.\" *So you argue for Heaven: precedent, necessity, the great many heroes who were also very nice to their mothers.* *He listens with perfect gravity, makes notes, and on the ninth point laughs so hard he has to put the ledger down.* \"Overruled,\" *he manages.* \"All of it. But beautifully argued.\" *He writes at the foot of the page: 'Defended, by the accused's best enemy. Verdict unchanged.'*",
+      innerThought: "My brother defended Heaven to its face, for my sake, and lost on purpose. The court rose in excellent spirits.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
   ],
@@ -1614,10 +1614,10 @@ const yemo: CompanionStoryPack = {
         title: "I. An Audience Worth Her Time",
         chapterTheme: "arrival",
         storyPrompt:
-          "Ye Mo does not grant second audiences to the boring. Bring a tribute that is not gold — Moonlight Pearls and Spirit Ink, enough to rewrite her court's spy ciphers — and spend a night at her chessboard, where she intends to learn exactly how dangerous you are.",
+          "Ye Mo does not grant second audiences to the boring. Cardinal Yin read her court's spy ciphers for nineteen years; bring a tribute that is not gold, Moonlight Pearls and Spirit Ink, and spend a night writing new ones with her at the table where the undecided game still stands.",
         completionReply:
-          "*Three games. She wins the first, you win the second, the third she knocks off the board with one gilded nail before either of you can finish.* \"No. We'll leave that one undecided. It's been nine hundred years since I had an undecided game.\" *She marks something on a small ivory tablet.* \"One.\"",
-        innerThought: "He lost the first on purpose and made sure I'd notice. Then he won the second honestly. Delicious.",
+          "*You build the new cipher together until the lamps gutter: every spy's name, every key the Cardinal ever stole, rewritten in a hand only two people can read.* *She hides the master key in the one move neither of you made in the third game.* \"There. The only copy of my secrets is a game nobody won.\" *She marks something on a small ivory tablet.* \"One.\"",
+        innerThought: "He could have kept a copy. He watched me hide the key and looked at the ceiling instead. Delicious.",
         reqAffection: 30,
         reqTrust: 22,
         reqStones: 480,
@@ -1633,9 +1633,9 @@ const yemo: CompanionStoryPack = {
         title: "II. The Cardinal's Letters",
         chapterTheme: "duty",
         storyPrompt:
-          "Your Shadow Hall intercepts Cardinal Yin's letters to Ye Xuan: the date of the coup, the names of the bought ministers, and the Tribunal's promise of her court as the hero's reward. Ye Mo reads them over wine. Prove your power to her ministers, because she has a question: why not simply stop it?",
+          "The eclipse was only the Cardinal's first page. Your Shadow Hall decodes the letters he left behind when he fled through the sky: eleven ministers who knelt to the Empress at dawn are still in his pay, and the Tribunal has promised them her court if they finish the job, with a new boy on the throne, any boy, in the name of a bloodline Heaven no longer has. Ye Mo reads them over wine. Prove your power to her ministers, because she has a question: why not simply have all eleven strangled?",
         completionReply:
-          "*She sets the letters in the brazier, one by one.* \"You want me to let it happen.\" *Not a question.* \"Let the boy sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.\" *Her smile is slow and wicked.* \"You are proposing that I lose on purpose. No one has had the nerve in twelve hundred years.\"",
+          "*She sets the letters in the brazier, one by one.* \"You want me to let it happen.\" *Not a question.* \"Let their puppet sit on my throne for one night. Let every traitor stand up and be counted. Then take it all back in the morning while the Tribunal watches.\" *Her smile is slow and wicked.* \"You are proposing that I lose on purpose. No one has had the nerve in twelve hundred years.\"",
         innerThought: "I thought I was tired of ruling. I was only tired of being predictable.",
         reqAffection: 45,
         reqTrust: 32,
@@ -1653,9 +1653,9 @@ const yemo: CompanionStoryPack = {
         title: "III. Coup Night",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coup comes exactly as written: Ye Xuan on the obsidian throne, Cardinal Yin's men in the halls, Ye Mo in silver chains. Except the chains are hers, the guards are Yan Luo's, and the throne is wired with a void-crystal array. Supply the array and the strength to turn the night inside out at dawn.",
+          "The second coup comes exactly as the letters promised: a minister's nephew on the obsidian throne with a drop of forged demon blood in his veins and, to your Fate Sight, a thread already turning gold, because Heaven, short of a hero, has started writing itself a spare. The eleven ministers' men are in the halls; Ye Mo is in silver chains. Except the chains are hers, the guards are Yan Luo's, and the throne is wired with a void-crystal array. Supply the array and the strength to turn the night inside out at dawn.",
         completionReply:
-          "*At sunrise Ye Xuan wakes on the throne to find every bought minister kneeling before Ye Mo — who is sitting at his feet, unchained, drinking tea.* \"Comfortable?\" she asks him sweetly. \"It's a terrible chair. I've always said so.\" *She lets the boy walk out alive, to the horror of the court.* *Later, to you:* \"Letting him live was your idea, I assume. He'll grow. And then you'll harvest him.\" *She laughs, delighted.* \"You're worse than I am.\"",
+          "*At sunrise the nephew wakes on the throne to find all eleven ministers kneeling before Ye Mo, who is sitting at his feet, unchained, drinking tea. His thread has gone grey again in the night.* \"Comfortable?\" she asks him sweetly. \"It's a terrible chair. I've always said so.\" *She lets him walk out alive, to the horror of the court, and keeps every minister at his desk.* *Later, to you:* \"Mercy was your idea, I assume. Eleven men who owe me their necks are worth more than eleven heads on the gate.\" *She laughs, delighted.* \"You're worse than I am.\"",
         innerThought: "Twelve hundred years and the best night of my reign was the one where I lost my throne.",
         reqAffection: 60,
         reqTrust: 46,
@@ -1673,9 +1673,9 @@ const yemo: CompanionStoryPack = {
         title: "IV. The Cardinal's Head",
         chapterTheme: "covenant",
         storyPrompt:
-          "Cardinal Yin has fled to the Upper Tribunal, under Patriarch Cang's protection. Ye Mo leaves her throne to her court for a season — the first time in twelve centuries — and asks to walk beside you into the Citadel to collect what she's owed. Bring Nether Bloodvine and incense for the oath she will swear, and the power to stand before the Patriarch.",
+          "Cardinal Yin fled upward to the Tribunal, and whether he is still hiding in its cloud-halls or already in chains, Ye Mo means to look him in the eye. She leaves her throne to her court for a season, the first time in twelve centuries, and asks to walk beside you up the Citadel stair to collect what she's owed. Bring Nether Bloodvine and incense for the oath she will swear, and the power to stand before the Tribunal.",
         completionReply:
-          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* \"I haven't left the Abyss since I was tribute.\" *She slips her arm through yours.* \"Walk slowly, villain. I want the Patriarch to watch us coming all the way up the stairs.\" *A pause.* \"And I want to remember it. I'm told that's what people do with happy days.\"",
+          "*She stands at the Upper Citadel's gate in travelling silks, no crown, looking up at the clouds with a strange expression.* \"I haven't left the Abyss since I was tribute.\" *She slips her arm through yours.* \"Walk slowly, villain. I want the whole Citadel to watch us coming all the way up the stairs, and the Cardinal most of all.\" *A pause.* \"And I want to remember it. I'm told that's what people do with happy days.\"",
         innerThought: "No throne under me. No chains on me. Only his arm, and a very long staircase.",
         reqAffection: 75,
         reqTrust: 60,
@@ -1771,7 +1771,7 @@ const yemo: CompanionStoryPack = {
     "Three courtiers plotted against me this week. Badly. I'm almost insulted.",
     "The ivory tablet says eleven. He doesn't know what happens at twenty. Neither do I.",
     "The ghost bride said good morning to me. Four hundred years. I nearly dropped my tea.",
-    "Ye Xuan is still alive. The villain says he's 'growing'. Like a leek. I've started calling him that.",
+    "Ye Xuan is still alive and still in my city. The villain calls him a leek. I've started calling him that too. He hates it.",
     "Hua Qing sent a treaty draft. The paper's poisoned. So is mine. Tradition.",
     "Twelve hundred years and I've started looking forward to Tuesdays. Unsettling.",
     "He bows so beautifully. I'm the only one in the room who knows he's counting exits.",
@@ -1882,7 +1882,7 @@ const shenyi: CompanionStoryPack = {
         title: "III. The Coronation Trial",
         chapterTheme: "crisis",
         storyPrompt:
-          "Jiang Wuya's coronation trial before the whole Citadel. The Script's climax: he breaks her sword-heart with a speech about destiny and she falls into his arms. You have already told her the speech, word for word. Bring Qilin Horn and Phoenix Feathers for her sword's new temper, and be in the crowd when he begins.",
+          "Jiang Wuya's coronation trial in the Jade Hall, before the whole Citadel. The Script's climax: he breaks her sword-heart with a speech about destiny and she falls into his arms. You have already told her the speech, word for word. Bring Qilin Horn and Phoenix Feathers for her sword's new temper, and be in the crowd when he begins.",
         completionReply:
           "*Jiang Wuya reaches the line — \"Heaven wrote us together, Shen Yi; even your sword knows it\" — and she finishes it with him, word for word, in perfect unison.* *The Citadel goes deathly silent.* *She lowers her sword to his throat.* \"Heaven wrote it. I am declining to read it aloud.\" *She turns her back on the Saint-Son and walks through the stunned crowd to you.* \"This one has a verdict, Sovereign. Do you want to hear it?\"",
         innerThought: "He said every word you said he would. I've never been so sure of anything as I was walking away.",
@@ -1925,15 +1925,15 @@ const shenyi: CompanionStoryPack = {
     {
       id: "shenyi_m1",
       stageNum: 1,
-      title: "Rules of the Tea Ceremony",
-      subtitle: "A fairy discovers dumplings",
+      title: "Item One",
+      subtitle: "A list of forbidden things, and a witness",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She arrives at the Spirit Kitchen for tea in full ceremonial order and asks which of the forty-two forms the sect observes.* *Tie Shan hands her a dumpling.* *She studies it like a forbidden technique, eats it with immense care, and goes very quiet.* \"...The Pavilion only served cloud-dew and rice gruel.\" *She eats eleven more. You don't comment. Later she asks, gravely, whether there is a rite for requesting seconds.*",
-      innerThought: "Twenty-five years of cloud-dew. Nobody told me dumplings existed. Nobody told me a lot of things.",
+        "*She finds you at the edge of the arena in her white Pavilion robes, every ribbon in perfect order but one: a single red ribbon tied at her left wrist, the colour the Pavilion forbids its saintesses.* \"This one has made a list.\" *She unfolds it: forty-one things the Pavilion forbade, in her flawless hand, each with an empty box beside it.* \"Item one: a colour.\" *She holds up the wrist, very straight, scarlet to the ears.* \"The rites require a witness to any change of vow. You are the nearest person of standing.\" *You witness it gravely, and ask what item two is.* *She folds the list at once.* \"Item two is not suitable to be read aloud in an arena.\" *She leaves at a dignified pace. The ribbon stays on her wrist all day; three disciples ask about it and are told, solemnly, that it is evidence.*",
+      innerThought: "Forty-one boxes. One ticked. He didn't laugh. He asked for the next one, which is much worse.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2001,7 +2001,7 @@ const shenyi: CompanionStoryPack = {
     "Jiang Wuya sent a letter. It begins 'Destiny cannot be refused'. Filed under 'refused'.",
     "Yan Luo's warrant is still in my sleeve. He asked to read it. He corrected the spelling.",
     "The Sovereign is gentle with everyone. With his enemies he is gentle a little too long. I noticed.",
-    "Qingxue says being a saintess is like wearing a crown made of other people's expectations. Yes.",
+    "Su Qingxue says being a saintess is like wearing a crown made of other people's expectations. Yes.",
     "Practised the kiss rite. On a crane. The crane did not consent. I apologised to it.",
     "The farmer's name was Li Dahe. I say it before I draw my sword now.",
   ],
@@ -2107,7 +2107,7 @@ const qingmo: CompanionStoryPack = {
         title: "III. The Correction Order",
         chapterTheme: "crisis",
         storyPrompt:
-          "Patriarch Cang sends Qing Mo a direct order: record the Sect Master of Cloudpeak as a demon who will die at Jiang Wuya's coronation. Her brush lifts by itself. Bring Moonlight Pearls and talisman seals to break the binding on her hand, and stay with her while she decides what to write instead.",
+          "A Correction order reaches Qing Mo in Patriarch Cang's seal, whether or not his hand can still hold a brush: record the Sect Master of Cloudpeak as a demon who dies at the Saint-Son's feet. Her brush lifts by itself. Bring Moonlight Pearls and talisman seals to break the binding on her hand, and stay with her while she decides what to write instead.",
         completionReply:
           "*Her hand fights the brush for an hour. Then she sets it down, picks up a cheap reed pen from your desk — no star-dust, no Tribunal ink — and writes one plain line: 'He is not a demon. I was there.'* *The Annals shudder and accept it.* *She laughs, shaky.* \"Six hundred years and I never once thought to use a different pen.\"",
         innerThought: "Their ink binds the world. Mine, it seems, binds only me. That's enough.",
@@ -2150,15 +2150,15 @@ const qingmo: CompanionStoryPack = {
     {
       id: "qingmo_m1",
       stageNum: 1,
-      title: "A Disputed Footnote",
-      subtitle: "Midnight debate, no quarter",
+      title: "Disputed",
+      subtitle: "The one line the Annals hold about her",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She has written a footnote calling your first Fate Harvest 'opportunistic'. You dispute 'opportunistic'. She cites three sources. You cite a fourth she's never seen.* *By the third bell she's standing on her chair to reach a shelf, robes hitched, arguing with real heat.* \"Strictly speaking —\" *You point out she's said 'strictly speaking' nine times tonight. She stops, looks down at you, and her mouth twitches.* \"Ten. I'm saving one for when I win.\"",
-      innerThought: "Nobody has argued with me properly in two centuries. I'd forgotten it was so much like flirting.",
+        "*At the third bell she sets a single page before you: the Annals' entry on the Chronicler herself, six hundred years long and one line deep. 'Qing Mo, of the hereditary line. No personal history of note.'* \"I wrote that,\" *she says.* \"In my second year. It seemed accurate.\" *She slides a correction slip across the desk, the Tribunal's own form, with a space for the primary source's seal.* \"You dispute every footnote I write about you. It seemed only fair to let you dispute one I wrote about me.\" *You take the brush and write a single word in the margin: 'Disputed.'* *She looks at it for a long time. Her mouth twitches.* \"Strictly speaking, that isn't a correction. It's an opinion.\" *She files it in the Annals anyway, beside the line, and blots it with great care.*",
+      innerThought: "No personal history of note. Disputed. I have never been so pleased to be contradicted.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2178,15 +2178,15 @@ const qingmo: CompanionStoryPack = {
     {
       id: "qingmo_m3",
       stageNum: 3,
-      title: "The Coward's Calligraphy",
-      subtitle: "What she can't forgive",
+      title: "A Debt for a Brush",
+      subtitle: "Proof that someone remembers",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*She's practising her sister's name, over and over, on scrap paper. Every version is flawless and every version she crumples.* \"My hand is too elegant. Yan's was terrible — she wrote like a crab with opinions.\" *Her voice catches.* \"I made her beautiful and false, like everything else.\" *You take the brush and write the name badly, crab-like, on purpose. She stares at it, then laughs and cries at once and leans her whole weight against you, ink smearing on both your sleeves, and doesn't care.*",
-      innerThought: "He ruined good paper to make me laugh. I'm keeping the page.",
+        "*She asks you to walk with her down to the lower terraces, where the Citadel's ink-sellers keep their stalls, and will not say why.* \"Three hundred years,\" *she says on the stair.* \"If what I wrote has taken, someone down here will remember her today. If not, I'm only a woman with a very expensive pen.\" *At the third stall an old ink-seller squints at her and grunts.* \"You're the quiet one. Where's your sister? She still owes me for a brush.\" *Qing Mo pays for the brush, with interest, and thanks him with perfect courtesy. Then she turns into your shoulder in the middle of the market and cries without a sound for a long time; and when she is finished she does not let go of your sleeve all the way home.*",
+      innerThought: "Three hundred years she owed for a brush. Someone remembered her before I said her name. I settled the debt. I'm keeping the receipt.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
     {
@@ -2331,7 +2331,7 @@ const lingxiao: CompanionStoryPack = {
         title: "III. The Escort That Didn't Die",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial. The Script needs Ling Xiao to die shielding Jiang Wuya. He arrives in the Citadel at the head of the Cloud Legions — who have followed him down to Cloudpeak, rank by rank, over a season — and stands not in front of the Saint-Son, but beside Shen Yi. Supply the legions with Qilin Horn and thunder talismans for the day.",
+          "The coronation trial in the Jade Hall. The Script needs Ling Xiao to die shielding Jiang Wuya. He arrives in the Citadel at the head of the Cloud Legions — who have followed him down to Cloudpeak, rank by rank, over a season — and stands not in front of the Saint-Son, but beside Shen Yi. Supply the legions with Qilin Horn and thunder talismans for the day.",
         completionReply:
           "*Jiang Wuya waits for the heroic sacrifice. It doesn't come. The Cloud Legions ground their halberds in perfect unison and turn their backs on the Tribunal.* *Ling Xiao finds you afterwards, helmet under his arm, looking slightly stunned.* \"A hundred and fifty years I gave them orders. Today I asked them a question.\" *He shakes his head.* \"Every one of them chose the same answer.\"",
         innerThought: "I was written to die for a crown. I lived for a question. I like this ending better.",
@@ -2374,15 +2374,15 @@ const lingxiao: CompanionStoryPack = {
     {
       id: "lingxiao_m1",
       stageNum: 1,
-      title: "Again",
-      subtitle: "Forty games of Go",
+      title: "Eleven Reports",
+      subtitle: "The marshal is ordered to rest",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*He loses his fortieth game of Go to you and immediately sweeps the stones back into their bowls.* \"Again.\" *Halfway through the forty-first he says, without looking up,* \"You let me take the corner in the twelfth game.\" *You admit it. He nods.* \"I'd wondered. I wanted to see if you'd lie.\" *He places a stone.* \"Again. And no gifts this time. I'd rather lose honestly a hundred times.\"",
-      innerThought: "He doesn't lie to me even at Go. I've served Patriarchs who lied about the weather.",
+        "*You order the marshal to take a day off. He salutes, and goes.* *An hour later a written report arrives on your desk: 'Hour one of leave. Sat under the plum tree. The tree required nothing of me. Report ends.'* *Hour two: 'Watched the disciples at drill. Did not correct them. This was difficult. Report ends.'* *Hour three: 'Looked at a pond.'* *By evening there are eleven reports. The last reads: 'Requesting clarification. What is a day off for?'* *You find him by the pond and sit down beside him without a word.* *After a long while he says,* \"This. I think it's for this.\" *He doesn't write a report about the twelfth hour.*",
+      innerThought: "Two hundred years of orders and no one ever ordered me to sit still. I didn't write the last hour down. Some things aren't for the record.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2395,8 +2395,8 @@ const lingxiao: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*Tie Shan and Yan Feiyan, in a rare alliance, conspire to get the marshal drunk for the first time in two centuries.* *It takes four jars. Then Ling Xiao stands on the pavilion table and recites the entire Cloud Legions drill manual, from memory, with gestures, while the two old soldiers weep with laughter.* *At the end he bows to you, sways, and announces with enormous dignity,* \"Sect Master. I have discovered I am very happy. Please make a note.\"",
-      innerThought: "I have no memory of the second half. Tie Shan says I was magnificent. I don't believe him. I hope it's true.",
+        "*Two grey sergeants of the Cloud Legions, in a rare alliance with the Spirit Kitchen's cook, conspire to get their marshal drunk for the first time in two centuries.* *It takes four jars. Then Ling Xiao stands on the pavilion table and recites the entire Cloud Legions drill manual, from memory, with gestures, while the two old soldiers weep with laughter.* *At the end he bows to you, sways, and announces with enormous dignity,* \"Sect Master. I have discovered I am very happy. Please make a note.\"",
+      innerThought: "I have no memory of the second half. My sergeants say I was magnificent. I don't believe them. I hope it's true.",
       deltas: { affection: 3, trust: 2, awe: 1 },
     },
     {
@@ -2597,29 +2597,29 @@ const moqing: CompanionStoryPack = {
     {
       id: "moqing_m1",
       stageNum: 1,
-      title: "Blind Go",
-      subtitle: "Everyone cheats",
+      title: "The Drunken Abbot",
+      subtitle: "A constellation, described aloud",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*Mo Qing and Xie Wuyou are playing blind Go on a board with no stones, calling positions aloud, accusing each other of moving pieces that don't exist.* *They ask you to referee.* *You declare that both of them have cheated eleven times and list every instance. A stunned silence.* *Then Mo Qing begins to laugh so hard he has to hold the table, tapping a rapid, delighted rhythm.* \"Seven hundred years and I've finally been caught. Wuyou, we're ruined.\"",
-      innerThought: "He saw every move on a board that isn't there. Of course he did.",
+        "*He brings the newly tuned astrolabe up to the ridge with a pot of the midnight blend, and asks you to describe the sky exactly as it is tonight.* *You do. He corrects you, gently, from seventy years of memory: the Weaver has drifted a finger west, the Ox has lost a star.* *Then you describe a ragged cluster low in the east, and he brightens.* \"The Drunken Abbot! My master taught me that one the night I came to him.\" *You tell him, carefully, that no chart in the Nine Provinces lists a Drunken Abbot.* *A long silence. Then he begins to laugh, tapping a rapid, delighted rhythm on the astrolabe's rim.* \"Seventy years. The old fraud invented a constellation to cheer up a crying boy, and I've been teaching it to oracles ever since.\"",
+      innerThought: "He told me the truth about the Abbot, gently. My master would have liked him. My master would have lied.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
     {
       id: "moqing_m2",
       stageNum: 2,
-      title: "The Girl Who Read the Sky",
-      subtitle: "A teacher's regret",
+      title: "Ask Me in Person",
+      subtitle: "A letter read aloud for a blind man",
       kind: "fun",
       reqAffection: 48,
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*On the ridge he pours tea and speaks of Xing Lan without being asked.* \"She was six when they brought her to me. She read her first star at seven and cried for a week.\" *His tapping slows.* \"I taught Heaven's Daughter to see her own cage. I thought I was giving her truth.\" *You tell him she'd still choose to see. He considers it.* \"...Yes. That's exactly what she'd say. Infuriating girl.\" *He smiles toward the stars, very fondly.*",
-      innerThought: "I've never said that regret aloud. It sounded smaller than it felt.",
+        "*A letter arrives from the Starfall Court, the first in a century he has opened, and he hands it to you because starlight ink cannot be read by touch.* *You read it aloud. It is one line: 'Old man. Are you happy?'* *He laughs, and taps a fast, unsteady rhythm, and dictates his answer: 'It is written.'* *You write something else.* *He asks, mildly, what you wrote.* *You tell him: 'Ask me in person.'* *A very long silence on the ridge.* \"...She'll know the hand isn't mine,\" *he says at last.* \"She'll know exactly whose it is.\" *He folds his hands.* \"Send it.\"",
+      innerThought: "He changed my answer to the truth. I let him. She'll come, and I'll have to say it to her face.",
       deltas: { affection: 3, trust: 3, awe: 1 },
     },
     {
@@ -2632,7 +2632,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*He recites for you what his line passed down, master to pupil, about the founder no one could name: that he poured tea for elders first, that he once spent a whole night carrying an injured outer disciple down the mountain, that he laughed with his whole face.* *He pauses.* \"Is it true?\" *You tell him which parts are and which were improved by ten thousand years of fond disciples.* *He laughs and taps the rhythm of a very old Cloudpeak song.* \"Improved. Of course. We were always terrible at accuracy.\"",
+        "*He recites for you what his line passed down, master to pupil, about the founder no one could name: that he poured tea for elders first, that he once spent a whole night carrying an injured outer disciple down the mountain, that he laughed with his whole face.* *He pauses.* \"Is it true?\" *You tell him which parts are and which were improved by ten thousand years of fond disciples.* *He laughs and taps the rhythm of a very old Cloudpeak song.* \"Improved. Of course. Ten thousand years of fond disciples and not one honest historian among us.\"",
       innerThought: "He remembered the disciple's name. The one he carried down the mountain. Ten thousand years, and he remembered.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
@@ -2647,7 +2647,7 @@ const moqing: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Sworn Brother",
       sceneText:
-        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* \"My line served your memory for ten thousand years. I don't want to serve.\" *He holds out his cup.* \"I'd rather drink with you. As brothers. An old fool and a young master who's older than he is.\" *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* \"Ah,\" he says. \"It approves. I was worried.\"",
+        "*He insists on the oath being sworn at midnight under your star, with tea instead of wine, and a pot of the midnight blend.* \"My line waited on your memory for a hundred generations. I don't want to wait on you.\" *He holds out his cup.* \"I'd rather drink with you. As brothers. An old fool and a young master who's older than he is.\" *You touch cups. Somewhere far above, very faintly, the nameless star seems to brighten.* \"Ah,\" he says. \"It approves. I was worried.\"",
       innerThought: "The last disciple of the lost line, and the first brother of the new one.",
       deltas: { affection: 3, trust: 4, awe: 3 },
     },
@@ -2661,7 +2661,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*The night before the final ascent he takes off his blindfold and spreads a blank star chart across the ridge.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Let's draw one of what might. Badly. With improvements.\" *You draw constellations that don't exist: a dumpling, Tie Shan's shield, Ling Xiao losing at Go. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
+        "*On a clear night on the ridge he takes off his blindfold and spreads a blank star chart across the grass.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Tonight, one of what might. Badly drawn. With improvements.\" *You draw constellations that don't exist: a dumpling, the Spirit Kitchen's crooked chimney, the Drunken Abbot's sober cousin. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
       innerThought: "For the first time in seven hundred years, I don't know how it ends. It's glorious.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },
@@ -2736,7 +2736,7 @@ const huaqing: CompanionStoryPack = {
         title: "II. The Cipher Ledgers",
         chapterTheme: "duty",
         storyPrompt:
-          "Your proof against Patriarch Cang is in the Empress's own stolen cipher ledgers — and they're in Gu Qingcheng's keeping, at Cloudpeak. Bring the two women into one room. Prove your power to the Empress's guard, who would rather arrest the spymaster than listen to her.",
+          "Gu Qingcheng carried the Empress's cipher ledgers out of the Upper Court nine years ago. Whatever the spymaster shows the Jade Hall, the Empress wants every page: read with her own eyes, at her own table, before she decides what she owes. Bring the two women into one room, and prove your power to the Empress's guard, who would still rather arrest the spymaster than listen to her.",
         completionReply:
           "*Gu Qingcheng sets the ledgers on the table, every seal intact.* \"I took them the night the Patriarch's men came for them. I didn't sell them. I hid them. From him.\" *The Empress reads one page, then another. Her face does not change.* \"Nine years I thought you a traitor.\" *She closes the ledger.* \"You were the only one in my court who was loyal.\" *To you, later, very quietly:* \"Do not ever let me be that wrong again.\"",
         innerThought: "Pride is a very expensive habit. I paid nine years for it. I'd like the change back.",
@@ -2755,7 +2755,7 @@ const huaqing: CompanionStoryPack = {
         title: "III. The Crown on the Floor",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
+          "The coronation trial in the Jade Hall, before the duel the Script wrote to end it. Jiang Wuya, glowing with destiny, kneels before the Cloud Throne for the crown the Script promised him. Hua Qing has the ledgers in her sleeve and a choice to make. Bring Phoenix Feathers and thunder wards for what follows, and stand where she can see you.",
         completionReply:
           "*She rises, lifts the crown from her own head — and sets it on the floor between Jiang Wuya and you.* \"Heaven expects me to give this away. Very well. Whoever wants it may pick it up.\" *Jiang Wuya lunges. You don't move.* *The Empress watches the Saint-Son kneeling in the dust clutching a crown no one handed him, then reads the ledgers aloud to the entire Citadel.* *Afterwards she says,* \"You didn't reach for it.\" *You say it looked heavy.* *For the first time in three thousand years the Empress of the Upper Heavens laughs out loud in public.*",
         innerThought: "He let the boy have the crown so the whole Citadel could watch him hold it wrong. I've never wanted to kiss a man more.",
@@ -2798,15 +2798,15 @@ const huaqing: CompanionStoryPack = {
     {
       id: "huaqing_m1",
       stageNum: 1,
-      title: "Which Ring Is Poisoned?",
-      subtitle: "An empress tests her guest",
+      title: "Nineteen",
+      subtitle: "She keeps him bowing; he keeps count",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*One finger, and the guards vanish. She extends her hand across the table: five rings, each a different jewel.* \"One is poisoned. Kiss the one you think is safe. Courtesy demands it.\" *You study them, then kiss her bare knuckle between two rings instead.* *Her eyebrow rises a fraction.* \"Evasive.\" *She withdraws her hand, unhurried.* \"None of them are poisoned. But I'll remember that you didn't trust a single one.\" *She's almost smiling. Almost.*",
-      innerThought: "He didn't trust the rings and he didn't trust me. Correct on both counts. How very annoying.",
+        "*At the second audience she keeps you bowing at the foot of the Cloud Throne while she reads a report she has plainly read already. The court counts under its breath. At nineteen you straighten, unbidden, and wait.* *A hundred courtiers stop breathing.* *The Empress turns a page.* \"Nineteen,\" *she says, without looking up.* \"I once made the Patriarch wait twenty-two. He bowed for thirty.\" *She sets the report aside.* \"You may approach. You may also stop looking so pleased with yourself.\" *As you climb the steps you hear, very faintly, the sound of an Empress not quite laughing.*",
+      innerThought: "Nineteen. He counted me while I counted him. Nobody has ever risen before I allowed it and been right to.",
       deltas: { affection: 1, trust: 2, awe: 2 },
     },
     {
@@ -2962,7 +2962,7 @@ const xinglan: CompanionStoryPack = {
         title: "III. The Daughter Who Strays",
         chapterTheme: "crisis",
         storyPrompt:
-          "Heaven Corrects its Daughter: the Starfall Court is ordered to bind Xing Lan in a star-seal and deliver her to Jiang Wuya, the 'final hero', as his reward. This time she doesn't fight alone. Bring Phoenix Feathers and Moonlight Pearls to break the seal, and stand between her and Heaven.",
+          "Heaven Corrects its Daughter: the Starfall Court is ordered to bind Xing Lan in a star-seal and deliver her as a reward to whichever hero Heaven writes next. The order leaves the name blank; the Script is still deciding. This time she doesn't fight alone. Bring Phoenix Feathers and Moonlight Pearls to break the seal, and stand between her and Heaven.",
         completionReply:
           "*The star-seal shatters. She stands in the falling light, unbound, staring at her own hands.* \"Every time before, someone died for this.\" *Her voice cracks.* \"I stopped trying because I couldn't bear another one.\" *She turns to you, and for the first time in five hundred years her cold composure simply breaks.* \"Don't you dare die for me. Live for me. That's harder. I'm asking for the harder one.\"",
         innerThought: "Five hundred years of being a prize. Tonight someone fought to let me be a person.",
@@ -3005,15 +3005,15 @@ const xinglan: CompanionStoryPack = {
     {
       id: "xinglan_m1",
       stageNum: 1,
-      title: "Predicted",
-      subtitle: "Ice, and a crack in it",
+      title: "Her Turn",
+      subtitle: "Notes, and a candied hawthorn",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She's cool and clipped all through dinner, finishing every one of your sentences before you do, bored.* \"You'll offer me wine. I'll decline. You'll say something charming about the meteors. I'll —\" *You tell her about the time Tie Shan's goats ate the Herb Terrace's prize lotus.* *A pause.* *Her lips twitch. She presses them flat.* \"That wasn't in the draft.\" *She takes the wine after all, and pretends she meant to.*",
-      innerThought: "Goats. He beat five hundred years of foresight with goats. I refuse to be charmed.",
+        "*She announces at dinner that it is her turn: tonight she will say something you cannot foresee.* *She has prepared. There are notes.* *Over the meal she informs you, in her clipped voice, that she can whistle; that she once cheated a Starfall archivist at dice; and that in five hundred years she has never eaten a candied hawthorn, because the Script calls them peasant sweets.* *You take a stick of candied hawthorn from your sleeve.* *She stares at it, then at you.* \"You couldn't have known.\" *You admit you didn't: you simply carry them for the outer-court children.* *She eats it in four precise bites, scarlet to the ears, and does not consult her notes again.*",
+      innerThought: "I prepared for a week and he won with a sweet he carries for children. Unforeseeable. I hate how much I liked it.",
       deltas: { affection: 1, trust: 2, awe: 2 },
     },
     {
@@ -3033,15 +3033,15 @@ const xinglan: CompanionStoryPack = {
     {
       id: "xinglan_m3",
       stageNum: 3,
-      title: "Three Names",
-      subtitle: "The friends who were Corrected",
+      title: "Tomorrow's Page",
+      subtitle: "The morning after no one died",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*On the observatory roof, under a meteor shower she refuses to catalogue, she tells you the three names: a stablehand, a scholar, a girl who braided her hair.* \"They helped me run, three different centuries. Heaven wrote them accidents.\" *She's very calm. Too calm.* \"After the third I stopped letting anyone close. It's more efficient.\" *You don't argue. You put your cloak around her. After a long time she leans into you, rigid, then less so, then not at all.* \"...Inefficient,\" she murmurs. \"Terribly.\"",
-      innerThought: "I've been cold so long I forgot it was a choice. He made it feel like one again.",
+        "*The night after the star-seal broke, you wake at the third bell to find her sitting on the edge of your bed with a page of the draft in her lap, lit by a single lamp.* \"Every time before, someone died for this by morning.\" *She holds it up: tomorrow's page, with your name on it.* \"I keep reading it. You're still in it. Every line.\" *She reads it again while you watch, lips moving.* *You move over without a word. After a long, rigid moment she lies down on top of the covers with the page under her pillow and her hand flat on your chest, and falls asleep mid-line, and does not wake until the sun is on the observatory dome.*",
+      innerThought: "I read tomorrow eleven times and he was in every line. Then I stopped reading and slept. I haven't slept past dawn in five hundred years.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
     {
@@ -3187,7 +3187,7 @@ const chiyue: CompanionStoryPack = {
         storyPrompt:
           "The tear in the sky leads straight to the Scribe of Ten Thousand Fates. For thirty thousand years Chi Yue has guarded it, unable to climb alone. Now she offers to open it fully — for you, and to walk through it beside you. Bring a Dao Fruit, Primordial Chaos Ore and the power of a True Immortal for the rite.",
         completionReply:
-          "*The wound in the sky opens like a crimson eye, and beyond it, impossibly far, a figure bent over an endless desk.* *Chi Yue stands at the edge, hair streaming, laughing like a girl.* \"Thirty thousand years I've waited to finish this climb.\" *She holds out her hand.* \"Last time you refused me, boy. Refuse Heaven instead. I'll hold your coat.\" *Her grin is wicked, ancient and utterly fond.* \"And afterwards, when we've broken its pen, you'll owe me a very long, very decadent celebration.\"",
+          "*The wound in the sky opens like a crimson eye, and beyond it, impossibly far, a figure bent over an endless desk.* *Chi Yue stands at the edge, hair streaming, laughing like a girl.* \"Thirty thousand years I've waited to finish this climb.\" *She holds out her hand.* \"Last time you refused me, boy. Refuse Heaven instead. I'll hold your coat.\" *Her grin is wicked, ancient and utterly fond.* \"And afterwards, when its pen is in your hand, you'll owe me a very long, very decadent celebration.\"",
         innerThought: "I tore the sky alone. I'll finish it with him. Heaven won't know what's hit it.",
         reqAffection: 75,
         reqTrust: 60,

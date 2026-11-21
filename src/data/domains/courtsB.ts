@@ -553,7 +553,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_gold",
         title: "The Captain Who Confessed",
-        text: `Captain Bao of the Gold Crows walks into the tent, drops a purse of Tribunal gold on the map table and kneels. Cardinal Yin's men paid him to open the fortress gate on a moonless night. He has come to confess before he does it. Feng Ling's voice is very quiet. "Twenty years he's served me. Twenty."`,
+        text: `Captain Bao of the Gold Crows walks into the tent, drops a purse of Tribunal gold on the map table and kneels. Cardinal Yin's men paid him to open the fortress gate on a moonless night. He has come to confess before he does it. Feng Ling's voice is very quiet. "Eighteen years he's served me. Since my first banner."`,
         minStage: "sworn",
         minChapter: 8,
         options: [

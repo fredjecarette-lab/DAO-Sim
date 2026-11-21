@@ -1012,8 +1012,11 @@ export default function App() {
       sound.backlash();
       setGame((prev) => {
         const nextDay = prev.day + 1;
+        const failed = queueReactions(afterBreakthroughFailure(prev, perf.heart ?? null), "breakthroughFailed");
         return {
-          ...queueReactions(afterBreakthroughFailure(prev, perf.heart ?? null), "breakthroughFailed"),
+          ...failed,
+          // Remembered by the story: some talks recall the night a breakthrough went wrong.
+          storyFlags: failed.storyFlags.includes("breakthrough_failed") ? failed.storyFlags : [...failed.storyFlags, "breakthrough_failed"],
           injuryUntil: Date.now() + injuryMs,
           day: nextDay,
           log: appendLog(
@@ -2567,6 +2570,9 @@ export default function App() {
     ) {
       return;
     }
+    if (milestone.reqTalk && !(game.companionStoryProgress?.[companionId]?.completedEpisodes ?? []).includes(milestone.reqTalk)) {
+      return;
+    }
 
     sound.breakthrough();
 
@@ -3234,9 +3240,8 @@ export default function App() {
         ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
           ? [...prev.storyFlags, ch.setFlag]
           : prev.storyFlags;
-      const nextSeen = prev.seenDispatchIds.includes(dispatch.defId)
-        ? prev.seenDispatchIds
-        : [...prev.seenDispatchIds, dispatch.defId];
+      // Most recent last, so repeats can avoid what you just read.
+      const nextSeen = [...prev.seenDispatchIds.filter((id) => id !== dispatch.defId), dispatch.defId];
 
       queueRewardBurst("stones", ch.stones, 0);
       queueRewardBurst("qi", ch.qi, 100);

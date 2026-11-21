@@ -2381,12 +2381,13 @@ export function pickEligibleDispatch(state: GameState): StoryDispatchEvent | nul
   const unseen = DISPATCH_TEMPLATES.filter(
     (t) => !seen.has(t.id) && !pendingDefIds.has(t.id) && t.condition(state)
   );
-  const pool =
-    unseen.length > 0
-      ? unseen
-      : DISPATCH_TEMPLATES.filter(
-          (t) => t.repeatable && !pendingDefIds.has(t.id) && t.condition(state)
-        );
+  const repeatable = DISPATCH_TEMPLATES.filter(
+    (t) => t.repeatable && !pendingDefIds.has(t.id) && t.condition(state)
+  );
+  // Repeats: skip the last few you saw, unless nothing else is left.
+  const recent = new Set((state.seenDispatchIds ?? []).slice(-5));
+  const fresh = repeatable.filter((t) => !recent.has(t.id));
+  const pool = unseen.length > 0 ? unseen : fresh.length > 0 ? fresh : repeatable;
 
   if (pool.length === 0) return null;
   const chosen = pool[Math.floor(Math.random() * pool.length)];

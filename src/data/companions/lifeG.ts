@@ -135,7 +135,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
           ["villain", `She judges elders without mercy now. You'd like her.`, `She judges the old Tribunal without mercy now, Mo. You'd like her more than you think.`, `*Ye Mo studies Shen Yi with new interest.* "Without mercy." *Shen Yi meets her eyes, unflinching, candour still in her voice:* "Forty-one elders. None of them hesitated over a farmer. This one does not hesitate over them." *Ye Mo smiles, slow and approving.* "Oh. The blade has an edge now. Welcome to breakfast."`, `The purest blade went black at the edge. She'd be wasted on a Tribunal. She'd be wasted on anyone but him.`, { awe: 3, affection: 1, corruption: 1 }, { req: { flag: "shenyi_merciless_judge" } }],
         ],
         [
-          `*Shen Yi leaves before the candour wears off entirely, with a bow so correct it's an insult.* *Ye Mo watches the door.* "She'll be at this table every morning now, out of pride." *She turns her cup.* "So. Your Dao Partner and your Empress. Do we make peace, villain, or do we keep this deliciously at war?"`,
+          `*Shen Yi leaves before the candour wears off entirely, with a bow so correct it's an insult.* *Ye Mo watches the door.* "She'll be at this table every morning now, out of pride." *She turns her cup.* "So. Your purest blade and your Empress. Do we make peace, villain, or do we keep this deliciously at war?"`,
           ["noble", `Peace. Send her a gift. Not poisoned.`, `Peace. Send her a gift tomorrow. Not poisoned.`, `*Ye Mo groans at the ceiling.* "Not poisoned." *She thinks.* "...A sword-cord of Abyss silk. Black. She'll hate the colour and wear it anyway, because refusing would be rude." *A small smile.* "That's how you make peace with the righteous. You exploit their manners."`, `A truce with the fairy, sealed in black silk. She'll wear it. I'll watch her wear it. That's our whole treaty.`, { trust: 3, affection: 1 }, { setFlag: "yemo_life_fairy_truce" }],
           ["villain", `War. It's the best entertainment you've had in years.`, `War. Polite, permanent, at breakfast. You haven't been this entertained in years.`, `*Her eyes glitter.* "Permanent." *She dips a finger in the candour-laced tea and licks it, thoughtful.* "She'll bring her own tea tomorrow. Then her own cup. Then a taster." *She smiles.* "By midsummer she'll be poisoning mine. I can't wait."`, `A rival who sits at my table every morning to prove she isn't afraid. The best gift anyone's given me since the cushion.`, { awe: 2, affection: 2 }, { setFlag: "yemo_life_fairy_feud" }],
           ["charm", `Both. War at breakfast, peace at dinner.`, `Both. War at breakfast, peace at dinner, and I'll referee.`, `*She laughs.* "A referee." *She considers you.* "You'll be poisoned by noon. By one of us." *She pats your hand.* "Don't worry. We'll argue over who gets to give you the antidote." *She doesn't notice she said "we". You do.*`, `War and peace, scheduled by meal. He thinks like an empress. I keep saying that. It keeps being true.`, { affection: 3 }, { setFlag: "yemo_life_fairy_truce" }],
@@ -198,7 +198,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yemo_life06",
       "We, Again",
-      { afterTalk: "yemo_life05", restHours: 36, recruited: false, minChapter: 10 },
+      { afterTalk: "yemo_life05", restHours: 36, recruited: false, minChapter: 11 },
       "The first real quarrel of the marriage was conducted in flawless imperial courtesy and ended without it.",
       [
         [
@@ -485,7 +485,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shenyi_life06",
       "Page Nine Hundred and Four",
-      { afterTalk: "shenyi_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "shenyi_life05", restHours: 36, minChapter: 11 },
       "At Starfall, Xing Lan found the line Heaven wrote for a farmer named Li Dahe. Shen Yi read it, and has delivered a verdict on the hand that wrote it.",
       [
         [
@@ -770,7 +770,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "qingmo_life06",
       "Star-Dust Ink",
-      { afterTalk: "qingmo_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "qingmo_life05", restHours: 36, minChapter: 11 },
       "At Starfall Qing Mo learned where her family's ink came from. She has decided what she is, and written to Xing Lan about it.",
       [
         [
@@ -1054,7 +1054,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "lingxiao_life06",
       "Twenty Generations",
-      { afterTalk: "lingxiao_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "lingxiao_life05", restHours: 36, minChapter: 11 },
       "At Starfall, Xing Lan found the line Heaven wrote for every marshal of the Star Marquisate. Ling Xiao has decided what the twenty-first generation will be.",
       [
         [

@@ -148,10 +148,10 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       "guwen_m09",
       60,
       "One Cup, Once a Year",
-      "*You find Gu Wen alone in the clinic after hours with one small cup of plum wine, untouched, on the table before him.* “Eleven years today since I told an emperor no.” *He turns the cup a quarter-turn.* “I drink one cup. Only one. Sit, Brother. You may watch me be disciplined.”",
+      "*You find Gu Wen alone in the clinic after hours with one small cup of plum wine, untouched, on the table before him.* “Fourteen years today since I told an emperor no.” *He turns the cup a quarter-turn.* “I drink one cup. Only one. Sit, Brother. You may watch me be disciplined.”",
       ["noble", "Toast the children he refused to harm", "Then drink it to the children whose blood never went into a pill.",
         "*He's quiet a long while.* “Hm. I usually drink it to my own stubbornness.” *He lifts the cup.* “Yours is better.” *He drinks, and pours you one too, and that's two cups. He doesn't seem to mind.*",
-        "He named the right thing. Eleven years and I never once toasted the right thing.", { affection: 2, trust: 2 }],
+        "He named the right thing. Fourteen years and I never once toasted the right thing.", { affection: 2, trust: 2 }],
       ["charm", "Toast the emperor's indigestion", "To the emperor's liver. May it trouble him for as many years as you've been free.",
         "*He makes a sound you've never heard from him: a laugh, short and startled.* “Hm. I have, in fact, seen that liver.” *He drinks.* “It will. Brother, that's the most medically accurate toast anyone's ever given.”",
         "Laughed on the anniversary. First time. I think that's allowed. I'll check the folio.", { affection: 3 }],
@@ -1028,11 +1028,11 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "*She watches the level drop, eyes widening, then whoops and slaps the stone.* “Tomb! Leave me some!” *She snatches it back and drinks just as deep, laughing through it.* “This is war now. You started it. Remember that tomorrow.”",
         "He out-drank me on purpose. To start a fight. My kind of fight. Head's going to ring in the morning. Worth it.", { affection: 2, awe: 1 }]
     ),
-    m(
+    { minMilestones: 2, ...m(
       "duguxue_m05",
       35,
-      "Sloppy Guard",
-      "*The end of a hard spar in the empty arena. You've both drawn blood; she's laughing.* *Then without warning she grabs your collar, hauls you down and kisses you hard, the way she attacks.* *She lets go and steps back, wiping her mouth.* “Sloppy guard.” *She narrows her eyes.* “Five out of ten. Again.”",
+      "Five Out of Ten",
+      "*The end of a hard spar in the empty arena. You've both drawn blood; she's laughing.* *Then without warning she grabs your collar, hauls you down and kisses you hard, the way she attacks.* *She lets go and steps back, wiping her mouth.* “Still rushing it.” *She narrows her eyes.* “Five out of ten. Again.”",
       ["noble", "Accept the grade with dignity", "Five is fair. I'll train harder.",
         "*She stares at you, then barks a laugh.* “Train.” *She walks a slow circle around you, like before a bout.* “Fine. Training schedule. Daily. I'll grade you every time.” *She jabs a finger into your chest.* “Don't expect mercy, Sovereign. I don't grade on effort.”",
         "He took the grade like a fighter takes a loss. Promised to train. I'm going to be a terrible teacher. He's going to be a terrible student. Good.", { affection: 2, trust: 1 }],
@@ -1042,7 +1042,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       ["intimate", "Kiss her back, and grade hers", "Pull her back in by the belt and kiss her properly. Then: Six. Your guard was open.",
         "*She goes very still in your hands.* *Then she laughs, low, and doesn't step away.* “Open on purpose.” *Her hand fists in your robe.* “Some openings I leave for one opponent only, Sovereign. You found it. Don't waste it.”",
         "He graded me back. Six. Liar. It was a ten. Mine was a ten. We're both liars. I like that.", { affection: 3, trust: 1 }]
-    ),
+    ) },
     m(
       "duguxue_m06",
       35,
@@ -1560,7 +1560,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "*She opens her eyes slowly.* *For a moment the War-Queen is gone and there's only a woman, looking up at you, unguarded.* “...Do that again,” she says quietly. *No command in it. Just a request.* “Please.”",
         "Said please. Me. To him. On my own tiger pelt. Twelve banners would desert if they heard. I don't care.", { affection: 3, trust: 1 }]
     ),
-    m(
+    { minMilestones: 2, ...m(
       "fengling_m09",
       60,
       "Rain in the Wastes",
@@ -1574,7 +1574,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       ["intimate", "Kiss her while the rain lasts", "Pull her close and kiss her while the rain is still falling.",
         "*She kisses back fiercely, rain running down both your faces.* *When she pulls away the sky is clearing.* “Twenty-six years,” she says, breathless, “and the first time it rains, I'm kissing a villain.” *She laughs.* “The sky has terrible taste. So do I.”",
         "Kissed him in the only rain in twenty-six years. I'll remember every drop. Already counting the days till the next one.", { affection: 3, trust: 1 }]
-    ),
+    ) },
     m(
       "fengling_m10",
       60,

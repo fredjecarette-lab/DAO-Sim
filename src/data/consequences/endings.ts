@@ -111,7 +111,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "xiewuyou",
-    "Xie Wuyou, your Sworn Brother, keeps the ledger titled ‘The Harvest’ in his finest hand and plays blind Go with Mo Qing, cheating without ever being caught. He has been proven right about nearly everything and still smiles at the worst moments. In your presence, alone among all men, he sits with his back to the door. He calls it his greatest triumph.",
+    "Xie Wuyou, your Sworn Brother, keeps the Ledger of Fortunate Men in his finest hand, its last column closed and plays blind Go with Mo Qing, cheating without ever being caught. He has been proven right about nearly everything and still smiles at the worst moments. In your presence, alone among all men, he sits with his back to the door. He calls it his greatest triumph.",
     "Xie Wuyou became the master strategist of the Shadow Hall, whose schemes are so elegant his enemies applaud them. His invented quotations from the Annals of Ash are now cited as genuine. One reads: ‘A lord who listens to a madman is either a fool or a sovereign.’ He never says which you are. He smiles.",
     "Xie Wuyou returned to the court that disgraced him, as an adviser nobody dares dismiss, and spent a decade watching old enemies discover they had been the scheme. Every month he sends you a weiqi problem. You have never failed to solve one, and he considers it the purest friendship of his life.",
     "Xie Wuyou retired, very politely, to a small house with a weiqi board, and stopped calling you ‘my lord’. But every season a courier brings you a half-played position, your colour to move. He has left one liberty open. A strategist does not leave openings by accident.",
@@ -137,7 +137,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "zhaolinyu",
-    "Zhao Linyu, keeper of the Golden Seal of the Inner Pavilion, runs the treasuries of Cloudpeak and the Golden Vault both, and prices nothing about you at all. She still clicks an abacus bead before she answers you, and still takes a commission on every lucky boy's ledger she closes. Bai Zhan still guards her door, and Princess Feng Zhi still taxes her. She pays slowly, in protest, and happily.",
+    "Zhao Linyu, your Imperial Concubine and keeper of the Golden Seal of the Inner Pavilion, runs the treasuries of Cloudpeak and the Golden Vault both, and prices nothing about you at all. She still clicks an abacus bead before she answers you, and still takes a commission on every lucky boy's ledger she closes. Bai Zhan still guards her door, and Princess Feng Zhi still taxes her. She pays slowly, in protest, and happily.",
     "Zhao Linyu built the Golden Vault into the greatest auction house in the Nine Provinces and sends you the first look at every lot. She keeps one ledger she shows no one. It has a single line, about you: ‘Priceless. Noted.’",
     "Zhao Linyu collected her father's debt, closed the book on Heaven's luck, and ran the Golden Vault for forty profitable years. Bai Zhan kept her alive through all of them. She remembers you as the only partner whose accounts always balanced.",
     "Zhao Linyu marked your account ‘suspended’, never ‘closed’. Every new year she sends Cloudpeak an itemised invoice of your faults, every line accurate. At the bottom, in red ink: ‘Outstanding balance may be settled in person.’",
@@ -187,7 +187,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "guwen",
-    "Gu Wen, Physician of the Sworn Hall, still takes your pulse every morning without asking. ‘Steady, Brother,’ he says, and it always is. His folio is now the standard text of every field medic in the Nine Provinces. Every new year he and Shen Lian argue over the same bottle, laugh until their eyes are red, and blame the wine.",
+    "Gu Wen, your Sworn Brother and Physician of the Sworn Hall, still takes your pulse every morning without asking. ‘Steady, Brother,’ he says, and it always is. His folio is now the standard text of every field medic in the Nine Provinces. Every new year he and Shen Lian argue over the same bottle, laugh until their eyes are red, and blame the wine.",
     "Gu Wen runs Cloudpeak's infirmary with dry wit and exact dosages, and has never betrayed anyone, whatever the Script once claimed. He drinks bitter tea with you on the terrace in the evenings. ‘Hm,’ he says, which you have learned means content.",
     "Gu Wen went back to the field, healing soldiers on every border and refusing every emperor's poison. He made his peace with Shen Lian at last. He remembers you as the patient who followed instructions once, and still finds it remarkable.",
     "Gu Wen left with his folio and a frown, and has not written. But when spotted fever reached the villages below Cloudpeak, a physician arrived before your own healers did, treated every house and was gone by the time you rode down. The dosage cards were in his hand. The last one read: ‘For the Patient's people. Consultations resume on request.’",
@@ -289,7 +289,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "yanluo",
-    "Yan Luo, Cloudpeak's Headsman of the Verdict, read the charges at the edge of the sky, as he asked to, and procedure was followed. His ledger has a new section now: the spared. It is longer than the other. Once a year he drinks one cup of blood-wine with you and laughs once, and everyone in the hall is unnerved.",
+    "Yan Luo, headsman of the Abyss and Blood Marshal of Cloudpeak's red-lined banner, read the charges at the edge of the sky, as he asked to, and procedure was followed. His ledger has a new section now: the spared. It is longer than the other. Once a year he drinks one cup of blood-wine with you and laughs once, and everyone in the hall is unnerved.",
     "Yan Luo serves as Cloudpeak's judge, and his verdicts are feared for their fairness. He and Xie Wuyou still drink, at length, to the people who disgraced them. He calls you ‘Brother’ rarely, and always with complete judicial seriousness.",
     "Yan Luo laid down his axe and became the Velvet Abyss's high judge, where every sentence is now read twice. Tie Shan still calls him ‘the butcher’, with respect. His court cites one precedent above all others: an accused who once pleaded honestly. He does not say whom.",
     "Yan Luo closed his ledger on you without writing a sentence, which is not how he does things. Every year he sends you the same page, the charge written and the verdict blank. ‘Procedure,’ the note says, ‘requires the accused to appear.’",
@@ -301,7 +301,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Ye Mo returned to her obsidian throne, but it is only a chair now, as an old enemy once told her. Every year she leaves it to walk the Citadel stairs on your arm, slowly, because she wants to remember the day. She suspects she is happy. She is still getting used to it.",
     "Ye Mo survived the coup written as her ending and turned it into her greatest joke. She rules the Velvet Abyss with renewed interest, and whenever she is bored she sends a black orchid to the only opponent who ever surprised her.",
     "Ye Mo declared herself bored of you, publicly, and for once there was no orchid, no hint and no door left ajar. Twelve centuries of court have taught her how to end a thing cleanly. Mei Ying only laughs about it. The Empress, she says, never troubles to lock a door unless she is afraid she will open it.",
-    "Without you, Ye Mo met Cardinal Yin's coup alone, bored and magnificent, and survived it the way she survives everything: by being crueller than her enemies expected. She rules still. Only Mei Ying and Shu Yao know she was lonely, and they make a point of being very annoying about it."
+    "Ye Mo thanked you for the eclipse with a single black orchid and a closed door, and never came to Cloudpeak. She dealt with the Cardinal's leftover ministers alone, bored and magnificent, the way she deals with everything: by being crueller than her enemies expected. She rules still. Only Mei Ying and Shu Yao know she was lonely, and they make a point of being very annoying about it."
   ),
 
   // ---------------------------------------------------------------- Upper Citadel
@@ -340,10 +340,10 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   e(
     "huaqing",
     "Empress Hua Qing, your Dao Partner, rules from the Cloud Throne in the Upper Realm and comes down to Cloudpeak far more often than any empress should, to say with a perfectly straight face that she is still watching you closely. She has been watching for a very long time. She never says what she feels, only what she will do about it, and what she does is come back. Shen Yi minds the court while she is away, and once a year, against all odds, she dines with Gu Qingcheng.",
-    "Hua Qing rules the Upper Heavens, and the Patriarch's old seat is a library now. She visits Cloudpeak in plain robes and drinks nectar from plain cups. She has never said she loves you. She has rearranged her entire calendar around you, which is worse.",
+    "Hua Qing rules the Upper Heavens, and nobody on the Tribunal speaks before she does now. She visits Cloudpeak in plain robes and drinks nectar from plain cups. She has never said she loves you. She has rearranged her entire calendar around you, which is worse.",
     "Hua Qing kept her throne, and no grandson of the Patriarch ever wore her crown. She learned the truth about Gu Qingcheng's ledgers, and it cost her pride as dearly as she feared. In three thousand years of courtiers she has kept the words of exactly one man who never flattered her, and has them read aloud when the court grows too sweet.",
     "Hua Qing sealed her gate to Cloudpeak by edict. Then she drafted a second edict, unsigned, revoking the first. It has lain on her desk for years. Shen Yi says the Empress is waiting for someone to come and sign it with her.",
-    "The Script expected Hua Qing to crown Jiang Wuya and abdicate. Without you, she did neither; she pried out Patriarch Cang's secrets herself, slowly, with three thousand years of patience. She keeps her throne still, proud and alone, and right about Cang, as she always knew she was."
+    "The Script expected Hua Qing to crown Jiang Wuya and abdicate. She did neither. Once the ledgers had been read in the Jade Hall she thanked you, correctly, and never needed anyone again, least of all a sect master from below the clouds. She keeps her throne still, proud and alone, and right about Cang, as she always knew she was."
   ),
 
   // ---------------------------------------------------------------- Starfall & Eclipse

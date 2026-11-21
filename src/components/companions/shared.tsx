@@ -16,6 +16,11 @@ import { ItemIcon, cx } from "../ui";
 
 /* ------------------------------------------------------------------ helpers */
 
+/** Has this talk of hers been heard? */
+export function heardTalk(game: GameState, companionId: string, talkId: string): boolean {
+  return (game.companionStoryProgress?.[companionId]?.completedEpisodes ?? []).includes(talkId);
+}
+
 /** Has every unlock requirement of a bond scene been met? */
 export function isMilestoneMet(
   m: MilestoneSceneDef,
@@ -26,6 +31,7 @@ export function isMilestoneMet(
   if (c.affection < m.reqAffection) return false;
   if (c.trust < m.reqTrust) return false;
   if (m.reqQuestStage !== undefined && (game.companionQuests?.[c.id] ?? 0) < m.reqQuestStage) return false;
+  if (m.reqTalk && !heardTalk(game, c.id, m.reqTalk)) return false;
   if (m.reqAwe !== undefined && c.awe < m.reqAwe) return false;
   if (m.reqRenown !== undefined && game.fame.renown < m.reqRenown) return false;
   if (m.reqDread !== undefined && game.fame.dread < m.reqDread) return false;
@@ -47,6 +53,7 @@ export function getMilestoneGaps(
   if (m.reqQuestStage !== undefined && (game.companionQuests?.[c.id] ?? 0) < m.reqQuestStage) {
     gaps.push(`Quest Ch. ${m.reqQuestStage}`);
   }
+  if (m.reqTalk && !heardTalk(game, c.id, m.reqTalk)) gaps.push("After your next talk");
   if (m.reqAwe !== undefined && c.awe < m.reqAwe) gaps.push(`Awe ${c.awe}/${m.reqAwe}`);
   if (m.reqRenown !== undefined && game.fame.renown < m.reqRenown)
     gaps.push(`Renown ${game.fame.renown}/${m.reqRenown}`);

@@ -2817,7 +2817,8 @@ export function nextMoment(companion: Companion, state: GameState, completed: Se
       (m) =>
         !completed.has(m.id) &&
         (m.minAffection ?? 0) <= companion.affection &&
-        (m.minChapter ?? 0) <= state.storyChapterIndex + 1
+        (m.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
+        (!m.minMilestones || milestonesDone(companion, state) >= m.minMilestones)
     ) ?? null
   );
 }
@@ -3379,6 +3380,9 @@ export function generateProactiveReachOut(state: GameState): {
     (n) =>
       n.minAffection <= chosen.affection &&
       (n.minChapter ?? 0) <= state.storyChapterIndex + 1 &&
+      (!n.maxChapter || state.storyChapterIndex + 1 <= n.maxChapter) &&
+      (!n.flag || state.storyFlags.includes(n.flag)) &&
+      (!n.notFlag || !state.storyFlags.includes(n.notFlag)) &&
       !recentTexts.has(n.text.trim()) &&
       !missingCostars(`note:${n.text.slice(0, 60)}`, n.text, state.companions, [chosen.id])
   );

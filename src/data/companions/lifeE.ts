@@ -243,7 +243,7 @@ const HUAQIAN_LIFE: CompanionTalk[] = [
     { afterTalk: "huaqian_life07", restHours: 40 },
     "Hua Qian has painted five lines inside her mask in plum-blossom ink. She reads them every morning before she puts it on. The fifth is underlined.",
     st(
-      "*A rare sight: Hua Qian in the Scripture Tower in daylight, mask pushed up, scowling at a shelf of poetry.* “Lost it.” *She doesn't turn.* “The poem. Name poem. Book's gone. Twenty years.” *She pulls out a volume and shoves it back.* “Remember four lines. Not five.”",
+      "*A rare sight: Hua Qian in the Scripture Tower in daylight, mask pushed up, scowling at a shelf of poetry.* “Lost it.” *She doesn't turn.* “The poem. Name poem. Book's gone. Thirteen years.” *She pulls out a volume and shoves it back.* “Remember four lines. Not five.”",
       o("noble", "Help her search, shelf by shelf", "*You take the next shelf down and start searching with her.*", "*You search until the lamps are lit. She reads every title with her lips moving.* *Around the third hour she stops searching and simply watches you search.* “...Could stop.” *You don't.* “Stubborn.” *She sounds pleased.*", "Three hours. For a poem. Mine. He didn't stop. I stopped looking at books. Looked at him.", { affection: 3, trust: 3 }),
       o("charm", "Ask her to recite the four she remembers", "Say the four you remember.", "*She goes still.* *Then, quietly and flatly, as if reporting a target:* “'No hand set it in the stone. / No rain was asked to come. / It opened on the cliff alone, / and did not ask for sun.'” *A long pause.* “Fifth line's gone.” *She looks at her hands.* “Fifth was best. Think.”", "Said it out loud. Never said it out loud. Four lines. Fifth is in there somewhere. Hiding.", { affection: 4, awe: 1 }),
       o("villain", "Let Xie Wuyou's network find the book", "Xie Wuyou can find any book in the Nine Provinces in a week.", "*She considers.* “...Network.” *A pause.* “Cheating.” *Another.* “Good cheating.” *She writes four lines on a slip in her perfect calligraphy and hands it to you.* “Give him this. Tell him: don't read.” *He will read it. She knows.*", "Cheating. Using his spies for a poem. Spies should be used for poems more.", { affection: 2, trust: 1, awe: 2 })
@@ -454,7 +454,7 @@ const XIEWUYOU_LIFE: CompanionTalk[] = [
   talk(
     "xiewuyou_life06",
     "The Receipt for Lightning",
-    { afterTalk: "xiewuyou_life05", restHours: 48, minChapter: 9 },
+    { afterTalk: "xiewuyou_life05", restHours: 48, minChapter: 10 },
     "In the Tribunal's archive, Xie Wuyou found the receipt for the lightning that burned his house. It cost two years of a copyist's life. What he did with it is between him and his brother.",
     st(
       "*The Upper Citadel's archive, after the Tribunal fell. Gu Qingcheng has spent three days decoding the lifespan ledgers with Xie Wuyou at her elbow.* *Now she sets a single slip on the table and steps back.* *He reads it, and does not move.* 'Disbursement: two years of life. To Clerk Ning Bao, Office of Corrections. For: the household of Secretary Xie. Lightning. Cloudless. Completed.'",
@@ -995,7 +995,7 @@ const QINGCHENG_LIFE: CompanionTalk[] = [
   talk(
     "qingcheng_life06",
     "Breach of Contract",
-    { afterTalk: "qingcheng_life05", restHours: 30, minChapter: 9 },
+    { afterTalk: "qingcheng_life05", restHours: 30, minChapter: 10 },
     "You met Empress Hua Qing alone and did not tell your Dao Partner. The contract now has a fifth amendment. You wrote it; she countersigned; and you will not make that mistake again.",
     st(
       "*Su Tang's report is on your desk before you're back from the Jade Hall. So is Qingcheng.* *She is standing, which she never does in your study.* “You met Empress Hua Qing.” *Perfectly level.* “Alone. For four hours. About the Upper Realm's future.” *She lays the partnership contract on the desk between you: two seals, equal shares, equal votes.* “Clause two, my lord. Equal votes.” *A pause.* “I'd like to know what I voted for.”",

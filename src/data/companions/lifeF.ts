@@ -153,7 +153,7 @@ const guwen: CompanionTalk[] = [
         "Lin Yue. Good hands, gentle heart. I'll guard both.", { trust: 2, affection: 2 }, { setFlag: "guwen_life_apprentice_linyue" }),
       o("intimate", "Write 'Ah Shu'. Do it over, and do it right", "Write: Ah Shu. Then tell him: do it over, and this time stay.",
         `*He stares at the slate for a long time.* "Stay." *He takes the chalk from you and adds, under her name, in his cramped hand: 'Teach to read first.'* "Mu Qingyang never learned to read properly. I was too busy teaching him cauldrons." *Quietly:* "Thank you, Brother."`,
-        "Do it over and stay. Twenty years too late for one student. Not for this one.", { affection: 3, trust: 2 }, { setFlag: "guwen_life_apprentice_orphan" }),
+        "Do it over and stay. Fourteen years too late for one student. Not for this one.", { affection: 3, trust: 2 }, { setFlag: "guwen_life_apprentice_orphan" }),
       o("charm", "Write both. Make Yao Ling teach the second", "Write both, and tell Yao Ling she's teaching the second one herbs.",
         `*He looks at the slate, then out at the herb beds where Yao Ling is singing to a mandrake.* "Hm. Two apprentices and a three-hundred-year-old fairy who won't wear shoes." *He sighs.* "Ah Shu goes to the clinic. Lin Yue comes when she can. Entry forty-four: 'Overruled me. Correctly.'"`,
         "Two students. Three hundred-year-old co-teacher. I'm going to die of this. Happily.", { affection: 3 }, { setFlag: "guwen_life_apprentice_orphan" })
@@ -255,7 +255,7 @@ const guwen: CompanionTalk[] = [
   life(
     "guwen_life05",
     "Soul-Rot in the Silk City",
-    { afterTalk: "guwen_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "guwen_life04", restHours: 36, minChapter: 9 },
     "After the eclipse coup, the Velvet Abyss had a sickness no one would name. Gu Wen named it, set up a field clinic in a brothel, and made you scrub.",
     S(
       `*The Velvet Abyss, three days after the eclipse coup. In the lower city the silk lanterns are still lit, but the streets are quiet in the wrong way. Gu Wen kneels beside a man in a doorway, two fingers on his throat, and when he looks up his face is grey.* "Soul-rot. Spread by the Cardinal's blood-rites. The rites stopped; the rot didn't." *He stands.* "Three thousand cases, at a guess. The palace physicians have locked themselves in the palace."`,
@@ -390,7 +390,7 @@ const guwen: CompanionTalk[] = [
   life(
     "guwen_life08",
     "A Written Pulse",
-    { afterTalk: "guwen_life07", restHours: 36, minChapter: 10 },
+    { afterTalk: "guwen_life07", restHours: 36, minChapter: 11 },
     "After Starfall told you your rebirth was written, Gu Wen re-examined the strangest pulse he has ever taken and gave you his diagnosis.",
     S(
       `*Night, after the Starfall Court. Gu Wen has been waiting in your chambers with a lamp, the folio, and the expression he wears when a case has been bothering him for a year.* "Hm. Sit, Brother. I heard what the Saintess told you. That your rebirth was written. That your starved body, your burned sect, the heroes walking up your stair—all of it was a prescription by somebody else." *He holds out his hand for your wrist.* "I'd like to examine the patient again. With that history."`,
@@ -711,7 +711,7 @@ const xuanji: CompanionTalk[] = [
   life(
     "xuanji_life05",
     "A Light That Drew",
-    { recruited: false, afterTalk: "xuanji_life04", restHours: 36, minChapter: 8 },
+    { recruited: false, afterTalk: "xuanji_life04", restHours: 36, minChapter: 9 },
     "After the eclipse, Xiu Yin told her grandmother what was in the ghost bride's lantern. Xuan Ji came to you that night with two cups and no tea.",
     S(
       `*Midnight. Xuan Ji sits at the spring's edge with two empty cups and no pot. You've never seen her without tea.* "Xiu Yin came to me." *Her voice is perfectly calm.* "She told me there was a light in the ghost bride's lantern that drew. Arrays, in the dark. Correcting other people's lines." *Mm.* "For three years, while I couldn't open his letter, he was in a lantern in the Velvet Abyss, drawing." *She turns one empty cup in her hands.* "I don't know what to pour, young man."`,
@@ -797,7 +797,7 @@ const xuanji: CompanionTalk[] = [
   life(
     "xuanji_life07",
     "The Patriarch's Cup",
-    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 9 },
+    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 10 },
     "Xuan Ji asked to meet Patriarch Cang, whose seal was on her husband's verdict. She brought her own teapot to the Citadel.",
     S(
       `*The Upper Citadel, after the hall of stopped clocks. Xuan Ji has come up the thousand steps in her emerald robe with her own teapot wrapped in silk under one arm, refusing every offer to carry it.* "Mm. I'd like to see him, young man. The Patriarch." *Her voice is mild.* "Judge Pei confessed it. Song Heng's verdict was written before the trial, on paper with the Upper Tribunal's seal." *She shifts the teapot.* "I've never served tea to the man who killed my husband. I'd like to."`,
@@ -1239,13 +1239,13 @@ const qinshuang: CompanionTalk[] = [
       `*The court is waiting on the stair. Qin Shuang stands in front of you, ring back on—or still in her fist—and waiting too.* "Well?" *Quietly, which she never is.* "Ask me."`,
       o("noble", "Ask her to come. Equal. Always", "Will you climb with me, Shuang? Equal blade. Always.",
         `*She grins, sudden and blinding, and slings the pack back on her shoulder.* "Yes." *She punches your arm, hard.* "And you never tell me to wait again. Ever. Swear it." *You swear it. She writes it in the MINE book, then and there, on the stair.* "Number forty. 'He'll never tell me to wait.'"`,
-        "He asked. I said yes. He swore. Written in ink. I'm climbing to Heaven with my partner.", { trust: 3, affection: 3 }, { setFlag: "qinshuang_life_never_wait" }),
+        "He asked. I said yes. He swore. Written in ink. I'm climbing to Heaven with my partner.", { trust: 3, affection: 3 }),
       o("intimate", "Ask her to stay, and say why, honestly", "Ask her, honestly, if she'll stay—and tell her that if she says no, you'll take her.",
         `*She's quiet a long time.* "You'd take me." *She looks at the gate, then the stair.* "…I'll stay. This once. Because you asked. Because you'd have let me come." *She grabs your collar and kisses you hard in front of the whole court.* "And if you get hurt up there I'll climb those stairs in an hour and kill whoever did it."`,
-        "I stayed. My choice. Not his. That's the difference. That's the whole difference.", { affection: 3, trust: 2 }, { setFlag: "qinshuang_life_never_wait" }),
+        "I stayed. My choice. Not his. That's the difference. That's the whole difference.", { affection: 3, trust: 2 }),
       o("charm", "Challenge her: win a spar and she comes", "One spar, here, now. You win, you climb. I win, you still climb—you just lose face.",
         `*She stares, then bursts out laughing—her own proposal, thrown back at her.* "You—" *She draws.* *You fight on the cliff edge while the whole court watches, and she wins, fair, and doesn't even care that you let her.* "Climbing," *she announces.* "With face."`,
-        "My own words. Back at me. On a cliff. I won. He let me. I let him let me. Climbing.", { affection: 3, awe: 1 }, { setFlag: "qinshuang_life_never_wait" })
+        "My own words. Back at me. On a cliff. I won. He let me. I let him let me. Climbing.", { affection: 3, awe: 1 })
     )
   ),
 
@@ -1295,7 +1295,7 @@ const qinshuang: CompanionTalk[] = [
   life(
     "qinshuang_life08",
     "What the Lightning Was",
-    { afterTalk: "qinshuang_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "qinshuang_life07", restHours: 40, minChapter: 11 },
     "After Starfall, you told Qin Shuang what the astral thunder at seven had really been. She took it like a punch, and then she asked you to touch the scar.",
     S(
       `*Night, after the Starfall Court. You find her sitting on the end of your bed in her storm-leathers, boots still on, the MINE book closed in her lap.* "Ying Xue says the Saintess read you things. About the Script. About the old pages." *She doesn't look up.* "Was I in them? The lightning. When I was seven." *Her hands tighten on the book.* "Tell me. Straight. Don't make it sound nice."`,
@@ -1397,6 +1397,9 @@ const qinshuang: CompanionTalk[] = [
       o("noble", "Ask what she feels, with nobody leaning", "What does it feel like, with nothing leaning on you?",
         `*She thinks, hard.* "Like the moment after a spar. When you've dropped the sabre and your arms are still ready." *She flexes her hand.* "I don't know how to put my arms down." *She looks at you.* "You're going to have to teach me. Like everything else."`,
         "Arms still ready. Nothing to fight. He'll teach me to put them down. Slowly. I'll argue.", { trust: 3 }),
+      o("intimate", "[Stopped counting] Ask why she still carries two books", "You stopped counting. Why are there still two books?",
+        "*She looks at the new one as if it has betrayed her.* \"It isn't a tally.\" *She opens it: no marks, no numbers, only days, each with one line in her big careful hand.* \"'Rain. He burned the rice.' 'Lan laughed.' 'Nobody leaned.'\" *She shuts it, scarlet.* \"You said I didn't need the score. You were right. I still needed somewhere to put the days.\"",
+        "No score. Just days. He told me to stop counting and I did. I didn't stop writing. That's different. It is.", { affection: 3, trust: 3 }, { req: { flag: "qinshuang_life_no_tally" } }),
       o("villain", "Nothing's leaning. So now you lean on the world", "Nothing's leaning on you now. So now you lean on the world.",
         `*A slow grin spreads across her face.* "Me. Leaning." *She stands, rolls her shoulders.* "Every arena. Every hall. Every clan that ever called someone a whetstone." *She draws her sabre and looks at it.* "Okay. That I know how to do."`,
         "Lean on the world. He gives me orders I like. That's not an order. It's a dare.", { awe: 2, affection: 1 })
@@ -1618,7 +1621,7 @@ const yingxue: CompanionTalk[] = [
   life(
     "yingxue_life05",
     "A Nose for Foxes",
-    { afterTalk: "yingxue_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yingxue_life04", restHours: 36, minChapter: 9 },
     "In the Velvet Abyss after the coup, Ying Xue hunted Cardinal Yin's men through a city of illusions. A nine-tailed fox tried to distract her. With you.",
     S(
       `*The Velvet Abyss, the night after the eclipse coup. The city is a maze of silk and smoke, and half of what you see isn't there—fox-fire illusions spun by Mei Ying to confuse the Cardinal's fleeing men.* *Ying Xue moves through it as if it isn't there at all, nose up.* "Illusions smell of nothing." *Sniff.* "Cardinal's men smell of incense and fear. Six of them. That way."`,
@@ -1750,7 +1753,7 @@ const yingxue: CompanionTalk[] = [
   life(
     "yingxue_life08",
     "You Smell of Ink",
-    { afterTalk: "yingxue_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "yingxue_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, Ying Xue told you that you'd started to smell of the Script. She had her own way of covering it.",
     S(
       `*Night, after the Starfall Court. She comes to your chamber without knocking, as always, and stops dead in the doorway, sniffing. Her hackles—there's no other word—are up.* "Big Cat." *Her voice is very low.* "You smell of ink." *She doesn't come closer.* "Old ink. Same as the lucky boys smell. Same as the tomb door with Haoran's name." *She grips Lu's knife.* "What did the star-woman do to you?"`,
@@ -2067,7 +2070,7 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life05",
     "The Cardinal's Starved Regiment",
-    { afterTalk: "yanfeiyan_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yanfeiyan_life04", restHours: 36, minChapter: 9 },
     "After the eclipse coup, the Blood Banner found the Cardinal's abandoned regiment in the Velvet Abyss: two thousand soldiers he'd starved to keep them obedient.",
     S(
       `*The Velvet Abyss, two days after the eclipse coup. In a barracks behind the Cardinal's palace, the Blood Banner has found his last regiment: two thousand soldiers in grey, still at their posts, thin as rakes. They haven't been fed in a week. The Cardinal fled with the stores.* *Yan Feiyan walks down their lines with a face like a closed gate.* "He starved them, Brother. To keep them loyal. Hungry men don't ask questions." *Very quietly:* "I know that trick. Never used it on purpose."`,
@@ -2196,7 +2199,7 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life08",
     "The Author of the Famine",
-    { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, you told Yan Feiyan that the Iron Gate famine had been written—every sold wagon, every name on his list—for one line in a hero's story.",
     S(
       `*Night, the barracks wall. You've just told him: the Script needed a rebel general for Qin Haoran to defeat, and a rebel general needs a reason to rebel. So the ministers sold the grain. So the Gate starved. So he broke the grain city. So he became the bandit general. One line in a hero's tale.* *Yan Feiyan has not moved in a long time.* "Two thousand two hundred," *he says at last.* "For one line."`,
@@ -2290,8 +2293,8 @@ const yanfeiyan: CompanionTalk[] = [
     S(
       `*The Cloudpeak granary at dawn, full to the rafters. Yan Feiyan walks it end to end as he has every morning for years, patting every sack. He stops at the last one and sits down on it.* "Morning report, Brother." *Hoarse.* "Everyone's eaten." *He looks at his hands.* "There's no line. There's no Script. There's no war." *He pulls the old ration list from his coat.* "And I've still got this."`,
       o("charm", "Hold out your hand for his bun, one more time", "Hold out your hand, palm up, toward the pocket with the bun in it.",
-        `*He looks at your hand. Then he laughs.* *Then he reaches into his pocket—and stops.* "…It's empty." *He stares at the pocket.* "First morning in eleven years I didn't take one." *He looks up at you, astonished.* "Didn't even notice."`,
-        "No bun. Didn't take one. Didn't notice. Eleven years. Brother noticed for me.", { affection: 3, trust: 1 }),
+        `*He looks at your hand. Then he laughs.* *Then he reaches into his pocket—and stops.* "…It's empty." *He stares at the pocket.* "First morning in ten years I didn't take one." *He looks up at you, astonished.* "Didn't even notice."`,
+        "No bun. Didn't take one. Didn't notice. Ten years. Brother noticed for me.", { affection: 3, trust: 1 }),
       o("noble", "Ask him what he wants to do with it", "What do you want to do with it, Brother? Now that it's over?",
         `*He turns the list over in his hands.* "Don't know." *Clipped.* "Burn it, maybe. Bury it, maybe. Frame it, like Gu Wen's appointment." *He looks at the names.* "Ten years it was a sin. Then a charge sheet. Now…" *He shakes his head.* "Now I don't know what it is."`,
         "Don't know what it is any more. Brother asked. I don't know. That's new. That's peace, maybe.", { trust: 3 }),
@@ -2321,10 +2324,10 @@ const yanfeiyan: CompanionTalk[] = [
         "Everyone has eaten. At the bottom of the list. Under Ke. Brother wrote it. Now it's true.", { trust: 3, affection: 3 }),
       o("intimate", "Burn it together, here, and eat after", "Burn it together, here, in the granary brazier. Then eat breakfast. Sitting down. Hot.",
         `*He looks at the list for a long time.* *Then he holds a corner to the brazier, and you hold the other, and it burns slowly from both ends toward the middle, toward Bai Ke's name.* *When it's ash, he takes a deep breath.* "Breakfast," *he says.* "Hot. Sitting." *He sits.* *He eats first.* *Then he notices, and laughs until he cries.*`,
-        "Burned it with Brother. Ate first. First time in eleven years. Didn't notice till after. That's how I know.", { affection: 4, trust: 1 }),
+        "Burned it with Brother. Ate first. First time in ten years. Didn't notice till after. That's how I know.", { affection: 4, trust: 1 }),
       o("charm", "Write: 'Noted. Carried on.'", "Write at the bottom, in his own style: 'Noted. Carried on.'",
         `*He reads it, and his ruined voice cracks into a laugh.* "My words." *He shakes his head.* "Report closed." *He folds the list one final time.* "Noted, Brother. Carried on." *He salutes you—not a marshal's salute, a soldier's, the kind men give each other on the line.*`,
-        "Noted, carried on. Report closed. Brother closed it. Eleven years. Carried on.", { affection: 3, trust: 2 })
+        "Noted, carried on. Report closed. Brother closed it. Ten years. Carried on.", { affection: 3, trust: 2 })
     )
   ),
 ];
@@ -2435,17 +2438,17 @@ const lengshuang: CompanionTalk[] = [
     S(
       `*The throne room. A young man of perhaps twenty kneels on the ice floor below the throne, in a threadbare mantle with the old Leng family crest picked out on it. He has his father's jaw. Leng Shuang knows it; you can tell by how still she sits.* "Leng Rui," *she says, without inflection.* "Son of Leng Kuo. Third uncle. We spared you. You were nine." *A pause.* "You have come back."`,
       o("noble", "Ask the young man why he came", "Ask him, plainly, why he's come.",
-        `*Leng Rui doesn't look up.* "My father's lands, Majesty. The northern valley. I've farmed a tenant's plot on them for eleven years." *His voice shakes, then steadies.* "I don't ask for his title. I ask for his fields. I've earned them. With my hands."`,
+        `*Leng Rui doesn't look up.* "My father's lands, Majesty. The northern valley. I've farmed a tenant's plot on them for ten years." *His voice shakes, then steadies.* "I don't ask for his title. I ask for his fields. I've earned them. With my hands."`,
         "He asked the boy. The boy answered like a farmer, not a lord. Leng Kuo never once spoke that plainly.", { trust: 2 }),
       o("villain", "Watch the young man's thread before anyone speaks", "Say nothing. Read the young man's thread before he says a word.",
         `*Grey. Ordinary. No black, no red, no hidden seal.* *You lean toward the Queen and murmur it.* *She doesn't move, but something in her shoulders eases by a hair.* "Grey," *she repeats, so quietly only you hear.* "Not a pawn. Just a boy." *Then, louder:* "Speak, Leng Rui."`,
         "Grey thread. Not another letter from the Cardinal. Just a boy. He checked before I had to ask.", { awe: 1, trust: 2 }),
       o("charm", "Note the young man is kneeling on very cold ice", "He's been kneeling on ice for some time. Perhaps a cushion?",
-        `*Leng Shuang's eyes flick to you.* *Then to the young man, whose knees are visibly blue.* *She lifts one finger. A servant brings a cushion.* *Leng Rui stares at it, and then at her, as if no one has been kind to him in eleven years.* "…Thank you, Majesty."`,
+        `*Leng Shuang's eyes flick to you.* *Then to the young man, whose knees are visibly blue.* *She lifts one finger. A servant brings a cushion.* *Leng Rui stares at it, and then at her, as if no one has been kind to him in ten years.* "…Thank you, Majesty."`,
         "A cushion. I did not think of it. My uncles never thought of anyone's knees either. I will.", { affection: 2, trust: 1 })
     ),
     S(
-      `*She dismisses the court and, for the first time in your presence, speaks from the throne to only you.* "I killed his father in front of him. He was nine. He hid behind a curtain and I saw his boots." *Her gauntleted hands are very still on the armrests.* "I spared him because he was a child. I have watched him for eleven years in case he grew into his father." *Quiet:* "He grew into a farmer. I do not know what to do with that."`,
+      `*She dismisses the court and, for the first time in your presence, speaks from the throne to only you.* "I killed his father in front of him. He was nine. He hid behind a curtain and I saw his boots." *Her gauntleted hands are very still on the armrests.* "I spared him because he was a child. I have watched him for ten years in case he grew into his father." *Quiet:* "He grew into a farmer. I do not know what to do with that."`,
       o("intimate", "Go up the steps and take her hand", "Climb the steps of the ice throne—which no one does—and take her gauntleted hand.",
         `*She stares at you, standing on the throne's steps where no one has stood in ten years.* *Then she removes the gauntlet and gives you her hand.* "His boots," *she says, very low.* "Small. Red leather. I have dreamed of those boots every winter." *Her fingers tighten.* "I never told anyone. Not even the stones."`,
         "He climbed my steps. No one climbs them. I told him about the boots. Ten years.", { affection: 4, trust: 1 }),
@@ -2516,7 +2519,7 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life05",
     "The Velvet Empress",
-    { recruited: false, afterTalk: "lengshuang_life04", restHours: 36, minChapter: 8 },
+    { recruited: false, afterTalk: "lengshuang_life04", restHours: 36, minChapter: 9 },
     "Leng Shuang came with you to the Velvet Abyss after the eclipse coup. She dined with Empress Ye Mo, and learned that the Cardinal had slipped away again.",
     S(
       `*The Velvet Abyss, the night after the eclipse coup. Leng Shuang walks through the silk-and-smoke streets in white and silver like a blade drawn through velvet. Every courtesan, every fox-eyed courtier, steps aside.* "Cardinal Yin was here," *she says, without inflection.* "Nineteen years. Raising a boy to overthrow an empress." *Frost spreads from her boots across the lacquered street.* "He has gone. Again."`,
@@ -2635,20 +2638,20 @@ const lengshuang: CompanionTalk[] = [
       `*She removes both gauntlets and holds out her bare, frost-white hands.* "The rite again, then. If you will." *Her voice is very low.* "And a new rule. For Us. Not for you." *She meets your eyes.* "Tell me what it is. You make this one."`,
       fade("intimate", "No secrets. Not even cold ones. Then the rite", "No secrets between us. Not even cold ones. Then let me warm you.",
         `*She nods once.* "No secrets." *She lets you draw her down into the furs, and the rite begins as it did before—qi circling between you, slow and deep—and then it becomes something else, her frozen hands warming against your skin as her breath quickens.* "No secrets," *she whispers against your mouth.* "Then know this. I was terrified." *The frost on the window runs to water.*`,
-        "No secrets. I told him I was terrified. Then he warmed me. Both true. Both needed.", { affection: 4, trust: 2 }, { setFlag: "lengshuang_life_no_secrets" }),
+        "No secrets. I told him I was terrified. Then he warmed me. Both true. Both needed.", { affection: 4, trust: 2 }),
       o("noble", "Every morning, you show me your hands", "Every morning, you show me your bare hands. Warm or cold. That's the rule.",
         `*She looks at her hands, then at you.* "Every morning." *She nods slowly.* "Warm or cold. You will see them first." *She holds them out now, frost-white.* "Then here is this morning's." *You take them. You begin the rite. By noon, they're pink again.*`,
-        "Every morning. My hands, first, for him. A small rule. The hardest one I will ever keep. I will keep it.", { trust: 3, affection: 2 }, { setFlag: "lengshuang_life_no_secrets" }),
+        "Every morning. My hands, first, for him. A small rule. The hardest one I will ever keep. I will keep it.", { trust: 3, affection: 2 }),
       o("villain", "If you hide it again, I'll tell the whole court", "Hide it again, and I'll announce your temperature to the court every morning.",
         `*She stares at you in genuine horror.* "You would not." *You would.* *She sees that you would.* "…Tyrant." *She holds out her hands.* "Very well. No secrets." *A pause.* "If you ever announce Our temperature to the court, We will freeze your bathwater for a year."`,
-        "He threatened me with the court. I threatened him with bathwater. Fair terms. No secrets.", { affection: 3, awe: 1 }, { setFlag: "lengshuang_life_no_secrets" })
+        "He threatened me with the court. I threatened him with bathwater. Fair terms. No secrets.", { affection: 3, awe: 1 })
     )
   ),
 
   life(
     "lengshuang_life08",
     "What the Stars Read Now",
-    { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 10 },
+    { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, you told Leng Shuang who wrote the prophecy she was raised on. She asked to see her own page.",
     S(
       `*The Frozen Citadel, after Starfall. She has had every copy of the old prophecy brought to her throne room—scrolls, tablets, a carved panel from the Star-Readers' Tower—and laid them in a row on the ice floor.* "The Saintess told you the Scribe wrote all of it." *She walks the row slowly.* "Every swordsman. Every melted crown." *She stops.* "The line my uncles raised me on was written by the same hand that wrote your death."`,

@@ -706,8 +706,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. The Cardinal's Letters",
-        desc: "Your Shadow Hall has caught Cardinal Yin's letters to Ye Xuan: the coup's date, the bought ministers, her court promised to the hero like wine. Bring Blood Orchids for her bath and the letters for her brazier, and persuade the Empress to lose her throne on purpose, for exactly one night.",
+        title: "II. The Morning After",
+        desc: "The morning after the eclipse, the ministers who knelt to Ye Xuan at midnight are kneeling to Ye Mo, and every one of them expects to die before noon. Bring Blood Orchids for her bath and sit with her while she decides; persuade the Empress that a traitor who lives and knows you know is more use than a head on the gate.",
         reqAffection: 52,
         reqHerbs: { orchid: 3 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -716,8 +716,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Leek on the Throne",
-        desc: "Ye Xuan wakes on the obsidian throne to find every traitor kneeling to Ye Mo, who sits at his feet drinking tea; she lets the hero walk out alive, to grow. Burn Velvet Lotus Incense beside the reclaimed throne, where the Empress, who swore never to be anyone's gift, swears herself to you of her own choosing and keeps the Abyss in her hand.",
+        title: "III. A Gift of Her Own Choosing",
+        desc: "Twelve tribute cages still hang over the Obsidian Throne, empty, the oldest one hers. Burn Velvet Lotus Incense beneath them, where the Empress, who swore never to be anyone's gift, swears herself to you of her own choosing and keeps the Abyss in her hand.",
         reqAffection: 68,
         reqIncense: 1,
         rewardText: "Empress Ye Mo is Sworn to you and keeps her throne. +15 Affection · +12 Corruption · +2 Dao Insight",

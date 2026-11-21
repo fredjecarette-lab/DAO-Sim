@@ -741,8 +741,8 @@ const ZHAOLINYU: CompanionMoment[] = [
       "*She laughs, bright and surprised.* “A subscription.” *She writes it down with a flourish.* “Monthly dinners, payable in advance. Penalty for cancellation: severe.” *She slides the napkin across.* “Sign, Sovereign. I'll hold you to it.”",
       "He's bought a month of my evenings. I'd have given them free. Don't let him find out.", 3),
     o("intimate", "Lean over and settle the bill with a kiss", "Let me settle the company line now.",
-      "*You lean across the table and kiss her, unhurried.* *When you sit back she is very still, brush forgotten in her hand.* “...Paid in full,” *she says at last, a little breathless.* *She looks at the napkin.* “I'll have to issue a receipt. Several. Itemised.”",
-      "Paid in full. Oh, I'm in so much debt.", 3, 1)
+      "*You lean across the table. She leans to meet you, and stops a breath short, one fingertip on your lips.* “...Not on a napkin,” *she says, a little breathless.* “A payment like that needs a proper contract.” *She sits back and picks up her brush.* “I'll draft one. Several clauses. Itemised.”",
+      "I refused a payment. I have never once refused a payment. I want that one on better terms than a dinner bill.", 3, 1)
   ),
   m(
     "zhaolinyu_m07",
@@ -789,7 +789,8 @@ const ZHAOLINYU: CompanionMoment[] = [
       "*She stares at you.* “The Sect Master and the Vault's heiress. Selling chipped bowls.” *Her eyes are suddenly very bright.* “...We'd lose money.” *She takes your hand.* “I've never wanted anything so badly in my life.”",
       "A losing business, with him. Best offer I've ever had.", 3, 2)
   ),
-  m(
+  {
+    ...m(
     "zhaolinyu_m10",
     60,
     "Your Account Is in Arrears",
@@ -803,7 +804,9 @@ const ZHAOLINYU: CompanionMoment[] = [
     o("intimate", "Offer to pay for every future look in advance", "I'd like to pay for every look from now on. In advance.",
       "*Her abacus slips from her fingers and dangles on its cord.* “In advance,” *she repeats.* “That's an open-ended contract, Sovereign.” *You tell her that's the idea.* *She stops counting entirely and kisses you in the middle of the garden, where anyone could see.*",
       "An open contract. No end date. I'd have called that reckless once. Now I call it mine.", 3, 2)
-  ),
+    ),
+    minMilestones: 2,
+  },
 ];
 
 // ============================================================================ Liu Qing
@@ -915,7 +918,8 @@ const LIUQING: CompanionMoment[] = [
       "*Her fingers are cool in yours.* *She tells it quietly, the storm almost drowning it.* *At the end she doesn't let go.* “That one's never been bought, patron. Not at any price.” *A breath.* “I gave it away. To a man in the dark. Imagine.”",
       "I gave it away, and I'm not sorry. Who am I tonight?", 3, 2)
   ),
-  m(
+  {
+    ...m(
     "liuqing_m08",
     60,
     "A Plain Answer",
@@ -929,8 +933,11 @@ const LIUQING: CompanionMoment[] = [
     o("intimate", "Draw her close without another word", "Come here.",
       "*She comes.* *She tucks herself under your chin with a long, contented sigh, and for once she doesn't fill the silence.* *After a while she hums, very softly, the last note of some song.* “...My dear,” *she murmurs, and doesn't finish the sentence. She doesn't need to.*",
       "Silence, with someone, and not for sale. So this is what the late hours are for.", 3, 2)
-  ),
-  m(
+    ),
+    minMilestones: 4,
+  },
+  {
+    ...m(
     "liuqing_m09",
     60,
     "She Pours the Morning Tea",
@@ -944,7 +951,9 @@ const LIUQING: CompanionMoment[] = [
     o("intimate", "Call her back to bed; let the tea cool", "The tea can wait. Come back here.",
       "*She raises an eyebrow over her cup.* “I make a grand confession and you'd let it go cold?” *She sets the cup down anyway, and comes.* “Wasteful, my dear. Greedy. Utterly irresistible.” *Hum.* “The tea was only the second-best thing I had to offer this morning.”",
       "Cold tea, warm bed. I'd have charged a fortune for this once. Now I'd pay it.", 3, 1)
-  ),
+    ),
+    minMilestones: 4,
+  },
   m(
     "liuqing_m10",
     60,
@@ -1147,7 +1156,7 @@ const FENGZHI: CompanionMoment[] = [
       "*She nods slowly.* “It is decreed.” *The clerk scribbles; the dumpling-seller weeps with joy.* *When he's gone she says quietly:* “We would have done that anyway. But We liked hearing you say it.” *She takes another dumpling.* “Rot is pulled at the root, or not at all.”",
       "His instinct matched mine exactly. Reassuring, or alarming. Both.", 2, 1),
     o("charm", "Suggest she take her fee in dumplings", "Order the man to deliver a basket to the Spire every morning. Your court fee.",
-      "*She considers this with great seriousness.* “A tariff on dumplings, payable to the Crown.” *She taps the seal against her lips.* “...It is decreed.” *The seller beams.* *She leans toward you slightly.* “You have just solved Our breakfast for a decade, Sovereign. We are in your debt.”",
+      "*She considers this with great seriousness.* “A tariff on dumplings, payable to the Crown.” *She brings the seal down on the stall's counter with a small, decisive click.* “...It is decreed.” *The seller beams.* *She leans toward you slightly.* “You have just solved Our breakfast for a decade, Sovereign. We are in your debt.”",
       "He made a kindness look like a tax. I'll pretend I don't see it.", 3),
     o("villain", "Let the magistrate collect a month longer", "Let the magistrate keep collecting for a month. Then you'll have his whole ledger, not one complaint.",
       "*Her eyes sharpen with pleasure.* “Patience.” *She turns to the seller.* “You will pay the steam tax and record every coin.” *The man stares.* “In one month,” *she adds,* “you will be repaid tenfold. From his estate.” *She smiles at you.* “A predator with manners. We do enjoy those.”",

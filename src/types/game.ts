@@ -318,6 +318,8 @@ export interface MilestoneSceneDef {
   reqAffection: number;
   reqTrust: number;
   reqQuestStage?: number;
+  /** Waits until this talk has been heard (e.g. a t10 written as the eve of milestone 5). */
+  reqTalk?: string;
   reqAwe?: number;
   reqRenown?: number;
   reqDread?: number;

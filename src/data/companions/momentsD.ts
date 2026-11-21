@@ -85,7 +85,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Your tail's very warm today.", `Your tail's very warm today. Should I have more merchants smile at me?`, `*The tail goes rigid.* “That is not my tail. That is a belt.” *A pause; it slowly, defiantly, tightens.* “...If anyone else smiles at you, the belt gets longer.”`, `He likes it. He likes being claimed. Dangerous knowledge for a fox to have.`, { affection: 3 }),
       o("villain", "Offer to hold her earrings while she counts.", `Go on, then. I'll hold your earrings while you count her teeth.`, `*She blinks, wrong-footed, then laughs.* “You're supposed to talk me out of it.” *She unwinds her tail, petulant and delighted.* “Now it's no fun at all. You've spoiled a perfectly good murder.”`, `He called my bluff in the most loving way possible. I hate him. I'm keeping him.`, { affection: 2, awe: 1 }),
     ),
-    m(
+    { minMilestones: 4, ...m(
       "meiying_m08",
       60,
       "The Face Beneath",
@@ -93,7 +93,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Describe her exactly as she is.", `Your left brow sits a little higher than the right. You frown just before you laugh. And your eyes go plain amber when you're tired, like now.`, `*She listens without breathing.* *When you finish she touches her left brow in the mirror, very lightly.* “Higher,” she says. “I never noticed.” *Her voice wobbles.* “I'll keep it that way.”`, `He knows my face better than I do. He's been looking at the real one all along.`, { affection: 2, trust: 2 }),
       o("charm", "It's the face I look for in every crowd.", `It's the face I look for every time you fill a room with copies of yourself.`, `*She turns around at last, unpainted, flushed to the ears.* “That's a terrible line.” *She rests her forehead against your chest.* “Say it again. Slower.”`, `Every crowd. He looks for this one. Not the glamour. This.`, { affection: 3, trust: 1 }),
       o("intimate", "Turn her around and kiss her real face.", `Turn around. I'll show you, and then you'll remember.`, `*She turns, unguarded, and you kiss her the way you would the real thing, because it is.* *Afterwards she touches her own mouth as if checking it's there.* “...Yes,” she whispers. “I think I'll remember now.”`, `My own face. He kissed it like it was the prize.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "meiying_m09",
       60,
@@ -385,7 +385,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Win the rabbit for her in one throw.", `Allow me. One ring, Your Majesty, and the rabbit is yours.`, `*You throw; the ring drops perfectly over the peg.* *She takes the rabbit with a sniff.* “Show-off.” *She tucks it under her arm, very securely, and doesn't let go of it all night.*`, `He won it in one throw and handed it to me like jade. I'm going to name it after him.`, { affection: 3 }),
       o("villain", "Slip the stall-keeper a coin and a look.", `Give me a moment with the stall-keeper. A silver coin and a look, and watch how your luck turns.`, `*Three rings later she has a rabbit, a paper tiger and a jar of plums.* *She studies her winnings, then you, eyes glittering.* “You bribed him.” *She kisses your cheek in front of the whole festival.* “That's the most romantic crime anyone has committed for me.”`, `He rigged a children's game for me. Twelve centuries of jewels, and this is the gift I'll remember.`, { affection: 2, awe: 1 }),
     ),
-    m(
+    { minMilestones: 2, ...m(
       "yemo_m10",
       60,
       "We Decided to Stay",
@@ -393,7 +393,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Pour her tea; tell her to stay as long as she likes.", `Then I'll pour. Stay as long as you like; the reports will wait, and so will Cloudpeak.`, `*You pour; she takes the cup in both hands, the way no one at her court has ever seen her hold anything.* “As long as I like,” she repeats softly. “That's a dangerous thing to say to a woman with nothing but time.”`, `He said it as if he meant forever. I'm going to hold him to it.`, { affection: 2, trust: 2 }),
       o("charm", "That robe suits her better than any crown.", `That robe suits you better than any crown you own. I may never get it back.`, `*She glances at the plain sleeve as if she hadn't noticed.* “You won't. It's been annexed. It's Abyssal territory now.” *She sips her tea.* “Your grain reports are dreadful, by the way. I've made notes.”`, `He likes me in his clothes. He likes me reading his ledgers. He likes me. Mortifying. Delightful.`, { affection: 3 }),
       o("intimate", "Set the reports aside and kiss her good morning.", `Put down the reports, Your Majesty. I'd like a proper good morning first.`, `*She sets the papers aside with exaggerated reluctance and lets you kiss her, slow and unhurried, the way only people with the whole morning do.* “Proper,” she murmurs against your mouth. “We'll make that protocol too.”`, `A morning with no throne in it. I'd forgotten mornings could be the best part.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
   ],
 
   // ------------------------------------------------------------------ Shen Yi (sword fairy, "Sect Master", "this one")
@@ -461,7 +461,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Call it down with qi, then tie it back for her.", `Allow me. And then allow me to tie it back, so it doesn't run off again.`, `*The ribbon floats down into your hand at a twitch of qi.* *She turns so you can tie it, standing perfectly straight and staring ahead.* “That knot,” she says when you're done, “is not a regulation knot.” *She does not untie it.*`, `Not regulation. This one is going to wear it that way forever.`, { affection: 3 }),
       o("intimate", "Lend her a ribbon of your own meanwhile.", `Let the pine keep it a while. Take this one from my sleeve until we fetch yours down.`, `*She takes your plain dark ribbon and holds it as if it were a sword-oath.* *Then, very carefully, she ties it into her hair, dark against all that white.* “This one will return it,” she says. “Eventually. When this one is ready.”`, `His colour in this one's hair. This one will not be ready for a long time.`, { affection: 3, trust: 1 }),
     ),
-    m(
+    { minMilestones: 2, ...m(
       "shenyi_m08",
       60,
       "An Apology Never Finished",
@@ -469,7 +469,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Wait patiently for her to finish.", `Take as long as you need. I'm not going anywhere.`, `*She straightens, takes one deep breath, and abandons the apology entirely.* *She kisses you, quick and inexpert and wholly sincere, then steps back and bows again.* “This one is not sorry,” she says, mortified and certain. “That was the apology. It was a lie.”`, `This one lied in the rites for the first time in her life. It was the most honest thing she has done.`, { affection: 2, trust: 2 }),
       o("charm", "Accept the apology in advance, in full.", `The Sect Master accepts your apology in full, in advance, for all future impropriety. You may proceed.`, `*She stares at you, scandalised.* “That is not how the rite works.” *Then her mouth trembles into a smile she can't suppress.* “...Then this one will proceed,” she whispers, and does.`, `He accepted the apology before this one could fail at it. He knows exactly how this one breaks.`, { affection: 3, trust: 1 }),
       o("intimate", "Kiss her before the third attempt.", `Shen Yi. Stop apologising.`, `*She opens her mouth for a third attempt; you kiss her before she can begin.* *When you part, her ribbons have come loose and she is holding your sleeve in both hands.* “...This one will never finish that apology,” she breathes. “This one has decided to stop trying.”`, `Never finished. Never needed to be.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "shenyi_m09",
       60,
@@ -555,7 +555,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Concede suddenly, to see what she does.", `You're right. He was a coward. I concede.`, `*She stares at you in outrage.* “You can't concede. You were winning.” *She stands.* “I refuse your concession. Sit down and finish the argument, Sect Master. I want to lose properly.”`, `He tried to let me win. How dare he deprive me of losing.`, { affection: 3 }),
       o("intimate", "Lean in; argue at short range.", `Closer, then. I make my best arguments at short range.`, `*She leans in until the lamp flame bends between you.* *You make your case in a murmur; she listens with her eyes on your mouth rather than your evidence.* “I'm not certain,” she breathes, “that I'm evaluating this argument fairly.”`, `Strictly speaking, I have lost the thread. Strictly speaking, I don't care.`, { affection: 3, trust: 1 }),
     ),
-    m(
+    { minMilestones: 2, ...m(
       "qingmo_m08",
       60,
       "A Record No One Ordered",
@@ -563,7 +563,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Ask if you may add a single line.", `May I add a line? Only one. Today deserves to be in it.`, `*She hands you the brush without hesitating, which in her is a kind of confession.* *You write: 'She showed me the book.'* *She reads it twice and looks away rather fast.* “Inadmissible,” she says unsteadily. “Too sentimental. I'm keeping it.”`, `His hand in my record. The first co-authored entry. My sister would have laughed at me. Kindly.`, { affection: 2, trust: 2 }),
       o("charm", "Protest that your joke was funnier than recorded.", `Your account of my remark at the elders' meeting is a slander. I was far funnier.`, `*She opens the book and reads it back critically.* “'The Sect Master made a dry remark; one elder choked on his tea.'” *She looks up.* “That is the funniest event I have ever recorded. I was being restrained.”`, `He wants a better review. In the most important book I own. Of course he does.`, { affection: 3 }),
       o("intimate", "Tell her it's the most important book in the tower.", `It's the most important book in this tower. Everything else is about the world. This one is about us.`, `*She closes it very slowly and holds it to her chest.* “About us,” she repeats, as if checking the phrase for errors. *She finds none.* *She sets the book aside and kisses you, carefully, the way she would turn an irreplaceable page.*`, `Us. He called it ours. It is the truest thing I have ever written.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "qingmo_m09",
       60,
@@ -931,7 +931,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Guess wildly at its contents to torment her.", `It's a proposal from a lovesick hermit. No, a demand for overdue library books. No, a recipe.`, `*She covers her ears.* “Stop it! Every guess makes it more interesting!” *She tries to look stern and fails.* “...Go on, then. What sort of recipe?”`, `He's turning one letter into a hundred. I've never held so many possibilities at once.`, { affection: 3 }),
       o("villain", "Claim you know who sent it.", `I know who sent it. I won't say. But you'll be very surprised.`, `*She narrows her eyes at you, torn between suspicion and joy.* “You're lying.” *You smile.* *She looks from the letter to you and back.* “You're probably lying,” she amends, and goes off to not-read it with even greater intensity.`, `Probably lying. Probably. That 'probably' is the most delicious word in the world.`, { affection: 2, awe: 1 }),
     ),
-    m(
+    { minMilestones: 2, ...m(
       "xinglan_m08",
       60,
       "A Sentence Not in the Draft",
@@ -939,7 +939,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Wait for her to finish when she's ready.", `Take your time. I'll wait as long as it takes for the rest of that sentence.`, `*She lowers her hand slowly, staring at you.* “The way you never once let me finish yours,” she says at last. “And I never mind.” *Her voice shakes.* “That's the sentence. I didn't plan a word of it.”`, `My first unplanned line, and it was that. Five hundred years building up to it.`, { affection: 2, trust: 2 }),
       o("charm", "Offer her some wrong endings as a way out.", `The way I eat scorpions at breakfast? The way I count stairs?`, `*She laughs, shaky and relieved, into her hand.* “No. You idiot.” *She lowers it.* “The way you're doing exactly this. Making it easy.” *She is pink to her collar.*`, `He gave me a way out, and I took the way in instead.`, { affection: 3, trust: 1 }),
       o("intimate", "Kiss her: the one move she never foresees.", `Don't finish it. I have a better answer than anything you could read.`, `*You kiss her before she can say anything more.* *When you part she looks up at you with the stars caught in her eyes.* “...I didn't see that coming either,” she whispers. “Keep doing things I can't read.”`, `Unread, unplanned, unwritten. Mine.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "xinglan_m09",
       60,
@@ -1025,7 +1025,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Call it a souvenir, not a wound.", `I'm not sorry at all. Plenty have tried to climb Heaven. You're the only one who came back with a souvenir.`, `*She grins, sharp and pleased.* “Souvenir.” *She flexes her hand.* “I like that. I'll tell it to the next god I meet.” *She considers.* “...Plenty, you say? I want names. I want to compare.”`, `Souvenir. Thirty thousand years, and no one ever called it anything but a wound.`, { affection: 3 }),
       o("intimate", "Kiss the scar, once.", `I won't look sorry. I'll do this instead.`, `*You lift her hand and press your lips to the scar.* *For once, the Matriarch of the Crimson Eclipse has nothing to say.* *Her fingers curl slowly along your jaw.* “Bold, boy,” she whispers at last. “Bolder than you used to be. I approve.”`, `He kissed the one place Heaven marked me. I'd tear the sky again for that.`, { affection: 3, trust: 1 }),
     ),
-    m(
+    { minMilestones: 2, ...m(
       "chiyue_m08",
       60,
       "The Only Seat Worth Having",
@@ -1033,7 +1033,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Calmly finish your argument from the throne.", `As I was saying, Matriarch: the treaty is a trap. Your demon lord means to sell your eastern rim to the first hero who asks.`, `*She listens with her chin on one hand, the other still fisted in your collar.* *When you finish, she nods slowly.* “You're right.” *A pause.* “Do you know how rarely I say that? Thirty thousand years. Perhaps nine times.”`, `Right, on my throne, at my side. A dangerous thing to get used to. I'm getting used to it.`, { affection: 2, trust: 2 }),
       o("charm", "Remark that the throne fits two surprisingly well.", `Surprisingly comfortable, for a seat carved from a broken sky. Is there always room for two?`, `*She smiles slowly, with every one of her thirty thousand years in it.* “There's never been anyone else to find out.” *She doesn't let go of your collar.* “Stay, and we'll learn together, boy.”`, `Room for two. There always was. I just never had a reason to move over.`, { affection: 3 }),
       o("intimate", "Conclude the argument with a kiss.", `Argument concluded, Matriarch.`, `*You kiss her there on the scarlet throne above the broken sky; she laughs into it, fierce and delighted, and pulls you closer.* “That's not concluding,” she murmurs against your mouth. “That's escalating. I always win when things escalate.”`, `He kissed me on my own throne. Bold boy. Bold, beloved boy.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "chiyue_m09",
       60,

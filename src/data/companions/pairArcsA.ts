@@ -1737,14 +1737,14 @@ export const PAIR_ARCS_A: PairArc[] = [
     a: "baizhan",
     b: "yanfeiyan",
     title: "The Rest of Bai Ke's Letter",
-    summary: "Bai Zhan has carried his brother's last letter for eight years without reading past the first line. He wants it read now, with the marshal who signed the ration list in the room.",
+    summary: "Bai Zhan has carried his brother's last letter for ten years without reading past the first line. He wants it read now, with the marshal who signed the ration list in the room.",
     kind: "enemies",
     minChapter: 7,
     minAffection: 55,
     steps: [
       {
         title: "The Second Line",
-        hook: "For eight years Bai Zhan has carried his brother's last letter and never read past the first line. Tonight he brings it to you unopened and asks you to read the rest aloud, with Yan Feiyan in the room.",
+        hook: "For ten years Bai Zhan has carried his brother's last letter and never read past the first line. Tonight he brings it to you unopened and asks you to read the rest aloud, with Yan Feiyan in the room.",
         scene:
           "*Bai Zhan sets the letter on the table like a spearhead, and Yan Feiyan, summoned without explanation, stands to attention out of habit.* “Road's long, Captain,” *Bai Zhan says to you, not looking at the marshal.* “Too long to carry this further. Read it.” *The first line, in a boy's careful hand: ‘Brother, we're at the Iron Gate, and the Marshal says we'll eat tomorrow.’* *Yan Feiyan's jaw tightens. He doesn't sit.* *You unfold the rest.*",
         choices: [

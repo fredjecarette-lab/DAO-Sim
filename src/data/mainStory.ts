@@ -961,7 +961,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch7_b3",
         title: "The Iron Mountain",
         narrator:
-          "Between Duan Lie's legions and your border lies a single pass, and in it stands a single man: Tie Shan, the Iron Mountain, who has held it for thirty years against everyone. Yan Feiyan rides out to meet his old comrade, and the two grey veterans drink an entire night away in the snow. By morning Tie Shan has decided that a sect master who feeds soldiers before he recruits them is worth holding a pass for. Open your Mountain Gate to the Wastes.",
+          "Between Duan Lie's legions and your border lies a single pass, and in it stands a single man: Tie Shan, the Iron Mountain, who has held one wall or another for thirty years against everyone. Yan Feiyan rides out to meet his old comrade, and the two grey veterans drink an entire night away in the snow. By morning Tie Shan has decided that a sect master who feeds soldiers before he recruits them is worth holding a pass for. Open your Mountain Gate to the Wastes.",
         objectiveLabel: "Mountain Gate Lv.3 and reach 2,000 Power",
         objectiveType: "building",
         targetId: "grand_gate",

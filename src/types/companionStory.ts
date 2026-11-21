@@ -112,6 +112,8 @@ export interface CompanionMoment {
   minAffection?: number;
   /** Optional: only from this main-story chapter. */
   minChapter?: number;
+  /** Optional: only after this many bond scenes (2 = after the first kiss, 4 = after the first night). */
+  minMilestones?: number;
   /** Short title, e.g. "Rain on the Herb Terrace" (max ~40 chars). */
   title: string;
   /** 2–4 sentences: where you find them and what they say. *Actions* in asterisks. */
@@ -244,6 +246,12 @@ export interface ReachOutNote {
   thought: string;
   /** Optional: only after this main-story chapter. */
   minChapter?: number;
+  /** Optional: only up to this main-story chapter (for notes about events that end). */
+  maxChapter?: number;
+  /** Optional: only once this story flag is set. */
+  flag?: string;
+  /** Optional: only while this story flag is not set. */
+  notFlag?: string;
 }
 
 /**

@@ -145,7 +145,7 @@ Adding `unlock.flag` was rejected. All talks and life talks are chained through 
 - Pack ages all match the bible table (checked with a script).
 - Recorded ages in the text also match: Yao Ling 300, Xuan Ji 230, Shen Lian 140, Mei Ying 900, Shu Yao 400 years a ghost, Ye Mo 1,200, Hua Qing 3,000, Chi Yue 30,000, Shen Yi 25 and others.
 - Leng Shuang has ruled ten years. Feng Ling's letters to her span eleven, which is plausible because the letters can predate the crown.
-- Yan Luo was "a headsman three centuries ago" yet is 300. This is approximate, so it was left.
+- Yan Luo was "a headsman three centuries ago" yet was 300. Settled in Session 4: he is 330 (bible §7).
 - Liu Qing's and Ming Yue's `interRomance.status` values disagree: Ming Yue's is `secret_crush` and Liu Qing's is `courting`. The status affects joint-scene eligibility in `companionsRoster.ts`, so changing it would change mechanics. Left for the owner to decide.
 - Named NPCs were sampled for clashes (Elder Feng, Captain Hong, Elder Ning, Madam Rong, Song Heng, Granny Pei, Old Wu and others). Each is used consistently.
 

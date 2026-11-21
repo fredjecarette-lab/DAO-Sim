@@ -441,6 +441,10 @@ const zhaolinyu: CompanionTalk[] = [
       o("noble", "You were auditing Heaven. No one else dared", "You weren't copying. You were auditing Heaven, and no one else in the world dared.",
         `*She looks at the pages differently.* "Auditing." *A slow breath.* "Ten years of evidence against the author." *She closes the book on her finger, holding the place.* "That's a better story than the one where I'm a clerk."`,
         "An auditor of Heaven. I'll put it on a card.", { trust: 2, affection: 2 }),
+      o("charm", "[Invoiced Heaven] Ask whether Heaven ever paid her invoice", "Did Heaven ever pay that invoice you sent it?",
+        `*A short, wet laugh.* "Not a copper." *She turns to the back cover, where a gold-edged invoice is still pinned: 'To the Heavenly Dao. For one father, one house, ten years. Payment overdue.'* "Now I know the debtor's name." *Click.* "I'll send a reminder."`,
+        "The invoice was a joke when I wrote it. Now it has an address.", { affection: 3, awe: 1 },
+        { req: { flag: "zhaolinyu_invoiced_heaven" } }),
       o("intimate", "Sit beside her on the silver, as before", "Sit down beside her on the crate of silver, as you did after the run.",
         `*She leans into you without a word, the way she did then.* "Same crate," *she says eventually.* "Same smell. Smoke and ink." *She doesn't move for a long time.*`,
         "He remembered the crate. He always remembers where we sat.", { affection: 3 }),
@@ -577,7 +581,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life02",
     "A Song for Three",
-    { afterTalk: "liuqing_life01", restHours: 30 },
+    { afterTalk: "liuqing_life01", restHours: 30, waitsFor: "bond_mingyue_complete" },
     "Ming Yue asked whether she was a guest or family. Liu Qing, and you, gave her an answer.",
     S(
       `*Pipa music drifts from the courtyard below the Silk-Lantern Wing: Ming Yue, practising something slow. Liu Qing listens from the balcony, her chin on her folded arms.* "She's moved her things into the room beside mine." *A hum.* "This morning she asked me, very politely, whether she's a guest here or family." *She doesn't look at you.* "I didn't answer. I wanted to ask you first. Which is new."`,
@@ -594,7 +598,7 @@ const liuqing: CompanionTalk[] = [
     S(
       `*The music stops. Below, Ming Yue is looking up at the balcony, pipa resting on her knee, waiting.* *Liu Qing doesn't wave.* "Does it trouble you?" *Her voice is low.* "That I love her too. Not as a sister. Not as a pastime. As much as you, my dear, differently." *She lists it like inventory:* "I love you. I love her. I love that you don't make me choose. Three things. One thing."`,
       o("noble", "Love isn't a ration. Nobody starves", "Love isn't a ration, Qing. Nobody in this house goes hungry.",
-        `*She laughs, wet.* "Spoken like a man who's read Yan Feiyan's ledgers." *She takes your hand.* "No rations." *She says it again, as if tasting it.* "I spent my whole childhood being told there wasn't enough."`,
+        `*She laughs, wet.* "Spoken like a man who's read a quartermaster's ledgers." *She takes your hand.* "No rations." *She says it again, as if tasting it.* "I spent my whole childhood being told there wasn't enough."`,
         "Nobody goes hungry. I'll write that over the door.", { trust: 3, affection: 2 }),
       o("intimate", "Tell her you'd be troubled if she didn't", "It would trouble me if you didn't. She's the one who stayed when no one else did.",
         `*She turns and kisses you, hard and quick, as if to stop herself crying.* "She stayed. Yes." *She rests her forehead on yours.* "I'm going to tell her what you said. Word for word. She'll play something terrible about it."`,
@@ -647,7 +651,7 @@ const liuqing: CompanionTalk[] = [
         "Twenty paces from a Righteous envoy. I've done worse in better company. Never with someone I wanted.", { affection: 2, awe: 1, corruption: 1 })
     ),
     S(
-      `*The Silk-Lantern Wing, much later. The belt has been removed exactly as described. She's laughing, breathless, her grey silk half off her shoulders and her hair coming down, pushing you back onto the cushions.* "Twenty years I read men like books," *she whispers.* "You're the only one I want to read aloud." *Her lips brush your jaw.* "Tell me which page we're on."`,
+      `*The Silk-Lantern Wing, much later. The belt has been removed exactly as described. She's laughing, breathless, her grey silk half off her shoulders and her hair coming down, pushing you back onto the cushions.* "Twenty-two years I read men like books," *she whispers.* "You're the only one I want to read aloud." *Her lips brush your jaw.* "Tell me which page we're on."`,
       fade("intimate", "'The one you haven't written yet.'", "The one you haven't written yet.",
         `*She stills for a heartbeat, then smiles against your mouth.* "Then I'll write it now," *she breathes,* "and you'll read every line." *The lamp goes out under a fall of grey silk.*`,
         "A page I haven't written. I've spent my whole life on other people's pages.", { affection: 4 }),
@@ -663,7 +667,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life04",
     "Flatterers by Trade",
-    { afterTalk: "liuqing_life03", restHours: 48 },
+    { afterTalk: "liuqing_life03", restHours: 48, minChapter: 6 },
     "The Snow Queen called Liu Qing a flatterer by trade. Liu Qing refused, on principle, to flatter her. Something unexpected came of it.",
     S(
       `*A joint council on the northern borders: Queen Leng Shuang's envoys in white, your officers, and Liu Qing's lantern reports spread across the table. The Queen herself reads one, then sets it down.* "Accurate," *she says.* "For the work of a flatterer by trade." *The room goes very quiet.* *Liu Qing does not stop smiling. She doesn't say anything at all.*`,
@@ -696,7 +700,7 @@ const liuqing: CompanionTalk[] = [
         "She poured for me. The Snow Queen poured for a courtesan. I'll never tell anyone. I'll tell everyone.", { trust: 2, affection: 2, righteous: 1 }, { setFlag: "liuqing_life_queen_allied" }),
       o("villain", "Trade it, for a favour she can't refuse later", "Trade it. One favour from the Frost Crown, to be named later.",
         `*She smiles.* "One favour, to be named." *She writes the terms on a slip of white paper.* "She'll hate it. She'll sign it." *She looks at you.* "And when I name it, it'll be for you."`,
-        "A queen's favour in my sleeve. Twenty years ago I was sold for less.", { awe: 2, trust: 1 }, { setFlag: "liuqing_life_queen_allied" }),
+        "A queen's favour in my sleeve. Twenty-two years ago I was sold for less.", { awe: 2, trust: 1 }, { setFlag: "liuqing_life_queen_allied" }),
       o("charm", "Keep it, and keep sparring with her", "Keep it. The two of you sparring is the best entertainment in the provinces.",
         `*She laughs.* "You just want to watch." *She tucks the cipher-clerk's name back into her sleeve.* "Very well. I'll keep my secret and my principles. She can keep her throne." *A hum.* "One day she'll need me. I'll be magnanimous. Mostly."`,
         "He likes us fighting. Of course he does. So do I, a little.", { affection: 2, awe: 1 })
@@ -718,7 +722,7 @@ const liuqing: CompanionTalk[] = [
         "One copper over a madam's bid. Revenge, with arithmetic.", { affection: 2, awe: 1 }),
       o("villain", "Buy it—and the madams' debts with it", "Buy the site, and buy the three madams' debts while you're at it.",
         `*Her eyes go cool and glittering.* "All three." *She considers the letter.* "One of them held my contract for a year. She used to count my teeth." *Softly:* "I'll count her debts, then. Very carefully."`,
-        "He handed me the madams. Twenty years I've waited to be the one holding the paper.", { awe: 2, corruption: 2 })
+        "He handed me the madams. Twenty-two years I've waited to be the one holding the paper.", { awe: 2, corruption: 2 })
     ),
     S(
       `*Standing in the burned shell of the Jade Pavilion a week later, she pushes a blackened beam with her shoe.* "Madam Rong taught me to read here. To pour. To listen." *She looks up at the open sky where the roof was.* "Everything I am was built here. Everything I hate, too."`,
@@ -752,7 +756,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life06",
     "Smoke in the Velvet Court",
-    { afterTalk: "liuqing_life05", restHours: 30, minChapter: 8 },
+    { afterTalk: "liuqing_life05", restHours: 30, minChapter: 9 },
     "After the eclipse coup, Liu Qing went looking for the Cardinal's ears in the Velvet Abyss. She found a fox already listening.",
     S(
       `*Liu Qing comes back from the Velvet Abyss with smoke in her hair and the look of a woman who has been out-gossiped for the first time in years.* "Cardinal Yin ran upward through a crack in the sky. Every informant he owned is for sale tonight, my dear, at fire-sale prices." *Hum.* "And every one of them has already been bought. By a fox."`,
@@ -893,7 +897,7 @@ const liuqing: CompanionTalk[] = [
       `*The Citadel's guest pavilion in the Upper Realm, white jade and silence. Liu Qing and Gu Qingcheng are sitting on the floor surrounded by cipher sheets like two girls with a puzzle, and Liu Qing looks up as you enter, eyes very bright.* "We did it, my dear. Every bargain Cang struck with the Script. Qingcheng's ledgers, my lanterns. Every line matched." *Hum.* "Three thousand years of lies, unpicked by a spy and a courtesan."`,
       o("noble", "Tell them both they did what armies couldn't", "The two of you did what no army in the Nine Provinces could do.",
         `*Gu Qingcheng hides her face in her sleeve. Liu Qing doesn't.* "We did, didn't we." *She looks at the cipher sheets as if seeing them for the first time.* "All those drunk elders. All those cups." *Softly:* "It was for something."`,
-        "Twenty years of listening, and it brought down the Tribunal. I'll sleep well tonight.", { trust: 2, affection: 2 }),
+        "Twenty-two years of listening, and it brought down the Tribunal. I'll sleep well tonight.", { trust: 2, affection: 2 }),
       o("charm", "Ask which of them did the hum", "And which one of you hummed when you found the last cipher?",
         `"Both," *says Gu Qingcheng dryly,* "in different keys." *Liu Qing laughs and throws a cipher sheet at you.* "She sang. Actually sang. I have witnesses."`,
         "He made Qingcheng laugh. She hasn't laughed in this city in a decade.", { affection: 3 }),
@@ -936,7 +940,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life10",
     "What Whispers Are For",
-    { afterTalk: "liuqing_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "liuqing_life09", restHours: 48, minChapter: 12 },
     "After the Echo War, Liu Qing told you what she wants to be when no one is writing the story any more. Then she told you something without words.",
     S(
       `*The night after the Echo War. Ming Yue is asleep with her pipa still in her arms; she played until her fingers bled while Chi Lian's fire drowned Chu Tianming's Echo. Liu Qing sits beside her, smoothing her hair, and looks up as you come in.* "She was magnificent," *she whispers.* "I've only ever seen her play to please people. Tonight she played to kill." *Hum.* "I didn't know I could love her more. I was wrong about that, it seems."`,
@@ -1119,7 +1123,7 @@ const baizhan: CompanionTalk[] = [
   life(
     "baizhan_life04",
     "Grain for the Abyss",
-    { afterTalk: "baizhan_life03", restHours: 36, minChapter: 8 },
+    { afterTalk: "baizhan_life03", restHours: 36, minChapter: 9 },
     "You and Bai Zhan ran a grain convoy into the Velvet Abyss in the days after the eclipse coup. He counted every wagon home.",
     S(
       `*The Velvet Abyss after the eclipse coup: streets of silk and smoke, half the city hungry. Bai Zhan's convoy of forty wagons winds down the cliff road with Cloudpeak grain.* *He rides beside you.* "Ambush ahead. Narrow bend. Cardinal's leftovers, likely." *He sniffs the wind.* "Twenty men. Bad ones. Want the grain or want us dead. Maybe both."`,
@@ -1389,7 +1393,7 @@ const baizhan: CompanionTalk[] = [
   life(
     "baizhan_life10",
     "Everyone Home",
-    { afterTalk: "baizhan_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "baizhan_life09", restHours: 48, minChapter: 12 },
     "After the Echo War, Bai Zhan counted everyone home again. Then he told you what he wants to leave behind when his own road ends.",
     S(
       `*The mouth of the Crimson Eclipse, the morning after the Echo War. Bai Zhan walks the line of the wounded with a list in his own hand, counting.* *He finds you.* "Brother. Drivers. Han Feng. Linyu. Lu Chen." *He holds up the list.* "Everyone home." *His voice breaks on the last word, very slightly, and he pretends it didn't.*`,
@@ -1446,7 +1450,7 @@ const fengzhi: CompanionTalk[] = [
     { recruited: false, minMilestones: 5, restHours: 24 },
     "Feng Zhi brought you a list of things she'd like to ruin, beautifully, in your name. You chose where she would start—and where she would sleep.",
     S(
-      `*She arrives in black-and-gold silk with a scroll under her arm and the black-gold runes faintly visible at her collar.* "We have drafted a list." *She unrolls it across your desk; it falls off the edge and keeps going.* "Every court in the Nine Provinces that would take the Script's side against you, in order of how much We would enjoy ruining it." *She taps her jade seal against her lips.* "Choose the first. We are impatient to be useful."`,
+      `*She arrives in black-and-gold silk with a scroll under her arm and the black-gold runes faintly visible at her collar.* "We have drafted a list." *She unrolls it across your desk; it falls off the edge and keeps going.* "Every court in the Nine Provinces that would take the Script's side against you, in order of how much We would enjoy ruining it." *She sets her jade seal on the scroll's curling end to hold it flat.* "Choose the first. We are impatient to be useful."`,
       o("villain", "Start with the Righteous Alliance's treasury", "The Righteous Alliance. Start with their treasury.",
         `*A slow, delighted smile.* "Their treasury." *She makes a single neat mark on the list.* "They borrow from three Metropolis houses to pay for their white robes. We own two." *She rolls the scroll.* "By spring they will be very righteous and very poor."`,
         "He chose the target I'd hoped for. Of course he did. We think alike in the dark.", { awe: 2, affection: 2, demon: 1 }),
@@ -1504,7 +1508,7 @@ const fengzhi: CompanionTalk[] = [
         "A gift that's a burden. He knows exactly how my mind works.", { awe: 2, corruption: 1 })
     ),
     S(
-      `*She sits at the weiqi board and sets out stones without playing.* "We were girls together at the governor's lessons. The only two who finished the sums before the tutor finished the question." *A black stone.* "Then my mother died, and her father died, and I sent flowers, and she said nothing." *A white stone beside it.* "I've wondered for ten years whether she knew they were mine."`,
+      `*She sits at the weiqi board and sets out stones without playing.* "We were girls together at the governor's lessons. The only two who finished the sums before the tutor finished the question." *A black stone.* "Then her father died, and I sent flowers from the capital, and she said nothing." *A white stone beside it.* "Then I was sent back here for good, and my mother died, and I said nothing." *Another.* "I've wondered for ten years whether she knew the flowers were mine."`,
       o("noble", "She knew. She told me", "She knew, Zhi. She told me she knew.",
         `*Her hand stops over the board.* *For a long moment the princess's face is entirely still, and then it isn't.* "She knew." *She sets the stone down very gently.* "…Then why—" *She stops.* "No. I know why. Pride. Ours was always the same pride."`,
         "She knew. Ten years, and she knew. I'm going to have to forgive her for something.", { trust: 3, affection: 2 }),
@@ -1581,7 +1585,7 @@ const fengzhi: CompanionTalk[] = [
     { recruited: false, afterTalk: "fengzhi_life03", restHours: 48 },
     "The old emperor is dying, and the capital wrote to the daughter it exiled. Feng Zhi decided what she wants from the throne.",
     S(
-      `*A courier in imperial yellow kneels at the foot of the Spire's ninety-nine stairs. Feng Zhi reads the letter at the top without letting him climb.* "Our father is dying." *Her voice is perfectly level.* "The physicians give him a season. Our brothers are already counting the treasury." *She taps her seal against her lips.* "They have asked Us to come home. To 'mourn as a family'."`,
+      `*A courier in imperial yellow kneels at the foot of the Spire's ninety-nine stairs. Feng Zhi reads the letter at the top without letting him climb.* "Our father is dying." *Her voice is perfectly level.* "The physicians give him a season. Our brothers are already counting the treasury." *She turns her seal over once in her fingers.* "They have asked Us to come home. To 'mourn as a family'."`,
       o("noble", "Ask if she wants to see him before he goes", "Do you want to see him, before the end?",
         `*She doesn't answer for a long time.* "He signed my exile in red ink. He didn't look up while he did it." *A pause.* "…I want him to look up. Once. I don't know if that's wanting to see him."`,
         "He asked if I want my father. Not the throne. My father.", { trust: 3, affection: 1 }),
@@ -2083,13 +2087,13 @@ const yaoling: CompanionTalk[] = [
   life(
     "yaoling_life05",
     "Lights from the Lantern",
-    { afterTalk: "yaoling_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yaoling_life04", restHours: 36, minChapter: 9 },
     "In the Velvet Abyss, Shu Yao's lantern held lights the Script had snuffed out. Some of them were green.",
     S(
       `*The Velvet Abyss. Yao Ling has been very quiet since you arrived, sniffing the smoke-and-silk air like a deer.* *Then you see why: Shu Yao's soul-lantern, and inside it, among the thousand flickering lights of people the Script killed off the page, a cluster of small green flames.* *Yao Ling presses both hands to the glass.* "Herbs," *she whispers.* "Herb spirits. The ones that went into heroes' cauldrons."`,
       o("intimate", "Hold her as she looks", "Stand behind her with your arms around her while she looks.",
         `*She leans back into you without taking her hands off the glass.* "That one's a snow lotus. That one's a fire ginseng. That one…" *Her voice breaks.* "That one's my sister. From the cliff. The year before me."`,
-        "My sister. In a lantern. Four hundred years. He held me while I found her.", { affection: 3 }),
+        "My sister. In a lantern. Three hundred years. He held me while I found her.", { affection: 3 }),
       o("noble", "Ask Shu Yao what can be done for them", "Shu Yao. What can be done for them?",
         `*The ghost bride looks at Yao Ling with her old, gentle eyes.* "They've waited a long time for someone to remember them." *She looks at you.* "That depends on what the Sovereign does with the lantern."`,
         "The ghost said it depends on him. Everything depends on him. He'll do right.", { trust: 2 }),
@@ -2103,7 +2107,7 @@ const yaoling: CompanionTalk[] = [
         `*She closes her eyes and you can see her picturing it.* "Up." *Very softly:* "Not into a cauldron. Up." *She smiles through tears.* "She always wanted to see the sky properly. Cliffs face the wrong way."`,
         "My sister went up. Free. Three hundred years late. On time.", { trust: 2, affection: 3 }, { req: { flag: "lantern_souls_freed" } }),
       o("villain", "Their hatred got a body. They hunt now", "Every erased soul's hatred got a body. Your sister's too. They're hunting the Script.",
-        `*She is silent a long time.* "Hunting." *Her vines rustle, uneasy.* "She was gentle. Gentler than me." *A pause.* "…Maybe nobody stays gentle in a lantern for four hundred years."`,
+        `*She is silent a long time.* "Hunting." *Her vines rustle, uneasy.* "She was gentle. Gentler than me." *A pause.* "…Maybe nobody stays gentle in a lantern for three hundred years."`,
         "My gentle sister, hunting. I don't know how I feel. I feel a lot.", { awe: 2, corruption: 1 }, { req: { flag: "lantern_souls_devoured" } }),
       o("charm", "They watch the graveyards now. For us", "They keep watch over every graveyard in the provinces now. For us.",
         `*She considers.* "Watching." *A small, wobbly smile.* "Herbs are good at watching. We do it for centuries." *She sniffs.* "She'll be in a herb garden somewhere, I bet. Watching the pickers."`,
@@ -2548,7 +2552,7 @@ const xiuyin: CompanionTalk[] = [
   life(
     "xiuyin_life05",
     "The Light in the Lantern",
-    { afterTalk: "xiuyin_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "xiuyin_life04", restHours: 36, minChapter: 9 },
     "In Shu Yao's soul-lantern, among the people the Script erased, one light was drawing formations in the glass. Xiu Yin knew the hand.",
     S(
       `*The Velvet Abyss. Shu Yao holds up her soul-lantern, and among its thousand flickering lights, one is doing something none of the others do: tracing lines on the inside of the glass. Tiny, perfect formation lines.* *Xiu Yin stops breathing.* "…That's a Bamboo Patriarch's closing stroke," *she whispers.* "There were only two people alive who drew it like that. One of them is me."`,
@@ -2772,7 +2776,7 @@ const xiuyin: CompanionTalk[] = [
   life(
     "xiuyin_life10",
     "After the Resolution",
-    { afterTalk: "xiuyin_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "xiuyin_life09", restHours: 48, minChapter: 12 },
     "Xiu Yin finally wrote what comes after the resolution. It turned out to be a very long piece, with room for many voices.",
     S(
       `*The east room, after the Echo War. Xiu Yin sits at the window with a fresh sheet of music and, for once, no drafts on the floor.* "I've been trying to write what comes after a resolution for years." *She holds up the page. It's long—far longer than anything she's written.* "It turns out it's not one note. It's—everything else. It just keeps going."`,

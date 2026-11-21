@@ -562,7 +562,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked,
       unlockHint: `Reach ${REALMS[minRealm]?.name ?? "higher realm"} & Gate Lv.${city.minGateLevel}`,
       summary: city.desc,
-      loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} ("${city.merchantGreeting}"), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
+      loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} (“${city.merchantGreeting}”), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
         .map((n) => n.name)
         .join(", ")}) offer regional commissions.`,
       traitsOrSpecs: [
@@ -1066,7 +1066,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       summary: meta.desc,
       loreText: recorded
         ? `${meta.desc}\n\nThis choice is written into your story now, in your own hand rather than Heaven's. Your companions and the rulers of the Nine Provinces remember it.`
-        : `A fated juncture not yet inscribed in this cycle: "${meta.desc}"`,
+        : `A fated juncture not yet inscribed in this cycle: “${meta.desc}”`,
       traitsOrSpecs: [
         recorded ? "Active in Companion & World Dialogue" : "Locked Fate Branch",
       ],

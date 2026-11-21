@@ -123,7 +123,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
     "Chi Lian rules the Crimson Gorge as imperiously as ever and keeps one spring warm that no one but you may enter. She calls you ‘boy’ to the faces of emperors and visits Cloudpeak whenever she is bored, which is often. She has never admitted she loves you. She still swears she has never once looked away first, and you have stopped correcting her.",
     "Chi Lian went back to her steam and her throne and her bored, beautiful games, though she plays them with a little more mercy now. Ming Yue still sings at her springs for pearls. When envoys ask about the Sovereign of Cloudpeak, she smiles slowly. ‘The boy? He's tolerable.’",
     "Chi Lian closed her springs to you, and she does nothing by halves. But every year at the blood moon, the steam over the Gorge rises in a single character, tall enough to see from Cloudpeak's summit. It is your name. She has never explained it, and no one has dared to ask.",
-    "The Script fated a charming wanderer to tame the demoness of the Gorge. She ate his peach-blossom luck for breakfast and went back to three centuries of boredom. No one she met was worth choosing. But in the long quiet afterwards she finally answered the voice in the steam, and her grandmother, it turned out, had been waiting."
+    "The Script fated a charming wanderer to tame the demoness of the Gorge. She ate his peach-blossom luck for breakfast and went back to her long boredom. No one she met was worth choosing. But in the long quiet afterwards she finally answered the voice in the steam, and her grandmother, it turned out, had been waiting."
   ),
 
   // ---------------------------------------------------------------- Jade Metropolis

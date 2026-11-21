@@ -945,7 +945,7 @@ const HANFENG: LivingTogetherPack = {
           "villain",
           "Ask what your silence is worth to him",
           "Interesting. What's my silence worth to you, old guard?",
-          "*He squints at you, then barks a laugh.* “Blackmail! Over tea!” *He taps the gourd twice, mock-grave.* “Fine. One morning's drills, you take the juniors, I sleep in.” *He holds out a hand like a hammer.* “And if it gets out, I'm telling everyone you can't handle spice.”",
+          "*He squints at you, then barks a laugh.* “Blackmail! Over tea!” *He salutes with the gourd, mock-grave.* “Fine. One morning's drills, you take the juniors, I sleep in.” *He holds out a hand like a hammer.* “And if it gets out, I'm telling everyone you can't handle spice.”",
           "Kid blackmailed me with my own tea. Commander material. Always said it.",
           { affection: 1, awe: 1 }
         ),
@@ -1009,7 +1009,7 @@ const HANFENG: LivingTogetherPack = {
           "villain",
           "Pick a bundle 'for his next hangover'",
           "*You gather a fistful of the boot-tasting herb and tuck it into your sleeve.* For your next hangover.",
-          "*He stops dead.* “You wouldn't.” *You smile. He taps his gourd twice, very grave.* “Commander. I have followed you through a great deal. I will not follow you through that.” *He marches back down the ridge.* “I'm going home! I'm hiding my cups!”",
+          "*He stops dead.* “You wouldn't.” *You smile. He hangs his gourd on his belt, very grave.* “Commander. I have followed you through a great deal. I will not follow you through that.” *He marches back down the ridge.* “I'm going home! I'm hiding my cups!”",
           "Kid's got a cruel streak and he saves it for me. I'm honoured. I'm hiding my cups.",
           { affection: 0, awe: 1 }
         ),
@@ -1073,7 +1073,7 @@ const HANFENG: LivingTogetherPack = {
           "villain",
           "Ask him to teach you to march an army by them",
           "Teach me to march by them. All of them. If we ever take an army north, I want to know the road.",
-          "*He sits up, and the gourd taps twice on the tiles.* “Now you're talking like a commander.” *He spends an hour drawing the sky with his finger: north roads, border roads, the one star that lies in winter.* “You'll never lose a column at night. Not with me in it.”",
+          "*He sits up, and the gourd rolls off his chest onto the tiles.* “Now you're talking like a commander.” *He spends an hour drawing the sky with his finger: north roads, border roads, the one star that lies in winter.* “You'll never lose a column at night. Not with me in it.”",
           "He asked for the soldier's sky, not the poet's. Kid's already thinking about the march. Good.",
           { affection: 1, awe: 2 }
         ),
@@ -1155,7 +1155,7 @@ const HANFENG: LivingTogetherPack = {
     ),
     v(
       "Two on the Road",
-      "*You take the last watch of the night with him on the gate tower. He doesn't talk; he just stands at your shoulder, watching the road the way old soldiers do.* *When the sky greys he taps the gourd twice.* “Road's clear, Commander. Always is, with two on it.”",
+      "*You take the last watch of the night with him on the gate tower. He doesn't talk; he just stands at your shoulder, watching the road the way old soldiers do.* *When the sky greys he stretches until his back cracks.* “Road's clear, Commander. Always is, with two on it.”",
       "Watched a thousand roads alone. This one's easier. Don't know why. Do know why."
     ),
   ],
@@ -1165,7 +1165,7 @@ const HANFENG: LivingTogetherPack = {
       "Seen a lot of men climb. Never seen one make it look like walking up stairs."
     ),
     breakthroughFailed: r(
-      "*Han Feng sits down next to you, sets the gourd between your boots, and says nothing for a long time.* “Lost a pass once. Thirty-one good men. Got up the next morning anyway, 'cause somebody had to.” *Two taps on the gourd.* “You lost a step, Commander. That's all it is. Get up tomorrow. I'll be right here when you do.”",
+      "*Han Feng sits down next to you, sets the gourd between your boots, and says nothing for a long time.* “Lost a pass once. Thirty-one good men. Got up the next morning anyway, 'cause somebody had to.” *He rubs the white scar across his knuckles.* “You lost a step, Commander. That's all it is. Get up tomorrow. I'll be right here when you do.”",
       "Kid hates losing more than he lets on. Good. That's the kind that comes back stronger."
     ),
     welcomeBack: r(
@@ -1173,7 +1173,7 @@ const HANFENG: LivingTogetherPack = {
       "Kept a watch on the road. Old habit. Told everyone it was for bandits."
     ),
     guardianWon: r(
-      "*Han Feng bangs his fist on the arena fence until it cracks.* “THAT's a fight! No fancy talk, just put it down!” *He tosses you the gourd and taps it twice as you catch it.* “Drink, Commander. You earned the whole thing. I'll grudge you later. Heh.”",
+      "*Han Feng bangs his fist on the arena fence until it cracks.* “THAT's a fight! No fancy talk, just put it down!” *He tosses you the gourd, cork already out.* “Drink, Commander. You earned the whole thing. I'll grudge you later. Heh.”",
       "Thirty years soldiering and I still whooped like a recruit. Don't care. Worth it."
     ),
   },

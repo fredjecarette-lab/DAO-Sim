@@ -361,7 +361,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*He stares into the fire.* “I dream about a sorghum field, red to the horizon. Blood in it. You're standing in the middle, and I'm at your back, and I know, the way you know rain's coming, that I'll die there and I don't mind.”",
-        o("noble", "Tell him he didn't die there", "You didn't die there. You were too stubborn. You walked out carrying two men.", "*He laughs, deep and rough.* “Sounds like me. Heh.” *He taps the gourd twice.* “Then I'll not die there again, Commander. Out of habit.”", "Didn't die. Carried two out. Little Bao would've liked that version.", { affection: 3, trust: 2 }),
+        o("noble", "Tell him he didn't die there", "You didn't die there. You were too stubborn. You walked out carrying two men.", "*He laughs, deep and rough.* “Sounds like me. Heh.” *He nods, once, slow.* “Then I'll not die there again, Commander. Out of habit.”", "Didn't die. Carried two out. Little Bao would've liked that version.", { affection: 3, trust: 2 }),
         o("villain", "Say he'd have died if I'd ordered it", "You'd have died there if I'd asked. That's what frightens you.", "*He doesn't answer for a long time.* “Yeah.” *Rough:* “And the thing that frightens me more is you didn't ask.”", "He could've spent me and didn't. That's the only kind of commander worth dying for.", { trust: 3, awe: 2 })
       ),
       st(
@@ -380,7 +380,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         o("intimate", "Thank him for staying behind", "You stayed behind to hold everything together. Thank you, brother.", "*He looks at you sharply.* “Brother.” *Then he looks away, jaw working.* “...Heh. Took you two lives to say that.”", "Brother. Not kid. Not Commander. Brother.", { affection: 4, trust: 2 })
       ),
       st(
-        "*He taps the gourd twice.* “You told me: ‘Look after the young ones.’ I did. I taught that loud boy Lu Chen to hold a line, and I drank to you every night until I stopped counting.” *Rough:* “Did any of it reach you? Wherever you went?”",
+        "*His thumb finds the guard token at his belt.* “You told me: ‘Look after the young ones.’ I did. I taught that loud boy Lu Chen to hold a line, and I drank to you every night until I stopped counting.” *Rough:* “Did any of it reach you? Wherever you went?”",
         o("noble", "Every cup. I felt every one", "Every cup reached me, old man. Every single one.", "*He laughs, wet and short.* “Liar.” *He drinks.* “...Kind liar. I'll take it.”", "He says it reached him. I'll believe it. A soldier believes what keeps him upright.", { affection: 3 }),
         o("villain", "Say you came back for the wine alone", "I came back because nobody else pours like you.", "*He wheezes.* “That's the worst reason I've ever heard. Heh.” *He refills your cup.* “Best one too.”", "Came back for the wine. Ridiculous. I'll keep the wine flowing then.", { affection: 3, awe: 1 })
       ),
@@ -692,7 +692,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       "Chi Lian has made a new rule in the Gorge: no one may mention that the Demoness lost a staring contest. Everyone knows. No one mentions it.",
       st(
         "*Crimson steam. Chi Lian lounges on her lotus-stone throne and holds your eyes, as she always does, until someone looks away.* *She looks away.* *Then she sits up, scandalised.* “Boy. I have not looked away first in three hundred years. My eyes did it on their own.” *Narrow-eyed:* “They seem to think they've lost to you before. Many times.”",
-        o("noble", "They did. In another life", "They did. In another life, you lost often and pretended you hadn't.", "*She laughs, low and furious and delighted.* “Pretended. I don't pretend, boy.” *Pause.* “...Often?”", "Often. I lost to him often. Three hundred years of boredom and I spent a whole life losing. How wonderful.", { affection: 3, trust: 2 }),
+        o("noble", "They did. In another life", "They did. In another life, you lost often and pretended you hadn't.", "*She laughs, low and furious and delighted.* “Pretended. I don't pretend, boy.” *Pause.* “...Often?”", "Often. I lost to him often. All that boredom, and I spent a whole life losing. How wonderful.", { affection: 3, trust: 2 }),
         o("charm", "Offer a rematch, loser pours", "Rematch. Loser pours.", "*She leans forward, steam curling.* “Done.” *Three breaths later she looks away again and swears in a language nobody speaks any more.* “Pour, boy. I mean— damn it.”", "Lost twice in one night. My body has betrayed me utterly. I want to keep losing.", { affection: 4, awe: 1 }),
         o("villain", "Tell her she knelt to me, too", "Your eyes aren't the only thing that remembers losing to me.", "*The steam goes still.* “Careful, boy.” *A slow smile.* “Very careful. I might want to find out what else.”", "Kneel, boy. Except I'm the one who knelt. In some other life. I need to know.", { awe: 3, corruption: 1 })
       ),
@@ -714,7 +714,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*No banter. Chi Lian is sitting at the edge of the spring with her feet in the water, like a girl.* “I remember how it ended, boy. You went into that wheel. And I thought: of course. Grandmother left. Mother left. And you.” *She doesn't look at you.* “Everyone in my line leaves. I'd hoped you weren't in my line.”",
         o("noble", "I came back. I'm not in that line", "I came back. That's the difference between me and them.", "*She turns her head slowly.* “Came back.” *Her voice cracks very slightly.* “...No one comes back.”", "He came back. Through death. Grandmother couldn't walk across a valley.", { affection: 4, trust: 3 }),
-        o("intimate", "Sit beside her, feet in the water", "*You sit beside her and put your feet in the spring.*", "*She is silent for a long time.* *Then she leans her head on your shoulder.* “Don't tell anyone.”", "My head on his shoulder. Three hundred years. Nobody. Him.", { affection: 4 })
+        o("intimate", "Sit beside her, feet in the water", "*You sit beside her and put your feet in the spring.*", "*She is silent for a long time.* *Then she leans her head on your shoulder.* “Don't tell anyone.”", "My head on his shoulder. Never anyone's. His.", { affection: 4 })
       ),
       st(
         "*She stares at the steam.* “You told me, before. ‘I'll come back through the front gate, and you'll make me kneel.’ ” *A short, wet laugh.* “And you did. And I didn't make you kneel. I looked away.”",
@@ -2098,7 +2098,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   xiewuyou:
     "A thin scholar in faded ministerial black is waiting inside your locked study, playing both sides of a weiqi board. But the stones are not a new game; it is one you finished long ago, and the black stones play exactly as you do. “Forgive the intrusion, my lord,” Xie Wuyou says, and then pales at his own words. “My lord. I meant to say Sect Master. I have waited twelve years for someone to see the board. It appears I have seen you play it before.”",
   chilian:
-    "Crimson steam parts like a curtain. On her lotus-stone throne Chi Lian lounges with a wine cup and a smile that has outlived empires, and meets your eyes as she meets everyone's. Then, for the first time in three centuries, she looks away first. “...Boy,” she says, scandalised. “What did you do to me? And why do my eyes think they've lost to you before?”",
+    "Crimson steam parts like a curtain. On her lotus-stone throne Chi Lian lounges with a wine cup and a smile that has outlived empires, and meets your eyes as she meets everyone's. Then, for the first time in living memory, she looks away first. “...Boy,” she says, scandalised. “What did you do to me? And why do my eyes think they've lost to you before?”",
   qingcheng:
     "A lacquered sedan chair stops at your gate at sunset, carried by Upper Court guards in disguise. Gu Qingcheng steps out in phoenix-embroidered silk with her red-bound ledger, opens it to greet you with her terms, and stops. There is already a contract on the page in her own cipher: your name, hers, and a third clause underlined twice. “Sect Master,” she says, very carefully. “It seems I have already invested in you.”",
   zhaolinyu:
@@ -2162,7 +2162,7 @@ export const CHAPTER_ECHOES: Record<number, string> = {
   1: "The Script remembers this chapter. It has written the ruin, the rain and the girl with the black thread before, and it has seen this soul walk out of the ashes once already. This time it sends the torches up the mountain an hour earlier, and finds you waiting on the steps.",
   2: "The Script remembers the Azure Mist tournament, and the villain who did not lose it. It has rewritten the scene three times since: a sharper genius, a louder ring, an old soul in it who whispers your name before the first bout. The crowd will cheer for Lin Feng as written. Heaven is no longer sure what they will be cheering at.",
   3: "The Script remembers the hot springs, the peach-blossom wanderer and the assassin who never finished her contract. It has hired a better blade this time, and a prettier heir. In the margin, in ink that keeps smearing, someone has written: the last one fell in love with him too.",
-  4: "The Script remembers the auction where the hero's treasure went to the wrong man. Lot thirty-seven has been moved, the bidding paddles recounted, and the trash young master's heavenly eye polished until it gleams. Heaven has learned you will be in the room. It has not learned what to do about that.",
+  4: "The Script remembers the auction where the hero's treasure went to the wrong man. Lot Forty-One has been moved, the bidding paddles recounted, and the trash young master's heavenly eye polished until it gleams. Heaven has learned you will be in the room. It has not learned what to do about that.",
   5: "The Script remembers that its first great Correction failed at your Golden Core. The lightning has been rewritten heavier this time, the ink thicker, the cauldron hungrier. Somewhere above the Bamboo Sanctuary, the Scribe's brush hesitates, then presses down harder than it ever has.",
   6: "The Script remembers the frozen duel, the Snow Queen who did not yield, and the swordsman who fell through the ice instead of rising. It has written a thicker lake this time. It has also, quietly, stopped writing that she will yield to anyone at all.",
   7: "The Script remembers ten thousand battles' worth of war-god's fortune, and where it went. Duan Lie wakes this time already knowing the villain's face, and the Script gives him a dream of you to hate. The forges of the Ashen Wastes burn, and one forge-mistress dreams of a halberd that will not take shape.",

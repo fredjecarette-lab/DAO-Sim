@@ -932,8 +932,9 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Fairy Yun Xi",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "yunxi",
+    minChapter: 2,
     miniStory:
-      "Lin Feng, the exiled genius with an ancient soul sleeping in his ring, has come home to Azure Mist with Heaven's luck pouring off him. He has sealed the lotus springs for his followers and calls it destiny. Fairy Yun Xi, who raised him and his sister, cannot bring herself to stop him. Break his luck, then decide what Azure Mist becomes.",
+      "Lin Feng, the exiled genius with an ancient soul sleeping in his ring, has come home to Azure Mist with Heaven's luck pouring off him. He has sealed the lotus springs for his followers and calls it destiny. Fairy Yun Xi, who raised him and his sister, cannot bring herself to stop him. Break his blockade, then decide what Azure Mist becomes.",
     recommendedPower: 110,
     enemyMaxHp: 210,
     enemyAtk: 22,
@@ -967,7 +968,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Drain the Lotus Basin",
         summary:
-          "You tear up the ancient lotuses and swallow the valley's spring-core, and the luck pouring off Lin Feng with it. Smoking stone is all that remains.",
+          "You tear up the ancient lotuses and swallow the valley's spring-core, and the luck pouring off Lin Feng thins to a trickle, for now. Smoking stone is all that remains.",
         stones: 195,
         herbs: 4,
         dread: 28,
@@ -985,8 +986,9 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Demoness Chi Lian",
     rulerArchetype: "Demoness",
     linkedCompanionId: "chilian",
+    minChapter: 3,
     miniStory:
-      "Chu Tianming, the charming 'flower-reaper's heir,' has drifted into the Crimson Lotus Gorge with peach blossoms in his wake and a Script that says he will tame its demoness. Demoness Chi Lian has other plans, and three hundred years of patience. Break his peach-blossom luck, and see whom she decides to tame instead.",
+      "Chu Tianming, the charming 'flower-reaper's heir,' has drifted into the Crimson Lotus Gorge with peach blossoms in his wake and a Script that says he will tame its demoness. Demoness Chi Lian has other plans, and three hundred years of patience. Loosen his peach-blossom luck's grip on the Gorge, and see whom she decides to tame instead.",
     recommendedPower: 240,
     enemyMaxHp: 390,
     enemyAtk: 38,
@@ -1002,7 +1004,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Unmask Chu Tianming & Stand with Chi Lian",
         summary:
-          "You turn Chu Tianming's charm back on him until every woman in the Gorge has seen through it. Chi Lian raises a crimson goblet to you and leaves her palace open whenever twilight falls.",
+          "You break the charm's hold on the Gorge ahead of the man himself: every guard and courtesan his luck has already turned learns to see through it. Chi Lian raises a crimson goblet to you and leaves her palace open whenever twilight falls.",
         stones: 165,
         fame: 32,
         righteous: 14,
@@ -1010,7 +1012,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Steal the Wanderer's Scene",
         summary:
-          "Chu Tianming arrives for his fated meeting with the demoness and finds you already seated beside her, drinking her wine. Amused beyond measure, Chi Lian chooses the more interesting man and rules the Gorge under Cloudpeak's banner.",
+          "You take the seat beside the demoness that the Script reserved for Chu Tianming and drink her wine in it, so that whenever he arrives for his fated meeting, he will find it filled. Amused beyond measure, Chi Lian chooses the more interesting man and rules the Gorge under Cloudpeak's banner.",
         stones: 220,
         influence: 26,
         righteous: 4,
@@ -1038,6 +1040,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Princess Feng Zhi",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "fengzhi",
+    minChapter: 4,
     miniStory:
       "Fang Yi, the 'useless' third son of a fallen merchant clan, has a heavenly eye that sees treasure through rust and dust. Every auction in the Metropolis now ends with him walking out richer and heiress Zhao Linyu at his side. Princess Feng Zhi, the exiled royal who rules the city, can feel her treasury tilting toward him. Turn his auctions against him.",
     recommendedPower: 380,
@@ -1063,7 +1066,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Outbid Heaven & Win the Princess's Favour",
         summary:
-          "You buy every dusty box before Fang Yi can find it and make him the city's laughingstock in a single night. Princess Feng Zhi, who appreciates a better player, chooses to share the city's ledgers with you.",
+          "You outbid Fang Yi lot after lot until the whole Golden Vault is laughing at him, and he walks out swearing the next auction will be different. Princess Feng Zhi, who appreciates a better player, chooses to share the city's ledgers with you.",
         stones: 340,
         influence: 36,
         righteous: 5,
@@ -1091,6 +1094,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Matron Xuan Ji",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "xuanji",
+    minChapter: 5,
     miniStory:
       "A falling star gave quiet alchemist Mu Qingyang a cauldron that refines pills by itself, and the Righteous Alliance has hailed him as the Sanctuary's savior. But the springs of Emerald Bamboo Sanctuary are turning bitter wherever his cauldron drinks, and Matron Xuan Ji's old pill gardens are dying. Break the cauldron's hold on the Sanctuary.",
     recommendedPower: 620,
@@ -1114,9 +1118,9 @@ export const REALM_TARGETS: RealmTarget[] = [
         righteous: 18,
       },
       takeover: {
-        title: "Master the Cauldron & Win the Matron",
+        title: "Out-Brew the Cauldron & Win the Matron",
         summary:
-          "You refine Mu Qingyang's heavenly cauldron in front of the whole Sanctuary, and make it obey you instead. Matron Xuan Ji, who has seen many geniuses come and go, chooses the one who saved her gardens.",
+          "You out-brew Mu Qingyang's heavenly cauldron by hand in front of the whole Sanctuary, and show every elder what it costs the springs each time it hums. Matron Xuan Ji, who has seen many geniuses come and go, chooses the one who saved her gardens.",
         stones: 480,
         influence: 44,
         righteous: 5,
@@ -1126,7 +1130,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Uproot the Primordial Herb Vein",
         summary:
-          "You strip the emerald hills bare and carry off a mountain of rare herbs. Heaven's cauldron cracks along with the vein.",
+          "You strip the emerald hills bare and carry off a mountain of rare herbs. Heaven's cauldron rings like a struck bell as the vein dies beneath it, and goes hungry.",
         stones: 820,
         herbs: 11,
         dread: 76,
@@ -1144,8 +1148,9 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Queen Leng Shuang",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "lengshuang",
+    minChapter: 6,
     miniStory:
-      "Star-readers have proclaimed the wandering swordsman Qin Haoran the 'destined consort' of Queen Leng Shuang, and half of Frostveil's nobles have rallied to him. The Snow Queen, who killed three treacherous uncles to keep her throne, was not consulted. Win the destined duel the Script wrote for him, and let the Queen choose for herself.",
+      "Star-readers have proclaimed the wandering swordsman Qin Haoran the 'destined consort' of Queen Leng Shuang, and half of Frostveil's nobles have rallied to him. The Snow Queen, who killed three treacherous uncles to keep her throne, was not consulted. Break the faction the Script built around him before the destined duel, and let the Queen choose for herself.",
     recommendedPower: 980,
     enemyMaxHp: 1400,
     enemyAtk: 118,
@@ -1161,15 +1166,15 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Prophecy & Honour the Snow Queen",
         summary:
-          "You defeat Qin Haoran in the very duel the stars wrote for him, then refuse the prize. Queen Leng Shuang inclines her silver crown and grants you free entry to her palace.",
+          "You break the nobles who rallied to Qin Haoran and tear down the star-readers' proclamation before the court, so that the destined duel, when it comes, decides nothing the Queen has not already decided. Queen Leng Shuang inclines her silver crown and grants you free entry to her palace.",
         stones: 560,
         fame: 82,
         righteous: 20,
       },
       takeover: {
-        title: "Win the Destined Duel & the Queen's Alliance",
+        title: "Win the Unwritten Duel & the Queen's Alliance",
         summary:
-          "Qin Haoran falls in three strokes before the frozen court. When the nobles turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
+          "Qin Haoran falls in three strokes before the frozen court, in a bout no star bothered to write; he rises with his destined duel still ahead of him and half his nobles gone. When they turn to you instead, Queen Leng Shuang meets your eyes, decides she prefers an ally she chose to a consort she was assigned, and binds Frostveil to Cloudpeak.",
         stones: 720,
         influence: 52,
         righteous: 6,
@@ -1197,6 +1202,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "War-Queen Feng Ling",
     rulerArchetype: "Demoness",
     linkedCompanionId: "fengling",
+    minChapter: 7,
     miniStory:
       "Duan Lie broke out of a slave pit remembering a past life as a god of war, and the Ashen Blade Wastes have not stopped burning since. His legions march on War-Queen Feng Ling's volcanic fortress, certain the Script has promised him her surrender. Feng Ling, conqueror of twelve mercenary banners, has never surrendered to anyone.",
     recommendedPower: 1450,
@@ -1214,15 +1220,15 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Siege & Forge an Iron Pact",
         summary:
-          "Side by side with Feng Ling's war-host you shatter Duan Lie's legions. Her fortress feasts in your honour whenever you return.",
+          "Side by side with Feng Ling's war-host you break the war-god's siege of her fortress and send his vanguard reeling back across the black sand. Her fortress feasts in your honour whenever you return.",
         stones: 840,
         fame: 112,
         righteous: 22,
       },
       takeover: {
-        title: "Defeat the War-God & Earn the War-Queen",
+        title: "Turn the War-God's Charge & Earn the War-Queen",
         summary:
-          "You meet Duan Lie at the head of his army and break him in front of it. Feng Ling, who respects nothing but strength, plants her banner beside yours of her own free will.",
+          "You meet Duan Lie at the head of his army and turn his charge in front of it, which his borrowed memories swear has never happened. Feng Ling, who respects nothing but strength, plants her banner beside yours of her own free will.",
         stones: 1100,
         influence: 68,
         righteous: 6,
@@ -1232,7 +1238,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Raze the Forges & Melt the Treasury",
         summary:
-          "You sack every forge and drain the volcanic vein in crimson flame. The war-god's second life ends in the ashes.",
+          "You sack every forge and drain the volcanic vein in crimson flame. The battlefield the war-god was promised is ash before he can reach it.",
         stones: 1850,
         herbs: 15,
         dread: 135,
@@ -1250,6 +1256,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Empress Ye Mo",
     rulerArchetype: "Demoness",
     linkedCompanionId: "yemo",
+    minChapter: 8,
     miniStory:
       "Behind violet mist, a demon-blooded young hero named Ye Xuan has risen to challenge Empress Ye Mo for the Velvet Abyss, and the Righteous Alliance cheers him on. Someone very high up has been clearing his path. Empress Ye Mo has ruled for twelve centuries and has no intention of being a stepping stone.",
     recommendedPower: 1950,
@@ -1267,15 +1274,15 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Coup & Stabilise the Abyss",
         summary:
-          "You expose the hand behind Ye Xuan's rise and break his rebellion before it reaches the throne. Empress Ye Mo, lounging on her obsidian seat, declares her palace forever open to you.",
+          "You trace the hand behind Ye Xuan's rise up to the clouds and lay the proof where Empress Ye Mo can read it. The rebellion will still have its night, but now the throne knows its every move. Empress Ye Mo, lounging on her obsidian seat, declares her palace forever open to you.",
         stones: 1180,
         fame: 135,
         righteous: 24,
       },
       takeover: {
-        title: "Turn the Hero & Share the Abyss",
+        title: "Set the Hero's Trap & Share the Abyss",
         summary:
-          "You show Ye Xuan who raised him and why, and the hero's rebellion collapses into doubt. Empress Ye Mo laughs softly at the spectacle and, intrigued, chooses to rule the Abyss as Cloudpeak's partner.",
+          "You make sure the proof of who raised Ye Xuan, and why, will be in the right place on the right night, and let the Empress watch you place it. Empress Ye Mo laughs softly at the craftsmanship and, intrigued, chooses to rule the Abyss as Cloudpeak's partner.",
         stones: 1520,
         influence: 82,
         righteous: 6,
@@ -1285,7 +1292,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Consume the Abyssal Core",
         summary:
-          "You ignite the violet spires and devour centuries of condensed nether essence, and the demon-blood in Ye Xuan's veins with it.",
+          "You ignite the violet spires and devour centuries of condensed nether essence, and the demon-blood in Ye Xuan's veins burns low, for now.",
         stones: 2550,
         herbs: 18,
         dread: 175,
@@ -1303,8 +1310,9 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Empress Hua Qing",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "huaqing",
+    minChapter: 9,
     miniStory:
-      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Challenge Heaven's favourite in his own Citadel.",
+      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Break the Tribunal's hold on its Citadel before Heaven's favourite is crowned in it.",
     recommendedPower: 2550,
     enemyMaxHp: 3650,
     enemyAtk: 260,
@@ -1318,9 +1326,9 @@ export const REALM_TARGETS: RealmTarget[] = [
     desc: "The floating Citadel of the Upper Realm, where the Tribunal judges the Nine Provinces and Empress Hua Qing holds court.",
     outcomes: {
       help: {
-        title: "Topple the Saint-Son & Restore the Empress",
+        title: "Break the Tribunal & Restore the Empress",
         summary:
-          "You defeat Jiang Wuya before the assembled Upper Court and break the Tribunal's grip on the Citadel. Empress Hua Qing receives you as an equal sovereign.",
+          "You scatter the Tribunal's guard on the Verdict Stair and break its grip on the Citadel, leaving the Saint-Son no one to stand behind him but his grandfather. Empress Hua Qing receives you as an equal sovereign.",
         stones: 1600,
         fame: 185,
         righteous: 30,
@@ -1338,7 +1346,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Devour the Citadel's Immortal Vein",
         summary:
-          "You consume the Upper Realm's primordial vein in violet fire, and the Saint-Son's borrowed destiny with it.",
+          "You consume the Upper Realm's primordial vein in violet fire, and the light around the Saint-Son gutters like a lamp in a draught.",
         stones: 3600,
         herbs: 24,
         dread: 230,
@@ -1356,6 +1364,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Saintess Xing Lan",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "xinglan",
+    minChapter: 10,
     miniStory:
       "On floating silver astrolabes, the Grand Astrologer Heng keeps the Starfall Court to the letter of Heaven's mandate, and keeps its Saintess, Xing Lan, confined to her observatory 'for her protection.' Xing Lan has read every chart he guards. She would like very much to stop.",
     recommendedPower: 3400,
@@ -1381,7 +1390,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Rewrite the Charts & Win Xing Lan's Alliance",
         summary:
-          "You take the Astrologer's mandate charts and redraw them in your own hand. Xing Lan reads your version, laughs for the first time in five hundred years, and places the Court beside Cloudpeak.",
+          "You take the Astrologer's mandate charts and redraw them in your own hand. Xing Lan reads your version twice, asks very politely whether you would draft the next one too, and places the Court beside Cloudpeak.",
         stones: 2900,
         influence: 135,
         righteous: 8,
@@ -1409,6 +1418,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerName: "Matriarch Chi Yue",
     rulerArchetype: "Demoness",
     linkedCompanionId: "chiyue",
+    minChapter: 11,
     miniStory:
       "At the scar where the sky was torn open long ago, a legion of pale warriors with borrowed faces lays siege to Matriarch Chi Yue's scarlet palace. They do not bleed, and they do not stop. Chi Yue has outlived three Immortal Monarchs. She would prefer not to be the end of this story's last chapter.",
     recommendedPower: 4600,
@@ -1426,7 +1436,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Siege & Stand beside Chi Yue",
         summary:
-          "The Echo Legion comes apart into ink and ash. Matriarch Chi Yue raises a scarlet chalice from her throne and seals a covenant with your sect.",
+          "The siege breaks: the Echo Legion's front ranks come apart into ink and ash, and the rest fall back up the wound to wait for the heroes whose faces they wear. Matriarch Chi Yue raises a scarlet chalice from her throne and seals a covenant with your sect.",
         stones: 3100,
         fame: 340,
         righteous: 35,
@@ -1434,7 +1444,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       takeover: {
         title: "Scatter the Echoes & Win the Eclipse Crown",
         summary:
-          "You unmake Heaven's legion before her walls. Chi Yue, who has not been impressed in ten thousand years, laughs softly and chooses to share the Eclipse with the one rebel who might finish what she started.",
+          "You unmake the legion's vanguard before her walls, and the rest withdraw up the scar to wait for their heroes. Chi Yue, who has not been impressed in ten thousand years, laughs softly and chooses to share the Eclipse with the one rebel who might finish what she started.",
         stones: 4100,
         influence: 175,
         righteous: 10,
@@ -2827,63 +2837,63 @@ export function getCompanionLine(
 ): string {
   if (c.gender === "male") {
     if (c.romanceStage === "Blood General") {
-      return `"Point the banner at whichever Immortal Sect offends you, Brother—our blades will carve the path before sundown."`;
+      return `“Point the banner at whichever Immortal Sect offends you, Brother—our blades will carve the path before sundown.”`;
     }
     if (c.romanceStage === "Sworn Brother") {
-      return `"Wine in one hand, steel in the other. As long as we stand back to back, not even the Upper Heavens can touch us."`;
+      return `“Wine in one hand, steel in the other. As long as we stand back to back, not even the Upper Heavens can touch us.”`;
     }
-    return `"A man's oath isn't measured by pretty speeches—call on me whenever the mountain storms gather."`;
+    return `“A man's oath isn't measured by pretty speeches—call on me whenever the mountain storms gather.”`;
   }
   if (c.staysInDomain && c.domainStatus === "dominated") {
-    return `"You conquered my domain and still come back through my silk curtains... Very well, Master—what treasure or indulgence do you seek today?"`;
+    return `“You conquered my domain and still come back through my silk curtains... Very well, Master—what treasure or indulgence do you seek today?”`;
   }
   if (c.staysInDomain && c.domainStatus === "allied") {
-    return `"My realm owes its peace to your banner. Stay awhile in my pavilion—the tea is warm, and my gratitude runs deeper still."`;
+    return `“My realm owes its peace to your banner. Stay awhile in my pavilion—the tea is warm, and my gratitude runs deeper still.”`;
   }
   if (c.romanceStage === "Corrupted Thrall") {
-    return `"Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone."`;
+    return `“Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone.”`;
   }
   if (c.romanceStage === "Dao Companion") {
-    return `"No matter how fierce the tribulation ahead, my hand stays clasped in yours across every realm."`;
+    return `“No matter how fierce the tribulation ahead, my hand stays clasped in yours across every realm.”`;
   }
   if (c.id === "qingxue") {
     if (alignType === "villain") {
-      return `"Your smile is immaculate, Senior Brother... yet whenever you look at me, I feel like prey in a silk trap."`;
+      return `“Your smile is immaculate, Senior Brother... yet whenever you look at me, I feel like prey in a silk trap.”`;
     }
     if (alignType === "demon") {
-      return `"The demonic aura clinging to your robes disgusts me... Why can't I bring myself to draw my sword against you?"`;
+      return `“The demonic aura clinging to your robes disgusts me... Why can't I bring myself to draw my sword against you?”`;
     }
     if (c.affection >= 45) {
-      return `"I brewed snow-petal tea in my pavilion. If you aren't busy cultivating... you may stay awhile."`;
+      return `“I brewed snow-petal tea in my pavilion. If you aren't busy cultivating... you may stay awhile.”`;
     }
-    return `"Keep your mind pure and your blade sharp. Distractions only slow the Dao."`;
+    return `“Keep your mind pure and your blade sharp. Distractions only slow the Dao.”`;
   }
   if (c.id === "waner") {
     if (alignType === "villain" || alignType === "demon") {
-      return `"Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race."`;
+      return `“Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race.”`;
     }
     if (alignType === "right") {
-      return `"So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?"`;
+      return `“So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?”`;
     }
-    return `"Cultivating alone in a garden all day? Come closer, let me teach you something far more intoxicating."`;
+    return `“Cultivating alone in a garden all day? Come closer, let me teach you something far more intoxicating.”`;
   }
   if (c.id === "shenlian") {
-    return `"The cauldron flame demands patience... yet whenever you step into my hall, my pulse beats faster than the fire."`;
+    return `“The cauldron flame demands patience... yet whenever you step into my hall, my pulse beats faster than the fire.”`;
   }
   if (c.id === "ruoxi") {
-    return `"Speak with your sword, not empty boasts. Though I admit—your shadow carries a weight few prodigies possess."`;
+    return `“Speak with your sword, not empty boasts. Though I admit—your shadow carries a weight few prodigies possess.”`;
   }
   if (c.id === "qingcheng") {
-    return `"Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults."`;
+    return `“Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults.”`;
   }
   if (c.id === "linyue") {
     if (storyFlags.some((f) => f.startsWith("lin_feng_"))) {
-      return `"Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning."`;
+      return `“Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning.”`;
     }
-    return `"Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you."`;
+    return `“Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you.”`;
   }
   if (c.affection >= 45) {
-    return `"Every time you linger by my lantern window, my composure slips a little further..."`;
+    return `“Every time you linger by my lantern window, my composure slips a little further...”`;
   }
-  return `"The Nine Provinces murmur your name more boldly every week. Let's see how far your ambition reaches."`;
+  return `“The Nine Provinces murmur your name more boldly every week. Let's see how far your ambition reaches.”`;
 }

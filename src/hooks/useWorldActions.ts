@@ -49,6 +49,7 @@ export function useWorldActions(
     sound.meditate();
     setGame((prev) => {
       if (prev.activeCombat) return prev;
+      if (prev.storyChapterIndex + 1 < (target.minChapter ?? 1)) return prev;
       const rates = calculateEconomyRates(prev);
       const maxHp = rates.playerMaxHp;
       return {
@@ -212,6 +213,7 @@ export function useWorldActions(
     sound.meditate();
     setGame((prev) => {
       if (prev.activeCampaign || prev.activeCombat) return prev;
+      if (prev.storyChapterIndex + 1 < (target.minChapter ?? 1)) return prev;
       const rates = calculateEconomyRates(prev);
       const report = evaluateCampaignPrep(prev, target, rates.playerPower);
       const stageLog: string[] = report.unpreparedRisk

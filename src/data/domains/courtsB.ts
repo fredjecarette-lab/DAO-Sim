@@ -14,30 +14,30 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     consortTitle: "Velvet Empress of the Sovereign",
     greetings: {
       aligned: [
-        `*Ye Mo does not rise. She watches you cross the black glass with her chin on one hand, the whole court holding its breath.* "Ah. Our charming villain. We were beginning to fear you'd found a more interesting empress." *A languid gesture.* "Sit. Bore us, and Yan Luo gets the afternoon off."`,
-        `*She is playing chess against Mei Ying and losing on purpose, which Mei Ying has noticed and is furious about.* "Thank the Abyss. Rescue us from this fox." *She sweeps the board aside with one gilded nail.* "Tell us something wicked. Something true. We'll decide which is worse."`,
-        `*A courtier is mid-petition when you enter. Ye Mo raises one finger and he stops breathing, more or less.* "Later, little minister. The villain is here, and he is the only thing in this hall we haven't already read." *Her smile is slow.* "Come closer. We don't bite in public."`,
+        `*Ye Mo does not rise. She watches you cross the black glass with her chin on one hand, the whole court holding its breath.* “Ah. Our charming villain. We were beginning to fear you'd found a more interesting empress.” *A languid gesture.* “Sit. Bore us, and Yan Luo gets the afternoon off.”`,
+        `*She is playing chess against Mei Ying and losing on purpose, which Mei Ying has noticed and is furious about.* “Thank the Abyss. Rescue us from this fox.” *She sweeps the board aside with one gilded nail.* “Tell us something wicked. Something true. We'll decide which is worse.”`,
+        `*A courtier is mid-petition when you enter. Ye Mo raises one finger and he stops breathing, more or less.* “Later, little minister. The villain is here, and he is the only thing in this hall we haven't already read.” *Her smile is slow.* “Come closer. We don't bite in public.”`,
       ],
       sworn: [
-        `*She leaves the throne to meet you halfway down the hall, which she has never once done for anyone, and the court nearly faints in unison.* "I." *She tilts her head.* "Do you hear that? I've stopped saying 'we' when you walk in. Dreadful habit. Your fault."`,
-        `*The ivory tablet sits on her armrest. She marks it the moment she sees you, without looking down.* "That's for coming back. You'll notice it isn't for anything clever." *She pats the throne's broad arm.* "Sit here. Let them wonder what it means. I certainly do."`,
-        `*Black orchid incense curls around the throne as she rises, silks whispering.* "Twelve centuries, and I've started counting the days between your visits." *Her nail traces the line of your jaw.* "Eleven, this time. Don't make it twelve. I'm unpleasant at twelve."`,
+        `*She leaves the throne to meet you halfway down the hall, which she has never once done for anyone, and the court nearly faints in unison.* “I.” *She tilts her head.* “Do you hear that? I've stopped saying 'we' when you walk in. Dreadful habit. Your fault.”`,
+        `*The ivory tablet sits on her armrest. She marks it the moment she sees you, without looking down.* “That's for coming back. You'll notice it isn't for anything clever.” *She pats the throne's broad arm.* “Sit here. Let them wonder what it means. I certainly do.”`,
+        `*Black orchid incense curls around the throne as she rises, silks whispering.* “Twelve centuries, and I've started counting the days between your visits.” *Her nail traces the line of your jaw.* “Eleven, this time. Don't make it twelve. I'm unpleasant at twelve.”`,
       ],
       pact: [
-        `*She is waiting at the obsidian doors, half the ivory tablet hanging at her hip on a black silk cord, the twin of the half at yours.* "There you are. Mine." *She says it the way other women say good morning, and kisses you in front of the entire court.*`,
-        `*Mei Ying is draped over the second chair beside the throne — your chair — and Ye Mo simply lifts her out of it by the tail without breaking stride.* "That seat is spoken for, fox." *She settles you into it, then settles herself across your knees.* "Now. Court is in session."`,
-        `*She dismisses three ministers with a flick, then turns to you with a look that is entirely unimperial.* "The Abyss is quiet. The traitors are dead or useful. And I have been thinking about you in a way that is most unbecoming of an empress." *She leans close.* "Hold court quickly."`,
+        `*She is waiting at the obsidian doors, half the ivory tablet hanging at her hip on a black silk cord, the twin of the half at yours.* “There you are. Mine.” *She says it the way other women say good morning, and kisses you in front of the entire court.*`,
+        `*Mei Ying is draped over the second chair beside the throne — your chair — and Ye Mo simply lifts her out of it by the tail without breaking stride.* “That seat is spoken for, fox.” *She settles you into it, then settles herself across your knees.* “Now. Court is in session.”`,
+        `*She dismisses three ministers with a flick, then turns to you with a look that is entirely unimperial.* “The Abyss is quiet. The traitors are dead or useful. And I have been thinking about you in a way that is most unbecoming of an empress.” *She leans close.* “Hold court quickly.”`,
       ],
       wed: [
-        `*The black silk ribbon at your waist is the first thing she touches, then the second, then the clasp beneath it.* "Husband." *She tastes the word like wine.* "Twelve hundred years I swore no one would own me. I forgot to swear the other way round." *Her lips brush your ear.* "Court can wait. I can't. Not long, anyway."`,
-        `*She receives you not on the throne but on the obsidian bed behind the screen, lounging in nothing but black silk and her crown, which she has clearly kept on to make a point.* "The Empress is holding court," she purrs. "Kneel. Or don't, and see what happens."`,
-        `*Yan Luo bows and leaves before you've said a word; the doors shut themselves.* *Ye Mo takes your hand and sets it, very deliberately, on the first of her hundred clasps.* "Slowly," she murmurs, eyes heavy and wicked. "I've had a long day of being feared. Remind me what it's like to be met."`,
+        `*The black silk ribbon at your waist is the first thing she touches, then the second, then the clasp beneath it.* “Husband.” *She tastes the word like wine.* “Twelve hundred years I swore no one would own me. I forgot to swear the other way round.” *Her lips brush your ear.* “Court can wait. I can't. Not long, anyway.”`,
+        `*She receives you not on the throne but on the obsidian bed behind the screen, lounging in nothing but black silk and her crown, which she has clearly kept on to make a point.* “The Empress is holding court,” she purrs. “Kneel. Or don't, and see what happens.”`,
+        `*Yan Luo bows and leaves before you've said a word; the doors shut themselves.* *Ye Mo takes your hand and sets it, very deliberately, on the first of her hundred clasps.* “Slowly,” she murmurs, eyes heavy and wicked. “I've had a long day of being feared. Remind me what it's like to be met.”`,
       ],
     },
     farewells: [
-      `*She doesn't watch you leave; she watches the door after it closes, which Mei Ying reports to you later for a fee.* "Go, villain. Scheme somewhere else for a while. Come back with something we haven't seen."`,
-      `*She hands you a sealed letter in poisoned ink.* "For Hua Qing, if you pass the clouds. Don't lick your fingers." *A pause.* "And don't stay up there long. The air is thin and the empress is thinner."`,
-      `*She catches your sleeve at the door — a small thing, almost nothing, an empress's hand on a sleeve.* "...Eleven days. Not twelve." *She lets go and is imperial again before anyone sees.*`,
+      `*She doesn't watch you leave; she watches the door after it closes, which Mei Ying reports to you later for a fee.* “Go, villain. Scheme somewhere else for a while. Come back with something we haven't seen.”`,
+      `*She hands you a sealed letter in poisoned ink.* “For Hua Qing, if you pass the clouds. Don't lick your fingers.” *A pause.* “And don't stay up there long. The air is thin and the empress is thinner.”`,
+      `*She catches your sleeve at the door — a small thing, almost nothing, an empress's hand on a sleeve.* “...Eleven days. Not twelve.” *She lets go and is imperial again before anyone sees.*`,
       `*Shu Yao's lanterns follow you to the gate on her orders, and Mei Ying's illusion of the Empress blows you a kiss from the battlements. The real one, Mei Ying swears, was watching from the window.*`,
     ],
     news: [
@@ -81,7 +81,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_n_cardinal",
         title: "Poison Ink to the Clouds",
-        text: `Cardinal Yin has fled to the Upper Citadel and the shelter of Patriarch Cang. Ye Mo has sent Empress Hua Qing a treaty in poisoned ink proposing they share the Cardinal: 'his head to me, his ledgers to you'. Hua Qing's reply arrived in poisoned ink of her own, which the court agrees means yes.`,
+        text: `When Cardinal Yin fled upward to the shelter of Patriarch Cang, Ye Mo sent Empress Hua Qing a treaty in poisoned ink proposing they share the Cardinal: 'his head to me, his ledgers to you'. Hua Qing's reply arrived in poisoned ink of her own, which the court agrees means yes.`,
         minChapter: 9,
       },
       {
@@ -101,11 +101,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_p_bad_traitor",
         title: "A Traitor Without Talent",
-        text: `Minister Kou was caught sending letters to Cardinal Yin — letters so clumsily coded that a kitchen girl read them aloud at breakfast. Ye Mo regards him with open distaste. "We are less offended by the treason than by the penmanship. Villain, you decide. We are too insulted to be fair."`,
+        text: `Minister Kou was caught sending letters to Cardinal Yin — letters so clumsily coded that a kitchen girl read them aloud at breakfast. Ye Mo regards him with open distaste. “We are less offended by the treason than by the penmanship. Villain, you decide. We are too insulted to be fair.”`,
         options: [
           {
             label: "Spare him — and keep him writing to the Cardinal, under your dictation",
-            outcome: `Kou weeps with relief and becomes the Abyss's most diligent double agent. Ye Mo watches you dictate his first letter and marks the ivory tablet. "Oh, that's vile. Do it again."`,
+            outcome: `Kou weeps with relief and becomes the Abyss's most diligent double agent. Ye Mo watches you dictate his first letter and marks the ivory tablet. “Oh, that's vile. Do it again.”`,
             affection: 4,
             awe: 3,
             demon: 1,
@@ -113,21 +113,21 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Give him to Yan Luo, by the old law",
-            outcome: `The block is used before noon. The court is very quiet for the rest of the day, which Ye Mo enjoys. "Traditional," she says. "Not inventive. But tradition has its comforts."`,
+            outcome: `The block is used before noon. The court is very quiet for the rest of the day, which Ye Mo enjoys. “Traditional,” she says. “Not inventive. But tradition has its comforts.”`,
             awe: 4,
             corruption: 2,
             demon: 3,
           },
           {
             label: "Exile him beyond the violet mist with a purse and a warning",
-            outcome: `Kou goes, astonished to be alive. Ye Mo raises an eyebrow. "Mercy. How exotic." She looks at you a moment longer than necessary. "You do it so naturally. Is it a mask, or is the mask the other thing?"`,
+            outcome: `Kou goes, astonished to be alive. Ye Mo raises an eyebrow. “Mercy. How exotic.” She looks at you a moment longer than necessary. “You do it so naturally. Is it a mask, or is the mask the other thing?”`,
             trust: 3,
             affection: 1,
             righteous: 3,
           },
           {
             label: "Make him recopy his treason before the court until his calligraphy is worthy of a traitor",
-            outcome: `Kou copies his own confession forty times while the court critiques his brushwork. By the fortieth it is genuinely beautiful, and Ye Mo pardons him for the art alone. "You made him better at betraying me," she murmurs, delighted. "Now I'll have to watch him properly. How thoughtful."`,
+            outcome: `Kou copies his own confession forty times while the court critiques his brushwork. By the fortieth it is genuinely beautiful, and Ye Mo pardons him for the art alone. “You made him better at betraying me,” she murmurs, delighted. “Now I'll have to watch him properly. How thoughtful.”`,
             affection: 6,
             corruption: 4,
             awe: 2,
@@ -139,24 +139,24 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_p_granary",
         title: "Fox-Fire in the Granary",
-        text: `For a wager, Lady Mei Ying cast an illusion that made the Abyss's great granary appear to burn. Three merchants fainted, grain prices tripled, and Mei Ying won her bet. The merchants want restitution. Ye Mo looks almost fond. "She's been bored. We know the feeling. Still — she stole from our granary's dignity."`,
+        text: `For a wager, Lady Mei Ying cast an illusion that made the Abyss's great granary appear to burn. Three merchants fainted, grain prices tripled, and Mei Ying won her bet. The merchants want restitution. Ye Mo looks almost fond. “She's been bored. We know the feeling. Still — she stole from our granary's dignity.”`,
         options: [
           {
             label: "Have Mei Ying repay the merchants from her winnings",
-            outcome: `Mei Ying pays up with enormous theatrical suffering, and pays exactly the right amount, which suggests she calculated it in advance. The merchants are mollified. Ye Mo nods. "Fair. Dull, but fair."`,
+            outcome: `Mei Ying pays up with enormous theatrical suffering, and pays exactly the right amount, which suggests she calculated it in advance. The merchants are mollified. Ye Mo nods. “Fair. Dull, but fair.”`,
             trust: 3,
             righteous: 2,
           },
           {
             label: "Sentence her to perform her illusions at the market for a month",
-            outcome: `The market has never been so crowded. Trade doubles; the merchants beg for a second month. Mei Ying pretends to be humiliated and has never been happier. "You've made my worst courtier useful," Ye Mo sighs. "I may never forgive you."`,
+            outcome: `The market has never been so crowded. Trade doubles; the merchants beg for a second month. Mei Ying pretends to be humiliated and has never been happier. “You've made my worst courtier useful,” Ye Mo sighs. “I may never forgive you.”`,
             affection: 3,
             awe: 2,
             stones: 120,
           },
           {
             label: "Fine the merchants for fainting — the Abyss does not reward weakness",
-            outcome: `The merchants pay. The court laughs. Ye Mo's smile does not quite reach her eyes. "Cruel to the small for the amusement of the great. That's my job, villain. Don't make me jealous."`,
+            outcome: `The merchants pay. The court laughs. Ye Mo's smile does not quite reach her eyes. “Cruel to the small for the amusement of the great. That's my job, villain. Don't make me jealous.”`,
             demon: 3,
             corruption: 2,
             affection: -2,
@@ -164,7 +164,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Let the Empress sentence her rival herself",
-            outcome: `Ye Mo sentences Mei Ying to wear the Empress's earrings to every feast for a year, in full view, 'so that everyone knows whose they are'. Mei Ying turns pink to the tips of her ears. Ye Mo turns to you afterwards, pleased and slightly startled. "You gave me the knife and let me choose not to use it. Wicked man."`,
+            outcome: `Ye Mo sentences Mei Ying to wear the Empress's earrings to every feast for a year, in full view, 'so that everyone knows whose they are'. Mei Ying turns pink to the tips of her ears. Ye Mo turns to you afterwards, pleased and slightly startled. “You gave me the knife and let me choose not to use it. Wicked man.”`,
             affection: 5,
             trust: 4,
             req: { minAffection: 60 },
@@ -174,7 +174,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_p_lanterns",
         title: "The Ghost Bride's Lanterns",
-        text: `The living quarter complains that Shu Yao's lantern hall has filled with wandering souls who drift into their homes at night. Monks from a border temple offer to exorcise the hall for a fee. Ye Mo's voice is light, but the hall goes cold. "Shu Yao has kept her lanterns for four hundred years. We would think very carefully, villain."`,
+        text: `The living quarter complains that Shu Yao's lantern hall has filled with wandering souls who drift into their homes at night. Monks from a border temple offer to exorcise the hall for a fee. Ye Mo's voice is light, but the hall goes cold. “Shu Yao has kept her lanterns for four hundred years. We would think very carefully, villain.”`,
         options: [
           {
             label: "Protect the lantern hall and build the souls a district of their own",
@@ -193,7 +193,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Bind the wandering souls as the Abyss's night watch",
-            outcome: `Shu Yao teaches the souls to keep watch instead of wandering. Crime in the living quarter falls to nothing; no thief wants a dead grandmother looking over his shoulder. Ye Mo approves. "Useful and terrifying. The Abyss's favourite combination."`,
+            outcome: `Shu Yao teaches the souls to keep watch instead of wandering. Crime in the living quarter falls to nothing; no thief wants a dead grandmother looking over his shoulder. Ye Mo approves. “Useful and terrifying. The Abyss's favourite combination.”`,
             awe: 4,
             affection: 2,
             demon: 2,
@@ -216,14 +216,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Send Kou back with a letter in poisoned ink",
-            outcome: `The Cardinal survives — he always does — but loses the use of his writing hand for a month. Ye Mo is delighted. "No more beautiful letters for a while. The Nine Provinces owe you a great quiet."`,
+            outcome: `The Cardinal survives — he always does — but loses the use of his writing hand for a month. Ye Mo is delighted. “No more beautiful letters for a while. The Nine Provinces owe you a great quiet.”`,
             corruption: 3,
             demon: 3,
             awe: 2,
           },
           {
             label: "Write the reply in the Empress's own hand, together, at midnight",
-            outcome: `You sit side by side at her desk until the candles gutter, composing the most exquisitely insulting letter ever sent to the Upper Tribunal. Her shoulder rests against yours by the second page. By the fourth she has stopped writing and is simply watching you. "Seal it," she says softly. "And then put the brush down."`,
+            outcome: `You sit side by side at her desk until the candles gutter, composing the most exquisitely insulting letter ever sent to the Upper Tribunal. Her shoulder rests against yours by the second page. By the fourth she has stopped writing and is simply watching you. “Seal it,” she says softly. “And then put the brush down.”`,
             affection: 7,
             trust: 3,
             req: { minAffection: 70 },
@@ -245,7 +245,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Free the women and give the slavers to Yan Luo",
-            outcome: `The women walk out; the slavers do not. Ye Mo watches the block with a calm, terrible satisfaction. "Some traditions," she says, "deserve to end exactly where they began."`,
+            outcome: `The women walk out; the slavers do not. Ye Mo watches the block with a calm, terrible satisfaction. “Some traditions,” she says, “deserve to end exactly where they began.”`,
             affection: 6,
             awe: 4,
             demon: 4,
@@ -253,7 +253,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Free the women — and hang the slavers' own caravan cages in the Hall of Gifts, occupied",
-            outcome: `The slavers spend a season in the gilded cages beneath the old ones, fed well and labelled like wine. Every courtier walks beneath them. Ye Mo visits once, alone, and stands looking up for an hour. That night she marks the ivory tablet three times. "That," she says, "was a gift."`,
+            outcome: `The slavers spend a season in the gilded cages beneath the old ones, fed well and labelled like wine. Every courtier walks beneath them. Ye Mo visits once, alone, and stands looking up for an hour. That night she marks the ivory tablet three times. “That,” she says, “was a gift.”`,
             affection: 7,
             corruption: 5,
             awe: 3,
@@ -265,19 +265,19 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_p_envoy",
         title: "The Cardinal's Nephew",
-        text: `Cardinal Yin's own nephew, Yin Shao, arrives under a white flag to beg for peace on his uncle's behalf, bearing a chest of Tribunal gold. He is young, earnest and plainly terrified. Ye Mo looks at the chest, then at you. "He's adorable. Shall we keep him, return him, or eat him? Figuratively. Mostly."`,
+        text: `Cardinal Yin's own nephew, Yin Shao, arrives under a white flag to beg for peace on his uncle's behalf, bearing a chest of Tribunal gold. He is young, earnest and plainly terrified. Ye Mo looks at the chest, then at you. “He's adorable. Shall we keep him, return him, or eat him? Figuratively. Mostly.”`,
         minStage: "pact",
         minChapter: 9,
         options: [
           {
             label: "Send him home unharmed, with the gold and a polite refusal",
-            outcome: `Yin Shao leaves alive, bewildered and grateful, and tells everyone in the Citadel that the villain was kind to him. The Tribunal's young disciples begin to wonder. Ye Mo approves, grudgingly. "A rumour of mercy is a weapon too. A slow one."`,
+            outcome: `Yin Shao leaves alive, bewildered and grateful, and tells everyone in the Citadel that the villain was kind to him. The Tribunal's young disciples begin to wonder. Ye Mo approves, grudgingly. “A rumour of mercy is a weapon too. A slow one.”`,
             trust: 4,
             righteous: 4,
           },
           {
             label: "Keep him as a hostage against the Cardinal",
-            outcome: `Yin Shao is lodged in comfortable chambers and watched day and night. The Cardinal stops sending assassins. Ye Mo shrugs. "Effective. He plays chess badly, though. I'll have to teach him."`,
+            outcome: `Yin Shao is lodged in comfortable chambers and watched day and night. The Cardinal stops sending assassins. Ye Mo shrugs. “Effective. He plays chess badly, though. I'll have to teach him.”`,
             awe: 3,
             demon: 3,
             stones: 200,
@@ -292,7 +292,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Let the envoy wait. Take the Empress to bed.",
-            outcome: `She dismisses the court with a single flick and leads you behind the screen by your ribbon. Yin Shao waits in the antechamber for three days, listening to absolutely nothing he will ever describe to his uncle, and leaves without his gold or his composure. "Diplomacy," Ye Mo purrs into your neck, "is mostly a matter of timing."`,
+            outcome: `She dismisses the court with a single flick and leads you behind the screen by your ribbon. Yin Shao waits in the antechamber for three days, listening to absolutely nothing he will ever describe to his uncle, and leaves without his gold or his composure. “Diplomacy,” Ye Mo purrs into your neck, “is mostly a matter of timing.”`,
             affection: 8,
             corruption: 3,
             demon: 1,
@@ -319,7 +319,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         pills: { lotusIncense: 3 },
       },
       ceremony: `By Abyss custom a bride walks the Hall of Gifts in chains, and her groom must break them. Ye Mo has had the chain forged from the silver of the cage she arrived in, and she walks beneath the empty cages with her chin high and her violet train sweeping the black glass. When you break the chain with your bare hands the court roars; she catches the pieces and throws them into the brazier with the Cardinal's old letters. She ties a ribbon of black Abyss silk at your waist and you tie one at hers, and Mei Ying steals the bridal hairpin during the vows, then returns it, red-eyed, before the end. Shu Yao lights a thousand lanterns, and for one night the Velvet Abyss glows blue from edge to edge.`,
-      night: `She leads you to the obsidian bedchamber herself, dismisses even Yan Luo, and lights the black orchid incense with a hand that is not quite steady. "A hundred clasps," she murmurs, guiding your fingers to the first. "I had the seamstress add twenty more for tonight. Take your time." You do; by the fortieth she has stopped pretending to be patient, and by the eightieth she has pulled you down onto the black silk and is kissing you like an empress conquering a province. Then, with a slow wicked laugh, she rolls onto her back, sets your hand on the last clasp and lets her crown fall to the floor. "Even an Empress enjoys kneeling in private," she breathes. "Show me you remember."`,
+      night: `She leads you to the obsidian bedchamber herself, dismisses even Yan Luo, and lights the black orchid incense with a hand that is not quite steady. “A hundred clasps,” she murmurs, guiding your fingers to the first. “I had the seamstress add twenty more for tonight. Take your time.” You do; by the fortieth she has stopped pretending to be patient, and by the eightieth she has pulled you down onto the black silk and is kissing you like an empress conquering a province. Then, with a slow wicked laugh, she rolls onto her back, sets your hand on the last clasp and lets her crown fall to the floor. “Even an Empress enjoys kneeling in private,” she breathes. “Show me you remember.”`,
       stayLine: `Then rule here with me. The court will learn to bow to two of us, and I will learn to share the throne. One of those will be harder. Guess which.`,
       comeHomeLine: `Cloudpeak, then. I'll leave Yan Luo the throne and Mei Ying the earrings, and I'll have your whole sect bowing to me by the end of the week. Don't look so worried, husband. I'll be charming.`,
     },
@@ -337,31 +337,31 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     consortTitle: "War-Queen of the Sovereign",
     greetings: {
       aligned: [
-        `*A wineskin hits you in the chest before the tent flap has fallen shut.* "Drink first, talk second, scheme third. Camp law." *Feng Ling doesn't look up from the sabre she's sharpening.* "You're late, pretty one. My captains were betting you'd lost your nerve."`,
-        `*She is arm-wrestling a banner captain twice her size, and winning by kicking his chair.* "Villain! Sit. Watch. Learn how the Wastes settle disputes." *The captain hits the table. She grins.* "That's how. Now — what've you brought me?"`,
-        `*The whole tent rises when you enter except Feng Ling, who leans back on her tiger pelt and looks you over like a supply wagon.* "Hm. Still got all your limbs. Good. I'd hate to have to break in a new villain."`,
+        `*A wineskin hits you in the chest before the tent flap has fallen shut.* “Drink first, talk second, scheme third. Camp law.” *Feng Ling doesn't look up from the sabre she's sharpening.* “You're late, pretty one. My captains were betting you'd lost your nerve.”`,
+        `*She is arm-wrestling a banner captain twice her size, and winning by kicking his chair.* “Villain! Sit. Watch. Learn how the Wastes settle disputes.” *The captain hits the table. She grins.* “That's how. Now — what've you brought me?”`,
+        `*The whole tent rises when you enter except Feng Ling, who leans back on her tiger pelt and looks you over like a supply wagon.* “Hm. Still got all your limbs. Good. I'd hate to have to break in a new villain.”`,
       ],
       sworn: [
-        `*She vaults the map table to grab your collar and plant a kiss on your cheek as loud as a war drum.* "War tribute," she announces to her officers, who studiously inspect the ceiling. "Collected. Carry on."`,
-        `*She's copying names into the widows' ledger, ink on her nose.* "Sit. You read the hard ones." *She shoves the ledger across, then the wine, then — without looking — her own boots into your lap.* "And rub. I marched forty li today and you weren't there to complain to."`,
-        `*Twelve banners crack in the hot wind as she strides out to meet you.* "Every captain I've got asked if you were coming today. Every one." *She snorts.* "I told them it's none of their business. It's mine."`,
+        `*She vaults the map table to grab your collar and plant a kiss on your cheek as loud as a war drum.* “War tribute,” she announces to her officers, who studiously inspect the ceiling. “Collected. Carry on.”`,
+        `*She's copying names into the widows' ledger, ink on her nose.* “Sit. You read the hard ones.” *She shoves the ledger across, then the wine, then — without looking — her own boots into your lap.* “And rub. I marched forty li today and you weren't there to complain to.”`,
+        `*Twelve banners crack in the hot wind as she strides out to meet you.* “Every captain I've got asked if you were coming today. Every one.” *She snorts.* “I told them it's none of their business. It's mine.”`,
       ],
       pact: [
-        `*The crooked thirteenth banner flies over her tent now, your sigil and hers stitched side by side, badly.* *She catches you staring at it.* "Don't you dare say a word about the stitching." *She hauls you in by the belt.* "Say something about me instead."`,
-        `*She's in full armour, fresh from a border skirmish, and smells of smoke and victory.* "Won. Obviously." *She drops her pauldron on your foot on purpose.* "Help me out of the rest of this. Slowly. My officers can wait."`,
-        `*She greets you with a sabre-salute, then ruins it immediately by pulling you down onto the tiger pelt.* "Pact-brother. Pact-lover. Pact-whatever." *She laughs from the belly.* "We'll argue about the word later. Court first. Then the rest."`,
+        `*The crooked thirteenth banner flies over her tent now, your sigil and hers stitched side by side, badly.* *She catches you staring at it.* “Don't you dare say a word about the stitching.” *She hauls you in by the belt.* “Say something about me instead.”`,
+        `*She's in full armour, fresh from a border skirmish, and smells of smoke and victory.* “Won. Obviously.” *She drops her pauldron on your foot on purpose.* “Help me out of the rest of this. Slowly. My officers can wait.”`,
+        `*She greets you with a sabre-salute, then ruins it immediately by pulling you down onto the tiger pelt.* “Pact-brother. Pact-lover. Pact-whatever.” *She laughs from the belly.* “We'll argue about the word later. Court first. Then the rest.”`,
       ],
       wed: [
-        `*The tent flaps are already tied shut when you arrive. Her armour is already off. She is lounging on the tiger pelt in a loose red undershirt and nothing else of note, wine in one hand.* "Husband. Terms of engagement." *She crooks a finger.* "I lead. You follow. Then we switch."`,
-        `*She meets you at the fortress gate in front of all twelve legions, wraps both arms round your neck and kisses you until the drummers lose the beat.* "There. Now they all know." *Lower, hot against your ear:* "Court's in an hour. The tent's in five minutes."`,
-        `*She's sitting on the map table, boots off, the army markers shoved into a heap.* "I've moved every banner on this map twice waiting for you." *She hooks her ankles round your waist and pulls you close.* "Now move me."`,
+        `*The tent flaps are already tied shut when you arrive. Her armour is already off. She is lounging on the tiger pelt in a loose red undershirt and nothing else of note, wine in one hand.* “Husband. Terms of engagement.” *She crooks a finger.* “I lead. You follow. Then we switch.”`,
+        `*She meets you at the fortress gate in front of all twelve legions, wraps both arms round your neck and kisses you until the drummers lose the beat.* “There. Now they all know.” *Lower, hot against your ear:* “Court's in an hour. The tent's in five minutes.”`,
+        `*She's sitting on the map table, boots off, the army markers shoved into a heap.* “I've moved every banner on this map twice waiting for you.” *She hooks her ankles round your waist and pulls you close.* “Now move me.”`,
       ],
     },
     farewells: [
-      `*She tosses you a wineskin for the road.* "Don't die. Ledger's full enough. If you do, I'll write your name so badly the ancestors won't recognise you."`,
-      `*She walks you to the edge of the black glass, punches your shoulder, then grabs your collar and kisses you hard.* "That's a down payment. Come back and collect the rest."`,
-      `"Go on. Scheme. Conquer something." *She turns back to the map table, then calls after you without looking.* "Bring back something to fight. Or wine. Or yourself. Preferably all three."`,
-      `*Twelve banners dip as you leave — an honour they give only to the War-Queen. She glares at her captains.* "Who told them to do that?" *Nobody answers. She's smiling.*`,
+      `*She tosses you a wineskin for the road.* “Don't die. Ledger's full enough. If you do, I'll write your name so badly the ancestors won't recognise you.”`,
+      `*She walks you to the edge of the black glass, punches your shoulder, then grabs your collar, hauls you in until your noses touch, and lets go, grinning.* “That's a down payment. Come back and collect the rest.”`,
+      `“Go on. Scheme. Conquer something.” *She turns back to the map table, then calls after you without looking.* “Bring back something to fight. Or wine. Or yourself. Preferably all three.”`,
+      `*Twelve banners dip as you leave — an honour they give only to the War-Queen. She glares at her captains.* “Who told them to do that?” *Nobody answers. She's smiling.*`,
     ],
     news: [
       {
@@ -377,7 +377,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_n_pits",
         title: "Children of the Slave Pits",
-        text: `Duan Lie's legions were freed slaves who followed the war-god out of the pits, and now that he has been broken many of them wander the black sand with nowhere to go. Some have turned bandit. Some have come to the War-Queen's camp kitchens. Feng Ling, born in a baggage train herself, has ordered that no one be turned away hungry.`,
+        text: `Duan Lie's legions were freed slaves who followed the war-god out of the pits, and now that his legions have scattered many of them wander the black sand with nowhere to go. Some have turned bandit. Some have come to the War-Queen's camp kitchens. Feng Ling, born in a baggage train herself, has ordered that no one be turned away hungry.`,
       },
       {
         id: "fengling_n_wyrm",
@@ -396,14 +396,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "fengling_n_duanlie",
-        title: "The War-God After Ashfall",
-        text: `Duan Lie, beaten at Ashfall Pass in front of his own legions, drinks in a border town and tells anyone who will listen that the Script promised him a kneeling queen. His luck is thinning, but it hasn't gone; he still trains every dawn. Feng Ling has forbidden anyone to kill him. 'Your villain says he's still growing,' she says. 'I want to see how big he gets.'`,
+        title: "Songs About the War-God",
+        text: `Every banner in the Wastes has a song about Duan Lie now, and no two end the same way: he farms, he marches under someone else's colours, he sits in a border town over an empty cup. Feng Ling forbids none of them and sings none of them. 'He was a boy with a dead god's memories and Heaven's hand up his back,' she says. 'I beat Heaven. I don't brag about beating the boy.'`,
         minStage: "sworn",
       },
       {
         id: "fengling_n_gold",
         title: "Tribunal Gold in the Ash",
-        text: `Purses of Upper Tribunal gold have been turning up in banner camps, delivered by smiling men who mention Cardinal Yin and the 'true war-god'. With the Cardinal's coup failing in the Velvet Abyss, he seems to be shopping for a new hero. The War-Queen has started weighing her captains' purses at supper, openly, and laughing as she does it.`,
+        text: `Purses of Upper Tribunal gold turned up in banner camps all that season, delivered by smiling men who mentioned Cardinal Yin and a 'true war-god'. The Cardinal, it seems, was shopping for a spare hero. The War-Queen took to weighing her captains' purses at supper, openly, laughing as she did it.`,
         minChapter: 8,
       },
       {
@@ -423,11 +423,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_deserters",
         title: "Thieves in the Camp Kitchens",
-        text: `Thirty of Duan Lie's former slave-soldiers were caught raiding the camp kitchens at night. Banner law says hang them. Feng Ling chews her lip. "They're starving. I was starving once. But law's law, and if I bend it for them my captains will bend it for themselves. Help me think, villain."`,
+        text: `Thirty of Duan Lie's former slave-soldiers were caught raiding the camp kitchens at night. Banner law says hang them. Feng Ling chews her lip. “They're starving. I was starving once. But law's law, and if I bend it for them my captains will bend it for themselves. Help me think, villain.”`,
         options: [
           {
             label: "Enlist them under a new banner of their own",
-            outcome: `The thirty become the first of the Freedmen, fed, armed and sworn. They fight like people with something to lose for the first time. Feng Ling claps you on the back hard enough to bruise. "Clever bastard. I'd have thought of it eventually. In about a year."`,
+            outcome: `The thirty become the first of the Freedmen, fed, armed and sworn. They fight like people with something to lose for the first time. Feng Ling claps you on the back hard enough to bruise. “Clever bastard. I'd have thought of it eventually. In about a year.”`,
             affection: 5,
             trust: 4,
             righteous: 3,
@@ -442,13 +442,13 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Send them home with rations and a warning",
-            outcome: `They go, weeping and grateful, and some of them even make it home. Feng Ling grunts. "Kind. They'll be back when the rations run out, mind. Kindness isn't a plan."`,
+            outcome: `They go, weeping and grateful, and some of them even make it home. Feng Ling grunts. “Kind. They'll be back when the rations run out, mind. Kindness isn't a plan.”`,
             trust: 2,
             righteous: 4,
           },
           {
             label: "Let them fight the War-Queen herself — any who lands a blow eats for a year",
-            outcome: `Feng Ling strips to her undershirt and takes on all thirty in the black sand, laughing like a drum. Two land blows. She feeds all thirty anyway, and enlists the two as her personal guard. That night she is still flushed with it, and drags you into the tent by your belt. "That," she says, "was the most fun I've had all season. Your idea. You get a reward."`,
+            outcome: `Feng Ling strips to her undershirt and takes on all thirty in the black sand, laughing like a drum. Two land blows. She feeds all thirty anyway, and enlists the two as her personal guard. That night she is still flushed with it, and drags you into the tent by your belt. “That,” she says, “was the most fun I've had all season. Your idea. You get a reward.”`,
             affection: 7,
             awe: 3,
             corruption: 2,
@@ -461,11 +461,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_spoils",
         title: "The Gold Crows and the Iron Mothers",
-        text: `The Gold Crows and the Iron Mothers both claim the spoils of a bandit fort they took together: forty wyrm-scale shields. Their captains are one insult from drawing steel in the tent. Feng Ling watches with deep enjoyment. "Normally I'd let them fight it out. But you're the guest. Judge."`,
+        text: `The Gold Crows and the Iron Mothers both claim the spoils of a bandit fort they took together: forty wyrm-scale shields. Their captains are one insult from drawing steel in the tent. Feng Ling watches with deep enjoyment. “Normally I'd let them fight it out. But you're the guest. Judge.”`,
         options: [
           {
             label: "Split the shields evenly and make the captains share a cup",
-            outcome: `They share the cup with very bad grace. By the end of the night they are singing each other's banner songs, badly. Feng Ling shakes her head. "Peace. In my tent. You're a menace."`,
+            outcome: `They share the cup with very bad grace. By the end of the night they are singing each other's banner songs, badly. Feng Ling shakes her head. “Peace. In my tent. You're a menace.”`,
             trust: 3,
             righteous: 2,
           },
@@ -477,14 +477,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Award them all to the Iron Mothers — they feed the widows",
-            outcome: `The Gold Crows sulk; the Iron Mothers cheer; the widows' silver goes out early this season. Feng Ling looks at you a little differently. "You read my ledger. You remembered who pays into it." She clears her throat. "Good."`,
+            outcome: `The Gold Crows sulk; the Iron Mothers cheer; the widows' silver goes out early this season. Feng Ling looks at you a little differently. “You read my ledger. You remembered who pays into it.” She clears her throat. “Good.”`,
             affection: 3,
             trust: 4,
             righteous: 3,
           },
           {
             label: "Take the shields as tribute yourself — and settle the bill with the War-Queen in private",
-            outcome: `The captains are appalled, then impressed, then sent out. Feng Ling's eyebrows go up, then the tent flaps go down. "Bold," she says, unbuckling her bracers. "Very well. Let's see how you pay tribute." The shields are returned at dawn. Nobody asks. She's humming.`,
+            outcome: `The captains are appalled, then impressed, then sent out. Feng Ling's eyebrows go up, then the tent flaps go down. “Bold,” she says, unbuckling her bracers. “Very well. Let's see how you pay tribute.” The shields are returned at dawn. Nobody asks. She's humming.`,
             affection: 7,
             corruption: 3,
             demon: 1,
@@ -495,11 +495,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_frostveil",
         title: "Cattle Across the Border",
-        text: `An envoy from Frostveil stands in the tent dripping meltwater and fury. A Black Sand patrol 'accidentally' drove three hundred snow-oxen across the border, and Queen Leng Shuang demands them back. Feng Ling is barely hiding a grin. "Accidents happen. So do letters. What do we tell the ice-hag?"`,
+        text: `An envoy from Frostveil stands in the tent dripping meltwater and fury. A Black Sand patrol 'accidentally' drove three hundred snow-oxen across the border, and Queen Leng Shuang demands them back. Feng Ling is barely hiding a grin. “Accidents happen. So do letters. What do we tell the ice-hag?”`,
         options: [
           {
             label: "Return the oxen with a courteous apology",
-            outcome: `The oxen go home. Leng Shuang's next letter is almost polite, which Feng Ling finds deeply unsettling. "She's planning something. Or she likes you. Either way I don't trust it."`,
+            outcome: `The oxen go home. Leng Shuang's next letter is almost polite, which Feng Ling finds deeply unsettling. “She's planning something. Or she likes you. Either way I don't trust it.”`,
             trust: 3,
             affection: -1,
             righteous: 4,
@@ -513,7 +513,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Keep the oxen and raid for three hundred more",
-            outcome: `The Wastes feast for a month. Frostveil's border garrison doubles. Feng Ling is delighted and a little worried. "We'll have a proper war with her one day. I'd rather choose the day myself."`,
+            outcome: `The Wastes feast for a month. Frostveil's border garrison doubles. Feng Ling is delighted and a little worried. “We'll have a proper war with her one day. I'd rather choose the day myself.”`,
             awe: 3,
             demon: 4,
             corruption: 2,
@@ -524,7 +524,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_freedmen",
         title: "A Name for the Freedmen",
-        text: `The Freedmen banner fought well on the border and has asked for the honours the other twelve enjoy: a name, a song, and a captain of their choosing. The old banners grumble that former slaves should not stand equal to them. Feng Ling looks at you. "I took every banner I've got. This one, we made. What do we give it?"`,
+        text: `The Freedmen banner fought well on the border and has asked for the honours the other twelve enjoy: a name, a song, and a captain of their choosing. The old banners grumble that former slaves should not stand equal to them. Feng Ling looks at you. “I took every banner I've got. This one, we made. What do we give it?”`,
         flag: "fengling_freedmen",
         options: [
           {
@@ -536,13 +536,13 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Make them the War-Queen's personal guard",
-            outcome: `The Freedmen take the honour with fierce pride. No assassin gets within a hundred paces of Feng Ling again. She pretends to be annoyed about it. "Can't even take a piss without an honour guard now. Thank you."`,
+            outcome: `The Freedmen take the honour with fierce pride. No assassin gets within a hundred paces of Feng Ling again. She pretends to be annoyed about it. “Can't even take a piss without an honour guard now. Thank you.”`,
             awe: 4,
             affection: 3,
           },
           {
             label: "Name it the Sovereign's Banner, and march it under your sigil",
-            outcome: `The Freedmen cheer your name. The twelve banners eye them, and you, with new caution. Feng Ling's grin is thin. "Fourteen banners, and one of them answers to you, not me. Careful, villain. I notice things."`,
+            outcome: `The Freedmen cheer your name. The twelve banners eye them, and you, with new caution. Feng Ling's grin is thin. “Fourteen banners, and one of them answers to you, not me. Careful, villain. I notice things.”`,
             awe: 2,
             trust: -3,
             demon: 3,
@@ -553,7 +553,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_gold",
         title: "The Captain Who Confessed",
-        text: `Captain Bao of the Gold Crows walks into the tent, drops a purse of Tribunal gold on the map table and kneels. Cardinal Yin's men paid him to open the fortress gate on a moonless night. He has come to confess before he does it. Feng Ling's voice is very quiet. "Eighteen years he's served me. Since my first banner."`,
+        text: `Captain Bao of the Gold Crows walks into the tent, drops a purse of Tribunal gold on the map table and kneels. Cardinal Yin's men paid him to open the fortress gate on a moonless night. He has come to confess before he does it. Feng Ling's voice is very quiet. “Eighteen years he's served me. Since my first banner.”`,
         minStage: "sworn",
         minChapter: 8,
         options: [
@@ -567,7 +567,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Spare him, strike his name from the roll, and send him home with his pay",
-            outcome: `Bao goes home alive and shamed, and tells every banner in the Wastes that the War-Queen spared him. Three other bought captains confess within the week. Feng Ling watches them come. "Dead men are cheap," she says. "Living ones who know I spared them — those I can use."`,
+            outcome: `Bao goes home alive and shamed, and tells every banner in the Wastes that the War-Queen spared him. Three other bought captains confess within the week. Feng Ling watches them come. “Dead men are cheap,” she says. “Living ones who know I spared them — those I can use.”`,
             trust: 5,
             affection: 3,
             righteous: 3,
@@ -581,7 +581,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Melt the Tribunal gold into a collar and make him wear it to every feast",
-            outcome: `Captain Bao wears a collar of Cardinal Yin's gold to every feast for the rest of his life, and drinks very little. Every new recruit asks about it once. Feng Ling roars with laughter the first night. "That's cruel. That's so cruel. I love it. I'm stealing it."`,
+            outcome: `Captain Bao wears a collar of Cardinal Yin's gold to every feast for the rest of his life, and drinks very little. Every new recruit asks about it once. Feng Ling roars with laughter the first night. “That's cruel. That's so cruel. I love it. I'm stealing it.”`,
             awe: 3,
             affection: 4,
             corruption: 4,
@@ -593,19 +593,19 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_p_rematch",
         title: "The War-God's Challenge",
-        text: `Duan Lie stands at the edge of the black glass, sober for the first time in months, halberd in hand. He demands a rematch with the War-Queen — 'as Heaven intended, without the villain's tricks'. Feng Ling is already reaching for her sabre, grinning. "Well? He's ripe, isn't he? I can see it on your face."`,
+        text: `Duan Lie stands at the edge of the black glass, sober for the first time in months, halberd in hand. He demands a rematch with the War-Queen — 'as Heaven intended, without the villain's tricks'. Feng Ling is already reaching for her sabre, grinning. “Well? He's ripe, isn't he? I can see it on your face.”`,
         minStage: "pact",
         options: [
           {
             label: "Let her fight him alone, as he asked",
-            outcome: `She beats him fair, in front of everyone, without a single trick, and then helps him up. He leaves the Wastes for good, and something in the air goes lighter. Feng Ling comes back to you glowing. "You let me have that. You know what that's worth? Neither do I. A lot."`,
+            outcome: `She beats him fair, in front of everyone, without a single trick, and then helps him up. He leaves the Wastes for good, and something in the air goes lighter. Feng Ling comes back to you glowing. “You let me have that. You know what that's worth? Neither do I. A lot.”`,
             affection: 6,
             trust: 6,
             righteous: 3,
           },
           {
             label: "Fight him yourself and harvest the last of his destiny",
-            outcome: `He comes apart like a cracked bell, and the war-god's borrowed fortune pours into your sect. Feng Ling watches with folded arms. "Efficient," she says. "I wanted that fight." She punches your shoulder. "You owe me one."`,
+            outcome: `He comes apart like a cracked bell, and the war-god's borrowed fortune pours into your sect. Feng Ling watches with folded arms. “Efficient,” she says. “I wanted that fight.” She punches your shoulder. “You owe me one.”`,
             awe: 6,
             affection: -2,
             demon: 6,
@@ -613,14 +613,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Offer him a banner under the War-Queen instead",
-            outcome: `Duan Lie stares at the offer a long time, then kneels — to her, by his own choice, as the Script once demanded the opposite. Feng Ling looks down at him with an expression nobody can read. "Fifteenth banner," she says at last. "Don't make me regret it, god."`,
+            outcome: `Duan Lie stares at the offer a long time, then kneels — to her, by his own choice, as the Script once demanded the opposite. Feng Ling looks down at him with an expression nobody can read. “Fifteenth banner,” she says at last. “Don't make me regret it, god.”`,
             trust: 4,
             awe: 3,
             righteous: 5,
           },
           {
             label: "Tell him the War-Queen is busy tonight",
-            outcome: `You take Feng Ling by the wrist and lead her into the war tent in front of him, and she lets you, laughing. The tent flaps fall. Duan Lie stands at the edge of the black glass all night listening to the war drums go quiet one by one, and is gone by morning. "Best victory of my life," she murmurs into your shoulder at dawn. "And I didn't even draw."`,
+            outcome: `You take Feng Ling by the wrist and lead her into the war tent in front of him, and she lets you, laughing. The tent flaps fall. Duan Lie stands at the edge of the black glass all night listening to the war drums go quiet one by one, and is gone by morning. “Best victory of my life,” she murmurs into your shoulder at dawn. “And I didn't even draw.”`,
             affection: 8,
             corruption: 3,
             demon: 1,
@@ -646,8 +646,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         resources: { wyrm_meat: 20, dragon_scale: 25 },
         pills: { flameCorePill: 3 },
       },
-      ceremony: `There are no priests in the Wastes. Instead the thirteen banners form a ring on the black glass and Feng Ling and you are hoisted onto their shields and carried three times around the field while the drums thunder and the soldiers bellow every insult they can think of, for luck. Yan Ming hammered the wedding rings from Duan Lie's broken halberd, and Feng Ling bites hers to check it before she lets you put it on. Queen Leng Shuang sends an ice sculpture of a goat in a crown; Feng Ling has it set in the place of honour and toasts it with genuine affection. When the shields set you down, she wrestles you for the first cup of wine and loses on purpose, which shocks her own legions more than any battle ever has.`,
-      night: `The tent flaps fall, and the drums outside go quiet one by one on her signal. She stands in front of you on the tiger pelt and lifts her arms. "Armour," she says. "Every buckle. You don't skip one." You don't; the pauldrons, the bracers, the greaves, the scarred leather beneath, until she is standing in nothing but her red undershirt, breathing hard, eyes bright as forge-light. "Terms of engagement," she whispers, and for once her voice isn't loud at all. Then she hauls you down onto the pelt by your collar, laughing against your mouth, her calloused hands already tugging at your sash, and the twelve banners keep watch over the tent until long after dawn.`,
+      ceremony: `There are no priests in the Wastes. Instead the thirteen banners form a ring on the black glass and Feng Ling and you are hoisted onto their shields and carried three times around the field while the drums thunder and the soldiers bellow every insult they can think of, for luck. Yan Ming hammered the wedding rings from the halberd Duan Lie dropped on the plain of empty banners, and Feng Ling bites hers to check it before she lets you put it on. Queen Leng Shuang sends an ice sculpture of a goat in a crown; Feng Ling has it set in the place of honour and toasts it with genuine affection. When the shields set you down, she wrestles you for the first cup of wine and loses on purpose, which shocks her own legions more than any battle ever has.`,
+      night: `The tent flaps fall, and the drums outside go quiet one by one on her signal. She stands in front of you on the tiger pelt and lifts her arms. “Armour,” she says. “Every buckle. You don't skip one.” You don't; the pauldrons, the bracers, the greaves, the scarred leather beneath, until she is standing in nothing but her red undershirt, breathing hard, eyes bright as forge-light. “Terms of engagement,” she whispers, and for once her voice isn't loud at all. Then she hauls you down onto the pelt by your collar, laughing against your mouth, her calloused hands already tugging at your sash, and the twelve banners keep watch over the tent until long after dawn.`,
       stayLine: `Stay, then. Rule the Wastes with me. You do the paperwork, I do the shouting. Fair division of labour.`,
       comeHomeLine: `Cloudpeak? Fine. I'll leave Captain Bao the tent and bring the thirteenth banner. Warn your disciples: I'm loud in the mornings, and I cheat at everything.`,
     },
@@ -665,30 +665,30 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     consortTitle: "Dao Partner of the Cloud Throne",
     greetings: {
       aligned: [
-        `*She watches you cross the entire length of the hall without rising. The clouds part for you; she notes it.* "You've come again. That makes you either persistent or ambitious." *A single chair appears below the throne.* "Sit. Do not flatter me. Tell me something useful."`,
-        `*Grand Chancellor Lü is mid-report when you enter. The Empress lifts one finger; he stops as if cut.* "Later, Chancellor." *To you, crisply:* "The Tribunal's remnants are restless and my ministers are worse. I trust you've brought a solution and not merely your face."`,
-        `*She is reading a verdict scroll and does not look up.* "Nineteen seconds." *At your expression:* "Your bow. You held it for nineteen seconds last time. Insolent. Today it was twenty." *She turns a page.* "Do not think I didn't notice."`,
+        `*She watches you cross the entire length of the hall without rising. The clouds part for you; she notes it.* “You've come again. That makes you either persistent or ambitious.” *A single chair appears below the throne.* “Sit. Do not flatter me. Tell me something useful.”`,
+        `*Grand Chancellor Lü is mid-report when you enter. The Empress lifts one finger; he stops as if cut.* “Later, Chancellor.” *To you, crisply:* “The Tribunal's remnants are restless and my ministers are worse. I trust you've brought a solution and not merely your face.”`,
+        `*She is reading a verdict scroll and does not look up.* “Nineteen seconds.” *At your expression:* “Your bow. You held it for nineteen seconds last time. Insolent. Today it was twenty.” *She turns a page.* “Do not think I didn't notice.”`,
       ],
       sworn: [
-        `*She rises — a small movement, a fraction of an inch — and the entire court sinks to its knees at the shock of it.* "Sit closer than last time." *A pause.* "That was a command, not a sentiment. The draughts are terrible at that distance."`,
-        `*A plain clay cup of celestial nectar is already poured and waiting at your chair. She does not mention it.* "Shen Yi tells me the dumplings at Cloudpeak are beyond the rites. I have decided to believe her." *Dryly:* "You may bring some next time. That is also a command."`,
-        `*She dismisses the court with one finger, then studies you in the emptied hall.* "Three thousand years I have known exactly what I want from every visitor." *Her mouth thins, almost a smile.* "With you, I find I've stopped being certain. It's very inconvenient. Do continue."`,
+        `*She rises — a small movement, a fraction of an inch — and the entire court sinks to its knees at the shock of it.* “Sit closer than last time.” *A pause.* “That was a command, not a sentiment. The draughts are terrible at that distance.”`,
+        `*A plain clay cup of celestial nectar is already poured and waiting at your chair. She does not mention it.* “Shen Yi tells me the dumplings at Cloudpeak are beyond the rites. I have decided to believe her.” *Dryly:* “You may bring some next time. That is also a command.”`,
+        `*She dismisses the court with one finger, then studies you in the emptied hall.* “Three thousand years I have known exactly what I want from every visitor.” *Her mouth thins, almost a smile.* “With you, I find I've stopped being certain. It's very inconvenient. Do continue.”`,
       ],
       pact: [
-        `*She meets you at the head of the Verdict Stair, crown on, hand out — not to be kissed, but to be taken, as an equal's.* "Co-signatory." *Her fingers tighten on yours a fraction longer than protocol allows.* "I signed a treaty with you. Read the clauses on my face."`,
-        `*The second throne you never asked for stands beside hers now, a hand's breadth lower, and empty when you are away. She gestures to it.* "The ministers bow to it daily. I sit beside it in the evenings." *Very dry:* "It is a poor conversationalist. You'll do better."`,
-        `*She's alone on the throne in the half-light, crown on her knee, and lets you see that before she straightens.* "You caught me resting." *She holds out the crown.* "Hold this. My head aches from three thousand years of it, and you are the only one I'd let take it."`,
+        `*She meets you at the head of the Verdict Stair, crown on, hand out — not to be kissed, but to be taken, as an equal's.* “Co-signatory.” *Her fingers tighten on yours a fraction longer than protocol allows.* “I signed a treaty with you. Read the clauses on my face.”`,
+        `*The second throne you never asked for stands beside hers now, a hand's breadth lower, and empty when you are away. She gestures to it.* “The ministers bow to it daily. I sit beside it in the evenings.” *Very dry:* “It is a poor conversationalist. You'll do better.”`,
+        `*She's alone on the throne in the half-light, crown on her knee, and lets you see that before she straightens.* “You caught me resting.” *She holds out the crown.* “Hold this. My head aches from three thousand years of it, and you are the only one I'd let take it.”`,
       ],
       wed: [
-        `*One word, and the whole palace empties to its farthest pillar.* *She lifts off the crown, sets it aside, and begins, unhurriedly, on the clasps of her robe.* "Husband." *The word sounds strange and very pleased in her mouth.* "Court can wait. I find I have waited quite enough."`,
-        `*She receives you in the private cloud-garden behind the throne, barefoot on the white jade, hair unbound for no one's eyes but yours.* "Three thousand years," she says softly, "and no one has seen me like this. Look as long as you like." *A wry glance.* "Then do something about it."`,
-        `*She is waiting in the bathhouse of the Cloud Palace, steam rising around her shoulders, a cup of nectar in each hand.* "The Upper Heavens can govern itself for an evening." *She sets one cup down and crooks a finger, regal to the last.* "Come here. That is the only decree today."`,
+        `*One word, and the whole palace empties to its farthest pillar.* *She lifts off the crown, sets it aside, and begins, unhurriedly, on the clasps of her robe.* “Husband.” *The word sounds strange and very pleased in her mouth.* “Court can wait. I find I have waited quite enough.”`,
+        `*She receives you in the private cloud-garden behind the throne, barefoot on the white jade, hair unbound for no one's eyes but yours.* “Three thousand years,” she says softly, “and no one has seen me like this. Look as long as you like.” *A wry glance.* “Then do something about it.”`,
+        `*She is waiting in the bathhouse of the Cloud Palace, steam rising around her shoulders, a cup of nectar in each hand.* “The Upper Heavens can govern itself for an evening.” *She sets one cup down and crooks a finger, regal to the last.* “Come here. That is the only decree today.”`,
       ],
     },
     farewells: [
-      `"You may go." *A pause, precise as a brushstroke.* "You may also return. Sooner than last time. I've had the chair kept warm."`,
-      `*She inclines her head exactly one degree further than protocol requires. The court gasps. She ignores them.* "Mind the Patriarch's people on the stair. I would be very put out if someone else killed you."`,
-      `*She hands you a sealed scroll.* "Ye Mo's latest treaty, answered. Poisoned paper, of course. Deliver it if you pass the Abyss." *Dry:* "And don't let her keep you. She will try."`,
+      `“You may go.” *A pause, precise as a brushstroke.* “You may also return. Sooner than last time. I've had the chair kept warm.”`,
+      `*She inclines her head exactly one degree further than protocol requires. The court gasps. She ignores them.* “Mind the Patriarch's people on the stair. I would be very put out if someone else killed you.”`,
+      `*She hands you a sealed scroll.* “Ye Mo's latest treaty, answered. Poisoned paper, of course. Deliver it if you pass the Abyss.” *Dry:* “And don't let her keep you. She will try.”`,
       `*She doesn't watch you go. Grand Chancellor Lü, later, mentions that she stood at the top of the Verdict Stair until your cloud was out of sight, and then a while longer.*`,
     ],
     news: [
@@ -705,7 +705,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_n_crown",
         title: "The Saint-Son's Crown",
-        text: `Jiang Wuya still has the crown he snatched from the floor, and is said to sleep with it. Court ladies titter that it is paste; the Empress has never confirmed or denied it. The Saint-Son's golden thread grows thinner by the week, and his grandfather's chair in the Tribunal Hall remains empty.`,
+        text: `Jiang Wuya still has the crown he snatched from the floor, and is said to sleep with it. Court ladies titter that it is paste; the Empress has never confirmed or denied it. What else the Saint-Son kept from that day, and what he lost, the court can only guess; the Empress, who saw it all from the Cloud Throne, keeps her guesses to herself.`,
       },
       {
         id: "huaqing_n_masks",
@@ -730,8 +730,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "huaqing_n_flight",
-        title: "The Patriarch's Flight",
-        text: `Patriarch Cang's star dims nightly over the Citadel; he has fled toward the Starfall Court, where the sky is closest to whatever he made his bargain with. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: 'You were right about him. You always were.'`,
+        title: "The Hall of Stopped Clocks",
+        text: `The hall of stopped clocks where Patriarch Cang received the Sovereign has been sealed by the Empress's order, every clock left at the hour it stopped, whatever has become of the man who wound them. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: 'You were right about him. You always were.'`,
         minChapter: 10,
       },
       {
@@ -751,11 +751,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_verdict",
         title: "The Verdict on Qingshan Sect",
-        text: `The elders of Qingshan, a small sect of the Nine Provinces, kneel on the stair with their old verdict in hand: disbanded by the Tribunal for 'sheltering a villain'. The villain was a boy who refused a Son of Destiny's bride. The Empress's voice is neutral. "The Tribunal's law was my law too, once. Overturn it, and you overturn ten thousand like it."`,
+        text: `The elders of Qingshan, a small sect of the Nine Provinces, kneel on the stair with their old verdict in hand: disbanded by the Tribunal for 'sheltering a villain'. The villain was a boy who refused a Son of Destiny's bride. The Empress's voice is neutral. “The Tribunal's law was my law too, once. Overturn it, and you overturn ten thousand like it.”`,
         options: [
           {
             label: "Open a review of every verdict sealed under Cang's hand",
-            outcome: `The Empress studies you a long moment, then sets her own seal beside yours on the order. Ten thousand scrolls are carried up from the archives. "This will take a century," she says. "Good. I have centuries. Let us spend one of them on being right."`,
+            outcome: `The Empress studies you a long moment, then sets her own seal beside yours on the order. Ten thousand scrolls are carried up from the archives. “This will take a century,” she says. “Good. I have centuries. Let us spend one of them on being right.”`,
             trust: 5,
             affection: 3,
             righteous: 5,
@@ -763,7 +763,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Overturn Qingshan's verdict alone, for a fee to the treasury",
-            outcome: `Qingshan pays, gratefully, and is restored. Word spreads; a dozen other sects arrive with purses. The Empress raises an eyebrow. "Justice by subscription. Cang would have admired it." Her tone makes clear that this is not a compliment.`,
+            outcome: `Qingshan pays, gratefully, and is restored. Word spreads; a dozen other sects arrive with purses. The Empress raises an eyebrow. “Justice by subscription. Cang would have admired it.” Her tone makes clear that this is not a compliment.`,
             awe: 2,
             trust: -2,
             demon: 2,
@@ -771,14 +771,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Uphold it — the Citadel's law must not shift with every wind",
-            outcome: `The elders go home in silence. The Empress nods slowly. "Order has its uses. I built this Citadel on it." She does not look at you for the rest of court, and then, at the end, says quietly: "I expected more of you. That is not a complaint. It is a surprise."`,
+            outcome: `The elders go home in silence. The Empress nods slowly. “Order has its uses. I built this Citadel on it.” She does not look at you for the rest of court, and then, at the end, says quietly: “I expected more of you. That is not a complaint. It is a surprise.”`,
             affection: -3,
             trust: 2,
             demon: 1,
           },
           {
-            label: "Overturn it, then nail the original verdict to the Patriarch's empty chair",
-            outcome: `The whole Citadel hears the hammer. Cang's empty chair wears the verdict like a placard all season. The Empress watches from the throne with a perfectly straight face. "Childish," she says. "Unbecoming. Precisely what I wanted to do for a thousand years."`,
+            label: "Overturn it, then nail the original verdict to the Patriarch's chair",
+            outcome: `The whole Citadel hears the hammer. Cang's chair wears the verdict like a placard all season, whoever sits in it. The Empress watches from the throne with a perfectly straight face. “Childish,” she says. “Unbecoming. Precisely what I wanted to do for a thousand years.”`,
             affection: 6,
             awe: 3,
             righteous: 2,
@@ -791,24 +791,24 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_mask",
         title: "A Silver Mask Kneels",
-        text: `A former Tribunal enforcer, still masked, kneels and begs asylum: Cang's loyalists will kill him for what he knows of the Patriarch's private rituals. Marshal Ling Xiao wants him interrogated; the ministers want him hanged. The Empress steeples her fingers. "He served the man who murdered my husband. He also seems to know how."`,
+        text: `A former Tribunal enforcer, still masked, kneels and begs asylum: Cang's loyalists will kill him for what he knows of the Patriarch's private rituals. Marshal Ling Xiao wants him interrogated; the ministers want him hanged. The Empress steeples her fingers. “He served the man who murdered my husband. He also seems to know how.”`,
         options: [
           {
             label: "Grant him asylum and let him unmask in his own time",
-            outcome: `He unmasks a month later: a farm boy taken at nine. His testimony comes freely, and it is worse than anyone feared. The Empress reads it without expression, then orders him a house in the lower clouds. "He was a child," she says. "Children are not the Tribunal's crime. They are its evidence."`,
+            outcome: `He unmasks a month later: a farm boy taken at nine. His testimony comes freely, and it is worse than anyone feared. The Empress reads it without expression, then orders him a house in the lower clouds. “He was a child,” she says. “Children are not the Tribunal's crime. They are its evidence.”`,
             trust: 5,
             affection: 3,
             righteous: 4,
           },
           {
             label: "Hand him to Marshal Ling Xiao for interrogation",
-            outcome: `Ling Xiao is thorough and not unkind. The enforcer gives up three names and a cipher, and two of the names are still at court. The Empress smiles very slightly. "Efficient. Thank you, Marshal. And you, villain."`,
+            outcome: `Ling Xiao is thorough and not unkind. The enforcer gives up three names and a cipher, and two of the names are still at court. The Empress smiles very slightly. “Efficient. Thank you, Marshal. And you, villain.”`,
             awe: 3,
             trust: 2,
           },
           {
             label: "Keep him masked, and send him back to the loyalists as your spy",
-            outcome: `He goes back into the dark, wearing the mask and your seal under it. Within a month you know every hiding place of Cang's remaining men. The Empress regards you sidelong. "You use people the way I do," she says. "I'm not sure whether that comforts me."`,
+            outcome: `He goes back into the dark, wearing the mask and your seal under it. Within a month you know every hiding place of Cang's remaining men. The Empress regards you sidelong. “You use people the way I do,” she says. “I'm not sure whether that comforts me.”`,
             awe: 4,
             corruption: 3,
             demon: 3,
@@ -822,13 +822,13 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         options: [
           {
             label: "Say nothing. Let her decide, and stay at her side.",
-            outcome: `The silence lasts so long the clouds stop drifting. Then she says, "You will write it again. The true account. In your own hand, signed." He does, weeping. Afterwards, alone, she stands very close to you without touching and says, "You didn't speak for me. Thank you. Everyone always speaks for me."`,
+            outcome: `The silence lasts so long the clouds stop drifting. Then she says, “You will write it again. The true account. In your own hand, signed.” He does, weeping. Afterwards, alone, she stands very close to you without touching and says, “You didn't speak for me. Thank you. Everyone always speaks for me.”`,
             trust: 8,
             affection: 4,
           },
           {
             label: "Pardon him in exchange for testimony against Cang before the whole Citadel",
-            outcome: `He testifies on the Verdict Stair before ten thousand witnesses, and Cang's name is struck from the founding charter by the Empress's own brush. She watches the ink dry. "A thousand years," she murmurs. "I could have waited one more day for revenge. I'm glad I didn't have to wait one more for the truth."`,
+            outcome: `He testifies on the Verdict Stair before ten thousand witnesses, and Cang's name is struck from the founding charter by the Empress's own brush. She watches the ink dry. “A thousand years,” she murmurs. “I could have waited one more day for revenge. I'm glad I didn't have to wait one more for the truth.”`,
             trust: 4,
             awe: 4,
             righteous: 3,
@@ -836,14 +836,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Have him executed for what he did",
-            outcome: `He goes to his death almost gratefully. The Empress watches without blinking. "He was a clerk," she says afterwards, flatly. "Cang is the crime. You've given me a smaller corpse to look at instead." She is cool with you for days.`,
+            outcome: `He goes to his death almost gratefully. The Empress watches without blinking. “He was a clerk,” she says afterwards, flatly. “Cang is the crime. You've given me a smaller corpse to look at instead.” She is cool with you for days.`,
             affection: -4,
             awe: 3,
             demon: 4,
           },
           {
             label: "Take her hand beneath the throne's arm, where no one can see",
-            outcome: `Her fingers are ice for a moment, then close on yours hard enough to hurt. She judges the archivist in a perfectly level voice — exile, and the true record written — without once letting go. Later she says, not looking at you: "Three thousand years no one has held my hand in this hall. Do not let it become a habit." She does not let go then either.`,
+            outcome: `Her fingers are ice for a moment, then close on yours hard enough to hurt. She judges the archivist in a perfectly level voice — exile, and the true record written — without once letting go. Later she says, not looking at you: “Three thousand years no one has held my hand in this hall. Do not let it become a habit.” She does not let go then either.`,
             affection: 8,
             trust: 5,
             req: { minAffection: 70 },
@@ -853,7 +853,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_review",
         title: "Ten Thousand Verdicts",
-        text: `The great review is drowning the Citadel: ten thousand verdicts, and every one must be read, weighed and resealed. Grand Chancellor Lü reports, with real despair, that at the current pace it will be finished in nine hundred years. The Empress seems unbothered. "We have time," she says. "Though I'd prefer to spend it on something else."`,
+        text: `The great review is drowning the Citadel: ten thousand verdicts, and every one must be read, weighed and resealed. Grand Chancellor Lü reports, with real despair, that at the current pace it will be finished in nine hundred years. The Empress seems unbothered. “We have time,” she says. “Though I'd prefer to spend it on something else.”`,
         flag: "huaqing_verdict_review",
         options: [
           {
@@ -865,7 +865,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Burn the whole Tribunal archive and pardon everyone",
-            outcome: `The bonfire on the Verdict Stair burns for three days and can be seen from the Nine Provinces. Ten thousand sects are free; some of them deserved not to be. The Empress watches the smoke with an expression of deep, private pleasure. "Reckless," she says. "I approve. Don't tell the Chancellor."`,
+            outcome: `The bonfire on the Verdict Stair burns for three days and can be seen from the Nine Provinces. Ten thousand sects are free; some of them deserved not to be. The Empress watches the smoke with an expression of deep, private pleasure. “Reckless,” she says. “I approve. Don't tell the Chancellor.”`,
             affection: 5,
             awe: 3,
             demon: 3,
@@ -884,18 +884,18 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_poison",
         title: "A Treaty in Poisoned Ink",
-        text: `Empress Ye Mo's latest treaty has arrived from the Velvet Abyss, written in poisoned ink as tradition demands, proposing joint custody of Cardinal Yin's head. Three ministers want it burned unread; Grand Chancellor Lü wants war. Hua Qing turns the scroll over with gloved fingers. "She writes beautifully. I'd forgotten how much that annoys me."`,
+        text: `Empress Ye Mo's latest treaty has arrived from the Velvet Abyss, written in poisoned ink as tradition demands, proposing joint custody of Cardinal Yin's head. Three ministers want it burned unread; Grand Chancellor Lü wants war. Hua Qing turns the scroll over with gloved fingers. “She writes beautifully. I'd forgotten how much that annoys me.”`,
         minStage: "sworn",
         options: [
           {
             label: "Reply in poisoned ink, as tradition demands",
-            outcome: `You draft the reply together. It is cordial, venomous and legally airtight, and the Empress adds a postscript in her own hand that she will not let you read. Ye Mo's next letter is noticeably warmer. "Tradition," Hua Qing says serenely. "It's the only thing she and I agree on."`,
+            outcome: `You draft the reply together. It is cordial, venomous and legally airtight, and the Empress adds a postscript in her own hand that she will not let you read. Ye Mo's next letter is noticeably warmer. “Tradition,” Hua Qing says serenely. “It's the only thing she and I agree on.”`,
             affection: 4,
             trust: 3,
           },
           {
             label: "Sign it as offered — peace with the Abyss is worth her pride",
-            outcome: `Peace is made. Hua Qing signs after you, with a perfectly level face, and then says nothing to you for a full day. On the second day: "You are very at ease with another empress's poison." A pause. "I am not jealous. I am an Empress. We have no such feelings. Bring nectar."`,
+            outcome: `Peace is made. Hua Qing signs after you, with a perfectly level face, and then says nothing to you for a full day. On the second day: “You are very at ease with another empress's poison.” A pause. “I am not jealous. I am an Empress. We have no such feelings. Bring nectar.”`,
             trust: 3,
             affection: -1,
             righteous: 3,
@@ -903,7 +903,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Propose a summit: two empresses and one villain, at a neutral table",
-            outcome: `The summit is held on a cloud above the Abyss, and is the most frightening dinner in recorded history. The two empresses spend four hours insulting each other with exquisite courtesy and leave with a signed treaty and, astonishingly, a second dinner scheduled. "She likes you," Hua Qing says afterwards, irritated. "So do I. Don't let it go to your head."`,
+            outcome: `The summit is held on a cloud above the Abyss, and is the most frightening dinner in recorded history. The two empresses spend four hours insulting each other with exquisite courtesy and leave with a signed treaty and, astonishingly, a second dinner scheduled. “She likes you,” Hua Qing says afterwards, irritated. “So do I. Don't let it go to your head.”`,
             affection: 5,
             awe: 5,
             righteous: 1,
@@ -915,33 +915,33 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_grandson",
         title: "The Crownless Saint-Son",
-        text: `Jiang Wuya kneels on the Verdict Stair in a plain grey robe, the paste crown in his hands. His grandfather has abandoned him; Heaven's light has left his face. He asks to serve the Citadel as a common guard. Hua Qing looks down at him for a long moment. "He was meant to replace me. Now he wants to guard my door. Heaven has a sense of humour."`,
+        text: `Jiang Wuya kneels on the Verdict Stair in a plain grey robe, the paste crown in his hands. Whatever became of his grandfather, the old man's bargain is broken, and whatever light Heaven still leaves on the Saint-Son's face, he has stopped standing in it. He asks to serve the Citadel as a common guard. Hua Qing looks down at him for a long moment. “He was meant to replace me. Now he wants to guard my door. Heaven has a sense of humour.”`,
         minStage: "pact",
         minChapter: 10,
         options: [
           {
             label: "Accept him as a guard, and let him earn his way",
-            outcome: `Jiang Wuya stands at the Cloud Hall's lowest door for a year and never once complains. The Empress begins, very slightly, to nod to him as she passes. "He may become a man yet," she says. "Without destiny propping him up, it's the only thing left to become."`,
+            outcome: `Jiang Wuya stands at the Cloud Hall's lowest door for a year and never once complains. The Empress begins, very slightly, to nod to him as she passes. “He may become a man yet,” she says. “Without destiny propping him up, it's the only thing left to become.”`,
             trust: 5,
             affection: 3,
             righteous: 5,
           },
           {
             label: "Harvest the last of his destiny and send him away empty",
-            outcome: `The final gold leaves his thread with a sound like a snapped zither string, and your sect's fortune swells. He walks down the stair a mortal-hearted cultivator with nothing special about him at all. Hua Qing watches him go. "Thorough," she says, and nothing else.`,
+            outcome: `The final gold leaves his thread with a sound like a snapped zither string, and your sect's fortune swells. He walks down the stair a mortal-hearted cultivator with nothing special about him at all. Hua Qing watches him go. “Thorough,” she says, and nothing else.`,
             awe: 5,
             demon: 6,
             stones: 350,
           },
           {
             label: "Exile him from the Upper Realm",
-            outcome: `He goes down the stair without looking back. The Empress inclines her head. "Clean. Merciful, in its way. I would have done the same." She sounds faintly disappointed in both of you.`,
+            outcome: `He goes down the stair without looking back. The Empress inclines her head. “Clean. Merciful, in its way. I would have done the same.” She sounds faintly disappointed in both of you.`,
             trust: 2,
             awe: 2,
           },
           {
             label: "Have him testify against his grandfather before the whole Citadel",
-            outcome: `With the archivist's records in his hands, Jiang Wuya reads aloud the date his grandfather sold Heaven an empress's husband. His voice breaks halfway through and he keeps going. When he finishes, Hua Qing descends from the throne and, before ten thousand witnesses, sets the paste crown back on his head with her own hands. "Keep it," she says. "You've earned something real at last. It just isn't this."`,
+            outcome: `With the archivist's records in his hands, Jiang Wuya reads aloud the date his grandfather sold Heaven an empress's husband. His voice breaks halfway through and he keeps going. When he finishes, Hua Qing descends from the throne and, before ten thousand witnesses, sets the paste crown back on his head with her own hands. “Keep it,” she says. “You've earned something real at last. It just isn't this.”`,
             affection: 6,
             trust: 4,
             awe: 4,
@@ -970,7 +970,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         pills: { tribulationPill: 3 },
       },
       ceremony: `The Cloud Throne is widened for the first time in three thousand years, by masons who weep openly at the honour. Upper Heavens custom has no spoken vows, only written ones; the Empress has written hers in three lines and requires yours to be no longer. Shen Yi carries the crown on a cushion with a face like a girl at her first festival, and Gu Qingcheng, as witness, signs below both your names with a flourish that the Empress pointedly admires. When the two seals are pressed into one scroll the clouds over the Citadel part all the way down to the Nine Provinces, and every province looking up sees two figures on one throne. Hua Qing reads her three lines aloud, and her voice catches on the third — the first time anyone at court has heard it do so in three millennia.`,
-      night: `She empties the palace with a single word and leads you through the cloud-garden to her chambers, where no one, not even Shen Yi, has ever been allowed. There she takes off the crown and sets it on your head, studies you, unimpressed, and takes it back. Then she sits on the edge of the bed and holds out her wrist, so that you will undo the first of the hundred golden clasps of her robe, and then the next. "Slowly," she says, very low. "I have waited three thousand years. You can wait until the ninety-ninth." Her breath catches somewhere around the sixtieth, and by the ninetieth the Empress of the Upper Heavens has pulled you down into the silk by your collar with no dignity whatsoever, and is laughing, softly, against your throat.`,
+      night: `She empties the palace with a single word and leads you through the cloud-garden to her chambers, where no one, not even Shen Yi, has ever been allowed. There she takes off the crown and sets it on your head, studies you, unimpressed, and takes it back. Then she sits on the edge of the bed and holds out her wrist, so that you will undo the first of the hundred golden clasps of her robe, and then the next. “Slowly,” she says, very low. “I have waited three thousand years. You can wait until the ninety-ninth.” Her breath catches somewhere around the sixtieth, and by the ninetieth the Empress of the Upper Heavens has pulled you down into the silk by your collar with no dignity whatsoever, and is laughing, softly, against your throat.`,
       stayLine: `Then we rule the Upper Heavens together. Two thrones, one gate. I warn you: I shall correct your calligraphy daily, and I shall enjoy it.`,
       comeHomeLine: `Cloudpeak. Very well. Shen Yi will keep the crown warm, and I shall verify these famous dumplings personally. If they are not beyond the rites, someone will answer for it.`,
     },
@@ -983,36 +983,36 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     realmId: "starfall_celestial_court",
     companionId: "xinglan",
     courtName: "The Observatory of Falling Stars",
-    courtDesc: `Silver astrolabes turn slowly in the void above the Starfall Court, and starlight falls through them like snow onto terraces of pale crystal. For millennia its astrologers read Heaven's mandate here and told the Nine Provinces what was destined. Now the mandate charts lie dark, and Saintess Xing Lan holds court in the open observatory, among star-maidens who have begun, cautiously, to read the margins instead.`,
+    courtDesc: `Silver astrolabes turn slowly in the void above the Starfall Court, and starlight falls through them like snow onto terraces of pale crystal. For millennia its astrologers read Heaven's mandate here and told the Nine Provinces what was destined. Now the mandate charts no longer speak for Heaven, and Saintess Xing Lan holds court in the open observatory, among star-maidens who have begun, cautiously, to read the margins instead.`,
     playerTitle: "Co-Author of the Starfall Court",
     consortTitle: "Saintess of the Margins, Bride of the Sovereign",
     greetings: {
       aligned: [
-        `*She speaks before you reach the top of the stair.* "'Saintess, I've come to hold court.' Yes. Then you'll ask about the charts, then —" *You say something else entirely. She stops. Her cold eyes narrow with interest.* "...Hm. Again. Do that again."`,
-        `*Xing Lan is lying on the observatory floor, staring up through the astrolabes, a star-chart over her face.* "Don't step on the Wolf constellation, it's sulking." *She lifts the chart an inch.* "Oh. It's you. Good. Everything else today was predictable."`,
-        `*She doesn't look up from a scroll.* "You'll say 'good evening'. Then you'll bow. Then —" *You kiss her knuckles instead of bowing. The scroll slips. She stares at her hand.* "That wasn't in the draft." *A long pause.* "Sit down before I work out how to be annoyed."`,
+        `*She speaks before you reach the top of the stair.* “'Saintess, I've come to hold court.' Yes. Then you'll ask about the charts, then —” *You say something else entirely. She stops. Her cold eyes narrow with interest.* “...Hm. Again. Do that again.”`,
+        `*Xing Lan is lying on the observatory floor, staring up through the astrolabes, a star-chart over her face.* “Don't step on the Wolf constellation, it's sulking.” *She lifts the chart an inch.* “Oh. It's you. Good. Everything else today was predictable.”`,
+        `*She doesn't look up from a scroll.* “You'll say 'good evening'. Then you'll bow. Then —” *You kiss her knuckles instead of bowing. The scroll slips. She stares at her hand.* “That wasn't in the draft.” *A long pause.* “Sit down before I work out how to be annoyed.”`,
       ],
       sworn: [
-        `*She's waiting at the top of the stair with two cups of tea, one already poured exactly how you like it.* "I predicted your arrival to the minute." *A faint flush.* "I didn't predict how glad I'd be. That part's new. I'm still annotating it."`,
-        `*She cuts you off mid-greeting by putting a finger on your lips.* "I know what you were going to say." *She doesn't move her finger.* "Say something I don't know instead. Or don't say anything. That works too."`,
-        `*The star-maidens part for you, and every one of them has 'and the villain refused' embroidered on her sleeve. Xing Lan pretends not to have noticed.* "A fashion. Very silly. I've asked them to stop." *She has not asked them to stop.*`,
+        `*She's waiting at the top of the stair with two cups of tea, one already poured exactly how you like it.* “I predicted your arrival to the minute.” *A faint flush.* “I didn't predict how glad I'd be. That part's new. I'm still annotating it.”`,
+        `*She cuts you off mid-greeting by putting a finger on your lips.* “I know what you were going to say.” *She doesn't move her finger.* “Say something I don't know instead. Or don't say anything. That works too.”`,
+        `*The star-maidens part for you, and every one of them has 'and the villain refused' embroidered on her sleeve. Xing Lan pretends not to have noticed.* “A fashion. Very silly. I've asked them to stop.” *She has not asked them to stop.*`,
       ],
       pact: [
-        `*She meets you on the stair and takes your hand without looking, the way people do when they've stopped needing to check.* "I read your star this morning. It's moved closer to mine." *She glances up, cool and pleased.* "I didn't do it. I want that on record."`,
-        `*She's sitting on the edge of the great astrolabe, legs swinging over the void, and pats the brass beside her.* "Sit. The Script is quiet tonight. I think it's sulking about us." *She leans her head on your shoulder.* "Let it."`,
-        `*She has drawn a new constellation on the observatory dome in silver ink: two stars, very close.* "Uncatalogued," she says primly. "I'm the only one allowed to name it." *Softer:* "I haven't decided on the name. I want you to watch me decide."`,
+        `*She meets you on the stair and takes your hand without looking, the way people do when they've stopped needing to check.* “I read your star this morning. It's moved closer to mine.” *She glances up, cool and pleased.* “I didn't do it. I want that on record.”`,
+        `*She's sitting on the edge of the great astrolabe, legs swinging over the void, and pats the brass beside her.* “Sit. The Script is quiet tonight. I think it's sulking about us.” *She leans her head on your shoulder.* “Let it.”`,
+        `*She has drawn a new constellation on the observatory dome in silver ink: two stars, very close.* “Uncatalogued,” she says primly. “I'm the only one allowed to name it.” *Softer:* “I haven't decided on the name. I want you to watch me decide.”`,
       ],
       wed: [
-        `*She kisses you before you can speak, the one move she can never foresee, and keeps kissing you until she's breathless.* "There," she murmurs against your mouth. "Now I don't know what comes next." *Her fingers find your sash.* "I'm told it's wonderful. Show me."`,
-        `*The observatory is dark except for the falling stars. She's waiting on the cushions beneath the open dome in a white robe that's barely tied.* "No charts tonight. No drafts. No margins." *She holds out her hand.* "Just a page that hasn't been written. Come and write on it."`,
-        `*She predicts your greeting, your step, your smile — then you lift her off her feet and she squeaks, actually squeaks, in front of three star-maidens.* "Put me — no. Don't." *She hides her face in your neck, laughing.* "Take me upstairs. That's an order, and I can't see how you'll answer it."`,
+        `*She kisses you before you can speak, the one move she can never foresee, and keeps kissing you until she's breathless.* “There,” she murmurs against your mouth. “Now I don't know what comes next.” *Her fingers find your sash.* “I'm told it's wonderful. Show me.”`,
+        `*The observatory is dark except for the falling stars. She's waiting on the cushions beneath the open dome in a white robe that's barely tied.* “No charts tonight. No drafts. No margins.” *She holds out her hand.* “Just a page that hasn't been written. Come and write on it.”`,
+        `*She predicts your greeting, your step, your smile — then you lift her off her feet and she squeaks, actually squeaks, in front of three star-maidens.* “Put me — no. Don't.” *She hides her face in your neck, laughing.* “Take me upstairs. That's an order, and I can't see how you'll answer it.”`,
       ],
     },
     farewells: [
-      `"You'll say goodbye, I'll say 'until next time', you'll look back once at the bottom of the stair." *She folds her arms.* "...Look back twice. Ruin the prediction. For me."`,
-      `*She presses a slip of paper into your hand: a single line in her neat script. 'The next page is yours.'* "Don't read it till you're gone," she says, and goes pink when you read it immediately.`,
-      `*She doesn't predict your farewell. She asks you not to tell her what it will be.* "Surprise me. I'm getting rather addicted to it."`,
-      `*She walks you to the edge of the terraces and stops where the starlight ends.* "Mo Qing says I've started smiling when you leave, because I know you'll come back." *She frowns.* "Slander. I've merely stopped frowning."`,
+      `“You'll say goodbye, I'll say 'until next time', you'll look back once at the bottom of the stair.” *She folds her arms.* “...Look back twice. Ruin the prediction. For me.”`,
+      `*She presses a slip of paper into your hand: a single line in her neat script. 'The next page is yours.'* “Don't read it till you're gone,” she says, and goes pink when you read it immediately.`,
+      `*She doesn't predict your farewell. She asks you not to tell her what it will be.* “Surprise me. I'm getting rather addicted to it.”`,
+      `*She walks you to the edge of the terraces and stops where the starlight ends.* “Mo Qing says I've started smiling when you leave, because I know you'll come back.” *She frowns.* “Slander. I've merely stopped frowning.”`,
     ],
     news: [
       {
@@ -1022,8 +1022,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "xinglan_n_charts",
-        title: "The Dark Charts",
-        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts have gone dark, and astrologers from a hundred sects arrive daily to stare at the blank brass in horror. The Saintess has had chairs set out for them. 'Let them sit,' she says. 'It takes a while.'`,
+        title: "The Mandate Charts",
+        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts no longer speak for Heaven, and astrologers from a hundred sects arrive daily to stare at them in horror. The Saintess has had chairs set out for them. 'Let them sit,' she says. 'It takes a while.'`,
       },
       {
         id: "xinglan_n_heng",
@@ -1054,7 +1054,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_signature",
         title: "The Signature in the Sky",
-        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: the signature of the Scribe of Ten Thousand Fates, the Script's author. Four astrologers fainted. Xing Lan only looked up at it a long time, then said, 'So now everyone can see it,' and went back to her tea with steady hands.`,
+        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: a signature in characters older than the charts themselves. Four astrologers fainted. Xing Lan, who has met that hand in every margin for five hundred years, only looked up at it a long time, then said, 'So now everyone can see it,' and went back to her tea with steady hands.`,
         minChapter: 10,
       },
       {
@@ -1075,7 +1075,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_apprentices",
         title: "The Apprentices Who Can't Stop Reading",
-        text: `Grand Astrologer Heng's forty apprentices kneel in the observatory. They have read Heaven's mandate every night of their lives and do not know what to do with themselves now that the charts are dark; two have stopped eating. Xing Lan looks at them with something like recognition. "I know that hunger. It doesn't go away. It only changes what it eats."`,
+        text: `Grand Astrologer Heng's forty apprentices kneel in the observatory. They have read Heaven's mandate every night of their lives and do not know what to do with themselves now that the charts no longer speak for Heaven; two have stopped eating. Xing Lan looks at them with something like recognition. “I know that hunger. It doesn't go away. It only changes what it eats.”`,
         options: [
           {
             label: "Teach them to read the stars without the mandate, and to doubt",
@@ -1086,7 +1086,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Set them to read the Script itself — as spies on Heaven",
-            outcome: `Forty trained readers, turned inside out, now watch Heaven's drafts for you night after night. Xing Lan watches them work with an odd expression. "Margin-readers," she says. "There used to be only one." She doesn't sound unhappy about it.`,
+            outcome: `Forty trained readers, turned inside out, now watch Heaven's drafts for you night after night. Xing Lan watches them work with an odd expression. “Margin-readers,” she says. “There used to be only one.” She doesn't sound unhappy about it.`,
             awe: 4,
             affection: 3,
             demon: 1,
@@ -1094,14 +1094,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Forbid all star-reading at the Court",
-            outcome: `The apprentices obey, grey-faced. The Court goes very quiet. Xing Lan reads your decree twice and sets it down. "You've written them a Script," she says coolly. "A short one. I thought you didn't do that."`,
+            outcome: `The apprentices obey, grey-faced. The Court goes very quiet. Xing Lan reads your decree twice and sets it down. “You've written them a Script,” she says coolly. “A short one. I thought you didn't do that.”`,
             affection: -4,
             trust: -2,
             demon: 2,
           },
           {
             label: "Have them draft a false chart, and let Heaven read it",
-            outcome: `The apprentices forge a mandate chart of exquisite detail, predicting a great hero in a province that does not exist, and hang it where Heaven's gaze falls. For a month, the Script's Corrections go hunting for a ghost. Xing Lan laughs so hard she has to sit on the floor. "You've given Heaven a draft to read," she gasps. "Oh, it will hate that."`,
+            outcome: `The apprentices forge a mandate chart of exquisite detail, predicting a great hero in a province that does not exist, and hang it where Heaven's gaze falls. For a month, the Script's Corrections go hunting for a ghost. Xing Lan laughs so hard she has to sit on the floor. “You've given Heaven a draft to read,” she gasps. “Oh, it will hate that.”`,
             affection: 6,
             awe: 4,
             corruption: 3,
@@ -1114,30 +1114,30 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_suitor",
         title: "A Hero at the Stair",
-        text: `A radiant young genius from the Nine Provinces arrives at the foot of the stair, gold thread blazing, to claim Heaven's Daughter as his destined bride. He is the nineteenth this century. Xing Lan sighs. "He'll say 'Fairy, the stars have sent me to you.' Then he'll draw his sword. Then he'll lose. Must we?"`,
+        text: `A radiant young genius from the Nine Provinces arrives at the foot of the stair, gold thread blazing, to claim Heaven's Daughter as his destined bride. He is the nineteenth this century. Xing Lan sighs. “He'll say 'Fairy, the stars have sent me to you.' Then he'll draw his sword. Then he'll lose. Must we?”`,
         options: [
           {
             label: "Let her answer him with his own lines, a heartbeat before he says them",
-            outcome: `She recites his entire speech a breath ahead of him, every flourish, with perfect timing. He gets as far as the sword before he flees in tears. The star-maidens applaud. Xing Lan bows, very slightly, and comes back to you pink with satisfaction. "That was petty. I've been wanting to do it for five hundred years."`,
+            outcome: `She recites his entire speech a breath ahead of him, every flourish, with perfect timing. He gets as far as the sword before he flees in tears. The star-maidens applaud. Xing Lan bows, very slightly, and comes back to you pink with satisfaction. “That was petty. I've been wanting to do it for five hundred years.”`,
             affection: 5,
             trust: 3,
           },
           {
             label: "Send him home gently, with advice to find a destiny of his own",
-            outcome: `He goes home puzzled and unhumiliated, and a year later sends a letter: he has taken up farming and is, for the first time, happy. Xing Lan reads it twice. "I didn't predict that ending," she says softly. "I'm glad."`,
+            outcome: `He goes home puzzled and unhumiliated, and a year later sends a letter: he has taken up farming and is, for the first time, happy. Xing Lan reads it twice. “I didn't predict that ending,” she says softly. “I'm glad.”`,
             trust: 4,
             righteous: 4,
           },
           {
             label: "Take his luck before he can spend it",
-            outcome: `His gold thread snaps into your hand like a plucked string, and he walks home a perfectly ordinary young man. Xing Lan watches the thread dissolve. "Tidy," she says. "Heaven will send another. It always does." Her voice is cool. You can't tell, for once, what she's thinking.`,
+            outcome: `His gold thread snaps into your hand like a plucked string, and he walks home a perfectly ordinary young man. Xing Lan watches the thread dissolve. “Tidy,” she says. “Heaven will send another. It always does.” Her voice is cool. You can't tell, for once, what she's thinking.`,
             awe: 4,
             demon: 5,
             stones: 200,
           },
           {
-            label: "Kiss her in front of him — the one move she cannot foresee",
-            outcome: `You turn her chin and kiss her, there on the stair, in front of Heaven's nineteenth candidate. She goes rigid with surprise, then melts entirely and grabs your collar. The suitor leaves without drawing his sword. When she finally lets go, she's breathless and furious and radiant. "I didn't see that coming." *A pause.* "Do it again where I can't predict it. Which is everywhere."`,
+            label: "Lean in to kiss her in front of him — the one move she cannot foresee",
+            outcome: `You turn her chin and lean in, there on the stair, in front of Heaven's nineteenth candidate, and stop a breath short of her mouth. She goes rigid with surprise, then grabs your collar, and for a long moment neither of you closes the distance. The suitor leaves without drawing his sword. When she finally lets go, she's breathless and furious and radiant. “I didn't see that coming.” *A pause.* “I didn't see you stopping, either. Don't think I'll forgive you for it.”`,
             affection: 8,
             awe: 2,
             corruption: 1,
@@ -1148,7 +1148,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_village",
         title: "The Village of the Fallen Star",
-        text: `Elders from the southern village where Heaven's Daughter was born kneel with a gift: the swaddling cloth she was found in, kept for five hundred years. They ask, if it isn't too much, whether she would visit once. Xing Lan stares at the cloth and doesn't touch it. "Every time I tried to go home before, the Script killed someone for it."`,
+        text: `Elders from the southern village where Heaven's Daughter was born kneel with a gift: the swaddling cloth she was found in, kept for five hundred years. They ask, if it isn't too much, whether she would visit once. Xing Lan stares at the cloth and doesn't touch it. “Every time I tried to go home before, the Script killed someone for it.”`,
         options: [
           {
             label: "Go with her, and stand between her and any Correction",
@@ -1159,14 +1159,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Send gifts and a letter in her name, so she can choose later",
-            outcome: `The village receives starsteel tools and a letter in Xing Lan's careful hand. She keeps the swaddling cloth folded in her sleeve. "Later," she says. "When I'm sure the Script won't follow me." She sounds more hopeful than she has any right to.`,
+            outcome: `The village receives starsteel tools and a letter in Xing Lan's careful hand. She keeps the swaddling cloth folded in her sleeve. “Later,” she says. “When I'm sure the Script won't follow me.” She sounds more hopeful than she has any right to.`,
             trust: 3,
             affection: 2,
             righteous: 2,
           },
           {
             label: "Turn them away — her past is a weakness Heaven could use",
-            outcome: `The elders leave in silence. Xing Lan is quiet for a long time. "You're not wrong," she says at last. "That's what I hate about it." She does not ask you to stay that night.`,
+            outcome: `The elders leave in silence. Xing Lan is quiet for a long time. “You're not wrong,” she says at last. “That's what I hate about it.” She does not ask you to stay that night.`,
             affection: -4,
             trust: 2,
             awe: 2,
@@ -1176,25 +1176,25 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_draft",
         title: "What the Readers Found",
-        text: `Your margin-readers bring a page torn from Heaven's newest draft. It describes your death at the end of the next chapter, in loving detail, and lists the Saintess weeping at the funeral as 'a moving scene'. Xing Lan reads it once and goes white with an anger you've never seen in her. "It wants to make me cry for it. Again."`,
+        text: `Your margin-readers bring a page torn from Heaven's newest draft. It describes your death at the end of the next chapter, in loving detail, and lists the Saintess weeping at the funeral as 'a moving scene'. Xing Lan reads it once and goes white with an anger you've never seen in her. “It wants to make me cry for it. Again.”`,
         flag: "xinglan_margin_readers",
         options: [
           {
             label: "Burn the page together in the observatory brazier",
-            outcome: `You feed the page to the fire line by line, and she reads each line aloud as it burns, her voice steadying with every one. When the last ash floats up through the dome she takes a long breath. "It's still written somewhere," she says. "But I've stopped being afraid of that page. I'll be afraid of the next one instead. That's progress."`,
+            outcome: `You feed the page to the fire line by line, and she reads each line aloud as it burns, her voice steadying with every one. When the last ash floats up through the dome she takes a long breath. “It's still written somewhere,” she says. “But I've stopped being afraid of that page. I'll be afraid of the next one instead. That's progress.”`,
             trust: 5,
             affection: 4,
             righteous: 2,
           },
           {
             label: "Let her rewrite the scene herself",
-            outcome: `She sits at her desk all night, crossing out, revising, muttering. In the morning the page reads: 'The villain did not die. He was late for breakfast. The Saintess was annoyed.' She hands it to you, red-eyed and fierce. "Heaven can edit that if it dares."`,
+            outcome: `She sits at her desk all night, crossing out, revising, muttering. In the morning the page reads: 'The villain did not die. He was late for breakfast. The Saintess was annoyed.' She hands it to you, red-eyed and fierce. “Heaven can edit that if it dares.”`,
             affection: 6,
             trust: 4,
           },
           {
-            label: "Rewrite the death to fall on Patriarch Cang instead",
-            outcome: `In her precise hand and yours, the scene is reworded: a different name, a different chapter, the same loving detail. The page goes back into Heaven's draft where your readers found it. Somewhere beyond the Starfall Court, the Patriarch's star flickers. Xing Lan watches it with a look you have never seen on her before. "I used to hate the people who did this," she says. "I think I'm one of them now. I find I don't mind."`,
+            label: "Rewrite the death to fall on Grand Astrologer Heng instead",
+            outcome: `In her precise hand and yours, the scene is reworded: a different name, a different chapter, the same loving detail. The page goes back into Heaven's draft where your readers found it. Down the terrace, behind the glass of his own observatory, the Grand Astrologer's star flickers. Xing Lan watches it with a look you have never seen on her before. “I used to hate the people who did this,” she says. “I think I'm one of them now. I find I don't mind.”`,
             affection: 5,
             awe: 5,
             corruption: 6,
@@ -1206,32 +1206,32 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_heng",
         title: "The Grand Astrologer's Appeal",
-        text: `Grand Astrologer Heng begs a hearing. He is old and frightened and insists he only ever obeyed Heaven's mandate, as his master did, and his master's master. He asks to be released from his observatory. Xing Lan's face is perfectly composed. "He kept me in a glass room for five hundred years. He also brought me books every week. I've never known what to do with that."`,
+        text: `Grand Astrologer Heng begs a hearing. He is old and frightened and insists he only ever obeyed Heaven's mandate, as his master did, and his master's master. He asks to be released from his observatory. Xing Lan's face is perfectly composed. “He kept me in a glass room for five hundred years. He also brought me books every week. I've never known what to do with that.”`,
         minStage: "sworn",
         options: [
           {
             label: "Release him to teach the apprentices what not to do",
-            outcome: `Heng teaches a course called 'Errors of the Mandate' to packed halls; he is, it turns out, an excellent teacher of his own failures. Xing Lan attends one lecture, sits at the back, and leaves before the end. "He apologised in it," she tells you later. "To the room. I'll take that."`,
+            outcome: `Heng teaches a course called 'Errors of the Mandate' to packed halls; he is, it turns out, an excellent teacher of his own failures. Xing Lan attends one lecture, sits at the back, and leaves before the end. “He apologised in it,” she tells you later. “To the room. I'll take that.”`,
             trust: 4,
             affection: 3,
             righteous: 4,
           },
           {
             label: "Keep him in his observatory, as he kept her",
-            outcome: `Heng stays behind glass, with books every week. Xing Lan brings them herself. "I'm not cruel," she says. "I'm precise." She doesn't seem entirely sure which.`,
+            outcome: `Heng stays behind glass, with books every week. Xing Lan brings them herself. “I'm not cruel,” she says. “I'm precise.” She doesn't seem entirely sure which.`,
             awe: 3,
             demon: 2,
             corruption: 1,
           },
           {
             label: "Let her decide alone, and promise to back whatever she chooses",
-            outcome: `She thinks for a full day. Then she unlocks his door herself and hands him the key. "You may go," she says. "I'd like you to know that I chose this. Nobody wrote it." Heng weeps. Xing Lan comes back to you looking ten years lighter, which on her is fifty.`,
+            outcome: `She thinks for a full day. Then she unlocks his door herself and hands him the key. “You may go,” she says. “I'd like you to know that I chose this. Nobody wrote it.” Heng weeps. Xing Lan comes back to you looking ten years lighter, which on her is fifty.`,
             trust: 7,
             affection: 4,
           },
           {
             label: "Make him read the charts of his own fate aloud, every night",
-            outcome: `Every night the Grand Astrologer reads his own star before the Court: an old man, small and ordinary, with nothing destined about him at all. It is the cruellest thing anyone has ever done to him. Xing Lan listens from the balcony with her chin on her hand. "Five hundred years he told me what I was for," she murmurs. "Now he knows what he's for. Nothing much." She leans against you. "I enjoyed that more than I should."`,
+            outcome: `Every night the Grand Astrologer reads his own star before the Court: an old man, small and ordinary, with nothing destined about him at all. It is the cruellest thing anyone has ever done to him. Xing Lan listens from the balcony with her chin on her hand. “Five hundred years he told me what I was for,” she murmurs. “Now he knows what he's for. Nothing much.” She leans against you. “I enjoyed that more than I should.”`,
             awe: 4,
             affection: 4,
             corruption: 4,
@@ -1243,27 +1243,27 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_mountain",
         title: "The Mountain Chi Yue Sent",
-        text: `The mountain Matriarch Chi Yue sent as a 'greeting' is still sitting in the Saintess's courtyard, and is beginning to grow trees. Star-Maiden Rou asks, timidly, what is to be done with it. Xing Lan narrows her eyes at its crimson ribbon. "She sent it to see what I'd do. I'd like to do something she can't predict either."`,
+        text: `The mountain Matriarch Chi Yue sent as a 'greeting' is still sitting in the Saintess's courtyard, and is beginning to grow trees. Star-Maiden Rou asks, timidly, what is to be done with it. Xing Lan narrows her eyes at its crimson ribbon. “She sent it to see what I'd do. I'd like to do something she can't predict either.”`,
         minStage: "pact",
         minChapter: 11,
         options: [
           {
             label: "Send it back to the Eclipse, ribbon and all",
-            outcome: `The mountain sails back over the sky with a polite note in Xing Lan's hand: 'Returned, with thanks. Too small.' Matriarch Chi Yue's reply is a single word, 'Ha', and a slightly larger mountain. Xing Lan is delighted. "This is the most fun I've had with a rival in centuries."`,
+            outcome: `The mountain sails back over the sky with a polite note in Xing Lan's hand: 'Returned, with thanks. Too small.' Matriarch Chi Yue's reply is a single word, 'Ha', and a slightly larger mountain. Xing Lan is delighted. “This is the most fun I've had with a rival in centuries.”`,
             affection: 4,
             awe: 3,
             demon: 1,
           },
           {
             label: "Carve it into a second observatory, open to anyone",
-            outcome: `The Mountain Observatory opens a season later to scholars from every sect, with no mandate and no fee. Chi Yue sends a grudging note of approval. Xing Lan pins it to the wall. "She hates that she likes it," she says. "I know exactly how she feels."`,
+            outcome: `The Mountain Observatory opens a season later to scholars from every sect, with no mandate and no fee. Chi Yue sends a grudging note of approval. Xing Lan pins it to the wall. “She hates that she likes it,” she says. “I know exactly how she feels.”`,
             trust: 4,
             affection: 3,
             righteous: 4,
           },
           {
             label: "Spend the night on its peak, watching the meteors with her",
-            outcome: `You climb it together after the court has gone to bed. On the peak, under a sky full of falling stars no one has catalogued, she lies in your arms and stops predicting anything at all. "Mo Qing told me once that the stars are just Heaven's handwriting," she whispers. "I don't want to read tonight." Her fingers find the ties of your robe. "Distract me." The meteors fall until dawn, uncounted.`,
+            outcome: `You climb it together after the court has gone to bed. On the peak, under a sky full of falling stars no one has catalogued, she lies in your arms and stops predicting anything at all. “Mo Qing told me once that the stars are just Heaven's handwriting,” she whispers. “I don't want to read tonight.” Her fingers find the ties of your robe. “Distract me.” The meteors fall until dawn, uncounted.`,
             affection: 8,
             trust: 3,
             req: { minAffection: 85 },
@@ -1289,7 +1289,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         pills: { clarityPill: 3 },
       },
       ceremony: `By the Court's ancient custom the Grand Astrologer reads the couple's vows from the stars, so that the marriage is written in Heaven before it is spoken on earth. Xing Lan has had the mandate charts covered in black silk for the day. She walks to the observatory's heart under a meteor shower no one predicted, in white with silver thread, and there is no script for what she says, so she stumbles twice and laughs at herself, which no one in the Court has ever heard. Mo Qing weeps without apology; Qing Mo records every word by hand, refusing to use ink that binds; Empress Hua Qing attends in person and nods once, approvingly, at the bride. When it is your turn to speak, Xing Lan closes her eyes so that she won't be tempted to predict a word.`,
-      night: `In the dark observatory, beneath the open dome, she unties her own white sash and lets it fall before you can reach for it. "I read the end of every story ever written," she whispers, stepping close enough that you can feel her heartbeat through the thin silk. "Tonight I'm not reading ahead." She kisses you, clumsy and fierce, the first kiss she has ever given that she didn't see coming, and then her cold, clever hands are pushing your robe from your shoulders while the meteors fall silver over both of you. "I can't predict a single thing you're about to do," she breathes, pulling you down onto the star-cushions, and her voice shakes with delight. "Don't stop. Don't ever let me guess."`,
+      night: `In the dark observatory, beneath the open dome, she unties her own white sash and lets it fall before you can reach for it. “I read the end of every story ever written,” she whispers, stepping close enough that you can feel her heartbeat through the thin silk. “Tonight I'm not reading ahead.” She kisses you, clumsy and fierce, the first kiss she has ever given that she didn't see coming, and then her cold, clever hands are pushing your robe from your shoulders while the meteors fall silver over both of you. “I can't predict a single thing you're about to do,” she breathes, pulling you down onto the star-cushions, and her voice shakes with delight. “Don't stop. Don't ever let me guess.”`,
       stayLine: `Stay, then. We'll rule the Court together, and I'll read you every margin I've ever kept. You'll interrupt. I'm counting on it.`,
       comeHomeLine: `Cloudpeak. I've read so much about it, in drafts that never happened. I'd like to see the real one. With you. I won't predict a single day of it.`,
     },
@@ -1307,31 +1307,31 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     consortTitle: "Eclipse Matriarch of the Sovereign",
     greetings: {
       aligned: [
-        `*She doesn't rise. She leans her cheek on one hand and watches you climb the floating rubble.* "Boy. You still bow like a schoolboy. Ten thousand years and two lives, and nobody's taught you to bow properly." *She crooks a finger.* "Come up here. I'll teach you."`,
-        `*She's telling three of her exiles a story about the last Immortal Monarch, and how he screamed.* "— and then — ah. There he is." *She waves them off.* "Go away, children. The only interesting man left in the cosmos has come to see me."`,
-        `*A goblet of eclipse-wine floats across the void and stops exactly at your hand.* "Drink. It's older than your sect, your name and the Righteous Alliance put together." *Her eyes go crimson and amused.* "It's also mildly poisonous. Don't make a face. You'll survive. You always do."`,
+        `*She doesn't rise. She leans her cheek on one hand and watches you climb the floating rubble.* “Boy. You still bow like a schoolboy. Ten thousand years and two lives, and nobody's taught you to bow properly.” *She crooks a finger.* “Come up here. I'll teach you.”`,
+        `*She's telling three of her exiles a story about the last Immortal Monarch, and how he screamed.* “— and then — ah. There he is.” *She waves them off.* “Go away, children. The only interesting man left in the cosmos has come to see me.”`,
+        `*A goblet of eclipse-wine floats across the void and stops exactly at your hand.* “Drink. It's older than your sect, your name and the Righteous Alliance put together.” *Her eyes go crimson and amused.* “It's also mildly poisonous. Don't make a face. You'll survive. You always do.”`,
       ],
       sworn: [
-        `*She pats the arm of the scarlet throne, which no one has ever been invited to sit on.* "There. Sit. Let my exiles stare." *When you do, she rests her hand on your knee, idly, possessively, as if it's always been there.* "Thirty thousand years I've had no one to argue with. Begin."`,
-        `*She's on the edge of the throne, legs crossed, watching the eclipse.* "I told your disciples about the time you got lost leaving the Abyss." *Utterly unrepentant.* "They loved it. I'll tell them about the time you blushed next. You're blushing now. Good. Material."`,
-        `*She greets you with a kiss on the brow, as a grandmother might, then lets her lips drift lower and lingers at the corner of your mouth, as a grandmother very much would not.* "Hm. You taste of Heaven's road. Wash it off. Stay a while."`,
+        `*She pats the arm of the scarlet throne, which no one has ever been invited to sit on.* “There. Sit. Let my exiles stare.” *When you do, she rests her hand on your knee, idly, possessively, as if it's always been there.* “Thirty thousand years I've had no one to argue with. Begin.”`,
+        `*She's on the edge of the throne, legs crossed, watching the eclipse.* “I told your disciples about the time you got lost leaving the Abyss.” *Utterly unrepentant.* “They loved it. I'll tell them about the time you blushed next. You're blushing now. Good. Material.”`,
+        `*She greets you with a kiss on the brow, as a grandmother might, then lets her lips drift lower and lingers at the corner of your mouth, as a grandmother very much would not.* “Hm. You taste of Heaven's road. Wash it off. Stay a while.”`,
       ],
       pact: [
-        `*She pulls you onto the scarlet throne beside her before you've finished your bow.* "No more bowing. Pact-bound men don't bow to me, they sit on my throne and steal my wine." *She hands you hers.* "Steal it."`,
-        `*Her exiles scatter as you arrive, grinning; they've learned. Chi Yue is lounging across the throne in scarlet silk, one shoulder bare.* "I've been bored for three days. Do you know what that does to a woman of thirty thousand?" *She smiles slowly.* "Fix it."`,
-        `*She is sitting very still at the edge of the scar, looking up at it, and doesn't turn when you come.* "Chi Lian wrote again." *A pause.* "Four lines this time." *Then she turns, and her smile is unsteady and real.* "Come here, boy. Hold onto me a moment. Don't you dare mention it."`,
+        `*She pulls you onto the scarlet throne beside her before you've finished your bow.* “No more bowing. Pact-bound men don't bow to me, they sit on my throne and steal my wine.” *She hands you hers.* “Steal it.”`,
+        `*Her exiles scatter as you arrive, grinning; they've learned. Chi Yue is lounging across the throne in scarlet silk, one shoulder bare.* “I've been bored for three days. Do you know what that does to a woman of thirty thousand?” *She smiles slowly.* “Fix it.”`,
+        `*She is sitting very still at the edge of the scar, looking up at it, and doesn't turn when you come.* “Chi Lian wrote again.” *A pause.* “Four lines this time.” *Then she turns, and her smile is unsteady and real.* “Come here, boy. Hold onto me a moment. Don't you dare mention it.”`,
       ],
       wed: [
-        `*She hauls you into her lap on the scarlet throne the moment you arrive and kisses you, slow and decadent, while every exile on every island pointedly looks at the eclipse.* "Husband." *She rolls the word like old wine.* "I've buried three Immortal Monarchs. I intend to keep you."`,
-        `*The throne room is empty, the rubble-islands dark, and she is waiting on the throne in nothing but a crimson robe and her rings.* "I've dismissed everyone. Including the eclipse; it'll come back tomorrow." *She holds out one hand, imperious and wicked.* "Kneel, boy. Then get up here."`,
-        `*She's in the scarlet bathing pool at the edge of the scar, hair floating like ink, a goblet in one hand.* "Thirty thousand years old and I've never shared this pool." *She sets the goblet on the stone.* "Take your robes off, Sovereign. Slowly. I want to enjoy the eclipse."`,
+        `*She hauls you into her lap on the scarlet throne the moment you arrive and kisses you, slow and decadent, while every exile on every island pointedly looks at the eclipse.* “Husband.” *She rolls the word like old wine.* “I've buried three Immortal Monarchs. I intend to keep you.”`,
+        `*The throne room is empty, the rubble-islands dark, and she is waiting on the throne in nothing but a crimson robe and her rings.* “I've dismissed everyone. Including the eclipse; it'll come back tomorrow.” *She holds out one hand, imperious and wicked.* “Kneel, boy. Then get up here.”`,
+        `*She's in the scarlet bathing pool at the edge of the scar, hair floating like ink, a goblet in one hand.* “Thirty thousand years old and I've never shared this pool.” *She sets the goblet on the stone.* “Take your robes off, Sovereign. Slowly. I want to enjoy the eclipse.”`,
       ],
     },
     farewells: [
-      `"Go on. Go save the world, or eat it, whichever's in fashion this week." *She doesn't look up from her wine.* "Come back alive, boy. I've done funerals. I'm bad at them."`,
-      `*She catches your wrist as you turn to go, and for a moment her grip is iron.* "...Ten thousand years ago you walked away from this throne and died." *She lets go.* "Don't make a habit of it."`,
-      `*She tosses you a sealed jar of eclipse-wine.* "For Chi Lian. Tell her it's from you." *A beat.* "She'll know. Tell her anyway."`,
-      `*She raises her goblet as you leave and every exile on every island raises theirs, a toast older than the Righteous Alliance.* "To the boy who refused me, and came back." *She drinks.* "I like him better this time."`,
+      `“Go on. Go save the world, or eat it, whichever's in fashion this week.” *She doesn't look up from her wine.* “Come back alive, boy. I've done funerals. I'm bad at them.”`,
+      `*She catches your wrist as you turn to go, and for a moment her grip is iron.* “...Ten thousand years ago you walked away from this throne and died.” *She lets go.* “Don't make a habit of it.”`,
+      `*She tosses you a sealed jar of eclipse-wine.* “For Chi Lian. Tell her it's from you.” *A beat.* “She'll know. Tell her anyway.”`,
+      `*She raises her goblet as you leave and every exile on every island raises theirs, a toast older than the Righteous Alliance.* “To the boy who refused me, and came back.” *She drinks.* “I like him better this time.”`,
     ],
     news: [
       {
@@ -1362,7 +1362,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_n_count",
         title: "The Count of Days",
-        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: three hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
+        text: `On a slate by the throne the Matriarch keeps a count of days: three hundred years' worth of marks, one for every day her granddaughter Chi Lian did not write. Whatever passes between them face to face, she says, a face is not a letter. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
       },
       {
         id: "chiyue_n_stories",
@@ -1393,18 +1393,18 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_refugees",
         title: "Righteous Refugees",
-        text: `A hundred Righteous Alliance cultivators fleeing the Echo tide beg sanctuary at the rim — the same sects that hunted demons and exiles for a thousand years. The exiles want them thrown into the void. Chi Yue swirls her wine. "Hypocrites, every one. They'd burn my court if they could. Well, boy? You're the one who used to lecture me about mercy."`,
+        text: `A hundred Righteous Alliance cultivators fleeing the Echo tide beg sanctuary at the rim — the same sects that hunted demons and exiles for a thousand years. The exiles want them thrown into the void. Chi Yue swirls her wine. “Hypocrites, every one. They'd burn my court if they could. Well, boy? You're the one who used to lecture me about mercy.”`,
         options: [
           {
             label: "Shelter them, unconditionally",
-            outcome: `The hundred are given an island of their own, which the exiles name the Island of Embarrassment. Within a year, half of them have married into the Abyss. Chi Yue laughs till she has to set her goblet down. "Ten thousand years and you're still the righteous boy. I'd hoped you'd be. Don't tell anyone."`,
+            outcome: `The hundred are given an island of their own, which the exiles name the Island of Embarrassment. Within a year, half of them have married into the Abyss. Chi Yue laughs till she has to set her goblet down. “Ten thousand years and you're still the righteous boy. I'd hoped you'd be. Don't tell anyone.”`,
             affection: 4,
             trust: 4,
             righteous: 6,
           },
           {
             label: "Let them earn their place holding the rim against the Echoes",
-            outcome: `They hold it, terrified, and some of them die, and the rest earn the exiles' grudging respect. Chi Yue nods. "Practical. Nothing makes a hypocrite honest like standing in the same mud as the people he hated."`,
+            outcome: `They hold it, terrified, and some of them die, and the rest earn the exiles' grudging respect. Chi Yue nods. “Practical. Nothing makes a hypocrite honest like standing in the same mud as the people he hated.”`,
             awe: 4,
             trust: 3,
             righteous: 2,
@@ -1412,14 +1412,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Turn them away into the void",
-            outcome: `They fall away into the dark, cursing your name and hers. The exiles cheer. Chi Yue does not. "Hm," she says. "You've grown teeth." She studies you a while. "I'm not sure I wanted you to grow these ones."`,
+            outcome: `They fall away into the dark, cursing your name and hers. The exiles cheer. Chi Yue does not. “Hm,” she says. “You've grown teeth.” She studies you a while. “I'm not sure I wanted you to grow these ones.”`,
             awe: 3,
             affection: -3,
             demon: 6,
           },
           {
             label: "Shelter them — once they denounce Heaven before the whole Abyss",
-            outcome: `One by one, a hundred righteous cultivators kneel on the rim and renounce the Script that made them heroes. The words come hard to some; to others, terrifyingly easily. Chi Yue watches with eyes like crimson coals. "You don't break them," she murmurs, delighted. "You let them break themselves and hand you the pieces. Boy, I could kiss you." She does.`,
+            outcome: `One by one, a hundred righteous cultivators kneel on the rim and renounce the Script that made them heroes. The words come hard to some; to others, terrifyingly easily. Chi Yue watches with eyes like crimson coals. “You don't break them,” she murmurs, delighted. “You let them break themselves and hand you the pieces. Boy, I could kiss you.” She leans close enough to make you believe it, then kisses your brow instead and laughs at your face.`,
             affection: 6,
             awe: 3,
             corruption: 5,
@@ -1431,25 +1431,25 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_tomb",
         title: "The Monarch's Tomb Robbed",
-        text: `Someone has pried open the floating tomb of the second Immortal Monarch and stolen his jade burial mask. Marshal Tu has found the thief: a young outer disciple of Cloudpeak, here on a visit, who thought it would make a fine souvenir. The exiles are howling. Chi Yue's eyes glitter. "Your disciple, boy. Your judgement. I'm very curious."`,
+        text: `Someone has pried open the floating tomb of the second Immortal Monarch and stolen his jade burial mask. Marshal Tu has found the thief: a young outer disciple of Cloudpeak, here on a visit, who thought it would make a fine souvenir. The exiles are howling. Chi Yue's eyes glitter. “Your disciple, boy. Your judgement. I'm very curious.”`,
         options: [
           {
             label: "Punish your disciple by sect law, before her court",
-            outcome: `The disciple returns the mask, kneels on the tomb's roof for a day and a night, and is sent home to scrub the Scripture Tower for a year. The exiles are mollified. Chi Yue nods slowly. "Fair to the dead, harsh to your own. That's rarer than you'd think."`,
+            outcome: `The disciple returns the mask, kneels on the tomb's roof for a day and a night, and is sent home to scrub the Scripture Tower for a year. The exiles are mollified. Chi Yue nods slowly. “Fair to the dead, harsh to your own. That's rarer than you'd think.”`,
             trust: 5,
             awe: 2,
             righteous: 4,
           },
           {
             label: "Pay restitution from the sect's coffers and send him home quietly",
-            outcome: `The exiles take the gold and grumble. The disciple goes home unpunished and unchanged. Chi Yue raises one eyebrow. "You protected your own. I understand that. I also know what it costs when they never learn." She means Chi Lian. Neither of you says so.`,
+            outcome: `The exiles take the gold and grumble. The disciple goes home unpunished and unchanged. Chi Yue raises one eyebrow. “You protected your own. I understand that. I also know what it costs when they never learn.” She means Chi Lian. Neither of you says so.`,
             trust: 2,
             affection: 1,
             stones: -250,
           },
           {
             label: "Wager his fate on a game of dice with the Matriarch herself",
-            outcome: `Chi Yue's eyes light up like the eclipse. She plays with thirty-thousand-year-old dice that are almost certainly loaded; you play with Fate Sight, which is definitely cheating. You win by one pip. She laughs until the Abyss shakes. "You cheated!" "So did you." "Of course I did." She lets the boy go and keeps you up until the eclipse ends, demanding rematches.`,
+            outcome: `Chi Yue's eyes light up like the eclipse. She plays with thirty-thousand-year-old dice that are almost certainly loaded; you play with Fate Sight, which is definitely cheating. You win by one pip. She laughs until the Abyss shakes. “You cheated!” “So did you.” “Of course I did.” She lets the boy go and keeps you up until the eclipse ends, demanding rematches.`,
             affection: 7,
             awe: 3,
             demon: 1,
@@ -1460,11 +1460,11 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_echo",
         title: "The Echo That Remembers",
-        text: `Marshal Tu's wardens have caught an Echo that does not crumble: a pale warrior wearing the face of a righteous hero who died in the war that killed her daughter, and it speaks. It remembers being a man. It begs to be unmade, or freed. Chi Yue looks at it for a long time. "I knew him. He fought on Heaven's side. He also tried to carry my daughter out of the fire."`,
+        text: `Marshal Tu's wardens have caught an Echo that does not crumble: a pale warrior wearing the face of a righteous hero who died in the war that killed her daughter, and it speaks. It remembers being a man. It begs to be unmade, or freed. Chi Yue looks at it for a long time. “I knew him. He fought on Heaven's side. He also tried to carry my daughter out of the fire.”`,
         options: [
           {
             label: "Free it, and let it walk wherever it wants",
-            outcome: `The Echo walks to the edge of the scar and sits there, watching the sky, for a month. Then it starts talking — about the Scribe, the desk, the ink, the way Heaven writes a hero from a dead man's face. Chi Yue listens every night. "He tried to carry her out," she murmurs. "I suppose that buys something."`,
+            outcome: `The Echo walks to the edge of the scar and sits there, watching the sky, for a month. Then it starts talking — about the Scribe, the desk, the ink, the way Heaven writes a hero from a dead man's face. Chi Yue listens every night. “He tried to carry her out,” she murmurs. “I suppose that buys something.”`,
             trust: 4,
             affection: 4,
             righteous: 4,
@@ -1472,21 +1472,21 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Interrogate it for the Scribe's secrets",
-            outcome: `It answers everything, in a voice like wet paper: how the Echoes are written, where the ink comes from, how long the Scribe can write without rest. Then it asks again to be unmade, and Chi Yue does it herself, gently. "You got your answers, boy. I gave him his."`,
+            outcome: `It answers everything, in a voice like wet paper: how the Echoes are written, where the ink comes from, how long the Scribe can write without rest. Then it asks again to be unmade, and Chi Yue does it herself, gently. “You got your answers, boy. I gave him his.”`,
             awe: 4,
             trust: 2,
             setFlag: "chiyue_echo_spoke",
           },
           {
             label: "Unmake it at once",
-            outcome: `It dissolves into ink and ash without a word. Chi Yue watches the ash drift into the void. "Clean," she says. "Wasteful. He might have told us something." She doesn't say what she wanted him to tell her.`,
+            outcome: `It dissolves into ink and ash without a word. Chi Yue watches the ash drift into the void. “Clean,” she says. “Wasteful. He might have told us something.” She doesn't say what she wanted him to tell her.`,
             awe: 3,
             affection: -2,
             demon: 3,
           },
           {
             label: "Bind it as your servant, an Echo turned against its author",
-            outcome: `You bind it with the Script's own ink. The pale warrior kneels, and when it rises its face is a little more its own. It guards the rim now, against its own kind, with a terrible patience. Chi Yue strokes your cheek with one crimson nail. "Heaven makes its heroes out of dead men. You make servants out of Heaven's heroes." She smiles. "I used to think I was the wickedest thing beyond the sky."`,
+            outcome: `You bind it with the Script's own ink. The pale warrior kneels, and when it rises its face is a little more its own. It guards the rim now, against its own kind, with a terrible patience. Chi Yue strokes your cheek with one crimson nail. “Heaven makes its heroes out of dead men. You make servants out of Heaven's heroes.” She smiles. “I used to think I was the wickedest thing beyond the sky.”`,
             awe: 5,
             affection: 4,
             corruption: 5,
@@ -1499,19 +1499,19 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_ink",
         title: "Ink From Erased Names",
-        text: `What the Echo told you has spread through the exiles: the Scribe's ink is made from erased names. Every hero's luck, every villain's Correction, is written in the stolen names of people Heaven unmade. The exiles want to raid the ink-wells beyond the scar. Chi Yue is very quiet. "Your name is in that ink, boy. So is my daughter's."`,
+        text: `What the Echo told you has spread through the exiles: the Scribe's ink is made from erased names. Every hero's luck, every villain's Correction, is written in the stolen names of people Heaven unmade. The exiles want to raid the ink-wells beyond the scar. Chi Yue is very quiet. “Your name is in that ink, boy. So is my daughter's.”`,
         flag: "chiyue_echo_spoke",
         options: [
           {
             label: "Raid the ink and give the names back to the world",
-            outcome: `The raid costs the exiles dearly, but they return with three jars of black ink, and when you pour it into the scar, names rise from it like fireflies and drift down toward the Nine Provinces. Somewhere, people remember grandparents they never knew they had. Chi Yue watches the last light vanish. "Not hers," she says, very quietly. "Not this time." She takes your hand.`,
+            outcome: `The raid costs the exiles dearly, but they return with three jars of black ink, and when you pour it into the scar, names rise from it like fireflies and drift down toward the Nine Provinces. Somewhere, people remember grandparents they never knew they had. Chi Yue watches the last light vanish. “Not hers,” she says, very quietly. “Not this time.” She takes your hand.`,
             affection: 6,
             trust: 5,
             righteous: 6,
           },
           {
             label: "Keep the ink and write with it yourself",
-            outcome: `Three jars of Heaven's own ink now sit in your Scripture Tower, and your talismans burn with the stolen weight of erased names. Chi Yue watches you test a brush. "There's the Sovereign I'd have chosen ten thousand years ago," she says, "if he'd let me." Her tone is half admiring and half a warning.`,
+            outcome: `Three jars of Heaven's own ink now sit in your Scripture Tower, and your talismans burn with the stolen weight of erased names. Chi Yue watches you test a brush. “There's the Sovereign I'd have chosen ten thousand years ago,” she says, “if he'd let me.” Her tone is half admiring and half a warning.`,
             awe: 5,
             corruption: 4,
             demon: 6,
@@ -1519,7 +1519,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Forbid the raid — the Scribe would only write the exiles' deaths",
-            outcome: `The exiles grumble, but obey. Chi Yue looks at you a long time. "Thirty thousand years ago someone told me to be patient," she says. "I tore the sky instead. Maybe you're right." She doesn't sound convinced, but she sounds grateful.`,
+            outcome: `The exiles grumble, but obey. Chi Yue looks at you a long time. “Thirty thousand years ago someone told me to be patient,” she says. “I tore the sky instead. Maybe you're right.” She doesn't sound convinced, but she sounds grateful.`,
             trust: 4,
             awe: 2,
           },
@@ -1528,19 +1528,19 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_gorge",
         title: "A Plea From the Gorge",
-        text: `Three demons of the Crimson Lotus Gorge arrive through the sky with a message from Chi Lian: Echoes of Chu Tianming are stalking the Gorge's hot springs, and she will not ask for help. The messengers make it very clear she did not send them to ask for help. Chi Yue has gone dangerously still. "She didn't ask," she says. "She sent them to not ask. That's how we ask, in my family."`,
+        text: `Three demons of the Crimson Lotus Gorge arrive through the sky with a message from Chi Lian: Heaven keeps writing Chu Tianming, cheaper every draft, and pale copies of him are stalking the Gorge's hot springs, and she will not ask for help. The messengers make it very clear she did not send them to ask for help. Chi Yue has gone dangerously still. “She didn't ask,” she says. “She sent them to not ask. That's how we ask, in my family.”`,
         minStage: "sworn",
         options: [
           {
             label: "Urge Chi Yue to go herself",
-            outcome: `She goes, scarlet and furious and terrified, and burns every Echo in the Gorge in a single night. Chi Lian meets her at the springs and says, "You're late." Chi Yue says, "I know." They stand in the steam without speaking for an hour. When she comes back to you she's shaking. "That was worse than the Immortal Monarchs," she says. "Pour me something."`,
+            outcome: `She goes, scarlet and furious and terrified, and burns every Echo in the Gorge in a single night. Chi Lian meets her at the springs and says, “You're late.” Chi Yue says, “I know.” They stand in the steam without speaking for an hour. When she comes back to you she's shaking. “That was worse than the Immortal Monarchs,” she says. “Pour me something.”`,
             trust: 7,
             affection: 5,
             righteous: 3,
           },
           {
             label: "Go yourself, and carry her message",
-            outcome: `You clear the Gorge and bring back Chi Lian's answer: 'Tell her the springs are warm.' Chi Yue reads more into those five words than most scholars read into a classic. "Warm," she repeats, very softly. "She said warm."`,
+            outcome: `You clear the Gorge and bring back Chi Lian's answer: 'Tell her the springs are warm.' Chi Yue reads more into those five words than most scholars read into a classic. “Warm,” she repeats, very softly. “She said warm.”`,
             trust: 4,
             affection: 4,
             awe: 2,
@@ -1554,7 +1554,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Sit with her through the night while she writes back",
-            outcome: `She writes a letter, tears it up, writes another. You sit beside her on the scarlet throne until the eclipse comes and goes, refilling her cup and saying nothing. Near dawn she leans her head on your shoulder, the first time in thirty thousand years she has leaned on anyone. The final letter is four words: 'I'm coming. Wait there.' "Don't you dare," she murmurs into your collar, "ever tell anyone I needed you for that."`,
+            outcome: `She writes a letter, tears it up, writes another. You sit beside her on the scarlet throne until the eclipse comes and goes, refilling her cup and saying nothing. Near dawn she leans her head on your shoulder, the first time in thirty thousand years she has leaned on anyone. The final letter is four words: 'I'm coming. Wait there.' “Don't you dare,” she murmurs into your collar, “ever tell anyone I needed you for that.”`,
             affection: 8,
             trust: 6,
             req: { minAffection: 75 },
@@ -1570,27 +1570,27 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         options: [
           {
             label: "Step back. It is her choice, and only hers.",
-            outcome: `She looks at the face a long time. Then she says, "That's ink wearing her," and burns the envoy to ash with one glance. Afterwards she turns to you, crimson eyes wet and furious. "You stepped back. You let me choose." Her voice cracks. "Everyone else in my life has died or decided for me. Don't ever stop doing that."`,
+            outcome: `She looks at the face a long time. Then she says, “That's ink wearing her,” and burns the envoy to ash with one glance. Afterwards she turns to you, crimson eyes wet and furious. “You stepped back. You let me choose.” Her voice cracks. “Everyone else in my life has died or decided for me. Don't ever stop doing that.”`,
             trust: 8,
             affection: 6,
           },
           {
             label: "Tear the envoy apart before it can say another word",
-            outcome: `Heaven's envoy comes apart in your hands into black ink. Chi Yue stares at the stain on the stone where her daughter's face was. "You didn't let me look," she says, hoarse. Then, after a long time: "...Thank you. I'm not sure I'd have been strong enough not to."`,
+            outcome: `Heaven's envoy comes apart in your hands into black ink. Chi Yue stares at the stain on the stone where her daughter's face was. “You didn't let me look,” she says, hoarse. Then, after a long time: “...Thank you. I'm not sure I'd have been strong enough not to.”`,
             affection: 4,
             awe: 5,
             demon: 4,
           },
           {
             label: "Take her in your arms and let her break, just once",
-            outcome: `The Matriarch who tore the sky folds into your arms like a girl, and for an hour the whole Abyss hears her weep for the daughter whose funeral she was too proud to attend. No exile breaks the one law; they all simply look at the eclipse. When she is done, she straightens, wipes her face and says, "Tell the Scribe no." Then: "Tell it I'm coming to collect."`,
+            outcome: `The Matriarch who tore the sky folds into your arms like a girl, and for an hour the whole Abyss hears her weep for the daughter whose funeral she was too proud to attend. No exile breaks the one law; they all simply look at the eclipse. When she is done, she straightens, wipes her face and says, “Tell the Scribe no.” Then: “Tell it I'm coming to collect.”`,
             affection: 8,
             trust: 5,
             righteous: 3,
           },
           {
             label: "Accept the offer — then cheat Heaven out of it",
-            outcome: `You accept, gravely, and while the envoy carries the 'yes' back to its desk you and Chi Yue follow it up through the scar, a step behind, unseen. For the first time in thirty thousand years she climbs past the edge, and Heaven doesn't notice until you are standing in its outer archive with its own ledger of erased names in your hands. "Oh, you wicked boy," she whispers, alight. "Oh, I've waited ten thousand years for you to be this wicked."`,
+            outcome: `You accept, gravely, and while the envoy carries the 'yes' back to its desk you and Chi Yue follow it up through the scar, a step behind, unseen. For the first time in thirty thousand years she climbs past the edge, and Heaven doesn't notice until you are standing in its outer archive with its own ledger of erased names in your hands. “Oh, you wicked boy,” she whispers, alight. “Oh, I've waited ten thousand years for you to be this wicked.”`,
             affection: 7,
             awe: 6,
             corruption: 6,
@@ -1604,7 +1604,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       name: "Covenant of the Torn Sky",
       desc: "Chi Yue binds the Crimson Eclipse to you: her exiles to your banner, her vault to your sect, and the wound in the sky to the day you choose to climb it.",
       req: { affection: 70, trust: 55, stones: 4000, resources: { void_essence: 30, chaos_ore: 5 } },
-      scene: `At the height of the ninety-ninth-day eclipse, when the whole Abyss burns red, the Matriarch leads you to the very edge of the scar, where the sky's torn skin curls back over nothing. She reaches up with one hand and tears it a little wider, as easily as parting a curtain, and the light that pours through is the colour of old blood and new wine. From it she draws a single thread of crimson and ties it round your wrist and her own, knotting it with her teeth. Every exile on every island raises a goblet and drinks in silence, and the three tombs of the Immortal Monarchs turn, slowly, to face you both. "That thread was Heaven's," she says. "Now it's ours."`,
+      scene: `At the height of the ninety-ninth-day eclipse, when the whole Abyss burns red, the Matriarch leads you to the very edge of the scar, where the sky's torn skin curls back over nothing. She reaches up with one hand and tears it a little wider, as easily as parting a curtain, and the light that pours through is the colour of old blood and new wine. From it she draws a single thread of crimson and ties it round your wrist and her own, knotting it with her teeth. Every exile on every island raises a goblet and drinks in silence, and the three tombs of the Immortal Monarchs turn, slowly, to face you both. “That thread was Heaven's,” she says. “Now it's ours.”`,
       vowLine: `Ten thousand years ago you refused me. Now I'm binding you, boy, and this time I'm not asking twice. Whatever you climb, I climb. Whatever you tear, I'll hold the other end.`,
     },
     wedding: {
@@ -1618,7 +1618,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         pills: { bloodvineElixir: 3, daoFruitPill: 1 },
       },
       ceremony: `The rite begins at the instant of total eclipse, on a bridge of floating rubble across the scar itself, where the wind of the void pulls at robes and hair. Chi Lian comes, unasked, in Gorge scarlet, and announces that she is giving away the groom, not the bride, 'because somebody in this family should be sensible'; Chi Yue laughs so hard the bridge sways. Empress Ye Mo sends a chair of black glass as a gift, Empress Hua Qing sends a single line of congratulations in poisoned ink, and Saintess Xing Lan sends a mountain, which Chi Yue declares the finest present she has ever received. You exchange no vows: by the oldest custom of the Eclipse, each pours a cup of wine into the wound in the sky, and the sky drinks both. When the light returns, every exile beyond the sky is on their knees, and the Matriarch is kissing you as though she means to devour the eclipse.`,
-      night: `She doesn't lead you anywhere; she simply pulls you onto the scarlet throne, above nothing at all, while the last red light of the eclipse fades. "Thirty thousand years," she murmurs, slipping the robe from your shoulders with unhurried, decadent pleasure, "and I've never once let anyone sit here with me like this." Her rings click one by one onto the stone as she takes them off, and then the pins from her hair, ink-dark and endless, and then the crimson silk, until there is nothing between you but the void and her laughter, low and delighted. "Kneel, boy," she whispers against your mouth, and then, before you can, she pulls you down into her arms instead. "No. Changed my mind. I've waited ten thousand years. I'm not waiting for manners."`,
+      night: `She doesn't lead you anywhere; she simply pulls you onto the scarlet throne, above nothing at all, while the last red light of the eclipse fades. “Thirty thousand years,” she murmurs, slipping the robe from your shoulders with unhurried, decadent pleasure, “and I've never once let anyone sit here with me like this.” Her rings click one by one onto the stone as she takes them off, and then the pins from her hair, ink-dark and endless, and then the crimson silk, until there is nothing between you but the void and her laughter, low and delighted. “Kneel, boy,” she whispers against your mouth, and then, before you can, she pulls you down into her arms instead. “No. Changed my mind. I've waited ten thousand years. I'm not waiting for manners.”`,
       stayLine: `Stay, then. Rule the edge of the sky with me. I'll teach you every wicked thing I've learned in thirty thousand years, and you'll pretend to be shocked. It's our tradition now.`,
       comeHomeLine: `Cloudpeak. Ha. I haven't set foot below the sky in ten thousand years. Very well, husband. Warn your disciples: their founder's wife has stories, and she intends to tell all of them.`,
     },

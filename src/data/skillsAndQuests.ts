@@ -558,7 +558,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Peach Blossoms in the Ranks",
-        desc: "Chu Tianming's peach-blossom luck has turned half her guards into lovesick mutineers who want the 'fated hero' on her lotus-stone throne. Show overwhelming power and break the mutiny before she has to boil anyone. What becomes of the mutineers is for her court to judge.",
+        desc: "The peach-blossom luck Chu Tianming carried into the Gorge still hangs in the steam, whatever has become of the man, and it has turned half her guards into lovesick mutineers who want the 'fated hero' on her lotus-stone throne. Show overwhelming power and break the mutiny before she has to boil anyone. What becomes of the mutineers is for her court to judge.",
         reqAffection: 48,
         reqPower: 340,
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -595,7 +595,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Lantern Festival, Rewritten",
-        desc: "The Script says Fang Yi will 'rescue' her at the Lantern Festival from assassins she hired herself. Prove your strength (600+ Power) so the knives meet you first, and let the hero arrive to find the princess already pouring you tea.",
+        desc: "Every Lantern Festival the Script tries to stage the same scene: Fang Yi 'rescuing' her from assassins she hired herself, on whatever luck he has left or whatever luck it must lend him. This year, prove your strength (600+ Power) so the knives meet you first, and let the hero arrive to find the princess already pouring you tea.",
         reqAffection: 48,
         reqPower: 600,
         rewardText: "+10 Affection · +10 Trust · +1 Dao Insight",
@@ -633,7 +633,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. Lotus for the Spring Heart",
-        desc: "Mu Qingyang has begun asking after the Spring Heart, the living vein beneath her pavilion. Bring Jade Lotuses to strengthen it, so that for the first time in two hundred years she can refuse a guest without the Sanctuary suffering for it.",
+        desc: "The cauldron taught the Sanctuary's soil to be hungry, and whatever became of Mu Qingyang, that hunger has begun to tug at the Spring Heart, the living vein beneath her pavilion. Bring Jade Lotuses to strengthen it, so that when the Script next sends a guest to ask for it, she can refuse for the first time in two hundred years without the Sanctuary suffering for it.",
         reqAffection: 48,
         reqHerbs: { lotus: 3 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -670,7 +670,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Destined Duel",
-        desc: "The stars have scheduled Qin Haoran's 'destined' duel for the ninth snowfall. Prove your stature (1,050+ Power) on the midnight ice terrace and tell the Queen where his luck will strike. At dawn she freezes it mid-swing, and the hero kneels instead.",
+        desc: "The Script has written Qin Haoran a destined duel on the ice for the Queen's hand, and it writes such scenes the way frost writes on a window: wipe one away and it is back by morning. Prove your stature (1,050+ Power) on the midnight ice terrace and tell the Queen where his destined luck will strike. At dawn she freezes it mid-swing herself, and the hero kneels instead.",
         reqAffection: 48,
         reqPower: 1050,
         rewardText: "+10 Affection · +12 Awe · +1 Dao Insight",
@@ -693,7 +693,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "yemo",
     realmId: "velvet_abyss_citadel",
-    title: "One Night Without a Throne",
+    title: "The Empty Cages",
     steps: [
       {
         title: "I. Beneath the Empty Cages",
@@ -707,7 +707,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
       },
       {
         title: "II. The Morning After",
-        desc: "The morning after the eclipse, the ministers who knelt to Ye Xuan at midnight are kneeling to Ye Mo, and every one of them expects to die before noon. Bring Blood Orchids for her bath and sit with her while she decides; persuade the Empress that a traitor who lives and knows you know is more use than a head on the gate.",
+        desc: "The morning after Ye Xuan's coup comes apart, the ministers who knelt to him at midnight are kneeling to Ye Mo, and every one of them expects to die before noon. Bring Blood Orchids for her bath and sit with her while she decides; persuade the Empress that a traitor who lives and knows you know is more use than a head on the gate.",
         reqAffection: 52,
         reqHerbs: { orchid: 3 },
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -730,11 +730,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "fengling",
     realmId: "ashen_blade_wastes",
-    title: "The Thirteenth Banner",
+    title: "The War-Queen's Terms",
     steps: [
       {
-        title: "I. The Widows' Ledger",
-        desc: "War-Queen Feng Ling takes no tribute for herself, only for the widows of her twelve banners. Bring Spirit Stones for the ledger's silver, drink molten spirit wine in her war tent, and read the season's dead aloud for her, every name, without wincing.",
+        title: "I. Camp Law",
+        desc: "War-Queen Feng Ling trusts the way her banners do: drink first, talk second, scheme third. Bring Spirit Stones for the twelve banners' wine-chests, then sit out a full night of camp law in her war tent: every captain's toast, every captain's insult, and one arm-wrestling match you are expected to lose honestly or win without gloating.",
         reqAffection: 34,
         reqStones: 400,
         rewardText: "+8 Affection · +8 Awe · +1 Dao Insight",
@@ -743,8 +743,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. The Kneeling at Ashfall Pass",
-        desc: "The Script says she kneels to the war-god Duan Lie at Ashfall Pass and gives him her legions. Tell her the moment his borrowed blood will flare, and stand beside her with power enough that, when it does, her hidden twelfth banner falls on his flank and the war-god is the one in the ash.",
+        title: "II. The Wyrm Beneath the Fortress",
+        desc: "The Script has a page in which the war-god's coming wakes the wyrm under Feng Ling's fortress, and Duan Lie saves the War-Queen from it before her legions. Whatever becomes of Duan Lie, Heaven still sends the tremors on schedule. Go down the deep shafts beside her with power enough to put the wyrm back to sleep, and make sure the only person who saves Feng Ling is Feng Ling, with you holding the lamp.",
         reqAffection: 50,
         reqPower: 2200,
         rewardText: "+10 Affection · +10 Awe · +1 Dao Insight",
@@ -767,11 +767,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "huaqing",
     realmId: "immortal_citadel",
-    title: "A Crown Set on the Floor",
+    title: "Two Plain Cups",
     steps: [
       {
-        title: "I. An Audience Without Flattery",
-        desc: "Empress Hua Qing grants a second audience on one condition: a truth about Patriarch Cang she has never heard spoken aloud. Lay Spirit Stones before the Cloud Throne as protocol demands, then tell her the dates: the week her Dao partner questioned the Tribunal, and the week of his 'accident'.",
+        title: "I. A Name Not Spoken",
+        desc: "For a thousand years no one at the Cloud Throne has said the name of the Empress's late Dao partner aloud; it was never forbidden, only never done. Lay Spirit Stones before the throne as protocol demands, then ask her his name, and listen for as long as she cares to answer. She will not thank you for asking. She will remember that you did.",
         reqAffection: 36,
         reqStones: 800,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -780,8 +780,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. The Cipher Ledgers",
-        desc: "The proof against Cang lies in the Empress's own cipher ledgers, which Gu Qingcheng carried out of the Upper Court nine years ago. Bring the two enemies into one room, Blood Orchids for the peace-tea, and enough power that the Empress's guard listens instead of arresting the spymaster. Learn whether pride can admit it was wrong.",
+        title: "II. The Hall of Verdicts",
+        desc: "The Tribunal's last loyalists have barred themselves in the Hall of Verdicts with Cang's old seals and a claim that the Cloud Throne was never meant to rule alone. Protocol, even now, requires that she send in tea before any siege: brew it from Blood Orchids, then stand at the doors beside her with power enough that they open them themselves rather than make her break them.",
         reqAffection: 54,
         reqHerbs: { orchid: 3 },
         reqPower: 4500,
@@ -791,8 +791,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Crown on the Floor",
-        desc: "At Jiang Wuya's coronation trial she sets her crown on the floor between the Saint-Son and you. He lunges for it; you don't move; she reads the ledgers aloud to the whole Citadel. Burn Velvet Lotus Incense with her afterwards on the Verdict Stair, where the Empress swears herself to you as an equal and keeps the Cloud Throne.",
+        title: "III. Two Plain Cups",
+        desc: "For three thousand years every oath at the Cloud Throne has been sworn over jade. For hers the Empress sends to the lower kitchens for two plain clay cups. Burn Velvet Lotus Incense in the emptied Cloud Hall while she pours celestial nectar into both and swears herself to you over the cheaper one, as an equal, and keeps the Cloud Throne.",
         reqAffection: 70,
         reqIncense: 1,
         rewardText: "Empress Hua Qing is Sworn to you and keeps the Cloud Throne. +15 Affection · +10 Trust · +2 Dao Insight",
@@ -805,11 +805,11 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
   {
     companionId: "xinglan",
     realmId: "starfall_celestial_court",
-    title: "The Margins of Heaven",
+    title: "The Uncatalogued Hour",
     steps: [
       {
-        title: "I. A Conversation No One Wrote",
-        desc: "Saintess Xing Lan has predicted every word anyone has said to her for five hundred years. Steady the Starfall astrolabe pillars with Spirit Stones so the Script can't listen in, then talk with her until she hears something she didn't foresee: rice prices, rain, a dog named Turnip.",
+        title: "I. The Uncatalogued Hour",
+        desc: "Every hour of Saintess Xing Lan's day has been foreseen and entered in the Court's catalogue for five hundred years; the star-maidens keep the ledger. Steady the Starfall astrolabe pillars with Spirit Stones so the Script can't listen in, then steal one hour out of the ledger with her: no visitors, no charts, only tea, and whatever she does when nothing has been written for her to do.",
         reqAffection: 36,
         reqStones: 750,
         rewardText: "+8 Affection · +8 Trust · +1 Dao Insight",
@@ -818,8 +818,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. The Line in the Margin",
-        desc: "In the sealed observatory the Script's current draft hangs in the air as moving starlight, signed by the Scribe of Ten Thousand Fates. Bring Jade Lotuses for its wards and hold it against Grand Astrologer Heng's star-guards (3,000+ Power) while she shows you the page about Cloudpeak's founder, burned but for one line: 'and the villain refused'.",
+        title: "II. The Glass Room",
+        desc: "For five hundred years the Saintess slept in a glass room the Grand Astrologer built 'for her protection', warded so that Heaven could read her dreams. Heng's star-guards still keep its wards lit. Bring Jade Lotuses to quench them and hold the corridor against the guards (3,000+ Power) while she breaks the glass herself, pane by pane, and sleeps one night where nothing reads her.",
         reqAffection: 54,
         reqHerbs: { lotus: 3 },
         reqPower: 3000,
@@ -829,8 +829,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. The Daughter Who Strays",
-        desc: "Heaven Corrects its Daughter: a star-seal to bind her and deliver her to Jiang Wuya as his prize. Every rebellion before this one cost a friend's life. Break the seal, burn Velvet Lotus Incense beneath the meteors, and hear Heaven's Daughter swear herself to you, a reader who chose her own page, still ruling the Court.",
+        title: "III. Words She Didn't Foresee",
+        desc: "Xing Lan has never said a sentence she had not already heard herself say. Burn Velvet Lotus Incense beneath the meteors, take both her hands, and let her swear herself to you in words she cannot foresee: she loses her place once, finds it, and reaches the end. A reader who chose her own page, she goes on ruling the Court.",
         reqAffection: 70,
         reqIncense: 1,
         rewardText: "Saintess Xing Lan is Sworn to you and keeps the Starfall Court. +16 Affection · +12 Trust · +2 Dao Insight",
@@ -846,8 +846,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
     title: "The Woman Who Tore the Sky",
     steps: [
       {
-        title: "I. An Alliance, Asked Twice",
-        desc: "Ten thousand years ago Matriarch Chi Yue offered the young Sovereign of Cloudpeak an alliance, and he politely refused. She alone still remembers his name. Bring Spirit Stones to the scarlet throne and drink her eclipse-wine while she asks again, and decides whether the reborn villain is a better vintage.",
+        title: "I. Wine on a Monarch's Tomb",
+        desc: "On the death-day of the first Immortal Monarch, Matriarch Chi Yue drinks a cup on the roof of his floating tomb and tells him what he missed. This year she pours a second cup. Bring Spirit Stones for the exiles' rim-wardens, climb up after her, and tell a dead man who swore to end her what the world below has come to.",
         reqAffection: 38,
         reqStones: 1500,
         rewardText: "+8 Affection · +8 Awe · +1 Dao Insight",
@@ -856,8 +856,8 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "II. Grandmother and Granddaughter",
-        desc: "Chi Yue keeps a letter to Chi Lian, unsent for three hundred years, and a slate counting the days of silence. Carry it to the Gorge through the Echo-ridden roads, then hold the rim against the Echo Legion with power enough that grandmother and granddaughter can stand on it side by side and say three words each.",
+        title: "II. A Seat at Her Table",
+        desc: "Every seat at the Matriarch's table is won by duel, and her exiles have not let an outsider sit since an Immortal Monarch tried. Win yours on the rubble-islands (11,000+ Power) against her champions, the Script's cast-off rivals of three eras, while she watches from the throne pretending not to care who wins.",
         reqAffection: 56,
         reqPower: 11000,
         rewardText: "+10 Affection · +10 Trust · +1 Dao Insight",
@@ -866,7 +866,7 @@ export const MAIDEN_QUESTLINES: MaidenQuestlineDef[] = [
         insightGain: 1,
       },
       {
-        title: "III. A Thread From the Wound",
+        title: "III. At the Edge of the Scar",
         desc: "Burn Velvet Lotus Incense at the edge of the scar she tore in the sky thirty thousand years ago. Heaven's oldest rebel, who never bowed to anything, swears herself to you there, and keeps her scarlet throne and her exiles until the day you climb together toward the Scribe.",
         reqAffection: 72,
         reqIncense: 1,

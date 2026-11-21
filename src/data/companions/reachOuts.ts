@@ -246,13 +246,13 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "*Two taps.* “Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
+      text: "“Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
       thought: "Some silences you keep because the words would cost too much. Can't tell yet whether that one's his or mine.",
       minChapter: 3,
     },
     {
       minAffection: 90,
-      text: "*Two taps.* “Commander. Thirty-one cups at Black Reed Pass. Tonight I'm pouring a thirty-second, for the man who gave this old dog something worth guarding again. Drink it with me.”",
+      text: "*The gourd sloshes outside your door.* “Commander. Thirty-one cups at Black Reed Pass. Tonight I'm pouring a thirty-second, for the man who gave this old dog something worth guarding again. Drink it with me.”",
       thought: "A full belly holds the line. A full heart holds it longer.",
     },
   ],
@@ -503,7 +503,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 0,
       text: "“Boy. You walked into my steam without flinching. Do it again; I wasn't watching closely enough the first time.”",
-      thought: "Three hundred years of men who sweat and stammer. This one looked at me like I was the one being appraised.",
+      thought: "Endless men who sweat and stammer. This one looked at me like I was the one being appraised.",
     },
     {
       minAffection: 15,

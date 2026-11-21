@@ -282,6 +282,11 @@ export interface JointScene {
   requires: "lovers" | "close";
   /** Optional: a previous joint scene that must have happened. */
   afterScene?: string;
+  /**
+   * Bond scenes the Sovereign must have shared with each of the two (default 4: the first night,
+   * bible §2). Set lower only for a scene that is not a night together.
+   */
+  minMilestones?: number;
   /** Optional: a story flag that must be set (e.g. the pair has made up in one of their own stories). */
   flag?: string;
   /**
@@ -412,7 +417,18 @@ export interface PairArcChoice {
    */
   romance?: "spark" | "deepen" | "break";
   /** Hidden option (skill-check style). */
-  req?: { minAffection?: number; minCorruption?: number; flag?: string; alignment?: AlignmentType[] };
+  req?: {
+    minAffection?: number;
+    minCorruption?: number;
+    flag?: string;
+    /** Hidden unless this flag is NOT set (e.g. a romance broken in an earlier step). */
+    notFlag?: string;
+    alignment?: AlignmentType[];
+    /** Idle-game hooks: the Sovereign's realm index, renown or dread. */
+    realmIndex?: number;
+    minRenown?: number;
+    minDread?: number;
+  };
 }
 
 export interface PairArcStep {

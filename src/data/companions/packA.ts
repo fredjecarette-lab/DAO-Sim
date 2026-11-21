@@ -1149,7 +1149,7 @@ const HANFENG: CompanionStoryPack = {
         storyPrompt:
           "Han Feng wants beast-hide gauntlets for every outer disciple, 'so their first real fight isn't with bare hands'. Hunt the hides and he'll stitch them himself.",
         completionReply:
-          "*He has stitched each disciple's name inside the cuff in crooked characters.* “Guards do that. So we know whose hands we're burying.” *Two taps on the gourd.* “Don't make that face, Commander. It means I plan to bring every pair home.”",
+          "*He has stitched each disciple's name inside the cuff in crooked characters.* “Guards do that. So we know whose hands we're burying.” *He chews the inside of his cheek.* “Don't make that face, Commander. It means I plan to bring every pair home.”",
         innerThought: "Lu Chen tried his on and saluted me. Idiot boy. My eyes are just tired.",
         reqAffection: 45,
         reqTrust: 30,
@@ -1232,7 +1232,7 @@ const HANFENG: CompanionStoryPack = {
       subtitle: "He finally sings what the boys sang at Black Reed Pass.",
       kind: "fun",
       sceneText:
-        "*Late, sober for once, he sings the legion's marching song, badly, every verse.* “Little Bao made up the last verse. Something about the prince's horse. Very rude.” *Two taps on the gourd.* “They didn't die for the Empire, Commander. They died so a lucky boy could have a story about escaping. I could see it even then. Just didn't have the words.” *You give him the words: Script, Correction, destiny. He listens very still.*",
+        "*Late, sober for once, he sings the legion's marching song, badly, every verse.* “Little Bao made up the last verse. Something about the prince's horse. Very rude.” *He sets the gourd down between his boots.* “They didn't die for the Empire, Commander. They died so a lucky boy could have a story about escaping. I could see it even then. Just didn't have the words.” *You give him the words: Script, Correction, destiny. He listens very still.*",
       innerThought: "Heaven keeps a ledger. Course it does. Now I know who to send the bill to.",
       deltas: { affection: 3, trust: 4 },
     },
@@ -1606,7 +1606,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "fun",
       sceneText:
         "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *A long silence.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
-      innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A hundred and forty years old, and I've been out-doctored in my own wing.",
+      innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A lifetime at the furnace, and I've been out-doctored in my own wing.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1617,7 +1617,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "kiss",
       sceneText:
         "*She hands you a cup of something gold that smells of ginger and orchid.* “A warming tonic. Drink. I need to check the dose.” *You drink. She steps in close, lifts your chin with one finger, and kisses the last drop off your lower lip, slowly, thoroughly, eyes open.* “Mm. Slightly too strong.” *She does not step back.* “I'll need to check again. For science. Sit still, little Sovereign, I'm working.”",
-      innerThought: "The dose was perfect. I lied. I'm a hundred and forty years old and I lied about a dose to kiss a boy. Ling Su would be proud.",
+      innerThought: "The dose was perfect. I lied. I'm older than the Alliance's oldest grudge and I lied about a dose to kiss a boy. Ling Su would be proud.",
       deltas: { affection: 3, trust: 2, awe: 1 },
     },
     {
@@ -1627,7 +1627,7 @@ const SHENLIAN: CompanionStoryPack = {
       subtitle: "One sheet survived the burning. She has never read it twice.",
       kind: "fun",
       sceneText:
-        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: 'Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.'* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm a hundred and forty, and I'd like to be told to go to bed.”",
+        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: 'Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.'* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm old enough to have earned it, and I'd like to be told to go to bed.”",
       innerThought: "Twenty years I carried it without reading it. He read it in her rhythm, as if he'd heard her voice. The pill kept. She didn't. I'm going to bed.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
@@ -1652,7 +1652,7 @@ const SHENLIAN: CompanionStoryPack = {
       elevationRank: "Imperial Concubine",
       sceneText:
         "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
-      innerThought: "A hundred and forty years old and blushing at my own ceremony. Disgraceful. Wonderful.",
+      innerThought: "Old as sin and blushing at my own ceremony. Disgraceful. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
   ],
@@ -1682,7 +1682,7 @@ const RUOXI: CompanionStoryPack = {
   sectRole: "Blade Duellist",
   bio: "The disinherited heiress of Frostveil's Bai clan, who walked south fighting every master on the road. She respects strength and nothing else, and she has not yet admitted she respects you.",
   backstory:
-    "Bai Ruoxi was raised to inherit the Bai clan and its Shattered Glacier art, her grandmother's life's work. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. The only exception is Qin Haoran's cousin Qin Shuang: fourteen duels since they were girls, seven wins each, and one draw on a frozen river that they still argue about in insulting challenge letters. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
+    "Bai Ruoxi was raised to inherit the Bai clan and its Shattered Glacier art, her grandmother's life's work. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. The only exception is Qin Haoran's cousin Qin Shuang: fourteen duels since they were girls, seven wins each, and a fifteenth on a frozen river that they still argue about in insulting challenge letters. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
   personalityTags: ["Blunt Duellist", "Proud to a Fault", "Slow to Bend"],
   favoriteThings: ["First-rate steel", "Unflinching eye contact", "Rematches"],
   petPeeves: ["Cowardice", "Flowery excuses", "Being let win"],
@@ -2610,7 +2610,7 @@ const CHILIAN: CompanionStoryPack = {
           "Chi Lian offers you the crimson lotus seal of her bloodline: a flame that can never be put out by anyone but her. It needs Blood Orchids, Beast Cores and a great many Stones to ignite. In return she asks for one thing: that when you go to the Eclipse, she walks in beside you and not behind.",
         completionReply:
           "*The flame blooms in her palm and she presses it, burning but painless, into yours.* “There. Now Heaven can see whose you are.” *A slow, wicked smile.* “And whose I am, I suppose. Don't let it go to your head, boy. I chose this. That makes me the winner.”",
-        innerThought: "Three centuries of games, and the first I'm glad to call a draw.",
+        innerThought: "Every game of my life, and this is the first I'm glad to call a draw.",
         reqAffection: 75,
         reqTrust: 55,
         reqHerbs: { orchid: 3 },
@@ -2645,7 +2645,7 @@ const CHILIAN: CompanionStoryPack = {
       kind: "kiss",
       sceneText:
         "*From her throne in the steam she points to the stone at her feet.* “Kneel, boy.” *You don't. You simply look at her, calm and amused, until the steam itself seems to hold its breath.* *Then she rises, wades across the spring, takes your face in both wet hands and kisses you like she's declaring war: deep, slow, her nails grazing your jaw.* *When she pulls back, she is the one breathing hard.* “...I came to you. Don't you dare gloat.” *She bites your lower lip, very gently.* “Next time I'll make you kneel.”",
-      innerThought: "I waded across my own spring to a man who wouldn't come to me. Three hundred years, and I've finally lost a game I wanted to lose.",
+      innerThought: "I waded across my own spring to a man who wouldn't come to me. I've finally lost a game I wanted to lose.",
       deltas: { affection: 3, trust: 2, awe: 2 },
     },
     {
@@ -2668,7 +2668,7 @@ const CHILIAN: CompanionStoryPack = {
       isFadeToBlack: true,
       sceneText:
         "*She draws you into the deepest spring, where the steam is so thick the lanterns turn to red smudges. A crimson silk ribbon slides from her hair and loops around your wrist.* “Tonight, I lead.” *She ties the knot, slow, with her teeth, then guides your bound hand to the tie of her robe.* “Pull. ...There. Now look at me, boy. Don't you dare look away.” *You don't. Halfway through the night the ribbon somehow ends up around her wrist instead, and she laughs, delighted and breathless, as the steam swallows the last of the light.* *At dawn she is draped across you on the warm stones, smug as a cat.* “A draw. I'll allow it.”",
-      innerThought: "Three centuries of men who wanted to tame me or kneel to me. He wanted to play. I'm keeping him.",
+      innerThought: "Every man before him wanted to tame me or kneel to me. He wanted to play. I'm keeping him.",
       deltas: { affection: 4, trust: 3, awe: 1 },
     },
     {
@@ -2690,7 +2690,7 @@ const CHILIAN: CompanionStoryPack = {
     "The boy calls me 'my lady' in public and something much ruder in private. I approve of both.",
     "Ming Yue sang in my spring for six years. Anyone who makes her cry will be boiled. Slowly.",
     "Grandmother's voice was quiet in the steam last night. Waiting, I think.",
-    "Three hundred years old and losing staring contests. Humiliating. Delicious.",
+    "Queen of the Gorge and losing staring contests. Humiliating. Delicious.",
     "Wan'er and I have ranked every man in the Nine Provinces. There is a gap between first and second the size of the Gorge.",
     "Every Chi woman leaves. I've decided to be a terrible Chi woman.",
   ],

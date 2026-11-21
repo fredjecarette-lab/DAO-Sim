@@ -16,6 +16,7 @@ import {
   petitionOptionVisible,
   pick,
   shortName,
+  WEDDING_BOND_SCENES,
 } from "../data/domains";
 import { appendLog, clampStat, queueRewardBurst } from "../game/engine";
 import { sound } from "../utils/sound";
@@ -165,6 +166,8 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
       const her = prev.companions.find((c) => c.id === court.companionId);
       const r = court.wedding.req;
       if (!her || her.affection < r.affection || her.trust < r.trust || prev.stones < r.stones) return prev;
+      // The order of firsts (bible §2): the wedding and its night come after the first night (bond scene 4).
+      if ((her.completedMilestones?.length ?? 0) < WEDDING_BOND_SCENES) return prev;
       const res = { ...prev.resources };
       for (const [k, n] of Object.entries(r.resources ?? {}) as [ResourceKey, number][]) {
         if ((res[k] ?? 0) < n) return prev;
@@ -195,7 +198,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
           wed: true,
           lastScene: {
             title: court.wedding.name,
-            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n"${line.replace(/^"|"$/g, "")}"`,
+            text: `${court.wedding.ceremony}\n\n${court.wedding.night}\n\n${/^[“*]/.test(line) ? line : `“${line}”`}`,
           },
         }),
         log: appendLog(prev.log, prev.day, `Wed ${her.name}. You are now ${court.playerTitle}.`),

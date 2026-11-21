@@ -32,8 +32,8 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         subtitle: recruited ? "Sect Companion · Ridge Walk" : "Chance Meeting · Lin Yue",
         speakerId: "linyue",
         text: recruited
-          ? "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm. When she sees you come through the mist her shoulders loosen. \"I keep thinking someone is following me,\" she admits. \"Then you appear, and I stop thinking it.\""
-          : "A slender girl in pale green linen shelters beneath an old pine, clutching a healer's satchel and glancing back down the mountain road as if something might be coming up it. Fate Sight shows her thread: pale gold, with a small black knot near the end.",
+          ? "Lin Yue kneels beside a dew-heavy fern on the cliff trail, a basket on her arm. When she sees you come through the mist her shoulders loosen. “I keep thinking someone is following me,” she admits. “Then you appear, and I stop thinking it.”"
+          : "A slender girl in pale green linen shelters beneath an old pine, clutching a healer's satchel and glancing back down the mountain road as if something might be coming up it. Fate Sight shows her thread: a soft red, tied to someone far away, with a small black knot near the end.",
         choices: [
           {
             label: "Share your gourd of spirit tea and walk together",
@@ -81,8 +81,8 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         subtitle: recruited ? "Companion Encounter · Ye Wan'er" : "Fated Trail · Ye Wan'er",
         speakerId: "waner",
         text: recruited
-          ? "Ye Wan'er sits on a mossy boulder over the valley, spinning a crimson fan. \"Walking alone, wearing that gentle face for no one?\" She pats the stone beside her. \"Take it off for a while. I like the other one better.\""
-          : "A woman in crimson gauze watches Cloudpeak from a ruined ridge pavilion, humming. She looks at you once, and her smile sharpens. \"Ah. Everyone down there thinks you're a kind young master. I can see your teeth from here.\"",
+          ? "Ye Wan'er sits on a mossy boulder over the valley, spinning a crimson fan. “Walking alone, wearing that gentle face for no one?” She pats the stone beside her. “Take it off for a while. I like the other one better.”"
+          : "A woman in crimson gauze watches Cloudpeak from a ruined ridge pavilion, humming. She looks at you once, and her smile sharpens. “Ah. Everyone down there thinks you're a kind young master. I can see your teeth from here.”",
         choices: [
           {
             label: "Sit close and tell her the view is better from here",
@@ -127,7 +127,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Frost Sword in the Morning Fog",
       subtitle: "Ridge Pavilion · Su Qingxue",
       speakerId: "qingxue",
-      text: "Silver sword-light parts the fog ahead. Su Qingxue, Saintess of Azure Peak, finishes a silent form on a granite slab and lowers her blade. \"Everyone says my sword was made for one man's story,\" she says. \"I would like to know what it does in mine.\"",
+      text: "Silver sword-light parts the fog ahead. Su Qingxue, Saintess of Azure Peak, finishes a silent form on a granite slab and lowers her blade. “Everyone says my sword was made for one man's story,” she says. “I would like to know what it does in mine.”",
       choices: [
         {
           label: "Cross training blades and refine your sword intent together",
@@ -168,7 +168,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Two Gourds under the Crag",
       subtitle: "Sworn Brothers · Lu Chen",
       speakerId: "luchen",
-      text: "Lu Chen sits astride a pine root with his greatsword beside him and tosses you a wine jug. \"Big Brother! Han Feng says I swing like a farmer. Tell me he's wrong. Or tell me how to make him wrong.\"",
+      text: "Lu Chen sits astride a pine root with his greatsword beside him and tosses you a wine jug. “Big Brother! Han Feng says I swing like a farmer. Tell me he's wrong. Or tell me how to make him wrong.”",
       choices: [
         {
           label: "Drink and compare heavy-blade stances until the mist clears",
@@ -207,8 +207,8 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         subtitle: "Ridge Apothecary · Shen Lian",
         speakerId: "shenlian",
         text: recruited
-          ? "Shen Lian kneels beside a steaming crevice where crimson Fire-Orchids bloom, sleeves pinned back. \"Cinnabar Valley called these too dangerous to harvest,\" she says without looking up. \"Cinnabar Valley calls a great many things dangerous. Usually the things that work.\""
-          : "A woman in emerald robes kneels by a steaming crevice, plucking Fire-Orchids with bare fingers. A Cinnabar Pill Valley badge hangs from her belt, its seal deliberately scratched out. \"Don't stand there gawking, boy,\" she says. \"Hold the basket.\"",
+          ? "Shen Lian kneels beside a steaming crevice where crimson Fire-Orchids bloom, sleeves pinned back. “Cinnabar Valley called these too dangerous to harvest,” she says without looking up. “Cinnabar Valley calls a great many things dangerous. Usually the things that work.”"
+          : "A woman in emerald robes kneels by a steaming crevice, plucking Fire-Orchids with bare fingers. A Cinnabar Pill Valley badge hangs from her belt, its seal deliberately scratched out. “Don't stand there gawking, boy,” she says. “Hold the basket.”",
         choices: [
           {
             label: "Reach past her shoulder and pick the hottest blossom",
@@ -230,7 +230,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
             affection: 4,
             trust: 6,
             herbs: { lotus: 1, grass: 2 },
-            msg: "\"Hm. Not a complete idiot,\" Shen Lian allowed. From her, high praise (+6 Trust, +1 Lotus, +2 Grass).",
+            msg: "“Hm. Not a complete idiot,” Shen Lian allowed. From her, high praise (+6 Trust, +1 Lotus, +2 Grass).",
           },
           {
             label: "Collect the sulfur crystals around the vent",
@@ -252,7 +252,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Cleaving the Cataract",
       subtitle: "Ridge Waterfall · Bai Ruoxi",
       speakerId: "ruoxi",
-      text: "Beneath a roaring waterfall, Bai Ruoxi swings her heavy Frostveil glaive into the falling torrent, over and over, soaked to the skin. \"My elders trained me here in my head every night after they sold me,\" she shouts over the water. \"Now I train for real. Join me or get out of the spray.\"",
+      text: "Beneath a roaring waterfall, Bai Ruoxi swings her heavy Frostveil glaive into the falling torrent, over and over, soaked to the skin. “My elders trained me here in my head every night after they sold me,” she shouts over the water. “Now I train for real. Join me or get out of the spray.”",
       choices: [
         {
           label: "Leap into the spray and match her strike for strike",
@@ -294,7 +294,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Ciphers under the Red Maples",
       subtitle: "Maple Overlook · Gu Qingcheng",
       speakerId: "qingcheng",
-      text: "Gu Qingcheng has claimed a cliffside gazebo, surrounded by falling maple leaves and ledgers written in an Upper Court cipher she was never supposed to take with her. She sips osmanthus wine. \"Sit, Sovereign. I've found three people who think they are secretly very important. Let's decide which of them is right.\"",
+      text: "Gu Qingcheng has claimed a cliffside gazebo, surrounded by falling maple leaves and ledgers written in an Upper Court cipher she was never supposed to take with her. She sips osmanthus wine. “Sit, Sovereign. I've found three people who think they are secretly very important. Let's decide which of them is right.”",
       choices: [
         {
           label: "Take the cup from her hand and call it the mountain tax",
@@ -339,7 +339,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         title: `${fav.name}'s Ridge Picnic`,
         subtitle: "Crowned Favourite · Private Trail",
         speakerId: fav.id,
-        text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. "No disciples, no petitions, no heavens," she says. "Just this, for an hour."`,
+        text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. “No disciples, no petitions, no heavens,” she says. “Just this, for an hour.”`,
         choices: [
           {
             label: "Rest your head in her lap and let the hour run long",
@@ -376,7 +376,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "Gossip on the Tea Terrace",
       subtitle: "Ridge Tea Terrace · Su Tang",
       speakerId: "sutang",
-      text: "Su Tang is picking tea on the high terrace, though mostly she is watching the road. \"Two Alliance disciples came through Qingyun yesterday asking about 'the demon of Cloudpeak,'\" she says brightly. \"I told them he was very handsome and very polite. They looked so confused.\"",
+      text: "Su Tang is picking tea on the high terrace, though mostly she is watching the road. “Two Alliance disciples came through Qingyun yesterday asking about 'the demon of Cloudpeak,'” she says brightly. “I told them he was very handsome and very polite. They looked so confused.”",
       choices: [
         {
           label: "Help her pick and ask what else she heard",
@@ -418,7 +418,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "The Old Guard at the Lookout",
       subtitle: "Sworn Brothers · Han Feng",
       speakerId: "hanfeng",
-      text: "Han Feng sits on the lookout rock with his wine gourd, stripped to the waist, slapping his own forearms with a bamboo rod the way the Imperial Guard tempers its recruits. \"Twenty years I guarded men who didn't deserve it,\" he says. \"Thought I'd try guarding one who might.\"",
+      text: "Han Feng sits on the lookout rock with his wine gourd, stripped to the waist, slapping his own forearms with a bamboo rod the way the Imperial Guard tempers its recruits. “Twenty years I guarded men who didn't deserve it,” he says. “Thought I'd try guarding one who might.”",
       choices: [
         {
           label: "Take the rod and temper alongside him",
@@ -452,7 +452,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       title: "A Shadow that Keeps Pace",
       subtitle: "Ridge Path · Hua Qian",
       speakerId: "huaqian",
-      text: "For half the walk you have heard a second set of footsteps matching yours exactly. Finally Hua Qian drops out of a pine and falls into step. \"Three places on this path where I could have killed you,\" she says. \"I'm telling you so you'll fix them. Don't make it a habit.\"",
+      text: "For half the walk you have heard a second set of footsteps matching yours exactly. Finally Hua Qian drops out of a pine and falls into step. “Three places on this path where I could have killed you,” she says. “I'm telling you so you'll fix them. Don't make it a habit.”",
       choices: [
         {
           label: "Ask her to show you all three",
@@ -641,7 +641,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "omen",
         title: "A Crane Drops a Jade Slip",
         subtitle: "Omen · Cloudpeak Ridge",
-        text: "A snow-feathered crane glides overhead and drops a warm jade slip at your feet. It holds a breathing diagram and a dedication: \"For the young hero who climbs Cloudpeak Ridge.\" The crane was aiming for someone else. Fate Sight shows the gold thread on the slip, bent toward the valley road. It landed on you.",
+        text: "A snow-feathered crane glides overhead and drops a warm jade slip at your feet. It holds a breathing diagram and a dedication: “For the young hero who climbs Cloudpeak Ridge.” The crane was aiming for someone else. Fate Sight shows the gold thread on the slip, bent toward the valley road. It landed on you.",
         choices: [
           {
             label: "Study the breathing diagram",
@@ -906,7 +906,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       kind: "forage",
       title: "The Peddler with the Gourd",
       subtitle: "Mountain Trader · Cloud Bridge",
-      text: "A white-browed peddler with rattling bamboo baskets stops you on the cloud bridge. \"They say a gentle young master lives up here now,\" he says, squinting at you. \"Kind to old men. Pays fair prices.\" He waits hopefully.",
+      text: "A white-browed peddler with rattling bamboo baskets stops you on the cloud bridge. “They say a gentle young master lives up here now,” he says, squinting at you. “Kind to old men. Pays fair prices.” He waits hopefully.",
       choices: [
         {
           label: "Pay fair, and spot the centennial roots at the bottom of his basket",
@@ -978,7 +978,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "Toll-Bandits at the Stone Arch",
         subtitle: "Ridge Ambush · Rogue Cultivators",
-        text: "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. \"Toll for the path, pretty young master,\" their leader sneers. You have read this scene too. In it, the bandits are usually there to make a hero look good.",
+        text: "Three ragged rogue cultivators step out from behind a stone arch, waving stolen sect talismans. “Toll for the path, pretty young master,” their leader sneers. You have read this scene too. In it, the bandits are usually there to make a hero look good.",
         choices: [
           {
             label: "Snap the leader's blade and lecture them off the ridge",
@@ -1016,7 +1016,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "A Scout Sketching Your Wards",
         subtitle: "Counter-Espionage · Western Cliff",
-        text: "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His notes, in the margin, describe the sect master as \"soft, bookish, harmless.\" He is going to be so disappointed.",
+        text: "High in a watch-pine, a scout with a Righteous Alliance token is sketching the layout of your Spirit Vein onto silk. His notes, in the margin, describe the sect master as “soft, bookish, harmless.” He is going to be so disappointed.",
         choices: [
           {
             label: "Bring him down with a flicked pebble and hand him to the Law Hall",
@@ -1048,7 +1048,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         kind: "skirmish",
         title: "A Demon Hunter Asks for Directions",
         subtitle: "Wandering Cultivator · Ridge Road",
-        text: "A young swordsman in Righteous Alliance white stops you on the road. \"Brother, I'm hunting the demon who rules this mountain. They say he's a monster who eats disciples' hearts.\" He looks you over: plain robes, gentle face. \"You should get home. It's not safe here.\"",
+        text: "A young swordsman in Righteous Alliance white stops you on the road. “Brother, I'm hunting the demon who rules this mountain. They say he's a monster who eats disciples' hearts.” He looks you over: plain robes, gentle face. “You should get home. It's not safe here.”",
         choices: [
           {
             label: "Thank him, and tell him the truth about Cloudpeak",

@@ -70,7 +70,7 @@ export interface HeartDemonScene {
 const SCENES: HeartDemonScene[] = [
   {
     id: "right_halo", alignment: "right", title: "The Hollow Halo",
-    text: "Your own face smiles at you, wearing a saint's halo. Behind it a village burns — the one you did not save because the sect's name mattered more. \"Admit it,\" it whispers. \"Your righteousness is a costume.\"",
+    text: "Your own face smiles at you, wearing a saint's halo. Behind it a village burns — the one you did not save because the sect's name mattered more. “Admit it,” it whispers. “Your righteousness is a costume.”",
     choices: [
       { kind: "embrace", label: "Admit the stain and keep walking", hint: "Honest to your path", edge: 0.2 },
       { kind: "deny", label: "Insist you were blameless", hint: "Pride", edge: -0.15 },
@@ -82,7 +82,7 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "right_teacher", alignment: "right", title: "The Teacher's Ghost",
-    text: "Your first master stands before you, grey and disappointed. \"{deaths} lives, {name}, and still you chase heaven. Did you ever ask whether heaven wants you?\"",
+    text: "Your first master stands before you, grey and disappointed. “{deaths} lives, {name}, and still you chase heaven. Did you ever ask whether heaven wants you?”",
     choices: [
       { kind: "embrace", label: "Bow, and thank him for every lesson", hint: "Gratitude", edge: 0.2 },
       { kind: "deny", label: "Tell him heaven owes you", hint: "Arrogance", edge: -0.15 },
@@ -94,9 +94,9 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "demon_throne", alignment: "demon", title: "The Weeping Throne",
-    text: "You sit on a throne of bone. Around it kneel the {crushed} you have broken, weeping. \"Was it worth it?\" they ask together.",
+    text: "You sit on a throne of bone. Around it kneel the {crushed} you have broken, weeping. “Was it worth it?” they ask together.",
     choices: [
-      { kind: "embrace", label: "\"Power is my Dao. I regret nothing.\"", hint: "True to your path", edge: 0.2 },
+      { kind: "embrace", label: "“Power is my Dao. I regret nothing.”", hint: "True to your path", edge: 0.2 },
       { kind: "deny", label: "Step down and kneel among them", hint: "Wavering", edge: -0.15 },
       { kind: "sever", label: "Laugh, and devour the illusion", hint: "Relies on Dao Heart", edge: 0 },
     ],
@@ -106,9 +106,9 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "demon_hunger", alignment: "demon", title: "The Endless Hunger",
-    text: "Your demonic Qi takes the shape of a starving beast. \"Feed me more,\" it growls. \"More souls, more blood, or I will feed on you.\"",
+    text: "Your demonic Qi takes the shape of a starving beast. “Feed me more,” it growls. “More souls, more blood, or I will feed on you.”",
     choices: [
-      { kind: "embrace", label: "Master it: \"You are mine, not I yours.\"", hint: "True to your path", edge: 0.2 },
+      { kind: "embrace", label: "Master it: “You are mine, not I yours.”", hint: "True to your path", edge: 0.2 },
       { kind: "deny", label: "Try to starve it out", hint: "Wavering", edge: -0.15 },
       { kind: "sever", label: "Bind it with a seal of will", hint: "Relies on Dao Heart", edge: 0 },
     ],
@@ -118,9 +118,9 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "villain_mirror", alignment: "villain", title: "Two Faces in the Mirror",
-    text: "Two of you stand in a hall of mirrors: the beloved saint and the hidden demon. Each demands you kill the other. \"Only one of us is real,\" they say.",
+    text: "Two of you stand in a hall of mirrors: the beloved saint and the hidden demon. Each demands you kill the other. “Only one of us is real,” they say.",
     choices: [
-      { kind: "embrace", label: "\"Both of you are me.\"", hint: "True to your path", edge: 0.2 },
+      { kind: "embrace", label: "“Both of you are me.”", hint: "True to your path", edge: 0.2 },
       { kind: "deny", label: "Choose the saint and break the demon", hint: "Self-deceit", edge: -0.15 },
       { kind: "sever", label: "Shatter every mirror at once", hint: "Relies on Dao Heart", edge: 0 },
     ],
@@ -130,7 +130,7 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "villain_mask", alignment: "villain", title: "The Mask That Will Not Come Off",
-    text: "Your noble mask has grown into your skin. Behind it, something knocks. \"Let me out, {name}. Let them see.\"",
+    text: "Your noble mask has grown into your skin. Behind it, something knocks. “Let me out, {name}. Let them see.”",
     choices: [
       { kind: "embrace", label: "Wear the mask by choice, not by fear", hint: "True to your path", edge: 0.2 },
       { kind: "deny", label: "Claw at the mask", hint: "Panic", edge: -0.15 },
@@ -142,9 +142,9 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "neutral_road", alignment: "neutral", title: "The Road Not Taken",
-    text: "A small house, a garden, a quiet mortal life that ends in old age. \"You could still go home,\" says a gentle voice. \"Why climb at all?\"",
+    text: "A small house, a garden, a quiet mortal life that ends in old age. “You could still go home,” says a gentle voice. “Why climb at all?”",
     choices: [
-      { kind: "embrace", label: "\"Because I choose to.\"", hint: "Knowing your own heart", edge: 0.2 },
+      { kind: "embrace", label: "“Because I choose to.”", hint: "Knowing your own heart", edge: 0.2 },
       { kind: "deny", label: "Pretend you never wanted it", hint: "Self-deceit", edge: -0.15 },
       { kind: "sever", label: "Bless that life and let it go", hint: "Relies on Dao Heart", edge: 0 },
     ],
@@ -154,9 +154,9 @@ const SCENES: HeartDemonScene[] = [
   },
   {
     id: "neutral_rival", alignment: "neutral", title: "The Rival Who Never Was",
-    text: "A cultivator with your face but none of your scars stands at the summit already. \"I never wasted a day,\" he sneers. \"What have you been doing?\"",
+    text: "A cultivator with your face but none of your scars stands at the summit already. “I never wasted a day,” he sneers. “What have you been doing?”",
     choices: [
-      { kind: "embrace", label: "\"Living. My path is my own.\"", hint: "Knowing your own heart", edge: 0.2 },
+      { kind: "embrace", label: "“Living. My path is my own.”", hint: "Knowing your own heart", edge: 0.2 },
       { kind: "deny", label: "Challenge him to prove you're better", hint: "Envy", edge: -0.15 },
       { kind: "sever", label: "Ignore him and keep climbing", hint: "Relies on Dao Heart", edge: 0 },
     ],

@@ -221,8 +221,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
       ? findDuelTarget(activeCombat.targetId)
       : null;
 
-  const openRealms = REALM_TARGETS.filter((t) => grandGateLevel >= t.minGateLevel);
-  const lockedRealms = REALM_TARGETS.filter((t) => grandGateLevel < t.minGateLevel);
+  // A realm opens with its Mountain Gate level and its sovereign's chapter of the main story.
+  const chapterNow = gameState.storyChapterIndex + 1;
+  const realmOpen = (t: RealmTarget) => grandGateLevel >= t.minGateLevel && chapterNow >= (t.minChapter ?? 1);
+  const openRealms = REALM_TARGETS.filter(realmOpen);
+  const lockedRealms = REALM_TARGETS.filter((t) => !realmOpen(t));
   const openGroves = SECRET_GROVES.filter((g) => grandGateLevel >= g.minGateLevel);
   const lockedGroves = SECRET_GROVES.filter((g) => grandGateLevel < g.minGateLevel);
   const prepTarget: RealmTarget | null = prepTargetId
@@ -433,7 +436,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                       id: t.id,
                       name: t.name,
                       sub: `${t.realmTier} · Rec. ${t.recommendedPower.toLocaleString()}`,
-                      req: `Gate Lv.${t.minGateLevel}`,
+                      req: grandGateLevel < t.minGateLevel ? `Gate Lv.${t.minGateLevel}` : `Chapter ${t.minChapter}`,
                     }))}
                   />
                 )}

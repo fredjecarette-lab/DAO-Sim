@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Check, Eye, EyeOff, Heart, Lock, Moon, Sparkles, Swords, Waves, Wine } from "lucide-react";
-import { checkOptionRequirements, getPavilionGuidedChoices } from "../data/guidedDialogue";
+import { checkOptionRequirements, getPavilionGuidedChoices, milestonesDone } from "../data/guidedDialogue";
 import {
   Companion,
   DialogueOption,
@@ -142,8 +142,10 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
     }
   }
 
+  // The order of firsts (bible §2): a night together waits for the first night with each guest.
   const trystEligible =
-    selectedGuests.length >= 2 && selectedGuests.every((c) => c.gender === "female" && c.affection >= 45);
+    selectedGuests.length >= 2 &&
+    selectedGuests.every((c) => c.gender === "female" && c.affection >= 45 && milestonesDone(c, gameState) >= 4);
 
   const invitedInSession = gathering ? availableCompanions.filter((c) => gathering.invitedIds.includes(c.id)) : [];
   const guidedChoices = gathering ? getPavilionGuidedChoices(gathering.occasion, invitedInSession, gameState) : [];
@@ -260,7 +262,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
                     <span className="block text-[11.5px] leading-snug text-ink-3">
-                      {disabled ? "Requires 2-4 invited ladies with Affection 45+." : occ.desc}
+                      {disabled ? "Requires 2–4 invited ladies with Affection 45+, each past your first night together (bond scene 4)." : occ.desc}
                     </span>
                   </span>
                 </button>

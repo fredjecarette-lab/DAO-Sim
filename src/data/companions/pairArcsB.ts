@@ -65,7 +65,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Split the valley: one garrison under both banners.",
             outcome:
-              "It takes a night of shouting to agree on a flag. In the end Yan Ming's forge stitches the frost-lily and the twelve banners onto one cloth, and both queens call it hideous. Both send their best captains to guard it.",
+              "It takes a night of shouting to agree on a flag. In the end the Celestial Artifact Forge stitches the frost-lily and the twelve banners onto one cloth, and both queens call it hideous. Both send their best captains to guard it.",
             aTrust: 3,
             bTrust: 3,
             righteous: 2,
@@ -904,7 +904,7 @@ export const PAIR_ARCS_B: PairArc[] = [
             setFlag: "b_sy_qx_wanted",
           },
           {
-            label: "“Lin Feng and Jiang Wuya. Shall I ruin them for you?”",
+            label: "“Jiang Wuya, and whatever is left of Lin Feng. Shall I?”",
             outcome:
               "Qingxue says no at once; Shen Yi says nothing for slightly too long. They both look at you with the uneasy interest of women who were taught that wanting revenge was a stain. “Not yet,” says Qingxue at last. “Ask again later,” says Shen Yi.",
             aAff: 2,
@@ -915,7 +915,7 @@ export const PAIR_ARCS_B: PairArc[] = [
       },
       {
         title: "The Bridal Robes",
-        hook: "The Tribunal has sent Shen Yi's bridal robes to Cloudpeak under escort, with an order to wear them at Jiang Wuya's coronation. Qingxue wants to burn them. Shen Yi does not know what she wants.",
+        hook: "Shen Yi's bridal robes have come to Cloudpeak under Tribunal escort, with an order, sealed years ago and never cancelled, to wear them for Jiang Wuya. Qingxue wants to burn them. Shen Yi does not know what she wants.",
         scene:
           "*The robes hang in the Inner Pavilion, white and gold, embroidered with nine heavens and a groom's name Shen Yi has never once said aloud.* “They are very beautiful,” she says, formally. “This one was measured for them at fourteen.” *Qingxue stands beside her with a candle and an expression of cold intent.* “One: they are a leash. Two: they are a leash with pearls. Three: I'm going to set them on fire.” *Shen Yi catches her wrist, gently.* “...This one would like to burn them herself. Only, this one does not know whether she is allowed to want that.”",
         restHours: 24,
@@ -930,17 +930,17 @@ export const PAIR_ARCS_B: PairArc[] = [
             setFlag: "b_sy_qx_burned",
           },
           {
-            label: "Have Yan Ming recut them into duelling robes.",
+            label: "Have the Forge recut them into duelling robes.",
             outcome:
-              "The forge-mistress takes one look, says “Ha! Finally, a challenge,” and turns a wedding into two fighting robes, white and gold, sleeves bound for the sword. Shen Yi puts hers on and stares at the mirror as though meeting a stranger she likes.",
+              "The forge-hands take one look, argue happily for an hour, and turn a wedding into two fighting robes, white and gold, sleeves bound for the sword. Shen Yi puts hers on and stares at the mirror as though meeting a stranger she likes.",
             aAff: 4,
             bAff: 3,
             stones: 100,
           },
           {
-            label: "Send them to the coronation, worn by Mei Ying.",
+            label: "Send them back to the Citadel, worn by a hired illusionist.",
             outcome:
-              "The fox is delighted. She attends Jiang Wuya's rehearsal as a perfect copy of his bride and spends the evening making the Saint-Son publicly propose to a potted plum tree. Qingxue cannot breathe for laughing. Shen Yi is horrified, then guilty, then helplessly, wickedly pleased.",
+              "The illusionist, a fox-spirit from the border fairs, is delighted. She walks the Citadel's terraces for an evening as a perfect copy of the bride and has four Tribunal elders bowing to a potted plum tree. Qingxue cannot breathe for laughing. Shen Yi is horrified, then guilty, then helplessly, wickedly pleased.",
             aAff: 3,
             bAff: 4,
             demon: 2,
@@ -959,7 +959,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Call the duel when one of them truly wins.",
             outcome:
-              "It takes forty minutes. Qingxue wins by a hair's breadth, a frost-edge at Shen Yi's throat, and her face as she realises it was real, that nobody let her, is the happiest you have ever seen it. Shen Yi lies in the snow and says, glowing, “This one has lost. This one would like to lose again tomorrow.”",
+              "It takes two sticks of incense. Qingxue wins by a hair's breadth, a frost-edge at Shen Yi's throat, and her face as she realises it was real, that nobody let her, is the happiest you have ever seen it. Shen Yi lies in the snow and says, glowing, “This one has lost. This one would like to lose again tomorrow.”",
             aAff: 3,
             bAff: 4,
             aTrust: 2,
@@ -1011,7 +1011,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "“And the third vow?” Ask, smiling.",
             outcome:
-              "They look at each other. Shen Yi turns crimson to the collar. Qingxue, very composed, says, “The third vow is private,” and then, as you leave, you hear Shen Yi whisper something and Qingxue laugh, and you decide the rite has gone exactly as written, by them.",
+              "They look at each other. Shen Yi turns crimson to the collar. Qingxue, very composed, says, “The third vow is private,” and then, as you leave, you hear Shen Yi whisper, “...and the next waterfall Heaven puts in front of us, we push someone else under it,” and Qingxue laugh, and you decide the rite has gone exactly as written, by them.",
             aAff: 3,
             bAff: 3,
             stones: 80,
@@ -1357,13 +1357,13 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Her Mother's Name",
         hook: "Chi Lian has finally asked the question: how did her mother die? Chi Yue has gone dangerously quiet, and asked you to be there when she answers.",
         scene:
-          "*The spring is almost still for once, the steam low and grey.* “Chi Xia,” says Chi Yue. It is the first time anyone has said the name aloud in three hundred years. “My daughter. Your mother. When I tore the sky, Heaven's eye turned on our blood. Somebody had to hold the wound open long enough for me to draw its gaze away from you.” *Chi Lian's face is perfectly composed and completely white.* “You let her.” “She didn't ask my leave, child. She never did.” *The Matriarch's hands are not quite steady.* “She was very like you.”",
+          "*The spring is almost still for once, the steam low and grey.* “Chi Xia,” says Chi Yue. It is the first time anyone has said the name aloud in three hundred years. “My daughter. Your mother. When she followed me into the Eclipse, Heaven's eye turned on our blood, and on the child she had left in a gorge. Somebody had to hold the wound open long enough to draw its gaze away from you.” *Chi Lian's face is perfectly composed and completely white.* “You let her.” “She didn't ask my leave, child. She never did.” *The Matriarch's hands are not quite steady.* “She was very like you.”",
         restHours: 30,
         choices: [
           {
             label: "Stay silent. Let them grieve together, finally.",
             outcome:
-              "Neither of them weeps; they are both far too proud. But Chi Lian moves along the rock, inch by inch, until her shoulder touches her grandmother's, and Chi Yue does not move away, and the spring steams around them like breath held for three centuries and let go.",
+              "Neither of them weeps; they are both far too proud. But Chi Lian moves along the rock, inch by inch, until her shoulder touches her grandmother's, and Chi Yue does not move away, and the spring steams around them like breath held since Chi Xia left, and let go.",
             aTrust: 4,
             bTrust: 4,
             righteous: 1,
@@ -1390,7 +1390,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Voice in the Steam",
         hook: "The Scribe has answered: Chi Xia's voice is calling out of the steam, asking her daughter and mother to come home through the wound in the sky. It is a Correction.",
         scene:
-          "*At midnight the hot spring begins to sing, a woman's voice, warm and amused and impossible.* “Little ember. Mother. The door's open. Come through. It doesn't hurt.” *Chi Lian is already wading toward the centre, eyes glassy.* *Chi Yue stands at the edge, and for the first time in thirty thousand years she looks exactly her age.* “It is her voice,” she says hoarsely. “He kept it. He kept her voice, to use on us.” *Above the spring, a thin red seam opens in the night sky.*",
+          "*At midnight the hot spring begins to sing, a woman's voice, warm and amused and impossible.* “Little ember. Mother. The door's open. Come through. It doesn't hurt.” *Chi Lian is already wading toward the centre, eyes glassy.* *Chi Yue stands at the edge, and all thirty thousand of her years settle on her at once, like frost on a window.* “It is her voice,” she says hoarsely. “He kept it. He kept her voice, to use on us.” *Above the spring, a thin red seam opens in the night sky.*",
         restHours: 40,
         choices: [
           {

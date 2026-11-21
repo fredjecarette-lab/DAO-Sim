@@ -100,7 +100,7 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 1,
           rewardRenown: 8,
           completionLine:
-            "\"Steady work! Take these Spirit Stones, and an insight slip I found up in the old ruins. Funny, the handwriting looks a bit like yours.\"",
+            "“Steady work! Take these Spirit Stones, and an insight slip I found up in the old ruins. Funny, the handwriting looks a bit like yours.”",
         },
       },
       {
@@ -198,7 +198,7 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 1,
           rewardInfluence: 14,
           completionLine:
-            "\"The Harbour Guild won't forget this. Here is your fee, and our seal. They say Cloudpeak's master is soft. I'll tell them otherwise.\"",
+            "“The Harbour Guild won't forget this. Here is your fee, and our seal. They say Cloudpeak's master is soft. I'll tell them otherwise.”",
         },
       },
       {
@@ -220,7 +220,7 @@ const BASE_CITIES: CityDef[] = [
     travelSec: 22,
     minGateLevel: 2,
     accentColor: "#9e2433",
-    desc: "An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom they expelled and then kept buying from.",
+    desc: "An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom the Bamboo Sanctuary expelled and the valley never stopped buying from.",
     exclusiveRecipeId: "cinnabar_pill_censer",
     exclusiveRecipeCost: 260,
     exclusiveTechniqueId: "vermilion_cauldron_sutra",
@@ -297,7 +297,7 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 2,
           rewardResources: { dragon_scale: 2 },
           completionLine:
-            "\"Just in time! Take these Crimson Wyrm Scales from deep storage, and two Dao Insight slips. Give Shen Lian our regards. Or don't.\"",
+            "“Just in time! Take these Crimson Wyrm Scales from deep storage, and two Dao Insight slips. Give Shen Lian our regards. Or don't.”",
         },
       },
       {
@@ -396,7 +396,7 @@ const BASE_CITIES: CityDef[] = [
           rewardInsight: 2,
           rewardResources: { heaven_jade: 2, void_essence: 1 },
           completionLine:
-            "\"The mirror shines again. Accept this Nine-Heavens Jade and Void Essence. Strange, though. It reflects everyone's fate thread except yours.\"",
+            "“The mirror shines again. Accept this Nine-Heavens Jade and Void Essence. Strange, though. It reflects everyone's fate thread except yours.”",
         },
       },
       {
@@ -752,7 +752,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
           rewardStones: 95,
           rewardInsight: 1,
           rewardRenown: 10,
-          completionLine: "\"The lotus water flows clean again! Please accept this token of Azure Mist, with the Fairy's thanks.\"",
+          completionLine: "“The lotus water flows clean again! Please accept this token of Azure Mist, with the Fairy's thanks.”",
         },
       },
     ],

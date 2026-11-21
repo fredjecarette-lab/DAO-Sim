@@ -116,7 +116,7 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("yunxi", "Little Yue. You've put on weight. Good. Your brother never once remembered to feed you.", "Tender"),
       l("linyue", "Elder Sister Yun Xi, you shouldn't have left the valley. If the Alliance hears you visited a ruined sect—", "Anxious"),
-      l("yunxi", "The Alliance hears what I let it hear. *Her gaze settles on the Sovereign, mild as mist and twice as thick.* I raised two children. One now carries a stranger's soul in his ring and calls it fortune.", "Measuring"),
+      l("yunxi", "The Alliance hears what I let it hear. *Her gaze settles on the Sovereign, mild as mist and twice as thick.* I raised two children. One went looking for fortune in a stranger's ring and let it do his thinking.", "Measuring"),
       l("yunxi", "The other I find under your roof. So I will ask once, gently. What do you see when you look at her?", "Grave"),
       l("linyue", "*Very small.* ...Yun Xi.", "Mortified"),
     ],
@@ -140,7 +140,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Turn it back: 'What did you see, when you let Lin Feng keep that ring?'",
         outcomeText:
-          "The mist around Yun Xi goes very still. She did not know what sleeps in Elder Mo's ring. Now she does, and she will remember who told her.",
+          "The mist around Yun Xi goes very still. She knew there was an old soul in the ring. She never asked what it wanted from the boy. Now she will, and she will remember who made her ask.",
         actorAwe: 4,
         actorTrust: 1,
         targetAwe: 2,
@@ -153,7 +153,8 @@ export const COURT_SCENES: CourtScene[] = [
     actorId: "linyue",
     targetId: "waner",
     kind: "jealousy",
-    minChapter: 2,
+    // Looks back on the Azure Mist tournament (ch2_b4).
+    minChapter: 3,
     title: "The Healer Doesn't Trust the Moon",
     summary:
       "Lin Yue has planted herself between Ye Wan'er and the door of your study, holding a medicine tray like a shield.",
@@ -246,7 +247,7 @@ export const COURT_SCENES: CourtScene[] = [
       "The Azure Peak Saintess and the Fairy of Azure Mist share a pot of tea in perfect posture and perfect silence. Then Qingxue breaks it.",
     lines: [
       l("qingxue", "Senior Yun Xi. Were you told, too? That we would both... favour him.", "Stiff"),
-      l("yunxi", "Lin Feng? I changed his swaddling. Heaven has a coarse sense of humour.", "Serene"),
+      l("yunxi", "Lin Feng? I bandaged his knees and taught him his letters. Heaven has a coarse sense of humour.", "Serene"),
       l("qingxue", "My master arranged three 'chance encounters' between us this spring. I believed they were chance.", "Bitter"),
       l("yunxi", "Nothing near that boy has been chance since he found that ring. *She pours.* What matters is what you chose once you noticed.", "Kind"),
       l("qingxue", "*A glance at the Sovereign, then away.* I chose to come here and find out who did the noticing for me.", "Guarded"),
@@ -262,7 +263,7 @@ export const COURT_SCENES: CourtScene[] = [
         righteous: 2,
       },
       {
-        label: "'Lin Feng's luck is borrowed. When it falls due, I'd rather neither of you stood beside him.'",
+        label: "'Lin Feng's luck was borrowed. Whatever is left of it, I'd rather neither of you stood beside him.'",
         outcomeText:
           "Qingxue's frost flickers; Yun Xi sets her cup down very carefully. Neither argues.",
         actorAwe: 4,
@@ -283,7 +284,8 @@ export const COURT_SCENES: CourtScene[] = [
     actorId: "waner",
     targetId: "qingxue",
     kind: "jealousy",
-    minChapter: 2,
+    // Looks back on the Azure Mist tournament (ch2_b4).
+    minChapter: 3,
     title: "Frost Meets the Crimson Moon",
     summary:
       "Su Qingxue's sword is half-drawn in the plum courtyard. Ye Wan'er lounges on the railing as if the frost were a breeze she ordered.",
@@ -380,7 +382,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Xie Wuyou is explaining a plan with his fan. Hua Qian is watching the fan — specifically its steel ribs — the way a cat watches a bird.",
     lines: [
-      l("xiewuyou", "—and so, as the Classic of Rites observes, the guest who arrives with gifts leaves with secrets. We send Chu Tianming a peach-blossom wine he cannot refuse—", "Eloquent"),
+      l("xiewuyou", "—and so, as the Classic of Rites observes, the guest who arrives with gifts leaves with secrets. We send the Azure Peak envoy a peach-blossom wine he cannot refuse—", "Eloquent"),
       l("huaqian", "Your fan has eleven ribs. Four are sharpened. One is hollow.", "Flat"),
       l("xiewuyou", "*The fan stills.* ...A scholar must have his little comforts.", "Caught"),
       l("huaqian", "The hollow one is bitter cassia. Good for a guest. Better for a host.", "Watchful"),
@@ -398,7 +400,7 @@ export const COURT_SCENES: CourtScene[] = [
         righteous: 1,
       },
       {
-        label: "'Keep the poison. Use it on Chu Tianming's wine.'",
+        label: "'Keep the poison. Use it on the envoy's wine.'",
         outcomeText:
           "Xie Wuyou beams. Hua Qian revises her estimate of how dangerous you are — upward.",
         actorAwe: 4,
@@ -513,7 +515,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 3,
     title: "Chu Tianming's Two Brides",
     summary:
-      "The Script wrote both Chi Lian and Ming Yue into Chu Tianming's peach-blossom fortune. Tonight they share a jar of his stolen wine and are comparing notes.",
+      "The Script wrote both Chi Lian and Ming Yue into Chu Tianming's peach-blossom fortune. Tonight, on the rocks above Chi Lian's spring, they share a jar of his stolen wine and compare notes.",
     lines: [
       l("mingyue", "He wrote me a poem on the first night. It rhymed 'moon' with 'moon'.", "Wry"),
       l("chilian", "He told me my eyes were lotus flames, then tried to seal me in a gourd. Peach-blossom luck — every woman he meets is a treasure he's 'fated' to collect.", "Scornful"),
@@ -542,7 +544,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'I'll be in the spring. Decide between you who joins me first.'",
         outcomeText:
-          "They settle it by pipa contest, then arm-wrestling, and refuse to tell you the result. The spring runs very warm that night.",
+          "They settle it by pipa contest, then arm-wrestling, and refuse to tell you the result. When you reach the water both are already in it to the chin, each refusing to get out first, and you spend the night on the rocks, fully dressed, refereeing.",
         actorAff: 4,
         targetAff: 3,
         actorJeal: 2,
@@ -611,9 +613,9 @@ export const COURT_SCENES: CourtScene[] = [
       "Ming Yue is playing in the Crimson-Jade Pavilion. Liu Qing has arrived from Jade Metropolis unannounced, holding a purse she clearly means to pay with.",
     lines: [
       l("liuqing", "'Moon over Weeping Willows' used to cost ten taels. I've brought twelve. Interest.", "Composed"),
-      l("mingyue", "*The strings go still.* You paid for both of us, on that dock. I know now. I didn't think you'd spend anything else on me.", "Startled"),
+      l("mingyue", "*The strings go still.* You spent everything you had on that dock. I didn't think you'd spend anything else on me.", "Startled"),
       l("liuqing", "I didn't buy it to spend on anything else. *She sets the purse down.* We used to say whoever got out first would come back for the other.", "Soft"),
-      l("mingyue", "We got out on the same day, and I spent four years sulking about who paid. We aren't even.", "Wistful"),
+      l("mingyue", "We got out on the same day, and I spent four years sulking about a quarrel I started. We aren't even.", "Wistful"),
       l("liuqing", "Then play, and we'll see who owes whom.", "Tender"),
     ],
     choices: [
@@ -637,7 +639,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Liu Qing. What does a Metropolis broker know that she came all this way to say?'",
         outcomeText:
-          "Liu Qing's smile turns professional: Fang Yi's heavenly eye has appraised Cloudpeak, and found it worth buying. Ming Yue lays down her pipa unfinished.",
+          "Liu Qing's smile turns professional: someone in the Metropolis has been asking what Cloudpeak is worth, and paying well for the answer. Ming Yue lays down her pipa unfinished.",
         actorTrust: 4,
         actorAwe: 2,
         targetJeal: 2,
@@ -656,9 +658,9 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("zhaolinyu", "Three hundred spirit stones for the seat on his left. A thousand for whoever pours his wine after midnight.", "Appraising"),
       l("fengzhi", "This princess offers the Harbour customs seal for a month — and needs no wine to keep him up past midnight. The seal is worth thirty thousand, and you know it.", "Haughty"),
-      l("zhaolinyu", "A seal you haven't been able to use since your exile, Highness. I appraise it at the price of the wax.", "Cutting"),
+      l("zhaolinyu", "A seal the guilds have ignored since your exile, Highness. I appraise it at the price of the wax.", "Cutting"),
       l("fengzhi", "And I appraise you at whatever Fang Yi's heavenly eye says you're worth. Last month, I hear, he priced you as a 'patroness'.", "Venomous"),
-      l("zhaolinyu", "*Her teacup cracks.* ...He won't price anything again, once the Sovereign is done with him.", "Furious"),
+      l("zhaolinyu", "*Her teacup cracks.* ...Then pray the Sovereign never asks me what you're worth, Highness.", "Furious"),
     ],
     choices: [
       {
@@ -703,7 +705,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("baizhan", "Yes, Young Mistress.", "Patient"),
       l("zhaolinyu", "Move the umbrella.", "Impatient"),
       l("baizhan", "Then you'll drip on your ledger, Young Mistress.", "Patient"),
-      l("zhaolinyu", "*Finally looks up.* ...You've done this since I was nine. Father's dead, the caravan house is half mine, and you still walk on my left so the carts splash you first.", "Softening"),
+      l("zhaolinyu", "*Finally looks up.* ...You've done this since I was nineteen. Father's dead, the caravan house is half mine, and you still walk on my left so the carts splash you first.", "Softening"),
       l("baizhan", "Somebody should, Young Mistress.", "Steady"),
     ],
     choices: [
@@ -743,12 +745,12 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Gu Qingcheng has arrived with the Upper Tribunal's cipher ledgers sewn into her sleeves. Ye Wan'er greets her like a sister — by trying to pick one.",
     lines: [
-      l("waner", "Qingcheng, darling. You smell of the Upper Court. Incense and paranoia.", "Purring"),
+      l("waner", "Qingcheng, darling. Nine years out and you still smell of the Upper Court. Incense and paranoia.", "Purring"),
       l("qingcheng", "*Catches Wan'er's wrist without looking.* And you smell of my left sleeve. Still clumsy.", "Dry"),
       l("waner", "Still faster than you think. What's in the ledgers?", "Curious"),
       l("qingcheng", "Every name the Tribunal has 'Corrected' in three hundred years. Patriarch Cang keeps very tidy accounts.", "Cool"),
       l("waner", "And ours?", "Sharp"),
-      l("qingcheng", "*Her eyes go to the Sovereign.* His is on the last page. Not crossed out. Not yet.", "Grave"),
+      l("qingcheng", "*Her eyes go to the Sovereign.* His is on the last page. It was not there when I walked out with them. Not crossed out. Not yet.", "Grave"),
     ],
     choices: [
       {
@@ -789,10 +791,10 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Gu Qingcheng and Liu Qing sit across from each other with two ledgers and two cups of cold tea. Neither has blinked in some time.",
     lines: [
-      l("liuqing", "Fang Yi visits the Jade Pavilion every ninth night. He drinks peach wine and talks about his eye.", "Smooth"),
-      l("qingcheng", "And he meets a Tribunal envoy every ninth night after that. Interesting coincidence.", "Cool"),
+      l("liuqing", "Fang Yi visited the Jade Pavilion every ninth night this spring. He drank peach wine and talked about his eye.", "Smooth"),
+      l("qingcheng", "And he met a Tribunal envoy every ninth night after that. Interesting coincidence.", "Cool"),
       l("liuqing", "I don't sell coincidences, Lady Gu. I sell patterns. Trade me one.", "Inviting"),
-      l("qingcheng", "Fang Yi's heavenly eye isn't a gift. It's a loan. The Tribunal gave it to him and keeps the receipt.", "Precise"),
+      l("qingcheng", "Fang Yi's heavenly eye was never a gift. It was a loan. Heaven lent it, and the Tribunal kept the receipt.", "Precise"),
       l("liuqing", "*Slowly closes her ledger.* ...That's worth more than everything I brought.", "Impressed"),
       l("qingcheng", "I know. You'll owe me.", "Faint Smile"),
     ],
@@ -835,7 +837,7 @@ export const COURT_SCENES: CourtScene[] = [
       "The caravan captain and the disgraced guard have found the Spirit Kitchen's cooking wine. Both refuse to admit it's the second jar.",
     lines: [
       l("hanfeng", "Four years guarding a prince who never learned my name.", "Maudlin"),
-      l("baizhan", "Fourteen years guarding a little mistress who learned everyone's price.", "Mellow"),
+      l("baizhan", "Ten years guarding a little mistress who learned everyone's price.", "Mellow"),
       l("hanfeng", "To bad masters.", "Raising the Gourd"),
       l("baizhan", "*Lifts the jar.* To good ones. Late.", "Warm"),
       l("hanfeng", "*Squints at the doorway.* There he is. Sit, Sect Master. Tell the spear what you did to Lin Feng at the tournament. He doesn't believe me.", "Tipsy"),
@@ -904,7 +906,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Ask Qingxue whether her master still writes to Lin Feng.",
         outcomeText:
-          "He does, every week. Qingxue hands you the latest letter and walks away. Wan'er follows her, quietly.",
+          "He does, still, whatever is left of the boy. Qingxue hands you the latest letter and walks away. Wan'er follows her, quietly.",
         actorTrust: 4,
         targetAwe: 2,
         demon: 1,
@@ -969,9 +971,9 @@ export const COURT_SCENES: CourtScene[] = [
       "Su Tang has raced up from the Metropolis with the best gossip of her life. Zhao Linyu, who ran the auction, is trying to stay dignified and failing.",
     lines: [
       l("sutang", "Ninety thousand! He bid ninety thousand spirit stones! For a brick!", "Ecstatic"),
-      l("zhaolinyu", "A Heaven-grade relic of the ancient Cloudpeak founder, according to Fang Yi's heavenly eye. *Her lips twitch.* It was the Sovereign's old body-tempering brick. Han Feng signed the certificate.", "Straight-Faced"),
+      l("zhaolinyu", "A Heaven-grade relic of the ancient Cloudpeak founder, according to Fang Yi's heavenly eye, which Heaven had lit up for the evening like a festival lantern. *Her lips twitch.* It was the Sovereign's old body-tempering brick. Han Feng signed the certificate.", "Straight-Faced"),
       l("sutang", "And then he stood on the stage and told everyone his eye has never once been wrong!", "Gleeful"),
-      l("zhaolinyu", "And then he dropped it, and it broke, and inside was a slip of paper: 'Thank you for your patronage.' *Her composure finally cracks.* Ninety thousand!", "Howling"),
+      l("zhaolinyu", "And then he dropped it, and it broke, and it was brick all the way through. So he appraised the pieces. Heaven-grade, every one. *Her composure finally cracks.* Ninety thousand!", "Howling"),
       l("sutang", "*Spins to the Sovereign, glowing.* How did you know his eye would see a relic?", "Adoring"),
     ],
     choices: [
@@ -1332,7 +1334,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("qinshuang", "Forty-seven! I'm ahead! Twenty-four to twenty-three!", "Exhilarated"),
       l("ruoxi", "Twenty-three each. In bout four you stepped out of the ring.", "Unimpressed"),
       l("qinshuang", "My foot was hovering!", "Outraged"),
-      l("ruoxi", "Your clan bought my clan's bloodline treaty for your cousin. Qin feet don't hover. Qins don't play fair.", "Cold"),
+      l("ruoxi", "My elders gave your cousin my clan's art in the snow and called it his fortune. Qin feet don't hover. Qins don't need to play fair.", "Cold"),
       l("qinshuang", "*The sabre dips.* ...Haoran did that? He's meant to be some destined hero. He never told me.", "Stung"),
       l("ruoxi", "...Then you're not him. Raise your sabre.", "Grudging"),
     ],
@@ -1646,7 +1648,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "On the roof of the Crimson-Jade Pavilion, two figures sit beneath one lantern: Ming Yue with her pipa, Liu Qing with nothing in her hands for once.",
     lines: [
-      l("mingyue", "Chu Tianming sent a letter. Peach-blossom paper. He says the Script made me for him.", "Wry"),
+      l("mingyue", "Chu Tianming sent a letter. Peach-blossom paper. Whatever is left of his luck, it still thinks the Script made me for him.", "Wry"),
       l("liuqing", "*She reads it, then folds it into a very small square.* His handwriting is terrible.", "Cool"),
       l("mingyue", "You're jealous.", "Teasing"),
       l("liuqing", "I'm a broker. I know the value of things. *She sets the square in the lantern flame.* And I know what isn't for sale.", "Steady"),
@@ -1665,7 +1667,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Cloudpeak will witness it. Let the whole court hear the song.'",
         outcomeText:
-          "The court gathers below. Ming Yue plays; Liu Qing never lets go of her sleeve. In your Fate Sight, Chu Tianming's red thread to Ming Yue frays to nothing.",
+          "The court gathers below. Ming Yue plays; Liu Qing never lets go of her sleeve. In your Fate Sight, the last pink stain the Script left on her thread washes out.",
         actorAff: 3,
         actorTrust: 2,
         targetAff: 3,
@@ -1673,7 +1675,7 @@ export const COURT_SCENES: CourtScene[] = [
         righteous: 1,
       },
       {
-        label: "Gather the letter's ashes. His red thread to her might still be useful.",
+        label: "Gather the letter's ashes. His handwriting might still be useful.",
         outcomeText:
           "Neither woman objects. Liu Qing even tells you which of Chu Tianming's debts to call in first.",
         actorTrust: 3,
@@ -1755,7 +1757,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 2,
       },
       {
-        label: "Take the broken sword: 'Yan Ming will forge you something worthy, Xue.'",
+        label: "Take the broken sword: 'The Forge will make you something worthy, Xue.'",
         outcomeText:
           "Dugu Xue goes very still at the sound of her name in your mouth. Feng Ling notices, and demands a gift of her own by dinner.",
         actorJeal: 3,
@@ -1919,7 +1921,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Chi Lian has invited Mei Ying to her hot spring. Within a quarter hour they have disagreed about everything except you.",
     lines: [
       l("chilian", "Three hundred years I ruled the Gorge, fox. Chu Tianming was 'destined' to tame me. I put him in a mud pool.", "Lazy"),
-      l("meiying", "Nine hundred years at the Velvet Court. Ye Xuan was destined to free me. I put him in a dream where he was a duck.", "Smug"),
+      l("meiying", "Four hundred years at the Velvet Court. Ye Xuan was destined to free me. I put him in a dream where he was a duck.", "Smug"),
       l("chilian", "*Laughs; the steam swirls.* A duck.", "Delighted"),
       l("meiying", "For three days. He still quacks at fountains.", "Innocent"),
       l("chilian", "*A slow glance at the Sovereign on the stones.* And this one? Destined to be our villain, apparently. Which of us tames him first — and which waits her turn behind the screen?", "Sly"),
@@ -1929,7 +1931,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Sit at the spring's edge: 'Try.'",
         outcomeText:
-          "The rest of the evening is a contest you cannot lose, though both demonesses claim victory. The steam keeps the rest to itself.",
+          "The rest of the evening is a contest of nerve you cannot lose and are not allowed to win: they flick water, drift close, and drift away again, and at the second bell both demonesses claim victory and leave you alone with a cooling spring.",
         actorAff: 4,
         targetAff: 4,
         actorJeal: 2,
@@ -2028,17 +2030,17 @@ export const COURT_SCENES: CourtScene[] = [
         deepenInterRomance: true,
       },
       {
-        label: "Fetch Shen Lian and Matron Xuan Ji.",
+        label: "Send to the Alchemy Hall, and to the Sanctuary springs.",
         outcomeText:
-          "Master and grandmother arrive within the hour. Shen Lian scolds everyone, then brews an elixir she refuses to name. Xuan Ji simply holds Xiu Yin's other hand.",
+          "The Alchemy Hall sends up an elixir nobody will name, with a note that scolds everyone. Before dawn a courier brings a jar of spring water from the Sanctuary and one line in Xuan Ji's hand: 'Hold her other hand too, child.' Xiu Yin does.",
         actorTrust: 3,
         targetTrust: 3,
         targetAff: 2,
       },
       {
-        label: "Brew her a spring in Mu Qingyang's heaven-sent cauldron.",
+        label: "Send for Mu Qingyang's heaven-sent cauldron, wherever it sits now.",
         outcomeText:
-          "The Son of Destiny's cauldron hums a hero's song for an herb spirit instead. Yao Ling wakes laughing; Xiu Yin cries and won't admit it.",
+          "It comes before dawn with whatever is left of Heaven's favour still humming in the bronze, and for one night it sings a hero's song for an herb spirit instead. Yao Ling wakes laughing; Xiu Yin cries and won't admit it.",
         actorAff: 4,
         targetAff: 3,
         demon: 2,
@@ -2266,7 +2268,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 1,
       },
       {
-        label: "Tell Lu Chen: 'Never say never about me. Say, \"I'll stop him if he does.\"'",
+        label: "Tell Lu Chen: 'Never say never about me. Say, “I'll stop him if he does.”'",
         outcomeText:
           "Lu Chen takes it more seriously than you expected. So does Ling Xiao, who regards you with fresh, wary respect.",
         actorTrust: 3,
@@ -2506,6 +2508,8 @@ export const COURT_SCENES: CourtScene[] = [
   },
   {
     id: "cs_daughter_and_anchor",
+    // Her thread is grey only once Lin Yue's bond story has broken the anchor.
+    flag: "linyue_anchor_broken",
     actorId: "xinglan",
     targetId: "linyue",
     kind: "banter",
@@ -2588,7 +2592,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Your tear in the sky is how the Scribe can be reached. Teach us both.'",
         outcomeText:
-          "Grandmother and granddaughter share an identical, wicked delight. Their first family lesson in three hundred years is how to wound Heaven.",
+          "Grandmother and granddaughter share an identical, wicked delight. Their first family lesson is how to wound Heaven.",
         actorAff: 3,
         targetAff: 4,
         demon: 3,

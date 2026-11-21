@@ -458,6 +458,11 @@ export interface RealmTarget {
   rulerName: string;
   rulerArchetype: "Heavenly Maiden" | "Demoness";
   linkedCompanionId: string;
+  /**
+   * The main-story chapter from which the realm can be fought (its sovereign's chapter), so her
+   * court never opens before her story does (narrative audit, Session 5).
+   */
+  minChapter?: number;
   miniStory: string;
   recommendedPower: number;
   enemyMaxHp: number;

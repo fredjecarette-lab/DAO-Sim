@@ -1240,7 +1240,10 @@ const baizhan: CompanionTalk[] = [
         "Taught a market brat the frontier grip. Haven't felt that light in years.", { affection: 3, trust: 1 }),
       o("villain", "A legend is a weapon. Let it grow", "A legend is a weapon. Let them exaggerate. Bandits will surrender to your name.",
         "*He frowns.* “Don't like lies.” *Then, reluctantly:* “…Did happen at the passes. Two chiefs surrendered to the banner.” *He sighs.* “Fine. Let it grow. But I'm not telling it.”",
-        "Captain uses everything. Even a child's game. Can't argue with fewer graves.", { awe: 2, corruption: 1 })
+        "Captain uses everything. Even a child's game. Can't argue with fewer graves.", { awe: 2, corruption: 1 }),
+      o("charm", "[Renown] Ask what the children shout when they play you", "And when they play me? What does the Captain shout?",
+        "*A nod first. He watches a second child chase the first, arms spread wide like a robe.* “Nothing.” *He almost smiles.* “That's the game. Captain doesn't shout. Captain walks up. Lucky boy falls over.” *He shifts the spear.* “Whole Harbour knows your name now. Fishwives. Porters. Kids who can't spell it.” *A pause.* “Road's long. Names travel it faster than men.”",
+        "Kids play him walking up and Heaven's boy falling over. Best game in the Harbour. They got it more right than the grown-ups.", { affection: 2, awe: 2 }, { req: { renown: 40 } })
     )
   ),
 

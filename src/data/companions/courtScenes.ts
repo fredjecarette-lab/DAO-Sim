@@ -2592,7 +2592,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Your tear in the sky is how the Scribe can be reached. Teach us both.'",
         outcomeText:
-          "Grandmother and granddaughter share an identical, wicked delight. Their first family lesson in three hundred years is how to wound Heaven.",
+          "Grandmother and granddaughter share an identical, wicked delight. Their first family lesson is how to wound Heaven.",
         actorAff: 3,
         targetAff: 4,
         demon: 3,

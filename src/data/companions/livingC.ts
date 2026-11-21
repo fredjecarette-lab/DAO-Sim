@@ -551,7 +551,7 @@ const CHILIAN: LivingTogetherPack = {
       "tea",
       "likes",
       "Tea Is for Monks, Boy",
-      "*Her palace balcony above the Gorge, red steam drifting past the rail. Chi Lian has had tea served because you asked for it, and regards the pale cup in her hand the way she regards a petitioner's sincere poem.* “Tea, boy. Leaves in hot water. My springs have done that for free for three hundred years.” *She sips anyway.* *Then, very casually, she tips a thread of red wine into it from a flask in her sleeve.*",
+      "*Her palace balcony above the Gorge, red steam drifting past the rail. Chi Lian has had tea served because you asked for it, and regards the pale cup in her hand the way she regards a petitioner's sincere poem.* “Tea, boy. Leaves in hot water. My springs have done that for free since before your grandmother was born.” *She sips anyway.* *Then, very casually, she tips a thread of red wine into it from a flask in her sleeve.*",
       [
         o("noble", "Make her drink one cup plain before she drowns it", "One cup the way it's meant to be. Then you can drown the next.",
           "*She narrows her eyes at you over the rim.* *Then she drinks the plain cup slowly, with the air of a queen tasting for poison, and sets it down.* “...It's quiet. Like you.” *She pours herself a second cup of tea and leaves the flask alone.* “Don't let it go to your head, boy.”",
@@ -571,14 +571,14 @@ const CHILIAN: LivingTogetherPack = {
       "*The red lotus-stone courtyard of her palace at dusk, cleared of servants. Chi Lian has kicked off her slippers and stands barefoot on the warm stones in a crimson robe tied high at the hip, a long silk sash wound around one hand.* “Spar with me, boy. No weapons. No mercy.” *She cracks the sash like a whip, and steam leaps where it lands.* “First one into the spring pours for the other until the thaw.”",
       [
         o("noble", "Fight her as the most dangerous sovereign in the Gorge", "Then I'll treat you as the most dangerous sovereign in the Gorge.",
-          "*She laughs, fierce and bright, and comes at you with three centuries of practice.* *It goes on until the lanterns are lit and her hair has come down, and in the end you throw her, gently, into the spring.* *She surfaces streaming and radiant.* “Again, boy. Nobody has made me sweat in a century.”",
+          "*She laughs, fierce and bright, and comes at you with an age of practice.* *It goes on until the lanterns are lit and her hair has come down, and in the end you throw her, gently, into the spring.* *She surfaces streaming and radiant.* “Again, boy. Nobody has made me sweat in a century.”",
           "He fought me like a real opponent and threw me into my own spring. Best evening in years.", 3, 1, 1),
         o("charm", "Let the sash catch your wrist, then reel her in", "*You let the sash wrap your wrist, then pull.*",
           "*She stumbles forward into your chest, laughing, the silk pulled taut between you.* “Cheat.” *She doesn't let go of her end.* “I meant to tie you up, boy, not be reeled in like a carp.” *She looks up, very close.* “...I'm deciding whether I mind.”",
           "Caught in my own sash. I'll tell the court I let it happen. They'll believe me. Mostly.", 3, 0, 1),
         o("villain", "Stand still in the centre and make her come to you", "*You stand still at the centre of the courtyard and wait.*",
           "*She circles you for a long time, sash trailing, testing your stillness, and you do not move.* *At last she lunges, and finds herself sitting on the rim of the spring with no idea how she got there.* “...Boy.” *Her voice is low and thrilled.* “Do that again. Slower. I want to see it.”",
-          "He made me come to him. I've done that to sect masters for three hundred years. Now it's done to me. I adore it.", 3, 0, 2),
+          "He made me come to him. I've done that to sect masters since I was fifteen. Now it's done to me. I adore it.", 3, 0, 2),
       ]
     ),
     h(
@@ -593,7 +593,7 @@ const CHILIAN: LivingTogetherPack = {
         o("charm", "Offer to carry the queen the rest of the way", "If the queen won't walk, the queen can be carried.",
           "*She pretends to consider it with great reluctance for almost a whole breath.* *Then she holds out her arms, imperious.* “To the top, boy. Slip once and I'll tell the Nine Provinces.” *She settles against your chest and regards the ridge with considerably more approval.*",
           "Better view from up here. Warmer, too. I still hate the ridge.", 1),
-        o("villain", "Ask why she has never gone to find anything herself", "Three hundred years, and you've never once walked out to find something yourself?",
+        o("villain", "Ask why she has never gone to find anything herself", "All that time, and you've never once walked out to find something yourself?",
           "*The amusement leaves her face for a breath.* “The women of my line go out to find things, boy. They don't come back.” *She pulls the fur tighter and starts up the path, briskly, ahead of you.* “So I don't go. Things come to me. That's all.”",
           "He asked the one question, on a muddy hill, and I answered it. I hate this ridge.", 0, 2),
       ]
@@ -625,7 +625,7 @@ const CHILIAN: LivingTogetherPack = {
           "*She shifts until her shoulder rests against yours, both of you gazing into the dark mirror.* “See the bright one by my hand? My mother called it the Lantern.” *She doesn't scatter it.* “Hm. It's nicer with two heads in the reflection.”",
           "Two faces in the water with the stars around them. I'll have it painted. No. I'll just remember it.", 2, 1),
         o("charm", "Say you're already looking at the brightest one", "I'm already looking at the brightest one.",
-          "*She rolls her eyes so hard it is nearly audible.* “Three hundred years of poems, boy, and you bring me that?” *But she's smiling at the water, and she flicks a little starlight at you with one wet finger.* “...Say it again. Slower. I'll grade it.”",
+          "*She rolls her eyes so hard it is nearly audible.* “Every sect master south of the river has sent me poems, boy, and you bring me that?” *But she's smiling at the water, and she flicks a little starlight at you with one wet finger.* “...Say it again. Slower. I'll grade it.”",
           "Terrible line. I made him say it twice. It improved.", 2),
         o("intimate", "Slip into the spring and hold out your hand", "*You slip into the still spring and hold out your hand to her.*",
           "*She looks at your hand, at the stars rippling around you, and smiles slowly.* *She slides in beside you, crimson silk drifting, and the reflected sky breaks into a thousand pieces around her shoulders.* “Bold boy.” *She floats closer.* “Now we're the constellation.”",
@@ -640,13 +640,13 @@ const CHILIAN: LivingTogetherPack = {
       [
         o("noble", "Pay the merchant full price, and a little more", "*You pay full price for the coral pin and add a tip.* Fine work. Don't halve it for anyone.",
           "*The merchant stares at the silver as if it might bite.* *Chi Lian watches you, head tilted, with something new in her face.* “You paid a man who would have given it to me for nothing.” *She slides the pin into her hair.* “They'll say you're fair. The whole Gorge, for a month. Infuriating, boy.”",
-          "He won my people over with one purchase. I've spent three centuries on fear. Hm.", 3, 1),
+          "He won my people over with one purchase. I've spent a lifetime on fear. Hm.", 3, 1),
         o("charm", "Choose a plain jade pin for her instead", "Not the coral. This one. The plain jade.",
           "*She raises an eyebrow at the small green pin, worth a tenth of the coral.* “You think I'd wear that?” *You slide it into her hair.* *She looks at herself in the merchant's bronze mirror for a long, surprised moment.* “...Fine. It's the right choice. Pay the man, boy, before I change my mind.”",
           "Nobody chooses for me. He chose, and he was right. I'll be insufferable about it.", 3, 0, 1),
         o("villain", "Give the merchant one calm, unhurried look", "*You give the merchant one calm look and say nothing.*",
           "*The merchant glances at Chi Lian, then at you, and something in your calm sends him quietly to his knees, offering the pin with both hands, free.* *Her eyes widen, then glitter.* “Oh, boy.” *She takes your arm tighter.* “He's more frightened of you than of me. I've never been jealous of a hairpin seller before.”",
-          "Three hundred years the most frightening thing in this market. Not tonight. Delicious.", 2, 0, 2),
+          "Always the most frightening thing in this market. Not tonight. Delicious.", 2, 0, 2),
       ]
     ),
   ],
@@ -657,7 +657,7 @@ const CHILIAN: LivingTogetherPack = {
     options: [
       o("noble", "Hold her gaze and let her finish crossing", "*You don't move. You simply hold her gaze, unhurried, in front of everyone.*",
         "*She closes the last step herself and kisses you in the full noon sun, slow and deliberate, like a queen setting her seal on a treaty.* *Then she turns to the gaping courtyard.* “Drills, children. You've seen a demoness kiss before.” *They have not.*",
-        "In daylight, in his own courtyard. Three hundred years of hiding what I want. Done hiding.", 3, 1, 1),
+        "In daylight, in his own courtyard. A lifetime of hiding what I want. Done hiding.", 3, 1, 1),
       o("charm", "Ask if this is where she makes you kneel", "Is this where you finally make me kneel?",
         "*Her laugh rings across the yard.* “In front of your own disciples? Tempting.” *She takes your chin between two fingers and kisses you instead, thoroughly, taking her time.* “No. I want them to see you standing, boy. It's far more flattering to me.”",
         "He remembered the threat. I remembered I'd rather have him tall. Let the sect gossip.", 3, 0, 2),
@@ -680,12 +680,12 @@ const CHILIAN: LivingTogetherPack = {
   firstNight: {
     title: "The Queen Asks",
     scene:
-      "*Late, in her own bedchamber above the springs, where in all your visits you have never once been invited. Chi Lian stands at the window in a robe of red gauze, her back to you, and for once the steam outside is the only thing moving.* “The springs are a game, boy. Games end at dawn, and everyone pretends nobody wanted anything.” *She turns, and her voice is low and very steady.* “Three hundred years, and I've never asked anyone for anything. Stay. Here, in my bed, until morning. ...There. I asked. Don't you dare gloat.”",
+      "*Late, in her own bedchamber above the springs, where in all your visits you have never once been invited. Chi Lian stands at the window in a robe of red gauze, her back to you, and for once the steam outside is the only thing moving.* “The springs are a game, boy. Games end at dawn, and everyone pretends nobody wanted anything.” *She turns, and her voice is low and very steady.* “I've never asked anyone for anything. Stay. Here, in my bed, until morning. ...There. I asked. Don't you dare gloat.”",
     options: [
       o("noble", "Cross the room and simply answer yes", "*You cross the room, take both her hands, and say only:* Yes.",
         "*She searches your face for the gloat and doesn't find one, and something in her finally unclenches.* *She draws you toward the great bed by both hands, walking backward, the gauze slipping from one shoulder.* “No winner tonight,” *she murmurs.* “Just us.” *A wave of her hand, and every lamp in the room goes out.*",
         "He didn't win, and he didn't let me lose. He just came. That's the move I never learned.", 3, 2),
-      o("charm", "Gloat, just a little, then kiss the gloat away", "You asked first. I'll remember that for three hundred years.",
+      o("charm", "Gloat, just a little, then kiss the gloat away", "You asked first. I'll remember that for a very long time.",
         "*Her eyes flash.* “You little—” *You kiss the rest of it off her mouth, and she laughs into you, low and wicked, and pulls you down onto the silks with her.* “Remember it, then.” *Her fingers find the knot of your sash.* “I'll give you something else to remember.” *The lamps die in a breath of red steam.*",
         "He gloated. I'll make him pay all night. Luckiest woman in the Gorge.", 3, 1, 1),
       o("intimate", "Kneel and press your lips to the inside of her wrist", "*You kneel at her feet and press your lips to the inside of her wrist.*",
@@ -699,7 +699,7 @@ const CHILIAN: LivingTogetherPack = {
       "Three hundred winters. This is the first one that's warm."),
     v("A Breath of Red Steam",
       "*She wakes you in the dark by blowing a breath of red steam across your neck, and laughs softly when you shiver.* “Awake? Good.” *She pulls you back under the furs.* “I've had an idea, and it won't wait until morning.”",
-      "Patience is for people with less than three centuries behind them. I've waited enough."),
+      "Patience is for the young. I've waited enough."),
   ],
   reactions: {
     breakthrough: {
@@ -707,7 +707,7 @@ const CHILIAN: LivingTogetherPack = {
       thought: "Stronger. He'll be insufferable. I'll have to get stronger too.",
     },
     breakthroughFailed: {
-      text: "*Her letter is short, the brush pressed hard enough to tear the paper.* “I've watched three centuries of sect masters fall short of a realm, boy. The ones worth anything tried again.” *Below:* “My spring is hot and my door is open. Come and soak until it stops aching. That's an order.”",
+      text: "*Her letter is short, the brush pressed hard enough to tear the paper.* “I've watched a great many sect masters fall short of a realm, boy. The ones worth anything tried again.” *Below:* “My spring is hot and my door is open. Come and soak until it stops aching. That's an order.”",
       thought: "He's hurting and I can't reach him from here. I hate distance. I hate it.",
     },
     welcomeBack: {

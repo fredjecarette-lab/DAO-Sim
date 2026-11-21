@@ -25,7 +25,10 @@ My own edits went through the same tool, or through a script that does the same 
 
 `check-all.sh` (lint, `audit:text`, `audit:dialogue`, `npm test`) was clean before every commit.
 
-HELPER_NUMBERS
+Patches applied: 80 from helper A (53 on the courts and maiden steps, 26 on the realm campaigns, Feng
+Ling and Xuan Ji, plus 2 of mine on top), 257 from helper B (65 on pair arcs and court scenes, 192
+trimming pet phrases), and about 40 of mine, besides the 8,147 quote fixes. Over the session 60-odd
+files changed.
 
 ## What I sampled, and why
 
@@ -105,7 +108,7 @@ Patterns found by reading, fixed across all files:
 | 4 | Bai Zhan in Yan Feiyan's steps | Done: he comes up the mountain for the ration list and the banner, joined or not; t10's front rank speaks instead |
 | 5 | 25 `costars.ts --later` rows | Read: all letters, mentions or life talks that play long after the co-star arrives. No change |
 | 6 | Fuzzy pairs | Sampled at threshold 6 (27 rows): every talk is gated after its milestone or is a deliberate rematch (Han Feng's t08) |
-| 7 | Pet phrases in the central ten | Su Tang's "between you and me" and Ming Yue's "not one sour note" kept as voice. Han Feng's gourd taps, Shen Lian's "a hundred and forty" and Chi Lian's "three hundred years" trimmed (helper B) |
+| 7 | Pet phrases in the central ten | Su Tang's "between you and me" and Ming Yue's "not one sour note" kept as voice. Trimmed by helper B: Han Feng's gourd taps from 95 to 14, Shen Lian's "a hundred and forty" from 35 to 10, Chi Lian's "three hundred years" from about 102 to 15, each kept where the gesture or the number lands |
 | 8 | The epilogue's length | Left for Session 6 (about 250 flag fates now) |
 
 ## Director's decisions

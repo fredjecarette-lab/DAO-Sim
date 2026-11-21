@@ -1363,7 +1363,7 @@ export const PAIR_ARCS_B: PairArc[] = [
           {
             label: "Stay silent. Let them grieve together, finally.",
             outcome:
-              "Neither of them weeps; they are both far too proud. But Chi Lian moves along the rock, inch by inch, until her shoulder touches her grandmother's, and Chi Yue does not move away, and the spring steams around them like breath held for three centuries and let go.",
+              "Neither of them weeps; they are both far too proud. But Chi Lian moves along the rock, inch by inch, until her shoulder touches her grandmother's, and Chi Yue does not move away, and the spring steams around them like breath held since Chi Xia left, and let go.",
             aTrust: 4,
             bTrust: 4,
             righteous: 1,

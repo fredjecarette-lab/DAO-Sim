@@ -288,8 +288,8 @@ romance pair; only the pairs above court each other. The two women may kiss each
 night (owner's call, Session 3) without becoming a pair: that needs `interRomance` and the scenes
 that court it.
 
-**Bai Ruoxi and Qin Shuang.** Fourteen duels since they were girls, seven wins each, and one draw
-on a frozen river that neither will admit was a draw.
+**Bai Ruoxi and Qin Shuang.** Fourteen duels since they were girls, seven wins each, and a
+fifteenth on a frozen river that neither will admit was a draw.
 
 **Timelines settled in the narrative audit (Session 3).**
 - **Gu Qingcheng (34):** Hua Qing's lady-in-waiting at 14; presented to Patriarch Cang the morning

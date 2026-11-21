@@ -109,3 +109,77 @@ export function around(text: string, idx: number, n = 90): string {
   const a = Math.max(0, idx - n), b = Math.min(text.length, idx + n);
   return (a > 0 ? "…" : "") + text.slice(a, b).replace(/\s+/g, " ") + (b < text.length ? "…" : "");
 }
+
+// ── The world around the companions (Session 5) ─────────────────────────────────────────────
+// Pair arcs, court scenes, joint scenes, gathering lines, chapter echoes, domain courts, maiden
+// questlines and dispatches as units. `cast` lists the companions the scene is built around (they
+// are present by construction, so the co-star check skips them); `chapter` is the earliest chapter
+// it can play (its minChapter and its cast's chapters); `cid` is the first of the cast, or "world".
+export type WorldSrc = "pair" | "court" | "joint" | "gather" | "chapterEcho" | "domain" | "maiden" | "dispatch";
+export interface WorldUnit extends Omit<Unit, "src"> { src: WorldSrc; cast: string[]; flag?: string }
+
+/** The chapter a realm index first plays in (bible §5). */
+export const realmChapter = (r: number) => [1, 1, 2, 2, 3, 5, 6, 7, 8, 9, 10, 11, 11, 12][Math.max(0, Math.min(13, r))];
+
+let wcache: WorldUnit[] | null = null;
+export async function worldUnits(): Promise<WorldUnit[]> {
+  if (wcache) return wcache;
+  const { PAIR_ARCS_A } = await import("../../src/data/companions/pairArcsA");
+  const { PAIR_ARCS_B } = await import("../../src/data/companions/pairArcsB");
+  const { COURT_SCENES } = await import("../../src/data/companions/courtScenes");
+  const { JOINT_SCENES } = await import("../../src/data/companions/jointScenes");
+  const G = await import("../../src/data/companions/gatheringLines");
+  const { CHAPTER_ECHOES } = await import("../../src/data/companions/echoes");
+  const { DOMAIN_COURTS } = await import("../../src/data/domains/index");
+  const { MAIDEN_QUESTLINES } = await import("../../src/data/skillsAndQuests");
+  const { DISPATCH_TEMPLATES } = await import("../../src/data/storyQuests");
+  const { defaultState } = await import("../../src/data/gameData");
+  const chOf = (id: string) => (COMPANION_PACKS[id] as any)?.chapter ?? 1;
+  const out: WorldUnit[] = [];
+  const add = (u: Partial<WorldUnit> & { src: WorldSrc; id: string; text: string; cast: string[] }) =>
+    out.push({ cid: u.cast[0] ?? "world", chapter: 1, minMs: 0, aff: 0, fade: false, narr: u.text, opts: [], ...u } as WorldUnit);
+  for (const a of [...PAIR_ARCS_A, ...PAIR_ARCS_B]) {
+    const base = Math.max(a.minChapter ?? 0, chOf(a.a), chOf(a.b));
+    a.steps.forEach((s, i) => {
+      const opts = s.choices.map((c) => ({ text: [c.label, c.outcome].join("\n"), req: c.req, flag: c.setFlag }));
+      add({ src: "pair", id: `${a.id}#${i + 1}`, cast: [a.a, a.b], chapter: Math.max(base, s.req?.minChapter ?? 0), aff: s.req?.minAffection ?? a.minAffection ?? 0,
+        narr: [i === 0 ? a.summary : "", s.hook, s.scene].join("\n"), text: [i === 0 ? `${a.title}\n${a.summary}` : "", s.title, s.hook, s.scene, ...opts.map((o) => o.text), i === a.steps.length - 1 ? a.epilogue : ""].join("\n"), opts, flag: a.flag ?? s.req?.flag });
+    });
+  }
+  for (const c of COURT_SCENES) {
+    const opts = c.choices.map((x: any) => ({ text: [x.label, x.outcomeText].join("\n"), flag: x.setFlag }));
+    const narr = [c.summary, ...c.lines.map((l) => l.text)].join("\n");
+    add({ src: "court", id: c.id, cast: [c.actorId, c.targetId], chapter: Math.max(c.minChapter ?? 0, chOf(c.actorId), chOf(c.targetId)), narr, text: [c.title, narr, ...opts.map((o) => o.text)].join("\n"), opts, flag: c.flag });
+  }
+  for (const j of JOINT_SCENES) {
+    const text = [j.title, j.invitation, j.hostLine, j.guestLine, j.scene, j.declineText, ...(j.repeats ?? []).flatMap((r) => [r.invitation, r.hostLine, r.guestLine, r.scene])].join("\n");
+    add({ src: "joint", id: j.id, cast: [j.hostId, j.guestId], chapter: Math.max(j.minChapter ?? 0, chOf(j.hostId), chOf(j.guestId)), aff: j.minAffection, minMs: j.minMilestones ?? 4, fade: true, text, flag: j.flag });
+  }
+  for (const [occ, cases] of Object.entries(G.GATHERING_LINES)) for (const [k, lines] of Object.entries(cases as Record<string, string[]>)) lines.forEach((t, i) => add({ src: "gather", id: `${occ}:${k}${i + 1}`, cast: [], text: t }));
+  for (const [n, t] of Object.entries(CHAPTER_ECHOES)) add({ src: "chapterEcho", id: `ch${n}`, cast: [], chapter: Number(n), text: t as string });
+  for (const d of DOMAIN_COURTS as any[]) {
+    const ch = chOf(d.companionId), cast = [d.companionId];
+    for (const [stage, gs] of Object.entries(d.greetings as Record<string, string[]>)) gs.forEach((g, i) => add({ src: "domain", id: `${d.companionId}:greet:${stage}${i + 1}`, cast, chapter: ch, text: g }));
+    (d.farewells as string[]).forEach((f, i) => add({ src: "domain", id: `${d.companionId}:farewell${i + 1}`, cast, chapter: ch, text: f }));
+    for (const n of d.news) add({ src: "domain", id: `${d.companionId}:news:${n.id}`, cast, chapter: Math.max(ch, n.minChapter ?? 0), text: [n.title, n.text].join("\n"), flag: n.flag });
+    for (const p of d.petitions) {
+      const opts = p.options.map((o: any) => ({ text: [o.label, o.outcome].join("\n"), req: o.req, flag: o.setFlag }));
+      add({ src: "domain", id: `${d.companionId}:petition:${p.id}`, cast, chapter: Math.max(ch, p.minChapter ?? 0), narr: [p.title, p.petitioner, p.text].filter(Boolean).join("\n"), text: [p.title, p.petitioner, p.text, ...opts.map((o: any) => o.text)].filter(Boolean).join("\n"), opts });
+    }
+    add({ src: "domain", id: `${d.companionId}:pact`, cast, chapter: ch, text: [d.pact.desc, d.pact.scene, d.pact.vowLine].join("\n") });
+    add({ src: "domain", id: `${d.companionId}:wedding`, cast, chapter: ch, text: [d.wedding.desc, d.wedding.ceremony, d.wedding.vowLine].filter(Boolean).join("\n") });
+  }
+  for (const m of MAIDEN_QUESTLINES as any[]) (m.steps ?? []).forEach((s: any, i: number) => add({ src: "maiden", id: `${m.companionId}:maiden${i + 1}`, cast: [m.companionId], chapter: chOf(m.companionId), text: Object.values(s).filter((v) => typeof v === "string").join("\n") }));
+  const st = defaultState();
+  for (const d of DISPATCH_TEMPLATES as any[]) {
+    const cond = String(d.condition ?? "");
+    const cast = [...cond.matchAll(/hasRecruited\(\w+,\s*"(\w+)"\)/g)].map((m) => m[1]);
+    const realm = Number(cond.match(/realmIndex\s*>=\s*(\d+)/)?.[1] ?? 0);
+    let body = "";
+    try { body = d.text(st); } catch { body = ""; }
+    const opts = (d.choices ?? []).map((c: any) => ({ text: [c.tag, c.msg].join("\n") }));
+    add({ src: "dispatch", id: d.id, cast, chapter: Math.max(1, realmChapter(realm), ...cast.map(chOf)), narr: body, text: [d.title, d.subtitle, body, ...opts.map((o: any) => o.text)].join("\n"), opts });
+  }
+  wcache = out;
+  return out;
+}

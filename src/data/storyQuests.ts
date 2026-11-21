@@ -34,7 +34,7 @@ interface DispatchTemplate {
 /** True when the companion with this id has joined Cloudpeak. */
 const hasRecruited = (s: GameState, id: string) => s.companions.some((c) => c.id === id && c.recruited);
 
-const DISPATCH_TEMPLATES: DispatchTemplate[] = [
+export const DISPATCH_TEMPLATES: DispatchTemplate[] = [
   // ---------------------------------------------------------------------------
   // Companion threads (gated by recruitment, so they never run ahead of the story)
   // ---------------------------------------------------------------------------

@@ -3282,8 +3282,13 @@ export function getPavilionGuidedChoices(
     });
   }
 
-  if (highAffLady) {
-    const targetLady = favLady ?? highAffLady;
+  // The order of firsts (bible §2): a kiss before everyone waits for her milestone 2, the curtains
+  // for milestone 4 with every guest (and a night together is never with the men).
+  const kissable = (c: Companion) => c.gender === "female" && c.affection >= 45 && milestonesDone(c, state) >= 2;
+  const kissLady = favLady && kissable(favLady) ? favLady : invited.find(kissable);
+  const curtainsOk = invited.length > 0 && invited.every((c) => c.gender === "female" && milestonesDone(c, state) >= 4);
+  if (highAffLady && kissLady) {
+    const targetLady = kissLady;
     choices.push({
       id: "pav_kiss_guest",
       tone: "intimate",
@@ -3294,7 +3299,7 @@ export function getPavilionGuidedChoices(
     });
   }
 
-  if (occasion === "tryst" || veryHighLadies) {
+  if ((occasion === "tryst" || veryHighLadies) && curtainsOk) {
     choices.push({
       id: "pav_fade_curtains",
       tone: "intimate",

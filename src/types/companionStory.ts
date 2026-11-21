@@ -205,6 +205,11 @@ export interface CompanionTalk {
     recruited?: boolean;
     flag?: string;
     notFlag?: string;
+    /**
+     * A story flag this talk waits for WITHOUT holding up the talks after it (like a co-star who
+     * hasn't joined yet): later talks go ahead, and this one plays once the flag is set.
+     */
+    waitsFor?: string;
     /** Another talk id that must be finished first. */
     afterTalk?: string;
     /** Personal bond-quest steps completed. */

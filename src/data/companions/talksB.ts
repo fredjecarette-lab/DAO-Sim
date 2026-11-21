@@ -343,7 +343,7 @@ const zhaolinyu: CompanionTalk[] = [
     "zhaolinyu_t07",
     "Interest Compounds Nightly",
     "romance",
-    { minChapter: 4, minAffection: 55, minQuestStage: 2 },
+    { minChapter: 4, minAffection: 55, minQuestStage: 2, minMilestones: 2 },
     "Since the rooftop, Linyu has been keeping a running tally of kisses owed. Tonight she tried to collect a payment in advance.",
     S(
       "*A small gold-edged invoice is waiting on your pillow when you retire: 'For services rendered on the Golden Vault roof—one kiss, first instalment. Balance outstanding: considerable. Interest: nightly.' It is signed with a lipstick print.* *The next morning, Linyu arrives for council looking extremely innocent.*",
@@ -434,10 +434,10 @@ const zhaolinyu: CompanionTalk[] = [
     "zhaolinyu_t09",
     "Collateral",
     "romance",
-    { minAffection: 75, minQuestStage: 3, afterTalk: "zhaolinyu_t07" },
-    "Linyu called in a balance that had been compounding since the rooftop. The ledger for that night has no figures in it at all.",
+    { minAffection: 75, minQuestStage: 3, afterTalk: "zhaolinyu_t07", minMilestones: 4 },
+    "Linyu called in a balance that has been compounding since the private viewing. The ledger for that night has no figures in it at all.",
     S(
-      "*A note in gold ink: 'Final notice. The balance on your account has reached a figure I'm no longer comfortable writing down. Settlement is due in person, tonight, at the Golden Vault's top floor. Come alone. Bring nothing; I've accounted for everything.'*",
+      "*A note in gold ink: 'Second notice. Since the private viewing, the balance on your account has grown to a figure I'm no longer comfortable writing down. Settlement is due in person, tonight, at the Golden Vault's top floor. Come alone. Bring nothing; I've accounted for everything.'*",
       o("charm", "Arrive with a single flameberry", "Arrive with a single Phoenix Flameberry and offer it as a down payment.",
         "*She takes it, bites, and licks the red juice from her thumb without breaking your gaze.* \"Hot. Sweet. Overpriced.\" *A slow smile.* \"Like you. Come in. Shut the door—no, lock it. I'm not having Bai Zhan walk in on an audit.\"",
         "He brought my favourite fruit. He's been reading my ledger. Or my mind. Either way.", { affection: 3, awe: 1 }),
@@ -449,13 +449,13 @@ const zhaolinyu: CompanionTalk[] = [
         "He made me come to him. I came. We'll discuss that later. Much later.", { affection: 2, awe: 3, corruption: 1 })
     ),
     S(
-      "*She has cleared the top floor of everything but lamplight, a low couch, and the Ledger of Impossible Luck lying closed on a side table.* \"I want you to know what you're getting,\" *she says, suddenly serious.* \"I'm not easy. I count things. I'll invoice you on our wedding night. I'll never stop being afraid you'll leave with the silver.\" *Her fingers fumble the first tie of her robe.* \"That's the full disclosure.\"",
+      "*She has cleared the top floor of everything but lamplight, a low couch, and the Ledger of Impossible Luck lying closed on a side table. No dais. No gavel.* \"Last time I put myself up as Lot One and hid behind a gavel all night,\" *she says, suddenly serious.* \"Tonight you get what I left out of the catalogue. I'm not easy. I count things. I'll invoice you on our wedding night. I'll never stop being afraid you'll leave with the silver.\" *Her fingers fumble the first tie of her robe: Zhao Linyu, who drew gold pins from her hair one by one without a tremor.* \"That's the full disclosure.\"",
       o("intimate", "Untie the robe for her, slowly", "Cover her hands with yours and untie it together, slowly, as if there were all the time in the world.",
         "*Her breath catches.* \"You're not even negotiating.\" *The silk slips from one shoulder, and she lets it.* \"I always negotiate. I can't think of a single term.\" *She pulls you down by the sash.* \"Tonight the books are closed.\"",
         "No figures. No terms. Just his hands. Father, forgive me—I've found something I won't put a price on.", { affection: 4, trust: 2, jealousy: -3 }),
       o("noble", "Disclose something of your own first", "Then here's my disclosure: I'm older than this city, and I've been betrayed by everyone I trusted. I'm still here.",
         "*She stares at you, robe half undone, forgetting it entirely.* \"Older than the city.\" *She sits beside you, close, and takes your hand in both of hers.* \"Then we're both terrible investments. How wonderful.\"",
-        "He told me something true and terrifying, and I wasn't afraid. I'm only afraid of the morning.", { trust: 4, affection: 2 }),
+        "He told me something true and terrifying, and I wasn't afraid. I'm not even afraid of the morning any more.", { trust: 4, affection: 2 }),
       o("charm", "Tell her she can invoice you all she likes", "Invoice me on our wedding night. I'll pay every line, slowly.",
         "\"Slowly,\" *she repeats, and laughs, low and wicked.* \"Line one: the robe.\" *She steps out of it entirely and stands in lamplight wearing only her gold earrings.* \"Line two is going to cost you a great deal more.\"",
         "He made me laugh with my clothes off. No one's managed that. I'm adding it to his credit.", { affection: 4, awe: 1 })
@@ -463,11 +463,11 @@ const zhaolinyu: CompanionTalk[] = [
     S(
       "*She draws you down onto the couch, gold thread scattering across the floor, the Ledger forgotten. At the last moment she catches your face in her hands.* \"Say it,\" *she whispers.* \"Say what this is. I need to write it down in the morning.\"",
       o("intimate", "This is mine and yours. Not for sale", "This isn't a sale or a loan. It's ours, and it's not for sale at any price.",
-        "*Her eyes shine.* \"Not for sale.\" *She kisses you, and this time there is no counting at all.* *The lamps go out one by one, and the Ledger of Impossible Luck spends the night closed on its table, with nothing to record.*",
-        "Morning. Gold thread everywhere. I wrote one line in my ledger: 'Assets not for sale—two.'", { affection: 4, trust: 3, jealousy: -4 },
+        "*Her eyes shine.* \"Not for sale.\" *She kisses you, and this time there is no counting at all.* *Nobody blows out the lamps. They burn down on their own, and the Ledger of Impossible Luck spends the night closed on its table, with nothing to record.*",
+        "Morning. I wrote one line in my ledger, under the private viewing: 'Assets not for sale—two.'", { affection: 4, trust: 3, jealousy: -4 },
         { isFadeToBlack: true }),
       o("charm", "Call it a merger", "A merger. Hostile, if you prefer.",
-        "*She bursts out laughing and drags you down.* \"Hostile,\" *she agrees, eyes bright, and then her mouth is too busy for terms.* *The gavel on the side table rolls to the floor at some point. Nobody picks it up.*",
+        "*She bursts out laughing and drags you down.* \"Hostile,\" *she agrees, eyes bright, and then her mouth is too busy for terms.* *At some point her abacus rolls off the side table and scatters beads across the floor. Nobody counts them.*",
         "A merger. I've closed a thousand deals. This is the only one I've celebrated.", { affection: 4, awe: 1, jealousy: -3 },
         { isFadeToBlack: true }),
       o("villain", "Call it a debt she'll owe forever", "This is the debt you'll owe me for the rest of your life. Pay it with interest.",
@@ -482,9 +482,9 @@ const zhaolinyu: CompanionTalk[] = [
     "The Blank Page",
     "romance",
     { minAffection: 85, minQuestStage: 4 },
-    "Linyu drafted the contract that would make her an Imperial Concubine of Cloudpeak, nine pages long, and left the last page for you.",
+    "Linyu brought you the draft of the contract that will make her an Imperial Concubine of Cloudpeak, nine pages long. Page nine stays blank until the Inner Pavilion, but she knows now what you mean to write on it.",
     S(
-      "*Nine pages, gold-edged, sit on your desk with an abacus bead as a paperweight. Page one: titles. Page two: the pavilion keys. Page three: the Golden Vault's dividends. Linyu stands at the window, very straight, not looking.* \"Read it,\" *she says.* \"All of it. Line six of every page.\"",
+      "*The night before she means to carry it to the Inner Pavilion, nine pages, gold-edged, sit on your desk with an abacus bead as a paperweight: the draft. Page one: titles. Page two: the pavilion keys. Page three: the Golden Vault's dividends. Linyu stands at the window, very straight, not looking.* \"Read it,\" *she says.* \"All of it. Line six of every page. I'm not walking into a signing with a single clause unread.\"",
       o("noble", "Read every line, aloud", "Read the whole contract aloud, every line, so she can hear you mean it.",
         "*By page four her shoulders have begun to shake. By page seven she's laughing at her own clauses.* \"Stop—'the consort shall not refer to the treasury as cute'—I wrote that at three in the morning—\" *She turns at last, eyes wet.* \"You read all of it.\"",
         "He read all of it. Out loud. Even the clause about the tea.", { trust: 3, affection: 3 }),
@@ -496,7 +496,7 @@ const zhaolinyu: CompanionTalk[] = [
         "He found the missing clause. I'm glad. I wanted him to know I took it out.", { awe: 2, trust: 2 })
     ),
     S(
-      "*Page nine is blank but for her signature at the bottom, already dry.* \"I signed first,\" *she says.* \"I've never signed first in my life. I'm told that's what trust looks like.\" *She swallows.* \"Before you write, tell me one thing. Why me? You could have the Metropolis without marrying the woman who owns its gold.\"",
+      "*Page nine is blank but for one thin gold rule where the signatures will go.* \"Tomorrow I sign first,\" *she says.* \"I've never signed first in my life. I'm told that's what trust looks like.\" *She swallows.* \"Before you write anything, tell me one thing. Why me? You could have the Metropolis without marrying the woman who owns its gold.\"",
       o("intimate", "Because you counted me and stayed", "Because you looked at me, couldn't price me, and stayed anyway.",
         "*She closes her eyes.* \"Lot one I could never appraise.\" *Her voice wobbles.* \"I still can't. I've stopped trying. I just keep walking past it, wanting to touch it.\"",
         "He remembered my words from the counting room. Months ago. He keeps everything I say.", { affection: 4, trust: 2 }),
@@ -508,21 +508,21 @@ const zhaolinyu: CompanionTalk[] = [
         "He gave me the business reason first. Then he gave me the other one, and it wasn't about money at all.", { awe: 3, affection: 1, corruption: 1 })
     ),
     S(
-      "*She holds out the brush.* \"Page nine. One line, whatever you like. I've decided I can live with any term you write.\" *Her hand isn't quite steady.* \"Imperial Concubine of Cloudpeak. Expensive, exclusive, and—\" *she clears her throat* \"—impossible to buy back.\"",
-      o("intimate", "Write: 'Assets I will not sell: you.'", "Write in her father's column heading: 'Assets I will not sell'—and beneath it, her name.",
-        "*She reads it twice. Her face crumples.* \"That's Father's column.\" *She signs again, beside it, her brush shaking so badly the stroke wobbles.* \"Imperial Concubine,\" *she manages.* \"Never, ever let me check the figures today.\"",
-        "Father's column, in his hand, with my name in it. He found the one line that could undo me.", { affection: 4, trust: 4, jealousy: -4 }),
-      o("noble", "Write: 'Debt collected. Nothing owed.'", "Write: 'Debt collected. Nothing owed, by anyone, ever again.'",
-        "*She stares at the line, then laughs through sudden tears.* \"You wrote my father's last line for me.\" *She presses her seal beside it so hard the jade cracks.* \"Imperial Concubine. Paid in full.\"",
+      "*She gathers the nine pages and squares them, twice.* \"Tomorrow you write page nine in front of witnesses, so I can't pretend I dreamt it. I've decided I can live with any term you write.\" *Her hand isn't quite steady on the stack.* \"But I've never once walked into a signing without knowing the other party's line. Tell me tonight. One line. I'll pretend to be surprised.\"",
+      o("intimate", "Promise: 'Assets I will not sell: you.'", "Tell her what page nine will say: her father's column heading, 'Assets I will not sell'—and beneath it, her name.",
+        "*She has to sit down.* \"That's Father's column.\" *Her face crumples, and she presses the back of her wrist to her mouth until it passes.* \"Tomorrow,\" *she manages.* \"Write it tomorrow, in front of all of them. And never, ever let me check the figures.\"",
+        "Father's column, with my name in it. He found the one line that could undo me, and now I have to survive it twice.", { affection: 4, trust: 4, jealousy: -4 }),
+      o("noble", "Promise: 'Debt collected. Nothing owed.'", "Tell her what page nine will say: 'Debt collected. Nothing owed, by anyone, ever again.'",
+        "*She stares at you, then laughs through sudden tears.* \"You'd write my father's last line for me.\" *She takes up her jade seal and turns it over and over, pressing it to nothing yet.* \"Tomorrow I'll press this beside it so hard it cracks. Paid in full.\"",
         "Nothing owed. For once in my life I believe it.", { affection: 3, trust: 4, righteous: 2 },
         { req: { flag: "zhaolinyu_debt_forgiven" } }),
-      o("villain", "Write: 'The balance is still open.'", "Write only: 'The balance remains open. Interest: forever.'",
-        "*She reads it and goes very still, then smiles the slow, sharp smile she uses at auctions.* \"Forever.\" *She signs beside it with a flourish.* \"Imperial Concubine of a man who will never let me finish paying. I accept.\" *She seals it with a kiss instead of the jade.*",
-        "Open forever. He knew exactly what I wanted and wrote it as a threat. I adore him.", { affection: 3, awe: 3, corruption: 2, jealousy: -3 },
+      o("villain", "Promise: 'The balance is still open.'", "Tell her page nine will say only: 'The balance remains open. Interest: forever.'",
+        "*She goes very still, then smiles the slow, sharp smile she uses at auctions.* \"Forever.\" *She slides the blank page back into the stack.* \"A man who will never let me finish paying. Write it tomorrow and I'll sign beside it with a flourish.\" *She seals the promise with a kiss instead of the jade.*",
+        "Open forever. He knew exactly what I wanted and phrased it as a threat. I adore him.", { affection: 3, awe: 3, corruption: 2, jealousy: -3 },
         { req: { flag: "zhaolinyu_debt_held" } }),
-      o("charm", "Write: 'Price: one morning-after.'", "Write: 'Price agreed: every morning-after, forever. No refunds.'",
-        "*She bursts out laughing and throws the brush at you.* \"That was not on the market!\" *She signs anyway, grinning.* \"It is now. Sold. To the man with no manners.\"",
-        "The morning-after. Finally on the market, and sold in one bid.", { affection: 4, trust: 2, jealousy: -3 })
+      o("charm", "Promise: 'Price: one morning-after.'", "Tell her page nine will say: 'Price agreed: every morning-after, forever. No refunds.'",
+        "*She bursts out laughing and throws the brush at you.* \"That was not on the market!\" *She picks it up again, grinning.* \"It is now. Write it tomorrow and I'll sign it. Sold, to the man with no manners.\"",
+        "The morning-after. Finally on the market, and sold in one bid. Tomorrow it goes in ink.", { affection: 4, trust: 2, jealousy: -3 })
     )
   ),
 ];

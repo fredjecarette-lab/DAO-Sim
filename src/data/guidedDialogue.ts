@@ -2906,8 +2906,12 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
   };
 }
 
-/** The talk's scene brings in a companion who hasn't joined yet (it waits for them). */
+/**
+ * The talk is waiting on something outside her own chain: a companion in its scene who hasn't
+ * joined yet, or a story flag named in `unlock.waitsFor`. Either way it doesn't hold up later talks.
+ */
 function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
+  if (talk.unlock.waitsFor && !state.storyFlags.includes(talk.unlock.waitsFor)) return true;
   return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id]);
 }
 

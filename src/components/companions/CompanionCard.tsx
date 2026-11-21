@@ -6,7 +6,7 @@ import { getCompanionCourtingProfile } from "../../data/gameData";
 import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
 import { Button, InkIcon, Panel, Seal, cx } from "../ui";
 import { Portrait, StatChip } from "./shared";
-import { nextAuthoredTalk } from "../../data/guidedDialogue";
+import { idleThought, nextAuthoredTalk } from "../../data/guidedDialogue";
 
 export interface CompanionCardProps {
   c: Companion;
@@ -55,6 +55,8 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
     : !c.recruited && !c.staysInDomain && arrived
     ? "Waiting at your gate"
     : null;
+  // On quiet days the card shows what she is privately thinking instead.
+  const thought = status ? null : idleThought(c, gameState);
 
   return (
     <Panel as="article" className={cx(isActiveChat && "ring-2 ring-vermilion/55")}>
@@ -88,6 +90,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             <span className="truncate text-ink-3">· {court.dispositionStage}</span>
           </div>
           {status && <p className="mt-1 truncate text-[11.5px] font-semibold text-vermilion">{status}</p>}
+          {thought && <p className="mt-1 text-[11.5px] italic leading-snug text-ink-3">“{thought}”</p>}
           {showStats && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               <StatChip label={c.gender === "male" ? "Bond" : "♥"} value={c.affection} tone="vermilion" />

@@ -2959,6 +2959,25 @@ export function isTalkUnlocked(
   return true;
 }
 
+/**
+ * One of her private thoughts (pack idleThoughts) for the companion card. More of the list opens
+ * as affection grows (it is written roughly in story order), one is chosen per real day, and a
+ * thought that names a companion who hasn't joined yet is skipped.
+ */
+export function idleThought(companion: Companion, state: GameState, now = Date.now()): string | null {
+  if (!companion.recruited) return null;
+  const all = getCompanionPack(companion.id)?.idleThoughts ?? [];
+  if (all.length === 0) return null;
+  const open = Math.min(all.length, Math.max(2, Math.ceil((all.length * (companion.affection + 10)) / 100)));
+  const pool = all
+    .slice(0, open)
+    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id]));
+  if (pool.length === 0) return null;
+  let seed = Math.floor(now / 86_400_000);
+  for (const ch of companion.id) seed += ch.charCodeAt(0);
+  return pool[seed % pool.length];
+}
+
 /** Her bond scenes completed (a wedded domain maiden counts as all five). */
 export function milestonesDone(companion: Companion, state: GameState): number {
   const n = companion.completedMilestones?.length ?? 0;

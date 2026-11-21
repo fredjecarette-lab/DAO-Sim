@@ -2049,8 +2049,8 @@ const MINGYUE: CompanionStoryPack = {
       subtitle: "The part of the quarrel on the dock she has never said aloud.",
       kind: "fun",
       sceneText:
-        "*No pipa tonight. You already know about the boat and the dock; tonight she tells you the part she left out.* “When she asked me to come to the Metropolis, what I said was cruel. What I meant was: I love you, and I'm terrified of needing anyone that much.” *She's quiet a long time.* “Four years, and I've finally said it out loud. To the wrong person.” “You don't mind that part of my heart is hers?” *You tell her a heart isn't a room with one bed. She laughs, wet-eyed.* “That's either very wise or very wicked, darling.”",
-      innerThought: "He didn't flinch at Liu Qing's name. He never makes me choose a key. I didn't know a man could be so roomy.",
+        "*No pipa tonight. You already know about the boat and the dock; tonight she tells you the part she left out.* “When she asked me to come to the Metropolis, what I said was cruel. What I meant was: I love you, and I'm terrified of needing anyone that much.” *She's quiet a long time.* “Four years, and I've finally said it out loud. To the wrong person.” *She laughs, wet-eyed, and leans against you.* “Or the right one, for practice. You said a heart isn't a room with one bed. I'm starting to believe you, darling. That's the frightening part.”",
+      innerThought: "I said the thing I couldn't say on the dock. To him first, like a rehearsal. He listened as if it were the real performance.",
       deltas: { affection: 3, trust: 4 },
     },
     {

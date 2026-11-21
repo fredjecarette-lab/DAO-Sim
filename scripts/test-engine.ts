@@ -222,6 +222,24 @@ test("discovery cards: none during the tutorial, one at a time, each only once",
   assert.equal(markDiscoverySeen(s, first!.id), s, "marking twice changes nothing");
 });
 
+test("at most one new authored court scene a day", () => {
+  const ids = ["linyue", "sutang", "waner", "qingxue", "shenlian", "ruoxi", "mingyue", "qingcheng"];
+  const comps = fresh().companions.map((c) =>
+    ids.includes(c.id) ? { ...c, recruited: true, affection: 70, trust: 60 } : { ...c, recruited: false, staysInDomain: false }
+  );
+  let events: SectPulseEvent[] = [];
+  let log: Record<string, { count: number; last: number }> = {};
+  let fresh_ = 0;
+  for (let i = 0; i < 40; i++) {
+    const ev = generateSectPulseEvent(comps, 8, null, 5, [], log, events);
+    if (!ev) break;
+    if (ev.sceneKey?.startsWith("court_") && !log[ev.sceneKey]) fresh_++;
+    events = [{ ...ev, resolved: true }, ...events].slice(0, 10);
+    log = { ...log, [ev.sceneKey!]: { count: (log[ev.sceneKey!]?.count ?? 0) + 1, last: Date.now() } };
+  }
+  assert.ok(fresh_ <= 1, `${fresh_} new authored court scenes in one day`);
+});
+
 test("the Living Pulse doesn't repeat itself and only shows people who joined", () => {
   const ids = ["linyue", "sutang", "waner", "qingxue"];
   const base = fresh();

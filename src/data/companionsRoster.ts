@@ -1885,8 +1885,11 @@ export function generateSectPulseEvent(
   // One waiting scene per companion: nobody already in an unanswered scene appears in a new one.
   const busy = new Set(recent.filter((e) => !e.resolved).flatMap((e) => [e.actorId, e.targetId]));
   const lastKinds = recent.slice(0, 2).map((e) => templateName(e.title));
+  // A court scene still waiting for an answer counts as shown today (pacing of new authored scenes).
+  const log = { ...(sceneLog ?? {}) };
+  for (const e of recent) if (!e.resolved && e.sceneKey?.startsWith("court_") && !log[e.sceneKey]) log[e.sceneKey] = { count: 1, last: now };
   for (let attempt = 0; attempt < 40; attempt++) {
-    const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, sceneLog);
+    const ev = generateSectPulseEventOnce(companions, day, favoriteCompanionId, storyChapter, storyFlags, log);
     if (!ev) return null;
     const key = ev.sceneKey ?? `gen_${ev.title}`;
     if (recentKeys.has(key)) continue;
@@ -2049,7 +2052,13 @@ function generateSectPulseEventOnce(
       // Nobody in the scene who hasn't joined yet.
       !missingCostars(`court:${sc.id}`, JSON.stringify([sc.summary, sc.lines]), companions, [sc.actorId, sc.targetId])
   );
-  const unseen = possible.filter((sc) => !sceneLog?.[`court_${sc.id}`]);
+  // Pacing (Session 7): at most one new authored scene per real day, so a chapter's handful of new
+  // scenes lasts about as long as the chapter instead of being used up in two days.
+  const today = new Date(now).toDateString();
+  const newToday = Object.entries(sceneLog ?? {}).some(
+    ([k, l]) => k.startsWith("court_") && l.count === 1 && new Date(l.last).toDateString() === today
+  );
+  const unseen = newToday ? [] : possible.filter((sc) => !sceneLog?.[`court_${sc.id}`]);
   const rested = possible.filter((sc) => {
     const l = sceneLog?.[`court_${sc.id}`];
     return l && now - l.last >= SCENE_REPEAT.courtRestMs;
@@ -2970,8 +2979,8 @@ export function admitGateVisitors<T extends {
 /** Joint scenes whose two women are both present, close enough, and both love the Sovereign enough. */
 /** How long authored scenes rest before they can happen again (real time). */
 export const SCENE_REPEAT = {
-  /** A court scene between two companions. */
-  courtRestMs: 3 * 24 * 3600 * 1000,
+  /** A court scene between two companions, before it may replay (a replay is a noticed repeat). */
+  courtRestMs: 8 * 24 * 3600 * 1000,
   /** An invitation for a shared night (accepted or declined). Grows a little each time. */
   jointRestMs: 6 * 24 * 3600 * 1000,
   jointRestGrowthMs: 2 * 24 * 3600 * 1000,

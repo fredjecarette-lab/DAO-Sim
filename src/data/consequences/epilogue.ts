@@ -245,6 +245,8 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ruoxi_life_queen_unforgiven:
       "Bai Ruoxi made her Queen earn forgiveness the way she had earned everything: in battle, on the right flank, one winter at a time. Some years the Queen is ahead on the tally. Ruoxi is keeping count.",
 
+    hanfeng_life_court_spy:
+      "The old Court never got its captain back. It got a quiet young guard who smiled at everyone, whom Han Feng had trained himself. For twenty years the Regent's secrets reached Cloudpeak before they reached the Regent, and every New Year a jar arrives for the old man, unsigned.",
     hanfeng_life_court_refused:
       "The old Court offered Han Feng his name back if he would kneel with his banner. He never answered the letter. The Blood Banner marched under Cloudpeak's colours to the end, and its first rule is still carved over the hall door: nobody gets left on the field.",
     chilian_life_nightingale_tested:

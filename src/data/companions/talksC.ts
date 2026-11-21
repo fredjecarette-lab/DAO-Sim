@@ -3353,7 +3353,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "moqing_t07",
       "The Boy With the Torch",
       "reaction",
-      { minChapter: 9, minAffection: 54, afterTalk: "moqing_t06" },
+      { minChapter: 10, minAffection: 54, afterTalk: "moqing_t06" },
       "The torchbearer's story is ended. Mo Qing, last of the line that fled from him, has decided what his line will say about it.",
       [
         [

@@ -1134,7 +1134,7 @@ const TALKS_B: Record<string, CompanionTalk[]> = {
       st(
         "*She lays the letter in your hands.* “Don't open it, young man. Keep it. And when you think of leaving, come drink with me first.”",
         o("noble", "Promise to always come for tea first", "I'll always come for tea first.", "*She pours another cup.* “Then you'll never leave. My tea's that good.”", "He'll come first. He'll stay. My tea's that good.", { affection: 4, trust: 3 }),
-        o("intimate", "Open it now, in front of her", "*You break the seal.*", "*She doesn't stop you.* *You read; she watches; neither speaks.* *Then she draws you down beside her into the steam, and the screens slide shut.*", "He read it. All of it. And he's still here.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Open it now, in front of her", "*You break the seal.*", "*She doesn't stop you.* *You read; she watches; neither speaks.* *Then she takes the letter back, folds it, and tucks it into your sleeve herself.* “Mm. Last time you read it on our wedding night.” *She pats your hand, eyes bright.* “This time, young man, you'll have to court a widow properly first. I'm told it's very good for the character.”", "He read it. All of it. And he's still here. I'll make him earn the rest. Slowly, the way I like my tea.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1995,7 +1995,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets the page down.* “No more blank pages. If you go, we go. Two authors.”",
         o("noble", "Promise it", "Two authors. Always.", "*She cuts you off.* “I know.” *Then, softer, unpredicted:* “Say it again anyway.” *You do.*", "Said again. I knew it. I wanted it anyway. That's love, I think.", { affection: 4, trust: 3 }),
-        o("intimate", "Ask her to stop reading ahead tonight", "Stop reading ahead tonight. Find out with me.", "*She closes the Script with a soft thump.* “Find out,” she murmurs. “Yes. Show me.”", "No next line. Just this one. Just him.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask her to stop reading ahead tonight", "Stop reading ahead tonight. Find out with me.", "*She closes the Script with a soft thump, and then, to your surprise, keeps her hand flat on its cover.* “Find out,” she murmurs. “Yes.” *A breath.* “But I already know how that night went, in the last life. I read it. I remember it.” *She looks up, cool and flustered at once.* “I'd like one thing in this life I haven't read yet. Ask me again when I can't guess the answer.”", "No next line. I want it, and I want to not know it first. Both. That's new.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -2062,7 +2062,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She pulls you down onto the scarlet throne.* “Next time Heaven tries to burn you out, boy, you come here first. I'll hold your name for you. I'm good at it.”",
         o("noble", "Promise to come to her first", "I'll come to you first. Always.", "*She smiles the slow smile.* “Then I'll keep the throne warm.” *A beat.* “And Chi Lian. Bring her too.”", "Him. And Chi Lian. Both home. At the edge of Heaven.", { affection: 4, trust: 3 }),
-        o("intimate", "Call her bluff, as always", "And if I don't, you'll come and drag me back?", "*Her eyes go crimson and delighted.* “By the collar, boy,” she purrs, and pulls you down into the only seat in the Abyss worthy of an argument.", "Called my bluff. Again. Third life running.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Call her bluff, as always", "And if I don't, you'll come and drag me back?", "*Her eyes go crimson and delighted.* “By the collar, boy,” she purrs, and pulls you down onto the arm of her throne, close enough to taste the eclipse-wine, and stops there, her thumb on your lip. “No. I remember how that argument ended last time, and I won it.” *She lets you go, laughing.* “This life you'll have to lose to me properly, from the beginning. I've waited thirty thousand years. I can wait a season.”", "Called my bluff. Again. Third life running. I'll make him earn the throne room. It's more fun.", { affection: 4, awe: 1 })
       )
     ),
   ],

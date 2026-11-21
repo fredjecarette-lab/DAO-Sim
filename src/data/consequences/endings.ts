@@ -289,7 +289,7 @@ export const COMPANION_ENDINGS: CompanionEnding[] = [
   ),
   e(
     "yanluo",
-    "Yan Luo, Cloudpeak's Headsman of the Verdict, read the charges at the edge of the sky, as he asked to, and procedure was followed. His ledger has a new section now: the spared. It is longer than the other. Once a year he drinks one cup of blood-wine with you and laughs once, and everyone in the hall is unnerved.",
+    "Yan Luo, headsman of the Abyss and Blood Marshal of Cloudpeak's red-lined banner, read the charges at the edge of the sky, as he asked to, and procedure was followed. His ledger has a new section now: the spared. It is longer than the other. Once a year he drinks one cup of blood-wine with you and laughs once, and everyone in the hall is unnerved.",
     "Yan Luo serves as Cloudpeak's judge, and his verdicts are feared for their fairness. He and Xie Wuyou still drink, at length, to the people who disgraced them. He calls you ‘Brother’ rarely, and always with complete judicial seriousness.",
     "Yan Luo laid down his axe and became the Velvet Abyss's high judge, where every sentence is now read twice. Tie Shan still calls him ‘the butcher’, with respect. His court cites one precedent above all others: an accused who once pleaded honestly. He does not say whom.",
     "Yan Luo closed his ledger on you without writing a sentence, which is not how he does things. Every year he sends you the same page, the charge written and the verdict blank. ‘Procedure,’ the note says, ‘requires the accused to appear.’",

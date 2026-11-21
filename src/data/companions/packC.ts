@@ -1493,15 +1493,15 @@ const yanluo: CompanionStoryPack = {
     {
       id: "yanluo_m1",
       stageNum: 1,
-      title: "Three Hundred Strokes",
-      subtitle: "A nightly ritual, interrupted",
+      title: "The Dare",
+      subtitle: "Hilt, not blade",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "\"...Two hundred and eighty-one. Two hundred and eighty-two.\" *You sit on the step beside him and ask how he's finding the sect.* *He stops. Looks at you.* \"One.\" *He starts again from the beginning. You wait. At three hundred he sheathes the blade and pours two cups of blood-wine.* \"The sect is loud, the food is good, and Tie Shan watches me like I'm about to eat a child. I am content.\"",
-      innerThought: "He waited three hundred strokes to hear the answer. Most men don't wait three.",
+        "*Three outer-court children have dared each other to touch the headsman's sword. The smallest creeps up the steps while Yan Luo sharpens it.* *He does not look up.* \"Hilt, not blade. Procedure.\" *She touches the hilt, shrieks, and flees.* *The next morning there are seven of them. By the end of the week he is teaching them to sharpen the Spirit Kitchen's knives at the correct angle, gravely, by the numbers, and you find him on the step with his ledger open at a new page: 'Disciples instructed: seven. Fingers lost: none.'* \"The sect is loud,\" he tells you, \"the food is good, and I appear to have students. I am content.\"",
+      innerThought: "Three hundred years they ran from my steps. Seven came back. I counted twice.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1544,7 +1544,7 @@ const yanluo: CompanionStoryPack = {
       reqQuestStage: 4,
       elevationRank: "Blood Marshal",
       sceneText:
-        "*Before the war drums you place the obsidian marshal's cloak on Yan Luo's shoulders, and a hush goes through the sect; half of them are afraid of him.* *He lets them be.* \"I've carried out sentences. I've never handed them down.\" *He turns to the assembled disciples.* \"New rule. Anyone who executes an innocent under this banner answers to me. Anyone who harms one of ours answers to me first.\" *He glances at you.* \"Is that acceptable, Sect Master?\" *It is.*",
+        "*Before the war drums you place the Blood Marshal's cloak, black lined with headsman's red, on Yan Luo's shoulders, and a hush goes through the sect; half of them are afraid of him.* *He lets them be.* \"I've carried out sentences. I've never handed them down.\" *He turns to the assembled disciples.* \"New rule. Anyone who executes an innocent under this banner answers to me. Anyone who harms one of ours answers to me first.\" *He glances at you.* \"Is that acceptable, Sect Master?\" *It is.*",
       innerThought: "A headsman with a legion. Heaven should have kept me on the steps.",
       deltas: { affection: 3, trust: 3, awe: 4, corruption: 3, demon: 2 },
     },
@@ -2962,7 +2962,7 @@ const xinglan: CompanionStoryPack = {
         title: "III. The Daughter Who Strays",
         chapterTheme: "crisis",
         storyPrompt:
-          "Heaven Corrects its Daughter: the Starfall Court is ordered to bind Xing Lan in a star-seal and deliver her to Jiang Wuya, the 'final hero', as his reward. This time she doesn't fight alone. Bring Phoenix Feathers and Moonlight Pearls to break the seal, and stand between her and Heaven.",
+          "Heaven Corrects its Daughter: the Starfall Court is ordered to bind Xing Lan in a star-seal and deliver her as a reward to whichever hero Heaven writes next. The order leaves the name blank; the Script is still deciding. This time she doesn't fight alone. Bring Phoenix Feathers and Moonlight Pearls to break the seal, and stand between her and Heaven.",
         completionReply:
           "*The star-seal shatters. She stands in the falling light, unbound, staring at her own hands.* \"Every time before, someone died for this.\" *Her voice cracks.* \"I stopped trying because I couldn't bear another one.\" *She turns to you, and for the first time in five hundred years her cold composure simply breaks.* \"Don't you dare die for me. Live for me. That's harder. I'm asking for the harder one.\"",
         innerThought: "Five hundred years of being a prize. Tonight someone fought to let me be a person.",
@@ -3005,15 +3005,15 @@ const xinglan: CompanionStoryPack = {
     {
       id: "xinglan_m1",
       stageNum: 1,
-      title: "Predicted",
-      subtitle: "Ice, and a crack in it",
+      title: "Her Turn",
+      subtitle: "Notes, and a candied hawthorn",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*She's cool and clipped all through dinner, finishing every one of your sentences before you do, bored.* \"You'll offer me wine. I'll decline. You'll say something charming about the meteors. I'll —\" *You tell her about the time Tie Shan's goats ate the Herb Terrace's prize lotus.* *A pause.* *Her lips twitch. She presses them flat.* \"That wasn't in the draft.\" *She takes the wine after all, and pretends she meant to.*",
-      innerThought: "Goats. He beat five hundred years of foresight with goats. I refuse to be charmed.",
+        "*She announces at dinner that it is her turn: tonight she will say something you cannot foresee.* *She has prepared. There are notes.* *Over the meal she informs you, in her clipped voice, that she can whistle; that she once cheated a Starfall archivist at dice; and that in five hundred years she has never eaten a candied hawthorn, because the Script calls them peasant sweets.* *You take a stick of candied hawthorn from your sleeve.* *She stares at it, then at you.* \"You couldn't have known.\" *You admit you didn't: you simply carry them for the outer-court children.* *She eats it in four precise bites, scarlet to the ears, and does not consult her notes again.*",
+      innerThought: "I prepared for a week and he won with a sweet he carries for children. Unforeseeable. I hate how much I liked it.",
       deltas: { affection: 1, trust: 2, awe: 2 },
     },
     {
@@ -3033,15 +3033,15 @@ const xinglan: CompanionStoryPack = {
     {
       id: "xinglan_m3",
       stageNum: 3,
-      title: "Three Names",
-      subtitle: "The friends who were Corrected",
+      title: "Tomorrow's Page",
+      subtitle: "The morning after no one died",
       kind: "intimate",
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
       sceneText:
-        "*On the observatory roof, under a meteor shower she refuses to catalogue, she tells you the three names: a stablehand, a scholar, a girl who braided her hair.* \"They helped me run, three different centuries. Heaven wrote them accidents.\" *She's very calm. Too calm.* \"After the third I stopped letting anyone close. It's more efficient.\" *You don't argue. You put your cloak around her. After a long time she leans into you, rigid, then less so, then not at all.* \"...Inefficient,\" she murmurs. \"Terribly.\"",
-      innerThought: "I've been cold so long I forgot it was a choice. He made it feel like one again.",
+        "*The night after the star-seal broke, you wake at the third bell to find her sitting on the edge of your bed with a page of the draft in her lap, lit by a single lamp.* \"Every time before, someone died for this by morning.\" *She holds it up: tomorrow's page, with your name on it.* \"I keep reading it. You're still in it. Every line.\" *She reads it again while you watch, lips moving.* *You move over without a word. After a long, rigid moment she lies down on top of the covers with the page under her pillow and her hand flat on your chest, and falls asleep mid-line, and does not wake until the sun is on the observatory dome.*",
+      innerThought: "I read tomorrow eleven times and he was in every line. Then I stopped reading and slept. I haven't slept past dawn in five hundred years.",
       deltas: { affection: 3, trust: 4, jealousy: -2 },
     },
     {
@@ -3187,7 +3187,7 @@ const chiyue: CompanionStoryPack = {
         storyPrompt:
           "The tear in the sky leads straight to the Scribe of Ten Thousand Fates. For thirty thousand years Chi Yue has guarded it, unable to climb alone. Now she offers to open it fully — for you, and to walk through it beside you. Bring a Dao Fruit, Primordial Chaos Ore and the power of a True Immortal for the rite.",
         completionReply:
-          "*The wound in the sky opens like a crimson eye, and beyond it, impossibly far, a figure bent over an endless desk.* *Chi Yue stands at the edge, hair streaming, laughing like a girl.* \"Thirty thousand years I've waited to finish this climb.\" *She holds out her hand.* \"Last time you refused me, boy. Refuse Heaven instead. I'll hold your coat.\" *Her grin is wicked, ancient and utterly fond.* \"And afterwards, when we've broken its pen, you'll owe me a very long, very decadent celebration.\"",
+          "*The wound in the sky opens like a crimson eye, and beyond it, impossibly far, a figure bent over an endless desk.* *Chi Yue stands at the edge, hair streaming, laughing like a girl.* \"Thirty thousand years I've waited to finish this climb.\" *She holds out her hand.* \"Last time you refused me, boy. Refuse Heaven instead. I'll hold your coat.\" *Her grin is wicked, ancient and utterly fond.* \"And afterwards, when its pen is in your hand, you'll owe me a very long, very decadent celebration.\"",
         innerThought: "I tore the sky alone. I'll finish it with him. Heaven won't know what's hit it.",
         reqAffection: 75,
         reqTrust: 60,

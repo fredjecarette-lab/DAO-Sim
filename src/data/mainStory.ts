@@ -381,7 +381,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 8,
             setFlag: "hua_qian_bound",
             outcomeText:
-              "'Kill for me and no one will ever sell you again.' She laughs, then realizes you mean it. From that night on, your enemies begin to die in their sleep.",
+              "'Kill for me and no one will ever sell you again.' She laughs, then realises you mean it. From that night on, your enemies begin to die in their sleep.",
           },
           {
             label: "[Fated Villain] Pay her double to report you dead",
@@ -521,7 +521,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 12,
             setFlag: "mirror_returned",
             outcomeText:
-              "You show the room what the mirror is before the bidding opens. Zhao Linyu's house keeps its treasure and its honor, and Fang Yi's great moment becomes an ordinary afternoon.",
+              "You show the room what the mirror is before the bidding opens. Zhao Linyu's house keeps its treasure and its honour, and Fang Yi's great moment becomes an ordinary afternoon.",
           },
           {
             label: "[Heavenly Demon] Outbid him by one coin and take its luck",
@@ -531,7 +531,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 10,
             setFlag: "mirror_claimed",
             outcomeText:
-              "'Four coppers,' you say. The room laughs at the eccentric guest — then stops, as the rust falls away in your hands and Fang Yi turns the color of ash.",
+              "'Four coppers,' you say. The room laughs at the eccentric guest — then stops, as the rust falls away in your hands and Fang Yi turns the colour of ash.",
           },
           {
             label: "[Fated Villain] Let him buy it — after you swap it for a fake",
@@ -1404,7 +1404,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b1",
         title: "The Court Where Stars Are Kept",
         narrator:
-          "The Starfall Celestial Court floats at the edge of the sky, a palace built on the bones of fallen stars, where every star still burning is somebody's destiny. Its guardians do not stop you. They were told to expect you five hundred years ago and seem mostly relieved. The Saintess's tower stands at the very rim, where the sky thins to the color of old paper, and if you listen you can hear, faintly, the sound of a pen. Open the last road for your court.",
+          "The Starfall Celestial Court floats at the edge of the sky, a palace built on the bones of fallen stars, where every star still burning is somebody's destiny. Its guardians do not stop you. They were told to expect you five hundred years ago and seem mostly relieved. The Saintess's tower stands at the very rim, where the sky thins to the colour of old paper, and if you listen you can hear, faintly, the sound of a pen. Open the last road for your court.",
         objectiveLabel: "Mountain Gate Lv.6 and Dao Sovereign, Layer 3",
         objectiveType: "building",
         targetId: "grand_gate",
@@ -1444,7 +1444,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 18,
             setFlag: "xing_lan_harvested",
             outcomeText:
-              "'Take it,' she says. 'All of it.' You do. Heaven's favorite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
+              "'Take it,' she says. 'All of it.' You do. Heaven's favourite daughter becomes a free woman with a sharp tongue, and you carry the brightest fortune the Script ever wrote.",
           },
           {
             label: "[Fated Villain] Propose a partnership: two readers, one Script",
@@ -1454,7 +1454,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             influence: 20,
             setFlag: "xing_lan_allied",
             outcomeText:
-              "She keeps her golden thread and her place in Heaven's favor, and uses both to lie to it on your behalf. The Script's beloved heroine is now your co-conspirator.",
+              "She keeps her golden thread and her place in Heaven's favour, and uses both to lie to it on your behalf. The Script's beloved heroine is now your co-conspirator.",
           },
         ],
       },
@@ -1689,7 +1689,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch12_b2",
         title: "Your Book",
         narrator:
-          "On a lectern at the center of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: 'And the villain, having come at last to the Pen's door, fell there, and was written.' Your final Heart Demon rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
+          "On a lectern at the centre of the library lies a book with a scraped cover. Inside, the first page is blank; the last page is fresh, the ink still wet: 'And the villain, having come at last to the Pen's door, fell there, and was written.' Your final Heart Demon rises out of the paper wearing every face you have defeated, then your own old face, then young Cang's with the torch. It asks whether you are certain you are not the villain. You answer it.",
         objectiveLabel: "Overcome 3 Heart Demons and reach True Immortal, Layer 6",
         objectiveType: "heart_demons",
         target: 3,
@@ -1835,7 +1835,7 @@ export const MAIN_STORY_FLAG_META: Record<string, { label: string; desc: string 
   cang_released: { label: "The First Disciple Forgiven", desc: "Patriarch Cang grew old in an hour, holding your sleeve." },
   cang_devoured: { label: "Ten Thousand Years Reclaimed", desc: "You took back every year the Script paid your betrayer." },
   cang_kept: { label: "The Leash Changes Hands", desc: "The Upper Tribunal now rules in your name." },
-  xing_lan_unbound: { label: "Xing Lan: Unbound", desc: "You cut the golden chain of Heaven's favorite daughter." },
+  xing_lan_unbound: { label: "Xing Lan: Unbound", desc: "You cut the golden chain of Heaven's favourite daughter." },
   xing_lan_harvested: { label: "Xing Lan: A Gift of Destiny", desc: "She gave you the fortune she never wanted." },
   xing_lan_allied: { label: "Xing Lan: Co-Conspirator", desc: "Two readers, one Script." },
   chiyue_pact_free: { label: "Chi Yue's Pact: Freedom", desc: "You promised to free every fate, hers included." },

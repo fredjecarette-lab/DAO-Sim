@@ -148,6 +148,6 @@ export function gearDropRecipe(zi: number): ForgeRecipeDef | undefined {
 /** Set bonuses by pieces worn from one line. */
 export const SET_BONUS = [
   { pieces: 2, text: "+6% hunting attack", attackPct: 0.06 },
-  { pieces: 4, text: "+8% defense, +6% health", defensePct: 0.08, hpPct: 0.06 },
+  { pieces: 4, text: "+8% defence, +6% health", defensePct: 0.08, hpPct: 0.06 },
   { pieces: 6, text: "+12% damage and +15% spoils against this zone's creatures", zoneDamage: 0.12, zoneSpoils: 0.15 },
 ] as const;

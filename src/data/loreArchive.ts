@@ -513,7 +513,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       summary: realmIdx >= 10 ? "The wound in the sky, and the rebel who made it." : "Not yet recorded.",
       text:
         realmIdx >= 10
-          ? "Thirty thousand years ago someone refused the Script so violently that the sky itself tore. The scar never closed. Matriarch Chi Yue has ruled it ever since, and has outlived three Immortal Monarchs while Heaven pretended she did not exist.\n\nNow Heaven has stopped pretending. It is sending back every hero it ever favored, as Echoes with borrowed faces, to finish the story by force."
+          ? "Thirty thousand years ago someone refused the Script so violently that the sky itself tore. The scar never closed. Matriarch Chi Yue has ruled it ever since, and has outlived three Immortal Monarchs while Heaven pretended she did not exist.\n\nNow Heaven has stopped pretending. It is sending back every hero it ever favoured, as Echoes with borrowed faces, to finish the story by force."
           : "Old women in Qingyun say the blood moon is the scar beyond the sky, bleeding through. Nobody knows what scar they mean.",
       specs: realmIdx >= 10 ? ["Ruler: Matriarch Chi Yue", "Age of the scar: 30,000 years", "Threat: Heaven's Echoes"] : ["Unrecorded"],
       img: SCENE_BACKDROPS.dragon,
@@ -683,7 +683,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
           : comp.staysInDomain
           ? "Domain Sovereigns"
           : "Inner Court Companions",
-      title: `${comp.name}${isFav ? " ★ Crowned Favorite" : ""}`,
+      title: `${comp.name}${isFav ? " ★ Crowned Favourite" : ""}`,
       subtitle: `${comp.title} · ${comp.formalRank ?? comp.romanceStage}`,
       regionOrOrigin: homeRealm?.name ?? "Cloudpeak & Nine Provinces",
       threatOrTier: `Lv.${comp.level} ${comp.combatRole} · ${
@@ -701,13 +701,13 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       }`,
       traitsOrSpecs: [
         `Personality: ${(comp.personalityTags ?? [comp.sectRole]).join(" · ")}`,
-        ...(comp.favoriteThings?.length ? [`Favorites: ${comp.favoriteThings.join(" · ")}`] : []),
+        ...(comp.favoriteThings?.length ? [`Favourites: ${comp.favoriteThings.join(" · ")}`] : []),
         ...(comp.petPeeves?.length ? [`Dislikes: ${comp.petPeeves.join(" · ")}`] : []),
         ...(likeNames ? [`Inner Court Friends: ${likeNames}`] : []),
         ...(dislikeNames ? [`Rivals: ${dislikeNames}`] : []),
       ],
       spoilsOrEffects: isFav
-        ? "Crowned Favorite (+16% Passive Qi · +85 Power · +0.8 Stones/s)"
+        ? "Crowned Favourite (+16% Passive Qi · +85 Power · +0.8 Stones/s)"
         : isKnown
         ? `Trust ${comp.trust}/100 · Awe ${comp.awe}/100 · Milestones ${(comp.completedMilestones ?? []).length}/5`
         : "Awaiting deeper acquaintance in the Inner Pavilion",
@@ -928,8 +928,8 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: true,
       hint: "Known from the start",
       summary: "You see the threads the Script ties to every person.",
-      text: "Since your rebirth you see a thread trailing from every living person, and its color tells you what Heaven intends for them.\n\nGold: favored by Heaven. Red: bound to a Son of Destiny's story. Grey: ordinary, free, unwritten. Black: marked for Correction.\n\nMost of the people you love have, at one time or another, had a thread that was not grey.",
-      specs: ["Gold: Heaven-favored", "Red: bound to a Son of Destiny", "Grey: ordinary", "Black: marked for Correction"],
+      text: "Since your rebirth you see a thread trailing from every living person, and its colour tells you what Heaven intends for them.\n\nGold: favoured by Heaven. Red: bound to a Son of Destiny's story. Grey: ordinary, free, unwritten. Black: marked for Correction.\n\nMost of the people you love have, at one time or another, had a thread that was not grey.",
+      specs: ["Gold: Heaven-favoured", "Red: bound to a Son of Destiny", "Grey: ordinary", "Black: marked for Correction"],
       accent: "amber",
     },
     {
@@ -970,7 +970,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       summary: harvested ? "Borrowed luck snaps free, and someone must decide where it goes." : "Not yet recorded.",
       text: harvested
         ? "When a Son of Destiny is defeated, outwitted or redeemed, part of the luck Heaven lent him snaps free. You can harvest it into yourself, release it back into the world, or redirect it to an ally. It is why the sect's fortunes leap after every campaign.\n\nSome villains of old learned to spare a rising hero so there would be more to reap later. They called it letting the leeks grow."
-        : "Heaven's favor is only lent. You have not yet seen what happens when the borrower falls.",
+        : "Heaven's favour is only lent. You have not yet seen what happens when the borrower falls.",
       specs: ["Harvest (Heavenly Demon)", "Release (Immortal)", "Redirect (Fated Villain)"],
       accent: "jade",
     },
@@ -1123,7 +1123,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: true,
       unlockHint: "Unlocked in Archive Pavilion",
       summary: `${cg.subtitle} — full-scene milestone painting from your companionship journey.`,
-      loreText: `${cg.title} (${cg.subtitle}). Rendered in classic gufeng ink-and-silk color for pivotal heart milestones.`,
+      loreText: `${cg.title} (${cg.subtitle}). Rendered in classic gufeng ink-and-silk colour for pivotal heart milestones.`,
       traitsOrSpecs: [cg.subtitle],
       spoilsOrEffects: "Milestone Event CG Illustration",
       imageUrl: cg.imageUrl,

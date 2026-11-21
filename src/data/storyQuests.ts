@@ -681,7 +681,7 @@ export const COMPANION_BOND_QUESTS: CompanionBondQuestDef[] = [
           "Deliver 180 Spirit Stones & reach 56+ Affection to plant an eternal spirit-lotus grove in her name.",
         completionReply:
           "*She twines emerald blossoms around your wrist and hugs your arm tightly.* 'Wherever your sect marches, I'll bloom beside you forever!'",
-        innerThought: "My favorite season is whichever one he stays near the garden.",
+        innerThought: "My favourite season is whichever one he stays near the garden.",
         reqAffection: 56,
         reqStones: 180,
         rewardInsight: 2,
@@ -1116,7 +1116,7 @@ Neither has moved in some time. The disciples sweeping the courtyard have swept 
 "A debt is a debt," it reads. "Someone very high above the clouds has asked for the name of the man who rebuilt Cloudpeak. I gave them a false one. Burn this." A satchel of tribute stones is tucked inside the fold.`,
     choices: [
       {
-        tag: "[Immortal] Send back healing herbs and decline any further favors",
+        tag: "[Immortal] Send back healing herbs and decline any further favours",
         type: "right",
         r: 7,
         d: 0,
@@ -1453,7 +1453,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
   {
     id: "pop_crowned_favorite_envy",
     title: "Whispers under the Plum Arch",
-    subtitle: "Inner Court · Crowned Favorite",
+    subtitle: "Inner Court · Crowned Favourite",
     category: "companion",
     repeatable: true,
     condition: (s) =>
@@ -1479,7 +1479,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
         msg: "The jar was empty by moonrise, and her pout was long gone (+100 Qi, +60 Stones).",
       },
       {
-        tag: "[Harmonious] Invite her to join you and your favorite under the lanterns",
+        tag: "[Harmonious] Invite her to join you and your favourite under the lanterns",
         type: "right",
         r: 6,
         d: 2,
@@ -1803,7 +1803,7 @@ She sees you at the edge of the ring and does not stop. "Frostveil rule," she ca
   {
     id: "pop_spirit_beast_tide_warning",
     title: "Wolves at the Palisade",
-    subtitle: "Frontier Defense · Cloudpeak Watch",
+    subtitle: "Frontier Defence · Cloudpeak Watch",
     category: "wilds",
     repeatable: true,
     condition: (s) => s.realmIndex >= 1,
@@ -2006,7 +2006,7 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
         qi: 160,
         stones: 60,
         infamy: 6,
-        msg: "Heaven's favor tastes of honey and iron (+160 Qi).",
+        msg: "Heaven's favour tastes of honey and iron (+160 Qi).",
       },
       {
         tag: "[Redirect] Weave it into the sect's Spirit Vein",
@@ -2456,7 +2456,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     category: "wilds",
     condition: (s) => s.realmIndex >= 9,
     text: () =>
-      `You dream of a library made of starlight. A young woman in silver sits at its center, reading a thick book with your face painted on its cover. She turns a page, and you feel it in your spine.
+      `You dream of a library made of starlight. A young woman in silver sits at its centre, reading a thick book with your face painted on its cover. She turns a page, and you feel it in your spine.
 
 "You're further along than you should be," she says without looking up. "Good. I hate this chapter." When you wake, there is starsteel dust on your pillow.`,
     choices: [
@@ -3228,7 +3228,7 @@ export function getCompanionBondQuest(
       id: `${companion.id}_s1_arrival`,
       title: `I. Footsteps in the Ruined Courtyard`,
       chapterTheme: "arrival",
-      storyPrompt: `${companion.name} (${companion.title}) has only recently settled into Cloudpeak's recovering quarters. Prepare ${isMale ? "his" : "her"} residence with 50 Spirit Stones and 2 Spirit Grass so ${isMale ? "he" : "she"} knows your sect honors its own.`,
+      storyPrompt: `${companion.name} (${companion.title}) has only recently settled into Cloudpeak's recovering quarters. Prepare ${isMale ? "his" : "her"} residence with 50 Spirit Stones and 2 Spirit Grass so ${isMale ? "he" : "she"} knows your sect honours its own.`,
       completionReply: isMale
         ? `*${companion.name} surveys the repaired timber and fresh spirit mats with a slow nod.* "Most patriarchs treat newcomers like expendable pawns. You actually care how your vanguard lives, Brother."`
         : `*${companion.name} runs her fingers along the freshly swept lattice window, a soft warmth softening her gaze.* *${quirk}* "I expected a cold, crumbling ruin when I arrived... Thank you for making a place for me beside you, Sovereign."`,

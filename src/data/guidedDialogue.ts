@@ -52,7 +52,7 @@ export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = 
     desc: "You bought out an auction before its fated hero could find the hidden treasure.",
   },
   crowned_inner_favorite: {
-    label: "Crowned Favorite",
+    label: "Crowned Favourite",
     desc: "You gave the Golden Lotus Hairpin to the companion closest to your heart.",
   },
   velvet_court_truce: {
@@ -81,7 +81,7 @@ export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = 
   },
   nurtured_destiny_leek: {
     label: "Letting the Leeks Grow",
-    desc: "You are raising a young bearer of Heaven's favor as your own disciple, so that his destiny ripens in your garden.",
+    desc: "You are raising a young bearer of Heaven's favour as your own disciple, so that his destiny ripens in your garden.",
   },
   eternal_dao_crowned: {
     label: "The Pen of Heaven",
@@ -395,7 +395,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         stones: 25,
         fame: 12,
         setFlag: "crimson_envoy_debt",
-        msg: "He wept when he saw the seals intact, and swore a quiet favor from above the clouds.",
+        msg: "He wept when he saw the seals intact, and swore a quiet favour from above the clouds.",
       },
       {
         tag: "[Fated Villain] Memorize the cipher, reseal the letters and accept his thanks",
@@ -735,7 +735,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         msg: "Your calligraphy drew more than a few long looks, and one or two worried ones.",
       },
       {
-        tag: "[Neutral] Slip away with your favorite to watch from the roof",
+        tag: "[Neutral] Slip away with your favourite to watch from the roof",
         type: "neutral",
         r: 6,
         d: 4,
@@ -1169,7 +1169,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "Gold in an Outer Disciple's Blood",
-    text: "At the spirit-root test, a scrawny outer disciple cuts his finger and his blood glows faintly gold. Fate Sight shows a thin new thread of Heaven's favor spooling out of him. A hidden bloodline is waking, and a small Son of Destiny with it.",
+    text: "At the spirit-root test, a scrawny outer disciple cuts his finger and his blood glows faintly gold. Fate Sight shows a thin new thread of Heaven's favour spooling out of him. A hidden bloodline is waking, and a small Son of Destiny with it.",
     choices: [
       {
         tag: "[Immortal] Teach him honestly, and help him cut the thread when he is ready",
@@ -1242,7 +1242,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Rigged Bracket",
-    text: "The Righteous Alliance posts the bracket for its junior tournament. A Cloudpeak disciple has been drawn, by pure chance, against the Alliance's favorite son in the final round, and the judges are all the favorite son's uncles. Everyone expects a humiliation. They are not wrong. They are only wrong about whose.",
+    text: "The Righteous Alliance posts the bracket for its junior tournament. A Cloudpeak disciple has been drawn, by pure chance, against the Alliance's favourite son in the final round, and the judges are all the favourite son's uncles. Everyone expects a humiliation. They are not wrong. They are only wrong about whose.",
     choices: [
       {
         tag: "[Immortal] Train your disciple to win fairly in front of everyone",
@@ -1262,7 +1262,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
         qi: 40,
         stones: 70,
         infamy: 9,
-        msg: "The recording circulated by nightfall. The favorite son's 'victory' has become a province-wide joke.",
+        msg: "The recording circulated by nightfall. The favourite son's 'victory' has become a province-wide joke.",
       },
       {
         tag: "[Neutral] Bet heavily on your own disciple",
@@ -1472,7 +1472,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           tone: "villain",
           label: "Plan shadow-court control across the provinces",
           prompt: "Our Influence already shapes half the merchant guilds. Together we'll make every sect bow before a sword is even drawn.",
-          localReply: "Now you're speaking my favorite prayer. Name the next target, Sovereign.",
+          localReply: "Now you're speaking my favourite prayer. Name the next target, Sovereign.",
           localThought: "With him, I won't just rule shadows—I'll crown the night.",
           req: { influence: 35 },
           deltas: { affection: 6, trust: 6, awe: 6 },
@@ -1631,7 +1631,7 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
             : `The mountain is quiet tonight. Drink with me and speak plainly of the oath that brought you to Cloudpeak.`,
         localReply:
           v === 0
-            ? `*${c.name} lets out a quiet breath, setting his weapon beside the bench.* Few ask without wanting a favor afterward. Sit—let me tell you about the autumn my banner first fell.`
+            ? `*${c.name} lets out a quiet breath, setting his weapon beside the bench.* Few ask without wanting a favour afterward. Sit—let me tell you about the autumn my banner first fell.`
             : v === 1
             ? `*${c.name} laughs roughly, clinking his jar against yours.* That scar taught me never to trust a smiling magistrate. With you leading Cloudpeak, at least our blades strike true.`
             : `*He drains his cup and nods with fierce respect.* From the day you welcomed me at the Mountain Gate, my steel found its real home.`,
@@ -1668,7 +1668,7 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
       id: `${c.id}_heart_fav`,
       tone: "charm",
       label: `Bring ${fav} & ask what she truly desires`,
-      prompt: `I remembered you favor ${fav}. Leave sect duties at the threshold—tell me what your heart actually seeks beneath Cloudpeak's eaves.`,
+      prompt: `I remembered you favour ${fav}. Leave sect duties at the threshold—tell me what your heart actually seeks beneath Cloudpeak's eaves.`,
       localReply: `*${c.name}'s lashes lift in genuine surprise as she accepts the gift.* You noticed something so small? Careful... spoiling me like this makes it terribly hard to keep my guard up.`,
       localThought: `How did he remember my fondness for ${fav}?`,
       setFlag: `flag_${c.id}_confided`,
@@ -1680,7 +1680,7 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
       label: `Swear never to tolerate ${peeve} around her`,
       prompt: `I despise ${peeve} just as much as you do. Inside my Crimson-Jade Pavilion, no elder or rival will ever force your hand.`,
       localReply: `*She looks at you quietly for three heartbeats, tension melting from her shoulders.* Nobody in the Nine Provinces has promised me shelter without strings attached... Don't break that word.`,
-      localThought: "Beside him, I don't have to wear armor every waking hour.",
+      localThought: "Beside him, I don't have to wear armour every waking hour.",
       req: { trust: 25 },
       deltas: { trust: 8, affection: 5, corruption: -3 },
     },
@@ -1805,7 +1805,7 @@ function getFlirtAndChambersOptions(
       id: `${c.id}_flirt_crowned_${trystCycle}`,
       tone: "intimate",
       label: isFav
-        ? "Indulge your Crowned Favorite on the Sovereign Divan"
+        ? "Indulge your Crowned Favourite on the Sovereign Divan"
         : `Claim your ${c.formalRank}'s private midnight tribute`,
       prompt: isFav
         ? `You wear my Golden Lotus Hairpin before the entire court, ${c.name}. Now show me in private why you outshine every beauty in the Nine Provinces.`
@@ -1881,24 +1881,24 @@ function getHaremAndLoreOptions(
       id: `${c.id}_court_fav_status_${rot}`,
       tone: isFav ? "intimate" : "charm",
       label: isFav
-        ? "Ask how she enjoys reigning as your Crowned Favorite"
+        ? "Ask how she enjoys reigning as your Crowned Favourite"
         : favComp
-        ? `Ask her honest thoughts on ${favComp.name} being Crowned Favorite`
-        : "Hint that you are choosing a Crowned Favorite for the Inner Court",
+        ? `Ask her honest thoughts on ${favComp.name} being Crowned Favourite`
+        : "Hint that you are choosing a Crowned Favourite for the Inner Court",
       prompt: isFav
         ? `Every sister in the Crimson-Jade Pavilion watches the Golden Lotus Hairpin in your hair, ${c.name}. Does the crown suit you?`
         : favComp
-        ? `Be honest with me, ${c.name}—does seeing ${favComp.name} wear the Crowned Favorite hairpin stir envy in your breast?`
-        : `The Inner Court grows livelier every week. Soon I will crown one lady as my First Favorite.`,
+        ? `Be honest with me, ${c.name}—does seeing ${favComp.name} wear the Crowned Favourite hairpin stir envy in your breast?`
+        : `The Inner Court grows livelier every week. Soon I will crown one lady as my First Favourite.`,
       localReply: isFav
-        ? `*${c.name} touches the golden lotus pin in her hair with a radiant, possessive smile.* "Let them stare all they like. Wearing your highest favor by day only makes me hungrier to prove why I keep it every night."`
+        ? `*${c.name} touches the golden lotus pin in her hair with a radiant, possessive smile.* "Let them stare all they like. Wearing your highest favour by day only makes me hungrier to prove why I keep it every night."`
         : favComp
         ? c.likes.includes(favComp.id)
           ? `*She sighs with a playful pout.* "I adore ${favComp.name} as a sister, truly—yet don't think I won't steal you into my curtains whenever she's busy!"`
           : `*Her eyes flash with delicious competitive fire.* "${favComp.name} carries herself like an empress now, doesn't she? Spend tonight in my pavilion, Sovereign, and we'll see who truly deserves that hairpin."`
         : `*She steps closer, smoothing your lapel with slow deliberate grace.* "Then look no further than the woman standing right in front of you, Master."`,
       localThought: isFav
-        ? "I will never surrender my place as his Crowned Favorite."
+        ? "I will never surrender my place as his Crowned Favourite."
         : "I'll make sure I'm the name on his lips when midnight falls.",
       deltas: isFav
         ? { affection: 7, trust: 5, jealousy: -8 }
@@ -1967,7 +1967,7 @@ export function getGuidedDialogueTopics(
         id: `${companion.id}_rep_renown`,
         tone: "noble",
         label: "Leverage your Righteous Renown for deeper trust",
-        prompt: `Half the Nine Provinces speaks of Cloudpeak's honor. Walk beside me openly as my trusted ${isMale ? "commander" : "confidante"}.`,
+        prompt: `Half the Nine Provinces speaks of Cloudpeak's honour. Walk beside me openly as my trusted ${isMale ? "commander" : "confidante"}.`,
         localReply: isMale
           ? `"Your name commands respect across every frontier camp, Brother. Our blades are steadier under your banner."`
           : `*${companion.name} inclines her head warmly.* "Your reputation shines brighter than most grand elders—I'm proud to stand beside you."`,
@@ -1994,7 +1994,7 @@ export function getGuidedDialogueTopics(
         prompt: `So-called 'Chosen Ones' crumble the instant someone turns their own arrogance against them.`,
         localReply: isMale
           ? `"That loudmouthed kid had it coming. Smart move burying him cleanly."`
-          : `*She hides a knowing smile.* "The elders still haven't realized you orchestrated that entire spectacle, have they?"`,
+          : `*She hides a knowing smile.* "The elders still haven't realised you orchestrated that entire spectacle, have they?"`,
         localThought: "Never cross him unless you're ready to lose everything.",
         req: { flag: "framed_lin_feng" },
         deltas: { awe: 6, trust: 4, corruption: 4 },
@@ -2041,7 +2041,7 @@ export function getGuidedDialogueTopics(
             id: `${companion.id}_bro_scheme`,
             tone: "villain",
             label: "Order a ruthless covert flank behind enemy lines",
-            prompt: "Forget honorable duels. Cut their supply veins at midnight and plant their rival's seal on the ashes.",
+            prompt: "Forget honourable duels. Cut their supply veins at midnight and plant their rival's seal on the ashes.",
             localReply: "*He folds his arms with a dark grin.* Clean, merciless, and profitable. Consider their fortress blind by dawn.",
             localThought: "Serving a commander who wins without preaching is refreshing.",
             req: { trust: 30 },
@@ -2222,7 +2222,7 @@ export const COMPANION_GIFT_CATALOG: GiftCatalogItem[] = [
     name: "Crimson Blood Orchid",
     shortName: "Blood Orchid",
     category: "herb",
-    desc: "Sultry midnight flower favored by demonesses and schemers.",
+    desc: "Sultry midnight flower favoured by demonesses and schemers.",
   },
   {
     key: "ginseng",
@@ -2477,7 +2477,7 @@ export function getCompanionCourtingProfile(
       dispositionDesc = `${companion.name} gives respect only to strength she has measured herself. Prove your greatness and stand by her in her personal quest (Ch. I) to win it.`;
     } else if (hearts < 5) {
       dispositionStage = "Reluctant Admiration";
-      dispositionDesc = `She tried to resent your authority, yet watching you restore Cloudpeak and honor her pride has left her secretly fascinated.`;
+      dispositionDesc = `She tried to resent your authority, yet watching you restore Cloudpeak and honour her pride has left her secretly fascinated.`;
     } else if (hearts < 7) {
       dispositionStage = "Pride Melted into Passion";
       dispositionDesc = `Having proven yourself through her personal quests, her defiance has turned into breathless romantic tension.`;
@@ -2647,13 +2647,13 @@ export function evaluateTailoredGift(
       replyText = `*${companion.name}'s guarded posture falters as she takes the ${item.name}, her eyes widening in genuine surprise.* "You... remembered that I treasure ${item.shortName}? I thought a Sovereign only knew how to issue decrees... Thank you."`;
       innerThought = "How am I supposed to keep my guard up when he treats me this thoughtfully?";
     } else if (profile.archetype === "hesitant_aloof") {
-      replyText = `*${companion.name} cradles the ${item.name} carefully in both hands, the frost in her gaze melting into soft warmth.* *${quirk}* "A ${item.shortName}... You went out of your way to find my favorite. I will treasure it."`;
+      replyText = `*${companion.name} cradles the ${item.name} carefully in both hands, the frost in her gaze melting into soft warmth.* *${quirk}* "A ${item.shortName}... You went out of your way to find my favourite. I will treasure it."`;
       innerThought = "He pays closer attention to my heart than anyone ever has.";
     } else if (companion.gender === "male") {
       replyText = `*${companion.name}'s eyes light up as he catches the ${item.name}.* "Ha! ${item.name}! You know my tastes better than my own kin, Brother!"`;
       innerThought = "Following a Sovereign this generous makes every battle worth fighting.";
     } else {
-      replyText = `*${companion.name} gasps softly as you press the ${item.name} into her palm.* *${quirk}* "My favorite ${item.shortName}! You always know how to warm my heart, Sovereign..."`;
+      replyText = `*${companion.name} gasps softly as you press the ${item.name} into her palm.* *${quirk}* "My favourite ${item.shortName}! You always know how to warm my heart, Sovereign..."`;
       innerThought = "Every thoughtful gift from his hand draws me closer to him.";
     }
   } else if (isLiked) {
@@ -3054,7 +3054,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqQuestStage: 4,
         elevationRank: "Sworn Brother",
         sceneText: `*Before the Grand Sect banners, you clasp ${c.name}'s forearm and proclaim him your eternal Sworn Brother-in-Arms.* "No decree in heaven outranks a brother's oath—lead our vanguard into legend!"`,
-        innerThought: "An honor greater than any mortal throne.",
+        innerThought: "An honour greater than any mortal throne.",
         deltas: { affection: 3, trust: 3, awe: 3, righteous: 5 },
       },
       {
@@ -3240,8 +3240,8 @@ export function getPavilionGuidedChoices(
     choices.push({
       id: "pav_honor_favorite",
       tone: "intimate",
-      label: `Seat your Crowned Favorite ${favLady.name} beside your cup`,
-      prompt: `*Youpour the first cup of imperial lotus wine directly for your Crowned Favorite, ${favLady.name}, letting your hand rest openly at her waist before the table.*`,
+      label: `Seat your Crowned Favourite ${favLady.name} beside your cup`,
+      prompt: `*Youpour the first cup of imperial lotus wine directly for your Crowned Favourite, ${favLady.name}, letting your hand rest openly at her waist before the table.*`,
       deltas: { affection: 7, trust: 4, jealousy: 2 },
     });
   }

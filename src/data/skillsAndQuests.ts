@@ -91,7 +91,7 @@ export const DAO_SKILLS: DaoSkillDef[] = [
     id: "fated_plunder",
     branch: "guile",
     name: "Destiny Plunder Mandate",
-    desc: "Strips luck and treasuries from defeated rivals, and teaches your strikes where heaven's favor is thinnest.",
+    desc: "Strips luck and treasuries from defeated rivals, and teaches your strikes where heaven's favour is thinnest.",
     effectPerRank: "+18% Raid Spoils & +6% Strike Damage / rank",
     maxRank: 5,
     requires: { skillId: "domain_sovereignty", rank: 2 },

@@ -419,14 +419,14 @@ export const VENTURES: PatronageVenture[] = [
         scene:
           "The hall has no lock on its door; on the first night two wandering swordsmen and four stray dogs came in out of the rain. “Master always said a locked door is a question! This one doesn't ask any!” *He salutes you, then the dogs, then the door.*",
         effects: { huntDefense: 0.01 },
-        effectText: "+1% hunting defense",
+        effectText: "+1% hunting defence",
       },
       {
         title: "Bowls for the Road",
         scene:
           "Now there is a kitchen, a rack of spare swords, and a board of villages that need protecting; errants leave with a full bowl and a name to look after. “Nobody here fights bandits for money, Big Brother! Well. Sometimes the villages pay in dumplings.” *He grins, utterly sincere.* “Master would say that's the best pay there is!”",
         effects: { huntDefense: 0.02 },
-        effectText: "+2% hunting defense",
+        effectText: "+2% hunting defence",
       },
       {
         title: "The Errant's Oath Wall",
@@ -774,7 +774,7 @@ export const VENTURES: PatronageVenture[] = [
         scene:
           "A chain of granaries runs the length of the border, and no village in Frostveil has starved through a winter since. *At the harvest feast he sits beside you with a full bowl, looks down the tables, and for the first time does not ask how many.* “Everyone's eaten, Brother.” *He picks up his chopsticks.* “Didn't even have to ask.”",
         effects: { huntDefense: 0.02 },
-        effectText: "+2% hunting defense",
+        effectText: "+2% hunting defence",
       },
     ],
   },
@@ -884,21 +884,21 @@ export const VENTURES: PatronageVenture[] = [
         scene:
           "One wall around one forge town, built in a season by a crew he fed with a pot of stew that could feed twenty. *He knocks twice on the finished gate.* “It'll hold.” *Then he knocks twice on your shoulder.* “So will you.”",
         effects: { huntDefense: 0.01 },
-        effectText: "+1% hunting defense",
+        effectText: "+1% hunting defence",
       },
       {
         title: "The Guild of Knockers",
         scene:
           "He has forty apprentices now, and every one of them knocks twice on every stone before it goes into a wall. “They laughed at the knocking for a month.” *Deadpan.* “Then a beast tide hit a wall they'd built. Now they knock three times. I've told them two is enough.”",
         effects: { huntDefense: 0.02 },
-        effectText: "+2% hunting defense",
+        effectText: "+2% hunting defence",
       },
       {
         title: "Walls Nobody Holds Alone",
         scene:
           "Every town in the Wastes has a wall now, and a watch rota so that no one ever has to hold one alone for three days again. *He sets a bowl of stew in front of you at the last wall's raising.* “You asked me once who holds the wall.” *Two knocks on your shoulder.* “Everyone does, little brother. That's the point.”",
         effects: { huntDefense: 0.03 },
-        effectText: "+3% hunting defense",
+        effectText: "+3% hunting defence",
       },
     ],
   },

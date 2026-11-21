@@ -828,7 +828,7 @@ export const ZONES_A: ZoneDef[] = [
     },
     boss: {
       id: "coldiron_caverns_frost_golem",
-      name: "Frost-Armored Stone Golem",
+      name: "Frost-Armoured Stone Golem",
       title: "Sentinel of the Forgotten Order",
       kind: "construct",
       weak: "spellcraft",
@@ -848,7 +848,7 @@ export const ZONES_A: ZoneDef[] = [
       legendary: {
         slot: "treasure",
         name: "Heart of the Forgotten Order",
-        desc: "The Frost-Armored Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Golems still bow to whoever wears it.",
+        desc: "The Frost-Armoured Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Golems still bow to whoever wears it.",
       },
     },
   },

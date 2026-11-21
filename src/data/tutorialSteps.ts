@@ -380,7 +380,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared—start smaller. Ore, wood and beast cores become steel.\"",
     body:
-      "Use ores, wood, and beast cores to forge weapons, armor, and relics. Equipped gear permanently boosts Power and Qi flow.",
+      "Use ores, wood, and beast cores to forge weapons, armour, and relics. Equipped gear permanently boosts Power and Qi flow.",
     nav: { tab: "sect", sub: "forge" },
     targets: [
       { id: `forge-${TUTORIAL_RECIPE.id}`, hint: `Tap Forge Artifact on ${TUTORIAL_RECIPE.name}.` },
@@ -475,7 +475,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "\"Steel in a chest protects no one. Bind it to you—and to the ones who fight beside you.\"",
     body:
-      "Forged weapons, armor, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
+      "Forged weapons, armour, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
     nav: { tab: "character", sub: "hero" },
     targets: [
       { id: "gear-equip", hint: "Tap Equip on your newly forged blade." },

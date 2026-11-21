@@ -337,7 +337,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       return {
         kind: "companion",
         title: `${fav.name}'s Ridge Picnic`,
-        subtitle: "Crowned Favorite · Private Trail",
+        subtitle: "Crowned Favourite · Private Trail",
         speakerId: fav.id,
         text: `Beneath a blossoming peach tree on the cloud-ridge, ${fav.name} waves you over to a silk mat set with warm wine and pastries. The Golden Lotus Hairpin glints in her hair. "No disciples, no petitions, no heavens," she says. "Just this, for an hour."`,
         choices: [
@@ -531,7 +531,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
         text: "Seven greatswords stand in a ring of white river stones, humming a chord whenever the wind passes through their hilts. They belonged to your first seven elders. Four of them led the disciples up the mountain with torches, the night Cloudpeak burned. Three died at your side. You cannot remember which swords are which.",
         choices: [
           {
-            label: "Sit in the center and temper your sword-heart among them",
+            label: "Sit in the centre and temper your sword-heart among them",
             tone: "right",
             r: 6,
             qi: qiBonus,
@@ -709,7 +709,7 @@ const WALK_TEMPLATES: WalkTemplate[] = [
       kind: "omen",
       title: "A Lucky Traveler",
       subtitle: "Fate Sight · Minor Son of Fortune",
-      text: "A young porter climbing toward Qingyun trips on a root, falls, and lands with his hand on a buried pouch of Spirit Stones. He is the third such accident you have watched him have today. To Fate Sight his thread is a thin, bright gold: not a Son of Destiny, but a minor favorite, something Heaven is practicing on.",
+      text: "A young porter climbing toward Qingyun trips on a root, falls, and lands with his hand on a buried pouch of Spirit Stones. He is the third such accident you have watched him have today. To Fate Sight his thread is a thin, bright gold: not a Son of Destiny, but a minor favourite, something Heaven is practicing on.",
       choices: [
         {
           label: "Tell him where the next one is, and wish him well",

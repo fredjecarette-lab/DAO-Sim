@@ -242,7 +242,7 @@ export const ITEM_GALLERY_PLATES: ItemArtPlate[] = [
   {
     id: "art_item_armor",
     title: "Silk & Scale Dao Vestments",
-    subtitle: "Celestial Artifact Forge · Armor Slot",
+    subtitle: "Celestial Artifact Forge · Armour Slot",
     imageUrl: ITEM_ART.armor,
   },
   {

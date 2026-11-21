@@ -34,6 +34,23 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*Yan Luo bows and leaves before you've said a word; the doors shut themselves.* *Ye Mo takes your hand and sets it, very deliberately, on the first of her hundred clasps.* “Slowly,” she murmurs, eyes heavy and wicked. “I've had a long day of being feared. Remind me what it's like to be met.”`,
       ],
     },
+    growthGreetings: [
+      {
+        id: "yemo_grow_realm",
+        realmIndex: 10,
+        text: "*The ghost lanterns drift away from their pillars as you enter and gather about your shoulders, as they gather only around the throne.* *Ye Mo watches them with her chin on one hand.* “They go to whatever in this hall is most dangerous, villain. For twelve centuries that was us.” *A slow, pleased smile.* “Do sit, before they start a coup.”",
+      },
+      {
+        id: "yemo_grow_renown",
+        minRenown: 80,
+        text: "“Two righteous sects have written begging us to release you from our clutches.” *She waves the letters like a fan.* “They think you're our hostage, villain. A noble one, nobly suffering.” *Delighted:* “We drafted a reply saying you may leave whenever you like. Then we burned it.”",
+      },
+      {
+        id: "yemo_grow_dread",
+        minDread: 80,
+        text: "*As you cross the black glass, every courtier quietly moves the knife in their sleeve to the sleeve furthest from you.* “Look at them,” *Ye Mo murmurs, enchanted.* “They used to save those for each other.” *She crooks one gilded nail.* “Come here, villain, and let them wonder on whose behalf you're terrifying.”",
+      },
+    ],
     farewells: [
       `*She doesn't watch you leave; she watches the door after it closes, which Mei Ying reports to you later for a fee.* “Go, villain. Scheme somewhere else for a while. Come back with something we haven't seen.”`,
       `*She hands you a sealed letter in poisoned ink.* “For Hua Qing, if you pass the clouds. Don't lick your fingers.” *A pause.* “And don't stay up there long. The air is thin and the empress is thinner.”`,
@@ -357,6 +374,23 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She's sitting on the map table, boots off, the army markers shoved into a heap.* “I've moved every banner on this map twice waiting for you.” *She hooks her ankles round your waist and pulls you close.* “Now move me.”`,
       ],
     },
+    growthGreetings: [
+      {
+        id: "fengling_grow_realm",
+        realmIndex: 9,
+        text: "*The wineskin she flings at you stops a hand's breadth from your chest and hangs in the hot wind until you take it.* *Feng Ling stares at it, then at you, then grins slowly.* “Huh. Arm-wrestle me after court, villain. I want to know exactly how badly I lose.”",
+      },
+      {
+        id: "fengling_grow_renown",
+        minRenown: 80,
+        text: "“The Gold Crows made up a song about you. So did the Iron Mothers, out of spite.” *She tosses you the wineskin.* “Both call you a hero, villain, and the whole camp's bawling them. I fined the Black Sand Riders a cask for singing it at dawn. Then I sang the chorus.”",
+      },
+      {
+        id: "fengling_grow_dread",
+        minDread: 80,
+        text: "*The whole tent rises when you enter, and this time not one captain sits back down until Feng Ling kicks the map table.* “Sit, you lot. He's not here for you.” *Lower, delighted:* “Deserters from three armies came in this week, villain. Not for the ledger. They said they'd sooner be on whatever side you're on.”",
+      },
+    ],
     farewells: [
       `*She tosses you a wineskin for the road.* “Don't die. Ledger's full enough. If you do, I'll write your name so badly the ancestors won't recognise you.”`,
       `*She walks you to the edge of the black glass, punches your shoulder, then grabs your collar, hauls you in until your noses touch, and lets go, grinning.* “That's a down payment. Come back and collect the rest.”`,
@@ -685,6 +719,23 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She is waiting in the bathhouse of the Cloud Palace, steam rising around her shoulders, a cup of nectar in each hand.* “The Upper Heavens can govern itself for an evening.” *She sets one cup down and crooks a finger, regal to the last.* “Come here. That is the only decree today.”`,
       ],
     },
+    growthGreetings: [
+      {
+        id: "huaqing_grow_realm",
+        realmIndex: 11,
+        text: "*You lift a hand to brush aside a drifting cloud, and every cloud in the hall stops, waiting to see what else you want.* *The Empress observes this in silence.* “For three thousand years they have answered to one finger in this hall.” *She sets her scroll aside.* “Do refrain from giving them orders. I am not ready to share the weather.”",
+      },
+      {
+        id: "huaqing_grow_renown",
+        minRenown: 80,
+        text: "“Nineteen sects have petitioned to have your name carved on the Verdict Stair. Not as a verdict: as a blessing.” *She turns a page.* “The stair is for judgements, I told them. I am considering an exception.” *Dryly:* “Do not preen. I can see you preparing to.”",
+      },
+      {
+        id: "huaqing_grow_dread",
+        minDread: 80,
+        text: "“My ministers have asked, in writing, whether you intend to take the Upper Heavens.” *She hands you the petition: forty signatures, every brushstroke trembling.* “I told them you were far too busy.” *A pause.* “I did not tell them whether that was a no.”",
+      },
+    ],
     farewells: [
       `“You may go.” *A pause, precise as a brushstroke.* “You may also return. Sooner than last time. I've had the chair kept warm.”`,
       `*She inclines her head exactly one degree further than protocol requires. The court gasps. She ignores them.* “Mind the Patriarch's people on the stair. I would be very put out if someone else killed you.”`,
@@ -1008,6 +1059,23 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She predicts your greeting, your step, your smile — then you lift her off her feet and she squeaks, actually squeaks, in front of three star-maidens.* “Put me — no. Don't.” *She hides her face in your neck, laughing.* “Take me upstairs. That's an order, and I can't see how you'll answer it.”`,
       ],
     },
+    growthGreetings: [
+      {
+        id: "xinglan_grow_realm",
+        realmIndex: 12,
+        text: "*She looks up as you reach the top of the stair and, for once, does not tell you what you are about to say.* “Your star has gone off the edge of the chart.” *She sounds thrilled.* “Three astrolabes are hunting for it and none can find it. I can't predict a single word of yours any more. Go on. Say anything.”",
+      },
+      {
+        id: "xinglan_grow_renown",
+        minRenown: 80,
+        text: "“Nine sects sent astrologers to read your fate this month, and every one wrote the same word in the margin: 'beloved'.” *A faint, dry flush.* “I've filed them under 'obvious'. Stop looking pleased. I can tell without looking.”",
+      },
+      {
+        id: "xinglan_grow_dread",
+        minDread: 80,
+        text: "“Another destined genius came to the foot of my stair this morning, looked up, saw your star hanging over the observatory and went home.” *She pours your tea, put out.* “He didn't even draw his sword. I had his whole defeat drafted, and you've ruined a perfectly good afternoon.”",
+      },
+    ],
     farewells: [
       `“You'll say goodbye, I'll say 'until next time', you'll look back once at the bottom of the stair.” *She folds her arms.* “...Look back twice. Ruin the prediction. For me.”`,
       `*She presses a slip of paper into your hand: a single line in her neat script. 'The next page is yours.'* “Don't read it till you're gone,” she says, and goes pink when you read it immediately.`,
@@ -1327,6 +1395,23 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         `*She's in the scarlet bathing pool at the edge of the scar, hair floating like ink, a goblet in one hand.* “Thirty thousand years old and I've never shared this pool.” *She sets the goblet on the stone.* “Take your robes off, Sovereign. Slowly. I want to enjoy the eclipse.”`,
       ],
     },
+    growthGreetings: [
+      {
+        id: "chiyue_grow_realm",
+        realmIndex: 13,
+        text: "*She watches you climb the floating rubble with her cheek on one hand, and halfway up her eyes go crimson and very interested.* “Thirty thousand years I've waited for someone to climb this far, and it had to be you, boy.” *She crooks a finger.* “Come up here. I'm no longer sure which of us ought to be bowing.”",
+      },
+      {
+        id: "chiyue_grow_renown",
+        minRenown: 80,
+        text: "“My exiles caught a righteous sect singing hymns to you at the rim.” *She swirls her eclipse-wine.* “Hymns, boy. To a man who drinks with me.” *Delighted:* “I kept the hymnal. Read me a verse, and I'll watch you blush.”",
+      },
+      {
+        id: "chiyue_grow_dread",
+        minDread: 80,
+        text: "“The tombs of my three Monarchs have drifted to the far side of the Abyss since you began visiting.” *She sips her wine, enormously pleased.* “Even the dead are nervous of you, boy. I managed it with the living. You're the first I've seen manage it with the buried.”",
+      },
+    ],
     farewells: [
       `“Go on. Go save the world, or eat it, whichever's in fashion this week.” *She doesn't look up from her wine.* “Come back alive, boy. I've done funerals. I'm bad at them.”`,
       `*She catches your wrist as you turn to go, and for a moment her grip is iron.* “...Ten thousand years ago you walked away from this throne and died.” *She lets go.* “Don't make a habit of it.”`,

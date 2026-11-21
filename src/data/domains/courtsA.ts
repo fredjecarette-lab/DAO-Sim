@@ -33,6 +33,23 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "“A hundred and twenty years I wanted nothing.” *She unties your sash with unhurried, certain fingers.* “Now I want this every time you climb my terraces. You have made a greedy woman out of a saint, my lord. Be responsible for it.”",
       ],
     },
+    growthGreetings: [
+      {
+        id: "yunxi_grow_realm",
+        realmIndex: 5,
+        text: "*The mist that breathes about the pavilion all day holds its breath as you reach the top terrace.* “It has not done that for anyone in a hundred years.” *She pours your tea before her own, then frowns at her hand as if it had moved without asking.* “I keep looking for the young master who climbed these steps out of breath, Sect Master. He seems to have gone somewhere taller.”",
+      },
+      {
+        id: "yunxi_grow_renown",
+        minRenown: 80,
+        text: "“Three righteous sects sent envoys up my terraces this month, and every one of them asked after you before he asked after the springs.” *She sips her tea, quite unbothered.* “I told them you climb on foot like everyone else. They looked terribly disappointed.”",
+      },
+      {
+        id: "yunxi_grow_dread",
+        minDread: 80,
+        text: "*The terrace families, who carry their quarrels up the stair every morning, settled them all at the bottom today rather than climb while you were here.* “The provinces have learned to fear you, I hear.” *She pours, unhurried.* “Only do not let my terrace children learn it, Sect Master. In their games you are still the one who wins kindly.”",
+      },
+    ],
     farewells: [
       "“Go, then.” *She tucks a roasted lotus seed into your sleeve.* “Come back before it goes stale. I will know if you are late.”",
       "*She walks you to the valley mouth, where the mist ends, and stops at its very edge.* “It always feels colder on this side of the line. I never noticed until you began leaving through it.”",
@@ -371,6 +388,23 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "*She drags her nails lightly down your chest as she undoes your robe, one clasp at a time, making you wait for each.* “Three hundred years of games, and I finally found the one I want to play every night.” *Her breath is hot at your ear.* “Your move, husband.”",
       ],
     },
+    growthGreetings: [
+      {
+        id: "chilian_grow_realm",
+        realmIndex: 6,
+        text: "“Boy. Come—” *She stops with the finger half crooked and looks you over the way she looks over a rim sect's tribute, hunting for flaws.* “...Hm. That isn't a boy's qi rolling across my water. Who gave you leave to grow up while I wasn't looking?” *She crooks the finger anyway.*",
+      },
+      {
+        id: "chilian_grow_renown",
+        minRenown: 80,
+        text: "“Captain Hong caught a minstrel on the rim road singing about you: noble, righteous, beloved of every virtuous sect.” *She sips her wine.* “Very catchy. I had him sing it in the spring, up to his knees, until he got the verse about me right.”",
+      },
+      {
+        id: "chilian_grow_dread",
+        minDread: 80,
+        text: "*She dangles a letter from two fingers.* “The Iron Whisk sent this season's tribute three weeks early, wrapped in silk, asking most anxiously after your health.” *She stretches in the steam like a cat.* “My whole reign I've kept those six frightened, boy, and you've managed it by visiting. I'm jealous. I'm also delighted.”",
+      },
+    ],
     farewells: [
       "“Leaving already?” *She sinks lower in the spring, eyes half-lidded.* “Fine. Go. I'll be right here, thinking terrible things about you.”",
       "*She catches your sleeve as you turn and bites your lip, once, not gently.* “So you remember where you've been. Now go, boy, before I change my mind.”",
@@ -711,6 +745,23 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "*Her hairpin lies on the star maps. She lies beside it, robes spread like spilled ink, watching you with eyes that have already played every move.* “Come and lose to me,” *she whispers.* “Slowly.”",
       ],
     },
+    growthGreetings: [
+      {
+        id: "fengzhi_grow_realm",
+        realmIndex: 7,
+        text: "*As you sit across the weiqi board, every stone on it trembles and creeps a hair's breadth towards your side.* *She pushes them back one by one with a fingertip, unhurried.* “Your qi has grown heavy enough to cheat without meaning to, Sovereign. We shall have to play you on a sturdier board.”",
+      },
+      {
+        id: "fengzhi_grow_renown",
+        minRenown: 80,
+        text: "“The guilds have begun swearing contracts on your name instead of their ancestors'.” *She stamps a manifest without reading it.* “It is excellent for business and intolerable for Our vanity. We have decided to tax it.”",
+      },
+      {
+        id: "fengzhi_grow_dread",
+        minDread: 80,
+        text: "“Three guild-masters paid their arrears this morning, in full and in person, the moment they heard you were in the city.” *She sets down a black stone with a click.* “We spent years earning Our reputation for ruthlessness, Sovereign. Kindly stop collecting Our debts merely by arriving.”",
+      },
+    ],
     farewells: [
       "“Go, then. We have a city to tax.” *She catches your sleeve at the door.* “I have a Sovereign-shaped hole in my afternoon. Fill it sooner next time.”",
       "*She presses her jade seal into your palm, then takes it back.* “A loan. With interest. We expect repayment in person.”",
@@ -1049,6 +1100,23 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "“Two centuries I was sensible.” *She unties your sash, unhurried, with the same hands that pour your tea.* “Now I'm a scandal; the whole Sanctuary says so.” *Her lips brush your ear.* “Come and help me deserve it.”",
       ],
     },
+    growthGreetings: [
+      {
+        id: "xuanji_grow_realm",
+        realmIndex: 7,
+        text: "“Song Heng's groves let you walk straight through this morning, young man.” *She pours without looking up.* “His arrays have never once done that. Not for the Alliance, not for me.” *A small hum.* “I shall have to stop calling you young. Not yet. But soon.”",
+      },
+      {
+        id: "xuanji_grow_renown",
+        minRenown: 80,
+        text: "“A pill-master from the Alliance asked me, very solemnly, whether it's true you drink tea here.” *She pours.* “I told him yes, from this very cup, and he offered forty stones for it. Mm. I'm holding out for fifty. Drink up; it'll raise the price.”",
+      },
+      {
+        id: "xuanji_grow_dread",
+        minDread: 80,
+        text: "*Your tea is poured, but the petitioners on the pavilion steps have slipped away without waiting for theirs.* “Mm. They heard who was sitting in judgement today.” *She slides a peach slice towards you.* “No one in the Sanctuary has ever been frightened before tea, young man. Drink, and then go and be kind to someone where they can see you.”",
+      },
+    ],
     farewells: [
       "“Off you go.” *She presses a wrapped peach into your hands.* “Eat it on the road, not at your desk. You never eat properly at your desk.”",
       "*She stands at the spring gate and doesn't wave; she simply watches until you are out of sight, as she watched that path for two hundred years. The difference is that now she's smiling.*",
@@ -1396,6 +1464,23 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         "“Kneel—” *She stops, as always. Then a slow, very un-queenly smile.* “No. Tonight, I will.” *She sinks onto the furs before the hearth and draws you down after her by your sash.*",
       ],
     },
+    growthGreetings: [
+      {
+        id: "lengshuang_grow_realm",
+        realmIndex: 8,
+        text: "*In the Frozen Citadel every breath falls as crystals; today yours rises as plain mist, and the frost on the floor will not settle where you have stepped.* *The Queen notices before anyone else.* “Even Our winter has stopped arguing with you.” *A pause.* “We shall continue to. Someone must. Sit.”",
+      },
+      {
+        id: "lengshuang_grow_renown",
+        minRenown: 80,
+        text: "“The highland clans have begun naming their sons after you.” *She does not look up from the border reports.* “Seven this winter. Captain Ruan's grandson among them.” *A pause.* “We have permitted it. We did not decree that We should like it so much. That is all.”",
+      },
+      {
+        id: "lengshuang_grow_dread",
+        minDread: 80,
+        text: "“The star-beasts left the north pass the night before you crossed it.” *She sets down the report.* “The Snow Guard have spent ten years failing to do that with starsteel.” *Silence.* “Our ministers fear you now, Sovereign. We find it restful to share the burden.”",
+      },
+    ],
     farewells: [
       "“Go.” *A long silence.* “Return before the next snowfall. That is not a request. It is also not... an order. That is all.”",
       "*She walks you to the citadel gate and, before the whole Snow Guard, removes her right gauntlet and touches your cheek.* “Remember the temperature,” *she says.* “I will.”",

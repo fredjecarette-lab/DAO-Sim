@@ -1,5 +1,6 @@
 // The epilogue's narration (see types/consequence.ts).
-// flagFates are shown in the order the flags were set (story order), one per decision,
+// flagFates are shown in the order the flags were set (story order), one per decision; a fate whose
+// flag starts with a companion id is shown under her ending in "Your court" (Session 6),
 // so each line stands alone and reads as "years later". They never assume which ending was chosen.
 import type { EpilogueText } from "../../types/consequence";
 

@@ -90,14 +90,59 @@ export const FateLedgerPanel: React.FC<{ game: GameState }> = ({ game }) => {
 
 const TIER_LABEL = { devoted: "Devoted", bonded: "Close", friend: "Companion", strained: "Strained", absent: "Never joined" } as const;
 
+/** The companion a flag fate belongs to (longest id prefix), or null for the main story's fates. */
+function fateOwner(flag: string, ids: string[]): string | null {
+  return ids.filter((id) => flag.startsWith(`${id}_`)).sort((a, b) => b.length - a.length)[0] ?? null;
+}
+
 export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => void }> = ({ game, onOpenSamsara }) => {
   const ending = endingFlag(game.storyFlags);
   if (!ending) return null;
-  const fates = game.storyFlags.map((f) => EPILOGUE_TEXT.flagFates[f]).filter(Boolean);
   const order = { devoted: 0, bonded: 1, friend: 2, strained: 3, absent: 4 };
   const people = [...game.companions]
     .filter((c) => c.recruited || (c.affection ?? 0) > 0)
     .sort((a, b) => order[endingTier(game, a)] - order[endingTier(game, b)]);
+  // Fates are grouped (Session 6): the world's under "What became of them", in story order; each
+  // companion's own under her ending, so a long life reads as one portrait rather than a list.
+  const shown = new Set(people.filter((c) => companionEnding(game, c)).map((c) => c.id));
+  const ids = game.companions.map((c) => c.id);
+  const worldFates: string[] = [];
+  const herFates = new Map<string, string[]>();
+  for (const f of game.storyFlags) {
+    const t = EPILOGUE_TEXT.flagFates[f];
+    if (!t) continue;
+    const owner = fateOwner(f, ids);
+    if (owner && shown.has(owner)) herFates.set(owner, [...(herFates.get(owner) ?? []), t]);
+    else worldFates.push(t);
+  }
+  const close = people.filter((c) => ["devoted", "bonded"].includes(endingTier(game, c)));
+  const rest = people.filter((c) => !["devoted", "bonded"].includes(endingTier(game, c)));
+  const personRow = (c: (typeof people)[number]) => {
+    const text = companionEnding(game, c);
+    if (!text) return null;
+    const own = herFates.get(c.id) ?? [];
+    return (
+      <li key={c.id} className="flex gap-2.5 py-2.5">
+        <img src={c.portraitUrl} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline gap-2">
+            <span className="text-[13.5px] font-bold text-ink">{c.name}</span>
+            <span className="text-[11px] font-semibold text-[#8a6418]">{TIER_LABEL[endingTier(game, c)]}</span>
+          </div>
+          <Prose text={text} className="mt-0.5" />
+          {own.length > 0 && (
+            <ul className="mt-1.5 space-y-1.5 border-l-2 border-gold/50 pl-2.5">
+              {own.map((t, i) => (
+                <li key={i}>
+                  <Prose text={t} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    );
+  };
   return (
     <div className="space-y-4">
       <Panel animate>
@@ -107,11 +152,11 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
         </div>
         <Prose text={EPILOGUE_TEXT.pathIntro[ending] || "The Script is closed. What follows is yours."} />
       </Panel>
-      {fates.length > 0 && (
+      {worldFates.length > 0 && (
         <Panel>
-          <ScrollHeader title="What became of them" />
+          <ScrollHeader title="What became of them" meta={`${worldFates.length}`} />
           <ul className="space-y-2">
-            {fates.map((t, i) => (
+            {worldFates.map((t, i) => (
               <li key={i}>
                 <Prose text={t} />
               </li>
@@ -137,25 +182,17 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
         </ul>
       </Panel>
       <Panel>
-        <ScrollHeader title="Your court" />
-        <ul className="divide-y divide-[color:var(--hairline)]">
-          {people.map((c) => {
-            const text = companionEnding(game, c);
-            if (!text) return null;
-            return (
-              <li key={c.id} className="flex gap-2.5 py-2.5">
-                <img src={c.portraitUrl} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-[13.5px] font-bold text-ink">{c.name}</span>
-                    <span className="text-[11px] font-semibold text-[#8a6418]">{TIER_LABEL[endingTier(game, c)]}</span>
-                  </div>
-                  <Prose text={text} className="mt-0.5" />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <ScrollHeader title="Your court" meta={`${close.length} close`} />
+        <ul className="divide-y divide-[color:var(--hairline)]">{close.map(personRow)}</ul>
+        {rest.length > 0 && (
+          <details className="group mt-1 border-t border-[color:var(--hairline)] pt-2">
+            <summary className="cursor-pointer list-none text-[12.5px] font-bold text-[#8a6418]">
+              <span className="group-open:hidden">Show the rest of your court ({rest.length})</span>
+              <span className="hidden group-open:inline">The rest of your court</span>
+            </summary>
+            <ul className="divide-y divide-[color:var(--hairline)]">{rest.map(personRow)}</ul>
+          </details>
+        )}
       </Panel>
       <Panel>
         <Prose text={EPILOGUE_TEXT.closing[ending] || "And the wheel turns."} />

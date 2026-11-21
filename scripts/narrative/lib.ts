@@ -160,6 +160,7 @@ export async function worldUnits(): Promise<WorldUnit[]> {
   for (const d of DOMAIN_COURTS as any[]) {
     const ch = chOf(d.companionId), cast = [d.companionId];
     for (const [stage, gs] of Object.entries(d.greetings as Record<string, string[]>)) gs.forEach((g, i) => add({ src: "domain", id: `${d.companionId}:greet:${stage}${i + 1}`, cast, chapter: ch, text: g }));
+    for (const g of (d.growthGreetings ?? []) as any[]) add({ src: "domain", id: `${d.companionId}:grow:${g.id}`, cast, chapter: ch, text: g.text });
     (d.farewells as string[]).forEach((f, i) => add({ src: "domain", id: `${d.companionId}:farewell${i + 1}`, cast, chapter: ch, text: f }));
     for (const n of d.news) add({ src: "domain", id: `${d.companionId}:news:${n.id}`, cast, chapter: Math.max(ch, n.minChapter ?? 0), text: [n.title, n.text].join("\n"), flag: n.flag });
     for (const p of d.petitions) {

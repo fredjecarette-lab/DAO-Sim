@@ -811,7 +811,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <span
                   className={`mt-1.5 block text-[12.5px] leading-relaxed text-ink-2 ${sceneExpanded ? "" : "line-clamp-3"}`}
                 >
-                  {dynamicBeat.sceneNarrative}
+                  <Actions text={dynamicBeat.sceneNarrative} />
                 </span>
               </button>
 
@@ -1138,7 +1138,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                 <>
                                   {opt.prompt && (
                                     <span className="mt-0.5 line-clamp-1 block text-[11.5px] italic text-ink-3">
-                                      “{opt.prompt.replace(/^\*|\*$/g, "")}”
+                                      {/* An action (*…*) is shown as narration; speech gets its quotes. */}
+                                      {/^\*[^*]+\*$/.test(opt.prompt.trim()) ? opt.prompt.trim().slice(1, -1) : `“${opt.prompt.replace(/^\*|\*$/g, "")}”`}
                                     </span>
                                   )}
                                   {!check.met && check.reason && (
@@ -1278,6 +1279,21 @@ interface BubbleProps {
 }
 
 /** One chat message as a paper note (companion), jade-ink note (you) or crimson note (fade to black). */
+/** House style: *asterisks* mark actions; show them as italics instead of raw markup (Session 6). */
+const Actions: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split(/(\*[^*\n]+\*)/g).map((seg, i) =>
+      seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
+        <em key={i} className="opacity-80">
+          {seg.slice(1, -1)}
+        </em>
+      ) : (
+        <React.Fragment key={i}>{seg}</React.Fragment>
+      )
+    )}
+  </>
+);
+
 const Bubble: React.FC<BubbleProps> = ({
   speaker,
   tone,
@@ -1356,7 +1372,7 @@ const Bubble: React.FC<BubbleProps> = ({
             <Moon className="h-3.5 w-3.5" /> Fade to Black
           </div>
         )}
-        <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}>{text}</p>
+        <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}><Actions text={text} /></p>
         {thought && (
           <p className="mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-[12.5px] italic leading-relaxed text-[#593b8b]">
             Inner thought: {thought}

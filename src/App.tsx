@@ -2409,7 +2409,7 @@ export default function App() {
     if (deltas.awe) statParts.push(`${deltas.awe > 0 ? "+" : ""}${deltas.awe} Awe`);
     if (deltas.jealousy) statParts.push(`${deltas.jealousy > 0 ? "+" : ""}${deltas.jealousy} Jealousy`);
     if (deltas.corruption) statParts.push(`${deltas.corruption > 0 ? "+" : ""}${deltas.corruption} Corruption`);
-    if (option.setFlag) statParts.push(`Flag: ${getFlagDisplayName(option.setFlag)}`);
+    if (option.setFlag) statParts.push(`Remembered: ${getFlagDisplayName(option.setFlag)}`);
 
     const userMsg: ChatMessage = {
       id: `u_${Date.now()}`,
@@ -3055,7 +3055,7 @@ export default function App() {
         protagonistName: game.protagonist.name,
         narrative: `${beat.narrator}\n\n${chosen.outcomeText}`,
         statLine: `+${beat.rewardInsight} Dao Insight · +${beat.rewardStones} Spirit Stones${
-          chosen.setFlag ? ` · Flag: ${getFlagDisplayName(chosen.setFlag)}` : ""
+          chosen.setFlag ? ` · Remembered: ${getFlagDisplayName(chosen.setFlag)}` : ""
         }`,
         sealText: isChapterEnd
           ? `Chapter ${chapter.chapterNum} Complete`

@@ -29,7 +29,7 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
     glyph: "劍",
     tone: "vermilion",
     verb: "Fighting",
-    blurb: "Sword, saber and spear. Levels when you hunt with a blade; each level adds attack in that style. Beasts and armored foes fear it.",
+    blurb: "Sword, saber and spear. Levels when you hunt with a blade; each level adds attack in that style. Beasts and armoured foes fear it.",
     buildingId: "martial_arena",
   },
   flyingsword: {
@@ -59,7 +59,7 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
     glyph: "鐵",
     tone: "ink",
     verb: "Enduring",
-    blurb: "Every blow you take while hunting hardens you. Raises defense and health in every style.",
+    blurb: "Every blow you take while hunting hardens you. Raises defence and health in every style.",
     buildingId: "martial_arena",
   },
   meditation: {

@@ -27,7 +27,7 @@ export const LIFE_FORGE_RECIPES: ForgeRecipeDef[] = [
   { id: "wutong_phoenix_blade", name: "Wutong Phoenix Blade", slot: "weapon", tier: 5, minForgeLevel: 7, reqSkillLevel: 75, xp: 0, costStones: 3000,
     materials: { wutong_wood: 3, phoenix_feather: 2, void_essence: 2 }, baseStats: stats(2100, 14, 160, 6, 0.16, 12, 18), affinityTag: "sword", desc: "Wutong wood and phoenix feathers around a void-forged edge. Break it and it is reborn in flame. Peak power and crits." },
   { id: "chaos_dragon_regalia", name: "Chaos Dragon-Bone Regalia", slot: "armor", tier: 5, minForgeLevel: 8, reqSkillLevel: 88, xp: 0, costStones: 5200,
-    materials: { chaos_ore: 3, dragon_bone: 2, world_tree_bark: 2 }, baseStats: stats(2400, 45, 150, 20, 0.08, 14, 25), affinityTag: "robe", desc: "Chaos ore, dragon bone and World-Tree bark: armor of the beginning and end of all things. The finest robe the Forge can make." },
+    materials: { chaos_ore: 3, dragon_bone: 2, world_tree_bark: 2 }, baseStats: stats(2400, 45, 150, 20, 0.08, 14, 25), affinityTag: "robe", desc: "Chaos ore, dragon bone and World-Tree bark: armour of the beginning and end of all things. The finest robe the Forge can make." },
 ];
 
 /** New talismans. Used from the Bag; effects in `effect`. */
@@ -57,16 +57,16 @@ export const LIFE_SCROLL_RECIPES: ScrollDef[] = [
     effect: { buff: { effects: { huntAttack: 0.08 }, minutes: 30 } }, desc: "A vermilion mark painted on hide and pinned to the bowstring. +8% hunting attack for 30 minutes." },
   { key: "ironBellWard", name: "Iron-Bell Body Ward", kind: "utility", minWorkshopLevel: 1, reqSkillLevel: 18, xp: 0,
     materials: { ironwood: 2, beast_core: 1, spirit_ink: 2 }, costStones: 40,
-    effect: { buff: { effects: { huntDefense: 0.1, huntHp: 0.06 }, minutes: 45 } }, desc: "An ironwood bell-seal worn over the heart. +10% hunting defense and +6% health for 45 minutes." },
+    effect: { buff: { effects: { huntDefense: 0.1, huntHp: 0.06 }, minutes: 45 } }, desc: "An ironwood bell-seal worn over the heart. +10% hunting defence and +6% health for 45 minutes." },
   { key: "bountySeal", name: "Golden Bounty Seal", kind: "utility", minWorkshopLevel: 2, reqSkillLevel: 30, xp: 0,
     materials: { cinnabar_ore: 1, river_pearl: 1, spirit_ink: 3 }, costStones: 80,
     effect: { buff: { effects: { huntSpoils: 0.12 }, minutes: 60 } }, desc: "A cinnabar seal around a river pearl that draws a little fortune from every kill. +12% hunting spoils for 60 minutes." },
   { key: "ashenBanner", name: "Ashen War-Banner Talisman", kind: "utility", minWorkshopLevel: 3, reqSkillLevel: 44, xp: 0,
     materials: { ashsteel_shard: 1, wutong_wood: 1, spirit_ink: 3 }, costStones: 160,
-    effect: { buff: { effects: { huntAttack: 0.14, huntDefense: 0.06 }, minutes: 45 } }, desc: "A banner-seal of an army that died in the Ashen Wastes, still marching. +14% hunting attack and +6% defense for 45 minutes." },
+    effect: { buff: { effects: { huntAttack: 0.14, huntDefense: 0.06 }, minutes: 45 } }, desc: "A banner-seal of an army that died in the Ashen Wastes, still marching. +14% hunting attack and +6% defence for 45 minutes." },
   { key: "nightVeilTalisman", name: "Nether-Cypress Veil", kind: "utility", minWorkshopLevel: 4, reqSkillLevel: 57, xp: 0,
     materials: { nether_cypress: 2, nether_hide: 1, spirit_ink: 3 }, costStones: 220,
-    effect: { buff: { effects: { huntDefense: 0.18, huntHp: 0.1 }, minutes: 45 } }, desc: "Cypress smoke sealed in panther hide; blows lose you in the dark. +18% hunting defense and +10% health for 45 minutes." },
+    effect: { buff: { effects: { huntDefense: 0.18, huntHp: 0.1 }, minutes: 45 } }, desc: "Cypress smoke sealed in panther hide; blows lose you in the dark. +18% hunting defence and +10% health for 45 minutes." },
   { key: "thunderDrumTalisman", name: "Thunder-Kui Drum Talisman", kind: "utility", minWorkshopLevel: 4, reqSkillLevel: 64, xp: 0,
     materials: { kui_hide: 1, storm_pine: 2, cinnabar_ore: 2 }, costStones: 280,
     effect: { buff: { effects: { huntAttack: 0.2 }, minutes: 45 } }, desc: "A drum-skin talisman on a storm-pine frame. Strike it once and your blows land like thunder. +20% hunting attack for 45 minutes." },
@@ -84,5 +84,5 @@ export const LIFE_SCROLL_RECIPES: ScrollDef[] = [
     effect: { breakBonus: 40, insight: 1 }, desc: "A ladder drawn on ladder-wood, rung by rung, into the unwritten. +40% on your next breakthrough and +1 Dao Insight." },
   { key: "unwrittenEdict", name: "Edict of the Unwritten Page", kind: "utility", minWorkshopLevel: 6, reqSkillLevel: 93, xp: 0,
     materials: { blank_blossom: 2, script_ash: 2, astral_gold: 1, spirit_ink: 5 }, costStones: 700,
-    effect: { buff: { effects: { huntAttack: 0.25, huntDefense: 0.2, huntHp: 0.2 }, minutes: 60 } }, desc: "An edict written where the Script has not reached. For an hour, fate has no say in your fights. +25% hunting attack, +20% defense, +20% health." },
+    effect: { buff: { effects: { huntAttack: 0.25, huntDefense: 0.2, huntHp: 0.2 }, minutes: 60 } }, desc: "An edict written where the Script has not reached. For an hour, fate has no say in your fights. +25% hunting attack, +20% defence, +20% health." },
 ];

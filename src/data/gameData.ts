@@ -763,7 +763,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "bastionPill",
     name: "Frost-Plum Bastion Pill",
-    desc: "Ice plum and frost lotus set hard as a city wall. +15% hunting defense and +8% health for 45 minutes. Toxicity 6.",
+    desc: "Ice plum and frost lotus set hard as a city wall. +15% hunting defence and +8% health for 45 minutes. Toxicity 6.",
     recipe: { frostplum: 1, lotus: 1 },
     materials: { frost_lotus: 2, river_pearl: 1 },
     minAlchemyLevel: 3,
@@ -796,7 +796,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "thunderWarPill",
     name: "Thunder-Marrow War Pill",
-    desc: "Storm bamboo, thunder moss and a roc's talon. +20% hunting attack and +10% defense for 45 minutes. Toxicity 8.",
+    desc: "Storm bamboo, thunder moss and a roc's talon. +20% hunting attack and +10% defence for 45 minutes. Toxicity 8.",
     recipe: { thundershoot: 1, flameberry: 1 },
     materials: { thunder_moss: 2, storm_talon: 1 },
     minAlchemyLevel: 5,
@@ -840,7 +840,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
   {
     key: "chaosLotusPill",
     name: "Chaos Lotus Primordial Pill",
-    desc: "A seed of the Chaos Green Lotus and a Hundun heart. +25% hunting attack and health, +20% defense, +15% spoils for 60 minutes, and +1 Dao Insight. Toxicity 14.",
+    desc: "A seed of the Chaos Green Lotus and a Hundun heart. +25% hunting attack and health, +20% defence, +15% spoils for 60 minutes, and +1 Dao Insight. Toxicity 14.",
     recipe: { chaoslotus: 1 },
     materials: { blank_blossom: 2, hundun_heart: 1 },
     minAlchemyLevel: 8,
@@ -949,7 +949,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Humble Lin Feng & Stand with Yun Xi",
         summary:
-          "You break Lin Feng's blockade without breaking him, and reopen the springs to the valley. Fairy Yun Xi bows, wary and grateful, and keeps Azure Mist open to you as an honored ally.",
+          "You break Lin Feng's blockade without breaking him, and reopen the springs to the valley. Fairy Yun Xi bows, wary and grateful, and keeps Azure Mist open to you as an honoured ally.",
         stones: 90,
         fame: 26,
         righteous: 14,
@@ -1061,7 +1061,7 @@ export const REALM_TARGETS: RealmTarget[] = [
         righteous: 16,
       },
       takeover: {
-        title: "Outbid Heaven & Win the Princess's Favor",
+        title: "Outbid Heaven & Win the Princess's Favour",
         summary:
           "You buy every dusty box before Fang Yi can find it and make him the city's laughingstock in a single night. Princess Feng Zhi, who appreciates a better player, chooses to share the city's ledgers with you.",
         stones: 340,
@@ -1159,7 +1159,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     desc: "A frozen astral expanse of glacier spires and fallen stars, ruled from Queen Leng Shuang's ice citadel.",
     outcomes: {
       help: {
-        title: "Break the Prophecy & Honor the Snow Queen",
+        title: "Break the Prophecy & Honour the Snow Queen",
         summary:
           "You defeat Qin Haoran in the very duel the stars wrote for him, then refuse the prize. Queen Leng Shuang inclines her silver crown and grants you free entry to her palace.",
         stones: 560,
@@ -1214,7 +1214,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Siege & Forge an Iron Pact",
         summary:
-          "Side by side with Feng Ling's war-host you shatter Duan Lie's legions. Her fortress feasts in your honor whenever you return.",
+          "Side by side with Feng Ling's war-host you shatter Duan Lie's legions. Her fortress feasts in your honour whenever you return.",
         stones: 840,
         fame: 112,
         righteous: 22,
@@ -1304,7 +1304,7 @@ export const REALM_TARGETS: RealmTarget[] = [
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "huaqing",
     miniStory:
-      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Challenge Heaven's favorite in his own Citadel.",
+      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Challenge Heaven's favourite in his own Citadel.",
     recommendedPower: 2550,
     enemyMaxHp: 3650,
     enemyAtk: 260,
@@ -1553,7 +1553,7 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "villain",
           label: "Stoke rivalry to prove her devotion",
-          prompt: "The others compete tirelessly for my favor. Show me why you deserve the seat at my right hand.",
+          prompt: "The others compete tirelessly for my favour. Show me why you deserve the seat at my right hand.",
           localReply: "So that's the game you're playing? Fine. I'll make sure none of them can even see your shadow.",
           localThought: "I refuse to lose to those women.",
           deltas: { awe: 5, jealousy: 8, corruption: 4 },
@@ -1587,7 +1587,7 @@ export const DIALOGUE_TOPICS: Record<
           label: "Assign him to frame a rival elder",
           prompt: "While the righteous elders preach virtue, take twenty shadow guards and plant their seal inside Lin Feng's camp.",
           localReply: "*He chuckles darkly, folding his arms.* Clean, ruthless, and profitable. Consider their reputation buried by sunrise.",
-          localThought: "Serving a Sovereign who strikes first instead of whining about honor is refreshing.",
+          localThought: "Serving a Sovereign who strikes first instead of whining about honour is refreshing.",
           deltas: { awe: 6, trust: 3, corruption: 6, demon: 4 },
         },
       ],

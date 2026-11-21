@@ -10,7 +10,7 @@ import { ZONES_B } from "./zonesB";
 export const ZONE_FRAME: { id: string; realmIndex: number; material: ResourceKey; theme: string }[] = [
   { id: "bamboo_hollows", realmIndex: 0, material: "mistfox_fang", theme: "Bamboo-sea hollows below Cloudpeak: mist foxes, bamboo vipers, wild spirit beasts" },
   { id: "misty_thickets", realmIndex: 1, material: "jade_stag_antler", theme: "Fog-bound valley thickets toward Azure Mist: stags, mist sprites, bandit-cultivators" },
-  { id: "ironback_ravine", realmIndex: 2, material: "ironback_plate", theme: "A rocky ravine of armored beasts: ironback boars, rock lizards, rogue disciples" },
+  { id: "ironback_ravine", realmIndex: 2, material: "ironback_plate", theme: "A rocky ravine of armoured beasts: ironback boars, rock lizards, rogue disciples" },
   { id: "lotus_marshes", realmIndex: 3, material: "bloodcrow_plume", theme: "Crimson Lotus Gorge marshes: blood-lotus crows, steam toads, drowned ghosts" },
   { id: "coldiron_caverns", realmIndex: 4, material: "golem_heartstone", theme: "Cold-iron caverns under the mountains: stone golems, ore spirits, cave wyrmlings" },
   { id: "frostveil_steppe", realmIndex: 5, material: "frostfang_ivory", theme: "The white Frostveil steppe: frost wolves, ice wraiths, Frostveil deserters" },

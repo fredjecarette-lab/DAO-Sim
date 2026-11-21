@@ -46,7 +46,7 @@ const LEGACY_RESOURCES = {
     name: "Astral Starsteel",
     category: "Ore",
     tier: 3,
-    desc: "Meteoric metal still humming with starlight Qi. For mid-tier weapons, armor and Starsteel tools.",
+    desc: "Meteoric metal still humming with starlight Qi. For mid-tier weapons, armour and Starsteel tools.",
     color: "#593b8b",
   },
   heaven_jade: {
@@ -308,7 +308,7 @@ const BASE_FORGE_RECIPES: ForgeRecipeDef[] = [
       spoilsPct: 8,
     },
     affinityTag: "silk",
-    desc: "A carved cloud hairpin favored by inner-court ladies and strategists alike. Rich in Qi, breakthrough luck and spoils.",
+    desc: "A carved cloud hairpin favoured by inner-court ladies and strategists alike. Rich in Qi, breakthrough luck and spoils.",
   },
 
   // Tier 3 (Forge Lv. 2+)
@@ -737,7 +737,7 @@ export const SECRET_GROVES: SecretGroveDef[] = [
     id: "grove_cold_cavern",
     name: "Ancient Cold-Iron Cavern",
     tierLabel: "Tier II · Ore & Core Hunt",
-    enemyName: "Frost-Armored Stone Golem",
+    enemyName: "Frost-Armoured Stone Golem",
     recommendedPower: 280,
     enemyMaxHp: 560,
     enemyAtk: 42,

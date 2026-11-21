@@ -74,7 +74,7 @@ export const BLESSINGS: BlessingDef[] = [
   { id: "iron_skin", name: "Iron Skin", glyph: "鐵", reqLevel: 15, reqRealm: 0, costPerMin: 0.8, effects: { powerMult: 0.08 }, effectText: "+8% combat power" },
   { id: "clear_mind", name: "Clear Mind", glyph: "明", reqLevel: 25, reqRealm: 0, costPerMin: 1, effects: { skillXp: 0.06 }, effectText: "+6% all skill XP" },
   { id: "purifying_rite", name: "Purifying Rite", glyph: "淨", reqLevel: 20, reqRealm: 1, costPerMin: 0.8, effects: { detox: 1.5 }, effectText: "Pill toxicity fades 150% faster" },
-  { id: "heaven_favour", name: "Heaven's Favor", glyph: "天", reqLevel: 35, reqRealm: 2, costPerMin: 1.5, effects: { breakBonus: 8, heartWard: 0.05 }, effectText: "+8% breakthrough chance · +5% against Heart Demons" },
+  { id: "heaven_favour", name: "Heaven's Favour", glyph: "天", reqLevel: 35, reqRealm: 2, costPerMin: 1.5, effects: { breakBonus: 8, heartWard: 0.05 }, effectText: "+8% breakthrough chance · +5% against Heart Demons" },
   { id: "bountiful_earth", name: "Bountiful Earth", glyph: "豐", reqLevel: 50, reqRealm: 3, costPerMin: 2, effects: { doubleDrop: 0.08 }, effectText: "+8% double gathering drops" },
   { id: "thunder_ward", name: "Thunder Ward", glyph: "護", reqLevel: 65, reqRealm: 5, costPerMin: 3, effects: { breakBonus: 12, injuryReduce: 0.2 }, effectText: "+12% breakthrough · injuries 20% shorter" },
   { id: "sovereign_mandate", name: "Sovereign's Mandate", glyph: "君", reqLevel: 85, reqRealm: 8, costPerMin: 4, effects: { qiMult: 0.12, powerMult: 0.1 }, effectText: "+12% idle Qi · +10% combat power" },

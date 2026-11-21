@@ -138,7 +138,7 @@ const BASE_CITIES: CityDef[] = [
         name: "Cold Iron Ore",
         qty: 3,
         costStones: 55,
-        desc: "Frost-tempered ore for Tier 2 swords and armor.",
+        desc: "Frost-tempered ore for Tier 2 swords and armour.",
       },
       {
         id: "jh_ironwood",
@@ -345,7 +345,7 @@ const BASE_CITIES: CityDef[] = [
         name: "Crimson Wyrm Scale",
         qty: 2,
         costStones: 175,
-        desc: "Heat-forged monster scale for high-tier armors.",
+        desc: "Heat-forged monster scale for high-tier armours.",
       },
       {
         id: "sc_demoncore",
@@ -605,7 +605,7 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
     s1Sub: "The Cloud Stair",
     s1: "The white-jade stair to the Upper Realm is lined with Tribunal enforcers in silver masks. Every step is inscribed with a verdict passed against some sect of the Nine Provinces. Several mention Cloudpeak.",
     s2Sub: "The Tribunal Hall",
-    s2: "In the Tribunal Hall, the Saint-Son Jiang Wuya sits beneath Patriarch Cang's empty chair, radiant with the favor of Heaven. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to walk into this room uninvited.",
+    s2: "In the Tribunal Hall, the Saint-Son Jiang Wuya sits beneath Patriarch Cang's empty chair, radiant with the favour of Heaven. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to walk into this room uninvited.",
   },
   starfall_celestial_court: {
     s1Sub: "The Mandate Charts",
@@ -907,7 +907,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_fv_knight",
         name: "Snow Guard Captain Ruan",
         title: "Queen's Snow Guard",
-        greeting: "You won the duel the stars wrote for someone else. Frostveil's spears honor strength above all prophecy.",
+        greeting: "You won the duel the stars wrote for someone else. Frostveil's spears honour strength above all prophecy.",
         lore: "Fallen meteorites embed themselves in the glacier spires every winter, birthing Astral Starsteel.",
         rumor: "Whispers drift from the Velvet Abyss: a demon-blooded young hero means to overthrow Empress Ye Mo, and an Upper Realm cardinal is paying for his swords.",
       },
@@ -929,7 +929,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         name: "Molten Wyrm Scale",
         qty: 2,
         costStones: 160,
-        desc: "Tough subterranean wyrm plates for Tier 4+ armor.",
+        desc: "Tough subterranean wyrm plates for Tier 4+ armour.",
       },
       {
         id: "abw_demonpill",

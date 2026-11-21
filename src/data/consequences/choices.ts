@@ -196,7 +196,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "You burned the Blood-Lotus contract and let the assassin walk free. She came back three nights later without a knife, and the Pavilion lost its best blade to curiosity.",
     effects: { heartWard: 0.03, huntDefense: 0.03 },
-    effectText: "+3% Heart Demon ward, +3% hunting defense",
+    effectText: "+3% Heart Demon ward, +3% hunting defence",
     reactions: [
       { companionId: "huaqian", affection: 6, line: "*She watches the paper curl.* “Contract burned. ...Why.” *A pause.* “Attempt one, then.”" },
       { companionId: "luchen", affection: 5, line: "“You let her go?! Big Brother Mo, that's exactly what Master would have done! I'm going to redeem her. Watch me!”" },
@@ -481,7 +481,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "You poured your own Qi into the tomb's seals and left the province-freezing sword asleep. Qin Haoran will find nothing beneath the glacier but ice.",
     effects: { heartWard: 0.03, huntDefense: 0.03 },
-    effectText: "+3% Heart Demon ward, +3% hunting defense",
+    effectText: "+3% Heart Demon ward, +3% hunting defence",
     reactions: [
       { companionId: "yingxue", affection: 5, line: "*She sniffs the air.* “Wind's turned. Most men I lead down there come back with their hands full. You came back with them cold. ...Big Cat.”" },
       { companionId: "lengshuang", affection: 4, line: "“We note that you left asleep a weapon that could have frozen Our throne.” *A pause.* “I note it.”" },
@@ -509,7 +509,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "You left the Frost Emperor's blade where the hero expects to find it, with a fault no smith could ever find. His destined weapon will fail him at the moment you choose.",
     effects: { craftSpeed: 0.03, huntDefense: 0.02 },
-    effectText: "+3% crafting speed, +2% hunting defense",
+    effectText: "+3% crafting speed, +2% hunting defence",
     reactions: [
       { companionId: "yingxue", affection: 3, line: "“Left the bait in the trap. Patient. I like patient, Big Cat.”" },
       { companionId: "qinshuang", affection: -2, line: "“That's not a fair duel. Is it? It doesn't count if it's not fair! ...Does it?”" },
@@ -573,7 +573,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "You fought Dugu Xue until dawn and never once struck to kill. The last blade of the Dugu Tomb has taken a new vow: 'Again tomorrow.'",
     effects: { huntDefense: 0.04, heartWard: 0.02 },
-    effectText: "+4% hunting defense, +2% Heart Demon ward",
+    effectText: "+4% hunting defence, +2% Heart Demon ward",
     reactions: [
       { companionId: "duguxue", affection: 6, line: "“Never struck to kill. Insulting.” *She wipes her blade.* “...Again tomorrow.”" },
       { companionId: "yanming", affection: 4, line: "*Big laugh.* “A whole night of sword-work and not one of her blades broken? Sovereign, I could kiss you for the repair bill alone!”" },
@@ -649,7 +649,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "Duan Lie swore his sword to Cloudpeak for a war against the sky that used him, never noticing that you chose his battlefield first. Your hunters march with a war-god's memory behind them.",
     effects: { huntAttack: 0.03, huntDefense: 0.03 },
-    effectText: "+3% hunting attack, +3% hunting defense",
+    effectText: "+3% hunting attack, +3% hunting defence",
     reactions: [
       { companionId: "fengling", affection: 3, line: "“You took the war-god as your general? We were going to do that! ...Ha! Well played.”" },
       { companionId: "yanfeiyan", affection: 3, line: "“A general who's lost his war knows how to keep an army fed. Noted, carry on.”" },
@@ -912,7 +912,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "You promised Matriarch Chi Yue to free every fate, hers included, and she opened the road. Chi Lian took her grandmother's hand for the first time in three centuries.",
     effects: { heartWard: 0.05, huntDefense: 0.03 },
-    effectText: "+5% Heart Demon ward, +3% hunting defense",
+    effectText: "+5% Heart Demon ward, +3% hunting defence",
     reactions: [
       { companionId: "chilian", affection: 8, line: "*Steam rises off her cheeks; she claims it is the springs.* “Boy. Don't look at me. ...Thank you for making her laugh like that.”" },
       { companionId: "chiyue", affection: 5, line: "“Fool. I made the same promise once, boy. Let's see if you keep it better than I did.”" },
@@ -990,7 +990,7 @@ export const CHOICE_CONSEQUENCES: ChoiceConsequence[] = [
     ledger:
       "Heaven's perfect heroes kneel to you, still perfect, now unwritten. Wherever you march, the Script's own last sentence goes ahead of you carrying your banner.",
     effects: { huntDefense: 0.05, huntAttack: 0.03 },
-    effectText: "+5% hunting defense, +3% hunting attack",
+    effectText: "+5% hunting defence, +3% hunting attack",
     reactions: [
       { companionId: "xiewuyou", affection: 6, line: "“The opponent's finest pieces, recaptured and set in your own formation. My lord, I have nothing left to teach anyone.”" },
       { companionId: "fengling", affection: 5, line: "“An honour guard of war-gods and saints! Ha! We will parade them past Leng Shuang's border every morning.”" },

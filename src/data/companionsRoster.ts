@@ -618,7 +618,7 @@ function baseCompanionRoster(): Companion[] {
       interRomance: {
         partnerId: "sutang",
         status: "courting",
-        note: "Tenderly protective of Su Tang beneath the lantern pavilion; both eagerly share your evening favor.",
+        note: "Tenderly protective of Su Tang beneath the lantern pavilion; both eagerly share your evening favour.",
       },
     },
     {
@@ -808,7 +808,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 5,
       romanceStage: "Acquaintance",
       level: 2,
-      bio: "Stoic spearman sworn to protect the merchant routes. Deeply honorable yet fiercely loyal to anyone who honors their bond.",
+      bio: "Stoic spearman sworn to protect the merchant routes. Deeply honourable yet fiercely loyal to anyone who honours their bond.",
       backstory:
         "Former frontier cavalryman who escorted Zhao Linyu's treasure convoys through seven bandit passes with a single gilded spear.",
       personalityTags: ["Stoic Guardian", "Spear Captain", "Quiet Devotion"],
@@ -1016,7 +1016,7 @@ function baseCompanionRoster(): Companion[] {
       personalityTags: ["Fiery Vanguard", "Lightning Sabre", "Passionate Rival"],
       favoriteThings: ["Full-power spars", "Spicy skewers", "Stormy nights"],
       petPeeves: ["Cowardly poison", "Passive waiting", "Sly teasing"],
-      spicyQuirk: "Wears minimal leather-bound storm armor and gets hilariously flustered the moment your conversation leaves battle tactics.",
+      spicyQuirk: "Wears minimal leather-bound storm armour and gets hilariously flustered the moment your conversation leaves battle tactics.",
       likes: ["ruoxi", "yingxue", "yanming"],
       dislikes: ["huaqian", "xiewuyou"],
     },
@@ -1074,7 +1074,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 0,
       romanceStage: "Acquaintance",
       level: 4,
-      bio: "Indomitable crimson-armored general who swears blood-oaths only to a ruler worth bleeding for. Fiercely protective of Cloudpeak's war-brothers.",
+      bio: "Indomitable crimson-armoured general who swears blood-oaths only to a ruler worth bleeding for. Fiercely protective of Cloudpeak's war-brothers.",
       backstory:
         "Commanded the Northern Iron Legion until corrupt ministers starved his garrison. Now pledges his spear and crimson banner to your rising sect.",
       personalityTags: ["Crimson Marshal", "Blood-Oath Brother", "Frontline Lion"],
@@ -1207,12 +1207,12 @@ function baseCompanionRoster(): Companion[] {
       corruption: 0,
       romanceStage: "Acquaintance",
       level: 4,
-      bio: "Towering scarred elder brother whose shield turns aside calamity strikes. Steady as granite and fierce in defense of Cloudpeak's forge towns.",
+      bio: "Towering scarred elder brother whose shield turns aside calamity strikes. Steady as granite and fierce in defence of Cloudpeak's forge towns.",
       backstory:
         "Stood alone in a volcanic breach for three days holding back a beast tide so his frontier forge town could evacuate safely.",
       personalityTags: ["Iron Shield", "Devoted Brother", "Unbreakable"],
       favoriteThings: ["Heavy ironwork", "Hot camp stew", "Protecting the line"],
-      petPeeves: ["Cowardly ambushes", "Shoddy armor", "Cruelty to artisans"],
+      petPeeves: ["Cowardly ambushes", "Shoddy armour", "Cruelty to artisans"],
       likes: ["hanfeng", "baizhan", "yanfeiyan"],
       dislikes: ["yanluo"],
     },
@@ -1411,7 +1411,7 @@ function baseCompanionRoster(): Companion[] {
       level: 6,
       bio: "Transcendent Upper Realm prodigy in floating white ribbons. Turning such a pure celestial maiden into your devoted lover is peak Fated Villain bliss.",
       backstory:
-        "Proclaimed the cleanest sword-jade of the Upper Heavens—until she witnessed the corrupt tribunal bow to your cunning and realized righteousness belonged to whoever shaped destiny.",
+        "Proclaimed the cleanest sword-jade of the Upper Heavens—until she witnessed the corrupt tribunal bow to your cunning and realised righteousness belonged to whoever shaped destiny.",
       personalityTags: ["Celestial Fairy", "Pure Temptation", "Starlight Sword"],
       favoriteThings: ["Cloud-top dawn", "Celestial cranes", "Honest strength"],
       petPeeves: ["Upper-court rot", "Empty decrees", "Cruel deceit"],
@@ -1901,11 +1901,11 @@ function generateSectPulseEventOnce(
         kind: "harem",
         title: bothHighTrust
           ? `Golden Lotus Confidences: ${rival.name} & ${favComp.name}`
-          : `Crowned Favorite's Privilege: ${rival.name} & ${favComp.name}`,
-        bondContextTag: `Crowned Favorite (${favComp.name}: ${favComp.affection}♥ / ${favComp.trust} Trust) & ${rival.name} (${rival.affection}♥ / ${rival.trust} Trust)`,
+          : `Crowned Favourite's Privilege: ${rival.name} & ${favComp.name}`,
+        bondContextTag: `Crowned Favourite (${favComp.name}: ${favComp.affection}♥ / ${favComp.trust} Trust) & ${rival.name} (${rival.affection}♥ / ${rival.trust} Trust)`,
         summary: bothHighTrust
           ? `Passing the Crimson-Jade Pavilion lattice, you overhear ${rival.name} admiring the Golden Lotus Hairpin in ${favComp.name}'s hair—before the two of them start whispering about how to spoil you tonight.`
-          : `${rival.name} pauses beneath the Crimson-Jade Pavilion doorway as attendants carry fresh spirit-lotus silks to your Crowned Favorite, ${favComp.name}. Smiling sweetly yet sharply, ${rival.name} lingers until you step out.`,
+          : `${rival.name} pauses beneath the Crimson-Jade Pavilion doorway as attendants carry fresh spirit-lotus silks to your Crowned Favourite, ${favComp.name}. Smiling sweetly yet sharply, ${rival.name} lingers until you step out.`,
         dialogueLines: bothHighTrust
           ? [
               {
@@ -1917,7 +1917,7 @@ function generateSectPulseEventOnce(
               {
                 speakerId: favComp.id,
                 speakerName: favComp.name,
-                emotion: `Crowned Favorite · Affection ${favComp.affection}`,
+                emotion: `Crowned Favourite · Affection ${favComp.affection}`,
                 text: `"You know his heart is vast enough for both of us, ${rival.name}. Come—help me steep his tea. When he finishes meditating, neither of us is letting him sleep early."`,
               },
               {
@@ -1931,14 +1931,14 @@ function generateSectPulseEventOnce(
               {
                 speakerId: rival.id,
                 speakerName: rival.name,
-                emotion: `Affection ${rival.affection} · Vying for Favor`,
-                text: `"Another Bolt of Cloud-Silk for the Crowned Favorite? Careful, Sister ${favComp.name}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit."`,
+                emotion: `Affection ${rival.affection} · Vying for Favour`,
+                text: `"Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${favComp.name}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit."`,
               },
               {
                 speakerId: favComp.id,
                 speakerName: favComp.name,
-                emotion: `Crowned Favorite · Trust ${favComp.trust}`,
-                text: `"He placed this Golden Lotus Hairpin in my hair with his own hands, ${rival.name}. If you want a taste of his favor tonight, you'll have to impress us both."`,
+                emotion: `Crowned Favourite · Trust ${favComp.trust}`,
+                text: `"He placed this Golden Lotus Hairpin in my hair with his own hands, ${rival.name}. If you want a taste of his favour tonight, you'll have to impress us both."`,
               },
               {
                 speakerId: rival.id,
@@ -2075,7 +2075,7 @@ function generateSectPulseEventOnce(
             speakerId: highTrustComp.id,
             speakerName: highTrustComp.name,
             emotion: `Deep Trust · ${highTrustComp.affection}♥ / ${highTrustComp.trust} Trust`,
-            text: `"I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realize no one in the Nine Heavens protects his own like he does."`,
+            text: `"I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realise no one in the Nine Heavens protects his own like he does."`,
           },
           {
             speakerId: lowTrustComp.id,
@@ -2129,7 +2129,7 @@ function generateSectPulseEventOnce(
         actorId: lowAffComp.id,
         targetId: highAffComp.id,
         kind: "harem",
-        title: `Secrets of His Favor: ${lowAffComp.name} & ${highAffComp.name}`,
+        title: `Secrets of His Favour: ${lowAffComp.name} & ${highAffComp.name}`,
         bondContextTag: `Affection Gap (${highAffComp.name}: ${highAffComp.affection}♥ vs ${lowAffComp.name}: ${lowAffComp.affection}♥)`,
         summary: `In the herb-scented corridor, ${lowAffComp.name} corners ${highAffComp.name} to ask how she managed to capture so much of your attention lately.`,
         dialogueLines: [

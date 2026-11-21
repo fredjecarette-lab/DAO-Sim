@@ -37,6 +37,7 @@ import {
   getDynamicConversationBeat,
 } from "../data/gameData";
 import { DAILY_GIFT_LIMIT } from "../game/engine";
+import { isChoiceFlag } from "../data/guidedDialogue";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, Chip, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
@@ -1129,6 +1130,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                   {opt.isFadeToBlack && (
                                     <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#fbfaf6]">
                                       Bedchamber Tryst
+                                    </span>
+                                  )}
+                                  {/* An option that exists because of an earlier choice says so (Session 6). */}
+                                  {check.met && opt.req?.flag && isChoiceFlag(opt.req.flag) && (
+                                    <span className="rounded border border-gold/50 bg-gold/15 px-1.5 py-px text-[10px] font-semibold text-[#7c5410]">
+                                      Remembers your choice
                                     </span>
                                   )}
                                 </>

@@ -2,7 +2,7 @@
 // themselves, how long the epilogue is, and how much content each system holds.
 // Usage: npx tsx scripts/narrative/measure.ts
 import { units, CORE } from "./lib";
-import { MAIN_STORY_CHAPTERS, MAIN_STORY_FLAG_META } from "../../src/data/mainStory";
+import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS, MAIN_STORY_FLAG_META } from "../../src/data/mainStory";
 import { EPILOGUE_TEXT } from "../../src/data/consequences/epilogue";
 import { COURT_SCENES, JOINT_SCENES, PAIR_ARCS } from "../../src/data/companions";
 import { DISPATCH_TEMPLATES } from "../../src/data/storyQuests";
@@ -18,6 +18,7 @@ const CHOICE = ["flag", "notFlag"];
 const STATS = ["affection", "trust", "awe", "minAffection", "minCorruption"];
 
 const us = await units();
+const dispFn0 = DISPATCH_TEMPLATES.filter((d: any) => typeof d.text === "function" && /storyFlags|flags/.test(String(d.text))).length;
 const roster = createFullCompanionRoster() as any[];
 const ids = roster.map((c) => c.id);
 
@@ -67,7 +68,7 @@ for (const u of us) for (const op of u.opts ?? []) {
   }
 }
 console.log("  by gate:", JSON.stringify(reqKeys));
-console.log(`  flag-gated options: ${flagOpts}; callbacks to a choice in an earlier talk (shown as "Req: <choice>" forever to a player who chose otherwise): ${roadNotTaken}`);
+console.log(`  flag-gated options: ${flagOpts}; ${roadNotTaken} call back to a choice in an earlier talk (hidden once that choice is closed: openOptions, Session 6; before, "Req: <the other choice>" showed forever)`);
 console.log("  sample reasons:", [...flagNames.values()].slice(0, 6).map((n) => `"Req: ${n}"`).join(", "));
 let paIdle = 0, paHidden = 0, paAll = 0;
 for (const a of PAIR_ARCS) for (const s of a.steps) for (const ch of s.choices) {
@@ -118,7 +119,33 @@ console.log("  companion fates by owner:", [...byComp.entries()].sort((a, b) => 
 console.log("\n4. Main story");
 let beats = 0, choiceBeats = 0;
 for (const ch of MAIN_STORY_CHAPTERS as any[]) for (const b of ch.beats) { beats++; if (b.choices?.length) choiceBeats++; }
-console.log(`  ${MAIN_STORY_CHAPTERS.length} chapters, ${beats} beats, ${choiceBeats} with a choice, ${mainFlags.size} main-story flags; beats whose text reads a flag: 0 (no conditional text in mainStory.ts)`);
+const recalls = Object.values(CHAPTER_RECALLS).reduce((n, r) => n + Object.keys(r).length, 0);
+console.log(`  ${MAIN_STORY_CHAPTERS.length} chapters, ${beats} beats, ${choiceBeats} with a choice, ${mainFlags.size} main-story flags; ${Object.keys(CHAPTER_RECALLS).length} chapter openings recall the last chapter's choice (${recalls} lines)`);
+
+// ── 4b. A typical playthrough: the scenes most players meet, and how many react ─────────────
+// Central ten: all main talks, 3 life talks each, 5 milestones each; the main story; the 8 earliest
+// pair arcs; 25 dispatches; 10 court visits. A scene "reacts" when it reads a choice (flag) or the
+// idle game (realm, renown, dread, path), in its gate or in any option.
+let scenes = 0, react = 0, idle = 0;
+const reacts = (opts: any[], gate?: any) => {
+  const ks = opts.flatMap((o) => Object.keys(o.req ?? {}));
+  const c = ks.some((k) => CHOICE.includes(k)) || Boolean(gate?.flag || gate?.notFlag || gate?.waitsFor);
+  const i = ks.some((k) => IDLE.includes(k) || k === "alignment" || k === "minCorruption");
+  return { c, i };
+};
+for (const cid of CORE) {
+  const main = us.filter((u) => u.cid === cid && u.src === "talk");
+  const life = us.filter((u) => u.cid === cid && u.src === "life").slice(0, 3);
+  for (const t of [...main, ...life]) { scenes++; const r = reacts(t.opts ?? [], t.gate); if (r.c || r.i) react++; if (r.i) idle++; }
+  scenes += 5; // milestones: authored, no conditional text
+}
+for (const ch of MAIN_STORY_CHAPTERS as any[]) for (const [bi] of ch.beats.entries()) { scenes++; if (bi === 0 && CHAPTER_RECALLS[ch.chapterNum]) react++; }
+const early = [...PAIR_ARCS].sort((a, b) => (a.minChapter ?? 0) - (b.minChapter ?? 0)).slice(0, 8);
+for (const a of early) for (const st of a.steps) { scenes++; const r = reacts(st.choices as any[], st.req); if (r.c || r.i) react++; if (r.i) idle++; }
+scenes += 25; react += Math.round((25 * dispFn0) / DISPATCH_TEMPLATES.length);
+const grow = Math.min(10, (DOMAIN_COURTS[0] as any).growthGreetings?.length ?? 0);
+scenes += 10; react += grow; idle += grow; // a court's growth greetings, each played once
+console.log(`  typical playthrough: ${scenes} scenes; ${pct(react, scenes)} react to a choice or the idle game; ${pct(idle, scenes)} to the idle game`);
 
 // ── 5. Content per system ─────────────────────────────────────────────────────────────────────
 console.log("\n5. Content per system");

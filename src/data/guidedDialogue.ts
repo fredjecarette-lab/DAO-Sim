@@ -2833,6 +2833,11 @@ function mainFlagIndex() {
   return mainFlagAt;
 }
 
+/** A flag set by a player's choice in a talk or the main story (not by a system milestone). */
+export function isChoiceFlag(flag: string): boolean {
+  return mainFlagIndex().has(flag) || setterIndex().has(flag);
+}
+
 /** True when a flag is unset and can no longer be set: its choice has been made the other way. */
 export function flagClosed(flag: string, state: GameState, here?: { talk: string; stage: number }): boolean {
   if (state.storyFlags.includes(flag)) return false;

@@ -747,7 +747,7 @@ const liuqing: CompanionTalk[] = [
     S(
       "*The pipa starts again—the eight bars, and this time a ninth.* *Liu Qing stands, smoothing her robe, her hands not quite steady.* \"Tell me what to do, patron. I've never asked anyone that. Not once in thirty-one years.\"",
       o("noble", "Knock on her door. Tonight", "Go and knock on her door. Tonight, before you can price it.",
-        "*She stares at you, then at the wall.* \"Tonight.\" *She walks to the door, stops, comes back, kisses you once on the mouth—quick, fierce, grateful—and goes.* *Through the wall the pipa stops mid-note. Then, after a long silence, it begins again, softer.*",
+        "*She stares at you, then at the wall.* \"Tonight.\" *She walks to the door, stops, comes back, kisses your cheek—quick, fierce, grateful—and goes.* *Through the wall the pipa stops mid-note. Then, after a long silence, it begins again, softer.*",
         "I knocked. She opened. We didn't say anything for an hour. We didn't need to.", { trust: 4, affection: 3, jealousy: -3, righteous: 1 },
         { setFlag: "liuqing_mingyue_urged" }),
       o("charm", "Write her a note—your specialty", "You're a courtesan. Write her a note. Slip it under her door. It's what you're best at.",
@@ -1841,7 +1841,7 @@ const fengzhi: CompanionTalk[] = [
     S(
       "*An official summons, on jade paper: 'It is decreed that the Sovereign of Cloudpeak shall attend the Princess in the observatory after midnight, unaccompanied, to review the record of a previous engagement.' Beneath, in her own hand, smaller: 'There is no record. We burned it. Come anyway.'*",
       o("charm", "Arrive with a Crimson Blood Orchid", "Arrive with a single Crimson Blood Orchid and lay it on the weiqi board.",
-        "*She picks it up, turns it in the starlight, and smiles—slow, dark, pleased.* \"A schemer's flower.\" *She tucks it behind her ear.* \"How well you know Us.\" *She dismisses the last guard with a flick of her fingers.* \"Lock the door.\"",
+        "*She picks it up, turns it in the starlight, and smiles—slow, dark, pleased.* \"A schemer's flower.\" *She tucks it behind her ear.* \"How well you know Us.\" *The last guard is already leaving; she doesn't watch him go.* \"Lock the door.\"",
         "He brought the flower of midnight plots. He knows exactly who I am. He likes it.", { affection: 3, awe: 1 }),
       o("noble", "Arrive with no gift, and early", "Arrive early, with nothing in your hands.",
         "*She looks at your empty hands, then up at your face.* \"No gift.\" *A pause.* \"Good. Tonight We want nothing but you.\" *The guards are already gone. The lamps, this time, she leaves burning.* \"We want to see your face,\" *she says, as if reading out a treaty clause.* \"Last time We saw mostly stars.\"",
@@ -1851,9 +1851,9 @@ const fengzhi: CompanionTalk[] = [
         "He issued me a decree. I obeyed it. I'll hate him for that until morning, enthusiastically.", { awe: 3, affection: 2 })
     ),
     S(
-      "*Beside the star-map cushions a weiqi board waits, a game already laid on it.* \"Our first night here, stone for stone, from memory,\" *she says, unfastening your outer robe with treaty-like precision.* \"We offered to play you for it, and you declined, and We decided everything, and We have been reviewing the record ever since.\" *She steps back.* \"We found one error. We never discovered what you would choose if you knew what you were giving up. So. The offer stands again.\"",
+      "*Beside the star-map cushions a weiqi board waits, a game already laid on it.* \"Our first night here, stone for stone, from memory,\" *she says, working the ties of your outer robe loose one by one, as if initialling clauses.* \"We offered to play you for it, and you declined, and We decided everything, and We have been reviewing the record ever since.\" *She steps back.* \"We found one error. We never discovered what you would choose if you knew what you were giving up. So. The offer stands again.\"",
       o("intimate", "Let her decide everything", "I'd rather not play. Decide everything. Again.",
-        "*Her laughter is low and very pleased.* \"Wise. And consistent. We do approve of consistency.\" *Her imperial silks slip to her feet in one practised movement; she has clearly had time to practise.* \"Kneel,\" *she says softly, and when you do, her hand in your hair is gentler than her voice, gentler even than the first time.*",
+        "*She laughs, delighted, and doesn't trouble to hide it.* \"Wise. And consistent. We do approve of consistency.\" *Her imperial silks slip to her feet in one practised movement; she has clearly had time to practise.* \"Kneel,\" *she says softly, and when you do, her hand in your hair is gentler than her voice, gentler even than the first time.*",
         "He knelt. Not as a subject. As a man who knew exactly what the gesture was worth to me.", { affection: 4, trust: 2, jealousy: -2 }),
       o("charm", "Play for it—one game, stakes undefined", "One game. Winner decides. Stakes: everything.",
         "*Her eyes light.* \"Everything.\" *She sets out stones on a board beside the cushions.* *The game lasts eleven moves before she sweeps it aside with a sound of impatience.* \"Draw. We decree a draw. Come here.\"",
@@ -1863,7 +1863,7 @@ const fengzhi: CompanionTalk[] = [
         "I conceded. To him. The first night he did all the conceding. Now the record is even, and I can't decide whether I mind.", { affection: 3, awe: 3, corruption: 1 })
     ),
     S(
-      "*She pulls you down onto the star-map cushions, her hair a dark river over both of you, and stops a breath from your mouth.* \"The first night here, We swore to be no one's princess until dawn,\" *she whispers.* \"We failed. We were a strategist the entire time.\" *A breath, and the 'We' falls away.* \"Tonight, tell me what I am, and I'll try to be only that.\"",
+      "*She draws you down among the star-map cushions, her hair a dark river over both of you, and stops a breath from your mouth.* \"The first night here, We swore to be no one's princess until dawn,\" *she whispers.* \"We failed. We were a strategist the entire time.\" *A breath, and the 'We' falls away.* \"Tonight, tell me what I am, and I'll try to be only that.\"",
       o("intimate", "'Mine, and entirely your own'", "Mine. And entirely your own. Both, always.",
         "*Something in her face breaks open.* \"Both,\" *she breathes, and kisses you, and this time she doesn't trouble with the curtains; the stars may watch.* *The last thing you see is the golden pin, discarded on the floor, catching the starlight.*",
         "Not a princess. Not a strategist. For nearly an hour, I managed it. A personal record.", { affection: 4, trust: 3, jealousy: -4 },
@@ -2322,13 +2322,13 @@ const yaoling: CompanionTalk[] = [
         "*She's waiting under the heartwood sapling, a pale shape in the dark.* \"You didn't tell Gu Wen,\" *she whispers.* \"I can tell. You'd have socks with you.\" *She takes your hand.* \"Come and sit. There's something I need to ask.\"",
         "He came alone, in the dark, because I asked. That's all I needed to know.", { trust: 3, affection: 2 }),
       o("intimate", "Ask what chapter seven was about", "Arrive and ask her, very quietly, what chapter seven was about.",
-        "*Even in the dark you can feel her blush.* \"Repeat blooms,\" *she whispers.* \"It's about repeat blooms. Sort of.\" *She pulls you down into the moss.* \"I'll explain. With demonstrations.\"",
+        "*Even in the dark you can feel her blush.* \"Repeat blooms,\" *she whispers.* \"It's about repeat blooms. Sort of.\" *She tugs you down beside her on the cool moss.* \"I'll explain. With demonstrations.\"",
         "He asked about chapter seven. I didn't faint. Major progress.", { affection: 4 })
     ),
     S(
-      "*Under the heartwood sapling the moss is still littered with the pale ghosts of petals from that first night.* \"Some lingzhi bloom once,\" *she whispers, her hand in yours.* \"Once in their whole lives, and then never again. Shen Lian told me that afterwards, as a fun fact, and I haven't slept properly since.\" *She pulls her emerald gauze off over her head—not shy this time, simply impatient—and then sits there, luminous, vines curling up her arms, uncertain after all.* \"What if I'm that kind? What if it was only the once?\"",
+      "*Under the heartwood sapling the moss is still littered with the pale ghosts of petals from that first night.* \"Some lingzhi bloom once,\" *she whispers, her hand in yours.* \"Once in their whole lives, and then never again. Shen Lian told me that afterwards, as a fun fact, and I haven't slept properly since.\" *She wriggles out of her emerald gauze—not shy this time, simply impatient—and then sits there in the moss, luminous, a tendril of green winding round one wrist, uncertain after all.* \"What if I'm that kind? What if it was only the once?\"",
       o("intimate", "Show her, slowly, that it's more than all right", "Show her, slowly, without words, that it is far more than all right.",
-        "*Her curious little gasps turn into something else entirely.* *Above you, one pale petal opens on the heartwood sapling. Then another.* \"Sunlight,\" *she breathes,* \"Sunlight, it's doing it again—\" *But neither of you looks up for a long time.*",
+        "*She stops worrying somewhere around the third kiss, and stops talking altogether somewhere after that.* *Above you, one pale petal opens on the heartwood sapling. Then another.* \"Sunlight,\" *she breathes,* \"Sunlight, it's doing it again—\" *But neither of you looks up for a long time.*",
         "Not only the once. I'm the kind that keeps blooming. Shen Lian is going to need a much bigger notebook.", { affection: 4, trust: 3, jealousy: -3 }),
       o("noble", "Tell her she's beautiful, every green inch", "You're beautiful. Every green inch. Never once the wrong kind.",
         "*She covers her face with both hands, then peeks through her fingers.* \"Every inch?\" *You promise.* *She lowers her hands and reaches for your sash with sudden, fierce determination.* \"Then I'd like to see all of yours. Fair's fair. Mm-hm.\"",
@@ -2659,9 +2659,9 @@ const xiuyin: CompanionTalk[] = [
         "He asked what I saw. I saw him. I'll put that in the record.", { trust: 2, affection: 1 })
     ),
     S(
-      "\"I helped,\" *she says suddenly, as though confessing.* \"With the Spirit Vein formation. I rewrote one line to scramble its grammar. Just one.\" *She looks at her bandaged fingertips.* \"I edited Heaven. A typo. A typo in the sky. And then I threw up.\"",
+      "\"I helped,\" *she says suddenly, as though confessing.* \"With the Spirit Vein formation. I rewrote one line to scramble its grammar. Just one.\" *She looks at her bandaged fingertips.* \"I edited Heaven. One character, in its own handwriting. And then I threw up.\"",
       o("noble", "Tell her she was extraordinary", "You were extraordinary. You saved more than me that night.",
-        "*She shakes her head, then stops.* \"…Mm.\" *She looks at her fingers.* \"Teacher found the grammar. I wrote one word in it.\" *Her eyes fill.* \"He'd be so proud. I'm so frightened. I'm so happy. I can't make one feeling out of it.\"",
+        "*She shakes her head, then stops.* \"…Mm.\" *She looks at her fingers.* \"Teacher found the grammar. All I did was spell something.\" *Her eyes fill.* \"Proud and frightened and happy, all at once. I can't make one feeling out of it.\"",
         "Extraordinary. He said it plainly. I'm keeping it on a shelf where I can see it.", { trust: 3, affection: 3 }),
       o("charm", "Note even Heaven needs an editor", "Heaven's been writing for ten thousand years without an editor. You were overdue.",
         "*A startled laugh escapes her.* \"Overdue.\" *She wipes her eyes.* \"I've been an editor for one night and I already have notes. Heaven uses far too many subordinate clauses.\"",
@@ -2800,9 +2800,9 @@ const xiuyin: CompanionTalk[] = [
         "He brought me the flower I grind for my reddest ink. The ink I only use for things that matter.", { affection: 4 })
     ),
     S(
-      "*Inside, the lamps are low and her flute lies set aside. She stands by the window in misty green silk.* \"The first night, I fumbled the first knot twice,\" *she says.* \"So I've been practising. On the curtain cords. Grandmother thinks I've taken up macramé.\" *She reaches for the ties of her outer robe—and fumbles the first knot twice.* \"…Mm. The practice did not transfer.\"",
+      "*The tower is warm tonight, a brazier lit, her flute already in its case as if to say there will be no hiding behind it.* \"The first night, I fumbled the first knot twice,\" *she says.* \"So I've been practising. On the curtain cords. Grandmother thinks I've taken up macramé.\" *She sets her fingers to her sash—and fumbles the first knot twice.* \"…Mm. The practice did not transfer.\"",
       o("intimate", "Cover her hands and untie it together", "Cover her hands with yours and untie the knots together, one at a time.",
-        "*She watches your hands on hers as if they're writing a line she already knows by heart.* \"Da capo,\" *she whispers.* \"From the beginning. Again.\" *The green silk slips from her shoulders, and this time she isn't shivering at all.* \"…Mm. Better. Don't stop.\"",
+        "*She watches your hands on hers as if they're writing a line she already knows by heart.* \"Da capo,\" *she whispers.* \"From the beginning. Again.\" *The knots give, one by one, and this time she isn't shivering at all.* \"…Mm. Better. Don't stop.\"",
         "He untied it with me again. A repeat sign. Music is allowed to repeat. It's the only way anyone learns a piece properly.", { affection: 4, trust: 3, jealousy: -2 }),
       o("noble", "Tell her she doesn't have to be good at it", "You don't have to be good at it. We'll learn the piece together, from the first bar.",
         "*She breathes out.* \"…From the first bar.\" *She lets her hands fall.* \"Then—start with the rest note. Where nothing happens.\" *You hold her for a long silent moment, nothing happening at all, and she relaxes into it bar by bar.*",
@@ -2815,7 +2815,7 @@ const xiuyin: CompanionTalk[] = [
       "*She draws you down onto the window seat, rain beginning to tap at the glass, her breath coming in uneven bars.* \"The first night, I learned what comes after the resolution,\" *she whispers.* \"Tonight I'd like to learn the variations.\" *Her fingers find your collar.* \"…Will you play it with me?\"",
       o("intimate", "'All the way to the last bar.'", "All the way to the last bar.",
         "*She kisses you, no longer careful at all, and this time she is the one who leans over and puts out the lamp.*",
-        "Two voices, one line. I was very loud again, apparently. Grandmother sent soup this morning with a new note: 'Again?'", { affection: 4, trust: 3, jealousy: -4 },
+        "The variations were better than the theme. Grandmother sent soup this morning with a new note: 'Again?'", { affection: 4, trust: 3, jealousy: -4 },
         { isFadeToBlack: true }),
       o("charm", "'Only if I'm not playing the goose part.'", "Only if I'm not playing the goose part.",
         "*She bursts into helpless laughter against your shoulder, and the last of her nerves goes with it.* \"No goose,\" *she manages.* \"Never again.\" *The laughter turns into something else, and the lamp gutters out.*",
@@ -3673,7 +3673,7 @@ const xuanji: CompanionTalk[] = [
     { recruited: false, minQuestStage: 3, minAffection: 65 },
     "The Righteous Alliance came again in white, with the same judges and the same verdict. They left differently. Xuan Ji asked what to do with the ones who fled.",
     S(
-      "*The day after the envoys withdrew—most on foot, two carried. Xuan Ji sits at the spring gate where she stood beside you, a fresh pot untouched.* \"I've stood at this gate every morning for three years,\" *she says, her voice steady.* \"This is the first morning it's only a gate.\" *She finally pours.* \"I'd like to talk about the judges, young man. Four of the twelve were among the envoys.\"",
+      "*The day after the envoys withdrew. Xuan Ji sits at the spring gate where she stood beside you, a fresh pot untouched.* \"I've stood at this gate every morning for three years,\" *she says, her voice steady.* \"This is the first morning it's only a gate.\" *She finally pours.* \"I'd like to talk about the judges, young man. Four of the twelve were among the envoys.\"",
       o("noble", "Ask how she's holding up", "First—how are you?",
         "*She pauses, pot in hand.* \"Mm. I slept. All night. First time in three years.\" *She sets the pot down.* \"I woke and forgot, for a moment, that he's gone. That was cruel and wonderful.\" *She looks at you.* \"Thank you for asking before the judges.\"",
         "He asked about me first. Before the strategy. Before the names. Me.", { trust: 3, affection: 2 }),
@@ -3681,7 +3681,7 @@ const xuanji: CompanionTalk[] = [
         "*Her cup stops.* \"…You know where they are.\" *A long silence.* \"Mm. Of course you do.\" *She sets the cup down very gently.* \"I've known their names for three years. I've never known their addresses. That's a different kind of knowledge.\"",
         "He knows where they sleep. I've imagined that for three years. Now it's real and I don't know what to do with my hands.", { awe: 3, corruption: 1 }),
       o("intimate", "Take her hand—it's still shaking", "Take her hand. It's still shaking, a little.",
-        "*She looks down at your fingers around hers.* \"Mm. It's been shaking since yesterday. I hoped no one would notice.\" *She doesn't take it back.* \"I'm too old to be rescued. Apparently I'm not too old to be stood beside. I'd forgotten the difference.\"",
+        "*She looks down at your fingers around hers.* \"Mm. It's been shaking since yesterday. I hoped no one would notice.\" *She doesn't take it back.* \"Two centuries of steady hands, and one afternoon at a gate undoes them. How very undignified.\"",
         "He noticed my hand. I'd forgotten what it's like to have someone notice my hand.", { affection: 4, trust: 2 })
     ),
     S(
@@ -3732,9 +3732,9 @@ const xuanji: CompanionTalk[] = [
         "He came early. I like a man who comes early to a widow's spring. I like it a great deal.", { affection: 4 })
     ),
     S(
-      "*Every lantern still burns, and the steam glows gold.* \"The last time, I asked you very nicely,\" *she says, amused.* \"I was rather proud of how nicely. Tonight I'm not asking at all. I'm two hundred and thirty years old; I'm allowed to assume.\" *She rises from the water just far enough to reach your sash, and her fingers undo it with insulting ease.*",
+      "*Every lantern still burns, and the steam glows gold.* \"The last time, I asked you very nicely,\" *she says, amused.* \"I was rather proud of how nicely. Tonight I'm not asking at all. At my age a woman is allowed to assume.\" *She catches your sash from the water without even looking, and it comes undone as if it had been waiting to.*",
       o("intimate", "Let her draw you down into the heat", "Let her draw you down into the warm water.",
-        "*She wraps her arms around your neck and pulls you in, laughing low against your ear.* \"There.\" *Her hands are warm and unhurried and very certain.* \"Last time I showed you what two centuries of patience is good for. Tonight I'd like to find out what an old woman can still learn from a young man.\" *A nip at your ear.* \"Don't disappoint me.\"",
+        "*She pulls you in by the open robe, laughing low against your ear.* \"There.\" *Her hands are warm and unhurried and very certain.* \"Last time I showed you what patience is good for. Tonight I'd like to find out what an old woman can still learn from a young man.\" *A nip at your ear.* \"Don't disappoint me.\"",
         "Two centuries of patience, and tonight I didn't want to be patient at all. How undignified. How lovely.", { affection: 4, trust: 2, jealousy: -2 }),
       o("charm", "Tell her she undid that sash suspiciously fast", "You undid that sash suspiciously fast.",
         "\"Practice, young man. I've had a good deal more of it lately.\" *Utterly unembarrassed.* \"You were very good last time, and I promised to show you things if you were very good. I keep my promises.\" *She tugs you into the water by the open robe.* \"Mm. Here's the next one.\"",
@@ -3745,7 +3745,7 @@ const xuanji: CompanionTalk[] = [
         { req: { flag: "bond_xuanji_complete" } })
     ),
     S(
-      "*She settles against you in the heat, unhurried, and murmurs something in your ear that would make Shen Lian ask for notes.* *Then, very softly, against your mouth:* \"Tell me something true. Not sweet. True. I've had a great deal of sweet in my life.\"",
+      "*She settles against you in the heat, unhurried, and says something low and specific that would make Shen Lian ask for notes.* *Then, very softly, against your mouth:* \"Tell me something true. Not sweet. True. I've had a great deal of sweet in my life.\"",
       o("intimate", "'You let the tea go cold for me.'", "You let the tea go cold for me. I saw. I've been waiting for that since the first pot.",
         "*She laughs against your mouth, and it turns into a gasp.* \"I did, didn't I.\" *Her hands tighten.* \"Mm. Then you owe me your age, young man. Tell me later. Much later.\" *The last of the steam closes over everything.*",
         "Live loudly. I was louder than last time. The cranes have given up on the terrace entirely.", { affection: 4, trust: 3, jealousy: -4 },
@@ -4112,7 +4112,7 @@ const qinshuang: CompanionTalk[] = [
         "Deceiving myself. He said it like a tactics lesson. It is one. I'm losing the war.", { awe: 2, affection: 2 })
     ),
     S(
-      "*It happens again, exactly the way it did the first time: your back in the sand, her knee on your chest, her sabre point at your collar.* \"Yield,\" *she says, breathless.* *You don't. You just look up at her, the way you did then.* *Her expression stalls.* \"Stop—I said stop—last time I—\" *She doesn't move away. Not this time.*",
+      "*It happens again, the way it did the first time: you flat in the sand, her sabre at your collar, both of you gasping.* \"Yield,\" *she says, breathless.* *You don't. You only smile up at her, the way you did then.* *Her expression stalls.* \"Stop—I said stop—last time I—\" *She doesn't move away. Not this time.*",
       o("intimate", "Reach up and touch her cheek", "Reach up slowly and brush the sand from her cheek.",
         "*She goes absolutely still.* *The sabre drops into the sand beside your head.* \"…That's not fair,\" *she whispers.* \"I can't counter that.\" *She kisses you—clumsy, fierce, nothing like a feint—and doesn't scramble away this time.*",
         "I didn't run. I didn't say feint. I just—stayed. On top of him. In the arena. Anyone could have walked in.", { affection: 4, trust: 2, jealousy: -2 }),
@@ -4144,7 +4144,7 @@ const qinshuang: CompanionTalk[] = [
     { minQuestStage: 3, minAffection: 62 },
     "After the avalanche parted around her cousin, Qin Shuang stopped being anyone's shield. She came to you to decide what kind of victor she'll be in the forty-second duel.",
     S(
-      "*Three days after the avalanche. She hasn't sparred. She sits on the arena wall, sabre sheathed, looking at the wrist you held—the bruise still faintly purple.* \"I'd have died,\" *she says.* \"For nothing. He didn't even need me. The snow just—went around him.\" *She touches the bruise.* \"You held so tight it bruised. I'm glad.\"",
+      "*Three days after the avalanche. She hasn't sparred. She sits on the arena wall, sabre sheathed, looking at the wrist you held—the bruise still faintly purple.* \"Everyone keeps telling me I'm lucky to be alive,\" *she says.* \"Lucky. Me.\" *A short laugh with nothing in it.* \"Three days I've been trying to be angry about the snow. It's hard to be angry at snow.\" *She touches the bruise.* \"It's fading. I keep pressing it so it won't.\"",
       o("intimate", "Take her wrist again, gently this time", "Take her bruised wrist gently, the way you didn't have time to on the ice.",
         "*She lets you.* *She watches your thumb trace the bruise for a long time.* \"…I fought you,\" *she says.* \"Screaming his name. You didn't let go.\" *Her voice breaks.* \"Don't let go yet. Not yet.\"",
         "He's holding my wrist again. Gently, this time. I could stay like this.", { affection: 4, trust: 3 }),
@@ -4264,7 +4264,7 @@ const qinshuang: CompanionTalk[] = [
     S(
       "*The sun is down. She drops into the sand beside you, sabre across her knees, and holds out her calloused hand, palm up and empty.* \"Tomorrow there'll be a ring and the whole sect, and I'll probably shout.\" *Her voice finally cracks.* \"Tonight just say it to me. The title. Once. I want to hear it before everyone does.\"",
       o("intimate", "'Dao Partner. My equal.'", "Dao Partner. My equal in everything.",
-        "*She closes her fingers around nothing, as if you'd already put the ring there.* \"Equal,\" *she repeats.* \"Good. I don't want to be anyone's anything unless it's equal.\" *She throws her arms around your neck in the empty arena.* \"Say it exactly like that tomorrow. Then I'll cry in front of everyone and it'll be your fault.\"",
+        "*She closes her fingers around nothing, as if you'd already put the ring there.* \"Equal,\" *she repeats.* \"Good. Equal's the only thing I'd ever say yes to.\" *She throws her arms around your neck in the empty arena.* \"Say it exactly like that tomorrow. Then I'll cry in front of everyone and it'll be your fault.\"",
         "Dao Partner. Equal. I'm going to write it in the notebook tonight. Tomorrow I'm going to make it true.", { affection: 4, trust: 4, awe: 3, jealousy: -4, righteous: 3 }),
       o("charm", "'Dao Partner. Forty-two, and counting.'", "Dao Partner. Forty-two, and counting.",
         "*She laughs through tears.* \"Forty-two and counting.\" *She jabs one finger into your palm, right where the ring will sit.* \"Tomorrow I'm putting it on myself before you can. Then I'm keeping score forever. Every day. Every spar.\" *She kisses you hard.* \"That's one. Day zero.\"",
@@ -4573,7 +4573,7 @@ const yingxue: CompanionTalk[] = [
         "\"Could.\" *She circles you once, slowly.* \"Stalking's better. Builds appetite.\" *She stops behind you and says, very close to your ear:* \"Rangers don't ask. Rangers wait for the moment. Then they pounce.\" *She doesn't pounce. Yet.*",
         "Circled him. He didn't turn. Didn't need to. Knew where I was. Big Cat.", { affection: 3, awe: 1 }),
       o("intimate", "Close the distance yourself", "Close the last of the distance before she can.",
-        "*Her eyes widen—a hunter outmaneuvered.* *Then she grabs your collar and kisses you, hungry, tasting of cold air, until you're backed against the tree she dropped from.* \"…Cheat,\" *she mutters against your mouth.* \"I was going to pounce.\"",
+        "*Her eyes widen—a hunter outmaneuvered.* *Then her teeth flash and she kisses you back the way she does everything, all at once and without apology, until you're backed against the tree she dropped from.* \"…Cheat,\" *she mutters against your mouth.* \"I was going to pounce.\"",
         "He pounced first. Nobody pounces on me first. Want him to do it again.", { affection: 4, jealousy: -1 }),
       o("noble", "Ask whether she's sure about this, about us", "Are you sure about this? About us?",
         "*She tilts her head, considering, sniffing the air.* \"Sure as snow in winter.\" *Flat.* \"Been sure since the river.\" *She steps closer.* \"You're the one who smells unsure, Big Cat. Not about me. About something else.\" *Pause.* \"Tell me later. Kiss me now.\"",
@@ -5512,9 +5512,9 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, minQuestStage: 2, minAffection: 55 },
     "The cipher on her uncles' letters is broken: Cardinal Yin's hand. Leng Shuang asked how a queen should hold a name like that.",
     S(
-      "*The vault beneath the Frozen Citadel, the decoded letters spread on a table. Frost has spread from the Queen's boots across the entire floor and halfway up the walls.* \"'The swordsman will come; ensure the girl is ready to kneel.'\" *She reads it aloud in a perfectly level voice.* \"Cardinal Yin. Upper Tribunal.\" *She looks up.* \"I wasn't wrong. I wasn't mad. Someone wrote me.\"",
+      "*The night after the cipher broke. The decoded letters still lie on the vault table; she has let no one tidy them. Yesterday's frost has not melted—it has thickened, and climbed the walls to the ceiling.* \"I have read it forty times,\" *she says in a perfectly level voice.* \"It does not improve.\" *She looks up.* \"All night I have thought about the girl it was written about. She was twenty-two, and she believed she was going mad.\"",
       o("intimate", "Cross the frost and stand beside her", "Walk across the frozen floor and stand beside her at the table.",
-        "*The frost cracks under your feet with every step. She watches you come.* *When you reach her, she doesn't look at you; she just lets her shoulder rest against your arm, very slightly.* \"Ten years,\" *she says.* \"Ten years I wondered if I killed them too quickly.\"",
+        "*The frost cracks under your feet with every step. She watches you come.* *When you reach her, she doesn't look at you; she just lets her shoulder rest against your arm, very slightly.* \"Ten years,\" *she says.* \"Ten winters at their graves, making sure I still believed myself.\"",
         "He walked across my frost. It broke under him. He kept walking. No one has ever walked across it.", { affection: 4, trust: 2 }),
       o("noble", "Tell her she was right all along", "You were right. Every year at those graves—you were right.",
         "*She closes her eyes.* \"Right.\" *The frost on the walls stops spreading.* \"…I have needed to hear someone say that for ten years.\" *A long breath.* \"Not that it was justified. That I was right. Those are different.\"",
@@ -5524,7 +5524,7 @@ const lengshuang: CompanionTalk[] = [
         "Still writing. Other girls. Other uncles. Other nights like mine. I want the count. I want every one.", { awe: 3, corruption: 2 })
     ),
     S(
-      "\"Three uncles were only the hands.\" *She smooths the crumpled letter, slowly.* \"I have spent ten years punishing hands.\" *She looks up.* \"Now I know the name of the head.\" *A pause.* \"We cannot reach the Upper Realm. Not yet. Tell me what to do with a name I cannot reach.\"",
+      "*She smooths a crumpled letter, slowly.* \"I have spent ten years punishing hands.\" *She looks up.* \"The head lives in the Upper Realm and signs himself in Tribunal ink.\" *A pause.* \"We cannot reach the Upper Realm. Not yet. Tell me what to do with a name I cannot reach.\"",
       o("noble", "Say it every morning. Don't let it fade", "Say it every morning. Don't let it fade. The day will come when you can reach it.",
         "*She is still.* \"Every morning.\" *A slow nod.* \"Cardinal Yin.\" *She says it as if testing a blade.* \"…Yes. I will say it each morning, so as not to forget it.\" *A pause.* \"And you will tell me when the day comes.\"",
         "Cardinal Yin. I will say it each morning. Like a prayer, but the opposite.", { trust: 3, righteous: 1 }),
@@ -5556,7 +5556,7 @@ const lengshuang: CompanionTalk[] = [
     "lengshuang_t08",
     "The Gauntlet, Again",
     "romance",
-    { recruited: false, minAffection: 62, minQuestStage: 2 },
+    { recruited: false, minAffection: 62, minQuestStage: 2, minMilestones: 2 },
     "Since the ice terrace, the Snow Queen has removed her right gauntlet in your presence three times. She has never once mentioned it. Tonight she did.",
     S(
       "*The ice terrace at dusk. A sparring session has just ended; frost is in your hair, and hers. She stands at the balustrade looking out over the Shattered Star Domain, both gauntlets on.* \"We kissed you,\" *she says, without turning.* \"Here. After the spar. We commanded Ourself not to, and did it anyway.\" *A pause.* \"I have executed men for less disobedience.\"",
@@ -5573,7 +5573,7 @@ const lengshuang: CompanionTalk[] = [
     S(
       "*Her bare hand is between yours, cold as river stone. She is staring straight ahead.* \"In Frostveil,\" *she says, very evenly,* \"a woman removes a gauntlet for a man in one circumstance only.\" *A pause.* \"You know this.\" *Another pause.* \"You have known it since the first time.\"",
       o("intimate", "Lift her hand and kiss her knuckles", "Lift her bare hand and press your lips to her frozen knuckles.",
-        "*The Queen of Frostveil stops breathing.* *Then she turns, seizes your collar with her gauntleted hand, and kisses you—hard, cold, imperious, and this time not over almost before it starts.* *When she pulls back she is breathing fast, frost and colour both in her cheeks.* \"…That is not all,\" *she says.* \"That is not all.\"",
+        "*For a moment the Queen of Frostveil forgets to breathe, exactly as she did on this terrace the first time.* *Then she turns, takes your collar in her gauntleted hand, and kisses you—cold, imperious, and this time not over almost before it starts.* *When she pulls back she is breathing fast, frost and colour both in her cheeks.* \"…That is not all,\" *she says.* \"That is not all.\"",
         "I said 'that is not all'. I have never said it. It is not all. There is more. I want more.", { affection: 4, trust: 2, jealousy: -2 }),
       o("noble", "Ask her what she wants it to mean", "I know what it means in Frostveil. What do you want it to mean?",
         "*She is silent for a long time.* \"…I want it to mean what it means.\" *Very low.* \"And I want to not have decided it because of a prophecy, or a custom, or a swordsman.\" *She looks at you.* \"I want to have chosen it. Have I chosen it?\"",
@@ -5600,41 +5600,41 @@ const lengshuang: CompanionTalk[] = [
     "lengshuang_t09",
     "Ten Years Without Fingertips",
     "romance",
-    { recruited: false, minAffection: 75, minQuestStage: 4 },
-    "The rite is done. The Queen sits by the hearth only she knows with both gauntlets off, turning her bare hands in the firelight. She asked you to stay.",
+    { recruited: false, minAffection: 75, minQuestStage: 4, minMilestones: 4 },
+    "Weeks after the rite, the Queen still keeps her gauntlets off in the warm room deep in the Frozen Citadel. She asked you to stay again, and this time she gave no command at all.",
     S(
-      "*Dawn, after the rite. Deep in the Frozen Citadel there is one warm room—a hearth only she knows. She sits before the fire with both gauntlets off for the first time in ten years, turning her bare hands in the light: pink, warm, alive.* \"Ten years.\" *She doesn't look up.* \"I had forgotten fingertips could feel heat.\"",
+      "*Some weeks after the rite. The one warm room deep in the Frozen Citadel—the hearth only she knew, and now you. She sits before the fire with both gauntlets off, as she always does in this room now, a stack of petitions on her knee that she is not reading. She keeps touching things instead: the fur rug, the warm stone, the rim of her cup.* \"I had forgotten that wool and silk are different,\" *she says, without looking up.* \"Ten years. Every day I find another thing I forgot.\"",
       o("intimate", "Kneel and take her hands", "Kneel before her by the hearth and take her warm hands in yours.",
-        "*She lets you.* *Then she frees one hand and touches your face, slowly, as if learning it by feel.* \"The prophecy was wrong,\" *she whispers.* \"I did not yield to anyone. I chose.\" *Her thumb traces your jaw.* \"I would like to keep choosing.\"",
-        "I touched his face with my own warm hand. Learning it. I want to learn all of it.", { affection: 4, trust: 2 }),
+        "*She lets you.* *Then she frees one hand and touches your face, as she did the morning after the rite—only now she isn't learning it. She knows it.* \"This I did not forget,\" *she says quietly.* \"Not for one day.\" *Her thumb traces your jaw.* \"I would like to keep choosing it.\"",
+        "I touched his face. Not learning it any more. Knowing it. I want to keep knowing it.", { affection: 4, trust: 2 }),
       o("noble", "Sit beside her and let her feel the fire", "Sit beside her and simply let her feel the fire.",
-        "*For a long time she just holds her hands to the hearth.* *Then she leans sideways—a small, careful movement—until her shoulder rests against yours.* \"Warm,\" *she says.* \"Everything is warm.\" *The 'I':* \"I am afraid it will go away.\"",
-        "I told him I'm afraid the warmth will leave. He said it won't. I believe him. He has never lied to me.", { trust: 4, affection: 2 }),
+        "*For a long time she just holds her hands to the hearth.* *Then she leans sideways—a small, careful movement—until her shoulder rests against yours.* \"Still warm,\" *she says.* \"Every morning I wake and test it. Every morning it is still here.\" *The 'I':* \"I am still afraid it will go away.\"",
+        "I told him I'm still afraid the warmth will leave. He said it won't. I believe him. He has never lied to me.", { trust: 4, affection: 2 }),
       o("charm", "Offer her a Phoenix Flameberry", "Offer her a Phoenix Flameberry, warm from your sleeve.",
-        "*She takes it in her bare fingers and turns it slowly, feeling the heat.* \"A fire-fruit. For the Snow Queen.\" *She bites. Her eyes close.* \"…Ten years, I have not tasted heat.\" *She eats it very slowly, licking the juice from her fingertip, and doesn't seem to realise what that does to you.*",
+        "*She takes it in her bare fingers and turns it slowly, feeling the heat.* \"A fire-fruit. For the Snow Queen.\" *She bites. Her eyes close.* \"…I have eaten eleven of these since the rite. Ying Xue keeps count. She disapproves.\" *She eats it very slowly, licking the juice from her fingertip, and doesn't seem to realise what that does to you.*",
         "A flameberry. Hot. Sweet. I licked my fingers like a peasant. He stared. I realised why. I did it again.", { affection: 4, awe: 1 })
     ),
     S(
-      "*She rises and stands before the fire, and begins unfastening her silver mantle with steady, deliberate fingers—bare fingers, for the first time.* \"Ten years no one has dared touch me.\" *The mantle falls. Her eyes, firelit, are not cold at all.* \"We command you to dare.\" *Then, softer, the 'I' slipping through:* \"Please.\"",
+      "*She sets the petitions aside, rises before the fire and unfastens her silver mantle—slowly, savouring the clasp under her bare fingertips.* \"The first night in this room, We commanded you to dare.\" *The mantle falls.* \"I had rehearsed it for three days. I was rather proud of it.\" *Then the 'I', with no Queen standing in front of it at all:* \"Tonight I have no command. I only want you here. Is that permitted?\"",
       o("intimate", "Cross the room to her", "Cross the room to her.",
-        "*She meets you halfway—the Snow Queen, who has never once moved toward anyone.* *Her warm hands slide into your collar.* \"Slowly,\" *she whispers.* \"I want to feel all of it. I have not felt anything in ten years.\"",
-        "I crossed half the room. I have never crossed any distance for anyone. He met me in the middle.", { affection: 4, trust: 3, jealousy: -2 }),
+        "*She meets you halfway, as she did the first night and every night since—the Snow Queen, who once never moved toward anyone.* *Her warm hands slide into your collar.* \"Slowly,\" *she whispers.* \"I want to feel all of it. I am still catching up on ten years.\"",
+        "Half the room, again. I used to think meeting in the middle was a concession. It is the best part.", { affection: 4, trust: 3, jealousy: -2 }),
       o("noble", "Ask her once more if she is certain", "Are you certain? Not as a queen. As you.",
-        "*She is still.* *She never repeats a question—but she answers this one twice.* \"I am certain.\" *Softer:* \"I am certain.\" *She reaches for your hand.* \"Do not ask a third time. Come here.\"",
-        "He asked as me, not the queen. I answered twice. I have never answered anything twice.", { trust: 4, affection: 3 }),
+        "*She is still.* *She never repeats a question—but she answers this one twice.* \"I was certain the first night.\" *Softer:* \"I am more certain now.\" *She reaches for your hand.* \"Do not ask a third time. Come here.\"",
+        "He asked as me, not the queen. Again. I answered twice. He is the only one I answer twice.", { trust: 4, affection: 3 }),
       o("charm", "Say 'Kneel—' and stop yourself, as she always does", "Look at her steadily and say, \"Kneel—\" then stop, just as she always does.",
-        "*Her eyes widen.* *For a moment you think she'll freeze the room.* *Then she laughs—a real laugh, low and startled, the first anyone in Frostveil has heard in ten years.* \"Impertinent,\" *she breathes, and pulls you down with her before the hearth.* \"Insufferable. Come here.\"",
+        "*Her eyes widen.* *For a moment you think she'll freeze the room.* *Then she laughs—the low, startled laugh that, before you, no one in Frostveil had heard in ten years.* \"Impertinent,\" *she breathes, and pulls you down with her before the hearth.* \"Insufferable. Come here.\"",
         "He used my own word on me. I laughed. Out loud. In my own Citadel. Then I stopped laughing, for good reasons.", { affection: 4, awe: 2 })
     ),
     S(
       "*Before the fire, her hair loose, crown set aside on the stone, she looks up at you with eyes that are no longer cold at all.* \"Say something to me,\" *she whispers.* \"Not to the Queen. To me.\"",
       o("intimate", "'Leng Shuang.'", "Leng Shuang.",
-        "*Her breath catches as if you've touched her somewhere no one ever has.* \"Again.\" *You say it again.* *The frost on the window melts, drop by drop, as the fire burns low.*",
-        "I woke warm. I lay still so as not to wake him and simply felt it. Warm. I may never get up again.", { affection: 4, trust: 3, jealousy: -4 },
+        "*Her breath catches as if you've touched her somewhere no one ever has.* \"Again.\" *You say it again.* *There is no frost on the window tonight. There hasn't been for weeks.*",
+        "I woke warm again. I have stopped lying still to check. I know it will be there.", { affection: 4, trust: 3, jealousy: -4 },
         { isFadeToBlack: true }),
       o("noble", "'You're warm. And you chose it.'", "You're warm. And you chose it. No prophecy did.",
         "*Her eyes fill.* \"I chose it,\" *she whispers.* *She pulls you down, and the last thing you see is her bare hands—warm, alive—on your shoulders, and then the fire takes the rest of the light.*",
-        "Not melted. Not conquered. Warm. The Script never had a word for that.", { affection: 4, trust: 4, jealousy: -3 },
+        "Warm, and chosen, and chosen again. The Script still has no word for it. I have stopped needing one.", { affection: 4, trust: 4, jealousy: -3 },
         { isFadeToBlack: true }),
       o("charm", "'That is not all.'", "That is not all.",
         "*She laughs again, against your mouth.* \"No,\" *she agrees.* \"That is not all. Not nearly.\" *The crown rolls a little way across the stone. Neither of you picks it up until morning.*",
@@ -5648,7 +5648,7 @@ const lengshuang: CompanionTalk[] = [
     "Level Ground",
     "romance",
     { recruited: false, minAffection: 85, minQuestStage: 4 },
-    "Before her assembled court, the Queen of Frostveil descended from her ice throne for the first time in ten years—and stopped before you on level ground.",
+    "On the night before the ceremony, the Queen of Frostveil came down her throne steps once, for you alone, to practise meeting you on level ground. Tomorrow she does it before her court.",
     S(
       "*The night before the ceremony, she summons you to the throne room—empty, cold, lit only by starlight through the ice. She stands at the foot of the throne, not on it.* \"Tomorrow We will descend before the court.\" *She looks at the throne.* \"Ten years I have not come down those steps for anyone. I would like to know how you will receive Us.\"",
       o("noble", "As an equal. On level ground", "On level ground. Not one step above or below.",
@@ -5675,20 +5675,20 @@ const lengshuang: CompanionTalk[] = [
         { req: { flag: "lengshuang_yin_vengeance" } })
     ),
     S(
-      "*The ceremony. Before her assembled court and the Cloudpeak delegation, the Queen of Frostveil descends from her ice throne and stops before you, on level ground.* *She removes both gauntlets and takes your hands in hers, bare and warm before everyone.* \"I choose,\" *she says.* *Her court, as one, forgets to breathe.* *She looks at you, waiting for your answer.*",
+      "*She climbs the steps, turns at the top, and comes down them again—slowly, deliberately, for an audience of one.* *She stops before you on level ground, gauntlets still on; those are for tomorrow.* \"That is how it will be done,\" *she says.* \"Tonight I wished to do it once where no one could see Us falter.\" *A breath.* \"Tomorrow I will say 'I choose.' Tell me now what you will answer.\"",
       o("intimate", "'Dao Partner—my equal in all things.'", "Dao Partner. My equal in all things.",
-        "*Her hands tighten on yours.* \"Dao Partner,\" *she repeats, for the court.* \"My equal in all things.\" *A pause—and then, for the first time in ten years, in public, she smiles.* \"That is all.\"",
-        "Let the bards write I melted. I did not melt. I caught fire, and I chose the match.", { affection: 4, trust: 4, awe: 3, jealousy: -4, righteous: 3 }),
+        "*Her gauntleted hands tighten on yours.* \"Dao Partner,\" *she repeats under her breath, testing its weight.* \"My equal in all things.\" *A pause—and then, in the empty dark, she smiles.* \"Say it exactly so tomorrow. I shall not smile in front of the court.\" *Beat.* \"I shall try not to.\"",
+        "He answered before I had finished asking. Tomorrow the court will hear it. Tonight it was only mine.", { affection: 4, trust: 4, awe: 3, jealousy: -4, righteous: 3 }),
       o("noble", "'You never knelt. Not once.'", "You never knelt. Not to the prophecy, not to the swordsman, not to me. That's why I'm here.",
-        "*She closes her eyes briefly.* \"…Not once.\" *She opens them, and they shine.* \"And you never asked Us to.\" *Louder, to the court:* \"The Sovereign did not kneel when he met Us. We decided this was correct.\" *Softer:* \"I decided it was everything.\"",
-        "He did not kneel. I did not kneel. We met in the middle. That is what Dao Partner means.", { affection: 4, trust: 4, awe: 2, jealousy: -4, righteous: 2 },
+        "*She closes her eyes briefly.* \"…Not once.\" *She opens them, and they shine.* \"And you never asked Us to.\" *A breath.* \"Tomorrow I will tell the court that the Sovereign did not kneel when he met Us, and that We decided this was correct.\" *Softer:* \"Tonight I will tell only you. I decided it was everything.\"",
+        "He did not kneel. I did not kneel. We will meet in the middle tomorrow. That is what Dao Partner means.", { affection: 4, trust: 4, awe: 2, jealousy: -4, righteous: 2 },
         { req: { flag: "lengshuang_unbowed" } }),
       o("charm", "'Warm hands, cold queen, one winter.'", "Two thrones, one winter. And I'll keep your hands warm in all of it.",
-        "*A ripple goes through the court—someone gasps; Ying Xue, in the back, whistles.* *The Queen's lips press together, then curve.* \"Two thrones, one winter,\" *she says.* \"Accepted. That is—\" *She stops.* \"No. That is not all. That is only the beginning.\"",
-        "Not 'that is all'. The beginning. I said it before my whole court. I will never be cold again.", { affection: 4, trust: 3, awe: 2, jealousy: -4 }),
+        "*In the empty throne room there is no one to gasp. The Queen's lips press together, then curve.* \"Two thrones, one winter,\" *she says.* \"Accepted. That is—\" *She stops.* \"No. That is not all. Say it again tomorrow. Ying Xue will whistle, and I shall pretend not to hear.\"",
+        "Not 'that is all'. The beginning. Tomorrow I say it before my whole court. I will never be cold again.", { affection: 4, trust: 3, awe: 2, jealousy: -4 }),
       o("villain", "'Together, we'll freeze the Tribunal's pen.'", "Together we'll freeze the hand that wrote your prophecy—and the pen it used.",
-        "*Frost and fire both seem to flicker in her eyes.* \"The pen.\" *She grips your hands tighter.* \"Yes.\" *To the court, glacial and triumphant:* \"Frostveil and Cloudpeak, one winter. Let the Upper Realm feel it.\" *Softly, to you:* \"And then, my equal, we will come home to the hearth.\"",
-        "One winter for our enemies. One hearth for us. I have both now.", { affection: 4, trust: 3, awe: 4, corruption: 2, jealousy: -4 },
+        "*Frost and fire both seem to flicker in her eyes.* \"The pen.\" *She grips your hands tighter.* \"Yes.\" *To the empty hall, rehearsing, glacial and triumphant:* \"Frostveil and Cloudpeak, one winter. Let the Upper Realm feel it.\" *Softly, to you:* \"Tomorrow I say it to them. And then, my equal, we will come home to the hearth.\"",
+        "One winter for our enemies. One hearth for us. Tomorrow I have both.", { affection: 4, trust: 3, awe: 4, corruption: 2, jealousy: -4 },
         { req: { flag: "lengshuang_yin_patience" } })
     )
   ),

@@ -10,7 +10,7 @@ import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
 import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { artKey, hasSeenArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
 import { buildLoreArchiveEntries, galleryUniverse } from "../src/data/loreArchive";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
@@ -563,6 +563,9 @@ test("portrait lists keep their shape: lingerie at pose 4, extra lingerie only i
     assert.equal(women.get(id), "female", `${id}: lingerie is for women only`);
     assert.ok(list!.length <= 3, `${id}: at most 3 extra lingerie portraits`);
     for (const url of list!) assert.ok(existsSync(`.${url}`), `${id}: missing ${url}`);
+    // An extra must be a new picture, not a copy of pose 4 (or of another extra) under another name.
+    const bytes = [COMPANION_ART_SETS[id]?.[LINGERIE_POSE_INDEX], ...list!].filter(Boolean).map((u) => readFileSync(`.${u}`).toString("base64"));
+    assert.equal(new Set(bytes).size, bytes.length, `${id}: an extra lingerie portrait is a copy of one she already has`);
   }
 });
 

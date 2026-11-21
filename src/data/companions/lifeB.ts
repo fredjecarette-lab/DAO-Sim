@@ -752,7 +752,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life06",
     "Smoke in the Velvet Court",
-    { afterTalk: "liuqing_life05", restHours: 30, minChapter: 8 },
+    { afterTalk: "liuqing_life05", restHours: 30, minChapter: 9 },
     "After the eclipse coup, Liu Qing went looking for the Cardinal's ears in the Velvet Abyss. She found a fox already listening.",
     S(
       `*Liu Qing comes back from the Velvet Abyss with smoke in her hair and the look of a woman who has been out-gossiped for the first time in years.* "Cardinal Yin ran upward through a crack in the sky. Every informant he owned is for sale tonight, my dear, at fire-sale prices." *Hum.* "And every one of them has already been bought. By a fox."`,
@@ -936,7 +936,7 @@ const liuqing: CompanionTalk[] = [
   life(
     "liuqing_life10",
     "What Whispers Are For",
-    { afterTalk: "liuqing_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "liuqing_life09", restHours: 48, minChapter: 12 },
     "After the Echo War, Liu Qing told you what she wants to be when no one is writing the story any more. Then she told you something without words.",
     S(
       `*The night after the Echo War. Ming Yue is asleep with her pipa still in her arms; she played until her fingers bled while Chi Lian's fire drowned Chu Tianming's Echo. Liu Qing sits beside her, smoothing her hair, and looks up as you come in.* "She was magnificent," *she whispers.* "I've only ever seen her play to please people. Tonight she played to kill." *Hum.* "I didn't know I could love her more. I was wrong about that, it seems."`,
@@ -1119,7 +1119,7 @@ const baizhan: CompanionTalk[] = [
   life(
     "baizhan_life04",
     "Grain for the Abyss",
-    { afterTalk: "baizhan_life03", restHours: 36, minChapter: 8 },
+    { afterTalk: "baizhan_life03", restHours: 36, minChapter: 9 },
     "You and Bai Zhan ran a grain convoy into the Velvet Abyss in the days after the eclipse coup. He counted every wagon home.",
     S(
       `*The Velvet Abyss after the eclipse coup: streets of silk and smoke, half the city hungry. Bai Zhan's convoy of forty wagons winds down the cliff road with Cloudpeak grain.* *He rides beside you.* "Ambush ahead. Narrow bend. Cardinal's leftovers, likely." *He sniffs the wind.* "Twenty men. Bad ones. Want the grain or want us dead. Maybe both."`,
@@ -1389,7 +1389,7 @@ const baizhan: CompanionTalk[] = [
   life(
     "baizhan_life10",
     "Everyone Home",
-    { afterTalk: "baizhan_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "baizhan_life09", restHours: 48, minChapter: 12 },
     "After the Echo War, Bai Zhan counted everyone home again. Then he told you what he wants to leave behind when his own road ends.",
     S(
       `*The mouth of the Crimson Eclipse, the morning after the Echo War. Bai Zhan walks the line of the wounded with a list in his own hand, counting.* *He finds you.* "Brother. Drivers. Han Feng. Linyu. Lu Chen." *He holds up the list.* "Everyone home." *His voice breaks on the last word, very slightly, and he pretends it didn't.*`,
@@ -2083,7 +2083,7 @@ const yaoling: CompanionTalk[] = [
   life(
     "yaoling_life05",
     "Lights from the Lantern",
-    { afterTalk: "yaoling_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yaoling_life04", restHours: 36, minChapter: 9 },
     "In the Velvet Abyss, Shu Yao's lantern held lights the Script had snuffed out. Some of them were green.",
     S(
       `*The Velvet Abyss. Yao Ling has been very quiet since you arrived, sniffing the smoke-and-silk air like a deer.* *Then you see why: Shu Yao's soul-lantern, and inside it, among the thousand flickering lights of people the Script killed off the page, a cluster of small green flames.* *Yao Ling presses both hands to the glass.* "Herbs," *she whispers.* "Herb spirits. The ones that went into heroes' cauldrons."`,
@@ -2548,7 +2548,7 @@ const xiuyin: CompanionTalk[] = [
   life(
     "xiuyin_life05",
     "The Light in the Lantern",
-    { afterTalk: "xiuyin_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "xiuyin_life04", restHours: 36, minChapter: 9 },
     "In Shu Yao's soul-lantern, among the people the Script erased, one light was drawing formations in the glass. Xiu Yin knew the hand.",
     S(
       `*The Velvet Abyss. Shu Yao holds up her soul-lantern, and among its thousand flickering lights, one is doing something none of the others do: tracing lines on the inside of the glass. Tiny, perfect formation lines.* *Xiu Yin stops breathing.* "…That's a Bamboo Patriarch's closing stroke," *she whispers.* "There were only two people alive who drew it like that. One of them is me."`,
@@ -2772,7 +2772,7 @@ const xiuyin: CompanionTalk[] = [
   life(
     "xiuyin_life10",
     "After the Resolution",
-    { afterTalk: "xiuyin_life09", restHours: 48, minChapter: 11 },
+    { afterTalk: "xiuyin_life09", restHours: 48, minChapter: 12 },
     "Xiu Yin finally wrote what comes after the resolution. It turned out to be a very long piece, with room for many voices.",
     S(
       `*The east room, after the Echo War. Xiu Yin sits at the window with a fresh sheet of music and, for once, no drafts on the floor.* "I've been trying to write what comes after a resolution for years." *She holds up the page. It's long—far longer than anything she's written.* "It turns out it's not one note. It's—everything else. It just keeps going."`,

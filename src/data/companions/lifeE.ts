@@ -995,7 +995,7 @@ const QINGCHENG_LIFE: CompanionTalk[] = [
   talk(
     "qingcheng_life06",
     "Breach of Contract",
-    { afterTalk: "qingcheng_life05", restHours: 30, minChapter: 9 },
+    { afterTalk: "qingcheng_life05", restHours: 30, minChapter: 10 },
     "You met Empress Hua Qing alone and did not tell your Dao Partner. The contract now has a fifth amendment. You wrote it; she countersigned; and you will not make that mistake again.",
     st(
       "*Su Tang's report is on your desk before you're back from the Jade Hall. So is Qingcheng.* *She is standing, which she never does in your study.* “You met Empress Hua Qing.” *Perfectly level.* “Alone. For four hours. About the Upper Realm's future.” *She lays the partnership contract on the desk between you: two seals, equal shares, equal votes.* “Clause two, my lord. Equal votes.” *A pause.* “I'd like to know what I voted for.”",

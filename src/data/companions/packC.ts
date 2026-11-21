@@ -2331,7 +2331,7 @@ const lingxiao: CompanionStoryPack = {
         title: "III. The Escort That Didn't Die",
         chapterTheme: "crisis",
         storyPrompt:
-          "The coronation trial. The Script needs Ling Xiao to die shielding Jiang Wuya. He arrives in the Citadel at the head of the Cloud Legions — who have followed him down to Cloudpeak, rank by rank, over a season — and stands not in front of the Saint-Son, but beside Shen Yi. Supply the legions with Qilin Horn and thunder talismans for the day.",
+          "The coronation trial in the Jade Hall. The Script needs Ling Xiao to die shielding Jiang Wuya. He arrives in the Citadel at the head of the Cloud Legions — who have followed him down to Cloudpeak, rank by rank, over a season — and stands not in front of the Saint-Son, but beside Shen Yi. Supply the legions with Qilin Horn and thunder talismans for the day.",
         completionReply:
           "*Jiang Wuya waits for the heroic sacrifice. It doesn't come. The Cloud Legions ground their halberds in perfect unison and turn their backs on the Tribunal.* *Ling Xiao finds you afterwards, helmet under his arm, looking slightly stunned.* \"A hundred and fifty years I gave them orders. Today I asked them a question.\" *He shakes his head.* \"Every one of them chose the same answer.\"",
         innerThought: "I was written to die for a crown. I lived for a question. I like this ending better.",
@@ -2374,15 +2374,15 @@ const lingxiao: CompanionStoryPack = {
     {
       id: "lingxiao_m1",
       stageNum: 1,
-      title: "Again",
-      subtitle: "Forty games of Go",
+      title: "Eleven Reports",
+      subtitle: "The marshal is ordered to rest",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*He loses his fortieth game of Go to you and immediately sweeps the stones back into their bowls.* \"Again.\" *Halfway through the forty-first he says, without looking up,* \"You let me take the corner in the twelfth game.\" *You admit it. He nods.* \"I'd wondered. I wanted to see if you'd lie.\" *He places a stone.* \"Again. And no gifts this time. I'd rather lose honestly a hundred times.\"",
-      innerThought: "He doesn't lie to me even at Go. I've served Patriarchs who lied about the weather.",
+        "*You order the marshal to take a day off. He salutes, and goes.* *An hour later a written report arrives on your desk: 'Hour one of leave. Sat under the plum tree. The tree required nothing of me. Report ends.'* *Hour two: 'Watched the disciples at drill. Did not correct them. This was difficult. Report ends.'* *Hour three: 'Looked at a pond.'* *By evening there are eleven reports. The last reads: 'Requesting clarification. What is a day off for?'* *You find him by the pond and sit down beside him without a word.* *After a long while he says,* \"This. I think it's for this.\" *He doesn't write a report about the twelfth hour.*",
+      innerThought: "Two hundred years of orders and no one ever ordered me to sit still. I didn't write the last hour down. Some things aren't for the record.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -2395,8 +2395,8 @@ const lingxiao: CompanionStoryPack = {
       reqTrust: 38,
       reqQuestStage: 2,
       sceneText:
-        "*Tie Shan and Yan Feiyan, in a rare alliance, conspire to get the marshal drunk for the first time in two centuries.* *It takes four jars. Then Ling Xiao stands on the pavilion table and recites the entire Cloud Legions drill manual, from memory, with gestures, while the two old soldiers weep with laughter.* *At the end he bows to you, sways, and announces with enormous dignity,* \"Sect Master. I have discovered I am very happy. Please make a note.\"",
-      innerThought: "I have no memory of the second half. Tie Shan says I was magnificent. I don't believe him. I hope it's true.",
+        "*Two grey sergeants of the Cloud Legions, in a rare alliance with the Spirit Kitchen's cook, conspire to get their marshal drunk for the first time in two centuries.* *It takes four jars. Then Ling Xiao stands on the pavilion table and recites the entire Cloud Legions drill manual, from memory, with gestures, while the two old soldiers weep with laughter.* *At the end he bows to you, sways, and announces with enormous dignity,* \"Sect Master. I have discovered I am very happy. Please make a note.\"",
+      innerThought: "I have no memory of the second half. My sergeants say I was magnificent. I don't believe them. I hope it's true.",
       deltas: { affection: 3, trust: 2, awe: 1 },
     },
     {
@@ -2597,15 +2597,15 @@ const moqing: CompanionStoryPack = {
     {
       id: "moqing_m1",
       stageNum: 1,
-      title: "Blind Go",
-      subtitle: "Everyone cheats",
+      title: "The Drunken Abbot",
+      subtitle: "A constellation, described aloud",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
       reqQuestStage: 1,
       sceneText:
-        "*Mo Qing and Xie Wuyou are playing blind Go on a board with no stones, calling positions aloud, accusing each other of moving pieces that don't exist.* *They ask you to referee.* *You declare that both of them have cheated eleven times and list every instance. A stunned silence.* *Then Mo Qing begins to laugh so hard he has to hold the table, tapping a rapid, delighted rhythm.* \"Seven hundred years and I've finally been caught. Wuyou, we're ruined.\"",
-      innerThought: "He saw every move on a board that isn't there. Of course he did.",
+        "*He brings the newly tuned astrolabe up to the ridge with a pot of the midnight blend, and asks you to describe the sky exactly as it is tonight.* *You do. He corrects you, gently, from seventy years of memory: the Weaver has drifted a finger west, the Ox has lost a star.* *Then you describe a ragged cluster low in the east, and he brightens.* \"The Drunken Abbot! My master taught me that one the night I came to him.\" *You tell him, carefully, that no chart in the Nine Provinces lists a Drunken Abbot.* *A long silence. Then he begins to laugh, tapping a rapid, delighted rhythm on the astrolabe's rim.* \"Seventy years. The old fraud invented a constellation to cheer up a crying boy, and I've been teaching it to oracles ever since.\"",
+      innerThought: "He told me the truth about the Abbot, gently. My master would have liked him. My master would have lied.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
     {
@@ -2661,7 +2661,7 @@ const moqing: CompanionStoryPack = {
       reqTrust: 78,
       reqQuestStage: 4,
       sceneText:
-        "*The night before the final ascent he takes off his blindfold and spreads a blank star chart across the ridge.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Let's draw one of what might. Badly. With improvements.\" *You draw constellations that don't exist: a dumpling, Tie Shan's shield, Ling Xiao losing at Go. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
+        "*On a clear night on the ridge he takes off his blindfold and spreads a blank star chart across the grass.* \"Every chart I've made was a map of what had to happen.\" *He hands you a brush.* \"Let's draw one of what might. Badly. With improvements.\" *You draw constellations that don't exist: a dumpling, the Spirit Kitchen's crooked chimney, the Drunken Abbot's sober cousin. He laughs until he cries, and then keeps drawing, and doesn't put the blindfold back on.*",
       innerThought: "For the first time in seven hundred years, I don't know how it ends. It's glorious.",
       deltas: { affection: 4, trust: 4, awe: 3 },
     },

@@ -255,7 +255,7 @@ const guwen: CompanionTalk[] = [
   life(
     "guwen_life05",
     "Soul-Rot in the Silk City",
-    { afterTalk: "guwen_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "guwen_life04", restHours: 36, minChapter: 9 },
     "After the eclipse coup, the Velvet Abyss had a sickness no one would name. Gu Wen named it, set up a field clinic in a brothel, and made you scrub.",
     S(
       `*The Velvet Abyss, three days after the eclipse coup. In the lower city the silk lanterns are still lit, but the streets are quiet in the wrong way. Gu Wen kneels beside a man in a doorway, two fingers on his throat, and when he looks up his face is grey.* "Soul-rot. Spread by the Cardinal's blood-rites. The rites stopped; the rot didn't." *He stands.* "Three thousand cases, at a guess. The palace physicians have locked themselves in the palace."`,
@@ -390,7 +390,7 @@ const guwen: CompanionTalk[] = [
   life(
     "guwen_life08",
     "A Written Pulse",
-    { afterTalk: "guwen_life07", restHours: 36, minChapter: 10 },
+    { afterTalk: "guwen_life07", restHours: 36, minChapter: 11 },
     "After Starfall told you your rebirth was written, Gu Wen re-examined the strangest pulse he has ever taken and gave you his diagnosis.",
     S(
       `*Night, after the Starfall Court. Gu Wen has been waiting in your chambers with a lamp, the folio, and the expression he wears when a case has been bothering him for a year.* "Hm. Sit, Brother. I heard what the Saintess told you. That your rebirth was written. That your starved body, your burned sect, the heroes walking up your stair—all of it was a prescription by somebody else." *He holds out his hand for your wrist.* "I'd like to examine the patient again. With that history."`,
@@ -711,7 +711,7 @@ const xuanji: CompanionTalk[] = [
   life(
     "xuanji_life05",
     "A Light That Drew",
-    { recruited: false, afterTalk: "xuanji_life04", restHours: 36, minChapter: 8 },
+    { recruited: false, afterTalk: "xuanji_life04", restHours: 36, minChapter: 9 },
     "After the eclipse, Xiu Yin told her grandmother what was in the ghost bride's lantern. Xuan Ji came to you that night with two cups and no tea.",
     S(
       `*Midnight. Xuan Ji sits at the spring's edge with two empty cups and no pot. You've never seen her without tea.* "Xiu Yin came to me." *Her voice is perfectly calm.* "She told me there was a light in the ghost bride's lantern that drew. Arrays, in the dark. Correcting other people's lines." *Mm.* "For three years, while I couldn't open his letter, he was in a lantern in the Velvet Abyss, drawing." *She turns one empty cup in her hands.* "I don't know what to pour, young man."`,
@@ -797,7 +797,7 @@ const xuanji: CompanionTalk[] = [
   life(
     "xuanji_life07",
     "The Patriarch's Cup",
-    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 9 },
+    { recruited: false, afterTalk: "xuanji_life06", restHours: 36, minChapter: 10 },
     "Xuan Ji asked to meet Patriarch Cang, whose seal was on her husband's verdict. She brought her own teapot to the Citadel.",
     S(
       `*The Upper Citadel, after the hall of stopped clocks. Xuan Ji has come up the thousand steps in her emerald robe with her own teapot wrapped in silk under one arm, refusing every offer to carry it.* "Mm. I'd like to see him, young man. The Patriarch." *Her voice is mild.* "Judge Pei confessed it. Song Heng's verdict was written before the trial, on paper with the Upper Tribunal's seal." *She shifts the teapot.* "I've never served tea to the man who killed my husband. I'd like to."`,
@@ -1295,7 +1295,7 @@ const qinshuang: CompanionTalk[] = [
   life(
     "qinshuang_life08",
     "What the Lightning Was",
-    { afterTalk: "qinshuang_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "qinshuang_life07", restHours: 40, minChapter: 11 },
     "After Starfall, you told Qin Shuang what the astral thunder at seven had really been. She took it like a punch, and then she asked you to touch the scar.",
     S(
       `*Night, after the Starfall Court. You find her sitting on the end of your bed in her storm-leathers, boots still on, the MINE book closed in her lap.* "Ying Xue says the Saintess read you things. About the Script. About the old pages." *She doesn't look up.* "Was I in them? The lightning. When I was seven." *Her hands tighten on the book.* "Tell me. Straight. Don't make it sound nice."`,
@@ -1618,7 +1618,7 @@ const yingxue: CompanionTalk[] = [
   life(
     "yingxue_life05",
     "A Nose for Foxes",
-    { afterTalk: "yingxue_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yingxue_life04", restHours: 36, minChapter: 9 },
     "In the Velvet Abyss after the coup, Ying Xue hunted Cardinal Yin's men through a city of illusions. A nine-tailed fox tried to distract her. With you.",
     S(
       `*The Velvet Abyss, the night after the eclipse coup. The city is a maze of silk and smoke, and half of what you see isn't there—fox-fire illusions spun by Mei Ying to confuse the Cardinal's fleeing men.* *Ying Xue moves through it as if it isn't there at all, nose up.* "Illusions smell of nothing." *Sniff.* "Cardinal's men smell of incense and fear. Six of them. That way."`,
@@ -1750,7 +1750,7 @@ const yingxue: CompanionTalk[] = [
   life(
     "yingxue_life08",
     "You Smell of Ink",
-    { afterTalk: "yingxue_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "yingxue_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, Ying Xue told you that you'd started to smell of the Script. She had her own way of covering it.",
     S(
       `*Night, after the Starfall Court. She comes to your chamber without knocking, as always, and stops dead in the doorway, sniffing. Her hackles—there's no other word—are up.* "Big Cat." *Her voice is very low.* "You smell of ink." *She doesn't come closer.* "Old ink. Same as the lucky boys smell. Same as the tomb door with Haoran's name." *She grips Lu's knife.* "What did the star-woman do to you?"`,
@@ -2067,7 +2067,7 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life05",
     "The Cardinal's Starved Regiment",
-    { afterTalk: "yanfeiyan_life04", restHours: 36, minChapter: 8 },
+    { afterTalk: "yanfeiyan_life04", restHours: 36, minChapter: 9 },
     "After the eclipse coup, the Blood Banner found the Cardinal's abandoned regiment in the Velvet Abyss: two thousand soldiers he'd starved to keep them obedient.",
     S(
       `*The Velvet Abyss, two days after the eclipse coup. In a barracks behind the Cardinal's palace, the Blood Banner has found his last regiment: two thousand soldiers in grey, still at their posts, thin as rakes. They haven't been fed in a week. The Cardinal fled with the stores.* *Yan Feiyan walks down their lines with a face like a closed gate.* "He starved them, Brother. To keep them loyal. Hungry men don't ask questions." *Very quietly:* "I know that trick. Never used it on purpose."`,
@@ -2196,7 +2196,7 @@ const yanfeiyan: CompanionTalk[] = [
   life(
     "yanfeiyan_life08",
     "The Author of the Famine",
-    { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 10 },
+    { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, you told Yan Feiyan that the Iron Gate famine had been written—every sold wagon, every name on his list—for one line in a hero's story.",
     S(
       `*Night, the barracks wall. You've just told him: the Script needed a rebel general for Qin Haoran to defeat, and a rebel general needs a reason to rebel. So the ministers sold the grain. So the Gate starved. So he broke the grain city. So he became the bandit general. One line in a hero's tale.* *Yan Feiyan has not moved in a long time.* "Two thousand two hundred," *he says at last.* "For one line."`,
@@ -2516,7 +2516,7 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life05",
     "The Velvet Empress",
-    { recruited: false, afterTalk: "lengshuang_life04", restHours: 36, minChapter: 8 },
+    { recruited: false, afterTalk: "lengshuang_life04", restHours: 36, minChapter: 9 },
     "Leng Shuang came with you to the Velvet Abyss after the eclipse coup. She dined with Empress Ye Mo, and learned that the Cardinal had slipped away again.",
     S(
       `*The Velvet Abyss, the night after the eclipse coup. Leng Shuang walks through the silk-and-smoke streets in white and silver like a blade drawn through velvet. Every courtesan, every fox-eyed courtier, steps aside.* "Cardinal Yin was here," *she says, without inflection.* "Nineteen years. Raising a boy to overthrow an empress." *Frost spreads from her boots across the lacquered street.* "He has gone. Again."`,
@@ -2648,7 +2648,7 @@ const lengshuang: CompanionTalk[] = [
   life(
     "lengshuang_life08",
     "What the Stars Read Now",
-    { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 10 },
+    { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, you told Leng Shuang who wrote the prophecy she was raised on. She asked to see her own page.",
     S(
       `*The Frozen Citadel, after Starfall. She has had every copy of the old prophecy brought to her throne room—scrolls, tablets, a carved panel from the Star-Readers' Tower—and laid them in a row on the ice floor.* "The Saintess told you the Scribe wrote all of it." *She walks the row slowly.* "Every swordsman. Every melted crown." *She stops.* "The line my uncles raised me on was written by the same hand that wrote your death."`,

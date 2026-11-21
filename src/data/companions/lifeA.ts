@@ -261,7 +261,7 @@ const LINYUE_LIFE: CompanionTalk[] = [
   talk(
     "linyue_life09",
     "The Names They Erased",
-    { afterTalk: "linyue_life08", restHours: 48, minChapter: 10 },
+    { afterTalk: "linyue_life08", restHours: 48, minChapter: 11 },
     "Lin Yue's herb book has a new page. It isn't for patients. It holds the names of everyone the Script erased with you, and she has promised to read them aloud once a year.",
     st(
       "*After the Starfall Court. Xing Lan has said it aloud now: the first Sovereign, his disciples, the burning, the erasing. Lin Yue finds you on the old broken stair at night and sits one step below you, the step where she first fell.* “Ten thousand years ago. You had people. Disciples.” *She hugs her knees.* “Who healed you, then? After.”",
@@ -520,7 +520,7 @@ const SUTANG_LIFE: CompanionTalk[] = [
   talk(
     "sutang_life09",
     "The Girl Heaven Cannot See",
-    { afterTalk: "sutang_life08", restHours: 48, minChapter: 10 },
+    { afterTalk: "sutang_life08", restHours: 48, minChapter: 11 },
     "Su Tang has stopped being afraid of being unnamed. She has decided it makes her the only free woman in the Script, and she intends to use every inch of that freedom.",
     st(
       "*After the Starfall Court. Su Tang has heard what Xing Lan revealed: the Scribe, the Script, the first Sovereign erased.* “So there's a book. Everyone's in it. Heroes in gold. Villains in black. You, crossed out.” *She hugs her knees.* “And me? Not in it at all. I'm not even a crossing-out. I'm a blank.” *Flat.* “What happens to blanks when the book closes?”",

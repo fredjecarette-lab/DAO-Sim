@@ -191,7 +191,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "moqing_life06",
       "Eight Holes in the Sky",
-      { afterTalk: "moqing_life05", restHours: 36, minChapter: 11 },
+      { afterTalk: "moqing_life05", restHours: 36, minChapter: 12 },
       "The oracle has named the eight empty places where Heaven's heroes used to hang. He also admitted he was afraid, which seven centuries never made him do.",
       [
         [

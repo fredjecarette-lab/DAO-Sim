@@ -252,7 +252,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "duguxue_life08",
       "Nobody Turns on You Twice",
-      { afterTalk: "duguxue_life07", restHours: 48, minChapter: 10 },
+      { afterTalk: "duguxue_life07", restHours: 48, minChapter: 11 },
       "Dugu Xue knows now what your first disciples did. She has decided that nobody will do it twice while she's breathing.",
       [
         [
@@ -705,7 +705,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "tieshan_life04",
       "The Butcher's Stew",
-      { afterTalk: "tieshan_life03", restHours: 48, minChapter: 8 },
+      { afterTalk: "tieshan_life03", restHours: 48, minChapter: 9 },
       "Tie Shan made the headsman stew. Nobody died. The sect is treating this as the greatest diplomatic triumph of the age.",
       [
         [
@@ -1330,7 +1330,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "meiying_life06",
       "The Better Mask",
-      { afterTalk: "meiying_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "meiying_life05", restHours: 36, minChapter: 11 },
       "Mei Ying learned you wore a better mask than hers for ten thousand years. She is professionally outraged and personally very moved.",
       [
         [
@@ -1383,7 +1383,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "meiying_life08",
       "Nine Tails, Offered",
-      { afterTalk: "meiying_life07", restHours: 48, minChapter: 11 },
+      { afterTalk: "meiying_life07", restHours: 48, minChapter: 12 },
       "The Matriarch of the Crimson Eclipse offered Mei Ying her tails back, at a price. The fox has given her answer.",
       [
         [
@@ -1609,7 +1609,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shuyao_life06",
       "The Line Heaven Wrote for Her",
-      { afterTalk: "shuyao_life05", restHours: 48, minChapter: 10 },
+      { afterTalk: "shuyao_life05", restHours: 48, minChapter: 11 },
       "Shu Yao has learned why she died waiting. She has decided what she thinks of the reason, and it isn't forgiveness.",
       [
         [
@@ -1663,7 +1663,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shuyao_life08",
       "The Hall of the Unwritten",
-      { afterTalk: "shuyao_life07", restHours: 48, minChapter: 11 },
+      { afterTalk: "shuyao_life07", restHours: 48, minChapter: 12 },
       "After the Echo war, Shu Yao has asked for something for herself for the first time in four hundred years: a hall for every soul Heaven wrote out.",
       [
         [
@@ -1886,7 +1886,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanluo_life06",
       "Count Four Thousand and One",
-      { afterTalk: "yanluo_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "yanluo_life05", restHours: 36, minChapter: 11 },
       "Yan Luo has heard what Heaven did to the Sovereign's first life. The charges against the Scribe have a new count, at the top.",
       [
         [

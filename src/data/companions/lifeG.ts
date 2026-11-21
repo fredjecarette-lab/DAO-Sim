@@ -198,7 +198,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yemo_life06",
       "We, Again",
-      { afterTalk: "yemo_life05", restHours: 36, recruited: false, minChapter: 10 },
+      { afterTalk: "yemo_life05", restHours: 36, recruited: false, minChapter: 11 },
       "The first real quarrel of the marriage was conducted in flawless imperial courtesy and ended without it.",
       [
         [
@@ -485,7 +485,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shenyi_life06",
       "Page Nine Hundred and Four",
-      { afterTalk: "shenyi_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "shenyi_life05", restHours: 36, minChapter: 11 },
       "At Starfall, Xing Lan found the line Heaven wrote for a farmer named Li Dahe. Shen Yi read it, and has delivered a verdict on the hand that wrote it.",
       [
         [
@@ -770,7 +770,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "qingmo_life06",
       "Star-Dust Ink",
-      { afterTalk: "qingmo_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "qingmo_life05", restHours: 36, minChapter: 11 },
       "At Starfall Qing Mo learned where her family's ink came from. She has decided what she is, and written to Xing Lan about it.",
       [
         [
@@ -1054,7 +1054,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "lingxiao_life06",
       "Twenty Generations",
-      { afterTalk: "lingxiao_life05", restHours: 36, minChapter: 10 },
+      { afterTalk: "lingxiao_life05", restHours: 36, minChapter: 11 },
       "At Starfall, Xing Lan found the line Heaven wrote for every marshal of the Star Marquisate. Ling Xiao has decided what the twenty-first generation will be.",
       [
         [

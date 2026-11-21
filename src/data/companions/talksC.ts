@@ -1354,7 +1354,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "meiying_t07",
       "Poems to a Mirror",
       "reaction",
-      { minChapter: 8, minAffection: 52, afterTalk: "meiying_t06" },
+      { minChapter: 9, minAffection: 52, afterTalk: "meiying_t06" },
       "The coup came and went. Mei Ying is still correcting Ye Xuan's rhymes, and she has opinions about how you ended his story.",
       [
         [
@@ -1640,7 +1640,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "shuyao_t07",
       "The Lantern Opened",
       "reaction",
-      { minChapter: 8, minAffection: 52, afterTalk: "shuyao_t06" },
+      { minChapter: 9, minAffection: 52, afterTalk: "shuyao_t06" },
       "Shu Yao's lantern of erased souls has its answer, and Ye Xuan has his. She has decided what she thinks of both.",
       [
         [
@@ -3063,7 +3063,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "lingxiao_t07",
       "The Escort Who Didn't Die",
       "reaction",
-      { minChapter: 9, minAffection: 54, afterTalk: "lingxiao_t06" },
+      { minChapter: 10, minAffection: 54, afterTalk: "lingxiao_t06" },
       "The coronation trial needed Ling Xiao's death. He stood beside Shen Yi instead, and the Cloud Legions turned their backs on the Tribunal.",
       [
         [
@@ -3603,7 +3603,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "huaqing_t06",
       "The Crown on the Floor",
       "reaction",
-      { minChapter: 9, minAffection: 60, minQuestStage: 3, afterTalk: "huaqing_t05" },
+      { minChapter: 10, minAffection: 60, minQuestStage: 3, afterTalk: "huaqing_t05" },
       "The Empress set her crown on the floor and let the Saint-Son clutch it. You didn't reach for it. She keeps thinking about that.",
       [
         [
@@ -3945,7 +3945,7 @@ export const TALKS: Record<string, CompanionTalk[]> = {
       "xinglan_t08",
       "Eight Constellations",
       "reaction",
-      { minChapter: 11, minAffection: 72, afterTalk: "xinglan_t07" },
+      { minChapter: 12, minAffection: 72, afterTalk: "xinglan_t07" },
       "The Script's last sentence has been read and answered. Xing Lan has stopped reading Heaven and started reading you, and she has an opinion about the Matriarch's mountain.",
       [
         [

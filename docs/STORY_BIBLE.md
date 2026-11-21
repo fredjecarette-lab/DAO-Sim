@@ -66,8 +66,11 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   milestone 4 is the first night. A talk, moment or Living Together scene may come before them only
   as a near miss; one that comes after (gate it with `unlock.minMilestones`) should remember them,
   not repeat them. The milestone-5 ceremony belongs to milestone 5; a talk before it is the eve.
-  Past-life echo talks follow the same rule: they may remember a night from the last life, but a
-  first night in this one is a near miss until milestone 4.
+  Past-life echo talks follow the same rule: they may remember a kiss or a night from the last life,
+  but a first kiss in this one is a near miss until milestone 2, and a first night until milestone 4.
+  Moments that kiss or wake together as an established couple wait for the milestone
+  (`minMilestones` on the moment). Where a t10 is written as the eve of the ceremony, milestone 5
+  waits for it (`reqTalk`, see `EVE_OF_THE_CEREMONY` in `src/data/companions/index.ts`).
 - Show the world reacting to the player's rising name (renown/dread).
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).
@@ -303,6 +306,34 @@ on a frozen river that neither will admit was a draw.
   talks is the last.
 - **Chi Lian (300):** her first lost staring contest is milestone 1; the story of her mother is
   milestone 3.
+
+**Timelines settled in the narrative audit (Session 4).**
+- **Chapter set-pieces and the bond steps that meet them.** Each Son of Destiny is settled by the main
+  story (released, harvested or exploited). A bond step that meets him later is the Script's second
+  try, true on all three outcomes: the frozen lake's second try (Qin Haoran: Qin Shuang, Ying Xue, Yan
+  Feiyan), Ashfall Pass (Duan Lie: Dugu Xue, Tie Shan, Feng Ling, Yan Ming), Fang Yi's borrowed luck
+  (Zhao Linyu, Liu Qing, Bai Zhan, Feng Zhi), Mu Qingyang's (Yao Ling, Xiu Yin, Gu Wen, Xuan Ji).
+  A step that is a private angle on the set-piece itself (Shen Yi's recital, Ling Xiao's legions and
+  Hua Qing's crown at the coronation trial, which *is* the Jade Hall of ch9_b5; Yan Luo on the palace
+  steps of the eclipse) is kept as a compatible view, anchored before the outcome.
+- **The Velvet Abyss had two coups.** The eclipse (ch8_b5) is Ye Xuan's, which he abandons on reading
+  the Cardinal's orders. Ye Mo's bond quest is the second: the Cardinal's eleven leftover ministers
+  crown a minister's nephew whom Heaven, short of a hero, starts to write gold. She loses her throne
+  on purpose for one night, and Yan Luo's guards hold the halls.
+- **Yan Luo (330):** a provincial headsman at thirty; executed Gao Ren three centuries ago; a century
+  on the roads; two hundred years of the Abyss ledger.
+- **Qin Shuang (21):** struck by thunder at seven; fourteen years as the clan's whetstone.
+- **Tie Shan and Yan Feiyan:** Grey Ford, twenty years ago, ninety days; the Iron Gate, ten years ago,
+  nineteen days (Bai Zhan's brother Bai Ke starved there). Tie Shan has held "one wall or another" for thirty years.
+- **Leng Shuang (32):** her uncles were Leng Han, Leng Yao and Leng Kuo; Leng Kuo's son Leng Rui, spared at nine, is about nineteen.
+- **Feng Ling (35):** first banner at seventeen. **Mei Ying (900):** four centuries at Ye Mo's court, since Shu Yao died.
+- **Ying Xue (26):** sealed the tomb door at nineteen; three years alone; sworn to Leng Shuang at 22.
+- **Lu Chen (22):** his master died eight years ago. **Xie Wuyou (38):** altered Han Feng's order at 18, fled at 26.
+- **Liu Qing (31):** sold at nine, twenty-two years ago; eighteen years owned, four free.
+- **Gu Wen (41):** found Mu Qingyang at seven, fourteen years ago; the cauldron fell a year ago (so it
+  has already fallen when Shen Lian arrives in chapter 3).
+- **Feng Zhi and Zhao Linyu:** girls together at the governor's lessons; Linyu's father died ten
+  years ago; Feng Zhi was exiled at 19, eight years ago, and her mother died that winter.
 
 ## 8. Pacing targets
 

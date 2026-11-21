@@ -3,7 +3,7 @@ import { findDuelTarget } from "./game/martialEngine";
 import { gatherNodeId } from "./data/skills/state";
 import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, saveState, trimChatHistory } from "./data/gameData";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch } from "./data/storyQuests";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
   SCENE_BACKDROPS,
   MILESTONE_SCENE_CGS,
@@ -3105,7 +3105,7 @@ export default function App() {
     if (!ch) return;
 
     sound.harvest();
-    setActiveDispatch(null);
+    // The dialog stays open to show how the decree turned out; closing it is the player's (Session 7).
 
     setGame((prev) => {
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
@@ -3145,7 +3145,7 @@ export default function App() {
           }
           return c;
         }),
-        log: appendLog(prev.log, prev.day, `[${dispatch.title}] ${ch.msg}`),
+        log: appendLog(prev.log, prev.day, `[${dispatch.title}] ${laterText(ch.msg, ch.msgAfter, prev.storyFlags)}`),
       };
     });
   };
@@ -3889,6 +3889,7 @@ export default function App() {
       <StoryDispatchModal
         dispatch={activeDispatch}
         companions={game.companions}
+        storyFlags={game.storyFlags}
         onResolve={handleResolveDispatch}
         onDefer={() => setActiveDispatch(null)}
       />

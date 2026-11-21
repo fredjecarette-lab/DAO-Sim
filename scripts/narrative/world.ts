@@ -88,7 +88,9 @@ async function main() {
     }
     if (want("KISS") && ["pair", "court", "dispatch", "domain", "maiden", "gather"].includes(u.src)) {
       const m = u.text.match(KISS);
-      if (m && !/wedding|pact/.test(u.id)) hit("KISS", u, "", around(u.text, m.index!, 80));
+      // A later outcome gated on her milestone 2+ (ms_<id>_N, Session 7) has its milestone gate.
+      const msGate = /^ms_\w+_[2-5]$/.test(u.flag ?? "");
+      if (m && !msGate && !/wedding|pact/.test(u.id)) hit("KISS", u, "", around(u.text, m.index!, 80));
     }
     if (want("REUNION")) {
       const both = ["mingyue", "liuqing"].every((id) => u.cast.includes(id) || R.find((r) => r.id === id)!.rx.test(u.text));

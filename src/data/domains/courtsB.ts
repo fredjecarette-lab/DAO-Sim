@@ -1206,6 +1206,10 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           {
             label: "Lean in to kiss her in front of him — the one move she cannot foresee",
             outcome: `You turn her chin and lean in, there on the stair, in front of Heaven's nineteenth candidate, and stop a breath short of her mouth. She goes rigid with surprise, then grabs your collar, and for a long moment neither of you closes the distance. The suitor leaves without drawing his sword. When she finally lets go, she's breathless and furious and radiant. “I didn't see that coming.” *A pause.* “I didn't see you stopping, either. Don't think I'll forgive you for it.”`,
+            outcomeAfter: {
+              flag: "ms_xinglan_2",
+              text: `You turn her chin and kiss her, there on the stair, in front of Heaven's nineteenth candidate. She goes rigid with surprise, then grabs your collar and kisses you back, thoroughly, while the suitor discovers urgent business at the foot of the mountain. When she finally lets go she is breathless and radiant. “I didn't see that coming.” *A pause.* “I never do, with you. Do it again before I start to.”`,
+            },
             affection: 8,
             awe: 2,
             corruption: 1,

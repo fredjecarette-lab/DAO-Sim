@@ -896,6 +896,10 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
         qi: 125,
         stones: 55,
         msg: "Steam, low laughter, and her hand on your wrist when you rose to leave. “Not tonight, my lord. I want you to wonder.” (+125 Qi)",
+        msgAfter: {
+          flag: "ms_shenlian_4",
+          text: "Steam, low laughter, and her hand on your wrist when you rose to leave; this time she did not let go. You come down from the upper spring at dawn, and the guards are careful not to notice that the wine jar is empty. (+125 Qi)",
+        },
       },
       {
         tag: "[Refined] Listen to her zither by the warm pool and circulate Qi together",
@@ -2687,3 +2691,7 @@ export function getActiveBondCommissions(
   return results;
 }
 
+/** An outcome, or its later version once its flag is set (`outcomeAfter` / `msgAfter`, Session 7). */
+export function laterText(text: string, after: { flag: string; text: string } | undefined, flags: string[]): string {
+  return after && flags.includes(after.flag) ? after.text : text;
+}

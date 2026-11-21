@@ -1,6 +1,7 @@
 // Domain court actions: hold court (tribute + news + a petition), judge petitions,
 // swear a pact, and wed a domain maiden to rule her realm. You must be in her realm.
 
+import { laterText } from "../data/storyQuests";
 import type { Dispatch, SetStateAction } from "react";
 import type { Companion, DomainCourtProgress, GameState, PillKey, ResourceKey } from "../types/game";
 import { computeRomanceStage } from "../data/gameData";
@@ -123,7 +124,7 @@ export function useDomainActions(game: GameState, setGame: Dispatch<SetStateActi
         domainCourts: patchCourt(prev, realmId, {
           openPetition: null,
           resolvedPetitions: [...p.resolvedPetitions, pet.id],
-          lastScene: { title: pet.title, text: `${opt.label}\n\n${opt.outcome}` },
+          lastScene: { title: pet.title, text: `${opt.label}\n\n${laterText(opt.outcome, opt.outcomeAfter, prev.storyFlags)}` },
         }),
         log: appendLog(prev.log, prev.day, `Judged "${pet.title}" at ${court.courtName}: ${opt.label}.`),
       };

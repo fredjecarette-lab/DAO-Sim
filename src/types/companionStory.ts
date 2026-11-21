@@ -319,6 +319,8 @@ export interface DomainPetitionOption {
   label: string;
   /** What happens (2–3 sentences, may include her reaction). */
   outcome: string;
+  /** A later outcome once a flag is set (e.g. `ms_<id>_2`, her milestone), so a near miss can land (Session 7). */
+  outcomeAfter?: { flag: string; text: string };
   affection?: number;
   trust?: number;
   awe?: number;
@@ -416,6 +418,8 @@ export interface PairArcChoice {
   label: string;
   /** What happens (2–4 sentences, both companions react). */
   outcome: string;
+  /** A later outcome once a flag is set (e.g. a milestone flag), so a near miss can land (Session 7). */
+  outcomeAfter?: { flag: string; text: string };
   /** Approval changes for companion a and b. */
   aAff?: number;
   bAff?: number;

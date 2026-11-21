@@ -1747,6 +1747,10 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           {
             label: "Burn it. No one should read her fate, even a kind one.",
             outcome: "The reading curls up in the warm-room hearth. The Queen watches it burn, then turns to you with something fierce and bright in her eyes. “Yes. Mine. Not even theirs, not even yours. Mine.” Then she takes your face in her bare hands and stops a breath from your mouth, as if that, too, is something she means to choose for herself, in her own time.",
+            outcomeAfter: {
+              flag: "ms_lengshuang_2",
+              text: "The reading curls up in the warm-room hearth. The Queen watches it burn, then turns to you with something fierce and bright in her eyes. “Yes. Mine. Not even theirs, not even yours. Mine.” Then she takes your face in her bare hands and kisses you, slowly and very deliberately, as if to prove the point: chosen, in her own time, and this is the time.",
+            },
             affection: 7,
             trust: 6,
             righteous: 3,

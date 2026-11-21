@@ -168,6 +168,8 @@ export interface EncounterChoice {
   infamy?: number;
   setFlag?: string;
   msg: string;
+  /** A later outcome once a flag is set, e.g. her milestone (`ms_<id>_4`): the bond story has got there (Session 7). */
+  msgAfter?: { flag: string; text: string };
 }
 
 export interface Encounter {

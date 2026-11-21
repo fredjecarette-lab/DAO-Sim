@@ -11,13 +11,15 @@ export const JOINT_SCENES: JointScene[] = [
   // ===================================================================
   {
     id: "unsent_songs",
+    // They have not spoken since the dock until Ming Yue's bond story brings them back together.
+    flag: "bond_mingyue_complete",
     hostId: "mingyue",
     guestId: "liuqing",
     title: "The Unsent Songs",
     invitation:
       "Ming Yue asks you to the music room of the Inner Pavilion tonight. Liu Qing will be there. Ming Yue says she needs a witness, or she'll lose her nerve again.",
     hostLine:
-      "Twelve years of songs I never sent, darling. Tonight I'm playing all of them, and I'd like you beside me so I can't run away halfway through.",
+      "Four years of songs I never sent, darling. Tonight I'm playing all of them, and I'd like you beside me so I can't run away halfway through.",
     guestLine:
       "*Liu Qing turns her wine cup slowly.* All of them? Shall we say... I've waited long enough to hear what my money bought?",
     scene:
@@ -52,6 +54,8 @@ export const JOINT_SCENES: JointScene[] = [
   },
   {
     id: "the_contract_she_bought",
+    // They have not spoken since the dock until Ming Yue's bond story brings them back together.
+    flag: "bond_mingyue_complete",
     hostId: "liuqing",
     guestId: "mingyue",
     title: "The Contract She Bought",

@@ -600,6 +600,8 @@ export const COURT_SCENES: CourtScene[] = [
   // =====================================================================
   {
     id: "cs_song_she_paid_for",
+    // After the dock quarrel they do not speak until Ming Yue's bond story reunites them.
+    flag: "bond_mingyue_complete",
     actorId: "liuqing",
     targetId: "mingyue",
     kind: "crush",
@@ -609,9 +611,9 @@ export const COURT_SCENES: CourtScene[] = [
       "Ming Yue is playing in the Crimson-Jade Pavilion. Liu Qing has arrived from Jade Metropolis unannounced, holding a purse she clearly means to pay with.",
     lines: [
       l("liuqing", "'Moon over Weeping Willows' used to cost ten taels. I've brought twelve. Interest.", "Composed"),
-      l("mingyue", "*The strings go still.* You bought your freedom. I heard. I didn't think you'd spend it on me.", "Startled"),
+      l("mingyue", "*The strings go still.* You paid for both of us, on that dock. I know now. I didn't think you'd spend anything else on me.", "Startled"),
       l("liuqing", "I didn't buy it to spend on anything else. *She sets the purse down.* We used to say whoever got out first would come back for the other.", "Soft"),
-      l("mingyue", "I got out by playing for a man with a sword through his brother. You got out by ledger. We aren't even.", "Wistful"),
+      l("mingyue", "We got out on the same day, and I spent four years sulking about who paid. We aren't even.", "Wistful"),
       l("liuqing", "Then play, and we'll see who owes whom.", "Tender"),
     ],
     choices: [
@@ -787,7 +789,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Gu Qingcheng and Liu Qing sit across from each other with two ledgers and two cups of cold tea. Neither has blinked in some time.",
     lines: [
-      l("liuqing", "Fang Yi visits the Pearl Pavilion every ninth night. He drinks peach wine and talks about his eye.", "Smooth"),
+      l("liuqing", "Fang Yi visits the Jade Pavilion every ninth night. He drinks peach wine and talks about his eye.", "Smooth"),
       l("qingcheng", "And he meets a Tribunal envoy every ninth night after that. Interesting coincidence.", "Cool"),
       l("liuqing", "I don't sell coincidences, Lady Gu. I sell patterns. Trade me one.", "Inviting"),
       l("qingcheng", "Fang Yi's heavenly eye isn't a gift. It's a loan. The Tribunal gave it to him and keeps the receipt.", "Precise"),
@@ -1005,6 +1007,8 @@ export const COURT_SCENES: CourtScene[] = [
   // =====================================================================
   {
     id: "cs_ledger_no_debts",
+    // After the dock quarrel they do not speak until Ming Yue's bond story reunites them.
+    flag: "bond_mingyue_complete",
     actorId: "liuqing",
     targetId: "mingyue",
     kind: "tea",
@@ -1015,8 +1019,8 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("liuqing", "Income on the left, expenditure on the right. Debts in red.", "Patient"),
       l("mingyue", "And this one? *She taps a line in Liu Qing's own hand.* 'M.Y. — owed: everything. Paid: nothing.'", "Teasing"),
-      l("liuqing", "*Reaches for the page; is too slow.* An old entry. From the Pearl Pavilion. Before.", "Flustered"),
-      l("mingyue", "You kept it. Thirteen years.", "Soft"),
+      l("liuqing", "*Reaches for the page; is too slow.* An old entry. From the boat. Before.", "Flustered"),
+      l("mingyue", "You kept it. Eighteen years.", "Soft"),
       l("liuqing", "Brokers don't erase debts. We just... stop calling them in.", "Embarrassed"),
       l("mingyue", "Then call it in. *She slides the brush across.* I'll pay in songs. Installments.", "Tender"),
     ],
@@ -1632,6 +1636,8 @@ export const COURT_SCENES: CourtScene[] = [
   },
   {
     id: "cs_duet_lantern_roof",
+    // After the dock quarrel they do not speak until Ming Yue's bond story reunites them.
+    flag: "bond_mingyue_complete",
     actorId: "mingyue",
     targetId: "liuqing",
     kind: "crush",

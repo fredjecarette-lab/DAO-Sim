@@ -1841,6 +1841,7 @@ function generateSectPulseEventOnce(
       activeMap.has(sc.actorId) &&
       activeMap.has(sc.targetId) &&
       (sc.minChapter ?? 0) <= (storyChapter ?? 99) &&
+      (!sc.flag || (storyFlags ?? []).includes(sc.flag)) &&
       // Nobody in the scene who hasn't joined yet.
       !missingCostars(`court:${sc.id}`, JSON.stringify([sc.summary, sc.lines]), companions, [sc.actorId, sc.targetId])
   );
@@ -2795,6 +2796,7 @@ export function eligibleJointScenes(
       if (now - log.last < rest) return false;
     }
     if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
+    if (js.flag && !flags.includes(js.flag)) return false;
     if ((js.minChapter ?? 0) > storyChapter) return false;
     if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
     const romance =

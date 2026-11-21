@@ -38,7 +38,7 @@ const MINGYUE: LivingTogetherPack = {
       "tea",
       "loves",
       "Tea Poured on the Right Note",
-      "*The terrace at mid-afternoon. Ming Yue has laid the pipa aside for once and is listening to the kettle instead, head tilted, one finger raised for silence.* “Wait, darling. Not yet.” *The water climbs from a hiss to a soft, rising whistle.* “There. That's a G. Tea poured below a G sulks, and above it it's shrill.” *She pours and slides the cup across as if handing over a secret.*",
+      "*The terrace at mid-afternoon. Ming Yue has laid the pipa aside for once and is listening to the kettle instead, head tilted, one finger raised for silence.* “Wait. Not yet.” *The water climbs from a hiss to a soft, rising whistle.* “There. That's a G. Tea poured below a G sulks, and above it it's shrill.” *She pours and slides the cup across as if handing over a secret.*",
       [
         o("noble", "Drink slowly and tell her it tastes in tune", "It tastes like it was poured at exactly the right moment.",
           "*She props her chin on her hand and watches you drink, absurdly pleased.* “Most people gulp, darling. You listened to it first.” *She refills your cup before it's half empty.* “Stay until the pot's gone. I'll know if you leave early. The silence changes key.”",
@@ -58,7 +58,7 @@ const MINGYUE: LivingTogetherPack = {
       "*The arena at noon, every rack of practice blades rattling in the wind. Ming Yue stands at the edge of the sand holding a wooden sword the way one holds a dead fish.* “Darling, I agreed to come. I did not agree to enjoy it.” *Behind her two disciples cross staves with a crack, and she flinches as if struck.* “Every blow in this place lands a half-step flat. How do you think in here?”",
       [
         o("noble", "Teach her a guard set to a slow count of three", "Forget the noise. Raise the blade on one, turn on two, step on three.",
-          "*She tries it, frowning, and on the third repetition her feet find the count.* “...Oh. It's a waltz. A brutish one.” *She lowers the sword.* “I still hate it, darling. But now I hate it in time.”",
+          "*She tries it, frowning, and on the third repetition her feet find the count.* “...Oh. It's a waltz. A brutish one.” *She lowers the sword.* “I still hate it. But now I hate it in time.”",
           "He turned the arena into a metre for me. Still loathsome. Slightly less.", 1, 1),
         o("charm", "Yield at the first touch and call her devastating", "*You let your sword drop at the first touch of hers.* I yield. Your technique was devastating.",
           "*She looks at the sword in the sand, then at you, eyes narrowed.* “That was a lie, darling. I heard it. Sour as vinegar.” *She drops her own sword beside it, smiling despite herself.* “A kind lie, though. Take me somewhere quiet and I'll forgive it.”",
@@ -89,7 +89,7 @@ const MINGYUE: LivingTogetherPack = {
       "cooking",
       "likes",
       "A Recipe Sung in Rounds",
-      "*The Spirit Kitchen, steaming. Ming Yue has been given exactly one task, stirring the plum sauce, and has turned it into a performance, singing the recipe to the tune of an old river round.* “Sugar on the third verse, darling, vinegar on the fourth.” *She stirs in time.* “An old cook on the river taught it to me this way. She couldn't read a word, and she never once burned a sauce.”",
+      "*The Spirit Kitchen, steaming. Ming Yue has been given exactly one task, stirring the plum sauce, and has turned it into a performance, singing the recipe to the tune of an old river round.* “Sugar on the third verse, vinegar on the fourth.” *She stirs in time.* “An old cook on the river taught it to me this way. She couldn't read a word, and she never once burned a sauce.”",
       [
         o("noble", "Learn the round and sing the fourth verse with her", "Teach me the fourth verse. I'll bring the vinegar.",
           "*She sings it once; you sing it back, and she stops stirring to stare.* “Darling, you're on pitch. Completely on pitch.” *The sauce bubbles, forgotten, and she laughs and rescues it just in time.* “That old woman would have adored you.”",
@@ -106,7 +106,7 @@ const MINGYUE: LivingTogetherPack = {
       "stargazing",
       "loves",
       "Stars, Sharp and Flat",
-      "*The Inner Pavilion roof past midnight, the sky so clear the stars look close enough to tune. Ming Yue lies on a quilt with the pipa propped on her stomach, plucking one soft note for every star she points at.* “That one's a C. That one's a little sharp, poor thing.” *She pats the quilt beside her without looking.* “Come here, darling. I need someone to tell me which ones are lying.”",
+      "*The Inner Pavilion roof past midnight, the sky so clear the stars look close enough to tune. Ming Yue lies on a quilt with the pipa propped on her stomach, plucking one soft note for every star she points at.* “That one's a C. That one's a little sharp, poor thing.” *She pats the quilt beside her without looking.* “Come here. I need someone to tell me which ones are lying.”",
       [
         o("noble", "Tell her the old song of the Weaver's Loom", "That cluster is the Weaver's Loom. The old court astronomers swore it sings at midsummer.",
           "*She turns her head toward you, slow and interested.* “Sings? In what key?” *You tell her what the oldest records said, and she plays it softly back to the sky, note by note, as if checking.* “...They were right, darling. Somebody up there is humming.”",
@@ -115,7 +115,7 @@ const MINGYUE: LivingTogetherPack = {
           "*She plucks a deliberately sour note.* “Flat, darling. Shamelessly flat.” *But she's smiling at the sky, and the next note she plays is warm and very sweet.* “...Mostly flat. There was a true thing in the middle of it. I heard that too.”",
           "A silly compliment with an honest note hidden inside. He knows I'll hear both. He means me to.", 3, 0, 1),
         o("intimate", "Draw the quilt over you both and listen to her heart", "*You draw the quilt over you both and lay your ear over her heart.* My turn to count yours.",
-          "*The pipa goes still.* *For a long moment there is only the night wind and, under your ear, a pulse that has picked up very noticeably.* “...Don't you dare tell me what note that is, darling.” *Her fingers slide into your hair and stay there.*",
+          "*The pipa goes still.* *For a long moment there is only the night wind and, under your ear, a pulse that has picked up very noticeably.* “...Don't you dare tell me what note that is.” *Her fingers slide into your hair and stay there.*",
           "He turned my own trick on me, and my heart skipped, and he heard it. Unforgivable. Do it again.", 3, 1),
       ]
     ),
@@ -129,7 +129,7 @@ const MINGYUE: LivingTogetherPack = {
           "*She plays three songs on an upturned crate, and by the third the street has stopped; you count twelve silver and a little more into the merchant's palm.* *Ming Yue gathers the bolt into her arms like a sleeping child.* “Earned, darling. Every thread. That's the only kind I like to wear.”",
           "He could have bought the whole stall. He let me earn it instead.", 2, 2),
         o("charm", "Haggle with the silk-seller in rhyme", "Good merchant, twelve silver's a price for a prince. This lady's a songstress. Let's settle on six.",
-          "*The merchant blinks; the crowd roars; Ming Yue laughs so hard she has to lean on your shoulder.* “That scanned, darling. Badly, but it scanned.” *The merchant, beaten by pure embarrassment, settles on eight.*",
+          "*The merchant blinks; the crowd roars; Ming Yue laughs so hard she has to lean on your shoulder.* “That scanned. Badly, but it scanned.” *The merchant, beaten by pure embarrassment, settles on eight.*",
           "He rhymed in a public street for a bolt of silk. For me. There's no recovering from that.", 2, 0, 1),
         o("villain", "Flick the merchant's brass weight and let her listen", "*You flick the brass weight on the merchant's scale.* Listen to that. It's hollow.",
           "*It gives back a thin, cheating ring.* *Ming Yue tilts her head.* “Oh, darling, it's practically screaming.” *The merchant turns grey, and the silk is suddenly six silver, wrapped, and handed over very fast indeed.*",
@@ -143,7 +143,7 @@ const MINGYUE: LivingTogetherPack = {
       "*Noon in the main courtyard, and half the sect has come out to hear Ming Yue play beneath the plum trees. Halfway through the second piece she stops mid-phrase, sets the pipa on her stool and walks straight through her own audience toward you.* “Anyone can be brave by moonlight, darling. Night forgives everything.” *She stops in front of you with every eye in the courtyard on her back.* “I want to know if your heart skips in daylight too.”",
     options: [
       o("noble", "Stand still and let her come the whole way", "*You stay where you are and let her close the last step herself.*",
-        "*She takes your face in both hands and kisses you slowly, unhurried as a sustained note, in front of everyone.* *Somewhere behind her a teacup drops.* “It skipped, darling,” *she murmurs, and strolls back to her stool to finish the piece as if nothing whatever had happened.*",
+        "*She takes your face in both hands and kisses you slowly, unhurried as a sustained note, in front of everyone.* *Somewhere behind her a teacup drops.* “It skipped,” *she murmurs, and strolls back to her stool to finish the piece as if nothing whatever had happened.*",
         "Kissed him at noon in front of the whole sect. They'll gossip for a month. I'll set the gossip to music.", 3, 2),
       o("charm", "Start the applause before she reaches you", "*You begin to clap, slowly, before she has even reached you.*",
         "*She laughs, warm and delighted, the laugh nobody ever hears from the stage.* “Applause first? Oh, you shameless critic.” *She stills your hands by kissing you over them, then turns to the stunned courtyard.* “The interval is over. Do sit down.”",
@@ -161,7 +161,7 @@ const MINGYUE: LivingTogetherPack = {
       "*She kisses you slowly in the doorway of the pavilion, and halfway through she begins to hum, so low you feel the note more than hear it.* “That's your note,” *she murmurs.* “I like to keep it warm.”",
       "His note on my lips. I'll hum it all day and nobody will know why."),
     v("Tuning by Touch",
-      "*She stops you on the rooftop stair, lays two fingers on your throat to feel your pulse, and kisses you until it climbs.* *Then she checks again, very professionally.* “Up a whole tone, darling. My best work.”",
+      "*She stops you on the rooftop stair, lays two fingers on your throat to feel your pulse, and kisses you until it climbs.* *Then she checks again, very professionally.* “Up a whole tone. My best work.”",
       "A whole tone. I'll make it a third by spring."),
   ],
   firstNight: {
@@ -173,7 +173,7 @@ const MINGYUE: LivingTogetherPack = {
         "*Something in her shoulders lets go.* “They really are dreadful, darling.” *She takes your hand, draws you down beside her and blows out the lamp.* *At dawn you wake to a slow, stubborn scale, and to her laughing softly at your sleepy face.*",
         "He stayed for the dull part. The part with no applause. That's the whole difference.", 3, 2),
       o("charm", "Ask if she takes requests in the morning", "Will you take requests in the morning?",
-        "*A laugh escapes her, soft and real.* “No requests before breakfast. That's the rule.” *She pulls you down by the collar, star-silk spilling over you both.* “...I might make an exception for you, darling.” *The lamp gutters out.*",
+        "*A laugh escapes her, soft and real.* “No requests before breakfast. That's the rule.” *She pulls you down by the collar, star-silk spilling over you both.* “...I might make an exception for you.” *The lamp gutters out.*",
         "He asked for an encore of my worst hour. Ridiculous man. I'll play him three.", 3, 1, 1),
       o("intimate", "Kiss her folded hands open, fingertip by fingertip", "*You take her folded hands and kiss each fingertip, the ones hardened by the strings.*",
         "*Her breath catches on the third.* “Those are my working hands, darling. That's what you'll hear at dawn.” *By the fifth she has pulled you down onto the bed, and by the tenth the lamp is out and neither of you remembers who reached for it.*",
@@ -185,7 +185,7 @@ const MINGYUE: LivingTogetherPack = {
       "*Rain on the tiles all night, and Ming Yue beside you under the quilt, counting the drops against your shoulder with one fingertip.* *Somewhere near dawn she stops counting and simply holds on.* “Stay, darling. The rain's in a lovely key and I don't want to hear it alone.”",
       "Rain and him. The only duet I've ever needed."),
     v("A Lullaby, Unfinished",
-      "*She hums you to sleep, which she swears she has not done for anyone since the boat, and falls asleep first, mid-phrase, her head heavy on your chest.* *In the morning she insists she finished the song.* “Every note, darling. You simply weren't listening.”",
+      "*She hums you to sleep, which she swears she has not done for anyone since the boat, and falls asleep first, mid-phrase, her head heavy on your chest.* *In the morning she insists she finished the song.* “Every note. You simply weren't listening.”",
       "Fell asleep on him mid-bar. Never happened before. Will happen again tonight."),
   ],
   reactions: {
@@ -198,7 +198,7 @@ const MINGYUE: LivingTogetherPack = {
       thought: "His note wobbled today. It's still his. I'll hold the tuning until he's back.",
     },
     welcomeBack: {
-      text: "*A pipa chord rings out from the Inner Pavilion roof the moment you pass the gate, loud and slightly accusing.* “Two days, darling. The whole mountain went out of tune.” *Another chord, softer.* “...Come up. I've been saving a song.”",
+      text: "*A pipa chord rings out from the Inner Pavilion roof the moment you pass the gate, loud and slightly accusing.* “Two days. The whole mountain went out of tune.” *Another chord, softer.* “...Come up. I've been saving a song.”",
       thought: "There he is. Everything sounds right again.",
     },
     guardianWon: {

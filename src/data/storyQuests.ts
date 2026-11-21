@@ -33,6 +33,13 @@ interface DispatchTemplate {
 
 /** True when the companion with this id has joined Cloudpeak. */
 const hasRecruited = (s: GameState, id: string) => s.companions.some((c) => c.id === id && c.recruited);
+// Dispatches that remember (Session 7): small readers for the player's story and growth.
+const has = (s: GameState, f: string) => s.storyFlags.includes(f);
+const renownOf = (s: GameState) => s.fame?.renown ?? 0;
+const dreadOf = (s: GameState) => s.fame?.dread ?? 0;
+const lovers = (s: GameState, a: string, b: string) =>
+  s.companions.find((c) => c.id === a)?.interRomance?.partnerId === b &&
+  s.companions.find((c) => c.id === a)?.interRomance?.status !== "secret_crush";
 
 export const DISPATCH_TEMPLATES: DispatchTemplate[] = [
   // ---------------------------------------------------------------------------
@@ -95,10 +102,14 @@ ${
     category: "companion",
     speakerId: "waner",
     condition: (s) => hasRecruited(s, "waner"),
-    text: () =>
+    text: (s) =>
       `Your lattice window slides open without a sound. Ye Wan'er sits on the sill in loose crimson silk, a deacon's seal ring spinning on one finger.
 
-“Deacon Zhou fell asleep over his accounts. Careless of him.” Her eyes are bright with the one thing she came for: to watch what you do. “The whole mountain thinks you are a gentle young master. Show me the other one.”`,
+“Deacon Zhou fell asleep over his accounts. Careless of him.” Her eyes are bright with the one thing she came for: to watch what you do. ${
+        dreadOf(s) >= 40
+          ? "“Half the mountain still thinks you are a gentle young master. The other half has started bolting its doors. Show me which half is right.”"
+          : "“The whole mountain thinks you are a gentle young master. Show me the other one.”"
+      }`,
     choices: [
       {
         tag: "[Fated Villain] Copy his treasury seal and return the ring before dawn",
@@ -138,10 +149,14 @@ ${
     category: "companion",
     speakerId: "qingxue",
     condition: (s) => hasRecruited(s, "qingxue"),
-    text: () =>
+    text: (s) =>
       `On the high terrace Su Qingxue oils her frost blade. She does not turn when you approach.
 
-“You walk more quietly than any elder of Azure Peak.” A pause. “Lin Feng still writes to me. Every letter says we were meant to meet. I have begun to hate that word.” She raises the blade. “Tell me if my seventh stance leaves an opening.”`,
+“You walk more quietly than any elder of Azure Peak.” A pause. ${
+        has(s, "lin_feng_released") || has(s, "lin_feng_harvested")
+          ? "“Lin Feng wrote to me once more, after Azure Mist. The letter did not say we were meant to meet. I found I had nothing to hate, and did not know what to do with my hands.”"
+          : "“Lin Feng still writes to me. Every letter says we were meant to meet. I have begun to hate that word.”"
+      } She raises the blade. “Tell me if my seventh stance leaves an opening.”`,
     choices: [
       {
         tag: "[Immortal] Correct her wrist and her stance, nothing more",
@@ -538,8 +553,10 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
       getIdleSkillLevel(s.skillXp?.logging ?? 0) >= 2 ||
       getIdleSkillLevel(s.skillXp?.hunting ?? 0) >= 2 ||
       s.day >= 3,
-    text: () =>
-      `A silver-furred spirit fox drops out of the bamboo with a stolen pouch of herbs in its jaws. It tilts its head at you, weighing whether you are worth running from.`,
+    text: (s) =>
+      `A silver-furred spirit fox drops out of the bamboo with a stolen pouch of herbs in its jaws. It tilts its head at you, weighing whether you are worth running from.${
+        hasRecruited(s, "meiying") ? " Behind you, Mei Ying makes a small, offended sound, as if at a distant cousin's manners." : ""
+      }`,
     choices: [
       {
         tag: "[Immortal] Toss it a spirit fruit and follow it home",
@@ -620,10 +637,16 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     category: "sect",
     repeatable: true,
     condition: (s) => s.realmIndex >= 1 || s.day >= 2,
-    text: () =>
+    text: (s) =>
       `Lantern wagons with Jade Metropolis crests stop beneath Cloudpeak Ridge. The caravan master offers surplus stock for a quick escort through the pass.
 
-“They say a gentle young master rebuilt the ruins up there,” he tells your gate disciple. “Polite fellow, I hear. Wouldn't hurt a fly.” The gate disciple says nothing at all.`,
+${
+        dreadOf(s) >= 60
+          ? "“No offence meant to anyone up there,” he tells your gate disciple, very loudly, facing the ridge. “None at all. Lovely mountain.” The gate disciple says nothing at all."
+          : renownOf(s) >= 60
+          ? "“They say the master up there is the most righteous man in the south,” he tells your gate disciple, lowering his voice as if in a temple. “I'd like my respects on record.” The gate disciple, who has seen you smile, says nothing at all."
+          : "“They say a gentle young master rebuilt the ruins up there,” he tells your gate disciple. “Polite fellow, I hear. Wouldn't hurt a fly.” The gate disciple says nothing at all."
+      }`,
     choices: [
       {
         tag: "[Immortal] Grant free road talismans and earn guild goodwill",
@@ -663,10 +686,14 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     category: "sect",
     repeatable: true,
     condition: (s) => s.companions.filter((c) => c.recruited).length >= 1,
-    text: () =>
+    text: (s) =>
       `Two exhausted outer disciples kneel outside your hall with conflicting herb ledgers. One accuses a senior deacon of skimming the morning harvest from the Mystic Herb Terrace.
 
-Neither dares look up. Rumour says the master of Cloudpeak never raises his voice. Rumour also says he never needs to.`,
+${
+        s.companions.filter((c) => c.recruited).length >= 12
+          ? "Neither dares look up. The sect has grown so large that most disciples have never seen its master up close, and these two had hoped to keep it that way."
+          : "Neither dares look up. Rumour says the master of Cloudpeak never raises his voice. Rumour also says he never needs to."
+      }`,
     choices: [
       {
         tag: "[Immortal] Audit the ledger and restore the stolen share",
@@ -706,10 +733,12 @@ Neither dares look up. Rumour says the master of Cloudpeak never raises his voic
     category: "wilds",
     repeatable: true,
     condition: (s) => s.realmIndex >= 2,
-    text: () =>
+    text: (s) =>
       `A streak of violet starlight splits the night above the Scripture Tower and showers the peaks in dense primordial Qi.
 
-Through Fate Sight the falling light is threaded with gold, and every thread bends the same way: toward wherever this era's Sons of Destiny happen to be sleeping. Heaven does not like to waste a miracle on you.`,
+Through Fate Sight the falling light is threaded with gold, and every thread bends the same way: toward wherever this era's Sons of Destiny happen to be sleeping. Heaven does not like to waste a miracle on you.${
+        s.realmIndex >= 8 ? " Lately, though, the threads hesitate as they pass over Cloudpeak, as if they are no longer sure where the centre of the world is." : ""
+      }`,
     choices: [
       {
         tag: "[Meditate] Pull the starlight down into your own dantian",
@@ -749,10 +778,14 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
     category: "companion",
     repeatable: true,
     condition: (s) => hasRecruited(s, "qingxue") && hasRecruited(s, "waner"),
-    text: () =>
+    text: (s) =>
       `On the Inner Court veranda Su Qingxue and Ye Wan'er share a tea table. Frost rimes one half of the pot; crimson fire keeps the other half boiling.
 
-“She cheats at weiqi,” Qingxue says. “She thinks I can't tell,” Wan'er answers, and smiles at Qingxue a beat too long. Then both of them look at you, as if you had started it.`,
+${
+        lovers(s, "qingxue", "waner")
+          ? "“She cheats at weiqi,” Qingxue says, and does not move her hand from under Wan'er's on the table. “Only against you, my saint,” Wan'er answers. Then both of them look at you, as if you had started it, which in a sense you did."
+          : "“She cheats at weiqi,” Qingxue says. “She thinks I can't tell,” Wan'er answers, and smiles at Qingxue a beat too long. Then both of them look at you, as if you had started it."
+      }`,
     choices: [
       {
         tag: "[Sovereign] Sit between them and claim both cups",
@@ -801,7 +834,11 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
       );
       return `${other?.name ?? "One of your companions"} meets you beneath the plum-blossom arch with a jar of spiced peach wine and a carefully casual expression.
 
-“${fav?.name ?? "Your favourite"} has a hairpin now, I hear.” She uncorks the jar. “I don't want a hairpin. I want an evening.”`;
+“${fav?.name ?? "Your favourite"} has a hairpin now, I hear.” She uncorks the jar. ${
+        other && has(s, `ms_${other.id}_4`)
+          ? "“I don't want a hairpin. I want an evening, and you know perfectly well how I mean it.”"
+          : "“I don't want a hairpin. I want an evening.”"
+      }`;
     },
     choices: [
       {
@@ -842,10 +879,18 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
     speakerId: "linyue",
     repeatable: true,
     condition: (s) => hasRecruited(s, "linyue"),
-    text: () =>
+    text: (s) =>
       `A paper-crane talisman taps at your window: “The healing pill is condensing and I can't hold the fire alone. Please hurry!”
 
-In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the tripod. “Brother always said I was too soft for alchemy,” she pants. “Help me prove him wrong.”`,
+In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the tripod. ${
+        has(s, "lin_feng_released")
+          ? "“Brother always said I was too soft for alchemy,” she pants. “He wrote last week to ask whether I still burn everything. Help me write back no.”"
+          : has(s, "lin_feng_harvested")
+          ? "“Brother always said I was too soft for alchemy,” she pants, and for a moment her mouth tightens; her brother has said very little to anyone since Azure Mist. “Help me prove him wrong anyway.”"
+          : has(s, "lin_feng_exploited")
+          ? "“Brother always said I was too soft for alchemy,” she pants. “He writes so proudly now, as if the whole world were his. Help me prove him wrong about me, at least.”"
+          : "“Brother always said I was too soft for alchemy,” she pants. “Help me prove him wrong.”"
+      }`,
     choices: [
       {
         tag: "[Close] Steady her hands from behind and hold the fire with her",
@@ -885,8 +930,12 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
     speakerId: "shenlian",
     repeatable: true,
     condition: (s) => hasRecruited(s, "shenlian"),
-    text: () =>
-      `A single crimson lotus petal rests on your desk, scented with Shen Lian's sandalwood. On the back, in her sharp hand: “The upper spring is empty tonight. Bring the wine. Leave the guards. Leave the saintly face too, my lord; I find it tiresome.”`,
+    text: (s) =>
+      `A single crimson lotus petal rests on your desk, scented with Shen Lian's sandalwood. On the back, in her sharp hand: ${
+        has(s, "ms_shenlian_4")
+          ? "“The upper spring is empty tonight. Bring the wine. Leave the guards. You know the way, my lord, and so, by now, do I.”"
+          : "“The upper spring is empty tonight. Bring the wine. Leave the guards. Leave the saintly face too, my lord; I find it tiresome.”"
+      }`,
     choices: [
       {
         tag: "[Passion] Go, and leave the mask at the door",
@@ -929,10 +978,18 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
     category: "wilds",
     repeatable: true,
     condition: (s) => (s.buildings.scripture_tower ?? 0) >= 1 || s.realmIndex >= 1,
-    text: () =>
+    text: (s) =>
       `Clearing ivy behind the Scripture Tower, disciples uncover a cracked basalt stele from Cloudpeak's founding, ten thousand years old.
 
-It records the first oath of the sect. Where the founder's name should be, the stone is smooth as water. The disciples think it weathered away. You recognise the handwriting of everything that remains. It is yours.`,
+It records the first oath of the sect. Where the founder's name should be, the stone is smooth as water. The disciples think it weathered away. You recognise the handwriting of everything that remains. It is yours.${
+        has(s, "vow_unwritten")
+          ? " It is not the vow you spoke in the ruins this life, but it rhymes with it."
+          : has(s, "vow_devour")
+          ? " The young man who carved it believed in things you have since stopped needing."
+          : has(s, "vow_villain")
+          ? " He wrote it with a straight face. You have since learned to smile while saying such things."
+          : ""
+      }`,
     choices: [
       {
         tag: "[Scholar] Copy the surviving text into the Scripture Tower",
@@ -973,10 +1030,12 @@ It records the first oath of the sect. Where the founder's name should be, the s
     speakerId: "ruoxi",
     repeatable: true,
     condition: (s) => hasRecruited(s, "ruoxi"),
-    text: () =>
+    text: (s) =>
       `After midnight, a heavy glaive whistles in the Celestial Martial Arena. Bai Ruoxi trains alone, sleeves tied back, breath steaming in the cold.
 
-She sees you at the edge of the ring and does not stop. “Frostveil rule,” she calls. “If you step in, you fight.”`,
+She sees you at the edge of the ring and does not stop. ${
+        has(s, "ms_ruoxi_5") ? "“Frostveil rule,” she calls. “If you step in, you fight, Partner. That has not changed. I checked.”" : "“Frostveil rule,” she calls. “If you step in, you fight.”"
+      }`,
     choices: [
       {
         tag: "[Dominant] Disarm her in three moves",
@@ -1016,10 +1075,12 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
     speakerId: "qingcheng",
     repeatable: true,
     condition: (s) => hasRecruited(s, "qingcheng"),
-    text: () =>
+    text: (s) =>
       `Gu Qingcheng sits on the edge of your desk after hours, a gilded abacus in her lap.
 
-“I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read.” She clicks a bead into place. “Guess the margin, Sovereign, and you may name my reward.”`,
+“I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read.” She clicks a bead into place. “Guess the margin, Sovereign, and you may name my reward.”${
+        has(s, "ms_qingcheng_4") ? " A pause. “You always name the same one. I have stopped pretending to be surprised.”" : ""
+      }`,
     choices: [
       {
         tag: "[Intimate] Guess correctly, and name it",
@@ -1058,8 +1119,10 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
     category: "companion",
     repeatable: true,
     condition: (s) => s.companions.filter((c) => c.recruited && c.gender === "female").length >= 3,
-    text: () =>
-      `Your companions have moored a painted boat in the middle of the lotus pond and strung it with red lanterns. Someone has brought wine; someone else has brought a pipa; someone has brought a list of grievances, and is pretending she hasn't.
+    text: (s) =>
+      `Your companions have moored a painted boat in the middle of the lotus pond and strung it with red lanterns. Someone has brought wine; someone else has brought a pipa; someone has brought a list of grievances, and is pretending she hasn't.${
+        s.companions.filter((c) => c.recruited && c.gender === "female").length >= 10 ? " The boat was built for six. It now holds rather more, and lists to one side whenever anyone laughs." : ""
+      }
 
 “Sovereign,” they call across the water. “You're late.”`,
     choices: [
@@ -1106,7 +1169,9 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
       const maiden = s.companions.find((c) => c.staysInDomain && c.recruited);
       return `A gilded palanquin arrives from ${maiden?.name ?? "one of your allied domain rulers"}, bearing tribute chests and a jade voice-slip that plays only against your ear.
 
-“My domain is quiet. The Script has stopped sending heroes to my door since you came.” A pause, and a softer voice. “It is strange how quiet a throne can be.”`;
+“My domain is quiet. The Script has stopped sending heroes to my door since you came.” A pause, and a softer voice. ${
+        maiden && has(s, `wed_${maiden.id}`) ? "“It is strange how quiet a throne can be, when half of it is away.”" : "“It is strange how quiet a throne can be.”"
+      }`;
     },
     choices: [
       {
@@ -1146,10 +1211,12 @@ She sees you at the edge of the ring and does not stop. “Frostveil rule,” sh
     category: "wilds",
     repeatable: true,
     condition: (s) => s.realmIndex >= 1,
-    text: () =>
+    text: (s) =>
       `Watchtower bells ring at dusk. A pack of Iron-Back Spirit Wolves is pressing against the outer palisade, fleeing a tremor deep in the mountains.
 
-It is the third beast tide this season, and each one has arrived on the night you sat down to break through. Through Fate Sight, the alpha's thread is black. It was sent.`,
+It is the third beast tide this season, and each one has arrived on the night you sat down to break through.${
+        has(s, "breakthrough_failed") ? " One of them cost you a breakthrough, and you have not forgotten whose idea that was." : ""
+      } Through Fate Sight, the alpha's thread is black. It was sent.`,
     choices: [
       {
         tag: "[Vanguard] Lead your party out, cull the alpha and spare the pack",
@@ -1189,10 +1256,16 @@ It is the third beast tide this season, and each one has arrived on the night yo
     category: "sect",
     repeatable: true,
     condition: (s) => s.realmIndex >= 3,
-    text: () =>
+    text: (s) =>
       `Young sword prodigies from three Righteous Alliance sects arrive at the Grand Mountain Gate, “to witness Cloudpeak's revival.” Their leader wears a jade pendant engraved with a hero's name and the expression of a man who has rehearsed a speech.
 
-You have read this scene before, in the Script. In it, a visiting prodigy humiliates the villain's sect. The prodigy is looking at you right now.`,
+You have read this scene before, in the Script. In it, a visiting prodigy humiliates the villain's sect. ${
+        dreadOf(s) >= 60
+          ? "The prodigy is looking at you right now, and the hand on his sword, you notice, is shaking."
+          : renownOf(s) >= 60
+          ? "The prodigy looks at you, then at the crowd of admirers on your stair, and visibly begins to edit his speech."
+          : "The prodigy is looking at you right now."
+      }`,
     choices: [
       {
         tag: "[Immortal] Answer with a single sword-intent that teaches rather than wounds",
@@ -1322,10 +1395,12 @@ Your Shadow Intelligence Hall scout lays out the reports in a neat row. “My lo
     category: "rival",
     repeatable: true,
     condition: (s) => Object.keys(s.realmStatus ?? {}).length >= 1,
-    text: () =>
+    text: (s) =>
       `Days after the campaign, a filament of loose gold drifts across Cloudpeak Ridge like gossamer. It is a scrap of borrowed luck that snapped free when a Son of Destiny fell short of his Script.
 
-It is warm to the touch, and it hums with stories that will now never happen.`,
+It is warm to the touch, and it hums with stories that will now never happen.${
+        s.storyFlags.filter((f) => f.endsWith("_harvested")).length >= 3 ? " You have held enough of these by now to tell one hero's luck from another's by its taste." : ""
+      }`,
     choices: [
       {
         tag: "[Release] Let it go back into the world for whoever needs it",

@@ -18,7 +18,7 @@ const CHOICE = ["flag", "notFlag"];
 const STATS = ["affection", "trust", "awe", "minAffection", "minCorruption"];
 
 const us = await units();
-const dispFn0 = DISPATCH_TEMPLATES.filter((d: any) => typeof d.text === "function" && /storyFlags|flags/.test(String(d.text))).length;
+const dispFn0 = DISPATCH_TEMPLATES.filter((d: any) => typeof d.text === "function" && /storyFlags|flags|has\(s|renownOf|dreadOf|lovers\(|realmIndex|storyChapterIndex|hasRecruited|companions\.filter/.test(String(d.text))).length;
 const roster = createFullCompanionRoster() as any[];
 const ids = roster.map((c) => c.id);
 
@@ -150,7 +150,7 @@ console.log(`  typical playthrough: ${scenes} scenes; ${pct(react, scenes)} reac
 // ── 5. Content per system ─────────────────────────────────────────────────────────────────────
 console.log("\n5. Content per system");
 const count = (src: string) => us.filter((u) => u.src === src).length;
-const dispFn = DISPATCH_TEMPLATES.filter((d: any) => typeof d.text === "function" && /storyFlags|flags/.test(String(d.text))).length;
+const dispFn = DISPATCH_TEMPLATES.filter((d: any) => typeof d.text === "function" && /storyFlags|flags|has\(s|renownOf|dreadOf|lovers\(|realmIndex|storyChapterIndex|hasRecruited|companions\.filter/.test(String(d.text))).length;
 const growth = DOMAIN_COURTS.reduce((n, c: any) => n + (c.growthGreetings?.length ?? 0), 0);
 const rows: [string, string, string][] = [
   ["Main talks", `${count("talk")}`, "one per companion per 12 h (SOCIAL_PACING.conversationEveryMs), ~10 per companion"],

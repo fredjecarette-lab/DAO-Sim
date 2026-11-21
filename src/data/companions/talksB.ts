@@ -1084,7 +1084,7 @@ const baizhan: CompanionTalk[] = [
         "Wanted to say yes. Didn't. Ke deserves me reading it with my own eyes.", { trust: 3, affection: 2 }),
       o("intimate", "Ask what the first line says", "What does the first line say?",
         "\"'Big brother, the food's late again.'\" *He almost smiles.* \"Every letter started like that. Food late. Food short. Food gone.\" *The smile goes.* \"Last one, I never knew if it was the same.\"",
-        "Said it aloud. Haven't said Ke's words aloud in eight years.", { affection: 3, trust: 2 }),
+        "Said it aloud. Haven't said Ke's words aloud in ten years.", { affection: 3, trust: 2 }),
       o("villain", "Ask who commanded the Iron Gate", "Who commanded at the Iron Gate when your brother was there?",
         "*His eyes go hard and far away.* \"Northern Iron Legion. Marshal named Yan.\" *He says it like a man naming a disease.* \"Never met him. Someday.\"",
         "Captain asked the question I keep in my spear hand. Didn't flinch from it.", { awe: 2, corruption: 1 })

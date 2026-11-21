@@ -3237,9 +3237,8 @@ export default function App() {
         ch.setFlag && !prev.storyFlags.includes(ch.setFlag)
           ? [...prev.storyFlags, ch.setFlag]
           : prev.storyFlags;
-      const nextSeen = prev.seenDispatchIds.includes(dispatch.defId)
-        ? prev.seenDispatchIds
-        : [...prev.seenDispatchIds, dispatch.defId];
+      // Most recent last, so repeats can avoid what you just read.
+      const nextSeen = [...prev.seenDispatchIds.filter((id) => id !== dispatch.defId), dispatch.defId];
 
       queueRewardBurst("stones", ch.stones, 0);
       queueRewardBurst("qi", ch.qi, 100);

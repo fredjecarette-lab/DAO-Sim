@@ -18,6 +18,13 @@ lingerie portraits must go in **one specific place**.
   zhaolinyu liuqing fengzhi yaoling xiuyin xuanji qinshuang yingxue lengshuang duguxue yanming fengling
   meiying shuyao yemo shenyi qingmo huaqing xinglan chiyue`.
 
+- Each must be a **new** picture. Her existing lingerie portrait (`<id>_lingerie_alt4.webp`, pose 4) is
+  already in the rotation; a copy of it under another name is refused by `npm test`.
+- Keep files small: WebP, at most 1200 px tall (about 150–300 KB). Large JPGs can exceed AI Studio's snapshot
+  limit; `npm run optimize-images` converts and shrinks anything in `src/assets/images/`.
+- The images must reach the GitHub repo (in `src/assets/images/`) for the game to use them; files that exist
+  only in an AI Studio workspace are not part of the game.
+
 ### 2. Register them in `COMPANION_LINGERIE` (and nowhere else)
 Open `src/data/companionIllustrations.ts` and add her entry to `COMPANION_LINGERIE`:
 

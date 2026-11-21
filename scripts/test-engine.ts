@@ -26,7 +26,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { nextAuthoredTalk } from "../src/data/guidedDialogue";
+import { flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
@@ -446,6 +446,26 @@ async function costarTests() {
       const waiting = (COMPANION_TALKS[self.id] ?? []).filter((t) => !done.has(t.id) && !t.unlock.pastLife && !t.unlock.pastFlag && !t.unlock.flag && !t.unlock.alignment && !t.unlock.notFlag);
       if (waiting.length) assert.ok(nextAuthoredTalk(comp, s, done), `${self.id}: waiting talks never open once everyone joins`);
     }
+  });
+  test("a locked option that remembers a road not taken is hidden; one that can still open stays", () => {
+    // Lin Yue's thread: a talk option sets a flag; a later option calls back to it.
+    let setter: { cid: string; talk: string; flag: string } | null = null;
+    for (const [cid, talks] of Object.entries(COMPANION_TALKS))
+      for (const t of talks) for (const st of t.stages) for (const o of st.options) if (!setter && o.setFlag && !t.unlock.pastLife) setter = { cid, talk: t.id, flag: o.setFlag };
+    assert.ok(setter, "no talk sets a flag");
+    const s0 = fresh();
+    assert.equal(flagClosed(setter!.flag, s0), false, "a flag whose talk hasn't played is still open");
+    const done: GameState = { ...s0, companionStoryProgress: { [setter!.cid]: { lastCompletedEpisodeDay: 1, completedEpisodes: [setter!.talk] } } };
+    assert.equal(flagClosed(setter!.flag, done), true, "a flag whose talk ended without it is closed");
+    const chosen: GameState = { ...done, storyFlags: [setter!.flag] };
+    assert.equal(flagClosed(setter!.flag, chosen), false, "a flag that was set is not closed");
+    const opts = [{ label: "plain" }, { label: "callback", req: { flag: setter!.flag } }, { label: "stat", req: { affection: 99 } }];
+    assert.deepEqual(openOptions(opts, "x", 0, done).map((o) => o.label), ["plain", "stat"]);
+    assert.deepEqual(openOptions(opts, "x", 0, chosen).map((o) => o.label), ["plain", "callback", "stat"]);
+    // A main-story choice is closed once its beat is behind you.
+    const late: GameState = { ...s0, storyChapterIndex: 3, storyBeatIndex: 0 };
+    assert.equal(flagClosed("lin_feng_harvested", late), true);
+    assert.equal(flagClosed("lin_feng_harvested", s0), false);
   });
   test("every companion note can be checked for who it names", () => {
     for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);

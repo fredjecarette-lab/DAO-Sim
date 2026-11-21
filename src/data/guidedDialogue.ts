@@ -15,7 +15,7 @@ import { nextTalkIn, talkedRecently } from "../game/socialClock";
 import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionMoment, CompanionTalk } from "../types/companionStory";
-import { MAIN_STORY_FLAG_META } from "./mainStory";
+import { MAIN_STORY_CHAPTERS, MAIN_STORY_FLAG_META } from "./mainStory";
 import { REALM_NAMES_SHORT } from "./cultivation/names";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
@@ -2793,8 +2793,65 @@ export function getDynamicConversationBeat(
     beatNumber: idx + 1,
     totalBeats: total,
     episodeConcluded: false,
-    options: stage.options,
+    options: openOptions(stage.options, activeEpisode.id, idx, state),
   };
+}
+
+// ----------------------------------------------------------------------------- roads not taken
+// A locked option that can still open (a stat, a realm, renown, a story still to come) is shown with
+// its reason, so the player knows the scene will answer them later. One that remembers a choice the
+// player made the other way can never open, so it is hidden: the scene remembers what you did, and
+// does not keep showing you what you didn't (Session 6).
+
+let flagSetters: Map<string, { talk: string; stage: number }[]> | null = null;
+let mainFlagAt: Map<string, number> | null = null;
+function setterIndex() {
+  if (!flagSetters) {
+    flagSetters = new Map();
+    for (const talks of Object.values(COMPANION_TALKS))
+      for (const t of talks)
+        t.stages.forEach((st, i) =>
+          st.options.forEach((o) => {
+            if (o.setFlag) flagSetters!.set(o.setFlag, [...(flagSetters!.get(o.setFlag) ?? []), { talk: t.id, stage: i }]);
+          })
+        );
+    // Talks load in the background; don't cache an empty index.
+    if (flagSetters.size === 0) {
+      flagSetters = null;
+      return new Map<string, { talk: string; stage: number }[]>();
+    }
+  }
+  return flagSetters;
+}
+function mainFlagIndex() {
+  if (!mainFlagAt) {
+    mainFlagAt = new Map();
+    MAIN_STORY_CHAPTERS.forEach((ch, ci) =>
+      ch.beats.forEach((b, bi) => b.choices?.forEach((c) => c.setFlag && mainFlagAt!.set(c.setFlag, ci * 1000 + bi)))
+    );
+  }
+  return mainFlagAt;
+}
+
+/** True when a flag is unset and can no longer be set: its choice has been made the other way. */
+export function flagClosed(flag: string, state: GameState, here?: { talk: string; stage: number }): boolean {
+  if (state.storyFlags.includes(flag)) return false;
+  const beat = mainFlagIndex().get(flag);
+  if (beat !== undefined) return state.storyChapterIndex * 1000 + state.storyBeatIndex > beat;
+  const done = new Set(Object.values(state.companionStoryProgress ?? {}).flatMap((p) => p.completedEpisodes ?? []));
+  return (setterIndex().get(flag) ?? []).some((w) => done.has(w.talk) || (here && w.talk === here.talk && w.stage < here.stage));
+}
+
+/** A stage's options without the roads not taken (never empties a stage). */
+export function openOptions<T extends { req?: DialogueRequirement }>(options: T[], talkId: string, stage: number, state: GameState): T[] {
+  const open = options.filter((o) => {
+    const r = o.req;
+    if (!r) return true;
+    if (r.notFlag && state.storyFlags.includes(r.notFlag)) return false;
+    if (r.flag && flagClosed(r.flag, state, { talk: talkId, stage })) return false;
+    return true;
+  });
+  return open.length ? open : options;
 }
 
 function restBeat(companion: Companion, text: string, nextGoalHint: string): DynamicConversationBeat {

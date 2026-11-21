@@ -1179,7 +1179,7 @@ const TALKS_B: Record<string, CompanionTalk[]> = {
       st(
         "*She sheathes her sabre.* “Next time you go to the wheel, I'm coming. Not charging it. Beside you.” *Short:* “That's a challenge.”",
         o("noble", "Accept the challenge", "Challenge accepted.", "*She grins, fierce and wet.* “That's forty-three, then.”", "Forty-three. The one that matters.", { affection: 4, trust: 3 }),
-        o("intimate", "Kiss her mid-sentence", "*You kiss her before she can finish shouting.*", "*Total silence. Lightning fizzles harmlessly off her sabre.* “...That doesn't count,” she whispers. “Again.”", "Doesn't count. Again. Again.", { affection: 4 })
+        o("intimate", "Lean in mid-sentence", "*You lean in before she can finish shouting, and stop a breath from her mouth.*", "*Total silence. Lightning fizzles harmlessly off her sabre.* “...You did that last life,” she whispers. “I remember. You didn't stop.” *She plants a fist on your chest, scarlet, and doesn't push.* “This life you have to earn it. Pin me first. Then it counts.”", "Almost. He almost. This life I'm winning that one too.", { affection: 4 })
       )
     ),
   ],
@@ -1314,7 +1314,7 @@ const TALKS_B: Record<string, CompanionTalk[]> = {
       st(
         "*She pulls off the second gauntlet too, and holds out both bare hands.* “In Frostveil this is a marriage vow. We are asking you to take it. Or refuse it. We will not ask twice.”",
         o("noble", "Take both hands", "*You take both her hands.*", "*She closes her eyes.* “Sworn.” *And then, at last, plainly:* “I am not cold.”", "Sworn. Twice. Two lives. Warm.", { affection: 4, trust: 3 }),
-        o("intimate", "Take them, and kiss each palm", "*You take them, and kiss each palm in turn.*", "*Her breath catches.* “That is...” *She does not finish. She kisses you instead, and the ice on the throne room windows weeps.*", "The windows are melting. Let them.", { affection: 4, awe: 1 })
+        o("intimate", "Take them, and kiss each palm", "*You take them, and kiss each palm in turn.*", "*Her breath catches.* “That is...” *She does not finish. She leans in until her brow rests against yours, and the ice on the throne room windows begins to weep.* “Last time, I kissed you here,” she says, very low. “I remember the taste of it.” *She does not close the distance.* “This time I will choose the hour. That is all.”", "The windows are melting. Let them. The rest, when I command it.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1365,7 +1365,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She draws the broken sword and lays it across your knees.* “Sworn to the edge. Say it back.”",
         o("noble", "Swear it back", "Sworn to the edge. Yours and mine.", "*She grins, fierce and wet-eyed.* “Good.” *She slams the sword back into its sheath.* “Now spar with me before I do something soft.”", "Said it back. Sworn. Now hit something.", { affection: 4, trust: 3 }),
-        o("intimate", "Pin her to the wall instead", "*You stand, take her by the waist and pin her to the Arena wall.*", "*She laughs against your mouth.* “Better guard,” she breathes. “Eight. Again.”", "Eight. Again. Rematch of a very different kind.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Pin her to the wall instead", "*You stand, take her by the waist and pin her to the Arena wall.*", "*She laughs, an inch from your mouth, and stops you there with one hand flat on your chest.* “Better guard,” she breathes. “Eight.” *She doesn't push you away. She doesn't let you closer either.* “I remember where this went last time. All night. The morning after.” *Her grin goes crooked.* “This life I haven't won it yet. I don't take what I haven't won.”", "Remembered the night. Didn't take it. I'll win it in this life, fair, and then it's mine twice.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1410,7 +1410,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She sets the poker down.* “Next time you go, Sovereign, you take a coal. A banked one. And you bring it back lit.”",
         o("noble", "Promise to bring it back", "I'll bring it back lit. Every time.", "*She wraps a coal in fireproof cloth and presses it into your hand.* “Good. Smith's contract.”", "Smith's contract. He'll honour it. He honours everything.", { affection: 4, trust: 3 }),
-        o("intimate", "Say she's all the fire I need", "You're all the fire I need.", "*She groans.* “Worse line.” *She drags you up by the collar.* “Come on. Let's see how warm this forge gets.”", "Banked coals. Not banked tonight.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Say she's all the fire I need", "You're all the fire I need.", "*She groans.* “Worse line.” *She drags you up by the collar, close enough to share the heat off the coals, and then stops, laughing at herself.* “Last time that line got you a whole night by this forge. I remember every coal of it.” *She plants a sooty kiss on your forehead and turns you towards the door.* “This time you earn the fire, Xuanye. Go on. Before I forget I said that.”", "Banked coals. Banked one more night. Not for long.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -1494,7 +1494,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She hands you a letter in her own blunt hand.* “Before you went, you said: ‘Besiege me when I'm back. I'll surrender this time.’ ” *Eyebrow raised.* “Well? I've drums. Want to surrender?”",
-        o("intimate", "Surrender", "I surrender, War-Queen.", "*She hauls you onto the tiger-pelt by your collar, laughing.* “Thirteen banners and you're the only one who ever surrendered on purpose.”", "Surrendered. On purpose. Best victory I've ever had.", { affection: 4, awe: 1 }, { isFadeToBlack: true }),
+        o("intimate", "Surrender", "I surrender, War-Queen.", "*She hauls you onto the tiger-pelt by your collar, laughing, and then stops there, one knee on the fur and her fist in your collar, looking down at you.* “Thirteen banners and you're the only one who ever surrendered on purpose.” *Rougher:* “Last life you surrendered on this pelt and we didn't let you up till dawn. We remember.” *She lets go of your collar, very deliberately.* “This life we take the prize after the siege, not before. Up, pretty one. We'll set the drums.”", "Surrendered. On purpose. I sent him away. Worst strategy I ever had. I'm sticking to it.", { affection: 4, awe: 1 }),
         o("noble", "Say I'll surrender only after she's wed", "I'll surrender at the wedding. Not before.", "*She barks a laugh.* “Then I'll set the drums for a wedding!”", "Wedding. With drums. With thirteen banners. I'll make the whole Wastes shake.", { affection: 3, trust: 3 })
       ),
       st(
@@ -1612,7 +1612,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*She looks up.* “If you go again, this one comes. Not waiting. Walking.”",
         o("noble", "Promise she'll walk beside me", "You'll walk beside me. No more waiting at doors.", "*She bows, perfectly, archaically.* “Then this one is wed twice.”", "Twice wed. Once chosen. Always him.", { affection: 4, trust: 3 }),
-        o("intimate", "Ask her to stay till dawn tonight", "Stay tonight. Until dawn. And after.", "*She lets the lanterns go out, one by one.* “...And after,” she whispers.", "Warmth borrowed. Not returned.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask her to stay till dawn tonight", "Stay tonight. Until dawn. And after.", "*She lets the lanterns go out, one by one, until a single flame burns between you.* “...And after,” she whispers. *Then, with archaic precision, she steps back out of your arms.* “Last time, this one stayed until dawn, and after. She remembers the morning.” *A tiny breath of laughter.* “In this life she has not yet been courted. A bride may be improper once. Not before the courting.”", "Remembered the dawn. Did not take it. This one will be courted first. Then, after.", { affection: 4, awe: 1 })
       )
     ),
   ],

@@ -570,7 +570,7 @@ export const LIVING: LivingTogetherPack[] = [
         "*Tie Shan has set up the Arena exactly the way he wants it: you and him, back to back, against thirty outer disciples with practice poles.* “Like the gate, Sect Master. Left's mine. Right's yours.” *He is smiling, which is rare enough that the disciples look nervous.* “Nobody gets between us. That's the whole lesson.”",
         o("noble", "Hold your side, and cover his when he's swarmed", "Hold the right, and step across when they swarm his left.",
           "*Thirty poles break on one shield and one sleeve.* *When it's over he looks at the heap of groaning disciples, then at you, and his shoulders shake with silent laughter.* “Good wall.” *He knocks twice on your back.*",
-          "Covered my side without being asked. Twenty years since anybody did. Doing this again tomorrow.", { affection: 3, trust: 1 }),
+          "Covered my side without being asked. Ten years since anybody did. Doing this again tomorrow.", { affection: 3, trust: 1 }),
         o("charm", "Bet him a pot of stew on who drops more", "A pot of stew says I drop more of them than you do.",
           "“Done.” *He drops fifteen. You drop fifteen, and one pole by accident.* *He weighs this gravely.* “Sixteen. You cook.” *He looks forward to it visibly for the rest of the day.*",
           "Lost the bet. Means the Sect Master cooks. Means I eat. Can't lose.", { affection: 3 }),
@@ -642,11 +642,11 @@ export const LIVING: LivingTogetherPack[] = [
     firstOath: {
       title: "Shield Off His Back",
       scene:
-        "*Late, by the barracks fire, Tie Shan unslings his great shield, which you have never once seen off his back, and leans it against the wall behind him, out of reach.* *He sets a jar of plain Redcinder wine and two chipped bowls between you.* “Legion rule. Shield stays on unless you're drinking with a man you'd let watch your back.” *He pours, deadpan.* “Twenty years I drank with it on, Sect Master.”",
+        "*Late, by the barracks fire, Tie Shan unslings his great shield, which you have never once seen off his back, and leans it against the wall behind him, out of reach.* *He sets a jar of plain Redcinder wine and two chipped bowls between you.* “Legion rule. Shield stays on unless you're drinking with a man you'd let watch your back.” *He pours, deadpan.* “Ten years I drank with it on, Sect Master.”",
       options: [
         o("noble", "Drink, and keep an eye on the door for him", "Drink. I'll watch the door.",
           "*He looks at you, then at the door, then laughs once, a short bark.* “Nobody's coming through that door but the cook.” *He drinks anyway, slow, his shoulders easing a fraction at a time, and refills your bowl before it's empty.* “Good watch, Sect Master.”",
-          "Twenty years with my back to a wall. Tonight my back was to a friend. Strange. Good.", { affection: 4, trust: 3 }),
+          "Ten years with my back to a wall. Tonight my back was to a friend. Strange. Good.", { affection: 4, trust: 3 }),
         o("charm", "Ask what the legion used to drink to", "What did the legion drink to?",
           "“Stew. Not dying. Mostly the cook.” *He lifts his bowl.* “To the cook, then.” *You drink to the cook, and he looks more content than you have ever seen him.*",
           "Drank to the cook. Old toast. Felt new.", { affection: 4, trust: 2 }),
@@ -767,8 +767,8 @@ export const LIVING: LivingTogetherPack[] = [
           "*She laughs from the belly, the sound rolling away across the glass.* “Lost count at three! A sovereign!” *She starts again, slower, then gives up and simply lies there grinning at the sky.* “Doesn't matter. Plenty to go round.”",
           "He lost count on purpose so I'd laugh. I did. Plenty to go round. I mean it now.", { affection: 2 }),
         o("intimate", "Say the brightest one should be named for her", "The brightest one up there ought to be named after a war-queen.",
-          "*She snorts.* “Flatterer.” *Then she rolls onto her side and props herself on your chest, blotting out half the sky.* “Fine. Name it. But first you'll pay tribute for it.” *The kiss tastes of camp wine and cold air.*",
-          "He wants to name a star after me. I took the tribute up front. I always do.", { affection: 2 })
+          "*She snorts.* “Flatterer.” *Then she rolls onto her side and props herself on your chest, blotting out half the sky.* “Fine. Name it. But first you'll pay tribute for it.” *She takes it from the back of your hand, a hard soldier's kiss on the knuckles, and settles against your shoulder as if she has won a province.*",
+          "He wants to name a star after me. I took the tribute up front. His hand. I'll collect the rest later.", { affection: 2 })
       ),
       h(
         "market",

@@ -965,7 +965,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“There's a sealed chamber in the star-tomb. Qin Haoran's name carved on the door. I buried it deeper. Thought you'd want to dig it up. With me.”",
+      text: "“Still thinking about that sealed chamber. Qin Haoran's name on the door. I buried it for seven years and you smelled it in one breath. Next door you open, I'm coming.”",
       thought: "Something in that tomb said the boy would get me killed. Something in me says Big Cat won't.",
       minChapter: 6,
       maxChapter: 6,
@@ -977,7 +977,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“My brother's bones are still in that tomb. I don't care what's right. I care who keeps faith. You do. Come keep me warm till dawn, Big Cat. Bring nothing.”",
+      text: "“I sealed a door on my brother once. I don't care what's right. I care who keeps faith. You do. Come keep me warm till dawn, Big Cat. Bring nothing.”",
       thought: "Brought him something I killed every week. Tonight I'm bringing myself.",
     },
   ],
@@ -1011,7 +1011,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Bai Zhan's brother. Bai Ke. His name is at the bottom of my ration list at the Iron Gate. I signed it. Brother... how do I tell him?”",
+      text: "“Bai Ke. Bai Zhan's brother. Bottom of my ration list at the Iron Gate. I signed it. Every time I see a gilded spear I remember the signature. Brother... how does a man carry a name like that?”",
       thought: "Put the sick at the bottom. Every morning for nineteen days. I remember every name.",
     },
     {
@@ -1077,7 +1077,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Tie Shan's shield. Attempt forty-two. Failed. He made stew. Good stew. By the Tomb, I'll break it eventually.”",
+      text: "“Tie Shan's shield. Attempt forty-one. Failed. He made stew. Good stew. By the Tomb, I'll break it eventually.”",
       thought: "If I ever do break it, I'll make him the stew. Then break it again.",
     },
     {
@@ -1087,7 +1087,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Ashfall Pass. I'm written to kneel there. I don't kneel. I want you at my back when I prove it.”",
+      text: "“Ashfall Pass. I'm written to kneel there. I don't kneel. Whenever Heaven stages that page, now or again, I want you at my back.”",
       thought: "A hundred children for one blade-bride. Whetted for a war-god. I'll cut the page in half.",
       minChapter: 7,
     },
@@ -1131,7 +1131,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The halberd dream again. Every fold perfect, every fold my death. Xuanye... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
+      text: "“The halberd dream again. Every fold perfect, every fold my death, even now it's out of the fire. Xuanye... I'm scared.” *She has never used your name before.* “Come quench it out of me.”",
       thought: "'Then let's give it a flaw.' Nobody else ever said that. I'd give him anything for that sentence.",
       minChapter: 7,
     },
@@ -1178,7 +1178,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "*Two knocks on your shoulder.* “Little brother. Heaven needs me to die at Ashfall. You need me to cook. I picked cooking.”",
+      text: "*Two knocks on your shoulder.* “Little brother. Heaven wrote me dead at Ashfall. You wrote me a kitchen. I picked cooking.”",
       thought: "Then who holds the wall? We do. Both of us.",
     },
   ],
@@ -1212,7 +1212,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“Arm-wrestle for the wine tonight. I'll cheat. You'll let me. Then the tent flaps close, and I collect my war tribute.”",
+      text: "“Arm-wrestle for the wine tonight. I'll cheat. You'll let me. Then I collect my war tribute. Some of it. The rest when the siege is over.”",
       thought: "Patience is just a siege with better manners. I've been besieging him for weeks.",
     },
     {

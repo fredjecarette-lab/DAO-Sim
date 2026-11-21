@@ -85,7 +85,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("charm", "Your tail's very warm today.", `Your tail's very warm today. Should I have more merchants smile at me?`, `*The tail goes rigid.* “That is not my tail. That is a belt.” *A pause; it slowly, defiantly, tightens.* “...If anyone else smiles at you, the belt gets longer.”`, `He likes it. He likes being claimed. Dangerous knowledge for a fox to have.`, { affection: 3 }),
       o("villain", "Offer to hold her earrings while she counts.", `Go on, then. I'll hold your earrings while you count her teeth.`, `*She blinks, wrong-footed, then laughs.* “You're supposed to talk me out of it.” *She unwinds her tail, petulant and delighted.* “Now it's no fun at all. You've spoiled a perfectly good murder.”`, `He called my bluff in the most loving way possible. I hate him. I'm keeping him.`, { affection: 2, awe: 1 }),
     ),
-    m(
+    { minMilestones: 4, ...m(
       "meiying_m08",
       60,
       "The Face Beneath",
@@ -93,7 +93,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       o("noble", "Describe her exactly as she is.", `Your left brow sits a little higher than the right. You frown just before you laugh. And your eyes go plain amber when you're tired, like now.`, `*She listens without breathing.* *When you finish she touches her left brow in the mirror, very lightly.* “Higher,” she says. “I never noticed.” *Her voice wobbles.* “I'll keep it that way.”`, `He knows my face better than I do. He's been looking at the real one all along.`, { affection: 2, trust: 2 }),
       o("charm", "It's the face I look for in every crowd.", `It's the face I look for every time you fill a room with copies of yourself.`, `*She turns around at last, unpainted, flushed to the ears.* “That's a terrible line.” *She rests her forehead against your chest.* “Say it again. Slower.”`, `Every crowd. He looks for this one. Not the glamour. This.`, { affection: 3, trust: 1 }),
       o("intimate", "Turn her around and kiss her real face.", `Turn around. I'll show you, and then you'll remember.`, `*She turns, unguarded, and you kiss her the way you would the real thing, because it is.* *Afterwards she touches her own mouth as if checking it's there.* “...Yes,” she whispers. “I think I'll remember now.”`, `My own face. He kissed it like it was the prize.`, { affection: 3, trust: 1 }),
-    ),
+    ) },
     m(
       "meiying_m09",
       60,

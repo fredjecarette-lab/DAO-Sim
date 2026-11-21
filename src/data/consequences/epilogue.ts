@@ -103,6 +103,54 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Qin Haoran spent his ordinary life as a border guard in Frostveil, where the ice is thick and nobody expects him to be destined. He is content, by all accounts, and never goes near frozen water.",
     qin_haoran_exploited:
       "Qin Haoran honoured his life-debt to the end of his days, carrying his still-burning destiny wherever you pointed it. Frostveil still weeps over the tale of your grace on the lake, and you have never corrected it.",
+    qinshuang_life_shared_arena:
+      "The dawn rota Qin Shuang drew up with Bai Ruoxi still hangs in the Celestial Martial Arena, much amended and twice set on fire. Every third dawn the whole sect comes to watch, and nobody has ever agreed on the score.",
+    qinshuang_life_my_arena:
+      "Dawn in the Celestial Martial Arena stayed Qin Shuang's to the end, by decree. Bai Ruoxi took the dusk and swore it had the better light, and the two of them met in the middle every evening to argue about it.",
+    qinshuang_life_cousin_taken:
+      "Qin Lan grew up at Cloudpeak, the whetstone Qin Shuang stole from her own clan's yard. When the Qin elders finally came to ask for her back, she beat their best blade in three moves and sent them home with skewers.",
+    qinshuang_life_clan_cut:
+      "Qin Shuang went back to the Qin sabre hall every winter to check, as she had promised, and every winter put its golden boys on their backs in the snow. Within ten years the clan had stopped using the word whetstone, and Qin Lan ran its yard.",
+    yingxue_life_bed:
+      "Ying Xue slept in the middle of the Sovereign's bed for the rest of her long life, where it was warmest, with her knife under the frame and her hand nowhere near it.",
+    yingxue_life_door:
+      "The Hound of Cloudpeak slept across the Sovereign's threshold every night for as long as she lived. Three assassins tried that door over the years, and none of them reached the latch.",
+    yingxue_life_knives_pact:
+      "The Two Knives of the Pavilion became a Cloudpeak legend that frightened envoys for a century. Zhao Linyu eventually stopped billing them for the brazier, but never stopped asking for receipts.",
+    yingxue_life_linyu_truce:
+      "Zhao Linyu kept the first thing Ying Xue ever killed for her on a silver plate in her counting room until it had to be buried. Her caravans crossed the north for decades with the best guide in Frostveil, and never once with a map to a bear den.",
+    yingxue_life_band_left:
+      "Ma Shen found the back tunnel on the third day, as Ying Xue had told him seven years before, and led the band out alive. Every winter since, a ranger's bone token has turned up on Ying Lu's grave, and she has never asked who brings it.",
+    yingxue_life_leash_kept:
+      "Ying Xue asked before every bite for the rest of her days, unless the knife was already moving. The ministers of the Upper Realm learned that a quiet hound was the frightening kind.",
+    yingxue_life_leash_loose:
+      "Ying Xue bit whatever she smelled, and the Sovereign cleaned up after her, for centuries. Every corridor in the Upper Citadel learned her scent, and very few ministers ever lied in them again.",
+    yanfeiyan_ministers_spared:
+      "The three ministers who sold the Iron Legion's grain died old in their beds, never knowing how close three wooden tablets had come to their doors. Yan Feiyan never spoke their names again, and slept better for it.",
+    yanfeiyan_life_drilled:
+      "The Blood Banner drilled between wars for as long as there were wars to drill for, and its granary was never once allowed below full. When the last Correction came for Cloudpeak, it found the Banner already on the line, and fed.",
+    yanfeiyan_life_leave_taken:
+      "Yan Feiyan took one day of leave a month for the rest of his life, under protest. He spent most of them fishing, badly, and filed a report on every one.",
+    yanfeiyan_life_grain_city_broken:
+      "The capital's northern grain city was broken open twice in one marshal's lifetime. The second time, the prefectures it fed carved the bandit general's name over their granary doors, beside the Sovereign's.",
+    yanfeiyan_life_grain_bought:
+      "The northern prefectures ate that winter on grain bought at the hoarders' own price, and not one village starved. Yan Feiyan kept the receipt folded in his coat beside the old ration list, and called it the better document.",
+    yanfeiyan_life_abyss_recruits:
+      "The grey regiment the Cardinal left starving behind his palace became the Blood Banner's Grey Company. They still eat slowly, as if the bowl might not be refilled, and their marshal still eats last.",
+    yanfeiyan_life_no_lists:
+      "No order with a list of the dead on it ever reached Yan Feiyan's desk again. When asked how the Blood Banner held so many passes without one, he said only: 'Another plan. Every time.'",
+    lengshuang_bowed:
+      "Frostveil's annals record exactly one man who knelt to the Snow Queen at his first audience without being told to, and smiled while he did it. She had the page bound in white silk.",
+    lengshuang_life_cousin_pardoned:
+      "Leng Rui farmed his father's northern valley until his hair was white, and every autumn sent the Queen the first sack of its grain. She never thanked him in words. She sent back a pair of small red boots for each of his children.",
+    lengshuang_life_cousin_exiled:
+      "Leng Rui made a farm of his own beyond the southern passes and never came north again. Once a year an unsigned purse of silver reaches him there, and he has never asked whose it is.",
+    lengshuang_life_fengling_frozen:
+      "Feng Ling came to the Frozen Citadel every winter after that to ask properly, and was left waiting in the snow a little longer each year. She brought warmer furs each time. Neither queen ever admitted that the waiting was the visit.",
+    lengshuang_life_yin_judged:
+      "Cardinal Yin was judged in the Frozen Citadel in daylight, with every letter read aloud before the court. Frostveil's law has had a new first article ever since: no one in the kingdom may be promised to a prophecy.",
+    lengshuang_life_yin_frozen:
+      "In a cell beneath the Frozen Citadel sits a statue of ice that was once Cardinal Yin, still faintly surprised. Leng Shuang never visits it, and has never let it thaw.",
 
     // ── Chapter VII · Ash and Iron ────────────────────────────────────────────
     dugu_xue_tempered:
@@ -118,6 +166,10 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Duan Lie lived out a mortal life in the Ashen Wastes, a quiet man who sometimes woke shouting orders to armies that were not there. Feng Ling paid him a soldier's pension, which from her is very nearly pity.",
     duan_lie_exploited:
       "Duan Lie led Cloudpeak's legions against the sky that had used him, and won every battle you chose for him. Historians call him the greatest general of the age; none of them asks who drew his maps.",
+    fengling_letter_war:
+      "The nine-page reply that came back with the three hundred snow-oxen began what the two queens' clerks still call the Ox Correspondence. It ran for decades, grew ruder every winter, and both queens kept every page.",
+    fengling_gold_turned:
+      "Captain Bao of the Gold Crows sold Cardinal Yin false hours for as long as the Cardinal had anything left to pay with, and drew double wages for it. The Gold Crows still drink to a moonless night every year, and the War-Queen buys the wine.",
 
     // ── Chapter VIII · The Velvet Throne ──────────────────────────────────────
     lantern_souls_freed:
@@ -133,6 +185,8 @@ export const EPILOGUE_TEXT: EpilogueText = {
       "Ye Xuan lived on as an ordinary man in a city of demons, his hidden bloodline gone quiet in his veins. He keeps a small tea shop under the violet mist, and the Abyss has the grace to leave him alone.",
     ye_xuan_exploited:
       "Ye Xuan wore his prince's crown beside Ye Mo's throne for centuries, and the two of them never stopped plotting against each other. None of the plots ever succeeded, because every one was reported to you first.",
+    meiying_elixir_poured:
+      "The last of Patriarch Cang's elixir was poured onto a fox grave under the Herb Terrace. Every spring eight silver-violet flowers come up there, out of season, and Mei Ying swears she has nothing to do with it.",
 
     // ── Chapter IX · The Upper Tribunal ───────────────────────────────────────
     jiang_wuya_released:

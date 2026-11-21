@@ -247,6 +247,84 @@ export const EPILOGUE_TEXT: EpilogueText = {
     qingxue_life_waner:
       "Su Qingxue courted Ye Wan'er the only way she knew how, in numbered points and dawn duels. The two of them still argue at every meal, and nobody on the mountain believes a word of it.",
 
+    yemo_life_fairy_truce:
+      "Shen Yi still wears a sword-cord of black Abyss silk, a colour she says she detests. She has never once taken it off, and Empress Ye Mo has never once mentioned it, which is how the two of them make peace.",
+    yemo_life_fairy_feud:
+      "Breakfast between the Empress and the sword fairy stayed a war for a century: tasters, counter-tasters and one memorable morning of candour-laced tea. Neither ever missed a meal, and neither would say why.",
+    yemo_life_xun_humbled:
+      "Lord Xun of the Ninth Pit lost to Ye Mo at chess in public for the rest of his life, and was paid handsomely for it. The court learned more from his defeats than from any victory it ever watched.",
+    yemo_life_cages_melted:
+      "The tribute cages no longer hang over the Obsidian Throne. Eleven gilded lanterns burn in the ghost bride's hall instead, one brighter than the rest, and the Abyss has not sold a living thing since.",
+    yemo_life_cages_hung:
+      "The tribute cages still hang over the Obsidian Throne, and now and then one holds a slaver for a season, labelled like wine. Newcomers to the Velvet court still look up on their first day. Most of them look down again very quickly.",
+    yemo_life_forgave_freely:
+      "Ye Mo and her villain quarrelled, as empresses do, and settled it without terms. She says 'I' to him to this day, even when she is angry, and especially then.",
+    yemo_life_kept_name:
+      "The girl who came to the Abyss in a cage labelled 'Night Ink' kept the name and made it the most feared in the deep places. A-Ning rests. Ye Mo rules, and calls it the best bargain she ever struck.",
+    yemo_life_rules_on:
+      "Ye Mo answered Chi Yue's question about an heir in one line and never named one. She rules still, and the old Matriarch's reply hangs framed in her chambers. It says 'Liar.'",
+    yemo_life_heir_named:
+      "Somewhere in Yan Luo's keeping is a sealed scroll with the name of Ye Mo's heir. The Velvet court has spent years trying to guess it and is terrified of everyone. The Empress says it is the best law she ever passed.",
+    xuanji_letter_urged:
+      "Xuan Ji opened her husband's last letter sooner than she meant to, because someone kept asking, gently, when. She says it is the only time in two centuries she was hurried, and that she is grateful for it.",
+    xuanji_letter_waited:
+      "Xuan Ji opened her husband's last letter when she was ready and not a day before, with someone waiting beside her who never once asked when. She says that patience was the second-best gift she was ever given.",
+    xuanji_life_brew_lessons:
+      "The Sovereign of Cloudpeak brews a passable pot of tea now, after many years of lessons. His teacher still sends back one cup in three, and drinks the other two.",
+    xuanji_life_pavilion_elder:
+      "Every tenth day the Inner Pavilion drinks tea with its eldest consort, and its quarrels end before the second cup. Nobody remembers who first called her Grandmother. She has stopped pretending to object.",
+    xuanji_life_pavilion_apart:
+      "Xuan Ji never mothered the Inner Pavilion. She kept to her spring and her tea and her man, and the young consorts gossiped about the widow who sat at the back and never once looked lonely.",
+    xuanji_life_song_clan_welcomed:
+      "Song Heng's nephews tend the eastern grove now, and walk his formation paths the way he drew them. Every Lantern Festival the Song clan brings wine to the Sanctuary, and drinks too much of it, as he always did.",
+    xuanji_life_song_clan_refused:
+      "The Song clan never got Song Heng's groves. They walk them every spring, by his widow's leave, and the eldest still mutters at the gate that the old man would have said the same.",
+    xuanji_life_answered_him:
+      "On still nights a small paper boat sometimes drifts from Cloudpeak's spring toward the grove. Nobody asks what is written in it. Xuan Ji says it is a private correspondence, and very overdue.",
+    xuanji_life_ask_first:
+      "The Spring Heart is Xuan Ji's, and the Sovereign asks before he draws on it. He has never once been refused, and he has never once failed to ask.",
+    shenyi_life_liege_rival:
+      "Shen Yi and her Empress met as equals ever after, and stood at court like two blades set side by side. The Upper Court still argues about which of them bowed first. Neither did.",
+    shenyi_life_pavilion_defied:
+      "Shen Yi kept her sword and broke her oath to the Sword Pavilion fairly, by its own rites. The Pavilion's disciples come to Cloudpeak now to learn the third form, and there are dumplings in the rite.",
+    shenyi_life_lie_confessed:
+      "Once, Shen Yi's verdict overruled the Sovereign's, publicly, and he bowed to it. The case is cited in every court of second hearing as proof that no one stands above the record, not even him.",
+    shenyi_life_lie_defended:
+      "A beautifully written dissent hangs on the Shadow Hall's door, signed by Shen Yi, disagreeing with the Sovereign on the record. He passes it every morning. He has never once taken it down.",
+    shenyi_life_sword_named:
+      "Shen Yi's book of forty-six rites is still copied by hand. The third, for a judge who was wrong, is the one most students learn first.",
+    qingmo_life_private_annal:
+      "Somewhere at Cloudpeak is a plain notebook in plain ink, unbound, in the Chronicler's hand. Every morning one line is added to it, by choice. Nobody else has ever read it.",
+    qingmo_life_qingcheng_allies:
+      "The spymaster writes the plans and the chronicler writes what happened, and between them nothing at Cloudpeak goes unrecorded or unprepared. Gu Qingcheng still sends a bottle every new year. Now it comes with a note.",
+    qingmo_life_qingcheng_rivals:
+      "Gu Qingcheng and Qing Mo audit each other every season, the plans against the record, and both of them are sharper for it. Neither has ever caught the other out, and neither has stopped trying.",
+    lingxiao_order_burned:
+      "The sealed order for Ling Xiao's heroic death went into a brazier at Cloudpeak, unread by anyone else. He calls it the first order he ever refused, and the only one he never regretted.",
+    lingxiao_life_no_score:
+      "Ling Xiao's ledger of Go games stands on a shelf, spine in, at a hundred. Nobody has counted since. Both players claim to be winning.",
+    lingxiao_life_legions_cloudpeak:
+      "The Cloud Legions camp on Cloudpeak's lower ridge, under the Sovereign's eye, and their marshal reminds him every season why a throne's soldiers must belong to the people first. He has never yet had to remind him twice.",
+    moqing_line_forgives:
+      "The last disciple of the lost line tells the torchbearer's story under the nameless star, mouth to ear, to anyone who will listen. In his telling it always ends the same way: the founder forgave him.",
+    moqing_life_refused_trial:
+      "The Conclave of Dark Charts offered Mo Qing the post of Chief Astrologer and he turned it down to pour breakfast at Cloudpeak. The astrologers of the Nine Provinces learned to read without a master. He says that was the lesson.",
+    huaqing_life_portrait_alone:
+      "Twelve portraits hang in the Cloud Palace's long gallery: eleven men the Empress refused, and one she did not. Visitors who know the custom walk the row slowly and understand. The others simply think the twelfth man looks pleased.",
+    huaqing_life_letter_private:
+      "Wen Jue's last letter has never been read by anyone but the Empress. She keeps it in her sleeve, against her wrist, and when the court grows too sweet she touches it once, and the room goes quiet.",
+    xinglan_line_kept:
+      "Xing Lan still reads one line aloud before she sleeps, the same line every night: 'and the villain refused.' She says she will stop when it stops being true.",
+    xinglan_line_given:
+      "The line of starlight that read 'and the villain refused' belongs to the Sovereign now. In exchange Xing Lan keeps a line he gave her from a night no one wrote. Neither of them has ever told anyone what it says.",
+    xinglan_life_readers_school:
+      "Forty readers who were trained on the Script now teach everything except fate. Their first lesson is a long conversation about rice prices, the smell of rain and a dog named Turnip.",
+    chiyue_life_spared_the_insolent:
+      "A horned exile still pours the Matriarch's wine at every feast, and says 'pet' to the Sovereign of Cloudpeak with a bow, and has never once been eaten. The Abyss calls it the cruellest mercy in its history.",
+    chiyue_life_challenger_kept:
+      "The Fourth Monarch never died for Heaven. Shen Tianxu went home, or stayed to pour, depending on who tells it, and either way Azure Peak has a story it would rather not tell.",
+    chiyue_life_law_kept:
+      "The Crimson Eclipse keeps one law still: never pity the Matriarch. A white hall stands on the rim beside it, and only one person has ever been allowed inside.",
     // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",

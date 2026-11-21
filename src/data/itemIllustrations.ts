@@ -8,20 +8,20 @@ import {
 } from "../types/game";
 
 export const ITEM_ART = {
-  grass: "/src/assets/images/item_spirit_grass_1794996991478.jpg",
-  lotus: "/src/assets/images/item_jade_lotus_1794996992006.jpg",
-  orchid: "/src/assets/images/item_blood_orchid_1794996993001.jpg",
-  qiPill: "/src/assets/images/item_qi_pill_1794996993262.jpg",
-  breakPill: "/src/assets/images/item_breakthrough_elixir_1794996993797.jpg",
-  demonPill: "/src/assets/images/item_blood_pill_1794996994141.jpg",
-  lotusIncense: "/src/assets/images/item_lotus_incense_1794996994467.jpg",
-  ore: "/src/assets/images/item_spirit_ore_1794996995928.jpg",
-  timber: "/src/assets/images/item_spirit_timber_1794996996257.jpg",
-  arcane: "/src/assets/images/item_arcane_crystal_1794996996059.jpg",
-  monster: "/src/assets/images/item_monster_core_1794996998523.jpg",
-  weapon: "/src/assets/images/item_spirit_sword_1794996998520.jpg",
-  armor: "/src/assets/images/item_dao_vestments_1794996998059.jpg",
-  talisman: "/src/assets/images/item_talisman_relic_1794997000052.jpg",
+  grass: "/src/assets/images/item_spirit_grass_1794996991478.webp",
+  lotus: "/src/assets/images/item_jade_lotus_1794996992006.webp",
+  orchid: "/src/assets/images/item_blood_orchid_1794996993001.webp",
+  qiPill: "/src/assets/images/item_qi_pill_1794996993262.webp",
+  breakPill: "/src/assets/images/item_breakthrough_elixir_1794996993797.webp",
+  demonPill: "/src/assets/images/item_blood_pill_1794996994141.webp",
+  lotusIncense: "/src/assets/images/item_lotus_incense_1794996994467.webp",
+  ore: "/src/assets/images/item_spirit_ore_1794996995928.webp",
+  timber: "/src/assets/images/item_spirit_timber_1794996996257.webp",
+  arcane: "/src/assets/images/item_arcane_crystal_1794996996059.webp",
+  monster: "/src/assets/images/item_monster_core_1794996998523.webp",
+  weapon: "/src/assets/images/item_spirit_sword_1794996998520.webp",
+  armor: "/src/assets/images/item_dao_vestments_1794996998059.webp",
+  talisman: "/src/assets/images/item_talisman_relic_1794997000052.webp",
 } as const;
 
 /**

@@ -16,6 +16,7 @@ import { DOMAIN_COURTS_A } from "./domains/courtsA";
 import { DOMAIN_COURTS_B } from "./domains/courtsB";
 import type { CompanionMoment, CompanionTalk } from "../types/companionStory";
 import { MAIN_STORY_FLAG_META } from "./mainStory";
+import { REALM_NAMES_SHORT } from "./cultivation/names";
 
 export const STORY_FLAG_META: Record<string, { label: string; desc: string }> = {
   ...MAIN_STORY_FLAG_META,
@@ -205,7 +206,7 @@ export function checkOptionRequirements(
     return { met: false, reason: `Req Influence ${req.influence}` };
   }
   if (req.realmIndex !== undefined && state.realmIndex < req.realmIndex) {
-    return { met: false, reason: `Req Higher Realm` };
+    return { met: false, reason: `Req ${REALM_NAMES_SHORT[req.realmIndex] ?? "Higher Realm"}` };
   }
   if (req.alignment && req.alignment.length > 0) {
     const align = getAlignmentTypeFromState(state);

@@ -71,6 +71,11 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   Moments that kiss or wake together as an established couple wait for the milestone
   (`minMilestones` on the moment). Where a t10 is written as the eve of the ceremony, milestone 5
   waits for it (`reqTalk`, see `EVE_OF_THE_CEREMONY` in `src/data/companions/index.ts`).
+  The same order holds outside the bond story (Session 5): a shared night with two women (`jointScenes.ts`)
+  waits for milestone 4 with both; the pavilion kiss waits for milestone 2, and the canopy tryst for
+  milestone 4 with every guest; a domain wedding and its night wait for milestone 4. Pair arcs, court
+  scenes, dispatches and court petitions have no milestone gate, so a kiss or night with the Sovereign
+  there is always a near miss.
 - Show the world reacting to the player's rising name (renown/dread).
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).
@@ -334,6 +339,17 @@ fifteenth on a frozen river that neither will admit was a draw.
   has already fallen when Shen Lian arrives in chapter 3).
 - **Feng Zhi and Zhao Linyu:** girls together at the governor's lessons; Linyu's father died ten
   years ago; Feng Zhi was exiled at 19, eight years ago, and her mother died that winter.
+
+**Settled in the narrative audit (Session 5).**
+- **Realm campaigns and chapter climaxes.** A realm can be fought only from its sovereign's chapter
+  (`RealmTarget.minChapter`), so her court never opens before her story. The campaign wins the realm and
+  breaks the Son of Destiny's faction or followers; his own fate (released, harvested or exploited)
+  belongs to the chapter's climax beat. Court and campaign text reads true on all three outcomes.
+- **Maiden questlines are not the bond quest.** A sovereign's three maiden steps are their own scenes
+  (how she comes to swear herself to you); the bond quest that follows tells her personal story.
+- **Ming Yue and Liu Qing:** the reunion rule covers dispatches too.
+- **Shen Lian** was expelled from the Bamboo Sanctuary; Cinnabar Pill Valley only kept buying from her.
+- **Lin Yue's thread** is red (bound to Lin Feng) with a black knot, until her bond story cuts it.
 
 ## 8. Pacing targets
 

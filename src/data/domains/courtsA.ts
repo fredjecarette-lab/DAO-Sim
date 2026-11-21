@@ -1542,7 +1542,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "lengshuang_p_bai",
         title: "The Bai Elders' Licence",
-        text: "The elders of Clan Bai, who sold their own heiress Bai Ruoxi to settle a debt, have come to ask for a starsteel quarry licence. Ruoxi spars at Cloudpeak now, and the Queen did nothing when they sold her. Leng Shuang reads their petition with no expression at all. “We were nineteen once,” she says, apropos of nothing. “We had elders too.”",
+        text: "The elders of Clan Bai, who gave their heiress's art to a destined swordsman and cast Bai Ruoxi out for objecting, have come to ask for a starsteel quarry licence. Ruoxi spars at Cloudpeak now, and the Queen did nothing when they sold her. Leng Shuang reads their petition with no expression at all. “We were nineteen once,” she says, apropos of nothing. “We had elders too.”",
         options: [
           {
             label: "Deny the licence, and tell them exactly why.",
@@ -1553,7 +1553,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Grant it, on condition that a share of every ingot goes to Bai Ruoxi.",
-            outcome: "The elders sign rather than lose the quarry. Every month a cart of starsteel goes north to a girl they once sold, with their seal on the tally. The Queen reads the first tally twice. “That is a punishment that lasts,” she says. “Good.”",
+            outcome: "The elders sign rather than lose the quarry. Every month a cart of starsteel goes south to a girl they once sold, with their seal on the tally. The Queen reads the first tally twice. “That is a punishment that lasts,” she says. “Good.”",
             affection: 4,
             trust: 5,
             righteous: 4,

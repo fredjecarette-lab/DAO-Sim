@@ -661,7 +661,7 @@ export const JOINT_SCENES: JointScene[] = [
       },
       {
         invitation:
-          "Bai Ruoxi has asked you and Su Qingxue to walk south with her for three days, along the road she once fought her way down alone. She wants to stop at the inn where she slept the worst night of her exile. She says she wants to replace the memory.",
+          "Bai Ruoxi has asked you and Su Qingxue to walk north with her for three days, along the road she once fought her way down alone. She wants to stop at the inn where she slept the worst night of her exile. She says she wants to replace the memory.",
         hostLine:
           "Forty-seven duels on this road. One bad night at this inn. Alone. Tonight, not alone. That is all.",
         guestLine:

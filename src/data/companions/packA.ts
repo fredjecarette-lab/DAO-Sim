@@ -1682,7 +1682,7 @@ const RUOXI: CompanionStoryPack = {
   sectRole: "Blade Duellist",
   bio: "The disinherited heiress of Frostveil's Bai clan, who walked south fighting every master on the road. She respects strength and nothing else, and she has not yet admitted she respects you.",
   backstory:
-    "Bai Ruoxi was raised to inherit the Bai clan and its ancestral Shattered Glacier art. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. Qin Haoran's cousin Qin Shuang is the only opponent who ever fought her to a draw, and they have exchanged insulting challenge letters for three years. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
+    "Bai Ruoxi was raised to inherit the Bai clan and its Shattered Glacier art, her grandmother's life's work. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. Qin Haoran's cousin Qin Shuang is the only opponent who ever fought her to a draw, and they have exchanged insulting challenge letters for three years. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
   personalityTags: ["Blunt Duellist", "Proud to a Fault", "Slow to Bend"],
   favoriteThings: ["First-rate steel", "Unflinching eye contact", "Rematches"],
   petPeeves: ["Cowardice", "Flowery excuses", "Being let win"],
@@ -1789,7 +1789,7 @@ const RUOXI: CompanionStoryPack = {
         title: "IV. An Art of Her Own",
         chapterTheme: "covenant",
         storyPrompt:
-          "Ruoxi will not beg for her clan's art back. She will write a better one, built from forty-seven losses to you, and forge a glaive to match. Supply Spirit Crystal and Ironwood for the forge and an Insight Scroll for the manual.",
+          "Ruoxi will not beg for her clan's art back. She will write a better one, built from every loss to you, and forge a glaive to match. Supply Spirit Crystal and Ironwood for the forge and an Insight Scroll for the manual.",
         completionReply:
           "*The new manual's cover reads: 'Unbowed Frost'. The first page reads: 'Lesson one: lose to someone stronger. Learn. Do not stop.'* “They gave away my grandmother's art. Let Qin Haoran keep it. When I meet him, he will be using the past, and I will be using what comes after.” *She hands you the manual.* “You are in it. Page nine. Do not read page nine in front of me.”",
         innerThought: "Page nine is not about swordplay. I am a coward after all. Only about this.",
@@ -1815,7 +1815,7 @@ const RUOXI: CompanionStoryPack = {
       kind: "fun",
       sceneText:
         "*You find forty-seven chalk marks on the arena wall by her rack. She catches you counting.* “My losses. To you.” *She adds the forty-eighth.* “When I win, I wipe them all.” *You ask what she'll do with the blank wall. She frowns as though nobody has ever asked her a question that wasn't a challenge.* “...Start again. Obviously. What else is a wall for?”",
-      innerThought: "He asked what I'd do after winning. I have never thought that far. It was strangely difficult to answer.",
+      innerThought: "He asked what I would do after winning. I have never thought that far. It was strangely difficult to answer.",
       deltas: { affection: 2, trust: 2, awe: 2 },
     },
     {

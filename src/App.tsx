@@ -67,6 +67,7 @@ import { useMiscActions } from "./hooks/useMiscActions";
 import "./data/nameVariables";
 import { loadCompanionTalks } from "./data/companions";
 import { setPlayerName } from "./game/playerName";
+import { onArtSeen, seedSeenArt } from "./game/artSeen";
 import { useMartialActions } from "./hooks/useMartialActions";
 import { addMendProgress, applyChoiceConsequence, mendBond } from "./game/consequences";
 import { useDomainActions } from "./hooks/useDomainActions";
@@ -97,6 +98,13 @@ export default function App() {
   const [, setTalksReady] = useState(false);
   // Away two real days or more: the closest companions say welcome back (once content has loaded).
   const awayOnLoadMs = useRef(Date.now() - (game.lastTickAt ?? Date.now()));
+  // The gallery fills up with what has been shown (src/game/artSeen.ts): load the save's list, and
+  // save each newly seen picture.
+  useEffect(() => {
+    seedSeenArt(game.seenArt ?? []);
+    onArtSeen((keys) => setGame((prev) => ({ ...prev, seenArt: [...new Set([...(prev.seenArt ?? []), ...keys])] })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     loadCompanionTalks()
       .then(() => {

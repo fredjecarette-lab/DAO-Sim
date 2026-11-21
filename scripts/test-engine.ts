@@ -11,6 +11,8 @@ import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
 import { COMPANION_ART_SETS, COMPANION_LINGERIE, LINGERIE_POSE_INDEX, lingeriePortraits, resolveConversationMoodIllustration } from "../src/data/companionIllustrations";
 import { existsSync } from "node:fs";
+import { artKey, hasSeenArt, markArtSeen, setGalleryUniverse } from "../src/game/artSeen";
+import { buildLoreArchiveEntries, galleryUniverse } from "../src/data/loreArchive";
 import { DEFAULT_PLAYER_NAME, installNameVariables, nameParts, personalize, setPlayerName } from "../src/game/playerName";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
@@ -580,6 +582,24 @@ test("lingerie shows only in a chosen intimacy after her first night, and rotate
       }
     }
   }
+});
+
+test("the gallery fills up: a plate shows only once its picture has been seen", () => {
+  assert.equal(artKey("http://localhost:3000/src/assets/images/a%20b.webp?v=2"), "/src/assets/images/a b.webp");
+  setGalleryUniverse(galleryUniverse());
+  markArtSeen("http://localhost:3000/src/assets/images/not_a_gallery_icon.svg");
+  assert.ok(!hasSeenArt("/src/assets/images/not_a_gallery_icon.svg"), "only gallery pictures are recorded");
+  const base = { ...defaultState(), seenArt: [] as string[] };
+  const art = (s: GameState) => buildLoreArchiveEntries(s).filter((e) => e.category === "art_gallery");
+  assert.equal(art(base).filter((e) => e.unlocked).length, 0, "a fresh gallery is empty");
+  assert.ok(art(base).reduce((n, e) => n + (e.galleryTotal ?? 0), 0) > 100, "but it counts what it can hold");
+  const ly = COMPANION_ART_SETS.linyue!;
+  const seen = { ...base, seenArt: [`http://localhost:3000${ly[0]}`] };
+  const folio = art(seen).find((e) => e.id === "art_comp_linyue")!;
+  assert.ok(folio.unlocked && folio.galleryImages?.length === 1, "one seen portrait unlocks her folio with that plate only");
+  assert.equal(folio.galleryTotal, ly.length - 1, "her lingerie is not counted before her first night");
+  const sneak = { ...base, seenArt: [ly[LINGERIE_POSE_INDEX]] };
+  assert.ok(!art(sneak).find((e) => e.id === "art_comp_linyue")!.unlocked, "a lingerie plate stays out before her first night even if seen");
 });
 
 test("a shared night waits for the first night with both women (order of firsts)", () => {

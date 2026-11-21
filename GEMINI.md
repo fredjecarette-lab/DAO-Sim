@@ -42,8 +42,10 @@ image file at pose 4 in place (same file name) instead.
 - Rotates her lingerie portraits (pose 4 plus your extras) in fade-to-black and sultry moments she has
   chosen, in shared nights with another woman, and in her milestone-4 scene.
 - Shows none of them before her milestone 4 (the evening pose stands in), in ordinary conversations, in
-  bond-quest steps, at the milestone-5 ceremony, or in the Lore gallery before milestone 4 (they unlock
-  there as "Candlelit Silk I, II, III").
+  bond-quest steps, or at the milestone-5 ceremony.
+- The Lore Archive's art gallery fills up by itself: a picture appears there once the player has seen it
+  in the game (lingerie also needs milestone 4, and shows as "Candlelit Silk I, II, III"). New images
+  need no gallery code; they are counted automatically.
 
 ### 4. Check before you commit
 ```

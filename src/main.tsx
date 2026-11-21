@@ -3,6 +3,12 @@ import {MotionConfig} from 'motion/react';
 // The Sovereign's name variables are installed before any module copies story text (playerName.ts).
 import './data/nameVariables';
 import App from './App.tsx';
+import {installArtSeenCapture, setGalleryUniverse} from './game/artSeen';
+import {galleryUniverse} from './data/loreArchive';
+
+// The gallery records each picture the first time it is shown (src/game/artSeen.ts).
+setGalleryUniverse(galleryUniverse());
+installArtSeenCapture();
 import './index.css';
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.

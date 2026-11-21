@@ -5,6 +5,14 @@ idle game. I played it as a player would, measured it, implemented the cheap imp
 ranked the rest. This is the Markdown copy of the published report page
 (https://claude.ai/artifact/M1RRFcd4iU6t6U4gRfiwrA, private to the owner until shared).
 
+## Update after Session 7
+
+The four open items of the top ten (4, 7, 9 and 10) were done in a follow-up session; see
+`docs/AUDIT_SESSION7.md`. Talks that notice the idle game: 6% → 11%. Dispatches that read the player's story:
+2 → 20 of 50. A typical playthrough's scenes that react to the player: 37% → 41%. Two more faults found on the
+way are fixed: dispatch outcomes were shown only in the sect log, and nine rumours could be told as news after
+their chapter was decided. The open question is now the player's chosen name (127 lines say "Xuanye").
+
 ## The verdict
 
 **The writing is AAA. The machinery around it was hiding it.** After five audit sessions the prose,
@@ -123,13 +131,13 @@ Cost: S = an hour or less; M = half a session; L = a session or more.
 | 1 | Render `*actions*` as italics in talks; action prompts without speech quotes | Every talk looked unfinished | S | **Done** |
 | 2 | The main story remembers: a recall line at each chapter's start for each outcome of the last chapter's decisive choice | The spine of the game now notices you | S (33 lines) | **Done** |
 | 3 | Hide roads not taken (locked callbacks to a choice made the other way); keep every lock that can still open; "Remembers your choice" chip on callbacks | Choices feel remembered rather than withheld | S | **Done** |
-| 4 | One idle-game option (realm, renown or dread) in a mid-arc talk of every companion, as a reaction inside an existing scene | Talks go from 6% to ~11% idle-reactive; the biggest remaining gap | M–L (41 options, a helper) | Next |
+| 4 | One idle-game option (realm, renown or dread) in a mid-arc talk of every companion, as a reaction inside an existing scene | Talks go from 6% to ~11% idle-reactive; the biggest remaining gap | M–L (41 options, a helper) | **Done** (Session 7: 41 options, 11%) |
 | 5 | Idle hooks in every pair arc and every court | Growth answered where the player returns | M | **Done** (22 arc choices, 30 greetings) |
 | 6 | Epilogue grouped by companion, minor court folded | 19 minutes of reading becomes a portrait gallery | S | **Done** |
-| 7 | Dispatches remember: `text: (s) => …` branches for the 20 most-seen | The most repeated text stops going stale | M | Next |
+| 7 | Dispatches remember: `text: (s) => …` branches for the 20 most-seen | The most repeated text stops going stale | M | **Done** (Session 7: 20 of 50) |
 | 8 | Breakthrough results in the Script's voice | The idle game's biggest moment carries the story | S | **Done** |
-| 9 | More court scenes, or a rest rule that spaces the 57 over the whole game | The Inner Court stops falling back on templates after ~3 weeks | L (writing) / S (pacing) | Next |
-| 10 | Use the new milestone flags (`ms_<id>_<n>`) in pair arcs and petitions: a real shared night or ceremony callback instead of a near miss once both have reached milestone 4 | Side stories follow the bond story | M | Next (engine done) |
+| 9 | More court scenes, or a rest rule that spaces the 57 over the whole game | The Inner Court stops falling back on templates after ~3 weeks | L (writing) / S (pacing) | **Done** (Session 7: one new scene a day) |
+| 10 | Use the new milestone flags (`ms_<id>_<n>`) in pair arcs and petitions: a real shared night or ceremony callback instead of a near miss once both have reached milestone 4 | Side stories follow the bond story | M | **Done** (Session 7: `outcomeAfter`, three near misses land) |
 
 ## Decisions this session
 

@@ -110,10 +110,13 @@ owner keeps control of their usage limits.
 - What's strongest, what's missing, and the top 10 improvements by impact. Implement the cheap ones.
 - Publish the report as a page for the owner.
 
-**Next (from the report's top 10, not yet done):** one idle-game option in a mid-arc talk of every
-companion (item 4, the biggest gap: 6% of talks notice realm, renown or dread); dispatches that remember
-(item 7); spacing or adding court scenes (item 9); pair arcs and petitions that use the new milestone flags
-`ms_<id>_<n>` (item 10).
+**Session 7 (done): the four open items of the top ten:** `docs/AUDIT_SESSION7.md`. 41 growth options in
+the talks (6% → 11% of talks notice the idle game, every companion has one), 20 of 50 dispatches remember (was
+2), one new court scene a day, later outcomes once the bond story has got there (`outcomeAfter`/`msgAfter`);
+dispatch outcomes are now shown on screen, and rumours stop once their chapter is decided.
+
+**Open:** the player's chosen name (127 lines say "Xuanye"; the owner's call, see the Session 7 leftovers), a
+human playtest of the first week, and the tutorial's breakthrough mini-game.
 
 **Optional later: a full read.** If budget allows, read in full what was only sampled, file group by file
 group. It costs roughly five to ten times a normal session, so do it only where the samples showed problems.
@@ -134,15 +137,15 @@ Cover first, in this order (the report explains why):
 
 ## Prompt for the next session (optional)
 
-The six planned sessions are done. If you want to continue, paste this into a fresh chat (after merging
-Session 6's PR):
+The planned sessions and the follow-up are done. If you want to continue with the full read, paste this into a
+fresh chat (after merging the open PR):
 
-> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run the **optional follow-up in `docs/AUDIT_PLAN.md`**: first the four open items of the top 10 in `docs/DIRECTOR_REPORT.md` (4, 7, 9, 10), then, with what budget remains, the full read in the order the plan gives.
+> You are the narrative director of this game, a xianxia idle game with a dating-sim / visual-novel layer, in this repo. Run the **optional full read in `docs/AUDIT_PLAN.md`**, in the order it gives (the 17 later pair arcs first), as far as one session allows.
 >
-> **Your mandate:** you are the director, not a reviewer. Fix small things directly and make the bigger calls yourself; escalate only what would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason in `docs/AUDIT_SESSION7.md`.
+> **Your mandate:** you are the director, not a reviewer. Fix small things directly and make the bigger calls yourself; escalate only what would change the core premise, cut a companion or a major system, or is purely a matter of taste. Record every decision and its reason in `docs/AUDIT_SESSION8.md`.
 >
-> **Read first:** `docs/DIRECTOR_REPORT.md`, the tools table above, `docs/STORY_BIBLE.md` §2 and §7.
+> **Read first:** `docs/DIRECTOR_REPORT.md`, `docs/AUDIT_SESSION7.md`, the tools table above, `docs/STORY_BIBLE.md` §2 and §7.
 >
 > **The bar is AAA:** narrative sense; British spelling, “curly quotes” for speech, *asterisks* for actions; the text matches what the player did, and the order of firsts in bible §2 holds.
 >
-> **Tools:** everything in the tools table; `bash scripts/narrative/check-all.sh` before every commit (it must print the all-clear; if `node_modules` is missing, run `npm install` first and don't commit the lockfile). Edit with exact, unique replacements (`apply-patches.ts`). At most two helper agents, each with a narrow brief, writing patches to their own scratch files. Re-run `measure.ts` at the end and report the change. Commit and push as you go on the session branch. Then stop, summarise, and offer to open a PR.
+> **Tools:** everything in the tools table; `bash scripts/narrative/check-all.sh` before every commit (it must print the all-clear; if `node_modules` is missing, run `npm install` first and don't commit the lockfile). Edit with exact, unique replacements (`apply-patches.ts`). At most two helper agents, each with a narrow brief, writing patches to their own scratch files. Commit and push as you go on the session branch. Then stop, summarise, and offer to open a PR.

@@ -1354,8 +1354,8 @@ const shuyao: CompanionStoryPack = {
 
 const yanluo: CompanionStoryPack = {
   id: "yanluo",
-  age: 300,
-  ageText: "Looks 40 · 300 years",
+  age: 330,
+  ageText: "Looks 40 · 330 years",
   maturity: "ancient",
   nature: "wicked",
   chapter: 8,
@@ -1363,7 +1363,7 @@ const yanluo: CompanionStoryPack = {
   sectRole: "Abyssal Executioner",
   bio: "Two hundred years as the Velvet Abyss's executioner, and a ledger of every head he has taken. Heaven wrote him as the lackey Ye Xuan beheads to prove he's a hero. He'd like to discuss that.",
   backstory:
-    "Three centuries ago Yan Luo was a magistrate's headsman in the Nine Provinces, proud of one rule: never an innocent neck. Then he executed a man the whole province swore was a demonic cultivator, and watched a Son of Destiny pick up the dead man's fortune from the scaffold dust and walk off smiling. The man had been framed so a hero could inherit his treasure. Yan Luo threw his badge into a river, walked into the Velvet Abyss, and offered Empress Ye Mo his blade on one condition — that he judge every sentence himself. He has kept that ledger for two hundred years. Cardinal Yin offers him gold to stand aside during the coup; in the Script, Yan Luo takes it, and Ye Xuan beheads him on the palace steps as the coup's first triumphant flourish. Your Fate Sight shows the thread around his neck already pulled tight. When you tell him, he laughs — the first time anyone in the Abyss has heard it — and asks who, exactly, gets to write a headsman's ending.",
+    "Three centuries ago Yan Luo was a magistrate's headsman in the Nine Provinces, proud of one rule: never an innocent neck. Then he executed a man the whole province swore was a demonic cultivator, and watched a Son of Destiny pick up the dead man's fortune from the scaffold dust and walk off smiling. The man had been framed so a hero could inherit his treasure. Yan Luo threw his badge into a river and walked the roads for a century, and at last came down into the Velvet Abyss and offered Empress Ye Mo his blade on one condition — that he judge every sentence himself. He has kept that ledger for two hundred years. Cardinal Yin offers him gold to stand aside during the coup; in the Script, Yan Luo takes it, and Ye Xuan beheads him on the palace steps as the coup's first triumphant flourish. Your Fate Sight shows the thread around his neck already pulled tight. When you tell him, he laughs — the first time anyone in the Abyss has heard it — and asks who, exactly, gets to write a headsman's ending.",
   personalityTags: ["Judges Every Sentence", "Gallows Wit", "Loyal to a Rule, Not a Throne"],
   favoriteThings: ["A clean ledger", "Abyssal blood-wine, one cup only", "Watching hypocrites realise they've been caught"],
   petPeeves: ["Sanctimonious speeches", "Framed men", "Being called 'just a blade'"],

@@ -246,7 +246,7 @@ domain; joins through her maiden questline).
 |---|---|---|---|---|---|
 | meiying | Mei Ying | looks 24 · 900 (nine-tails fox) | wicked | Fox illusionist, last scion of her clan | Empress Ye Mo (courtier & rival) |
 | shuyao | Shu Yao | died at 26 · ghost for 400 years | grey | Soul-lantern necromancer, a quiet ghost bride | Ye Mo |
-| yanluo | Yan Luo | looks 40 · 300 (m) | wicked | Abyssal executioner | — |
+| yanluo | Yan Luo | looks 40 · 330 (m) | wicked | Abyssal executioner | — |
 | yemo ✦ | Empress Ye Mo | looks 30s · 1,200 | wicked | Velvet Abyss empress; Cardinal Yin plots her fall through Ye Xuan | Mei Ying, Shu Yao |
 
 ### Chapter 9 (Upper Citadel)

@@ -154,7 +154,7 @@ const QINGCHENG: LivingTogetherPack = {
           "charm",
           "Tell her she has flour on one cheekbone",
           "You have flour on your cheekbone. It's the most expensive-looking flour I've ever seen.",
-          "*She touches the wrong cheek, then the right one, and leaves a worse streak.* “I'll have you know this is the first flour on this face in eighteen years.” *She flips the pancake, badly.* “Leave it. I'm told it's charming.”",
+          "*She touches the wrong cheek, then the right one, and leaves a worse streak.* “I'll have you know this is the first flour on this face in twenty years.” *She flips the pancake, badly.* “Leave it. I'm told it's charming.”",
           "He likes me oily, floured and losing to bread. I'm recording that as an asset.",
           { affection: 2 }
         ),
@@ -266,7 +266,7 @@ const QINGCHENG: LivingTogetherPack = {
   kisses: [
     v(
       "Sealed in Wax",
-      "*Qingcheng holds out a letter for your seal, and when you press it into the hot red wax she tips up your chin and seals your mouth as well.* “Both documents are now binding, Sect Master.” *She blows on the wax, then lightly on your lips, entirely unrepentant.*",
+      "*Qingcheng holds out a letter for your seal, and when you press it into the hot red wax she tips up your chin and seals your mouth as well.* “Both documents are now binding, my lord.” *She blows on the wax, then lightly on your lips, entirely unrepentant.*",
       "I keep inventing reasons to need his seal. The Shadow Hall has never been so well documented."
     ),
     v(
@@ -281,13 +281,13 @@ const QINGCHENG: LivingTogetherPack = {
     ),
   ],
   firstNight: c(
-    "Clause Four",
-    "*Near midnight Qingcheng sets a single fresh page on your pillow, sealed in red wax, and stands back with her arms folded while you read.* *'Clause four: the party of the second part does not leave before morning. The council may wonder. The council may wait.'* “That night, my lord, I sent you off to your council at dawn so they'd wonder why you were late.” *Her voice is lighter than her eyes.* “I've revised. I'd like to wake and find you still here. Sign, or counter.”",
+    "A Rider at Midnight",
+    "*Near midnight Qingcheng sets a single fresh page on your pillow, sealed in red wax, and stands back with her arms folded while you read.* *'Rider: the party of the second part does not leave before morning. The council may wonder. The council may wait.'* “That night, my lord, I sent you off to your council at dawn so they'd wonder why you were late.” *Her voice is lighter than her eyes.* “I've revised. I'd like to wake and find you still here. Sign, or counter.”",
     [
       o(
         "noble",
         "Sign it without changing a word",
-        "*You take her brush and sign beneath clause four without changing a word.*",
+        "*You take her brush and sign beneath the rider without changing a word.*",
         "*She reads your signature twice, as if checking for forgery, and something in her face comes unlocked.* “No counter. No amendment.” *She draws you down by the sash and pinches out the lamp herself.* *At dawn the council bell rings, and rings again, and she only pulls the quilt higher.*",
         "He signed without reading the fine print twice. He's the only man alive I'd let do that.",
         { affection: 4, trust: 3 }

@@ -143,7 +143,7 @@ const LINYUE: CompanionStoryPack = {
         storyPrompt:
           "Lin Yue knows now: she was written to die so her brother could rise. She asks you one thing: whatever you have done with his luck, and whatever you still mean to do, let him live. Not for his sake, but because she wants to be the one who tells him what he became. Fund her journey to Azure Mist and give her your answer. Whether you mean it as mercy or as patience is yours to know.",
         completionReply:
-          "*She folds your answer into her sleeve like a prescription.* “I'm not his anchor anymore. I'm not anyone's ending. I'm Lin Yue of Cloudpeak, and I choose where I stand.” *A pause; a very small smile.* “Next to you. In case you couldn't tell.”",
+          "*She folds your answer into her sleeve like a prescription.* “I'm not his anchor any more. I'm not anyone's ending. I'm Lin Yue of Cloudpeak, and I choose where I stand.” *A pause; a very small smile.* “Next to you. In case you couldn't tell.”",
         innerThought: "Maybe he spared Brother for my sake, or maybe for some reason darker than I can see. I find I don't mind, as long as he keeps looking at me like that.",
         reqAffection: 75,
         reqTrust: 55,
@@ -522,7 +522,7 @@ const WANER: CompanionStoryPack = {
         title: "II. The Page With My Name",
         chapterTheme: "duty",
         storyPrompt:
-          "Wan'er corners you: why do you look at her like she's already dead? Scribe a Blood Seal so she can swear secrecy, then tell her about the Script: the seductress who drugs Lin Feng and dies on his sword in Chapter Two.",
+          "Wan'er corners you: why do you look at her like she's already dead? Scribe a Blood Seal so she can swear secrecy, then tell her about the Script: the seductress written to drug Lin Feng and die on his sword, a scene Heaven still means to stage, whatever has become of its hero.",
         completionReply:
           "*She is silent for a long moment. Then she laughs until she has to hold the desk.* “Killed by Lin Feng? That boy? As a moral lesson? Oh, I am going to make Heaven regret its pen.” *The laughter stops.* “Thank you for telling me. Nobody has ever told me the truth for free.”",
         innerThought: "Some invisible author wrote me a stupid little death. I've never hated anyone so much, and I've never been so happy to know who to hate.",
@@ -541,9 +541,9 @@ const WANER: CompanionStoryPack = {
         title: "III. The Poisoned Cup, Reversed",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script tries to deliver her scene anyway: Lin Feng's party lodges in Qingyun Border Market and Elder Mo whispers to the boy that a demoness will try to drug him. Wan'er wants to walk into the trap and turn it around. Supply Velvet Lotus Incense and Blood Orchids, and back her play.",
+          "The Script tries to deliver her scene anyway, late and clumsy, as Corrections are: whatever you did with his luck, Heaven lends Lin Feng one more night of a hero's certainty. His party lodges in Qingyun Border Market, and a voice he takes for his conscience warns him that a demoness will try to drug him. Wan'er wants to walk into the trap and turn it around. Supply Velvet Lotus Incense and Blood Orchids, and back her play.",
         completionReply:
-          "*She returns at dawn without a scratch, Lin Feng's jade token swinging from her finger.* “He drew his righteous sword exactly on cue. Then he found his own cup was the drugged one, and that his ring spirit had picked the wrong woman to warn him about. He fell asleep mid-speech. I left him a love letter signed in your sect's name. He'll hate you forever~ You're welcome.”",
+          "*She returns at dawn without a scratch, Lin Feng's jade token swinging from her finger.* “He drew his righteous sword exactly on cue. Then he found his own cup was the drugged one, and that the voice in his ear had picked the wrong woman to warn him about. He fell asleep mid-speech. I left him a love letter signed in your sect's name. He'll hate you forever~ You're welcome.”",
         innerThought: "My scene, my rules, my curtain call. And the one I wanted applause from was the only one watching.",
         reqAffection: 60,
         reqTrust: 42,
@@ -734,7 +734,7 @@ const QINGXUE: CompanionStoryPack = {
         title: "II. The Betrothal Letter",
         chapterTheme: "duty",
         storyPrompt:
-          "A letter from Azure Peak's Grand Elder: Qingxue is to attend the Azure Mist tournament and 'lend support' to the rising genius Lin Feng, whom the Alliance 'foresees' as her future husband. She demands a spar until she can think clearly. Prove your power and forge her a second blade for the dual-sword form.",
+          "A letter from Azure Peak's Grand Elder: Qingxue is to attend the Azure Mist lotus rites and 'lend support' to Lin Feng, whom the Alliance still 'foresees' as her future husband, whatever the tournament made of him. She demands a spar until she can think clearly. Prove your power and forge her a second blade for the dual-sword form.",
         completionReply:
           "*Breathless in the snow, she lowers both swords.* “They have never cared whom I marry. Why foresee a husband for me now, and why him?” *She looks at you sharply.* “You are not surprised. Why are you not surprised?”",
         innerThought: "He knows something about my own life that I do not. I should be furious. I am mostly afraid he will not tell me.",
@@ -753,7 +753,7 @@ const QINGXUE: CompanionStoryPack = {
         title: "III. The Rescue That Arrived Too Late",
         chapterTheme: "crisis",
         storyPrompt:
-          "At the tournament, 'demonic cultivators' ambush the Azure Peak delegation: the Script's page where Lin Feng saves her and she falls for him in the falling snow. You do not interfere; you only made sure, weeks ago, that her seventh stance had no opening. Supply a Lightning Scroll and wolf pelts for the wounded, and see what she does with her own blade.",
+          "At the lotus rites, 'demonic cultivators' ambush the Azure Peak delegation: the Script's second try at the page the grove spoiled, where Lin Feng saves her and she falls for him in the falling snow. Corrections are clumsy but persistent; whatever you did with his luck, Heaven lends the boy one more hour of a hero's timing. You do not interfere; you only made sure, weeks ago, that her seventh stance had no opening. Supply a Lightning Scroll and wolf pelts for the wounded, and see what she does with her own blade.",
         completionReply:
           "*She is standing over three disarmed 'demons' when Lin Feng arrives with his heroic speech half spoken. She does not turn.* “I did not need saving.” *Later, white with fury, she lays a captured token on your desk: an Azure Peak elder's seal.* “They were ours. My own elders staged an ambush on me so that boy could rescue me. Did you know?” *You tell her the truth.*",
         innerThought: "In the snow I felt something pull at my heart toward him, like a hook. I cut it. It was the easiest thing I have ever done.",
@@ -1131,8 +1131,8 @@ const HANFENG: CompanionStoryPack = {
         storyPrompt:
           "Every month Han Feng pours thirty-one cups of sorghum wine on the ground, and the sect's stores can't keep up. Supply Spirit Grass and Stones so he can brew a proper batch in the Spirit Kitchen.",
         completionReply:
-          "*He pours the first cup on the earth without a word, then hands you the second.* “That one's for Little Bao. Drank like a fish, sang like a dying goose. ...Heh. Thanks, kid. They'd have liked you.”",
-        innerThought: "Twenty years I've poured alone. Didn't know how heavy the jar was till someone else held it.",
+          "*The first batch out of the Spirit Kitchen is rough as a forced march. He tastes it, spits, calls it terrible, and fills thirty-one cups from it anyway.* “Old Ma brewed worse in a helmet.” *He scratches a mark on the jar for every cup, then one more, a little apart from the rest.* “That one's yours, kid. For hauling the grass. ...Heh. Pouring night's got a proper jar now.”",
+        innerThought: "Thirty-one cups from a jar I didn't have to beg, steal or water. Twenty years, and the first time the dead got the good stuff.",
         reqAffection: 30,
         reqHerbs: { grass: 3 },
         reqStones: 70,
@@ -1267,7 +1267,7 @@ const HANFENG: CompanionStoryPack = {
     "The kid drinks like a legion and fights like a mountain. And he's what, twenty? Sure.",
     "Su Tang's tea is better than wine. Don't repeat that.",
     "Bai Ruoxi pushed me back a full step today. Proudest I've been since my first promotion.",
-    "Still don't trust the fan man. Owe him, though. Worst kind of debt.",
+    "Still don't trust the fan man. He looks at me like a debt nobody's told me about.",
     "Thirty-one names. Not one more. Not on my watch.",
   ],
 };
@@ -1498,7 +1498,7 @@ const SHENLIAN: CompanionStoryPack = {
         "Watching her work, then adjusting the fire by a hair: “The third herb goes in on the exhale, Elder Shen. Your master's method, I think. Ling Su's.”",
       replyLine:
         "*Her hands freeze over the cauldron.* “No one alive knows that name, child. No one alive knows that breath.” *A slow, dangerous smile.* “Well. Now I have to stay and find out how you do.”",
-      innerThought: "A century of furnaces, and a boy half my age just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
+      innerThought: "A century of furnaces, and a boy who looks barely twenty just corrected my fire with my own master's technique. My pulse is doing something unprofessional.",
     },
     {
       title: "2. Stock Her Apothecary Bench",
@@ -1601,12 +1601,12 @@ const SHENLIAN: CompanionStoryPack = {
     {
       id: "shenlian_m1",
       ...STAGE[1],
-      title: "A Thorough Examination",
-      subtitle: "She has decided your meridians are a disgrace and must be inspected nightly.",
+      title: "Office Hours, Reversed",
+      subtitle: "The seventh nightly inspection. The physician is asleep.",
       kind: "fun",
       sceneText:
-        "*Shen Lian makes you sit on her apothecary bench and lectures you on your 'reckless circulation' while pressing points along your arm, your shoulder, your collarbone.* “Do you have any idea what you're doing to your channels, child? A man of your age—” *You reply mildly that you're older than you look. She snorts.* “Everyone says that. Shirt off. I need the back meridians.” *It is a very long examination.*",
-      innerThought: "Professionally, his channels are the strangest I've ever seen. Unprofessionally, so is everything else.",
+        "*The seventh of your 'nightly inspections'. You arrive at her wing to find Shen Lian asleep at the apothecary bench, cheek on the formulas she has been rewriting, a brush still in her hand.* *You slide two fingers under her collar, against the side of her throat, exactly the way she does it, and wait.* *She wakes slowly, and does not move.* “...What are you doing, child.” *You tell her that her heart rate is medically interesting.* *A long silence.* “That's my line.” *It is also, under your fingers, climbing.* “Sit down,” *she says at last, with enormous dignity and the print of a formula on her cheek.* “Shirt off. And if you ever tell Lin Yue about this, I'll poison your tea. Mildly.”",
+      innerThought: "He took my pulse while I slept and caught it doing something unprofessional. A hundred and forty years old, and I've been out-doctored in my own wing.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
     {
@@ -1623,12 +1623,12 @@ const SHENLIAN: CompanionStoryPack = {
     {
       id: "shenlian_m3",
       ...STAGE[3],
-      title: "How Old Are You, Really?",
-      subtitle: "The teacher finally notices she might be the student.",
+      title: "The Page She Saved",
+      subtitle: "One sheet survived the burning. She has never read it twice.",
       kind: "fun",
       sceneText:
-        "*Late, over cooling cauldrons, she tells you about twenty years of border villages, of being called a witch by the people she cured, of Gu Wen's honest face at her trial.* “I keep calling you child.” *She studies you in the coal-light.* “Your qi is older than mine. Older than the Sanctuary. Older than anything I have a name for.” *You don't deny it. She laughs, low and rueful.* “Heavens. I've been flirting with my elder. How deliciously improper.”",
-      innerThought: "I should be mortified. I am, instead, extremely interested.",
+        "*The night the retrievers fled, she unpicks a seam in her emerald sash and draws out a single page, soft as cloth from twenty years of folding.* “When they burned my notes, I put my hand in the fire and took one. I didn't look which.” *She holds it out to you without unfolding it.* “It's Ling Su's hand. I read it once, the night of the trial, and I've never been able to read it again.” *You unfold it. It isn't a formula. It's a note in a small, fierce hand, once pinned to a furnace door: 'Lian. Bank the fire low, go to bed, and stop letting old men make you small. The pill will keep. So will I.'* *You read it to her aloud. She listens with her eyes shut, sitting very straight.* “...She wrote that the week before she died.” *A long breath.* “Read it again, child. Slower. I'm a hundred and forty, and I'd like to be told to go to bed.”",
+      innerThought: "Twenty years I carried it without reading it. He read it in her rhythm, as if he'd heard her voice. The pill kept. She didn't. I'm going to bed.",
       deltas: { affection: 3, trust: 4, awe: 2 },
     },
     {
@@ -1651,7 +1651,7 @@ const SHENLIAN: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Imperial Concubine",
       sceneText:
-        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Yao Ling and Lin Yue throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
+        "*She receives the phoenix ribbon in the Alchemy Hall, not the pavilion, with Lin Yue and half the Alchemy Hall throwing petals and Gu Wen's disapproving congratulatory letter pinned to the wall.* “Expelled for indecency. Elevated for it.” *She ties the ribbon around her waist and tugs you down by your collar.* “Write to the Sanctuary for me, darling. Tell them their disgraced elder is the Sovereign's consort now, and she's never been less sorry.”",
       innerThought: "A hundred and forty years old and blushing at my own ceremony. Disgraceful. Wonderful.",
       deltas: { affection: 4, trust: 4, awe: 2 },
     },
@@ -2271,7 +2271,7 @@ const HUAQIAN: CompanionStoryPack = {
       kind: "intimate",
       isFadeToBlack: true,
       sceneText:
-        "*She drops from your rafters at midnight and stands at the foot of your bed.* “Never undressed for anyone. Too many knives.” *She starts unbuckling them, one by one, setting each on your table with a soft click, counting under her breath. Wrist. Thigh. Small of the back. Hair-pin. Boot. The slit silk loosens as each sheath comes away.* “Twenty-two.” *She keeps the last one in her hand, kneels over you on the bed, and slides it under your pillow.* “Twenty-three. Yours. In case I bore you.” *Then her mouth is on yours and she is not counting anymore.* *At dawn she is gone. On your pillow, a plum blossom. Under it, the twenty-third knife, engraved with your name.*",
+        "*She drops from your rafters at midnight and stands at the foot of your bed.* “Never undressed for anyone. Too many knives.” *She starts unbuckling them, one by one, setting each on your table with a soft click, counting under her breath. Wrist. Thigh. Small of the back. Hair-pin. Boot. The slit silk loosens as each sheath comes away.* “Twenty-two.” *She keeps the last one in her hand, kneels over you on the bed, and slides it under your pillow.* “Twenty-three. Yours. In case I bore you.” *Then her mouth is on yours and she is not counting any more.* *At dawn she is gone. On your pillow, a plum blossom. Under it, the twenty-third knife, engraved with your name.*",
       innerThought: "Disarmed. Completely. First time in my life. Didn't feel weak. Felt like flying.",
       deltas: { affection: 4, trust: 3 },
     },
@@ -2567,7 +2567,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "II. The Flower-Reaper Returns",
         chapterTheme: "duty",
         storyPrompt:
-          "Chu Tianming comes back to the Gorge with more peach-blossom luck and a new plan: the Script's page where he wins the demoness's heart in her own hot spring. Chi Lian invites him. She also invites you. Supply Blood Orchids and Lotus Incense, and enjoy the show.",
+          "The Script hasn't let go of its page. Whatever you did with his luck, Heaven lends Chu Tianming one more season of peach-blossom charm, and he comes back to the Gorge with a new plan: the Script's page where he wins the demoness's heart in her own hot spring. Chi Lian invites him. She also invites you. Supply Blood Orchids and Lotus Incense, and enjoy the show.",
         completionReply:
           "*Chu Tianming arrives with petals in his hair and finds the Sovereign of Cloudpeak already in the spring, Chi Lian's head on his shoulder. She makes the fated hero pour wine for you both for an hour while his peach blossoms wilt in the steam.* “Fated to tame me, darling?” *she purrs as he flees.* “You couldn't tame a kettle.” *She turns to you, eyes gleaming.* “That was the best evening I've had in a century.”",
         innerThought: "Heaven wrote me a leash with a pretty face. I fed it wine and sent it home. Now let's see what I do with the man who didn't need to try.",
@@ -2587,7 +2587,7 @@ const CHILIAN: CompanionStoryPack = {
         title: "III. The Voice in the Steam",
         chapterTheme: "crisis",
         storyPrompt:
-          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or an Echo of it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
+          "The deepest spring in the Gorge cracks open, and a voice rises from the steam: her grandmother's, or something wearing it, offering Chi Lian the sky-tearing art if she renounces you and comes to the Eclipse alone. At the same moment Tribunal enforcers arrive to seal the crack, and the Chi heir with it. Prove your power, ward the spring with a Thunder Ward, and let her answer.",
         completionReply:
           "*The enforcers lie broken on the lotus-stones. Chi Lian stands over the crack, steam curling around her ankles, and answers the voice at last.* “Three hundred years you said nothing, Grandmother, and now you want me alone? No. When I come to the Eclipse, I come with him, and you will receive us both.” *The crack hisses shut. Her hands are shaking. She hides them in your sleeves.*",
         innerThought: "Everyone in my line leaves. I am going to be the first who stays, and makes the sky come to me.",
@@ -2633,7 +2633,7 @@ const CHILIAN: CompanionStoryPack = {
       subtitle: "Her favourite game. Nobody has beaten her in two hundred years.",
       kind: "fun",
       sceneText:
-        "*Across the steaming spring she sets the rules: whoever looks away first pours the wine. Rival sect masters have poured for her for two centuries.* *You hold her gaze. An hour passes. The wine goes cold. Mutinous guards come and go. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
+        "*She has wanted a proper game since the night you first walked into her steam, and tonight she has one set: the spring cleared, the wine warming on the rim, two of her guards to judge.* “Whoever looks away first pours. No excuses. No interruptions.” *You hold her gaze. An hour passes. The wine goes cold. The judges change shifts twice. A bird lands on her head.* *She breaks first, laughing so hard she slides under the water, and comes up spluttering, hair everywhere.* “Pour it yourself, you monster! ...No, wait. I'll pour. Winner drinks from my cup.”",
       innerThought: "He outwaited me. Me. What is he, a mountain? I want to find out how long he can last at other things.",
       deltas: { affection: 2, trust: 2, awe: 3 },
     },
@@ -2801,7 +2801,7 @@ const QINGCHENG: CompanionStoryPack = {
           "Both Empress Hua Qing's Phoenix Guard and Cardinal Yin's enforcers descend on Jade Metropolis Harbour to retrieve the stolen ledgers, each unaware of the other. Qingcheng proposes to sell the same ledger to both and let them settle the bill with each other. Prove your power for the harbour and fund the 'auction'.",
         completionReply:
           "*From a rooftop you watch the Empress's guards and the Cardinal's enforcers discover each other over a counterfeit ledger and set the harbour alight.* *Qingcheng sips her wine.* “The Empress gave me away to buy ten years of peace with the Patriarch. Tonight I've sold her ten years of war with him.” *She tilts her cup to you.* “Consider that interest paid.”",
-        innerThought: "Seventeen years I waited to send Hua Qing a bill. He held the ladder while I climbed up to deliver it.",
+        innerThought: "Eighteen years I waited to send Hua Qing a bill. He held the ladder while I climbed up to deliver it.",
         reqAffection: 60,
         reqTrust: 42,
         reqPower: 360,
@@ -2844,7 +2844,7 @@ const QINGCHENG: CompanionStoryPack = {
       subtitle: "She has read your books. All of them.",
       kind: "fun",
       sceneText:
-        "*Qingcheng lays the sect's account books on your desk, every page annotated in red.* “Three embezzling outer stewards, Sect Master. A quartermaster selling spirit rice to Azure Peak. And you knew about all of them.” *She taps a margin.* “You let them steal just enough to feel clever, so they'd lead you to their buyers.” *Her smile is slow and approving.* “Do you have any idea how attractive that is?”",
+        "*Qingcheng lays the sect's account books on your desk, every page annotated in red, and on top of them a single sheet: a warehouse at Qingyun Border Market, a date, and a deacon's name from Azure Peak.* “The stewards and the quartermaster were the easy part, Sect Master. You knew about them before I arrived.” *She taps the sheet.* “This is where the rice went. You let them steal just enough to feel clever, so they'd walk you to their buyer. I simply walked faster.” *Her smile is slow and approving.* “Do you have any idea how attractive that is? A man who lets thieves do his errands?” *A pause, precise as a seal.* “I've already sold the deacon the news that you know. He'll pay you handsomely to forget it.”",
       innerThought: "He lets thieves steal so he can follow the money. I've met emperors with less sense. I've met none with better hands.",
       deltas: { affection: 2, trust: 2, awe: 3 },
     },
@@ -2862,12 +2862,12 @@ const QINGCHENG: CompanionStoryPack = {
     {
       id: "qingcheng_m3",
       ...STAGE[3],
-      title: "A Gift at Sixteen",
-      subtitle: "She tells you what it was to be given away.",
+      title: "Closed for the Day",
+      subtitle: "Her birthday, which she has told no one about in eighteen years.",
       kind: "fun",
       sceneText:
-        "*She tells you without a single tremor: the Empress's hand on her shoulder, the Patriarch's indifferent eyes, nine years of lamplight and ciphers and being called 'the gift' by servants who never learned her name.* “I learned that a woman who keeps the accounts is never truly owned. Only borrowed.” *She sets her cup down.* “I'll never be property again, my lord. Not even yours.” *You tell her you'd never want her as property. You want her as a partner, which is far more dangerous. She laughs, low and surprised.* “Correct answer.”",
-      innerThought: "He understood the difference instantly. Property can be stolen. A partner has to be earned every day. He'd rather earn me.",
+        "*The harbour has stopped burning. She finds you on the Mountain Gate wall and stands beside you a long while before she speaks.* “Tomorrow is my birthday, my lord. I haven't told anyone in eighteen years.” *Her voice is ledger-flat.* “The Empress presented me to the Patriarch the morning after my sixteenth. She called it my coming of age. I spent the birthday itself being fitted for the ribbon.” *She looks out at the dark.* “A girl who was given away on her birthday learns to distrust presents.” *You don't offer her one. You ask what she wanted that year, before the ribbon. She is quiet so long you think she won't answer.* “...A day off,” *she says at last, and laughs at herself.* “One day with nobody's accounts in it.” *In the morning her desk is bare: no reports, no ledgers, no seals. A single line in your hand is pinned to the door of the Shadow Hall: 'Closed for the day, by order of the Sovereign. Lady Gu is not available.'* *She reads it twice. Then she walks the ridge until noon with her hands empty, and does not once reach for a brush.*",
+      innerThought: "He gave me nothing and called it nothing: an empty desk and a closed door. Eighteen birthdays, and this is the first one I'll remember.",
       deltas: { affection: 3, trust: 4 },
     },
     {

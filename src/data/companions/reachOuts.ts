@@ -22,7 +22,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 30,
-      text: "“Brother's letters don't sound like him anymore. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
+      text: "“Brother's letters don't sound like him any more. They sound like an old man using his hand. Senior Brother... if you see Feng'er at the tournament, please don't let him turn into someone I have to grieve.”",
       thought: "I keep binding the wound and it keeps opening. Maybe it was never mine to bind.",
       minChapter: 2,
     },
@@ -98,9 +98,9 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I could poison the boy, my saint, but how vulgar. Let him walk into your trap smiling. The audience adores a smile before the fall~”",
+      text: "“Lin Feng's grandpa-in-a-ring whispered him three answers at the tournament. I counted. I could have poisoned the boy, my saint, but how vulgar, when watching you take him apart was so much better theatre. The audience adores a smile before the fall~”",
       thought: "The Script wrote me to drug that boy and die for it. I'd rather watch him trip over his own luck.",
-      minChapter: 2,
+      minChapter: 3,
     },
     {
       minAffection: 30,
@@ -141,7 +141,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
       minAffection: 15,
       text: "“The ring on Lin Feng's hand spoke during the tournament. I heard it. You did not look surprised. I would like an explanation, at your earliest convenience, in writing.”",
       thought: "The Script says I fall for him in the snow. I felt nothing but cold.",
-      minChapter: 2,
+      minChapter: 3,
     },
     {
       minAffection: 30,
@@ -244,8 +244,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "*Two taps.* “That fan-waving scholar Xie Wuyou looks at me like he owes me something. I don't like being owed. You know anything about that, Sect Master?”",
-      thought: "He knows. He always knows. And he's not saying. That means it's something I need to hear sober.",
+      text: "*Two taps.* “Passed Xie Wuyou on the stair today. Neither of us said a word. Used to be because I hated him. Now I'm not sure what the silence is for. You know anything about that, Sect Master?”",
+      thought: "Some silences you keep because the words would cost too much. Can't tell yet whether that one's his or mine.",
       minChapter: 3,
     },
     {
@@ -322,8 +322,8 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“There's a cauldron humming in the Bamboo Sanctuary with my master's notes inside it and a boy named Mu Qingyang stirring it like it's his. Help me take it back, child. I'll make it worth your while. Clinically.”",
-      thought: "They burned my notes and called it decency. Heaven gift-wrapped them for a lucky boy and calls it destiny.",
+      text: "“Gu Wen writes that a boy named Mu Qingyang is boasting of a cauldron that fell from heaven, and that it hums like an old friend. Come and sit with me tonight, child. I'd rather not think about which friend. Clinically.”",
+      thought: "Ling Su's cauldron was lost in a landslide. Lost. Cauldrons don't fall from heaven. I keep telling myself so.",
       minChapter: 5,
     },
     {
@@ -523,7 +523,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 75,
       text: "“One leg over the rim. Water's hot. I've been beckoning you for a very long time, boy, and I'm still deciding whether you've earned the reason why.”",
-      thought: "Who looks away first, who kneels, who asks. I have never lost. I am losing.",
+      thought: "Who looks away first, who kneels, who asks. I never used to lose. I am losing.",
     },
     {
       minAffection: 90,

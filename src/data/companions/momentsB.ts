@@ -552,8 +552,8 @@ const CHILIAN: CompanionMoment[] = [
       "*The disciple blinks at last, gasps, and bows nearly to the ground before fleeing.* *Chi Lian watches him go, chin on her hand.* “You let him go before he broke. That's a kind of mercy, boy.” *A sidelong look.* “You'd be no fun at all in my court. Everyone would survive.”",
       "He saved the boy's pride and mine at once. Irritatingly gracious.", 2, 1),
     o("charm", "Step in and hold her gaze yourself", "Let me take over for him. He has drills.",
-      "*Her eyes lock on yours, bright and amused.* *Neither of you looks away.* *Behind you the disciple escapes; a crowd gathers; someone starts taking bets.* *At last she laughs and looks down first.* “...Only because you're boring,” *she says.* *She is not bored.*",
-      "I looked away first. In front of a crowd. To a boy. I don't want to live it down.", 3, 0, 1),
+      "*Her eyes lock on yours, bright and amused.* *Neither of you looks away.* *Behind you the disciple escapes; a crowd gathers; someone starts taking bets.* *At last the drill bell rings across the yard, and she laughs and calls it unfinished without blinking.* “...Only because you're boring,” *she says.* *She is not bored.*",
+      "Neither of us looked away. In front of a crowd. I called it off before I lost, and the whole yard knows it.", 3, 0, 1),
     o("villain", "Tell the disciple to pack for the Gorge", "You heard her. Pack your things. You're going to the Gorge.",
       "*The disciple makes a small, strangled noise.* *Chi Lian laughs so hard she has to lean on your shoulder.* “Oh, look at his face.” *She pats the boy's cheek.* “Go on, little one. The cruel Sect Master is teasing. Come and visit when you're grown, and bring your nerve.”",
       "He's cruel in exactly the way I like. Teasing, never biting.", 2, 0, 1)
@@ -585,8 +585,8 @@ const CHILIAN: CompanionMoment[] = [
       "*She laughs, unrepentant.* “Of course I dropped it on purpose.” *She steps closer, steam curling between you.* “The question is whether you're going in anyway.” *She waits, very patient.* “I can wait all night. I've had the practice.”",
       "He saw through me and he's still standing here. That's an answer of sorts.", 3, 0, 1),
     o("intimate", "Agree to go in, if she comes with you", "I'll go in. If you come with me.",
-      "*Her eyebrows rise.* *Then she laughs, low and delighted, and steps off the edge without a word.* *Later, much later, the hairpin is found. Neither of you can agree on who found it.*",
-      "He bargained me into my own spring. I'll let him think he won.", 3, 1)
+      "*Her eyebrows rise.* *Then she laughs, low and delighted, and steps off the edge, robe and all.* *You find the pin together in the steam, her hand closing over yours on it; she is very close, and very still, and then she laughs and takes it.* “Not yet, boy,” *she murmurs.* “I like the wanting too much.”",
+      "He bargained me into my own spring. I nearly let him win the rest. Nearly.", 3, 1)
   ),
   m(
     "chilian_m07",
@@ -607,12 +607,12 @@ const CHILIAN: CompanionMoment[] = [
     "chilian_m08",
     60,
     "Late Morning at the Steam Throne",
-    "*You wake in her palace with the sun high in the window and Chi Lian beside you, hair everywhere, face bare of paint, looking for once like neither a queen nor a demoness but a woman who has overslept.* *She opens one eye.* “If you tell my court I sleep past noon, boy, I'll have you boiled.” *She doesn't move.* “...Five more minutes.”",
+    "*You wake in a chair in her council room with the sun high in the window, a map of the rim sects across your knees and Chi Lian asleep against your shoulder after the longest audience of the year, hair everywhere, face bare of paint, looking for once like neither a queen nor a demoness but a woman who has overslept.* *She opens one eye.* “If you tell my court I sleep past noon, boy, I'll have you boiled.” *She doesn't move.* “...Five more minutes.”",
     o("noble", "Have breakfast brought; the court can wait", "I'll have breakfast brought here. The court can wait.",
       "*She sighs, deep and pleased.* “The court can wait,” *she repeats, tasting it.* “Three hundred years, and no one has ever said that to me.” *She burrows closer.* “Lotus cakes. Warm wine. And tell them I'm in council with the Sovereign of Cloudpeak. It isn't even a lie.”",
       "Someone kept the world waiting for me. I didn't know I wanted that.", 3, 2),
     o("charm", "Name your price for silence: another hour", "I'll keep your secret. My price is another hour.",
-      "*She laughs into the pillow.* “Extortion, boy? In my own bed?” *She pulls the quilt over both your heads.* “Fine. Another hour. You drive a terribly hard bargain.” *She is asleep again within moments.*",
+      "*She laughs into the pillow.* “Extortion, boy? In my own council room?” *She pulls your outer robe over both your heads.* “Fine. Another hour. You drive a terribly hard bargain.” *She is asleep again within moments.*",
       "He bargained for more time with me. I gave it gladly. I'm going soft.", 3, 1),
     o("intimate", "Stroke her hair until she sleeps again", "Sleep, then. I'm not going anywhere.",
       "*She goes still at the touch of your hand in her hair.* *Then she exhales, long and slow, and something three centuries old goes out of her shoulders.* “Don't stop,” *she murmurs, already half gone.* “That's an order, boy. My last of the day.”",

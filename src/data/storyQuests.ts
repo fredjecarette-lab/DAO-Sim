@@ -1961,7 +1961,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     speakerId: "hanfeng",
     condition: (s) => hasRecruited(s, "luchen") && hasRecruited(s, "hanfeng"),
     text: () =>
-      `Han Feng and Lu Chen sit on the training ground steps, passing a wine gourd. Lu Chen's knuckles are bloody from the morning's body-tempering; Han Feng's are scarred from twenty years of imperial service.
+      `Han Feng and Lu Chen sit on the training ground steps, passing a wine gourd. Lu Chen's knuckles are bloody from the morning's body-tempering; Han Feng's are scarred from the imperial guard and twenty years of brawling since.
 
 "The boy wants to know why I left the Imperial Guard," Han Feng says. "I told him I'd tell him when he could knock me down." Lu Chen grins. "So, Big Brother. Help me knock him down."`,
     choices: [
@@ -1973,7 +1973,7 @@ The brush hesitates. It has been hesitating for some time now.`,
         qi: 80,
         stones: 40,
         fame: 6,
-        msg: "Han Feng went down laughing. The story he told afterward was about a prince, an order, and the day he refused it (+80 Qi).",
+        msg: "Han Feng went down laughing. The story he told afterward was about a prince, a pass, and a broken jaw (+80 Qi).",
       },
       {
         tag: "[Cunning] Get Han Feng drunk first",
@@ -2525,10 +2525,10 @@ export function getCompanionBondQuest(
       storyPrompt: `Living inside the sect means navigating other strong personalities: ${companion.name} enjoys sharing ${fav} with ${allyName}, but bristles at ${rivalName} and ${peeve}. Bring 1 Jade Lotus and 95 Spirit Stones to host a private reconciliation tea.`,
       completionReply: isMale
         ? `*${companion.name} laughs after clearing the air.* "You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!"`
-        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper anymore—so long as you keep saving your warmest smile for me."`,
+        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* "I don't mind ${rivalName}'s temper any more—so long as you keep saving your warmest smile for me."`,
       innerThought: isMale
         ? "He commands both strength and wisdom."
-        : "I'm not just a guest in his sect anymore; I want to be the one closest to him.",
+        : "I'm not just a guest in his sect any more; I want to be the one closest to him.",
       reqAffection: 46,
       reqTrust: 36,
       reqStones: 95,

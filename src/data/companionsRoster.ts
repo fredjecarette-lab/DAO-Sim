@@ -1667,6 +1667,30 @@ const templateName = (title: string) => title.split(":")[0].replace(/\s*\(again\
  * the same pair had recently, and never the same kind of scene twice in a row. If nothing fresh is
  * left, the courtyard is simply quiet (null).
  */
+
+/** Generic "pact" pulse event: varied lines so no single sentence is shared by every pair. */
+const PACT_REPLIES = [
+  `"You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?"`,
+  `"Steady? I gave up on steady a month ago. Why are we sitting here sighing at each other when we could be sighing at him?"`,
+  `"Every time. He says goodnight at the door and I stand there counting to a hundred. Shall we save ourselves the counting tonight?"`,
+  `"I told myself I'd stop keeping score of who he visits. I've stopped. Let's simply both be there, and there'll be nothing to count."`,
+  `"Never steady. And he knows it, the wretch. I say we stop competing for his evenings and conspire for one instead."`,
+  `"Mine skips when he only walks past. Rivals are tiresome. Allies, on the other hand... allies get to share a very good evening."`,
+];
+const PACT_PLANS = [
+  `"I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him."`,
+  `"You keep him talking at dinner. I'll have the bath drawn and the lamps turned low before he thinks to ask why."`,
+  `"The east pavilion, after the second bell. Wear the colour he can't stop looking at. I'll handle the door."`,
+  `"Tell him there's a matter of sect business that needs his seal, in my rooms. Technically true. I'll have it on the pillow."`,
+  `"I'll steal the good wine from the kitchen; you steal his evening from the council. Whoever's caught takes the blame."`,
+  `"Let him think it's tea. It is tea, at first. After that we'll see how long he keeps his composure."`,
+];
+function pairHash(a: string, b: string): number {
+  let h = 0;
+  for (const ch of a + "|" + b) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
 export function generateSectPulseEvent(
   companions: Companion[],
   day: number,
@@ -2008,13 +2032,13 @@ function generateSectPulseEventOnce(
             speakerId: target.id,
             speakerName: target.name,
             emotion: `Smitten · ${target.affection}♥ / ${target.trust} Trust`,
-            text: `"You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?"`,
+            text: PACT_REPLIES[pairHash(actor.id, target.id) % PACT_REPLIES.length],
           },
           {
             speakerId: actor.id,
             speakerName: actor.name,
             emotion: "Whispered Conspiracy",
-            text: `"I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him."`,
+            text: PACT_PLANS[pairHash(target.id, actor.id) % PACT_PLANS.length],
           },
         ],
         day,

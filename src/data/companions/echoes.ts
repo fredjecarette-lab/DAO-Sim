@@ -43,7 +43,7 @@ function talk(id: string, title: string, unlock: CompanionTalk["unlock"], conclu
   const stages = s.map(
     (d, i): TalkStage => ({
       narrative: d.narrative,
-      options: d.options.map((op, j) => ({ id: `${id}_${i + 1}${"abcde"[j]}`, ...op })),
+      options: d.options.map((op, j) => ({ id: `${id}_${i + 1}${"abcdefgh"[j]}`, ...op })),
     })
   ) as [TalkStage, TalkStage, TalkStage];
   return { id, title, kind: "echo", unlock, conclusion, stages };
@@ -229,7 +229,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She leans in until her forehead touches yours.* “No more final acts without me, Xuanye. Say it.”",
-        o("intimate", "No more final acts without you", "No more final acts without you.", "*She closes her eyes.* “Good.” *The ~ comes back, soft:* “Then I'll let you have as many intermissions as you like~” *She kisses you, slow, and the lamp gutters out on its own.*", "Intermission. Only ever intermission now.", { affection: 4, trust: 2 }, { isFadeToBlack: true }),
+        o("intimate", "No more final acts without you", "No more final acts without you.", "*She closes her eyes.* “Good.” *The ~ comes back, soft:* “Then I'll let you have as many intermissions as you like~” *She brushes your lips with hers, barely, the way you'd mark a page to come back to, and leaves the lamp burning.* “Not tonight. In this life you haven't even seen my second act.”", "Intermission. Only ever intermission now. And this life gets its own first night. I won't spend it on a memory.", { affection: 4, trust: 2 }),
         o("villain", "Say she'll be written into the finale itself", "You won't be watching the finale. You'll be in it, beside me.", "*Her smile is very sharp and very happy.* “Beside you.” *She purrs.* “Then Heaven had better buy a bigger theatre.”", "In the finale. Beside him. Let Heaven weep in the cheap seats.", { affection: 3, awe: 2, corruption: 1 })
       )
     ),
@@ -341,7 +341,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*He draws his sword and offers it hilt-first.* “If you ever go into that wheel again, take me with you. Or at least tell me first. I don't want to hold that door alone again.”",
-        o("noble", "Promise he'll walk in beside you", "If I go again, you'll walk in beside me. I promise.", "*He takes the sword back and grins through tears.* “Same day, Big Brother. Like the oath says.”", "Same day. It's not a figure of speech anymore.", { affection: 4, trust: 3 }),
+        o("noble", "Promise he'll walk in beside you", "If I go again, you'll walk in beside me. I promise.", "*He takes the sword back and grins through tears.* “Same day, Big Brother. Like the oath says.”", "Same day. It's not a figure of speech any more.", { affection: 4, trust: 3 }),
         o("villain", "Say some doors only one man can walk", "Some doors only one man can walk through, Chen.", "*His face falls, then sets.* “Then I'll hold it again. But I'll be angry about it the whole time.”", "He won't promise. Fine. I'll be there anyway. He can't stop a brother from standing at a door.", { trust: 2, awe: 2 })
       )
     ),
@@ -477,7 +477,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*She steps close, two warm fingers resting at your collar.* “No more pills for leaving, Xuanye. That's my condition.”",
         o("noble", "Agree: no more leaving pills", "Agreed. No more pills for leaving.", "*She nods sharply.* “Good. Doctor's orders.” *Her fingers stay where they are.* “Now hold still. I'm checking your heart rate.”", "Doctor's orders. He'll obey them. He always obeyed mine, the brat.", { affection: 4, trust: 2 }),
-        o("intimate", "Ask what she'll brew instead", "What will you brew instead?", "*She leans in, lips near your ear.* “Something very warm.” *She tugs you toward the inner room and the door slides shut.*", "Twin cauldron. After midnight. Second edition.", { affection: 4, awe: 1 }, { isFadeToBlack: true })
+        o("intimate", "Ask what she'll brew instead", "What will you brew instead?", "*She leans in, lips near your ear.* “Something very warm.” *Then she straightens and pats your cheek.* “Not tonight, child. In this life I haven't even examined you properly, and I refuse to skip to the last stage of a formula.” *She leaves the inner door ajar, which is worse.*", "Twin cauldron. After midnight. Second edition. This time I'll brew it from the first step.", { affection: 4, awe: 1 })
       )
     ),
   ],
@@ -614,7 +614,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*She takes the last scrap of unburnt paper and tucks it in her sleeve.* “Keep this. Proof.” *Pause.* “Burn mine. Every life.”",
         o("noble", "Promise to burn every one", "Every contract with your name on it, in every life. I'll burn them all.", "*She bows. Deeply. First time.* “...Thank you.”", "Said thank you. Never say thank you. Said it.", { affection: 4, trust: 3 }),
-        o("intimate", "Say she won't need contracts anymore", "You won't need contracts anymore. Just come through the window.", "*Pause.* “Window's locked.” *Another.* “...Leave it open.”", "Window. Open. Every night.", { affection: 4 })
+        o("intimate", "Say she won't need contracts any more", "You won't need contracts any more. Just come through the window.", "*Pause.* “Window's locked.” *Another.* “...Leave it open.”", "Window. Open. Every night.", { affection: 4 })
       )
     ),
     e2(
@@ -693,7 +693,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*Crimson steam. Chi Lian lounges on her lotus-stone throne and holds your eyes, as she always does, until someone looks away.* *She looks away.* *Then she sits up, scandalised.* “Boy. I have not looked away first in three hundred years. My eyes did it on their own.” *Narrow-eyed:* “They seem to think they've lost to you before. Many times.”",
         o("noble", "They did. In another life", "They did. In another life, you lost often and pretended you hadn't.", "*She laughs, low and furious and delighted.* “Pretended. I don't pretend, boy.” *Pause.* “...Often?”", "Often. I lost to him often. Three hundred years of boredom and I spent a whole life losing. How wonderful.", { affection: 3, trust: 2 }),
-        o("charm", "Offer a rematch, loser pours", "Rematch. Loser pours.", "*She leans forward, steam curling.* “Done.” *Three breaths later she looks away again and swears in a language nobody speaks anymore.* “Pour, boy. I mean— damn it.”", "Lost twice in one night. My body has betrayed me utterly. I want to keep losing.", { affection: 4, awe: 1 }),
+        o("charm", "Offer a rematch, loser pours", "Rematch. Loser pours.", "*She leans forward, steam curling.* “Done.” *Three breaths later she looks away again and swears in a language nobody speaks any more.* “Pour, boy. I mean— damn it.”", "Lost twice in one night. My body has betrayed me utterly. I want to keep losing.", { affection: 4, awe: 1 }),
         o("villain", "Tell her she knelt to me, too", "Your eyes aren't the only thing that remembers losing to me.", "*The steam goes still.* “Careful, boy.” *A slow smile.* “Very careful. I might want to find out what else.”", "Kneel, boy. Except I'm the one who knelt. In some other life. I need to know.", { awe: 3, corruption: 1 })
       ),
       st(
@@ -718,7 +718,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       ),
       st(
         "*She stares at the steam.* “You told me, before. ‘I'll come back through the front gate, and you'll make me kneel.’ ” *A short, wet laugh.* “And you did. And I didn't make you kneel. I looked away.”",
-        o("charm", "Make me kneel now, then", "Make me kneel now, then. I owe you.", "*Her eyes glint.* “Kneel, boy.” *You do, and she cups your face and kisses you, and the steam rises like a curtain.*", "He knelt. Of his own will. That's the only kind I want.", { affection: 4, awe: 1 }, { isFadeToBlack: true }),
+        o("charm", "Make me kneel now, then", "Make me kneel now, then. I owe you.", "*Her eyes glint.* “Kneel, boy.” *You do. She cups your face and leans down until her breath is on your mouth, and stops there.* “...Not yet,” *she whispers.* “Not with a dead life watching. Ask me again in this one.”", "He knelt. Of his own will. That's the only kind I want, and I want it in this life.", { affection: 4, awe: 1 }),
         o("noble", "Say looking away was the bravest thing", "Looking away was braver than any staring contest.", "*She snorts.* “Don't make a virtue of my losses.” *A pause.* “...It was, though.”", "Brave. Not weak. I'll take it, from him.", { affection: 3, trust: 2 })
       ),
       st(
@@ -1334,7 +1334,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
         "*Dugu Xue blocks your first cut in the Arena, then your second, then laughs, and it isn't her usual laugh.* “By the Tomb. I know your guard. I know where it opens.” *She lowers her blade.* “Sloppy on the left. Always was.” *Her grin falters.* “Always was? I met you this month.”",
         o("noble", "You learned it in another life", "You learned that opening in another life. You hit it often.", "*She stares at her sword.* “Another life.” *Then the grin is back, wilder.* “Good. Then I've a head start on killing you.”", "Another life and I still knew his guard. The Tomb keeps its blades sharp across deaths.", { affection: 3, trust: 2 }),
         o("charm", "Ask what else she grades about me", "What else do you grade me on, I wonder?", "*She looks you up and down, slowly.* “Kissing.” *She blinks.* “...I haven't kissed you. Why do I know it's a six?”", "A six. Sloppy guard. Again. My mouth knows a rematch is owed.", { affection: 4, awe: 1 }),
-        o("villain", "Close the opening and cut her instead", "*You close the left guard and nick her sleeve.* Not anymore.", "*She roars with delight.* “Changed it! You changed it for me!” *She lunges again.* “Again!”", "He fixed the flaw because I knew it. A man who learns from a corpse's memory. Perfect.", { affection: 2, awe: 3 })
+        o("villain", "Close the opening and cut her instead", "*You close the left guard and nick her sleeve.* Not any more.", "*She roars with delight.* “Changed it! You changed it for me!” *She lunges again.* “Again!”", "He fixed the flaw because I knew it. A man who learns from a corpse's memory. Perfect.", { affection: 2, awe: 3 })
       ),
       st(
         "*Later, she sits on the Arena wall with her broken sword across her knees.* “I dream of a boy humming in the Tomb. The one I couldn't save. And you're there, humming the same tune.” *She doesn't laugh.* “Nobody knows that tune. Nobody living.”",

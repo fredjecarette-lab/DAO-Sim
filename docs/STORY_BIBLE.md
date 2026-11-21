@@ -66,6 +66,8 @@ Script pushes hardest (this is the in-world reason for Heart Demons and tribulat
   milestone 4 is the first night. A talk, moment or Living Together scene may come before them only
   as a near miss; one that comes after (gate it with `unlock.minMilestones`) should remember them,
   not repeat them. The milestone-5 ceremony belongs to milestone 5; a talk before it is the eve.
+  Past-life echo talks follow the same rule: they may remember a night from the last life, but a
+  first night in this one is a near miss until milestone 4.
 - Show the world reacting to the player's rising name (renown/dread).
 - Keep UI strings short; story text can breathe in narration fields.
 - Use the realm/building/item names that exist in the game (see §6).
@@ -279,10 +281,28 @@ wait until Ming Yue's bond story reunites them (`bond_mingyue_complete`).
 **Close friends, not pairs.** The "close" invitations in `jointScenes.ts` (for example Bai Ruoxi
 and Su Qingxue, Chi Lian and Ming Yue, Yan Ming and Dugu Xue) are nights both women share *with
 the Sovereign* because they trust each other. They are player-centred and do not make the two a
-romance pair; only the pairs above court each other.
+romance pair; only the pairs above court each other. The two women may kiss each other in a shared
+night (owner's call, Session 3) without becoming a pair: that needs `interRomance` and the scenes
+that court it.
 
 **Bai Ruoxi and Qin Shuang.** Fourteen duels since they were girls, seven wins each, and one draw
 on a frozen river that neither will admit was a draw.
+
+**Timelines settled in the narrative audit (Session 3).**
+- **Gu Qingcheng (34):** Hua Qing's lady-in-waiting at 14; presented to Patriarch Cang the morning
+  after her sixteenth birthday (so the Empress remembers the wrong day); copied his ledgers for nine
+  years; walked out at 25. Eighteen years since the gift, nine years free and running her house.
+  The folio Hua Qing blamed her for went missing nine years ago, not centuries.
+- **Shen Lian (140):** expelled from Bamboo Sanctuary twenty years ago (Gu Wen, 41, testified at
+  about 21). A century and more at the furnace; twenty years of exile.
+- **Han Feng (45):** about ten years in the guard, four of them with the prince; exiled twenty years
+  ago after Black Reed Pass.
+- **Su Qingxue (22):** under the well-lid at six, so sixteen years with Azure Peak. Her "fall in
+  the snow" page was the grove (ch2_b3); her bond step III is the Script's second try at the Azure
+  Mist lotus rites, the same Correction that sends Lin Yue's lightning; the Echo ambush in her life
+  talks is the last.
+- **Chi Lian (300):** her first lost staring contest is milestone 1; the story of her mother is
+  milestone 3.
 
 ## 8. Pacing targets
 

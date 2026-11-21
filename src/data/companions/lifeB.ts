@@ -60,7 +60,7 @@ function life(
     conclusion,
     stages: stages.map((s, si) => ({
       narrative: s.narrative,
-      options: s.options.map((op, oi) => ({ id: `${id}_s${si + 1}${"abcdef"[oi]}`, ...op })),
+      options: s.options.map((op, oi) => ({ id: `${id}_s${si + 1}${"abcdefgh"[oi]}`, ...op })),
     })) as [TalkStage, TalkStage, TalkStage],
   };
 }
@@ -937,7 +937,7 @@ const liuqing: CompanionTalk[] = [
     "liuqing_life10",
     "What Whispers Are For",
     { afterTalk: "liuqing_life09", restHours: 48, minChapter: 11 },
-    "After the Echo War, Liu Qing told you what she wants to be when no one is writing the story anymore. Then she told you something without words.",
+    "After the Echo War, Liu Qing told you what she wants to be when no one is writing the story any more. Then she told you something without words.",
     S(
       `*The night after the Echo War. Ming Yue is asleep with her pipa still in her arms; she played until her fingers bled while Chi Lian's fire drowned Chu Tianming's Echo. Liu Qing sits beside her, smoothing her hair, and looks up as you come in.* "She was magnificent," *she whispers.* "I've only ever seen her play to please people. Tonight she played to kill." *Hum.* "I didn't know I could love her more. I was wrong about that, it seems."`,
       o("noble", "Tell her Ming Yue saved a lot of lives tonight", "She saved a great many lives tonight. So did your lanterns.",
@@ -2627,7 +2627,7 @@ const xiuyin: CompanionTalk[] = [
         "Teacher would have written them a correction. So will I.", { trust: 2, affection: 1 })
     ),
     S(
-      `*Dawn. She hasn't slept. She's drawing.* "I learned something tonight. Every great array has a gap somewhere, because whoever draws it is afraid of something." *She looks up.* "I'd like to draw one with no gap. For Cloudpeak. The whole mountain." *She hesitates.* "It would mean I'm not afraid of anything anymore. I don't know if that's true."`,
+      `*Dawn. She hasn't slept. She's drawing.* "I learned something tonight. Every great array has a gap somewhere, because whoever draws it is afraid of something." *She looks up.* "I'd like to draw one with no gap. For Cloudpeak. The whole mountain." *She hesitates.* "It would mean I'm not afraid of anything any more. I don't know if that's true."`,
       o("noble", "Draw it. You're not afraid now", "Draw it. You stood before the second chair and spoke. You're not afraid now.",
         `*She looks at her brush.* "…Not afraid." *She tests the words like a new line.* "Mm. No. I'm not." *She begins the outer ring.* "It'll have your name in it. And Grandmother's. And Yao Ling's. And Teacher's stroke at the close."`,
         "A ward with no gap. Because I'm not afraid. I didn't know until I said it.", { trust: 3, affection: 1 }, { setFlag: "xiuyin_life_array_cloudpeak" }),
@@ -2787,7 +2787,7 @@ const xiuyin: CompanionTalk[] = [
         "Unfinished. On purpose. The first thing I've ever left unfinished on purpose.", { affection: 2, trust: 1 })
     ),
     S(
-      `*She sets the music on the windowsill, where the grove is visible below.* "I used to think the Script wanted me to die on Mu Qingyang's walls so a hero could weep. Now I think it wanted me silent. A strategist bride is mostly silent." *She looks at you.* "I'm not silent anymore. What do I do with all the noise?"`,
+      `*She sets the music on the windowsill, where the grove is visible below.* "I used to think the Script wanted me to die on Mu Qingyang's walls so a hero could weep. Now I think it wanted me silent. A strategist bride is mostly silent." *She looks at you.* "I'm not silent any more. What do I do with all the noise?"`,
       o("noble", "The ward. Cloudpeak's great array, finished", "Finish the ward. Let Cloudpeak stand under your array for ten thousand years.",
         `*Her eyes go to the mountain beyond the window, where faint lines of light run along every ridge.* "It's nearly done." *A small, proud smile.* "Every line load-bearing. Teacher's stroke at the close." *Softly:* "It'll be the loudest thing I ever made."`,
         "The ward. Ten thousand years. My voice, in stone and light.", { trust: 3, affection: 1 }, { req: { flag: "xiuyin_life_array_cloudpeak" } }),

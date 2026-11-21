@@ -191,6 +191,62 @@ export const EPILOGUE_TEXT: EpilogueText = {
     ruoxi_life_queen_unforgiven:
       "Bai Ruoxi made her Queen earn forgiveness the way she had earned everything: in battle, on the right flank, one winter at a time. Some years the Queen is ahead on the tally. Ruoxi is keeping count.",
 
+    hanfeng_life_court_refused:
+      "The old Court offered Han Feng his name back if he would kneel with his banner. He never answered the letter. The Blood Banner marched under Cloudpeak's colours to the end, and its first rule is still carved over the hall door: nobody gets left on the field.",
+    chilian_life_nightingale_tested:
+      "The Nightingale Clause still hangs framed over the Demoness's bed. In all the years since, Liu Qing has never once had to read it again, and Ming Yue has never once found out it exists.",
+    chilian_life_rim_conquered:
+      "The six rim sects fell to the Crimson Gorge in a single month, and the Gorge kept them. Their seals still sit on a cushion beside the lotus-stone throne, and their masters still lower their voices when the steam turns red.",
+    chilian_life_art_refused:
+      "Chi Lian gave the art that tore the sky back to her grandmother and asked her to put it down. Chi Yue never used it again. Nobody in the Gorge knows whether that was obedience or love, and both women refuse to say.",
+
+    qingcheng_life_exchange_open:
+      "The Phoenix Exchange opened to every buyer in the Nine Provinces, and lying for a living became a poor trade within a generation. Heaven, it is said, still owes the Exchange for one unpaid secret.",
+    qingcheng_life_exchange_private:
+      "The Phoenix House never sold to strangers. It stayed small, slow and private, and in all its years not one of its secrets was ever found where it should not be.",
+    qingcheng_life_huaqing_peace:
+      "Every year a birthday letter comes down from the Upper Heavens. The first few were a day late. The Empress has got the date right ever since, and Gu Qingcheng still checks.",
+    qingcheng_life_huaqing_ruin:
+      "The Empress never wrote again, as she was told. Every year, on the wrong day, an unsigned letter arrives unopened at the Phoenix wing, and Gu Qingcheng files it under 'Settled'.",
+    qingcheng_life_room_kept:
+      "The Tribunal's old copying room has a lacquered door with a phoenix on it, and three thousand, two hundred and eighty-one marks on the wall. Clerks still wait outside it. Most of them read the marks while they wait.",
+    qingcheng_life_room_burned:
+      "Where the Tribunal's copying room stood there is a blank wall of new plaster. Gu Qingcheng had two words carved above it, small enough that you have to look: 'Nothing owed.'",
+    waner_life_marquis_owned:
+      "The ninth girl's daughter took her father's house within the year, gracefully and completely. At the Crimson Moon's New Year feast there is still an empty chair beside the seal, and every sibling bows to it first.",
+    waner_life_marquis_refused:
+      "The Marquis of Crimson Moon kept his daughter's nine-word reply in his sleeve until he died, and was buried with it. She did not attend. She sent a very good review of the funeral.",
+    waner_life_theatre:
+      "Ye Wan'er's theatre in the Jade Metropolis never staged a hero's story straight. Children who grew up in its cheap seats laughed at the word 'destiny' all their lives, and the Script never again found an audience there.",
+    shenlian_life_canon_public:
+      "The Indecent Canon went to every province with its warnings printed very large. A great many alchemists blushed through Volume Two, and a great many villages that had no physician found that they had one.",
+    shenlian_life_canon_sealed:
+      "The Indecent Canon stayed sealed in Cloudpeak's library, and every sect in the Nine Provinces queued at the gate for a name on its list. Shen Lian answered the letters on the same day each year, in alphabetical order.",
+    shenlian_life_lingsu_honoured:
+      "Grandmaster Ling Su's tablet stands between the founders in Bamboo Sanctuary's Hall of Masters again. Gu Wen carried the petition himself and stood in the council chamber until they said yes.",
+    shenlian_life_sanctuary_spurned:
+      "Bamboo Sanctuary's Hall of Masters still has a gap between the founders that nobody has filled. Elders walk past it every morning. Shen Lian never answered their register, and never needed to.",
+    shenlian_life_grow_old:
+      "Shen Lian poured out the borrowed years and let herself go grey at her cauldron, shouting at disciples from a chair. When the stair to the twin cauldron grew too steep, the Sovereign carried her up it himself, as he had promised.",
+    shenlian_life_shared_breath:
+      "Shen Lian never stole a year. She and the Sovereign learned to share them, breath to breath, one night at a time, and the Alchemy Hall has a cauldron that has not gone cold since.",
+    shenlian_life_hall_bed:
+      "The Consort of the Nine Tripods slept beside her furnace to the end, in a narrow bed that smelled of sulphur. The silk suite the Pavilion prepared for her is a drying room for ginseng now.",
+    shenlian_life_pavilion_furnace:
+      "The consort's suite in the Inner Pavilion is the only one with a furnace in it. The silk walls were replaced eleven times. The steward kept count, and eventually stopped crying about it.",
+    shenlian_life_qingxue_truce:
+      "The frost saintess and the indecent consort never quite became friends. But every winter a sealed warming salve arrives at the arena in very large, respectable characters, and every winter it is used.",
+    shenlian_life_qingxue_feud:
+      "Su Qingxue never forgave Shen Lian for examining her in front of the whole arena. She also walked better for the rest of her life, and has never once admitted the two facts are related.",
+    qingxue_life_mercy:
+      "Elder Ning of Azure Peak went home with his life and his debt paid in full. He never came to Cloudpeak again. He kept a frost blade on his wall that he never drew, and told his disciples it was a gift.",
+    qingxue_life_frost_judgment:
+      "Azure Peak still tells of the morning its Saintess cut an elder's beard before forty swordsmen. The lock of white hair hangs in the Unwritten Sword's hall, labelled in a precise hand: 'Debt paid.'",
+    qingxue_life_order:
+      "The Unwritten Sword outlived its first terrible recruits, and their students, and theirs. Its first rule is still written larger than the others: 'We protect those no story protects.'",
+    qingxue_life_waner:
+      "Su Qingxue courted Ye Wan'er the only way she knew how, in numbered points and dawn duels. The two of them still argue at every meal, and nobody on the mountain believes a word of it.",
+
     // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",

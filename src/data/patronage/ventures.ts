@@ -21,7 +21,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "The Herb-Walled Ward",
         scene:
-          "A second ward now, walled with living herbs so the air itself is medicine. “I have four students. They call me Teacher Lin, and the first week I hid in the store-room every time they did.” *A small, firm nod.* “I don't hide anymore.”",
+          "A second ward now, walled with living herbs so the air itself is medicine. “I have four students. They call me Teacher Lin, and the first week I hid in the store-room every time they did.” *A small, firm nod.* “I don't hide any more.”",
         effects: { injuryReduce: 0.02 },
         effectText: "+2% shorter injuries",
       },
@@ -152,7 +152,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "The Name Over the Gate",
         scene:
-          "Grandmaster Ling Su's name is carved over the gate, and three Bamboo Sanctuary disciples arrived this week asking to transfer. *She reads their letters aloud to you beside the banked furnace, delighted.* “They don't call it indecent anymore. They call it 'advanced'.” *Her voice softens.* “She'd have liked you, child. She liked anyone who made the elders sweat.”",
+          "Grandmaster Ling Su's name is carved over the gate, and three Bamboo Sanctuary disciples arrived this week asking to transfer. *She reads their letters aloud to you beside the banked furnace, delighted.* “They don't call it indecent any more. They call it 'advanced'.” *Her voice softens.* “She'd have liked you, child. She liked anyone who made the elders sweat.”",
         effects: { craftSpeed: 0.03 },
         effectText: "+3% crafting speed",
       },
@@ -710,7 +710,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "The Hall of Fair Thunder",
         scene:
-          "Duellists from every frozen province come to fight on ice that cannot cheat, and no one in Frostveil calls her a whetstone anymore. *After her hundredth fair win, she finds you outside under the storm and says your name, just once, very quietly.* Then she clears her throat. “That doesn't count. Again!”",
+          "Duellists from every frozen province come to fight on ice that cannot cheat, and no one in Frostveil calls her a whetstone any more. *After her hundredth fair win, she finds you outside under the storm and says your name, just once, very quietly.* Then she clears her throat. “That doesn't count. Again!”",
         effects: { powerMult: 0.02 },
         effectText: "+2% combat power",
       },
@@ -958,7 +958,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "Nothing Here Is an Illusion",
         scene:
-          "The Fox-Fire Night Market is the most famous midnight in the Nine Provinces, and not a single stall in it is fake. *Behind the last lantern she lets the illusions drop, and only one tail remains, real and a little ragged.* “Nothing in this market is fake anymore, darling.” *Very quietly, very plainly.* “Nor is this.”",
+          "The Fox-Fire Night Market is the most famous midnight in the Nine Provinces, and not a single stall in it is fake. *Behind the last lantern she lets the illusions drop, and only one tail remains, real and a little ragged.* “Nothing in this market is fake any more, darling.” *Very quietly, very plainly.* “Nor is this.”",
         effects: { doubleDrop: 0.03 },
         effectText: "+3% double-drop chance",
       },

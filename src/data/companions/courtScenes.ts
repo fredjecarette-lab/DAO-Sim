@@ -161,7 +161,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("linyue", "He's resting. He's been coughing blood since the tournament and he won't let anyone say so.", "Stubborn"),
       l("waner", "Mm. And you'd stop me with... broth?", "Amused"),
       l("linyue", "With whatever I have. I saw your eyes in the tournament gallery. You watch people like they're a play.", "Defiant"),
-      l("waner", "Sweet child, they are. *She tilts the tray level with one finger.* You're the scene where the sister dies so the hero can weep. I've read it. I'd rather not watch it.", "Quiet"),
+      l("waner", "Sweet child, they are. *She tilts the tray level with one finger.* You're the scene where the sister dies so the hero can weep. Every bad play has one. I'd rather not watch it.", "Quiet"),
       l("linyue", "*The tray rattles.* ...What?", "Shaken"),
     ],
     choices: [
@@ -205,7 +205,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("luchen", "Again! Senior Han, again — I almost had you that time!", "Fired Up"),
       l("hanfeng", "You almost had the ground. Ground's undefeated, boy.", "Dry"),
       l("luchen", "Big Brother! Tell him the Lu family sword doesn't need body tempering. It's a sword art of the spirit!", "Indignant"),
-      l("hanfeng", "*A long swallow.* I guarded an Emperor twenty years with a body like a brick and a sword like a kitchen knife. The men with sword arts of the spirit are the ones I buried.", "Weary"),
+      l("hanfeng", "*A long swallow.* I stood guard in the old court ten years with a body like a brick and a sword like a kitchen knife. The men with sword arts of the spirit are the ones I buried.", "Weary"),
       l("luchen", "...That's a terrible thing to say.", "Stung"),
       l("hanfeng", "It was a terrible thing to do. Up.", "Gruff"),
     ],
@@ -291,7 +291,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("qingxue", "You were in the tournament gallery. You laughed when Lin Feng's ring began to glow.", "Icy"),
       l("waner", "Because it was funny, Saintess. An old ghost in a ring whispering him the answers, and all of Azure Peak calling it talent.", "Amused"),
       l("qingxue", "*Frost creeps along the railing toward Wan'er's fingers.* You speak as if you knew how the day would end.", "Suspicious"),
-      l("waner", "I knew how it was written to end. Then our Sovereign wrote over it. Didn't you feel the page tear? *She leans close enough to fog the frost.* You looked lovely, confused.", "Teasing"),
+      l("waner", "I know how days like that are always written to end. Then our Sovereign wrote over it. Didn't you feel the page tear? *She leans close enough to fog the frost.* You looked lovely, confused.", "Teasing"),
       l("qingxue", "The Sovereign is a gentle man. He would never— *Wan'er laughs.* ...Get off my railing.", "Flustered"),
     ],
     choices: [
@@ -834,7 +834,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "The caravan captain and the disgraced guard have found the Spirit Kitchen's cooking wine. Both refuse to admit it's the second jar.",
     lines: [
-      l("hanfeng", "Twenty years guarding an Emperor who never learned my name.", "Maudlin"),
+      l("hanfeng", "Four years guarding a prince who never learned my name.", "Maudlin"),
       l("baizhan", "Fourteen years guarding a little mistress who learned everyone's price.", "Mellow"),
       l("hanfeng", "To bad masters.", "Raising the Gourd"),
       l("baizhan", "*Lifts the jar.* To good ones. Late.", "Warm"),
@@ -2105,7 +2105,7 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("huaqing", "Concubine-designate Gu. You left the Upper Court without leave, and with my cipher ledgers.", "Glacial"),
       l("qingcheng", "With Patriarch Cang's cipher ledgers, Your Majesty. Yours were never that interesting.", "Polished"),
-      l("huaqing", "You were promised to the Throne. Do you know what it cost me to explain your absence?", "Cold"),
+      l("huaqing", "You were my gift to the Patriarch. Do you know what it cost me to explain your absence?", "Cold"),
       l("qingcheng", "Less than it would have cost me to stay. I read what the ledgers say about you, too. You were marked for Correction three centuries ago, and never knew.", "Quiet"),
       l("huaqing", "*The teacup frosts over in her hand.* ...Show me.", "Shaken"),
     ],
@@ -2561,7 +2561,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Matriarch Chi Yue, who tore the sky thirty thousand years ago, has finally come to see her granddaughter. Chi Lian has made the hot spring boil.",
     lines: [
       l("chiyue", "Little ember. You've grown. Last I saw you, you fit in a teacup.", "Fond"),
-      l("chilian", "Last I saw you, you were walking into the sky. You didn't look back. Not once in three hundred years.", "Seething"),
+      l("chilian", "You walked into the sky before I was born, and you never looked back. Not once in three hundred years.", "Seething"),
       l("chiyue", "Heaven was hunting our line. I tore a hole in its face and drew every eye to it, so nobody would remember a little demoness in a gorge.", "Calm"),
       l("chilian", "*The water hisses.* You could have told me.", "Raw"),
       l("chiyue", "Then it wouldn't have worked, child. *She steps into the boiling spring as if it were bathwater.* I'm telling you now. Late. As grandmothers are.", "Gentle"),
@@ -2605,7 +2605,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Matriarch Chi Yue has taken a fancy to Su Qingxue. Su Qingxue would like it noted, for the record, that she has not taken a fancy back.",
     lines: [
-      l("chiyue", "Azure Peak. Frost sword. Such posture. Thirty thousand years ago your founder was a skinny boy who sold me dumplings.", "Delighted"),
+      l("chiyue", "Azure Peak. Frost sword. Such posture. Ten thousand years ago your founder was a skinny boy who sold me dumplings.", "Delighted"),
       l("qingxue", "Our founder was Celestial Master Yun of the Pure Frost Lineage.", "Stiff"),
       l("chiyue", "He was a skinny boy who sold me dumplings and cried when it rained. Ask him — oh, he's dead. Pity.", "Wicked"),
       l("qingxue", "*Frost climbs her sleeve.* Senior, with respect—", "Bristling"),

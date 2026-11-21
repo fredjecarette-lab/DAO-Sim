@@ -44,14 +44,15 @@ Every file goes under `src/art/gemini/`:
 | `items/scroll/<id>.svg` | Talismans and scrolls | square | |
 | `items/dish/<id>.svg` | Cooked dishes | square | |
 | `items/tool/<id>.svg` | Tools (pickaxes, sickles, hoes…) | square | |
-| `items/crop/<id>.svg` | Crops and herbs (seeds reuse it, shown smaller) | square | |
+| `items/crop/<id>.svg` | Crops and herbs | square | |
+| `items/seed/<id>.svg` | Seeds (one per crop key; without one, the crop art is shown smaller) | square | |
 | `items/pet/<id>.svg` | Spirit pets | square | |
 
 Square art is shown inside a rounded tile at 34–70 px, so keep the subject centred, with about 8% padding.
 
 ## 3. Order of work
 
-1. **Creatures** (28/140 done). Each zone's guardian and elite first, then the rest zone by zone. These are the most visible.
+1. **Creatures** (30/140 done). Each zone's guardian and elite first, then the rest zone by zone. These are the most visible.
 2. **Zone banners** (14/14).
 3. **Legendary artifacts** (14/14) and the **11 gear slots**.
 4. **Items** that still show a glyph (marked *glyph* below).
@@ -78,9 +79,9 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A translucent spirit, drawn in thin wisps and pale washes. A pale flicker that lives inside hollow bamboo and whistles when the wind passes through. Blades pass through it like smoke.
 - ⬜ `creatures/bamboo_hollows_ink_paw_bear` — **Ink-Pawed Bamboo Bear**, *Glutton of the Shoots*.
   A spirit beast, natural anatomy with one uncanny feature. A round, black-and-white bear that eats its weight in spirit bamboo shoots each day and resents any interruption. It looks soft.
-- ⬜ `creatures/bamboo_hollows_ruin_scavenger` — **Cloudpeak Ruin-Scavenger**, *Grave-Robber of the Terraces*.
+- ✅ `creatures/bamboo_hollows_ruin_scavenger` — **Cloudpeak Ruin-Scavenger**, *Grave-Robber of the Terraces*.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. Mortals and failed outer disciples from the Qingyun Border Market who dig through Cloudpeak's ruins for anything that still glows. They know half a breathing technique and a whole vocabulary of curses.
-- ⬜ `creatures/bamboo_hollows_mistweaver_moth` — **Mist-Weaver Moth**, *Painter of False Paths*.
+- ✅ `creatures/bamboo_hollows_mistweaver_moth` — **Mist-Weaver Moth**, *Painter of False Paths*.
   A spirit beast, natural anatomy with one uncanny feature. A moth the size of a hand-fan whose wings shed glittering, fog-coloured dust. Breathe it and the bamboo seems to shift, and every path doubles back on itself.
 - ⬜ `creatures/bamboo_hollows_husk_sentinel` — **Bamboo-Husk Sentinel**, *Sparring Puppet of a Dead Sect*.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A man-sized training puppet of lashed bamboo and talisman paper, still walking its patrol through the hollows. It strikes in the stiff forms of an old sparring manual.
@@ -110,7 +111,7 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
 - ⬜ `creatures/misty_thickets_sword_washer` — **Disgraced Sword-Washer**, *Outcast of Azure Peak*.
   A rogue cultivator in robes, face half-hidden, holding a weapon or talisman. A former Azure Peak outer disciple, expelled for losing a duel he was always meant to lose. He haunts the thickets with a beautifully kept sword and a terrible temper.
 - ⬜ `creatures/misty_thickets_jade_stag` — **Jade-Antlered Mist Stag**, *Crown of Green Light*.
-  A spirit beast, natural anatomy with one uncanny feature. A towering white stag whose antlers crystallize the forest's Wood Qi into translucent green jade. It is docile until hunted, then terrifying.
+  A spirit beast, natural anatomy with one uncanny feature. A towering white stag whose antlers crystallise the forest's Wood Qi into translucent green jade. It is docile until hunted, then terrifying.
 - ✅ `creatures/misty_thickets_shrine_lion` — **Moss-Eyed Shrine Lion**, *Guardian of the Roadside Altar* — **elite**, a bigger, scarred or crowned version.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A stone guardian lion that stepped down from a ruined roadside shrine and never went back. It moves with a grinding slowness that turns suddenly fast.
 - ✅ `creatures/misty_thickets_antler_king` — **Antler-King of the Thousand Fogs**, *Sovereign of the Valley Mist* — **guardian**, make it grand.
@@ -188,7 +189,7 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
   A made thing (puppet, golem, array-guardian), joints and seams visible. A golem of cold iron and quartz, taller than a gate, which stands motionless until something crosses its line. Then it does not stop.
 - ✅ `creatures/coldiron_caverns_old_silt_coil` — **Old Silt-Coil**, *Cave Wyrm of the Black Lake* — **elite**, a bigger, scarred or crowned version.
   A dragon or dragon-kin, long coiling body, scales suggested by brush hatching. An ancient cave wyrm coiled in the underground lake at the bottom of the quarries, pale, blind and as long as a city street. It surges out of the black water without warning.
-- ✅ `creatures/coldiron_caverns_frost_golem` — **Frost-Armored Stone Golem**, *Sentinel of the Forgotten Order* — **guardian**, make it grand.
+- ✅ `creatures/coldiron_caverns_frost_golem` — **Frost-Armoured Stone Golem**, *Sentinel of the Forgotten Order* — **guardian**, make it grand.
   A made thing (puppet, golem, array-guardian), joints and seams visible. The great guardian of the caverns, a golem of cold iron and quartz rimed in permanent frost, raised as a sentry by the old sect. It still obeys orders no one remembers.
 
 ### 6. The Frostveil Steppe (Golden Core)
@@ -453,7 +454,7 @@ Square 1:1, subject centred / facing left, simple SVG shapes, no heavy filters.
 - ✅ `gear/recipe/legendary_misty_thickets` — **Crown of the Thousand Fogs** (crown, from Antler-King of the Thousand Fogs). A circlet grown from the Antler-King's crown-tine, green jade veined with living mist. Its wearer never loses the path, even in fog thick enough to drown in. Gold leaf and a faint vermilion glow.
 - ✅ `gear/recipe/legendary_ironback_ravine` — **Hauberk of the Last Rider** (robe, from Ironback Mountain-Splitter). Plate hammered from the Mountain-Splitter's fused back-armour and the rusted war-saddle beneath it. It is impossibly heavy until its wearer stands their ground; then it weighs nothing at all. Gold leaf and a faint vermilion glow.
 - ✅ `gear/recipe/legendary_lotus_marshes` — **Ninth-Petal Brush** (weapon, from Nine-Petal Blood Lotus). A talisman brush whose shaft is a petrified lotus stem and whose bristles are crow plume steeped in the demon's sap. Characters written with it bleed into the paper and keep bleeding. Gold leaf and a faint vermilion glow.
-- ✅ `gear/recipe/legendary_coldiron_caverns` — **Heart of the Forgotten Order** (pendant, from Frost-Armored Stone Golem). The Frost-Armored Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Gold leaf and a faint vermilion glow.
+- ✅ `gear/recipe/legendary_coldiron_caverns` — **Heart of the Forgotten Order** (pendant, from Frost-Armoured Stone Golem). The Frost-Armoured Golem's own heartstone, set in a frame of cold iron and worn as a pendant. It hums with the last order its maker gave, and its bearer's meridians fall into the same unhurried rhythm. Gold leaf and a faint vermilion glow.
 - ✅ `gear/recipe/legendary_frostveil_steppe` — **Mantle of the White Calamity** (mantle, from White Calamity). A cloak of the great wolf's own white fur, edged with frost that never melts. Its wearer feels no cold and leaves no tracks in snow, and wolves lower their heads as it passes. Gold leaf and a faint vermilion glow.
 - ✅ `gear/recipe/legendary_ashen_wastes` — **Ten-Thousand-Grave Sabre** (weapon, from The Unburied Marshal). The Unburied Marshal's sabre, broad and grey, its edge notched once for every life it took. It was meant to be a reborn war-god's first treasure. Gold leaf and a faint vermilion glow.
 - ✅ `gear/recipe/legendary_wyrm_trench` — **Huoluan's Molten Fang** (weapon, from Huoluan, the Trench Sovereign). A sabre ground from one of the trench-wyrm's fangs, its edge still glowing like a banked coal. It hisses when drawn in the rain, and the forges of the Wastes flare as its bearer passes. Gold leaf and a faint vermilion glow.
@@ -474,7 +475,7 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - 🖼️ `items/resource/copper_ore` — **Spirit Copper Ore**: Soft, Qi-warm copper from shallow mountain seams; the first metal a sect smith learns on.
 - 🖼️ `items/resource/cold_iron` — **Cold Iron Ore**: Ore that stays frost-cold even in the furnace, prized for flying swords.
 - 🖼️ `items/resource/starsteel` — **Astral Starsteel**: Meteoric metal still humming with starlight Qi.
-- 🖼️ `items/resource/heaven_jade` — **Nine-Heavens Jade**: Jade that crystallized for ages inside a dragon vein.
+- 🖼️ `items/resource/heaven_jade` — **Nine-Heavens Jade**: Jade that crystallised for ages inside a dragon vein.
 - 🖼️ `items/resource/spirit_quartz` — **Spirit Quartz**: Clear crystal that holds a charge of Qi.
 - 🖼️ `items/resource/runic_sand` — **Cinnabar Runic Sand**: Cinnabar ground fine and blessed for talisman ink.
 - 🖼️ `items/resource/spirit_bamboo` — **Cloudpeak Bamboo**: Springy green bamboo from Cloudpeak's own slopes.
@@ -590,10 +591,10 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - ✅ `items/pill/bloodvineElixir` — **Nether Bloodvine Elixir**: Bloodvine and a fiend's core, drunk hot.
 - ✅ `items/pill/daoFruitPill` — **Dao Fruit Ascension Pill**: A Dao Fruit sealed in snow lotus and moonlight.
 - ✅ `items/pill/purifyPill` — **Clear-Spring Purification Pill**: Clear spring water and a river pearl.
-- ✅ `items/pill/ginsengVigorPill` — **Golden Ginseng Vigor Pill**: Dragon ginseng rolled around a beast core.
-- ⬜ `items/pill/furyPill` — **Flameberry Fury Pill**: Flameberry and blood orchid, bitter and burning. *(glyph)*
+- ✅ `items/pill/ginsengVigorPill` — **Golden Ginseng Vigour Pill**: Dragon ginseng rolled around a beast core.
+- ✅ `items/pill/furyPill` — **Flameberry Fury Pill**: Flameberry and blood orchid, bitter and burning.
 - ✅ `items/pill/bastionPill` — **Frost-Plum Bastion Pill**: Ice plum and frost lotus set hard as a city wall.
-- ⬜ `items/pill/treasureHoundPill` — **Ash-Pepper Treasure-Hound Pill**: Battlefield pepper and a fiend's core sharpen the nose for loot. *(glyph)*
+- ✅ `items/pill/treasureHoundPill` — **Ash-Pepper Treasure-Hound Pill**: Battlefield pepper and a fiend's core sharpen the nose for loot.
 - ✅ `items/pill/dreamPill` — **Velvet Dreamshade Pill**: Night lotus and dreamshade: you learn in your sleep.
 - ✅ `items/pill/thunderWarPill` — **Thunder-Marrow War Pill**: Storm bamboo, thunder moss and a roc's talon.
 - ✅ `items/pill/cloudGatherPill` — **Cloud-Ambergris Gathering Pill**: Cloud rice and whale ambergris: the Upper Realm's gathering powder.
@@ -605,7 +606,7 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - 🖼️ `items/scroll/shieldTalisman` — **Jade Bell Shield Talisman**: A bell-seal whose chime hardens the air.
 - 🖼️ `items/scroll/lightningScroll` — **Nine-Lightning Sword Scroll**: Nine sword-lightnings folded into one sheet of paper.
 - 🖼️ `items/scroll/bloodSeal` — **Abyssal Blood-Siphon Seal**: An abyssal seal that drinks what it wounds.
-- 🖼️ `items/scroll/breakTalisman` — **Heaven-Stabilizing Ward**: A ward that pins heaven's pressure in place.
+- 🖼️ `items/scroll/breakTalisman` — **Heaven-Stabilising Ward**: A ward that pins heaven's pressure in place.
 - 🖼️ `items/scroll/spiritArrayScroll` — **Spirit-Gathering Array Scroll**: A pocket array on ironwood rods.
 - 🖼️ `items/scroll/companionManual` — **Dao-Heart Cultivation Manual**: A cultivation manual annotated in your own hand.
 - ✅ `items/scroll/gatherWard` — **Swift-Harvest Talisman**: A resin-and-ink charm tied to a tool handle.
@@ -632,7 +633,7 @@ Zone gear sets (13 pieces each) use the slot art. If you want to give a whole se
 - ⬜ `items/dish/dew_porridge` — **Dew-Grass Porridge**: The light breakfast of monks before morning meditation. *(glyph)*
 - ⬜ `items/dish/cleansing_broth` — **Cleansing Lotus Broth**: A bitter broth that leaches pill poison: −25 toxicity, and it fades faster for an hour. *(glyph)*
 - ⬜ `items/dish/ginseng_broth` — **Golden Ginseng Hunter's Broth**: Dragon ginseng simmered with game and carp until the broth turns gold. *(glyph)*
-- ⬜ `items/dish/roast_game` — **Roasted Spirit Game**: Hearty spit-roast for hunters and duelists. *(glyph)*
+- ⬜ `items/dish/roast_game` — **Roasted Spirit Game**: Hearty spit-roast for hunters and duellists. *(glyph)*
 - ⬜ `items/dish/jade_carp_soup` — **Jade Carp Soup**: Clear soup that sharpens hands and eyes. *(glyph)*
 - ⬜ `items/dish/dewflower_cakes` — **Moon-Dewflower Mist Cakes**: Steamed at night so the dewflowers stay open. *(glyph)*
 - ⬜ `items/dish/still_heart_tea` — **Still-Heart Tea**: Drink before a breakthrough: +12% to overcome a Heart Demon for an hour. *(glyph)*

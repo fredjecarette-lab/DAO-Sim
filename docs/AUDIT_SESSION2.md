@@ -208,7 +208,7 @@ No romance with men. Domain rulers stay at their courts or visit. No spoilers be
 
 ## Method
 
-Scratch scripts, kept out of the repo:
+The scripts are now in the repo, in `scripts/narrative/` (`dump.ts`, `overlap.ts`, `fades.ts`, `unread-flags.sh`). Originally:
 - **Dump.** Load every pack, talk, moment and Living Together pack through `tsx`, and write one readable text file per companion: profile, bond quest and milestones; talks with their unlocks, options, gates and flags; moments and Living Together.
 - **Overlap.** Split each milestone `sceneText` and bond `completionReply` into sentences, and list every talk that contains the same sentence. This finds the replays in item 1, item 17 and the Su Tang item.
 - **Fades.** List every main talk (t01–t10) with an `isFadeToBlack` option, with its unlock. All 31 women have one.

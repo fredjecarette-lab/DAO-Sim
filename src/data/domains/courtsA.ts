@@ -59,7 +59,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "yunxi_n_reeds",
         title: "Smoke in the Reeds",
-        text: "Reed-cutters by the lower pools swear they have heard an old man's voice in the rushes where Lin Feng used to train, offering lost arts, offering revenge. Yun Xi had the whole reed-bed cut and burned in a single afternoon. “Whatever slept in that ring has left its breath in my valley,” she says, “and I do not care for its manners.”",
+        text: "Reed-cutters by the lower pools swear they have heard an old man's voice in the rushes where Lin Feng used to train, offering lost arts, offering revenge. Yun Xi had the whole reed-bed cut and burned in a single afternoon. “Whatever sleeps in that ring, or slept there once, has left its breath in my valley,” she says, “and I do not care for its manners.”",
         minChapter: 2,
       },
       {
@@ -142,7 +142,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "yunxi_p_shard",
         title: "The Fisher's Jade Shard",
-        text: "A spring-fisher has dredged a sliver of old jade from the drained basin, and at night it whispers in a dry old man's voice: offers of lost arts, of revenge, of a name it says Heaven erased. It is a splinter of Lin Feng's ring. Yun Xi will not touch it.",
+        text: "A spring-fisher has dredged a sliver of old jade from the drained basin, and at night it whispers in a dry old man's voice: offers of lost arts, of revenge, of a name it says Heaven erased. The jade matches Lin Feng's ring to the grain, as if the ring had shed a scale. Yun Xi will not touch it.",
         options: [
           {
             label: "Shatter it on the terrace stones.",
@@ -159,7 +159,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Keep it. The Shadow Intelligence Hall will want to hear what it knows.",
-            outcome: "You pocket the whisper. That very night it tells you of a disciple's torch and a mountain burning; you knew already, but now you learn whose ledger it was written in. Yun Xi watches you put it away. “Be careful what you let talk to you, Sect Master.”",
+            outcome: "You pocket the whisper. That very night it tells you of a mountain burning ten thousand years ago, and of the hand that lit the first torch: someone you trusted. It will not say who. Yun Xi watches you put it away. “Be careful what you let talk to you, Sect Master.”",
             affection: -2,
             awe: 3,
             demon: 3,
@@ -403,7 +403,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_n_letter",
         title: "An Exquisitely Polite Letter",
-        text: "A letter has arrived from Azure Mist in Fairy Yun Xi's flawless brush, congratulating the Demoness on 'her new interest in a man who does not run away, which must be a novel experience'. Chi Lian read it aloud to the whole court, twice, laughing. Then she spent an afternoon on her reply and threw away nine drafts. A century, says Captain Hong, and they have never once been impolite.",
+        text: "A letter has arrived from Azure Mist in Fairy Yun Xi's flawless brush, congratulating the Demoness on 'her new interest in a man who does not run away, which must be a novel experience'. Chi Lian read it aloud to the whole court, twice, laughing. Then she spent an afternoon on her reply and threw away nine drafts. Captain Hong, who will have to carry it, has asked for danger pay.",
       },
       {
         id: "chilian_n_wine",
@@ -440,6 +440,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_p_mutineers",
         title: "The Sobered Mutineers",
+        minStage: "sworn",
         text: "Nine guards who turned on Chi Lian under Chu Tianming's peach-blossom charm have woken from it, sick with shame, and wade into the spring on their knees. The Gorge's law for mutiny is the boiling pool. Chi Lian swirls her wine and looks at you. “Well, boy? You broke their mutiny. You decide whether to cook them.”",
         options: [
           {
@@ -730,8 +731,8 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "fengzhi_n_lot41",
         title: "Checking for the Sleeve",
-        text: "The appraisers of the Golden Ledger auction house now examine every cracked mirror three times before it goes on the block. The tale of lot forty-one has become a market proverb, 'checking for the Sovereign's sleeve'. Feng Zhi heard it in the street and laughed aloud, and her guards had to be told it was not an assassination attempt.",
-        minChapter: 4,
+        text: "The appraisers of the Golden Ledger auction house now examine every cracked mirror three times before it goes on the block. The tale of lot forty-one has become a market proverb, 'the Sovereign saw it first'. Feng Zhi heard it in the street and laughed aloud, and her guards had to be told it was not an assassination attempt.",
+        minChapter: 5,
       },
       {
         id: "fengzhi_n_brothers",
@@ -742,7 +743,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         id: "fengzhi_n_fangyi",
         title: "Lucky, But Not That Lucky",
         text: "Whatever truly became of Fang Yi, the market has its own version: a trash young master opened a heavenly eye, tried to buy the city, and found the city had already been bought. Merchants' sons now pray at the Golden Ledger to be lucky 'but not that lucky'. Feng Zhi has quietly abolished the Fang clan's old debt-bonds. She says it was a matter of bookkeeping.",
-        minChapter: 4,
+        minChapter: 5,
       },
       {
         id: "fengzhi_n_liuqing",
@@ -1023,7 +1024,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
     companionId: "xuanji",
     courtName: "The Sunken Spring Pavilion",
     courtDesc:
-      "Matron Xuan Ji keeps court in a pavilion built half into the oldest spirit spring of the Emerald Bamboo Sanctuary, warm water lapping at its foundations and the groves outside whispering in her late husband's formation patterns. Every petitioner is given tea first and heard second, by a custom older than anyone living. The springs feed a thousand mouths and half the Righteous Alliance's pill gardens; the heaven-sent cauldron sits cold in her storehouse, where apprentices dare each other to touch it.",
+      "Matron Xuan Ji keeps court in a pavilion built half into the oldest spirit spring of the Emerald Bamboo Sanctuary, warm water lapping at its foundations and the groves outside whispering in her late husband's formation patterns. Every petitioner is given tea first and heard second, by a custom older than anyone living. The springs feed a thousand mouths and half the Righteous Alliance's pill gardens; the bitter channels the heaven-sent cauldron drank dry are still being dug out, one spring at a time.",
     playerTitle: "Lord of the Emerald Springs",
     consortTitle: "Spring Matron of the Sovereign",
     greetings: {
@@ -1072,8 +1073,8 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       },
       {
         id: "xuanji_n_cauldron",
-        title: "The Cold Cauldron",
-        text: "Mu Qingyang's heaven-sent cauldron sits cold in the Matron's storehouse, wrapped in three layers of oiled silk. On festival nights apprentices dare each other to touch it; the bravest swear it still feels hungry. Apothecary Pupil Tang has started charging a copper a peek and giving the coins to the spring orphans. The Matron pretends not to know.",
+        title: "The Scorched Ring",
+        text: "A ring of scorched flagstones in the Pill Conference hall marks where Mu Qingyang's heaven-sent cauldron stood on the day it turned its hunger on the room. The Matron had it roped off rather than scrubbed. On festival nights apprentices dare each other to step inside; the bravest swear the stones still feel hungry. Apothecary Pupil Tang has started charging a copper a dare and giving the coins to the spring orphans. The Matron pretends not to know.",
         minChapter: 5,
       },
       {
@@ -1405,7 +1406,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "lengshuang_n_ninth",
         title: "The Ninth Snowfall",
-        text: "In Frostveil the ninth snowfall of the year is the season of weddings and executions, both performed on the frozen lake. Ten years ago Leng Shuang chose the second for her uncles on the eve of the first. The star-readers had scheduled her wedding to Qin Haoran for this year's ninth snowfall. The lake remembers what happened instead, and so does the court.",
+        text: "In Frostveil the ninth snowfall of the year is the season of weddings and executions, both performed on the frozen lake. Ten years ago Leng Shuang chose the second for her uncles on the eve of the first. This year the star-readers scheduled her wedding to Qin Haoran, on the same ice. The court, which remembers the last ninth snowfall anyone tried to arrange for her, has stopped taking bets.",
       },
       {
         id: "lengshuang_n_starsteel",
@@ -1427,7 +1428,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
         id: "lengshuang_n_haoran",
         title: "The Swordsman After the Lake",
         text: "Qin Haoran, the destined consort who fell through the ice of his own triumph, is the talk of every tavern in the domain. Some say he went home to farm; some say he swore a life-debt to the Sovereign; his cousin Qin Shuang says only that he finally lost a duel and is a better man for it. The Queen has forbidden the minstrels to sing about him. They sing about you instead.",
-        minChapter: 6,
+        minChapter: 7,
       },
       {
         id: "lengshuang_n_legion",
@@ -1660,7 +1661,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
           },
           {
             label: "Burn it. No one should read her fate, even a kind one.",
-            outcome: "The reading curls up in the warm-room hearth. The Queen watches it burn, then turns to you with something fierce and bright in her eyes. “Yes. Mine. Not even theirs, not even yours. Mine.” Then she kisses you, hard.",
+            outcome: "The reading curls up in the warm-room hearth. The Queen watches it burn, then turns to you with something fierce and bright in her eyes. “Yes. Mine. Not even theirs, not even yours. Mine.” Then she takes your face in her bare hands and stops a breath from your mouth, as if that, too, is something she means to choose for herself, in her own time.",
             affection: 7,
             trust: 6,
             righteous: 3,

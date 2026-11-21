@@ -81,7 +81,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "yemo_n_cardinal",
         title: "Poison Ink to the Clouds",
-        text: `Cardinal Yin has fled to the Upper Citadel and the shelter of Patriarch Cang. Ye Mo has sent Empress Hua Qing a treaty in poisoned ink proposing they share the Cardinal: 'his head to me, his ledgers to you'. Hua Qing's reply arrived in poisoned ink of her own, which the court agrees means yes.`,
+        text: `When Cardinal Yin fled upward to the shelter of Patriarch Cang, Ye Mo sent Empress Hua Qing a treaty in poisoned ink proposing they share the Cardinal: 'his head to me, his ledgers to you'. Hua Qing's reply arrived in poisoned ink of her own, which the court agrees means yes.`,
         minChapter: 9,
       },
       {
@@ -359,7 +359,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     },
     farewells: [
       `*She tosses you a wineskin for the road.* “Don't die. Ledger's full enough. If you do, I'll write your name so badly the ancestors won't recognise you.”`,
-      `*She walks you to the edge of the black glass, punches your shoulder, then grabs your collar and kisses you hard.* “That's a down payment. Come back and collect the rest.”`,
+      `*She walks you to the edge of the black glass, punches your shoulder, then grabs your collar, hauls you in until your noses touch, and lets go, grinning.* “That's a down payment. Come back and collect the rest.”`,
       `“Go on. Scheme. Conquer something.” *She turns back to the map table, then calls after you without looking.* “Bring back something to fight. Or wine. Or yourself. Preferably all three.”`,
       `*Twelve banners dip as you leave — an honour they give only to the War-Queen. She glares at her captains.* “Who told them to do that?” *Nobody answers. She's smiling.*`,
     ],
@@ -377,7 +377,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "fengling_n_pits",
         title: "Children of the Slave Pits",
-        text: `Duan Lie's legions were freed slaves who followed the war-god out of the pits, and now that he has been broken many of them wander the black sand with nowhere to go. Some have turned bandit. Some have come to the War-Queen's camp kitchens. Feng Ling, born in a baggage train herself, has ordered that no one be turned away hungry.`,
+        text: `Duan Lie's legions were freed slaves who followed the war-god out of the pits, and now that his legions have scattered many of them wander the black sand with nowhere to go. Some have turned bandit. Some have come to the War-Queen's camp kitchens. Feng Ling, born in a baggage train herself, has ordered that no one be turned away hungry.`,
       },
       {
         id: "fengling_n_wyrm",
@@ -396,14 +396,14 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "fengling_n_duanlie",
-        title: "The War-God After Ashfall",
-        text: `Duan Lie, beaten at Ashfall Pass in front of his own legions, drinks in a border town and tells anyone who will listen that the Script promised him a kneeling queen. His luck is thinning, but it hasn't gone; he still trains every dawn. Feng Ling has forbidden anyone to kill him. 'Your villain says he's still growing,' she says. 'I want to see how big he gets.'`,
+        title: "Songs About the War-God",
+        text: `Every banner in the Wastes has a song about Duan Lie now, and no two end the same way: he farms, he marches under someone else's colours, he sits in a border town over an empty cup. Feng Ling forbids none of them and sings none of them. 'He was a boy with a dead god's memories and Heaven's hand up his back,' she says. 'I beat Heaven. I don't brag about beating the boy.'`,
         minStage: "sworn",
       },
       {
         id: "fengling_n_gold",
         title: "Tribunal Gold in the Ash",
-        text: `Purses of Upper Tribunal gold have been turning up in banner camps, delivered by smiling men who mention Cardinal Yin and the 'true war-god'. With the Cardinal's coup failing in the Velvet Abyss, he seems to be shopping for a new hero. The War-Queen has started weighing her captains' purses at supper, openly, and laughing as she does it.`,
+        text: `Purses of Upper Tribunal gold turned up in banner camps all that season, delivered by smiling men who mentioned Cardinal Yin and a 'true war-god'. The Cardinal, it seems, was shopping for a spare hero. The War-Queen took to weighing her captains' purses at supper, openly, laughing as she did it.`,
         minChapter: 8,
       },
       {
@@ -646,7 +646,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
         resources: { wyrm_meat: 20, dragon_scale: 25 },
         pills: { flameCorePill: 3 },
       },
-      ceremony: `There are no priests in the Wastes. Instead the thirteen banners form a ring on the black glass and Feng Ling and you are hoisted onto their shields and carried three times around the field while the drums thunder and the soldiers bellow every insult they can think of, for luck. Yan Ming hammered the wedding rings from Duan Lie's broken halberd, and Feng Ling bites hers to check it before she lets you put it on. Queen Leng Shuang sends an ice sculpture of a goat in a crown; Feng Ling has it set in the place of honour and toasts it with genuine affection. When the shields set you down, she wrestles you for the first cup of wine and loses on purpose, which shocks her own legions more than any battle ever has.`,
+      ceremony: `There are no priests in the Wastes. Instead the thirteen banners form a ring on the black glass and Feng Ling and you are hoisted onto their shields and carried three times around the field while the drums thunder and the soldiers bellow every insult they can think of, for luck. Yan Ming hammered the wedding rings from the halberd Duan Lie dropped on the plain of empty banners, and Feng Ling bites hers to check it before she lets you put it on. Queen Leng Shuang sends an ice sculpture of a goat in a crown; Feng Ling has it set in the place of honour and toasts it with genuine affection. When the shields set you down, she wrestles you for the first cup of wine and loses on purpose, which shocks her own legions more than any battle ever has.`,
       night: `The tent flaps fall, and the drums outside go quiet one by one on her signal. She stands in front of you on the tiger pelt and lifts her arms. “Armour,” she says. “Every buckle. You don't skip one.” You don't; the pauldrons, the bracers, the greaves, the scarred leather beneath, until she is standing in nothing but her red undershirt, breathing hard, eyes bright as forge-light. “Terms of engagement,” she whispers, and for once her voice isn't loud at all. Then she hauls you down onto the pelt by your collar, laughing against your mouth, her calloused hands already tugging at your sash, and the twelve banners keep watch over the tent until long after dawn.`,
       stayLine: `Stay, then. Rule the Wastes with me. You do the paperwork, I do the shouting. Fair division of labour.`,
       comeHomeLine: `Cloudpeak? Fine. I'll leave Captain Bao the tent and bring the thirteenth banner. Warn your disciples: I'm loud in the mornings, and I cheat at everything.`,
@@ -705,7 +705,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_n_crown",
         title: "The Saint-Son's Crown",
-        text: `Jiang Wuya still has the crown he snatched from the floor, and is said to sleep with it. Court ladies titter that it is paste; the Empress has never confirmed or denied it. The Saint-Son's golden thread grows thinner by the week, and his grandfather's chair in the Tribunal Hall remains empty.`,
+        text: `Jiang Wuya still has the crown he snatched from the floor, and is said to sleep with it. Court ladies titter that it is paste; the Empress has never confirmed or denied it. What else the Saint-Son kept from that day, and what he lost, the court can only guess; the Empress, who saw it all from the Cloud Throne, keeps her guesses to herself.`,
       },
       {
         id: "huaqing_n_masks",
@@ -730,8 +730,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "huaqing_n_flight",
-        title: "The Patriarch's Flight",
-        text: `Patriarch Cang's star dims nightly over the Citadel; he has fled toward the Starfall Court, where the sky is closest to whatever he made his bargain with. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: 'You were right about him. You always were.'`,
+        title: "The Hall of Stopped Clocks",
+        text: `The hall of stopped clocks where Patriarch Cang received the Sovereign has been sealed by the Empress's order, every clock left at the hour it stopped, whatever has become of the man who wound them. A letter from Saintess Xing Lan arrived the same week, addressed to the Empress and containing a single line: 'You were right about him. You always were.'`,
         minChapter: 10,
       },
       {
@@ -777,8 +777,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             demon: 1,
           },
           {
-            label: "Overturn it, then nail the original verdict to the Patriarch's empty chair",
-            outcome: `The whole Citadel hears the hammer. Cang's empty chair wears the verdict like a placard all season. The Empress watches from the throne with a perfectly straight face. “Childish,” she says. “Unbecoming. Precisely what I wanted to do for a thousand years.”`,
+            label: "Overturn it, then nail the original verdict to the Patriarch's chair",
+            outcome: `The whole Citadel hears the hammer. Cang's chair wears the verdict like a placard all season, whoever sits in it. The Empress watches from the throne with a perfectly straight face. “Childish,” she says. “Unbecoming. Precisely what I wanted to do for a thousand years.”`,
             affection: 6,
             awe: 3,
             righteous: 2,
@@ -915,7 +915,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "huaqing_p_grandson",
         title: "The Crownless Saint-Son",
-        text: `Jiang Wuya kneels on the Verdict Stair in a plain grey robe, the paste crown in his hands. His grandfather has abandoned him; Heaven's light has left his face. He asks to serve the Citadel as a common guard. Hua Qing looks down at him for a long moment. “He was meant to replace me. Now he wants to guard my door. Heaven has a sense of humour.”`,
+        text: `Jiang Wuya kneels on the Verdict Stair in a plain grey robe, the paste crown in his hands. Whatever became of his grandfather, the old man's bargain is broken, and whatever light Heaven still leaves on the Saint-Son's face, he has stopped standing in it. He asks to serve the Citadel as a common guard. Hua Qing looks down at him for a long moment. “He was meant to replace me. Now he wants to guard my door. Heaven has a sense of humour.”`,
         minStage: "pact",
         minChapter: 10,
         options: [
@@ -983,7 +983,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
     realmId: "starfall_celestial_court",
     companionId: "xinglan",
     courtName: "The Observatory of Falling Stars",
-    courtDesc: `Silver astrolabes turn slowly in the void above the Starfall Court, and starlight falls through them like snow onto terraces of pale crystal. For millennia its astrologers read Heaven's mandate here and told the Nine Provinces what was destined. Now the mandate charts lie dark, and Saintess Xing Lan holds court in the open observatory, among star-maidens who have begun, cautiously, to read the margins instead.`,
+    courtDesc: `Silver astrolabes turn slowly in the void above the Starfall Court, and starlight falls through them like snow onto terraces of pale crystal. For millennia its astrologers read Heaven's mandate here and told the Nine Provinces what was destined. Now the mandate charts no longer speak for Heaven, and Saintess Xing Lan holds court in the open observatory, among star-maidens who have begun, cautiously, to read the margins instead.`,
     playerTitle: "Co-Author of the Starfall Court",
     consortTitle: "Saintess of the Margins, Bride of the Sovereign",
     greetings: {
@@ -1022,8 +1022,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       },
       {
         id: "xinglan_n_charts",
-        title: "The Dark Charts",
-        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts have gone dark, and astrologers from a hundred sects arrive daily to stare at the blank brass in horror. The Saintess has had chairs set out for them. 'Let them sit,' she says. 'It takes a while.'`,
+        title: "The Mandate Charts",
+        text: `For ten thousand years the mandate charts told the Nine Provinces what Heaven willed: which sects would rise, which bloodlines would flower, who would be a hero. Since your victory the great charts no longer speak for Heaven, and astrologers from a hundred sects arrive daily to stare at them in horror. The Saintess has had chairs set out for them. 'Let them sit,' she says. 'It takes a while.'`,
       },
       {
         id: "xinglan_n_heng",
@@ -1054,7 +1054,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_n_signature",
         title: "The Signature in the Sky",
-        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: the signature of the Scribe of Ten Thousand Fates, the Script's author. Four astrologers fainted. Xing Lan only looked up at it a long time, then said, 'So now everyone can see it,' and went back to her tea with steady hands.`,
+        text: `Every chart in the Starfall Court lit at once last night and showed the same mark in the corner: a signature in characters older than the charts themselves. Four astrologers fainted. Xing Lan, who has met that hand in every margin for five hundred years, only looked up at it a long time, then said, 'So now everyone can see it,' and went back to her tea with steady hands.`,
         minChapter: 10,
       },
       {
@@ -1075,7 +1075,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "xinglan_p_apprentices",
         title: "The Apprentices Who Can't Stop Reading",
-        text: `Grand Astrologer Heng's forty apprentices kneel in the observatory. They have read Heaven's mandate every night of their lives and do not know what to do with themselves now that the charts are dark; two have stopped eating. Xing Lan looks at them with something like recognition. “I know that hunger. It doesn't go away. It only changes what it eats.”`,
+        text: `Grand Astrologer Heng's forty apprentices kneel in the observatory. They have read Heaven's mandate every night of their lives and do not know what to do with themselves now that the charts no longer speak for Heaven; two have stopped eating. Xing Lan looks at them with something like recognition. “I know that hunger. It doesn't go away. It only changes what it eats.”`,
         options: [
           {
             label: "Teach them to read the stars without the mandate, and to doubt",
@@ -1136,8 +1136,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             stones: 200,
           },
           {
-            label: "Kiss her in front of him — the one move she cannot foresee",
-            outcome: `You turn her chin and kiss her, there on the stair, in front of Heaven's nineteenth candidate. She goes rigid with surprise, then melts entirely and grabs your collar. The suitor leaves without drawing his sword. When she finally lets go, she's breathless and furious and radiant. “I didn't see that coming.” *A pause.* “Do it again where I can't predict it. Which is everywhere.”`,
+            label: "Lean in to kiss her in front of him — the one move she cannot foresee",
+            outcome: `You turn her chin and lean in, there on the stair, in front of Heaven's nineteenth candidate, and stop a breath short of her mouth. She goes rigid with surprise, then grabs your collar, and for a long moment neither of you closes the distance. The suitor leaves without drawing his sword. When she finally lets go, she's breathless and furious and radiant. “I didn't see that coming.” *A pause.* “I didn't see you stopping, either. Don't think I'll forgive you for it.”`,
             affection: 8,
             awe: 2,
             corruption: 1,
@@ -1193,8 +1193,8 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
             trust: 4,
           },
           {
-            label: "Rewrite the death to fall on Patriarch Cang instead",
-            outcome: `In her precise hand and yours, the scene is reworded: a different name, a different chapter, the same loving detail. The page goes back into Heaven's draft where your readers found it. Somewhere beyond the Starfall Court, the Patriarch's star flickers. Xing Lan watches it with a look you have never seen on her before. “I used to hate the people who did this,” she says. “I think I'm one of them now. I find I don't mind.”`,
+            label: "Rewrite the death to fall on Grand Astrologer Heng instead",
+            outcome: `In her precise hand and yours, the scene is reworded: a different name, a different chapter, the same loving detail. The page goes back into Heaven's draft where your readers found it. Down the terrace, behind the glass of his own observatory, the Grand Astrologer's star flickers. Xing Lan watches it with a look you have never seen on her before. “I used to hate the people who did this,” she says. “I think I'm one of them now. I find I don't mind.”`,
             affection: 5,
             awe: 5,
             corruption: 6,
@@ -1362,7 +1362,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_n_count",
         title: "The Count of Days",
-        text: `On a slate by the throne the Matriarch keeps a count of the days since her granddaughter Chi Lian last spoke to her: three hundred years' worth of marks. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
+        text: `On a slate by the throne the Matriarch keeps a count of days: three hundred years' worth of marks, one for every day her granddaughter Chi Lian did not write. Whatever passes between them face to face, she says, a face is not a letter. No one is permitted to mention it. The exiles say that in the Crimson Lotus Gorge, Chi Lian keeps exactly the same count, and has never once been wrong by a day.`,
       },
       {
         id: "chiyue_n_stories",
@@ -1419,7 +1419,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
           },
           {
             label: "Shelter them — once they denounce Heaven before the whole Abyss",
-            outcome: `One by one, a hundred righteous cultivators kneel on the rim and renounce the Script that made them heroes. The words come hard to some; to others, terrifyingly easily. Chi Yue watches with eyes like crimson coals. “You don't break them,” she murmurs, delighted. “You let them break themselves and hand you the pieces. Boy, I could kiss you.” She does.`,
+            outcome: `One by one, a hundred righteous cultivators kneel on the rim and renounce the Script that made them heroes. The words come hard to some; to others, terrifyingly easily. Chi Yue watches with eyes like crimson coals. “You don't break them,” she murmurs, delighted. “You let them break themselves and hand you the pieces. Boy, I could kiss you.” She leans close enough to make you believe it, then kisses your brow instead and laughs at your face.`,
             affection: 6,
             awe: 3,
             corruption: 5,
@@ -1528,7 +1528,7 @@ export const DOMAIN_COURTS_B: DomainCourtDef[] = [
       {
         id: "chiyue_p_gorge",
         title: "A Plea From the Gorge",
-        text: `Three demons of the Crimson Lotus Gorge arrive through the sky with a message from Chi Lian: Echoes of Chu Tianming are stalking the Gorge's hot springs, and she will not ask for help. The messengers make it very clear she did not send them to ask for help. Chi Yue has gone dangerously still. “She didn't ask,” she says. “She sent them to not ask. That's how we ask, in my family.”`,
+        text: `Three demons of the Crimson Lotus Gorge arrive through the sky with a message from Chi Lian: Heaven keeps writing Chu Tianming, cheaper every draft, and pale copies of him are stalking the Gorge's hot springs, and she will not ask for help. The messengers make it very clear she did not send them to ask for help. Chi Yue has gone dangerously still. “She didn't ask,” she says. “She sent them to not ask. That's how we ask, in my family.”`,
         minStage: "sworn",
         options: [
           {

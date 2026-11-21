@@ -1052,7 +1052,7 @@ const qinshuang: CompanionTalk[] = [
         "Wake earlier. He said it like an order. I'll wake earlier. I'll wake at midnight. He'll see.", { awe: 1, affection: -2 })
     ),
     S(
-      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* "Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to." *She scrapes the blade with a whetstone—the Queen's.* "And she's beautiful and calm and her family betrayed her and she's—" *She stops.* "She doesn't count things. She doesn't shout. Are you going to like her better? Because she's quiet?"`,
+      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* "Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to." *She scrapes the blade with a whetstone—the Queen's.* "And she's beautiful and calm and her family betrayed her and she's—" *She stops.* "She counts everything and says none of it. She doesn't shout. Are you going to like her better? Because she's quiet?"`,
       o("intimate", "Tell her you married the loud one on purpose", "I married the loudest woman in the Nine Provinces. On purpose. In front of witnesses.",
         `*Scrape. Scrape.* "…On purpose." *She glances at you sideways.* "In front of the whole sect." *She stops scraping.* "That's true. You did." *She sets the whetstone down.* "Say it again. The loud part."`,
         "Loudest woman in the Nine Provinces. On purpose. I'm writing that down. In the MINE book.", { affection: 3, trust: 1 }),

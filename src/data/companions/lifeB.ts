@@ -582,7 +582,7 @@ const liuqing: CompanionTalk[] = [
     S(
       `*Pipa music drifts from the courtyard below the Silk-Lantern Wing: Ming Yue, practising something slow. Liu Qing listens from the balcony, her chin on her folded arms.* "She's moved her things into the room beside mine." *A hum.* "This morning she asked me, very politely, whether she's a guest here or family." *She doesn't look at you.* "I didn't answer. I wanted to ask you first. Which is new."`,
       o("noble", "Family. She was family before I was", "Family. She was your family twelve years before I came along.",
-        `*Liu Qing closes her eyes.* "Twelve years of 'sister'." *A breath.* "Yes. She was." *She straightens.* "Thank you, my dear. I needed to hear it said by someone who isn't me."`,
+        `*Liu Qing closes her eyes.* "Eighteen years of 'sister'." *A breath.* "Yes. She was." *She straightens.* "Thank you, my dear. I needed to hear it said by someone who isn't me."`,
         "He didn't hesitate. Not even for a breath. He doesn't see her as a rival. I don't know what to do with that.", { trust: 3, affection: 2 }),
       o("charm", "Admit you're jealous only of her pipa", "I'm only jealous of the pipa. It gets your attention every evening.",
         `*She laughs.* "The pipa gets her attention. I get the music." *She tips her head against your shoulder.* "You get the rest of me. It's a very complicated household, shall we say."`,

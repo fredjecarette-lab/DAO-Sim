@@ -2005,7 +2005,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     text: () =>
       `Late at night you pass the music room and see Liu Qing and Ming Yue on the window bench, foreheads together, her hand over the other's on the pipa's neck.
 
-Liu Qing sees you first and does not let go. "Twelve years we've called each other sisters," she says evenly. "It was easier in the pleasure quarter. Is it going to be harder here?"`,
+Liu Qing sees you first and does not let go. "Eighteen years we've called each other sisters," she says evenly. "It was easier in the pleasure quarter. Is it going to be harder here?"`,
     choices: [
       {
         tag: "[Immortal] Tell them Cloudpeak needs no lies from either of them",

@@ -235,7 +235,7 @@ const liuqing: CompanionStoryPack = {
   chapter: 4,
   bio: "The Jade Pavilion's most expensive conversation: a courtesan who bought her own freedom with other people's secrets and stayed because she likes holding the room. She sold the Sovereign's secrets on the first day. He let her.",
   backstory:
-    "Sold to the Jade Pavilion at nine to pay her father's gambling debts, Liu Qing learned that drunk elders talk and that a girl who listens can own them. At eighteen she bought her freedom contract with a sheaf of blackmail and never left; at twenty-three she quietly bought out the contract of a young pipa player named Ming Yue and never told her who did. Lately her trade has gone strange: every secret she gathers seems to flow, by some accident, to one ragged young master named Fang Yi—the Script uses her as a pipe through which the hero's lucky tip-offs run. On the Sovereign's first night in the Metropolis she sold his plans to Fang Yi before dawn, and then watched Fang Yi walk into every trap those plans contained. When she comes to Cloudpeak, it is to ask the only man who has ever out-listened her what she is worth to him when she isn't for sale.",
+    "Sold at nine to Madam Rong of the Jade Pavilion to pay her father's gambling debts, Liu Qing was sent to work Rong's pleasure boat on the Crimson river, where she learned that drunk elders talk and that a girl who listens can own them. On that boat she taught a younger girl named Ming Yue the pipa and hid her from the worst customers. Four years ago she bought both their contracts with her savings and a sheaf of blackmail she has never confessed, and let Ming Yue believe they had paid their way out together. They quarrelled on the dock that same day and have not spoken since. Liu Qing went back to the Metropolis a free woman, and stayed at the Pavilion because she likes holding the room. Lately her trade has gone strange: every secret she gathers seems to flow, by some accident, to one ragged young master named Fang Yi—the Script uses her as a pipe through which the hero's lucky tip-offs run. On the Sovereign's first night in the Metropolis she sold his plans to Fang Yi before dawn, and then watched Fang Yi walk into every trap those plans contained. When she comes to Cloudpeak, it is to ask the only man who has ever out-listened her what she is worth to him when she isn't for sale.",
   personalityTags: ["Velvet Broker", "Lantern Strategist", "Freedom-Bought"],
   favoriteThings: ["Orchid perfume", "A secret told sober", "The hour after the last guest leaves"],
   petPeeves: ["Clumsy hands", "Men who think they've bought her", "Wine poured without asking"],
@@ -244,7 +244,7 @@ const liuqing: CompanionStoryPack = {
   likes: ["mingyue", "qingcheng", "zhaolinyu"],
   dislikes: ["lengshuang"],
   relations: [
-    { id: "mingyue", kind: "lover", note: "Called each other 'sister' for twelve years. Neither has ever believed it." },
+    { id: "mingyue", kind: "lover", note: "Called each other 'sister' for eighteen years, and never believed it. Not a word between them since a quarrel on a dock, four years ago." },
     { id: "qingcheng", kind: "friend", note: "Two spymistresses who trade ciphers like other women trade hairpins." },
     { id: "zhaolinyu", kind: "friend", note: "Her best customer, and the only one who pays on time." },
     { id: "lengshuang", kind: "rival", note: "The Snow Queen calls courtesans 'flatterers by trade'. Liu Qing has never flattered her once, on principle." },
@@ -252,7 +252,7 @@ const liuqing: CompanionStoryPack = {
   interRomance: {
     partnerId: "mingyue",
     status: "courting",
-    note: "Twelve years of 'sisterhood', and they've finally stopped pretending. Ming Yue's pipa still says the one word neither of them has dared yet.",
+    note: "Eighteen years of 'sisterhood' and four of silence. When they finally stop pretending, Ming Yue's pipa will say the one word neither of them has dared yet.",
   },
   voice:
     "Languid, warm, layered with double meanings; answers questions with questions. Calls the Sovereign 'patron' with irony, later 'my dear'. Tics: 'Shall we say…?', a soft hum at the end of a line, lists three things when she means one.",
@@ -320,13 +320,13 @@ const liuqing: CompanionStoryPack = {
       title: "III. The Pavilion Burns",
       chapterTheme: "crisis",
       storyPrompt:
-        "The Correction comes for the pipe that stopped carrying Heaven's water. Fang Yi's backers burn the Jade Pavilion, and Madam Rong produces a 'rediscovered' copy of Liu Qing's old contract—sealed by a magistrate who did not exist yesterday. Ming Yue is still inside the burning wing. Go in with her.",
+        "The Correction comes for the pipe that stopped carrying Heaven's water. Fang Yi's backers burn the Jade Pavilion, and Madam Rong produces a 'rediscovered' copy of Liu Qing's old contract—sealed by a magistrate who did not exist yesterday. Ming Yue, who has not said a word to Liu Qing in four years, is the first one through the door of the burning wing. Go in after her.",
       reqAffection: 60,
       reqTrust: 48,
       reqStones: 170,
       reqPower: 540,
       completionReply:
-        "*Soot-streaked, Ming Yue's pipa clutched to her chest, Liu Qing watches the forged contract curl in the flames.* \"Twenty-two years and they still think a piece of paper is a leash.\" *She takes Ming Yue's hand on one side and yours on the other, and doesn't let go of either for a long time.*",
+        "*Soot-streaked, Ming Yue's pipa clutched to her chest, Liu Qing watches the forged contract curl in the flames.* \"Eighteen years owned, and they still think a piece of paper is a leash.\" *She takes Ming Yue's hand on one side and yours on the other, and doesn't let go of either for a long time.*",
       innerThought: "I ran into a fire for her. He ran in for both of us. I've no words for that, and words are my trade.",
       rewardInsight: 2,
       rewardStones: 220,
@@ -364,11 +364,11 @@ const liuqing: CompanionStoryPack = {
       "I've sold ten thousand secrets. That one I'll take to my grave, and gladly.",
       { affection: 3, trust: 3, jealousy: -2 }),
     scene("liuqing", false, 3, "fun", "Milestone III: Counting Lanterns",
-      "*On the Silk-Lantern Wing's balcony she lights one lantern for every year she spent owned. Nine. Ten. When she reaches twenty-two, her hands shake and you take the taper and light the rest.* \"Ming Yue knows,\" *she says quietly.* \"About you. About me. She told me she plays better when I'm happy.\" *She laughs, and it cracks in the middle.* \"I had to look the word up.\"",
+      "*On the Silk-Lantern Wing's balcony she lights one lantern for every year she spent owned. Nine. Ten. When she reaches the eighteenth, her hands shake and you take the taper and light it for her.* \"Ming Yue used to say she played better when I was happy,\" *she says quietly.* *She laughs, and it cracks in the middle.* \"I had to look the word up.\"",
       "Happy. I always thought it was something you bought for other people.",
       { affection: 3, trust: 3, jealousy: -3 }),
     scene("liuqing", false, 4, "intimate", "Milestone IV: No Guests Tonight",
-      "*In the Jade Pavilion a dark lantern meant the courtesan was not receiving. Tonight Liu Qing hangs one at her door with her own hands, then turns to you in the doorway.* \"For twenty-two years that lantern meant someone else decided. This time I'm choosing.\" *She draws you in by your sash and unties it with one practised tug, then slows—deliberately—letting her plum gauze slide from her shoulders one layer at a time while you watch.* \"Everything I know, I learned to please men I despised,\" *she breathes, guiding your hands to the last knot.* \"Tonight I'm going to find out what it's like to use it on someone I want.\" *Her laughter, low and wicked, is the last thing you hear before the silk screen slides shut.*" + FADE,
+      "*In the Jade Pavilion a dark lantern meant the courtesan was not receiving. Tonight Liu Qing hangs one at her door with her own hands, then turns to you in the doorway.* \"For eighteen years that lantern meant someone else decided. This time I'm choosing.\" *She draws you in by your sash and unties it with one practised tug, then slows—deliberately—letting her plum gauze slide from her shoulders one layer at a time while you watch.* \"Everything I know, I learned to please men I despised,\" *she breathes, guiding your hands to the last knot.* \"Tonight I'm going to find out what it's like to use it on someone I want.\" *Her laughter, low and wicked, is the last thing you hear before the silk screen slides shut.*" + FADE,
       "No performance. No price. Just me—and I was magnificent. He's going to be useless at council this morning. Good.",
       { affection: 3, trust: 3, jealousy: -4 },
       { isFadeToBlack: true }),
@@ -386,7 +386,7 @@ const liuqing: CompanionStoryPack = {
     "Three secrets bought tonight, one sold, two kept. The two are about him.",
     "Fang Yi still thinks the Pavilion fire was an accident. Heaven's darlings are so restful to deceive.",
     "I left my door unlocked again. He knocked anyway. I may have to marry the man.",
-    "Twenty-two lanterns. I've stopped counting past those. There's no need any more.",
+    "Eighteen lanterns. I've stopped counting past those. There's no need any more.",
   ],
 };
 

@@ -778,7 +778,7 @@ function baseCompanionRoster(): Companion[] {
       level: 2,
       bio: "Graceful jewel of the Jade Pavilion who pours wine for arrogant elders while slipping their secrets straight into your palm.",
       backstory:
-        "Bought her own freedom contract at eighteen with blackmail gathered from intoxicated sect masters, then stayed at the Jade Pavilion purely because she loved controlling the room.",
+        "Bought her own freedom, and Ming Yue's, with blackmail gathered from intoxicated sect masters, then stayed at the Jade Pavilion purely because she loved controlling the room.",
       personalityTags: ["Seductive Broker", "Whispering Jewel", "Silken Grace"],
       favoriteThings: ["Orchid perfume", "Drunk elders' secrets", "Warm lantern nights"],
       petPeeves: ["Clumsy hands", "Boring guests", "Dry wine"],

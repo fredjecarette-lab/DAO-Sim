@@ -796,7 +796,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch6_b2",
         title: "Cousins of the Thunder Sabre",
         narrator:
-          "The road to Frostveil is blocked by a girl with a thunder sabre who wants to fight everyone. Qin Shuang is cousin to Qin Haoran, the wandering swordsman the Script has named the Snow Queen's destined consort, and she has duelled Bai Ruoxi eleven times since childhood without either admitting a loss. Behind her waits Yan Feiyan, a legion marshal whose soldiers are starving at the border because every coin in Frostveil now goes to guarding a wedding. You feed his men before you speak to him. He remembers that.",
+          "The road to Frostveil is blocked by a girl with a thunder sabre who wants to fight everyone. Qin Shuang is cousin to Qin Haoran, the wandering swordsman the Script has named the Snow Queen's destined consort, and she has duelled Bai Ruoxi fourteen times since childhood: seven wins each, and one draw on a frozen river that neither will admit was a draw. Behind her waits Yan Feiyan, a legion marshal whose soldiers are starving at the border because every coin in Frostveil now goes to guarding a wedding. You feed his men before you speak to him. He remembers that.",
         objectiveLabel: "Raise your Power to 1,000 and recruit 8 companions",
         objectiveType: "power",
         target: 1000,

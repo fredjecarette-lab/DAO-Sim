@@ -121,9 +121,9 @@ const LINYUE: CompanionStoryPack = {
         title: "III. The Scene Her Brother Was Promised",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script's moment arrives: a 'stray' tribulation bolt during the Azure Mist tournament, aimed at the stands where Lin Yue sits, so that Lin Feng can hold her body and awaken. You knew the page. Prove your strength and stand in the lightning's path, so the boy with a ring full of whispers watches the villain save his sister instead.",
+          "The Script has not given up on its page. At the Azure Mist lotus rites, where Lin Yue kneels to bless the springs that raised her, it writes a 'stray' tribulation bolt for her terrace, so that her brother can hold her body and grieve his way back into Heaven's favour. You read the page. Prove your strength and stand in the lightning's path, so the brother the Script keeps rewriting watches the villain save his sister instead.",
         completionReply:
-          "*Smoke curls off your sleeve. Lin Yue's hands are already on your burns, shaking, furious.* “You knew. You knew it would hit me and you stood there anyway! And my brother just... watched. Elder Mo told him to watch.”",
+          "*Smoke curls off your sleeve. Lin Yue's hands are already on your burns, shaking, furious.* “You knew. You knew it would hit me and you stood there anyway! And my brother just... watched. He stood in the crowd like a man waiting for his cue.”",
         innerThought: "The thread around my wrist used to feel cold. Tonight it feels like nothing at all, as if it's been cut.",
         reqAffection: 60,
         reqTrust: 42,
@@ -141,7 +141,7 @@ const LINYUE: CompanionStoryPack = {
         title: "IV. What To Do With Lin Feng",
         chapterTheme: "covenant",
         storyPrompt:
-          "Lin Yue knows now: she was written to die so her brother could rise. She asks you one thing: spare him. Not for his sake, but because she wants to be the one who tells him what he became. Fund her journey to Azure Mist and give her your answer. Whether you spare him out of mercy or let the leek grow for a later harvest is yours to know.",
+          "Lin Yue knows now: she was written to die so her brother could rise. She asks you one thing: whatever you have done with his luck, and whatever you still mean to do, let him live. Not for his sake, but because she wants to be the one who tells him what he became. Fund her journey to Azure Mist and give her your answer. Whether you mean it as mercy or as patience is yours to know.",
         completionReply:
           "*She folds your answer into her sleeve like a prescription.* “I'm not his anchor anymore. I'm not anyone's ending. I'm Lin Yue of Cloudpeak, and I choose where I stand.” *A pause; a very small smile.* “Next to you. In case you couldn't tell.”",
         innerThought: "Maybe he spared Brother for my sake, or maybe for some reason darker than I can see. I find I don't mind, as long as he keeps looking at me like that.",
@@ -187,7 +187,7 @@ const LINYUE: CompanionStoryPack = {
       subtitle: "She keeps watch over your wounds. You keep watch over her thread.",
       kind: "fun",
       sceneText:
-        "*After the tournament lightning she refuses to leave your bedside. Near the third watch she gives up pretending and curls against your good shoulder.* “Senior Brother... Xuanye. When you look at people, you see how their stories end, don't you?” *You do not deny it.* “Then don't tell me mine. I want to find out with you.” *She falls asleep holding your wrist, two fingers still resting on your pulse.*",
+        "*After the lightning at the lotus rites she refuses to leave your bedside. Near the third watch she gives up pretending and curls against your good shoulder.* “Senior Brother... Xuanye. When you look at people, you see how their stories end, don't you?” *You do not deny it.* “Then don't tell me mine. I want to find out with you.” *She falls asleep holding your wrist, two fingers still resting on your pulse.*",
       innerThought: "He has the steadiest pulse I have ever felt. Like a man who has already died once and isn't afraid of it.",
       deltas: { affection: 3, trust: 3, awe: 1 },
     },
@@ -372,8 +372,8 @@ const SUTANG: CompanionStoryPack = {
       subtitle: "Every evening, one pot of tea, every rumour on the mountain.",
       kind: "fun",
       sceneText:
-        "*Su Tang has decided that the Sect Master needs a gossip hour and that she will run it. She arrives with tea, cakes and a notebook.* “Item one: Han Feng owes three people money and one of them is a chicken. Item two: Lu Chen practises his heroic speeches on the training dummy. Item three—” *she taps your nose with her brush* “—everyone wants to know who you're sweet on. I said I'd find out. For a fee.”",
-      innerThought: "I've told him a hundred secrets. He's told me none. Somehow I still feel like I'm winning.",
+        "*Su Tang has decided that gossip hour is now official, with a little brass bell to open it.* *She rings it.* “Item one: the gate guard is learning poetry to impress the laundry girl, and it's going very badly. Item two: somebody keeps leaving rice cakes on the founder's old shrine, and I will find out who.” *She rings it again and taps your nose with her brush.* “Item three: the Sect Master owes me a secret. One. I've told you a hundred.” *You admit you cannot whistle. She stares at you as if you had handed her a pearl.* “That's the worst secret I've ever bought. I'm keeping it forever.”",
+      innerThought: "One secret out of him at last, and it's that he can't whistle. I'm going to test it at breakfast. I'm going to test it every breakfast.",
       deltas: { affection: 2, trust: 2 },
     },
     {
@@ -1682,7 +1682,7 @@ const RUOXI: CompanionStoryPack = {
   sectRole: "Blade Duellist",
   bio: "The disinherited heiress of Frostveil's Bai clan, who walked south fighting every master on the road. She respects strength and nothing else, and she has not yet admitted she respects you.",
   backstory:
-    "Bai Ruoxi was raised to inherit the Bai clan and its Shattered Glacier art, her grandmother's life's work. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. Qin Haoran's cousin Qin Shuang is the only opponent who ever fought her to a draw, and they have exchanged insulting challenge letters for three years. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
+    "Bai Ruoxi was raised to inherit the Bai clan and its Shattered Glacier art, her grandmother's life's work. Then a wandering swordsman named Qin Haoran passed through Frostveil, and the clan elders, eager to please the rising star whom everyone says is fated to marry the Snow Queen, gifted him the Bai clan's art as a 'chance encounter' in the snow. When Ruoxi objected, they declared her a traitor and expelled her. She has fought her way south ever since, duelling every master who will face her, losing to none and trusting none. The only exception is Qin Haoran's cousin Qin Shuang: fourteen duels since they were girls, seven wins each, and one draw on a frozen river that they still argue about in insulting challenge letters. Through your Fate Sight her thread is grey with a single red knot where the Script used her clan's treasure to feed a hero. She came to Cloudpeak to challenge the master of its new arena. She is still deciding whether she lost.",
   personalityTags: ["Blunt Duellist", "Proud to a Fault", "Slow to Bend"],
   favoriteThings: ["First-rate steel", "Unflinching eye contact", "Rematches"],
   petPeeves: ["Cowardice", "Flowery excuses", "Being let win"],
@@ -1963,9 +1963,9 @@ const MINGYUE: CompanionStoryPack = {
         title: "II. The Peach-Blossom Banquet",
         chapterTheme: "duty",
         storyPrompt:
-          "Ming Yue is invited to play at a banquet in the Crimson Gorge thrown by Chu Tianming, the charming wanderer every woman in the province is in love with. She wants you there as her 'accompanist'. Bring Jade Carp for the host's table and a purse for appearances.",
+          "The Script hasn't let go of its page. Whatever you did with Chu Tianming's luck, Heaven lends him one more season of peach-blossom charm: a banquet in the Crimson Gorge, every woman in the province invited, and Ming Yue on the bill. She wants you there as her 'accompanist'. Bring Jade Carp for the host's table and a purse for appearances.",
         completionReply:
-          "*Back at Cloudpeak she sits very still, pipa silent.* “He smiled at me across the hall and something in me swayed. Like a string pulled by a hand that isn't mine.” *She looks at you.* “And it sounded wrong. Sweet and sour together. Is that what destiny sounds like, darling? Because it's dreadful music.”",
+          "*Back at Cloudpeak she sits very still, pipa silent.* “He smiled at me across the hall and the pull found me again. Like a string pulled by a hand that isn't mine.” *She looks at you.* “And it sounded wrong. Sweet and sour together. Is that what destiny sounds like, darling? Because it's dreadful music.”",
         innerThought: "I felt the pull. I hated the pull. I held onto the deep note beside me until it passed.",
         reqAffection: 45,
         reqTrust: 30,
@@ -1983,7 +1983,7 @@ const MINGYUE: CompanionStoryPack = {
         title: "III. The Rescue That Rang False",
         chapterTheme: "crisis",
         storyPrompt:
-          "The Script's scene at the second banquet: a drunken elder grabs Ming Yue's wrist, and Chu Tianming leaps in to rescue her, peach blossoms falling on cue. You told her the page. She has a counter-melody ready. Inscribe a Breaking Talisman to unravel the charm when she plays, and stand where Chu Tianming can see you.",
+          "The Script's scene at the next banquet, its last borrowed one: a drunken elder grabs Ming Yue's wrist, and Chu Tianming leaps in to rescue her, peach blossoms falling on cue. You told her the page. She has a counter-melody ready. Inscribe a Breaking Talisman to unravel the charm when she plays, and stand where Chu Tianming can see you.",
         completionReply:
           "*She plays one chord. The falling peach blossoms reverse, swirl, and settle thickly on the lecherous elder instead, who is suddenly, helplessly, very much in love with Chu Tianming.* *The banquet hall dissolves into chaos. Ming Yue walks out on your arm, laughing so hard she has to hold her pipa to her chest.* “His face, darling! He was supposed to save me and he got proposed to!”",
         innerThought: "Heaven wrote me a little song where I swoon for a pretty boy. I rewrote it as a farce. Best performance of my life.",

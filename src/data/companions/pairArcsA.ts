@@ -779,6 +779,8 @@ export const PAIR_ARCS_A: PairArc[] = [
     kind: "lovers",
     minChapter: 5,
     minAffection: 55,
+    // They have not spoken since the dock until Ming Yue's own story brings them back together.
+    flag: "bond_mingyue_complete",
     steps: [
       {
         title: "A Sour Note at Breakfast",
@@ -848,9 +850,9 @@ export const PAIR_ARCS_A: PairArc[] = [
       },
       {
         title: "The Anonymous Patron",
-        hook: "Eight years ago an anonymous patron bought out Ming Yue's contract from the Pearl Pavilion. Tonight, in front of you, Ming Yue finally asks Liu Qing who it was.",
+        hook: "Four years ago Ming Yue and Liu Qing bought their way off Madam Rong's boat together, or so Ming Yue has always believed. The sums never added up. Tonight, in front of you, she finally asks where the rest of the money came from.",
         scene:
-          "*Lamplight, plum wine, and Ming Yue's pipa between them on the table like a third guest.* “Who paid my contract, Qing-jie?” *Liu Qing pours, unhurried.* “An anonymous patron. Shall we say a music lover with—” *A string snaps by itself, a sound like a slap.* *Silence; Liu Qing looks at the curling string, and something in her face that has been held up for eight years quietly comes down.* “Me. With five years of blackmail money. I never told you because then you'd have owed me, and I didn't want you to stay because you owed me.” *Ming Yue doesn't move. The broken string trembles.*",
+          "*Lamplight, plum wine, and Ming Yue's pipa between them on the table like a third guest.* “Who really paid my contract, Qing-jie?” *Liu Qing pours, unhurried.* “Our savings. Shall we say two very thrifty girls with—” *A string snaps by itself, a sound like a slap.* *Silence; Liu Qing looks at the curling string, and something in her face that has been held up for four years quietly comes down.* “Me. With five years of blackmail money. I never told you because then you'd have owed me, and I didn't want you to stay because you owed me.” *Ming Yue doesn't move. The broken string trembles.*",
         restHours: 36,
         req: { minAffection: 60 },
         choices: [
@@ -875,7 +877,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "“Now you know what her ear is worth, Liu Qing.”",
             outcome:
-              "Liu Qing flinches as if struck. Ming Yue looks from you to her, slowly. “Was I another investment, then? Eight years of one?” The pipa doesn't answer, because Liu Qing doesn't. Ming Yue takes it and goes, and does not come back that night.",
+              "Liu Qing flinches as if struck. Ming Yue looks from you to her, slowly. “Was I another investment, then? Four years of one?” The pipa doesn't answer, because Liu Qing doesn't. Ming Yue takes it and goes, and does not come back that night.",
             aAff: -2,
             bAff: -3,
             demon: 1,

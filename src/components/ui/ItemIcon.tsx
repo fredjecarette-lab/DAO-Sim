@@ -25,7 +25,16 @@ const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
 export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear" | "dish" | "tool" | "pet";
 
 /** Item art lookup: always goes through src/data/itemIllustrations.ts. */
-export function resolveItemArt(kind: ItemKind, key: string, artKey?: string): { src?: string; filter?: string } {
+export function resolveItemArt(
+  kind: ItemKind,
+  key: string,
+  artKey?: string
+): { src?: string; filter?: string; isDedicatedSeed?: boolean } {
+  // A seed's own drop-in art (items/seed/<key>) shows full-bleed; without one it borrows the crop's, shrunk.
+  if (kind === "seed") {
+    const dedicatedSeed = artFor("items/seed", key);
+    if (dedicatedSeed) return { src: dedicatedSeed, isDedicatedSeed: true };
+  }
   // Drop-in art (src/art/gemini) wins over everything else.
   const dropIn =
     kind === "gear"
@@ -160,7 +169,7 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
           src={art.src}
           alt=""
           style={art.filter ? { filter: art.filter } : undefined}
-          className={cx("h-full w-full object-cover", kind === "seed" && "scale-75 rounded-full opacity-90")}
+          className={cx("h-full w-full object-cover", kind === "seed" && !art.isDedicatedSeed && "scale-75 rounded-full opacity-90")}
           fallback={placeholder}
         />
       ) : (

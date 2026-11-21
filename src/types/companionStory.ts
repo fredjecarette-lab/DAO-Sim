@@ -282,6 +282,11 @@ export interface JointScene {
   requires: "lovers" | "close";
   /** Optional: a previous joint scene that must have happened. */
   afterScene?: string;
+  /**
+   * Bond scenes the Sovereign must have shared with each of the two (default 4: the first night,
+   * bible §2). Set lower only for a scene that is not a night together.
+   */
+  minMilestones?: number;
   /** Optional: a story flag that must be set (e.g. the pair has made up in one of their own stories). */
   flag?: string;
   /**

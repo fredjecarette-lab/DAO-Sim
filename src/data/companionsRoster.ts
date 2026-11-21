@@ -3003,6 +3003,10 @@ export function eligibleJointScenes(
     if (js.flag && !flags.includes(js.flag)) return false;
     if ((js.minChapter ?? 0) > storyChapter) return false;
     if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
+    // The order of firsts (bible §2): a shared night waits for the first night with each of them.
+    const bondScenes = (c: Companion) => Math.max(c.completedMilestones?.length ?? 0, flags.includes(`wed_${c.id}`) ? 5 : 0);
+    const needMs = js.minMilestones ?? 4;
+    if (bondScenes(host) < needMs || bondScenes(guest) < needMs) return false;
     const romance =
       (host.interRomance?.partnerId === guest.id && host.interRomance.status !== "secret_crush") ||
       (guest.interRomance?.partnerId === host.id && guest.interRomance.status !== "secret_crush");

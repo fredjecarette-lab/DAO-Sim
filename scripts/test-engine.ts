@@ -5,6 +5,7 @@
 
 import assert from "node:assert/strict";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
+import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { CHOICE_CONSEQUENCES } from "../src/data/consequences/choices";
 import { MEND_SCENES } from "../src/data/consequences/mends";
@@ -450,6 +451,14 @@ async function costarTests() {
     for (const [id, notes] of Object.entries(REACH_OUTS)) for (const n of notes) namedCompanions(`note:${n.text.slice(0, 60)}`, n.text, fresh().companions, [id]);
   });
 }
+
+test("a shared night waits for the first night with both women (order of firsts)", () => {
+  const all = defaultState().companions.map((c) => ({ ...c, recruited: true, affection: 100, strained: undefined }));
+  const none = eligibleJointScenes(all.map((c) => ({ ...c, completedMilestones: ["a", "b", "c"] })), 12, [], {}, Date.now());
+  assert.equal(none.length, 0, `joint scenes offered before milestone 4: ${none.map((j) => j.id).join(", ")}`);
+  const some = eligibleJointScenes(all.map((c) => ({ ...c, completedMilestones: ["a", "b", "c", "d"] })), 12, [], {}, Date.now());
+  assert.ok(some.length > 0, "no joint scene opens after milestone 4");
+});
 
 // ----------------------------------------------------------------------------- report
 costarTests().then(() => {

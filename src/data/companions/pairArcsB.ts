@@ -99,6 +99,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             setFlag: "b_fl_ls_spark",
             req: { flag: "b_fl_ls_letters" },
           },
+          {
+            label: "[Dao Sovereign] Lift the stone one-handed. Make them share.",
+            outcome:
+              "You lift the boundary stone that eleven years of soldiers shifted with oxen and ropes, one-handed, and set it down between the two queens so that each must take an end. Feng Ling staggers. “Your end's dragging, pretty one.” “Our end,” says Leng Shuang through her teeth, “is perfectly level.” They carry it into the valley together, arguing every step, and set it down at exactly the halfway point without once agreeing that it is.",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 9 },
+          },
         ],
       },
       {
@@ -276,6 +284,15 @@ export const PAIR_ARCS_B: PairArc[] = [
               "You duel Dugu Xue for three days straight, and she enjoys every hour. Yan Ming comes back from the Tomb grey-faced and quiet and tells neither of you what she saw down there. Xue notices. Xue notices everything about Yan Ming.",
             aTrust: 2,
             bAff: 4,
+          },
+          {
+            label: "[Dread] Ask the war camp to return the Tomb's iron.",
+            outcome:
+              "You send one courier to Duan Lie's quartermaster with your compliments, and three days later the Tomb's iron arrives at the Forge in a cart, with a very polite letter and nobody's saddle. Yan Ming's big laugh shakes the bellows. “No saddle? Pity. I'd have made it a hammer grip.” Dugu Xue runs a thumb over the ingots, then looks at you for a long moment. “By the Tomb. They gave it back without a fight. What did you do to them?”",
+            aAff: 3,
+            bAff: 2,
+            demon: 1,
+            req: { minDread: 40 },
           },
         ],
       },
@@ -539,6 +556,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             romance: "deepen",
             req: { flag: "b_xl_qm_spark" },
           },
+          {
+            label: "[Half-Step Immortal] Press your realm into the paper.",
+            outcome:
+              "You lay your palm on the morning's letters and let your realm settle into the paper, and when the gold ink comes it beads on the page like rain on oiled silk and runs off the edge, striking nothing. Xing Lan watches it drip onto your desk. “Half a step from immortality, and he spends it on our post.” Qing Mo blots the gold with a corner of paper, fascinated. “Strictly speaking, that is a Correction with nowhere to file itself.”",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 11 },
+          },
         ],
       },
       {
@@ -699,6 +724,15 @@ export const PAIR_ARCS_B: PairArc[] = [
             righteous: 1,
             req: { flag: "b_ts_yl_torn" },
           },
+          {
+            label: "[Dread] Speak your name once from the top of the gate.",
+            outcome:
+              "You say only your name, not loudly, from the top of the gate. A dozen masks throw down their blades and run before the echo dies, and the rest are too few to trouble a shield and an axe. Tie Shan lowers his shield, almost disappointed. “Left us the slow ones, Sect Master.” Yan Luo makes a small, neat mark in his ledger. “Fled at the sound of a name. Noted. I confess to some professional envy.”",
+            aAff: 2,
+            bAff: 3,
+            demon: 1,
+            req: { minDread: 80 },
+          },
         ],
       },
       {
@@ -781,6 +815,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             aAff: 4,
             bTrust: -2,
             req: { alignment: ["villain", "neutral"] },
+          },
+          {
+            label: "[Mahayana Ascension] Read his thread to the end yourself.",
+            outcome:
+              "Your realm runs deep enough now to follow a thread past where the stars stop, and you follow Ling Xiao's to its end, and smile, and say nothing. Ling Xiao reads your face like a field report. “Understood. Long enough.” Mo Qing turns his blindfold toward you, and for once the wry note has gone out of his voice. “Young master, you read further than I can. It was not written that anyone would.”",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 10 },
           },
         ],
       },
@@ -945,6 +987,15 @@ export const PAIR_ARCS_B: PairArc[] = [
             bAff: 4,
             demon: 2,
             req: { alignment: ["villain", "demon"] },
+          },
+          {
+            label: "[Dread] Ask the Tribunal escort to cancel the order.",
+            outcome:
+              "You ask the escort captain, very courteously, whether the order is still in force. He looks at your face, breaks the seal himself, writes 'void' across it in his own hand and asks leave to go home. Qingxue watches him go. “Point one: that was not courteous. Point two: it was perfect.” Shen Yi holds the voided order very carefully, like something newly hatched. “This one is no longer ordered to want anything. That is... rather frightening.”",
+            aAff: 3,
+            bAff: 3,
+            demon: 1,
+            req: { minDread: 80 },
           },
         ],
       },
@@ -1149,6 +1200,15 @@ export const PAIR_ARCS_B: PairArc[] = [
             bTrust: 3,
             req: { flag: "b_hq_gq_believed" },
           },
+          {
+            label: "[Renown] Offer to proclaim her innocence in your name.",
+            outcome:
+              "You offer Cloudpeak's heralds: every province will hear, under your name, that Gu Qingcheng never carried folio thirty-seven, and the provinces believe what your name tells them. Hua Qing turns from the window. “You would make my error a ballad.” Qingcheng's grip on the ledger eases. “My lord, I have been a rumour for nine years. I should like, for once, to be news.” After a long silence the Empress takes out her own seal and sets it beside yours on the herald's scroll.",
+            aAff: 2,
+            bAff: 4,
+            righteous: 1,
+            req: { minRenown: 80 },
+          },
         ],
       },
       {
@@ -1265,6 +1325,15 @@ export const PAIR_ARCS_B: PairArc[] = [
             bAff: 3,
             demon: 2,
             req: { alignment: ["villain", "demon"] },
+          },
+          {
+            label: "[Dread] Ask the Cardinal, kindly, to choose his court.",
+            outcome:
+              "You crouch beside Cardinal Yin and ask him, very kindly, which court he would prefer; he looks into your face for one heartbeat and begs to be given to either empress, at once, whichever is quicker. Ye Mo laughs, low and delighted. “Oh, Villain. He would rather have us than you.” Hua Qing smooths her sleeve. “Then the Heavens yield jurisdiction, this once. Let the record show he chose by terror; it spares us a trial.”",
+            aAff: 4,
+            bAff: 2,
+            demon: 2,
+            req: { minDread: 80 },
           },
         ],
       },
@@ -1455,6 +1524,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             stones: 120,
             req: { flag: "b_cy_cl_cards" },
           },
+          {
+            label: "[Eternal Dao Monarch] Hold the torn sky's edges for her.",
+            outcome:
+              "You raise one hand beside theirs and take the weight of the sky at the tear's edges, so the old silk cannot run, and Chi Lian, trembling, tears wider than she meant to and nothing breaks. Chi Yue looks up at your hand in Heaven's fabric with something close to envy. “Thirty thousand years, boy, and I never had anyone to hold the other end.” Chi Lian lets out a long, shaky breath. “Show-off. ...Keep holding.”",
+            aAff: 3,
+            bAff: 4,
+            req: { realmIndex: 13 },
+          },
         ],
       },
     ],
@@ -1503,6 +1580,15 @@ export const PAIR_ARCS_B: PairArc[] = [
             aTrust: 3,
             bTrust: 2,
             righteous: 1,
+          },
+          {
+            label: "[Dread] Stand beside your chair, and wait.",
+            outcome:
+              "You say nothing; you only stand beside your own high seat, and the council forgets how to breathe. Ye Mo holds out three heartbeats longer than anyone else alive could, then rises, laughing under her breath. “Villain. You do that better than I do.” Chi Yue raises her cup from the floor. “Told you, pup. Chairs are only where people come to loom at you.”",
+            aAff: 3,
+            bAff: 3,
+            demon: 1,
+            req: { minDread: 80 },
           },
         ],
       },
@@ -1702,6 +1788,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             demon: 2,
             req: { alignment: ["demon", "villain"] },
           },
+          {
+            label: "[Half-Step Immortal] Let her feel the blade as you do.",
+            outcome:
+              "You lay your hand over hers on the hilt and let her feel, for one breath, what your realm feels in any blade: every life it has ended, each one weighed and none forgotten. Shen Yi's knuckles whiten, but she does not let go. “This one... understands now why he keeps a ledger.” Yan Luo is very quiet. “I did not know anyone else could feel it, Sect Master. I had thought it was only me.”",
+            aAff: 3,
+            bAff: 3,
+            req: { realmIndex: 11 },
+          },
         ],
       },
       {
@@ -1783,6 +1877,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             aTrust: 3,
             bTrust: 2,
             setFlag: "b_dx_mq_trick",
+          },
+          {
+            label: "[Renown] Let it be known the Sovereign holds the book.",
+            outcome:
+              "By noon there are wagers from three provinces, a Qingyun teahouse is selling 'Attempt Forty' dumplings, and every wall is packed. Dugu Xue misses by a hair and does not even swear. “By the Tomb, they were chanting my name!” Mo Qing, untouched again, straightens his sleeve. “Young master, the stars made no mention of dumplings.”",
+            aAff: 4,
+            bAff: 2,
+            req: { minRenown: 80 },
           },
         ],
       },
@@ -2029,6 +2131,14 @@ export const PAIR_ARCS_B: PairArc[] = [
             bTrust: 2,
             romance: "deepen",
             req: { flag: "b_my_sy_tether" },
+          },
+          {
+            label: "[Renown] Offer the Empress a favour owed in your name.",
+            outcome:
+              "Ye Mo weighs it openly, for a favour owed by the Sovereign of Cloudpeak is worth more than every pearl in the Abyss. “Tempting, Villain. But your name does not buy this.” Mei Ying looks from you to the ghost and takes the earrings off herself, hands shaking. “You'd have paid it for me. I won't let you.” Shu Yao bows to you, then lower still to the fox. “This one saw you both offer. That is the dowry.”",
+            aAff: 3,
+            bAff: 3,
+            req: { minRenown: 80 },
           },
         ],
       },

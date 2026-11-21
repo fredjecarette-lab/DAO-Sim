@@ -682,7 +682,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“My brother's letter. Bai Ke's. Eight years and I can't read past the first line. ...Would you sit with me while I try?”",
+      text: "“My brother's letter. Bai Ke's. Ten years and I can't read past the first line. ...Would you sit with me while I try?”",
       thought: "Hands that hold a spear through seven passes, shaking at a scrap of paper.",
     },
     {

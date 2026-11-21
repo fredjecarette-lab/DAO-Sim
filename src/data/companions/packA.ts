@@ -2046,10 +2046,10 @@ const MINGYUE: CompanionStoryPack = {
       id: "mingyue_m3",
       ...STAGE[3],
       title: "The Pleasure Boat",
-      subtitle: "She tells you about the river, the girl who protected her, and the quarrel.",
+      subtitle: "The part of the quarrel on the dock she has never said aloud.",
       kind: "fun",
       sceneText:
-        "*No pipa tonight. She tells you about the boat: the lanterns, the drunks, the older girl who taught her chords by covering her hands with her own so the men would think they were only practising.* “We bought ourselves free together. And on the dock she asked me to come to the Metropolis with her, and I said something cruel because I was afraid of what I really wanted to say.” *She's quiet a long time.* “You don't mind that part of my heart is hers?” *You tell her a heart isn't a room with one bed. She laughs, wet-eyed.* “That's either very wise or very wicked, darling.”",
+        "*No pipa tonight. You already know about the boat and the dock; tonight she tells you the part she left out.* “When she asked me to come to the Metropolis, what I said was cruel. What I meant was: I love you, and I'm terrified of needing anyone that much.” *She's quiet a long time.* “Four years, and I've finally said it out loud. To the wrong person.” “You don't mind that part of my heart is hers?” *You tell her a heart isn't a room with one bed. She laughs, wet-eyed.* “That's either very wise or very wicked, darling.”",
       innerThought: "He didn't flinch at Liu Qing's name. He never makes me choose a key. I didn't know a man could be so roomy.",
       deltas: { affection: 3, trust: 4 },
     },

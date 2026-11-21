@@ -1042,17 +1042,17 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*The Celestial Martial Arena, dawn. You and Bai Ruoxi, on the mountain this week, are three exchanges into a frost-sword spar when a sabre whistles past both your heads and buries itself in the post behind you.* *Qin Shuang stands at the gate in her nightclothes and boots, hair wild, chest heaving.* "That's MY spar." *She points at Ruoxi.* "Dawn is MINE. I've had dawn for a year."`,
       o("charm", "Point out that she was asleep", "In fairness, you were snoring. I didn't want to wake you.",
-        `"I DON'T SNORE." *Ruoxi, mildly:* "You do. Like a bear with a cold." *Qin Shuang turns to her.* "Who asked you?" *Ruoxi:* "Nobody. I'm volunteering."`,
+        `"I DON'T SNORE." *Ruoxi, mildly:* "You do. Like a bear with a cold." *Qin Shuang turns to her.* "Who asked you?" *Ruoxi:* "Nobody. I am volunteering."`,
         "He said I snore. In front of Ruoxi. I'm going to kill them both. After I win.", { affection: 1, awe: 1 }),
       o("noble", "Lower your blade and ask her to join", "Lower your sword. Hold out a hand. There's room for three on this sand.",
-        `*She doesn't take the hand. She stalks over, yanks her sabre out of the post, and stands beside you, glaring at Ruoxi.* "Fine. Three." *To Ruoxi:* "I'm still mad." *Ruoxi:* "I know. You're always mad. It's restful."`,
+        `*She doesn't take the hand. She stalks over, yanks her sabre out of the post, and stands beside you, glaring at Ruoxi.* "Fine. Three." *To Ruoxi:* "I'm still mad." *Ruoxi:* "I know. You are always angry. It is restful."`,
         "He made room. Didn't apologise. Didn't have to. I'm still mad. Less.", { trust: 2, affection: 1 }),
       o("villain", "Tell her dawn belongs to whoever's awake", "Dawn belongs to whoever's awake, Shuang. Wake up earlier.",
         `*Ruoxi winces.* *Qin Shuang goes from scarlet to white.* "Earlier." *She picks up her sabre.* "Fine." *She walks out of the arena without another word.* *Ruoxi looks at you.* "That was a mistake."`,
         "Wake earlier. He said it like an order. I'll wake earlier. I'll wake at midnight. He'll see.", { awe: 1, affection: -2 })
     ),
     S(
-      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* "Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to." *She scrapes the blade with a whetstone—the Queen's.* "And she's beautiful and calm and her family betrayed her and she's—" *She stops.* "She doesn't count things. She doesn't shout. Are you going to like her better? Because she's quiet?"`,
+      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* "Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to." *She scrapes the blade with a whetstone—the Queen's.* "And she's beautiful and calm and her family betrayed her and she's—" *She stops.* "She counts everything and says none of it. She doesn't shout. Are you going to like her better? Because she's quiet?"`,
       o("intimate", "Tell her you married the loud one on purpose", "I married the loudest woman in the Nine Provinces. On purpose. In front of witnesses.",
         `*Scrape. Scrape.* "…On purpose." *She glances at you sideways.* "In front of the whole sect." *She stops scraping.* "That's true. You did." *She sets the whetstone down.* "Say it again. The loud part."`,
         "Loudest woman in the Nine Provinces. On purpose. I'm writing that down. In the MINE book.", { affection: 3, trust: 1 }),

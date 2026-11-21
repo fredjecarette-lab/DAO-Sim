@@ -778,7 +778,7 @@ function baseCompanionRoster(): Companion[] {
       level: 2,
       bio: "Graceful jewel of the Jade Pavilion who pours wine for arrogant elders while slipping their secrets straight into your palm.",
       backstory:
-        "Bought her own freedom contract at eighteen with blackmail gathered from intoxicated sect masters, then stayed at the Jade Pavilion purely because she loved controlling the room.",
+        "Bought her own freedom, and Ming Yue's, with blackmail gathered from intoxicated sect masters, then stayed at the Jade Pavilion purely because she loved controlling the room.",
       personalityTags: ["Seductive Broker", "Whispering Jewel", "Silken Grace"],
       favoriteThings: ["Orchid perfume", "Drunk elders' secrets", "Warm lantern nights"],
       petPeeves: ["Clumsy hands", "Boring guests", "Dry wine"],
@@ -1841,6 +1841,7 @@ function generateSectPulseEventOnce(
       activeMap.has(sc.actorId) &&
       activeMap.has(sc.targetId) &&
       (sc.minChapter ?? 0) <= (storyChapter ?? 99) &&
+      (!sc.flag || (storyFlags ?? []).includes(sc.flag)) &&
       // Nobody in the scene who hasn't joined yet.
       !missingCostars(`court:${sc.id}`, JSON.stringify([sc.summary, sc.lines]), companions, [sc.actorId, sc.targetId])
   );
@@ -2795,6 +2796,7 @@ export function eligibleJointScenes(
       if (now - log.last < rest) return false;
     }
     if (js.afterScene && !flags.includes(`joint_${js.afterScene}`)) return false;
+    if (js.flag && !flags.includes(js.flag)) return false;
     if ((js.minChapter ?? 0) > storyChapter) return false;
     if (host.affection < js.minAffection || guest.affection < js.minAffection) return false;
     const romance =

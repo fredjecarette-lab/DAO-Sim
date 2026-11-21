@@ -11,13 +11,15 @@ export const JOINT_SCENES: JointScene[] = [
   // ===================================================================
   {
     id: "unsent_songs",
+    // They have not spoken since the dock until Ming Yue's bond story brings them back together.
+    flag: "bond_mingyue_complete",
     hostId: "mingyue",
     guestId: "liuqing",
     title: "The Unsent Songs",
     invitation:
       "Ming Yue asks you to the music room of the Inner Pavilion tonight. Liu Qing will be there. Ming Yue says she needs a witness, or she'll lose her nerve again.",
     hostLine:
-      "Twelve years of songs I never sent, darling. Tonight I'm playing all of them, and I'd like you beside me so I can't run away halfway through.",
+      "Four years of songs I never sent, darling. Tonight I'm playing all of them, and I'd like you beside me so I can't run away halfway through.",
     guestLine:
       "*Liu Qing turns her wine cup slowly.* All of them? Shall we say... I've waited long enough to hear what my money bought?",
     scene:
@@ -52,6 +54,8 @@ export const JOINT_SCENES: JointScene[] = [
   },
   {
     id: "the_contract_she_bought",
+    // They have not spoken since the dock until Ming Yue's bond story brings them back together.
+    flag: "bond_mingyue_complete",
     hostId: "liuqing",
     guestId: "mingyue",
     title: "The Contract She Bought",
@@ -62,7 +66,7 @@ export const JOINT_SCENES: JointScene[] = [
     guestLine:
       "*Ming Yue, lounging on the bed, plucks one wicked chord.* She says that, darling, but she never keeps her lists in order.",
     scene:
-      "*Liu Qing's salon smells of plum wine and sandalwood, its silk screens painted with cranes that seem to look away on purpose.* *She lays an old, creased paper on Ming Yue's knee: the freedom contract of a young pipa player, bought out at twenty-three by an anonymous patron.* *Ming Yue reads it twice, goes very quiet, then hauls Liu Qing down by the collar and kisses her hard enough to scatter hairpins across the floor.* *“You, too,” she breathes at you over Liu Qing's shoulder, “don't you dare stand there and look composed.”* *Liu Qing undoes your sash with the unhurried grace of someone who has rehearsed it, naming each knot aloud as it falls; Ming Yue's laughter turns into something lower and much more musical.* *Silk, then skin, then the lamp knocked over by somebody's careless heel, and darkness, and three people who have all stopped keeping count.*",
+      "*Liu Qing's salon smells of plum wine and sandalwood, its silk screens painted with cranes that seem to look away on purpose.* *She lays an old, creased paper on Ming Yue's knee: the freedom contract of a young pipa player, bought out four years ago with money that never came from anyone's savings.* *Ming Yue reads it twice, goes very quiet, then hauls Liu Qing down by the collar and kisses her hard enough to scatter hairpins across the floor.* *“You, too,” she breathes at you over Liu Qing's shoulder, “don't you dare stand there and look composed.”* *Liu Qing undoes your sash with the unhurried grace of someone who has rehearsed it, naming each knot aloud as it falls; Ming Yue's laughter turns into something lower and much more musical.* *Silk, then skin, then the lamp knocked over by somebody's careless heel, and darkness, and three people who have all stopped keeping count.*",
     declineText:
       "You return the note with a fourth line of your own: tonight belongs to the confession. Liu Qing reads it and laughs softly. “Then I'll owe you one, my dear. I always collect.”",
     repeats: [
@@ -661,7 +665,7 @@ export const JOINT_SCENES: JointScene[] = [
       },
       {
         invitation:
-          "Bai Ruoxi has asked you and Su Qingxue to walk south with her for three days, along the road she once fought her way down alone. She wants to stop at the inn where she slept the worst night of her exile. She says she wants to replace the memory.",
+          "Bai Ruoxi has asked you and Su Qingxue to walk north with her for three days, along the road she once fought her way down alone. She wants to stop at the inn where she slept the worst night of her exile. She says she wants to replace the memory.",
         hostLine:
           "Forty-seven duels on this road. One bad night at this inn. Alone. Tonight, not alone. That is all.",
         guestLine:

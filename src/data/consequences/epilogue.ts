@@ -157,6 +157,40 @@ export const EPILOGUE_TEXT: EpilogueText = {
     xing_lan_allied:
       "Xing Lan kept her golden thread and her place in Heaven's favour, and used both to lie on your behalf for as long as there was anyone left to lie to. The two readers of the Script remained co-conspirators to the end, and now and then a good deal more.",
 
+    // ── Choices made with your companions (their own stories) ───────────────────
+    linyue_spies_on_mo:
+      "Lin Yue went home to Azure Mist as a sister and came back as your ear. Whatever whispered to her brother afterwards, it never again whispered unheard.",
+    sutang_spreads_saint:
+      "Su Tang steeped the valley in one story, the gentle master of Cloudpeak, and the valley drank it for a century. Strays still climb the stair because a teahouse aunt once told them the gate opens.",
+    sutang_spreads_fear:
+      "Su Tang taught the valley a silence: do not ask about Cloudpeak. Porters still lower their voices at the foot of the stair, and no one remembers who first told them to.",
+    linyue_life_clinic:
+      "The House by the river in Qingyun never kept a ledger. Ferrymen, porters and the girls from the boats were treated first and asked nothing, and the line outside still starts before dawn.",
+    linyue_life_clinic_eyes:
+      "Lin Yue's clinic by the river healed everyone who came, and wrote everything down afterwards. More than one poisoner in the Nine Provinces was caught by a healer who had simply kept good notes.",
+    linyue_life_true_name:
+      "One name in Lin Yue's herb book is written above all the others, very small. She is the only one alive who knows it, and she has never once said it aloud where anyone else could hear.",
+    sutang_life_teahouse:
+      "There is a Plain Grey Cup in every province now. The tea is cheap, the stools wobble, and a girl in danger hears it from the woman pouring before she hears it from anyone else.",
+    sutang_life_teahouse_owned:
+      "Every Plain Grey Cup in the Nine Provinces pours into one kettle. Nobody owns the Nine Provinces' silence, people say; nobody, that is, except a former maid who still refuses to let anyone else touch her teapot.",
+    mingyue_life_tour:
+      "Ming Yue's four-month tour became a legend that lasted forty years. Every court she played in remembers the night the Songstress of Cloudpeak sang, and none of them remember what they said in front of her.",
+    mingyue_life_hall_ear:
+      "Ming Yue never toured. She stayed on the roof and in the Shadow Hall, listening, and more than one envoy left Cloudpeak wondering how the Sovereign had known which of his promises were sour.",
+    mingyue_life_boats_freed:
+      "The pleasure boat that bought Ming Yue at nine was sunk in a quiet river, empty. Its girls learned to read. Magistrate Gou, they say, still flinches every time he hears a pipa.",
+    mingyue_life_boat_sunk:
+      "Ming Yue sang every name and every price at Magistrate Gou's sixtieth birthday. The district censor was at the third table. The Crimson river carries no pleasure boats now.",
+    ruoxi_life_bai_head:
+      "Bai Ruoxi took the Bai clan's seal on her own terms: nobody sold, nobody let win. The clan hall in Frostveil teaches Unbowed Frost now, and every elder who voted against her once has learned to lose with grace.",
+    ruoxi_life_own_school:
+      "Bai Ruoxi crushed the Bai clan's seal and built her own school instead. Its first rule is carved over the door: lose to someone stronger, learn, do not stop. Half its students are girls the north once threw away.",
+    ruoxi_life_queen_forgiven:
+      "Bai Ruoxi forgave her Queen. The Snow Queen and her once-disgraced swordswoman spar every winter in the Frozen Citadel, and the court has stopped trying to guess who will win.",
+    ruoxi_life_queen_unforgiven:
+      "Bai Ruoxi made her Queen earn forgiveness the way she had earned everything: in battle, on the right flank, one winter at a time. Some years the Queen is ahead on the tally. Ruoxi is keeping count.",
+
     // ── Chapter XI · Crimson Eclipse ──────────────────────────────────────────
     chiyue_pact_free:
       "Matriarch Chi Yue watched with an old rebel's eye to see what you would make of your promise, and has never said whether you kept it. Chi Lian visits her in the wound every new moon now, and the scar in the sky glows a little warmer for it.",

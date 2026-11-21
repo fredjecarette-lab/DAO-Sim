@@ -2906,8 +2906,12 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
   };
 }
 
-/** The talk's scene brings in a companion who hasn't joined yet (it waits for them). */
+/**
+ * The talk is waiting on something outside her own chain: a companion in its scene who hasn't
+ * joined yet, or a story flag named in `unlock.waitsFor`. Either way it doesn't hold up later talks.
+ */
 function talkWaitsForCostar(talk: CompanionTalk, companion: Companion, state: GameState): boolean {
+  if (talk.unlock.waitsFor && !state.storyFlags.includes(talk.unlock.waitsFor)) return true;
   return missingCostars(`talk:${talk.id}`, talk.stages.map((st) => st.narrative).join("\n"), state.companions, [companion.id]);
 }
 
@@ -2953,6 +2957,25 @@ export function isTalkUnlocked(
   if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag)) return false;
   if (!ignoreCostars && talkWaitsForCostar(talk, companion, state)) return false;
   return true;
+}
+
+/**
+ * One of her private thoughts (pack idleThoughts) for the companion card. More of the list opens
+ * as affection grows (it is written roughly in story order), one is chosen per real day, and a
+ * thought that names a companion who hasn't joined yet is skipped.
+ */
+export function idleThought(companion: Companion, state: GameState, now = Date.now()): string | null {
+  if (!companion.recruited) return null;
+  const all = getCompanionPack(companion.id)?.idleThoughts ?? [];
+  if (all.length === 0) return null;
+  const open = Math.min(all.length, Math.max(2, Math.ceil((all.length * (companion.affection + 10)) / 100)));
+  const pool = all
+    .slice(0, open)
+    .filter((t, i) => !missingCostars(`idle:${companion.id}:${i}`, t, state.companions, [companion.id]));
+  if (pool.length === 0) return null;
+  let seed = Math.floor(now / 86_400_000);
+  for (const ch of companion.id) seed += ch.charCodeAt(0);
+  return pool[seed % pool.length];
 }
 
 /** Her bond scenes completed (a wedded domain maiden counts as all five). */

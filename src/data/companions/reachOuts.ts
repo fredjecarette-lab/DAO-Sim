@@ -396,7 +396,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       text: "“Su Tang asked about the songs I never send. I lied to her. She heard it anyway; she always does. Darling... don't ask. Unless you want the truth in a minor key.”",
-      thought: "Twelve years of 'sister'. One word I never dared to sing.",
+      thought: "Eighteen years of 'sister'. One word I never dared to sing.",
     },
     {
       minAffection: 60,
@@ -630,7 +630,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 45,
       text: "“Ming Yue played on your roof tonight. I recognised the song; I taught it to her when she was nine. Patron... why does it still sound like it's meant for me? Mm?”",
-      thought: "I bought her freedom contract and never told her. Twelve years. One unspoken thing.",
+      thought: "I paid for her freedom and let her think we paid together. Eighteen years. One unspoken thing.",
     },
     {
       minAffection: 60,

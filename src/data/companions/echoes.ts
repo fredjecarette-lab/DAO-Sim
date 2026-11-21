@@ -492,16 +492,16 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
         "*Bai Ruoxi plants her glaive.* “Third move. You feint left, then strike the wrist.” *She stares at you.* “I have never seen your third move. I knew it. I blocked it before you made it.” *A beat.* “Explain.”",
         o("noble", "We sparred a thousand times last life", "We sparred a thousand times in another life. Your body kept the count.", "*She considers this.* “A thousand.” *A nod.* “Then I have a thousand to recover.” *She lifts the glaive.* “Again.”", "A thousand bouts. Lost. My hands remember losing. I hate it. I want more.", { affection: 2, trust: 3 }),
         o("charm", "Tell her she blocked it beautifully", "You blocked it beautifully. That's what you said to me, once.", "*She stiffens.* “I do not give compliments.” *A pause.* “...I said that?” *Red to the collar.* “Must have been a long life.”", "I complimented him. In a past life. Unthinkable. Probably true.", { affection: 3, awe: 1 }),
-        o("villain", "Show her a fourth move she won't know", "*You change your stance.* Then here's a move you haven't seen in any life.", "*She is flat on the sand three exchanges later, laughing for the first time.* “Again.” *Grinning up at you.* “That one I'll learn.”", "New move. Lost. Laughed. I never laugh. He makes me.", { affection: 2, awe: 3 })
+        o("villain", "Show her a fourth move she won't know", "*You change your stance.* Then here's a move you haven't seen in any life.", "*She is flat on the sand three exchanges later, laughing for the first time.* “Again.” *Grinning up at you.* “That one I will learn.”", "New move. Lost. Laughed. I never laugh. He makes me.", { affection: 2, awe: 3 })
       ),
       st(
         "*She sits on the edge of the ring, breathing hard.* “There is a wall in my dream. Forty-seven marks. Every one is a loss to you.” *Pause.* “Then one mark, apart. Different colour.” *She frowns.* “I do not know what that one is.”",
-        o("noble", "That was the day you won", "That was the day you won. One point. You were unbearable for a week.", "*Her mouth twitches.* “One point.” *She looks away.* “...Unbearable how?”", "I won once. Once. I'll win again. Then I'll be unbearable on purpose.", { affection: 3, trust: 2 }),
+        o("noble", "That was the day you won", "That was the day you won. One point. You were unbearable for a week.", "*Her mouth twitches.* “One point.” *She looks away.* “...Unbearable how?”", "I won once. Once. I will win again. Then I will be unbearable on purpose.", { affection: 3, trust: 2 }),
         o("intimate", "That was the day you let me wipe your throat", "That was the day you let me wipe the sweat from your throat without glaring.", "*Her hand goes to her own throat.* “...I would not allow that.” *Long silence.* “I would. Probably.”", "He touched my throat and I let him. I can feel it. I can feel it.", { affection: 4 })
       ),
       st(
         "*She stands.* “Last question. In that life. Was I strong enough?”",
-        o("noble", "You held my right flank to the end", "You held my right flank to the very end. No one stronger.", "*She closes her eyes, once.* “Right flank.” *She grips her glaive.* “Good.”", "Strong enough. Right flank. I'll stand there again.", { affection: 3, trust: 3 }),
+        o("noble", "You held my right flank to the end", "You held my right flank to the very end. No one stronger.", "*She closes her eyes, once.* “Right flank.” *She grips her glaive.* “Good.”", "Strong enough. Right flank. I will stand there again.", { affection: 3, trust: 3 }),
         o("charm", "Strong enough to beat me once", "Strong enough to beat me. Once. Don't let it go to your head.", "*She almost smiles.* “Once is a start.” *She raises the glaive.* “Again.”", "Once is a start. That is all I ever need.", { affection: 3, awe: 1 })
       )
     ),
@@ -511,7 +511,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       "Bai Ruoxi now always stands on your right. In council, at meals, on the wall. She does not explain. She does not need to.",
       st(
         "*She finds you after dark, without her glaive.* “Remembered the end.” *Short breaths.* “You went into the light. I was on your right. Then there was nothing on my left.” *Her jaw sets.* “I stood guard over an empty space for three days.”",
-        o("noble", "Thank her for guarding it", "You guarded me even after I'd gone. Thank you, Ruoxi.", "*She looks at the ground.* “Habit.” *A long silence.* “...Not habit.”", "Not habit. I'll never say the other word. He knows it.", { affection: 3, trust: 3 }),
+        o("noble", "Thank her for guarding it", "You guarded me even after I'd gone. Thank you, Ruoxi.", "*She looks at the ground.* “Habit.” *A long silence.* “...Not habit.”", "Not habit. I will never say the other word. He knows it.", { affection: 3, trust: 3 }),
         o("intimate", "Stand on her left now", "*You step to her left side.* There. Nothing empty.", "*She looks at you, then very slowly leans her shoulder against yours.* “Hold this stance.”", "His shoulder. My left. Full.", { affection: 4 })
       ),
       st(

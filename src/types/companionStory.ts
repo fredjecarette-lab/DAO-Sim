@@ -79,6 +79,8 @@ export interface CourtScene {
   choices: SectPulseChoice[];
   /** Optional: only after this main-story chapter (1–12). */
   minChapter?: number;
+  /** Optional: only once this story flag is set. */
+  flag?: string;
 }
 
 /** One stage of an authored conversation: what is happening, then 2–4 things you can say. */
@@ -205,6 +207,11 @@ export interface CompanionTalk {
     recruited?: boolean;
     flag?: string;
     notFlag?: string;
+    /**
+     * A story flag this talk waits for WITHOUT holding up the talks after it (like a co-star who
+     * hasn't joined yet): later talks go ahead, and this one plays once the flag is set.
+     */
+    waitsFor?: string;
     /** Another talk id that must be finished first. */
     afterTalk?: string;
     /** Personal bond-quest steps completed. */
@@ -267,6 +274,8 @@ export interface JointScene {
   requires: "lovers" | "close";
   /** Optional: a previous joint scene that must have happened. */
   afterScene?: string;
+  /** Optional: a story flag that must be set (e.g. the pair has made up in one of their own stories). */
+  flag?: string;
   /**
    * Fresh wordings for when the invitation comes again (weeks later). Played in order, then cycled.
    * Without them the original scene is reused.

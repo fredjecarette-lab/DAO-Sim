@@ -230,3 +230,33 @@ export function describeRealmGains(fromIndex: number, targetRealmIndex: number) 
   unlocks.push("+2 Dao Insight for your Skill Tree");
   return { realm: to, stats, unlocks };
 }
+
+/**
+ * One line of story on the breakthrough result (Session 6): the idle game's biggest moment, told
+ * in the Script's terms. Success is keyed by the realm reached; a failure is a Correction.
+ */
+export const BREAKTHROUGH_LINES: { success: Record<number, string>; failure: string[]; heartDemon: string } = {
+  success: {
+    1: "The first thread of qi you were never written to have. Somewhere above the clouds, a page turns over by itself.",
+    2: "Your meridians widen like a river after rain. The margin of the Script beside your name grows a little crowded.",
+    3: "The disciples on the stair stop talking when you pass, and could not tell you why.",
+    4: "Your foundation sets like stone poured into a mountain's root. The villain of the Script was never meant to stand this firmly.",
+    5: "A core forms in your dantian, round and bright, and the sky considers it for a long moment before deciding not to strike.",
+    6: "A second, smaller self opens its eyes inside you, and looks straight up, as if it already knows where the trouble lives.",
+    7: "Your soul steps half out of your body and back again, at ease in both. The ink around your name has begun to run.",
+    8: "The void tried you and found nothing missing. Heaven's lightning goes home with its sleeves singed.",
+    9: "Your Dao takes a shape the world can feel: grass leans towards you, and cultivators three valleys away look up from their meditation.",
+    10: "The great vehicle carries you past the last written stars. Fewer and fewer pages of the Script mention anyone above you.",
+    11: "Half a step from immortality, you find the other half is only a matter of time, and time has started asking your permission.",
+    12: "The mortal coil slips off like a cloak in spring. You are what the Script calls a god, and it has no lines written for you.",
+    13: "There is nothing left above you but the sky itself, and the sky has gone very quiet.",
+  },
+  failure: [
+    "The sky called it a Correction: a little thunder in the wrong place, at the wrong breath. The Script prefers its villains to stall.",
+    "Your qi turned on itself at the last gate. You know an 'accident' when you see one, and this one had very neat handwriting.",
+    "The lightning found the one meridian you had not warded. Heaven reads, too.",
+    "You fall back, bleeding qi, and somewhere a page settles smugly into place. Rest. Pages can be torn.",
+  ],
+  heartDemon:
+    "The heart demon wore a face you know, and you hesitated for half a breath. Half a breath was all it was written to need.",
+};

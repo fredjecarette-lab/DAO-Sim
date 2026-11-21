@@ -1670,101 +1670,101 @@ const templateName = (title: string) => title.split(":")[0].replace(/\s*\(again\
 
 /** Generic "pact" pulse event: varied lines so no single sentence is shared by every pair. */
 const PACT_REPLIES = [
-  `"You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?"`,
-  `"Steady? I gave up on steady a month ago. Why are we sitting here sighing at each other when we could be sighing at him?"`,
-  `"Every time. He says goodnight at the door and I stand there counting to a hundred. Shall we save ourselves the counting tonight?"`,
-  `"I told myself I'd stop keeping score of who he visits. I've stopped. Let's simply both be there, and there'll be nothing to count."`,
-  `"Never steady. And he knows it, the wretch. I say we stop competing for his evenings and conspire for one instead."`,
-  `"Mine skips when he only walks past. Rivals are tiresome. Allies, on the other hand... allies get to share a very good evening."`,
+  `“You too? Last night he stayed until the incense burned down, and I still didn't want him to leave... Why compete when we can warm his bedchamber together tonight?”`,
+  `“Steady? I gave up on steady a month ago. Why are we sitting here sighing at each other when we could be sighing at him?”`,
+  `“Every time. He says goodnight at the door and I stand there counting to a hundred. Shall we save ourselves the counting tonight?”`,
+  `“I told myself I'd stop keeping score of who he visits. I've stopped. Let's simply both be there, and there'll be nothing to count.”`,
+  `“Never steady. And he knows it, the wretch. I say we stop competing for his evenings and conspire for one instead.”`,
+  `“Mine skips when he only walks past. Rivals are tiresome. Allies, on the other hand... allies get to share a very good evening.”`,
 ];
 const PACT_PLANS = [
-  `"I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him."`,
-  `"You keep him talking at dinner. I'll have the bath drawn and the lamps turned low before he thinks to ask why."`,
-  `"The east pavilion, after the second bell. Wear the colour he can't stop looking at. I'll handle the door."`,
-  `"Tell him there's a matter of sect business that needs his seal, in my rooms. Technically true. I'll have it on the pillow."`,
-  `"I'll steal the good wine from the kitchen; you steal his evening from the council. Whoever's caught takes the blame."`,
-  `"Let him think it's tea. It is tea, at first. After that we'll see how long he keeps his composure."`,
+  `“I'll bring the warm wine, and you light the incense. The moment he steps inside, we lock the lattice behind him.”`,
+  `“You keep him talking at dinner. I'll have the bath drawn and the lamps turned low before he thinks to ask why.”`,
+  `“The east pavilion, after the second bell. Wear the colour he can't stop looking at. I'll handle the door.”`,
+  `“Tell him there's a matter of sect business that needs his seal, in my rooms. Technically true. I'll have it on the pillow.”`,
+  `“I'll steal the good wine from the kitchen; you steal his evening from the council. Whoever's caught takes the blame.”`,
+  `“Let him think it's tea. It is tea, at first. After that we'll see how long he keeps his composure.”`,
 ];
 /** Other fixed lines of the generic pulse events, likewise varied per pair. */
 const AMBUSH_YES = [
-  `"A joint ambush in the inner chamber? ...Count me in, Sister."`,
-  `"You steep, I'll guard the door. If he so much as yawns, we start the second pot."`,
-  `"Allies, then. Only for tonight. Possibly tomorrow. We'll review it weekly."`,
-  `"I came here to quarrel with you and you've made it impossible. Fine. Which tea?"`,
-  `"He did say he wanted the court to get along. He didn't say how. I'm in."`,
-  `"Two cups, then, and one sleepless Sovereign. I like those odds."`,
+  `“A joint ambush in the inner chamber? ...Count me in, Sister.”`,
+  `“You steep, I'll guard the door. If he so much as yawns, we start the second pot.”`,
+  `“Allies, then. Only for tonight. Possibly tomorrow. We'll review it weekly.”`,
+  `“I came here to quarrel with you and you've made it impossible. Fine. Which tea?”`,
+  `“He did say he wanted the court to get along. He didn't say how. I'm in.”`,
+  `“Two cups, then, and one sleepless Sovereign. I like those odds.”`,
 ];
 const FOOTSTEP = [
-  `"Wait— isn't that his footstep outside the screen right now?!"`,
-  `"Impress you both? ...Then hold the lamp still. I'm about to try very hard."`,
-  `"A hairpin. He gave me a whole afternoon. We'll see which of us he remembers at dinner."`,
-  `"Keep the pin, Sister. I intend to earn something he can't take back out of my hair."`,
-  `"You're very sure of yourself for someone whose hairpin is crooked. Let me fix it, so the contest is fair."`,
-  `"Then I accept. Loser pours his tea for a month, and the winner gets to watch."`,
+  `“Wait— isn't that his footstep outside the screen right now?!”`,
+  `“Impress you both? ...Then hold the lamp still. I'm about to try very hard.”`,
+  `“A hairpin. He gave me a whole afternoon. We'll see which of us he remembers at dinner.”`,
+  `“Keep the pin, Sister. I intend to earn something he can't take back out of my hair.”`,
+  `“You're very sure of yourself for someone whose hairpin is crooked. Let me fix it, so the contest is fair.”`,
+  `“Then I accept. Loser pours his tea for a month, and the winner gets to watch.”`,
 ];
 const ORNAMENT_ANSWER = [
-  `"I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realise no one in the Nine Heavens protects his own like he does."`,
-  `"Ornaments don't get asked what they think before a council. I do. Every time, even when he's already decided."`,
-  `"I asked him that once, to his face. He didn't answer. He came to my rooms every night of my fever instead. That was the answer."`,
-  `"An ornament gets polished and put on a shelf. He keeps putting me in charge of things. It's exhausting. It's wonderful."`,
-  `"He's ambitious, yes. But watch who he looks at before he takes a risk. It's never the throne. It's us."`,
-  `"I was afraid of the same thing. Then I made a mistake in front of the whole sect, and he took the blame before I could open my mouth."`,
+  `“I wondered the same thing at first. Then I watched him remember every little thing I love, and shield our halls in person. Once you let him past your guard, you'll realise no one in the Nine Heavens protects his own like he does.”`,
+  `“Ornaments don't get asked what they think before a council. I do. Every time, even when he's already decided.”`,
+  `“I asked him that once, to his face. He didn't answer. He came to my rooms every night of my fever instead. That was the answer.”`,
+  `“An ornament gets polished and put on a shelf. He keeps putting me in charge of things. It's exhausting. It's wonderful.”`,
+  `“He's ambitious, yes. But watch who he looks at before he takes a risk. It's never the throne. It's us.”`,
+  `“I was afraid of the same thing. Then I made a mistake in front of the whole sect, and he took the blame before I could open my mouth.”`,
 ];
 const ORNAMENT_SOFTEN = [
-  `"...When you put it like that, my chest feels strangely warm. Perhaps I'll stay a little longer the next time he calls for me."`,
-  `"...I'll watch him more closely, then. Not because I believe you. Because I want to."`,
-  `"That's a dangerous thing to say to someone who was looking for a reason to stay guarded."`,
-  `"Then I'll stop counting the exits every time I sit at his table. Perhaps. One meal at a time."`,
-  `"You make it sound simple. ...I'll try asking him something real tonight. Don't tell him I said that."`,
-  `"Hm. I'll give him one more chance to surprise me. He seems to like being given those."`,
+  `“...When you put it like that, my chest feels strangely warm. Perhaps I'll stay a little longer the next time he calls for me.”`,
+  `“...I'll watch him more closely, then. Not because I believe you. Because I want to.”`,
+  `“That's a dangerous thing to say to someone who was looking for a reason to stay guarded.”`,
+  `“Then I'll stop counting the exits every time I sit at his table. Perhaps. One meal at a time.”`,
+  `“You make it sound simple. ...I'll try asking him something real tonight. Don't tell him I said that.”`,
+  `“Hm. I'll give him one more chance to surprise me. He seems to like being given those.”`,
 ];
 const CHARM_ANSWER = [
-  `"A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of tea after cultivating."`,
-  `"No charm. I laugh at his jokes before he finishes them. He pretends to be annoyed and then tells me another."`,
-  `"I let him be tired around me. Everyone else wants the Sovereign. I'm happy with the man who falls asleep over the reports."`,
-  `"I ask him about the old days and then actually listen. Try it. Nobody else does."`,
-  `"Charm? I told him he was wrong in front of three elders. He's looked at me like that ever since."`,
-  `"I keep his favourite seat warm in the library. It's not magic. It's timing."`,
+  `“A secret charm? I simply don't hide how much I love being near him. Though if you want a hint... he never turns down a warm cup of tea after cultivating.”`,
+  `“No charm. I laugh at his jokes before he finishes them. He pretends to be annoyed and then tells me another.”`,
+  `“I let him be tired around me. Everyone else wants the Sovereign. I'm happy with the man who falls asleep over the reports.”`,
+  `“I ask him about the old days and then actually listen. Try it. Nobody else does.”`,
+  `“Charm? I told him he was wrong in front of three elders. He's looked at me like that ever since.”`,
+  `“I keep his favourite seat warm in the library. It's not magic. It's timing.”`,
 ];
 const CHARM_VOW = [
-  `"Just watch me—next time he visits the pavilion, I'll make sure his heart beats just as fast for me!"`,
-  `"Then I'll find my own way. I'm not copying your tea. I'll invent something worse and he'll love it more."`,
-  `"Thank you for the hint. I'm going to ignore it completely and be myself, loudly."`,
-  `"Lingering eyes, hm? Next time, I'll be standing where he looks first."`,
-  `"You make it sound easy. It isn't easy. ...Tell me again about the tea."`,
-  `"Good. I like a contest. Don't be too upset when I win it."`,
+  `“Just watch me—next time he visits the pavilion, I'll make sure his heart beats just as fast for me!”`,
+  `“Then I'll find my own way. I'm not copying your tea. I'll invent something worse and he'll love it more.”`,
+  `“Thank you for the hint. I'm going to ignore it completely and be myself, loudly.”`,
+  `“Lingering eyes, hm? Next time, I'll be standing where he looks first.”`,
+  `“You make it sound easy. It isn't easy. ...Tell me again about the tea.”`,
+  `“Good. I like a contest. Don't be too upset when I win it.”`,
 ];
 const TERRACE_ANSWER = [
-  `"Who wouldn't? When he speaks, it feels as though the mountain itself bows to his voice... Wait, why are you smiling at me like that?"`,
-  `"Watching? I was supervising. The masons were slow. ...Fine. I was watching. Why are you grinning?"`,
-  `"Every morning. He stands on the old gate as if he's remembering where everything used to be. ...What? Why is your face doing that?"`,
-  `"Only once or twice a day. That's hardly anything. ...Stop smiling. What is it?"`,
-  `"He carried a beam up the stair himself yesterday, as if the disciples weren't there. Of course I watched. Why are you laughing?"`,
-  `"I count the halls he's raised. It's for the records. ...Why do you look so pleased with yourself?"`,
+  `“Who wouldn't? When he speaks, it feels as though the mountain itself bows to his voice... Wait, why are you smiling at me like that?”`,
+  `“Watching? I was supervising. The masons were slow. ...Fine. I was watching. Why are you grinning?”`,
+  `“Every morning. He stands on the old gate as if he's remembering where everything used to be. ...What? Why is your face doing that?”`,
+  `“Only once or twice a day. That's hardly anything. ...Stop smiling. What is it?”`,
+  `“He carried a beam up the stair himself yesterday, as if the disciples weren't there. Of course I watched. Why are you laughing?”`,
+  `“I count the halls he's raised. It's for the records. ...Why do you look so pleased with yourself?”`,
 ];
 const TERRACE_TEASE = [
-  `"Because he's standing right behind you on the veranda steps right now!"`,
-  `"Because he's been on the stair below us for the whole of that, and he heard every word."`,
-  `"Because the terrace carries sound. Ask the Sovereign. He's just there, pretending to read."`,
-  `"Because you've just described the man walking up behind you, and he's trying very hard not to smile."`,
-  `"Because the person you're supervising so carefully has stopped to listen. Turn round slowly."`,
-  `"Because he heard. Look, he's gone red. I didn't know he could do that."`,
+  `“Because he's standing right behind you on the veranda steps right now!”`,
+  `“Because he's been on the stair below us for the whole of that, and he heard every word.”`,
+  `“Because the terrace carries sound. Ask the Sovereign. He's just there, pretending to read.”`,
+  `“Because you've just described the man walking up behind you, and he's trying very hard not to smile.”`,
+  `“Because the person you're supervising so carefully has stopped to listen. Turn round slowly.”`,
+  `“Because he heard. Look, he's gone red. I didn't know he could do that.”`,
 ];
 const SPAR_WATCH = [
-  `"Watch closely then—he's watching us from the high terrace right now!"`,
-  `"Then keep up! He told me the third step is where everyone gets lazy. Prove him wrong."`,
-  `"Like this: weight low, eyes on the shoulder, not the blade. He made me do it a hundred times."`,
-  `"Fine, but if you knock me down, you explain it to him. He hates bruises he didn't teach."`,
-  `"Sharper than lightning? He said water. Flow first, lightning after. Again!"`,
-  `"Watch my feet, not my hands. He says the hands lie and the feet confess."`,
+  `“Watch closely then—he's watching us from the high terrace right now!”`,
+  `“Then keep up! He told me the third step is where everyone gets lazy. Prove him wrong.”`,
+  `“Like this: weight low, eyes on the shoulder, not the blade. He made me do it a hundred times.”`,
+  `“Fine, but if you knock me down, you explain it to him. He hates bruises he didn't teach.”`,
+  `“Sharper than lightning? He said water. Flow first, lightning after. Again!”`,
+  `“Watch my feet, not my hands. He says the hands lie and the feet confess.”`,
 ];
 const TEA_ARRIVES = [
-  `"Indeed—and here he comes now. Pour a third cup quickly!"`,
-  `"Brighter, and warmer. I sleep through the night now. I didn't, before."`,
-  `"Even the old stones hum when he walks past. I've started humming back. Don't laugh."`,
-  `"I noticed the east array woke this morning. Shall we pour a cup for whoever woke it?"`,
-  `"They do. And so do we, a little. Drink up before it cools, he always arrives when it's cold."`,
-  `"Mm. Leave the third cup out. He has a way of turning up when the tea is just right."`,
+  `“Indeed—and here he comes now. Pour a third cup quickly!”`,
+  `“Brighter, and warmer. I sleep through the night now. I didn't, before.”`,
+  `“Even the old stones hum when he walks past. I've started humming back. Don't laugh.”`,
+  `“I noticed the east array woke this morning. Shall we pour a cup for whoever woke it?”`,
+  `“They do. And so do we, a little. Drink up before it cools, he always arrives when it's cold.”`,
+  `“Mm. Leave the third cup out. He has a way of turning up when the tea is just right.”`,
 ];
 /** Templated lines of the generic pulse events: several per line, picked per pair. */
 const HAIRPIN_ENVY = [
@@ -2930,8 +2930,8 @@ export function getCompanionRecruitSteps(
       reqStones: cost,
       dialogueLine:
         c.gender === "male"
-          ? `"Take your quarters beside the Martial Arena. From today on, we march together, Brother."`
-          : `"Accept this jade sect token and courtyard keys. Stand beside me, and the Nine Provinces will remember our name."`,
+          ? `“Take your quarters beside the Martial Arena. From today on, we march together, Brother.”`
+          : `“Accept this jade sect token and courtyard keys. Stand beside me, and the Nine Provinces will remember our name.”`,
       replyLine:
         c.gender === "male"
           ? `*${c.name} claps your shoulder firmly.* "Say no more—wherever your banner points, I'll clear the vanguard!"`

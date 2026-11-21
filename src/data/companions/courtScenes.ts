@@ -2266,7 +2266,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 1,
       },
       {
-        label: "Tell Lu Chen: 'Never say never about me. Say, \"I'll stop him if he does.\"'",
+        label: "Tell Lu Chen: 'Never say never about me. Say, “I'll stop him if he does.”'",
         outcomeText:
           "Lu Chen takes it more seriously than you expected. So does Ling Xiao, who regards you with fresh, wary respect.",
         actorTrust: 3,

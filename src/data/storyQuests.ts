@@ -48,7 +48,7 @@ const DISPATCH_TEMPLATES: DispatchTemplate[] = [
     text: () =>
       `Rain drums on the eaves of your cave abode. Lin Yue waits beneath them with a covered tureen, her hems soaked to the ankle.
 
-"You missed the evening meal again." She lifts the lid; lotus root and ginger. "My brother used to forget to eat whenever he was sulking at the sky. I suppose all great men are alike."
+“You missed the evening meal again.” She lifts the lid; lotus root and ginger. “My brother used to forget to eat whenever he was sulking at the sky. I suppose all great men are alike.”
 
 To your Fate Sight her thread is a soft red, and near its end sits a small black knot you have not yet told her about.`,
     choices: [
@@ -92,7 +92,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `Your lattice window slides open without a sound. Ye Wan'er sits on the sill in loose crimson silk, a deacon's seal ring spinning on one finger.
 
-"Deacon Zhou fell asleep over his accounts. Careless of him." Her eyes are bright with the one thing she came for: to watch what you do. "The whole mountain thinks you are a gentle young master. Show me the other one."`,
+“Deacon Zhou fell asleep over his accounts. Careless of him.” Her eyes are bright with the one thing she came for: to watch what you do. “The whole mountain thinks you are a gentle young master. Show me the other one.”`,
     choices: [
       {
         tag: "[Fated Villain] Copy his treasury seal and return the ring before dawn",
@@ -135,7 +135,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `On the high terrace Su Qingxue oils her frost blade. She does not turn when you approach.
 
-"You walk more quietly than any elder of Azure Peak." A pause. "Lin Feng still writes to me. Every letter says we were meant to meet. I have begun to hate that word." She raises the blade. "Tell me if my seventh stance leaves an opening."`,
+“You walk more quietly than any elder of Azure Peak.” A pause. “Lin Feng still writes to me. Every letter says we were meant to meet. I have begun to hate that word.” She raises the blade. “Tell me if my seventh stance leaves an opening.”`,
     choices: [
       {
         tag: "[Immortal] Correct her wrist and her stance, nothing more",
@@ -178,7 +178,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `Shen Lian steps out of the Nine-Tripod Alchemy Hall with two jade cups, hairpins askew from the furnace heat.
 
-"Dual-Lotus cordial. The same recipe that got me thrown out of Cinnabar Valley." She offers one cup and keeps the other. "The elders called it forbidden. They also bought it by the crate. Drink before it cools, my lord. I need a second opinion that isn't a coward."`,
+“Dual-Lotus cordial. The same recipe that got me thrown out of Cinnabar Valley.” She offers one cup and keeps the other. “The elders called it forbidden. They also bought it by the crate. Drink before it cools, my lord. I need a second opinion that isn't a coward.”`,
     choices: [
       {
         tag: "[Intimate] Drink from her cup instead of your own",
@@ -220,7 +220,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `Bai Ruoxi lands on your courtyard roof with two wooden staves and a grin.
 
-"My clan elders sat on cushions too. Right up until they sold me to pay their debts." She tosses one staff down to you. "So. Ten breaths. Show me the cushion hasn't made you soft."`,
+“My clan elders sat on cushions too. Right up until they sold me to pay their debts.” She tosses one staff down to you. “So. Ten breaths. Show me the cushion hasn't made you soft.”`,
     choices: [
       {
         tag: "[Martial] Meet her at full strength and win by half a step",
@@ -263,7 +263,7 @@ To your Fate Sight her thread is a soft red, and near its end sits a small black
     text: () =>
       `Gu Qingcheng slides two black-gold auction passes across your desk.
 
-"An unappraised relic box surfaces at the Jade Harbour river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures." She smiles. "Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?"`,
+“An unappraised relic box surfaces at the Jade Harbour river market tonight. The only other serious bidder is a 'trash young master' who buys rusted junk for copper and somehow walks out with treasures.” She smiles. “Heaven gave him an appraising eye. It did not give him a purse. Shall we bid politely, or arrange for him to lose it?”`,
     choices: [
       {
         tag: "[Fated Villain] Tip off his creditors and buy the box at half price",
@@ -354,7 +354,7 @@ He is right, of course. A Shadow Intelligence Hall scout waits for your instruct
     text: () =>
       `Lin Feng waits outside your gate without shouting this time. He holds a box of Spirit Stones in both hands.
 
-"You could have broken me on that stage. You didn't." His jaw works. "The old voice in my ring says you are dangerous. I came to ask how you balance sword and stillness anyway."
+“You could have broken me on that stage. You didn't.” His jaw works. “The old voice in my ring says you are dangerous. I came to ask how you balance sword and stillness anyway.”
 
 Fate Sight shows his gold thread fat with borrowed luck, and still growing.`,
     choices: [
@@ -441,7 +441,7 @@ Neither has moved in some time. The disciples sweeping the courtyard have swept 
     text: () =>
       `A vermilion paper crane lands on your sleeve and unfolds itself. It is from the Upper Realm courier who once collapsed at your gate.
 
-"A debt is a debt," it reads. "Someone very high above the clouds has asked for the name of the man who rebuilt Cloudpeak. I gave them a false one. Burn this." A satchel of tribute stones is tucked inside the fold.`,
+“A debt is a debt,” it reads. “Someone very high above the clouds has asked for the name of the man who rebuilt Cloudpeak. I gave them a false one. Burn this.” A satchel of tribute stones is tucked inside the fold.`,
     choices: [
       {
         tag: "[Immortal] Send back healing herbs and decline any further favours",
@@ -574,7 +574,7 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     text: () =>
       `On the lotus bridge Ming Yue is teaching Su Tang to hold a pipa. Su Tang keeps stopping to repeat gossip; Ming Yue keeps tapping her knuckles with a plectrum.
 
-"She hears everything on this mountain," Ming Yue tells you, amused. "If she could play as well as she listens, I would be out of work."`,
+“She hears everything on this mountain,” Ming Yue tells you, amused. “If she could play as well as she listens, I would be out of work.”`,
     choices: [
       {
         tag: "[Warm] Applaud and ask for a song",
@@ -616,7 +616,7 @@ A disciple's name was engraved on the guard. Someone has scraped it away so thor
     text: () =>
       `Lantern wagons with Jade Metropolis crests stop beneath Cloudpeak Ridge. The caravan master offers surplus stock for a quick escort through the pass.
 
-"They say a gentle young master rebuilt the ruins up there," he tells your gate disciple. "Polite fellow, I hear. Wouldn't hurt a fly." The gate disciple says nothing at all.`,
+“They say a gentle young master rebuilt the ruins up there,” he tells your gate disciple. “Polite fellow, I hear. Wouldn't hurt a fly.” The gate disciple says nothing at all.`,
     choices: [
       {
         tag: "[Immortal] Grant free road talismans and earn guild goodwill",
@@ -745,7 +745,7 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
     text: () =>
       `On the Inner Court veranda Su Qingxue and Ye Wan'er share a tea table. Frost rimes one half of the pot; crimson fire keeps the other half boiling.
 
-"She cheats at weiqi," Qingxue says. "She thinks I can't tell," Wan'er answers, and smiles at Qingxue a beat too long. Then both of them look at you, as if you had started it.`,
+“She cheats at weiqi,” Qingxue says. “She thinks I can't tell,” Wan'er answers, and smiles at Qingxue a beat too long. Then both of them look at you, as if you had started it.`,
     choices: [
       {
         tag: "[Sovereign] Sit between them and claim both cups",
@@ -836,9 +836,9 @@ Through Fate Sight the falling light is threaded with gold, and every thread ben
     repeatable: true,
     condition: (s) => hasRecruited(s, "linyue"),
     text: () =>
-      `A paper-crane talisman taps at your window: "The healing pill is condensing and I can't hold the fire alone. Please hurry!"
+      `A paper-crane talisman taps at your window: “The healing pill is condensing and I can't hold the fire alone. Please hurry!”
 
-In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the tripod. "Brother always said I was too soft for alchemy," she pants. "Help me prove him wrong."`,
+In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the tripod. “Brother always said I was too soft for alchemy,” she pants. “Help me prove him wrong.”`,
     choices: [
       {
         tag: "[Close] Steady her hands from behind and hold the fire with her",
@@ -879,7 +879,7 @@ In the Alchemy Hall Lin Yue is flushed from the furnace heat, both hands on the 
     repeatable: true,
     condition: (s) => hasRecruited(s, "shenlian"),
     text: () =>
-      `A single crimson lotus petal rests on your desk, scented with Shen Lian's sandalwood. On the back, in her sharp hand: "The upper spring is empty tonight. Bring the wine. Leave the guards. Leave the saintly face too, my lord; I find it tiresome."`,
+      `A single crimson lotus petal rests on your desk, scented with Shen Lian's sandalwood. On the back, in her sharp hand: “The upper spring is empty tonight. Bring the wine. Leave the guards. Leave the saintly face too, my lord; I find it tiresome.”`,
     choices: [
       {
         tag: "[Passion] Go, and leave the mask at the door",
@@ -965,7 +965,7 @@ It records the first oath of the sect. Where the founder's name should be, the s
     text: () =>
       `After midnight, a heavy glaive whistles in the Celestial Martial Arena. Bai Ruoxi trains alone, sleeves tied back, breath steaming in the cold.
 
-She sees you at the edge of the ring and does not stop. "Frostveil rule," she calls. "If you step in, you fight."`,
+She sees you at the edge of the ring and does not stop. “Frostveil rule,” she calls. “If you step in, you fight.”`,
     choices: [
       {
         tag: "[Dominant] Disarm her in three moves",
@@ -1008,7 +1008,7 @@ She sees you at the edge of the ring and does not stop. "Frostveil rule," she ca
     text: () =>
       `Gu Qingcheng sits on the edge of your desk after hours, a gilded abacus in her lap.
 
-"I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read." She clicks a bead into place. "Guess the margin, Sovereign, and you may name my reward."`,
+“I cornered three spirit-silk futures in Jade Harbour today, using a cipher the Upper Court still thinks nobody can read.” She clicks a bead into place. “Guess the margin, Sovereign, and you may name my reward.”`,
     choices: [
       {
         tag: "[Intimate] Guess correctly, and name it",
@@ -1050,7 +1050,7 @@ She sees you at the edge of the ring and does not stop. "Frostveil rule," she ca
     text: () =>
       `Your companions have moored a painted boat in the middle of the lotus pond and strung it with red lanterns. Someone has brought wine; someone else has brought a pipa; someone has brought a list of grievances, and is pretending she hasn't.
 
-"Sovereign," they call across the water. "You're late."`,
+“Sovereign,” they call across the water. “You're late.”`,
     choices: [
       {
         tag: "[Emperor] Recline among the cushions and let them pour",
@@ -1179,7 +1179,7 @@ It is the third beast tide this season, and each one has arrived on the night yo
     repeatable: true,
     condition: (s) => s.realmIndex >= 3,
     text: () =>
-      `Young sword prodigies from three Righteous Alliance sects arrive at the Grand Mountain Gate, "to witness Cloudpeak's revival." Their leader wears a jade pendant engraved with a hero's name and the expression of a man who has rehearsed a speech.
+      `Young sword prodigies from three Righteous Alliance sects arrive at the Grand Mountain Gate, “to witness Cloudpeak's revival.” Their leader wears a jade pendant engraved with a hero's name and the expression of a man who has rehearsed a speech.
 
 You have read this scene before, in the Script. In it, a visiting prodigy humiliates the villain's sect. The prodigy is looking at you right now.`,
     choices: [
@@ -1269,9 +1269,9 @@ Heaven is not subtle. It is merely patient.`,
     category: "rival",
     condition: (s) => s.realmIndex >= 3,
     text: () =>
-      `In one week: the Qingyun herb broker raised his prices only for Cloudpeak, a respected elder "accidentally" accused your disciples of theft, and a hailstorm fell on your Mystic Herb Terrace and nowhere else.
+      `In one week: the Qingyun herb broker raised his prices only for Cloudpeak, a respected elder “accidentally” accused your disciples of theft, and a hailstorm fell on your Mystic Herb Terrace and nowhere else.
 
-Your Shadow Intelligence Hall scout lays out the reports in a neat row. "My lord, either the whole province has decided to dislike us on the same day..." He does not finish the sentence. He has worked out the other possibility.`,
+Your Shadow Intelligence Hall scout lays out the reports in a neat row. “My lord, either the whole province has decided to dislike us on the same day...” He does not finish the sentence. He has worked out the other possibility.`,
     choices: [
       {
         tag: "[Immortal] Answer each misfortune openly and fairly",
@@ -1360,7 +1360,7 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
     text: () =>
       `Tea-house talk from Qingyun Market: Lin Feng, the Azure Mist genius whose meridians were crippled and whose clan cast him out, has suddenly recovered. He mutters to his ring when he thinks no one is listening. The ring, people swear, mutters back.
 
-"Exiled genius, ancient soul in an heirloom, broken engagement," you murmur. The tea girl, pouring, has no idea why you are smiling.`,
+“Exiled genius, ancient soul in an heirloom, broken engagement,” you murmur. The tea girl, pouring, has no idea why you are smiling.`,
     choices: [
       {
         tag: "[Immortal] Send word to Azure Mist that Cloudpeak bears him no ill will",
@@ -1402,7 +1402,7 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
     text: () =>
       `A travelling courtesan at the Qingyun inn has a story: a handsome wanderer named Chu Tianming fell off a cliff into the Crimson Lotus Gorge, landed in a hot spring, and climbed out holding a forbidden manual and the attention of three different women.
 
-"They call him the flower-reaper's heir," she says. "Peach blossoms follow him wherever he walks." Your Fate Sight agrees. So many red threads trail from him that he looks like a man caught in a net.`,
+“They call him the flower-reaper's heir,” she says. “Peach blossoms follow him wherever he walks.” Your Fate Sight agrees. So many red threads trail from him that he looks like a man caught in a net.`,
     choices: [
       {
         tag: "[Immortal] Warn the Gorge's women that his luck is not their fate",
@@ -1445,7 +1445,7 @@ It is warm to the touch, and it hums with stories that will now never happen.`,
     text: () =>
       `Hua Qian drops a blood-red contract slip onto your table and sits on the windowsill to watch you read it.
 
-"The Blood-Lotus doubled the bounty on you. Anonymous client. Paid in gold that has never been handled by a mortal." She tilts her head. "I could take it, you know. Then I'd be rich, and terribly bored. Tell me why I shouldn't."`,
+“The Blood-Lotus doubled the bounty on you. Anonymous client. Paid in gold that has never been handled by a mortal.” She tilts her head. “I could take it, you know. Then I'd be rich, and terribly bored. Tell me why I shouldn't.”`,
     choices: [
       {
         tag: "[Immortal] Tell her the truth: she already chose, the night she spared you",
@@ -1573,7 +1573,7 @@ The Sanctuary calls it a blessing. The Sanctuary's own alchemists, whose recipes
     text: () =>
       `Since your Golden Core formed, the clouds over Cloudpeak have not moved. They hang in the same shape every morning, like a held breath.
 
-The disciples have started calling it "the Watching Sky." The bold ones call it flattering. The healers call it a bad omen and have begun sleeping in the infirmary. You call it what it is: the Script has stopped treating you as a minor villain.`,
+The disciples have started calling it “the Watching Sky.” The bold ones call it flattering. The healers call it a bad omen and have begun sleeping in the infirmary. You call it what it is: the Script has stopped treating you as a minor villain.`,
     choices: [
       {
         tag: "[Immortal] Strengthen the sect arrays and keep everyone close",
@@ -1613,7 +1613,7 @@ The disciples have started calling it "the Watching Sky." The bold ones call it 
     category: "rival",
     condition: (s) => s.realmIndex >= 5,
     text: () =>
-      `Frostveil's couriers bring a story the whole north is singing: a wandering swordsman named Qin Haoran was found frozen in a glacier, thawed, and declared by three star-readers to be the "destined consort" of Queen Leng Shuang.
+      `Frostveil's couriers bring a story the whole north is singing: a wandering swordsman named Qin Haoran was found frozen in a glacier, thawed, and declared by three star-readers to be the “destined consort” of Queen Leng Shuang.
 
 The Queen, who killed three treacherous uncles to keep her throne, has reportedly not been consulted. Qin Haoran has reportedly already picked out a wedding robe.`,
     choices: [
@@ -1657,7 +1657,7 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
     text: () =>
       `Refugees from the Ashen Blade Wastes speak of Duan Lie, a slave-pit fighter who woke one morning remembering a past life as a god of war. He broke his chains with his bare hands and has been winning battles he has no right to win ever since.
 
-"He says War-Queen Feng Ling will kneel to him," one refugee mutters. "He says it like it's already written." It is. You have read the page.`,
+“He says War-Queen Feng Ling will kneel to him,” one refugee mutters. “He says it like it's already written.” It is. You have read the page.`,
     choices: [
       {
         tag: "[Immortal] Shelter the refugees on Cloudpeak's lower terraces",
@@ -1697,9 +1697,9 @@ The Queen, who killed three treacherous uncles to keep her throne, has reportedl
     category: "rival",
     condition: (s) => s.realmIndex >= 7,
     text: () =>
-      `A letter arrives on a black kite, sealed in violet wax with the sigil of the Upper Tribunal. It is signed "Yin, Cardinal of the Tribunal."
+      `A letter arrives on a black kite, sealed in violet wax with the sigil of the Upper Tribunal. It is signed “Yin, Cardinal of the Tribunal.”
 
-"Empress Ye Mo of the Velvet Abyss is an affront to Heaven's order. A young man I raised from childhood will soon set it right. The Tribunal would be grateful if Cloudpeak stood aside. The Tribunal is generous to those who stand aside."
+“Empress Ye Mo of the Velvet Abyss is an affront to Heaven's order. A young man I raised from childhood will soon set it right. The Tribunal would be grateful if Cloudpeak stood aside. The Tribunal is generous to those who stand aside.”
 
 The handwriting is beautiful. The thread attached to the letter is black.`,
     choices: [
@@ -1743,7 +1743,7 @@ The handwriting is beautiful. The thread attached to the letter is black.`,
     text: () =>
       `A herald descends on a column of white light and unrolls a scroll before the Grand Mountain Gate.
 
-"By order of Patriarch Cang of the Upper Tribunal: the master of Cloudpeak shall present himself at the Citadel, to be examined by the Saint-Son Jiang Wuya, Heaven's chosen."
+“By order of Patriarch Cang of the Upper Tribunal: the master of Cloudpeak shall present himself at the Citadel, to be examined by the Saint-Son Jiang Wuya, Heaven's chosen.”
 
 The herald clearly expects you to tremble. Your disciples have seen you smile like that before, and several of them take a careful step back.`,
     choices: [
@@ -1788,7 +1788,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     text: () =>
       `You dream of a library made of starlight. A young woman in silver sits at its centre, reading a thick book with your face painted on its cover. She turns a page, and you feel it in your spine.
 
-"You're further along than you should be," she says without looking up. "Good. I hate this chapter." When you wake, there is starsteel dust on your pillow.`,
+“You're further along than you should be,” she says without looking up. “Good. I hate this chapter.” When you wake, there is starsteel dust on your pillow.`,
     choices: [
       {
         tag: "[Immortal] Meditate on her words and seek her honestly",
@@ -1830,7 +1830,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     text: () =>
       `On the mountain road, a young man steps out of the mist wearing Lin Feng's face, Lin Feng's ring and Lin Feng's arrogant half-smile. But his eyes are empty white, and he does not cast a shadow.
 
-"Villain," he says, in a voice like ink scratching paper. "The story is not finished with you." Above the clouds, a red seam has opened in the sky.`,
+“Villain,” he says, in a voice like ink scratching paper. “The story is not finished with you.” Above the clouds, a red seam has opened in the sky.`,
     choices: [
       {
         tag: "[Immortal] Grant the Echo a quick, clean end",
@@ -1872,7 +1872,7 @@ The herald clearly expects you to tremble. Your disciples have seen you smile li
     text: () =>
       `A single sheet of paper drifts down onto the Grand Mountain Gate. It is perfectly blank except for one line at the top, written as you watch, stroke by stroke, in ink that smells like rain:
 
-"And then the villain..."
+“And then the villain...”
 
 The brush hesitates. It has been hesitating for some time now.`,
     choices: [
@@ -1921,7 +1921,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     text: () =>
       `Su Tang and Lin Yue are sorting tea leaves on the terrace, heads together. They fall silent as you arrive, which means they were talking about you.
 
-"Lin Yue thinks you're kind," Su Tang says brightly. "I told her you're kind the way a cat is kind to a sparrow it's decided to keep." Lin Yue throws a tea leaf at her.`,
+“Lin Yue thinks you're kind,” Su Tang says brightly. “I told her you're kind the way a cat is kind to a sparrow it's decided to keep.” Lin Yue throws a tea leaf at her.`,
     choices: [
       {
         tag: "[Warm] Tell them both they are under Cloudpeak's protection, whatever the sky says",
@@ -1963,7 +1963,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     text: () =>
       `Han Feng and Lu Chen sit on the training ground steps, passing a wine gourd. Lu Chen's knuckles are bloody from the morning's body-tempering; Han Feng's are scarred from the imperial guard and twenty years of brawling since.
 
-"The boy wants to know why I left the Imperial Guard," Han Feng says. "I told him I'd tell him when he could knock me down." Lu Chen grins. "So, Big Brother. Help me knock him down."`,
+“The boy wants to know why I left the Imperial Guard,” Han Feng says. “I told him I'd tell him when he could knock me down.” Lu Chen grins. “So, Big Brother. Help me knock him down.”`,
     choices: [
       {
         tag: "[Brotherhood] Spar with Lu Chen against Han Feng, two on one",
@@ -2005,7 +2005,7 @@ The brush hesitates. It has been hesitating for some time now.`,
     text: () =>
       `Late at night you pass the music room and see Liu Qing and Ming Yue on the window bench, foreheads together, her hand over the other's on the pipa's neck.
 
-Liu Qing sees you first and does not let go. "Eighteen years we've called each other sisters," she says evenly. "It was easier in the pleasure quarter. Is it going to be harder here?"`,
+Liu Qing sees you first and does not let go. “Eighteen years we've called each other sisters,” she says evenly. “It was easier in the pleasure quarter. Is it going to be harder here?”`,
     choices: [
       {
         tag: "[Immortal] Tell them Cloudpeak needs no lies from either of them",
@@ -2047,7 +2047,7 @@ Liu Qing sees you first and does not let go. "Eighteen years we've called each o
     text: () =>
       `On the Mystic Herb Terrace, Xiu Yin plays her flute while Yao Ling dances barefoot between the lingzhi beds, and every mushroom on the terrace has turned to face the music.
 
-"She says it's a growth formation," Yao Ling announces. "I think she just likes watching me dance." Xiu Yin misses a note, badly, and goes red to the collar.`,
+“She says it's a growth formation,” Yao Ling announces. “I think she just likes watching me dance.” Xiu Yin misses a note, badly, and goes red to the collar.`,
     choices: [
       {
         tag: "[Warm] Praise the formation, and the dancing",
@@ -2089,7 +2089,7 @@ Liu Qing sees you first and does not let go. "Eighteen years we've called each o
     text: () =>
       `The arena floor is scorched and frosted in alternating stripes. Qin Shuang and Bai Ruoxi have been duelling since dawn and have agreed on nothing except that the other is cheating.
 
-"My cousin Haoran says it's my destiny to be the best sabre in the north," Qin Shuang pants. "Your cousin," Ruoxi answers, "says a lot of things."`,
+“My cousin Haoran says it's my destiny to be the best sabre in the north,” Qin Shuang pants. “Your cousin,” Ruoxi answers, “says a lot of things.”`,
     choices: [
       {
         tag: "[Immortal] Referee fairly and point out each of their openings",
@@ -2132,7 +2132,7 @@ Liu Qing sees you first and does not let go. "Eighteen years we've called each o
     text: () =>
       `Every lantern in the east wing has gone blue. Shu Yao, four hundred years a ghost, is sulking in the rafters; Mei Ying, nine hundred years a fox, is sulking on the floor directly beneath her.
 
-"She hid my tails' combs," Mei Ying says. "She put an illusion on my soul-lantern," Shu Yao whispers from above. "It's been showing butterflies for a week." Neither of them sounds truly angry. Both of them sound like they want you to take a side.`,
+“She hid my tails' combs,” Mei Ying says. “She put an illusion on my soul-lantern,” Shu Yao whispers from above. “It's been showing butterflies for a week.” Neither of them sounds truly angry. Both of them sound like they want you to take a side.`,
     choices: [
       {
         tag: "[Harmonious] Make them apologise to each other, properly",
@@ -2175,7 +2175,7 @@ Liu Qing sees you first and does not let go. "Eighteen years we've called each o
     text: () =>
       `Qing Mo has filled your desk with ruined paper. On each sheet she has tried to write your name, and on each sheet the ink has crawled away from the strokes like water from oil.
 
-"Six hundred years I have bound history with this ink," the chronicler says softly. "Kings, saints, Sons of Destiny. It has never refused me." She looks up. "Who erased you, Sovereign, and how do I write you back?"`,
+“Six hundred years I have bound history with this ink,” the chronicler says softly. “Kings, saints, Sons of Destiny. It has never refused me.” She looks up. “Who erased you, Sovereign, and how do I write you back?”`,
     choices: [
       {
         tag: "[Immortal] Tell her you would rather be remembered by people than by ink",

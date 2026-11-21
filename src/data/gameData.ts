@@ -2827,63 +2827,63 @@ export function getCompanionLine(
 ): string {
   if (c.gender === "male") {
     if (c.romanceStage === "Blood General") {
-      return `"Point the banner at whichever Immortal Sect offends you, Brother—our blades will carve the path before sundown."`;
+      return `“Point the banner at whichever Immortal Sect offends you, Brother—our blades will carve the path before sundown.”`;
     }
     if (c.romanceStage === "Sworn Brother") {
-      return `"Wine in one hand, steel in the other. As long as we stand back to back, not even the Upper Heavens can touch us."`;
+      return `“Wine in one hand, steel in the other. As long as we stand back to back, not even the Upper Heavens can touch us.”`;
     }
-    return `"A man's oath isn't measured by pretty speeches—call on me whenever the mountain storms gather."`;
+    return `“A man's oath isn't measured by pretty speeches—call on me whenever the mountain storms gather.”`;
   }
   if (c.staysInDomain && c.domainStatus === "dominated") {
-    return `"You conquered my domain and still come back through my silk curtains... Very well, Master—what treasure or indulgence do you seek today?"`;
+    return `“You conquered my domain and still come back through my silk curtains... Very well, Master—what treasure or indulgence do you seek today?”`;
   }
   if (c.staysInDomain && c.domainStatus === "allied") {
-    return `"My realm owes its peace to your banner. Stay awhile in my pavilion—the tea is warm, and my gratitude runs deeper still."`;
+    return `“My realm owes its peace to your banner. Stay awhile in my pavilion—the tea is warm, and my gratitude runs deeper still.”`;
   }
   if (c.romanceStage === "Corrupted Thrall") {
-    return `"Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone."`;
+    return `“Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone.”`;
   }
   if (c.romanceStage === "Dao Companion") {
-    return `"No matter how fierce the tribulation ahead, my hand stays clasped in yours across every realm."`;
+    return `“No matter how fierce the tribulation ahead, my hand stays clasped in yours across every realm.”`;
   }
   if (c.id === "qingxue") {
     if (alignType === "villain") {
-      return `"Your smile is immaculate, Senior Brother... yet whenever you look at me, I feel like prey in a silk trap."`;
+      return `“Your smile is immaculate, Senior Brother... yet whenever you look at me, I feel like prey in a silk trap.”`;
     }
     if (alignType === "demon") {
-      return `"The demonic aura clinging to your robes disgusts me... Why can't I bring myself to draw my sword against you?"`;
+      return `“The demonic aura clinging to your robes disgusts me... Why can't I bring myself to draw my sword against you?”`;
     }
     if (c.affection >= 45) {
-      return `"I brewed snow-petal tea in my pavilion. If you aren't busy cultivating... you may stay awhile."`;
+      return `“I brewed snow-petal tea in my pavilion. If you aren't busy cultivating... you may stay awhile.”`;
     }
-    return `"Keep your mind pure and your blade sharp. Distractions only slow the Dao."`;
+    return `“Keep your mind pure and your blade sharp. Distractions only slow the Dao.”`;
   }
   if (c.id === "waner") {
     if (alignType === "villain" || alignType === "demon") {
-      return `"Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race."`;
+      return `“Oh, how deliciously ruthless~ Watching you pretend to be a saint while ruining everyone else makes my heart race.”`;
     }
     if (alignType === "right") {
-      return `"So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?"`;
+      return `“So noble and upright~ Tell me, little immortal, how hard would it be to make you fall from grace?”`;
     }
-    return `"Cultivating alone in a garden all day? Come closer, let me teach you something far more intoxicating."`;
+    return `“Cultivating alone in a garden all day? Come closer, let me teach you something far more intoxicating.”`;
   }
   if (c.id === "shenlian") {
-    return `"The cauldron flame demands patience... yet whenever you step into my hall, my pulse beats faster than the fire."`;
+    return `“The cauldron flame demands patience... yet whenever you step into my hall, my pulse beats faster than the fire.”`;
   }
   if (c.id === "ruoxi") {
-    return `"Speak with your sword, not empty boasts. Though I admit—your shadow carries a weight few prodigies possess."`;
+    return `“Speak with your sword, not empty boasts. Though I admit—your shadow carries a weight few prodigies possess.”`;
   }
   if (c.id === "qingcheng") {
-    return `"Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults."`;
+    return `“Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults.”`;
   }
   if (c.id === "linyue") {
     if (storyFlags.some((f) => f.startsWith("lin_feng_"))) {
-      return `"Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning."`;
+      return `“Whatever happened between you and Brother... I'm still here. I keep deciding that, every morning.”`;
     }
-    return `"Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you."`;
+    return `“Brother insists you're dangerous... yet you've only ever shown me warmth. Surely he's mistaken about you.”`;
   }
   if (c.affection >= 45) {
-    return `"Every time you linger by my lantern window, my composure slips a little further..."`;
+    return `“Every time you linger by my lantern window, my composure slips a little further...”`;
   }
-  return `"The Nine Provinces murmur your name more boldly every week. Let's see how far your ambition reaches."`;
+  return `“The Nine Provinces murmur your name more boldly every week. Let's see how far your ambition reaches.”`;
 }

@@ -5,7 +5,7 @@
 //   npx tsx scripts/text-lint.ts            summary + the first examples of each check
 //   npx tsx scripts/text-lint.ts --all      every finding
 //
-// Checks: doubled words, unbalanced *actions* and “quotes”, spacing around punctuation,
+// Checks: doubled words, unbalanced *actions* and “quotes”, straight quotes, spacing around punctuation,
 // a missing space after a sentence, leftover placeholders, near-miss spellings of
 // companion names, and British/American spelling mixes (the house style is British).
 
@@ -136,6 +136,11 @@ const CHECKS: Check[] = [
       const c = (s.match(/”/g) ?? []).length;
       return o !== c ? `${o} open / ${c} close: ${s.slice(0, 60)}` : null;
     },
+  },
+  {
+    id: "straight-quotes",
+    about: "Speech in straight \"quotes\" (the house style is “curly”; fix with scripts/narrative/quotes.ts --fix)",
+    test: (s) => (/"/.test(s) && !/=>|\)\.\w+\(|§/.test(s) ? s.slice(0, 70) : null),
   },
   {
     id: "spacing",

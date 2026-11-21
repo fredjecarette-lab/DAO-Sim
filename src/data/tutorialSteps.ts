@@ -185,7 +185,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.gate,
     visualKey: "status",
     storyQuote:
-      "\"Ten thousand years ago you founded this sect and read the Heavenly Script—the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.\"",
+      "“Ten thousand years ago you founded this sect and read the Heavenly Script—the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.”",
     body:
       "You are the Sovereign, reborn. The top bar shows your Realm, your Qi and your Spirit Stones. The scroll button opens your Dao Journal, where the main story lives. Cloudpeak keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -201,7 +201,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.cave,
     visualKey: "meditate",
     storyQuote:
-      "\"This body is mortal and weak, but your hands still remember the old breathing. Gather the mist's Qi, and let it go the moment the meridian turns gold.\"",
+      "“This body is mortal and weak, but your hands still remember the old breathing. Gather the mist's Qi, and let it go the moment the meridian turns gold.”",
     body:
       "Meditating grants an immediate surge of Qi. Timing your release inside the golden zone yields bonus essence.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -223,7 +223,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.cave,
     visualKey: "idle_qi",
     storyQuote:
-      "\"The great vein beneath Cloudpeak survived the fire. It still remembers its master—it will feed you day and night, even while you sleep.\"",
+      "“The great vein beneath Cloudpeak survived the fire. It still remembers its master—it will feed you day and night, even while you sleep.”",
     body:
       "Every realm has 9 layers. Qi flows in every second, even offline, and each full layer stamps the next one by itself. Fill Layer 9 (the peak) and you are ready to shatter your bottleneck.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -239,7 +239,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.arena,
     visualKey: "breakthrough",
     storyQuote:
-      "\"Every breakthrough is a page Heaven did not write for you. Expect its Corrections: thunder, heart demons, 'accidents'. Raise your ward when the lightning falls.\"",
+      "“Every breakthrough is a page Heaven did not write for you. Expect its Corrections: thunder, heart demons, 'accidents'. Raise your ward when the lightning falls.”",
     body:
       "Breakthroughs raise your Realm and Power and unlock new systems. Withstand the tribulation to boost your odds; from Foundation on, a Heart Demon tests you first.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -270,7 +270,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "skills",
     storyQuote:
-      "\"Insight is what remains when Qi becomes understanding. Inscribe it into the Dao Tree—every branch is a choice the Script cannot take back from you.\"",
+      "“Insight is what remains when Qi becomes understanding. Inscribe it into the Dao Tree—every branch is a choice the Script cannot take back from you.”",
     body:
       "Layers 3, 6 and 9 and every breakthrough award Dao Insight. Spend it on permanent passives in five branches; deeper ranks cost more and open at higher realms.",
     nav: { tab: "character", sub: "skills" },
@@ -292,7 +292,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.panorama,
     visualKey: "build",
     storyQuote:
-      "\"A sect is more than one cave. Your first life began with herb terraces below the waterfall—begin there again. Halls keep building while you are away.\"",
+      "“A sect is more than one cave. Your first life began with herb terraces below the waterfall—begin there again. Halls keep building while you are away.”",
     body:
       "Sect halls grant passive bonuses and unlock new arts. Construction runs on real time and completes even while offline.",
     nav: { tab: "sect", sub: "city" },
@@ -319,7 +319,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.garden,
     visualKey: "garden",
     storyQuote:
-      "*She kneels in the black earth, sleeves tied back, already pulling weeds.* \"You gave me a room by the herbs, so let me be useful. Seeds go in warm loam—and tending them makes them grow faster.\"",
+      "*She kneels in the black earth, sleeves tied back, already pulling weeds.* “You gave me a room by the herbs, so let me be useful. Seeds go in warm loam—and tending them makes them grow faster.”",
     body:
       "Plant seeds to grow herbs for pills and breakthroughs. Tending speeds growth and raises yield; gold plots are ready to harvest.",
     nav: { tab: "sect", sub: "farm" },
@@ -352,7 +352,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.alchemy,
     visualKey: "alchemy",
     storyQuote:
-      "\"My brother's master taught me to brew; he never once thanked me for it.\" *She feeds the cauldron fire carefully.* \"Watch the flame with me—a steady hand halves the brewing time.\"",
+      "“My brother's master taught me to brew; he never once thanked me for it.” *She feeds the cauldron fire carefully.* “Watch the flame with me—a steady hand halves the brewing time.”",
     body:
       "Pills heal you in battle, fuel breakthroughs, and win allies' hearts. Timed jobs run offline, or you can play Focus to speed them up by 50%.",
     nav: { tab: "sect", sub: "alchemy" },
@@ -378,7 +378,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.arena,
     visualKey: "forge",
     storyQuote:
-      "\"The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared—start smaller. Ore, wood and beast cores become steel.\"",
+      "“The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared—start smaller. Ore, wood and beast cores become steel.”",
     body:
       "Use ores, wood, and beast cores to forge weapons, armour, and relics. Equipped gear permanently boosts Power and Qi flow.",
     nav: { tab: "sect", sub: "forge" },
@@ -405,7 +405,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "companions",
     storyQuote:
-      "*Torches below the steps; a girl with a medicine basket and frightened eyes.* \"Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea—anything. Just don't send me back.\"",
+      "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea—anything. Just don't send me back.”",
     body:
       "Your Fate Sight shows her thread: red, tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day—each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows.",
     nav: (g) => ({
@@ -451,7 +451,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.frontier,
     visualKey: "groves",
     storyQuote:
-      "\"Beasts have nested in the bamboo below the ridge since Cloudpeak fell. Hunt them, take what they hoard, and learn what your blade is worth.\"",
+      "“Beasts have nested in the bamboo below the ridge since Cloudpeak fell. Hunt them, take what they hoard, and learn what your blade is worth.”",
     body:
       "World › Hunt holds fourteen hunting grounds. Pick a creature and the hunt runs in your activity slot (instead of gathering), even while you're away: it trains Blade Arts, Flying Sword or Spellcraft, eats your cooked food when you're hurt, and drops materials for gear. Start with the first creature of the Bamboo Hollows.",
     nav: { tab: "expeditions", sub: "groves" },
@@ -473,7 +473,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.arena,
     visualKey: "equip",
     storyQuote:
-      "\"Steel in a chest protects no one. Bind it to you—and to the ones who fight beside you.\"",
+      "“Steel in a chest protects no one. Bind it to you—and to the ones who fight beside you.”",
     body:
       "Forged weapons, armour, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
     nav: { tab: "character", sub: "hero" },
@@ -504,7 +504,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.frontier,
     visualKey: "world",
     storyQuote:
-      "\"Ten realms lie beyond these peaks, each ruled by a woman the Script has promised to some fated hero. Ally with them, subdue them—or plunder them. Then travel to their courts.\"",
+      "“Ten realms lie beyond these peaks, each ruled by a woman the Script has promised to some fated hero. Ally with them, subdue them—or plunder them. Then travel to their courts.”",
     body:
       "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact—and one day wed its ruler.",
     nav: { tab: "expeditions", sub: "raids" },
@@ -520,7 +520,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "dao_path",
     storyQuote:
-      "\"The Script has its chapters; so will your defiance. When you are unsure where to tread, unroll the Dao Path—every thread you cut is written there.\"",
+      "“The Script has its chapters; so will your defiance. When you are unsure where to tread, unroll the Dao Path—every thread you cut is written there.”",
     body:
       "The Main Story lives in the Dao Journal (scroll button, top bar): twelve chapters against the Sons of Destiny, with daily Mandates, the Bestiary and Lore beside it. Reach each objective to unlock the next twist.",
     nav: { tab: "journal", sub: "path" },
@@ -536,7 +536,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.panorama,
     visualKey: "life",
     storyQuote:
-      "\"In your first life you never needed to swing a pick. This life starts from nothing—learn every art, and each will feed your cultivation.\"",
+      "“In your first life you never needed to swing a pick. This life starts from nothing—learn every art, and each will feed your cultivation.”",
     body:
       "Character › Life holds 12 skills that level to 99: Meditation, Tempering and Rites, five gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
     nav: { tab: "character", sub: "life" },
@@ -557,7 +557,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.cave,
     visualKey: "idle_qi",
     storyQuote:
-      "\"Seal the cave door and let a night pass like a single breath. Only guard against your Qi turning on you.\"",
+      "“Seal the cave door and let a night pass like a single breath. Only guard against your Qi turning on you.”",
     body:
       "Pick a denser meditation spot, Breathe for bonus Qi, or absorb Spirit Stones. From Qi Condensation, Seclusion (1–8 hours) multiplies your Qi: perfect overnight. Path shows your roots and next goals; Meridians opens acupoints.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -573,7 +573,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.gate,
     visualKey: "finish",
     storyQuote:
-      "*Lin Yue sets a cup of tea by your hand.* \"The lanterns are lit on the gate again. People will come now—some to serve you, some to love you, some to kill you.\" *A small smile.* \"Walk whichever path you like. I'll stay.\"",
+      "*Lin Yue sets a cup of tea by your hand.* “The lanterns are lit on the gate again. People will come now—some to serve you, some to love you, some to kill you.” *A small smile.* “Walk whichever path you like. I'll stay.”",
     body:
       "You know the essentials. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain—the Script reacts to your path. Replay this initiation any time from the menu (top right).",
     nav: { tab: "cultivate", sub: "abode" },

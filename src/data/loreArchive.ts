@@ -562,7 +562,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked,
       unlockHint: `Reach ${REALMS[minRealm]?.name ?? "higher realm"} & Gate Lv.${city.minGateLevel}`,
       summary: city.desc,
-      loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} ("${city.merchantGreeting}"), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
+      loreText: `${city.desc}\n\nPresided over by merchant master ${city.merchantName} (“${city.merchantGreeting}”), ${city.name} trades regional alchemy stock, forging blueprints, and secret cultivation manuals while local notables (${city.npcs
         .map((n) => n.name)
         .join(", ")}) offer regional commissions.`,
       traitsOrSpecs: [

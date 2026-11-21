@@ -236,7 +236,7 @@ export function encounterFits(e: Encounter, g: GameState): boolean {
 export const ENCOUNTER_DECK: Encounter[] = [
   {
     title: "The Genius at the Gate",
-    text: "Lin Feng, the exiled genius of Azure Mist, stands at the Grand Mountain Gate with an old ring on his finger and the easy certainty of a man who has never lost a scene. \"Cloudpeak's master is a fraud,\" he tells the gathering disciples. \"I will prove it in three moves.\" To Fate Sight his thread is gold and thick as rope. This is the face-slapping the Script wrote for him, and you are the face.",
+    text: "Lin Feng, the exiled genius of Azure Mist, stands at the Grand Mountain Gate with an old ring on his finger and the easy certainty of a man who has never lost a scene. “Cloudpeak's master is a fraud,” he tells the gathering disciples. “I will prove it in three moves.” To Fate Sight his thread is gold and thick as rope. This is the face-slapping the Script wrote for him, and you are the face.",
     choices: [
       {
         tag: "[Immortal] Accept, and win cleanly without shaming him",
@@ -274,7 +274,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Elder with a Black Thread",
-    text: "On the bamboo ridge above Qingyun Market lies a wounded outer elder of the Righteous Alliance, clutching a sealed jade slip. The \"bandits\" who cut him down wore Alliance boots. To Fate Sight his thread has gone black: he learned something the Script would rather keep unwritten.",
+    text: "On the bamboo ridge above Qingyun Market lies a wounded outer elder of the Righteous Alliance, clutching a sealed jade slip. The “bandits” who cut him down wore Alliance boots. To Fate Sight his thread has gone black: he learned something the Script would rather keep unwritten.",
     choices: [
       {
         tag: "[Immortal] Tend his wounds and escort him home",
@@ -312,7 +312,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "A Spring Meant for Someone Else",
-    text: "Beneath silver mist lies an untouched spirit pool brimming with heaven-and-earth aura. Fate Sight shows golden threads woven through the water, all pointing down the road. Tomorrow, some lucky young hero was supposed to stumble in here by \"accident.\" You are a day early.",
+    text: "Beneath silver mist lies an untouched spirit pool brimming with heaven-and-earth aura. Fate Sight shows golden threads woven through the water, all pointing down the road. Tomorrow, some lucky young hero was supposed to stumble in here by “accident.” You are a day early.",
     choices: [
       {
         tag: "[Immortal] Share the spring with your companions",
@@ -421,7 +421,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "Steel on the Roof Tiles",
-    text: "Steel glints on the roof of the Crimson-Jade Inner Pavilion. An assassin freezes under your gaze, contract slip in his teeth. It names you \"the villain of Cloudpeak\" in a hand that is far too elegant for a rival clan's bookkeeper.",
+    text: "Steel glints on the roof of the Crimson-Jade Inner Pavilion. An assassin freezes under your gaze, contract slip in his teeth. It names you “the villain of Cloudpeak” in a hand that is far too elegant for a rival clan's bookkeeper.",
     choices: [
       {
         tag: "[Immortal] Disarm him and hand him to the Law Hall",
@@ -529,7 +529,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "Silk from the Velvet Caravan",
-    text: "A veiled merchant from Jade Harbour unrolls bolts of moon-gauze and phoenix brocade outside the Crimson-Jade Inner Pavilion. \"First pick to the master of the mountain,\" she says, and adds, more quietly, \"they say you are a gentle young master. I wonder.\"",
+    text: "A veiled merchant from Jade Harbour unrolls bolts of moon-gauze and phoenix brocade outside the Crimson-Jade Inner Pavilion. “First pick to the master of the mountain,” she says, and adds, more quietly, “they say you are a gentle young master. I wonder.”",
     choices: [
       {
         tag: "[Immortal] Gift matching snow-silk robes to everyone in your household",
@@ -748,7 +748,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Imperial Censor",
-    text: "A censor bearing the old Imperial Court's seal demands an \"inspection tribute\" of Spirit Stones from your Spirit Vein. He speaks to you the way men speak to minor villains in other people's stories: slowly, loudly, and with great confidence.",
+    text: "A censor bearing the old Imperial Court's seal demands an “inspection tribute” of Spirit Stones from your Spirit Vein. He speaks to you the way men speak to minor villains in other people's stories: slowly, loudly, and with great confidence.",
     choices: [
       {
         tag: "[Immortal] Present Cloudpeak's charter and let him read it aloud",
@@ -818,7 +818,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Blind Zither Player",
-    text: "A blind musician pauses beneath your mountain pine and plucks a seven-string melody that makes Cloudpeak's ambient Qi ripple like golden water. \"Strange,\" he murmurs. \"Most men have a destiny I can hear. You sound like silence.\"",
+    text: "A blind musician pauses beneath your mountain pine and plucks a seven-string melody that makes Cloudpeak's ambient Qi ripple like golden water. “Strange,” he murmurs. “Most men have a destiny I can hear. You sound like silence.”",
     choices: [
       {
         tag: "[Immortal] Offer warm wine and listen in silence until the last note",
@@ -923,7 +923,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Exiled Apothecary",
-    text: "An apothecary expelled from Cinnabar Pill Valley begs for refuge at your gate. In exchange he offers a tattered scroll for \"Heavenly Blossom Dual-Qi Nectar.\" Shen Lian, if she were here, would recognise her own handwriting on it.",
+    text: "An apothecary expelled from Cinnabar Pill Valley begs for refuge at your gate. In exchange he offers a tattered scroll for “Heavenly Blossom Dual-Qi Nectar.” Shen Lian, if she were here, would recognise her own handwriting on it.",
     choices: [
       {
         tag: "[Immortal] Take him in, reform his habits and give him the herb terrace",
@@ -1028,7 +1028,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Straw-Cloak Hermit",
-    text: "An old man in a straw cloak taps a bamboo stick against the boulder at the Grand Mountain Gate. \"I hear the master here is a gentle young man,\" he says. \"I'd like to see if that's true. One move.\"",
+    text: "An old man in a straw cloak taps a bamboo stick against the boulder at the Grand Mountain Gate. “I hear the master here is a gentle young man,” he says. “I'd like to see if that's true. One move.”",
     choices: [
       {
         tag: "[Immortal] Exchange one plain, honest palm strike",
@@ -1099,7 +1099,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "A Line of the Script",
-    text: "Deep in meditation, you glimpse a single line of the Heavenly Script hanging in the dark behind your eyes: \"On this day, the villain of Cloudpeak loses his temper before the whole sect.\" The day is young. Someone is already walking up the steps to provoke you.",
+    text: "Deep in meditation, you glimpse a single line of the Heavenly Script hanging in the dark behind your eyes: “On this day, the villain of Cloudpeak loses his temper before the whole sect.” The day is young. Someone is already walking up the steps to provoke you.",
     choices: [
       {
         tag: "[Immortal] Stay calm all day, whatever comes",
@@ -1134,7 +1134,7 @@ export const ENCOUNTER_DECK: Encounter[] = [
   },
   {
     title: "The Cancelled Engagement",
-    text: "A minor clan's envoy arrives at the gate, flushed with righteous anger, to publicly cancel the engagement between his young mistress and \"the worthless master of Cloudpeak.\" There has never been any such engagement. The Script, it seems, has misfiled a scene.",
+    text: "A minor clan's envoy arrives at the gate, flushed with righteous anger, to publicly cancel the engagement between his young mistress and “the worthless master of Cloudpeak.” There has never been any such engagement. The Script, it seems, has misfiled a scene.",
     choices: [
       {
         tag: "[Immortal] Gently explain the mistake and send him home with tea",
@@ -1751,7 +1751,7 @@ function getFlirtAndChambersOptions(
       tone: "intimate",
       label: "Pull her onto your lap while reviewing sect scrolls",
       prompt: `These province reports are dry. Sit across my lap and pour the ${fav} yourself while I read.`,
-      localReply: `*She lets out a startled gasp as your arm locks around her waist, settling onto your lap with warm silk brushing your knees.* "What if an elder knocks?! ...Fine, read your scrolls, but don't blame me if you can't concentrate."`,
+      localReply: `*She lets out a startled gasp as your arm locks around her waist, settling onto your lap with warm silk brushing your knees.* “What if an elder knocks?! ...Fine, read your scrolls, but don't blame me if you can't concentrate.”`,
       localThought: "Sitting this close, I can feel every beat of his heart.",
       req: { affection: 25 },
       deltas: { affection: 7, trust: 3, jealousy: -4 },
@@ -1771,7 +1771,7 @@ function getFlirtAndChambersOptions(
       tone: "villain",
       label: "Skin-to-skin Dual-Qi meridian warming",
       prompt: `Loosen your outer robe and press your back against my palms. My Sovereign Qi will temper your meridians directly tonight.`,
-      localReply: `*Silk rustles softly as she lowers her shoulder sash, trembling as your scorching palms press against her bare skin.* "Ah... your Qi burns so deep... Careful, or I won't be able to suppress my voice..."`,
+      localReply: `*Silk rustles softly as she lowers her shoulder sash, trembling as your scorching palms press against her bare skin.* “Ah... your Qi burns so deep... Careful, or I won't be able to suppress my voice...”`,
       localThought: "Dual cultivation with him feels more addictive than any immortal elixir.",
       req: { affection: 50, trust: 35 },
       deltas: { affection: 8, awe: 5, corruption: 5, jealousy: -5 },
@@ -1810,7 +1810,7 @@ function getFlirtAndChambersOptions(
       prompt: isFav
         ? `You wear my Golden Lotus Hairpin before the entire court, ${c.name}. Now show me in private why you outshine every beauty in the Nine Provinces.`
         : `As my crowned ${c.formalRank}, come claim the Sovereign chamber that belongs to you tonight.`,
-      localReply: `*Her eyes blaze with intoxicating pride and devotion as she unpins her hair, letting it cascade over bare shoulders before climbing onto your lap.* "Let the whole inner court listen outside if they dare—tonight, my Sovereign belongs only to me..." *The gold-threaded curtains sweep shut as passionate whispers echo until dawn.*\n\n(Sovereign Chamber — Fade to Black)`,
+      localReply: `*Her eyes blaze with intoxicating pride and devotion as she unpins her hair, letting it cascade over bare shoulders before climbing onto your lap.* “Let the whole inner court listen outside if they dare—tonight, my Sovereign belongs only to me...” *The gold-threaded curtains sweep shut as passionate whispers echo until dawn.*\n\n(Sovereign Chamber — Fade to Black)`,
       localThought: "Wearing his crown by day and melting in his arms by night is peak bliss.",
       isFadeToBlack: true,
       deltas: { affection: 12, trust: 7, awe: 5, jealousy: -12 },
@@ -1853,8 +1853,8 @@ function getHaremAndLoreOptions(
           rot === 0
             ? `*${c.name} leans over the railing.* "${c.backstory ?? c.bio} The elders there preach tradition, yet every spirit vein was won in blood."`
             : rot === 1
-            ? `*He taps the hilt of his weapon.* "Before Cloudpeak rose, three great clans taxed the border roads dry. Watching our banner break their monopoly still feels unreal, Brother."`
-            : `*"Keep an eye on the ancient Secret Groves along the ridge—every beast alpha there guards remnants from the Primordial Immortal War."*`,
+            ? `*He taps the hilt of his weapon.* “Before Cloudpeak rose, three great clans taxed the border roads dry. Watching our banner break their monopoly still feels unreal, Brother.”`
+            : `*“Keep an eye on the ancient Secret Groves along the ridge—every beast alpha there guards remnants from the Primordial Immortal War.”*`,
         localThought: "Sharing war history with a true Sovereign sharpens the mind.",
         deltas: { trust: 5, affection: 4, awe: 3 },
       },
@@ -1869,7 +1869,7 @@ function getHaremAndLoreOptions(
           : "How are the younger Cloudpeak recruits holding up under your drills?",
         localReply: likedComp
           ? `*He grins warmly.* "${likedComp.name}'s timing is razor-sharp. Put the two of us at your flank and no realm boss will breach our line!"`
-          : `*"Tougher every week! Half of them used to tremble at Qi Condensation beasts—now they march like veterans."*`,
+          : `*“Tougher every week! Half of them used to tremble at Qi Condensation beasts—now they march like veterans.”*`,
         localThought: "Our brotherhood is forging an unstoppable army.",
         deltas: { trust: 6, affection: 4 },
       },
@@ -1896,7 +1896,7 @@ function getHaremAndLoreOptions(
         ? c.likes.includes(favComp.id)
           ? `*She sighs with a playful pout.* "I adore ${favComp.name} as a sister, truly—yet don't think I won't steal you into my curtains whenever she's busy!"`
           : `*Her eyes flash with delicious competitive fire.* "${favComp.name} carries herself like an empress now, doesn't she? Spend tonight in my pavilion, Sovereign, and we'll see who truly deserves that hairpin."`
-        : `*She steps closer, smoothing your lapel with slow deliberate grace.* "Then look no further than the woman standing right in front of you, Master."`,
+        : `*She steps closer, smoothing your lapel with slow deliberate grace.* “Then look no further than the woman standing right in front of you, Master.”`,
       localThought: isFav
         ? "I will never surrender my place as his Crowned Favourite."
         : "I'll make sure I'm the name on his lips when midnight falls.",
@@ -1921,7 +1921,7 @@ function getHaremAndLoreOptions(
         ? `*She smiles fondly.* "${likedComp.name} and I understand each other well—and truth be told, comparing notes on how to spoil you is half our fun."`
         : rivalComp
         ? `*She arches a brow, then softens.* "For anyone else, I'd never share a courtyard with ${rivalComp.name}. For you... I suppose I can refrain from freezing her teacup."`
-        : `*"At first I thought pride would tear this pavilion apart. Yet your gravity holds us all in orbit—even our rivalries feel lively now."*`,
+        : `*“At first I thought pride would tear this pavilion apart. Yet your gravity holds us all in orbit—even our rivalries feel lively now.”*`,
       localThought: "Only a true Sovereign could gather women like us beneath one banner—and keep every heart exclusively his.",
       setFlag: "velvet_court_truce",
       deltas: { trust: 6, affection: 5, jealousy: -7 },
@@ -1936,7 +1936,7 @@ function getHaremAndLoreOptions(
           ? `*She gazes out toward the misted peaks.* "${c.backstory ?? c.bio} Back then, I swore I would never belong to any man—until I met you at Cloudpeak."`
           : rot === 1
           ? `*Her fingers trace the jade railing.* "Every noble suitor in my province only saw my ${c.signatureSkill} or my title as ${c.title}. You were the first to look straight into my soul."`
-          : `*She leans her head lightly against your shoulder.* "Sometimes I still dream of the old lantern streets in my homeland... Promise me we'll walk them together once all Nine Provinces kneel to you."`,
+          : `*She leans her head lightly against your shoulder.* “Sometimes I still dream of the old lantern streets in my homeland... Promise me we'll walk them together once all Nine Provinces kneel to you.”`,
       localThought: "No man has ever held my heart before him, and none ever will again.",
       deltas: { affection: 6, trust: 7, jealousy: -3 },
     },
@@ -1969,7 +1969,7 @@ export function getGuidedDialogueTopics(
         label: "Leverage your Righteous Renown for deeper trust",
         prompt: `Half the Nine Provinces speaks of Cloudpeak's honour. Walk beside me openly as my trusted ${isMale ? "commander" : "confidante"}.`,
         localReply: isMale
-          ? `"Your name commands respect across every frontier camp, Brother. Our blades are steadier under your banner."`
+          ? `“Your name commands respect across every frontier camp, Brother. Our blades are steadier under your banner.”`
           : `*${companion.name} inclines her head warmly.* "Your reputation shines brighter than most grand elders—I'm proud to stand beside you."`,
         localThought: "His renown opens doors swords alone cannot.",
         req: { renown: 30 },
@@ -1981,8 +1981,8 @@ export function getGuidedDialogueTopics(
         label: "Invoke your Fated Villain Dread & authority",
         prompt: `They fear what happens when our shadow falls across their borders. Tell me—does ruthless power thrill you or frighten you?`,
         localReply: isMale
-          ? `"Fear keeps treacherous elders in line. Better they tremble before us than stab us in the dark."`
-          : `*Her eyes trace your silhouette with breathless fascination.* "Frighten me? No... watching rivals kneel while you smile is intoxicating."`,
+          ? `“Fear keeps treacherous elders in line. Better they tremble before us than stab us in the dark.”`
+          : `*Her eyes trace your silhouette with breathless fascination.* “Frighten me? No... watching rivals kneel while you smile is intoxicating.”`,
         localThought: "Standing under his shadow makes the rest of the world look tiny.",
         req: { dread: 30 },
         deltas: { awe: 7, affection: 5, corruption: 6 },
@@ -1993,8 +1993,8 @@ export function getGuidedDialogueTopics(
         label: "Mention Lin Feng's disgrace in the Law Hall",
         prompt: `So-called 'Chosen Ones' crumble the instant someone turns their own arrogance against them.`,
         localReply: isMale
-          ? `"That loudmouthed kid had it coming. Smart move burying him cleanly."`
-          : `*She hides a knowing smile.* "The elders still haven't realised you orchestrated that entire spectacle, have they?"`,
+          ? `“That loudmouthed kid had it coming. Smart move burying him cleanly.”`
+          : `*She hides a knowing smile.* “The elders still haven't realised you orchestrated that entire spectacle, have they?”`,
         localThought: "Never cross him unless you're ready to lose everything.",
         req: { flag: "framed_lin_feng" },
         deltas: { awe: 6, trust: 4, corruption: 4 },
@@ -2005,8 +2005,8 @@ export function getGuidedDialogueTopics(
         label: "Toast your Cross-Realm Conquests together",
         prompt: `Our banner now stretches beyond Azure Peak. Let us drink to the realms still waiting to yield.`,
         localReply: isMale
-          ? `"To nine more provinces beneath our boots! Pour another cup!"`
-          : `*She raises her porcelain cup with gleaming eyes.* "Then save the finest throne beside yours for tonight, Sovereign."`,
+          ? `“To nine more provinces beneath our boots! Pour another cup!”`
+          : `*She raises her porcelain cup with gleaming eyes.* “Then save the finest throne beside yours for tonight, Sovereign.”`,
         localThought: "The whole world is opening before him.",
         req: { flag: "conquered_first_realm" },
         deltas: { affection: 6, awe: 5, trust: 4 },
@@ -2892,14 +2892,14 @@ function strainedEpisode(companion: Companion, day: number): StoryEpisodeDef {
       {
         narrative: `*The silence changes. Not warm yet, but no longer a wall.*`,
         options: [
-          opt("b1", "noble", "Own what you did, without excuses", `I made that choice. I'd rather you hear it from me than pretend it was fate.`, `"...That's the first thing you've said that I believe." *A breath.* "Keep doing that."`, "Honest. Of course it had to be honest."),
+          opt("b1", "noble", "Own what you did, without excuses", `I made that choice. I'd rather you hear it from me than pretend it was fate.`, `“...That's the first thing you've said that I believe.” *A breath.* “Keep doing that.”`, "Honest. Of course it had to be honest."),
           opt("b2", "intimate", "Tell " + them + " what " + they + " means to you", `Whatever I chose, it wasn't because you didn't matter.`, `*${they[0].toUpperCase() + they.slice(1)} doesn't answer, but ${they} doesn't leave either.*`, "Don't say things like that when I'm trying to stay angry."),
         ],
       },
       {
         narrative: `*It isn't fixed. But it's one more day of you showing up.*`,
         options: [
-          opt("c1", "charm", "Promise to come back tomorrow", `Same time tomorrow?`, `"...If you're late, I'll notice." *That's almost a smile.*`, "I'll be here. I hate that I'll be here."),
+          opt("c1", "charm", "Promise to come back tomorrow", `Same time tomorrow?`, `“...If you're late, I'll notice.” *That's almost a smile.*`, "I'll be here. I hate that I'll be here."),
         ],
       },
     ],

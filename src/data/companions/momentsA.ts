@@ -78,7 +78,7 @@ const LINYUE: CompanionMoment[] = [
   m(
     "linyue_m06",
     35,
-    "Night Watch in the Infirmary",
+    "Until the Fever Breaks",
     "*Past the third watch the infirmary lamp is still burning. An outer disciple tosses with fever on the cot, and Lin Yue sits beside him with a damp cloth, her head drooping and snapping up again.* “I have to stay awake until it breaks... Senior Brother, would you talk to me? About anything. If you're boring enough I'll fall asleep, so please be a little interesting.”",
     [
       o("noble", "Take the cloth and send her to sleep in the chair", "*You take the cloth from her hand.* Sleep. I'll wake you the moment it breaks. You can trust my eyes.", "*She protests for exactly two breaths, then her head finds your shoulder instead of the chair.* “Only... a moment...” *She is asleep before she finishes, mumbling a dosage.*", "I said I'd stay awake. I didn't. And nothing went wrong. I didn't know I was allowed to rest.", { affection: 3, trust: 2 }),

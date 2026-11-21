@@ -384,7 +384,7 @@ const SUTANG: CompanionStoryPack = {
       kind: "kiss",
       sceneText:
         "*On the gate-kitchen steps she is unusually quiet, turning a ribbon over and over.* “I worked out who you're sweet on. I worked it out ages ago, actually. I just didn't want to be wrong.” *She kisses you before you can reply, then pulls back with flaming cheeks.* “That's not for sale. That's the first thing I've ever had that isn't for sale. Don't you dare tell anyone. ...Well. Tell Lin Yue. She'll squeal.”",
-      innerThought: "Twenty years of selling secrets, and the best one I'll never sell.",
+      innerThought: "Years of selling secrets, and the best one I'll never sell.",
       deltas: { affection: 3, trust: 2 },
     },
     {
@@ -427,7 +427,7 @@ const SUTANG: CompanionStoryPack = {
     "Lu Chen tried to tip me with a sword manual. I'm keeping it. It's worth more than his allowance.",
     "Three teahouses in Qingyun Border Market say a 'gentle young master' rebuilt Cloudpeak. Gentle. Ha!",
     "Xie Wuyou paid a porter double what I pay. I'll have to be twice as charming.",
-    "Little Mushroom kissed him first. I knew it. I KNEW it. Pay up, Han Feng.",
+    "Little Mushroom went scarlet when he walked past the herb terrace. I knew it. I KNEW it. Pay up, Han Feng.",
     "Nobody notices the girl refilling the cups. That's the whole trick.",
     "I should learn to fight. Then again, I already have a Sect Master who glares people to death.",
     "Wan'er tipped me in pearls today and asked what he dreams about. I told her I don't know. I do know.",

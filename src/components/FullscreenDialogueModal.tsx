@@ -826,11 +826,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       ? `${companion.name} waits for your answer.`
                       : getCompanionLine(companion, alignment.type)
                   }
-                  thought={
-                    showThoughts
-                      ? companion.lastThought || courtingProfile.dispositionStage
-                      : undefined
-                  }
+                  thought={showThoughts ? companion.lastThought || courtingProfile.dispositionStage : undefined}
+                  // Her last real thought is an inner thought; the fallback is a mood label (Session 7).
+                  thoughtLabel={companion.lastThought ? "Inner thought" : "Mood"}
                   italic
                   isLastCompanionBubble={!isSendingChat}
                   isResponseOpen={isResponseOpen}
@@ -1271,6 +1269,8 @@ interface BubbleProps {
   tone: "user" | "companion" | "fade";
   text: string;
   thought?: string;
+  /** Prefix for the thought line (default "Inner thought"). */
+  thoughtLabel?: string;
   stats?: string;
   italic?: boolean;
   isProactive?: boolean;
@@ -1306,6 +1306,7 @@ const Bubble: React.FC<BubbleProps> = ({
   tone,
   text,
   thought,
+  thoughtLabel,
   stats,
   italic,
   isProactive,
@@ -1382,7 +1383,7 @@ const Bubble: React.FC<BubbleProps> = ({
         <p className={`whitespace-pre-wrap ${italic ? "italic" : ""}`}><Actions text={text} /></p>
         {thought && (
           <p className="mt-2 border-t border-[color:var(--hairline)] pt-1.5 text-[12.5px] italic leading-relaxed text-[#593b8b]">
-            Inner thought: {thought}
+            {thoughtLabel ?? "Inner thought"}: {thought}
           </p>
         )}
         {stats && <p className="mt-1.5 text-[11px] font-semibold tabular-nums text-jade">{stats}</p>}

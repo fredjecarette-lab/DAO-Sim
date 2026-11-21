@@ -2385,7 +2385,7 @@ export function getCompanionCourtingProfile(
   } else if (!flirtUnlocked) {
     intimacyGateReason =
       questStage < 1
-        ? `Complete Personal Quest Ch. I & reach 3♥ (Trust 24+) before romantic flirting.`
+        ? `Complete her Personal Quest Ch. I & reach 3♥ (Trust 24+) to start flirting.`
         : `Build Trust to 24+ & reach 3♥ through Story Episodes and gifts to unlock flirting.`;
   } else if (!kissUnlocked) {
     intimacyGateReason =

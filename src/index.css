@@ -17,6 +17,7 @@
 }
 
 :root {
+  color-scheme: light only;
   --paper: #f2f0ea;
   --paper-2: #f8f7f3;
   --paper-3: #e3e0d7;

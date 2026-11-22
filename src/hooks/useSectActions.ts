@@ -10,7 +10,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, overseerBuildFactor, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
@@ -50,19 +50,8 @@ export function useSectActions(
       const fit = masterComp
         ? getCompanionHallFit(masterComp, buildingId, assignedMaster?.mode, nextLvl)
         : null;
-      const speedFactor =
-        fit?.tier === "S"
-          ? assignedMaster?.mode === "ordered"
-            ? 0.72
-            : 0.8
-          : fit?.tier === "A"
-          ? assignedMaster?.mode === "ordered"
-            ? 0.8
-            : 0.88
-          : assignedMaster?.mode === "ordered"
-          ? 0.86
-          : 1;
-      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl) * speedFactor));
+      const speedFactor = overseerBuildFactor(fit?.tier, assignedMaster?.mode);
+      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl, prev.tutorial?.status === "active") * speedFactor));
       const job = createJob(
         "build",
         buildingId,

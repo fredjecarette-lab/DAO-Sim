@@ -15,10 +15,10 @@ export const SOCIAL_PACING = {
   minMessageGapMs: 90 * 60 * 1000,
   /** At most this many court whispers waiting at once (never two with the same companion). */
   maxWaitingWhispers: 3,
-  /** At most this many story rumours waiting at once (always different storylines). */
-  maxWaitingRumors: 2,
-  /** Story rumours that arrive on their own each real day (seeking one yourself is always allowed). */
-  rumorsPerDay: 2,
+  /** One story event waiting at a time: the next one only comes after you've resolved it. */
+  maxWaitingRumors: 1,
+  /** Story events that arrive on their own each real day (seeking one yourself is always allowed). */
+  rumorsPerDay: 1,
 };
 
 /** Local calendar day, e.g. "2026-11-20". */

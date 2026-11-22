@@ -1024,10 +1024,11 @@ export default function App() {
             `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+2 Dao Insight).`
           ),
         };
-        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
+        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
           const ev = pickEligibleDispatch(nextState);
           if (ev) {
             nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+            nextState.socialDay = countSocial(nextState, "rumor").socialDay;
           }
         }
         // Phase 8: dantian reserve pours in, Golden Core grade, heart demon, Dao Heart.
@@ -1990,10 +1991,11 @@ export default function App() {
         ),
       };
 
-      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
+      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+          nextState.socialDay = countSocial(nextState, "rumor").socialDay;
         }
       }
       return nextState;

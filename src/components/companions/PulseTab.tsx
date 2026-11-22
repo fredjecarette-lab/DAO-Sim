@@ -78,11 +78,33 @@ export const PulseTab: React.FC<PulseTabProps> = ({ gameState, events, pairs, co
             body="Recruit companions, then tap Observe to see them mingle, spar and scheme on their own."
           />
         ) : (
-          <div className="divide-y divide-[color:var(--hairline)]">
-            {events.map((ev) => (
-              <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
-            ))}
-          </div>
+          <>
+            {/* Waiting scenes up front; answered ones fold away so the feed never grows long. */}
+            {events.some((e) => !e.resolved) ? (
+              <div className="divide-y divide-[color:var(--hairline)]">
+                {events
+                  .filter((e) => !e.resolved)
+                  .map((ev) => (
+                    <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
+                  ))}
+              </div>
+            ) : (
+              <p className="text-[12.5px] leading-relaxed text-ink-3">Nothing waiting. Tap Observe to look around the courtyard.</p>
+            )}
+            {events.some((e) => e.resolved) && (
+              <div className="mt-3 border-t border-[color:var(--hairline)] pt-2">
+                <Collapse title="Earlier scenes" meta={events.filter((e) => e.resolved).length}>
+                  <div className="divide-y divide-[color:var(--hairline)]">
+                    {events
+                      .filter((e) => e.resolved)
+                      .map((ev) => (
+                        <PulseEventView key={ev.id} ev={ev} compMap={compMap} onResolve={onResolve} />
+                      ))}
+                  </div>
+                </Collapse>
+              </div>
+            )}
+          </>
         )}
       </Panel>
 

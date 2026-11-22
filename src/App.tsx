@@ -3287,6 +3287,23 @@ export default function App() {
   // A visitor being met at the Grand Gate (the gate meeting pop-up).
   const [gateGreetId, setGateGreetId] = useState<string | null>(null);
   const gateGreetCompanion = gateGreetId ? game.companions.find((c) => c.id === gateGreetId && !c.recruited) ?? null : null;
+  /**
+   * Open a companion from anywhere. A visitor still waiting at the gate is always met in the gate
+   * pop-up (portrait, arrival, her gate steps); everyone else opens on her page. During the
+   * tutorial visitors keep the profile page, where its spotlight points at the steps.
+   */
+  const openCompanion = (cid: string) => {
+    const v = game.companions.find((c) => c.id === cid);
+    if (v && !v.recruited && !v.staysInDomain && game.tutorial?.status !== "active") {
+      setJournalOpen(false);
+      setGateGreetId(cid);
+      return;
+    }
+    setJournalOpen(false);
+    setCompanionPageId(cid);
+    setCompSubTab("roster");
+    setCurrentTab("companions");
+  };
   const openSkillInPlace = (skill: IdleSkillId) => {
     if (game.tutorial?.status === "active") handleActionJump("character", `life:${skill}`);
     else setSkillSheet(skill);
@@ -3312,10 +3329,7 @@ export default function App() {
     closeDiscovery();
     const companionId = d.cta?.companion?.(game);
     if (companionId) {
-      setJournalOpen(false);
-      setCompanionPageId(companionId);
-      setCompSubTab("roster");
-      setCurrentTab("companions");
+      openCompanion(companionId);
     } else if (d.cta?.tab) {
       handleActionJump(d.cta.tab, d.cta.sub);
     }
@@ -3746,18 +3760,7 @@ export default function App() {
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
             onVisitGate={() => handleActionJump("sect", "gate")}
-            onOpenCompanionPage={(cid) => {
-              // A visitor still at the gate is met in the gate pop-up, right here at the Gate
-              // (the tutorial keeps her profile page, where its spotlight points at the steps).
-              const v = game.companions.find((c) => c.id === cid);
-              if (v && !v.recruited && !v.staysInDomain && game.tutorial?.status !== "active") {
-                setGateGreetId(cid);
-                return;
-              }
-              setCompanionPageId(cid);
-              setCompSubTab("roster");
-              setCurrentTab("companions");
-            }}
+            onOpenCompanionPage={openCompanion}
             bountyActions={bountyActions}
             onStartGather={handleStartGather}
             onStopGather={handleStopGather}
@@ -3963,12 +3966,7 @@ export default function App() {
         onAdvanceCompanionBondQuest={handleAdvanceCompanionBondQuest}
         onOpenCompanionChat={openCompanionChat}
         onDismissReactions={() => setGame((prev) => ({ ...prev, lastReactions: null }))}
-        onOpenCompanionPage={(cid) => {
-          setJournalOpen(false);
-          setCompanionPageId(cid);
-          setCompSubTab("roster");
-          setCurrentTab("companions");
-        }}
+        onOpenCompanionPage={openCompanion}
         onOpenSamsara={() => setSamsaraOpen(true)}
         onJump={handleActionJump}
       />

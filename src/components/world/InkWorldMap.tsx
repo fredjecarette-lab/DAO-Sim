@@ -1,6 +1,7 @@
 import React, { memo, useId, useMemo } from "react";
 import { BakedSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
+import { MapAmbience } from "../ui/MapAmbience";
 
 const PAINTED_WORLD = artFor("maps", "world");
 import { cx } from "../ui/cx";
@@ -1091,6 +1092,8 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
       ) : (
         <BakedSvg cacheKey={`world:${dim}`} render={() => <Painting uid="iwm" dim={dim} />} className="block h-auto w-full" />
       )}
+      {/* Drifting clouds, stardust and rising motes over the painting (under the buttons). */}
+      <MapAmbience variant="world" />
       <MapLettering />
       <svg
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}

@@ -50,6 +50,7 @@ paintings, at fixed positions. The guide images show exactly where; paint the la
 - **Gold box, top left**: the compass is drawn there by the game; leave it empty.
 - North (top) is the Crimson Eclipse, a black abyss; south (bottom) is Cloudpeak, the player's sect. Between them, from bottom to top: border market, harbour, cinnabar valley, a starfall citadel, misty valley, crimson lotus gorge, jade merchant city, bamboo sanctuary, frost steppe, ashen blade wastes, a velvet abyss citadel, an immortal citadel, a celestial court in the clouds.
 - Rice-paper ground, mist between regions, mountains and water in ink. Quality: like the sect building paintings, not a diagram.
+- The game now animates drifting clouds, stardust and rising sparks over both maps, so don't paint sparkles.
 
 **`maps/sect.png`**: exactly **1000 × 1560 px**. Guide: `sect_map_guide.png`.
 - One mountain with the sect's halls on terraces.
@@ -175,6 +176,26 @@ detail in the middle where the game's pieces sit). File: `minigames/<id>.png`.
 | `tribulation` | a storm sky with a coiling lightning dragon |
 | `tribFire` | a sky of falling fire |
 | `tribWind` | a gale tearing through a mountain pass |
+
+### Batch 6: the Spirit Walk scene (Cultivate › Walk), painted like the maps
+
+The walk is a side-scrolling landscape: the hero walks along a stone path while four layers slide
+past at different speeds (far peaks slowest, foreground rocks fastest). Each layer is a strip that
+**repeats left to right**, so its right edge must continue seamlessly into its left edge.
+Attach the reference images (in `docs/art-guides/`): they show what each layer holds today. Repaint
+them in the style of the new maps; keep roughly the same shapes and heights.
+
+| File | Size (px) | Background | Holds | Reference |
+|---|---|---|---|---|
+| `walk/sky.png` | 2400 × 560 | opaque | sky, moon, faint distant haze (does not move) | — |
+| `walk/far.png` | 1920 × 560 | transparent above and below the peaks | distant peaks, a small pagoda, birds | `walk_far_reference.png` |
+| `walk/mid.png` | 1600 × 560 | transparent above | mid cliffs with pines, a waterfall, mist | `walk_mid_reference.png` |
+| `walk/near.png` | 1200 × 560 | transparent above the ridge | the near ridge with the **stone path** and a few pines | `walk_near_reference.png`, `walk_near_path_guide.png` |
+| `walk/fore.png` | 1680 × 560 | transparent except the bottom | low foreground rocks and grass, bottom ~15% only (the hero walks behind it) | `walk_fore_reference.png` |
+
+- **The near layer's path must follow the red line** in `walk_near_path_guide.png`: the hero's feet are placed on that curve.
+- Keep the upper half of the near and fore layers empty (the hero and the sky show there).
+- Soft ink, not busy: the game adds its own drifting mist and stardust on top.
 
 ### Batch 5 (ongoing): milestone event pictures
 

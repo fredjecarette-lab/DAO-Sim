@@ -45,8 +45,13 @@ for (const f of fs.readdirSync(dir)) {
 // 1b. Drop-in art (src/art/gemini): PNG/JPG from an illustrator's zip → WebP with the same name.
 //     The registry finds art by name, so no reference changes. Maps keep their exact frame
 //     (1000 px wide), because the game's overlays are placed in those units.
-const isMap = (p) => /[\\/]art[\\/]gemini[\\/]maps[\\/]/.test(p);
-const encodeMap = (src) => sharp(src).resize({ width: 1000 }).webp({ quality: 78 }).toBuffer();
+// Maps and walk layers are placed in exact units (maps 1000 wide; walk layers at 2× their tile),
+// so they keep their size.
+const isMap = (p) => /[\\/]art[\\/]gemini[\\/](maps|walk)[\\/]/.test(p);
+const encodeMap = (src) =>
+  /[\\/]walk[\\/]/.test(src)
+    ? sharp(src).webp({ quality: 78 }).toBuffer()
+    : sharp(src).resize({ width: 1000 }).webp({ quality: 78 }).toBuffer();
 const geminiRaw = [];
 const walkRaw = (d) => {
   if (!fs.existsSync(d)) return;

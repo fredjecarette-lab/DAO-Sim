@@ -1,5 +1,19 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
 import walkPaper from "../../art/walk-paper.webp";
+import { artFor } from "../../data/artRegistry";
+
+/**
+ * Painted layers dropped in at src/art/gemini/walk/<layer>.webp replace the drawn ones (same tile
+ * size, seamless left-to-right, transparent above the land). See docs/art-guides/walk_guide.png:
+ * the near layer's stone path must follow the guide's curve, because the walker stands on it.
+ */
+const WALK_ART = {
+  sky: artFor("walk", "sky"),
+  far: artFor("walk", "far"),
+  mid: artFor("walk", "mid"),
+  near: artFor("walk", "near"),
+  fore: artFor("walk", "fore"),
+};
 
 /**
  * Shan-shui ink-wash landscape for the Spirit Walk (Cultivate › Walk).
@@ -830,10 +844,15 @@ const TiledLayer: React.FC<{
   width: number;
   render: (id: string) => React.ReactNode;
   className?: string;
-}> = ({ layer, travel, width, render, className }) => {
+  /** A painted tile (drop-in art) used instead of the drawn one. */
+  art?: string;
+}> = ({ layer, travel, width, render, className, art }) => {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const copies = Math.max(2, Math.ceil((width + layer.tile + layer.speed * 2) / layer.tile));
-  const content = useMemo(() => render(id), [render, id]);
+  const content = useMemo(
+    () => (art ? <image href={art} width={layer.tile} height={SCENE_H} preserveAspectRatio="none" /> : render(id)),
+    [render, id, art, layer.tile]
+  );
   const W = layer.tile * copies;
   return (
     <svg
@@ -938,6 +957,7 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
           </radialGradient>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${gid}sky)`} />
+        {WALK_ART.sky && <image href={WALK_ART.sky} width="100%" height="100%" preserveAspectRatio="xMidYMid slice" />}
         <circle cx="62%" cy="62" r="46" fill={`url(#${gid}moon)`} />
         <circle cx="62%" cy="62" r="17" fill={C.paper2} stroke={C.gold} strokeOpacity={0.55} strokeWidth={0.8} />
         <g fill={C.gold} opacity={0.8}>
@@ -966,7 +986,7 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
         </g>
       </svg>
 
-      <TiledLayer layer={FAR} travel={far} width={width} render={renderFar} />
+      <TiledLayer layer={FAR} travel={far} width={width} render={renderFar} art={WALK_ART.far} />
       {/* high cloud band drifting between far and mid */}
       <svg aria-hidden="true" focusable="false" className="sw-drift pointer-events-none absolute -inset-x-6 top-[118px] h-[60px] w-[calc(100%+48px)]" preserveAspectRatio="none" viewBox="0 0 400 60">
         <defs>
@@ -978,10 +998,10 @@ export const InkLandscape: React.FC<InkLandscapeProps> = ({ walkSteps, width, ch
         <ellipse cx="70" cy="34" rx="90" ry="9" fill={`url(#${gid}cl)`} />
         <ellipse cx="300" cy="26" rx="110" ry="8" fill={`url(#${gid}cl)`} />
       </svg>
-      <TiledLayer layer={MID} travel={mid} width={width} render={renderMid} />
-      <TiledLayer layer={NEAR} travel={near} width={width} render={renderNear} />
+      <TiledLayer layer={MID} travel={mid} width={width} render={renderMid} art={WALK_ART.mid} />
+      <TiledLayer layer={NEAR} travel={near} width={width} render={renderNear} art={WALK_ART.near} />
       {children?.(near.x, near.glide)}
-      <TiledLayer layer={FORE} travel={fore} width={width} render={renderFore} />
+      <TiledLayer layer={FORE} travel={fore} width={width} render={renderFore} art={WALK_ART.fore} />
       {/* ground mist + paper fibres */}
       <div
         aria-hidden="true"

@@ -9,6 +9,7 @@ import { InkIcon, cx } from "../ui";
 import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
 import { BakedSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
+import { MapAmbience } from "../ui/MapAmbience";
 
 interface MountainSectMapProps {
   sectStyle: SectStyleId;
@@ -246,6 +247,8 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
             className="pointer-events-none block h-auto w-full"
           />
         )}
+        {/* Drifting clouds, stardust and rising motes over the painting (under the halls). */}
+        <MapAmbience variant="sect" />
         <MountainCalligraphy theme={theme} />
 
         {/* Recruited companions strolling the stairs */}

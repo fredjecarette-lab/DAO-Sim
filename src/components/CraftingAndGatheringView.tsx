@@ -435,8 +435,54 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               );
             })}
           </Stagger>
+          {slotFilter === "classic" && (
+            <BlueprintTeaser
+              cityLocked={FORGE_RECIPES.filter((r) => r.cityExclusive && !unlockedRecipes.includes(r.id)).length}
+              linesLocked={Math.max(0, ZONES.filter((z) => z.gear).length - openLines.length)}
+              legendaries={FORGE_RECIPES.filter((r) => r.legendary || r.dropOnly).length}
+            />
+          )}
         </FadeSwitch>
       </Panel>
+    </div>
+  );
+};
+
+/**
+ * The starter list isn't everything: a quiet note of what's still out there, so players know
+ * to look to the cities, the hunting grounds and their guardians.
+ */
+const BlueprintTeaser: React.FC<{ cityLocked: number; linesLocked: number; legendaries: number }> = ({
+  cityLocked,
+  linesLocked,
+  legendaries,
+}) => {
+  const rows = [
+    cityLocked > 0 && { glyph: "城", title: "City-exclusive blueprints", sub: `${cityLocked} sold by the guilds of the City Markets` },
+    linesLocked > 0 && { glyph: "獵", title: "Hunting-ground gear lines", sub: `${linesLocked} more sets, forged from new hunting grounds' spoils` },
+    legendaries > 0 && { glyph: "寶", title: "Legendary artifacts", sub: `${legendaries} carried by Zone Guardians, never sold` },
+  ].filter(Boolean) as { glyph: string; title: string; sub: string }[];
+  if (rows.length === 0) return null;
+  return (
+    <div className="mt-3 rounded-lg border border-dashed border-ink/20 bg-paper-3/50 px-3 py-2.5">
+      <p className="text-[11.5px] font-semibold text-ink-2">More blueprints await</p>
+      <ul className="mt-1.5 space-y-1.5">
+        {rows.map((r) => (
+          <li key={r.title} className="flex items-center gap-2.5 opacity-80">
+            <span
+              aria-hidden="true"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-ink/10 font-heading text-[15px] text-ink-3"
+            >
+              {r.glyph}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12.5px] font-bold text-ink-2">{r.title}</span>
+              <span className="block text-[11px] leading-snug text-ink-3">{r.sub}</span>
+            </span>
+            <InkIcon name="lock" size={14} className="shrink-0 text-ink-3" />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

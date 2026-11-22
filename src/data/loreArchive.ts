@@ -295,6 +295,18 @@ export function galleryUniverse(): string[] {
   ].filter((u): u is string => typeof u === "string" && u.length > 0);
 }
 
+/**
+ * Someone you've actually met: joined, spoken with, or begun their gate questline. The Archive and the
+ * Gallery only record people you know (no spoilers for the cast still to come).
+ */
+export function hasMetCompanion(state: GameState, comp: Companion): boolean {
+  return (
+    comp.recruited ||
+    (state.chatHistory?.[comp.id]?.length ?? 0) > 0 ||
+    (state.recruitProgress?.[comp.id] ?? 0) > 0
+  );
+}
+
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // The gallery fills up (Session 7): a plate shows once its picture has been shown in the game.
   const seenArt = new Set((state.seenArt ?? []).map(artKey));
@@ -685,6 +697,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 3. COMPANIONS & BLOODLINES
   // =========================================================================
   for (const comp of state.companions) {
+    if (!hasMetCompanion(state, comp)) continue;
     const isFav = state.favoriteCompanionId === comp.id;
     const homeRealm = REALM_TARGETS.find((r) => r.id === comp.homeRealmId);
     const domainOpen =
@@ -1119,6 +1132,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
   // =========================================================================
   for (const comp of state.companions) {
+    if (!hasMetCompanion(state, comp)) continue;
     const artSet = galleryPoses(comp);
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
     // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).

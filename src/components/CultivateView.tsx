@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { realmStageLabel } from "../data/cultivation/names";
 import { Check, Compass, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
@@ -562,7 +563,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             <Panel animate>
               <ScrollHeader
                 title="Breakthrough"
-                meta={`Realm ${realmIndex + 1} / ${totalRealms}`}
+                meta={realmStageLabel(realmIndex)}
                 right={canBreak && allReady ? <Seal glyph="備" tone="jade" size={24} stamp label="Ready" /> : undefined}
               />
               {isMaxRealm || !check ? (

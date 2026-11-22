@@ -1,4 +1,5 @@
 import React from "react";
+import { realmStageLabel } from "../data/cultivation/names";
 import { Shirt, Hammer } from "lucide-react";
 import { getProtagonistPortraitUrl } from "../data/gameData";
 import { AlignmentInfo, CostumeDef, OriginDef, ProtagonistPoseId, Realm } from "../types/game";
@@ -173,7 +174,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
               {realm.name}
             </h2>
             <p className="mt-0.5 truncate text-xs text-[#5c5243]">
-              Realm {realmIndex + 1}/{totalRealms} · Day{" "}
+              {realmStageLabel(realmIndex)} · Day{" "}
               <span className="font-mono font-medium tabular-nums text-[#221d18]">
                 {day}
               </span>{" "}

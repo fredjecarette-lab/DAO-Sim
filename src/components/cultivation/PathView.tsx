@@ -17,6 +17,7 @@ import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../../game/cultivationEngine";
 import { Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
+import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 
 export interface PathViewProps {
   game: GameState;
@@ -97,8 +98,9 @@ export const PathView: React.FC<PathViewProps> = ({
   return (
     <div className="space-y-4">
       <Panel animate>
-        <ScrollHeader title="Your Path" meta={`Realm ${game.realmIndex + 1}/${REALMS.length}`} />
+        <ScrollHeader title="Your Path" meta={realmStageLabel(game.realmIndex)} />
         <h2 className="font-heading text-[20px] font-bold leading-tight text-ink">{realm.name}</h2>
+        <StageTrack realmIndex={game.realmIndex} />
         <p className="text-[12.5px] text-ink-3">
           {lp.peakFull ? "Peak · Qi full" : layerLabel(lp.layer)} · {formatQi(game.qi)} / {formatQi(realm.maxQi)} Qi
         </p>
@@ -111,6 +113,7 @@ export const PathView: React.FC<PathViewProps> = ({
           <StatTile label="Comprehension" value={Math.round(cb.comprehension)} />
           <StatTile label="Toxicity" value={Math.round(tox)} tone={tox >= 40 ? "vermilion" : "ink"} />
         </div>
+        <PathGlossary />
         <div className="mt-2.5 divide-y divide-[color:var(--hairline)] text-[13px]">
           <Row label="Idle Qi" value={`+${formatRate(rates.qiPerSec)}/s`} tone="text-jade" />
           <Row label="Method" value={`${tech.name} · ${tier.name}`} onClick={onOpenArts} />
@@ -240,6 +243,74 @@ export const PathView: React.FC<PathViewProps> = ({
     </div>
   );
 };
+
+/** Mortal → Spirit → Saint → Immortal, with where you stand and the next realm. */
+const StageTrack: React.FC<{ realmIndex: number }> = ({ realmIndex }) => {
+  const st = realmStage(realmIndex);
+  const next = REALMS[realmIndex + 1];
+  return (
+    <div className="mt-1.5">
+      <ol className="flex items-center gap-1" aria-label="The four great stages">
+        {REALM_STAGES.map((s, i) => (
+          <li key={s.name} className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
+            <span
+              aria-hidden="true"
+              className={cx(
+                "h-1.5 w-full rounded-full",
+                i < st.index ? "bg-jade" : i === st.index ? "bg-gold" : "bg-ink/15"
+              )}
+            />
+            <span
+              className={cx(
+                "truncate text-[10.5px] font-semibold",
+                i === st.index ? "text-gold" : i < st.index ? "text-jade" : "text-ink-3"
+              )}
+              aria-current={i === st.index ? "step" : undefined}
+            >
+              {s.name}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
+        {st.blurb}
+        {next ? ` Next: ${next.name}.` : " The summit."}
+      </p>
+    </div>
+  );
+};
+
+/** What each number on Your Path actually does, in plain words. */
+const PATH_GLOSSARY: [string, string][] = [
+  ["Foundation", "How solid your cultivation is. A better grade raises every breakthrough chance and the Golden Core you'll form. Grows with acupoints, perfect meditations and clean tribulations."],
+  ["Golden Core", "Graded 1–9, set once when you form it. Each grade: +3% Qi, +3% Power and +1 breakthrough chance for this life."],
+  ["Acupoints", "Each one opened: +4% Qi and +15 Power. Open them in Meridians."],
+  ["Dao Heart", "Your steadiness. Raises breakthrough chance and makes seclusion safer."],
+  ["Comprehension", "Each point makes technique mastery 1% faster. Raise it by pondering the Dao."],
+  ["Toxicity", "Builds up from pills and fades by itself (8 per hour). While high, pills work less and breakthroughs get harder."],
+  ["Idle Qi", "Qi you gain every second, even while away."],
+  ["Method", "Your cultivation technique: sets your base speed and element bonus."],
+  ["Spot", "Where you meditate. The ×number is its Qi density."],
+  ["Seclusion", "Seal yourself away for hours for ×2–×3 Qi, with a small risk."],
+  ["Meridians", "Acupoints and channels: permanent Qi, Power and breakthrough bonuses."],
+];
+
+const PathGlossary: React.FC = () => (
+  <details className="group mt-2">
+    <summary className="pressable inline-flex min-h-[36px] cursor-pointer list-none items-center gap-1 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
+      What do these mean?
+      <span aria-hidden="true" className="transition-transform group-open:rotate-90">›</span>
+    </summary>
+    <dl className="anim-unroll mt-1 space-y-1.5 rounded-md bg-paper-4 px-3 py-2.5 text-[12px] leading-snug">
+      {PATH_GLOSSARY.map(([term, meaning]) => (
+        <div key={term}>
+          <dt className="inline font-bold text-ink">{term}: </dt>
+          <dd className="inline text-ink-2">{meaning}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+);
 
 const Row: React.FC<{ label: string; value: string; tone?: string; onClick?: () => void }> = ({ label, value, tone, onClick }) => {
   const inner = (

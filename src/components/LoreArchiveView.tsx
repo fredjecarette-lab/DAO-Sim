@@ -116,7 +116,17 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     }
   }, [initialCategory]);
 
-  const allEntries = useMemo(() => buildLoreArchiveEntries(game), [game]);
+  // The game state changes every second; rebuilding every record (and re-rendering an open bio while its
+  // pictures load) each tick made the detail sheet stutter. Take a snapshot when the Archive opens, when
+  // the shelf changes and when a record closes; reading a record never needs live numbers.
+  const gameRef = useRef(game);
+  gameRef.current = game;
+  const [snapshot, setSnapshot] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const allEntries = useMemo(() => buildLoreArchiveEntries(gameRef.current), [snapshot, activeCategory]);
+  useEffect(() => {
+    if (selectedEntryId === null) setSnapshot((n) => n + 1);
+  }, [selectedEntryId]);
   // Browsing the archive never counts as seeing a picture (game/artSeen.ts).
   useEffect(() => {
     pauseArtSeen(true);
@@ -261,8 +271,7 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
     [filteredEntries]
   );
 
-  const canConverse = (e: LoreArchiveEntry | null) =>
-    Boolean(e?.companionRef && (e.companionRef.recruited || e.companionRef.staysInDomain) && onOpenCompanionChat);
+
 
   const gallerySection = (
     title: string,
@@ -410,16 +419,6 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
                               {entry.subtitle}
                             </div>
                           </div>
-                          {canConverse(entry) && (
-                            <Button
-                              variant="quiet"
-                              size="sm"
-                              onClick={() => onOpenCompanionChat!(entry.companionRef!.id)}
-                              className="shrink-0"
-                            >
-                              Converse
-                            </Button>
-                          )}
                         </div>
                         <div className="no-scrollbar smooth-scroll -mx-1 mt-2 flex snap-x gap-2 overflow-x-auto px-1 pb-0.5">
                           {plates.map((plate, pIdx) => (
@@ -500,21 +499,6 @@ export const LoreArchiveView: React.FC<LoreArchiveViewProps> = ({
         leading={
           sheetEntry ? (
             <Seal glyph={sheetEntry.unlocked ? "錄" : "秘"} tone={sheetEntry.unlocked ? "jade" : "muted"} size={30} />
-          ) : undefined
-        }
-        footer={
-          sheetEntry && canConverse(sheetEntry) ? (
-            <Button
-              variant="gold"
-              block
-              onClick={() => {
-                const id = sheetEntry.companionRef!.id;
-                setSelectedEntryId(null);
-                onOpenCompanionChat!(id);
-              }}
-            >
-              Speak with {sheetEntry.companionRef!.name}
-            </Button>
           ) : undefined
         }
       >

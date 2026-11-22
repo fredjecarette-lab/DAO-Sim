@@ -197,7 +197,7 @@ Dewflower 45 min · Flameberry 1 h · Millet 1 h 20 · Ice Plum 1 h 40 · Pepper
 Night Lotus 3 h · Thunder Bamboo 3 h 30 · Jade Rice 4 h · Chrysanthemum 5 h · Peach 6 h · Chaos Lotus 8 h.
 - Harvests give 2 / 3 / 4 / 6 herbs by care grade (Common / Fine / Superior / Perfect). They used to give 1 / 2 / 2 / 3.
 - Plots: 4 at the start, +1 per Herb Terrace level, 9 at level 5.
-- Speed-ups: tending minigame ÷1.5 grow time, Herb Terrace −6% per level, the Spirit Hoe up to −45%, a Garden Steward companion who replants by himself at ×0.7 time.
+- Speed-ups: tending minigame ÷1.5 grow time, Herb Terrace −6% per level, the Spirit Hoe up to −45%, a companion assigned as Garden Steward, who replants on their own at ×0.7 time.
 - Demand: most pills and dishes need 1–3 herbs, a few need 6–35; the second breakthrough needs 2 Spirit Grass.
 
 Does this feel right for an idle game where players check in 2–4 times a day? Recommend times

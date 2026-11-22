@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { sceneText } from "./ui/SceneText";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
@@ -1314,15 +1315,7 @@ interface BubbleProps {
 const Actions: React.FC<{ text: string }> = ({ text }) => (
   <>
     {/* Saved chat history may predate the name variables: fill in the chosen name here too. */}
-    {personalize(text).split(/(\*[^*\n]+\*)/g).map((seg, i) =>
-      seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
-        <em key={i} className="opacity-80">
-          {seg.slice(1, -1)}
-        </em>
-      ) : (
-        <React.Fragment key={i}>{seg}</React.Fragment>
-      )
-    )}
+    {sceneText(personalize(text), "opacity-80")}
   </>
 );
 

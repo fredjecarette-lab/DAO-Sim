@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { sceneText } from "./ui/SceneText";
 import { Moon, Sparkles, Heart, Crown, Eye, EyeOff } from "lucide-react";
 import { Button, InkIcon } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
@@ -245,15 +246,7 @@ const PivotalSceneBody: React.FC<{
         {scene.title}
       </h2>
       <p className="mt-2 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink-2">
-        {scene.narrative.split(/(\*[^*]+\*)/g).map((seg, i) =>
-          seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
-            <em key={i} className="text-ink-3">
-              {seg.slice(1, -1)}
-            </em>
-          ) : (
-            <React.Fragment key={i}>{seg}</React.Fragment>
-          )
-        )}
+        {sceneText(scene.narrative, "text-ink-3")}
       </p>
       {scene.innerThought && (
         <blockquote className="mt-3 border-l-[3px] border-gold pl-3 font-heading text-[13px] italic leading-relaxed text-[#593b8b]">

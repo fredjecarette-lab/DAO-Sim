@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { sceneText } from "./ui/SceneText";
 import { Check, Eye, EyeOff, Heart, Lock, Moon, Sparkles, Swords, Waves, Wine } from "lucide-react";
 import { checkOptionRequirements, getPavilionGuidedChoices, milestonesDone } from "../data/guidedDialogue";
 import {
@@ -406,13 +407,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                         {beat.towardName && <span className="text-[11px] text-ink-3">→ {beat.towardName}</span>}
                       </div>
                       <p className="mt-0.5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink">
-                        {beat.text.split(/(\*[^*]+\*)/g).map((seg, j) =>
-                          seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
-                            <em key={j} className="text-ink-2">{seg.slice(1, -1)}</em>
-                          ) : (
-                            <React.Fragment key={j}>{seg}</React.Fragment>
-                          )
-                        )}
+                        {sceneText(beat.text, "text-ink-2")}
                       </p>
                       {showThoughts && beat.innerThought && (
                         <p className="mt-1.5 border-t border-[color:var(--hairline)] pt-1 text-[12px] italic text-[#593b8b]">

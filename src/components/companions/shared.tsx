@@ -1,4 +1,5 @@
 import React from "react";
+import { sceneText } from "../ui/SceneText";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { usePref } from "../../game/prefs";
 import type {
@@ -285,15 +286,7 @@ export const PulseEventView: React.FC<{
                   </p>
                 ) : (
                   <p key={i} className="text-[13px] leading-relaxed text-ink-2">
-                    {para.split(/(\*[^*]+\*)/g).map((seg, j) =>
-                      seg.startsWith("*") && seg.endsWith("*") && seg.length > 1 ? (
-                        <em key={j} className="text-ink-3">
-                          {seg.slice(1, -1)}
-                        </em>
-                      ) : (
-                        <React.Fragment key={j}>{seg}</React.Fragment>
-                      )
-                    )}
+                    {sceneText(para, "text-ink-3")}
                   </p>
                 )
               )}

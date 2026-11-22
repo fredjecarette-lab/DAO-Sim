@@ -1,4 +1,5 @@
 import React from "react";
+import { sceneText } from "./ui/SceneText";
 import { Companion, StoryDispatchEvent } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { Button, Seal } from "./ui";
@@ -9,9 +10,7 @@ import { laterText } from "../data/storyQuests";
 /** *Actions* in italics (house style). */
 const Actions: React.FC<{ text: string }> = ({ text }) => (
   <>
-    {text.split(/(\*[^*\n]+\*)/g).map((seg, i) =>
-      seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? <em key={i}>{seg.slice(1, -1)}</em> : <React.Fragment key={i}>{seg}</React.Fragment>
-    )}
+    {sceneText(text)}
   </>
 );
 

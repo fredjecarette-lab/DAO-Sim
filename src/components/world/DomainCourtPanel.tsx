@@ -2,6 +2,7 @@
 // and news, judge a petition beside her, swear a pact, wed her and rule her domain.
 
 import React from "react";
+import { sceneText } from "../ui/SceneText";
 import type { GameState, PillKey, ResourceKey } from "../../types/game";
 import type { DomainStage } from "../../types/companionStory";
 import { RESOURCES } from "../../data/craftingData";
@@ -39,15 +40,7 @@ const Prose: React.FC<{ text: string }> = ({ text }) => (
   <div className="space-y-2">
     {text.split(/\n\n+/).map((para, i) => (
       <p key={i} className="text-[13px] leading-relaxed text-ink-2">
-        {para.split(/(\*[^*]+\*)/g).map((seg, j) =>
-          seg.startsWith("*") && seg.endsWith("*") ? (
-            <em key={j} className="text-ink-3">
-              {seg.slice(1, -1)}
-            </em>
-          ) : (
-            <React.Fragment key={j}>{seg}</React.Fragment>
-          )
-        )}
+        {sceneText(para, "text-ink-3")}
       </p>
     ))}
   </div>

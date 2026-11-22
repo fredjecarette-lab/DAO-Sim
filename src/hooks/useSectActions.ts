@@ -1,6 +1,7 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
+import { rememberGift } from "../game/giftKnowledge";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
 import type { EquipPos } from "../types/game";
@@ -348,7 +349,7 @@ export function useSectActions(
       });
 
       return {
-        ...prev,
+        ...rememberGift(prev, companionId, "qiPill"),
         pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
         companionGiftQuota: {
           ...(prev.companionGiftQuota ?? {}),

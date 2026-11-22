@@ -2715,7 +2715,13 @@ export function getDynamicConversationBeat(
   beatStep: number
 ): DynamicConversationBeat {
   const profile = getCompanionCourtingProfile(companion, state);
-  const nextGoalHint = `${profile.intimacyGateReason} · Loved Gifts: ${profile.lovedGiftNames.join(", ")}`;
+  // Only loved gifts the player has discovered by giving are named (giftKnowledge.ts).
+  const knownLoved = profile.lovedGifts
+    .filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
+    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+  const nextGoalHint = knownLoved.length
+    ? `${profile.intimacyGateReason} · Loved Gifts: ${knownLoved.join(", ")}`
+    : profile.intimacyGateReason;
   const progress = state.companionStoryProgress?.[companion.id];
   const completedSet = new Set(progress?.completedEpisodes ?? []);
 

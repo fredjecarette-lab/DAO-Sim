@@ -36,6 +36,7 @@ import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
 import { hasMetCompanion } from "../../data/companions/costars";
+import { knownTastes } from "../../game/giftKnowledge";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
 import { LivingPanel } from "./LivingPanel";
@@ -357,6 +358,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   );
 
   const giftQuota = gameState.companionGiftQuota?.[c.id];
+  // Loved / liked marks only for gifts already tried with her.
+  const tastes = knownTastes(gameState, c.id, court);
   const giftsUsedToday = giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
   const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
   const mentorReady = p.realmIndex >= 2 || c.awe >= 40;
@@ -377,13 +380,22 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 </span>
               }
             />
-            <p className="-mt-1 mb-2 truncate text-[12px] text-ink-3">
-              Loved: <span className="font-semibold text-vermilion">{court.lovedGiftNames.join(", ")}</span>
+            <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
+              {tastes.loved.length > 0 ? (
+                <>
+                  Loved:{" "}
+                  <span className="font-semibold text-vermilion">
+                    {tastes.loved.map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k).join(", ")}
+                  </span>
+                  {" · "}
+                </>
+              ) : null}
+              Learn {c.gender === "male" ? "his" : "her"} tastes by giving: each gift you try is remembered.
             </p>
             <Stagger className="grid grid-cols-4 gap-1.5">
               {COMPANION_GIFT_CATALOG.map((item) => {
                 const count = giftCount(item.key, qiPillCount, incenseCount, herbs);
-                const loved = court.lovedGifts.includes(item.key);
+                const loved = tastes.loved.includes(item.key);
                 return (
                   <GiftTile
                     key={item.key}
@@ -391,7 +403,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                     name={item.shortName}
                     count={count}
                     loved={loved}
-                    liked={!loved && court.likedGifts.includes(item.key)}
+                    liked={!loved && tastes.liked.includes(item.key)}
                     disabled={count <= 0 || giftLimitReached}
                     onGive={() => p.onGiftItem?.(c.id, item.key)}
                   />
@@ -788,6 +800,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             {c.favoriteThings && c.favoriteThings.length > 0 && (
               <InfoRow label="Favorites" tone="text-jade">
                 {c.favoriteThings.join(" · ")}
+              </InfoRow>
+            )}
+            {(tastes.loved.length > 0 || tastes.liked.length > 0) && (
+              <InfoRow label="Gifts you've learned" tone="text-vermilion">
+                {[
+                  ...tastes.loved.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (loved)`),
+                  ...tastes.liked.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (liked)`),
+                ].join(" · ")}
               </InfoRow>
             )}
             {c.petPeeves && c.petPeeves.length > 0 && (

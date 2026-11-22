@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { hasMetCompanion } from "../data/companions/costars";
+import { knownTastes } from "../game/giftKnowledge";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
@@ -985,8 +986,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                   {COMPANION_GIFT_CATALOG.map((item) => {
                     const count = getOwnedGiftCount(item.key);
-                    const isLoved = courtingProfile.lovedGifts.includes(item.key);
-                    const isLiked = !isLoved && courtingProfile.likedGifts.includes(item.key);
+                    const tastes = knownTastes(gameState, companion.id, courtingProfile);
+                    const isLoved = tastes.loved.includes(item.key);
+                    const isLiked = !isLoved && tastes.liked.includes(item.key);
                     return (
                       <GiftTile
                         key={item.key}

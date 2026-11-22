@@ -1245,6 +1245,8 @@ export interface GameState {
   pendingVisit?: import("../components/companions/VisitCard").PendingVisit | null;
   /** Inner Circle: up to five pinned companions who get priority for visits, notes and badges. */
   innerCircle?: string[];
+  /** Secret-Realm Expeditions (game/expeditions.ts). */
+  expeditions?: import("../game/expeditions").ExpeditionState;
   /** Sect Bounties board (game/bounties.ts). */
   bounties?: import("../game/bounties").BountyState;
   /** Last real-day ("Mon Nov 23 2026") each companion sent a reaction note: at most one per companion per day. */

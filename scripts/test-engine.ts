@@ -52,6 +52,8 @@ import { BOND_LADDER } from "../src/data/companions/bondLadder";
 import { getCompanionPack } from "../src/data/companions";
 import { bondRung } from "../src/game/bondLadder";
 import { toggleInnerCircle } from "../src/game/innerCircle";
+import { claimExpedition, expeditionCost, startExpedition } from "../src/game/expeditions";
+import { EXPEDITIONS } from "../src/data/expeditions";
 import { MASTERY, masteryTotals } from "../src/data/skills/mastery";
 import { XP_TABLE } from "../src/data/skills/xp";
 import { skillOwnSpeed } from "../src/data/skills/bonuses";
@@ -713,6 +715,29 @@ test("skill mastery: checkpoints add to that skill's speed and XP as levels are 
   assert.ok(hi.speed + hi.xp + hi.double + hi.rare > 0.1, "all four checkpoints count at Lv 95");
   assert.ok(skillOwnSpeed(at(95), "mining") >= skillOwnSpeed(at(10), "mining"), "speed hook includes mastery");
   for (const skill of Object.keys(MASTERY)) assert.ok(skill in SKILL_DEFS, `unknown skill ${skill}`);
+});
+
+test("expeditions: pay, send a squad, come home with loot and a tale", () => {
+  const base = defaultState();
+  let st = {
+    ...base,
+    stones: 100000,
+    companions: base.companions.map((c) => (["linyue", "sutang", "waner", "qingxue"].includes(c.id) ? { ...c, recruited: true } : c)),
+  };
+  const first = EXPEDITIONS[0];
+  const t0 = 1_000_000;
+  const sent = startExpedition(st, first.id, 1, t0)!;
+  assert.ok(sent, "an open expedition can start");
+  assert.equal(sent.stones, st.stones - expeditionCost(first), "its cost is paid");
+  assert.ok(sent.expeditions!.active!.squad.length > 0 && sent.expeditions!.active!.squad.length <= 3, "a squad of up to three");
+  assert.equal(startExpedition(sent, first.id, 1, t0), null, "one expedition at a time");
+  assert.equal(claimExpedition(sent, t0 + 1000), null, "not home before it ends");
+  const home = claimExpedition(sent, sent.expeditions!.active!.endsAt)!;
+  assert.ok(home.expeditions!.report && home.expeditions!.report.tale.length > 20, "they bring a tale");
+  assert.ok(!home.expeditions!.report!.tale.includes("{squad}"), "squad names are filled in");
+  assert.ok(Object.values(home.expeditions!.report!.loot).some((n) => (n ?? 0) > 0), "and materials");
+  assert.equal(home.expeditions!.active, null);
+  assert.equal(startExpedition({ ...st, realmIndex: 0 }, EXPEDITIONS[5].id, 1, t0), null, "higher realms stay closed");
 });
 
 // ----------------------------------------------------------------------------- report

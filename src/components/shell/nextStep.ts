@@ -13,6 +13,7 @@ import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQue
 import { daoAffordableCount } from "../../data/skillsAndQuests";
 import { breakthroughStage } from "../../data/breakthrough";
 import { readyBountyCount } from "../../game/bounties";
+import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -125,6 +126,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: "Welcome them into the sect",
       cta: "Go",
       action: { kind: "jump", tab: "companions", sub: "visitors" },
+    });
+  }
+  const exp = game.expeditions?.active;
+  if (exp && now >= exp.endsAt) {
+    out.push({
+      id: "expedition",
+      glyph: "歸",
+      tone: "gold",
+      title: "Your expedition is home",
+      sub: expeditionDef(exp.id)?.name ?? "A secret realm",
+      cta: "Welcome",
+      action: { kind: "jump", tab: "expeditions", sub: "training" },
     });
   }
   const bounties = readyBountyCount(game);

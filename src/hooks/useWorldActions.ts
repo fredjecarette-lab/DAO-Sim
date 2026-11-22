@@ -569,7 +569,11 @@ export function useWorldActions(
     if (!def) return;
     sound.meditate();
     setGame((prev) => {
-      const busy = new Set(prev.activeMissions.flatMap((m) => m.companionIds));
+      const busy = new Set([
+        ...prev.activeMissions.flatMap((m) => m.companionIds),
+        // Away on a secret-realm expedition.
+        ...(prev.expeditions?.active?.squad ?? []),
+      ]);
       const available = prev.companions.filter(
         (c) =>
           c.recruited &&

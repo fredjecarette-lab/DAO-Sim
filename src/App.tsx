@@ -47,6 +47,7 @@ import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
 import { VisitCard } from "./components/companions/VisitCard";
 import { toggleInnerCircle } from "./game/innerCircle";
+import { claimExpedition, dismissExpeditionReport, startExpedition } from "./game/expeditions";
 import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
@@ -3702,6 +3703,25 @@ export default function App() {
             partySynergy={economy.partySynergy}
             grandGateLevel={game.buildings.grand_gate ?? 0}
             missionTimeMult={economy.missionTimeMult}
+            expeditionActions={{
+              start: (id) => {
+                if (inSeclusion(game)) return;
+                setGame((prev) => {
+                  const next = startExpedition(prev, id, calculateEconomyRates(prev).missionTimeMult);
+                  if (!next) return prev;
+                  sound.meditate();
+                  return next;
+                });
+              },
+              claim: () =>
+                setGame((prev) => {
+                  const next = claimExpedition(prev);
+                  if (!next) return prev;
+                  sound.harvest();
+                  return next;
+                }),
+              dismiss: () => setGame((prev) => dismissExpeditionReport(prev)),
+            }}
             activeMissions={game.activeMissions}
             activeCombat={game.activeCombat}
             conqueredRealms={game.conqueredRealms}

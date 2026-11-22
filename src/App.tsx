@@ -277,11 +277,7 @@ export default function App() {
     onDone: (result: MinigameResult) => void;
   } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
-  const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>(() =>
-    game.companions.some((c) => c.recruited && !c.staysInDomain)
-      ? "active"
-      : "visitors"
-  );
+  const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("raids");
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -715,6 +711,11 @@ export default function App() {
     let tab: JumpTarget = target;
     let sub = subTab;
     // Backward-compatible routes for screens that moved in the redesign.
+    // Gate visitors live at the Grand Gate on the Sect map (one home per system).
+    if (tab === "companions" && sub === "visitors") {
+      tab = "sect";
+      sub = "gate";
+    }
     if (tab === "cultivate" && sub === "quests") {
       tab = "journal";
       sub = "path";
@@ -2826,7 +2827,7 @@ export default function App() {
     setCultivateSubView("abode");
     setSectSubView("city");
     setCompSubTab("roster");
-    setCompRosterFilter("visitors");
+    setCompRosterFilter("active");
     setExpSubView("raids");
     setGame(fresh);
     setCreatorOpen(true);
@@ -3638,7 +3639,12 @@ export default function App() {
             onStartDrill={handleStartDrill}
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
-            onVisitGate={() => handleActionJump("companions", "visitors")}
+            onVisitGate={() => handleActionJump("sect", "gate")}
+            onOpenCompanionPage={(cid) => {
+              setCompanionPageId(cid);
+              setCompSubTab("roster");
+              setCurrentTab("companions");
+            }}
             bountyActions={bountyActions}
             onStartGather={handleStartGather}
             onStopGather={handleStopGather}

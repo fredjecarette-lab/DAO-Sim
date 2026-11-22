@@ -408,10 +408,8 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea—anything. Just don't send me back.”",
     body:
       "Your Fate Sight shows her thread: red, tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day—each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows.",
-    nav: (g) => ({
-      tab: "companions",
-      sub: tutorialCompanion(g)?.recruited ? "active" : "visitors",
-    }),
+    // Visitors are greeted at the Grand Gate; once she has joined, her card is in Companions.
+    nav: (g) => (tutorialCompanion(g)?.recruited ? { tab: "companions", sub: "active" } : { tab: "sect", sub: "gate" }),
     targets: [
       { id: `companion-talk-${TUTORIAL_COMPANION_ID}`, hint: "She joined! Tap Talk to speak with Lin Yue." },
       {

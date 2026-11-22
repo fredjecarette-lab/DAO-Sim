@@ -148,9 +148,11 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     (c) => getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived
   );
   const [internalFilter, setInternalFilter] = useState<RosterFilter>(
-    companions.some((c) => c.recruited && !c.staysInDomain) ? "active" : arrivedInitial ? "visitors" : "upcoming"
+    companions.some((c) => c.recruited && !c.staysInDomain) || arrivedInitial ? "active" : "upcoming"
   );
-  const filter = controlledFilter ?? internalFilter;
+  // Gate visitors are greeted at the Grand Gate (Sect map) now; an old "visitors" filter shows My Sect.
+  const rawFilter = controlledFilter ?? internalFilter;
+  const filter: RosterFilter = rawFilter === "visitors" ? "active" : rawFilter;
   const setFilter = onChangeRosterFilter ?? setInternalFilter;
 
   const [realmFilter, setRealmFilter] = useState<string>("all");
@@ -191,9 +193,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const filteredCompanions = companions.filter((c) => {
     if (realmFilter !== "all" && c.homeRealmId !== realmFilter) return false;
     if (genderFilter !== "all" && c.gender !== genderFilter) return false;
-    if (filter === "visitors") {
-      return getCompanionArrivalInfo(c, gameState.buildings, realmIndex, realmStatus, gameState.gateArrivals ?? {}).arrived;
-    }
     if (filter === "active") return c.recruited && !c.staysInDomain;
     if (filter === "upcoming") {
       return (
@@ -325,7 +324,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const filterOptions: { id: RosterFilter; label: string; count: number }[] = [
     { id: "active", label: "My Sect", count: activeCompanions.length },
-    { id: "visitors", label: "Gate Visitors", count: arrivedCompanions.length },
     { id: "upcoming", label: "Coming Soon", count: upcomingCompanions.length },
     { id: "domains", label: "Sovereigns", count: domainCompanions.length },
   ];
@@ -377,12 +375,13 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
             <EmptyState
               glyph="門"
               title="No companions yet"
-              body="Build halls on the Sect Map or ascend realms to draw travellers to your gate."
+              body={
+                arrivedCompanions.length > 0
+                  ? `${arrivedCompanions.length === 1 ? "A traveller waits" : `${arrivedCompanions.length} travellers wait`} at the Grand Gate on the Sect map. Greet them there.`
+                  : "Build halls on the Sect Map or ascend realms to draw travellers to your gate."
+              }
               action={
                 <div className="flex flex-wrap justify-center gap-2">
-                  <Button variant="primary" size="sm" onClick={() => setFilter("visitors")}>
-                    Gate Visitors ({arrivedCompanions.length})
-                  </Button>
                   <Button variant="ghost" size="sm" onClick={() => setFilter("upcoming")}>
                     Coming Soon ({upcomingCompanions.length})
                   </Button>
@@ -396,16 +395,6 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
               body="No companions match this filter right now."
               action={
                 <div className="flex flex-wrap justify-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => {
-                      setFilter("visitors");
-                      resetRefine();
-                    }}
-                  >
-                    Gate Visitors
-                  </Button>
                   <Button
                     variant="ghost"
                     size="sm"

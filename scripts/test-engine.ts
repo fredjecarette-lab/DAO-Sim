@@ -652,7 +652,8 @@ test("sect bounties: three on the board, claiming pays, takes the items and refi
   assert.equal(getBounties(s).slots.length, 3, "a fresh board offers three");
   for (const sl of getBounties(s).slots) assert.ok(bountyDef(sl.id)!.minRealm <= s.realmIndex, "only jobs for your realm");
   // Force a known gather bounty into slot 0 and stock the stores.
-  const gather = BOUNTY_POOL.find((b) => b.kind === "gather" && b.minRealm === 0)!;
+  const onBoard = new Set(getBounties(s).slots.map((x) => x.id));
+  const gather = BOUNTY_POOL.find((b) => b.kind === "gather" && b.minRealm === 0 && !onBoard.has(b.id))!;
   s = { ...s, bounties: { ...getBounties(s), slots: [{ id: gather.id, baseline: 0, since: 0 }, ...getBounties(s).slots.slice(1)] } };
   const need = bountyAmount(gather);
   s = { ...s, resources: { ...s.resources, [gather.target]: need + 2 } };

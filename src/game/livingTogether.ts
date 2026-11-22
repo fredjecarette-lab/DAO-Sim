@@ -211,7 +211,9 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   if (pool.length === 0) return state;
   // 1–3 writers (never more than asked for or available).
   const count = Math.min(howMany, pool.length, 1 + Math.floor(Math.random() * 3));
-  const weight = (c: (typeof pool)[number]) => 1 + Math.max(0, c.affection) / 25 + (c.id === state.favoriteCompanionId ? 4 : 0);
+  const circle = state.innerCircle ?? [];
+  const weight = (c: (typeof pool)[number]) =>
+    1 + Math.max(0, c.affection) / 25 + (c.id === state.favoriteCompanionId ? 4 : 0) + (circle.includes(c.id) ? 8 : 0);
   const who: typeof pool = [];
   const left = [...pool];
   while (who.length < count && left.length) {
@@ -228,6 +230,10 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   return {
     ...next,
     reactionDay: { ...sentToday, ...Object.fromEntries(who.map((c) => [c.id, today])) },
-    unreadCompanionIds: [...who.map((c) => c.id), ...(state.unreadCompanionIds ?? [])],
+    // Only your Inner Circle raises a badge (when you have one); others' notes wait quietly in their history.
+    unreadCompanionIds: [
+      ...who.filter((c) => circle.length === 0 || circle.includes(c.id)).map((c) => c.id),
+      ...(state.unreadCompanionIds ?? []),
+    ],
   };
 }

@@ -3431,9 +3431,13 @@ export function generateProactiveReachOut(state: GameState): {
     return true;
   });
   if (candidates.length === 0) return null;
+  // The Inner Circle comes first: outsiders seek you out only now and then.
+  const circle = state.innerCircle ?? [];
+  const pinnedCandidates = candidates.filter((c) => circle.includes(c.id));
+  const pool = pinnedCandidates.length > 0 && Math.random() < 0.85 ? pinnedCandidates : candidates;
 
   const weighted: Companion[] = [];
-  for (const c of candidates) {
+  for (const c of pool) {
     let weight = 1;
     if (c.id === state.favoriteCompanionId) weight += 3;
     if (c.gender === "female" && c.affection >= 40) weight += 2;
@@ -3442,7 +3446,7 @@ export function generateProactiveReachOut(state: GameState): {
     for (let i = 0; i < weight; i++) weighted.push(c);
   }
 
-  const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? candidates[0];
+  const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? pool[0];
   if (!chosen) return null;
 
   const recentTexts = new Set(

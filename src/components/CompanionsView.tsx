@@ -82,6 +82,8 @@ interface CompanionsViewProps {
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
+  /** Pin / unpin a companion in your Inner Circle. */
+  onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
 }
 
@@ -134,6 +136,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onTriggerMilestone,
   onReplayMilestone,
   onToggleFavoriteCompanion,
+  onToggleInnerCircle,
   onGiftItem,
 }) => {
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
@@ -298,6 +301,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
 
   const favoriteComp = gameState.favoriteCompanionId ? compMap.get(gameState.favoriteCompanionId) ?? null : null;
   const unreadIds = gameState.unreadCompanionIds ?? [];
+  const circle = gameState.innerCircle ?? [];
 
   /** Per-card summary (quest available, milestone ready, talkable). */
   const cardInfo = (c: Companion) => {
@@ -412,7 +416,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         </Panel>
       ) : (
         <Stagger key={`${filter}_${realmFilter}_${genderFilter}`} className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {filteredCompanions.map((c) => {
+          {[...filteredCompanions]
+            .sort((a, b) => Number(circle.includes(b.id)) - Number(circle.includes(a.id)))
+            .map((c) => {
             const info = cardInfo(c);
             return (
               <CompanionCard
@@ -515,6 +521,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onTriggerMilestone={onTriggerMilestone}
       onReplayMilestone={onReplayMilestone}
       onToggleFavoriteCompanion={onToggleFavoriteCompanion}
+      onToggleInnerCircle={onToggleInnerCircle}
       onGiftItem={onGiftItem}
     />
   ) : (

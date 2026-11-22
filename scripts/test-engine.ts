@@ -51,6 +51,7 @@ import { BOUNTY_POOL } from "../src/data/bounties";
 import { BOND_LADDER } from "../src/data/companions/bondLadder";
 import { getCompanionPack } from "../src/data/companions";
 import { bondRung } from "../src/game/bondLadder";
+import { toggleInnerCircle } from "../src/game/innerCircle";
 
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -683,6 +684,21 @@ test("bond ladder: a companion's milestones grow her signature perk", () => {
   assert.ok(qi(2) > qi(1), "the perk starts at rung 2");
   assert.ok(qi(5) > qi(3), "and grows to the top");
   assert.equal(bondRung(withRungs(5).companions.find((c) => c.id === entry.companionId)!), 5);
+});
+
+test("inner circle: at most five, and only pinned companions raise reaction badges", () => {
+  let st = defaultState();
+  const ids = st.companions.slice(0, 6).map((c) => c.id);
+  for (const id of ids.slice(0, 5)) st = toggleInnerCircle(st, id)!;
+  assert.equal(toggleInnerCircle(st, ids[5]), null, "a sixth pin is refused");
+  assert.deepEqual(toggleInnerCircle(st, ids[0])!.innerCircle, ids.slice(1, 5), "unpinning works");
+  // Everyone recruited, two pinned: a breakthrough's notes badge only the pinned ones.
+  const base = defaultState();
+  const all = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: true })), innerCircle: ["linyue", "waner"], unreadCompanionIds: [] };
+  for (let i = 0; i < 10; i++) {
+    const after = queueReactions({ ...all, reactionDay: {} }, "breakthrough");
+    for (const id of after.unreadCompanionIds ?? []) assert.ok(["linyue", "waner"].includes(id), `outsider badge: ${id}`);
+  }
 });
 
 // ----------------------------------------------------------------------------- report

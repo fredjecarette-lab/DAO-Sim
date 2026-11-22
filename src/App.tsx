@@ -44,6 +44,7 @@ import { MenuSheet } from "./components/shell/MenuSheet";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
 import { VisitCard } from "./components/companions/VisitCard";
+import { toggleInnerCircle } from "./game/innerCircle";
 import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
@@ -3800,6 +3801,7 @@ export default function App() {
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
+            onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}
           />
         )}

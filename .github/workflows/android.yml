@@ -46,6 +46,11 @@ jobs:
           npm run lint
           npm test
 
+      # The repo keeps compact pictures (AI Studio sync needs src/ small); the app gets the
+      # full-quality illustrations back from git history, for this build only.
+      - name: Restore full-quality illustrations for the app
+        run: npm run restore-hd-art
+
       - name: Build the game for the app and copy it into the Android project
         run: npm run android:sync
 

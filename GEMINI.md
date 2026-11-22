@@ -81,6 +81,10 @@ Keep `src/` around 50 MB or less: every new picture goes through `npm run optimi
    (106 JPGs converted to WebP, 436 WebPs re-encoded; the `_lingerie_2` files too). Every reference in the code
    was updated (the 106 converted files keep their names with `.webp` instead of `.jpg`). `src/` is now about
    **51 MB** (pictures 40 MB). The originals stay in git history if a full-size version is ever needed.
+5. **The Android app still gets the full-quality pictures (22 November 2026).** The APK build runs
+   `npm run restore-hd-art` (`scripts/restore-hd-art.mjs`), which puts each illustration's pre-shrink original
+   back from git history for that build only, skipping any picture repainted since. The repo keeps the compact
+   files, so AI Studio sync keeps working. Never commit the restored files.
 4. `COMPANION_LINGERIE` on GitHub now holds one entry per woman: her `_lingerie_2.webp`. Your new
    `_lingerie_v2.webp` images were never on GitHub, so they are not in it yet.
 

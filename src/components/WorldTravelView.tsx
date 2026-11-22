@@ -11,7 +11,7 @@ import {
   ResourceKey,
   WorldNpcDef,
 } from "../types/game";
-import { CROPS, REALM_TARGETS, TECHNIQUES } from "../data/gameData";
+import { CROPS, REALM_TARGETS, TECHNIQUES, getProtagonistPortraitUrl } from "../data/gameData";
 import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
 import {
   CITIES,
@@ -577,6 +577,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
           selectedId={selectedPlace}
           onSelect={setSelectedPlace}
           travel={activeTravel ? { fromId: here, toId: activeTravel.targetId, progress: travelPct / 100 } : null}
+          travellerPortrait={getProtagonistPortraitUrl(game.protagonist?.equippedCostumeId ?? "", game.protagonist?.poseId)}
         />
         <div className="flex items-center gap-3 p-3">
           <ArtThumb src={locationArt} alt="" className="h-11 w-11" imgClassName="object-top" />

@@ -7,6 +7,8 @@
 //   gear/slot/<slot>.svg             one icon per equipment slot (weapon, offhand, head, …)
 //   gear/recipe/<recipeId>.svg       a specific piece (e.g. legendary_<zoneId>)
 //   items/<kind>/<key>.svg           resource, pill, scroll, dish, tool, crop, pet
+//   maps/world.webp                  the World map painting (1000 × 2600 frame, docs/art-guides/)
+//   maps/sect.webp, maps/sect_<style>.webp   the Sect mountain painting (1000 × 1560 frame)
 
 // Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
 let FILES: Record<string, string> = {};

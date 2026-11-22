@@ -1,5 +1,8 @@
 import React, { memo, useId, useMemo } from "react";
 import { BakedSvg } from "../ui/bakedSvg";
+import { artFor } from "../../data/artRegistry";
+
+const PAINTED_WORLD = artFor("maps", "world");
 import { cx } from "../ui/cx";
 import { InkIcon } from "../ui/InkIcons";
 import {
@@ -41,6 +44,9 @@ export interface InkWorldMapProps {
   onSelect: (id: string) => void;
   /** Active journey: draw the traveller along the road. progress 0..1. */
   travel?: { fromId: string; toId: string; progress: number } | null;
+  /** The hero's portrait: drawn as a medallion that glides along the road (like the companions on
+   *  the sect map). Without it, the small ink figure is used. */
+  travellerPortrait?: string;
   className?: string;
 }
 
@@ -932,7 +938,7 @@ const Figure: React.FC<{ sword?: boolean }> = ({ sword }) => (
   </g>
 );
 
-const Journey: React.FC<{ fromId: string; toId: string; progress: number }> = ({ fromId, toId, progress }) => {
+const Journey: React.FC<{ fromId: string; toId: string; progress: number; hideFigure?: boolean }> = ({ fromId, toId, progress, hideFigure }) => {
   const poly = useMemo(() => travelPolyline(fromId, toId), [fromId, toId]);
   if (!poly) return null;
   const t = Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : 0;
@@ -959,13 +965,15 @@ const Journey: React.FC<{ fromId: string; toId: string; progress: number }> = ({
           <path d={line(trail)} style={S(C.gold, 3, 0.9)} />
         </>
       )}
-      <g transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`}>
-        <g className="iwm-bob">
-          <g transform={`scale(${facingLeft ? -1.35 : 1.35} 1.35)`}>
-            <Figure sword />
+      {!hideFigure && (
+        <g transform={`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`}>
+          <g className="iwm-bob">
+            <g transform={`scale(${facingLeft ? -1.35 : 1.35} 1.35)`}>
+              <Figure sword />
+            </g>
           </g>
         </g>
-      </g>
+      )}
     </g>
   );
 };
@@ -973,6 +981,13 @@ const Journey: React.FC<{ fromId: string; toId: string; progress: number }> = ({
 /* ------------------------------------------------------------------ styles */
 
 const STYLES = `
+.iwm-hero { transform: translate(-50%, -50%); transition: left 1s linear, top 1s linear; }
+.iwm-hero-medal { display: block; width: clamp(30px, 9cqw, 44px); height: clamp(30px, 9cqw, 44px); border-radius: 9999px; overflow: hidden;
+  background: #17181d; box-shadow: 0 0 0 2px var(--paper-4, #fcfbf8), 0 0 0 3.5px var(--gold, #a8853a), 0 4px 10px rgba(10,10,14,.35); }
+.iwm-hero-medal img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; transform: scale(1.3); }
+.iwm-bob-html { animation: iwmBobHtml 1.6s ease-in-out infinite; }
+@keyframes iwmBobHtml { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce) { .iwm-hero { transition: none; } .iwm-bob-html { animation: none; } }
 .iwm-root { container-type: inline-size; --iwm-hit: max(44px, 12.5cqw); --iwm-fs: clamp(10.5px, 3.1cqw, 14.5px); --iwm-pw: clamp(96px, 29cqw, 196px); }
 .iwm-node { position: absolute; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: var(--iwm-pw);
   transform: translate(-50%, calc(var(--iwm-hit) / -2)); padding: 0; border: 0; background: none; cursor: pointer;
@@ -1038,25 +1053,44 @@ function sameWorldMap(a: InkWorldMapProps, b: InkWorldMapProps): boolean {
   if (a.selectedId !== b.selectedId || a.className !== b.className) return false;
   const ta = a.travel, tb = b.travel;
   if (Boolean(ta) !== Boolean(tb)) return false;
+  if (a.travellerPortrait !== b.travellerPortrait) return false;
   if (ta && tb && (ta.fromId !== tb.fromId || ta.toId !== tb.toId || Math.abs(ta.progress - tb.progress) > 0.002)) return false;
   if (a.nodes === b.nodes) return true;
   if (a.nodes.length !== b.nodes.length) return false;
   return a.nodes.every((n, i) => JSON.stringify(n) === JSON.stringify(b.nodes[i]));
 }
 
-export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWorldMap({ nodes, selectedId, onSelect, travel, className }) {
+export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWorldMap({ nodes, selectedId, onSelect, travel, travellerPortrait, className }) {
   const uid = `iwm${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const known = nodes.filter((n) => PLACE_POS[n.id]);
   const byId = new Map(known.map((n) => [n.id, n]));
   const dim = PLACE_IDS.filter((id) => !byId.has(id) || byId.get(id)!.locked).join(",");
   const journey = travel && PLACE_POS[travel.fromId] && PLACE_POS[travel.toId] && travel.fromId !== travel.toId ? travel : null;
   const here = known.find((n) => n.here);
+  // Where the hero stands: along the road while travelling, else beside the current place.
+  const heroPt = useMemo((): Pt | null => {
+    if (journey) {
+      const poly = travelPolyline(journey.fromId, journey.toId);
+      return poly ? pointAlong(poly, Math.max(0, Math.min(1, journey.progress))).p : null;
+    }
+    if (here) {
+      const [x, y] = PLACE_POS[here.id];
+      return [x + (here.id === "sect" ? 112 : 78), y - 6];
+    }
+    return null;
+  }, [journey?.fromId, journey?.toId, journey?.progress, here?.id]);
 
   return (
     <div className={cx("iwm-root relative w-full select-none overflow-hidden", className)} role="group" aria-label="Map of the Nine Provinces">
       <style>{STYLES}</style>
       {/* The painted map is baked to an image once per set of locked places (no live filters). */}
-      <BakedSvg cacheKey={`world:${dim}`} render={() => <Painting uid="iwm" dim={dim} />} className="block h-auto w-full" />
+      {/* A painted map dropped in at src/art/gemini/maps/world.webp (same 1000 × 2600 frame, see
+          docs/art-guides/) replaces the generated one; places, roads and the traveller stay on top. */}
+      {PAINTED_WORLD ? (
+        <img src={PAINTED_WORLD} alt="" aria-hidden="true" draggable={false} decoding="async" className="block h-auto w-full" />
+      ) : (
+        <BakedSvg cacheKey={`world:${dim}`} render={() => <Painting uid="iwm" dim={dim} />} className="block h-auto w-full" />
+      )}
       <MapLettering />
       <svg
         viewBox={`0 0 ${MAP_W} ${MAP_H}`}
@@ -1066,8 +1100,8 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
         style={{ strokeLinecap: "round", strokeLinejoin: "round" }}
       >
         {journey ? (
-          <Journey fromId={journey.fromId} toId={journey.toId} progress={journey.progress} />
-        ) : here ? (
+          <Journey fromId={journey.fromId} toId={journey.toId} progress={journey.progress} hideFigure={Boolean(travellerPortrait)} />
+        ) : here && !travellerPortrait ? (
           <g transform={`translate(${PLACE_POS[here.id][0] + (here.id === "sect" ? 112 : 72)} ${PLACE_POS[here.id][1] + 26})`}>
             <g transform="scale(1.2)">
               <Figure />
@@ -1075,6 +1109,18 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
           </g>
         ) : null}
       </svg>
+      {travellerPortrait && heroPt && (
+        // The hero's medallion: glides between the once-a-second travel updates (CSS transition).
+        <span
+          aria-hidden="true"
+          className="iwm-hero pointer-events-none absolute z-[3]"
+          style={{ left: `${(heroPt[0] / MAP_W) * 100}%`, top: `${(heroPt[1] / MAP_H) * 100}%` }}
+        >
+          <span className={cx("iwm-hero-medal", journey && "iwm-bob-html")}>
+            <img src={travellerPortrait} alt="" draggable={false} />
+          </span>
+        </span>
+      )}
       {known.map((n) => {
         const [x, y] = PLACE_POS[n.id];
         const selected = selectedId === n.id;

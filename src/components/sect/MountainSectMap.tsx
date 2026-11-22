@@ -8,6 +8,7 @@ import { BuildingVectorIcon } from "../InteractiveSectMap";
 import { InkIcon, cx } from "../ui";
 import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
 import { BakedSvg } from "../ui/bakedSvg";
+import { artFor } from "../../data/artRegistry";
 
 interface MountainSectMapProps {
   sectStyle: SectStyleId;
@@ -216,6 +217,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   onOpenStyle,
 }) => {
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
+  const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_SPOTS.length);
 
@@ -233,11 +235,17 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
         style={{ background: theme.paper }}
       >
         {/* The ink-wash painting is baked to an image once (its brush filters never run per frame). */}
-        <BakedSvg
-          cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}
-          render={() => <MountainPainting theme={theme} uid="msm" buildings={buildings} />}
-          className="pointer-events-none block h-auto w-full"
-        />
+        {/* A painted mountain dropped in at src/art/gemini/maps/sect_<style>.webp or sect.webp (same
+            1000 × 1560 frame, see docs/art-guides/) replaces the generated one; halls stay on top. */}
+        {paintedSect ? (
+          <img src={paintedSect} alt="" aria-hidden="true" draggable={false} decoding="async" className="pointer-events-none block h-auto w-full" />
+        ) : (
+          <BakedSvg
+            cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}
+            render={() => <MountainPainting theme={theme} uid="msm" buildings={buildings} />}
+            className="pointer-events-none block h-auto w-full"
+          />
+        )}
         <MountainCalligraphy theme={theme} />
 
         {/* Recruited companions strolling the stairs */}

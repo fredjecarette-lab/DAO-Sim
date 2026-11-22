@@ -14,6 +14,7 @@
     "lint": "tsc --noEmit",
     "optimize-images": "node scripts/optimize-images.mjs",
     "bake-art": "node scripts/bake-art.mjs",
+    "restore-hd-art": "node scripts/restore-hd-art.mjs",
     "art-guide": "tsx scripts/art-manifest.ts",
     "map-guides": "tsx scripts/map-guides.ts",
     "dark-theme": "tsx scripts/dark-theme.ts",

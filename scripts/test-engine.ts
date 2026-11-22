@@ -46,6 +46,8 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, tal
 import { COMPANION_LIVING } from "../src/data/companions";
 import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
+import { refillBounties, getBounties, bountyDef, bountyAmount, claimBounty, swapBounty } from "../src/game/bounties";
+import { BOUNTY_POOL } from "../src/data/bounties";
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
 let passed = 0;
@@ -639,6 +641,26 @@ test("rival gathering guests never say the same line or thought with the names s
     replies.add(reply);
     history = [...history, ...(r.turn.playerLine ? [r.turn.playerLine] : []), ...r.turn.beats.flatMap((x) => [x.text, x.innerThought ?? ""])];
   }
+});
+
+test("sect bounties: three on the board, claiming pays, takes the items and refills", () => {
+  let s = refillBounties(defaultState());
+  assert.equal(getBounties(s).slots.length, 3, "a fresh board offers three");
+  for (const sl of getBounties(s).slots) assert.ok(bountyDef(sl.id)!.minRealm <= s.realmIndex, "only jobs for your realm");
+  // Force a known gather bounty into slot 0 and stock the stores.
+  const gather = BOUNTY_POOL.find((b) => b.kind === "gather" && b.minRealm === 0)!;
+  s = { ...s, bounties: { ...getBounties(s), slots: [{ id: gather.id, baseline: 0, since: 0 }, ...getBounties(s).slots.slice(1)] } };
+  const need = bountyAmount(gather);
+  s = { ...s, resources: { ...s.resources, [gather.target]: need + 2 } };
+  const before = s.stones;
+  const after = claimBounty(s, 0)!;
+  assert.ok(after, "a stocked bounty can be handed in");
+  assert.equal((after.resources as Record<string, number>)[gather.target], 2, "the items are taken");
+  assert.ok(after.stones > before, "stones are paid");
+  assert.equal(getBounties(after).slots.length, 3, "a new offer takes its place");
+  assert.ok(!getBounties(after).slots.some((x) => x.id === gather.id), "not the same job straight back");
+  const swapped = swapBounty(after, 1)!;
+  assert.ok(swapped && !swapBounty(swapped, 1), "one free swap per day");
 });
 
 // ----------------------------------------------------------------------------- report

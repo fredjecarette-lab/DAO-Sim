@@ -3,6 +3,7 @@
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
+import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
 import type { EquipPos } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
@@ -848,7 +849,22 @@ export function useSectActions(
     });
   };
 
+  // --- Sect Bounties ---
+  const bountyActions = {
+    refill: () => setGame((prev) => refillBounties(prev)),
+    claim: (index: number) =>
+      setGame((prev) => {
+        const next = claimBounty(prev, index);
+        if (!next) return prev;
+        sound.harvest();
+        queueRewardBurst("stones", Math.round(next.stones - prev.stones), 0);
+        return next;
+      }),
+    swap: (index: number) => setGame((prev) => swapBounty(prev, index) ?? prev),
+  };
+
   return {
+    bountyActions,
     handleUpgradeBuilding,
     handleAssignBuildingMaster,
     handleRequestHallPetition,

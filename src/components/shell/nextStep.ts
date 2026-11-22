@@ -12,6 +12,7 @@ import {
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
 import { breakthroughStage } from "../../data/breakthrough";
+import { readyBountyCount } from "../../game/bounties";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -124,6 +125,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: "Welcome them into the sect",
       cta: "Go",
       action: { kind: "jump", tab: "companions", sub: "visitors" },
+    });
+  }
+  const bounties = readyBountyCount(game);
+  if (bounties > 0) {
+    out.push({
+      id: "bounties",
+      glyph: "賞",
+      tone: "gold",
+      title: bounties > 1 ? `${bounties} bounties ready` : "A bounty is ready",
+      sub: "Hand it in on the Sect board",
+      cta: "Claim",
+      action: { kind: "jump", tab: "sect", sub: "city" },
     });
   }
   const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;

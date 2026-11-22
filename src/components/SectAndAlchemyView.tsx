@@ -40,6 +40,7 @@ import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { DaoImg } from "./DaoImg";
+import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
 import {
   Button,
@@ -175,6 +176,8 @@ interface SectAndAlchemyViewProps {
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onVisitGate: () => void;
+  /** Sect Bounties board (refill / claim / swap). */
+  bountyActions?: BountyActions;
   onStartGather: (nodeId: string) => void;
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
@@ -262,6 +265,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   jobs,
   onFocusJob,
   onChangeSectStyle,
+  bountyActions,
   onVisitGate,
   onOpenBuilding,
   onRequestHallPetition,
@@ -378,6 +382,8 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           </button>
         )}
       </Panel>
+
+      {bountyActions && <BountyBoard game={game} actions={bountyActions} />}
 
       {/* Same halls as a clean list */}
       <Panel>

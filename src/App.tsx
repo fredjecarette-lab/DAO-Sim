@@ -160,6 +160,7 @@ export default function App() {
     handleAssignBuildingMaster,
     handleRequestHallPetition,
     handleResolveHallPetition,
+    bountyActions,
   } = useSectActions(game, setGame);
   const {
     handleFocusJob,
@@ -3618,6 +3619,7 @@ export default function App() {
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
             onVisitGate={() => handleActionJump("companions", "visitors")}
+            bountyActions={bountyActions}
             onStartGather={handleStartGather}
             onStopGather={handleStopGather}
             onAssignSteward={handleAssignSteward}

@@ -1,0 +1,199 @@
+// Sect Bounties: three rotating commissions that give a short check-in a purpose
+// (IdleMMO-style slayer/gather loop). Pool in data/bounties.ts.
+//
+// - Slay: counts kills of that creature from the moment the bounty appeared (martial kills).
+// - Gather / craft / deliver: handed in from your stores when you claim it (resources, pills,
+//   dishes, herbs or an unequipped forged piece), so nothing has to be tracked along the way.
+// - A claimed bounty is replaced at once; one free swap per real day.
+
+import type { GameState } from "../types/game";
+import { BOUNTY_POOL, type BountyDraft } from "../data/bounties";
+import { FORGE_RECIPES, RESOURCES } from "../data/craftingData";
+import { CROPS, PILLS, REALMS } from "../data/gameData";
+import { DISHES } from "../data/skills/recipes";
+import { findMonster, getMartial, zoneUnlocked } from "./martialEngine";
+import { dateKey } from "./socialClock";
+
+export interface ActiveBounty {
+  id: string;
+  /** Kills of the target when it appeared (slay bounties). */
+  baseline: number;
+  since: number;
+}
+
+export interface BountyState {
+  slots: ActiveBounty[];
+  /** Real day of the last free swap ("2026-11-22"). */
+  swapDay?: string;
+  completed: number;
+  /** Recently finished ids, so the same job doesn't come straight back. */
+  recent: string[];
+}
+
+export const BOUNTY_SLOTS = 3;
+const BY_ID = new Map(BOUNTY_POOL.map((b) => [b.id, b]));
+const PILL_KEYS = new Set(PILLS.map((p) => p.key as string));
+
+export function bountyDef(id: string): BountyDraft | undefined {
+  return BY_ID.get(id);
+}
+
+export function getBounties(state: GameState): BountyState {
+  return state.bounties ?? { slots: [], completed: 0, recent: [] };
+}
+
+/** How many the bounty asks for (forged gear is always one piece). */
+export function bountyAmount(b: BountyDraft): number {
+  if (b.kind === "craft" && isGear(b.target)) return 1;
+  return Math.max(1, Math.min(60, Math.round(b.amount)));
+}
+
+const DISH_IDS = new Set(DISHES.map((d) => d.id));
+const GEAR_IDS = new Set(FORGE_RECIPES.map((r) => r.id));
+const isGear = (key: string) => GEAR_IDS.has(key);
+
+/** What you hold of a hand-in target right now. */
+export function bountyHave(state: GameState, b: BountyDraft): number {
+  const k = b.target;
+  if (b.kind === "slay") return 0;
+  if (k in RESOURCES) return Math.floor(state.resources?.[k as keyof typeof state.resources] ?? 0);
+  if (PILL_KEYS.has(k)) return state.pills?.[k as keyof typeof state.pills] ?? 0;
+  if (DISH_IDS.has(k)) return state.lifeSkills?.dishes?.[k] ?? 0;
+  if (k in CROPS) return state.herbs?.[k as keyof typeof state.herbs] ?? 0;
+  return spareGear(state, k).length;
+}
+
+/** Unequipped forged pieces of that blueprint, plainest first (the one you'd part with). */
+function spareGear(state: GameState, recipeId: string) {
+  const worn = new Set<string>([
+    ...Object.values(state.protagonistGear ?? {}).filter(Boolean) as string[],
+    ...Object.values(state.companionGear ?? {}).flatMap((g) => Object.values(g ?? {}).filter(Boolean) as string[]),
+    ...Object.values(getMartial(state).loadouts ?? {}).flatMap((l) => Object.values(l ?? {}).filter(Boolean)),
+  ]);
+  const order = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
+  return (state.inventoryGear ?? [])
+    .filter((g) => g.recipeId === recipeId && !worn.has(g.uid))
+    .sort((a, b) => order.indexOf(a.rarity) - order.indexOf(b.rarity));
+}
+
+/** Progress toward the bounty (kills since it appeared, or what you hold now). */
+export function bountyProgress(state: GameState, slot: ActiveBounty): { done: number; need: number; ready: boolean } {
+  const b = bountyDef(slot.id);
+  if (!b) return { done: 0, need: 1, ready: false };
+  const need = bountyAmount(b);
+  const done =
+    b.kind === "slay" ? Math.max(0, (getMartial(state).kills[b.target] ?? 0) - slot.baseline) : bountyHave(state, b);
+  return { done: Math.min(done, need), need, ready: done >= need };
+}
+
+export function bountyReward(b: BountyDraft): { stones: number; renown: number } {
+  const tier = b.minRealm + 1;
+  const kindMult = b.kind === "slay" ? 1 : b.kind === "gather" ? 1 : b.kind === "craft" ? 1.35 : 1.2;
+  return {
+    stones: Math.round((40 + 22 * Math.pow(tier, 1.8)) * kindMult / 5) * 5,
+    renown: 2 + b.minRealm * 2,
+  };
+}
+
+/** A bounty you could actually work on now: realm reached and its hunting ground open. */
+function available(state: GameState, b: BountyDraft): boolean {
+  if (b.minRealm > state.realmIndex) return false;
+  if (b.kind === "slay") {
+    const m = findMonster(b.target);
+    return Boolean(m && m.monster.rank <= 8 && zoneUnlocked(state, m.zi));
+  }
+  return true;
+}
+
+function newSlot(state: GameState, b: BountyDraft, now: number): ActiveBounty {
+  return { id: b.id, baseline: b.kind === "slay" ? getMartial(state).kills[b.target] ?? 0 : 0, since: now };
+}
+
+/** Pick a fresh bounty: something near your level, not on the board and not just finished. */
+function drawBounty(state: GameState, taken: Set<string>, recent: string[]): BountyDraft | null {
+  const ok = BOUNTY_POOL.filter((b) => !taken.has(b.id) && available(state, b));
+  const fresh = ok.filter((b) => !recent.includes(b.id));
+  const pool = fresh.length ? fresh : ok;
+  if (!pool.length) return null;
+  // Weighted toward your current realm (older jobs still turn up now and then).
+  const w = (b: BountyDraft) => 1 + 4 / (1 + Math.max(0, state.realmIndex - b.minRealm));
+  const total = pool.reduce((t, b) => t + w(b), 0);
+  let r = Math.random() * total;
+  for (const b of pool) if ((r -= w(b)) <= 0) return b;
+  return pool[pool.length - 1];
+}
+
+/** Top the board up to three offers (call whenever the board is shown). */
+export function refillBounties(state: GameState, now = Date.now()): GameState {
+  const bs = getBounties(state);
+  const slots = bs.slots.filter((s) => bountyDef(s.id));
+  if (slots.length >= BOUNTY_SLOTS && slots.length === bs.slots.length) return state;
+  const taken = new Set(slots.map((s) => s.id));
+  while (slots.length < BOUNTY_SLOTS) {
+    const b = drawBounty(state, taken, bs.recent);
+    if (!b) break;
+    taken.add(b.id);
+    slots.push(newSlot(state, b, now));
+  }
+  return { ...state, bounties: { ...bs, slots } };
+}
+
+/** Hand in a finished bounty: items are taken, the reward paid, and a new offer takes its place. */
+export function claimBounty(state: GameState, index: number, now = Date.now()): GameState | null {
+  const bs = getBounties(state);
+  const slot = bs.slots[index];
+  const b = slot && bountyDef(slot.id);
+  if (!slot || !b || !bountyProgress(state, slot).ready) return null;
+  const need = bountyAmount(b);
+  let next: GameState = { ...state };
+  const k = b.target;
+  if (b.kind !== "slay") {
+    if (k in RESOURCES) next.resources = { ...next.resources, [k]: (next.resources[k as keyof typeof next.resources] ?? 0) - need };
+    else if (PILL_KEYS.has(k)) next.pills = { ...next.pills, [k]: (next.pills[k as keyof typeof next.pills] ?? 0) - need };
+    else if (DISH_IDS.has(k))
+      next.lifeSkills = { ...next.lifeSkills, dishes: { ...next.lifeSkills.dishes, [k]: (next.lifeSkills.dishes[k] ?? 0) - need } };
+    else if (k in CROPS) next.herbs = { ...next.herbs, [k]: (next.herbs[k as keyof typeof next.herbs] ?? 0) - need };
+    else {
+      const give = new Set(spareGear(next, k).slice(0, need).map((g) => g.uid));
+      next.inventoryGear = next.inventoryGear.filter((g) => !give.has(g.uid));
+    }
+  }
+  const reward = bountyReward(b);
+  next = {
+    ...next,
+    stones: next.stones + reward.stones,
+    fame: { ...next.fame, renown: next.fame.renown + reward.renown },
+    bounties: {
+      ...bs,
+      slots: bs.slots.filter((_, i) => i !== index),
+      completed: bs.completed + 1,
+      recent: [b.id, ...bs.recent].slice(0, 12),
+    },
+  };
+  return refillBounties(next, now);
+}
+
+/** Swap one offer for another, once per real day. */
+export function swapBounty(state: GameState, index: number, now = Date.now()): GameState | null {
+  const bs = getBounties(state);
+  if (bs.swapDay === dateKey(now) || !bs.slots[index]) return null;
+  const old = bs.slots[index];
+  const taken = new Set(bs.slots.map((s) => s.id));
+  const b = drawBounty(state, taken, [old.id, ...bs.recent]);
+  if (!b) return null;
+  const slots = bs.slots.map((s, i) => (i === index ? newSlot(state, b, now) : s));
+  return { ...state, bounties: { ...bs, slots, swapDay: dateKey(now), recent: [old.id, ...bs.recent].slice(0, 12) } };
+}
+
+export function canSwapBounty(state: GameState, now = Date.now()): boolean {
+  return getBounties(state).swapDay !== dateKey(now);
+}
+
+/** Bounties ready to hand in (for badges and the next-step hint). */
+export function readyBountyCount(state: GameState): number {
+  return getBounties(state).slots.filter((s) => bountyProgress(state, s).ready).length;
+}
+
+export function bountyRealmName(b: BountyDraft): string {
+  return REALMS[b.minRealm]?.name ?? "";
+}

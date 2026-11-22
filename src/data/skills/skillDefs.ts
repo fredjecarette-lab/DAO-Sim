@@ -140,11 +140,12 @@ export const SKILL_DEFS: Record<IdleSkillId, SkillDef> = {
   },
   hunting: {
     id: "hunting",
-    name: "Beast Hunting",
+    // "Trapping", so it is not confused with World › Hunt (the combat hunting grounds). Playtest, Nov 2026.
+    name: "Beast Trapping",
     group: "gathering",
     glyph: "獵",
     tone: "vermilion",
-    verb: "Hunting",
+    verb: "Trapping",
     blurb: "Hides, cores, meat, feathers, horns and scales from spirit beasts.",
     buildingId: "martial_arena",
     minigame: "hunt",

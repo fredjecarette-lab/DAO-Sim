@@ -1,5 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { sceneText } from "./ui/SceneText";
+import { hasMetCompanion } from "../data/companions/costars";
+import { knownTastes } from "../game/giftKnowledge";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
@@ -74,7 +76,7 @@ interface FullscreenDialogueModalProps {
   onSelectDialogueOption: (
     companionId: string,
     option: DialogueOption,
-    episodeMeta?: { episodeId: string; isFinalBeat: boolean }
+    episodeMeta?: { episodeId: string; isFinalBeat: boolean; beatNarrative?: string }
   ) => Promise<void> | void;
   /** Free-typed AI message. Resolves true if accepted; false keeps the typed draft. */
   onSendFreeMessage: (
@@ -251,7 +253,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     if (heartsDelta > 0) {
       chips.push({
         key: "hearts",
-        label: `♥ Karma Tier ${courtingProfile.confidantRoman} (${courtingProfile.hearts}/10)`,
+        label: `♥ Affinity Rank ${courtingProfile.confidantRoman} (${courtingProfile.hearts}/10)`,
         cls: "border-[#e8b954] bg-[#6e1c2b]/95 text-[#fff3d1]",
       });
     }
@@ -392,7 +394,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     setEpisodeBeatStep((s) => s + 1);
     // Collapse response drawer after choosing so the player reads the companion's reaction first
     setIsResponseOpen(false);
-    void onSelectDialogueOption(companion.id, opt, { episodeId, isFinalBeat });
+    // The beat's scene goes into the history with the reply, so the log reads in order later.
+    void onSelectDialogueOption(companion.id, opt, { episodeId, isFinalBeat, beatNarrative: dynamicBeat.sceneNarrative });
   };
 
   const handleOfferGift = (key: TailoredGiftKey) => {
@@ -461,6 +464,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     }`;
   const choiceCount = chatMode === "scripted" && dynamicBeat.episodeConcluded ? 0 : dynamicBeat.options.length;
   const episodeDone = chatMode === "scripted" && dynamicBeat.episodeConcluded;
+  // A talk is waiting on the player: its current beat is shown as her latest bubble, at the bottom of
+  // the feed right above the replies (it used to sit above all the history, so a reach-out that
+  // arrived meanwhile looked like the line the player was answering).
+  const activePrompt = chatMode === "scripted" && !episodeDone && choiceCount > 0 && Boolean(dynamicBeat.sceneNarrative);
   const affName = companion.gender === "male" ? "Brotherhood" : "Affection";
 
   return createPortal(
@@ -638,7 +645,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           </div>
         </header>
 
-        {/* ===== Floating stat notifications (Affection, Trust, Awe, Karma Tier) ===== */}
+        {/* ===== Floating stat notifications (Affection, Trust, Awe, Affinity Rank) ===== */}
         {activeChatTab === "chat" && shownStatBatches.length > 0 && (
           <div
             className="pointer-events-none absolute inset-x-0 top-[124px] z-30 flex flex-col items-center gap-1.5 px-4"
@@ -690,7 +697,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     <p className="text-[11.5px] font-semibold text-jade">{companion.formalRank}</p>
                   )}
                   <div className="mt-1.5 text-[11.5px] font-bold text-ink-2">
-                    Karma Tier {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
+                    Affinity Rank {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
                   </div>
                   <div className="mt-1 flex items-center gap-1.5">
                     <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />
@@ -761,17 +768,19 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     {companion.petPeeves.join(" · ")}
                   </InfoRow>
                 )}
-                {companion.likes.length > 0 && (
+                {companion.likes.some((id) => hasMetCompanion(gameState, id)) && (
                   <InfoRow label="Inner Court friends" tone="text-gold">
                     {companion.likes
+                      .filter((id) => hasMetCompanion(gameState, id))
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}
                   </InfoRow>
                 )}
-                {companion.dislikes.length > 0 && (
+                {companion.dislikes.some((id) => hasMetCompanion(gameState, id)) && (
                   <InfoRow label="Rivals" tone="text-vermilion">
                     {companion.dislikes
+                      .filter((id) => hasMetCompanion(gameState, id))
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}
@@ -816,6 +825,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           >
             <div className="anim-chat-settle mt-auto space-y-3">
               {/* Current scene (tap to read it all) */}
+              {!activePrompt && (
               <button
                 type="button"
                 onClick={() => setSceneExpanded((v) => !v)}
@@ -841,9 +851,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   <Actions text={dynamicBeat.sceneNarrative} />
                 </span>
               </button>
+              )}
 
               {/* Chat bubbles */}
-              {displayMessages.length === 0 ? (
+              {displayMessages.length === 0 && activePrompt ? null : displayMessages.length === 0 ? (
                 <Bubble
                   speaker={companion.name}
                   tone="companion"
@@ -892,7 +903,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 ))}
                 {displayMessages.map((msg, idx) => {
                   if (idx < firstOpenIdx) return null;
-                  const isLastCompanion = idx === lastCompanionMsgIndex && !isSendingChat;
+                  const isLastCompanion = idx === lastCompanionMsgIndex && !isSendingChat && !activePrompt;
                   return (
                     <Bubble
                       key={msg.id}
@@ -923,6 +934,24 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   );
                 })}
                 </>
+              )}
+
+              {/* The talk's current beat, as her latest line (tap to open the replies) */}
+              {activePrompt && !isSendingChat && (
+                <Bubble
+                  key={`beat_${dynamicBeat.episodeId}_${dynamicBeat.beatNumber}`}
+                  speaker={`${companion.name} · ${dynamicBeat.sceneTitle}`}
+                  tone="companion"
+                  text={dynamicBeat.sceneNarrative}
+                  isLastCompanionBubble
+                  isResponseOpen={isResponseOpen}
+                  choiceCount={choiceCount}
+                  episodeConcluded={episodeDone}
+                  onToggleResponse={() => {
+                    setIsGiftDrawerOpen(false);
+                    setIsResponseOpen((v) => !v);
+                  }}
+                />
               )}
 
               {isSendingChat && (
@@ -1007,8 +1036,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 <div className="mt-1.5 grid grid-cols-4 gap-1.5">
                   {COMPANION_GIFT_CATALOG.map((item) => {
                     const count = getOwnedGiftCount(item.key);
-                    const isLoved = courtingProfile.lovedGifts.includes(item.key);
-                    const isLiked = !isLoved && courtingProfile.likedGifts.includes(item.key);
+                    const tastes = knownTastes(gameState, companion.id, courtingProfile);
+                    const isLoved = tastes.loved.includes(item.key);
+                    const isLiked = !isLoved && tastes.liked.includes(item.key);
                     return (
                       <GiftTile
                         key={item.key}

@@ -1,6 +1,6 @@
 // A gathering skill: locations (idle action + live minigame), tools, overseer.
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { REALMS, calculateEconomyRates } from "../../data/gameData";
@@ -14,9 +14,8 @@ import { SKILL_TUNING } from "../../data/skills/tuning";
 import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
-import { useNow } from "../JobProgressCard";
 import { DaoImg } from "../DaoImg";
-import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 
 export type GatherTab = "locations" | "tools" | "overseer";
@@ -73,9 +72,27 @@ const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
   );
 };
 
+/** A gathering spot is shown by what it yields (Cloudpeak Bamboo), with the place as a subtitle. */
+const nodeItemName = (node: GatheringNodeDef) => RESOURCES[node.primaryDrop.key]?.name ?? node.name;
+
+/** The hands-on minigame, named as the Sovereign would do it (was the game-ish "Play live"). */
+const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
+  mining: "Take up the pick",
+  logging: "Take up the axe",
+  foraging: "Search by hand",
+  fishing: "Cast a line yourself",
+  hunting: "Set the snares yourself",
+};
+
 export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill }) => {
-  const now = useNow(250);
   const def = SKILL_DEFS[skill];
+  // Re-sync the smooth progress bar with the game when the app comes back to the foreground.
+  const [syncKey, setSyncKey] = useState(0);
+  useEffect(() => {
+    const onVis = () => document.visibilityState === "visible" && setSyncKey((k) => k + 1);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
   const rates = useMemo(() => calculateEconomyRates(game), [game]);
   const nodes = nodesForSkill(skill);
   const level = skillLevel(game, skill);
@@ -88,10 +105,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const speedOf = (node: GatheringNodeDef) => gatherSpeedBreakdown(game, skill, node.id, rates.gatherSpeedMult, rates.lifeBonuses);
   const active = activeNode ? speedOf(activeNode) : null;
   const activeMs = activeNode && active ? Math.max(600, activeNode.durationMs / active.mult) : 0;
-  const progress =
-    activeNode && game.activeTask
-      ? Math.min(1, (game.activeTask.progressMs + Math.max(0, now - game.lastTickAt)) / activeMs)
-      : 0;
+  // Where the current action stands, read when the bar mounts (it then runs on its own).
+  const elapsedMs = activeNode && game.activeTask ? game.activeTask.progressMs + Math.max(0, Date.now() - game.lastTickAt) : 0;
 
   return (
     <div className="space-y-4">
@@ -100,27 +115,34 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <div className="flex items-center gap-3">
             <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
             <div className="min-w-0 flex-1">
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb} · idle</div>
-              <div className="truncate text-[15px] font-bold leading-tight text-ink">{activeNode.name}</div>
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
+              <div className="truncate text-[15px] font-bold leading-tight text-ink">{nodeItemName(activeNode)}</div>
+              <div className="truncate text-[11.5px] text-ink-3">at {activeNode.name}</div>
               <div className="text-[11.5px] tabular-nums text-ink-3">
                 {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
               </div>
             </div>
           </div>
-          <ProgressBar className="mt-2.5" value={progress} label={`${activeNode.name} progress`} />
+          <CycleBar
+            key={`${activeNode.id}_${Math.round(activeMs)}_${syncKey}`}
+            className="mt-2.5"
+            durationMs={activeMs}
+            elapsedMs={elapsedMs}
+            label={`${activeNode.name} progress`}
+          />
           <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
             Keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h).
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
-              Play live
+              {HANDS_ON_LABEL[skill] ?? "Work by hand"}
             </Button>
             <Button variant="ghost" onClick={actions.stopGather}>
               Stop
             </Button>
           </div>
           <p className="mt-1.5 text-center text-[11px] text-ink-3">
-            Live: a short minigame. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
+            A short minigame by your own hand. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
             {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
           </p>
         </Panel>
@@ -132,13 +154,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               ? otherActive === "hunt"
                 ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
                 : "You are gathering somewhere else. Starting here switches your one idle action."
-              : "Pick a location to start. You can run one gathering action at a time."}
+              : "Pick a material to gather. You can run one gathering action at a time."}
           </p>
         </Panel>
       )}
 
       <Panel>
-        <ScrollHeader title="Locations" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} />
+        <ScrollHeader title="Materials" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {nodes.map((node) => {
             const open = canUseNode(game, node);
@@ -152,11 +174,13 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{node.name}</span>
+                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
                     <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), `+${node.xp} XP`]} />
-                    <p className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">{node.desc}</p>
+                    <p className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">
+                      <span className="font-semibold text-ink-2">{node.name}</span> · {node.desc}
+                    </p>
                   </div>
                 </div>
                 <div className="mt-1.5">
@@ -189,7 +213,6 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     <InkIcon name="lock" size={12} />
                     Needs {def.name} Lv.{node.reqLevel}
                     {realmLocked ? ` and ${REALMS[node.reqRealm ?? 0]?.name}` : ""}
-                    {level < node.reqLevel ? ` (you: Lv.${level})` : ""}
                   </p>
                 )}
               </li>

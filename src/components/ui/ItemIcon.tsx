@@ -1,6 +1,6 @@
 import React from "react";
 import { artFor } from "../../data/artRegistry";
-import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
+import { FORGE_RECIPES, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import {
   getNewItemArt,
@@ -24,6 +24,24 @@ const LEGACY_CROPS = new Set<string>(["grass", "lotus", "orchid"]);
 
 export type ItemKind = "crop" | "seed" | "pill" | "resource" | "scroll" | "gear" | "dish" | "tool" | "pet";
 
+/**
+ * What kind of weapon a recipe makes, from its style and name, for shared drop-in art
+ * (src/art/gemini/gear/type/<type>.webp). Types: brush, fan, flyingsword, halberd, glaive, saber,
+ * sword. Null for anything that is not a weapon.
+ */
+export function weaponTypeOf(recipeId: string): string | null {
+  const r = FORGE_RECIPES.find((x) => x.id === recipeId);
+  if (!r || r.slot !== "weapon") return null;
+  const n = r.name.toLowerCase();
+  if (r.style === "spellcraft" || /brush/.test(n)) return "brush";
+  if (/\bfan\b/.test(n)) return "fan";
+  if (r.style === "flyingsword" || /flying sword/.test(n)) return "flyingsword";
+  if (/halberd|spear/.test(n)) return "halberd";
+  if (/glaive/.test(n)) return "glaive";
+  if (/saber|sabre|cleaver/.test(n)) return "saber";
+  return "sword";
+}
+
 /** Item art lookup: always goes through src/data/itemIllustrations.ts. */
 export function resolveItemArt(
   kind: ItemKind,
@@ -36,9 +54,12 @@ export function resolveItemArt(
     if (dedicatedSeed) return { src: dedicatedSeed, isDedicatedSeed: true };
   }
   // Drop-in art (src/art/gemini) wins over everything else.
+  // Gear: the piece's own art, then its weapon type (a talisman brush or a fan is not a sword:
+  // gear/type/<type>), then the slot.
+  const gearType = kind === "gear" && artKey ? weaponTypeOf(artKey) : null;
   const dropIn =
     kind === "gear"
-      ? (artKey && artFor("gear/recipe", artKey)) || artFor("gear/slot", key)
+      ? (artKey && artFor("gear/recipe", artKey)) || (gearType && artFor("gear/type", gearType)) || artFor("gear/slot", key)
       : artFor(`items/${kind === "seed" ? "crop" : kind}`, key);
   if (dropIn) return { src: dropIn };
   try {
@@ -161,7 +182,15 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       )}
       style={{
         ...(size ? { width: size, height: size } : null),
-        ...(edgeColor ? { borderColor: edgeColor, boxShadow: `inset 0 -3px 0 ${edgeColor}` } : null),
+        ...(edgeColor
+          ? {
+              borderColor: edgeColor,
+              // Hex edges (gear rarity) also glow softly, so rarity reads at a glance.
+              boxShadow: /^#[0-9a-f]{6}$/i.test(edgeColor)
+                ? `inset 0 -3px 0 ${edgeColor}, 0 0 0 1px ${edgeColor}55, 0 2px 8px -2px ${edgeColor}aa`
+                : `inset 0 -3px 0 ${edgeColor}`,
+            }
+          : null),
       }}
     >
       {art.src ? (

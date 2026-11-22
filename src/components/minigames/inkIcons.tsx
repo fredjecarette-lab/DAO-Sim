@@ -2,6 +2,7 @@
 // ingredient tiles. Everything animates with transform/opacity only, so it stays smooth on phones.
 
 import React from "react";
+import { artFor } from "../../data/artRegistry";
 import { ItemIcon } from "../ui";
 import type { CraftIngredient } from "./types";
 
@@ -63,6 +64,9 @@ export const IngredientIcon: React.FC<{ ing: CraftIngredient; size?: number }> =
 
 /** Garden plot drawings: a weed to pull, cracked dry soil, glowing spirit fruit, a tended sprout. */
 export const PlotArt: React.FC<{ need: "weed" | "dry" | "ripe" | "done" }> = ({ need }) => {
+  // Painted sprites (src/art/gemini/minigames/garden/<need>.webp) win over the drawn glyphs.
+  const painted = artFor("minigames/garden", need);
+  if (painted) return <img src={painted} alt="" aria-hidden="true" draggable={false} width={60} height={60} className="h-[60px] w-[60px] object-contain" />;
   if (need === "weed")
     return (
       <svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true">

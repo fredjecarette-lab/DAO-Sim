@@ -42,6 +42,33 @@ for (const f of fs.readdirSync(dir)) {
   renamed.push([f, path.basename(out)]);
 }
 
+// 1b. Drop-in art (src/art/gemini): PNG/JPG from an illustrator's zip → WebP with the same name.
+//     The registry finds art by name, so no reference changes. Maps keep their exact frame
+//     (1000 px wide), because the game's overlays are placed in those units.
+// Maps and walk layers are placed in exact units (maps 1000 wide; walk layers at 2× their tile),
+// so they keep their size.
+const isMap = (p) => /[\\/]art[\\/]gemini[\\/](maps|walk)[\\/]/.test(p);
+const encodeMap = (src) =>
+  /[\\/]walk[\\/]/.test(src)
+    ? sharp(src).webp({ quality: 78 }).toBuffer()
+    : sharp(src).resize({ width: 1000 }).webp({ quality: 78 }).toBuffer();
+const geminiRaw = [];
+const walkRaw = (d) => {
+  if (!fs.existsSync(d)) return;
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walkRaw(p);
+    else if (/\.(png|jpe?g)$/i.test(e.name)) geminiRaw.push(p);
+  }
+};
+walkRaw(path.join(root, "src/art/gemini"));
+for (const src of geminiRaw) {
+  const out = src.replace(/\.(png|jpe?g)$/i, ".webp");
+  fs.writeFileSync(out, await (isMap(src) ? encodeMap(src) : encode(src)));
+  fs.rmSync(src);
+  console.log(`drop-in art: ${path.relative(root, src)} → ${path.basename(out)}`);
+}
+
 // 2. Oversized WebP → re-encoded in place (same name, so nothing to update).
 let recompressed = 0;
 const webps = [];
@@ -55,6 +82,7 @@ const walkImages = (d) => {
 walkImages(dir);
 walkImages(path.join(root, "src/art"));
 for (const p of webps) {
+  if (isMap(p)) continue; // maps keep their 1000-unit frame (encoded in step 1b)
   const { width = 0, height = 0 } = await sharp(p).metadata();
   const bytes = fs.statSync(p).size;
   if (Math.max(width, height) <= MAX_PX && bytes <= width * height * BYTES_PER_PIXEL) continue;

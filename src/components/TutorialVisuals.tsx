@@ -105,7 +105,7 @@ export const TutorialDiagram: React.FC<{ visualKey: TutorialVisualKey }> = ({ vi
           <text x="180" y="19" textAnchor="middle" fontSize="9" fill="#1b7a58" fontWeight="700">+</text>
           <circle cx="180" cy="39" r="8" fill="#efe9f7" stroke="#593b8b" strokeWidth="1.5" />
           <circle cx="236" cy="27" r="10" fill="#f6f3ec" stroke="#a46a10" strokeWidth="2" />
-          <text x="236" y="48" textAnchor="middle" fontSize="7" fill="#7c4d08" fontWeight="600">Permanent Buff</text>
+          <text x="236" y="48" textAnchor="middle" fontSize="7" fill="#7c4d08" fontWeight="600">Innate Boon</text>
         </svg>
       );
 
@@ -126,7 +126,7 @@ export const TutorialDiagram: React.FC<{ visualKey: TutorialVisualKey }> = ({ vi
           <text x="150" y="50" textAnchor="middle" fontSize="7" fill="#145c42" fontWeight="700">Sect Hall</text>
 
           <rect x="192" y="13" width="76" height="28" rx="6" fill="#e4f2eb" stroke="#9ecdb9" strokeWidth="1.3" />
-          <text x="230" y="25" textAnchor="middle" fontSize="7.5" fill="#145c42" fontWeight="700">Passive Buffs</text>
+          <text x="230" y="25" textAnchor="middle" fontSize="7.5" fill="#145c42" fontWeight="700">Lasting Boons</text>
           <text x="230" y="36" textAnchor="middle" fontSize="7" fill="#145c42">Builds Offline</text>
         </svg>
       );

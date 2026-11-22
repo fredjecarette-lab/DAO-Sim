@@ -2541,39 +2541,39 @@ export function getCompanionCourtingProfile(
   const activePerks = [
     {
       rank: 2,
-      label: "Karma Tier II · Spirit Tea Resonance (+15% Gift Bond)",
+      label: "Affinity Rank II · Spirit Tea Resonance (+15% Gift Bond)",
       unlocked: confidantRank >= 2,
     },
     {
       rank: 3,
       label:
         companion.gender === "male"
-          ? "Karma Tier III · Courtyard Comradeship (Req Quest Ch. I)"
-          : "Karma Tier III · Romantic Flirting & Hand-Holding (Req Quest Ch. I)",
+          ? "Affinity Rank III · Courtyard Comradeship (Req Quest Ch. I)"
+          : "Affinity Rank III · Romantic Flirting & Hand-Holding (Req Quest Ch. I)",
       unlocked: flirtUnlocked,
     },
     {
       rank: 5,
       label:
         companion.gender === "male"
-          ? "Karma Tier V · Moonlit Blade Spar (Req Quest Ch. II)"
-          : "Karma Tier V · Earned First Kiss (Req 5♥ & Quest Ch. II)",
+          ? "Affinity Rank V · Moonlit Blade Spar (Req Quest Ch. II)"
+          : "Affinity Rank V · Earned First Kiss (Req 5♥ & Quest Ch. II)",
       unlocked: companion.gender === "male" ? hearts >= 5 && questStage >= 2 : kissUnlocked,
     },
     {
       rank: 7,
       label:
         companion.gender === "male"
-          ? "Karma Tier VII · Blood-Wine Vanguard Pact (Req Quest Ch. III)"
-          : "Karma Tier VII · Crimson Bedchamber Trysts (Req 7♥ & Quest Ch. III)",
+          ? "Affinity Rank VII · Blood-Wine Vanguard Pact (Req Quest Ch. III)"
+          : "Affinity Rank VII · Crimson Bedchamber Trysts (Req 7♥ & Quest Ch. III)",
       unlocked: companion.gender === "male" ? hearts >= 7 && questStage >= 3 : trystUnlocked,
     },
     {
       rank: 8,
       label:
         companion.gender === "male"
-          ? "Karma Tier VIII · Sworn Brother / Marshal Crown (Req Quest Ch. IV)"
-          : "Karma Tier VIII · Concubine / Dao Partner Crown (Req 8♥ & Quest Ch. IV)",
+          ? "Affinity Rank VIII · Sworn Brother / Marshal Crown (Req Quest Ch. IV)"
+          : "Affinity Rank VIII · Concubine / Dao Partner Crown (Req 8♥ & Quest Ch. IV)",
       unlocked: elevationUnlocked,
     },
   ];
@@ -2724,7 +2724,13 @@ export function getDynamicConversationBeat(
   beatStep: number
 ): DynamicConversationBeat {
   const profile = getCompanionCourtingProfile(companion, state);
-  const nextGoalHint = `${profile.intimacyGateReason} · Loved Gifts: ${profile.lovedGiftNames.join(", ")}`;
+  // Only loved gifts the player has discovered by giving are named (giftKnowledge.ts).
+  const knownLoved = profile.lovedGifts
+    .filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
+    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+  const nextGoalHint = knownLoved.length
+    ? `${profile.intimacyGateReason} · Loved Gifts: ${knownLoved.join(", ")}`
+    : profile.intimacyGateReason;
   const progress = state.companionStoryProgress?.[companion.id];
   const completedSet = new Set(progress?.completedEpisodes ?? []);
 
@@ -2769,7 +2775,7 @@ export function getDynamicConversationBeat(
     : null;
 
   if (!activeEpisode) {
-    const next = (COMPANION_TALKS[companion.id] ?? []).find((t) => !completedSet.has(t.id));
+    const next = nextTalkToShow(COMPANION_TALKS[companion.id] ?? [], companion, state, completedSet);
     const when = next ? talkLockHint(next, companion, state, completedSet) : null;
     return restBeat(
       companion,
@@ -2919,19 +2925,53 @@ function momentEpisode(companion: Companion, m: CompanionMoment): StoryEpisodeDe
   };
 }
 
-/** Why a talk is still locked, in plain words (shared with the Journey panel). */
+/** Talks that only open after a rebirth (echo talks). They are listed first, so "what's next" must skip
+ *  them in a first life, or every companion seemed to wait for Samsara (playtest, Nov 2026). */
+export function isPastLifeTalk(t: CompanionTalk): boolean {
+  return Boolean(t.unlock.pastLife || t.unlock.pastFlag);
+}
+
+/** The talk to point at as "next": the first open one, else the first unheard one that this life can reach. */
+export function nextTalkToShow(
+  talks: CompanionTalk[],
+  c: Companion,
+  state: GameState,
+  done: Set<string>
+): CompanionTalk | undefined {
+  const reborn = (state.pastLives?.length ?? 0) > 0;
+  return (
+    talks.find((t) => !done.has(t.id) && isTalkUnlocked(t, c, state, done)) ??
+    talks.find((t) => !done.has(t.id) && (reborn || !isPastLifeTalk(t))) ??
+    talks.find((t) => !done.has(t.id))
+  );
+}
+
+/** Why a talk is still locked, in plain words (shared with the Journey panel). Only conditions that are
+ *  really unmet are named. */
 export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): string {
   const u = t.unlock;
+  if (c.strained) return "once you have made amends";
   if (u.recruited !== false && !c.recruited) return "after they join your sect";
   if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return `when the story reaches Chapter ${u.minChapter}`;
   if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
-  if (u.minQuestStage) return `after step ${u.minQuestStage} of their personal quest`;
-  if (u.minMilestones) return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
-  if (u.restHours) return "after a little time has passed";
-  if (u.pastLife || u.pastFlag) return "only in a life after Samsara";
-  return "soon";
+  if (u.minQuestStage && (state.companionQuests?.[c.id] ?? 0) < u.minQuestStage)
+    return `after step ${u.minQuestStage} of their personal quest`;
+  if (u.minMilestones && milestonesDone(c, state) < u.minMilestones)
+    return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
+  if (u.restHours) {
+    const last = state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0;
+    const left = last + u.restHours * 3_600_000 - Date.now();
+    if (last && left > 0) return `in about ${Math.ceil(left / 3_600_000)}h`;
+  }
+  if (u.pastLife && !pastLifeBond(c.id, state, u.pastLife)) return "only in a life after Samsara";
+  if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag))
+    return "only in a life after Samsara";
+  if (talkWaitsForCostar(t, c, state)) return "once someone she mentions has joined your sect";
+  if (u.flag || u.notFlag) return "depends on a choice you made";
+  if (u.alignment) return "only on a certain path (Righteous / Demonic)";
+  return "tomorrow (one new conversation a day)";
 }
 
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */

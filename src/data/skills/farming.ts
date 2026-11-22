@@ -9,85 +9,91 @@ import { autoCraftXp } from "./recipes";
 import { levelForXp } from "./xp";
 
 const MIN = 60000;
+const HOUR = 60 * MIN;
+// Grow times (playtest, Nov 2026): crops were seconds to minutes, so the garden never asked the
+// player to come back. They now run from 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus), so
+// late crops stay overnight crops even after every speed-up (Gemini design review C1): a garden
+// is something you plant before you leave. Crops from Ash-Ember Pepper on yield more (garden.ts). Harvests give more herbs per plot to match
+// (CROP_GRADES in ../garden.ts), and harvest XP follows the grow time, so XP per hour is unchanged.
 
 export const CROP_DEFS: Record<CropKey, CropDef> = {
   grass: {
-    name: "Spirit Grass", tier: 0, reqLevel: 1, time: 45000, cost: 5, glyph: "草", color: "#4ad19e",
+    name: "Spirit Grass", tier: 0, reqLevel: 1, time: 10 * MIN, cost: 5, glyph: "草", color: "#4ad19e",
     desc: "Hardy Qi-bearing grass, the base of nearly every pill.",
     affinity: "Neutral", uses: "Pills, porridge, gifts",
   },
   lotus: {
-    name: "Jade Lotus", tier: 0, reqLevel: 1, time: 90000, cost: 14, glyph: "蓮", color: "#5edbb1",
+    name: "Jade Lotus", tier: 0, reqLevel: 1, time: 18 * MIN, cost: 14, glyph: "蓮", color: "#5edbb1",
     desc: "A pure jade-white lotus for breakthrough elixirs. Each harvested plot: +2 Immortal.",
     affinity: "Immortal", uses: "Breakthrough elixirs, incense, broths, gifts",
   },
   orchid: {
-    name: "Blood Orchid", tier: 0, reqLevel: 1, time: 120000, cost: 16, glyph: "蘭", color: "#cf364b",
+    name: "Blood Orchid", tier: 0, reqLevel: 1, time: 25 * MIN, cost: 16, glyph: "蘭", color: "#cf364b",
     desc: "A crimson bloom for demonic pills and lotus incense. Each harvested plot: +2 Demon.",
     affinity: "Heavenly Demon", uses: "Demonic pills, incense, fury pills, gifts",
   },
   ginseng: {
-    name: "Golden Dragon Ginseng", tier: 1, reqLevel: 7, time: 3 * MIN, cost: 24, glyph: "蔘", color: "#d1a23f",
+    name: "Golden Dragon Ginseng", tier: 1, reqLevel: 7, time: 40 * MIN, cost: 24, glyph: "蔘", color: "#d1a23f",
     desc: "A gold-skinned root coiled like a sleeping dragon. Vanguards chew it raw before a fight.",
     affinity: "Neutral", uses: "Vigour pills, broths, a gift for warriors",
   },
   dewflower: {
-    name: "Moonlight Dewflower", tier: 2, reqLevel: 14, time: 5 * MIN, cost: 36, glyph: "曇", color: "#c9d6f0",
+    name: "Moonlight Dewflower", tier: 2, reqLevel: 14, time: 1 * HOUR, cost: 36, glyph: "曇", color: "#c9d6f0",
     desc: "Opens only under the moon and closes at dawn around a single drop of night dew.",
     affinity: "Neutral", uses: "Mist cakes, teas, a gift for gentle hearts",
   },
   flameberry: {
-    name: "Phoenix Flameberry", tier: 3, reqLevel: 21, time: 8 * MIN, cost: 55, glyph: "莓", color: "#d8442c",
+    name: "Phoenix Flameberry", tier: 3, reqLevel: 21, time: 90 * MIN, cost: 55, glyph: "莓", color: "#d8442c",
     desc: "A crimson berry that bursts hot on the tongue. Proud beauties pretend not to want one.",
     affinity: "Neutral", uses: "Fury pills, glazed ribs, a gift for fiery hearts",
   },
   goldmillet: {
-    name: "Golden Spirit Millet", tier: 4, reqLevel: 28, time: 11 * MIN, cost: 80, glyph: "粟", color: "#d9b24a",
+    name: "Golden Spirit Millet", tier: 4, reqLevel: 28, time: 2 * HOUR, cost: 80, glyph: "粟", color: "#d9b24a",
     desc: "Heavy golden grain that has fed sects through sieges. Every grain holds a spark of Qi.",
     affinity: "Neutral", uses: "Congee, millet cakes, hunters' rations",
   },
   frostplum: {
-    name: "Frostveil Ice Plum", tier: 5, reqLevel: 35, time: 15 * MIN, cost: 110, glyph: "梅", color: "#a9c8de",
+    name: "Frostveil Ice Plum", tier: 5, reqLevel: 35, time: 150 * MIN, cost: 110, glyph: "梅", color: "#a9c8de",
     desc: "Plums that ripen under snow, sour and cold enough to steady a shaking sword hand.",
     affinity: "Neutral", uses: "Bastion pills, steppe stew",
   },
   ashpepper: {
-    name: "Ash-Ember Pepper", tier: 6, reqLevel: 42, time: 20 * MIN, cost: 150, glyph: "椒", color: "#b5432a",
+    name: "Ash-Ember Pepper", tier: 6, reqLevel: 42, time: 3 * HOUR, cost: 150, glyph: "椒", color: "#b5432a",
     desc: "A pepper grown in battlefield ash. One bite and the blood runs hot for an hour.",
     affinity: "Neutral", uses: "Treasure-hound pills, jerky, hotpot",
   },
   wyrmfruit: {
-    name: "Wyrm-Scale Dragonfruit", tier: 7, reqLevel: 49, time: 25 * MIN, cost: 200, glyph: "鱗", color: "#c2305a",
+    name: "Wyrm-Scale Dragonfruit", tier: 7, reqLevel: 49, time: 4 * HOUR, cost: 200, glyph: "鱗", color: "#c2305a",
     desc: "Scaled like a wyrm and sweet as a summer night. It thrives in heat that kills lesser vines.",
     affinity: "Neutral", uses: "Ember-heart roast, war pills",
   },
   nightlotus: {
-    name: "Velvet Night Lotus", tier: 8, reqLevel: 56, time: 30 * MIN, cost: 260, glyph: "夜", color: "#6a3a82",
+    name: "Velvet Night Lotus", tier: 8, reqLevel: 56, time: 5 * HOUR, cost: 260, glyph: "夜", color: "#6a3a82",
     desc: "A black lotus of the Velvet Abyss that opens only in the dark. Its scent loosens tongues and sashes.",
     affinity: "Heavenly Demon", uses: "Dream pills, lantern congee",
   },
   thundershoot: {
-    name: "Thunder-Shoot Bamboo", tier: 9, reqLevel: 63, time: 38 * MIN, cost: 340, glyph: "筍", color: "#6e8a3c",
+    name: "Thunder-Shoot Bamboo", tier: 9, reqLevel: 63, time: 6 * HOUR, cost: 340, glyph: "筍", color: "#6e8a3c",
     desc: "Bamboo shoots that spring up after storms, still crackling with stray lightning.",
     affinity: "Neutral", uses: "War pills, bamboo rice, haunch roast",
   },
   cloudrice: {
-    name: "Cloud-Sea Jade Rice", tier: 10, reqLevel: 70, time: 45 * MIN, cost: 440, glyph: "米", color: "#dfe8dc",
+    name: "Cloud-Sea Jade Rice", tier: 10, reqLevel: 70, time: 450 * MIN, cost: 440, glyph: "米", color: "#dfe8dc",
     desc: "Rice grown in paddies of cloud. Each grain is translucent as jade and light as breath.",
     affinity: "Neutral", uses: "Banquets, gathering pills, immortal tarts",
   },
   chrysanthemum: {
-    name: "Starfall Chrysanthemum", tier: 11, reqLevel: 77, time: 55 * MIN, cost: 560, glyph: "菊", color: "#d8c46a",
+    name: "Starfall Chrysanthemum", tier: 11, reqLevel: 77, time: 9 * HOUR, cost: 560, glyph: "菊", color: "#d8c46a",
     desc: "Silver-gold blooms from the Starfall Court's gardens. Their tea washes poison from the meridians.",
     affinity: "Immortal", uses: "Purification pills, star-carp wine, skewers",
   },
   pantao: {
-    name: "Peach of Immortality", tier: 12, reqLevel: 84, time: 70 * MIN, cost: 720, glyph: "蟠", color: "#f0a0a0",
+    name: "Peach of Immortality", tier: 12, reqLevel: 84, time: 12 * HOUR, cost: 720, glyph: "蟠", color: "#f0a0a0",
     desc: "A cutting from the Queen Mother's orchard. Here it fruits once a season, not once in three thousand years.",
     affinity: "Immortal", uses: "Longevity pills, Kun soup, immortal tarts",
   },
   chaoslotus: {
-    name: "Chaos Green Lotus", tier: 13, reqLevel: 91, time: 90 * MIN, cost: 950, glyph: "青", color: "#2f8a72",
+    name: "Chaos Green Lotus", tier: 13, reqLevel: 91, time: 16 * HOUR, cost: 950, glyph: "青", color: "#2f8a72",
     desc: "The lotus that bloomed before heaven and earth parted. Its seed pod holds a world not yet written.",
     affinity: "Neutral", uses: "Primordial pills, the last banquet",
   },

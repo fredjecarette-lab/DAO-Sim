@@ -47,7 +47,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const status = c.strained
     ? "Strained — make amends"
     : unread
-    ? "Reached out to you"
+    ? "New messages to read"
     : talk && !talkedToday
     ? `New conversation: ${talk.title}`
     : milestoneReady
@@ -115,7 +115,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
           </Button>
         ) : arrived && hasQuest ? (
           <Button variant="primary" size="sm" onClick={onOpen}>
-            Recruit
+            Greet
           </Button>
         ) : (
           <div className="flex min-h-[44px] items-center justify-center rounded-md bg-paper-4 px-2 text-center text-[12px] font-medium leading-tight text-ink-3">

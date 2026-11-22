@@ -1,4 +1,3 @@
-import { hasMetCompanion } from "../data/loreArchive";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import {
@@ -27,6 +26,8 @@ import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
 import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
 import { CompanionCard } from "./companions/CompanionCard";
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
+import { GateMeetingModal } from "./companions/GateMeetingModal";
+import { getArrivalScene } from "../data/guidedDialogue";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
 import { PulseTab, type CourtPair } from "./companions/PulseTab";
 import { isMilestoneMet } from "./companions/shared";
@@ -86,6 +87,9 @@ interface CompanionsViewProps {
   /** Pin / unpin a companion in your Inner Circle. */
   onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
+  /** Open the companion page on this tab (set by links such as a commission), then cleared. */
+  requestedPageTab?: CompanionPageTab | null;
+  onRequestedPageTabUsed?: () => void;
 }
 
 const SUB_TABS: CompSubTab[] = ["roster", "pavilion", "pulse"];
@@ -139,11 +143,16 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onToggleFavoriteCompanion,
   onToggleInnerCircle,
   onGiftItem,
+  requestedPageTab,
+  onRequestedPageTabUsed,
 }) => {
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
   const setOpenId = onOpenCompanion ?? setInternalOpenId;
   const [pageTab, setPageTab] = useState<CompanionPageTab>("stats");
+  // The gate visitor being met in the gate pop-up (closes once the oath is sealed).
+  const [greetId, setGreetId] = useState<string | null>(null);
+  const greetCompanion = greetId ? companions.find((c) => c.id === greetId && !c.recruited) ?? null : null;
   const [internalSubTab, setInternalSubTab] = useState<CompSubTab>("roster");
   const subTab = controlledSubTab ?? internalSubTab;
   const setSubTab = onChangeSubTab ?? setInternalSubTab;
@@ -216,6 +225,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const prevOpenIdRef = useRef(openId);
   const prevSubTabRef = useRef(subTab);
   const prevPageTabRef = useRef(pageTab);
+  const pageOpenedRef = useRef<string | null>(null);
 
   // Each time a companion page opens, start on the most useful tab and reset scroll to page top.
   useEffect(() => {
@@ -223,9 +233,16 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const c = compMap.get(openId);
     if (!c) return;
     const talkable = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
-    setPageTab(talkable ? "stats" : "quests");
+    // A link can ask for a tab (a commission opens her Quests tab); otherwise a new page starts on the default.
+    if (requestedPageTab) {
+      setPageTab(requestedPageTab);
+      onRequestedPageTabUsed?.();
+    } else if (pageOpenedRef.current !== openId) {
+      setPageTab(talkable ? "stats" : "quests");
+    }
+    pageOpenedRef.current = openId;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openId]);
+  }, [openId, requestedPageTab]);
 
   useLayoutEffect(() => {
     const openChanged = prevOpenIdRef.current !== openId;
@@ -255,16 +272,14 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   }, [pageTab]);
 
   // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web).
-  // Only between people you know (joined, met, or a sovereign whose court is open): no spoilers
-  // about companions who haven't arrived yet.
-  const known = (c: Companion) =>
-    hasMetCompanion(gameState, c) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
   const seenPairs = new Set<string>();
   const interRomancePairs: CourtPair[] = [];
+  // Only women the player has in the court (or an open domain) are listed: the web fills in as they arrive.
+  const inCourt = (c: Companion) => c.recruited || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
   for (const c of companions) {
-    if (c.gender !== "female" || !c.interRomance || !known(c)) continue;
+    if (c.gender !== "female" || !c.interRomance || !inCourt(c)) continue;
     const partner = compMap.get(c.interRomance.partnerId);
-    if (!partner || partner.gender !== "female" || !known(partner)) continue;
+    if (!partner || partner.gender !== "female" || !inCourt(partner)) continue;
     const key = [c.id, partner.id].sort().join("_");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);
@@ -438,12 +453,32 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 arrived={info.arrived}
                 hasQuest={info.hasQuest}
                 onTalk={() => onOpenChat(c.id)}
-                onOpen={() => setOpenId(c.id)}
+                onOpen={() =>
+                  // A visitor still at the gate is met in the gate pop-up, not on a profile page.
+                  // (The tutorial keeps the profile page, where its spotlight can point at the steps.)
+                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest && gameState.tutorial?.status !== "active"
+                    ? setGreetId(c.id)
+                    : setOpenId(c.id)
+                }
               />
             );
           })}
         </Stagger>
       )}
+
+      <GateMeetingModal
+        companion={greetCompanion}
+        arrivalScene={greetCompanion ? getArrivalScene(greetCompanion, gameState) : undefined}
+        playerName={gameState.protagonist.name}
+        stepIndex={greetCompanion ? gameState.recruitProgress[greetCompanion.id] ?? 0 : 0}
+        realmStatus={realmStatus}
+        stones={stones}
+        herbs={herbs}
+        playerPower={playerPower}
+        qiPillCount={qiPillCount}
+        onAdvance={onAdvanceRecruitQuest}
+        onClose={() => setGreetId(null)}
+      />
 
       <Sheet
         open={showFilters}

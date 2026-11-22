@@ -20,7 +20,17 @@ import '@fontsource/spectral/500-italic.css';
 import '@fontsource/yuji-syuku/400.css';
 import '@fontsource/ma-shan-zheng/400.css';
 import './index.css';
+// Dark theme (Settings > Theme): token flips + generated remaps of hard-coded colours.
+import './theme-dark.css';
+import './theme-dark.generated.css';
 import {IS_APP_BUILD} from './utils/platform';
+import {applyTextScale} from './utils/textScale';
+import {applyTheme, watchSystemTheme} from './utils/theme';
+
+// The player's reading size (Settings > Text size) applies before the first paint.
+applyTextScale();
+applyTheme();
+watchSystemTheme();
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.
 createRoot(document.getElementById('root')!).render(

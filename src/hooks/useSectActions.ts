@@ -1,6 +1,7 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
+import { rememberGift } from "../game/giftKnowledge";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
 import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
@@ -113,6 +114,8 @@ export function useSectActions(
           watered: true,
           care: Math.max(0, Math.min(1, result.quality)),
           bonusYield: undefined,
+          // A won tend raises the harvest one grade (Gemini C1: tending must be worth playing).
+          ...(result.success ? { handTended: true } : {}),
           endTime: result.success
             ? now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed)
             : p.endTime,
@@ -338,7 +341,7 @@ export function useSectActions(
       });
 
       return {
-        ...prev,
+        ...rememberGift(prev, companionId, "qiPill"),
         pills: { ...prev.pills, qiPill: prev.pills.qiPill - 1 },
         companionGiftQuota: {
           ...(prev.companionGiftQuota ?? {}),

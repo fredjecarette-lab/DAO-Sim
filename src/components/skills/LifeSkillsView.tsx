@@ -37,6 +37,8 @@ export interface LifeSkillsViewProps {
   onManageGear: () => void;
   /** Combat skills: open World › Hunt. */
   onGoHunt?: () => void;
+  /** Label of the back button on a skill screen (inside a Sect building it returns to the hall). */
+  backLabel?: string;
 }
 
 export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
@@ -176,7 +178,7 @@ type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestone
 function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
   if (isGatheringSkill(skill))
     return [
-      { id: "locations", label: "Locations" },
+      { id: "locations", label: "Materials" },
       { id: "tools", label: "Tools" },
       { id: "overseer", label: "Overseer" },
       { id: "milestones", label: "Milestones" },
@@ -260,7 +262,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
             className="-ml-1 text-ink-2"
             data-tutorial="life-back"
           >
-            All skills
+            {props.backLabel ?? "All skills"}
           </Button>
         </div>
       )}

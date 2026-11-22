@@ -97,11 +97,20 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           item ? "border-[1.5px] bg-paper-4" : "border-[1.5px] border-dashed border-ink-2/35 bg-paper-4/70",
           active && "ring-2 ring-vermilion ring-offset-1 ring-offset-paper-2"
         )}
-        style={item ? { borderColor: rarityColor(item), boxShadow: `inset 0 -3px 0 ${rarityColor(item)}` } : undefined}
+        style={
+          item
+            ? {
+                borderColor: rarityColor(item),
+                // Rarity reads at a glance: a wash of its colour behind the piece, and the edge.
+                background: `radial-gradient(circle at 50% 42%, ${rarityColor(item)}55, transparent 72%), var(--paper-4)`,
+                boxShadow: `inset 0 -3px 0 ${rarityColor(item)}`,
+              }
+            : undefined
+        }
       >
         {item ? (
           <>
-            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} className="h-[50px] w-full rounded-none border-0" />
+            <ItemIcon kind="gear" itemKey={slot} artKey={item.recipeId} glyph={SLOT_GLYPH[slot]} size={54} className="rounded-md border-0" />
             {item.temperLevel > 0 && (
               <span className="absolute right-1 top-1 rounded bg-ink/75 px-1 text-[10px] font-bold tabular-nums text-paper-2">
                 +{item.temperLevel}

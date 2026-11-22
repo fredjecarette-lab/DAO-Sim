@@ -132,7 +132,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
             <span className="font-semibold text-ink-2">
               Queue {queued.length + 1}/{capacity}
             </span>
-            <span className="text-ink-3">{queued.length + 1 < capacity ? "Add more below" : "Queue full"}</span>
+            <span className="text-ink-3">{queued.length + 1 < capacity ? "Line up another below" : "Hands full"}</span>
           </div>
           {queued.length > 0 && (
             <ul className="mt-1 divide-y divide-[color:var(--hairline)]">

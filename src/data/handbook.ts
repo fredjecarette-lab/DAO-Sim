@@ -341,7 +341,7 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Character › Life is the overview of your **17 skills**, levelled 1–99. Shortcuts elsewhere (a hall's skill list, the Cultivate screen, level-up notes) open a skill's page right where you are, as a sheet: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Hunting, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
+          "Character › Life is the overview of your **17 skills**, levelled 1–99. A hall's own skills open right inside the hall, and shortcuts elsewhere (the Cultivate screen, level-up notes) open a skill's page where you are: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Trapping, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
         ],
       },
       {
@@ -379,7 +379,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Farming and the Inner Arts",
         items: [
-          "**Farming** (Sect › Garden): 9 plots. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** harvests and replants for you.",
+          "**Farming** (Sect › Garden): 4 plots in the ruins, one more per Herb Terrace level (9 at Lv 5). Crops take 10 minutes (Spirit Grass) to 16 hours (Chaos Lotus); a won tending minigame raises the harvest one grade. Watering speeds growth; better care and soil give higher grades (more herbs, seeds back). A companion **Garden Steward** harvests and replants for you.",
           "**Meditation** grows by itself at your spot, adds idle Qi and opens new spots.",
           "**Dao Rites**: offer items at the shrine for Devotion, which keeps **blessings** burning (more Qi, gathering, Power, breakthrough chance…). If Devotion runs dry, every blessing stops.",
         ],

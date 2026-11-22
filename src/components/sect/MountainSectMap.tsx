@@ -9,6 +9,8 @@ import { BuildingVectorIcon } from "../InteractiveSectMap";
 import { InkIcon, cx } from "../ui";
 import { MountainCalligraphy, MountainPainting, MAP_H, MAP_W, PAINT_THEMES } from "./mountainPainting";
 import { BakedSvg } from "../ui/bakedSvg";
+import { artFor } from "../../data/artRegistry";
+import { MapAmbience } from "../ui/MapAmbience";
 
 interface MountainSectMapProps {
   sectStyle: SectStyleId;
@@ -221,6 +223,25 @@ const StardustHalo: React.FC = () => {
   );
 };
 
+/**
+ * The map redraws only when something on it changes. The game ticks every second and the parent
+ * builds a new upgradeReady object and new callbacks each time, which made the memo useless and the
+ * map re-render every tick (playtest: the sect map felt slow and glitchy). Callbacks only open a
+ * hall or the style sheet, so their identity is ignored.
+ */
+function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean {
+  if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
+  if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
+  const strollKey = (cs: MountainSectMapProps["companions"]) =>
+    cs.filter((c) => c.recruited && !c.staysInDomain).map((c) => `${c.id}:${c.portraitUrl}`).join("|");
+  if (a.companions !== b.companions && strollKey(a.companions) !== strollKey(b.companions)) return false;
+  const ra = a.upgradeReady ?? {};
+  const rb = b.upgradeReady ?? {};
+  const keys = new Set([...Object.keys(ra), ...Object.keys(rb)]);
+  for (const k of keys) if (Boolean((ra as Record<string, unknown>)[k]) !== Boolean((rb as Record<string, unknown>)[k])) return false;
+  return true;
+}
+
 export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   sectStyle,
   buildings,
@@ -232,6 +253,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   onOpenStyle,
 }) => {
   const theme = PAINT_THEMES[sectStyle] ?? PAINT_THEMES.inkwash;
+  const paintedSect = artFor("maps", `sect_${sectStyle}`) ?? artFor("maps", "sect");
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const strolling = companions.filter((c) => c.recruited && !c.staysInDomain).slice(0, STROLL_SPOTS.length);
 
@@ -249,11 +271,19 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
         style={{ background: theme.paper }}
       >
         {/* The ink-wash painting is baked to an image once (its brush filters never run per frame). */}
-        <BakedSvg
-          cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}
-          render={() => <MountainPainting theme={theme} uid="msm" buildings={buildings} />}
-          className="pointer-events-none block h-auto w-full"
-        />
+        {/* A painted mountain dropped in at src/art/gemini/maps/sect_<style>.webp or sect.webp (same
+            1000 × 1560 frame, see docs/art-guides/) replaces the generated one; halls stay on top. */}
+        {paintedSect ? (
+          <img src={paintedSect} alt="" aria-hidden="true" draggable={false} decoding="async" className="pointer-events-none block h-auto w-full" />
+        ) : (
+          <BakedSvg
+            cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}
+            render={() => <MountainPainting theme={theme} uid="msm" buildings={buildings} />}
+            className="pointer-events-none block h-auto w-full"
+          />
+        )}
+        {/* Drifting clouds, stardust and rising motes over the painting (under the halls). */}
+        <MapAmbience variant="sect" />
         <MountainCalligraphy theme={theme} />
         <ValleyMist paper={theme.paperHi} />
 
@@ -346,7 +376,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     src={art.imageUrl}
                     alt=""
                     draggable={false}
-                    loading="lazy"
+                    loading="eager"
                     className="h-full w-full object-cover"
                     style={{ objectPosition: art.objectPosition ?? "center", filter: imgFilter }}
                     fallback={
@@ -475,6 +505,6 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
       </div>
     </div>
   );
-});
+}, sameSectMap);
 
 export default MountainSectMap;

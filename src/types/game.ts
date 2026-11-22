@@ -190,6 +190,8 @@ export interface PlotState {
   care?: number;
   /** Soil upgrade level of this plot (0-3). Raises crop quality. */
   level?: number;
+  /** Tended by hand with a won minigame: the harvest is one care grade higher (garden.ts). */
+  handTended?: boolean;
 }
 
 export type SectStyleId = "inkwash" | "azure" | "crimson" | "imperial";
@@ -1218,6 +1220,8 @@ export interface GameState {
   aiChatStatQuota: Record<string, { date: string; count: number }>;
   /** Daily gift quota per companion (max 2 tailored gifts per companion per sect day). */
   companionGiftQuota?: Record<string, { day: number; count: number }>;
+  /** Gift keys tried with each companion: her loved / liked gifts show only once tried (giftKnowledge.ts). */
+  giftsTried?: Record<string, string[]>;
   /** Completed scripted story episodes and last completed sect day per companion. */
   companionStoryProgress?: Record<string, { lastCompletedEpisodeDay: number; lastCompletedAt?: number; completedEpisodes: string[] }>;
   /** Entwined Fates: questlines between two companions (arc id → progress). */

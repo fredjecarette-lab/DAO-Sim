@@ -141,7 +141,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
     actions.push({
       id: "visitors",
       label: `${arrivedVisitorsCount} Gate Visitor${arrivedVisitorsCount > 1 ? "s" : ""}`,
-      sublabel: "Recruit questline",
+      sublabel: "Waiting at the gate",
       tone: "btn-cinnabar-sheen border-[#9e2433] bg-[#fae9ec] text-[#851c29]",
       icon: Users,
       onClick: () => onJump("companions", "visitors"),

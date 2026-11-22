@@ -87,21 +87,24 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Side effects stay out of the state updater (it can run twice); read the tiles from a ref.
+  const tilesRef = useRef(tiles);
+  tilesRef.current = tiles;
   const resolve = (i: number, action: "tap" | "drag") => {
     if (doneRef.current) return;
-    setTiles((prev) => {
-      const t = prev[i];
-      if (!t) return prev;
-      const ok =
-        (t.need === "weed" && action === "tap") ||
-        (t.need === "ripe" && action === "tap") ||
-        (t.need === "dry" && (action === "drag" || action === "tap"));
-      if (!ok) return prev;
-      haptic.tap();
-      scoreRef.current += 1;
-      setScore(scoreRef.current);
-      return prev.map((tile, idx) => (idx === i ? { need: "done" as Need } : tile));
-    });
+    const t = tilesRef.current[i];
+    if (!t) return;
+    const ok =
+      (t.need === "weed" && action === "tap") ||
+      (t.need === "ripe" && action === "tap") ||
+      (t.need === "dry" && (action === "drag" || action === "tap"));
+    if (!ok) return;
+    haptic.tap();
+    scoreRef.current += 1;
+    setScore(scoreRef.current);
+    const next = tilesRef.current.map((tile, idx) => (idx === i ? { need: "done" as Need } : tile));
+    tilesRef.current = next;
+    setTiles((prev) => prev.map((tile, idx) => (idx === i ? { need: "done" as Need } : tile)));
   };
 
   const tileFromPoint = (x: number, y: number): number | null => {
@@ -115,19 +118,28 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
   return (
     <div
       className="flex select-none flex-col items-center gap-4"
-      style={{ touchAction: "none" }}
+      style={{ touchAction: "none", WebkitTouchCallout: "none" }}
       onPointerDown={(e) => {
         pointerDown.current = true;
+        // Capture on the board itself, a stable element: the touch used to start on a plot's
+        // drawing, which is replaced when the plot resolves, and iOS then stopped sending the
+        // gesture anywhere (playtest: "touch controls stopped working randomly").
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          /* synthetic pointer */
+        }
         const i = tileFromPoint(e.clientX, e.clientY);
         if (i != null) resolve(i, "tap");
       }}
       onPointerMove={(e) => {
         if (!pointerDown.current) return;
         const i = tileFromPoint(e.clientX, e.clientY);
-        if (i != null && tiles[i]?.need === "dry") resolve(i, "drag");
+        if (i != null && tilesRef.current[i]?.need === "dry") resolve(i, "drag");
       }}
       onPointerUp={() => (pointerDown.current = false)}
       onPointerCancel={() => (pointerDown.current = false)}
+      onLostPointerCapture={() => (pointerDown.current = false)}
     >
       <p className="text-center text-sm text-[#e3dfd4]">
         Pull weeds, water dry soil and catch the sparkling spirit fruit.
@@ -150,8 +162,11 @@ export const GardenGame: React.FC<MinigameProps> = ({ onComplete }) => {
                 : "border-[#4b6b3a] bg-[#22301a]"
             }`}
           >
-            <PlotArt need={t.need} />
-            <span className="mt-1.5 text-[10.5px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
+            {/* The drawing never takes the touch: the tile (which stays) does. */}
+            <span className="pointer-events-none flex flex-col items-center">
+              <PlotArt need={t.need} />
+              <span className="mt-1.5 text-[10.5px] text-[#cbc7be]">{NEED_HINT[t.need]}</span>
+            </span>
           </div>
         ))}
       </div>

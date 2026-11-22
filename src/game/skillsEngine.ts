@@ -973,7 +973,8 @@ export function currentActivity(state: GameState, skill: IdleSkillId, now = Date
     return `Hunting ${findMonster(state.activeTask.monsterId)?.monster.name ?? ""}`.trim();
   }
   const node = state.activeTask ? GATHERING_NODES.find((n) => n.id === gatherNodeId(state.activeTask)) : null;
-  if (node && node.skill === skill) return node.name;
+  // Named by what is being gathered (Cloudpeak Bamboo), not the place.
+  if (node && node.skill === skill) return RESOURCES[node.primaryDrop.key]?.name ?? node.name;
   const over = (state.lifeSkills.overseers as Record<string, { nodeId: string } | undefined>)[skill];
   const station = (Object.keys(STATION_SKILL) as JobStation[]).find((s) => STATION_SKILL[s] === skill);
   const job = station ? (state.jobs ?? []).find((j) => j.station === station && j.startedAt <= now) : null;

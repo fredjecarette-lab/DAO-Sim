@@ -4,7 +4,8 @@
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
 import type { CloseScene, HangoutId, HangoutScene, ReactionEvent, SceneOption, Vignette } from "../types/companionStory";
-import { COMPANION_LIVING, getCompanionPack } from "../data/companions";
+import { BREAKTHROUGH_NOTES, COMPANION_LIVING, getCompanionPack } from "../data/companions";
+import { REALM_NAMES_SHORT } from "../data/cultivation/names";
 import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
 
@@ -178,6 +179,22 @@ export function shareCloseness(state: GameState, id: string, kind: ClosenessKind
 // ---------------------------------------------------------------------------- reactions
 
 /**
+ * A congratulation that fits how high you've climbed (early / mid / late band) and that this
+ * companion hasn't already sent; null when none is left (the pack's own reaction is used then).
+ */
+function freshBreakthroughNote(state: GameState, id: string): { text: string; thought: string } | null {
+  const realm = state.realmIndex;
+  const band = realm <= 4 ? "early" : realm <= 9 ? "mid" : "late";
+  const realmName = REALM_NAMES_SHORT[realm] ?? "a new realm";
+  const said = new Set((state.chatHistory?.[id] ?? []).map((m) => m.text));
+  const fresh = (BREAKTHROUGH_NOTES[id] ?? [])
+    .filter((n) => n.band === band)
+    .map((n) => ({ text: n.text.replace(/\{realm\}/g, realmName), thought: n.thought.replace(/\{realm\}/g, realmName) }))
+    .filter((n) => !said.has(n.text));
+  return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
+}
+
+/**
  * After a big moment, a few companions send a short message in their own voice.
  * - One unread per companion (nothing stacks); only people who have joined.
  * - At most one reaction note per companion per real day, so a busy evening never floods the court.
@@ -205,7 +222,7 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   }
   let next = state;
   who.forEach((c, i) => {
-    const r = livingPack(c.id)!.reactions[event];
+    const r = (event === "breakthrough" && freshBreakthroughNote(next, c.id)) || livingPack(c.id)!.reactions[event];
     next = remember(next, c.id, r.text, r.thought, now + i, { isProactive: true });
   });
   return {

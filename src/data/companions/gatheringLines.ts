@@ -4,6 +4,7 @@
 //   {other} the guest they're turned toward · {fav} your Crowned Favorite
 
 import type { GatheringOccasion } from "../../types/game";
+import { NEW_GATHERING_REPLIES } from "./gatheringRepliesMore";
 
 export type LineCase = "neutral" | "likes" | "dislikes" | "fav" | "reactsFav" | "male" | "first";
 
@@ -271,6 +272,11 @@ export const GATHERING_REPLIES: Record<GatheringOccasion, { tone: "noble" | "cha
     { tone: "noble", label: "Hold them close and simply rest", prompt: "Sleep. I'll keep watch. I always do." },
   ],
 };
+
+// The newer replies join each occasion's pool, so the three on offer rotate through far more choices.
+for (const occ of Object.keys(NEW_GATHERING_REPLIES) as GatheringOccasion[]) {
+  GATHERING_REPLIES[occ].push(...NEW_GATHERING_REPLIES[occ]);
+}
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 

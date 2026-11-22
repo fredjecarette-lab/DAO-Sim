@@ -187,13 +187,14 @@ const PivotalSceneBody: React.FC<{
             </div>
           )}
 
-          {/* Cinnabar Calligraphic Seal Stamp */}
+          {/* Scene plaque: a straight lacquer tablet with gold hairlines (the tilted red stamp felt cheap). */}
           <div className="absolute left-3 right-28 top-3 flex flex-wrap items-center gap-1.5">
-            <span className="anim-seal-stamp relative rounded-[4px] bg-vermilion px-2 py-1 font-heading text-[12px] font-bold tracking-wider text-[#fbe9d6] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)]">
+            <span className="anim-panel-enter inline-flex items-center gap-2 border-y border-gold-2/70 bg-[#14151a]/80 px-3 py-[5px] font-heading text-[10.5px] font-semibold uppercase leading-none tracking-[0.22em] text-[#f1dfb4] shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-[2px]">
+              <span aria-hidden="true" className="h-[5px] w-[5px] shrink-0 rotate-45 bg-vermilion" />
               {scene.sealText}
             </span>
             {scene.sceneBadge && (
-              <span className="rounded-[4px] bg-[#14151a]/85 px-2 py-1 text-[11px] font-semibold text-gold-2">
+              <span className="inline-flex items-center border-y border-gold-2/40 bg-[#14151a]/70 px-2.5 py-[5px] text-[10.5px] font-semibold leading-none tracking-wide text-gold-2">
                 {scene.sceneBadge}
               </span>
             )}

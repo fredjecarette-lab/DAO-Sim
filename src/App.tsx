@@ -615,7 +615,7 @@ export default function App() {
   );
   const publicTitle = useMemo(() => getPublicFameTitle(game), [game]);
   const economy = useMemo(() => calculateEconomyRates(game), [game]);
-  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460);
+  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460, "stones");
   const protagonistPortraitUrl = getProtagonistPortraitUrl(
     economy.costume.id,
     game.protagonist.poseId

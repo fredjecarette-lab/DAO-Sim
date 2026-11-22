@@ -265,6 +265,22 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   };
 }
 
+/**
+ * "Can I leave this running overnight?" How long an idle hunt lasts before you must fall back:
+ * your health plus the food Auto-eat would use, against the health lost per hour after the
+ * breather between fights. safe ≥ 8 h (or no net loss), risky 1–8 h, short < 1 h.
+ */
+export function idleEndurance(state: GameState, p: HuntProfile, fp: FightPreview): { hours: number; verdict: "safe" | "risky" | "short" } {
+  if (fp.risk === "deadly") return { hours: 0, verdict: "short" };
+  const netPerFight = fp.dmgPerFight - p.maxHp * T.respawnRegen;
+  if (netPerFight <= 0) return { hours: Infinity, verdict: "safe" };
+  const m = getMartial(state);
+  const owned = state.lifeSkills?.dishes ?? {};
+  const foodHp = m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * d.heal * p.maxHp, 0) : 0;
+  const hours = (p.maxHp + foodHp) / (netPerFight * fp.killsPerHour);
+  return { hours, verdict: hours >= 8 ? "safe" : hours >= 1 ? "risky" : "short" };
+}
+
 // ----------------------------------------------------------------------------- food
 
 function foodQueue(state: GameState): { id: string; heal: number }[] {

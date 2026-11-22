@@ -1,4 +1,5 @@
 import React, { memo, useId } from "react";
+import { tapThen } from "../ui/tapThen";
 import { BUILDINGS } from "../../data/gameData";
 import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { BUILDING_SHORT_NAME, BUILDING_WORKS_UNBUILT } from "../../data/sectBuildings";
@@ -81,8 +82,15 @@ const SCOPED_CSS = `
 .msm-btn .msm-medal { transition: transform 180ms cubic-bezier(.2,.9,.3,1.2); }
 @media (hover: hover) { .msm-btn:hover .msm-medal { transform: translateY(-2px); } }
 .msm-btn:active .msm-medal { transform: scale(.96); }
+.msm-btn[data-tapped] .msm-medal { transform: scale(.92); transition-duration: 70ms; }
+.msm-btn[data-tapped] .msm-medal::after { content: ""; position: absolute; inset: -6%; border-radius: 9999px; box-shadow: 0 0 0 3px rgba(232,185,84,.85), 0 0 14px rgba(232,185,84,.6); }
+@keyframes msmMistA { from { transform: translate3d(-12%, 0, 0); } to { transform: translate3d(12%, 0, 0); } }
+@keyframes msmMistB { from { transform: translate3d(10%, 0, 0); } to { transform: translate3d(-10%, 0, 0); } }
+.msm-mist { position: absolute; left: -25%; width: 150%; pointer-events: none; will-change: transform; }
+.msm-mist-a { animation: msmMistA 46s ease-in-out infinite alternate; }
+.msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
-  .msm-twinkle, .msm-pulse, .msm-halo { animation: none !important; }
+  .msm-twinkle, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
   .msm-btn .msm-medal, .msm-btn:hover .msm-medal, .msm-btn:active .msm-medal { transition: none !important; transform: none !important; }
 }
 `;
@@ -145,6 +153,33 @@ const MedalRing: React.FC<{ tier: Tier; ink: string }> = ({ tier, ink }) => (
     )}
   </svg>
 );
+
+/**
+ * Slow valley mist drifting between the terraces: soft gradient bands moved with transform only
+ * (compositor work, nothing repainted), still under reduced motion.
+ */
+const MIST_BANDS = [
+  { top: "30%", h: "9%", cls: "msm-mist-a", o: 0.55 },
+  { top: "56%", h: "11%", cls: "msm-mist-b", o: 0.5 },
+  { top: "80%", h: "10%", cls: "msm-mist-a", o: 0.45 },
+];
+const ValleyMist: React.FC<{ paper: string }> = memo(({ paper }) => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] overflow-hidden">
+    {MIST_BANDS.map((b, i) => (
+      <div
+        key={i}
+        className={`msm-mist ${b.cls}`}
+        style={{
+          top: b.top,
+          height: b.h,
+          opacity: b.o,
+          animationDelay: `${-i * 13}s`,
+          background: `radial-gradient(ellipse 22% 50% at 20% 50%, ${paper}cc 0%, ${paper}00 100%), radial-gradient(ellipse 26% 45% at 58% 55%, ${paper}b0 0%, ${paper}00 100%), radial-gradient(ellipse 20% 50% at 88% 45%, ${paper}c0 0%, ${paper}00 100%)`,
+        }}
+      />
+    ))}
+  </div>
+));
 
 /** Gold stardust halo for Lv.8+ (very gentle twinkle, static under reduced motion). */
 const StardustHalo: React.FC = () => {
@@ -220,6 +255,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
           className="pointer-events-none block h-auto w-full"
         />
         <MountainCalligraphy theme={theme} />
+        <ValleyMist paper={theme.paperHi} />
 
         {/* Recruited companions strolling the stairs */}
         {strolling.map((comp, idx) => {
@@ -270,7 +306,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
               key={b.id}
               type="button"
               data-hall={b.id}
-              onClick={() => onOpenBuilding(b.id)}
+              onClick={(e) => tapThen(e.currentTarget, () => onOpenBuilding(b.id))}
               aria-label={`${b.name}, ${usable ? `level ${lvl}${maxed ? " (max)" : ""}` : "in ruins"}${status}${visitorText}`}
               className="msm-btn group absolute z-20 flex min-h-[48px] min-w-[48px] flex-col items-center rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--gold,#a8853a)] focus-visible:ring-offset-2"
               style={

@@ -63,8 +63,8 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({
   onOpenForge,
 }) => {
   const portraitUrl = getProtagonistPortraitUrl(costume.id, poseId);
-  const displayQi = useAnimatedNumber(Math.floor(qi), 420);
-  const displayStones = useAnimatedNumber(Math.floor(stones), 460);
+  const displayQi = useAnimatedNumber(Math.floor(qi), 420, "qi");
+  const displayStones = useAnimatedNumber(Math.floor(stones), 460, "stones");
   const qiPct = Math.min(100, (qi / realm.maxQi) * 100);
   const maxMorality = Math.max(50, righteous + demon);
   const rightPct = Math.min(100, (righteous / maxMorality) * 100);

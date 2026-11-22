@@ -1,0 +1,79 @@
+/* =========================================================================
+ * Dark theme ("night ink"): Settings > Theme, src/utils/theme.ts.
+ * The design tokens flip (paper becomes night lacquer, ink becomes moonlit parchment), so every
+ * bg-paper / text-ink class follows. Hard-coded light colours in components are remapped in
+ * theme-dark.generated.css (npm run dark-theme). Surfaces that are already dark (bars, minigames,
+ * dialogs over art) keep their colours. Paintings and portraits are not recoloured.
+ * ========================================================================= */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17181d;
+  --paper-2: #1f2026;
+  --paper-3: #2b2c33;
+  --paper-4: #24252c;
+  --ink: #ece6d8;
+  --ink-2: #c8c1b2;
+  --ink-3: #958f84;
+  --gold: #d0ab5c;
+  --gold-2: #e0c587;
+  --jade: #5cbf96;
+  --jade-2: #7fd6b0;
+  --vermilion: #e0675b;
+  --vermilion-2: #ea8277;
+  --thread: rgba(208, 171, 92, 0.38);
+  --hairline: rgba(236, 230, 216, 0.12);
+}
+
+:root[data-theme="dark"] body {
+  background-color: var(--paper);
+  background-image:
+    var(--stardust),
+    radial-gradient(70% 35% at 15% 18%, rgba(70, 76, 96, 0.3) 0%, rgba(70, 76, 96, 0) 70%),
+    radial-gradient(60% 30% at 88% 55%, rgba(60, 66, 84, 0.26) 0%, rgba(60, 66, 84, 0) 70%),
+    radial-gradient(130% 80% at 50% 45%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(180deg, #121317 0%, #18191e 30%, var(--paper) 70%, #101115 100%);
+  background-size: 180px 180px, auto, auto, auto, auto;
+}
+
+/* Paper surfaces */
+:root[data-theme="dark"] .ui-panel {
+  background: linear-gradient(var(--paper-2), #1b1c21);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="dark"] .ui-scrollcard {
+  background: linear-gradient(90deg, #1a1b20, #23242a 12%, #23242a 88%, #1a1b20);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="dark"] .dao-scroll-panel {
+  background-image: linear-gradient(var(--paper-2), #1b1c21);
+  box-shadow: inset 0 0 0 3px rgba(40, 36, 28, 0.9), inset 0 0 0 4px rgba(208, 171, 92, 0.22), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="dark"] .dao-scroll-inset { background: #1c1d22; border-color: rgba(236, 230, 216, 0.12); }
+:root[data-theme="dark"] .dao-tablist {
+  background: linear-gradient(180deg, #2a2b31 0%, #232429 100%);
+  border-color: rgba(208, 171, 92, 0.3);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="dark"] .dao-tablist > button:not(.dao-tab-active) { color: #c8c1b2; }
+:root[data-theme="dark"] .dao-tablist > button:not(.dao-tab-active):hover { color: #ece6d8; background-color: rgba(255, 255, 255, 0.05); }
+:root[data-theme="dark"] .dao-tab-active {
+  background: linear-gradient(180deg, #34353c 0%, #2b2c32 100%);
+  color: #ece6d8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -2.5px 0 rgba(224, 103, 91, 0.9), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="dark"] .dao-paper-btn {
+  background: linear-gradient(180deg, #2c2d33 0%, #232429 100%);
+  border-color: rgba(208, 171, 92, 0.4);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 0 rgba(0, 0, 0, 0.35), 0 3px 8px -4px rgba(0, 0, 0, 0.5);
+}
+:root[data-theme="dark"] .dao-paper-btn:hover:not(:disabled) { background: linear-gradient(180deg, #34353c 0%, #2a2b31 100%); }
+:root[data-theme="dark"] .dao-input,
+:root[data-theme="dark"] .dao-input:focus { background: #1c1d22; color: var(--ink); }
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select { color: var(--ink); }
+
+/* Tailwind's white / black utilities on paper surfaces */
+:root[data-theme="dark"] .bg-white { background-color: var(--paper-4); }
+:root[data-theme="dark"] .text-black { color: var(--ink); }

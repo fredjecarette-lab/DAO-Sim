@@ -16,6 +16,7 @@
     "bake-art": "node scripts/bake-art.mjs",
     "art-guide": "tsx scripts/art-manifest.ts",
     "map-guides": "tsx scripts/map-guides.ts",
+    "dark-theme": "tsx scripts/dark-theme.ts",
     "test": "tsx scripts/test-engine.ts",
     "audit:dialogue": "tsx scripts/dialogue-audit.ts",
     "audit:text": "tsx scripts/text-lint.ts"

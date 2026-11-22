@@ -1,3 +1,4 @@
+import { hasMetCompanion } from "../data/loreArchive";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import {
@@ -253,13 +254,17 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     }
   }, [pageTab]);
 
-  // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web)
+  // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web).
+  // Only between people you know (joined, met, or a sovereign whose court is open): no spoilers
+  // about companions who haven't arrived yet.
+  const known = (c: Companion) =>
+    hasMetCompanion(gameState, c) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
   const seenPairs = new Set<string>();
   const interRomancePairs: CourtPair[] = [];
   for (const c of companions) {
-    if (c.gender !== "female" || !c.interRomance) continue;
+    if (c.gender !== "female" || !c.interRomance || !known(c)) continue;
     const partner = compMap.get(c.interRomance.partnerId);
-    if (!partner || partner.gender !== "female") continue;
+    if (!partner || partner.gender !== "female" || !known(partner)) continue;
     const key = [c.id, partner.id].sort().join("_");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);
@@ -284,7 +289,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
         interRomancePairs.push({
           a,
           b,
-          note: `Sharp harem rivalry over your evening favor in the Crimson-Jade Inner Pavilion.`,
+          note: `Sharp harem rivalry over your evening favour in the Crimson-Jade Inner Pavilion.`,
           status: "Harem Rivals",
         });
       } else if (a.likes.includes(b.id) || b.likes.includes(a.id)) {

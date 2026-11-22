@@ -13,7 +13,7 @@ import {
   resolveJointSceneCg,
   resolveMilestoneIllustration,
 } from "./data/companionIllustrations";
-import { GATHERING_NODES, SECRET_GROVES } from "./data/craftingData";
+import { GATHERING_NODES, RESOURCES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
@@ -39,7 +39,8 @@ import { StoryDispatchModal } from "./components/StoryDispatchModal";
 import { GuidedTourCard } from "./components/GuidedTourCard";
 import { TutorialOverlay, startTutorialReplay } from "./components/TutorialOverlay";
 import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./components/CharacterView";
-import { TopBar } from "./components/shell/TopBar";
+import { TopBar, type ActiveGatherInfo } from "./components/shell/TopBar";
+import type { LifeSkillsViewProps } from "./components/skills/LifeSkillsView";
 import { BottomNav } from "./components/shell/BottomNav";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
@@ -3477,6 +3478,38 @@ export default function App() {
     </>
   );
 
+  // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
+  const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
+    game,
+    playerPower: economy.playerPower,
+    actions: lifeActions,
+    onPlayLive: openLiveGather,
+    onMeditate: handleMeditate,
+    onFocusJob: openStationFocus,
+    onConsumePill: handleConsumePill,
+    onUseUtilityScroll: handleUseUtilityScroll,
+    onDeliverCommission: handleAdvanceCompanionBondQuest,
+    onManageGear: () => handleActionJump("character", "hero"),
+    onGoHunt: () => handleActionJump("expeditions", "groves"),
+  };
+
+  // The running gathering action, for the top-bar shortcut (hidden on its own skill page).
+  const activeGatherNode = (() => {
+    const id = gatherNodeId(game.activeTask);
+    return id ? GATHERING_NODES.find((n) => n.id === id) ?? null : null;
+  })();
+  const onOwnGatherPage =
+    currentTab === "character" && characterSubView === "life" && lifeSkillOpen === activeGatherNode?.skill;
+  const activeGatherInfo: ActiveGatherInfo | null =
+    activeGatherNode && !onOwnGatherPage
+      ? {
+          itemKey: activeGatherNode.primaryDrop.key,
+          label: `${SKILL_DEFS[activeGatherNode.skill]?.name ?? "Gathering"} · ${RESOURCES[activeGatherNode.primaryDrop.key]?.name ?? activeGatherNode.name}`,
+          owned: game.resources?.[activeGatherNode.primaryDrop.key] ?? 0,
+          onOpen: () => handleActionJump("character", `life:${activeGatherNode.skill}`),
+        }
+      : null;
+
   return (
     <GameNavContext.Provider value={{ jump: handleActionJump }}>
     <div className="dao-xuan-canvas flex min-h-dvh flex-col text-ink">
@@ -3510,6 +3543,7 @@ export default function App() {
           )
         }
         onOpenMenu={() => setMenuOpen(true)}
+        activeGather={activeGatherInfo}
       />
       {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
       <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
@@ -3617,21 +3651,7 @@ export default function App() {
             onTemperMeridian={handleTemperMeridian}
             onUpgradeSkill={handleUpgradeSkill}
             onRefineInsight={handleRefineInsight}
-            life={{
-              game,
-              playerPower: economy.playerPower,
-              actions: lifeActions,
-              openSkill: lifeSkillOpen,
-              onOpenSkill: setLifeSkillOpen,
-              onPlayLive: openLiveGather,
-              onMeditate: handleMeditate,
-              onFocusJob: openStationFocus,
-              onConsumePill: handleConsumePill,
-              onUseUtilityScroll: handleUseUtilityScroll,
-              onDeliverCommission: handleAdvanceCompanionBondQuest,
-              onManageGear: () => handleActionJump("character", "hero"),
-              onGoHunt: () => handleActionJump("expeditions", "groves"),
-            }}
+            life={{ ...lifeViewProps, openSkill: lifeSkillOpen, onOpenSkill: setLifeSkillOpen }}
           />
         )}
 
@@ -3685,6 +3705,7 @@ export default function App() {
             onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
             onSeekRumor={handleTriggerManualDispatch}
             lifeActions={lifeActions}
+            lifeView={lifeViewProps}
             onOpenLifeSkill={(skill) => handleActionJump("character", `life:${skill}`)}
           />
         )}

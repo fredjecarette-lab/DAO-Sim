@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { LifeSkillsView, type LifeSkillsViewProps } from "./skills/LifeSkillsView";
 import { BUILDINGS } from "../data/gameData";
 import { ProductionStation } from "./skills/ProductionStation";
 import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
@@ -139,6 +140,8 @@ const STATION_OF: Record<string, JobStation> = {
 interface SectAndAlchemyViewProps {
   /** Phase 7: life-skill actions (crafting queues with batches, cancel, cooking…). */
   lifeActions: LifeSkillActions;
+  /** Life-skill screens, so a hall's skills (Spirit Vein gathering, Kitchen fishing) open in place. */
+  lifeView?: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill">;
   /** Opens a skill in Character › Life. */
   onOpenLifeSkill: (skill: IdleSkillId) => void;
   game: GameState;
@@ -549,12 +552,17 @@ const BuildingScreen: React.FC<
   onOpenCompanionChat,
   lifeActions,
   onOpenLifeSkill,
+  lifeView,
   buildingId,
   initialTab,
   onBack,
 }) => {
   const level = buildings[buildingId] ?? 0;
   const def = BUILDINGS.find((b) => b.id === buildingId);
+  // A skill opened from this hall shows here, under the building (playtest: it jumped to Character).
+  const [hallSkill, setHallSkill] = useState<IdleSkillId | null>(null);
+  useEffect(() => setHallSkill(null), [buildingId]);
+  const openHallSkill = (skill: IdleSkillId) => (lifeView ? setHallSkill(skill) : onOpenLifeSkill(skill));
   const canUpgrade =
     Boolean(def) &&
     level < (def?.maxLevel ?? 0) &&
@@ -648,6 +656,8 @@ const BuildingScreen: React.FC<
       case "alchemy_hall":
         return productionStation("alchemy");
       case "spirit_vein":
+        if (hallSkill && lifeView)
+          return <LifeSkillsView {...lifeView} openSkill={hallSkill} onOpenSkill={(sk) => setHallSkill(sk)} backLabel={def?.name ?? "Back"} />;
         return (
           <GatherPanel
             skillXp={game.skillXp}
@@ -661,7 +671,7 @@ const BuildingScreen: React.FC<
             onStartGather={onStartGather}
             onStopGather={onStopGather}
             onAssignSteward={onAssignSteward}
-            onOpenSkill={onOpenLifeSkill}
+            onOpenSkill={openHallSkill}
             game={game}
           />
         );
@@ -670,14 +680,16 @@ const BuildingScreen: React.FC<
       case "talisman_pavilion":
         return productionStation("scribe");
       case "spirit_kitchen":
+        if (hallSkill && lifeView)
+          return <LifeSkillsView {...lifeView} openSkill={hallSkill} onOpenSkill={(sk) => setHallSkill(sk)} backLabel={def?.name ?? "Back"} />;
         return (
           <div className="space-y-4">
             <Panel padding="sm" className="flex items-center gap-3">
               <Seal glyph="漁" tone="ink" size={30} />
               <p className="min-w-0 flex-1 text-[12px] leading-snug text-ink-2">
-                Each Kitchen level speeds Cooking and Spirit Fishing. Catch fish in Character › Life.
+                Each Kitchen level speeds Cooking and Spirit Fishing. Catch fish here, by the kitchen's pond.
               </p>
-              <Button variant="quiet" size="sm" onClick={() => onOpenLifeSkill("fishing")}>
+              <Button variant="quiet" size="sm" onClick={() => openHallSkill("fishing")}>
                 Fish ›
               </Button>
             </Panel>

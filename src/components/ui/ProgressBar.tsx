@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { cx } from "./cx";
 
 export interface ProgressBarProps {
@@ -38,6 +38,37 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({ value, tone = "jade", 
       <div
         className={cx("h-full w-full rounded-full transition-transform duration-200 ease-out", FILL[tone])}
         style={{ transform: `translateX(${pct - 100}%)` }}
+      />
+    </div>
+  );
+};
+
+export interface CycleBarProps {
+  /** One action's length (ms). The bar fills once per action and starts over, forever. */
+  durationMs: number;
+  /** How far into the current action we are (ms), read once when the bar (re)mounts. */
+  elapsedMs: number;
+  tone?: ProgressBarProps["tone"];
+  size?: ProgressBarProps["size"];
+  label?: string;
+  className?: string;
+}
+
+/**
+ * A repeating action's progress (gathering): one linear CSS animation on the compositor, so it
+ * flows smoothly instead of stepping with React updates (playtest: the old bar stuttered four
+ * times a second and slid backwards at each completion). Give it a `key` that changes when the
+ * action or its speed changes, so it re-syncs to the game.
+ */
+export const CycleBar: React.FC<CycleBarProps> = ({ durationMs, elapsedMs, tone = "jade", size = "md", label, className }) => {
+  const dur = Math.max(300, durationMs);
+  // Captured on mount only: later renders must not restart the animation.
+  const [delay] = useState(() => -(((elapsedMs % dur) + dur) % dur));
+  return (
+    <div role="progressbar" aria-label={label} className={cx("w-full overflow-hidden rounded-full bg-ink-2/15", H[size], className)}>
+      <div
+        className={cx("cycle-fill h-full w-full rounded-full", FILL[tone])}
+        style={{ animationDuration: `${dur}ms`, animationDelay: `${delay}ms` }}
       />
     </div>
   );

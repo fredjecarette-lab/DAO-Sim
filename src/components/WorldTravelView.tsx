@@ -667,7 +667,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
       </Stagger>
       {lockedCities.length > 0 && (
         <LockedList
-          title="Locked cities"
+          title="Uncharted cities"
           rows={lockedCities.map((c) => ({
             id: c.id,
             name: c.name,

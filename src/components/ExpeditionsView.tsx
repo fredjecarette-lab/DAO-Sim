@@ -431,7 +431,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 <Stagger className="space-y-4">{openRealms.map(renderRealm)}</Stagger>
                 {lockedRealms.length > 0 && (
                   <LockedList
-                    title="Locked realms"
+                    title="Sealed realms"
                     rows={lockedRealms.map((t) => ({
                       id: t.id,
                       name: t.name,
@@ -484,7 +484,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 </Stagger>
                 {lockedGroves.length > 0 && (
                   <LockedList
-                    title="Locked groves"
+                    title="Uncharted groves"
                     rows={lockedGroves.map((g) => ({
                       id: g.id,
                       name: g.name,

@@ -2540,39 +2540,39 @@ export function getCompanionCourtingProfile(
   const activePerks = [
     {
       rank: 2,
-      label: "Karma Tier II · Spirit Tea Resonance (+15% Gift Bond)",
+      label: "Affinity Rank II · Spirit Tea Resonance (+15% Gift Bond)",
       unlocked: confidantRank >= 2,
     },
     {
       rank: 3,
       label:
         companion.gender === "male"
-          ? "Karma Tier III · Courtyard Comradeship (Req Quest Ch. I)"
-          : "Karma Tier III · Romantic Flirting & Hand-Holding (Req Quest Ch. I)",
+          ? "Affinity Rank III · Courtyard Comradeship (Req Quest Ch. I)"
+          : "Affinity Rank III · Romantic Flirting & Hand-Holding (Req Quest Ch. I)",
       unlocked: flirtUnlocked,
     },
     {
       rank: 5,
       label:
         companion.gender === "male"
-          ? "Karma Tier V · Moonlit Blade Spar (Req Quest Ch. II)"
-          : "Karma Tier V · Earned First Kiss (Req 5♥ & Quest Ch. II)",
+          ? "Affinity Rank V · Moonlit Blade Spar (Req Quest Ch. II)"
+          : "Affinity Rank V · Earned First Kiss (Req 5♥ & Quest Ch. II)",
       unlocked: companion.gender === "male" ? hearts >= 5 && questStage >= 2 : kissUnlocked,
     },
     {
       rank: 7,
       label:
         companion.gender === "male"
-          ? "Karma Tier VII · Blood-Wine Vanguard Pact (Req Quest Ch. III)"
-          : "Karma Tier VII · Crimson Bedchamber Trysts (Req 7♥ & Quest Ch. III)",
+          ? "Affinity Rank VII · Blood-Wine Vanguard Pact (Req Quest Ch. III)"
+          : "Affinity Rank VII · Crimson Bedchamber Trysts (Req 7♥ & Quest Ch. III)",
       unlocked: companion.gender === "male" ? hearts >= 7 && questStage >= 3 : trystUnlocked,
     },
     {
       rank: 8,
       label:
         companion.gender === "male"
-          ? "Karma Tier VIII · Sworn Brother / Marshal Crown (Req Quest Ch. IV)"
-          : "Karma Tier VIII · Concubine / Dao Partner Crown (Req 8♥ & Quest Ch. IV)",
+          ? "Affinity Rank VIII · Sworn Brother / Marshal Crown (Req Quest Ch. IV)"
+          : "Affinity Rank VIII · Concubine / Dao Partner Crown (Req 8♥ & Quest Ch. IV)",
       unlocked: elevationUnlocked,
     },
   ];

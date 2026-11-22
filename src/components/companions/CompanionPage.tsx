@@ -327,7 +327,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       {p.onFundVenture && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       <Panel>
-        <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />
+        <ScrollHeader title={`Affinity Rank ${court.confidantRoman}`} meta={court.arcanaTitle} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           <strong className="text-ink">
             {court.archetypeLabel}: {court.dispositionStage}.

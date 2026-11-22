@@ -2,7 +2,7 @@
 // All numbers are meant to be tuned freely.
 
 import { CropKey, PlotState, ResourceKey } from "../types/game";
-import { isCropKey } from "./skills/farming";
+import { CROP_DEFS, isCropKey } from "./skills/farming";
 
 export const GARDEN_TUNING = {
   /** Quality points for a plot that was tended at all. */
@@ -89,7 +89,20 @@ export function gradeForScore(score: number): GradeDef {
 }
 
 export function plotGrade(plot: PlotState, terraceLevel: number): GradeDef {
-  return gradeForScore(plotQualityScore(plot, terraceLevel));
+  const g = gradeForScore(plotQualityScore(plot, terraceLevel));
+  if (!plot.handTended) return g;
+  // Tended by hand (a won minigame): one grade higher.
+  const i = CROP_GRADES.indexOf(g);
+  return i > 0 ? CROP_GRADES[i - 1] : g;
+}
+
+/** Slow crops (Ash-Ember Pepper and later, 2 h+) yield more per grade, so a long crop pays off. */
+const LATE_HERBS: Record<CropGrade, number> = { Common: 3, Fine: 4, Superior: 6, Perfect: 9 };
+const LATE_CROP_TIER = 6;
+
+/** Herbs a plot of this crop yields at this grade. */
+export function herbsForGrade(crop: CropKey, grade: GradeDef): number {
+  return (CROP_DEFS[crop]?.tier ?? 0) >= LATE_CROP_TIER ? LATE_HERBS[grade.grade] : grade.herbs;
 }
 
 export interface HarvestResult {
@@ -108,7 +121,9 @@ export function harvestPlot(
   if (!plot.crop) return null;
   const g = plotGrade(plot, terraceLevel);
   const extra = Math.random() < doubleChance ? 1 : 0;
-  return { crop: plot.crop, herbs: g.herbs + extra, seedBack: g.seedBack, grade: g.grade };
+  // Hand-tended past Perfect: the grade can't rise, so +2 herbs instead.
+  const tendBonus = plot.handTended && gradeForScore(plotQualityScore(plot, terraceLevel)).grade === "Perfect" ? 2 : 0;
+  return { crop: plot.crop, herbs: herbsForGrade(plot.crop, g) + extra + tendBonus, seedBack: g.seedBack, grade: g.grade };
 }
 
 /** A plot after harvest: empty, but it keeps its soil level. */
@@ -152,6 +167,7 @@ export function normalizePlot(raw: unknown): PlotState {
     level,
   };
   if (crop && typeof p.care === "number" && Number.isFinite(p.care)) out.care = Math.max(0, Math.min(1, p.care));
+  if (crop && p.handTended === true) out.handTended = true;
   if (crop && typeof p.bonusYield === "number") out.bonusYield = p.bonusYield;
   return out;
 }

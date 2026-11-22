@@ -124,6 +124,8 @@ export function useSectActions(
           watered: true,
           care: Math.max(0, Math.min(1, result.quality)),
           bonusYield: undefined,
+          // A won tend raises the harvest one grade (Gemini C1: tending must be worth playing).
+          ...(result.success ? { handTended: true } : {}),
           endTime: result.success
             ? now + Math.floor((p.endTime - now) / ACTION_TUNING.gardenTendSpeed)
             : p.endTime,

@@ -190,6 +190,8 @@ export interface PlotState {
   care?: number;
   /** Soil upgrade level of this plot (0-3). Raises crop quality. */
   level?: number;
+  /** Tended by hand with a won minigame: the harvest is one care grade higher (garden.ts). */
+  handTended?: boolean;
 }
 
 export type SectStyleId = "inkwash" | "azure" | "crimson" | "imperial";

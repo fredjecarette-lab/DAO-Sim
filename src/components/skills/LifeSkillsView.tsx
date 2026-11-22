@@ -165,7 +165,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
         {max ? "Dao Seal earned" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}
       </span>
       <span className={cx("mt-0.5 block w-full truncate text-[11px] font-semibold", activity ? "text-jade" : "text-ink-3")}>
-        {activity ?? "Idle"}
+        {activity ?? "At rest"}
       </span>
     </button>
   );

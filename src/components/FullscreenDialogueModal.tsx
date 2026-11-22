@@ -253,7 +253,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     if (heartsDelta > 0) {
       chips.push({
         key: "hearts",
-        label: `♥ Karma Tier ${courtingProfile.confidantRoman} (${courtingProfile.hearts}/10)`,
+        label: `♥ Affinity Rank ${courtingProfile.confidantRoman} (${courtingProfile.hearts}/10)`,
         cls: "border-[#e8b954] bg-[#6e1c2b]/95 text-[#fff3d1]",
       });
     }
@@ -621,7 +621,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           </div>
         </header>
 
-        {/* ===== Floating stat notifications (Affection, Trust, Awe, Karma Tier) ===== */}
+        {/* ===== Floating stat notifications (Affection, Trust, Awe, Affinity Rank) ===== */}
         {activeChatTab === "chat" && floatingStatBatches.length > 0 && (
           <div
             className="pointer-events-none absolute inset-x-0 top-[124px] z-30 flex flex-col items-center gap-1.5 px-4"
@@ -673,7 +673,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     <p className="text-[11.5px] font-semibold text-jade">{companion.formalRank}</p>
                   )}
                   <div className="mt-1.5 text-[11.5px] font-bold text-ink-2">
-                    Karma Tier {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
+                    Affinity Rank {courtingProfile.confidantRoman} · {courtingProfile.arcanaTitle}
                   </div>
                   <div className="mt-1 flex items-center gap-1.5">
                     <Heart className="h-3.5 w-3.5 shrink-0 fill-vermilion text-vermilion" aria-hidden="true" />

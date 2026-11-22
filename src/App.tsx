@@ -337,6 +337,19 @@ export default function App() {
       },
     }));
   }, [activeChatId]);
+  // Whoever you're with right now (her chat or her page) never carries an unread badge: anything that
+  // lands while you're on her screen (a scene's reactions, a reach-out) counts as read, so backing
+  // out never re-fires a notification for a scene you just finished.
+  const openCompanionId = activeChatId ?? companionPageId;
+  const openCompanionRef = useRef<string | null>(null);
+  openCompanionRef.current = openCompanionId;
+  useEffect(() => {
+    if (!openCompanionId || !(game.unreadCompanionIds ?? []).includes(openCompanionId)) return;
+    setGame((prev) => ({
+      ...prev,
+      unreadCompanionIds: (prev.unreadCompanionIds ?? []).filter((id) => id !== openCompanionId),
+    }));
+  }, [openCompanionId, game.unreadCompanionIds]);
   const [isSendingChat, setIsSendingChat] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
 
@@ -527,7 +540,11 @@ export default function App() {
         const now = Date.now();
         // A few messages per real day, hours apart (see socialClock).
         if (!canMessage(prev, now)) return prev;
-        const reach = generateProactiveReachOut(prev);
+        // Never "seek you out" while you're already with her (it would land in the open chat).
+        const withHer = openCompanionRef.current;
+        const reach = generateProactiveReachOut(
+          withHer ? { ...prev, unreadCompanionIds: [withHer, ...(prev.unreadCompanionIds ?? [])] } : prev
+        );
         if (!reach) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
         if (!comp) return prev;
@@ -2586,18 +2603,6 @@ export default function App() {
     });
   };
 
-  const handleClearChat = (companionId: string) => {
-    setChatError(null);
-    setAiFollowUps((prev) => ({ ...prev, [companionId]: [] }));
-    setGame((prev) => ({
-      ...prev,
-      chatHistory: {
-        ...prev.chatHistory,
-        [companionId]: [],
-      },
-    }));
-  };
-
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
   const handleSendFreeChat = async (
     companionId: string,
@@ -3857,7 +3862,6 @@ export default function App() {
           onSendFreeMessage={handleSendFreeChat}
           onTriggerMilestone={handleTriggerMilestone}
           onToggleAiFreshProse={handleToggleAiFreshProse}
-          onClearChat={handleClearChat}
           onToggleFavorite={handleToggleFavoriteCompanion}
           onGiftItem={handleGiftTailoredItem}
         />

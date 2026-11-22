@@ -14,7 +14,6 @@ import {
   Moon,
   Send,
   Sparkles,
-  Trash2,
   User,
 } from "lucide-react";
 import {
@@ -37,6 +36,7 @@ import {
   getDynamicConversationBeat,
 } from "../data/gameData";
 import { DAILY_GIFT_LIMIT } from "../game/engine";
+import { isStatDelta, usePref, withoutStatNumbers } from "../game/prefs";
 import { isChoiceFlag } from "../data/guidedDialogue";
 import { AI_AVAILABLE } from "../utils/platform";
 import { personalize } from "../game/playerName";
@@ -83,7 +83,6 @@ interface FullscreenDialogueModalProps {
   ) => Promise<boolean>;
   onTriggerMilestone: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleAiFreshProse: () => void;
-  onClearChat: (companionId: string) => void;
   onToggleFavorite?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
 }
@@ -121,7 +120,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   onSendFreeMessage,
   onTriggerMilestone,
   onToggleAiFreshProse,
-  onClearChat,
   onToggleFavorite,
   onGiftItem,
 }) => {
@@ -156,7 +154,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const [backdropFailed, setBackdropFailed] = useState(false);
   const [selectedTone, setSelectedTone] = useState<DialogueTone>("charm");
   const [showThoughts, setShowThoughts] = useState(true);
-  const [confirmClear, setConfirmClear] = useState(false);
+  // Stat changes ("+3 Affection") only when the player asked for them in Settings.
+  const showChoiceEffects = usePref("showChoiceEffects");
   const [sceneExpanded, setSceneExpanded] = useState(false);
   const [draft, setDraft] = useState("");
   const feedRef = useRef<HTMLDivElement | null>(null);
@@ -405,11 +404,35 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const fadeMask = "linear-gradient(to bottom, #000 0%, #000 54%, transparent 96%)";
 
   // Collapse any consecutive proactive messages from earlier saves so "Sought You Out" never repeats back-to-back
+  const shownStatBatches = showChoiceEffects
+    ? floatingStatBatches
+    : floatingStatBatches
+        .map((b) => ({ ...b, chips: b.chips.filter((c) => !isStatDelta(c.label)) }))
+        .filter((b) => b.chips.length > 0);
+
   const displayMessages = messages.filter((msg, idx, arr) => {
     if (!msg.isProactive) return true;
     const next = arr[idx + 1];
     if (next?.isProactive) return false;
     return true;
+  });
+
+  // Earlier days fold into "▸ Day" dividers so the screen stays tidy while every scene stays re-readable.
+  // The most recent day with messages stays open (even if that was yesterday).
+  const dayKey = (t: number) => new Date(t).toDateString();
+  const latestDay = displayMessages.length ? dayKey(displayMessages[displayMessages.length - 1].timestamp) : "";
+  const firstOpenIdx = displayMessages.findIndex((m) => dayKey(m.timestamp) === latestDay);
+  const foldedDays: { key: string; label: string; msgs: ChatMessage[] }[] = [];
+  displayMessages.slice(0, Math.max(0, firstOpenIdx)).forEach((m) => {
+    const k = dayKey(m.timestamp);
+    const last = foldedDays[foldedDays.length - 1];
+    if (last?.key === k) last.msgs.push(m);
+    else
+      foldedDays.push({
+        key: k,
+        label: new Date(m.timestamp).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }),
+        msgs: [m],
+      });
   });
 
   // Find index of the last companion message so clicking it toggles the response drawer
@@ -615,12 +638,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         </header>
 
         {/* ===== Floating stat notifications (Affection, Trust, Awe, Karma Tier) ===== */}
-        {activeChatTab === "chat" && floatingStatBatches.length > 0 && (
+        {activeChatTab === "chat" && shownStatBatches.length > 0 && (
           <div
             className="pointer-events-none absolute inset-x-0 top-[124px] z-30 flex flex-col items-center gap-1.5 px-4"
             aria-live="polite"
           >
-            {floatingStatBatches.map((batch) => (
+            {shownStatBatches.map((batch) => (
               <div key={batch.id} className="anim-stat-float-up flex flex-wrap items-center justify-center gap-1.5">
                 {batch.chips.map((chip) => (
                   <span
@@ -842,7 +865,32 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   }}
                 />
               ) : (
-                displayMessages.map((msg, idx) => {
+                <>
+                {foldedDays.map((d) => (
+                  <details key={d.key} className="group rounded-lg border border-[color:var(--hairline)] bg-paper-3/50">
+                    <summary className="pressable flex min-h-[40px] cursor-pointer list-none items-center gap-2 px-3 text-[12px] font-semibold text-ink-3 [&::-webkit-details-marker]:hidden">
+                      <ChevronDown className="h-3.5 w-3.5 -rotate-90 transition-transform group-open:rotate-0" aria-hidden="true" />
+                      <span className="flex-1">{d.label}</span>
+                      <span className="tabular-nums">{d.msgs.length} lines</span>
+                    </summary>
+                    <div className="space-y-2.5 px-2 pb-2.5">
+                      {d.msgs.map((msg) => (
+                        <Bubble
+                          key={msg.id}
+                          speaker={msg.role === "user" ? gameState.protagonist.name : companion.name}
+                          tone={msg.isFadeToBlack ? "fade" : msg.role === "user" ? "user" : "companion"}
+                          text={msg.text}
+                          thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
+                          stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
+                          isProactive={msg.isProactive}
+                          quiet
+                        />
+                      ))}
+                    </div>
+                  </details>
+                ))}
+                {displayMessages.map((msg, idx) => {
+                  if (idx < firstOpenIdx) return null;
                   const isLastCompanion = idx === lastCompanionMsgIndex && !isSendingChat;
                   return (
                     <Bubble
@@ -851,15 +899,15 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       tone={msg.isFadeToBlack ? "fade" : msg.role === "user" ? "user" : "companion"}
                       text={msg.text}
                       thought={showThoughts && msg.role === "companion" ? msg.innerThought : undefined}
-                      stats={msg.statSummary}
+                      stats={showChoiceEffects ? msg.statSummary : withoutStatNumbers(msg.statSummary)}
                       isProactive={msg.isProactive}
                       isLastCompanionBubble={isLastCompanion}
                       isResponseOpen={isResponseOpen}
                       choiceCount={choiceCount}
                       episodeConcluded={episodeDone}
                       floatingBatch={
-                        isLastCompanion && floatingStatBatches.length > 0
-                          ? floatingStatBatches[floatingStatBatches.length - 1]
+                        isLastCompanion && shownStatBatches.length > 0
+                          ? shownStatBatches[shownStatBatches.length - 1]
                           : undefined
                       }
                       onToggleResponse={
@@ -872,7 +920,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       }
                     />
                   );
-                })
+                })}
+                </>
               )}
 
               {isSendingChat && (
@@ -1007,35 +1056,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       </button>
                     ))}
                   </div>
-                  {messages.length > 0 && !confirmClear && (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmClear(true)}
-                      aria-label="Clear chat history"
-                      title="Clear chat history"
-                      className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-3 hover:text-ink"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  )}
-                  {messages.length > 0 && confirmClear && (
-                    <div className="flex shrink-0 items-center gap-1">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        className="px-2.5"
-                        onClick={() => {
-                          setConfirmClear(false);
-                          onClearChat(companion.id);
-                        }}
-                      >
-                        Clear
-                      </Button>
-                      <Button variant="quiet" size="sm" className="text-ink-2" onClick={() => setConfirmClear(false)}>
-                        Cancel
-                      </Button>
-                    </div>
-                  )}
                 </div>
 
                 {chatMode === "scripted" ? (
@@ -1285,6 +1305,8 @@ interface BubbleProps {
     chips: Array<{ key: string; label: string; cls: string }>;
   };
   onToggleResponse?: () => void;
+  /** Re-reading an archived day: no entrance animation. */
+  quiet?: boolean;
 }
 
 /** One chat message as a paper note (companion), jade-ink note (you) or crimson note (fade to black). */
@@ -1319,12 +1341,13 @@ const Bubble: React.FC<BubbleProps> = ({
   episodeConcluded = false,
   floatingBatch,
   onToggleResponse,
+  quiet = false,
 }) => {
   const isUser = tone === "user";
   const clickable = Boolean(isLastCompanionBubble && onToggleResponse);
 
   return (
-    <div className={`anim-panel-enter relative flex flex-col ${isUser ? "items-end" : "items-start"}`}>
+    <div className={`${quiet ? "" : "anim-panel-enter "}relative flex flex-col ${isUser ? "items-end" : "items-start"}`}>
       {floatingBatch && (
         <div
           key={floatingBatch.id}
@@ -1369,7 +1392,14 @@ const Bubble: React.FC<BubbleProps> = ({
               isUser ? "text-jade" : tone === "fade" ? "text-vermilion" : "text-gold"
             }`}
           >
-            {speaker}
+            {isUser ? (
+              <>
+                <span className="mr-1 rounded-sm bg-jade px-1 py-px font-body text-[10px] font-bold uppercase tracking-wide text-[#eef6ef]">You</span>
+                {speaker}
+              </>
+            ) : (
+              speaker
+            )}
             {isProactive ? <span className="font-body font-semibold text-ink-3"> · sought you out</span> : null}
           </span>
           {clickable && (

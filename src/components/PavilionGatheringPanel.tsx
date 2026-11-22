@@ -361,6 +361,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               {turn.playerLine && (
                 <div className="flex justify-end">
                   <div className="max-w-[86%] rounded-lg rounded-tr-sm border border-jade/25 bg-[#e3efe6] px-3 py-2 text-[13.5px] leading-relaxed text-[#123d2d] shadow-[0_1px_3px_rgba(20,20,30,0.1)]">
+                    <span className="mb-0.5 block text-right text-[10px] font-bold uppercase tracking-wide text-jade">You</span>
                     {turn.playerLine}
                   </div>
                 </div>

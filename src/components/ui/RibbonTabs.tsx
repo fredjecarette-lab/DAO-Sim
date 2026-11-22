@@ -21,6 +21,24 @@ export interface RibbonTabsProps<T extends string> {
   tabTutorialPrefix?: string;
 }
 
+let lastRibbonTap = 0;
+
+/**
+ * True for a moment after the player tapped a ribbon tab. Views that reset the scroll when their
+ * sub-view changes skip it then: a tab tap keeps the tab row where it is (the content below it
+ * changes), while a jump from elsewhere in the app still opens the new screen at the top.
+ */
+export function ribbonTapJustHappened(): boolean {
+  return Date.now() - lastRibbonTap < 700;
+}
+
+/** If the tab row has scrolled up under the top bar, bring it back just below the bar. */
+function keepRowInView(row: HTMLElement) {
+  const bar = document.querySelector("[data-app-topbar]")?.getBoundingClientRect().bottom ?? 0;
+  const top = row.getBoundingClientRect().top;
+  if (top < bar + 4) window.scrollBy({ top: top - bar - 8, left: 0, behavior: "auto" });
+}
+
 /**
  * Silk-ribbon tab bar. Tabs share the width evenly; when labels do not fit they keep
  * their natural width and the row scrolls horizontally with snap (text never squashes).
@@ -58,6 +76,20 @@ export function RibbonTabs<T extends string>({
     return () => ro.disconnect();
   }, [value, tabsKey]);
 
+  // After a tap, keep the row (and so the new tab's content) in view instead of jumping to the page top.
+  const firstRef = useRef(true);
+  useLayoutEffect(() => {
+    if (firstRef.current) {
+      firstRef.current = false;
+      return;
+    }
+    const row = rowRef.current;
+    if (!row || !ribbonTapJustHappened()) return;
+    keepRowInView(row);
+    const raf = requestAnimationFrame(() => keepRowInView(row));
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+
   // Keep the active ribbon in view without scrolling the page vertically.
   useEffect(() => {
     const row = rowRef.current;
@@ -90,7 +122,10 @@ export function RibbonTabs<T extends string>({
             role="tab"
             aria-selected={active}
             data-tutorial={tabTutorialPrefix ? `${tabTutorialPrefix}-${tab.id}` : undefined}
-            onClick={() => onChange(tab.id)}
+            onClick={() => {
+              lastRibbonTap = Date.now();
+              onChange(tab.id);
+            }}
             className={cx(
               "pressable relative flex min-h-[44px] min-w-max shrink-0 grow basis-0 snap-start items-center justify-center gap-1.5 whitespace-nowrap px-3 pb-1.5 pt-2 text-[13px] transition-colors",
               active

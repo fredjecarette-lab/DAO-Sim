@@ -178,16 +178,31 @@ export function shareCloseness(state: GameState, id: string, kind: ClosenessKind
 // ---------------------------------------------------------------------------- reactions
 
 /**
- * After a big moment, the closest few companions send a short message in their own voice.
- * One unread per companion (nothing stacks); only people who have joined.
+ * After a big moment, a few companions send a short message in their own voice.
+ * - One unread per companion (nothing stacks); only people who have joined.
+ * - At most one reaction note per companion per real day, so a busy evening never floods the court.
+ * - Who writes is a weighted draw, not "the same top three every time": your Crowned Favourite and
+ *   close companions are likelier, but anyone you've met can be the one who noticed.
  */
 export function queueReactions(state: GameState, event: ReactionEvent, now = Date.now(), howMany = 3): GameState {
   const unread = new Set(state.unreadCompanionIds ?? []);
-  const who = state.companions
-    .filter((c) => c.recruited && !c.strained && !unread.has(c.id) && livingPack(c.id)?.reactions?.[event])
-    .sort((a, b) => b.affection - a.affection)
-    .slice(0, howMany);
-  if (who.length === 0) return state;
+  const today = new Date(now).toDateString();
+  const sentToday = state.reactionDay ?? {};
+  const pool = state.companions.filter(
+    (c) => c.recruited && !c.strained && !unread.has(c.id) && sentToday[c.id] !== today && livingPack(c.id)?.reactions?.[event]
+  );
+  if (pool.length === 0) return state;
+  // 1–3 writers (never more than asked for or available).
+  const count = Math.min(howMany, pool.length, 1 + Math.floor(Math.random() * 3));
+  const weight = (c: (typeof pool)[number]) => 1 + Math.max(0, c.affection) / 25 + (c.id === state.favoriteCompanionId ? 4 : 0);
+  const who: typeof pool = [];
+  const left = [...pool];
+  while (who.length < count && left.length) {
+    const total = left.reduce((t, c) => t + weight(c), 0);
+    let r = Math.random() * total;
+    const i = Math.max(0, left.findIndex((c) => (r -= weight(c)) <= 0));
+    who.push(left.splice(i, 1)[0]);
+  }
   let next = state;
   who.forEach((c, i) => {
     const r = livingPack(c.id)!.reactions[event];
@@ -195,6 +210,7 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   });
   return {
     ...next,
+    reactionDay: { ...sentToday, ...Object.fromEntries(who.map((c) => [c.id, today])) },
     unreadCompanionIds: [...who.map((c) => c.id), ...(state.unreadCompanionIds ?? [])],
   };
 }

@@ -1241,6 +1241,8 @@ export interface GameState {
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */
   unreadCompanionIds?: string[];
+  /** Last real-day ("Mon Nov 23 2026") each companion sent a reaction note: at most one per companion per day. */
+  reactionDay?: Record<string, string>;
   lastReachOutAt?: number;
   lastPulseAt?: number;
   /** Phase 6: World travel, cities, campaigns & realm outposts */

@@ -11,6 +11,7 @@ import {
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
+import { breakthroughStage } from "../../data/breakthrough";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -51,7 +52,7 @@ export function getJournalCounts(game: GameState) {
 /** All current suggestions in priority order (first = most important). */
 export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
-  const canBreak = game.qi >= realm.maxQi && game.realmIndex < REALMS.length - 1;
+  const breakStage = breakthroughStage(game);
   const { beat, status } = storyState(game);
   const out: NextStep[] = [];
 
@@ -78,7 +79,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "journal", sub: "path" },
     });
   }
-  if (canBreak) {
+  if (breakStage.stage === "ready") {
     out.push({
       id: "breakthrough",
       glyph: "破",
@@ -87,6 +88,16 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: `Ascend beyond ${realm.name}`,
       cta: "Ascend",
       action: { kind: "breakthrough" },
+    });
+  } else if (breakStage.stage === "prepare") {
+    out.push({
+      id: "breakthrough",
+      glyph: "備",
+      tone: "ink",
+      title: "Prepare for breakthrough",
+      sub: `Missing: ${breakStage.missing.join(", ")}`,
+      cta: "Cultivate",
+      action: { kind: "jump", tab: "cultivate", sub: "abode" },
     });
   }
   // Phase 8: one-time spirit root awakening.

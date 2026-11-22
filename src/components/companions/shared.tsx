@@ -1,5 +1,6 @@
 import React from "react";
 import { Check, ChevronDown, Lock } from "lucide-react";
+import { usePref } from "../../game/prefs";
 import type {
   AlignmentInfo,
   Companion,
@@ -223,6 +224,7 @@ export const PulseEventView: React.FC<{
   compMap: Map<string, Companion>;
   onResolve: (eventId: string, choice: SectPulseChoice) => void;
 }> = ({ ev, compMap, onResolve }) => {
+  const showChoiceEffects = usePref("showChoiceEffects");
   const actor = compMap.get(ev.actorId);
   const target = compMap.get(ev.targetId);
   const scene = (
@@ -311,7 +313,7 @@ export const PulseEventView: React.FC<{
           <div className="mt-3 space-y-1.5">
             <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
             {ev.choices.map((ch, i) => {
-              const gain = pulseGain(ch);
+              const gain = showChoiceEffects ? pulseGain(ch) : "";
               return (
                 <InkChoice
                   key={i}

@@ -48,6 +48,7 @@ import {
   InkIcon,
   Panel,
   RibbonTabs,
+  ribbonTapJustHappened,
   ScrollHeader,
   Seal,
   Sheet,
@@ -215,7 +216,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (tutorialActive) return;
+    if (tutorialActive || ribbonTapJustHappened()) return;
     const resetTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -567,7 +568,7 @@ const BuildingScreen: React.FC<
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       prevTabRef.current = tab;
-      if (window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!ribbonTapJustHappened() && window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [tab]);
 

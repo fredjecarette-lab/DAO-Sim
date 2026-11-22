@@ -21,7 +21,7 @@ import {
   CropKey,
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger } from "./ui";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
@@ -187,7 +187,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (gameState.tutorial?.status === "active") return;
+    if (gameState.tutorial?.status === "active" || ribbonTapJustHappened()) return;
     if (window.scrollY > 120) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;

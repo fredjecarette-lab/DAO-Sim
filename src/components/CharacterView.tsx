@@ -20,7 +20,7 @@ import type {
 import { CITIES } from "../data/worldData";
 import { DaoTreeView } from "./character/DaoTreeView";
 import { daoAffordableCount } from "../data/skillsAndQuests";
-import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ScrollHeader, ArtSeal, Seal, StatTile, Stagger, cx } from "./ui";
+import { Button, FadeSwitch, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, StatTile, Stagger, cx } from "./ui";
 
 const SUB_ORDER = ["hero", "bag", "life", "skills", "arts"];
 import { HeroStats, HeroTab } from "./character/HeroTab";
@@ -96,7 +96,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (game.tutorial?.status === "active") return;
+    if (game.tutorial?.status === "active" || ribbonTapJustHappened()) return;
     if (window.scrollY > 120) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [subView, game.tutorial?.status]);
 

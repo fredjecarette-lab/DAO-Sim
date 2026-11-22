@@ -23,7 +23,7 @@ import {
   SectPulseEvent,
 } from "../types/game";
 import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
-import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, Sheet, Stagger, cx } from "./ui";
+import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, ribbonTapJustHappened, Sheet, Stagger, cx } from "./ui";
 import { CompanionCard } from "./companions/CompanionCard";
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
@@ -231,6 +231,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     prevSubTabRef.current = subTab;
     if (!openChanged && !subChanged) return;
     if (gameState.tutorial?.status === "active") return;
+    if (!openChanged && ribbonTapJustHappened()) return;
     const resetTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -244,6 +245,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   useEffect(() => {
     if (prevPageTabRef.current === pageTab) return;
     prevPageTabRef.current = pageTab;
+    if (ribbonTapJustHappened()) return;
     if (window.scrollY > 180) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }

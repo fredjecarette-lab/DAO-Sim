@@ -1241,6 +1241,8 @@ export interface GameState {
   favoriteCompanionId?: string | null;
   /** Companion IDs with unread proactive doorstep whispers/notes */
   unreadCompanionIds?: string[];
+  /** A companion's spontaneous visit waiting to be shown as its own card (one at a time). */
+  pendingVisit?: import("../components/companions/VisitCard").PendingVisit | null;
   /** Sect Bounties board (game/bounties.ts). */
   bounties?: import("../game/bounties").BountyState;
   /** Last real-day ("Mon Nov 23 2026") each companion sent a reaction note: at most one per companion per day. */

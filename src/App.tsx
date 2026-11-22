@@ -43,6 +43,7 @@ import { BottomNav } from "./components/shell/BottomNav";
 import { MenuSheet } from "./components/shell/MenuSheet";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
+import { VisitCard } from "./components/companions/VisitCard";
 import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
@@ -541,6 +542,8 @@ export default function App() {
         const now = Date.now();
         // A few messages per real day, hours apart (see socialClock).
         if (!canMessage(prev, now)) return prev;
+        // One visit at a time: the next waits until you've answered this one.
+        if (prev.pendingVisit) return prev;
         // Never "seek you out" while you're already with her (it would land in the open chat).
         const withHer = openCompanionRef.current;
         const reach = generateProactiveReachOut(
@@ -549,29 +552,13 @@ export default function App() {
         if (!reach) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
         if (!comp) return prev;
-        const proactiveMsg: ChatMessage = {
-          id: `proactive_${now}`,
-          role: "companion",
-          text: reach.text,
-          innerThought: reach.innerThought,
-          timestamp: now,
-          isProactive: true,
-        };
+        // The visit arrives as its own card (VisitCard), not inside her chat log; answering
+        // the card files it into her history.
         sound.message();
         return {
           ...countSocial(prev, "message", now),
           lastReachOutAt: now,
-          unreadCompanionIds: [
-            reach.companionId,
-            ...(prev.unreadCompanionIds ?? []).filter((x) => x !== reach.companionId),
-          ],
-          chatHistory: {
-            ...prev.chatHistory,
-            [reach.companionId]: trimChatHistory([
-              ...(prev.chatHistory[reach.companionId] ?? []),
-              proactiveMsg,
-            ]),
-          },
+          pendingVisit: { companionId: reach.companionId, text: reach.text, thought: reach.innerThought, at: now },
           log: appendLog(
             prev.log,
             prev.day,
@@ -3287,6 +3274,33 @@ export default function App() {
     setCurrentTab("companions");
   };
 
+  /** Answer a "seeks you out" card: file the visit into her history, then (optionally) go to her. */
+  const answerVisit = (go: boolean) => {
+    const v = game.pendingVisit;
+    if (!v) return;
+    setGame((prev) => {
+      if (!prev.pendingVisit) return prev;
+      const pv = prev.pendingVisit;
+      const msg: ChatMessage = {
+        id: `proactive_${pv.at}`,
+        role: "companion",
+        text: pv.text,
+        innerThought: pv.thought,
+        timestamp: pv.at,
+        isProactive: true,
+      };
+      return {
+        ...prev,
+        pendingVisit: null,
+        chatHistory: {
+          ...prev.chatHistory,
+          [pv.companionId]: trimChatHistory([...(prev.chatHistory[pv.companionId] ?? []), msg]),
+        },
+      };
+    });
+    if (go) openCompanionChat(v.companionId);
+  };
+
   const activeDialogueCompanion =
     game.companions.find((c) => c.id === activeChatId) ?? null;
 
@@ -3422,6 +3436,12 @@ export default function App() {
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
+      <VisitCard
+        visit={!somethingOpen && !discovery && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
+        companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
+        onLater={() => answerVisit(false)}
+        onGo={() => answerVisit(true)}
+      />
       {/* The Abode shows the seclusion itself; skip its slip here. */}
       {storyFlashSlip}
       {combatSlip}

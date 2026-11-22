@@ -510,7 +510,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </div>
         {workshop && (
           <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-            Her request for the {workshop}: make it there (Sect), then hand it over here or in the {workshop}.
+            Hand it over here once you have it. The request is also posted in the Sect's {workshop}.
           </p>
         )}
         <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">

@@ -26,6 +26,8 @@ import { PavilionGatheringPanel } from "./PavilionGatheringPanel";
 import { Button, Chip, EmptyState, FadeSwitch, FilterChips, Panel, RibbonTabs, Sheet, Stagger, cx } from "./ui";
 import { CompanionCard } from "./companions/CompanionCard";
 import { CompanionPage, type CompanionPageTab } from "./companions/CompanionPage";
+import { GateMeetingModal } from "./companions/GateMeetingModal";
+import { getArrivalScene } from "../data/guidedDialogue";
 import { InnerCourtPanel } from "./companions/InnerCourtPanel";
 import { PulseTab, type CourtPair } from "./companions/PulseTab";
 import { isMilestoneMet } from "./companions/shared";
@@ -145,6 +147,9 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
   const setOpenId = onOpenCompanion ?? setInternalOpenId;
   const [pageTab, setPageTab] = useState<CompanionPageTab>("stats");
+  // The gate visitor being met in the gate pop-up (closes once the oath is sealed).
+  const [greetId, setGreetId] = useState<string | null>(null);
+  const greetCompanion = greetId ? companions.find((c) => c.id === greetId && !c.recruited) ?? null : null;
   const [internalSubTab, setInternalSubTab] = useState<CompSubTab>("roster");
   const subTab = controlledSubTab ?? internalSubTab;
   const setSubTab = onChangeSubTab ?? setInternalSubTab;
@@ -451,12 +456,32 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
                 arrived={info.arrived}
                 hasQuest={info.hasQuest}
                 onTalk={() => onOpenChat(c.id)}
-                onOpen={() => setOpenId(c.id)}
+                onOpen={() =>
+                  // A visitor still at the gate is met in the gate pop-up, not on a profile page.
+                  // (The tutorial keeps the profile page, where its spotlight can point at the steps.)
+                  !c.recruited && !c.staysInDomain && info.arrived && info.hasQuest && gameState.tutorial?.status !== "active"
+                    ? setGreetId(c.id)
+                    : setOpenId(c.id)
+                }
               />
             );
           })}
         </Stagger>
       )}
+
+      <GateMeetingModal
+        companion={greetCompanion}
+        arrivalScene={greetCompanion ? getArrivalScene(greetCompanion, gameState) : undefined}
+        playerName={gameState.protagonist.name}
+        stepIndex={greetCompanion ? gameState.recruitProgress[greetCompanion.id] ?? 0 : 0}
+        realmStatus={realmStatus}
+        stones={stones}
+        herbs={herbs}
+        playerPower={playerPower}
+        qiPillCount={qiPillCount}
+        onAdvance={onAdvanceRecruitQuest}
+        onClose={() => setGreetId(null)}
+      />
 
       <Sheet
         open={showFilters}

@@ -7,7 +7,7 @@ import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, get
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst } from "../components/RewardFlyOverlay";
-import { GARDEN_TUNING, emptyPlot, harvestPlot } from "../data/garden";
+import { GARDEN_TUNING, emptyPlot, harvestPlot, plotOpen } from "../data/garden";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
 import { afterClassicCraftUnit, finishLifeCraftUnit, gainFarmingHarvest, stepLifeSkills } from "./skillsEngine";
@@ -105,8 +105,9 @@ export function stepGatheringAndStewards(
         0.25 + herbTerraceLvl * 0.12 + rates.skillBonuses.doubleHarvestBonus
       );
 
-      nextPlots = prev.plots.map((p) => {
+      nextPlots = prev.plots.map((p, index) => {
         const soil = p.level ?? 0;
+        const open = plotOpen(index, herbTerraceLvl);
         if (p.crop && now >= p.endTime) {
           const res = harvestPlot(p, herbTerraceLvl, doubleChance);
           if (res) {
@@ -118,7 +119,7 @@ export function stepGatheringAndStewards(
           }
           // Replant selected seed if available
           const seedKey = prev.selectedSeed;
-          if ((updatedSeeds[seedKey] ?? 0) > 0) {
+          if (open && (updatedSeeds[seedKey] ?? 0) > 0) {
             updatedSeeds[seedKey] -= 1;
             const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);
             return { crop: seedKey, endTime: now + growDur, watered: true, care: GARDEN_TUNING.stewardCare, level: soil };
@@ -129,7 +130,7 @@ export function stepGatheringAndStewards(
           const remaining = Math.max(1000, p.endTime - now);
           return { ...p, watered: true, care: GARDEN_TUNING.stewardCare, endTime: now + Math.round(remaining * 0.7) };
         }
-        if (!p.crop && (updatedSeeds[prev.selectedSeed] ?? 0) > 0) {
+        if (open && !p.crop && (updatedSeeds[prev.selectedSeed] ?? 0) > 0) {
           const seedKey = prev.selectedSeed;
           updatedSeeds[seedKey] -= 1;
           const growDur = Math.round(CROPS[seedKey].time * rates.growTimeMult * 0.7);

@@ -34,13 +34,28 @@ export interface GradeDef {
 
 /** Highest grade first. */
 export const CROP_GRADES: GradeDef[] = [
-  { grade: "Perfect", minScore: 80, herbs: 3, seedBack: 1, color: "#a46a10", short: "S" },
-  { grade: "Superior", minScore: 55, herbs: 2, seedBack: 1, color: "#593b8b", short: "A" },
-  { grade: "Fine", minScore: 30, herbs: 2, seedBack: 0, color: "#1b7a58", short: "B" },
-  { grade: "Common", minScore: 0, herbs: 1, seedBack: 0, color: "#7c6a52", short: "C" },
+  { grade: "Perfect", minScore: 80, herbs: 6, seedBack: 2, color: "#a46a10", short: "S" },
+  { grade: "Superior", minScore: 55, herbs: 4, seedBack: 1, color: "#593b8b", short: "A" },
+  { grade: "Fine", minScore: 30, herbs: 3, seedBack: 1, color: "#1b7a58", short: "B" },
+  { grade: "Common", minScore: 0, herbs: 2, seedBack: 0, color: "#7c6a52", short: "C" },
 ];
 
 export type GrowthStage = "Empty" | "Seed" | "Sprout" | "Growing" | "Mature";
+
+/** The garden has 9 plots; restoring the Herb Terrace clears them (4 open in the ruins, all 9 at Lv.5). */
+export const TOTAL_PLOTS = 9;
+export const BASE_OPEN_PLOTS = 4;
+export function openPlotCount(terraceLevel: number): number {
+  return Math.min(TOTAL_PLOTS, BASE_OPEN_PLOTS + Math.max(0, Math.floor(terraceLevel || 0)));
+}
+/** Herb Terrace level that clears plot `index` (0-based). */
+export function plotUnlockTerrace(index: number): number {
+  return Math.max(0, index + 1 - BASE_OPEN_PLOTS);
+}
+/** A plot can be planted when it is open; a crop already growing in a closed plot (old saves) still ripens. */
+export function plotOpen(index: number, terraceLevel: number): boolean {
+  return index < openPlotCount(terraceLevel);
+}
 
 export function getGrowthStage(plot: PlotState, now: number, totalMs: number): GrowthStage {
   if (!plot.crop) return "Empty";

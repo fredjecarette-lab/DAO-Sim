@@ -52,7 +52,7 @@ const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "companions", "c
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
 import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance } from "./data/breakthrough";
-import { emptyPlot, harvestPlot } from "./data/garden";
+import { emptyPlot, harvestPlot, plotOpen, plotUnlockTerrace } from "./data/garden";
 import { craftParamsForJob } from "./components/minigames/craftIngredients";
 import { MinigameId, MinigameParams, MinigameResult } from "./components/minigames/types";
 import { ActiveJobsStrip } from "./components/JobProgressCard";
@@ -1141,6 +1141,12 @@ export default function App() {
 
       if (!plot.crop) {
         const key = prev.selectedSeed;
+        if (!plotOpen(index, terraceLvl)) {
+          return {
+            ...prev,
+            log: appendLog(prev.log, prev.day, `Plot ${index + 1} is still overgrown: restore the Herb Terrace to Lv.${plotUnlockTerrace(index)} to clear it.`),
+          };
+        }
         if (!canPlantCrop(prev, key)) {
           return {
             ...prev,

@@ -24,7 +24,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll II",
     title: "Restore Your Sect & Craft Workshops",
-    desc: "Raise buildings across Cloudpeak Valley, tend the Spirit Garden, brew elixirs in the Alchemy Hall, forge blades at the Artifact Forge, and scribe battle talismans.",
+    desc: "Raise buildings across Cloudpeak Valley (each build takes real time, from minutes to a night or two), tend the Spirit Garden, brew elixirs in the Alchemy Hall, forge blades at the Artifact Forge, and scribe battle talismans. Below the Sect map, three Sect Bounties give every check-in a small goal.",
     sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
     icon: Hammer,
     tone: "text-gold",
@@ -32,7 +32,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll III",
     title: "Welcome Gate Visitors & Deepen Bonds",
-    desc: "Visitors arrive at your gate one at a time as your name spreads. Talk every day (each companion has her own story, choices she remembers and secrets that open with trust), give gifts, follow her personal quest and bond scenes, and watch the Inner Court: rivalries, romances between the women, letters and invitations.",
+    desc: "Visitors arrive at the Grand Gate (Sect map › Gate) one at a time as your name spreads. Talk every day (each companion has her own story, choices she remembers and secrets that open with trust), give gifts, follow her personal quest and bond scenes, and watch the Inner Court: rivalries, romances between the women, letters and invitations. Her Bond Ladder shows the five rungs ahead and the gift she gives you; pin up to five favourites to your Inner Circle so they come first.",
     sceneUrl: "/src/assets/images/pavilion_lantern_hall_1794843101470.webp",
     icon: Users,
     tone: "text-vermilion",
@@ -48,7 +48,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll V",
     title: "Explore Cities & Conquer Ten Realms",
-    desc: "World › Hunt: fourteen hunting grounds with ten creatures each. Hunting runs in your activity slot (instead of gathering), even offline, eating cooked food; it trains Blade Arts, Flying Sword or Spellcraft and Iron Body, fills the Bestiary, and drops materials and gear. Each ground has an elite and a guardian duel that opens the next. Gear comes in 12 slots and in a set per ground (bonuses at 2/4/6 pieces); Auto-equip picks your best, also per companion. Win the 10 Outer Realms through Campaigns, then hold court with their rulers.",
+    desc: "World › Hunt: fourteen hunting grounds with ten creatures each. Hunting runs in your activity slot (instead of gathering), even offline, eating cooked food; it trains Blade Arts, Flying Sword or Spellcraft and Iron Body, fills the Bestiary, and drops materials and gear. Each ground has an elite and a guardian duel that opens the next. Gear comes in 12 slots and in a set per ground (bonuses at 2/4/6 pieces); Auto-equip picks your best, also per companion. Win the 10 Outer Realms through Campaigns, then hold court with their rulers. World › Expeditions sends a squad into secret realms for rare materials, blueprints, legendary pieces and spirit pets.",
     sceneUrl: "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp",
     icon: Swords,
     tone: "text-[#593b8b]",
@@ -56,7 +56,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll VI",
     title: "Master the Hundred Life Skills",
-    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or hunting) even while away, tap Play live for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery; Lv.99 earns a Dao Seal.",
+    desc: "Character › Life holds 17 skills that level 1–99. Meditation grows while you cultivate; Body Tempering and Dao Rites (shrine offerings and blessings) strengthen you. Run one gathering action (mining, woodcutting, foraging, fishing or hunting) even while away, tap Play live for bonus hauls, and turn materials into pills, gear, tools, talismans and spirit dishes. Every location has Mastery, every skill opens four Mastery perks (Lv 15/35/60/90), and Lv.99 earns a Dao Seal.",
     sceneUrl: "/src/assets/images/spirit_herb_garden_1794843101433.webp",
     icon: Hammer,
     tone: "text-gold",

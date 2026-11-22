@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Button, EASE_INK, InkIcon, Seal, motion } from "../ui";
 import { MinigameId, MinigameParams, MinigameProps, MinigameResult } from "./types";
+import { artFor } from "../../data/artRegistry";
 import inkMountains from "../../art/ink-mountains.webp";
 import { QiMeterGame } from "./QiMeterGame";
 import { CauldronGame } from "./CauldronGame";
@@ -56,6 +57,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
   autoCloseMs,
 }) => {
   const [result, setResult] = useState<MinigameResult | null>(null);
+  const backdrop = artFor("minigames", id);
   const Game = MINIGAMES[id];
 
   useEffect(() => {
@@ -85,6 +87,14 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
       >
         {/* Faint ink mountains and a slowly turning array behind the game (clipped to the card). */}
         <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-[1] overflow-hidden rounded-xl">
+          {/* A painted scene for this minigame, dropped in at src/art/gemini/minigames/<id>.webp
+              (portrait 3:4, dark and quiet so the game's pieces read on top). */}
+          {backdrop && (
+            <span
+              className="absolute inset-0 opacity-[0.42]"
+              style={{ background: `url(${backdrop}) center / cover no-repeat` }}
+            />
+          )}
           <span
             className="absolute inset-x-0 bottom-0 h-40 opacity-[0.07]"
             style={{ background: `url(${inkMountains}) center bottom / cover no-repeat`, filter: "invert(1)" }}

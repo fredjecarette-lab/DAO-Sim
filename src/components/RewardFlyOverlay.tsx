@@ -44,6 +44,29 @@ interface TapRipple {
 }
 
 const BURST_EVENT = "dao:reward-burst";
+
+/**
+ * Flight timing, shared by the particles and the counters they fly to. The first icon lands after
+ * FIRST_LAND_MS; the counter starts ticking and pops at that moment, so number and particles agree.
+ */
+const ICON_FLIGHT_MS = 760;
+const ICON_STAGGER_MS = 55;
+const FIRST_LAND_MS = ICON_FLIGHT_MS;
+const landingAt: Partial<Record<RewardBurstKind, number>> = {};
+
+/** Call when a reward is about to fly (before the state change renders), so its counter waits for it. */
+export function noteIncomingReward(kind: RewardBurstKind, delayMs = 0): void {
+  landingAt[kind] = Date.now() + delayMs + FIRST_LAND_MS;
+}
+
+/** Milliseconds until a reward of this kind lands on its counter (0 when nothing is in flight). */
+export function msUntilRewardLands(kind: RewardBurstKind): number {
+  const at = landingAt[kind];
+  return at ? Math.max(0, at - Date.now()) : 0;
+}
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const RIPPLE_EVENT = "dao:tap-ripple";
 
 let lastPointer = { x: 0, y: 0, ts: 0 };
@@ -163,7 +186,9 @@ export function emitRewardBurst(
   explicitOrigin?: { x: number; y: number }
 ): void {
   if (typeof window === "undefined" || amount <= 0) return;
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  if (prefersReducedMotion()) return;
+  // A burst emitted directly (not via queueRewardBurst) still holds its counter until it lands.
+  if (msUntilRewardLands(kind) === 0) noteIncomingReward(kind);
 
   const resolvedOrigin = explicitOrigin ?? captureRewardOrigin();
   const originX = resolvedOrigin ? resolvedOrigin.x : window.innerWidth * 0.5;
@@ -334,8 +359,8 @@ export const RewardFlyOverlay: React.FC = () => {
           ctrlY: Math.max(16, midY),
           endX: endX + (Math.random() - 0.5) * 8,
           endY: endY + (Math.random() - 0.5) * 5,
-          delayMs: isDust ? 40 + Math.random() * 180 : i * 65,
-          durationMs: isDust ? 860 + Math.random() * 220 : 880 + (i % 3) * 75,
+          delayMs: isDust ? 30 + Math.random() * 140 : i * ICON_STAGGER_MS,
+          durationMs: isDust ? ICON_FLIGHT_MS - 40 + Math.random() * 160 : ICON_FLIGHT_MS,
           size: isDust ? 6 + Math.random() * 3 : 16,
           spinDeg: (Math.random() - 0.5) * 140,
         });
@@ -381,16 +406,16 @@ export const RewardFlyOverlay: React.FC = () => {
         delete entryTimersRef.current[detail.kind];
       }, 1550);
 
-      // Pulse the target counter when the particles arrive
-      const impactDelay = 820;
+      // Pulse the counter the moment the first icon lands (the counter starts ticking then too).
       const impactTimer = window.setTimeout(() => {
         pulseTargetElement(detail.kind);
-      }, impactDelay);
+      }, FIRST_LAND_MS);
 
+      const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);
       const cleanupTimer = window.setTimeout(() => {
         const ids = new Set(created.map((c) => c.id));
         setParticles((prev) => prev.filter((p) => !ids.has(p.id)));
-      }, 1400);
+      }, lastLand + 60);
 
       timersRef.current.push(impactTimer, cleanupTimer);
     };
@@ -469,62 +494,37 @@ export const RewardFlyOverlay: React.FC = () => {
   );
 };
 
+/** Position along the flight at raw time 0..1 (quadratic Bézier, eased: quick launch, pulled in at the end). */
+function flightFrame(p: FlyingParticle, rawT: number) {
+  // Ease-out launch blended into an ease-in pull: the mote leaps off the button, hangs, then is drawn in.
+  const t = rawT < 0.35 ? 0.42 * (1 - Math.pow(1 - rawT / 0.35, 2)) : 0.42 + 0.58 * Math.pow((rawT - 0.35) / 0.65, 2);
+  const inv = 1 - t;
+  const x = inv * inv * p.startX + 2 * inv * t * p.ctrlX + t * t * p.endX;
+  const y = inv * inv * p.startY + 2 * inv * t * p.ctrlY + t * t * p.endY;
+  const scale = rawT < 0.15 ? 0.4 + (rawT / 0.15) * 0.85 : rawT > 0.82 ? 1.25 - ((rawT - 0.82) / 0.18) * 0.85 : 1.25 - (rawT - 0.15) * 0.2;
+  const opacity = rawT < 0.08 ? rawT / 0.08 : rawT > 0.9 ? Math.max(0, (1 - rawT) / 0.1) : 1;
+  return {
+    transform: `translate3d(${(x - p.size / 2).toFixed(1)}px, ${(y - p.size / 2).toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${(p.spinDeg * t).toFixed(1)}deg)`,
+    opacity,
+  };
+}
+
+/**
+ * One flying icon or mote. The whole flight is handed to the browser as a Web Animation of
+ * transform + opacity only, so it runs on the compositor and stays smooth even while the game
+ * re-renders every second (the old per-particle JavaScript loop stuttered on every tick).
+ */
 const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }) => {
   const ref = useRef<HTMLDivElement>(null);
   const st = KIND_STYLE[particle.kind];
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-
-    let rafId = 0;
-    const startAt = performance.now() + particle.delayMs;
-
-    const tick = (now: number) => {
-      const elapsed = now - startAt;
-      if (elapsed < 0) {
-        node.style.opacity = "0";
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-
-      const rawT = Math.min(1, elapsed / particle.durationMs);
-      const t =
-        rawT < 0.5
-          ? 2 * rawT * rawT
-          : 1 - Math.pow(-2 * rawT + 2, 2) / 2;
-
-      const inv = 1 - t;
-      const x =
-        inv * inv * particle.startX +
-        2 * inv * t * particle.ctrlX +
-        t * t * particle.endX;
-      const y =
-        inv * inv * particle.startY +
-        2 * inv * t * particle.ctrlY +
-        t * t * particle.endY;
-
-      const scale =
-        rawT < 0.2
-          ? 0.5 + (rawT / 0.2) * 0.7
-          : rawT > 0.85
-          ? 1.15 - ((rawT - 0.85) / 0.15) * 0.65
-          : 1.15;
-      const opacity = rawT > 0.88 ? Math.max(0, (1 - rawT) / 0.12) : 1;
-      const rot = particle.spinDeg * t;
-
-      node.style.opacity = String(opacity);
-      node.style.transform = `translate3d(${x - particle.size / 2}px, ${
-        y - particle.size / 2
-      }px, 0) scale(${scale}) rotate(${rot}deg)`;
-
-      if (rawT < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    if (!node || typeof node.animate !== "function") return;
+    const STEPS = 18;
+    const frames: Keyframe[] = Array.from({ length: STEPS + 1 }, (_, i) => ({ ...flightFrame(particle, i / STEPS), offset: i / STEPS }));
+    const anim = node.animate(frames, { duration: particle.durationMs, delay: particle.delayMs, easing: "linear", fill: "both" });
+    return () => anim.cancel();
   }, [particle]);
 
   return (
@@ -535,7 +535,6 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
         height: particle.size,
         opacity: 0,
         willChange: "transform, opacity",
-        filter: `drop-shadow(0 0 6px ${st.glow})`,
       }}
       className="fixed left-0 top-0 flex items-center justify-center"
     >
@@ -549,24 +548,30 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
             boxShadow: `0 0 8px ${st.glow}`,
           }}
         />
-      ) : particle.kind === "stones" ? (
-        <Gem className="h-4 w-4" style={{ color: st.color }} />
-      ) : particle.kind === "qi" ? (
-        <Flame className="h-4 w-4" style={{ color: st.color }} />
-      ) : particle.kind === "insight" ? (
-        <Sparkles className="h-4 w-4" style={{ color: st.color }} />
       ) : (
-        <Leaf className="h-4 w-4" style={{ color: st.color }} />
+        <>
+          {/* Static glow (painted once) instead of an animated drop-shadow filter. */}
+          <span
+            className="absolute -inset-1.5 rounded-full"
+            style={{ background: `radial-gradient(circle, ${st.glow} 0%, transparent 70%)` }}
+          />
+          <ParticleIcon kind={particle.kind} color={st.color} />
+        </>
       )}
     </div>
   );
+};
+
+const ParticleIcon: React.FC<{ kind: RewardBurstKind; color: string }> = ({ kind, color }) => {
+  const Icon = kind === "stones" ? Gem : kind === "qi" ? Flame : kind === "insight" ? Sparkles : Leaf;
+  return <Icon className="relative h-4 w-4" style={{ color }} />;
 };
 
 /**
  * Smoothly counts up an integer display when discrete reward jumps occur
  * (small 1s idle ticks update immediately without lag).
  */
-export function useAnimatedNumber(target: number, durationMs = 460): number {
+export function useAnimatedNumber(target: number, durationMs = 460, kind?: RewardBurstKind): number {
   const [display, setDisplay] = useState(target);
   const displayRef = useRef(target);
   const rafRef = useRef(0);
@@ -588,7 +593,8 @@ export function useAnimatedNumber(target: number, durationMs = 460): number {
       return;
     }
 
-    const start = performance.now() + 180;
+    // When a reward is flying to this counter, start counting as it lands (not before it leaves).
+    const start = performance.now() + Math.max(120, kind && diff > 0 ? msUntilRewardLands(kind) : 0);
     const step = (now: number) => {
       const elapsed = now - start;
       if (elapsed < 0) {
@@ -610,7 +616,7 @@ export function useAnimatedNumber(target: number, durationMs = 460): number {
 
     rafRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [target, durationMs]);
+  }, [target, durationMs, kind]);
 
   return display;
 }

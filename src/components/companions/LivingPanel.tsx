@@ -21,6 +21,7 @@ import {
 import { getCompanionCourtingProfile } from "../../data/gameData";
 import { Prose } from "../journal/FateLedger";
 import { Button, Panel, ScrollHeader, Seal, Sheet, cx } from "../ui";
+import { usePref } from "../../game/prefs";
 
 const CLOSE_LABEL: Record<ClosenessKind, { label: string; glyph: string }> = {
   kiss: { label: "Kiss", glyph: "吻" },
@@ -57,6 +58,7 @@ export const LivingPanel: React.FC<{
 }> = ({ c, game, onSpendTime, onCloseness }) => {
   const [open, setOpen] = useState<Open | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
+  const showChoiceEffects = usePref("showChoiceEffects");
   const pack = livingPack(c.id);
   if (!pack || !canSpendTime(c)) return null;
   const p = livingProgress(game, c.id);
@@ -169,7 +171,7 @@ export const LivingPanel: React.FC<{
                 <div className="rounded-md bg-paper-4 px-3.5 py-3">
                   <Prose text={chosen.reply} />
                   <p className="mt-2 text-[12.5px] italic leading-relaxed text-[#593b8b]">Inner thought: {chosen.thought}</p>
-                  {deltaText(chosen.deltas) && <p className="mt-2 text-[12px] font-semibold text-jade">{deltaText(chosen.deltas)}</p>}
+                  {showChoiceEffects && deltaText(chosen.deltas) && <p className="mt-2 text-[12px] font-semibold text-jade">{deltaText(chosen.deltas)}</p>}
                 </div>
                 <Button variant="ghost" block onClick={close}>
                   Close

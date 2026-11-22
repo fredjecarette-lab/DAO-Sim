@@ -11,6 +11,9 @@ import {
 } from "../../data/gameData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
+import { breakthroughStage } from "../../data/breakthrough";
+import { readyBountyCount } from "../../game/bounties";
+import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
 
 export type NextStepAction =
@@ -51,7 +54,7 @@ export function getJournalCounts(game: GameState) {
 /** All current suggestions in priority order (first = most important). */
 export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
-  const canBreak = game.qi >= realm.maxQi && game.realmIndex < REALMS.length - 1;
+  const breakStage = breakthroughStage(game);
   const { beat, status } = storyState(game);
   const out: NextStep[] = [];
 
@@ -78,7 +81,7 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "journal", sub: "path" },
     });
   }
-  if (canBreak) {
+  if (breakStage.stage === "ready") {
     out.push({
       id: "breakthrough",
       glyph: "破",
@@ -87,6 +90,16 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: `Ascend beyond ${realm.name}`,
       cta: "Ascend",
       action: { kind: "breakthrough" },
+    });
+  } else if (breakStage.stage === "prepare") {
+    out.push({
+      id: "breakthrough",
+      glyph: "備",
+      tone: "ink",
+      title: "Prepare for breakthrough",
+      sub: `Missing: ${breakStage.missing.join(", ")}`,
+      cta: "Cultivate",
+      action: { kind: "jump", tab: "cultivate", sub: "abode" },
     });
   }
   // Phase 8: one-time spirit root awakening.
@@ -113,6 +126,30 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: "Welcome them into the sect",
       cta: "Go",
       action: { kind: "jump", tab: "companions", sub: "visitors" },
+    });
+  }
+  const exp = game.expeditions?.active;
+  if (exp && now >= exp.endsAt) {
+    out.push({
+      id: "expedition",
+      glyph: "歸",
+      tone: "gold",
+      title: "Your expedition is home",
+      sub: expeditionDef(exp.id)?.name ?? "A secret realm",
+      cta: "Welcome",
+      action: { kind: "jump", tab: "expeditions", sub: "training" },
+    });
+  }
+  const bounties = readyBountyCount(game);
+  if (bounties > 0) {
+    out.push({
+      id: "bounties",
+      glyph: "賞",
+      tone: "gold",
+      title: bounties > 1 ? `${bounties} bounties ready` : "A bounty is ready",
+      sub: "Hand it in on the Sect board",
+      cta: "Claim",
+      action: { kind: "jump", tab: "sect", sub: "city" },
     });
   }
   const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;

@@ -41,8 +41,13 @@ import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./co
 import { TopBar } from "./components/shell/TopBar";
 import { BottomNav } from "./components/shell/BottomNav";
 import { MenuSheet } from "./components/shell/MenuSheet";
+import { SkillScreen } from "./components/skills/LifeSkillsView";
+import { Sheet } from "./components/ui";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
+import { VisitCard } from "./components/companions/VisitCard";
+import { toggleInnerCircle } from "./game/innerCircle";
+import { claimExpedition, dismissExpeditionReport, startExpedition } from "./game/expeditions";
 import { Discovery, markDiscoverySeen, nextDiscovery } from "./data/discoveries";
 import { getJournalCounts } from "./components/shell/nextStep";
 import { DaoJournal, JOURNAL_TABS, JournalTab } from "./components/journal/DaoJournal";
@@ -160,6 +165,7 @@ export default function App() {
     handleAssignBuildingMaster,
     handleRequestHallPetition,
     handleResolveHallPetition,
+    bountyActions,
   } = useSectActions(game, setGame);
   const {
     handleFocusJob,
@@ -275,11 +281,7 @@ export default function App() {
     onDone: (result: MinigameResult) => void;
   } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
-  const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>(() =>
-    game.companions.some((c) => c.recruited && !c.staysInDomain)
-      ? "active"
-      : "visitors"
-  );
+  const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("raids");
 
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -337,6 +339,19 @@ export default function App() {
       },
     }));
   }, [activeChatId]);
+  // Whoever you're with right now (her chat or her page) never carries an unread badge: anything that
+  // lands while you're on her screen (a scene's reactions, a reach-out) counts as read, so backing
+  // out never re-fires a notification for a scene you just finished.
+  const openCompanionId = activeChatId ?? companionPageId;
+  const openCompanionRef = useRef<string | null>(null);
+  openCompanionRef.current = openCompanionId;
+  useEffect(() => {
+    if (!openCompanionId || !(game.unreadCompanionIds ?? []).includes(openCompanionId)) return;
+    setGame((prev) => ({
+      ...prev,
+      unreadCompanionIds: (prev.unreadCompanionIds ?? []).filter((id) => id !== openCompanionId),
+    }));
+  }, [openCompanionId, game.unreadCompanionIds]);
   const [isSendingChat, setIsSendingChat] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
 
@@ -527,33 +542,23 @@ export default function App() {
         const now = Date.now();
         // A few messages per real day, hours apart (see socialClock).
         if (!canMessage(prev, now)) return prev;
-        const reach = generateProactiveReachOut(prev);
+        // One visit at a time: the next waits until you've answered this one.
+        if (prev.pendingVisit) return prev;
+        // Never "seek you out" while you're already with her (it would land in the open chat).
+        const withHer = openCompanionRef.current;
+        const reach = generateProactiveReachOut(
+          withHer ? { ...prev, unreadCompanionIds: [withHer, ...(prev.unreadCompanionIds ?? [])] } : prev
+        );
         if (!reach) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
         if (!comp) return prev;
-        const proactiveMsg: ChatMessage = {
-          id: `proactive_${now}`,
-          role: "companion",
-          text: reach.text,
-          innerThought: reach.innerThought,
-          timestamp: now,
-          isProactive: true,
-        };
+        // The visit arrives as its own card (VisitCard), not inside her chat log; answering
+        // the card files it into her history.
         sound.message();
         return {
           ...countSocial(prev, "message", now),
           lastReachOutAt: now,
-          unreadCompanionIds: [
-            reach.companionId,
-            ...(prev.unreadCompanionIds ?? []).filter((x) => x !== reach.companionId),
-          ],
-          chatHistory: {
-            ...prev.chatHistory,
-            [reach.companionId]: trimChatHistory([
-              ...(prev.chatHistory[reach.companionId] ?? []),
-              proactiveMsg,
-            ]),
-          },
+          pendingVisit: { companionId: reach.companionId, text: reach.text, thought: reach.innerThought, at: now },
           log: appendLog(
             prev.log,
             prev.day,
@@ -598,7 +603,7 @@ export default function App() {
   );
   const publicTitle = useMemo(() => getPublicFameTitle(game), [game]);
   const economy = useMemo(() => calculateEconomyRates(game), [game]);
-  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460);
+  const animatedHeaderStones = useAnimatedNumber(Math.floor(game.stones), 460, "stones");
   const protagonistPortraitUrl = getProtagonistPortraitUrl(
     economy.costume.id,
     game.protagonist.poseId
@@ -707,9 +712,16 @@ export default function App() {
   };
 
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
+    // Any navigation closes an in-place skill sheet.
+    setSkillSheet(null);
     let tab: JumpTarget = target;
     let sub = subTab;
     // Backward-compatible routes for screens that moved in the redesign.
+    // Gate visitors live at the Grand Gate on the Sect map (one home per system).
+    if (tab === "companions" && sub === "visitors") {
+      tab = "sect";
+      sub = "gate";
+    }
     if (tab === "cultivate" && sub === "quests") {
       tab = "journal";
       sub = "path";
@@ -1007,10 +1019,11 @@ export default function App() {
             `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+2 Dao Insight).`
           ),
         };
-        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
+        if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
           const ev = pickEligibleDispatch(nextState);
           if (ev) {
             nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+            nextState.socialDay = countSocial(nextState, "rumor").socialDay;
           }
         }
         // Phase 8: dantian reserve pours in, Golden Core grade, heart demon, Dao Heart.
@@ -1973,10 +1986,11 @@ export default function App() {
         ),
       };
 
-      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors) {
+      if (isFinalStep && (nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
         const ev = pickEligibleDispatch(nextState);
         if (ev) {
           nextState.pendingDispatches = [...(nextState.pendingDispatches ?? []), ev];
+          nextState.socialDay = countSocial(nextState, "rumor").socialDay;
         }
       }
       return nextState;
@@ -2207,7 +2221,10 @@ export default function App() {
         option.prompt,
         alignment.type,
         game.favoriteCompanionId,
-        (game.gathering?.turns ?? []).flatMap((t) => t.beats.map((b) => b.text)),
+        (game.gathering?.turns ?? []).flatMap((t) => [
+          ...(t.playerLine ? [t.playerLine] : []),
+          ...t.beats.flatMap((b) => [b.text, ...(b.innerThought ? [b.innerThought] : [])]),
+        ]),
         game.gathering?.turns.length ?? 0
       );
       sound.message();
@@ -2586,18 +2603,6 @@ export default function App() {
     });
   };
 
-  const handleClearChat = (companionId: string) => {
-    setChatError(null);
-    setAiFollowUps((prev) => ({ ...prev, [companionId]: [] }));
-    setGame((prev) => ({
-      ...prev,
-      chatHistory: {
-        ...prev.chatHistory,
-        [companionId]: [],
-      },
-    }));
-  };
-
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
   const handleSendFreeChat = async (
     companionId: string,
@@ -2828,7 +2833,7 @@ export default function App() {
     setCultivateSubView("abode");
     setSectSubView("city");
     setCompSubTab("roster");
-    setCompRosterFilter("visitors");
+    setCompRosterFilter("active");
     setExpSubView("raids");
     setGame(fresh);
     setCreatorOpen(true);
@@ -3205,10 +3210,35 @@ export default function App() {
   const [discovery, setDiscovery] = useState<Discovery | null>(null);
   const latestGame = useRef(game);
   latestGame.current = game;
+  // Props for the life-skill pages (Character › Life, and the in-place skill sheet).
+  const lifeViewProps = {
+              game,
+              playerPower: economy.playerPower,
+              actions: lifeActions,
+              openSkill: lifeSkillOpen,
+              onOpenSkill: setLifeSkillOpen,
+              onPlayLive: openLiveGather,
+              onMeditate: handleMeditate,
+              onFocusJob: openStationFocus,
+              onConsumePill: handleConsumePill,
+              onUseUtilityScroll: handleUseUtilityScroll,
+              onDeliverCommission: handleAdvanceCompanionBondQuest,
+              onManageGear: () => handleActionJump("character", "hero"),
+              onGoHunt: () => handleActionJump("expeditions", "groves"),
+  };
+  // Skill shortcuts from Cultivate, Sect halls and elsewhere open the skill page right where you
+  // are (a sheet) instead of jumping to Character › Life, which stays the overview ledger.
+  // During the tutorial they keep navigating, since its spotlights live on the Life pages.
+  const [skillSheet, setSkillSheet] = useState<IdleSkillId | null>(null);
+  const openSkillInPlace = (skill: IdleSkillId) => {
+    if (game.tutorial?.status === "active") handleActionJump("character", `life:${skill}`);
+    else setSkillSheet(skill);
+  };
+
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
-    Boolean(lifeSkillOpen);
+    Boolean(lifeSkillOpen) || Boolean(skillSheet);
   useEffect(() => {
     if (discovery || somethingOpen) return;
     const t = window.setInterval(() => {
@@ -3274,6 +3304,33 @@ export default function App() {
     setActiveChatId(cid);
     setJournalOpen(false);
     setCurrentTab("companions");
+  };
+
+  /** Answer a "seeks you out" card: file the visit into her history, then (optionally) go to her. */
+  const answerVisit = (go: boolean) => {
+    const v = game.pendingVisit;
+    if (!v) return;
+    setGame((prev) => {
+      if (!prev.pendingVisit) return prev;
+      const pv = prev.pendingVisit;
+      const msg: ChatMessage = {
+        id: `proactive_${pv.at}`,
+        role: "companion",
+        text: pv.text,
+        innerThought: pv.thought,
+        timestamp: pv.at,
+        isProactive: true,
+      };
+      return {
+        ...prev,
+        pendingVisit: null,
+        chatHistory: {
+          ...prev.chatHistory,
+          [pv.companionId]: trimChatHistory([...(prev.chatHistory[pv.companionId] ?? []), msg]),
+        },
+      };
+    });
+    if (go) openCompanionChat(v.companionId);
   };
 
   const activeDialogueCompanion =
@@ -3503,7 +3560,7 @@ export default function App() {
                       label: `${SKILL_DEFS[node.skill].verb}: ${node.name}${inSeclusion(game) ? " (paused in seclusion)" : ""}`,
                     }
                   : null,
-                onOpen: (skill: IdleSkillId) => handleActionJump("character", `life:${skill}`),
+                onOpen: (skill: IdleSkillId) => openSkillInPlace(skill),
               };
             })()}
             cult={{
@@ -3557,21 +3614,7 @@ export default function App() {
             onTemperMeridian={handleTemperMeridian}
             onUpgradeSkill={handleUpgradeSkill}
             onRefineInsight={handleRefineInsight}
-            life={{
-              game,
-              playerPower: economy.playerPower,
-              actions: lifeActions,
-              openSkill: lifeSkillOpen,
-              onOpenSkill: setLifeSkillOpen,
-              onPlayLive: openLiveGather,
-              onMeditate: handleMeditate,
-              onFocusJob: openStationFocus,
-              onConsumePill: handleConsumePill,
-              onUseUtilityScroll: handleUseUtilityScroll,
-              onDeliverCommission: handleAdvanceCompanionBondQuest,
-              onManageGear: () => handleActionJump("character", "hero"),
-              onGoHunt: () => handleActionJump("expeditions", "groves"),
-            }}
+            life={lifeViewProps}
           />
         )}
 
@@ -3607,7 +3650,13 @@ export default function App() {
             onStartDrill={handleStartDrill}
             onBrewPill={handleBrewPill}
             onConsumePill={handleConsumePill}
-            onVisitGate={() => handleActionJump("companions", "visitors")}
+            onVisitGate={() => handleActionJump("sect", "gate")}
+            onOpenCompanionPage={(cid) => {
+              setCompanionPageId(cid);
+              setCompSubTab("roster");
+              setCurrentTab("companions");
+            }}
+            bountyActions={bountyActions}
             onStartGather={handleStartGather}
             onStopGather={handleStopGather}
             onAssignSteward={handleAssignSteward}
@@ -3625,7 +3674,7 @@ export default function App() {
             onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
             onSeekRumor={handleTriggerManualDispatch}
             lifeActions={lifeActions}
-            onOpenLifeSkill={(skill) => handleActionJump("character", `life:${skill}`)}
+            onOpenLifeSkill={openSkillInPlace}
           />
         )}
 
@@ -3654,6 +3703,25 @@ export default function App() {
             partySynergy={economy.partySynergy}
             grandGateLevel={game.buildings.grand_gate ?? 0}
             missionTimeMult={economy.missionTimeMult}
+            expeditionActions={{
+              start: (id) => {
+                if (inSeclusion(game)) return;
+                setGame((prev) => {
+                  const next = startExpedition(prev, id, calculateEconomyRates(prev).missionTimeMult);
+                  if (!next) return prev;
+                  sound.meditate();
+                  return next;
+                });
+              },
+              claim: () =>
+                setGame((prev) => {
+                  const next = claimExpedition(prev);
+                  if (!next) return prev;
+                  sound.harvest();
+                  return next;
+                }),
+              dismiss: () => setGame((prev) => dismissExpeditionReport(prev)),
+            }}
             activeMissions={game.activeMissions}
             activeCombat={game.activeCombat}
             conqueredRealms={game.conqueredRealms}
@@ -3682,7 +3750,7 @@ export default function App() {
             onStartCombat={handleStartCombat}
             onStartGroveCombat={handleStartGroveCombat}
             martialActions={martialActions}
-            onOpenCooking={() => handleActionJump("character", "life:cooking")}
+            onOpenCooking={() => openSkillInPlace("cooking")}
             onCombatAction={handleCombatAction}
             onUseCombatItem={handleUseCombatItem}
             onToggleAutoBattle={handleToggleAutoBattle}
@@ -3762,6 +3830,7 @@ export default function App() {
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
+            onToggleInnerCircle={(cid) => setGame((prev) => toggleInnerCircle(prev, cid) ?? prev)}
             onGiftItem={handleGiftTailoredItem}
           />
         )}
@@ -3857,7 +3926,6 @@ export default function App() {
           onSendFreeMessage={handleSendFreeChat}
           onTriggerMilestone={handleTriggerMilestone}
           onToggleAiFreshProse={handleToggleAiFreshProse}
-          onClearChat={handleClearChat}
           onToggleFavorite={handleToggleFavoriteCompanion}
           onGiftItem={handleGiftTailoredItem}
         />
@@ -3965,9 +4033,25 @@ export default function App() {
         onNavigate={handleActionJump}
       />
 
+      <Sheet
+        open={Boolean(skillSheet)}
+        onClose={() => setSkillSheet(null)}
+        title={skillSheet ? SKILL_DEFS[skillSheet].name : ""}
+        subtitle="Life skill"
+      >
+        {skillSheet && (
+          <SkillScreen {...lifeViewProps} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet />
+        )}
+      </Sheet>
+      <VisitCard
+        visit={!somethingOpen && !discovery && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
+        companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
+        onLater={() => answerVisit(false)}
+        onGo={() => answerVisit(true)}
+      />
       <RewardFlyOverlay />
       {game.tutorial?.status !== "active" && (
-        <LevelUpToast game={game} onOpen={(skill) => handleActionJump("character", `life:${skill}`)} />
+        <LevelUpToast game={game} onOpen={(skill) => openSkillInPlace(skill)} />
       )}
     </div>
   );

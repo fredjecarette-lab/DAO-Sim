@@ -46,6 +46,19 @@ import { SOCIAL_PACING, canAutoWhisper, canMessage, canObserve, countSocial, tal
 import { COMPANION_LIVING } from "../src/data/companions";
 import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCloseness, spendTime } from "../src/game/livingTogether";
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
+import { refillBounties, getBounties, bountyDef, bountyAmount, claimBounty, swapBounty } from "../src/game/bounties";
+import { BOUNTY_POOL } from "../src/data/bounties";
+import { BOND_LADDER } from "../src/data/companions/bondLadder";
+import { getCompanionPack } from "../src/data/companions";
+import { bondRung } from "../src/game/bondLadder";
+import { toggleInnerCircle } from "../src/game/innerCircle";
+import { claimExpedition, expeditionCost, startExpedition } from "../src/game/expeditions";
+import { EXPEDITIONS } from "../src/data/expeditions";
+import { MASTERY, masteryTotals } from "../src/data/skills/mastery";
+import { XP_TABLE } from "../src/data/skills/xp";
+import { skillOwnSpeed } from "../src/data/skills/bonuses";
+import { SKILL_DEFS } from "../src/data/skills/skillDefs";
+
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
 let passed = 0;
@@ -597,11 +610,14 @@ test("the gallery fills up: a plate shows only once its picture has been seen", 
   assert.equal(art(base).filter((e) => e.unlocked).length, 0, "a fresh gallery is empty");
   assert.ok(art(base).reduce((n, e) => n + (e.galleryTotal ?? 0), 0) > 100, "but it counts what it can hold");
   const ly = COMPANION_ART_SETS.linyue!;
-  const seen = { ...base, seenArt: [`http://localhost:3000${ly[0]}`] };
+  const seenUnmet = { ...base, seenArt: [`http://localhost:3000${ly[0]}`] };
+  assert.ok(!art(seenUnmet).find((e) => e.id === "art_comp_linyue")!.unlocked, "someone you haven't met stays out of the gallery");
+  const met = { ...base, recruitProgress: { ...base.recruitProgress, linyue: 1 } };
+  const seen = { ...met, seenArt: [`http://localhost:3000${ly[0]}`] };
   const folio = art(seen).find((e) => e.id === "art_comp_linyue")!;
   assert.ok(folio.unlocked && folio.galleryImages?.length === 1, "one seen portrait unlocks her folio with that plate only");
   assert.equal(folio.galleryTotal, ly.length - 1, "her lingerie is not counted before her first night");
-  const sneak = { ...base, seenArt: [ly[LINGERIE_POSE_INDEX]] };
+  const sneak = { ...met, seenArt: [ly[LINGERIE_POSE_INDEX]] };
   assert.ok(!art(sneak).find((e) => e.id === "art_comp_linyue")!.unlocked, "a lingerie plate stays out before her first night even if seen");
 });
 
@@ -611,6 +627,117 @@ test("a shared night waits for the first night with both women (order of firsts)
   assert.equal(none.length, 0, `joint scenes offered before milestone 4: ${none.map((j) => j.id).join(", ")}`);
   const some = eligibleJointScenes(all.map((c) => ({ ...c, completedMilestones: ["a", "b", "c", "d"] })), 12, [], {}, Date.now());
   assert.ok(some.length > 0, "no joint scene opens after milestone 4");
+});
+
+test("rival gathering guests never say the same line or thought with the names swapped", () => {
+  const base = defaultState().companions;
+  const ly = { ...base.find((c) => c.id === "linyue")!, dislikes: ["waner"] };
+  const wa = { ...base.find((c) => c.id === "waner")!, dislikes: ["linyue"] };
+  const strip = (x: string) => x.replace(/Lin Yue|Ye Wan'er/g, "X");
+  let history: string[] = [];
+  let reply: string | undefined;
+  const thoughts = new Set<string>();
+  const replies = new Set<string>();
+  for (let t = 0; t < 5; t++) {
+    const r = buildLocalGatheringTurn([ly, wa], "hotspring", reply, "neutral", null, history, t);
+    const [a, b] = r.turn.beats;
+    assert.notEqual(strip(a.text), strip(b.text), `turn ${t}: both guests said "${a.text.slice(0, 50)}"`);
+    for (const beat of r.turn.beats) {
+      if (!beat.innerThought) continue;
+      assert.ok(!thoughts.has(strip(beat.innerThought)), `thought repeated: ${beat.innerThought}`);
+      thoughts.add(strip(beat.innerThought));
+    }
+    reply = r.followUpChoices[0].prompt;
+    assert.ok(!replies.has(reply), `reply offered again: ${reply}`);
+    replies.add(reply);
+    history = [...history, ...(r.turn.playerLine ? [r.turn.playerLine] : []), ...r.turn.beats.flatMap((x) => [x.text, x.innerThought ?? ""])];
+  }
+});
+
+test("sect bounties: three on the board, claiming pays, takes the items and refills", () => {
+  let s = refillBounties(defaultState());
+  assert.equal(getBounties(s).slots.length, 3, "a fresh board offers three");
+  for (const sl of getBounties(s).slots) assert.ok(bountyDef(sl.id)!.minRealm <= s.realmIndex, "only jobs for your realm");
+  // Force a known gather bounty into slot 0 and stock the stores.
+  const onBoard = new Set(getBounties(s).slots.map((x) => x.id));
+  const gather = BOUNTY_POOL.find((b) => b.kind === "gather" && b.minRealm === 0 && !onBoard.has(b.id))!;
+  s = { ...s, bounties: { ...getBounties(s), slots: [{ id: gather.id, baseline: 0, since: 0 }, ...getBounties(s).slots.slice(1)] } };
+  const need = bountyAmount(gather);
+  s = { ...s, resources: { ...s.resources, [gather.target]: need + 2 } };
+  const before = s.stones;
+  const after = claimBounty(s, 0)!;
+  assert.ok(after, "a stocked bounty can be handed in");
+  assert.equal((after.resources as Record<string, number>)[gather.target], 2, "the items are taken");
+  assert.ok(after.stones > before, "stones are paid");
+  assert.equal(getBounties(after).slots.length, 3, "a new offer takes its place");
+  assert.ok(!getBounties(after).slots.some((x) => x.id === gather.id), "not the same job straight back");
+  const swapped = swapBounty(after, 1)!;
+  assert.ok(swapped && !swapBounty(swapped, 1), "one free swap per day");
+});
+
+test("bond ladder: a companion's milestones grow her signature perk", () => {
+  const st = defaultState();
+  const entry = BOND_LADDER.find((e) => e.perk === "qi_gain")!;
+  const pack = getCompanionPack(entry.companionId)!;
+  const withRungs = (n: number) => ({
+    ...st,
+    companions: st.companions.map((c) =>
+      c.id === entry.companionId ? { ...c, recruited: true, completedMilestones: pack.milestones.slice(0, n).map((m) => m.id) } : c
+    ),
+  });
+  const qi = (n: number) => collectLifeBonuses(withRungs(n)).qiMult;
+  assert.equal(qi(1), qi(0), "no perk on the first rung");
+  assert.ok(qi(2) > qi(1), "the perk starts at rung 2");
+  assert.ok(qi(5) > qi(3), "and grows to the top");
+  assert.equal(bondRung(withRungs(5).companions.find((c) => c.id === entry.companionId)!), 5);
+});
+
+test("inner circle: at most five, and only pinned companions raise reaction badges", () => {
+  let st = defaultState();
+  const ids = st.companions.slice(0, 6).map((c) => c.id);
+  for (const id of ids.slice(0, 5)) st = toggleInnerCircle(st, id)!;
+  assert.equal(toggleInnerCircle(st, ids[5]), null, "a sixth pin is refused");
+  assert.deepEqual(toggleInnerCircle(st, ids[0])!.innerCircle, ids.slice(1, 5), "unpinning works");
+  // Everyone recruited, two pinned: a breakthrough's notes badge only the pinned ones.
+  const base = defaultState();
+  const all = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: true })), innerCircle: ["linyue", "waner"], unreadCompanionIds: [] };
+  for (let i = 0; i < 10; i++) {
+    const after = queueReactions({ ...all, reactionDay: {} }, "breakthrough");
+    for (const id of after.unreadCompanionIds ?? []) assert.ok(["linyue", "waner"].includes(id), `outsider badge: ${id}`);
+  }
+});
+
+test("skill mastery: checkpoints add to that skill's speed and XP as levels are reached", () => {
+  const st = defaultState();
+  const at = (lvl: number) => ({ ...st, skillXp: { ...st.skillXp, mining: XP_TABLE[lvl - 1] } });
+  assert.equal(masteryTotals(at(10), "mining").speed + masteryTotals(at(10), "mining").xp + masteryTotals(at(10), "mining").double, 0, "nothing below Lv 15");
+  const hi = masteryTotals(at(95), "mining");
+  assert.ok(hi.speed + hi.xp + hi.double + hi.rare > 0.1, "all four checkpoints count at Lv 95");
+  assert.ok(skillOwnSpeed(at(95), "mining") >= skillOwnSpeed(at(10), "mining"), "speed hook includes mastery");
+  for (const skill of Object.keys(MASTERY)) assert.ok(skill in SKILL_DEFS, `unknown skill ${skill}`);
+});
+
+test("expeditions: pay, send a squad, come home with loot and a tale", () => {
+  const base = defaultState();
+  let st = {
+    ...base,
+    stones: 100000,
+    companions: base.companions.map((c) => (["linyue", "sutang", "waner", "qingxue"].includes(c.id) ? { ...c, recruited: true } : c)),
+  };
+  const first = EXPEDITIONS[0];
+  const t0 = 1_000_000;
+  const sent = startExpedition(st, first.id, 1, t0)!;
+  assert.ok(sent, "an open expedition can start");
+  assert.equal(sent.stones, st.stones - expeditionCost(first), "its cost is paid");
+  assert.ok(sent.expeditions!.active!.squad.length > 0 && sent.expeditions!.active!.squad.length <= 3, "a squad of up to three");
+  assert.equal(startExpedition(sent, first.id, 1, t0), null, "one expedition at a time");
+  assert.equal(claimExpedition(sent, t0 + 1000), null, "not home before it ends");
+  const home = claimExpedition(sent, sent.expeditions!.active!.endsAt)!;
+  assert.ok(home.expeditions!.report && home.expeditions!.report.tale.length > 20, "they bring a tale");
+  assert.ok(!home.expeditions!.report!.tale.includes("{squad}"), "squad names are filled in");
+  assert.ok(Object.values(home.expeditions!.report!.loot).some((n) => (n ?? 0) > 0), "and materials");
+  assert.equal(home.expeditions!.active, null);
+  assert.equal(startExpedition({ ...st, realmIndex: 0 }, EXPEDITIONS[5].id, 1, t0), null, "higher realms stay closed");
 });
 
 // ----------------------------------------------------------------------------- report

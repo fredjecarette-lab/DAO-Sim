@@ -160,6 +160,21 @@ export function checkBreakthrough(state: GameState): BreakthroughCheck {
   };
 }
 
+/**
+ * One answer for every "can I break through?" prompt in the app:
+ *   none    Qi not full yet (or peak realm): nothing to show
+ *   prepare Qi is full but an offering is missing: a calm prompt naming what's missing
+ *   ready   everything is in hand: the bright "Breakthrough Ready"
+ */
+export function breakthroughStage(state: GameState): { stage: "none" | "prepare" | "ready"; missing: string[] } {
+  const check = checkBreakthrough(state);
+  if (check.isMaxRealm || !check.qiReady) return { stage: "none", missing: [] };
+  const missing = check.items
+    .filter((i) => !i.ok)
+    .map((i) => (i.kind === "gear" ? i.name : i.need > 1 ? `${i.name} ×${i.need - Math.min(i.have, i.need)}` : i.name));
+  return { stage: missing.length ? "prepare" : "ready", missing };
+}
+
 /** Removes the consumed breakthrough items from the state (gear is only checked, never taken). */
 export function consumeBreakthroughItems<T extends Pick<GameState, "pills" | "herbs" | "scrolls">>(
   state: T,

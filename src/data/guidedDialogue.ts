@@ -1,3 +1,4 @@
+import { bondEntry } from "../game/bondLadder";
 import {
   AlignmentType,
   Companion,
@@ -2665,6 +2666,14 @@ export function evaluateTailoredGift(
     innerThought = "Even a small gesture from him warms the day.";
   }
 
+  // Her own words for gifts she loves or likes (Bond Ladder content), in place of the templates.
+  const own = bondEntry(companion.id);
+  const ownReply = own && (isLoved ? own.lovedGiftReply : isLiked ? own.likedGiftReply : null);
+  if (ownReply) {
+    replyText = ownReply.text.replace(/\{gift\}/g, item.name);
+    innerThought = ownReply.thought.replace(/\{gift\}/g, item.name);
+  }
+
   return {
     taste,
     tasteLabel: isLoved ? "★★ Loved Gift!" : isLiked ? "★ Liked Gift" : "Appreciated Gift",
@@ -3422,9 +3431,13 @@ export function generateProactiveReachOut(state: GameState): {
     return true;
   });
   if (candidates.length === 0) return null;
+  // The Inner Circle comes first: outsiders seek you out only now and then.
+  const circle = state.innerCircle ?? [];
+  const pinnedCandidates = candidates.filter((c) => circle.includes(c.id));
+  const pool = pinnedCandidates.length > 0 && Math.random() < 0.85 ? pinnedCandidates : candidates;
 
   const weighted: Companion[] = [];
-  for (const c of candidates) {
+  for (const c of pool) {
     let weight = 1;
     if (c.id === state.favoriteCompanionId) weight += 3;
     if (c.gender === "female" && c.affection >= 40) weight += 2;
@@ -3433,7 +3446,7 @@ export function generateProactiveReachOut(state: GameState): {
     for (let i = 0; i < weight; i++) weighted.push(c);
   }
 
-  const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? candidates[0];
+  const chosen = weighted[Math.floor(Math.random() * weighted.length)] ?? pool[0];
   if (!chosen) return null;
 
   const recentTexts = new Set(

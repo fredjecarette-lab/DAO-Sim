@@ -1,10 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { realmStageLabel } from "../data/cultivation/names";
 import { Check, Compass, Sparkles, X } from "lucide-react";
 import { REALMS, TECHNIQUES } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/storyQuests";
 import { checkBreakthrough } from "../data/breakthrough";
 import { CostumeDef, Encounter, GameState, IdleSkillId, Realm } from "../types/game";
-import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
+import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, ArtSeal, Seal, cx } from "./ui";
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
@@ -142,7 +143,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (gameState.tutorial?.status === "active") return;
+    if (gameState.tutorial?.status === "active" || ribbonTapJustHappened()) return;
     if (window.scrollY > 120) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -214,6 +215,9 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
       ]
     : [];
   const readyCount = reqs.filter((r) => r.ok).length;
+  // Bright "ready" only when every offering is in hand; Qi full alone is "prepare".
+  const allReady = Boolean(check?.ready);
+  const missingNames = reqs.filter((r) => !r.ok && r.key !== "qi").map((r) => r.label);
   const nextRealm = REALMS[realmIndex + 1];
 
   const fateBusy = Boolean(activeEvent) || isGeneratingFate;
@@ -453,7 +457,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 )}
 
                 <div className="mt-3.5 space-y-2.5">
-                  {canBreak && (
+                  {canBreak && allReady && (
                     <Button
                       variant="gold"
                       size="lg"
@@ -464,7 +468,21 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       className="anim-unroll"
                       icon={<Seal glyph="破" tone="vermilion" size={24} stamp />}
                     >
-                      Prepare Breakthrough
+                      Attempt Breakthrough
+                    </Button>
+                  )}
+                  {canBreak && !allReady && (
+                    <Button
+                      variant="ghost"
+                      size="md"
+                      block
+                      data-tutorial="breakthrough"
+                      onClick={onBreakthrough}
+                      icon={<Seal glyph="備" tone="ink" size={22} />}
+                      className="flex-col !gap-0"
+                    >
+                      <span>Prepare for Breakthrough</span>
+                      <span className="max-w-full truncate text-[11px] font-semibold text-vermilion">Missing: {missingNames.join(", ")}</span>
                     </Button>
                   )}
                   <Button
@@ -545,8 +563,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
             <Panel animate>
               <ScrollHeader
                 title="Breakthrough"
-                meta={`Realm ${realmIndex + 1} / ${totalRealms}`}
-                right={canBreak ? <Seal glyph="備" tone="jade" size={24} stamp label="Ready" /> : undefined}
+                meta={realmStageLabel(realmIndex)}
+                right={canBreak && allReady ? <Seal glyph="備" tone="jade" size={24} stamp label="Ready" /> : undefined}
               />
               {isMaxRealm || !check ? (
                 <p className="text-[13px] text-ink-2">Peak realm reached. Nothing above but the Heavens.</p>

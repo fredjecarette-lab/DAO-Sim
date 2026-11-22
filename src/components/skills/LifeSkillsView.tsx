@@ -163,7 +163,7 @@ const SkillCard: React.FC<{ game: GameState; skill: IdleSkillId; onOpen: () => v
         {max ? "Dao Seal earned" : `${fmtNum(p.toNext)} XP to Lv.${p.level + 1}`}
       </span>
       <span className={cx("mt-0.5 block w-full truncate text-[11px] font-semibold", activity ? "text-jade" : "text-ink-3")}>
-        {activity ?? "Idle"}
+        {activity ?? "Resting"}
       </span>
     </button>
   );
@@ -198,8 +198,9 @@ function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
   return [{ id: "craft", label: SKILL_DEFS[skill].verb }, { id: "milestones", label: "Milestones" }];
 }
 
-const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (props) => {
-  const { game, skill, onOpenSkill } = props;
+/** One skill's page. `inSheet`: opened in place from elsewhere (no "All skills" back link). */
+export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; inSheet?: boolean }> = (props) => {
+  const { game, skill, onOpenSkill, inSheet } = props;
   const def = SKILL_DEFS[skill];
   const tabs = tabsFor(skill);
   const [tab, setTab] = useState<AnyTab>(tabs[0].id);
@@ -249,18 +250,20 @@ const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId }> = (pro
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <Button
-          variant="quiet"
-          size="sm"
-          onClick={() => onOpenSkill(null)}
-          icon={<InkIcon name="back" size={16} />}
-          className="-ml-1 text-ink-2"
-          data-tutorial="life-back"
-        >
-          All skills
-        </Button>
-      </div>
+      {!inSheet && (
+        <div className="flex items-center justify-between gap-2">
+          <Button
+            variant="quiet"
+            size="sm"
+            onClick={() => onOpenSkill(null)}
+            icon={<InkIcon name="back" size={16} />}
+            className="-ml-1 text-ink-2"
+            data-tutorial="life-back"
+          >
+            All skills
+          </Button>
+        </div>
+      )}
       <Panel animate>
         <div className="flex items-start gap-3">
           <SkillSeal skill={skill} size={48} />

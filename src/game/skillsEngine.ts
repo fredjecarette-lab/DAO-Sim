@@ -1,3 +1,4 @@
+import { masteryTotals } from "../data/skills/mastery";
 // Phase 7: Life Skills & Inner Arts — pure game logic.
 // Every function takes a GameState and returns a new one (no React, no side effects
 // except Math.random). Called from the 1-second tick, offline catch-up, and action hooks.
@@ -268,6 +269,8 @@ export function performGatherActions(
   const bonusMin = sp.masteryLevel >= T.masteryBonusMinLevel ? 1 : 0;
   const rareMult = sp.masteryLevel >= T.masteryRareLevel ? 2 : 1;
   const rareKey = RARE_FIND[node.skill].key;
+  // Skill Mastery checkpoints: a flat extra chance of a rare find.
+  const rareBonus = masteryTotals(state, node.skill).rare;
   const addRes = (k: ResourceKey, n: number) => {
     gains.resources[k] = (gains.resources[k] ?? 0) + n;
   };
@@ -287,7 +290,7 @@ export function performGatherActions(
       else if (d.kind === "seed") gains.seeds[d.key as CropKey] = (gains.seeds[d.key as CropKey] ?? 0) + n;
       else addRes(d.key as ResourceKey, n);
     });
-    if (node.rareChance && Math.random() < node.rareChance * rareMult) gains.rare += 1;
+    if (node.rareChance && Math.random() < node.rareChance * rareMult + rareBonus) gains.rare += 1;
   }
   for (let i = 0; i < (opts.extraRareRolls ?? 0); i += 1) {
     if (node.rareChance && Math.random() < node.rareChance * rareMult * 10) gains.rare += 1;

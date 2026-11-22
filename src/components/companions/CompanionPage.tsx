@@ -38,6 +38,9 @@ import { JourneyPanel } from "./JourneyPanel";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
 import { LivingPanel } from "./LivingPanel";
+import { BondLadderPanel } from "./BondLadderPanel";
+import { bondEntry } from "../../game/bondLadder";
+import { INNER_CIRCLE_MAX } from "../../game/innerCircle";
 import type { HangoutId } from "../../types/companionStory";
 import type { ClosenessKind } from "../../game/livingTogether";
 import { dateKey } from "../../game/socialClock";
@@ -111,6 +114,7 @@ export interface CompanionPageProps {
   onTriggerMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
+  onToggleInnerCircle?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
 }
 
@@ -211,6 +215,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tab = !showGearTab && p.tab === "gear" ? "stats" : p.tab;
   const tabIndex = tabs.findIndex((t) => t.id === tab);
 
+  const pinned = (gameState.innerCircle ?? []).includes(c.id);
+  const circleFull = (gameState.innerCircle ?? []).length >= INNER_CIRCLE_MAX;
   const pack = getCompanionPack(c.id);
   const likeNames = c.likes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
   const dislikeNames = c.dislikes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
@@ -256,6 +262,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     </Panel>
   ) : (
     <div className="space-y-4">
+      <BondLadderPanel c={c} />
       <Panel>
         <ScrollHeader title="Bond" />
         {c.gender === "male" && (
@@ -341,6 +348,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 </span>
               }
             />
+            {bondEntry(c.id)?.giftHint && (
+              <p className="-mt-1 mb-1 text-[12px] italic leading-snug text-ink-2">{bondEntry(c.id)!.giftHint}</p>
+            )}
             <p className="-mt-1 mb-2 truncate text-[12px] text-ink-3">
               Loved: <span className="font-semibold text-vermilion">{court.lovedGiftNames.join(", ")}</span>
             </p>
@@ -867,6 +877,25 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
                 )}
               </Button>
+              {p.onToggleInnerCircle && c.recruited && (
+                <Button
+                  variant={pinned ? "jade" : "ghost"}
+                  size="md"
+                  disabled={!pinned && circleFull}
+                  onClick={() => p.onToggleInnerCircle?.(c.id)}
+                  title={
+                    pinned
+                      ? "In your Inner Circle: first to seek you out, write to you and raise a badge"
+                      : circleFull
+                      ? `Your Inner Circle is full (${INNER_CIRCLE_MAX})`
+                      : "Pin to your Inner Circle (up to 5)"
+                  }
+                  aria-pressed={pinned}
+                  icon={<Heart className={cx("h-4 w-4", pinned && "fill-current")} />}
+                >
+                  {pinned ? "Circle" : "Pin"}
+                </Button>
+              )}
               {c.gender === "female" && p.onToggleFavoriteCompanion && (
                 <Button
                   variant={isFavorite ? "gold" : "ghost"}

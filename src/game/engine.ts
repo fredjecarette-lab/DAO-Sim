@@ -6,7 +6,7 @@ import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
-import { RewardBurstKind, captureRewardOrigin, emitRewardBurst } from "../components/RewardFlyOverlay";
+import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
 import { GARDEN_TUNING, emptyPlot, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, TRAINING_DRILLS } from "../data/sectBuildings";
 import { TimedJob, jobUnitsDue } from "../data/timedActions";
@@ -443,6 +443,8 @@ export function completeFinishedJobs(prev: GameState, now: number): GameState {
 export function queueRewardBurst(kind: RewardBurstKind, amount: number, delayMs = 0) {
   if (amount <= 0) return;
   const origin = captureRewardOrigin();
+  // Hold the counter until the particles land (set now, before the new total renders).
+  noteIncomingReward(kind, delayMs);
   // Always async: this is often called inside a setGame updater, which React may run
   // during render; emitting synchronously would set RewardFlyOverlay state mid-render.
   window.setTimeout(() => emitRewardBurst(kind, amount, undefined, origin), Math.max(0, delayMs));

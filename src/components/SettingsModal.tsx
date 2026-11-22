@@ -3,6 +3,7 @@ import { Copy, Check, Upload, RotateCcw, Download } from "lucide-react";
 import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
+import { setPref, usePref } from "../game/prefs";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -28,6 +29,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     null
   );
   const [confirmReset, setConfirmReset] = useState(false);
+  const showChoiceEffects = usePref("showChoiceEffects");
 
   const handleCopy = async () => {
     try {
@@ -128,6 +130,38 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       )}
 
       <section className="mt-3">
+        <ScrollHeader title="Display" level={4} />
+        <button
+          type="button"
+          role="switch"
+          aria-checked={showChoiceEffects}
+          onClick={() => setPref("showChoiceEffects", !showChoiceEffects)}
+          className="pressable flex min-h-[44px] w-full items-center gap-3 rounded-md border border-ink/15 bg-paper-4/70 px-3 py-2 text-left"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-[13px] font-bold text-ink">Show choice effects</span>
+            <span className="block text-[11.5px] leading-snug text-ink-3">
+              Numbers like “+3 Affection” beside choices and replies. Off keeps conversations pure roleplay.
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className={cx(
+              "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+              showChoiceEffects ? "bg-jade" : "bg-ink/25"
+            )}
+          >
+            <span
+              className={cx(
+                "absolute top-0.5 h-5 w-5 rounded-full bg-paper-2 shadow transition-transform",
+                showChoiceEffects ? "translate-x-[22px]" : "translate-x-0.5"
+              )}
+            />
+          </span>
+        </button>
+      </section>
+
+      <section className="mt-4">
         <ScrollHeader title="Save file" level={4} />
         <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
           Your progress lives in this browser. Keep a copy elsewhere:{" "}

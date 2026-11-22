@@ -2682,7 +2682,7 @@ export function buildLocalGatheringTurn(
   playerLine: string | undefined,
   alignType: AlignmentType,
   favoriteCompanionId?: string | null,
-  /** Lines already said this gathering (never repeated). */
+  /** Lines, thoughts and your replies already said this gathering (never repeated). */
   history: string[] = [],
   /** How many turns came before (rotates narration and replies). */
   turnIndex = 0
@@ -2698,7 +2698,7 @@ export function buildLocalGatheringTurn(
   > = {};
   const favInRoom = invited.find((g) => g.id === favoriteCompanionId);
   const used = new Set(history);
-  const usedThoughts = new Set<string>();
+  const usedThoughts = new Set(history);
   const seed = Date.now() + turnIndex * 7;
 
   const beats: GatheringBeat[] = invited.slice(0, 4).map((c, idx) => {
@@ -2747,9 +2747,11 @@ export function buildLocalGatheringTurn(
       `*${c.name} raises a cup to you.*`;
     const thoughtPools = GATHERING_THOUGHTS[occ];
     const thoughtCase = male && thoughtPools.male ? "male" : isFav ? "fav" : dislikesOther ? "dislikes" : "neutral";
+    // Her own kind of thought, then a general one; when both are used up she keeps it to herself
+    // (an empty thought beats hearing the same one again).
     const innerThought =
-      pickLine(thoughtPools[thoughtCase] ?? thoughtPools.neutral, usedThoughts, vars, s0 + 3) ??
-      pickLine(thoughtPools.neutral, usedThoughts, vars, s0 + 5) ??
+      pickLine(thoughtPools[thoughtCase] ?? thoughtPools.neutral, usedThoughts, vars, s0 + 3, false) ??
+      pickLine(thoughtPools.neutral, usedThoughts, vars, s0 + 5, false) ??
       "";
     deltas[c.id] = isTryst
       ? { affection: 8, trust: 3, awe: 2, jealousy: dislikesOther ? 4 : -4 }
@@ -2774,7 +2776,10 @@ export function buildLocalGatheringTurn(
   const notes = GATHERING_NARRATION[occKey];
   const narratorNote = notes[turnIndex % notes.length];
   // Three replies, rotating through the pool as the evening goes on (always one intimate option).
-  const replies = GATHERING_REPLIES[occKey];
+  // Never offer something you've already said tonight (unless the whole pool is used up).
+  const allReplies = GATHERING_REPLIES[occKey];
+  const unsaid = allReplies.filter((r) => !used.has(r.prompt));
+  const replies = unsaid.length >= 3 ? unsaid : allReplies;
   const start = (turnIndex * 2) % replies.length;
   const picked = [0, 1, 2].map((k) => replies[(start + k) % replies.length]);
   const followUpChoices: DialogueOption[] = picked.map((r) => ({

@@ -261,6 +261,14 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
   },
 ];
 
+/** Grove beasts that also roam a hunting ground: use that creature's own painting when there is one. */
+const GROVE_CREATURE: Record<string, string> = {
+  grove_mist_den: "bamboo_hollows_ironclaw_fox",
+  grove_cold_cavern: "coldiron_caverns_frost_golem",
+};
+const groveArt = (id: string): string =>
+  (GROVE_CREATURE[id] && artFor("creatures", GROVE_CREATURE[id])) || GROVE_ART_MAP[id] || ITEM_ART.monster;
+
 const GROVE_ART_MAP: Record<string, string> = {
   grove_mist_den: SCENE_BACKDROPS.dragon,
   grove_cold_cavern: ITEM_ART.ore,
@@ -293,6 +301,18 @@ export function galleryUniverse(): string[] {
     ...ITEM_GALLERY_PLATES.map((p) => p.imageUrl),
     ...BUILDING_GALLERY_PLATES.map((p) => p.imageUrl),
   ].filter((u): u is string => typeof u === "string" && u.length > 0);
+}
+
+/**
+ * Someone you've actually met: joined, spoken with, or begun their gate questline. The Archive and the
+ * Gallery only record people you know (no spoilers for the cast still to come).
+ */
+export function hasMetCompanion(state: GameState, comp: Companion): boolean {
+  return (
+    comp.recruited ||
+    (state.chatHistory?.[comp.id]?.length ?? 0) > 0 ||
+    (state.recruitProgress?.[comp.id] ?? 0) > 0
+  );
 }
 
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
@@ -338,11 +358,11 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
         `Elemental Weakness: ${eco?.weakness ?? "Overwhelming Martial Power"}`,
       ],
       spoilsOrEffects: `+${grove.rewardStones} Spirit Stones · ${dropSummary}`,
-      imageUrl: GROVE_ART_MAP[grove.id] ?? ITEM_ART.monster,
+      imageUrl: groveArt(grove.id),
       galleryImages: [
         {
           label: grove.enemyName,
-          imageUrl: GROVE_ART_MAP[grove.id] ?? ITEM_ART.monster,
+          imageUrl: groveArt(grove.id),
           caption: eco?.habitat ?? grove.name,
         },
         {
@@ -685,6 +705,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 3. COMPANIONS & BLOODLINES
   // =========================================================================
   for (const comp of state.companions) {
+    if (!hasMetCompanion(state, comp)) continue;
     const isFav = state.favoriteCompanionId === comp.id;
     const homeRealm = REALM_TARGETS.find((r) => r.id === comp.homeRealmId);
     const domainOpen =
@@ -1119,6 +1140,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
   // =========================================================================
   for (const comp of state.companions) {
+    const met = hasMetCompanion(state, comp);
     const artSet = galleryPoses(comp);
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
     // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).
@@ -1138,8 +1160,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: `${comp.title} · ${poses.length}/${total} seen`,
       regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
       threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
-      unlocked: poses.length > 0,
-      unlockHint: "Her portraits appear here once you have seen them",
+      // Counted toward what the gallery can hold, but shown only once you've met them.
+      unlocked: met && poses.length > 0,
+      unlockHint: "Her portraits appear here once you have met her and seen them",
       galleryTotal: total,
       summary: comp.bio,
       loreText: comp.backstory ?? comp.bio,

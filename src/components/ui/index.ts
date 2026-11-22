@@ -20,7 +20,8 @@
 export { Panel } from "./Panel";
 export type { PanelProps } from "./Panel";
 export { ScrollHeader } from "./ScrollHeader";
-export { RibbonTabs } from "./RibbonTabs";
+export { RibbonTabs, ribbonTapJustHappened } from "./RibbonTabs";
+export { tapThen } from "./tapThen";
 export type { RibbonTab } from "./RibbonTabs";
 export { Button } from "./Button";
 export type { ButtonVariant } from "./Button";

@@ -5,6 +5,7 @@ import type { CropKey, GameState, PillKey, ResourceKey, ScrollKey } from "../../
 import { CROPS, PILLS, REALMS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { BLESSINGS, MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
+import { spotLock } from "../../data/cultivation/spots";
 import { DISHES } from "../../data/skills/recipes";
 import { SKILL_TUNING } from "../../data/skills/tuning";
 import { blessingSlots, itemOfferValue, skillLevel } from "../../game/skillsEngine";
@@ -40,10 +41,13 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
         </Button>
       </Panel>
       <Panel>
-        <ScrollHeader title="Meditation spots" meta={`${MEDITATION_SPOTS.filter((s) => lvl >= s.reqLevel && game.realmIndex >= s.reqRealm).length}/${MEDITATION_SPOTS.length}`} />
+        <ScrollHeader title="Meditation spots" meta={`${MEDITATION_SPOTS.filter((s) => spotLock(game, s).ok).length}/${MEDITATION_SPOTS.length}`} />
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
           {MEDITATION_SPOTS.map((s) => {
-            const open = lvl >= s.reqLevel && game.realmIndex >= s.reqRealm;
+            // The same gate the engine uses (level, realm, Spirit Vein, outpost, attunement), so the
+            // button is never enabled for a spot the game would refuse.
+            const lock = spotLock(game, s);
+            const open = lock.ok;
             const isHere = current.id === s.id;
             return (
               <li key={s.id} className={cx("flex items-start gap-3 py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
@@ -57,8 +61,7 @@ export const MeditationPage: React.FC<{ game: GameState; actions: LifeSkillActio
                   {!open && (
                     <p className="mt-0.5 flex items-center gap-1 text-[11.5px] font-semibold text-vermilion">
                       <InkIcon name="lock" size={12} />
-                      Needs Meditation Lv.{s.reqLevel}
-                      {game.realmIndex < s.reqRealm ? ` and ${REALMS[s.reqRealm]?.name}` : ""}
+                      {lock.needsAttune ? "Attune it with an offering (Cultivate › Path › Spot)" : `Needs ${lock.reason}`}
                     </p>
                   )}
                 </div>

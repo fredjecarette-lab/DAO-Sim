@@ -1,4 +1,5 @@
 import React, { memo, useId, useMemo } from "react";
+import { tapThen } from "../ui/tapThen";
 import { BakedSvg } from "../ui/bakedSvg";
 import { cx } from "../ui/cx";
 import { InkIcon } from "../ui/InkIcons";
@@ -991,6 +992,7 @@ const STYLES = `
 .iwm-plaque::before, .iwm-plaque::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: ${C.ink}; }
 .iwm-plaque::before { left: -2px; } .iwm-plaque::after { right: -2px; }
 .iwm-node:active .iwm-plaque { transform: scale(.95); }
+.iwm-node[data-tapped] .iwm-plaque { transform: scale(.94); box-shadow: inset 0 0 0 2px ${C.paper4}, 0 0 0 2px ${C.gold}, 0 0 12px rgba(232,185,84,.55); }
 .iwm-sub { display: inline-flex; align-items: center; gap: .25em; margin-top: .14em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .74em; letter-spacing: .02em; color: ${C.ink3}; white-space: nowrap; }
 .iwm-lock { flex: none; width: 1.05em; height: 1.05em; }
 .iwm-seal { position: absolute; top: -.62em; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 2px; font-family: var(--font-seal, serif); font-weight: 400; font-size: .92em; line-height: 1; color: ${C.paper4}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 2px rgba(21,21,26,.25); }
@@ -1076,7 +1078,7 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = ({ nodes, selectedId, onS
             style={{ left: `${(x / MAP_W) * 100}%`, top: `${(y / MAP_H) * 100}%` }}
             aria-label={nodeLabel(n)}
             aria-pressed={selected}
-            onClick={() => onSelect(n.id)}
+            onClick={(e) => tapThen(e.currentTarget, () => onSelect(n.id))}
           >
             <span className="iwm-hit" aria-hidden="true">
               {n.destination && (

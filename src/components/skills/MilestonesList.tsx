@@ -4,6 +4,7 @@
 import { ZONES } from "../../data/martial/zones";
 import { LINE_FORGING_LEVEL } from "../../data/martial/gearLines";
 import React from "react";
+import { MASTERY, masteryLabel } from "../../data/skills/mastery";
 import type { GameState, IdleSkillId } from "../../types/game";
 import { FORGE_RECIPES, SCROLL_RECIPES } from "../../data/craftingData";
 import { CROPS, PILLS, REALMS } from "../../data/gameData";
@@ -59,8 +60,37 @@ export const MilestonesList: React.FC<{ game: GameState; skill: IdleSkillId }> =
   const hasPet = pet ? game.lifeSkills.pets.includes(pet.id) : false;
   const def = SKILL_DEFS[skill];
 
+  const mastery = MASTERY[skill] ?? [];
+
   return (
     <div className="space-y-4">
+      {mastery.length > 0 && (
+        <Panel>
+          <ScrollHeader title="Mastery" meta={`${mastery.filter((m) => lvl >= m.level).length}/${mastery.length}`} />
+          <p className="-mt-1 mb-2 text-[11.5px] leading-snug text-ink-3">Permanent perks of this art, opened as your level grows.</p>
+          <ul className="space-y-2.5">
+            {mastery.map((m) => {
+              const open = lvl >= m.level;
+              return (
+                <li key={m.level} className={cx("flex items-start gap-2.5", !open && "opacity-70")}>
+                  <Seal glyph={open ? "通" : String(m.level)} tone={open ? "jade" : "muted"} size={28} stamp={open} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-[13px] font-bold text-ink">{m.name}</span>
+                      <span className={cx("shrink-0 text-[11.5px] font-bold tabular-nums", open ? "text-jade" : "text-ink-3")}>
+                        {masteryLabel(skill, m)}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] italic leading-snug text-ink-3">
+                      {open ? m.flavour : `Opens at Lv.${m.level}`}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Panel>
+      )}
       <Panel animate>
         <ScrollHeader title="Dao Seal & spirit pet" />
         <div className="flex items-start gap-3">

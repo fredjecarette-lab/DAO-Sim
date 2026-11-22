@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BUILDINGS } from "../data/gameData";
+import { getCompanionArrivalInfo } from "../data/companionsRoster";
 import { ProductionStation } from "./skills/ProductionStation";
 import type { LifeSkillActions } from "../hooks/useLifeSkillActions";
 import type { IdleSkillId } from "../types/game";
@@ -40,6 +41,8 @@ import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
 import { DaoImg } from "./DaoImg";
+import { CompanionCard } from "./companions/CompanionCard";
+import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
 import {
   Button,
@@ -48,6 +51,7 @@ import {
   InkIcon,
   Panel,
   RibbonTabs,
+  ribbonTapJustHappened,
   ScrollHeader,
   Seal,
   Sheet,
@@ -139,7 +143,7 @@ const STATION_OF: Record<string, JobStation> = {
 interface SectAndAlchemyViewProps {
   /** Phase 7: life-skill actions (crafting queues with batches, cancel, cooking…). */
   lifeActions: LifeSkillActions;
-  /** Opens a skill in Character › Life. */
+  /** Opens a skill page in place (a sheet over this hall). */
   onOpenLifeSkill: (skill: IdleSkillId) => void;
   game: GameState;
   playerPower: number;
@@ -174,6 +178,10 @@ interface SectAndAlchemyViewProps {
   onBrewPill: (key: PillKey) => void;
   onConsumePill: (key: PillKey) => void;
   onVisitGate: () => void;
+  /** Open a companion's page (gate visitors are greeted from the Grand Gate). */
+  onOpenCompanionPage?: (companionId: string) => void;
+  /** Sect Bounties board (refill / claim / swap). */
+  bountyActions?: BountyActions;
   onStartGather: (nodeId: string) => void;
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
@@ -215,7 +223,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (tutorialActive) return;
+    if (tutorialActive || ribbonTapJustHappened()) return;
     const resetTop = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -261,6 +269,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   jobs,
   onFocusJob,
   onChangeSectStyle,
+  bountyActions,
   onVisitGate,
   onOpenBuilding,
   onRequestHallPetition,
@@ -377,6 +386,8 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           </button>
         )}
       </Panel>
+
+      {bountyActions && <BountyBoard game={game} actions={bountyActions} />}
 
       {/* Same halls as a clean list */}
       <Panel>
@@ -532,6 +543,7 @@ const BuildingScreen: React.FC<
   onStartDrill,
   onBrewPill,
   onConsumePill,
+  onOpenCompanionPage,
   onVisitGate,
   onStartGather,
   onStopGather,
@@ -567,7 +579,7 @@ const BuildingScreen: React.FC<
   useEffect(() => {
     if (prevTabRef.current !== tab) {
       prevTabRef.current = tab;
-      if (window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!ribbonTapJustHappened() && window.scrollY > 140) window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [tab]);
 
@@ -717,37 +729,45 @@ const BuildingScreen: React.FC<
             onOpenUpgrades={openUpgrades}
           />
         );
-      case "grand_gate":
+      case "grand_gate": {
+        // Gate visitors are welcomed here, at the gate itself (their recruit story opens on their page).
+        const visitors = companions.filter(
+          (c) => getCompanionArrivalInfo(c, game.buildings, game.realmIndex, game.realmStatus, game.gateArrivals ?? {}).arrived
+        );
         return (
           <Panel animate>
-            <ScrollHeader title="Gate visitors" meta={arrivedVisitorsCount || undefined} />
-            {arrivedVisitorsCount > 0 ? (
-              <div className="flex items-center gap-3">
-                <Seal glyph="客" tone="vermilion" size={40} stamp />
-                <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
-                  <span className="font-bold text-ink">
-                    {arrivedVisitorsCount} traveller{arrivedVisitorsCount > 1 ? "s" : ""}
-                  </span>{" "}
-                  wait at your gate. Greet them to recruit companions.
+            <ScrollHeader title="Gate visitors" meta={visitors.length || undefined} />
+            {visitors.length > 0 ? (
+              <>
+                <p className="-mt-1 mb-3 text-[12.5px] leading-snug text-ink-2">
+                  {visitors.length === 1 ? "A traveller waits" : `${visitors.length} travellers wait`} at your gate. Open their story to welcome
+                  them into the sect.
                 </p>
-              </div>
+                <Stagger className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                  {visitors.map((c) => (
+                    <CompanionCard
+                      key={c.id}
+                      c={c}
+                      gameState={game}
+                      isActiveChat={false}
+                      isFavorite={false}
+                      unread={false}
+                      milestoneReady={false}
+                      canTalk={false}
+                      arrived
+                      hasQuest
+                      onTalk={() => onOpenCompanionPage?.(c.id)}
+                      onOpen={() => (onOpenCompanionPage ? onOpenCompanionPage(c.id) : onVisitGate())}
+                    />
+                  ))}
+                </Stagger>
+              </>
             ) : (
-              <EmptyState glyph="門" title="No visitors yet" body="Travellers arrive over time. Upgrade the gate for stronger realms and groves." />
+              <EmptyState glyph="門" title="No visitors yet" body="Travellers arrive over time as your name spreads. Upgrade the gate for stronger realms and groves." />
             )}
-            <Button
-              variant="primary"
-              block
-              className="mt-3"
-              disabled={arrivedVisitorsCount === 0}
-              onClick={onVisitGate}
-              icon={<InkIcon name="companions" size={18} />}
-            >
-              {arrivedVisitorsCount > 0
-                ? `Greet ${arrivedVisitorsCount} visitor${arrivedVisitorsCount > 1 ? "s" : ""}`
-                : "No visitors waiting"}
-            </Button>
           </Panel>
         );
+      }
       case "jade_pavilion":
         return <InnerPavilionPanel game={game} onOpenUpgrades={openUpgrades} onOpenPavilion={onOpenPavilion} />;
       case "shadow_hall":

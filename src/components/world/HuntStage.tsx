@@ -1,3 +1,5 @@
+import { StrikeFx } from "./StrikeFx";
+import type { CombatStyle } from "../../types/martial";
 // The hunt, drawn: you and your quarry face off on an ink-wash strip. Swings, hits and damage
 // numbers follow the real fight rhythm (your attack speed vs its), all with transform/opacity
 // animations (cheap on phones). Creature art comes from src/art/gemini/creatures/<id>.svg;
@@ -46,7 +48,9 @@ export const HuntStage: React.FC<{
   hit: number;
   foeHit: number;
   className?: string;
-}> = ({ monster, heroPortrait, heroMs, foeMs, fightDone, hit, foeHit, className }) => {
+  /** Your fighting style: shapes the strike effect. */
+  combatStyle?: CombatStyle;
+}> = ({ monster, heroPortrait, heroMs, foeMs, fightDone, hit, foeHit, className, combatStyle }) => {
   const foeHp = Math.max(0, 1 - fightDone);
   return (
     <div
@@ -64,6 +68,10 @@ export const HuntStage: React.FC<{
           <Seal glyph="主" tone="vermilion" size={58} />
         )}
       </div>
+      {/* The strike, at the peak of your lunge (same cycle as the lunge). */}
+      <div className="hs-strike absolute bottom-10 left-[42%]" style={{ animationDuration: `${heroMs}ms` }}>
+        <StrikeFx style={combatStyle} color="#1b7a58" size={46} />
+      </div>
       <span className="hs-dmg absolute right-16 top-6 text-[15px] font-extrabold tabular-nums text-vermilion" style={{ animationDuration: `${heroMs}ms` }}>
         −{Math.round(hit).toLocaleString()}
       </span>
@@ -73,7 +81,7 @@ export const HuntStage: React.FC<{
           <CreatureArt monster={monster} size={70} />
         </div>
       </div>
-      <span className="hs-dmg absolute left-16 top-8 text-[13px] font-bold tabular-nums text-ink-2" style={{ animationDuration: `${foeMs}ms`, animationDelay: `${foeMs * 0.45}ms` }}>
+      <span className="hs-dmg absolute left-16 top-8 text-[13px] font-bold tabular-nums text-ink-2" style={{ animationDuration: `${foeMs}ms`, animationDelay: `${-foeMs * 0.31}ms` }}>
         −{Math.round(foeHit).toLocaleString()}
       </span>
       {/* Its health */}
@@ -91,9 +99,11 @@ const STAGE_CSS = `
 .hs-foe { animation: hsLungeBack infinite ease-in-out; transform-origin: bottom center; }
 .hs-foe-hit { animation: hsShake infinite linear; }
 .hs-dmg { opacity: 0; animation: hsFloat infinite ease-out; }
+.hs-strike { opacity: 0; animation: hsStrike infinite linear; transform-origin: center; }
+@keyframes hsStrike { 0%, 77% { opacity: 0; transform: scale(0.5) } 81% { opacity: 1; transform: scale(1.05) } 90% { opacity: 0; transform: scale(1.3) } 100% { opacity: 0 } }
 @keyframes hsLunge { 0%, 70%, 100% { transform: translateX(0) } 80% { transform: translateX(26px) scale(1.04) } 88% { transform: translateX(8px) } }
 @keyframes hsLungeBack { 0%, 40%, 100% { transform: translateX(0) } 50% { transform: translateX(-22px) scale(1.04) } 58% { transform: translateX(-6px) } }
 @keyframes hsShake { 0%, 78%, 100% { transform: translateX(0) } 81% { transform: translateX(5px) rotate(2deg) } 85% { transform: translateX(-4px) } 89% { transform: translateX(2px) } }
-@keyframes hsFloat { 0%, 76% { opacity: 0; transform: translateY(6px) } 82% { opacity: 1; transform: translateY(0) } 100% { opacity: 0; transform: translateY(-18px) } }
-@media (prefers-reduced-motion: reduce) { .hs-hero, .hs-foe, .hs-foe-hit, .hs-dmg { animation: none !important; } .hs-dmg { opacity: 0; } }
+@keyframes hsFloat { 0%, 79% { opacity: 0; transform: translateY(6px) scale(0.85) } 83% { opacity: 1; transform: translateY(0) scale(1.1) } 100% { opacity: 0; transform: translateY(-18px) scale(1) } }
+@media (prefers-reduced-motion: reduce) { .hs-hero, .hs-foe, .hs-foe-hit, .hs-dmg, .hs-strike { animation: none !important; } .hs-strike { opacity: 0; } .hs-dmg { opacity: 0; } }
 `;

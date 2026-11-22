@@ -3,6 +3,7 @@
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
+import { claimBounty, refillBounties, swapBounty } from "../game/bounties";
 import type { EquipPos } from "../types/game";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, getGearSalvageEssence, getIdleSkillLevel, isCompanionFavoredGear } from "../data/craftingData";
 import { CropKey, EquipSlot, PillKey, ResourceKey, ScrollKey, SectStyleId, StewardStationId } from "../types/game";
@@ -10,7 +11,7 @@ import { sound } from "../utils/sound";
 import { GARDEN_TUNING, emptyPlot, getSoilUpgrade, harvestPlot } from "../data/garden";
 import { LIBRARY_STUDIES, canPay, generateHallPetition, rememberPetition, getBuildingUpgradeCost, getCompanionHallFit, payCost } from "../data/sectBuildings";
 import { MinigameResult } from "../components/minigames/types";
-import { ACTION_TUNING, brewDurationMs, buildDurationMs, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
+import { ACTION_TUNING, brewDurationMs, buildDurationMs, overseerBuildFactor, createJob, forgeDurationMs, getJob, scribeDurationMs, stationDurationMs, stationFull, nextJobStart } from "../data/timedActions";
 import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { DAILY_GIFT_LIMIT, clampStat, appendLog, advanceQuestProgress, queueRewardBurst } from "../game/engine";
@@ -50,19 +51,8 @@ export function useSectActions(
       const fit = masterComp
         ? getCompanionHallFit(masterComp, buildingId, assignedMaster?.mode, nextLvl)
         : null;
-      const speedFactor =
-        fit?.tier === "S"
-          ? assignedMaster?.mode === "ordered"
-            ? 0.72
-            : 0.8
-          : fit?.tier === "A"
-          ? assignedMaster?.mode === "ordered"
-            ? 0.8
-            : 0.88
-          : assignedMaster?.mode === "ordered"
-          ? 0.86
-          : 1;
-      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl) * speedFactor));
+      const speedFactor = overseerBuildFactor(fit?.tier, assignedMaster?.mode);
+      const durationMs = Math.max(4000, Math.round(buildDurationMs(nextLvl, prev.tutorial?.status === "active") * speedFactor));
       const job = createJob(
         "build",
         buildingId,
@@ -859,7 +849,22 @@ export function useSectActions(
     });
   };
 
+  // --- Sect Bounties ---
+  const bountyActions = {
+    refill: () => setGame((prev) => refillBounties(prev)),
+    claim: (index: number) =>
+      setGame((prev) => {
+        const next = claimBounty(prev, index);
+        if (!next) return prev;
+        sound.harvest();
+        queueRewardBurst("stones", Math.round(next.stones - prev.stones), 0);
+        return next;
+      }),
+    swap: (index: number) => setGame((prev) => swapBounty(prev, index) ?? prev),
+  };
+
   return {
+    bountyActions,
     handleUpgradeBuilding,
     handleAssignBuildingMaster,
     handleRequestHallPetition,

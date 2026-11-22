@@ -24,6 +24,7 @@ import {
   JobStation,
   TimedJob,
   buildDurationMs,
+  overseerBuildFactor,
   formatDuration,
   stationDurationMs,
 } from "../data/timedActions";
@@ -100,11 +101,8 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
   const needsMasterToRestore =
     recruitedCompanions.length > 0 && game.tutorial.status !== "active" && !assignedCompanion;
 
-  const tierSpeedBonus =
-    assignedFit?.tier === "S" ? 0.25 : assignedFit?.tier === "A" ? 0.15 : assignedFit ? 0.08 : 0;
-  const modeSpeedBonus = assignedMasterSlot?.mode === "ordered" ? 0.1 : 0;
-  const rawDuration = buildDurationMs(level + 1);
-  const effectiveDuration = Math.max(4_000, Math.round(rawDuration * (1 - tierSpeedBonus - modeSpeedBonus)));
+  const rawDuration = buildDurationMs(level + 1, game.tutorial?.status === "active");
+  const effectiveDuration = Math.max(4_000, Math.round(rawDuration * overseerBuildFactor(assignedFit?.tier, assignedMasterSlot?.mode)));
 
   const rank = { S: 3, A: 2, B: 1 } as const;
   const sortedCandidates = [...recruitedCompanions].sort((a, b) => {

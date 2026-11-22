@@ -17,6 +17,7 @@ import {
   fightPreview,
   getMartial,
   huntProfile,
+  idleEndurance,
   masteryDamage,
   monsterStats,
   monsterUnlocked,
@@ -43,6 +44,36 @@ const RISK: Record<string, { label: string; cls: string }> = {
   fair: { label: "Fair", cls: "text-[#8a6418]" },
   hard: { label: "Hard", cls: "text-vermilion" },
   deadly: { label: "Deadly", cls: "font-bold text-[#6d1018]" },
+};
+
+/** Safe / Risky / Short idle badge: can this hunt run overnight on your health and food? */
+const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile>; fp: ReturnType<typeof fightPreview> }> = ({ game, prof, fp }) => {
+  const e = idleEndurance(game, prof, fp);
+  const autoEat = getMartial(game).autoEat;
+  const look =
+    e.verdict === "safe"
+      ? { glyph: "安", tone: "jade" as SealTone, title: "Safe to idle", cls: "border-jade/35 bg-jade/10 text-jade" }
+      : e.verdict === "risky"
+      ? { glyph: "險", tone: "gold" as SealTone, title: "Risky idle", cls: "border-gold/45 bg-gold/10 text-[#7c5410]" }
+      : { glyph: "危", tone: "vermilion" as SealTone, title: "Won't last idle", cls: "border-vermilion/35 bg-vermilion/10 text-vermilion" };
+  const span =
+    e.hours === Infinity
+      ? "You heal faster than it hurts you: hunt as long as you like."
+      : e.hours < 1
+      ? `You'd fall back in about ${Math.max(1, Math.round(e.hours * 60))} min.`
+      : `Lasts about ${e.hours >= 24 ? `${Math.floor(e.hours / 24)} d ${Math.round(e.hours % 24)} h` : `${e.hours.toFixed(e.hours < 10 ? 1 : 0)} h`} before you fall back.`;
+  return (
+    <div className={cx("flex items-start gap-2.5 rounded-lg border px-3 py-2", look.cls)}>
+      <Seal glyph={look.glyph} tone={look.tone} size={26} />
+      <div className="min-w-0 flex-1 text-[12px] leading-snug">
+        <div className="text-[13px] font-bold">{look.title}</div>
+        <div className="text-ink-2">
+          {span}
+          {e.hours !== Infinity && !autoEat ? " Turn on Auto-eat to count your food." : ""}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
@@ -279,6 +310,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         fightDone={Math.min(1, hunt.progressMs / fp.fightMs)}
         hit={fp.hit}
         foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / ms.attackMs))}
+        combatStyle={prof.style}
       />
       <div className="mt-2.5 space-y-1.5">
         <div className="flex justify-between text-[11px] text-ink-3">
@@ -427,7 +459,9 @@ const MonsterSheet: React.FC<{
               <StatTile label="XP / hour" value={n(fp.xpPerHour)} tone="jade" />
               <StatTile label="Danger" value={RISK[fp.risk].label} />
             </div>
-          ) : (
+          ) : null}
+          {!isBoss && <IdleBadge game={game} prof={prof} fp={fp} />}
+          {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">
               A duel in the arena, not an idle hunt. Recommended Power {n(T.refPower[zi] * T.bossPower)} (yours {n(prof.power)}). Defeat it to open the next hunting ground and claim
               its gear — the first victory always yields its legendary artifact.

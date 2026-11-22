@@ -1,3 +1,5 @@
+import { StrikeFx, strikeAnimClass } from "./world/StrikeFx";
+import type { CombatStyle } from "../types/martial";
 import React from "react";
 import inkMountains from "../art/ink-mountains.webp";
 import { AlertTriangle, Shield, Zap } from "lucide-react";
@@ -289,6 +291,8 @@ interface CombatArenaStageProps {
   techMasteryLevel: number;
   critChancePct: number;
   lifestealPct: number;
+  /** Your fighting style: shapes the strike effect (sword arc, sword-light streak, Qi burst). */
+  combatStyle?: CombatStyle;
 }
 
 export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
@@ -305,6 +309,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   techMasteryLevel,
   critChancePct,
   lifestealPct,
+  combatStyle,
 }) => {
   const stamp = combat.roundStamp ?? combat.turn;
   const heroSlot =
@@ -331,11 +336,12 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
     : didHeroAttack
     ? "anim-dash-right"
     : didHeroTakeHit
-    ? "anim-hit-shake"
+    ? "anim-hit-shake fx-at-impact"
     : "anim-idle-stance";
 
+  // The struck enemy reacts on the impact frame of your dash, with a brief flash.
   const enemyAnimClass = didEnemyTakeHit
-    ? "anim-hit-shake"
+    ? "anim-hit-shake fx-at-impact"
     : didEnemyLunge
     ? "anim-dash-left"
     : "anim-idle-stance";
@@ -412,7 +418,10 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                 </span>
               )}
               {!didHeroDodge && didHeroTakeHit && (
-                <span key={`ehit-${stamp}`} className={`${floatNum} text-[15px] text-vermilion`}>
+                <span
+                  key={`ehit-${stamp}`}
+                  className={`${floatNum} ${didHeroAttack ? "fx-at-counter" : "fx-at-impact"} text-[15px] text-vermilion`}
+                >
                   -{combat.lastEnemyDmg}
                 </span>
               )}
@@ -470,11 +479,12 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                   Evade
                 </div>
               ) : (
-                <div key={`arc-${stamp}`} className="anim-slash-arc grid h-14 w-14 place-items-center" aria-hidden="true">
-                  <svg viewBox="0 0 64 64" className="h-14 w-14">
-                    <path d="M12 50 C 24 18, 42 14, 54 12 C 44 26, 30 36, 16 54 Z" fill={slashColor} opacity="0.92" />
-                    <path d="M18 48 C 28 24, 40 20, 50 18" stroke="#fcfbf8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-                  </svg>
+                <div
+                  key={`arc-${stamp}`}
+                  className={`${combat.lastActionKind === "palm" ? "fx-strike-burst" : strikeAnimClass(combatStyle)} fx-at-impact grid h-14 w-14 place-items-center`}
+                  aria-hidden="true"
+                >
+                  <StrikeFx style={combat.lastActionKind === "palm" ? "spellcraft" : combatStyle} color={slashColor} />
                 </div>
               )
             ) : (
@@ -488,7 +498,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
               {didEnemyTakeHit && (
                 <span
                   key={`edmg-${stamp}`}
-                  className={`${floatNum} ${combat.wasCrit ? "text-[18px] text-gold" : "text-[15px] text-vermilion"}`}
+                  className={`${floatNum} fx-at-impact ${combat.wasCrit ? "text-[18px] text-gold" : "text-[15px] text-vermilion"}`}
                 >
                   {combat.wasCrit ? "Crit! " : ""}-{combat.lastHitDmg}
                 </span>
@@ -501,7 +511,9 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
             </div>
 
             <div key={`enemy-sprite-${stamp}`} className={enemyAnimClass}>
-              <EnemyMiniSprite slot={enemySlot} kind={enemyKind} telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"} />
+              <div className={didEnemyTakeHit ? "fx-hit-flash fx-at-impact" : undefined}>
+                <EnemyMiniSprite slot={enemySlot} kind={enemyKind} telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"} />
+              </div>
             </div>
 
             <div className="mt-1.5 w-full">

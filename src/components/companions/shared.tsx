@@ -1,5 +1,7 @@
 import React from "react";
+import { sceneText } from "../ui/SceneText";
 import { Check, ChevronDown, Lock } from "lucide-react";
+import { usePref } from "../../game/prefs";
 import type {
   AlignmentInfo,
   Companion,
@@ -223,6 +225,7 @@ export const PulseEventView: React.FC<{
   compMap: Map<string, Companion>;
   onResolve: (eventId: string, choice: SectPulseChoice) => void;
 }> = ({ ev, compMap, onResolve }) => {
+  const showChoiceEffects = usePref("showChoiceEffects");
   const actor = compMap.get(ev.actorId);
   const target = compMap.get(ev.targetId);
   const scene = (
@@ -283,15 +286,7 @@ export const PulseEventView: React.FC<{
                   </p>
                 ) : (
                   <p key={i} className="text-[13px] leading-relaxed text-ink-2">
-                    {para.split(/(\*[^*]+\*)/g).map((seg, j) =>
-                      seg.startsWith("*") && seg.endsWith("*") && seg.length > 1 ? (
-                        <em key={j} className="text-ink-3">
-                          {seg.slice(1, -1)}
-                        </em>
-                      ) : (
-                        <React.Fragment key={j}>{seg}</React.Fragment>
-                      )
-                    )}
+                    {sceneText(para, "text-ink-3")}
                   </p>
                 )
               )}
@@ -311,7 +306,7 @@ export const PulseEventView: React.FC<{
           <div className="mt-3 space-y-1.5">
             <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">Step in</p>
             {ev.choices.map((ch, i) => {
-              const gain = pulseGain(ch);
+              const gain = showChoiceEffects ? pulseGain(ch) : "";
               return (
                 <InkChoice
                   key={i}

@@ -5,6 +5,7 @@
 import type { GameState, GatheringSkillId, IdleSkillId } from "../../types/game";
 import { ledgerEffects } from "../../game/consequences";
 import { patronageEffects } from "../../game/patronage";
+import { bondLadderEffects } from "../../game/bondLadder";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
 import { DAO_SEALS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
@@ -12,6 +13,7 @@ import { SKILL_DEFS } from "./skillDefs";
 import { getTool } from "./tools";
 import { SKILL_TUNING as T } from "./tuning";
 import { levelForXp, masteryLevel } from "./xp";
+import { masteryTotals } from "./mastery";
 import { channelBonuses } from "../cultivation/meridians";
 import { rootSkillSpeed } from "../cultivation/roots";
 import { CULTIVATION_TUNING } from "../cultivation/tuning";
@@ -68,6 +70,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   // The Fate Ledger: permanent effects of your story choices.
   ledgerEffects(state.storyFlags ?? []).forEach((e) => add(out, e));
   patronageEffects(state).forEach((e) => add(out, e));
+  // Bond Ladder: each companion's signature perk, growing with her milestone scenes.
+  bondLadderEffects(state).forEach((e) => add(out, e));
   ls.activeBlessings.forEach((id) => add(out, BLESSINGS.find((b) => b.id === id)?.effects));
   const spot = getMeditationSpot(ls.meditationSpot);
   add(out, spot.effects);
@@ -93,6 +97,14 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   out.craftSpeed += tree.lifeSkillBonus;
   out.skillXp += tree.lifeSkillXpBonus;
 
+  // Skill Mastery checkpoints of the combat skills help every hunt.
+  for (const s of ["blade", "flyingsword", "spellcraft", "ironbody"]) {
+    const m = masteryTotals(state, s);
+    out.huntAttack += m.huntAttack;
+    out.huntHp += m.huntHp;
+    out.huntSpoils += m.huntSpoils;
+  }
+
   const temp = skillLevelOf(state, "tempering");
   out.powerMult += (temp - 1) * T.temperingPowerPerLevel;
   out.hpMult += (temp - 1) * T.temperingHpPerLevel;
@@ -110,6 +122,8 @@ export function skillOwnSpeed(state: GameState, skill: IdleSkillId): number {
   if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
   // Phase 8: a matching spirit root (e.g. Metal → Mining / Forging).
   bonus += rootSkillSpeed(state.cultivation?.roots ?? [], skill);
+  // Skill Mastery checkpoints reached in this skill.
+  bonus += masteryTotals(state, skill).speed;
   return bonus;
 }
 
@@ -118,6 +132,7 @@ export function skillOwnXpBonus(state: GameState, skill: IdleSkillId, b: LifeBon
   let bonus = b.skillXp;
   if (skill === "meditation") bonus += b.meditationXp;
   if (skillLevelOf(state, skill) >= T.maxLevel) bonus += SEAL_SKILL_BONUS;
+  bonus += masteryTotals(state, skill).xp;
   return bonus;
 }
 
@@ -137,7 +152,7 @@ export function gatherSpeedBreakdown(
   const mult = globalGatherMult * (1 + toolSpeed + masterySpeed + own + b.gatherSpeed);
   const doubleChance = Math.min(
     0.9,
-    (tool?.doubleChance ?? 0) + (mLvl - 1) * T.masteryDoublePerLevel + b.doubleDrop
+    (tool?.doubleChance ?? 0) + (mLvl - 1) * T.masteryDoublePerLevel + b.doubleDrop + masteryTotals(state, skill).double
   );
   return { mult, toolSpeed, masterySpeed, own, buff: b.gatherSpeed, doubleChance, masteryLevel: mLvl, tool };
 }

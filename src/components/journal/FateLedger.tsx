@@ -2,6 +2,7 @@
 // permanent effects, and the Epilogue once the Script's story is over.
 
 import React from "react";
+import { sceneText } from "../ui/SceneText";
 import type { GameState } from "../../types/game";
 import { REALM_TARGETS } from "../../data/gameData";
 import { EPILOGUE_TEXT } from "../../data/consequences/epilogue";
@@ -14,15 +15,7 @@ export const Prose: React.FC<{ text: string; className?: string }> = ({ text, cl
   <div className={cx("space-y-2", className)}>
     {text.split(/\n\n+/).map((para, i) => (
       <p key={i} className="text-[13px] leading-relaxed text-ink-2">
-        {para.split(/(\*[^*]+\*)/g).map((seg, j) =>
-          seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
-            <em key={j} className="text-ink-3">
-              {seg.slice(1, -1)}
-            </em>
-          ) : (
-            <React.Fragment key={j}>{seg}</React.Fragment>
-          )
-        )}
+        {sceneText(para, "text-ink-3")}
       </p>
     ))}
   </div>

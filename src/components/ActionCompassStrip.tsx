@@ -1,4 +1,5 @@
 import React from "react";
+import { breakthroughStage } from "../data/breakthrough";
 import {
   Zap,
   Users,
@@ -39,7 +40,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
 }) => {
   const now = Date.now();
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
-  const canBreak = game.qi >= realm.maxQi && game.realmIndex < REALMS.length - 1;
+  const breakStage = breakthroughStage(game);
 
   const arrivedVisitorsCount = game.companions.filter(
     (c) =>
@@ -112,7 +113,7 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
     });
   }
 
-  if (canBreak) {
+  if (breakStage.stage === "ready") {
     actions.push({
       id: "breakthrough",
       label: "Breakthrough Ready",
@@ -123,6 +124,16 @@ export const ActionCompassStrip: React.FC<ActionCompassStripProps> = ({
         onJump("cultivate", "abode");
         onBreakthrough();
       },
+    });
+  } else if (breakStage.stage === "prepare") {
+    // Qi is full but an offering is missing: a calm prompt, no flashing.
+    actions.push({
+      id: "breakthrough",
+      label: "Prepare for Breakthrough",
+      sublabel: `Missing: ${breakStage.missing.join(", ")}`,
+      tone: "border-[#a46a10]/40 bg-[#f9efdc] text-[#7c4d08]",
+      icon: Zap,
+      onClick: () => onJump("cultivate", "abode"),
     });
   }
 

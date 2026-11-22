@@ -1,3 +1,5 @@
+import { SecretRealms, type ExpeditionActions } from "./world/SecretRealms";
+import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HuntingGrounds } from "./world/HuntingGrounds";
 import { findDuelTarget } from "../game/martialEngine";
@@ -21,7 +23,7 @@ import {
   CropKey,
 } from "../types/game";
 import { costLines } from "../data/sectBuildings";
-import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, StatTile, Stagger } from "./ui";
+import { Button, FadeSwitch, InkIcon, ItemIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJustHappened, ScrollHeader, Seal, StatTile, Stagger } from "./ui";
 import { CombatPanel } from "./world/CombatPanel";
 import { PartyBar } from "./world/PartyBar";
 import { About, ArtThumb, LockedList, PowerCheck, SupplyChips, Tag } from "./world/parts";
@@ -52,6 +54,8 @@ interface ExpeditionsViewProps {
   partySynergy: { bonusPct: number; label: string | null };
   grandGateLevel: number;
   missionTimeMult: number;
+  /** Secret-Realm Expeditions (start / claim / dismiss). */
+  expeditionActions?: ExpeditionActions;
   activeMissions: ActiveMission[];
   activeCombat: CombatState | null;
   conqueredRealms: string[];
@@ -131,6 +135,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   partySynergy,
   grandGateLevel,
   missionTimeMult,
+  expeditionActions,
   activeMissions,
   activeCombat,
   conqueredRealms,
@@ -187,7 +192,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   useLayoutEffect(() => {
     if (prevSubViewRef.current === subView) return;
     prevSubViewRef.current = subView;
-    if (gameState.tutorial?.status === "active") return;
+    if (gameState.tutorial?.status === "active" || ribbonTapJustHappened()) return;
     if (window.scrollY > 120) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       document.documentElement.scrollTop = 0;
@@ -206,8 +211,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   const sectFighters = companions.filter(
     (c) => c.recruited && !c.staysInDomain
   );
+  const awayOnExpedition = new Set(gameState.expeditions?.active?.squad ?? []);
   const availableForTraining = sectFighters.filter(
-    (c) => !busyCompanionIds.has(c.id) && !partyIds.includes(c.id)
+    (c) => !busyCompanionIds.has(c.id) && !partyIds.includes(c.id) && !awayOnExpedition.has(c.id)
   );
   const partyMembers = companions.filter((c) => partyIds.includes(c.id));
 
@@ -334,7 +340,11 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           { id: "world", label: "World Map", badge: gameState.activeTravel ? true : undefined },
           { id: "raids", label: "Campaigns" },
           { id: "groves", label: "Hunt" },
-          { id: "training", label: "Training", badge: activeMissions.length },
+          {
+            id: "training",
+            label: "Expeditions",
+            badge: activeMissions.length + (gameState.expeditions?.active && now >= gameState.expeditions.active.endsAt ? 1 : 0),
+          },
         ]}
       />
 
@@ -360,6 +370,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           <>
             {activeCombat && (activeTarget || activeGrove) ? (
               <CombatPanel
+                combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
                 target={activeTarget}
                 grove={activeGrove}
@@ -500,6 +511,9 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
         {subView === "training" && (
           <>
+            {expeditionActions && (
+              <SecretRealms game={gameState} now={now} missionTimeMult={missionTimeMult} actions={expeditionActions} />
+            )}
             {activeMissions.length > 0 && (
               <Panel animate>
                 <ScrollHeader title="On patrol" meta={`${activeMissions.length}`} />
@@ -541,7 +555,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
             )}
 
             <Panel>
-              <ScrollHeader title="Patrols" meta={`${availableForTraining.length} ready`} />
+              <ScrollHeader title="Quick patrols" meta={`${availableForTraining.length} ready`} />
               <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
                 Allies not in your party can patrol for stones and herbs.
               </p>

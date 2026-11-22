@@ -23,10 +23,14 @@ export const ACTION_TUNING = {
   /** Scribing: base seconds + seconds per required Workshop level. */
   scribeBaseSec: 18,
   scribePerTierSec: 10,
-  /** Construction: buildSecPerLevel * nextLevel^buildLevelExp, capped. */
-  buildSecPerLevel: 10,
-  buildLevelExp: 1.4,
-  buildMaxSec: 15 * 60,
+  /**
+   * Construction time to reach each level (seconds), an idle curve: a restore takes minutes,
+   * mid levels a check-in, grand halls an overnight or two-day project (never a week-long wall).
+   * Index = level being built. Overseers and the Reinforce minigame cut it (see overseerBuildFactor).
+   */
+  buildSec: [0, 180, 720, 2100, 5400, 14400, 28800, 57600, 86400, 129600, 172800, 172800, 172800, 172800, 172800, 172800],
+  /** The very first restore during the tutorial (so new players aren't left waiting). */
+  buildTutorialSec: 20,
   /** Each station level shaves this much off its own jobs (max 50%). */
   stationSpeedPerLevel: 0.04,
   /** Meditation: one session of the qi-meter minigame. Miss = base Qi, hit = +activeBonus. */
@@ -137,12 +141,20 @@ export function stationDurationMs(baseSec: number, stationLevel: number): number
   return Math.round(baseSec * 1000 * stationLevelMult(stationLevel));
 }
 
-export function buildDurationMs(nextLevel: number): number {
-  const sec = Math.min(
-    ACTION_TUNING.buildMaxSec,
-    ACTION_TUNING.buildSecPerLevel * Math.pow(nextLevel, ACTION_TUNING.buildLevelExp)
-  );
+export function buildDurationMs(nextLevel: number, tutorialActive = false): number {
+  if (tutorialActive && nextLevel <= 1) return ACTION_TUNING.buildTutorialSec * 1000;
+  const table = ACTION_TUNING.buildSec;
+  const sec = table[Math.max(1, Math.min(table.length - 1, nextLevel))];
   return Math.round(sec * 1000);
+}
+
+/**
+ * How much an assigned Hall Master shortens construction (×duration). A good fit asked politely
+ * saves about a quarter; ordering them works harder still. One formula for the preview and the job.
+ */
+export function overseerBuildFactor(fitTier: "S" | "A" | "B" | null | undefined, mode: string | undefined): number {
+  const base = fitTier === "S" ? 0.7 : fitTier === "A" ? 0.78 : fitTier === "B" ? 0.88 : 1;
+  return fitTier && mode === "ordered" ? base - 0.06 : base;
 }
 
 export function getJob(state: GameState, station: JobStation): TimedJob | null {

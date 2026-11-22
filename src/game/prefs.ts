@@ -1,0 +1,57 @@
+// Small per-device display preferences (not part of the save: they describe how this phone shows the
+// game, not what happened in it). Read with usePref; every component using the same key updates together.
+import { useEffect, useState } from "react";
+
+export interface Prefs {
+  /** Show the numbers a choice changed (Affection, Trust…) next to choices and replies. Off by default: romance, not a spreadsheet. */
+  showChoiceEffects: boolean;
+}
+
+const DEFAULTS: Prefs = { showChoiceEffects: false };
+const KEY = "dao:prefs";
+const EVENT = "dao:prefs-changed";
+
+function readAll(): Prefs {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : DEFAULTS;
+  } catch {
+    return DEFAULTS;
+  }
+}
+
+export function getPref<K extends keyof Prefs>(key: K): Prefs[K] {
+  return readAll()[key];
+}
+
+export function setPref<K extends keyof Prefs>(key: K, value: Prefs[K]): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ ...readAll(), [key]: value }));
+  } catch {
+    // Storage blocked (private mode): the choice still applies until the app closes.
+  }
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: { key, value } }));
+}
+
+export function usePref<K extends keyof Prefs>(key: K): Prefs[K] {
+  const [value, setValue] = useState<Prefs[K]>(() => getPref(key));
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<{ key: keyof Prefs; value: Prefs[K] }>).detail;
+      if (d?.key === key) setValue(d.value);
+    };
+    window.addEventListener(EVENT, on);
+    return () => window.removeEventListener(EVENT, on);
+  }, [key]);
+  return value;
+}
+
+/** "★★ Loved Gift! · +3 Affection · +2 Trust" → "★★ Loved Gift!" (keeps the words, drops the numbers). */
+export function withoutStatNumbers(summary: string | undefined): string | undefined {
+  if (!summary) return summary;
+  const kept = summary.split(" · ").filter((part) => !/[+−-]\s?\d/.test(part));
+  return kept.length ? kept.join(" · ") : undefined;
+}
+
+/** True when a chip/label is just a stat change ("♥ +3 Affection"). */
+export const isStatDelta = (label: string) => /[+−-]\s?\d/.test(label);

@@ -224,7 +224,7 @@ export const HuntingGrounds: React.FC<{
             {expanded && (
               <div className="anim-unroll mt-2">
                 {artFor("zones", zone.id) && (
-                  <img src={artFor("zones", zone.id)} alt="" aria-hidden="true" loading="lazy" className="mb-2 h-[110px] w-full rounded-md object-cover" />
+                  <img decoding="async" src={artFor("zones", zone.id)} alt="" aria-hidden="true" loading="lazy" className="mb-2 h-[110px] w-full rounded-md object-cover" />
                 )}
                 <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
                 <ul className="divide-y divide-[color:var(--hairline)]">

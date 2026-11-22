@@ -13,7 +13,7 @@ export const ArtSeal: React.FC<SealProps & { category: string; id: string }> = (
   if (!src) return <Seal {...seal} />;
   const size = seal.size ?? 28;
   return (
-    <img
+    <img decoding="async"
       src={src}
       alt={seal.label ?? ""}
       aria-hidden={seal.label ? undefined : true}

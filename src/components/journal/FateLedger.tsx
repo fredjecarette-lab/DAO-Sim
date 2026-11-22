@@ -38,7 +38,7 @@ export const CourtReactions: React.FC<{ game: GameState; onDismiss: () => void; 
           if (!c) return null;
           return (
             <li key={x.companionId} className="flex gap-2.5 py-2">
-              <img src={c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top" />
+              <img decoding="async" src={c.portraitUrl} alt="" className="h-10 w-10 shrink-0 rounded-full object-cover object-top" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2">
                   <span className="text-[13px] font-bold text-ink">{c.name}</span>
@@ -116,7 +116,7 @@ export const EpiloguePanel: React.FC<{ game: GameState; onOpenSamsara?: () => vo
     const own = herFates.get(c.id) ?? [];
     return (
       <li key={c.id} className="flex gap-2.5 py-2.5">
-        <img src={c.portraitUrl} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
+        <img decoding="async" src={c.portraitUrl} alt="" className="h-12 w-12 shrink-0 rounded-full object-cover object-top" />
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">
             <span className="text-[13.5px] font-bold text-ink">{c.name}</span>

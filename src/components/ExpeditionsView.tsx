@@ -1,3 +1,4 @@
+import { getMartial } from "../game/martialEngine";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HuntingGrounds } from "./world/HuntingGrounds";
 import { findDuelTarget } from "../game/martialEngine";
@@ -360,6 +361,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           <>
             {activeCombat && (activeTarget || activeGrove) ? (
               <CombatPanel
+                combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
                 target={activeTarget}
                 grove={activeGrove}

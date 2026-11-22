@@ -310,6 +310,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
         fightDone={Math.min(1, hunt.progressMs / fp.fightMs)}
         hit={fp.hit}
         foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / ms.attackMs))}
+        combatStyle={prof.style}
       />
       <div className="mt-2.5 space-y-1.5">
         <div className="flex justify-between text-[11px] text-ink-3">

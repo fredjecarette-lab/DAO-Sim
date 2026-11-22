@@ -755,6 +755,36 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   animation: daoFloatNum 700ms ease-out forwards;
 }
 
+/* Impact sync: effects on the struck side wait for the attacker's dash to land (its peak is at
+   38% of 340 ms), and the counter-hit waits for the dash to finish. */
+.fx-at-impact { animation-delay: 130ms; animation-fill-mode: both; }
+.fx-at-counter { animation-delay: 400ms; animation-fill-mode: both; }
+
+/* A brief bright flash on the struck fighter (hit-stop feel). */
+.fx-hit-flash { animation: daoHitFlash 220ms ease-out both; }
+@keyframes daoHitFlash {
+  0% { filter: brightness(1); }
+  25% { filter: brightness(1.9) saturate(0.6); }
+  100% { filter: brightness(1); }
+}
+
+/* Flying sword: a streak of light shoots across the gap. */
+.fx-strike-streak { animation: daoStrikeStreak 300ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes daoStrikeStreak {
+  0% { transform: translate3d(-46px, 4px, 0) scaleX(0.4); opacity: 0; }
+  30% { opacity: 1; }
+  70% { transform: translate3d(6px, 0, 0) scaleX(1.1); opacity: 1; }
+  100% { transform: translate3d(22px, 0, 0) scaleX(0.6); opacity: 0; }
+}
+
+/* Spellcraft: a Qi burst blooms and fades. */
+.fx-strike-burst { animation: daoStrikeBurst 380ms ease-out both; }
+@keyframes daoStrikeBurst {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  30% { transform: scale(1.05) rotate(25deg); opacity: 1; }
+  100% { transform: scale(1.45) rotate(50deg); opacity: 0; }
+}
+
 @keyframes daoDashRight {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   38% { transform: translate3d(42px, -6px, 0) scale(1.08); }
@@ -1090,6 +1120,9 @@ button:not(:disabled):active {
   .anim-hit-shake,
   .anim-slash-arc,
   .anim-float-num,
+  .fx-hit-flash,
+  .fx-strike-streak,
+  .fx-strike-burst,
   .anim-dash-right,
   .anim-dash-left,
   .anim-dodge-back,

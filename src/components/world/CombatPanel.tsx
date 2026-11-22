@@ -7,6 +7,8 @@ type CombatAction = "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat";
 type CombatItem = "shieldTalisman" | "lightningScroll" | "bloodSeal" | "qiPill";
 
 interface CombatPanelProps {
+  /** Your fighting style (for the strike effect). */
+  combatStyle?: import("../../types/martial").CombatStyle;
   combat: CombatState;
   target: RealmTarget | null;
   grove: SecretGroveDef | null;
@@ -60,6 +62,7 @@ const VERDICTS = [
 
 /** Live battle: arena, controls, skills, scroll belt and the victory/defeat outcome. */
 export const CombatPanel: React.FC<CombatPanelProps> = ({
+  combatStyle,
   combat,
   target,
   grove,
@@ -156,6 +159,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         techMasteryLevel={techMasteryLevel}
         critChancePct={critChancePct}
         lifestealPct={lifestealPct}
+        combatStyle={combatStyle}
       />
 
       {ongoing && (

@@ -52,6 +52,10 @@ import { BOND_LADDER } from "../src/data/companions/bondLadder";
 import { getCompanionPack } from "../src/data/companions";
 import { bondRung } from "../src/game/bondLadder";
 import { toggleInnerCircle } from "../src/game/innerCircle";
+import { MASTERY, masteryTotals } from "../src/data/skills/mastery";
+import { XP_TABLE } from "../src/data/skills/xp";
+import { skillOwnSpeed } from "../src/data/skills/bonuses";
+import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
@@ -699,6 +703,16 @@ test("inner circle: at most five, and only pinned companions raise reaction badg
     const after = queueReactions({ ...all, reactionDay: {} }, "breakthrough");
     for (const id of after.unreadCompanionIds ?? []) assert.ok(["linyue", "waner"].includes(id), `outsider badge: ${id}`);
   }
+});
+
+test("skill mastery: checkpoints add to that skill's speed and XP as levels are reached", () => {
+  const st = defaultState();
+  const at = (lvl: number) => ({ ...st, skillXp: { ...st.skillXp, mining: XP_TABLE[lvl - 1] } });
+  assert.equal(masteryTotals(at(10), "mining").speed + masteryTotals(at(10), "mining").xp + masteryTotals(at(10), "mining").double, 0, "nothing below Lv 15");
+  const hi = masteryTotals(at(95), "mining");
+  assert.ok(hi.speed + hi.xp + hi.double + hi.rare > 0.1, "all four checkpoints count at Lv 95");
+  assert.ok(skillOwnSpeed(at(95), "mining") >= skillOwnSpeed(at(10), "mining"), "speed hook includes mastery");
+  for (const skill of Object.keys(MASTERY)) assert.ok(skill in SKILL_DEFS, `unknown skill ${skill}`);
 });
 
 // ----------------------------------------------------------------------------- report

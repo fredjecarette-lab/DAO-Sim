@@ -20,7 +20,8 @@ import { sound } from "./utils/sound";
 import { CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
-import { CompanionsView, CompSubTab, RosterFilter } from "./components/CompanionsView";
+import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from "./components/CompanionsView";
+import { GameNavContext } from "./components/shell/navContext";
 import { SettingsModal } from "./components/SettingsModal";
 import { rerollGear, upgradeGear } from "./game/reforge";
 import { pickFresh, remember } from "./game/freshPick";
@@ -314,6 +315,8 @@ export default function App() {
 
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [companionPageId, setCompanionPageId] = useState<string | null>(null);
+  /** Which tab a companion page should open on, when a link asks for one (e.g. "quests"). */
+  const [companionPageTabReq, setCompanionPageTabReq] = useState<CompanionPageTab | null>(null);
   const [aiFollowUps, setAiFollowUps] = useState<Record<string, AiFollowUpChoice[]>>({});
 
   // Reset open companion page when switching away from the Companions tab so returning lands on the roster.
@@ -786,7 +789,12 @@ export default function App() {
     } else if (tab === "expeditions" && sub) {
       setExpSubView(sub as ExpSubView);
     } else if (tab === "companions") {
-      if (sub === "pavilion" || sub === "pulse") {
+      if (sub?.startsWith("quest:")) {
+        // A companion's request: open her page on the Quests tab.
+        setCompSubTab("roster");
+        setCompanionPageTabReq("quests");
+        setCompanionPageId(sub.slice(6));
+      } else if (sub === "pavilion" || sub === "pulse") {
         setCompSubTab(sub);
       } else {
         setCompSubTab("roster");
@@ -3470,6 +3478,7 @@ export default function App() {
   );
 
   return (
+    <GameNavContext.Provider value={{ jump: handleActionJump }}>
     <div className="dao-xuan-canvas flex min-h-dvh flex-col text-ink">
       <TopBar
         name={game.protagonist.name}
@@ -3810,6 +3819,8 @@ export default function App() {
             onCloseness={(id, kind, i) => setGame((prev) => shareCloseness(prev, id, kind, i))}
             openCompanionId={companionPageId}
             onOpenCompanion={setCompanionPageId}
+            requestedPageTab={companionPageTabReq}
+            onRequestedPageTabUsed={() => setCompanionPageTabReq(null)}
             onTriggerMilestone={handleTriggerMilestone}
             onReplayMilestone={handleReplayMilestone}
             onToggleFavoriteCompanion={handleToggleFavoriteCompanion}
@@ -4021,5 +4032,6 @@ export default function App() {
         <LevelUpToast game={game} onOpen={(skill) => handleActionJump("character", `life:${skill}`)} />
       )}
     </div>
+    </GameNavContext.Provider>
   );
 }

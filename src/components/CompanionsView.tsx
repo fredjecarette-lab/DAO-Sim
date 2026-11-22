@@ -83,6 +83,9 @@ interface CompanionsViewProps {
   onReplayMilestone?: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleFavoriteCompanion?: (companionId: string) => void;
   onGiftItem?: (companionId: string, giftKey: TailoredGiftKey) => void;
+  /** Open the companion page on this tab (set by links such as a commission), then cleared. */
+  requestedPageTab?: CompanionPageTab | null;
+  onRequestedPageTabUsed?: () => void;
 }
 
 const SUB_TABS: CompSubTab[] = ["roster", "pavilion", "pulse"];
@@ -135,6 +138,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onReplayMilestone,
   onToggleFavoriteCompanion,
   onGiftItem,
+  requestedPageTab,
+  onRequestedPageTabUsed,
 }) => {
   const [internalOpenId, setInternalOpenId] = useState<string | null>(null);
   const openId = controlledOpenId !== undefined ? controlledOpenId : internalOpenId;
@@ -213,6 +218,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   const prevOpenIdRef = useRef(openId);
   const prevSubTabRef = useRef(subTab);
   const prevPageTabRef = useRef(pageTab);
+  const pageOpenedRef = useRef<string | null>(null);
 
   // Each time a companion page opens, start on the most useful tab and reset scroll to page top.
   useEffect(() => {
@@ -220,9 +226,16 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const c = compMap.get(openId);
     if (!c) return;
     const talkable = (c.recruited && !c.staysInDomain) || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
-    setPageTab(talkable ? "stats" : "quests");
+    // A link can ask for a tab (a commission opens her Quests tab); otherwise a new page starts on the default.
+    if (requestedPageTab) {
+      setPageTab(requestedPageTab);
+      onRequestedPageTabUsed?.();
+    } else if (pageOpenedRef.current !== openId) {
+      setPageTab(talkable ? "stats" : "quests");
+    }
+    pageOpenedRef.current = openId;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [openId]);
+  }, [openId, requestedPageTab]);
 
   useLayoutEffect(() => {
     const openChanged = prevOpenIdRef.current !== openId;

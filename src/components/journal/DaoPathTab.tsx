@@ -1,4 +1,5 @@
 import React from "react";
+import { useGameNav } from "../shell/navContext";
 import { BUILDINGS, CROPS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import {
@@ -137,6 +138,7 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
   onOpenCompanionPage,
   onOpenSamsara,
 }) => {
+  const nav = useGameNav();
   const chapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex] ?? null;
   const beat = chapter ? chapter.beats[game.storyBeatIndex] ?? null : null;
   const progress = beat ? evaluateStoryObjective(beat, game, playerPower) : null;
@@ -310,8 +312,12 @@ export const DaoPathTab: React.FC<DaoPathTabProps> = ({
                         : `All ${quest.steps.length} chapters complete`}
                     </div>
                   </div>
-                  <Button variant="quiet" size="sm" onClick={() => onOpenCompanionChat(comp.id)}>
-                    Talk ›
+                  <Button
+                    variant="quiet"
+                    size="sm"
+                    onClick={() => (nav ? nav.jump("companions", `quest:${comp.id}`) : onOpenCompanionChat(comp.id))}
+                  >
+                    Open ›
                   </Button>
                 </div>
                 {step && (

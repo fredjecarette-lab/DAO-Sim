@@ -9,7 +9,7 @@ import {
   getCompanionArrivalInfo,
   lastSaveExport,
 } from "../../data/gameData";
-import { MAIN_STORY_CHAPTERS, evaluateStoryObjective } from "../../data/storyQuests";
+import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getActiveBondCommissions } from "../../data/storyQuests";
 import { daoAffordableCount } from "../../data/skillsAndQuests";
 import type { GameState, JumpTarget } from "../../types/game";
 
@@ -113,6 +113,21 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: "Welcome them into the sect",
       cta: "Go",
       action: { kind: "jump", tab: "companions", sub: "visitors" },
+    });
+  }
+  // A companion's request (her bond-quest step) that can be handed over now, or one waiting on you.
+  // Playtest: a forge commission was visible only inside the forge.
+  const commissions = getActiveBondCommissions(game, calculateEconomyRates(game).playerPower);
+  const ready = commissions.find((cm) => cm.canComplete);
+  if (ready) {
+    out.push({
+      id: `commission_${ready.companionId}`,
+      glyph: "託",
+      tone: "vermilion",
+      title: `${ready.companionName}: ${ready.stepTitle.replace(/^[IVXL]+\.\s*/, "")}`,
+      sub: "Her request is ready to fulfil",
+      cta: "Open",
+      action: { kind: "jump", tab: "companions", sub: `quest:${ready.companionId}` },
     });
   }
   const herbs = game.plots.filter((p) => p.crop && now >= p.endTime).length;

@@ -1,5 +1,6 @@
 // Small shared pieces for the Sect screens (map, building screens, crafting rows).
 import React from "react";
+import { useGameNav } from "../shell/navContext";
 import type { CostLine } from "../../data/sectBuildings";
 import type { ActiveBondCommission } from "../../data/storyQuests";
 import { DaoImg } from "../DaoImg";
@@ -106,6 +107,7 @@ export const CommissionsPanel: React.FC<{
   deliverLabel: string;
   onDeliver?: (companionId: string) => void;
 }> = ({ commissions, deliverLabel, onDeliver }) => {
+  const nav = useGameNav();
   if (commissions.length === 0) return null;
   return (
     <Panel animate>
@@ -113,24 +115,33 @@ export const CommissionsPanel: React.FC<{
       <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
         {commissions.map((cm) => (
           <li key={cm.companionId} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-            <DaoImg
-              src={cm.portraitUrl}
-              alt={cm.companionName}
-              className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
-                {cm.companionName} · {cm.stepTitle}
+            {/* Tap her request to read it in full on her Quests tab (what she asked, what it needs). */}
+            <button
+              type="button"
+              onClick={() => nav?.jump("companions", `quest:${cm.companionId}`)}
+              className="pressable flex min-w-0 flex-1 items-center gap-3 text-left"
+              aria-label={`Read ${cm.companionName}'s request: ${cm.stepTitle}`}
+            >
+              <DaoImg
+                src={cm.portraitUrl}
+                alt={cm.companionName}
+                className="h-11 w-11 shrink-0 rounded-lg border border-ink-2/25 object-cover object-top"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
+                  {cm.companionName} · {cm.stepTitle}
+                </div>
+                <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{cm.stepPrompt}</p>
+                <span className="text-[11px] font-semibold text-gold">Read her request ›</span>
               </div>
-              <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{cm.stepPrompt}</p>
-            </div>
+            </button>
             {onDeliver &&
               (cm.canComplete ? (
                 <Button variant="jade" size="sm" onClick={() => onDeliver(cm.companionId)}>
                   {deliverLabel}
                 </Button>
               ) : (
-                <span className="shrink-0 text-[11.5px] font-semibold text-ink-3">Pending</span>
+                <span className="shrink-0 text-[11.5px] font-semibold text-ink-3">Not ready</span>
               ))}
           </li>
         ))}

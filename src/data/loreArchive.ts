@@ -1,3 +1,4 @@
+import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor } from "./artRegistry";
 import { installNameVariables } from "../game/playerName";
 import { artKey } from "../game/artSeen";
@@ -308,11 +309,9 @@ export function galleryUniverse(): string[] {
  * Gallery only record people you know (no spoilers for the cast still to come).
  */
 export function hasMetCompanion(state: GameState, comp: Companion): boolean {
-  return (
-    comp.recruited ||
-    (state.chatHistory?.[comp.id]?.length ?? 0) > 0 ||
-    (state.recruitProgress?.[comp.id] ?? 0) > 0
-  );
+  // Same rule as the rest of the game (joined, spoken with, or arrived at your gate), plus a begun
+  // gate questline.
+  return metById(state, comp.id) || (state.recruitProgress?.[comp.id] ?? 0) > 0;
 }
 
 export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {

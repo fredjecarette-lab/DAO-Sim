@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { sceneText } from "./ui/SceneText";
-import { Moon, Sparkles, Heart, Crown, Eye, EyeOff } from "lucide-react";
+import { Moon, Sparkles, Heart, Crown, Eye, EyeOff, Maximize2 } from "lucide-react";
 import { Button, InkIcon } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { PivotalSceneData } from "../data/companionIllustrations";
 import { DaoImg } from "./DaoImg";
 import { usePref, withoutStatNumbers } from "../game/prefs";
+import { Lightbox } from "./world/Lightbox";
 
 interface PivotalSceneModalProps {
   scene: PivotalSceneData | null;
@@ -40,6 +41,8 @@ const PivotalSceneBody: React.FC<{
   // Stat numbers only when the player turned on "Show choice effects" (Settings).
   const showChoiceEffects = usePref("showChoiceEffects");
   const shownStatLine = showChoiceEffects ? scene.statLine : withoutStatNumbers(scene.statLine);
+  // Tap the picture to see it full screen (the CG is the reward of a pivotal scene: let it shine).
+  const [enlarged, setEnlarged] = useState(false);
   const isEventCg = Boolean(scene.isFullEventCg);
   const hasPortraits = Boolean(
     scene.protagonistPortrait || scene.companionPortrait || scene.secondCompanionPortrait
@@ -75,7 +78,8 @@ const PivotalSceneBody: React.FC<{
           <DaoImg
             src={scene.backdropUrl}
             alt={scene.title}
-            className={`h-full w-full object-cover ${isEventCg ? "opacity-100" : "opacity-85"}`}
+            onClick={() => setEnlarged(true)}
+            className={`h-full w-full cursor-zoom-in object-cover ${isEventCg ? "opacity-100" : "opacity-85"}`}
             style={{
               filter: scene.isFadeToBlack
                 ? isEventCg
@@ -89,15 +93,15 @@ const PivotalSceneBody: React.FC<{
           <div
             className={
               isEventCg
-                ? "absolute inset-0 bg-gradient-to-t from-[#14151a]/80 via-transparent to-[#14151a]/20"
-                : "absolute inset-0 bg-gradient-to-t from-[#14151a] via-[#14151a]/45 to-[#14151a]/20"
+                ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/80 via-transparent to-[#14151a]/20"
+                : "pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a] via-[#14151a]/45 to-[#14151a]/20"
             }
           />
 
           {/* Dual or Triple Character Illustrated Composition */}
           {showPortraits && hasPortraits && (
             <div
-              className={`absolute inset-0 flex items-end ${
+              className={`pointer-events-none absolute inset-0 flex items-end ${
                 isEventCg
                   ? "justify-between px-4 pb-3 sm:px-6 sm:pb-4"
                   : "justify-center gap-4 px-6 pb-4 sm:gap-8"
@@ -187,20 +191,16 @@ const PivotalSceneBody: React.FC<{
             </div>
           )}
 
-          {/* Scene plaque: a straight lacquer tablet with gold hairlines (the tilted red stamp felt cheap). */}
-          <div className="absolute left-3 right-28 top-3 flex flex-wrap items-center gap-1.5">
-            <span className="anim-panel-enter inline-flex items-center gap-2 border-y border-gold-2/70 bg-[#14151a]/80 px-3 py-[5px] font-heading text-[10.5px] font-semibold uppercase leading-none tracking-[0.22em] text-[#f1dfb4] shadow-[0_2px_10px_rgba(0,0,0,0.35)] backdrop-blur-[2px]">
-              <span aria-hidden="true" className="h-[5px] w-[5px] shrink-0 rotate-45 bg-vermilion" />
-              {scene.sealText}
-            </span>
-            {scene.sceneBadge && (
-              <span className="inline-flex items-center border-y border-gold-2/40 bg-[#14151a]/70 px-2.5 py-[5px] text-[10.5px] font-semibold leading-none tracking-wide text-gold-2">
-                {scene.sceneBadge}
-              </span>
-            )}
-          </div>
-
           <div className="absolute right-2 top-2 flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setEnlarged(true)}
+              aria-label="Enlarge the illustration"
+              title="Enlarge"
+              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/80 text-gold-2 hover:bg-[#14151a]"
+            >
+              <Maximize2 className="h-4 w-4" />
+            </button>
             {hasPortraits && (
               <button
                 type="button"
@@ -239,9 +239,12 @@ const PivotalSceneBody: React.FC<{
         </div>
       }
     >
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">
-        <KindIcon className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{scene.subtitle}</span>
+      <p className="flex items-start gap-1.5 text-[11px] font-bold uppercase leading-snug tracking-[0.1em] text-vermilion">
+        <KindIcon className="mt-[1px] h-3.5 w-3.5 shrink-0" />
+        <span>
+          {scene.sealText ? `${scene.sealText} · ` : ""}
+          {scene.subtitle}
+        </span>
       </p>
       <h2 id="pivotal-scene-title" className="mt-0.5 font-heading text-[19px] font-bold leading-snug text-ink">
         {scene.title}
@@ -254,6 +257,12 @@ const PivotalSceneBody: React.FC<{
           &ldquo;{scene.innerThought}&rdquo;
         </blockquote>
       )}
+      <Lightbox
+        plates={enlarged ? [{ title: scene.title, subtitle: scene.subtitle, imageUrl: scene.backdropUrl }] : null}
+        index={0}
+        onIndex={() => {}}
+        onClose={() => setEnlarged(false)}
+      />
     </ParchmentDialog>
   );
 };

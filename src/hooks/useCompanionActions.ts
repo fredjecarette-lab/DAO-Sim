@@ -1,6 +1,7 @@
 // Companion actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { laterText } from "../data/storyQuests";
+import { rememberGift } from "../game/giftKnowledge";
 import { SOCIAL_PACING, canObserve, countSocial } from "../game/socialClock";
 import {
   COMPANION_GIFT_CATALOG,
@@ -400,7 +401,7 @@ export function useCompanionActions(
       }
 
       const base = {
-        ...prev,
+        ...rememberGift(prev, companionId, giftKey),
         pills: nextPills,
         herbs: nextHerbs,
         companionGiftQuota: {

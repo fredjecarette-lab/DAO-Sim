@@ -16,7 +16,12 @@
   unicode-range: U+2039-203A, U+2190-21FF, U+25B6, U+25B8, U+25BA, U+27F5-27FF;
 }
 
+:root[data-theme="dark"] {
+  /* The in-game Dark theme (Settings › Theme) is drawn by the game itself; native controls follow it. */
+  color-scheme: dark;
+}
 :root {
+  /* Light parchment by default: never let Android/WebView auto-darken the art (system dark mode). */
   color-scheme: light only;
   --paper: #f2f0ea;
   --paper-2: #f8f7f3;
@@ -1217,6 +1222,22 @@ button:not(:disabled):active {
 /* Bottom navigation: the chosen tab pops, its gold bar draws in, badges breathe. */
 .ribbon-bar { transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), width 260ms cubic-bezier(0.2, 0.9, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) { .ribbon-bar { transition: none; } }
+/* Top-bar gathering shortcut: a slow breathing ring, and a "+N" that rises and fades. */
+.gather-chip-ring { box-shadow: 0 0 0 1px rgba(214, 188, 124, 0.35); animation: gatherRing 2.4s ease-in-out infinite; }
+@keyframes gatherRing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.gather-chip-pop { transform: translateX(-50%); animation: gatherPop 1.4s ease-out forwards; }
+@keyframes gatherPop {
+  0% { opacity: 0; translate: 0 4px; }
+  15% { opacity: 1; translate: 0 0; }
+  75% { opacity: 1; }
+  100% { opacity: 0; translate: 0 -6px; }
+}
+/* Repeating action bar (CycleBar): fills linearly once per action, forever. */
+.cycle-fill { transform: translateX(-100%); animation: cycleFill 3s linear infinite; will-change: transform; }
+@keyframes cycleFill {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
 .nav-pop { animation: navPop 360ms cubic-bezier(0.3, 1.5, 0.5, 1); }
 @keyframes navPop {
   0% { transform: scale(0.82) translateY(2px); }
@@ -1225,16 +1246,18 @@ button:not(:disabled):active {
 }
 .nav-bar { transform-origin: center; animation: navBar 280ms cubic-bezier(0.2, 0.9, 0.3, 1); }
 @keyframes navBar {
-  from { transform: translateX(-50%) scaleX(0.2); opacity: 0.4; }
-  to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+  /* The element is centred with Tailwind's `translate` property; animating `transform` here
+     must not translate again, or the marker starts half a width to the left and jumps. */
+  from { transform: scaleX(0.2); opacity: 0.4; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 .nav-glow {
   background: radial-gradient(closest-side, rgba(243, 207, 122, 0.22), rgba(243, 207, 122, 0));
   animation: navGlow 420ms ease-out;
 }
 @keyframes navGlow {
-  from { opacity: 0; transform: translateX(-50%) scale(0.6); }
-  to { opacity: 1; transform: translateX(-50%) scale(1); }
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
 }
 .nav-badge { animation: navBadge 2.6s ease-in-out infinite; }
 @keyframes navBadge {
@@ -1244,4 +1267,51 @@ button:not(:disabled):active {
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-pop, .nav-bar, .nav-glow, .nav-badge { animation: none !important; }
+}
+
+/* -------------------------------------------------------------------------
+ * Reading size (Settings > Text size, src/utils/textScale.ts). Unlayered, so it wins over the
+ * Tailwind utilities: each pixel size class is multiplied by --ts. The bottom navigation keeps
+ * its size (its five labels must fit one row). Regenerate the list when a new size class appears:
+ * a size not listed here simply does not scale.
+ * ------------------------------------------------------------------------- */
+:root { --ts: 1; }
+[data-app-bottomnav] { --ts: 1 !important; }
+.text-\[9px\] { font-size: calc(9px * var(--ts)); }
+.text-\[9\.5px\] { font-size: calc(9.5px * var(--ts)); }
+.text-\[10px\] { font-size: calc(10px * var(--ts)); }
+.text-\[10\.5px\] { font-size: calc(10.5px * var(--ts)); }
+.text-\[11px\] { font-size: calc(11px * var(--ts)); }
+.text-\[11\.5px\] { font-size: calc(11.5px * var(--ts)); }
+.text-\[12px\] { font-size: calc(12px * var(--ts)); }
+.text-\[12\.5px\] { font-size: calc(12.5px * var(--ts)); }
+.text-\[13px\] { font-size: calc(13px * var(--ts)); }
+.text-\[13\.5px\] { font-size: calc(13.5px * var(--ts)); }
+.text-\[14px\] { font-size: calc(14px * var(--ts)); }
+.text-\[14\.5px\] { font-size: calc(14.5px * var(--ts)); }
+.text-\[15px\] { font-size: calc(15px * var(--ts)); }
+.text-\[15\.5px\] { font-size: calc(15.5px * var(--ts)); }
+.text-\[16px\] { font-size: calc(16px * var(--ts)); }
+.text-\[16\.5px\] { font-size: calc(16.5px * var(--ts)); }
+.text-\[17px\] { font-size: calc(17px * var(--ts)); }
+.text-\[18px\] { font-size: calc(18px * var(--ts)); }
+.text-\[19px\] { font-size: calc(19px * var(--ts)); }
+.text-\[20px\] { font-size: calc(20px * var(--ts)); }
+.text-\[22px\] { font-size: calc(22px * var(--ts)); }
+.text-\[24px\] { font-size: calc(24px * var(--ts)); }
+.text-\[26px\] { font-size: calc(26px * var(--ts)); }
+.text-\[28px\] { font-size: calc(28px * var(--ts)); }
+.text-xs { font-size: calc(0.75rem * var(--ts)); }
+.text-sm { font-size: calc(0.875rem * var(--ts)); }
+.text-base { font-size: calc(1rem * var(--ts)); }
+.text-lg { font-size: calc(1.125rem * var(--ts)); }
+.text-xl { font-size: calc(1.25rem * var(--ts)); }
+.text-2xl { font-size: calc(1.5rem * var(--ts)); }
+.text-3xl { font-size: calc(1.875rem * var(--ts)); }
+/* Responsive size classes must still win over the base overrides above. */
+@media (width >= 40rem) {
+  .sm\:text-\[10px\] { font-size: calc(10px * var(--ts)); }
+  .sm\:text-\[11px\] { font-size: calc(11px * var(--ts)); }
+  .sm\:text-\[12px\] { font-size: calc(12px * var(--ts)); }
+  .sm\:text-base { font-size: calc(1rem * var(--ts)); }
 }

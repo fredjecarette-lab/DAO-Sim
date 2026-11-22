@@ -1,4 +1,3 @@
-import { hasMetCompanion } from "../../data/loreArchive";
 import React, { useState } from "react";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
 import {
@@ -36,6 +35,8 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { hasMetCompanion } from "../../data/companions/costars";
+import { knownTastes } from "../../game/giftKnowledge";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
 import { LivingPanel } from "./LivingPanel";
@@ -190,10 +191,41 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   /* ---------- personal bond questline */
   const bondStage = gameState.companionQuests?.[c.id] ?? 0;
   const personalBondQuest = c.recruited ? getCompanionBondQuest(c, gameState) : null;
+  /** What the current bond-quest step asks for (each with whether it is met). */
+  const bondReqsFor = (step: NonNullable<ReturnType<typeof getCompanionBondQuest>>["steps"][number]) => {
+    const forgedCount = Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear?.length ?? 0);
+    const reqs: { label: string; met: boolean }[] = [
+      { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
+    ];
+    if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
+    if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
+    if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
+    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Incense`, met: incenseCount >= step.reqIncense });
+    if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
+    if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
+    (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
+      reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
+    );
+    (Object.entries(step.reqResources ?? {}) as [ResourceKey, number][]).forEach(([k, amt]) =>
+      reqs.push({ label: `${amt} ${RESOURCES[k].name}`, met: (gameState.resources?.[k] ?? 0) >= amt })
+    );
+    (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, amt]) => {
+      const sDef = SCROLL_RECIPES.find((sr) => sr.key === k);
+      reqs.push({ label: `${amt} ${sDef?.name ?? k}`, met: (gameState.scrolls?.[k] ?? 0) >= amt });
+    });
+    return reqs;
+  };
   const hasAnyQuest =
     (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep)) ||
     Boolean(c.staysInDomain && questDef) ||
     Boolean(personalBondQuest && p.onAdvanceCompanionBondQuest && bondStage < personalBondQuest.steps.length);
+  // The Quests tab lights up only when a step can be done right now (playtest: it glowed while the
+  // requirements were still unmet, which read as a false alarm).
+  const bondStep = personalBondQuest && bondStage < personalBondQuest.steps.length ? personalBondQuest.steps[bondStage] : null;
+  const questActionable =
+    (!c.recruited && !c.staysInDomain && arrivalInfo.arrived && Boolean(currentRecruitStep) && canAdvanceRecruit) ||
+    Boolean(c.staysInDomain && questDef && domainOpen && activeQuestStep && canAffordQuest) ||
+    Boolean(bondStep && p.onAdvanceCompanionBondQuest && bondReqsFor(bondStep).every((r) => r.met));
 
   /* ---------- bond scenes */
   const milestones = getCompanionMilestones(c);
@@ -209,7 +241,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tabs: { id: CompanionPageTab; label: string; badge?: boolean }[] = [
     { id: "stats", label: "Stats" },
     { id: "gifts", label: "Gifts" },
-    { id: "quests", label: "Quests", badge: hasAnyQuest },
+    { id: "quests", label: "Quests", badge: questActionable },
     ...(showGearTab ? [{ id: "gear" as const, label: "Gear" }] : []),
     { id: "history", label: "History", badge: canTalk && milestoneReady },
   ];
@@ -219,15 +251,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const pinned = (gameState.innerCircle ?? []).includes(c.id);
   const circleFull = (gameState.innerCircle ?? []).length >= INNER_CIRCLE_MAX;
   const pack = getCompanionPack(c.id);
-  // Only name people you already know: no spoilers about companions who haven't arrived.
-  const knownName = (id: string) => {
-    const o = compMap.get(id);
-    return o && hasMetCompanion(gameState, o) ? o.name : undefined;
-  };
-  const likeNames = c.likes.map(knownName).filter(Boolean).join(", ");
-  const dislikeNames = c.dislikes.map(knownName).filter(Boolean).join(", ");
-  const sparkPartner = c.interRomance ? knownName(c.interRomance.partnerId) : null;
-  const knownRelations = (pack?.relations ?? []).filter((r) => knownName(r.id));
+  // Only people the player has met are named: the web of ties fills in as the sect grows.
+  const met = (id: string) => hasMetCompanion(gameState, id);
+  const likeNames = c.likes.filter(met).map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const dislikeNames = c.dislikes.filter(met).map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const sparkPartner = c.interRomance && met(c.interRomance.partnerId) ? compMap.get(c.interRomance.partnerId)?.name : null;
+  const knownRelations = pack?.relations.filter((r) => met(r.id)) ?? [];
+  const unknownRelations = (pack?.relations.length ?? 0) - knownRelations.length;
 
   /* ================================================================ tabs */
 
@@ -304,7 +334,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
       {p.onFundVenture && <PatronagePanel c={c} game={gameState} onFund={p.onFundVenture} />}
 
       <Panel>
-        <ScrollHeader title={`Karma Tier ${court.confidantRoman}`} meta={court.arcanaTitle} />
+        <ScrollHeader title={`Affinity Rank ${court.confidantRoman}`} meta={court.arcanaTitle} />
         <p className="text-[12.5px] leading-relaxed text-ink-2">
           <strong className="text-ink">
             {court.archetypeLabel}: {court.dispositionStage}.
@@ -335,6 +365,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   );
 
   const giftQuota = gameState.companionGiftQuota?.[c.id];
+  // Loved / liked marks only for gifts already tried with her.
+  const tastes = knownTastes(gameState, c.id, court);
   const giftsUsedToday = giftQuota && giftQuota.day === gameState.day ? giftQuota.count : 0;
   const giftLimitReached = giftsUsedToday >= DAILY_GIFT_LIMIT;
   const mentorReady = p.realmIndex >= 2 || c.awe >= 40;
@@ -358,13 +390,22 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             {bondEntry(c.id)?.giftHint && (
               <p className="-mt-1 mb-1 text-[12px] italic leading-snug text-ink-2">{bondEntry(c.id)!.giftHint}</p>
             )}
-            <p className="-mt-1 mb-2 truncate text-[12px] text-ink-3">
-              Loved: <span className="font-semibold text-vermilion">{court.lovedGiftNames.join(", ")}</span>
+            <p className="-mt-1 mb-2 text-[12px] leading-snug text-ink-3">
+              {tastes.loved.length > 0 ? (
+                <>
+                  Loved:{" "}
+                  <span className="font-semibold text-vermilion">
+                    {tastes.loved.map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k).join(", ")}
+                  </span>
+                  {" · "}
+                </>
+              ) : null}
+              Learn {c.gender === "male" ? "his" : "her"} tastes by giving: each gift you try is remembered.
             </p>
             <Stagger className="grid grid-cols-4 gap-1.5">
               {COMPANION_GIFT_CATALOG.map((item) => {
                 const count = giftCount(item.key, qiPillCount, incenseCount, herbs);
-                const loved = court.lovedGifts.includes(item.key);
+                const loved = tastes.loved.includes(item.key);
                 return (
                   <GiftTile
                     key={item.key}
@@ -372,7 +413,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                     name={item.shortName}
                     count={count}
                     loved={loved}
-                    liked={!loved && court.likedGifts.includes(item.key)}
+                    liked={!loved && tastes.liked.includes(item.key)}
                     disabled={count <= 0 || giftLimitReached}
                     onGive={() => p.onGiftItem?.(c.id, item.key)}
                   />
@@ -456,26 +497,15 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
         </Panel>
       );
     }
-    const forgedCount = Math.max(gameState.counters?.forged ?? 0, gameState.inventoryGear?.length ?? 0);
-    const reqs: { label: string; met: boolean }[] = [
-      { label: `${affShort} ${step.reqAffection}`, met: c.affection >= step.reqAffection },
-    ];
-    if (step.reqTrust) reqs.push({ label: `Trust ${step.reqTrust}`, met: c.trust >= step.reqTrust });
-    if (step.reqStones) reqs.push({ label: `${step.reqStones} Stones`, met: stones >= step.reqStones });
-    if (step.reqPills) reqs.push({ label: `${step.reqPills} Qi Pill`, met: qiPillCount >= step.reqPills });
-    if (step.reqIncense) reqs.push({ label: `${step.reqIncense} Incense`, met: incenseCount >= step.reqIncense });
-    if (step.reqPower) reqs.push({ label: `${step.reqPower} Pwr`, met: playerPower >= step.reqPower });
-    if (step.reqForgedCount) reqs.push({ label: `${step.reqForgedCount} Forged`, met: forgedCount >= step.reqForgedCount });
-    (Object.entries(step.reqHerbs ?? {}) as [CropKey, number][]).forEach(([k, amt]) =>
-      reqs.push({ label: `${amt} ${CROPS[k].name}`, met: (herbs[k] ?? 0) >= amt })
-    );
-    (Object.entries(step.reqResources ?? {}) as [ResourceKey, number][]).forEach(([k, amt]) =>
-      reqs.push({ label: `${amt} ${RESOURCES[k].name}`, met: (gameState.resources?.[k] ?? 0) >= amt })
-    );
-    (Object.entries(step.reqScrolls ?? {}) as [ScrollKey, number][]).forEach(([k, amt]) => {
-      const sDef = SCROLL_RECIPES.find((sr) => sr.key === k);
-      reqs.push({ label: `${amt} ${sDef?.name ?? k}`, met: (gameState.scrolls?.[k] ?? 0) >= amt });
-    });
+    const reqs = bondReqsFor(step);
+    // Which workshop the request belongs to (the same sorting as the workshops' Commissions lists).
+    const workshop = step.reqScrolls
+      ? "scriptorium"
+      : step.reqForgedCount || step.reqResources
+      ? "forge"
+      : step.reqPills || step.reqIncense || step.reqHerbs
+      ? "alchemy hall"
+      : null;
     const canComplete = reqs.every((r) => r.met);
     return (
       <Panel>
@@ -488,6 +518,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             <ReqChip key={r.label} {...r} />
           ))}
         </div>
+        {workshop && (
+          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+            Hand it over here once you have it. The request is also posted in the Sect's {workshop}.
+          </p>
+        )}
         <p className="mt-2 text-[11.5px] font-medium tabular-nums text-jade">
           Reward: +{step.rewardInsight} Insight · +{step.rewardStones} Stones · +{step.affGain} {affShort} · +
           {step.trustGain} Trust
@@ -508,7 +543,6 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const questsTab = (
     <div className="space-y-4">
-      <JourneyPanel c={c} gameState={gameState} names={new Map([...compMap].map(([id, x]) => [id, x.name]))} />
       {!c.recruited && !c.staysInDomain && !arrivalInfo.arrived && (
         <Panel>
           <EmptyState glyph="待" title="Not arrived yet" body={arrivalInfo.requirementHint} />
@@ -565,7 +599,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                           data-tutorial={`companion-recruit-${c.id}`}
                           onClick={() => p.onAdvanceRecruitQuest(c.id)}
                         >
-                          {recruitStepIdx + 1 >= recruitSteps.length ? "Seal Sect Oath & Recruit" : "Complete Step 1"}
+                          {recruitStepIdx + 1 >= recruitSteps.length
+                            ? "Seal the Sect Oath"
+                            : `Continue · step ${recruitStepIdx + 1}/${recruitSteps.length}`}
                         </Button>
                       </>
                     )}
@@ -622,6 +658,8 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           <EmptyState glyph="閒" title="No open quests" body={`No open quests with ${c.name} right now.`} />
         </Panel>
       )}
+      {/* Her story so far sits under the quests: the quest is what you act on. */}
+      <JourneyPanel c={c} gameState={gameState} names={new Map([...compMap].map(([id, x]) => [id, x.name]))} />
     </div>
   );
 
@@ -714,7 +752,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   className="mt-2.5"
                   onClick={() => p.onTriggerMilestone?.(c.id, nextScene)}
                 >
-                  {nextScene.elevationRank ? `View Scene & Crown ${nextScene.elevationRank}` : "View Scene"}
+                  {nextScene.elevationRank ? `Share the moment & crown ${nextScene.elevationRank}` : "Share the moment"}
                 </Button>
               )
             ) : (
@@ -774,6 +812,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 {c.favoriteThings.join(" · ")}
               </InfoRow>
             )}
+            {(tastes.loved.length > 0 || tastes.liked.length > 0) && (
+              <InfoRow label="Gifts you've learned" tone="text-vermilion">
+                {[
+                  ...tastes.loved.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (loved)`),
+                  ...tastes.liked.map((k) => `${COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k} (liked)`),
+                ].join(" · ")}
+              </InfoRow>
+            )}
             {c.petPeeves && c.petPeeves.length > 0 && (
               <InfoRow label="Pet peeves" tone="text-vermilion">
                 {c.petPeeves.join(" · ")}
@@ -792,6 +838,11 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                       <b className="text-ink">{compMap.get(r.id)?.name ?? r.id}</b> · {r.note}
                     </li>
                   ))}
+                  {unknownRelations > 0 && (
+                    <li className="italic text-ink-3">
+                      {unknownRelations === 1 ? "One more tie" : `${unknownRelations} more ties`} to someone you have yet to meet.
+                    </li>
+                  )}
                 </ul>
               </InfoRow>
             )}

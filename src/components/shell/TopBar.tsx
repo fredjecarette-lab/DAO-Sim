@@ -1,6 +1,56 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { DaoImg } from "../DaoImg";
-import { InkIcon } from "../ui";
+import { InkIcon, ItemIcon } from "../ui";
+
+/** The idle gathering action that is running, shown as a small button in the top bar. */
+export interface ActiveGatherInfo {
+  itemKey: string;
+  /** "Woodcutting · Cloudpeak Bamboo" */
+  label: string;
+  /** How many of the item the player owns (a rise shows a "+N" pop). */
+  owned: number;
+  onOpen: () => void;
+}
+
+/**
+ * Top-bar shortcut to the running gathering action (playtest: "show it in the top bar so I can
+ * navigate to that skill quickly, and pop up when I get an item"). New items pop a small "+N".
+ */
+const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
+  const prev = useRef({ key: info.itemKey, owned: info.owned });
+  const [pop, setPop] = useState<{ n: number; id: number } | null>(null);
+  useEffect(() => {
+    const p = prev.current;
+    if (p.key === info.itemKey && info.owned > p.owned) setPop({ n: info.owned - p.owned, id: Date.now() });
+    prev.current = { key: info.itemKey, owned: info.owned };
+  }, [info.itemKey, info.owned]);
+  useEffect(() => {
+    if (!pop) return;
+    const t = window.setTimeout(() => setPop(null), 1400);
+    return () => window.clearTimeout(t);
+  }, [pop]);
+  return (
+    <button
+      type="button"
+      onClick={info.onOpen}
+      aria-label={`${info.label}: open the skill`}
+      title={info.label}
+      className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 hover:bg-white/5"
+    >
+      <span className="gather-chip-ring absolute inset-[3px] rounded-[8px]" aria-hidden="true" />
+      <ItemIcon kind="resource" itemKey={info.itemKey} size={30} className="rounded-md" />
+      {pop && (
+        <span
+          key={pop.id}
+          aria-live="polite"
+          className="gather-chip-pop pointer-events-none absolute -bottom-3 left-1/2 rounded-full bg-jade px-1.5 text-[10.5px] font-bold leading-[16px] text-white shadow"
+        >
+          +{pop.n}
+        </span>
+      )}
+    </button>
+  );
+};
 
 /** 77,235 · 1.24M · 3.1B — keeps the stones chip narrow on phones. */
 export function formatStones(n: number): string {
@@ -24,6 +74,8 @@ interface TopBarProps {
   onOpenCharacter: () => void;
   onOpenJournal: () => void;
   onOpenMenu: () => void;
+  /** The running idle gathering action, if any (hidden while its own page is open). */
+  activeGather?: ActiveGatherInfo | null;
 }
 
 /** Sticky lacquer top bar: identity, spirit stones, Journal + menu, Qi bar underneath. */
@@ -40,6 +92,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenCharacter,
   onOpenJournal,
   onOpenMenu,
+  activeGather,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
   return (
@@ -80,6 +133,8 @@ export const TopBar: React.FC<TopBarProps> = ({
             </span>
           </span>
         </button>
+
+        {activeGather && <GatherChip info={activeGather} />}
 
         <span
           data-reward-target="stones"

@@ -2,7 +2,7 @@ import React, { useEffect, useId, useState } from "react";
 import { CROPS } from "../data/gameData";
 import { CROP_ORDER, farmingHarvestXp } from "../data/skills/farming";
 import { CropKey, PlotState } from "../types/game";
-import { GrowthStage, getGrowthStage, plotGrade } from "../data/garden";
+import { GrowthStage, getGrowthStage, plotGrade, plotOpen, plotUnlockTerrace } from "../data/garden";
 import { formatDuration } from "../data/timedActions";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "./ui";
 import { AboutNote, StoneCoin } from "./sect/SectParts";
@@ -350,7 +350,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   const readyCount = plots.filter((p) => p.crop && now >= p.endTime).length;
   const unwateredCount = plots.filter((p) => p.crop && now < p.endTime && !p.watered).length;
   // Tutorial spotlight: only the first empty plot.
-  const firstEmptyPlot = plots.findIndex((p) => !p.crop);
+  const firstEmptyPlot = plots.findIndex((p, i) => !p.crop && plotOpen(i, herbTerraceLevel));
 
   if (section === "seeds") {
     return (
@@ -479,6 +479,23 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
           const grade = plot.crop ? plotGrade(plot, herbTerraceLevel) : null;
           const soilLv = plot.level ?? 0;
           const needsCare = Boolean(plot.crop && !ready && !plot.watered);
+          if (!plot.crop && !plotOpen(index, herbTerraceLevel)) {
+            // Overgrown: cleared by restoring the Herb Terrace (4 plots in the ruins, 9 at Lv.5).
+            return (
+              <div
+                key={index}
+                aria-label={`Plot ${index + 1}: overgrown, cleared at Herb Terrace Lv.${plotUnlockTerrace(index)}`}
+                className="relative flex min-h-[116px] flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-[#d6c3a0]/40 bg-[#3b3226]/55 p-1.5 text-center"
+              >
+                <Seal glyph="荒" tone="ink" size={26} />
+                <span className="text-[10.5px] font-semibold leading-tight text-[#f1eee6]/80">
+                  Overgrown
+                  <br />
+                  Herb Terrace Lv.{plotUnlockTerrace(index)}
+                </span>
+              </div>
+            );
+          }
           return (
             <button
               key={index}

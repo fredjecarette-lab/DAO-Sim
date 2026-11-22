@@ -42,3 +42,17 @@ export function missingCostars(key: string, text: string, companions: Companion[
     return Boolean(c && !c.recruited && !c.staysInDomain);
   });
 }
+
+/**
+ * Has the player met this companion in this life? Recruited, waiting at the gate, or spoken with
+ * (a domain sovereign you have visited). Relationship lists (who she is close to, entwined fates,
+ * court bonds) name only people the player has met, so the web fills in as the sect grows.
+ */
+export function hasMetCompanion(
+  state: { companions: Companion[]; chatHistory?: Record<string, unknown[]>; gateArrivals?: Record<string, number> },
+  id: string
+): boolean {
+  const c = state.companions.find((x) => x.id === id);
+  if (!c) return false;
+  return Boolean(c.recruited || (state.chatHistory?.[id]?.length ?? 0) > 0 || state.gateArrivals?.[id]);
+}

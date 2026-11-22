@@ -4,6 +4,8 @@ import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
+import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
+import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -30,6 +32,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   );
   const [confirmReset, setConfirmReset] = useState(false);
   const showChoiceEffects = usePref("showChoiceEffects");
+  const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
+  const [theme, setTheme] = useState<ThemeId>(readTheme);
 
   const handleCopy = async () => {
     try {
@@ -108,11 +112,63 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       open={isOpen}
       onClose={close}
       title="Settings & Saves"
-      subtitle="Back up, restore or reset your progress"
+      subtitle="Theme, reading size, and backing up or restoring your progress"
       leading={<Seal glyph="設" tone="ink" size={30} />}
       closeLabel="Close settings"
     >
-      <p className="text-[12.5px] leading-relaxed text-ink-2">
+      <section>
+        <ScrollHeader title="Theme" level={4} />
+        <div role="radiogroup" aria-label="Theme" className="mb-4 mt-2 grid grid-cols-3 gap-1.5">
+          {THEMES.map((t) => {
+            const on = theme === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => {
+                  setTheme(t.id);
+                  saveTheme(t.id);
+                }}
+                className={cx(
+                  "pressable rounded-md border px-1 py-2 text-[13px] font-semibold",
+                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+        <ScrollHeader title="Text size" level={4} />
+        <div role="radiogroup" aria-label="Text size" className="mt-2 grid grid-cols-4 gap-1.5">
+          {TEXT_SCALES.map((t) => {
+            const on = textScale === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => {
+                  setTextScale(t.id);
+                  saveTextScale(t.id);
+                }}
+                className={cx(
+                  "pressable rounded-md border px-1 py-2 font-semibold",
+                  on ? "border-gold bg-gold/15 text-ink" : "border-[var(--hairline)] bg-paper-2 text-ink-2"
+                )}
+                style={{ fontSize: `${13 * t.scale}px` }}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <p className="mt-4 text-[12.5px] leading-relaxed text-ink-2">
         Progress auto-saves in this browser. Clearing browser data or switching phones loses it, so download a save
         file now and then.
       </p>
@@ -130,7 +186,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       )}
 
       <section className="mt-3">
-        <ScrollHeader title="Display" level={4} />
+        <ScrollHeader title="Conversations" level={4} />
         <button
           type="button"
           role="switch"

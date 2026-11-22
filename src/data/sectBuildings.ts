@@ -408,7 +408,7 @@ export function getBuildingPerks(buildingId: string, companions: Companion[] = [
       );
       break;
     case "martial_arena":
-      perLevel.push(SPEED_LINE, "Each level: +45 Party Power, expeditions 5% shorter", SKILL_LINE("Beast Hunting"), "Body Tempering sessions run here (4% faster per level)");
+      perLevel.push(SPEED_LINE, "Each level: +45 Party Power, expeditions 5% shorter", SKILL_LINE("Beast Trapping"), "Body Tempering sessions run here (4% faster per level)");
       TRAINING_DRILLS.forEach((d) => add(d.minLevel, `Drill: ${d.name}`));
       break;
     case "herb_terrace":

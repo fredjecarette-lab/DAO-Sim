@@ -2,7 +2,7 @@
 // All numbers are meant to be tuned freely.
 
 import { CropKey, PlotState, ResourceKey } from "../types/game";
-import { isCropKey } from "./skills/farming";
+import { CROP_DEFS, isCropKey } from "./skills/farming";
 
 export const GARDEN_TUNING = {
   /** Quality points for a plot that was tended at all. */
@@ -34,13 +34,28 @@ export interface GradeDef {
 
 /** Highest grade first. */
 export const CROP_GRADES: GradeDef[] = [
-  { grade: "Perfect", minScore: 80, herbs: 3, seedBack: 1, color: "#a46a10", short: "S" },
-  { grade: "Superior", minScore: 55, herbs: 2, seedBack: 1, color: "#593b8b", short: "A" },
-  { grade: "Fine", minScore: 30, herbs: 2, seedBack: 0, color: "#1b7a58", short: "B" },
-  { grade: "Common", minScore: 0, herbs: 1, seedBack: 0, color: "#7c6a52", short: "C" },
+  { grade: "Perfect", minScore: 80, herbs: 6, seedBack: 2, color: "#a46a10", short: "S" },
+  { grade: "Superior", minScore: 55, herbs: 4, seedBack: 1, color: "#593b8b", short: "A" },
+  { grade: "Fine", minScore: 30, herbs: 3, seedBack: 1, color: "#1b7a58", short: "B" },
+  { grade: "Common", minScore: 0, herbs: 2, seedBack: 0, color: "#7c6a52", short: "C" },
 ];
 
 export type GrowthStage = "Empty" | "Seed" | "Sprout" | "Growing" | "Mature";
+
+/** The garden has 9 plots; restoring the Herb Terrace clears them (4 open in the ruins, all 9 at Lv.5). */
+export const TOTAL_PLOTS = 9;
+export const BASE_OPEN_PLOTS = 4;
+export function openPlotCount(terraceLevel: number): number {
+  return Math.min(TOTAL_PLOTS, BASE_OPEN_PLOTS + Math.max(0, Math.floor(terraceLevel || 0)));
+}
+/** Herb Terrace level that clears plot `index` (0-based). */
+export function plotUnlockTerrace(index: number): number {
+  return Math.max(0, index + 1 - BASE_OPEN_PLOTS);
+}
+/** A plot can be planted when it is open; a crop already growing in a closed plot (old saves) still ripens. */
+export function plotOpen(index: number, terraceLevel: number): boolean {
+  return index < openPlotCount(terraceLevel);
+}
 
 export function getGrowthStage(plot: PlotState, now: number, totalMs: number): GrowthStage {
   if (!plot.crop) return "Empty";
@@ -74,7 +89,20 @@ export function gradeForScore(score: number): GradeDef {
 }
 
 export function plotGrade(plot: PlotState, terraceLevel: number): GradeDef {
-  return gradeForScore(plotQualityScore(plot, terraceLevel));
+  const g = gradeForScore(plotQualityScore(plot, terraceLevel));
+  if (!plot.handTended) return g;
+  // Tended by hand (a won minigame): one grade higher.
+  const i = CROP_GRADES.indexOf(g);
+  return i > 0 ? CROP_GRADES[i - 1] : g;
+}
+
+/** Slow crops (Ash-Ember Pepper and later, 2 h+) yield more per grade, so a long crop pays off. */
+const LATE_HERBS: Record<CropGrade, number> = { Common: 3, Fine: 4, Superior: 6, Perfect: 9 };
+const LATE_CROP_TIER = 6;
+
+/** Herbs a plot of this crop yields at this grade. */
+export function herbsForGrade(crop: CropKey, grade: GradeDef): number {
+  return (CROP_DEFS[crop]?.tier ?? 0) >= LATE_CROP_TIER ? LATE_HERBS[grade.grade] : grade.herbs;
 }
 
 export interface HarvestResult {
@@ -93,7 +121,9 @@ export function harvestPlot(
   if (!plot.crop) return null;
   const g = plotGrade(plot, terraceLevel);
   const extra = Math.random() < doubleChance ? 1 : 0;
-  return { crop: plot.crop, herbs: g.herbs + extra, seedBack: g.seedBack, grade: g.grade };
+  // Hand-tended past Perfect: the grade can't rise, so +2 herbs instead.
+  const tendBonus = plot.handTended && gradeForScore(plotQualityScore(plot, terraceLevel)).grade === "Perfect" ? 2 : 0;
+  return { crop: plot.crop, herbs: herbsForGrade(plot.crop, g) + extra + tendBonus, seedBack: g.seedBack, grade: g.grade };
 }
 
 /** A plot after harvest: empty, but it keeps its soil level. */
@@ -137,6 +167,7 @@ export function normalizePlot(raw: unknown): PlotState {
     level,
   };
   if (crop && typeof p.care === "number" && Number.isFinite(p.care)) out.care = Math.max(0, Math.min(1, p.care));
+  if (crop && p.handTended === true) out.handTended = true;
   if (crop && typeof p.bonusYield === "number") out.bonusYield = p.bonusYield;
   return out;
 }

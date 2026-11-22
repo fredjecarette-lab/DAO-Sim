@@ -1,3 +1,4 @@
+import { hasMetCompanion } from "../../data/loreArchive";
 import React, { useState } from "react";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
 import {
@@ -218,9 +219,15 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const pinned = (gameState.innerCircle ?? []).includes(c.id);
   const circleFull = (gameState.innerCircle ?? []).length >= INNER_CIRCLE_MAX;
   const pack = getCompanionPack(c.id);
-  const likeNames = c.likes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
-  const dislikeNames = c.dislikes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
-  const sparkPartner = c.interRomance ? compMap.get(c.interRomance.partnerId)?.name : null;
+  // Only name people you already know: no spoilers about companions who haven't arrived.
+  const knownName = (id: string) => {
+    const o = compMap.get(id);
+    return o && hasMetCompanion(gameState, o) ? o.name : undefined;
+  };
+  const likeNames = c.likes.map(knownName).filter(Boolean).join(", ");
+  const dislikeNames = c.dislikes.map(knownName).filter(Boolean).join(", ");
+  const sparkPartner = c.interRomance ? knownName(c.interRomance.partnerId) : null;
+  const knownRelations = (pack?.relations ?? []).filter((r) => knownName(r.id));
 
   /* ================================================================ tabs */
 
@@ -777,10 +784,10 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 <span className="italic">{c.spicyQuirk}</span>
               </InfoRow>
             )}
-            {pack && pack.relations.length > 0 && (
+            {knownRelations.length > 0 && (
               <InfoRow label="Bonds & rivalries" tone="text-jade">
                 <ul className="space-y-0.5">
-                  {pack.relations.map((r) => (
+                  {knownRelations.map((r) => (
                     <li key={r.id}>
                       <b className="text-ink">{compMap.get(r.id)?.name ?? r.id}</b> · {r.note}
                     </li>

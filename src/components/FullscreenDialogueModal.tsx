@@ -74,7 +74,7 @@ interface FullscreenDialogueModalProps {
   onSelectDialogueOption: (
     companionId: string,
     option: DialogueOption,
-    episodeMeta?: { episodeId: string; isFinalBeat: boolean }
+    episodeMeta?: { episodeId: string; isFinalBeat: boolean; beatNarrative?: string }
   ) => Promise<void> | void;
   /** Free-typed AI message. Resolves true if accepted; false keeps the typed draft. */
   onSendFreeMessage: (
@@ -393,7 +393,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     setEpisodeBeatStep((s) => s + 1);
     // Collapse response drawer after choosing so the player reads the companion's reaction first
     setIsResponseOpen(false);
-    void onSelectDialogueOption(companion.id, opt, { episodeId, isFinalBeat });
+    // The beat's scene goes into the history with the reply, so the log reads in order later.
+    void onSelectDialogueOption(companion.id, opt, { episodeId, isFinalBeat, beatNarrative: dynamicBeat.sceneNarrative });
   };
 
   const handleOfferGift = (key: TailoredGiftKey) => {
@@ -438,6 +439,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     }`;
   const choiceCount = chatMode === "scripted" && dynamicBeat.episodeConcluded ? 0 : dynamicBeat.options.length;
   const episodeDone = chatMode === "scripted" && dynamicBeat.episodeConcluded;
+  // A talk is waiting on the player: its current beat is shown as her latest bubble, at the bottom of
+  // the feed right above the replies (it used to sit above all the history, so a reach-out that
+  // arrived meanwhile looked like the line the player was answering).
+  const activePrompt = chatMode === "scripted" && !episodeDone && choiceCount > 0 && Boolean(dynamicBeat.sceneNarrative);
   const affName = companion.gender === "male" ? "Brotherhood" : "Affection";
 
   return createPortal(
@@ -795,6 +800,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           >
             <div className="anim-chat-settle mt-auto space-y-3">
               {/* Current scene (tap to read it all) */}
+              {!activePrompt && (
               <button
                 type="button"
                 onClick={() => setSceneExpanded((v) => !v)}
@@ -820,9 +826,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   <Actions text={dynamicBeat.sceneNarrative} />
                 </span>
               </button>
+              )}
 
               {/* Chat bubbles */}
-              {displayMessages.length === 0 ? (
+              {displayMessages.length === 0 && activePrompt ? null : displayMessages.length === 0 ? (
                 <Bubble
                   speaker={companion.name}
                   tone="companion"
@@ -846,7 +853,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 />
               ) : (
                 displayMessages.map((msg, idx) => {
-                  const isLastCompanion = idx === lastCompanionMsgIndex && !isSendingChat;
+                  const isLastCompanion = idx === lastCompanionMsgIndex && !isSendingChat && !activePrompt;
                   return (
                     <Bubble
                       key={msg.id}
@@ -876,6 +883,24 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     />
                   );
                 })
+              )}
+
+              {/* The talk's current beat, as her latest line (tap to open the replies) */}
+              {activePrompt && !isSendingChat && (
+                <Bubble
+                  key={`beat_${dynamicBeat.episodeId}_${dynamicBeat.beatNumber}`}
+                  speaker={`${companion.name} · ${dynamicBeat.sceneTitle}`}
+                  tone="companion"
+                  text={dynamicBeat.sceneNarrative}
+                  isLastCompanionBubble
+                  isResponseOpen={isResponseOpen}
+                  choiceCount={choiceCount}
+                  episodeConcluded={episodeDone}
+                  onToggleResponse={() => {
+                    setIsGiftDrawerOpen(false);
+                    setIsResponseOpen((v) => !v);
+                  }}
+                />
               )}
 
               {isSendingChat && (

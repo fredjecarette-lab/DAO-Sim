@@ -323,6 +323,41 @@ export default function App() {
     }
   }, [currentTab]);
 
+  // Any new line from a companion whose chat is not open (a bond step, a recruit beat, a reaction, a
+  // reach-out) marks her unread, so the Companions badge and her card say there is something to read.
+  // Playtest: whole exchanges arrived in the log while the player was elsewhere, unannounced.
+  const activeChatRef = useRef<string | null>(null);
+  activeChatRef.current = activeChatId;
+  const seenChatRef = useRef<Record<string, number> | null>(null);
+  useEffect(() => {
+    const lastCompanionAt = (msgs: ChatMessage[] | undefined) => {
+      if (!msgs) return 0;
+      for (let i = msgs.length - 1; i >= 0; i -= 1) if (msgs[i].role === "companion") return msgs[i].timestamp || 0;
+      return 0;
+    };
+    const history = game.chatHistory ?? {};
+    if (!seenChatRef.current) {
+      // First run: what is already in the save counts as seen.
+      seenChatRef.current = Object.fromEntries(Object.keys(history).map((id) => [id, lastCompanionAt(history[id])]));
+      return;
+    }
+    const seen = seenChatRef.current;
+    const fresh: string[] = [];
+    for (const id of Object.keys(history)) {
+      const at = lastCompanionAt(history[id]);
+      if (at > (seen[id] ?? 0)) {
+        seen[id] = at;
+        if (id !== activeChatRef.current) fresh.push(id);
+      }
+    }
+    if (fresh.length === 0) return;
+    setGame((prev) => {
+      const unread = prev.unreadCompanionIds ?? [];
+      const add = fresh.filter((id) => !unread.includes(id));
+      return add.length ? { ...prev, unreadCompanionIds: [...add, ...unread] } : prev;
+    });
+  }, [game.chatHistory]);
+
   // Each time a companion's chat opens, advance their illustration rotation and clear unread reach-out badge.
   useEffect(() => {
     if (!activeChatId) return;
@@ -529,6 +564,9 @@ export default function App() {
         if (!canMessage(prev, now)) return prev;
         const reach = generateProactiveReachOut(prev);
         if (!reach) return prev;
+        // Never drop a note into the conversation the player is reading right now (it would land
+        // between a talk's line and the reply); she will write again later.
+        if (reach.companionId === activeChatRef.current) return prev;
         const comp = prev.companions.find((c) => c.id === reach.companionId);
         if (!comp) return prev;
         const proactiveMsg: ChatMessage = {
@@ -2248,7 +2286,7 @@ export default function App() {
   const handleSelectDialogueOption = async (
     companionId: string,
     option: DialogueOption,
-    episodeMeta?: { episodeId: string; isFinalBeat: boolean }
+    episodeMeta?: { episodeId: string; isFinalBeat: boolean; beatNarrative?: string }
   ) => {
     const comp = game.companions.find((c) => c.id === companionId);
     if (!comp || isSendingChat) return;
@@ -2308,6 +2346,13 @@ export default function App() {
       tone: option.tone,
       timestamp: Date.now(),
     };
+    // The beat the player answered goes into the history first, so the log keeps its context
+    // (playtest: a reply read as if it answered a reach-out that arrived in between).
+    const beatText = episodeMeta?.beatNarrative?.trim();
+    const withBeat = (history: ChatMessage[]): ChatMessage[] =>
+      beatText && history[history.length - 1]?.text !== beatText
+        ? [...history, { id: `beat_${Date.now()}`, role: "companion", text: beatText, timestamp: Date.now() - 1 }]
+        : history;
 
     let replyText =
       option.localReply ??
@@ -2437,7 +2482,7 @@ export default function App() {
         dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
         chatHistory: {
           ...prev.chatHistory,
-          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg]),
+          [companionId]: trimChatHistory([...withBeat(prev.chatHistory[companionId] ?? []), userMsg, replyMsg]),
         },
       };
     });

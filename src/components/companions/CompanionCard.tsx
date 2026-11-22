@@ -47,7 +47,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const status = c.strained
     ? "Strained — make amends"
     : unread
-    ? "Reached out to you"
+    ? "New messages to read"
     : talk && !talkedToday
     ? `New conversation: ${talk.title}`
     : milestoneReady

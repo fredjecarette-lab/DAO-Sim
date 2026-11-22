@@ -21,6 +21,10 @@ import '@fontsource/yuji-syuku/400.css';
 import '@fontsource/ma-shan-zheng/400.css';
 import './index.css';
 import {IS_APP_BUILD} from './utils/platform';
+import {applyTextScale} from './utils/textScale';
+
+// The player's reading size (Settings > Text size) applies before the first paint.
+applyTextScale();
 
 // Every motion/react animation becomes instant when the player prefers reduced motion.
 createRoot(document.getElementById('root')!).render(

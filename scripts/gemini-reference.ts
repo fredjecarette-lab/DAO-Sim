@@ -2,9 +2,11 @@
 // writers working outside the repo (e.g. Gemini).  npx tsx scripts/gemini-reference.ts <outDir>
 import "../src/data/nameVariables";
 import { writeFileSync, mkdirSync } from "fs";
-import { defaultState, normalizeState, REALMS, PILLS } from "../src/data/gameData";
+import { defaultState, normalizeState, REALMS, PILLS, TRAINING_MISSIONS } from "../src/data/gameData";
 import { DISHES } from "../src/data/skills/recipes";
 import { CROP_DEFS } from "../src/data/skills/farming";
+import { SPIRIT_PETS } from "../src/data/skills/milestones";
+import { GATHERING_THOUGHTS, GATHERING_NARRATION } from "../src/data/companions/gatheringLines";
 import { FORGE_RECIPES } from "../src/data/craftingData";
 import { COMPANION_PACKS, COMPANION_LIVING, loadCompanionTalks } from "../src/data/companions";
 import { RESOURCE_LIST } from "../src/data/craftingData";
@@ -24,7 +26,7 @@ const companions = s.companions.map((c: any) => {
   const p: any = COMPANION_PACKS[c.id] ?? {};
   const l: any = COMPANION_LIVING[c.id];
   return {
-    id: c.id, name: c.name, gender: c.gender, title: c.title, sectRole: c.sectRole,
+    id: c.id, name: c.name, gender: c.gender, title: c.title, sectRole: c.sectRole, combatRole: c.combatRole, homeRealmId: c.homeRealmId,
     ageText: p.ageText, arrivesInChapter: p.chapter, staysInDomain: !!c.staysInDomain,
     voice: p.voice, bio: p.bio, personalityTags: p.personalityTags, likes: p.likes, dislikes: p.dislikes,
     favoriteThings: p.favoriteThings, petPeeves: p.petPeeves, spicyQuirk: p.spicyQuirk,
@@ -32,6 +34,7 @@ const companions = s.companions.map((c: any) => {
     milestones: (p.milestones ?? []).map((m: any) => ({ stage: m.stageNum, title: m.title })),
     idleThoughtsSample: (p.idleThoughts ?? []).slice(0, 3),
     existingBreakthroughReaction: l?.reactions?.breakthrough,
+    existingReactions: l?.reactions,
     lovedGifts: getCompanionCourtingProfile(c, s).lovedGifts,
     likedGifts: getCompanionCourtingProfile(c, s).likedGifts,
   };
@@ -48,4 +51,9 @@ w("skills.json", Object.entries(SKILL_DEFS).map(([id, d]: any) => ({ id, name: d
 w("gathering_replies_current.json", GATHERING_REPLIES);
 w("build_timers_current.json", Array.from({ length: 10 }, (_, i) => ({ toLevel: i + 1, seconds: Math.round(buildDurationMs(i + 1) / 1000) })));
 w("crafted_and_grown.json", { pills: PILLS.map((p: any) => ({ key: p.key ?? p.id, name: p.name })), dishes: DISHES.map((d: any) => ({ id: d.id, name: d.name, reqLevel: d.reqLevel })), crops: Object.entries(CROP_DEFS).map(([k, c]: any) => ({ key: k, name: c.name })), forgeRecipes: FORGE_RECIPES.map((r: any) => ({ id: r.id, name: r.name })) });
+w("expeditions_current.json", TRAINING_MISSIONS);
+w("spirit_pets.json", SPIRIT_PETS.map((p: any) => ({ id: p.id, skill: p.skill, name: p.name, effectText: p.effectText, desc: p.desc })));
+w("blueprints.json", FORGE_RECIPES.map((r: any) => ({ id: r.id, name: r.name, tier: r.tier, slot: r.slot, cityExclusive: r.cityExclusive ?? null, legendary: !!r.legendary, dropOnly: !!r.dropOnly, line: r.line ?? null })));
+w("gathering_thoughts_current.json", GATHERING_THOUGHTS);
+w("gathering_narration_current.json", GATHERING_NARRATION);
 console.log(companions.length, "companions");

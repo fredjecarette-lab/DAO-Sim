@@ -280,6 +280,29 @@ for (const occ of Object.keys(NEW_GATHERING_REPLIES) as GatheringOccasion[]) {
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
+/** A template like "…eyes {other} across the pool…" as a pattern matching it with any name filled in. */
+const templateCache = new Map<string, RegExp>();
+function templatePattern(p: string): RegExp {
+  let re = templateCache.get(p);
+  if (!re) {
+    re = new RegExp(`^${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\w+\\\}/g, "[\\s\\S]*?")}$`);
+    templateCache.set(p, re);
+  }
+  return re;
+}
+
+/**
+ * True when this template was already said, by anyone, with any name in it. Comparing finished
+ * lines missed name-swapped copies: two guests both "eyed {other} across the pool" (Nov 2026 playtest).
+ */
+function templateUsed(p: string, used: Set<string>): boolean {
+  if (used.has(p)) return true;
+  if (!p.includes("{")) return false;
+  const re = templatePattern(p);
+  for (const u of used) if (re.test(u)) return true;
+  return false;
+}
+
 /**
  * Pick a line from a pool that hasn't been used yet. With allowRepeat false it returns null when
  * the pool is used up (so the caller can try a wider pool before repeating anything).
@@ -292,11 +315,12 @@ export function pickLine(
   allowRepeat = true
 ): string | null {
   if (!pool || pool.length === 0) return null;
-  const filled = pool.map((p) => fill(p, vars));
-  const fresh = filled.filter((x) => !used.has(x));
+  const fresh = pool.filter((p) => !templateUsed(p, used));
   if (fresh.length === 0 && !allowRepeat) return null;
-  const from = fresh.length > 0 ? fresh : filled;
-  const line = from[Math.abs(seed) % from.length];
+  const from = fresh.length > 0 ? fresh : pool;
+  const template = from[Math.abs(seed) % from.length];
+  const line = fill(template, vars);
+  used.add(template);
   used.add(line);
   return line;
 }

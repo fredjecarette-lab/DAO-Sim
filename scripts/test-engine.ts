@@ -616,6 +616,31 @@ test("a shared night waits for the first night with both women (order of firsts)
   assert.ok(some.length > 0, "no joint scene opens after milestone 4");
 });
 
+test("rival gathering guests never say the same line or thought with the names swapped", () => {
+  const base = defaultState().companions;
+  const ly = { ...base.find((c) => c.id === "linyue")!, dislikes: ["waner"] };
+  const wa = { ...base.find((c) => c.id === "waner")!, dislikes: ["linyue"] };
+  const strip = (x: string) => x.replace(/Lin Yue|Ye Wan'er/g, "X");
+  let history: string[] = [];
+  let reply: string | undefined;
+  const thoughts = new Set<string>();
+  const replies = new Set<string>();
+  for (let t = 0; t < 5; t++) {
+    const r = buildLocalGatheringTurn([ly, wa], "hotspring", reply, "neutral", null, history, t);
+    const [a, b] = r.turn.beats;
+    assert.notEqual(strip(a.text), strip(b.text), `turn ${t}: both guests said "${a.text.slice(0, 50)}"`);
+    for (const beat of r.turn.beats) {
+      if (!beat.innerThought) continue;
+      assert.ok(!thoughts.has(strip(beat.innerThought)), `thought repeated: ${beat.innerThought}`);
+      thoughts.add(strip(beat.innerThought));
+    }
+    reply = r.followUpChoices[0].prompt;
+    assert.ok(!replies.has(reply), `reply offered again: ${reply}`);
+    replies.add(reply);
+    history = [...history, ...(r.turn.playerLine ? [r.turn.playerLine] : []), ...r.turn.beats.flatMap((x) => [x.text, x.innerThought ?? ""])];
+  }
+});
+
 // ----------------------------------------------------------------------------- report
 costarTests().then(() => {
   for (const f of failures) console.log(f);

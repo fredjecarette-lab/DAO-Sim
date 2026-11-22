@@ -149,7 +149,18 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
     selectedGuests.every((c) => c.gender === "female" && c.affection >= 45 && milestonesDone(c, gameState) >= 4);
 
   const invitedInSession = gathering ? availableCompanions.filter((c) => gathering.invitedIds.includes(c.id)) : [];
-  const guidedChoices = gathering ? getPavilionGuidedChoices(gathering.occasion, invitedInSession, gameState) : [];
+  // Each turn offers fresh replies (they rotate through the occasion's pool) plus any special moves
+  // you've unlocked (seat your Favourite, a kiss, the curtains…), never one you've already said.
+  const guidedChoices = (() => {
+    if (!gathering) return [] as DialogueOption[];
+    const base = getPavilionGuidedChoices(gathering.occasion, invitedInSession, gameState);
+    const BASIC = new Set(["pav_harmony_toast", "pav_playful_game", "pav_villain_whisper"]);
+    const special = base.filter((o) => !BASIC.has(o.id ?? ""));
+    const rotating = gathering.followUpChoices?.length ? gathering.followUpChoices : base.filter((o) => BASIC.has(o.id ?? ""));
+    const said = new Set(gathering.turns.map((t) => t.playerLine).filter(Boolean));
+    const fresh = [...rotating, ...special].filter((o) => !said.has(o.prompt));
+    return fresh.length ? fresh : rotating;
+  })();
   const leadGuest = invitedInSession[0] ?? availableCompanions[0];
 
   /* ------------------------------------------------------------ setup */
@@ -394,7 +405,15 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                         <span className="font-heading text-[13px] font-bold text-gold">{beat.speakerName}</span>
                         {beat.towardName && <span className="text-[11px] text-ink-3">→ {beat.towardName}</span>}
                       </div>
-                      <p className="mt-0.5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink">{beat.text}</p>
+                      <p className="mt-0.5 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink">
+                        {beat.text.split(/(\*[^*]+\*)/g).map((seg, j) =>
+                          seg.length > 2 && seg.startsWith("*") && seg.endsWith("*") ? (
+                            <em key={j} className="text-ink-2">{seg.slice(1, -1)}</em>
+                          ) : (
+                            <React.Fragment key={j}>{seg}</React.Fragment>
+                          )
+                        )}
+                      </p>
                       {showThoughts && beat.innerThought && (
                         <p className="mt-1.5 border-t border-[color:var(--hairline)] pt-1 text-[12px] italic text-[#593b8b]">
                           Inner thought: {beat.innerThought}

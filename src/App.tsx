@@ -2226,7 +2226,10 @@ export default function App() {
         option.prompt,
         alignment.type,
         game.favoriteCompanionId,
-        (game.gathering?.turns ?? []).flatMap((t) => t.beats.map((b) => b.text)),
+        (game.gathering?.turns ?? []).flatMap((t) => [
+          ...(t.playerLine ? [t.playerLine] : []),
+          ...t.beats.flatMap((b) => [b.text, ...(b.innerThought ? [b.innerThought] : [])]),
+        ]),
         game.gathering?.turns.length ?? 0
       );
       sound.message();

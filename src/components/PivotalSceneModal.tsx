@@ -4,6 +4,7 @@ import { Button, InkIcon } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { PivotalSceneData } from "../data/companionIllustrations";
 import { DaoImg } from "./DaoImg";
+import { usePref, withoutStatNumbers } from "../game/prefs";
 
 interface PivotalSceneModalProps {
   scene: PivotalSceneData | null;
@@ -35,6 +36,9 @@ const PivotalSceneBody: React.FC<{
   showPortraits: boolean;
   setShowPortraits: React.Dispatch<React.SetStateAction<boolean>>;
 }> = ({ scene, open, onClose, showPortraits, setShowPortraits }) => {
+  // Stat numbers only when the player turned on "Show choice effects" (Settings).
+  const showChoiceEffects = usePref("showChoiceEffects");
+  const shownStatLine = showChoiceEffects ? scene.statLine : withoutStatNumbers(scene.statLine);
   const isEventCg = Boolean(scene.isFullEventCg);
   const hasPortraits = Boolean(
     scene.protagonistPortrait || scene.companionPortrait || scene.secondCompanionPortrait
@@ -222,8 +226,8 @@ const PivotalSceneBody: React.FC<{
       }
       footer={
         <div className="flex items-center justify-between gap-3">
-          {scene.statLine ? (
-            <span className="min-w-0 text-[12px] font-semibold leading-snug tabular-nums text-jade">{scene.statLine}</span>
+          {shownStatLine ? (
+            <span className="min-w-0 text-[12px] font-semibold leading-snug tabular-nums text-jade">{shownStatLine}</span>
           ) : (
             <span />
           )}

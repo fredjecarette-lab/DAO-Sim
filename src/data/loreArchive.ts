@@ -1132,7 +1132,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
   // 6. PAVILION ILLUSTRATION GALLERY (All Portraits, CGs, Vistas & Items)
   // =========================================================================
   for (const comp of state.companions) {
-    if (!hasMetCompanion(state, comp)) continue;
+    const met = hasMetCompanion(state, comp);
     const artSet = galleryPoses(comp);
     const all = artSet.length > 0 ? artSet : [{ url: comp.portraitUrl, label: "Portrait" }];
     // Lingerie plates stay out of the count until her first night (they are not spoiled as a total).
@@ -1152,8 +1152,9 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       subtitle: `${comp.title} · ${poses.length}/${total} seen`,
       regionOrOrigin: comp.staysInDomain ? "Realm Sovereign" : "Inner Pavilion",
       threatOrTier: `${poses.length} Look${poses.length > 1 ? "s" : ""} · ${comp.romanceStage}`,
-      unlocked: poses.length > 0,
-      unlockHint: "Her portraits appear here once you have seen them",
+      // Counted toward what the gallery can hold, but shown only once you've met them.
+      unlocked: met && poses.length > 0,
+      unlockHint: "Her portraits appear here once you have met her and seen them",
       galleryTotal: total,
       summary: comp.bio,
       loreText: comp.backstory ?? comp.bio,

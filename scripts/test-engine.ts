@@ -597,11 +597,14 @@ test("the gallery fills up: a plate shows only once its picture has been seen", 
   assert.equal(art(base).filter((e) => e.unlocked).length, 0, "a fresh gallery is empty");
   assert.ok(art(base).reduce((n, e) => n + (e.galleryTotal ?? 0), 0) > 100, "but it counts what it can hold");
   const ly = COMPANION_ART_SETS.linyue!;
-  const seen = { ...base, seenArt: [`http://localhost:3000${ly[0]}`] };
+  const seenUnmet = { ...base, seenArt: [`http://localhost:3000${ly[0]}`] };
+  assert.ok(!art(seenUnmet).find((e) => e.id === "art_comp_linyue")!.unlocked, "someone you haven't met stays out of the gallery");
+  const met = { ...base, recruitProgress: { ...base.recruitProgress, linyue: 1 } };
+  const seen = { ...met, seenArt: [`http://localhost:3000${ly[0]}`] };
   const folio = art(seen).find((e) => e.id === "art_comp_linyue")!;
   assert.ok(folio.unlocked && folio.galleryImages?.length === 1, "one seen portrait unlocks her folio with that plate only");
   assert.equal(folio.galleryTotal, ly.length - 1, "her lingerie is not counted before her first night");
-  const sneak = { ...base, seenArt: [ly[LINGERIE_POSE_INDEX]] };
+  const sneak = { ...met, seenArt: [ly[LINGERIE_POSE_INDEX]] };
   assert.ok(!art(sneak).find((e) => e.id === "art_comp_linyue")!.unlocked, "a lingerie plate stays out before her first night even if seen");
 });
 

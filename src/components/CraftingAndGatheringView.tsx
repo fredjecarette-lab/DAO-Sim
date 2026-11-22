@@ -164,7 +164,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
                       <span className="shrink-0 text-[12px] font-bold tabular-nums text-gold">Lv.{prog.level}</span>
                     </span>
                     <span className={cx("block truncate text-[11.5px]", activity ? "font-semibold text-jade" : "text-ink-3")}>
-                      {activity ?? "Idle"}
+                      {activity ?? "Resting · tap to start"}
                     </span>
                   </span>
                   <InkIcon name="chevronRight" size={18} className="shrink-0 text-vermilion" />

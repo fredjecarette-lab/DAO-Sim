@@ -38,6 +38,8 @@ import { JourneyPanel } from "./JourneyPanel";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
 import { LivingPanel } from "./LivingPanel";
+import { BondLadderPanel } from "./BondLadderPanel";
+import { bondEntry } from "../../game/bondLadder";
 import type { HangoutId } from "../../types/companionStory";
 import type { ClosenessKind } from "../../game/livingTogether";
 import { dateKey } from "../../game/socialClock";
@@ -256,6 +258,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
     </Panel>
   ) : (
     <div className="space-y-4">
+      <BondLadderPanel c={c} />
       <Panel>
         <ScrollHeader title="Bond" />
         {c.gender === "male" && (
@@ -341,6 +344,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 </span>
               }
             />
+            {bondEntry(c.id)?.giftHint && (
+              <p className="-mt-1 mb-1 text-[12px] italic leading-snug text-ink-2">{bondEntry(c.id)!.giftHint}</p>
+            )}
             <p className="-mt-1 mb-2 truncate text-[12px] text-ink-3">
               Loved: <span className="font-semibold text-vermilion">{court.lovedGiftNames.join(", ")}</span>
             </p>

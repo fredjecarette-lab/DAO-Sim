@@ -1,3 +1,4 @@
+import { bondEntry } from "../game/bondLadder";
 import {
   AlignmentType,
   Companion,
@@ -2663,6 +2664,14 @@ export function evaluateTailoredGift(
   } else {
     replyText = `*${companion.name} nods in appreciation as she receives the ${item.name}.* “A thoughtful token for my cultivation—thank you, Sovereign.”`;
     innerThought = "Even a small gesture from him warms the day.";
+  }
+
+  // Her own words for gifts she loves or likes (Bond Ladder content), in place of the templates.
+  const own = bondEntry(companion.id);
+  const ownReply = own && (isLoved ? own.lovedGiftReply : isLiked ? own.likedGiftReply : null);
+  if (ownReply) {
+    replyText = ownReply.text.replace(/\{gift\}/g, item.name);
+    innerThought = ownReply.thought.replace(/\{gift\}/g, item.name);
   }
 
   return {

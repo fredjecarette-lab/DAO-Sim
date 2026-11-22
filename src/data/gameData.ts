@@ -1,4 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
@@ -2600,6 +2601,10 @@ export function calculateEconomyRates(state: GameState) {
 
   const highAffectionCount = state.companions.filter((c) => c.affection >= 40).length;
   const skillBonuses = computeSkillBonuses(state.skills ?? {}, highAffectionCount);
+  // Bond Ladder perks that scale the economy (Spirit Stone income, Renown).
+  const bondEco = bondEconomy(state);
+  skillBonuses.stonesMult *= bondEco.stonesMult;
+  skillBonuses.fameMult *= bondEco.fameMult;
   const hallMasterBonuses = computeAllHallMasterBonuses(state);
 
   // Passive Domain Sovereign bonuses for Allied or Dominated realms

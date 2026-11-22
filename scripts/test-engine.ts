@@ -48,6 +48,10 @@ import { closenessContent, closenessKinds, hangoutToday, queueReactions, shareCl
 import { GEAR_LINE_RECIPES } from "../src/data/martial/gearLines";
 import { refillBounties, getBounties, bountyDef, bountyAmount, claimBounty, swapBounty } from "../src/game/bounties";
 import { BOUNTY_POOL } from "../src/data/bounties";
+import { BOND_LADDER } from "../src/data/companions/bondLadder";
+import { getCompanionPack } from "../src/data/companions";
+import { bondRung } from "../src/game/bondLadder";
+
 import { createGearInstance, getEffectiveGearStats } from "../src/data/craftingData";
 
 let passed = 0;
@@ -661,6 +665,23 @@ test("sect bounties: three on the board, claiming pays, takes the items and refi
   assert.ok(!getBounties(after).slots.some((x) => x.id === gather.id), "not the same job straight back");
   const swapped = swapBounty(after, 1)!;
   assert.ok(swapped && !swapBounty(swapped, 1), "one free swap per day");
+});
+
+test("bond ladder: a companion's milestones grow her signature perk", () => {
+  const st = defaultState();
+  const entry = BOND_LADDER.find((e) => e.perk === "qi_gain")!;
+  const pack = getCompanionPack(entry.companionId)!;
+  const withRungs = (n: number) => ({
+    ...st,
+    companions: st.companions.map((c) =>
+      c.id === entry.companionId ? { ...c, recruited: true, completedMilestones: pack.milestones.slice(0, n).map((m) => m.id) } : c
+    ),
+  });
+  const qi = (n: number) => collectLifeBonuses(withRungs(n)).qiMult;
+  assert.equal(qi(1), qi(0), "no perk on the first rung");
+  assert.ok(qi(2) > qi(1), "the perk starts at rung 2");
+  assert.ok(qi(5) > qi(3), "and grows to the top");
+  assert.equal(bondRung(withRungs(5).companions.find((c) => c.id === entry.companionId)!), 5);
 });
 
 // ----------------------------------------------------------------------------- report

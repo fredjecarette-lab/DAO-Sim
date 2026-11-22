@@ -5,6 +5,7 @@
 
 import type { GatheringOccasion } from "../../types/game";
 import { NEW_GATHERING_REPLIES } from "./gatheringRepliesMore";
+import { MORE_NARRATION, MORE_THOUGHTS } from "./gatheringThoughtsMore";
 
 export type LineCase = "neutral" | "likes" | "dislikes" | "fav" | "reactsFav" | "male" | "first";
 
@@ -276,6 +277,14 @@ export const GATHERING_REPLIES: Record<GatheringOccasion, { tone: "noble" | "cha
 // The newer replies join each occasion's pool, so the three on offer rotate through far more choices.
 for (const occ of Object.keys(NEW_GATHERING_REPLIES) as GatheringOccasion[]) {
   GATHERING_REPLIES[occ].push(...NEW_GATHERING_REPLIES[occ]);
+}
+// Deeper thought and narration pools, so a long evening stays lively without repeating.
+for (const occ of Object.keys(MORE_THOUGHTS) as GatheringOccasion[]) {
+  const pools = GATHERING_THOUGHTS[occ];
+  for (const [kind, lines] of Object.entries(MORE_THOUGHTS[occ]) as [keyof typeof pools, string[] | undefined][]) {
+    if (lines?.length) pools[kind] = [...(pools[kind] ?? []), ...lines];
+  }
+  GATHERING_NARRATION[occ].push(...MORE_NARRATION[occ]);
 }
 
 const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");

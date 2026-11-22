@@ -4,7 +4,7 @@
 
 import type { ChatMessage, Companion, GameState } from "../types/game";
 import type { CloseScene, HangoutId, HangoutScene, ReactionEvent, SceneOption, Vignette } from "../types/companionStory";
-import { BREAKTHROUGH_NOTES, COMPANION_LIVING, getCompanionPack } from "../data/companions";
+import { BREAKTHROUGH_NOTES, COMPANION_LIVING, REACTION_NOTES, getCompanionPack } from "../data/companions";
 import { REALM_NAMES_SHORT } from "../data/cultivation/names";
 import { getCompanionCourtingProfile } from "../data/gameData";
 import { dateKey } from "./socialClock";
@@ -195,6 +195,18 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
 }
 
 /**
+ * For the other big moments: her pack's own line and the newer variants, whichever she hasn't sent
+ * yet (null when all have been said; the pack line is then used again).
+ */
+function freshReactionNote(state: GameState, id: string, event: ReactionEvent): { text: string; thought: string } | null {
+  const said = new Set((state.chatHistory?.[id] ?? []).map((m) => m.text));
+  const own = livingPack(id)?.reactions?.[event];
+  const options = [...(own ? [own] : []), ...(REACTION_NOTES[id] ?? []).filter((n) => n.event === event)];
+  const fresh = options.filter((n) => !said.has(n.text));
+  return fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : null;
+}
+
+/**
  * After a big moment, a few companions send a short message in their own voice.
  * - One unread per companion (nothing stacks); only people who have joined.
  * - At most one reaction note per companion per real day, so a busy evening never floods the court.
@@ -224,7 +236,9 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
   }
   let next = state;
   who.forEach((c, i) => {
-    const r = (event === "breakthrough" && freshBreakthroughNote(next, c.id)) || livingPack(c.id)!.reactions[event];
+    const r =
+      (event === "breakthrough" ? freshBreakthroughNote(next, c.id) : freshReactionNote(next, c.id, event)) ||
+      livingPack(c.id)!.reactions[event];
     next = remember(next, c.id, r.text, r.thought, now + i, { isProactive: true });
   });
   return {

@@ -42,6 +42,8 @@ export const COMPANION_MOMENTS: Record<string, CompanionMoment[]> = {};
 export const COMPANION_LIVING: Record<string, LivingTogetherPack> = {};
 /** Breakthrough congratulations per companion, by band (filled by loadCompanionTalks). */
 export const BREAKTHROUGH_NOTES: Record<string, import("./breakthroughNotes").BreakthroughNote[]> = {};
+/** Reaction note variants per companion (filled by loadCompanionTalks). */
+export const REACTION_NOTES: Record<string, import("./reactionNotes").ReactionNote[]> = {};
 /** Samsara echoes (filled by loadCompanionTalks). */
 export const ECHO_ARRIVALS: Record<string, string> = {};
 export const CHAPTER_ECHOES: Record<number, string> = {};
@@ -64,8 +66,10 @@ export function loadCompanionTalks(): Promise<void> {
         import("./livingE"), import("./livingF"), import("./livingG"), import("./livingH"),
       ]),
       import("./breakthroughNotes"),
-    ]).then(([a, b, c, la, lb, lc, e, more, moments, living, notes]) => {
+      import("./reactionNotes"),
+    ]).then(([a, b, c, la, lb, lc, e, more, moments, living, notes, reactions]) => {
       Object.assign(BREAKTHROUGH_NOTES, notes.BREAKTHROUGH_NOTES);
+      Object.assign(REACTION_NOTES, reactions.REACTION_NOTES);
       for (const m of moments) Object.assign(COMPANION_MOMENTS, m.MOMENTS);
       for (const l of living) for (const p of l.LIVING) COMPANION_LIVING[p.companionId] = p;
       const ECHO_TALKS = e.ECHO_TALKS;

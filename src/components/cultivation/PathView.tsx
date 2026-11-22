@@ -18,6 +18,7 @@ import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../
 import { Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
+import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
 
 export interface PathViewProps {
   game: GameState;
@@ -126,6 +127,22 @@ export const PathView: React.FC<PathViewProps> = ({
           <Row label="Meridians" value={`${c.acupoints.length} acupoints · ${CHANNELS.filter((ch) => [0, 1, 2].every((i) => c.acupoints.includes(acupointId(ch.id, i)))).length} channels`} onClick={onOpenMeridians} />
         </div>
       </Panel>
+
+      {game.realmIndex >= 4 && game.realmIndex < 7 && (
+        // A glimpse of the sealed Wheel before rebirth opens at Soul Transformation.
+        <Panel animate>
+          <ScrollHeader title={SAMSARA_TEASER.title} meta="Sealed" />
+          <div className="flex items-start gap-3">
+            <Seal glyph="輪" tone="muted" size={34} />
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <p className="border-l-2 border-gold/60 pl-2.5 text-[12.5px] italic leading-relaxed text-ink-2">
+                {SAMSARA_TEASER.glimpses[Math.min(2, game.realmIndex - 4)]}
+              </p>
+              <p className="text-[11.5px] leading-snug text-ink-3">{SAMSARA_TEASER.plain}</p>
+            </div>
+          </div>
+        </Panel>
+      )}
 
       <Panel animate>
         <ScrollHeader title="Spirit Roots" meta={c.roots.length ? `${c.roots.length} root${c.roots.length > 1 ? "s" : ""}` : "Not awakened"} />

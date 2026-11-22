@@ -95,6 +95,63 @@ import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { AI_AVAILABLE } from "./utils/platform";
 
+
+/**
+ * Applies the time since `prev.lastTickAt` (capped at 8 h): stones, technique mastery, life skills,
+ * cultivation, background auto-battle, finished jobs, travel and gate arrivals. Returns the away
+ * report when the player was gone for a minute or more (or a battle moved).
+ */
+function catchUpTimeAway(
+  prev: GameState,
+  now: number,
+  runCombatRound: (s: GameState, action: undefined, silent: boolean) => GameState
+): { next: GameState; summary: AwaySummary | null } {
+  const elapsedSec = Math.floor((now - prev.lastTickAt) / 1000);
+  const hasIdleCombat = prev.activeCombat?.outcome === "ongoing" && prev.activeCombat.autoBattle !== false;
+  if (!(elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2))) {
+    // Timed actions that finished while the app was closed
+    return { next: stepTravel(completeFinishedJobs(prev, now), now), summary: null };
+  }
+  const cappedSec = Math.min(elapsedSec, 8 * 3600);
+  const rates = calculateEconomyRates(prev);
+  const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
+  const mins = Math.floor(cappedSec / 60);
+  const elapsedText = mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : mins > 0 ? `${mins}m` : `${cappedSec}s`;
+
+  let next: GameState = {
+    ...prev,
+    stones: prev.stones + rawStones,
+    techniqueMastery: addTechniqueMastery(prev, cappedSec),
+    lastTickAt: now,
+  };
+  // Life skills first (they need to see the seclusion window), then Phase 8 cultivation:
+  // idle Qi, seclusion, acupoints, toxicity and layer-ups for the time away.
+  next = stepGatheringAndStewards(next, cappedSec * 1000, false);
+  next = stepCultivation(next, cappedSec * 1000, now);
+  let combatSummary: string | undefined;
+  if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
+    const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
+    const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
+    let roundsDone = 0;
+    for (let i = 0; i < maxRounds; i += 1) {
+      if (!next.activeCombat || next.activeCombat.outcome !== "ongoing") break;
+      next = runCombatRound(next, undefined, true);
+      roundsDone += 1;
+    }
+    if (roundsDone > 0) {
+      combatSummary =
+        next.activeCombat?.outcome === "victory"
+          ? `Idle battle won in ${roundsDone} background rounds!`
+          : next.activeCombat?.outcome === "defeat"
+          ? `Idle battle ended in defeat after ${roundsDone} background rounds.`
+          : `Idle battle advanced +${roundsDone} rounds.`;
+    }
+  }
+  const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
+  const summary = elapsedSec >= 60 || combatSummary ? buildAwaySummary(prev, finalState, elapsedText, now, combatSummary) : null;
+  return { next: finalState, summary };
+}
+
 export default function App() {
   const [game, setGame] = useState<GameState>(() => loadState());
   // Authored conversations load in the background; re-render once they're in.
@@ -389,80 +446,26 @@ export default function App() {
   // Ask the browser to keep this game's save even when the phone is low on storage.
   useEffect(() => requestPersistentStorage(), []);
 
-  // Calculate offline idle gains (plus background idle combat) once on initial mount
+  // Time away (app closed, or suspended in the background): idle gains, background combat and the
+  // away report. Runs on start, when the app comes back to the foreground, and whenever the tick finds
+  // a gap (playtest: time spent with the app in the background was simply lost, and no report showed).
   useEffect(() => {
-    const now = Date.now();
-    const elapsedSec = Math.floor((now - game.lastTickAt) / 1000);
-    const hasIdleCombat =
-      game.activeCombat?.outcome === "ongoing" &&
-      game.activeCombat.autoBattle !== false;
-
-    if (elapsedSec >= 20 || (hasIdleCombat && elapsedSec >= 2)) {
-      const cappedSec = Math.min(elapsedSec, 8 * 3600);
-      const rates = calculateEconomyRates(game);
-      const rawStones = Math.floor(rates.stonesPerSec * cappedSec);
-
-      const mins = Math.floor(cappedSec / 60);
-      const elapsedText =
-        mins >= 60
-          ? `${Math.floor(mins / 60)}h ${mins % 60}m`
-          : mins > 0
-          ? `${mins}m`
-          : `${cappedSec}s`;
-
-      let combatSummary: string | undefined;
-      if (hasIdleCombat && game.activeCombat) {
-        const stepSec = (game.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
-        const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
-        if (maxRounds > 0) {
-          let sim: GameState = game;
-          let roundsDone = 0;
-          for (let i = 0; i < maxRounds; i += 1) {
-            if (!sim.activeCombat || sim.activeCombat.outcome !== "ongoing") break;
-            sim = runCombatRound(sim, undefined, true);
-            roundsDone += 1;
-          }
-          if (roundsDone > 0) {
-            combatSummary =
-              sim.activeCombat?.outcome === "victory"
-                ? `Idle battle won in ${roundsDone} background rounds!`
-                : sim.activeCombat?.outcome === "defeat"
-                ? `Idle battle ended in defeat after ${roundsDone} background rounds.`
-                : `Idle battle advanced +${roundsDone} rounds.`;
-          }
-        }
-      }
-
+    setGame((prev) => {
+      const { next, summary } = catchUpTimeAway(prev, Date.now(), runCombatRound);
+      if (summary) awaySummaryRef.current = summary;
+      return next;
+    });
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
       setGame((prev) => {
-        let next: GameState = {
-          ...prev,
-          stones: prev.stones + rawStones,
-          techniqueMastery: addTechniqueMastery(prev, cappedSec),
-          lastTickAt: now,
-        };
-        // Life skills first (they need to see the seclusion window), then Phase 8 cultivation:
-        // idle Qi, seclusion, acupoints, toxicity and layer-ups for the time away.
-        next = stepGatheringAndStewards(next, cappedSec * 1000, false);
-        next = stepCultivation(next, cappedSec * 1000, now);
-        if (next.activeCombat?.outcome === "ongoing" && next.activeCombat.autoBattle !== false) {
-          const stepSec = (next.activeCombat.speed ?? 1) === 2 ? 0.5 : 0.95;
-          const maxRounds = Math.min(180, Math.floor(cappedSec / stepSec));
-          for (let i = 0; i < maxRounds; i += 1) {
-            if (!next.activeCombat || next.activeCombat.outcome !== "ongoing") break;
-            next = runCombatRound(next, undefined, true);
-          }
-        }
-        const finalState = stepGateVisitors(stepTravel(completeFinishedJobs(next, now), now), now);
-        if (elapsedSec >= 60 || combatSummary) {
-          awaySummaryRef.current = buildAwaySummary(prev, finalState, elapsedText, now, combatSummary);
-        }
-        return finalState;
+        if (Date.now() - prev.lastTickAt < 20_000) return prev;
+        const { next, summary } = catchUpTimeAway(prev, Date.now(), runCombatRound);
+        if (summary) awaySummaryRef.current = summary;
+        return next;
       });
-    } else {
-      // Timed actions that finished while the app was closed
-      setGame((prev) => stepTravel(completeFinishedJobs(prev, now), now));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
   // Real-time 1-second Idle Tick (Qi, Stones, Gathering Progress & 10s Steward Pulse)
@@ -473,6 +476,12 @@ export default function App() {
       const runSteward = secCount % 10 === 0;
       const tickNow = Date.now();
       setGame((prev) => {
+        // A long gap (timers paused in the background): catch up the real time away instead.
+        if (tickNow - prev.lastTickAt >= 20_000) {
+          const { next, summary } = catchUpTimeAway(prev, tickNow, runCombatRound);
+          if (summary) awaySummaryRef.current = summary;
+          return next;
+        }
         const rates = calculateEconomyRates(prev);
         const nextStones = prev.stones + rates.stonesPerSec;
         const baseTick: GameState = {
@@ -3438,22 +3447,25 @@ export default function App() {
   );
 
   // Top of Cultivate: away report, old-save starter path, then the single next-step slip.
+  // The away report: on whichever screen the player returns to (it used to show on Cultivate only).
+  const awayCard = offlineGainNotice ? (
+    <AwaySummaryCard
+      summary={offlineGainNotice}
+      onDismiss={() => setOfflineGainNotice(null)}
+      onHarvest={() => {
+        setOfflineGainNotice(null);
+        handleActionJump("sect", "farm");
+      }}
+      onCollectMissions={() => {
+        setOfflineGainNotice(null);
+        handleActionJump("expeditions", "training");
+      }}
+    />
+  ) : null;
+
   const cultivateHeader = (
     <>
-      {offlineGainNotice && (
-        <AwaySummaryCard
-          summary={offlineGainNotice}
-          onDismiss={() => setOfflineGainNotice(null)}
-          onHarvest={() => {
-            setOfflineGainNotice(null);
-            handleActionJump("sect", "farm");
-          }}
-          onCollectMissions={() => {
-            setOfflineGainNotice(null);
-            handleActionJump("expeditions", "training");
-          }}
-        />
-      )}
+      {awayCard}
       {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
         <GuidedTourCard
           game={game}
@@ -3559,6 +3571,7 @@ export default function App() {
 
         {currentTab !== "cultivate" && notices}
 
+        {currentTab !== "cultivate" && awayCard && <div className="mb-3">{awayCard}</div>}
         <FadeSwitch switchKey={currentTab} index={TAB_ORDER.indexOf(currentTab)}>
         {currentTab === "cultivate" && (
           <CultivateView

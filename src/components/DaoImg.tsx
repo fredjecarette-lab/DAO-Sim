@@ -10,6 +10,11 @@ interface DaoImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
  * Resilient image component for local Xianxia illustrations.
  * Automatically retries transient load failures (e.g. during dev-server warmup)
  * with a short backoff and cache-busting query param before falling back.
+ *
+ * Performance (the app ships full-size illustrations): pictures decode off the main thread
+ * (decoding="async") so scrolling and taps never wait on one, and load only as they near the
+ * screen (loading="lazy"), so a long roster or gallery doesn't decode every portrait at once.
+ * A caller can still pass loading="eager" for a picture that must be ready instantly.
  */
 export const DaoImg: React.FC<DaoImgProps> = ({
   src,
@@ -17,6 +22,8 @@ export const DaoImg: React.FC<DaoImgProps> = ({
   maxRetries = 2,
   onError,
   referrerPolicy = "no-referrer",
+  decoding = "async",
+  loading = "lazy",
   ...rest
 }) => {
   const [attempt, setAttempt] = useState(0);
@@ -52,6 +59,8 @@ export const DaoImg: React.FC<DaoImgProps> = ({
       {...rest}
       src={effectiveSrc}
       referrerPolicy={referrerPolicy}
+      decoding={decoding}
+      loading={loading}
       onError={(e) => {
         if (attempt < maxRetries) {
           setAttempt((prev) => prev + 1);

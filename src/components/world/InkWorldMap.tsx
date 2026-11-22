@@ -1122,7 +1122,7 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
           style={{ left: `${(heroPt[0] / MAP_W) * 100}%`, top: `${(heroPt[1] / MAP_H) * 100}%` }}
         >
           <span className={cx("iwm-hero-medal", journey && "iwm-bob-html")}>
-            <img src={travellerPortrait} alt="" draggable={false} />
+            <img decoding="async" src={travellerPortrait} alt="" draggable={false} />
           </span>
         </span>
       )}

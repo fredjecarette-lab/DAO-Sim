@@ -31,7 +31,7 @@ export const CreatureArt: React.FC<{ monster: MonsterDef; size: number; classNam
 }) => {
   const src = artFor("creatures", monster.id);
   return src ? (
-    <img src={src} alt="" aria-hidden="true" width={size} height={size} className={cx("shrink-0 object-contain", className)} style={{ width: size, height: size }} />
+    <img decoding="async" src={src} alt="" aria-hidden="true" width={size} height={size} className={cx("shrink-0 object-contain", className)} style={{ width: size, height: size }} />
   ) : (
     <Seal glyph={KIND_GLYPH[monster.kind]} tone={tone} size={size} className={className} />
   );
@@ -63,7 +63,7 @@ export const HuntStage: React.FC<{
       {/* You */}
       <div className="hs-hero absolute bottom-5 left-5" style={{ animationDuration: `${heroMs}ms` }}>
         {heroPortrait ? (
-          <img src={heroPortrait} alt="" className="h-[74px] w-[58px] rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]" />
+          <img decoding="async" src={heroPortrait} alt="" className="h-[74px] w-[58px] rounded-md object-cover object-top shadow-[0_0_0_1px_var(--thread)]" />
         ) : (
           <Seal glyph="主" tone="vermilion" size={58} />
         )}

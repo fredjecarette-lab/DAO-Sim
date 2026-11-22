@@ -73,6 +73,15 @@ const DropRow: React.FC<{ node: GatheringNodeDef }> = ({ node }) => {
   );
 };
 
+/** The hands-on minigame, named as the Sovereign would do it (was the game-ish "Play live"). */
+const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
+  mining: "Take up the pick",
+  logging: "Take up the axe",
+  foraging: "Search by hand",
+  fishing: "Cast a line yourself",
+  hunting: "Join the hunt",
+};
+
 export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill }) => {
   const now = useNow(250);
   const def = SKILL_DEFS[skill];
@@ -100,7 +109,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           <div className="flex items-center gap-3">
             <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
             <div className="min-w-0 flex-1">
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb} · idle</div>
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
               <div className="truncate text-[15px] font-bold leading-tight text-ink">{activeNode.name}</div>
               <div className="text-[11.5px] tabular-nums text-ink-3">
                 {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
@@ -113,14 +122,14 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
-              Play live
+              {HANDS_ON_LABEL[skill] ?? "Work by hand"}
             </Button>
             <Button variant="ghost" onClick={actions.stopGather}>
               Stop
             </Button>
           </div>
           <p className="mt-1.5 text-center text-[11px] text-ink-3">
-            Live: a short minigame. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
+            A short minigame by your own hand. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
             {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
           </p>
         </Panel>
@@ -189,7 +198,6 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                     <InkIcon name="lock" size={12} />
                     Needs {def.name} Lv.{node.reqLevel}
                     {realmLocked ? ` and ${REALMS[node.reqRealm ?? 0]?.name}` : ""}
-                    {level < node.reqLevel ? ` (you: Lv.${level})` : ""}
                   </p>
                 )}
               </li>

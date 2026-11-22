@@ -252,10 +252,12 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   // Inner Court Sisterhoods, Rivalries & Pillow-Sisters (female-only romance web)
   const seenPairs = new Set<string>();
   const interRomancePairs: CourtPair[] = [];
+  // Only women the player has in the court (or an open domain) are listed: the web fills in as they arrive.
+  const inCourt = (c: Companion) => c.recruited || Boolean(c.staysInDomain && isRealmDomainOpen(c.homeRealmId));
   for (const c of companions) {
-    if (c.gender !== "female" || !c.interRomance) continue;
+    if (c.gender !== "female" || !c.interRomance || !inCourt(c)) continue;
     const partner = compMap.get(c.interRomance.partnerId);
-    if (!partner || partner.gender !== "female") continue;
+    if (!partner || partner.gender !== "female" || !inCourt(partner)) continue;
     const key = [c.id, partner.id].sort().join("_");
     if (seenPairs.has(key)) continue;
     seenPairs.add(key);

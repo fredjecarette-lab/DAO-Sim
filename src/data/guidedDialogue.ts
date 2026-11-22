@@ -2760,7 +2760,7 @@ export function getDynamicConversationBeat(
     : null;
 
   if (!activeEpisode) {
-    const next = (COMPANION_TALKS[companion.id] ?? []).find((t) => !completedSet.has(t.id));
+    const next = nextTalkToShow(COMPANION_TALKS[companion.id] ?? [], companion, state, completedSet);
     const when = next ? talkLockHint(next, companion, state, completedSet) : null;
     return restBeat(
       companion,
@@ -2910,19 +2910,53 @@ function momentEpisode(companion: Companion, m: CompanionMoment): StoryEpisodeDe
   };
 }
 
-/** Why a talk is still locked, in plain words (shared with the Journey panel). */
+/** Talks that only open after a rebirth (echo talks). They are listed first, so "what's next" must skip
+ *  them in a first life, or every companion seemed to wait for Samsara (playtest, Nov 2026). */
+export function isPastLifeTalk(t: CompanionTalk): boolean {
+  return Boolean(t.unlock.pastLife || t.unlock.pastFlag);
+}
+
+/** The talk to point at as "next": the first open one, else the first unheard one that this life can reach. */
+export function nextTalkToShow(
+  talks: CompanionTalk[],
+  c: Companion,
+  state: GameState,
+  done: Set<string>
+): CompanionTalk | undefined {
+  const reborn = (state.pastLives?.length ?? 0) > 0;
+  return (
+    talks.find((t) => !done.has(t.id) && isTalkUnlocked(t, c, state, done)) ??
+    talks.find((t) => !done.has(t.id) && (reborn || !isPastLifeTalk(t))) ??
+    talks.find((t) => !done.has(t.id))
+  );
+}
+
+/** Why a talk is still locked, in plain words (shared with the Journey panel). Only conditions that are
+ *  really unmet are named. */
 export function talkLockHint(t: CompanionTalk, c: Companion, state: GameState, done: Set<string>): string {
   const u = t.unlock;
+  if (c.strained) return "once you have made amends";
   if (u.recruited !== false && !c.recruited) return "after they join your sect";
   if (u.minChapter && state.storyChapterIndex + 1 < u.minChapter) return `when the story reaches Chapter ${u.minChapter}`;
   if (u.afterTalk && !done.has(u.afterTalk)) return "after an earlier conversation";
   if (u.minAffection && c.affection < u.minAffection) return `at ${u.minAffection} ${c.gender === "male" ? "Brotherhood" : "Affection"}`;
   if (u.minTrust && c.trust < u.minTrust) return `at ${u.minTrust} Trust`;
-  if (u.minQuestStage) return `after step ${u.minQuestStage} of their personal quest`;
-  if (u.minMilestones) return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
-  if (u.restHours) return "after a little time has passed";
-  if (u.pastLife || u.pastFlag) return "only in a life after Samsara";
-  return "soon";
+  if (u.minQuestStage && (state.companionQuests?.[c.id] ?? 0) < u.minQuestStage)
+    return `after step ${u.minQuestStage} of their personal quest`;
+  if (u.minMilestones && milestonesDone(c, state) < u.minMilestones)
+    return u.minMilestones >= 5 ? "after your final bond scene together" : `after bond scene ${u.minMilestones}`;
+  if (u.restHours) {
+    const last = state.companionStoryProgress?.[c.id]?.lastCompletedAt ?? 0;
+    const left = last + u.restHours * 3_600_000 - Date.now();
+    if (last && left > 0) return `in about ${Math.ceil(left / 3_600_000)}h`;
+  }
+  if (u.pastLife && !pastLifeBond(c.id, state, u.pastLife)) return "only in a life after Samsara";
+  if (u.pastFlag && !(state.pastLives?.[state.pastLives.length - 1]?.flags ?? []).includes(u.pastFlag))
+    return "only in a life after Samsara";
+  if (talkWaitsForCostar(t, c, state)) return "once someone she mentions has joined your sect";
+  if (u.flag || u.notFlag) return "depends on a choice you made";
+  if (u.alignment) return "only on a certain path (Righteous / Demonic)";
+  return "tomorrow (one new conversation a day)";
 }
 
 /** Is an authored talk available right now (story chapter, closeness, flags, earlier talks…)? */

@@ -35,6 +35,7 @@ import type {
 import { getCompanionPack } from "../../data/companions";
 import { getArrivalScene } from "../../data/guidedDialogue";
 import { JourneyPanel } from "./JourneyPanel";
+import { hasMetCompanion } from "../../data/companions/costars";
 import { MEND_TUNING, mendReady, mendSceneFor } from "../../game/consequences";
 import { PatronagePanel } from "./PatronagePanel";
 import { LivingPanel } from "./LivingPanel";
@@ -212,9 +213,13 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const tabIndex = tabs.findIndex((t) => t.id === tab);
 
   const pack = getCompanionPack(c.id);
-  const likeNames = c.likes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
-  const dislikeNames = c.dislikes.map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
-  const sparkPartner = c.interRomance ? compMap.get(c.interRomance.partnerId)?.name : null;
+  // Only people the player has met are named: the web of ties fills in as the sect grows.
+  const met = (id: string) => hasMetCompanion(gameState, id);
+  const likeNames = c.likes.filter(met).map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const dislikeNames = c.dislikes.filter(met).map((id) => compMap.get(id)?.name).filter(Boolean).join(", ");
+  const sparkPartner = c.interRomance && met(c.interRomance.partnerId) ? compMap.get(c.interRomance.partnerId)?.name : null;
+  const knownRelations = pack?.relations.filter((r) => met(r.id)) ?? [];
+  const unknownRelations = (pack?.relations.length ?? 0) - knownRelations.length;
 
   /* ================================================================ tabs */
 
@@ -697,7 +702,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   className="mt-2.5"
                   onClick={() => p.onTriggerMilestone?.(c.id, nextScene)}
                 >
-                  {nextScene.elevationRank ? `View Scene & Crown ${nextScene.elevationRank}` : "View Scene"}
+                  {nextScene.elevationRank ? `Share the moment & crown ${nextScene.elevationRank}` : "Share the moment"}
                 </Button>
               )
             ) : (
@@ -770,11 +775,16 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
             {pack && pack.relations.length > 0 && (
               <InfoRow label="Bonds & rivalries" tone="text-jade">
                 <ul className="space-y-0.5">
-                  {pack.relations.map((r) => (
+                  {knownRelations.map((r) => (
                     <li key={r.id}>
                       <b className="text-ink">{compMap.get(r.id)?.name ?? r.id}</b> · {r.note}
                     </li>
                   ))}
+                  {unknownRelations > 0 && (
+                    <li className="italic text-ink-3">
+                      {unknownRelations === 1 ? "One more tie" : `${unknownRelations} more ties`} to someone you have yet to meet.
+                    </li>
+                  )}
                 </ul>
               </InfoRow>
             )}

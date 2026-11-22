@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { hasMetCompanion } from "../data/companions/costars";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
@@ -737,17 +738,19 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     {companion.petPeeves.join(" · ")}
                   </InfoRow>
                 )}
-                {companion.likes.length > 0 && (
+                {companion.likes.some((id) => hasMetCompanion(gameState, id)) && (
                   <InfoRow label="Inner Court friends" tone="text-gold">
                     {companion.likes
+                      .filter((id) => hasMetCompanion(gameState, id))
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}
                   </InfoRow>
                 )}
-                {companion.dislikes.length > 0 && (
+                {companion.dislikes.some((id) => hasMetCompanion(gameState, id)) && (
                   <InfoRow label="Rivals" tone="text-vermilion">
                     {companion.dislikes
+                      .filter((id) => hasMetCompanion(gameState, id))
                       .map((id) => gameState.companions.find((x) => x.id === id)?.name)
                       .filter(Boolean)
                       .join(", ")}

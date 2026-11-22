@@ -142,7 +142,7 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
       <Panel animate>
         <ScrollHeader title="Gathering skills" meta="also in Character › Life" />
         <p className="mb-1 text-[12px] leading-snug text-ink-3">
-          Mining, Woodcutting, Foraging, Fishing and Hunting each level 1–99. Run one gathering action at a time (also offline) and
+          Mining, Woodcutting, Foraging, Fishing and Trapping each level 1–99. Run one gathering action at a time (also offline) and
           work it by hand for bonus hauls. This hall's level makes Mining and Woodcutting faster.
         </p>
         <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">

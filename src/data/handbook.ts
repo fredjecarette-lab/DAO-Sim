@@ -337,7 +337,7 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Character › Life holds **17 skills**, levelled 1–99: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Hunting, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
+          "Character › Life holds **17 skills**, levelled 1–99: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Trapping, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
         ],
       },
       {

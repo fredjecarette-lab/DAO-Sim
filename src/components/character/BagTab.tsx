@@ -155,7 +155,7 @@ const MATERIAL_SOURCE: Record<ResourceDef["category"], { text: string; tab: Jump
   Arcane: { text: "Gathered or won from groves and campaigns.", tab: "sect", sub: "gather", cta: "Go gathering" },
   Herb: { text: "Foraged in the wild (Herb Foraging).", tab: "character", sub: "life:foraging", cta: "Go foraging" },
   Fish: { text: "Caught with Spirit Fishing.", tab: "character", sub: "life:fishing", cta: "Go fishing" },
-  Meat: { text: "Hunted with Beast Hunting.", tab: "character", sub: "life:hunting", cta: "Go hunting" },
+  Meat: { text: "Caught with Beast Trapping.", tab: "character", sub: "life:hunting", cta: "Go trapping" },
   Treasure: { text: "A rare find from gathering skills.", tab: "character", sub: "life", cta: "Open Life Skills" },
 };
 

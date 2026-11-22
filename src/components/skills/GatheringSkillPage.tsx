@@ -81,7 +81,7 @@ const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
   logging: "Take up the axe",
   foraging: "Search by hand",
   fishing: "Cast a line yourself",
-  hunting: "Join the hunt",
+  hunting: "Set the snares yourself",
 };
 
 export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill }) => {

@@ -41,6 +41,8 @@ import { CharacterView, CharacterSubView, normalizeCharacterSubView } from "./co
 import { TopBar } from "./components/shell/TopBar";
 import { BottomNav } from "./components/shell/BottomNav";
 import { MenuSheet } from "./components/shell/MenuSheet";
+import { SkillScreen } from "./components/skills/LifeSkillsView";
+import { Sheet } from "./components/ui";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
 import { VisitCard } from "./components/companions/VisitCard";
@@ -709,6 +711,8 @@ export default function App() {
   };
 
   const handleActionJump = (target: JumpTarget, subTab?: string) => {
+    // Any navigation closes an in-place skill sheet.
+    setSkillSheet(null);
     let tab: JumpTarget = target;
     let sub = subTab;
     // Backward-compatible routes for screens that moved in the redesign.
@@ -3205,10 +3209,35 @@ export default function App() {
   const [discovery, setDiscovery] = useState<Discovery | null>(null);
   const latestGame = useRef(game);
   latestGame.current = game;
+  // Props for the life-skill pages (Character › Life, and the in-place skill sheet).
+  const lifeViewProps = {
+              game,
+              playerPower: economy.playerPower,
+              actions: lifeActions,
+              openSkill: lifeSkillOpen,
+              onOpenSkill: setLifeSkillOpen,
+              onPlayLive: openLiveGather,
+              onMeditate: handleMeditate,
+              onFocusJob: openStationFocus,
+              onConsumePill: handleConsumePill,
+              onUseUtilityScroll: handleUseUtilityScroll,
+              onDeliverCommission: handleAdvanceCompanionBondQuest,
+              onManageGear: () => handleActionJump("character", "hero"),
+              onGoHunt: () => handleActionJump("expeditions", "groves"),
+  };
+  // Skill shortcuts from Cultivate, Sect halls and elsewhere open the skill page right where you
+  // are (a sheet) instead of jumping to Character › Life, which stays the overview ledger.
+  // During the tutorial they keep navigating, since its spotlights live on the Life pages.
+  const [skillSheet, setSkillSheet] = useState<IdleSkillId | null>(null);
+  const openSkillInPlace = (skill: IdleSkillId) => {
+    if (game.tutorial?.status === "active") handleActionJump("character", `life:${skill}`);
+    else setSkillSheet(skill);
+  };
+
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
-    Boolean(lifeSkillOpen);
+    Boolean(lifeSkillOpen) || Boolean(skillSheet);
   useEffect(() => {
     if (discovery || somethingOpen) return;
     const t = window.setInterval(() => {
@@ -3438,12 +3467,6 @@ export default function App() {
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
-      <VisitCard
-        visit={!somethingOpen && !discovery && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
-        companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
-        onLater={() => answerVisit(false)}
-        onGo={() => answerVisit(true)}
-      />
       {/* The Abode shows the seclusion itself; skip its slip here. */}
       {storyFlashSlip}
       {combatSlip}
@@ -3536,7 +3559,7 @@ export default function App() {
                       label: `${SKILL_DEFS[node.skill].verb}: ${node.name}${inSeclusion(game) ? " (paused in seclusion)" : ""}`,
                     }
                   : null,
-                onOpen: (skill: IdleSkillId) => handleActionJump("character", `life:${skill}`),
+                onOpen: (skill: IdleSkillId) => openSkillInPlace(skill),
               };
             })()}
             cult={{
@@ -3590,21 +3613,7 @@ export default function App() {
             onTemperMeridian={handleTemperMeridian}
             onUpgradeSkill={handleUpgradeSkill}
             onRefineInsight={handleRefineInsight}
-            life={{
-              game,
-              playerPower: economy.playerPower,
-              actions: lifeActions,
-              openSkill: lifeSkillOpen,
-              onOpenSkill: setLifeSkillOpen,
-              onPlayLive: openLiveGather,
-              onMeditate: handleMeditate,
-              onFocusJob: openStationFocus,
-              onConsumePill: handleConsumePill,
-              onUseUtilityScroll: handleUseUtilityScroll,
-              onDeliverCommission: handleAdvanceCompanionBondQuest,
-              onManageGear: () => handleActionJump("character", "hero"),
-              onGoHunt: () => handleActionJump("expeditions", "groves"),
-            }}
+            life={lifeViewProps}
           />
         )}
 
@@ -3664,7 +3673,7 @@ export default function App() {
             onOpenExpeditions={(view) => handleActionJump("expeditions", view)}
             onSeekRumor={handleTriggerManualDispatch}
             lifeActions={lifeActions}
-            onOpenLifeSkill={(skill) => handleActionJump("character", `life:${skill}`)}
+            onOpenLifeSkill={openSkillInPlace}
           />
         )}
 
@@ -3721,7 +3730,7 @@ export default function App() {
             onStartCombat={handleStartCombat}
             onStartGroveCombat={handleStartGroveCombat}
             martialActions={martialActions}
-            onOpenCooking={() => handleActionJump("character", "life:cooking")}
+            onOpenCooking={() => openSkillInPlace("cooking")}
             onCombatAction={handleCombatAction}
             onUseCombatItem={handleUseCombatItem}
             onToggleAutoBattle={handleToggleAutoBattle}
@@ -4004,9 +4013,25 @@ export default function App() {
         onNavigate={handleActionJump}
       />
 
+      <Sheet
+        open={Boolean(skillSheet)}
+        onClose={() => setSkillSheet(null)}
+        title={skillSheet ? SKILL_DEFS[skillSheet].name : ""}
+        subtitle="Life skill"
+      >
+        {skillSheet && (
+          <SkillScreen {...lifeViewProps} skill={skillSheet} onOpenSkill={(sk) => setSkillSheet(sk)} inSheet />
+        )}
+      </Sheet>
+      <VisitCard
+        visit={!somethingOpen && !discovery && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
+        companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
+        onLater={() => answerVisit(false)}
+        onGo={() => answerVisit(true)}
+      />
       <RewardFlyOverlay />
       {game.tutorial?.status !== "active" && (
-        <LevelUpToast game={game} onOpen={(skill) => handleActionJump("character", `life:${skill}`)} />
+        <LevelUpToast game={game} onOpen={(skill) => openSkillInPlace(skill)} />
       )}
     </div>
   );

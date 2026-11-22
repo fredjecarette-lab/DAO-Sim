@@ -101,7 +101,7 @@ interface GatherPanelProps {
   onStartGather: (nodeId: string) => void;
   onStopGather: () => void;
   onAssignSteward: (station: StewardStationId, companionId: string | null) => void;
-  /** Opens a gathering skill in Character › Life. */
+  /** Opens a gathering skill (in place, as a sheet). */
   onOpenSkill?: (skill: GatheringSkillId) => void;
   game?: GameState;
 }
@@ -138,9 +138,9 @@ export const GatherPanel: React.FC<GatherPanelProps> = ({
 
   return (
     <div className="space-y-4">
-      {/* Gathering now lives in Character › Life: one row per gathering skill */}
+      {/* One row per gathering skill; each opens its page right here. */}
       <Panel animate>
-        <ScrollHeader title="Gathering skills" meta="Character › Life" />
+        <ScrollHeader title="Gathering skills" />
         <p className="mb-1 text-[12px] leading-snug text-ink-3">
           Mining, Woodcutting, Foraging, Fishing and Hunting each level 1–99. Run one gathering action at a time (also offline) and
           play it live for bonus hauls. This hall's level makes Mining and Woodcutting faster.

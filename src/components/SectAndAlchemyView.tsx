@@ -143,7 +143,7 @@ const STATION_OF: Record<string, JobStation> = {
 interface SectAndAlchemyViewProps {
   /** Phase 7: life-skill actions (crafting queues with batches, cancel, cooking…). */
   lifeActions: LifeSkillActions;
-  /** Opens a skill in Character › Life. */
+  /** Opens a skill page in place (a sheet over this hall). */
   onOpenLifeSkill: (skill: IdleSkillId) => void;
   game: GameState;
   playerPower: number;

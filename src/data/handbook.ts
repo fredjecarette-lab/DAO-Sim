@@ -41,6 +41,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Spend stones.** Stones sitting in the counter do nothing. The Spirit Vein (more stones and Qi) and the halls your next goal needs come first.",
           "**Talk to your companions.** Each can have one new conversation every 12 hours, and two gifts per sect day.",
           "**Claim the daily Mandates** in the Dao Journal (scroll button, top bar). Four a day, 35–125 stones each plus Qi and Renown.",
+          "**Hand in Sect Bounties** (Sect screen, below the map) and **welcome your expedition home** (World › Expeditions) when they are ready.",
           "**Break through** when the Qi bar is full and you have the items.",
         ],
       },
@@ -49,7 +50,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Raise the **Spirit Vein**: every level adds 0.45 stones per second and +15% idle Qi. It is the best early investment.",
           "Choose your **spirit root** (Cultivate › Path). One root is the strongest; it also speeds up its life skills.",
-          "Greet **visitors at the gate** and recruit them. From your first companion on, a hall can only be restored or upgraded with a **Hall Master** assigned, so you need people.",
+          "Greet **visitors at the Grand Gate** (Sect map › Gate) and recruit them. From your first companion on, a hall can only be restored or upgraded with a **Hall Master** assigned, so you need people.",
           "Start **hunting** in the Bamboo Hollows (World › Hunt) with food packed: it gives stones, materials, gear and combat levels.",
           "Put your first **Dao Insight** into the Dao Tree (Character › Dao Tree), and reach 8 total ranks for the third party slot.",
         ],
@@ -114,7 +115,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         paras: [
           "Qi is your cultivation. The thin green bar under the top bar is your Qi out of your current realm’s total. Fill it, then break through to the next realm. There are **14 realms**, from Mortal Body to Eternal Dao Monarch.",
-          "“Realm 1/14 · Mortal Body · Early · Layer 1 · 10 / 150 Qi” means: first realm; you are in its first layer; the whole realm needs 150 Qi.",
+          "The 14 realms fall into four great **stages**: **Mortal** (Mortal Body to Qi Condensation III), **Spirit** (Foundation Establishment to Soul Transformation), **Saint** (Void Tribulation to Mahayana Ascension) and **Immortal** (Half-Step Immortal to Eternal Dao Monarch). Your Path shows the stage you are in and the next realm.",
+          "“Mortal Body · Early · Layer 1 · 10 / 150 Qi” means: you are in the first layer of the first realm, which needs 150 Qi in all. Your Path › “What do these mean?” explains every number on that screen.",
         ],
       },
       {
@@ -163,6 +165,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "A **full Qi bar** for the realm.",
           "**Items**: into Qi Condensation I, a Qi Pill and 2 Spirit Grass; into II, a Qi Pill and a Jade Lotus; from III on, Breakthrough Elixirs, then Meridian Pills, Heaven-Stabilising Wards and Heaven-Defying Pills, plus an **equipped artifact** of a high enough tier. The breakthrough screen lists what is missing.",
           "Items are only used up if you succeed. Gear is only checked, never consumed.",
+          "“**Breakthrough Ready**” only lights up when the Qi bar *and* every item are in hand. With a full bar but something missing you see a calm “**Prepare for Breakthrough**” that names what is missing.",
         ],
       },
       {
@@ -286,6 +289,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "Each kill gives stones, zone materials, a chance of gear (1 in 260; 1 in 45 from the elite) and combat XP. Your party companions get 25% of it as levels.",
           "You recover 5% health between fights. **Pack food**: auto-eat uses dishes below your threshold. Without food, you fall back when health runs low and the hunt stops.",
           "Killing 100 and 1,000 of a creature adds damage against it and reveals its lore.",
+          "Each creature's sheet shows its drops with their chances, kills and XP per hour, and an **idle badge**: **Safe to idle** (lasts 8 hours or more on your health and Auto-eat food), **Risky** (1–8 hours) or **Won't last** (under an hour). Turn on Auto-eat so your food counts.",
         ],
       },
       {
@@ -337,7 +341,7 @@ export const HANDBOOK: HandbookChapter[] = [
     sections: [
       {
         paras: [
-          "Character › Life holds **17 skills**, levelled 1–99: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Hunting, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
+          "Character › Life is the overview of your **17 skills**, levelled 1–99. Shortcuts elsewhere (a hall's skill list, the Cultivate screen, level-up notes) open a skill's page right where you are, as a sheet: **Combat** (Blade Arts, Flying Sword, Spellcraft, Iron Body), **Inner Arts** (Meditation, Body Tempering, Dao Rites), **Gathering** (Mining, Woodcutting, Herb Foraging, Spirit Fishing, Beast Hunting, Farming) and **Production** (Alchemy, Forging, Scribing, Cooking).",
         ],
       },
       {
@@ -346,7 +350,8 @@ export const HANDBOOK: HandbookChapter[] = [
           "New locations, recipes, tools and seeds.",
           "A one-time stone (and sometimes Insight) reward at each milestone level.",
           "Level 99 grants a **Dao Seal**: +10% to that skill and a small bonus to everything.",
-          "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill.",
+          "Rarely (about once per 70 hours of activity) a **spirit pet** joins: +5% speed in its skill. Secret-Realm Expeditions can also bring one home.",
+          "**Skill Mastery** (each skill's Milestones tab): four permanent perks at Lv 15, 35, 60 and 90. They add to that skill's speed and XP, double and rare finds for gathering, and hunting attack, health or spoils for the combat skills.",
           "Each level of a skill’s linked building adds +3% speed and XP.",
         ],
       },
@@ -391,6 +396,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Building",
         items: [
           "Halls go from **Ruins** to **Restored** (Lv 1–3) to **Grand** (Lv 4+). One build at a time; builds finish offline.",
+          "Builds take real time, like any idle game: about **3 minutes** to restore a hall, 12 minutes for Lv 2, 35 minutes for Lv 3, 1½ hours for Lv 4, 4 hours for Lv 5, overnight for Lv 6–7 and up to **2 days** for the grandest levels. A well-suited Hall Master cuts it by up to about a third, and winning the Reinforce minigame speeds up the rest.",
           "**Important:** once you have recruited a companion, a hall can only be restored or upgraded with a **Hall Master** assigned to it.",
         ],
       },
@@ -405,6 +411,14 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Inner Pavilion**: the companion Qi aura and Pavilion Gatherings.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
           "**Mountain Gate**: opens campaigns, cities, groves and new visitors from distant realms.",
+        ],
+      },
+      {
+        heading: "Sect Bounties",
+        items: [
+          "Three small commissions from the sect and your companions sit on the board below the Sect map: **slay** a number of a creature, or **bring** materials, pills, dishes or a forged piece.",
+          "Slay bounties count kills from the moment they appear. The others are handed in from your stores when you claim them.",
+          "Each pays Spirit Stones and Renown, scaled by realm. A finished bounty is replaced at once; you can **swap** one a day.",
         ],
       },
       {
@@ -429,7 +443,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "The **first three** visitors come quickly (a couple of minutes apart) so you can staff your first halls; after that, about **one every 6 hours**, never ahead of the story.",
           "Later visitors come from distant realms as your Mountain Gate grows (or when you win their realm).",
-          "Greet them (Sect › Gate or Companions) and finish their short gate quest: an audience, then a stipend or a small request.",
+          "Greet them at the **Grand Gate** (Sect map › Gate): open their story and finish their short gate quest, an audience, then a stipend or a small request. Once they join, they appear in Companions.",
         ],
       },
       {
@@ -439,6 +453,23 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Daily**: one new conversation every 12 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
           "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
+          "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
+        ],
+      },
+      {
+        heading: "The Bond Ladder",
+        items: [
+          "Her five bond scenes are the five **rungs** (her page › Stats). Locked rungs show a hint of what is to come.",
+          "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
+          "At the fifth rung she gives you her **keepsake**. Her Gifts tab hints at what she loves, and loved gifts get her own reply.",
+        ],
+      },
+      {
+        heading: "Your Inner Circle, visits and notes",
+        items: [
+          "**Pin** up to five companions to your **Inner Circle** (the heart button on her page). They come first: most spontaneous visits and notes come from them, and only they raise a badge. Everyone else stays content and still writes now and then, into their history.",
+          "When a companion **seeks you out**, her visit arrives as its own card. “Later” or “Go to her”: either way it is kept in her history.",
+          "After big moments (a breakthrough, a failed one, coming home after days away, a guardian beaten) one to three companions write to you, each at most once a day.",
         ],
       },
       {
@@ -448,7 +479,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Formal ranks**: Dao Partner (+6% Qi, +60 Power), Imperial Concubine (+5% Qi, +35 Power, +0.6 stones/s), Corrupted Devotee (+4% Qi, +85 Power); sworn brothers +110 Power.",
           "**Crowned Favourite**: +16% Qi, +85 Power, +0.8 stones/s (others may grow jealous).",
           "**Dual cultivation** (close bonds): +25% Qi for 45 minutes, every 8 hours per companion.",
-          "Work: Hall Masters, gathering overseers, Garden Steward, seclusion guard and Training Missions.",
+          "Work: Hall Masters, gathering overseers, Garden Steward, seclusion guard, quick patrols and Secret-Realm Expeditions.",
         ],
       },
     ],
@@ -465,7 +496,8 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Won realms** give +8% Qi and +55 Power each, Reap Benefit every 90 seconds, an outpost that gathers for you, and a court to visit (Hold Court hourly, then a pact and a wedding for more tribute).",
           "**Cities**: merchants to buy from and sell to, a unique recipe and technique, and side quests.",
           "**Travel** takes real time; Sword Flight (from Foundation) halves it.",
-          "**Training Missions**: send two companions not in your party for stones and loot.",
+          "**Secret-Realm Expeditions** (World › Expeditions): one journey at a time into a secret realm, 30 minutes to 4 hours, paid in Spirit Stones. Up to three free companions go, picked for the realm; a squad that suits it brings home more. Rewards: the realm's materials, a chance to learn its city **blueprint** (or, rarely, carry home its **legendary** piece) and a chance at its **spirit pet**. One opens per realm.",
+          "**Quick patrols** (same tab): send two companions not in your party for stones and herbs.",
           "**Secret Groves**: repeatable duels for stones, materials and gear.",
         ],
       },
@@ -487,6 +519,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Resets",
         items: [
+          "**Story events** (rumours and dispatches): one waits at a time, and at most one arrives by itself each real day; seeking one yourself is always allowed.",
           "**Mandates**: once per real day (Dao Journal › Mandates). Receiving them also moves the **sect day** forward.",
           "**Gift quotas** reset when the sect day changes (mandates, Fate Encounters and breakthroughs advance it), not at midnight.",
           "Conversations every 12 hours; the absorb-stones price and social events each real day.",
@@ -498,6 +531,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "From Soul Transformation on, you can be reborn for **Dao Marks** (more the higher you reached). Each mark: +20% Qi, +15% Power, +12% gathering, permanently.",
           "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece and your discoveries. Everything else starts over.",
+          "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens.",
         ],
       },
     ],

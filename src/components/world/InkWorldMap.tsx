@@ -1032,7 +1032,19 @@ function nodeLabel(n: WorldMapNode): string {
 
 /* --------------------------------------------------------------- component */
 
-export const InkWorldMap: React.FC<InkWorldMapProps> = ({ nodes, selectedId, onSelect, travel, className }) => {
+/** Redraw only when the map's content changes (the game ticks every second; the parent rebuilds the
+ *  node list each time). A journey redraws as the traveller moves. */
+function sameWorldMap(a: InkWorldMapProps, b: InkWorldMapProps): boolean {
+  if (a.selectedId !== b.selectedId || a.className !== b.className) return false;
+  const ta = a.travel, tb = b.travel;
+  if (Boolean(ta) !== Boolean(tb)) return false;
+  if (ta && tb && (ta.fromId !== tb.fromId || ta.toId !== tb.toId || Math.abs(ta.progress - tb.progress) > 0.002)) return false;
+  if (a.nodes === b.nodes) return true;
+  if (a.nodes.length !== b.nodes.length) return false;
+  return a.nodes.every((n, i) => JSON.stringify(n) === JSON.stringify(b.nodes[i]));
+}
+
+export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWorldMap({ nodes, selectedId, onSelect, travel, className }) {
   const uid = `iwm${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const known = nodes.filter((n) => PLACE_POS[n.id]);
   const byId = new Map(known.map((n) => [n.id, n]));
@@ -1110,6 +1122,6 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = ({ nodes, selectedId, onS
       })}
     </div>
   );
-};
+}, sameWorldMap);
 
 export default InkWorldMap;

@@ -178,7 +178,7 @@ type AnyTab = GatherTab | "craft" | "spots" | "offer" | "blessings" | "milestone
 function tabsFor(skill: IdleSkillId): { id: AnyTab; label: string }[] {
   if (isGatheringSkill(skill))
     return [
-      { id: "locations", label: "Locations" },
+      { id: "locations", label: "Materials" },
       { id: "tools", label: "Tools" },
       { id: "overseer", label: "Overseer" },
       { id: "milestones", label: "Milestones" },

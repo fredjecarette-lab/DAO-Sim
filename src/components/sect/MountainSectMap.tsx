@@ -186,6 +186,25 @@ const StardustHalo: React.FC = () => {
   );
 };
 
+/**
+ * The map redraws only when something on it changes. The game ticks every second and the parent
+ * builds a new upgradeReady object and new callbacks each time, which made the memo useless and the
+ * map re-render every tick (playtest: the sect map felt slow and glitchy). Callbacks only open a
+ * hall or the style sheet, so their identity is ignored.
+ */
+function sameSectMap(a: MountainSectMapProps, b: MountainSectMapProps): boolean {
+  if (a.sectStyle !== b.sectStyle || a.buildings !== b.buildings) return false;
+  if (a.arrivedVisitorsCount !== b.arrivedVisitorsCount || a.constructingId !== b.constructingId) return false;
+  const strollKey = (cs: MountainSectMapProps["companions"]) =>
+    cs.filter((c) => c.recruited && !c.staysInDomain).map((c) => `${c.id}:${c.portraitUrl}`).join("|");
+  if (a.companions !== b.companions && strollKey(a.companions) !== strollKey(b.companions)) return false;
+  const ra = a.upgradeReady ?? {};
+  const rb = b.upgradeReady ?? {};
+  const keys = new Set([...Object.keys(ra), ...Object.keys(rb)]);
+  for (const k of keys) if (Boolean((ra as Record<string, unknown>)[k]) !== Boolean((rb as Record<string, unknown>)[k])) return false;
+  return true;
+}
+
 export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
   sectStyle,
   buildings,
@@ -310,7 +329,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
                     src={art.imageUrl}
                     alt=""
                     draggable={false}
-                    loading="lazy"
+                    loading="eager"
                     className="h-full w-full object-cover"
                     style={{ objectPosition: art.objectPosition ?? "center", filter: imgFilter }}
                     fallback={
@@ -439,6 +458,6 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
       </div>
     </div>
   );
-});
+}, sameSectMap);
 
 export default MountainSectMap;

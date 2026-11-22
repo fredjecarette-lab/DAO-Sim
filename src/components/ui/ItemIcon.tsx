@@ -161,7 +161,15 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       )}
       style={{
         ...(size ? { width: size, height: size } : null),
-        ...(edgeColor ? { borderColor: edgeColor, boxShadow: `inset 0 -3px 0 ${edgeColor}` } : null),
+        ...(edgeColor
+          ? {
+              borderColor: edgeColor,
+              // Hex edges (gear rarity) also glow softly, so rarity reads at a glance.
+              boxShadow: /^#[0-9a-f]{6}$/i.test(edgeColor)
+                ? `inset 0 -3px 0 ${edgeColor}, 0 0 0 1px ${edgeColor}55, 0 2px 8px -2px ${edgeColor}aa`
+                : `inset 0 -3px 0 ${edgeColor}`,
+            }
+          : null),
       }}
     >
       {art.src ? (

@@ -331,7 +331,10 @@ function explain(err: unknown): FreeTalkError {
   if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|UNAUTHENTICATED|ACCESS_TOKEN_TYPE_UNSUPPORTED|API key not found|\b401\b|\b403\b/i.test(msg))
     return make("badkey", "Gemini didn't accept the API key. Check it in Settings › Free talk & Gemini.");
   if (/RESOURCE_EXHAUSTED|\b429\b|quota/i.test(msg))
-    return make("quota", "Gemini's limit for now is reached. Try again in a little while.");
+    return make(
+      "quota",
+      "Your free Gemini allowance is used up for now (Google's free-tier limits). It refills over time; turning on billing in AI Studio removes the limits, and a chat message costs a fraction of a cent."
+    );
   if (/not found|\b404\b|is not supported|no longer available|deprecated|retired/i.test(msg))
     return make("model", "No Gemini model this key can use was found. Clear the model field in Settings › Free talk & Gemini and tap Test.");
   if (/SAFETY|blocked|PROHIBITED/i.test(msg))

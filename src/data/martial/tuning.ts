@@ -18,22 +18,26 @@ export const MARTIAL_TUNING = {
   /** A brand-new character (first minutes of play): the first zone's ranks 1–3 ramp up from this. */
   newcomer: { atk: 5, def: 3.5, hp: 125 },
 
+  /** Crit chance and lifesteal of a typical hunter in the early grounds, where rankHits and rankDamage
+   *  were tuned; creatures only make up for what later gear adds above these. */
+  baseCrit: 0.1,
+  baseLeech: 0.025,
   refHunter: [
-    { atk: 27, def: 22, hp: 599 },
-    { atk: 46, def: 37, hp: 1121 },
-    { atk: 98, def: 80, hp: 2128 },
-    { atk: 182, def: 151, hp: 3717 },
-    { atk: 290, def: 222, hp: 5676 },
-    { atk: 587, def: 436, hp: 11038 },
-    { atk: 995, def: 719, hp: 18162 },
-    { atk: 1762, def: 1278, hp: 30944 },
-    { atk: 2932, def: 1845, hp: 45273 },
-    { atk: 4558, def: 3180, hp: 74741 },
-    { atk: 6826, def: 4389, hp: 103809 },
-    { atk: 9451, def: 6318, hp: 150839 },
-    { atk: 13974, def: 9480, hp: 218208 },
-    { atk: 21608, def: 14155, hp: 332572 },
-  ] as { atk: number; def: number; hp: number }[],
+    { atk: 23, def: 23, hp: 608, crit: 0.091, critMult: 1.6, leech: 0.020 },
+    { atk: 49, def: 39, hp: 1121, crit: 0.089, critMult: 1.6, leech: 0.021 },
+    { atk: 100, def: 81, hp: 2123, crit: 0.100, critMult: 1.6, leech: 0.023 },
+    { atk: 185, def: 146, hp: 3712, crit: 0.108, critMult: 1.6, leech: 0.029 },
+    { atk: 299, def: 224, hp: 5659, crit: 0.113, critMult: 1.6, leech: 0.058 },
+    { atk: 619, def: 442, hp: 11083, crit: 0.106, critMult: 1.6, leech: 0.047 },
+    { atk: 1041, def: 729, hp: 18739, crit: 0.121, critMult: 1.6, leech: 0.043 },
+    { atk: 1873, def: 1276, hp: 32275, crit: 0.137, critMult: 1.6, leech: 0.057 },
+    { atk: 2822, def: 1864, hp: 47086, crit: 0.147, critMult: 1.6, leech: 0.074 },
+    { atk: 4784, def: 3155, hp: 81978, crit: 0.151, critMult: 1.6, leech: 0.056 },
+    { atk: 6805, def: 4381, hp: 113692, crit: 0.169, critMult: 1.6, leech: 0.069 },
+    { atk: 9866, def: 6400, hp: 164827, crit: 0.153, critMult: 1.6, leech: 0.093 },
+    { atk: 14876, def: 9294, hp: 240896, crit: 0.169, critMult: 1.6, leech: 0.098 },
+    { atk: 24422, def: 14262, hp: 364520, crit: 0.181, critMult: 1.6, leech: 0.075 },
+  ] as { atk: number; def: number; hp: number; crit?: number; critMult?: number; leech?: number }[],
 
   /** Your hunting stats from Power: attack, defense (Iron Body raises it). */
   attackPerPower: 0.08,

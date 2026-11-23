@@ -409,7 +409,7 @@ on plain rice paper fading out at the edges.
 | `techniques/fate_mask_sutra.webp` | Saint's Mask of Ten Thousand Fates | Water · Fated Villain | Wear the saint's face so perfectly that Heaven itself writes you as its hero. Water arts heal you as you strike. |
 | `techniques/nine_heavens_sword_canon.webp` | Nine Heavens Sword Canon | Metal · Immortal (orthodox) | The last canon of the orthodox sword: one sword-heart for all nine heavens. Metal arts add crits and sharper strikes. |
 | `techniques/eclipse_devouring.webp` | Eclipse-Devouring Scripture | Fire · Heavenly Demon | Swallow the sun at the Crimson Eclipse and burn with it. Fire arts empower your Martial Arts. |
-| `techniques/unwritten_heart_sutra.webp` | Unwritten Heart Sutra | Wood · Balanced | No Heaven wrote this art. You breathe as you choose, and the world breathes with you. Wood arts mend you each round. |
+| `techniques/unwritten_heart_sutra.webp` | Unwritten Heart Sutra | Earth · Balanced | No Heaven wrote this art. You breathe as you chose in your first lesson, and the world breathes with you. Earth arts soften the blows you take. |
 
 ## What to deliver
 ```

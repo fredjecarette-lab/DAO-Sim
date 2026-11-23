@@ -2745,7 +2745,7 @@ export function getDynamicConversationBeat(
     if (beatStep > 0 && title && ending) {
       return {
         episodeId: lastId!,
-        sceneTitle: `${title} · Scene Complete`,
+        sceneTitle: title,
         sceneNarrative: ending,
         nextGoalHint,
         beatNumber: 1,
@@ -2788,7 +2788,7 @@ export function getDynamicConversationBeat(
   if (beatStep >= total) {
     return {
       episodeId: activeEpisode.id,
-      sceneTitle: `${activeEpisode.title} · Scene Complete`,
+      sceneTitle: activeEpisode.title,
       sceneNarrative: activeEpisode.conclusionSummary,
       nextGoalHint,
       beatNumber: total,
@@ -2802,7 +2802,8 @@ export function getDynamicConversationBeat(
   const stage = activeEpisode.stages[idx];
   return {
     episodeId: activeEpisode.id,
-    sceneTitle: total > 1 ? `${activeEpisode.title} · Part ${idx + 1} of ${total}` : activeEpisode.title,
+    // Just the scene's name: how far it has gone shows as ink dots in the reply drawer.
+    sceneTitle: activeEpisode.title,
     sceneNarrative: stage.narrative,
     nextGoalHint,
     beatNumber: idx + 1,

@@ -235,11 +235,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       </section>
 
       <section className="mt-4">
-        <ScrollHeader title="Free talk" level={4} />
+        <ScrollHeader title="Free talk & Gemini" level={4} />
         <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
-          Talk freely with any companion (from her story chat, “Free talk”), answered by Gemini. Paste your own Gemini API
-          key: get one free at aistudio.google.com/apikey. The key stays on this device only, never in your save file.
-          Free talk never changes the story or your bonds.
+          Your own Gemini API key (free at aistudio.google.com/apikey) opens the AI touches: Free talk with any companion,
+          “Varied wording” in story chats and gatherings, and the woven “Encounter” beside Seek Fate. The key stays on this device only,
+          never in your save file. Free talk never changes the story or your bonds.
         </p>
         <div className="flex items-center gap-2">
           <input

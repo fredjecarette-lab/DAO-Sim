@@ -1254,6 +1254,8 @@ export interface GameState {
   companionWord?: import("../game/livingTogether").CompanionWord | null;
   /** Free talk threads per companion (src/ai/freeTalk.ts): kept apart from the story chat. */
   freeTalk?: Record<string, import("../ai/freeTalk").FreeTalkMessage[]>;
+  /** Her running summary of earlier free talks (older than the word-for-word window). */
+  freeTalkMemory?: Record<string, import("../ai/freeTalk").FreeTalkMemory>;
   /** Notes each companion has already sent (so she never repeats one). */
   saidNotes?: Record<string, string[]>;
   /** Inner Circle: up to five pinned companions who get priority for visits, notes and badges. */

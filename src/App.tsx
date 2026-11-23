@@ -32,7 +32,7 @@ import { fundVenture } from "./game/patronage";
 import { SamsaraModal } from "./components/SamsaraModal";
 import { RewardFlyOverlay, useAnimatedNumber } from "./components/RewardFlyOverlay";
 import { CharacterCreatorModal } from "./components/CharacterCreatorModal";
-import { AiFollowUpChoice, FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
+import { FullscreenDialogueModal } from "./components/FullscreenDialogueModal";
 import { PivotalSceneModal } from "./components/PivotalSceneModal";
 import { GameplayGuideModal } from "./components/GameplayGuideModal";
 import { StoryDispatchModal } from "./components/StoryDispatchModal";
@@ -91,7 +91,7 @@ import { getMeditationSpot } from "./data/skills/inner";
 import { LevelUpToast } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { stepGateVisitors } from "./game/engine";
-import { AI_CHAT_STAT_LIMIT, todayKey, addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
+import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
 import { useDeepCultivationActions } from "./hooks/useDeepCultivationActions";
 import { RootChoiceSheet } from "./components/cultivation/RootChoiceSheet";
 import { comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } from "./game/cultivationEngine";
@@ -101,7 +101,7 @@ import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakMod
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
-import { AI_AVAILABLE } from "./utils/platform";
+import { aiFetch, aiReady } from "./ai/transport";
 
 
 /**
@@ -380,7 +380,6 @@ export default function App() {
   const [companionPageId, setCompanionPageId] = useState<string | null>(null);
   /** Which tab a companion page should open on, when a link asks for one (e.g. "quests"). */
   const [companionPageTabReq, setCompanionPageTabReq] = useState<CompanionPageTab | null>(null);
-  const [aiFollowUps, setAiFollowUps] = useState<Record<string, AiFollowUpChoice[]>>({});
 
   // Reset open companion page when switching away from the Companions tab so returning lands on the roster.
   useEffect(() => {
@@ -1149,7 +1148,7 @@ export default function App() {
     setIsGeneratingFate(true);
     setFateError(null);
     try {
-      const response = await fetch("/api/encounter/generate", {
+      const response = await aiFetch("/api/encounter/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2125,10 +2124,10 @@ export default function App() {
       flags.includes("secret_pavilion_pact") ? flags : [...flags, "secret_pavilion_pact"];
 
     try {
-      if (!AI_AVAILABLE || !(game.gatheringAiProse ?? true)) {
+      if (!aiReady() || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
-      const res = await fetch("/api/companion/gathering", {
+      const res = await aiFetch("/api/companion/gathering", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2224,10 +2223,10 @@ export default function App() {
     setIsHostingGathering(true);
 
     try {
-      if (!AI_AVAILABLE || !(game.gatheringAiProse ?? true)) {
+      if (!aiReady() || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
       }
-      const res = await fetch("/api/companion/gathering", {
+      const res = await aiFetch("/api/companion/gathering", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -2397,13 +2396,13 @@ export default function App() {
       "She meets your gaze for a long moment before answering softly.";
     let thoughtText = option.localThought;
 
-    if (AI_AVAILABLE && game.aiFreshProse) {
+    if (aiReady() && game.aiFreshProse) {
       setIsSendingChat(true);
       setChatError(null);
       try {
         const otherComps = game.companions.filter((c) => c.id !== companionId);
         const existingHistory = game.chatHistory[companionId] ?? [];
-        const response = await fetch("/api/companion/chat", {
+        const response = await aiFetch("/api/companion/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2676,148 +2675,6 @@ export default function App() {
   };
 
   /** Free-typed AI chat (AI mode). Keeps the player's text on failure. */
-  const handleSendFreeChat = async (
-    companionId: string,
-    text: string,
-    tone: DialogueTone = "charm"
-  ): Promise<boolean> => {
-    const comp = game.companions.find((c) => c.id === companionId);
-    const message = text.trim().slice(0, 400);
-    if (!comp || !message || isSendingChat) return false;
-    setIsSendingChat(true);
-    setChatError(null);
-    try {
-      const response = await fetch("/api/companion/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          companion: comp,
-          otherCompanions: game.companions.filter((c) => c.id !== companionId),
-          tone,
-            gameState: {
-              realmName: realm.name,
-              publicTitle,
-              protagonistName: game.protagonist.name,
-              originName: economy.origin.name,
-              costumeName: economy.costume.name,
-              day: game.day,
-              questStage: game.companionQuests?.[companionId] ?? 0,
-              righteous: game.righteous,
-              demon: game.demon,
-              renown: game.fame.renown,
-              dread: game.fame.dread,
-              influence: game.fame.influence,
-              storyFlags: game.storyFlags,
-              alignmentLabel: alignment.label,
-              recentLogs: game.log.slice(0, 5),
-              favoriteCompanionId: game.favoriteCompanionId,
-              favoriteCompanionName: economy.favoriteCompanion?.name,
-            },
-            history: (game.chatHistory[companionId] ?? []).slice(-8),
-            message,
-          }),
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || typeof data.reply !== "string") {
-          const reason = typeof data.error === "string" ? data.error : `HTTP ${response.status}`;
-          setChatError(`AI chat is unavailable right now (${reason}). Try Scripted mode.`);
-          return false;
-        }
-
-        // Daily limit: only the first AI_CHAT_STAT_LIMIT messages per companion per day change stats.
-        const day = todayKey();
-        const quota = game.aiChatStatQuota?.[companionId];
-        const usedToday = quota && quota.date === day ? quota.count : 0;
-        const statsAllowed = usedToday < AI_CHAT_STAT_LIMIT;
-        const d = (statsAllowed ? data.deltas ?? {} : {}) as Partial<Record<"affection" | "trust" | "awe" | "jealousy" | "corruption", number>>;
-        const num = (v: unknown, min = -2, max = 2) =>
-          typeof v === "number" && Number.isFinite(v)
-            ? Math.max(min, Math.min(max, Math.round(v)))
-            : 0;
-        const isFemale = comp.gender === "female";
-        const rawAff = num(d.affection, -2, 2);
-        const rawJeal = isFemale ? num(d.jealousy, -2, 2) : 0;
-        const deltas = {
-          affection:
-            rawAff > 0 && isFemale
-              ? Math.max(1, Math.min(2, Math.round(rawAff * economy.skillBonuses.affectionMult)))
-              : rawAff,
-          trust: num(d.trust, -2, 2),
-          awe: num(d.awe, -1, 2),
-          jealousy:
-            rawJeal > 0 && isFemale
-              ? Math.max(1, Math.min(2, Math.round(rawJeal * economy.skillBonuses.jealousyMult)))
-              : rawJeal,
-          corruption: num(d.corruption, -2, 2),
-        };
-      const affLabel = comp.gender === "male" ? "Brotherhood" : "Affection";
-      const statParts: string[] = [];
-      const fmt = (v: number, label: string) => {
-        if (v) statParts.push(`${v > 0 ? "+" : ""}${v} ${label}`);
-      };
-      fmt(deltas.affection, affLabel);
-      fmt(deltas.trust, "Trust");
-      fmt(deltas.awe, "Awe");
-      fmt(deltas.jealousy, "Jealousy");
-      fmt(deltas.corruption, "Corruption");
-
-      const now = Date.now();
-      const userMsg: ChatMessage = { id: `u_${now}`, role: "user", text: message, tone, timestamp: now };
-      const replyText = data.reply.trim() || "A quiet pause settles beneath the lantern light.";
-      const thought = typeof data.innerThought === "string" ? data.innerThought.trim() : "";
-      const replyMsg: ChatMessage = {
-        id: `c_${now + 1}`,
-        role: "companion",
-        text: replyText,
-        innerThought: thought || undefined,
-        timestamp: now + 1,
-        statSummary: !statsAllowed
-          ? `Daily limit reached: no stat changes from AI chat until tomorrow (${AI_CHAT_STAT_LIMIT}/${AI_CHAT_STAT_LIMIT})`
-          : statParts.length > 0
-          ? statParts.join(" · ")
-          : undefined,
-      };
-      sound.message();
-      setGame((prev) => ({
-        ...prev,
-        companions: prev.companions.map((c) => {
-          if (c.id !== companionId) return c;
-          const next = {
-            ...c,
-            affection: clampStat(c.affection + deltas.affection),
-            trust: clampStat(c.trust + deltas.trust),
-            awe: clampStat(c.awe + deltas.awe),
-            jealousy: clampStat(c.jealousy + deltas.jealousy),
-            corruption: clampStat(c.corruption + deltas.corruption, -100, 100),
-            lastThought: thought || c.lastThought,
-          };
-          next.romanceStage = computeRomanceStage(next);
-          return next;
-        }),
-        counters: { ...prev.counters, chats: (prev.counters?.chats ?? 0) + 1 },
-        dailyQuests: advanceQuestProgress(prev.dailyQuests, "chat", 1),
-        aiChatStatQuota: {
-          ...(prev.aiChatStatQuota ?? {}),
-          [companionId]: { date: day, count: Math.min(AI_CHAT_STAT_LIMIT, usedToday + 1) },
-        },
-        chatHistory: {
-          ...prev.chatHistory,
-          [companionId]: trimChatHistory([...(prev.chatHistory[companionId] ?? []), userMsg, replyMsg]),
-        },
-      }));
-      const followUps: AiFollowUpChoice[] = Array.isArray(data.followUpChoices)
-        ? data.followUpChoices.slice(0, 3)
-        : [];
-      setAiFollowUps((prev) => ({ ...prev, [companionId]: followUps }));
-      return true;
-    } catch {
-      setChatError("Could not reach the AI. Check your connection or use Scripted mode.");
-      return false;
-    } finally {
-      setIsSendingChat(false);
-    }
-  };
-
   const handleSaveProfile = (name: string, originId: string, traitId: string) => {
     const cleanName = name.trim().slice(0, 28) || "Mo Xuanye";
     const origin = ORIGINS.find((o) => o.id === originId) ?? ORIGINS[0];
@@ -3942,6 +3799,7 @@ export default function App() {
               setChatError(null);
               setActiveChatId(id);
             }}
+            onOpenFreeTalk={(id) => setFreeTalkId(id)}
             onToggleAiFreshProse={handleToggleGatheringAiProse}
             onStartGathering={handleStartGathering}
             onAdvanceGathering={handleAdvanceGathering}
@@ -4027,21 +3885,9 @@ export default function App() {
           gameState={game}
           alignment={alignment}
           messages={game.chatHistory[activeDialogueCompanion.id] ?? []}
-          followUps={aiFollowUps[activeDialogueCompanion.id] ?? []}
           isSendingChat={isSendingChat}
           chatError={chatError}
           artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
-          chatMode="scripted"
-          aiStatChatsLimit={AI_CHAT_STAT_LIMIT}
-          aiStatChatsLeft={(() => {
-            const q = game.aiChatStatQuota?.[activeDialogueCompanion.id];
-            const used = q && q.date === todayKey() ? q.count : 0;
-            return Math.max(0, AI_CHAT_STAT_LIMIT - used);
-          })()}
-          onChangeChatMode={(mode) => {
-            setChatError(null);
-            setGame((prev) => ({ ...prev, companionChatMode: mode }));
-          }}
           onOpenFreeTalk={() => setFreeTalkId(activeDialogueCompanion.id)}
           onClose={() => setActiveChatId(null)}
           onOpenProfile={(cid) => {
@@ -4051,7 +3897,6 @@ export default function App() {
             setCurrentTab("companions");
           }}
           onSelectDialogueOption={handleSelectDialogueOption}
-          onSendFreeMessage={handleSendFreeChat}
           onTriggerMilestone={handleTriggerMilestone}
           onToggleAiFreshProse={handleToggleAiFreshProse}
           onToggleFavorite={handleToggleFavoriteCompanion}

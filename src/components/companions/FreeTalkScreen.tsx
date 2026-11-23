@@ -8,7 +8,9 @@ import {
   addFreeTalk,
   buildFreeTalkPrompt,
   freeTalkAvailable,
+  needsSummary,
   requestFreeTalk,
+  summariseFreeTalk,
   type FreeTalkMessage,
 } from "../../ai/freeTalk";
 import { usePref } from "../../game/prefs";
@@ -66,8 +68,17 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       const prompt = buildFreeTalkPrompt(c, game, thread, message, { alignmentLabel });
       const r = await requestFreeTalk(prompt);
       const at = Date.now();
-      setGame((prev) => addFreeTalk(prev, c.id, [{ id: `ft_c_${at}`, role: "companion", text: r.reply, thought: r.thought, at }]));
+      const herLine: FreeTalkMessage = { id: `ft_c_${at}`, role: "companion", text: r.reply, thought: r.thought, at };
+      setGame((prev) => addFreeTalk(prev, c.id, [herLine]));
       setSuggestions(r.suggestions);
+      // Older talk slipping out of her word-for-word window is folded into her memory, quietly.
+      const full = [...thread, mine, herLine];
+      const memory = game.freeTalkMemory?.[c.id];
+      if (needsSummary(full, memory)) {
+        void summariseFreeTalk(c, game.protagonist?.name || "Mo Xuanye", full, memory).then((next) => {
+          if (next) setGame((prev) => ({ ...prev, freeTalkMemory: { ...(prev.freeTalkMemory ?? {}), [c.id]: next } }));
+        });
+      }
     } catch (err) {
       // Her answer never came: take the line back so it can be sent again.
       setGame((prev) => ({
@@ -102,7 +113,11 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
                 variant="ghost"
                 size="sm"
                 onClick={() => {
-                  setGame((prev) => ({ ...prev, freeTalk: { ...(prev.freeTalk ?? {}), [c.id]: [] } }));
+                  setGame((prev) => ({
+                    ...prev,
+                    freeTalk: { ...(prev.freeTalk ?? {}), [c.id]: [] },
+                    freeTalkMemory: Object.fromEntries(Object.entries(prev.freeTalkMemory ?? {}).filter(([id]) => id !== c.id)),
+                  }));
                   setConfirmAfresh(false);
                   setSuggestions([]);
                 }}

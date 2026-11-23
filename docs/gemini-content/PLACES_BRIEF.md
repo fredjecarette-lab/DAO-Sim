@@ -2,7 +2,7 @@
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**179 pictures** below; they can come over many batches, in the order of the parts.
+**209 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -30,7 +30,7 @@ hand as the references in `references/` (the world map painting and the painted 
 |---|---|---|---|
 | A, C, D, E (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
 | B (creatures) | **square** | **1024 × 1024** | One creature, whole body, **facing left** (towards the hero), feet or base near the lower edge, **transparent background** (like the references). Must still read at 64 px: a strong silhouette. |
-| F, G (spots, specialties) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
+| F, G, H (spots, specialties, arts) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
 
 PNG or WebP. We keep full quality; there is no size limit.
 
@@ -346,6 +346,11 @@ Where the Sovereign sits to cultivate. Square, see “Shapes”.
 | `spots/phoenix_roost.webp` | Phoenix Wutong Roost | Offer a phoenix feather on the old wutong tree and the roost accepts you. |
 | `spots/starfall_court.webp` | Starfall Observatory | The celestial court's observatory, now yours. |
 | `spots/dao_heart.webp` | Heart of the Dao | Where heaven and earth meet in your own chest. |
+| `spots/roc_eyrie.webp` | Thunder Roc Eyrie | A ledge among the roc nests, where every storm passes through you first. |
+| `spots/cloud_whale_back.webp` | Cloud-Whale's Back | Sit on a sleeping cloud whale as it drifts above the world. It does not mind. |
+| `spots/fallen_star_crater.webp` | Fallen-Star Crater | Offer star cores to the crater and the fallen star lets you sit in its warmth. |
+| `spots/pagoda_summit.webp` | Nine-Heavens Pagoda Summit | The top floor of a pagoda older than the sects. The old masters left their silence behind. |
+| `spots/unwritten_page.webp` | The Unwritten Page | At the edge of the Heavenly Script a blank page waits. Sit on it and write yourself. |
 
 ## Part G: regional specialties (square item icons)
 Each region has a specialty: a talisman written from what all five crafts gather there and the region's
@@ -370,6 +375,42 @@ in it (the fang tied to bamboo paper, the amber poured over the plate).
 | `items/scroll/spec_relic_ruins.webp` | Pagoda-Relic Fusang Seal | Nine-Heavens Relic Ruins | Fusang wood and a pagoda relic shard bound with immortal herbs. Old masters seem to guide every hand. |
 | `items/scroll/spec_unwritten_edge.webp` | Script-Ash Unwritten Edict | The Unwritten Edge | An edict written in the ash of the Heavenly Script on jianmu paper. For an hour, nothing is written for you. |
 
+## Part H: cultivation arts (square emblems)
+The cultivation methods the Sovereign can practise (Character › Arts), shown as a seal-sized emblem
+(about 34 px) and larger on the art's card. Paint an emblem of the art, not a person: a scroll, a symbol or
+the art's effect in its element's colour (Metal silver-white, Wood green, Water blue-black, Fire vermilion,
+Earth ochre, Ice pale blue, Thunder violet-gold). Its path sets the mood: Immortal clear and bright, Heavenly
+Demon dark and hungry, Fated Villain beautiful with something hidden, Balanced calm. One clear motif, centred,
+on plain rice paper fading out at the edges.
+
+| File | Art | Element · path | What it is |
+|---|---|---|---|
+| `techniques/basic_breath.webp` | Primordial Breath Scripture | Earth · Balanced | Cloudpeak's first lesson: slow, even breaths that gather Qi without strain. Earth arts soften the blows you take. |
+| `techniques/qingyun_cloud_step.webp` | Qingyun Mist-Step Art | Wood · Balanced | Footwork and breath taught in the Qingyun Border Market. A strong early art for any path; Wood arts mend you each round. |
+| `techniques/azure_sword_sutra.webp` | Azure Sword Heart Sutra | Metal · Immortal (orthodox) | The orthodox sword-heart art of Azure Peak. Clear breakthroughs and sharp strikes; Metal arts add crits. |
+| `techniques/nine_nether_art.webp` | Nine-Nether Devouring Art | Water · Heavenly Demon | A forbidden vortex in the dantian that devours Qi greedily. Water arts heal you as you strike. |
+| `techniques/golden_abacus_sutra.webp` | Golden Abacus Star-Sutra | Metal · Fated Villain | A merchant lord's inner art from Jade Metropolis Harbour: every breath counted like coin. Metal arts add crits. |
+| `techniques/vermilion_cauldron_sutra.webp` | Vermilion Furnace Heart Sutra | Fire · Immortal (orthodox) | Taught in Cinnabar Pill Valley: the dantian refines Qi like a roaring cauldron. Fire arts empower your Martial Arts. |
+| `techniques/mountain_bulwark.webp` | Mountain-Bearing Bulwark Canon | Earth · Immortal (orthodox) | The Righteous Alliance's foundation art: slow, heavy breaths that make the body a mountain. Earth arts soften the blows you take. |
+| `techniques/clear_lake_mirror.webp` | Clear-Lake Mirror Heart | Water · Immortal (orthodox) | Still the heart like a lake at dawn and heaven's Qi reflects into you. Water arts heal you as you strike. |
+| `techniques/myriad_illusion.webp` | Myriad Illusion Sovereign Mask | Fire · Fated Villain | Saintly radiance outside, demonic Qi within: the Fated Villain's own art. Fire arts empower your Martial Arts. |
+| `techniques/evergreen_spring.webp` | Evergreen Spring Sutra | Wood · Immortal (orthodox) | Qi rises through you like spring sap, gentle on the meridians. Wood arts mend you each round of battle. |
+| `techniques/taiyi_harmony.webp` | Taiyi Dual-Harmony Method | Wood · Balanced | Cultivates through your bonds: each point of total companion Affection adds +0.4% idle Qi (in place of the Inner Pavilion aura). |
+| `techniques/astral_void_mirror.webp` | Astral Void-Mirror Canon | Water · Heavenly Demon | A secret Starfall Citadel scripture that turns the dantian into a mirror of the night sky. Water arts heal you as you strike. |
+| `techniques/poison_peony.webp` | Poison Peony Smiling Art | Wood · Fated Villain | A gentle smile over a venomous heart; the art feeds on the trust of those around you. Wood arts mend you each round. |
+| `techniques/corpse_earth.webp` | Corpse-Earth Burial Art | Earth · Heavenly Demon | Sinks your breath into graveyard soil and devours the Qi of the long dead. Earth arts soften the blows you take. |
+| `techniques/blood_furnace.webp` | Nine-Hells Blood Furnace | Fire · Heavenly Demon | Turns the dantian into a furnace fed with blood essence. Fast and ferocious; Fire arts empower your Martial Arts. |
+| `techniques/blade_devouring.webp` | Ten-Thousand Blade Devouring | Metal · Heavenly Demon | Swallow the intent of every blade you break and make it your Qi. Metal arts add crits and sharper strikes. |
+| `techniques/frost_mirror_deceit.webp` | Frost-Mirror Heart Deceit | Ice · Fated Villain | A rare Ice art: show the world a mirror while your true heart stays frozen and hidden. |
+| `techniques/purple_thunder.webp` | Purple Thunder Heaven Canon | Thunder · Immortal (orthodox) | The orthodox Thunder art. Every bolt of tribulation becomes a lesson. |
+| `techniques/calamity_thunder.webp` | Calamity Thunder Devourer | Thunder · Heavenly Demon | Swallow heaven's lightning whole. Terrifying power for those who can stomach it. |
+| `techniques/moonfrost_lotus.webp` | Moonfrost Lotus Scripture | Ice · Immortal (orthodox) | A lotus blooms on a frozen lake under the moon: clarity without end. |
+| `techniques/phoenix_nirvana.webp` | Phoenix Nirvana Scripture | Fire · Balanced | Burn the old self to ash and rise again, a little closer to immortality each time. Fire arts empower your Martial Arts. |
+| `techniques/fate_mask_sutra.webp` | Saint's Mask of Ten Thousand Fates | Water · Fated Villain | Wear the saint's face so perfectly that Heaven itself writes you as its hero. Water arts heal you as you strike. |
+| `techniques/nine_heavens_sword_canon.webp` | Nine Heavens Sword Canon | Metal · Immortal (orthodox) | The last canon of the orthodox sword: one sword-heart for all nine heavens. Metal arts add crits and sharper strikes. |
+| `techniques/eclipse_devouring.webp` | Eclipse-Devouring Scripture | Fire · Heavenly Demon | Swallow the sun at the Crimson Eclipse and burn with it. Fire arts empower your Martial Arts. |
+| `techniques/unwritten_heart_sutra.webp` | Unwritten Heart Sutra | Wood · Balanced | No Heaven wrote this art. You breathe as you choose, and the world breathes with you. Wood arts mend you each round. |
+
 ## What to deliver
 ```
 places-batch-N.zip
@@ -380,6 +421,7 @@ places-batch-N.zip
   cities/<id>.webp           (Part E)
   spots/<id>.webp            (Part F)
   items/scroll/<key>.webp    (Part G)
+  techniques/<id>.webp       (Part H)
 ```
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

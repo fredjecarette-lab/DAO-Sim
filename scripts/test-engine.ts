@@ -870,21 +870,32 @@ async function aiHandlerBody() {
   assert.equal(enc.choices.length, 3);
   assert.ok(enc.choices.every((ch) => ch.r <= 18), "rewards stay clamped");
   assert.ok(seen.every((r) => typeof r.contents === "string" && r.contents.length > 20), "every handler sends a real prompt");
-  // Quick calls ask for light thinking, and drop it for a model that refuses the setting.
-  const configs: Record<string, unknown>[] = [];
-  const picky = {
-    models: {
-      generateContent: async (req: { config?: Record<string, unknown> }) => {
-        configs.push(req.config ?? {});
-        if (req.config?.thinkingConfig) throw new Error("400: thinking level is not supported for this model");
-        return { text: "ok" };
-      },
-    },
-  };
-  const quick = await generateQuick(picky as never, { model: "m", contents: "hi" });
-  assert.equal(quick.text, "ok");
-  assert.ok(configs[0].thinkingConfig && !configs[1].thinkingConfig, "retried without thinking");
-  assert.ok(configs.every((c) => c.abortSignal), "every call can be cut off");
+  // Quick calls go to Gemini's REST API, ask for light thinking, and drop it for a model that refuses.
+  const bodies: { url: string; body: { generationConfig?: { thinkingConfig?: unknown }; systemInstruction?: unknown; contents?: unknown } }[] = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init: { body?: string; signal?: AbortSignal }) => {
+    const body = JSON.parse(init.body ?? "{}");
+    bodies.push({ url: String(url), body });
+    assert.ok(init.signal, "every call can be cut off");
+    const refuse = Boolean(body.generationConfig?.thinkingConfig);
+    return new Response(
+      JSON.stringify(
+        refuse
+          ? { error: { code: 400, status: "INVALID_ARGUMENT", message: "Thinking level is not supported for this model." } }
+          : { candidates: [{ content: { parts: [{ text: "pondering", thought: true }, { text: "ok" }] } }] }
+      ),
+      { status: refuse ? 400 : 200 }
+    );
+  }) as typeof fetch;
+  try {
+    const quick = await generateQuick("AQ.test", { model: "gemini-3.8-flash", contents: "hi", config: { systemInstruction: "be brief", temperature: 0.9 } });
+    assert.equal(quick.text, "ok", "thought parts are left out");
+    assert.ok(bodies[0].body.generationConfig?.thinkingConfig && !bodies[1].body.generationConfig?.thinkingConfig, "retried without thinking");
+    assert.ok(bodies[1].url.endsWith("/models/gemini-3.8-flash:generateContent"));
+    assert.deepEqual(bodies[1].body.systemInstruction, { parts: [{ text: "be brief" }] }, "SDK-style requests become REST bodies");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 }
 
 test("Gemini model picker finds a fast, current model from the key's own list", () => {

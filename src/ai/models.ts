@@ -4,11 +4,11 @@
 // was using disappears.
 
 import { getPref, setPref } from "../game/prefs";
+import { geminiCall, replyText, toRestBody, type GenRequest } from "./geminiRest";
 
 /** Used only when the model list can't be read (offline, odd key). */
 export const FALLBACK_MODEL = "gemini-3.8-flash";
 
-const LIST_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000";
 
 interface ListedModel {
   name?: string;
@@ -17,9 +17,7 @@ interface ListedModel {
 
 /** Text models this key can call with generateContent (ids without the "models/" prefix). */
 export async function listTextModels(key: string): Promise<string[]> {
-  const res = await fetch(LIST_URL, { headers: { "x-goog-api-key": key } });
-  const data = (await res.json().catch(() => ({}))) as { models?: ListedModel[]; error?: { message?: string } };
-  if (!res.ok) throw new Error(data.error?.message ?? `HTTP ${res.status}`);
+  const data = (await geminiCall(key, "GET", "/models?pageSize=1000", undefined, 20_000)) as { models?: ListedModel[] };
   return (data.models ?? [])
     .filter((m) => (m.supportedGenerationMethods ?? []).includes("generateContent"))
     .map((m) => String(m.name ?? "").replace(/^models\//, ""))
@@ -90,31 +88,13 @@ export const AI_TIMEOUT_MS = 45_000;
 // reply doesn't need it). A model that refuses the setting gets plain calls from then on.
 let lowThinking = true;
 
-interface GenClient {
-  models: { generateContent(req: never): Promise<{ text?: string; promptFeedback?: { blockReason?: string } }> };
-}
-
-/** generateContent with a time limit and light thinking (falls back without it if unsupported). */
-export async function generateQuick(
-  genai: GenClient,
-  req: { model: string; contents: unknown; config?: Record<string, unknown> }
-): Promise<{ text?: string; promptFeedback?: { blockReason?: string } }> {
-  const run = async (thinking: boolean) => {
-    const ctrl = new AbortController();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(() => {
-        ctrl.abort();
-        reject(new Error("timeout: Gemini took too long to answer"));
-      }, AI_TIMEOUT_MS);
-    });
-    try {
-      const config = { ...(req.config ?? {}), abortSignal: ctrl.signal, ...(thinking ? { thinkingConfig: { thinkingLevel: "LOW" } } : {}) };
-      return await Promise.race([genai.models.generateContent({ ...req, config } as never), timeout]);
-    } finally {
-      clearTimeout(timer);
-    }
-  };
+/**
+ * One generateContent call (REST, see geminiRest.ts) with a time limit and light thinking; falls
+ * back without the thinking setting for a model that refuses it.
+ */
+export async function generateQuick(key: string, req: GenRequest): Promise<{ text: string; promptFeedback?: { blockReason?: string } }> {
+  const run = async (thinking: boolean) =>
+    replyText(await geminiCall(key, "POST", `/models/${encodeURIComponent(req.model)}:generateContent`, toRestBody(req, thinking), AI_TIMEOUT_MS));
   if (lowThinking) {
     try {
       return await run(true);

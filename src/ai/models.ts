@@ -96,22 +96,27 @@ export const isBusy = (err: unknown) =>
   /\b503\b|UNAVAILABLE|overloaded|high demand|try again later/i.test(err instanceof Error ? err.message : String(err));
 /** The model didn't answer in time (our limit, or the phone's own read timeout). */
 export const isSlow = (err: unknown) => /timeout|timed out|took too long|abort/i.test(err instanceof Error ? err.message : String(err));
+/** The key's quota for that model is used up (429): each model has its own, so another may still answer. */
+export const isOverQuota = (err: unknown) =>
+  /\b429\b|RESOURCE_EXHAUSTED|exceeded your current quota|rate limit/i.test(err instanceof Error ? err.message : String(err));
 
-const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-// Models that were busy or slow lately rest for a while, so every message doesn't wait on them.
-const RESTING_MS = 10 * 60_000;
+// Models that were busy, slow or out of quota rest for a while, so later messages don't spend
+// requests (and free quota) on them: ten minutes, or an hour after a quota error.
 const resting = new Map<string, number>();
 const isResting = (m: string, now = Date.now()) => (resting.get(m) ?? 0) > now;
+const rest = (m: string, err: unknown) => resting.set(m, Date.now() + (isOverQuota(err) ? 60 : 10) * 60_000);
 /** The model that answered last (may be a stand-in while the saved one rests). */
 let lastUsed: string | null = null;
 export const lastUsedModel = () => lastUsed ?? currentModel();
 
+const passing = (err: unknown) => isBusy(err) || isSlow(err) || isOverQuota(err);
+
 /**
- * Runs a Gemini call with the best model available right now.
- * - If the saved model is gone (or none was ever chosen), finds one this key can use.
- * - If it's busy (503), tries once more after a moment; if it's busy again or too slow, it rests for
- *   ten minutes and the next-best models from the key's list stand in. The saved choice stays, so it
+ * Runs a Gemini call with the best model available right now, spending as few requests as possible
+ * (the free tier has small limits per model):
+ * - if the saved model is gone (or none was ever chosen), finds one this key can use;
+ * - if it's busy (503), slow, or out of quota (429), it rests and the next-best models from the
+ *   key's list stand in, one request each. No repeat on the same model. The saved choice stays and
  *   comes back once it has rested.
  */
 export async function withModel<T>(key: string, call: (model: string) => Promise<T>): Promise<T> {
@@ -133,28 +138,19 @@ export async function withModel<T>(key: string, call: (model: string) => Promise
         if (!next || next === saved) throw err;
         return attempt(next);
       }
-      if (!isBusy(err) && !isSlow(err)) throw err;
+      if (!passing(err)) throw err;
       last = err;
-      if (isBusy(err)) {
-        await pause(1500);
-        try {
-          return await attempt(saved);
-        } catch (again) {
-          if (!isBusy(again) && !isSlow(again)) throw again;
-          last = again;
-        }
-      }
-      resting.set(saved, Date.now() + RESTING_MS);
+      rest(saved, err);
     }
   }
-  const standIns = (await modelsFor(key)).filter((m) => m !== saved && !isResting(m)).slice(0, 2);
+  const standIns = (await modelsFor(key)).filter((m) => m !== saved && !isResting(m)).slice(0, 3);
   for (const alt of standIns) {
     try {
       return await attempt(alt);
     } catch (e) {
       last = e;
-      if (!isBusy(e) && !isSlow(e) && !isModelMissing(e)) throw e;
-      resting.set(alt, Date.now() + RESTING_MS);
+      if (!passing(e) && !isModelMissing(e)) throw e;
+      rest(alt, e);
     }
   }
   // Everything is resting: give the saved model one more go rather than failing without trying.

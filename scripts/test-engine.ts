@@ -953,7 +953,7 @@ async function aiHandlerBody() {
       return `answered by ${model}`;
     });
     assert.equal(answer, "answered by gemini-3.6-flash");
-    assert.deepEqual(tried, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash"], "retried once, then the next-best model");
+    assert.deepEqual(tried, ["gemini-3.8-flash", "gemini-3.6-flash"], "no repeat on a busy model: straight to the next-best (saves free quota)");
     await assert.rejects(() => withModel("AQ.test", async () => { throw new Error("400 API key not valid"); }), /API key/, "other errors aren't retried");
     // The saved model is now resting after being busy: the next message goes straight to a stand-in.
     const next: string[] = [];
@@ -967,6 +967,17 @@ async function aiHandlerBody() {
       return model;
     });
     assert.equal(out, "gemini-3.5-flash-lite");
+    // Out of quota (429) on a stand-in: it rests too, and another model answers.
+    const quota: string[] = [];
+    await assert.rejects(
+      () =>
+        withModel("AQ.test", async (model) => {
+          quota.push(model);
+          throw new Error("429 RESOURCE_EXHAUSTED You exceeded your current quota");
+        }),
+      /429/
+    );
+    assert.ok(quota.length >= 1 && quota.length <= 4, "a bounded number of requests, never a storm");
     assert.deepEqual(slow, ["gemini-3.6-flash", "gemini-3.5-flash-lite"], "no second wait on a slow model");
   } finally {
     globalThis.fetch = realFetch;

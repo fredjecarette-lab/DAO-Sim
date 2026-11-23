@@ -382,12 +382,17 @@ test("living together: one activity a day, first kiss then vignettes, reactions 
     const v = closenessContent(s, "linyue", "kiss")!;
     assert.ok(!v.first && v.vignette.text === "kiss one");
     assert.ok(closenessKinds(s, c()).includes("night"), "the night opens after the first kiss");
-    // Reactions: closest companions, one unread each, nothing stacks.
-    s = queueReactions(s, "breakthrough", t0);
-    assert.ok(s.unreadCompanionIds?.includes("linyue"));
-    const n = s.chatHistory.linyue.length;
-    s = queueReactions(s, "guardianWon", t0 + 1000);
-    assert.equal(s.chatHistory.linyue.length, n, "no second message while one is unread");
+    // Breakthrough word arrives as its own pop-up, never in the chat log (it could bury a waiting talk).
+    const before = s.chatHistory.linyue?.length ?? 0;
+    const bt = queueReactions(s, "breakthrough", t0);
+    assert.equal(bt.companionWord?.notes[0]?.companionId, "linyue", "her note waits in the breakthrough pop-up");
+    assert.equal(bt.companionWord?.seen, false);
+    assert.equal(bt.chatHistory.linyue?.length ?? 0, before, "and not in her chat log");
+    assert.ok(bt.saidNotes?.linyue?.length, "remembered, so she won't repeat it");
+    // Unread word gathers new notes without duplicating anyone; one note per companion per day.
+    const more = queueReactions(bt, "guardianWon", t0 + 1000);
+    assert.equal(more.companionWord?.notes.filter((x) => x.companionId === "linyue").length, 1, "one note each");
+    assert.equal(more.companionWord?.event, "breakthrough", "the unread word keeps its heading");
   } finally {
     if (saved) COMPANION_LIVING.linyue = saved;
     else delete COMPANION_LIVING.linyue;

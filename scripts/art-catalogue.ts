@@ -18,7 +18,10 @@ import { SPIRIT_PETS } from "../src/data/skills/milestones";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
 import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
-import { PILLS, TECHNIQUES } from "../src/data/gameData";
+import { PILLS, TECHNIQUES, REALM_TARGETS } from "../src/data/gameData";
+import { GATHERING_NODES } from "../src/data/skills/nodes";
+import { EXPEDITIONS } from "../src/data/expeditions";
+import { CITIES } from "../src/data/worldData";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const ART_DIR = path.join(ROOT, "src/art/gemini");
@@ -50,6 +53,11 @@ export function buildCatalogue(): Record<string, string[]> {
     "minigames/garden": ["weed", "dry", "ripe", "done"],
     creatures: uniq(ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => m.id))),
     zones: uniq(ZONES.map((z) => z.id)),
+    // Places (docs/gemini-content/PLACES_BRIEF.md): painted 16:9 landscapes.
+    grounds: GATHERING_NODES.map((n) => n.id),
+    expeditions: EXPEDITIONS.map((e) => e.id),
+    cities: CITIES.map((c) => c.id),
+    domains: REALM_TARGETS.map((r) => r.id),
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

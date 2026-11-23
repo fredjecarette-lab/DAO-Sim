@@ -1,6 +1,7 @@
 import { SCENE_BACKDROPS } from "../../data/companionIllustrations";
 import { ITEM_ART } from "../../data/itemIllustrations";
 import { CITIES } from "../../data/worldData";
+import { artFor } from "../../data/artRegistry";
 
 /** Sect panorama shown when the hero is at home. */
 export const SECT_ART = "/src/assets/images/sect_map_panorama_1794845936313.webp";
@@ -17,6 +18,9 @@ const CITY_BACKDROPS = [
 ];
 
 export function cityArt(cityId: string): string {
+  // A city's own painting (src/art/gemini/cities/<id>.webp) wins over the shared backdrops.
+  const own = artFor("cities", cityId);
+  if (own) return own;
   const idx = Math.max(0, CITIES.findIndex((c) => c.id === cityId));
   return CITY_BACKDROPS[idx % CITY_BACKDROPS.length];
 }
@@ -28,6 +32,11 @@ const GROVE_ART: Record<string, string> = {
   grove_wyrm_trench: ITEM_ART.monster,
   grove_immortal_ruins: ITEM_ART.arcane,
 };
+
+/** A domain's own painting (src/art/gemini/domains/<id>.webp), if there is one. */
+export function domainArt(realmId: string): string | undefined {
+  return artFor("domains", realmId);
+}
 
 export function groveArt(groveId: string): string {
   return GROVE_ART[groveId] ?? ITEM_ART.monster;

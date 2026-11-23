@@ -16,6 +16,8 @@ import { formatDuration } from "../../data/timedActions";
 import { REALMS } from "../../data/gameData";
 import { Button, InkIcon, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
+import { PlaceBanner } from "./parts";
+import { artFor } from "../../data/artRegistry";
 import { sceneText } from "../ui/SceneText";
 
 export interface ExpeditionActions {
@@ -78,6 +80,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
       {ex.active && active && (
         <Panel animate>
           <ScrollHeader title="Away in a secret realm" />
+          <PlaceBanner src={artFor("expeditions", ex.active.id)} className="mb-3 h-28" />
           <div className="flex items-start gap-3">
             <Seal glyph={now >= ex.active.endsAt ? "歸" : "秘"} tone={now >= ex.active.endsAt ? "gold" : "ink"} size={34} stamp={now >= ex.active.endsAt} />
             <div className="min-w-0 flex-1">
@@ -121,6 +124,7 @@ export const SecretRealms: React.FC<{ game: GameState; now: number; missionTimeM
             const afford = game.stones >= cost;
             return (
               <li key={e.id} className="py-3 first:pt-1 last:pb-0">
+                <PlaceBanner src={artFor("expeditions", e.id)} className="mb-2.5 h-28" />
                 <div className="flex items-baseline justify-between gap-2">
                   <span className="min-w-0 text-[14px] font-bold leading-snug text-ink">{e.name}</span>
                   <span className="shrink-0 text-[11.5px] font-semibold tabular-nums text-ink-3">

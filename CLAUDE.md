@@ -34,7 +34,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.
 - Other pictures (portraits, illustrations) live in `src/assets/images`; `npm run optimize-images` converts
   JPG/PNG to WebP at quality 90 without shrinking.
-- Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md).
+- Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md). `PLACES_BRIEF.md`
+  (hunting grounds + creatures, gathering grounds, secret realms, domains, cities, spots) is generated from the
+  data by `npx tsx scripts/places-brief.ts`; re-run it after an art batch so it lists only what's still missing.
+  A painted webp/png wins over an SVG sketch with the same id (`artRegistry.ts`).
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.

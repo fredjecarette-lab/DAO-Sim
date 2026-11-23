@@ -7,7 +7,7 @@ import { TRAVEL_TUNING, TravelPlan } from "../../data/worldTravel";
 import { Button, Seal, Sheet } from "../ui";
 import { formatQi } from "../cultivation/format";
 import { ArtThumb } from "./parts";
-import { FRONTIER_ART, SECT_ART, cityArt } from "./art";
+import { FRONTIER_ART, SECT_ART, cityArt, domainArt } from "./art";
 import type { WorldMapNode } from "./InkWorldMap";
 
 /** Short plaque names for the ten realms on the travel map. */
@@ -55,7 +55,13 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
 }) => {
   const city = node ? CITIES.find((c) => c.id === node.id) : undefined;
   const realm = node ? REALM_TARGETS.find((t) => t.id === node.id) : undefined;
-  const art = !node ? SECT_ART : node.kind === "sect" ? SECT_ART : city ? cityArt(city.id) : game.companions.find((c) => c.id === realm?.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART;
+  const art = !node
+    ? SECT_ART
+    : node.kind === "sect"
+      ? SECT_ART
+      : city
+        ? cityArt(city.id)
+        : (realm && domainArt(realm.id)) ?? game.companions.find((c) => c.id === realm?.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART;
   const subtitle = !node
     ? ""
     : node.kind === "sect"

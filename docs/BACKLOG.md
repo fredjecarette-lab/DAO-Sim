@@ -19,8 +19,8 @@ unlocked through play, so there is always a next look to earn.
   Sect Bounties completed, a skill reaching Lv 60/99, a hall reaching Grand, a festival/season, Samsara.
 - **2 new stances** (5 in all), e.g. a seated meditation/tea stance and a relaxed/off-duty stance, so the cosy
   outfits have cosy poses. Names + a one-line pose description each.
-- **Art**: 20 × 5 portraits, same face and canon as the current hero art, 3:4, WebP (Q90, longest side 900–1200
-  for the native app), named `hero_<outfit>_<stance>.webp`. Locked silhouettes come from the art itself (CSS).
+- **Art**: 20 × 5 portraits, same face and canon as the current hero art, 3:4, full resolution (PNG or WebP;
+  we convert to WebP Q90 without shrinking), named `hero_<outfit>_<stance>.webp`. Locked silhouettes come from the art itself (CSS).
 - Bonuses stay small and mostly cosmetic (collection, not power creep); maybe a set bonus for owning N outfits.
 
 ### Code work (Claude), roughly one batch

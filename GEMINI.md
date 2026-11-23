@@ -20,9 +20,9 @@ lingerie portraits must go in **one specific place**.
 
 - Each must be a **new** picture. Her existing lingerie portrait (`<id>_lingerie_alt4.webp`, pose 4) is
   already in the rotation; a copy of it under another name is refused by `npm test`.
-- Keep files small: WebP, longest side at most 900 px, quality 72 (about 60–120 KB). Run
-  `npm run optimize-images` before committing: it converts JPG/PNG to WebP, shrinks anything over that
-  budget, and updates the references. Big files break AI Studio's sync (see "Repo size" below).
+- Full quality: deliver pictures at their full size (PNG, JPG or WebP). Run `npm run optimize-images`
+  before committing: it converts JPG/PNG to WebP at quality 90, keeps the size, and updates the references.
+  There is no size budget any more (see "Repo size" below).
 - The images must reach the GitHub repo (in `src/assets/images/`) for the game to use them; files that exist
   only in an AI Studio workspace are not part of the game.
 
@@ -64,10 +64,13 @@ npm test               # two tests check that every path exists, that pose 4 is 
 bash scripts/narrative/check-all.sh    # must print the all-clear
 ```
 
-## Repo size and AI Studio sync (read this first)
+## Repo size (history)
 
-AI Studio refuses to sync the GitHub repo when the workspace is too big ("Failed to create user snapshot").
-Keep `src/` around 50 MB or less: every new picture goes through `npm run optimize-images` first.
+**Since 23 November 2026 there is no size budget.** Gemini no longer syncs the repo: it works from the files
+we hand it in a zip and sends its work back the same way. So the repo keeps every picture at full quality:
+the pre-shrink originals were put back into `src/assets/images` (339 illustrations; 31 repainted since kept
+their new art), and `npm run optimize-images` now only converts to WebP at quality 90 without shrinking.
+The section below records what happened before.
 
 ### What happened (21 November 2026)
 1. AI Studio could not sync from GitHub. The repo's `src/` was about **121 MB**, of which 106 MB were
@@ -81,15 +84,12 @@ Keep `src/` around 50 MB or less: every new picture goes through `npm run optimi
    (106 JPGs converted to WebP, 436 WebPs re-encoded; the `_lingerie_2` files too). Every reference in the code
    was updated (the 106 converted files keep their names with `.webp` instead of `.jpg`). `src/` is now about
    **51 MB** (pictures 40 MB). The originals stay in git history if a full-size version is ever needed.
-5. **The Android app still gets the full-quality pictures (22 November 2026).** The APK build runs
-   `npm run restore-hd-art` (`scripts/restore-hd-art.mjs`), which puts each illustration's pre-shrink original
-   back from git history for that build only, skipping any picture repainted since. The repo keeps the compact
-   files, so AI Studio sync keeps working. Never commit the restored files.
+5. From 22 to 23 November 2026 the APK build restored the originals from git history for each build. Since
+   23 November the originals are committed in the repo itself and that step is gone.
 4. `COMPANION_LINGERIE` on GitHub now holds one entry per woman: her `_lingerie_2.webp`. Your new
    `_lingerie_v2.webp` images were never on GitHub, so they are not in it yet.
 
 ### What to do now
-- Pull the latest `main` into AI Studio (it should now fit).
 - Add your new lingerie images next to the existing entry (at most 3 per woman), for example
   `linyue: ["/src/assets/images/linyue_lingerie_2.webp", "/src/assets/images/linyue_lingerie_v2.webp"]`.
 - If your AI Studio copy of the `<id>_lingerie_alt4.webp` files is the **original** art (not new art you

@@ -1,17 +1,15 @@
-// Keeps the game's pictures small enough for AI Studio to sync the repo (its snapshot has a size cap).
+// Converts new pictures to WebP at full quality (no shrinking: the repo has no size budget any more).
 // - Converts .jpg/.png art in src/assets/images to .webp and updates every reference in src/,
 //   server.ts and index.html.
-// - Re-encodes any .webp in src/assets/images or src/art that is larger than the budget (longest
-//   side over MAX_PX, or heavier than BYTES_PER_PIXEL); already-compact files are left alone, so
-//   running it again does not keep degrading them.
-// Budget: longest side 900 px, WebP quality 72 (about 60–120 KB for a portrait).
+// - Converts drop-in art in src/art/gemini (PNG/JPG from an illustrator's zip) to .webp, same name.
+// Pictures keep their own size; only something absurdly large (over MAX_PX, beyond what a phone
+// can show or comfortably hold as a texture) is scaled down. Existing WebPs are never re-encoded.
 // Run after adding images:  npm run optimize-images
 import fs from "fs";
 import path from "path";
 
-const MAX_PX = 900;
-const QUALITY = 72;
-const BYTES_PER_PIXEL = 0.2;
+const MAX_PX = 4096;
+const QUALITY = 90;
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const dir = path.join(root, "src/assets/images");
@@ -45,13 +43,12 @@ for (const f of fs.readdirSync(dir)) {
 // 1b. Drop-in art (src/art/gemini): PNG/JPG from an illustrator's zip → WebP with the same name.
 //     The registry finds art by name, so no reference changes. Maps keep their exact frame
 //     (1000 px wide), because the game's overlays are placed in those units.
-// Maps and walk layers are placed in exact units (maps 1000 wide; walk layers at 2× their tile),
-// so they keep their size.
+// Walk layers keep their exact size (placed at 2× their tile).
 const isMap = (p) => /[\\/]art[\\/]gemini[\\/](maps|walk)[\\/]/.test(p);
 const encodeMap = (src) =>
   /[\\/]walk[\\/]/.test(src)
-    ? sharp(src).webp({ quality: 78 }).toBuffer()
-    : sharp(src).resize({ width: 1000 }).webp({ quality: 78 }).toBuffer();
+    ? sharp(src).webp({ quality: QUALITY }).toBuffer()
+    : sharp(src).resize({ width: 1000 }).webp({ quality: QUALITY }).toBuffer();
 const geminiRaw = [];
 const walkRaw = (d) => {
   if (!fs.existsSync(d)) return;
@@ -69,31 +66,7 @@ for (const src of geminiRaw) {
   console.log(`drop-in art: ${path.relative(root, src)} → ${path.basename(out)}`);
 }
 
-// 2. Oversized WebP → re-encoded in place (same name, so nothing to update).
-let recompressed = 0;
-const webps = [];
-const walkImages = (d) => {
-  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-    const p = path.join(d, e.name);
-    if (e.isDirectory()) walkImages(p);
-    else if (/\.webp$/i.test(e.name)) webps.push(p);
-  }
-};
-walkImages(dir);
-walkImages(path.join(root, "src/art"));
-for (const p of webps) {
-  if (isMap(p)) continue; // maps keep their 1000-unit frame (encoded in step 1b)
-  const { width = 0, height = 0 } = await sharp(p).metadata();
-  const bytes = fs.statSync(p).size;
-  if (Math.max(width, height) <= MAX_PX && bytes <= width * height * BYTES_PER_PIXEL) continue;
-  const buf = await encode(p);
-  if (buf.length < bytes) {
-    fs.writeFileSync(p, buf);
-    recompressed++;
-  }
-}
-
-// 3. References to renamed files.
+// 2. References to renamed files.
 const files = [];
 const walk = (d) => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -114,4 +87,4 @@ for (const f of files) {
   for (const [a, b] of renamed) s = s.split(`images/${a}`).join(`images/${b}`);
   if (s !== before) fs.writeFileSync(f, s);
 }
-console.log(`Converted ${renamed.length} JPG/PNG to WebP; re-encoded ${recompressed} oversized WebP.`);
+console.log(`Converted ${renamed.length} JPG/PNG to WebP (full quality).`);

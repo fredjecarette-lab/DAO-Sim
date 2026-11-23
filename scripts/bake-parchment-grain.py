@@ -19,8 +19,8 @@ def periodic_noise(scale):
 
 m = 0.4 * periodic_noise(26) + 0.4 * periodic_noise(10) + 0.2 * periodic_noise(3)
 m = (m - m.min()) / (m.max() - m.min())
-alpha = np.clip((m - 0.3) / 0.7, 0, 1) ** 1.4 * 40
-alpha += np.clip(periodic_noise(1.2), 0, None) * 6
+alpha = np.clip((m - 0.3) / 0.7, 0, 1) ** 1.4 * 24
+alpha += np.clip(periodic_noise(1.2), 0, None) * 4
 img = np.zeros((N, N, 4), np.float32)
 img[..., 0], img[..., 1], img[..., 2] = 118, 88, 44
 img[..., 3] = alpha
@@ -35,7 +35,7 @@ for _ in range(80):
     length = rng.uniform(5, 16)
     pts = [(x + np.cos(a) * length * t + np.sin(t * 3) * 1.5, y + np.sin(a) * length * t) for t in np.linspace(0, 1, 6)]
     dark = rng.random() < 0.7
-    col = (96, 72, 36, int(rng.uniform(9, 22))) if dark else (255, 250, 236, int(rng.uniform(30, 60)))
+    col = (96, 72, 36, int(rng.uniform(6, 13))) if dark else (255, 250, 236, int(rng.uniform(20, 40)))
     d.line(pts, fill=col, width=1)
 fib = fib.filter(ImageFilter.GaussianBlur(0.35))
 for oy in range(3):

@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { currentStory, roman, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -22,7 +22,7 @@ export const StoryTile: React.FC<{
       type="button"
       onClick={onOpen}
       data-tutorial={rest["data-tutorial"]}
-      aria-label={story ? `Main story: ${story.beat.title}${ready ? ", the story continues" : ""}` : "The Chronicle"}
+      aria-label={story ? `The Chronicle, ${chapterName(story.chapter)}: ${story.beat.title}${ready ? ", the story continues" : ""}` : "The Chronicle"}
       className={cx(
         "pressable story-tile anim-unroll relative flex min-h-[64px] w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left",
         ready ? "story-tile-ready border-gold/70" : "border-[color:var(--thread)]",
@@ -32,13 +32,13 @@ export const StoryTile: React.FC<{
       <Seal glyph="章" tone={ready ? "gold" : "vermilion"} size={34} stamp={ready} />
       <span className="min-w-0 flex-1">
         <span className="block text-[10.5px] font-bold uppercase tracking-[0.12em] text-vermilion">
-          {story ? `Chapter ${roman(story.chapter.chapterNum)} · The main story` : "The main story"}
+          The Chronicle
         </span>
         <span className="block truncate font-heading text-[16.5px] leading-snug text-ink">
           {story ? story.beat.title : "Your Chronicle is complete"}
         </span>
         {story && ready && (
-          <span className="block text-[12px] font-semibold text-[#8a6418]">The story continues · tap to read on</span>
+          <span className="block text-[12px] font-semibold text-[#8a6418]">The story continues · read on</span>
         )}
         {story && !ready && (
           <span className="mt-0.5 flex items-center gap-2">

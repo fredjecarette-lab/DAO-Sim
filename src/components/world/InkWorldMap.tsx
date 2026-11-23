@@ -996,7 +996,6 @@ const STYLES = `
   transform: translate(-50%, calc(var(--iwm-hit) / -2)); padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; outline: none; color: inherit; }
 .iwm-hit { position: relative; display: block; width: var(--iwm-hit); height: var(--iwm-hit); border-radius: 9999px; }
-.iwm-node[aria-pressed="true"] .iwm-hit { box-shadow: inset 0 0 0 2px color-mix(in srgb, ${C.verm} 75%, transparent); }
 .iwm-node:focus-visible .iwm-hit { box-shadow: inset 0 0 0 2px ${C.gold}, 0 0 0 2px ${C.paper4}; }
 .iwm-node:focus-visible .iwm-plaque { outline: 2px solid ${C.gold}; outline-offset: 3px; }
 .iwm-plaque { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -6px; max-width: var(--iwm-pw);
@@ -1004,12 +1003,9 @@ const STYLES = `
   line-height: 1.12; letter-spacing: .01em; color: ${C.ink}; text-align: center; text-wrap: balance;
   background: linear-gradient(${C.paper4}, ${C.paper2});
   border: 1px solid color-mix(in srgb, ${C.gold} 70%, transparent);
-  box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.gold2} 70%, transparent), 0 1px 3px rgba(21,21,26,.22);
-  transition: transform 150ms cubic-bezier(.2,.9,.3,1.25), box-shadow 150ms ease-out; }
+  box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.gold2} 70%, transparent), 0 1px 3px rgba(21,21,26,.22); }
 .iwm-plaque::before, .iwm-plaque::after { content: ""; position: absolute; top: -3px; bottom: -3px; width: 3px; border-radius: 2px; background: ${C.ink}; }
 .iwm-plaque::before { left: -2px; } .iwm-plaque::after { right: -2px; }
-.iwm-node:active .iwm-plaque { transform: scale(.95); }
-.iwm-node[data-tapped] .iwm-plaque { transform: scale(.94); box-shadow: inset 0 0 0 2px ${C.paper4}, 0 0 0 2px ${C.gold}, 0 0 12px rgba(232,185,84,.55); }
 .iwm-sub { display: inline-flex; align-items: center; gap: .25em; margin-top: .14em; font-family: var(--font-body, sans-serif); font-weight: 600; font-size: .74em; letter-spacing: .02em; color: ${C.ink3}; white-space: nowrap; }
 .iwm-lock { flex: none; width: 1.05em; height: 1.05em; }
 .iwm-seal { position: absolute; top: -.62em; display: grid; place-items: center; width: 1.35em; height: 1.35em; border-radius: 2px; font-family: var(--font-seal, serif); font-weight: 400; font-size: .92em; line-height: 1; color: ${C.paper4}; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 1px 2px rgba(21,21,26,.25); }
@@ -1020,7 +1016,6 @@ const STYLES = `
 .iwm-here .iwm-plaque { border-color: ${C.verm}; box-shadow: inset 0 0 0 2px ${C.paper4}, inset 0 0 0 2.6px color-mix(in srgb, ${C.verm} 45%, transparent), 0 1px 4px rgba(168,50,42,.3); }
 .iwm-here .iwm-sub { color: ${C.verm}; }
 .iwm-dest .iwm-sub { color: ${C.gold}; }
-.iwm-node[aria-pressed="true"] .iwm-plaque { box-shadow: inset 0 0 0 2px ${C.paper4}, 0 0 0 2px ${C.verm}, 0 2px 6px rgba(21,21,26,.25); }
 .iwm-ring, .iwm-pulse { position: absolute; inset: 6%; border-radius: 9999px; border: 2px solid ${C.gold}; pointer-events: none; }
 .iwm-ring { border-color: color-mix(in srgb, ${C.gold2} 85%, transparent); }
 .iwm-pulse { animation: iwmPulse 2s ease-out infinite; }
@@ -1030,8 +1025,6 @@ const STYLES = `
 @media (prefers-reduced-motion: reduce) {
   .iwm-pulse, .iwm-bob { animation: none; }
   .iwm-pulse { transform: none; opacity: .7; }
-  .iwm-plaque { transition: none; }
-  .iwm-node:active .iwm-plaque { transform: none; }
 }`;
 
 const STATUS_SEAL: Record<"allied" | "dominated" | "destroyed", { glyph: string; bg: string; label: string }> = {

@@ -53,6 +53,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Other AI touches (Varied wording in chats/gatherings, the woven Encounter): prompts live in
   `src/ai/handlers.ts`, shared by server.ts and the app; call them with `aiFetch` and gate UI with `aiReady()`
   (`src/ai/transport.ts`), never with `AI_AVAILABLE` alone.
+- Gemini model names change often (gemini-2.5-flash was retired Oct 2026): never hard-code one. `src/ai/models.ts`
+  lists the key's models, picks a stable Flash (`pickModel`) and re-picks when one disappears (`withModel`).
+  Keys may be the new `AQ.` format; never validate a key by its prefix.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

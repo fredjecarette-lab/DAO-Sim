@@ -23,6 +23,7 @@ import { COMPANION_GIFT_CATALOG } from "../data/guidedDialogue";
 import { getCompanionBondQuest } from "../data/storyQuests";
 import { AI_AVAILABLE } from "../utils/platform";
 import { getPref } from "../game/prefs";
+import { currentModel, withModel } from "./models";
 
 export interface FreeTalkMessage {
   id: string;
@@ -45,7 +46,7 @@ export interface FreeTalkReply {
 }
 
 /** The default model; can be changed in Settings › Free talk. */
-export const DEFAULT_FREE_TALK_MODEL = "gemini-flash-latest";
+export { FALLBACK_MODEL as DEFAULT_FREE_TALK_MODEL } from "./models";
 /** Messages kept per companion. */
 export const FREE_TALK_KEEP = 80;
 /** The latest messages she sees word for word; older ones live on in her summary (FreeTalkMemory). */
@@ -60,7 +61,7 @@ export interface FreeTalkMemory {
 }
 
 export const freeTalkKey = () => getPref("geminiKey").trim();
-export const freeTalkModel = () => getPref("geminiModel").trim() || DEFAULT_FREE_TALK_MODEL;
+export const freeTalkModel = () => currentModel();
 /** Free talk works with a key on this device, or on the web dev server (its own key). */
 export const freeTalkAvailable = () => Boolean(freeTalkKey()) || AI_AVAILABLE;
 
@@ -310,7 +311,9 @@ function parseReply(raw: string): FreeTalkReply {
 export class FreeTalkError extends Error {
   constructor(
     public kind: "nokey" | "badkey" | "quota" | "blocked" | "network" | "model" | "empty",
-    message: string
+    message: string,
+    /** Gemini's own words, for Settings › Test (helps when something new goes wrong). */
+    public detail = ""
   ) {
     super(message);
   }
@@ -320,17 +323,20 @@ export class FreeTalkError extends Error {
 function explain(err: unknown): FreeTalkError {
   if (err instanceof FreeTalkError) return err;
   const msg = err instanceof Error ? err.message : String(err);
-  if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(msg))
-    return new FreeTalkError("badkey", "Gemini didn't accept the API key. Check it in Settings › Free talk.");
-  if (/RESOURCE_EXHAUSTED|429|quota/i.test(msg))
-    return new FreeTalkError("quota", "Gemini's limit for now is reached. Try again in a little while.");
-  if (/not found|404|is not supported/i.test(msg))
-    return new FreeTalkError("model", "That Gemini model isn't available to this key. Change the model in Settings › Free talk.");
+  // Gemini's errors are often JSON; keep just its message for the detail line.
+  const detail = (/"message"\s*:\s*"([^"]+)"/.exec(msg)?.[1] ?? msg).slice(0, 200);
+  const make = (kind: FreeTalkError["kind"], text: string) => new FreeTalkError(kind, text, detail);
+  if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|UNAUTHENTICATED|ACCESS_TOKEN_TYPE_UNSUPPORTED|API key not found|\b401\b|\b403\b/i.test(msg))
+    return make("badkey", "Gemini didn't accept the API key. Check it in Settings › Free talk & Gemini.");
+  if (/RESOURCE_EXHAUSTED|\b429\b|quota/i.test(msg))
+    return make("quota", "Gemini's limit for now is reached. Try again in a little while.");
+  if (/not found|\b404\b|is not supported|no longer available|deprecated|retired/i.test(msg))
+    return make("model", "No Gemini model this key can use was found. Clear the model field in Settings › Free talk & Gemini and tap Test.");
   if (/SAFETY|blocked|PROHIBITED/i.test(msg))
-    return new FreeTalkError("blocked", "Gemini declined to answer that one. Try putting it another way.");
+    return make("blocked", "Gemini declined to answer that one. Try putting it another way.");
   if (/fetch|network|Failed to|ECONN|timeout/i.test(msg))
-    return new FreeTalkError("network", "Couldn't reach Gemini. Check your connection and try again.");
-  return new FreeTalkError("network", `Gemini didn't answer (${msg.slice(0, 120)}).`);
+    return make("network", "Couldn't reach Gemini. Check your connection and try again.");
+  return make("network", "Gemini didn't answer.");
 }
 
 /** Ask Gemini for her reply. Throws FreeTalkError with a readable message. */
@@ -340,8 +346,9 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
     if (key) {
       const { GoogleGenAI, HarmCategory, HarmBlockThreshold } = await import("@google/genai");
       const ai = new GoogleGenAI({ apiKey: key });
-      const response = await ai.models.generateContent({
-        model: freeTalkModel(),
+      // The current model; if Google has retired it, the key's own model list picks a new one.
+      const response = await withModel(key, (model) => ai.models.generateContent({
+        model,
         contents: prompt.contents,
         config: {
           systemInstruction: prompt.systemInstruction,
@@ -356,7 +363,7 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
             HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
           ].map((category) => ({ category, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH })),
         },
-      });
+      }));
       const text = response.text ?? "";
       if (!text && response.promptFeedback?.blockReason) throw new Error(`blocked: ${response.promptFeedback.blockReason}`);
       return parseReply(text);

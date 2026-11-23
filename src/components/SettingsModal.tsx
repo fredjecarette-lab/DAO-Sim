@@ -4,7 +4,8 @@ import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
-import { DEFAULT_FREE_TALK_MODEL, requestFreeTalk } from "../ai/freeTalk";
+import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
+import { currentModel } from "../ai/models";
 import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
 import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
 
@@ -46,9 +47,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         systemInstruction: "Answer as JSON with reply, thought and suggestions.",
         contents: "Say hello in five words.",
       });
-      setKeyTest({ state: "ok", msg: "Gemini answered. Free talk is ready." });
+      setKeyTest({ state: "ok", msg: `Gemini answered (model ${currentModel()}). Free talk is ready.` });
     } catch (err) {
-      setKeyTest({ state: "err", msg: err instanceof Error ? err.message : "Gemini didn't answer." });
+      const detail = err instanceof FreeTalkError && err.detail ? ` Gemini said: “${err.detail}”` : "";
+      setKeyTest({ state: "err", msg: `${err instanceof Error ? err.message : "Gemini didn't answer."}${detail}` });
     }
   };
 
@@ -267,7 +269,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               setPref("geminiModel", e.target.value.trim());
               setKeyTest({ state: "idle" });
             }}
-            placeholder={`Model (default ${DEFAULT_FREE_TALK_MODEL})`}
+            placeholder="Model (found automatically)"
             autoComplete="off"
             spellCheck={false}
             aria-label="Gemini model"

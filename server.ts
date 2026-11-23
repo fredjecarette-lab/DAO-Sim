@@ -62,7 +62,7 @@ async function startServer() {
         return res.status(400).json({ error: "systemInstruction and contents are required." });
       }
       const response = await getAiClient().models.generateContent({
-        model: process.env.FREE_TALK_MODEL || "gemini-flash-latest",
+        model: process.env.FREE_TALK_MODEL || "gemini-3.8-flash",
         contents,
         config: {
           systemInstruction,

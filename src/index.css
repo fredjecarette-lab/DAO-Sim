@@ -1433,13 +1433,14 @@ img[data-dao-img="in"] {
 }
 /* Button labels look pen-written on the scroll but stay crisp (playtest, Nov 2026: "written in ink
    rather than a computer font", without going murky): Cormorant Garamond, a calligraphic serif with
-   real thick-and-thin strokes, no blur. font-size-adjust matches its small letters to the body
-   font's height, so labels and sub-labels keep their size; numbers are lining, not old-style. */
+   real thick-and-thin strokes, no blur. font-size-adjust 0.42 sizes it so its capitals match the
+   body font's (Cormorant's capitals are tall for its small letters: matching the small letters at 0.5
+   made labels look oversized, playtest 1.0.135); numbers are lining, not old-style. */
 .btn-ghost,
 .btn-lacquer {
   font-family: var(--font-button);
   font-weight: 700;
-  font-size-adjust: 0.5;
+  font-size-adjust: 0.42;
   font-variant-numeric: lining-nums;
   letter-spacing: 0.015em;
 }

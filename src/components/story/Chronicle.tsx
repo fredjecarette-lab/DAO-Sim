@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from "react";
 import type { GameState } from "../../types/game";
-import { artFor } from "../../data/artRegistry";
 import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
 import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
 import { FullScreenPage } from "../ui";
 import { sceneText } from "../ui/SceneText";
-import { chronicleScenes, roman } from "./storyShared";
+import { chapterArt, chronicleScenes, roman, sceneCompanions } from "./storyShared";
+import { SceneCast } from "./SceneCast";
 
 /**
  * The Chronicle: every scene of the main story you've lived, chapter by chapter, with the choices
@@ -70,14 +70,12 @@ export const Chronicle: React.FC<{ open: boolean; onClose: () => void; game: Gam
           </p>
         )}
         {chapters.map((c) => {
-          const painting = artFor("chapters", c.id);
+          const painting = chapterArt(c.id);
           return (
             <section key={c.id} data-chapter={c.id} className="mb-10">
-              {painting && (
-                <div className="mb-4 overflow-hidden rounded-md border border-[color:var(--thread)]">
-                  <DaoImg src={painting} alt="" className="h-44 w-full object-cover" />
-                </div>
-              )}
+              <div className="mb-4 overflow-hidden rounded-md border border-[color:var(--thread)]">
+                <DaoImg src={painting} alt="" className="h-44 w-full object-cover" />
+              </div>
               <p className="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-vermilion">Chapter {roman(c.chapterNum)}</p>
               <h2 className="mt-1 text-center font-heading text-[26px] leading-tight text-ink">{c.title.replace(/^Chapter [IVXLC]+ · /, "")}</h2>
               <p className="mt-1 text-center text-[12px] italic text-ink-3">{c.realmTheme}</p>
@@ -86,7 +84,10 @@ export const Chronicle: React.FC<{ open: boolean; onClose: () => void; game: Gam
                 .filter((s) => s.chapter.id === c.id)
                 .map((s) => (
                   <article key={s.beat.id} className="mt-6">
-                    <h3 className="font-heading text-[17px] leading-snug text-[#8a6418]">{s.beat.title}</h3>
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="min-w-0 font-heading text-[17px] leading-snug text-[#8a6418]">{s.beat.title}</h3>
+                      <SceneCast cast={sceneCompanions(s.beat, game.companions)} size="mini" />
+                    </div>
                     <p className="story-prose mt-1.5 text-[15px] leading-[1.75] text-ink">{sceneText(personalize(s.beat.narrator))}</p>
                     {s.choice && (
                       <div className="mt-3 border-l-2 border-vermilion/50 pl-3">

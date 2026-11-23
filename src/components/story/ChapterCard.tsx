@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import type { MainStoryChapterDef } from "../../types/game";
-import { artFor } from "../../data/artRegistry";
 import { DaoImg } from "../DaoImg";
 import { cx } from "../ui";
-import { roman } from "./storyShared";
+import { chapterArt, roman } from "./storyShared";
 
 /**
  * A new chapter begins: a full-screen ink title card (with the chapter's painting once Gemini's
@@ -11,7 +10,7 @@ import { roman } from "./storyShared";
  */
 export const ChapterCard: React.FC<{ chapter: MainStoryChapterDef; onDone: () => void }> = ({ chapter, onDone }) => {
   const [leaving, setLeaving] = useState(false);
-  const painting = artFor("chapters", chapter.id);
+  const painting = chapterArt(chapter.id);
   const close = () => {
     if (leaving) return;
     setLeaving(true);

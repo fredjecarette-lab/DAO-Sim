@@ -164,8 +164,11 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   className,
 }) => {
   const art = resolveItemArt(kind, itemKey, artKey);
+  // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border
+  // inside a chip read as a square within a square. Inventory-size icons keep their tile.
+  const bare = size != null && size <= 30 && !edgeColor && (count == null || count <= 1) && !marker;
   const placeholder = (
-    <span className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]">
+    <span className={cx("grid h-full w-full place-items-center", !bare && "bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]")}>
       <span className="font-seal leading-none text-ink-2/80" style={{ fontSize: size ? Math.round(size * 0.46) : "1.6em" }}>
         {glyph ?? itemGlyph(kind, itemKey)}
       </span>
@@ -175,9 +178,10 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
     <span
       title={itemName(kind, itemKey)}
       className={cx(
-        "relative block shrink-0 overflow-hidden rounded-lg border bg-paper-4",
+        "relative block shrink-0",
+        bare ? "rounded-[3px]" : "overflow-hidden rounded-lg border bg-paper-4",
         !size && "aspect-square w-full",
-        !edgeColor && "border-ink-2/25",
+        !edgeColor && !bare && "border-ink-2/25",
         className
       )}
       style={{
@@ -198,7 +202,11 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
           src={art.src}
           alt=""
           style={art.filter ? { filter: art.filter } : undefined}
-          className={cx("h-full w-full object-cover", kind === "seed" && !art.isDedicatedSeed && "scale-75 rounded-full opacity-90")}
+          className={cx(
+            "h-full w-full",
+            bare ? "object-contain drop-shadow-[0_1px_1px_rgba(21,21,26,0.25)]" : "object-cover",
+            kind === "seed" && !art.isDedicatedSeed && "scale-75 rounded-full opacity-90"
+          )}
           fallback={placeholder}
         />
       ) : (

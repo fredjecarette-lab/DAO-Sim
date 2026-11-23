@@ -145,6 +145,11 @@ for (const it of placeable) {
     if (it.cat === "maps") img = img.resize({ width: 1000 });
     else if (it.cat !== "walk") img = img.resize({ width: 4096, height: 4096, fit: "inside", withoutEnlargement: true });
     fs.writeFileSync(out, await img.webp({ quality: 90 }).toBuffer());
+    // Item icons show as cut-outs in chips and lists: remove a painted paper background.
+    if (it.cat!.startsWith("items/")) {
+      const { cutout } = await import("./cutout-icons.mjs");
+      if (await cutout(out)) it.notes.push("paper background cut out");
+    }
   }
 }
 if (!DRY && texts.length) {

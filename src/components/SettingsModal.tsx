@@ -4,6 +4,7 @@ import { Button, InkIcon, ScrollHeader, Seal, cx } from "./ui";
 import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
+import { DEFAULT_FREE_TALK_MODEL, requestFreeTalk } from "../ai/freeTalk";
 import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
 import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
 
@@ -34,6 +35,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const showChoiceEffects = usePref("showChoiceEffects");
   const [textScale, setTextScale] = useState<TextScaleId>(readTextScale);
   const [theme, setTheme] = useState<ThemeId>(readTheme);
+  const geminiKey = usePref("geminiKey");
+  const geminiModel = usePref("geminiModel");
+  const [showKey, setShowKey] = useState(false);
+  const [keyTest, setKeyTest] = useState<{ state: "idle" | "testing" | "ok" | "err"; msg?: string }>({ state: "idle" });
+  const testKey = async () => {
+    setKeyTest({ state: "testing" });
+    try {
+      await requestFreeTalk({
+        systemInstruction: "Answer as JSON with reply, thought and suggestions.",
+        contents: "Say hello in five words.",
+      });
+      setKeyTest({ state: "ok", msg: "Gemini answered. Free talk is ready." });
+    } catch (err) {
+      setKeyTest({ state: "err", msg: err instanceof Error ? err.message : "Gemini didn't answer." });
+    }
+  };
 
   const handleCopy = async () => {
     try {
@@ -215,6 +232,54 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             />
           </span>
         </button>
+      </section>
+
+      <section className="mt-4">
+        <ScrollHeader title="Free talk" level={4} />
+        <p className="mb-2 text-[11.5px] leading-snug text-ink-3">
+          Talk freely with any companion (from her story chat, “Free talk”), answered by Gemini. Paste your own Gemini API
+          key: get one free at aistudio.google.com/apikey. The key stays on this device only, never in your save file.
+          Free talk never changes the story or your bonds.
+        </p>
+        <div className="flex items-center gap-2">
+          <input
+            type={showKey ? "text" : "password"}
+            value={geminiKey}
+            onChange={(e) => {
+              setPref("geminiKey", e.target.value.trim());
+              setKeyTest({ state: "idle" });
+            }}
+            placeholder="Gemini API key"
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="Gemini API key"
+            className="min-h-[44px] min-w-0 flex-1 rounded-md border border-ink/25 bg-paper-4 px-3 text-[14px] text-ink placeholder:text-ink-3 focus:border-gold focus:outline-none"
+          />
+          <Button variant="ghost" size="sm" onClick={() => setShowKey((v) => !v)}>
+            {showKey ? "Hide" : "Show"}
+          </Button>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <input
+            type="text"
+            value={geminiModel}
+            onChange={(e) => {
+              setPref("geminiModel", e.target.value.trim());
+              setKeyTest({ state: "idle" });
+            }}
+            placeholder={`Model (default ${DEFAULT_FREE_TALK_MODEL})`}
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="Gemini model"
+            className="min-h-[44px] min-w-0 flex-1 rounded-md border border-ink/25 bg-paper-4 px-3 text-[13px] text-ink placeholder:text-ink-3 focus:border-gold focus:outline-none"
+          />
+          <Button variant="jade" size="sm" disabled={!geminiKey || keyTest.state === "testing"} onClick={() => void testKey()}>
+            {keyTest.state === "testing" ? "Testing…" : "Test"}
+          </Button>
+        </div>
+        {keyTest.msg && (
+          <p className={cx("mt-1.5 text-[12px] font-semibold", keyTest.state === "ok" ? "text-jade" : "text-vermilion")}>{keyTest.msg}</p>
+        )}
       </section>
 
       <section className="mt-4">

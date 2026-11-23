@@ -473,6 +473,15 @@ export const HANDBOOK: HandbookChapter[] = [
         ],
       },
       {
+        heading: "Free talk",
+        items: [
+          "In a companion's story chat, **Free talk** opens a separate conversation where you type whatever you like and she answers in her own voice. It's answered by Gemini, Google's AI.",
+          "She knows your story so far (your bond, the moments you've shared, what was said lately) and keeps to the same romantic pace as the story, but Free talk **never changes anything**: not the story, not your bond, not the chronicle. It's a quiet moment between scenes.",
+          "To use it in the app, paste your own **Gemini API key** in Settings › Free talk (free from aistudio.google.com/apikey) and tap Test. The key stays on your phone and is never part of your save file.",
+          "Each companion keeps her own Free talk thread; “Start afresh” clears it.",
+        ],
+      },
+      {
         heading: "What companions give",
         items: [
           "**Party Power** (your party has 2 places, 3 and 4 with Dao Tree keystones); pairs who get along add synergy.",

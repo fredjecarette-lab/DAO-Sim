@@ -1252,6 +1252,8 @@ export interface GameState {
    * own pop-up and kept on the Cultivate dashboard, never dropped into a chat log where it could bury a waiting talk.
    */
   companionWord?: import("../game/livingTogether").CompanionWord | null;
+  /** Free talk threads per companion (src/ai/freeTalk.ts): kept apart from the story chat. */
+  freeTalk?: Record<string, import("../ai/freeTalk").FreeTalkMessage[]>;
   /** Notes each companion has already sent (so she never repeats one). */
   saidNotes?: Record<string, string[]>;
   /** Inner Circle: up to five pinned companions who get priority for visits, notes and badges. */

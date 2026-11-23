@@ -46,6 +46,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 ## Where things are
 - State: `GameState` in `src/types/game.ts`; app shell and actions: `src/App.tsx`.
 - Systems: `src/game/` (bounties, bond ladder, inner circle, expeditions, …); content in `src/data/`.
+- Free talk (typing freely to a companion, Gemini): `src/ai/freeTalk.ts` + `FreeTalkScreen`. Its own thread
+  (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
+  Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to
+  `/api/companion/freetalk`.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

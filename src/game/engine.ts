@@ -15,7 +15,6 @@ import { getMeditationSpot } from "../data/skills/inner";
 import { effectiveComprehension } from "../data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 
-export const AI_CHAT_STAT_LIMIT = 2;
 export const DAILY_GIFT_LIMIT = 2;
 
 export function todayKey(): string {

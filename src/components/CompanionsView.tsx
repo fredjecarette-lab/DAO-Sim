@@ -65,6 +65,7 @@ interface CompanionsViewProps {
   onAdvanceMaidenQuest: (companionId: string) => void;
   onAdvanceCompanionBondQuest?: (companionId: string) => void;
   onOpenChat: (companionId: string) => void;
+  onOpenFreeTalk?: (companionId: string) => void;
   onToggleAiFreshProse: () => void;
   onStartGathering: (invitedIds: string[], occasion: GatheringOccasion) => Promise<void>;
   onAdvanceGathering: (option: DialogueOption) => Promise<void>;
@@ -123,6 +124,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
   onAdvanceMaidenQuest,
   onAdvanceCompanionBondQuest,
   onOpenChat,
+  onOpenFreeTalk,
   onToggleAiFreshProse,
   onStartGathering,
   onAdvanceGathering,
@@ -545,6 +547,7 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
       onTab={setPageTab}
       onBack={() => setOpenId(null)}
       onOpenChat={onOpenChat}
+      onOpenFreeTalk={onOpenFreeTalk}
       onGiftPill={onGiftPill}
       onUseIncense={onUseIncense}
       onMentorCompanion={onMentorCompanion}

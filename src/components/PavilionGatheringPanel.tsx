@@ -13,7 +13,7 @@ import {
 import { DaoImg } from "./DaoImg";
 import { Button, Panel, ScrollHeader, Stagger, cx } from "./ui";
 import { InkChoice, Portrait } from "./companions/shared";
-import { AI_AVAILABLE } from "../utils/platform";
+import { aiReady } from "../ai/transport";
 
 interface PavilionGatheringPanelProps {
   availableCompanions: Companion[];
@@ -324,7 +324,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-1.5 border-b border-[color:var(--hairline)] px-3.5 pb-2.5">
-          {AI_AVAILABLE && <button
+          {aiReady() && <button
             type="button"
             onClick={onToggleAiFreshProse}
             aria-pressed={gameState.gatheringAiProse ?? true}

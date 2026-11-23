@@ -43,6 +43,16 @@ export interface FreeTalkReply {
 export const DEFAULT_FREE_TALK_MODEL = "gemini-flash-latest";
 /** Messages kept per companion. */
 export const FREE_TALK_KEEP = 80;
+/** The latest messages she sees word for word; older ones live on in her summary (FreeTalkMemory). */
+export const FREE_TALK_WINDOW = 14;
+/** Fold older messages into the summary once this many have piled up outside the window. */
+const SUMMARY_BATCH = 10;
+
+/** Her memory of earlier free talks: a short summary, and the time of the last message it covers. */
+export interface FreeTalkMemory {
+  summary: string;
+  through: number;
+}
 
 export const freeTalkKey = () => getPref("geminiKey").trim();
 export const freeTalkModel = () => getPref("geminiModel").trim() || DEFAULT_FREE_TALK_MODEL;
@@ -227,11 +237,14 @@ This is a quiet, unscripted moment between the events of the story: talking over
 - House style: British spelling (colour, honour), curly quotes “ ” ‘ ’, no em dashes.
 - Also give a one-sentence unspoken thought, and three short things he might say next (under 12 words each, his voice).`;
 
+  const memory = state.freeTalkMemory?.[c.id]?.summary;
   const history = thread
-    .slice(-14)
+    .slice(-FREE_TALK_WINDOW)
     .map((m) => `${m.role === "user" ? player : c.name}: ${plain(m.text)}`)
     .join("\n");
-  const contents = `${history ? `Your conversation so far:\n${history}\n\n` : ""}${player} says: “${message.trim()}”`;
+  const contents = `${memory ? `What you remember from your earlier free talks with him:\n${memory}\n\n` : ""}${
+    history ? `Your conversation so far:\n${history}\n\n` : ""
+  }${player} says: “${message.trim()}”`;
   return { systemInstruction, contents };
 }
 
@@ -333,4 +346,38 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
 export function addFreeTalk(state: GameState, companionId: string, msgs: FreeTalkMessage[]): GameState {
   const thread = [...(state.freeTalk?.[companionId] ?? []), ...msgs].slice(-FREE_TALK_KEEP);
   return { ...state, freeTalk: { ...(state.freeTalk ?? {}), [companionId]: thread } };
+}
+
+/** Messages that have slipped out of her word-for-word window and aren't in her summary yet. */
+export function unsummarised(thread: FreeTalkMessage[], memory?: FreeTalkMemory): FreeTalkMessage[] {
+  const older = thread.slice(0, Math.max(0, thread.length - FREE_TALK_WINDOW));
+  return older.filter((m) => m.at > (memory?.through ?? 0));
+}
+
+export const needsSummary = (thread: FreeTalkMessage[], memory?: FreeTalkMemory) =>
+  unsummarised(thread, memory).length >= SUMMARY_BATCH;
+
+/**
+ * Folds older free talk into her running summary (what a person would remember: promises, plans,
+ * things he told her, how it felt), so it outlives the word-for-word window. Null if Gemini fails;
+ * it will try again after the next message.
+ */
+export async function summariseFreeTalk(
+  c: Companion,
+  playerName: string,
+  thread: FreeTalkMessage[],
+  memory?: FreeTalkMemory
+): Promise<FreeTalkMemory | null> {
+  const fresh = unsummarised(thread, memory);
+  if (!fresh.length) return null;
+  const lines = fresh.map((m) => `${m.role === "user" ? playerName : c.name}: ${plain(m.text)}`).join("\n");
+  try {
+    const r = await requestFreeTalk({
+      systemInstruction: `You keep ${c.name}'s memory of ${c.gender === "male" ? "his" : "her"} private conversations with ${playerName}. Write in the second person, as notes to ${c.name} ("He told you…", "You promised…"). Keep what a person would remember: promises and plans, things he told you about himself, nicknames and jokes, how the talks felt, anything left unresolved. At most 120 words. Put the notes in "reply"; "thought" and "suggestions" can be empty. British spelling, no em dashes.`,
+      contents: `${memory?.summary ? `Your notes so far:\n${memory.summary}\n\n` : ""}New conversation to add:\n${lines}\n\nRewrite the notes to include it.`,
+    });
+    return { summary: r.reply.slice(0, 1200), through: fresh[fresh.length - 1].at };
+  } catch {
+    return null;
+  }
 }

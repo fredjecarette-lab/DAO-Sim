@@ -15,7 +15,6 @@ import {
   Lock,
   MessageSquare,
   Moon,
-  Send,
   Sparkles,
   User,
 } from "lucide-react";
@@ -41,36 +40,23 @@ import {
 import { DAILY_GIFT_LIMIT } from "../game/engine";
 import { isStatDelta, usePref, withoutStatNumbers } from "../game/prefs";
 import { isChoiceFlag } from "../data/guidedDialogue";
-import { AI_AVAILABLE } from "../utils/platform";
+import { aiReady } from "../ai/transport";
 import { personalize } from "../game/playerName";
 import { DaoImg } from "./DaoImg";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
-import { Button, Chip, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
+import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 
-export type CompanionChatMode = "scripted" | "ai";
-
-export interface AiFollowUpChoice {
-  tone: DialogueTone;
-  label: string;
-  prompt: string;
-}
 
 interface FullscreenDialogueModalProps {
   companion: Companion;
   gameState: GameState;
   alignment: AlignmentInfo;
   messages: ChatMessage[];
-  followUps: AiFollowUpChoice[];
   isSendingChat: boolean;
   chatError: string | null;
   /** How many times this companion's chat was opened before — picks the rotating illustration. */
   artIndex: number;
-  chatMode: CompanionChatMode;
-  /** AI chat messages left today that can still change stats (daily limit per companion). */
-  aiStatChatsLeft: number;
-  aiStatChatsLimit: number;
-  onChangeChatMode: (mode: CompanionChatMode) => void;
   /** Opens Free talk (its own screen and thread, apart from the story). */
   onOpenFreeTalk: () => void;
   onClose: () => void;
@@ -80,12 +66,6 @@ interface FullscreenDialogueModalProps {
     option: DialogueOption,
     episodeMeta?: { episodeId: string; isFinalBeat: boolean; beatNarrative?: string }
   ) => Promise<void> | void;
-  /** Free-typed AI message. Resolves true if accepted; false keeps the typed draft. */
-  onSendFreeMessage: (
-    companionId: string,
-    text: string,
-    tone: DialogueTone
-  ) => Promise<boolean>;
   onTriggerMilestone: (companionId: string, milestone: MilestoneSceneDef) => void;
   onToggleAiFreshProse: () => void;
   onToggleFavorite?: (companionId: string) => void;
@@ -111,19 +91,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   gameState,
   alignment,
   messages,
-  followUps,
   isSendingChat,
   chatError,
   artIndex: _artIndex,
-  chatMode,
-  aiStatChatsLeft,
-  aiStatChatsLimit,
-  onChangeChatMode,
   onOpenFreeTalk,
   onClose,
   onOpenProfile,
   onSelectDialogueOption,
-  onSendFreeMessage,
   onTriggerMilestone,
   onToggleAiFreshProse,
   onToggleFavorite,
@@ -145,7 +119,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     setUsedOptionIds([]);
     setLastTurnMoodTone(null);
     setLastTurnFade(false);
-    setSelectedTone("charm");
     setActiveChatTab("chat");
   }, [companion.id, gameState.day]);
 
@@ -158,12 +131,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
-  const [selectedTone, setSelectedTone] = useState<DialogueTone>("charm");
   const [showThoughts, setShowThoughts] = useState(true);
   // Stat changes ("+3 Affection") only when the player asked for them in Settings.
   const showChoiceEffects = usePref("showChoiceEffects");
   const [sceneExpanded, setSceneExpanded] = useState(false);
-  const [draft, setDraft] = useState("");
   const feedRef = useRef<HTMLDivElement | null>(null);
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const chatSettledRef = useRef(false);
@@ -174,7 +145,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     beatTheme: dynamicBeat.episodeId,
     messages,
     explicitTone:
-      lastTurnMoodTone ?? (chatMode === "ai" ? selectedTone : null),
+      lastTurnMoodTone,
     isFadeToBlack: lastTurnFade,
   });
 
@@ -354,11 +325,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       (!m.reqAlignment || m.reqAlignment.includes(alignment.type))
   );
 
-  const availableTones: DialogueTone[] =
-    companion.gender === "female"
-      ? ["charm", "noble", "villain", "intimate", "sultry"]
-      : ["charm", "noble", "villain"];
-
   const getOwnedGiftCount = (key: TailoredGiftKey): number => {
     if (key === "qiPill") return gameState.pills.qiPill ?? 0;
     if (key === "lotusIncense") return gameState.pills.lotusIncense ?? 0;
@@ -369,22 +335,6 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     (sum, g) => sum + getOwnedGiftCount(g.key),
     0
   );
-
-  const sendFree = async (text: string, toneOverride?: DialogueTone) => {
-    const trimmed = text.trim();
-    if (!trimmed || isSendingChat) return;
-    const toneToUse = toneOverride ?? selectedTone;
-    setLastTurnMoodTone(toneToUse);
-    setLastTurnFade(false);
-    setDraft("");
-    // Collapse response drawer so the player can read the new reply first
-    setIsResponseOpen(false);
-    const ok = await onSendFreeMessage(companion.id, trimmed, toneToUse);
-    if (!ok) {
-      setDraft(trimmed);
-      setIsResponseOpen(true);
-    }
-  };
 
   const handleSelectScripted = (opt: DialogueOption) => {
     setLastTurnMoodTone(opt.tone);
@@ -465,12 +415,12 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
         ? "text-[#e9dcc0] hover:text-white"
         : "text-ink-2 hover:text-ink"
     }`;
-  const choiceCount = chatMode === "scripted" && dynamicBeat.episodeConcluded ? 0 : dynamicBeat.options.length;
-  const episodeDone = chatMode === "scripted" && dynamicBeat.episodeConcluded;
+  const choiceCount = dynamicBeat.episodeConcluded ? 0 : dynamicBeat.options.length;
+  const episodeDone = dynamicBeat.episodeConcluded;
   // A talk is waiting on the player: its current beat is shown as her latest bubble, at the bottom of
   // the feed right above the replies (it used to sit above all the history, so a reach-out that
   // arrived meanwhile looked like the line the player was answering).
-  const activePrompt = chatMode === "scripted" && !episodeDone && choiceCount > 0 && Boolean(dynamicBeat.sceneNarrative);
+  const activePrompt = !episodeDone && choiceCount > 0 && Boolean(dynamicBeat.sceneNarrative);
   const affName = companion.gender === "male" ? "Brotherhood" : "Affection";
 
   return createPortal(
@@ -1078,14 +1028,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         key={id}
                         type="button"
                         role="tab"
-                        aria-selected={chatMode === id}
+                        aria-selected={id === "scripted"}
                         onClick={() => {
                           setLastTurnMoodTone(null);
                           // Free talk has its own screen and thread, apart from the story.
                           if (id === "ai") onOpenFreeTalk();
-                          else onChangeChatMode(id);
                         }}
-                        className={segBtn(chatMode === id, false)}
+                        className={segBtn(id === "scripted", false)}
                       >
                         <Icon className="h-3.5 w-3.5 shrink-0" />
                         <span className="truncate">{label}</span>
@@ -1094,7 +1043,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   </div>
                 </div>
 
-                {chatMode === "scripted" ? (
+                {(
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {/* How far the moment has gone, as quiet ink dots (no "Part 2/3"). */}
@@ -1113,7 +1062,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           ))}
                         </span>
                       )}
-                      {AI_AVAILABLE && <button
+                      {aiReady() && <button
                         type="button"
                         onClick={onToggleAiFreshProse}
                         aria-pressed={gameState.aiFreshProse}
@@ -1230,7 +1179,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       </div>
                     )}
                   </div>
-                ) : null}
+                )}
               </div>
             )}
           </div>

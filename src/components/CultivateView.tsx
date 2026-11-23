@@ -22,7 +22,7 @@ import { spotDensity, spotElementLabel } from "../data/cultivation/spots";
 import { CULTIVATION_TUNING } from "../data/cultivation/tuning";
 import { absorbInfo, inSeclusion } from "../game/cultivationEngine";
 import type { DeepCultivationActions } from "../hooks/useDeepCultivationActions";
-import { AI_AVAILABLE } from "../utils/platform";
+import { aiReady } from "../ai/transport";
 
 const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
@@ -526,7 +526,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       Seclusion
                     </Button>
                   </div>
-                  <div className={cx("grid gap-2.5", AI_AVAILABLE ? "grid-cols-2" : "grid-cols-1")}>
+                  <div className={cx("grid gap-2.5", aiReady() ? "grid-cols-2" : "grid-cols-1")}>
                     <Button
                       variant="ghost"
                       size="sm"
@@ -536,7 +536,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     >
                       Seek Fate
                     </Button>
-                    {AI_AVAILABLE && <Button
+                    {aiReady() && <Button
                       variant="ghost"
                       size="sm"
                       disabled={fateBusy}

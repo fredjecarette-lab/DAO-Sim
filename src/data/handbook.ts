@@ -478,7 +478,8 @@ export const HANDBOOK: HandbookChapter[] = [
           "In a companion's story chat, **Free talk** opens a separate conversation where you type whatever you like and she answers in her own voice. It's answered by Gemini, Google's AI.",
           "She remembers your story so far (where the main story is, her personal quest, the talks and great moments you've shared, the gifts you gave, the court scenes she was in, your days together and your firsts) and keeps to the same romantic pace as the story, but Free talk **never changes anything**: not the story, not your bond, not the chronicle. It's a quiet moment between scenes.",
           "To use it in the app, paste your own **Gemini API key** in Settings › Free talk (free from aistudio.google.com/apikey) and tap Test. The key stays on your phone and is never part of your save file.",
-          "Each companion keeps her own Free talk thread; “Start afresh” clears it.",
+          "Each companion keeps her own Free talk thread (open it from her story chat or her page); “Start afresh” clears it. Long talks aren't forgotten: older parts are folded into her own short notes of what you said, promised and shared.",
+          "The same key also turns on **Varied wording** (story chats and gatherings worded a little differently each time, same story) and the woven **Encounter** beside Seek Fate (a fate written just for you).",
         ],
       },
       {

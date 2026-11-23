@@ -98,6 +98,8 @@ export interface CompanionPageProps {
   onTab: (tab: CompanionPageTab) => void;
   onBack: () => void;
   onOpenChat: (companionId: string) => void;
+  /** Free talk: typing freely, apart from the story (its own screen). */
+  onOpenFreeTalk?: (companionId: string) => void;
   onGiftPill: (companionId: string) => void;
   onUseIncense: (companionId: string) => void;
   onMentorCompanion: (companionId: string, mode: "train" | "corrupt") => void;
@@ -968,6 +970,19 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               )}
             </div>
           </>
+        )}
+        {canTalk && p.onOpenFreeTalk && (
+          <div className="-mt-1.5 px-3.5 pb-3.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              block
+              onClick={() => p.onOpenFreeTalk?.(c.id)}
+              icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
+            >
+              Free talk, away from the story
+            </Button>
+          </div>
         )}
         {!canTalk && <div className="h-0.5" />}
       </Panel>

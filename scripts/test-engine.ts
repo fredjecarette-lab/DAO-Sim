@@ -4,7 +4,8 @@
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import assert from "node:assert/strict";
-import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP, storySoFar } from "../src/ai/freeTalk";
+import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
+import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
@@ -788,6 +789,60 @@ test("free talk reads the story but never changes it", () => {
   assert.equal(long.freeTalk?.linyue?.length, FREE_TALK_KEEP, "the thread stays a sensible size");
 });
 
+test("free talk memory folds older talk into her notes", () => {
+  const msgs = (n: number) => Array.from({ length: n }, (_, i) => ({ id: `m${i}`, role: (i % 2 ? "companion" : "user") as "user" | "companion", text: `line ${i}`, at: i + 1 }));
+  assert.equal(needsSummary(msgs(FREE_TALK_WINDOW + 9)), false, "not until enough has slipped out of view");
+  assert.equal(needsSummary(msgs(FREE_TALK_WINDOW + 10)), true);
+  const t = msgs(FREE_TALK_WINDOW + 12);
+  assert.equal(unsummarised(t).length, 12, "only what's outside her word-for-word window");
+  assert.equal(unsummarised(t, { summary: "x", through: 5 }).length, 7, "and not already in her notes");
+  const base = fresh();
+  const c = base.companions.find((x) => x.id === "linyue")!;
+  const st: GameState = { ...base, freeTalkMemory: { linyue: { summary: "You promised to show him the night-blooming lotus.", through: 3 } } };
+  const p = buildFreeTalkPrompt(c, st, msgs(20), "Is it blooming yet?", { alignmentLabel: "Immortal" });
+  assert.ok(p.contents.includes("night-blooming lotus"), "her notes come with every message");
+  assert.equal(p.contents.split("\n").filter((l) => /^(Mo Xuanye|Lin Yue): line/.test(l)).length, FREE_TALK_WINDOW, "plus the latest lines word for word");
+});
+
+/** Async: run from the report chain at the end. */
+async function aiHandlerTests() {
+  try {
+    await aiHandlerBody();
+    passed++;
+  } catch (e) {
+    failures.push(`✗ the AI prompts run the same in the app and on the server\n    ${(e as Error).message}`);
+  }
+}
+async function aiHandlerBody() {
+  // A stand-in Gemini that answers with fixed JSON: checks the handlers moved out of server.ts still
+  // build a request and shape the reply.
+  const seen: { model?: string; contents?: string }[] = [];
+  const fake = (reply: unknown): AiClient => ({
+    models: { generateContent: async (req: { model?: string; contents?: string }) => (seen.push(req), { text: JSON.stringify(reply) }) },
+  });
+  const base = fresh();
+  const [a, b] = base.companions.filter((c) => c.gender === "female").slice(0, 2);
+  const chat = (await companionChat(
+    { companion: a, otherCompanions: [b], gameState: { day: 3 }, history: [], message: "Hello", tone: "charm", guidedBeat: { canonicalReply: "Hi", canonicalThought: "t" } },
+    fake({ reply: "Good evening.", innerThought: "He came.", affectionDelta: 9, trustDelta: 0, aweDelta: 0, jealousyDelta: 0, corruptionDelta: 0, followUpChoices: [] })
+  )) as { reply: string; deltas: { affection: number } };
+  assert.equal(chat.reply, "Good evening.");
+  assert.ok(chat.deltas.affection <= 2, "stat shifts stay clamped");
+  const gath = (await companionGathering(
+    { companions: [a, b], occasion: "banquet", gameState: {}, previousTurns: [] },
+    fake({ narratorNote: "Lanterns.", beats: [{ speakerId: a.id, speakerName: a.name, text: "A toast." }], deltas: [], followUpChoices: [] })
+  )) as { beats: { speakerId: string }[] };
+  assert.equal(gath.beats[0].speakerId, a.id);
+  await assert.rejects(() => companionGathering({ companions: [a] }, fake({})), /At least 2/, "bad requests are refused");
+  const enc = (await encounterGenerate(
+    { realmName: "Mortal Body", maxQi: 100, day: 1 },
+    fake({ title: "A Fork", text: "Two paths.", choices: [1, 2, 3].map((i) => ({ tag: `c${i}`, type: "neutral", r: 99, d: 0, qi: 10, stones: 5, msg: "ok" })) })
+  )) as { choices: { r: number }[] };
+  assert.equal(enc.choices.length, 3);
+  assert.ok(enc.choices.every((ch) => ch.r <= 18), "rewards stay clamped");
+  assert.ok(seen.every((r) => typeof r.contents === "string" && r.contents.length > 20), "every handler sends a real prompt");
+}
+
 test("every drop-in picture fills a slot the game looks up", () => {
   // A picture whose id was renamed in the data never shows; npm run art-intake checks new zips the same way.
   const cat = buildCatalogue();
@@ -800,7 +855,7 @@ test("every drop-in picture fills a slot the game looks up", () => {
 });
 
 // ----------------------------------------------------------------------------- report
-costarTests().then(() => {
+costarTests().then(aiHandlerTests).then(() => {
   for (const f of failures) console.log(f);
   console.log(`\n${passed} passed, ${failures.length} failed`);
   process.exit(failures.length ? 1 : 0);

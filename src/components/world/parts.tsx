@@ -59,6 +59,20 @@ export const ArtThumb: React.FC<{
   </span>
 );
 
+/**
+ * A painted landscape strip for a place (hunting ground, secret realm, city, domain). Renders nothing
+ * until a picture exists, so a screen keeps its current look until the art is dropped in
+ * (src/art/gemini/<category>/<id>.webp, see docs/gemini-content/PLACES_BRIEF.md).
+ */
+export const PlaceBanner: React.FC<{ src?: string; className?: string; position?: string }> = ({ src, className, position = "center 45%" }) =>
+  src ? (
+    <span className={cx("relative block overflow-hidden rounded-md border border-[color:var(--parch-edge)] bg-paper-3", className)}>
+      <DaoImg src={src} alt="" className="h-full w-full object-cover" style={{ objectPosition: position }} fallback={<span className="block h-full w-full bg-paper-3" />} />
+      {/* A soft paper fade at the bottom edge, so the painting settles into the page. */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgba(20,16,10,0.22)] to-transparent" />
+    </span>
+  ) : null;
+
 /** Collapsed flavour text ("About"). */
 export const About: React.FC<{ label?: string; className?: string; children: React.ReactNode }> = ({
   label = "About",

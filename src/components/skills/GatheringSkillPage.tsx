@@ -15,6 +15,8 @@ import { TOOLS, getTool, type ToolSkill } from "../../data/skills/tools";
 import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
+import { PlaceBanner } from "../world/parts";
+import { artFor } from "../../data/artRegistry";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 
@@ -112,6 +114,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
     <div className="space-y-4">
       {activeNode && active ? (
         <Panel animate data-tutorial="life-active-node">
+          <PlaceBanner src={artFor("grounds", activeNode.id)} className="mb-3 h-32" />
           <div className="flex items-center gap-3">
             <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
             <div className="min-w-0 flex-1">
@@ -170,6 +173,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             const realmLocked = game.realmIndex < (node.reqRealm ?? 0);
             return (
               <li key={node.id} className={cx("py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
+                <PlaceBanner src={artFor("grounds", node.id)} className="mb-2.5 h-24" />
                 <div className="flex items-start gap-3">
                   <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
                   <div className="min-w-0 flex-1">

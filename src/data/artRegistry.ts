@@ -10,6 +10,10 @@
 //   maps/world.webp                  the World map painting (1000 × 2600 frame, docs/art-guides/)
 //   maps/sect.webp, maps/sect_<style>.webp   the Sect mountain painting (1000 × 1560 frame)
 //   minigames/<minigameId>.webp      backdrop behind a minigame (portrait 3:4, dark, quiet)
+//   grounds/<nodeId>.webp            a gathering ground (mining, logging, foraging, fishing, hunting craft)
+//   expeditions/<id>.webp            a secret realm (World › Expeditions)
+//   cities/<cityId>.webp, domains/<realmId>.webp   cities and the ten domains (world map place sheet)
+//   (places: docs/gemini-content/PLACES_BRIEF.md; all 16:9 landscapes)
 
 // Vite fills this in at build time; outside Vite (engine tests, scripts) there's simply no art.
 let FILES: Record<string, string> = {};
@@ -23,10 +27,18 @@ try {
   FILES = {};
 }
 
+// A painting (webp/png/jpg) always wins over an SVG sketch with the same id, so a painted
+// replacement can simply be dropped next to the old placeholder.
+const RANK: Record<string, number> = { svg: 0, jpg: 1, png: 2, webp: 3 };
 const BY_KEY = new Map<string, string>();
+const RANK_OF = new Map<string, number>();
 for (const [path, url] of Object.entries(FILES)) {
   const m = /\.\.\/art\/gemini\/(.+)\.(svg|webp|png|jpg)$/.exec(path);
-  if (m) BY_KEY.set(m[1], url);
+  if (!m) continue;
+  const rank = RANK[m[2]] ?? 0;
+  if ((RANK_OF.get(m[1]) ?? -1) > rank) continue;
+  BY_KEY.set(m[1], url);
+  RANK_OF.set(m[1], rank);
 }
 
 /** URL of a Gemini-made image, e.g. artFor("creatures", "bamboo_hollows_silver_kit"), or undefined. */

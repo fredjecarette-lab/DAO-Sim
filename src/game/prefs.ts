@@ -5,9 +5,16 @@ import { useEffect, useState } from "react";
 export interface Prefs {
   /** Show the numbers a choice changed (Affection, Trust…) next to choices and replies. Off by default: romance, not a spreadsheet. */
   showChoiceEffects: boolean;
+  /**
+   * Free talk: the player's own Gemini API key, kept on this device only (never in the save file,
+   * so an exported save never carries it). Empty: Free talk is off in the app.
+   */
+  geminiKey: string;
+  /** Gemini model for Free talk; empty uses the default (src/ai/freeTalk.ts). */
+  geminiModel: string;
 }
 
-const DEFAULTS: Prefs = { showChoiceEffects: false };
+const DEFAULTS: Prefs = { showChoiceEffects: false, geminiKey: "", geminiModel: "" };
 const KEY = "dao:prefs";
 const EVENT = "dao:prefs-changed";
 

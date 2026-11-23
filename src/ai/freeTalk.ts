@@ -1,0 +1,240 @@
+// Free talk: typing freely to a companion, answered by Gemini in her voice.
+//
+// It is kept apart from the story on purpose:
+// - its own thread per companion (GameState.freeTalk), never mixed into the story chat;
+// - it reads the story so far (her bond, the scenes you've shared, what was said lately), so she
+//   knows you, but it never writes to the story, the chronicle or any stat;
+// - it is a quiet moment between scenes: no new plot events, no resolving her personal quest.
+//
+// The app calls Gemini straight from the device with the player's own API key (Settings ›
+// Free talk); on the web dev server without a key it falls back to /api/companion/freetalk.
+
+import type { Companion, GameState } from "../types/game";
+import { PERSONA_GUIDES } from "./personas";
+import { getCompanionMilestones } from "../data/guidedDialogue";
+import { bondRung } from "../game/bondLadder";
+import { REALMS } from "../data/gameData";
+import { AI_AVAILABLE } from "../utils/platform";
+import { getPref } from "../game/prefs";
+
+export interface FreeTalkMessage {
+  id: string;
+  role: "user" | "companion";
+  text: string;
+  /** Her unspoken thought (companion lines only). */
+  thought?: string;
+  at: number;
+}
+
+export interface FreeTalkReply {
+  reply: string;
+  thought: string;
+  /** Three short things the player might say next. */
+  suggestions: string[];
+}
+
+/** The default model; can be changed in Settings › Free talk. */
+export const DEFAULT_FREE_TALK_MODEL = "gemini-flash-latest";
+/** Messages kept per companion. */
+export const FREE_TALK_KEEP = 80;
+
+export const freeTalkKey = () => getPref("geminiKey").trim();
+export const freeTalkModel = () => getPref("geminiModel").trim() || DEFAULT_FREE_TALK_MODEL;
+/** Free talk works with a key on this device, or on the web dev server (its own key). */
+export const freeTalkAvailable = () => Boolean(freeTalkKey()) || AI_AVAILABLE;
+
+const plain = (s: string) => s.replace(/\s+/g, " ").trim();
+
+/** How far the romance has gone, as the scripted story allows it (mirrors server.ts). */
+function romanceBoundary(c: Companion, state: GameState): string {
+  const isMale = c.gender === "male";
+  const questStage = state.companionQuests?.[c.id] ?? 0;
+  const weighted = Math.round(c.affection * 0.58 + c.trust * 0.28 + c.awe * 0.14);
+  const cap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
+  const hearts = Math.min(Math.max(0, Math.min(10, Math.floor(weighted / 9.8))), cap);
+  if (isMale)
+    return "You are his sworn brother (or ally): banter, loyalty, rivalry, scheming. Never romantic interest in him or in any of the women.";
+  const flirt = hearts >= 3 && c.trust >= 24 && questStage >= 1;
+  const kiss = hearts >= 5 && c.affection >= 48 && c.trust >= 38 && questStage >= 2;
+  const night = hearts >= 7 && c.affection >= 68 && c.trust >= 52 && questStage >= 3 && (c.kissCount ?? 0) > 0;
+  if (!flirt)
+    return "You have not fallen for him. Kisses, romantic touching or invitations to bed: refuse, deflect or tease him firmly, in character; he has to earn it.";
+  if (!kiss)
+    return "Warmth and light flirting are welcome and you may blush, but kisses and the bedchamber are not earned yet: stop him softly or playfully.";
+  if (!night)
+    return "Embraces and kisses are earned and welcome. The bedchamber is not yet: tease that it must still wait.";
+  return "You are deeply devoted. Kisses and intimacy are welcome; anything past a kiss fades to black (never explicit).";
+}
+
+function describeCompanion(c: Companion): string {
+  const guide = PERSONA_GUIDES[c.id];
+  const details = [
+    c.bio ? `Who you are: ${c.bio}` : "",
+    c.backstory ? `Backstory: ${c.backstory}` : "",
+    c.personalityTags?.length ? `Traits: ${c.personalityTags.join(", ")}` : "",
+    c.favoriteThings?.length ? `You love: ${c.favoriteThings.join(", ")}` : "",
+    c.petPeeves?.length ? `You can't stand: ${c.petPeeves.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return guide
+    ? `${guide}\n${details}`
+    : `You are ${c.name}, ${c.title}${c.sectRole ? ` (${c.sectRole} of Cloudpeak Sect)` : ""}.\n${details}`;
+}
+
+/** What she and the player have lived through together (read only). */
+function storySoFar(c: Companion, state: GameState): string {
+  const done = new Set(c.completedMilestones ?? []);
+  const shared = getCompanionMilestones(c)
+    .filter((m) => done.has(m.id))
+    .map((m) => m.title);
+  const recent = (state.chatHistory?.[c.id] ?? [])
+    .slice(-6)
+    .map((m) => `${m.role === "user" ? "He" : c.name}: ${plain(m.text).slice(0, 220)}`);
+  const lines = [
+    `Bond: ${c.gender === "male" ? "Brotherhood" : "Affection"} ${c.affection}/100, Trust ${c.trust}/100${
+      bondRung(c) > 0 ? `, rung ${bondRung(c)} of 5 on your bond ladder` : ""
+    }${c.recruited ? "" : " (not yet part of his sect)"}.`,
+    shared.length ? `Moments you have shared with him: ${shared.join("; ")}.` : "You have shared no great moments with him yet.",
+    state.innerCircle?.includes(c.id) ? "You are in his Inner Circle, the people he keeps closest." : "",
+    state.favoriteCompanionId === c.id ? "He has crowned you his favourite." : "",
+    c.lastThought ? `Lately you've been thinking: ${plain(c.lastThought)}` : "",
+    recent.length ? `The last things said between you in the story:\n${recent.join("\n")}` : "",
+  ];
+  return lines.filter(Boolean).join("\n");
+}
+
+export function buildFreeTalkPrompt(
+  c: Companion,
+  state: GameState,
+  thread: FreeTalkMessage[],
+  message: string,
+  extra: { alignmentLabel: string }
+): { systemInstruction: string; contents: string } {
+  const realm = REALMS[state.realmIndex]?.name ?? "Mortal Body";
+  const player = state.protagonist?.name || "Mo Xuanye";
+  const systemInstruction = `${describeCompanion(c)}
+
+THE WORLD
+A xianxia world: Cloudpeak Sect above the Qingyun Border Market, the Nine Provinces, the Heavenly Script that casts some people as heroes and others as villains. The man you're talking to is ${player}, Sovereign of Cloudpeak, a sect founder reborn in a weak body who sees fate threads. He is at ${realm}, on the ${extra.alignmentLabel} path. Day ${state.day} of his new life.
+
+YOU AND HIM
+${storySoFar(c, state)}
+
+THIS CONVERSATION
+This is a quiet, unscripted moment between the events of the story: talking over tea, on a walk, late at night. He types freely and you answer as yourself.
+- ${romanceBoundary(c, state)}
+- Do not invent big events (battles, deaths, betrayals, confessions that change the story, your personal quest resolving). Small, everyday things are fine. If he asks about the future of the story, stay in character and uncertain.
+- Never mention games, stats, numbers, quests or being an AI. If he steps out of the world, gently pull him back into it.
+- Women companions are loyal to him alone; no romance with any other man.
+- Reply in 2 to 4 sentences of vivid spoken dialogue in your own voice. Short actions in *asterisks* are welcome. No emoji.
+- House style: British spelling (colour, honour), curly quotes “ ” ‘ ’, no em dashes.
+- Also give a one-sentence unspoken thought, and three short things he might say next (under 12 words each, his voice).`;
+
+  const history = thread
+    .slice(-14)
+    .map((m) => `${m.role === "user" ? player : c.name}: ${plain(m.text)}`)
+    .join("\n");
+  const contents = `${history ? `Your conversation so far:\n${history}\n\n` : ""}${player} says: “${message.trim()}”`;
+  return { systemInstruction, contents };
+}
+
+const SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    reply: { type: "STRING" },
+    thought: { type: "STRING" },
+    suggestions: { type: "ARRAY", items: { type: "STRING" } },
+  },
+  required: ["reply", "thought", "suggestions"],
+} as const;
+
+function parseReply(raw: string): FreeTalkReply {
+  let data: Partial<FreeTalkReply> = {};
+  try {
+    data = JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
+  } catch {
+    data = { reply: raw };
+  }
+  const reply = typeof data.reply === "string" && data.reply.trim() ? data.reply.trim() : "";
+  if (!reply) throw new FreeTalkError("empty", "She falls quiet for a moment. Try saying it another way.");
+  return {
+    reply,
+    thought: typeof data.thought === "string" ? data.thought.trim() : "",
+    suggestions: Array.isArray(data.suggestions) ? data.suggestions.filter((s) => typeof s === "string" && s.trim()).slice(0, 3) : [],
+  };
+}
+
+export class FreeTalkError extends Error {
+  constructor(
+    public kind: "nokey" | "badkey" | "quota" | "blocked" | "network" | "model" | "empty",
+    message: string
+  ) {
+    super(message);
+  }
+}
+
+/** Turns an API failure into a line the player can act on. */
+function explain(err: unknown): FreeTalkError {
+  if (err instanceof FreeTalkError) return err;
+  const msg = err instanceof Error ? err.message : String(err);
+  if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(msg))
+    return new FreeTalkError("badkey", "Gemini didn't accept the API key. Check it in Settings › Free talk.");
+  if (/RESOURCE_EXHAUSTED|429|quota/i.test(msg))
+    return new FreeTalkError("quota", "Gemini's limit for now is reached. Try again in a little while.");
+  if (/not found|404|is not supported/i.test(msg))
+    return new FreeTalkError("model", "That Gemini model isn't available to this key. Change the model in Settings › Free talk.");
+  if (/SAFETY|blocked|PROHIBITED/i.test(msg))
+    return new FreeTalkError("blocked", "Gemini declined to answer that one. Try putting it another way.");
+  if (/fetch|network|Failed to|ECONN|timeout/i.test(msg))
+    return new FreeTalkError("network", "Couldn't reach Gemini. Check your connection and try again.");
+  return new FreeTalkError("network", `Gemini didn't answer (${msg.slice(0, 120)}).`);
+}
+
+/** Ask Gemini for her reply. Throws FreeTalkError with a readable message. */
+export async function requestFreeTalk(prompt: { systemInstruction: string; contents: string }): Promise<FreeTalkReply> {
+  const key = freeTalkKey();
+  try {
+    if (key) {
+      const { GoogleGenAI, HarmCategory, HarmBlockThreshold } = await import("@google/genai");
+      const ai = new GoogleGenAI({ apiKey: key });
+      const response = await ai.models.generateContent({
+        model: freeTalkModel(),
+        contents: prompt.contents,
+        config: {
+          systemInstruction: prompt.systemInstruction,
+          temperature: 0.95,
+          responseMimeType: "application/json",
+          responseSchema: SCHEMA as never,
+          // A romance story: only clearly harmful content is blocked (the prompt keeps it tasteful).
+          safetySettings: [
+            HarmCategory.HARM_CATEGORY_HARASSMENT,
+            HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+            HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+            HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+          ].map((category) => ({ category, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH })),
+        },
+      });
+      const text = response.text ?? "";
+      if (!text && response.promptFeedback?.blockReason) throw new Error(`blocked: ${response.promptFeedback.blockReason}`);
+      return parseReply(text);
+    }
+    if (!AI_AVAILABLE) throw new FreeTalkError("nokey", "Add your Gemini API key in Settings › Free talk to talk freely.");
+    const res = await fetch("/api/companion/freetalk", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(prompt),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : `HTTP ${res.status}`);
+    return parseReply(typeof data.text === "string" ? data.text : "");
+  } catch (err) {
+    throw explain(err);
+  }
+}
+
+/** Adds the exchange to her Free talk thread (and nothing else in the game). */
+export function addFreeTalk(state: GameState, companionId: string, msgs: FreeTalkMessage[]): GameState {
+  const thread = [...(state.freeTalk?.[companionId] ?? []), ...msgs].slice(-FREE_TALK_KEEP);
+  return { ...state, freeTalk: { ...(state.freeTalk ?? {}), [companionId]: thread } };
+}

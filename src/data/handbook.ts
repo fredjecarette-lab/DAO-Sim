@@ -469,7 +469,16 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Pin** up to five companions to your **Inner Circle** (the heart button on her page). They come first: most spontaneous visits and notes come from them, and only they raise a badge. Everyone else stays content and still writes now and then, into their history.",
           "When a companion **seeks you out**, her visit arrives as its own card. “Later” or “Go to her”: either way it is kept in her history.",
-          "After big moments (a breakthrough, a failed one, coming home after days away, a guardian beaten) one to three companions write to you, each at most once a day.",
+          "After big moments (a breakthrough, a failed one, coming home after days away, a guardian beaten) one to three companions write to you, each at most once a day. These notes arrive as their own pop-up with her portrait, then wait on the Cultivate dashboard until you put them away; the chat is kept for talks you answer.",
+        ],
+      },
+      {
+        heading: "Free talk",
+        items: [
+          "In a companion's story chat, **Free talk** opens a separate conversation where you type whatever you like and she answers in her own voice. It's answered by Gemini, Google's AI.",
+          "She knows your story so far (your bond, the moments you've shared, what was said lately) and keeps to the same romantic pace as the story, but Free talk **never changes anything**: not the story, not your bond, not the chronicle. It's a quiet moment between scenes.",
+          "To use it in the app, paste your own **Gemini API key** in Settings › Free talk (free from aistudio.google.com/apikey) and tap Test. The key stays on your phone and is never part of your save file.",
+          "Each companion keeps her own Free talk thread; “Start afresh” clears it.",
         ],
       },
       {

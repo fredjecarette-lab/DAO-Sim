@@ -48,6 +48,8 @@ import { Sheet } from "./components/ui";
 import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
 import { VisitCard } from "./components/companions/VisitCard";
+import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
+import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
 import { GateMeetingModal } from "./components/companions/GateMeetingModal";
 import { toggleInnerCircle } from "./game/innerCircle";
 import { claimExpedition, dismissExpeditionReport, startExpedition } from "./game/expeditions";
@@ -3286,6 +3288,10 @@ export default function App() {
   const [skillSheet, setSkillSheet] = useState<IdleSkillId | null>(null);
   // A visitor being met at the Grand Gate (the gate meeting pop-up).
   const [gateGreetId, setGateGreetId] = useState<string | null>(null);
+  // Companions' word after a breakthrough: reopened from its Cultivate card.
+  const [wordOpen, setWordOpen] = useState(false);
+  // Free talk with a companion (its own screen, over her story chat).
+  const [freeTalkId, setFreeTalkId] = useState<string | null>(null);
   const gateGreetCompanion = gateGreetId ? game.companions.find((c) => c.id === gateGreetId && !c.recruited) ?? null : null;
   /**
    * Open a companion from anywhere. A visitor still waiting at the gate is always met in the gate
@@ -3312,15 +3318,25 @@ export default function App() {
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
-    Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId);
+    Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId);
+  // The breakthrough word pops up by itself once (after the breakthrough screen closes).
+  const wordAuto =
+    Boolean(game.companionWord && !game.companionWord.seen) && !somethingOpen && !discovery && game.tutorial?.status !== "active";
+  const wordShown = wordOpen || wordAuto;
+  const closeWord = () => {
+    setWordOpen(false);
+    setGame((prev) =>
+      prev.companionWord && !prev.companionWord.seen ? { ...prev, companionWord: { ...prev.companionWord, seen: true } } : prev
+    );
+  };
   useEffect(() => {
-    if (discovery || somethingOpen) return;
+    if (discovery || somethingOpen || wordShown) return;
     const t = window.setInterval(() => {
       const d = nextDiscovery(latestGame.current);
       if (d) setDiscovery(d);
     }, 4000);
     return () => window.clearInterval(t);
-  }, [discovery, somethingOpen]);
+  }, [discovery, somethingOpen, wordShown]);
   const closeDiscovery = () => {
     if (discovery) setGame((prev) => markDiscoverySeen(prev, discovery.id));
     setDiscovery(null);
@@ -3525,6 +3541,14 @@ export default function App() {
   const cultivateHeader = (
     <>
       {awayCard}
+      {game.companionWord?.seen && (
+        <CompanionWordCard
+          word={game.companionWord}
+          companions={game.companions}
+          onOpen={() => setWordOpen(true)}
+          onPutAway={() => setGame((prev) => ({ ...prev, companionWord: null }))}
+        />
+      )}
       {game.tutorial.fromOldSave && game.tutorial.status !== "active" && (
         <GuidedTourCard
           game={game}
@@ -4007,7 +4031,7 @@ export default function App() {
           isSendingChat={isSendingChat}
           chatError={chatError}
           artIndex={game.companionArtRotation[activeDialogueCompanion.id] ?? 0}
-          chatMode={AI_AVAILABLE ? game.companionChatMode : "scripted"}
+          chatMode="scripted"
           aiStatChatsLimit={AI_CHAT_STAT_LIMIT}
           aiStatChatsLeft={(() => {
             const q = game.aiChatStatQuota?.[activeDialogueCompanion.id];
@@ -4018,6 +4042,7 @@ export default function App() {
             setChatError(null);
             setGame((prev) => ({ ...prev, companionChatMode: mode }));
           }}
+          onOpenFreeTalk={() => setFreeTalkId(activeDialogueCompanion.id)}
           onClose={() => setActiveChatId(null)}
           onOpenProfile={(cid) => {
             setActiveChatId(null);
@@ -4160,10 +4185,32 @@ export default function App() {
         onClose={() => setGateGreetId(null)}
       />
       <VisitCard
-        visit={!somethingOpen && !discovery && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
+        visit={!somethingOpen && !discovery && !wordShown && game.tutorial?.status !== "active" ? game.pendingVisit ?? null : null}
         companion={game.pendingVisit ? game.companions.find((c) => c.id === game.pendingVisit!.companionId) ?? null : null}
         onLater={() => answerVisit(false)}
         onGo={() => answerVisit(true)}
+      />
+      <FreeTalkScreen
+        companion={freeTalkId ? game.companions.find((c) => c.id === freeTalkId) ?? null : null}
+        game={game}
+        alignmentLabel={alignment.label}
+        setGame={setGame}
+        onClose={() => setFreeTalkId(null)}
+        onOpenSettings={() => {
+          setFreeTalkId(null);
+          setActiveChatId(null);
+          setSettingsOpen(true);
+        }}
+      />
+      <CompanionWordModal
+        open={wordShown}
+        word={game.companionWord ?? null}
+        companions={game.companions}
+        onClose={closeWord}
+        onVisit={(cid) => {
+          closeWord();
+          openCompanionChat(cid);
+        }}
       />
       <RewardFlyOverlay />
       {game.tutorial?.status !== "active" && (

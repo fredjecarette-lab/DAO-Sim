@@ -4,6 +4,7 @@
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import assert from "node:assert/strict";
+import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP } from "../src/ai/freeTalk";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
@@ -382,12 +383,17 @@ test("living together: one activity a day, first kiss then vignettes, reactions 
     const v = closenessContent(s, "linyue", "kiss")!;
     assert.ok(!v.first && v.vignette.text === "kiss one");
     assert.ok(closenessKinds(s, c()).includes("night"), "the night opens after the first kiss");
-    // Reactions: closest companions, one unread each, nothing stacks.
-    s = queueReactions(s, "breakthrough", t0);
-    assert.ok(s.unreadCompanionIds?.includes("linyue"));
-    const n = s.chatHistory.linyue.length;
-    s = queueReactions(s, "guardianWon", t0 + 1000);
-    assert.equal(s.chatHistory.linyue.length, n, "no second message while one is unread");
+    // Breakthrough word arrives as its own pop-up, never in the chat log (it could bury a waiting talk).
+    const before = s.chatHistory.linyue?.length ?? 0;
+    const bt = queueReactions(s, "breakthrough", t0);
+    assert.equal(bt.companionWord?.notes[0]?.companionId, "linyue", "her note waits in the breakthrough pop-up");
+    assert.equal(bt.companionWord?.seen, false);
+    assert.equal(bt.chatHistory.linyue?.length ?? 0, before, "and not in her chat log");
+    assert.ok(bt.saidNotes?.linyue?.length, "remembered, so she won't repeat it");
+    // Unread word gathers new notes without duplicating anyone; one note per companion per day.
+    const more = queueReactions(bt, "guardianWon", t0 + 1000);
+    assert.equal(more.companionWord?.notes.filter((x) => x.companionId === "linyue").length, 1, "one note each");
+    assert.equal(more.companionWord?.event, "breakthrough", "the unread word keeps its heading");
   } finally {
     if (saved) COMPANION_LIVING.linyue = saved;
     else delete COMPANION_LIVING.linyue;
@@ -739,6 +745,30 @@ test("expeditions: pay, send a squad, come home with loot and a tale", () => {
   assert.ok(Object.values(home.expeditions!.report!.loot).some((n) => (n ?? 0) > 0), "and materials");
   assert.equal(home.expeditions!.active, null);
   assert.equal(startExpedition({ ...st, realmIndex: 0 }, EXPEDITIONS[5].id, 1, t0), null, "higher realms stay closed");
+});
+
+test("free talk reads the story but never changes it", () => {
+  const base = fresh();
+  const c = { ...base.companions.find((x) => x.id === "linyue")!, recruited: true, affection: 10, trust: 5 };
+  const st: GameState = {
+    ...base,
+    companions: base.companions.map((x) => (x.id === c.id ? c : x)),
+    chatHistory: { ...base.chatHistory, linyue: [{ id: "s1", role: "companion", text: "The lotus pond froze last night.", timestamp: 1 }] },
+  };
+  const p = buildFreeTalkPrompt(c, st, [{ id: "a", role: "user", text: "Hello", at: 1 }], "Walk with me?", { alignmentLabel: "Immortal" });
+  assert.ok(p.systemInstruction.includes("Lin Yue") && p.systemInstruction.includes("lotus pond froze"), "she knows the story so far");
+  assert.ok(/refuse, deflect or tease/.test(p.systemInstruction), "the romance follows the story's pace");
+  assert.ok(p.contents.includes("Walk with me?") && p.contents.includes("Hello"), "and the talk so far");
+  const after = addFreeTalk(st, "linyue", [
+    { id: "u", role: "user", text: "Walk with me?", at: 2 },
+    { id: "r", role: "companion", text: "Gladly.", at: 3 },
+  ]);
+  assert.equal(after.freeTalk?.linyue?.length, 2, "kept in its own thread");
+  assert.deepEqual(after.chatHistory, st.chatHistory, "the story chat is untouched");
+  assert.deepEqual(after.companions, st.companions, "no bond or stat changes");
+  assert.equal(after.log, st.log, "nothing in the chronicle");
+  const long = addFreeTalk(after, "linyue", Array.from({ length: 200 }, (_, i) => ({ id: `m${i}`, role: "user" as const, text: "x", at: i })));
+  assert.equal(long.freeTalk?.linyue?.length, FREE_TALK_KEEP, "the thread stays a sensible size");
 });
 
 test("every drop-in picture fills a slot the game looks up", () => {

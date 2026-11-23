@@ -71,6 +71,8 @@ interface FullscreenDialogueModalProps {
   aiStatChatsLeft: number;
   aiStatChatsLimit: number;
   onChangeChatMode: (mode: CompanionChatMode) => void;
+  /** Opens Free talk (its own screen and thread, apart from the story). */
+  onOpenFreeTalk: () => void;
   onClose: () => void;
   onOpenProfile: (companionId: string) => void;
   onSelectDialogueOption: (
@@ -117,6 +119,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   aiStatChatsLeft,
   aiStatChatsLimit,
   onChangeChatMode,
+  onOpenFreeTalk,
   onClose,
   onOpenProfile,
   onSelectDialogueOption,
@@ -1061,16 +1064,16 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               <div className="anim-panel-enter space-y-2">
                 <div className="flex items-center gap-1.5">
                   <div
-                    className={`grid min-w-0 flex-1 ${AI_AVAILABLE ? "grid-cols-2" : "grid-cols-1"} gap-0.5 rounded-full border border-ink/20 bg-paper-4 p-0.5`}
+                    className="grid min-w-0 flex-1 grid-cols-2 gap-0.5 rounded-full border border-ink/20 bg-paper-4 p-0.5"
                     role="tablist"
                     aria-label="Conversation mode"
                   >
                     {(
                       [
                         { id: "scripted", label: "Story choices", Icon: MessageSquare },
-                        { id: "ai", label: "AI chat", Icon: Sparkles },
+                        { id: "ai", label: "Free talk", Icon: Sparkles },
                       ] as const
-                    ).filter(({ id }) => AI_AVAILABLE || id === "scripted").map(({ id, label, Icon }) => (
+                    ).map(({ id, label, Icon }) => (
                       <button
                         key={id}
                         type="button"
@@ -1078,7 +1081,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         aria-selected={chatMode === id}
                         onClick={() => {
                           setLastTurnMoodTone(null);
-                          onChangeChatMode(id);
+                          // Free talk has its own screen and thread, apart from the story.
+                          if (id === "ai") onOpenFreeTalk();
+                          else onChangeChatMode(id);
                         }}
                         className={segBtn(chatMode === id, false)}
                       >
@@ -1144,10 +1149,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => onChangeChatMode("ai")}
+                            onClick={onOpenFreeTalk}
                             icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
                           >
-                            AI chat
+                            Talk freely
                           </Button>
                           {onGiftItem && !giftLimitReached && (
                             <Button
@@ -1225,99 +1230,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       </div>
                     )}
                   </div>
-                ) : (
-                  <div className="space-y-2">
-                    {followUps.length > 0 && (
-                      <div className="space-y-1.5">
-                        <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-vermilion">
-                          Suggested replies
-                        </div>
-                        {followUps.map((f, i) => {
-                          const badge = TONE_STYLE[f.tone] ?? TONE_STYLE.charm;
-                          return (
-                            <InkChoice
-                              key={i}
-                              index={i + 1}
-                              disabled={isSendingChat}
-                              onClick={() => {
-                                setSelectedTone(f.tone);
-                                void sendFree(f.prompt, f.tone);
-                              }}
-                              badge={
-                                <span className={`rounded border px-1.5 py-px text-[10px] font-semibold ${badge.cls}`}>
-                                  {badge.label}
-                                </span>
-                              }
-                              label={f.label}
-                            />
-                          );
-                        })}
-                      </div>
-                    )}
-                    <div className="no-scrollbar smooth-scroll -mx-1 flex snap-x items-center gap-0.5 overflow-x-auto px-1">
-                      <span className="shrink-0 pr-1 text-[11px] font-semibold text-ink-3">Tone</span>
-                      {availableTones.map((tone) => (
-                        <Chip
-                          key={tone}
-                          selected={selectedTone === tone}
-                          onClick={() => {
-                            setSelectedTone(tone);
-                            setLastTurnMoodTone(tone);
-                          }}
-                        >
-                          {TONE_STYLE[tone].label}
-                        </Chip>
-                      ))}
-                    </div>
-                    <form
-                      className="flex items-end gap-2"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        void sendFree(draft);
-                      }}
-                    >
-                      <textarea
-                        value={draft}
-                        onChange={(e) => setDraft(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.shiftKey) {
-                            e.preventDefault();
-                            void sendFree(draft);
-                          }
-                        }}
-                        rows={1}
-                        maxLength={400}
-                        placeholder={`Say something to ${companion.name}…`}
-                        aria-label={`Message ${companion.name}`}
-                        className="max-h-28 min-h-[48px] min-w-0 flex-1 resize-none rounded-xl border border-ink/25 bg-paper-4 px-3.5 py-3 text-[16px] leading-snug text-ink shadow-[inset_0_1px_3px_rgba(20,20,30,0.08)] placeholder:text-ink-3 focus:border-gold focus:outline-none"
-                      />
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        size="md"
-                        disabled={isSendingChat || !draft.trim()}
-                        aria-label="Send"
-                        className="w-12 shrink-0 px-0"
-                      >
-                        <Send className="h-[18px] w-[18px]" />
-                      </Button>
-                    </form>
-                    <p className="text-[11px] leading-snug text-ink-3">
-                      {aiStatChatsLeft > 0 ? (
-                        <>
-                          Free chat uses the AI and can shift {affName}, Trust and Awe.{" "}
-                          <span className="font-semibold tabular-nums text-ink-2">
-                            Stat changes left today: {aiStatChatsLeft}/{aiStatChatsLimit}
-                          </span>
-                        </>
-                      ) : (
-                        <span className="font-semibold text-gold">
-                          Daily limit reached: chat freely, but stats won't change until tomorrow.
-                        </span>
-                      )}
-                    </p>
-                  </div>
-                )}
+                ) : null}
               </div>
             )}
           </div>

@@ -179,14 +179,33 @@ export function shareCloseness(state: GameState, id: string, kind: ClosenessKind
 // ---------------------------------------------------------------------------- reactions
 
 /**
+ * Companions' word after a big moment (see queueReactions): short notes and letters, shown as their
+ * own pop-up and then on the Cultivate dashboard. The chat stays for talks you answer.
+ */
+export interface CompanionWord {
+  event: ReactionEvent;
+  /** The realm reached (or attempted) by a breakthrough. */
+  realm: string;
+  at: number;
+  /** Shown as a pop-up once; afterwards it waits on the Cultivate dashboard until put away. */
+  seen: boolean;
+  notes: { companionId: string; text: string; thought: string }[];
+}
+
+/** Everything this companion has already said to you (chat and earlier notes). */
+const alreadySaid = (state: GameState, id: string) =>
+  new Set([...(state.chatHistory?.[id] ?? []).map((m) => m.text), ...(state.saidNotes?.[id] ?? [])]);
+
+/**
  * A congratulation that fits how high you've climbed (early / mid / late band) and that this
  * companion hasn't already sent; null when none is left (the pack's own reaction is used then).
  */
+
 function freshBreakthroughNote(state: GameState, id: string): { text: string; thought: string } | null {
   const realm = state.realmIndex;
   const band = realm <= 4 ? "early" : realm <= 9 ? "mid" : "late";
   const realmName = REALM_NAMES_SHORT[realm] ?? "a new realm";
-  const said = new Set((state.chatHistory?.[id] ?? []).map((m) => m.text));
+  const said = alreadySaid(state, id);
   const fresh = (BREAKTHROUGH_NOTES[id] ?? [])
     .filter((n) => n.band === band)
     .map((n) => ({ text: n.text.replace(/\{realm\}/g, realmName), thought: n.thought.replace(/\{realm\}/g, realmName) }))
@@ -199,7 +218,7 @@ function freshBreakthroughNote(state: GameState, id: string): { text: string; th
  * yet (null when all have been said; the pack line is then used again).
  */
 function freshReactionNote(state: GameState, id: string, event: ReactionEvent): { text: string; thought: string } | null {
-  const said = new Set((state.chatHistory?.[id] ?? []).map((m) => m.text));
+  const said = alreadySaid(state, id);
   const own = livingPack(id)?.reactions?.[event];
   const options = [...(own ? [own] : []), ...(REACTION_NOTES[id] ?? []).filter((n) => n.event === event)];
   const fresh = options.filter((n) => !said.has(n.text));
@@ -207,18 +226,19 @@ function freshReactionNote(state: GameState, id: string, event: ReactionEvent): 
 }
 
 /**
- * After a big moment, a few companions send a short message in their own voice.
- * - One unread per companion (nothing stacks); only people who have joined.
+ * After a big moment, a few companions send a short message in their own voice. It arrives as its
+ * own pop-up (CompanionWord), not in the chat logs: a note landing on top of a waiting talk was easy
+ * to miss, and the chat is for scenes you answer.
+ * - Only people who have joined.
  * - At most one reaction note per companion per real day, so a busy evening never floods the court.
  * - Who writes is a weighted draw, not "the same top three every time": your Crowned Favourite and
  *   close companions are likelier, but anyone you've met can be the one who noticed.
  */
 export function queueReactions(state: GameState, event: ReactionEvent, now = Date.now(), howMany = 3): GameState {
-  const unread = new Set(state.unreadCompanionIds ?? []);
   const today = new Date(now).toDateString();
   const sentToday = state.reactionDay ?? {};
   const pool = state.companions.filter(
-    (c) => c.recruited && !c.strained && !unread.has(c.id) && sentToday[c.id] !== today && livingPack(c.id)?.reactions?.[event]
+    (c) => c.recruited && !c.strained && sentToday[c.id] !== today && livingPack(c.id)?.reactions?.[event]
   );
   if (pool.length === 0) return state;
   // 1–3 writers (never more than asked for or available).
@@ -234,20 +254,28 @@ export function queueReactions(state: GameState, event: ReactionEvent, now = Dat
     const i = Math.max(0, left.findIndex((c) => (r -= weight(c)) <= 0));
     who.push(left.splice(i, 1)[0]);
   }
-  let next = state;
-  who.forEach((c, i) => {
-    const r =
-      (event === "breakthrough" ? freshBreakthroughNote(next, c.id) : freshReactionNote(next, c.id, event)) ||
-      livingPack(c.id)!.reactions[event];
-    next = remember(next, c.id, r.text, r.thought, now + i, { isProactive: true });
-  });
+  const pick = (s: GameState, id: string) =>
+    (event === "breakthrough" ? freshBreakthroughNote(s, id) : freshReactionNote(s, id, event)) || livingPack(id)!.reactions[event];
+
+  const notes = who.map((c) => ({ companionId: c.id, ...pick(state, c.id) }));
+  const saidNotes = { ...(state.saidNotes ?? {}) };
+  for (const n of notes) saidNotes[n.companionId] = [...(saidNotes[n.companionId] ?? []), n.text].slice(-40);
+  // Word not yet read keeps its place; the new notes join it (one per companion).
+  const prev = state.companionWord && !state.companionWord.seen ? state.companionWord : null;
+  const merged = prev ? [...prev.notes, ...notes.filter((n) => !prev.notes.some((o) => o.companionId === n.companionId))] : notes;
   return {
-    ...next,
+    ...state,
+    saidNotes,
     reactionDay: { ...sentToday, ...Object.fromEntries(who.map((c) => [c.id, today])) },
-    // Only your Inner Circle raises a badge (when you have one); others' notes wait quietly in their history.
-    unreadCompanionIds: [
-      ...who.filter((c) => circle.length === 0 || circle.includes(c.id)).map((c) => c.id),
-      ...(state.unreadCompanionIds ?? []),
-    ],
+    companionWord: prev
+      ? { ...prev, notes: merged }
+      : {
+          event,
+          // A failed attempt was aimed at the next realm.
+          realm: REALM_NAMES_SHORT[state.realmIndex + (event === "breakthroughFailed" ? 1 : 0)] ?? "a new realm",
+          at: now,
+          seen: false,
+          notes,
+        },
   };
 }

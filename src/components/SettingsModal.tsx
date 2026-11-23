@@ -5,7 +5,7 @@ import { ParchmentDialog } from "./cultivate/ParchmentDialog";
 import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
 import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
-import { currentModel } from "../ai/models";
+import { lastUsedModel } from "../ai/models";
 import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
 import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
 
@@ -47,7 +47,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         systemInstruction: "Answer as JSON with reply, thought and suggestions.",
         contents: "Say hello in five words.",
       });
-      setKeyTest({ state: "ok", msg: `Gemini answered (model ${currentModel()}). Free talk is ready.` });
+      setKeyTest({ state: "ok", msg: `Gemini answered (model ${lastUsedModel()}). Free talk is ready.` });
     } catch (err) {
       const detail = err instanceof FreeTalkError && err.detail ? ` Gemini said: “${err.detail}”` : "";
       setKeyTest({ state: "err", msg: `${err instanceof Error ? err.message : "Gemini didn't answer."}${detail}` });

@@ -38,6 +38,7 @@ const categories = Object.keys(catalogue).sort((a, b) => b.length - a.length); /
 type Spec = { ratio?: number; min: number; view: "icon" | "portrait" | "cg" | "banner" | "strip" | "map" | "creature" };
 const SPEC = (cat: string): Spec => {
   if (cat === "walk") return { min: 1200, view: "strip" };
+  if (cat === "cultivation") return { ratio: 240 / 420, min: 1680, view: "portrait" };
   if (cat === "maps") return { min: 1000, view: "map" };
   if (cat === "minigames" || cat === "hero") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "milestones" || cat === "joint") return { ratio: 16 / 9, min: 1280, view: "cg" };

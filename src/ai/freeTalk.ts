@@ -343,6 +343,13 @@ function explain(err: unknown): FreeTalkError {
     return make("network", "Gemini's servers are very busy right now (Google's side, not the game). Try again in a minute.");
   if (/timeout|took too long|abort/i.test(msg))
     return make("network", "Gemini is answering very slowly right now (Google's side, not the game). Try again in a minute.");
+  // The phone couldn't look up Google's server address: offline, Wi-Fi without internet, or Private
+  // DNS / an ad blocker / a VPN blocking googleapis.com (Android: "Unable to resolve host").
+  if (/Unable to resolve host|No address associated|UnknownHost|ENOTFOUND|EAI_AGAIN|getaddrinfo|NAME_NOT_RESOLVED/i.test(msg))
+    return make(
+      "network",
+      "Your phone couldn't find Google's Gemini server. Check that you're online (try mobile data instead of Wi-Fi), and that Private DNS, an ad blocker or a VPN isn't blocking googleapis.com."
+    );
   if (/fetch|network|Failed to|ECONN/i.test(msg))
     return make("network", "Couldn't reach Gemini. Check your connection and try again.");
   return make("network", "Gemini didn't answer.");

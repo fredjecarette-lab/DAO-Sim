@@ -34,6 +34,11 @@ async function shrinkLargeImages(dir: string): Promise<void> {
 
 export default defineConfig(() => {
   return {
+    // The app's version (set by the APK build, .github/workflows/android.yml), shown in Settings so
+    // it's easy to check which build is installed.
+    define: {
+      __APP_VERSION__: JSON.stringify(process.env.APP_VERSION_NAME ?? 'dev'),
+    },
     plugins: [
       react(),
       tailwindcss(),

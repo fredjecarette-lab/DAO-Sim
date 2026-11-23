@@ -4,7 +4,9 @@
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import assert from "node:assert/strict";
-import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP } from "../src/ai/freeTalk";
+import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP, storySoFar } from "../src/ai/freeTalk";
+import { COURT_SCENES } from "../src/data/companions/courtScenes";
+import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
@@ -755,6 +757,21 @@ test("free talk reads the story but never changes it", () => {
     companions: base.companions.map((x) => (x.id === c.id ? c : x)),
     chatHistory: { ...base.chatHistory, linyue: [{ id: "s1", role: "companion", text: "The lotus pond froze last night.", timestamp: 1 }] },
   };
+  const court = COURT_SCENES.find((sc) => sc.actorId === "linyue" || sc.targetId === "linyue")!;
+  const remembered: GameState = {
+    ...st,
+    giftsTried: { linyue: ["lotus"] },
+    companionQuests: { ...st.companionQuests, linyue: 1 },
+    living: { linyue: { tried: ["tea"], firstKiss: true } },
+    sceneLog: { [`court_${court.id}`]: { count: 1, last: 5 } },
+  };
+  const memory = storySoFar(c, remembered);
+  const lotus = COMPANION_GIFT_CATALOG.find((g) => g.key === "lotus")!.name;
+  assert.ok(memory.includes(lotus), "she remembers the gifts");
+  assert.ok(memory.includes("tea on the terrace") && memory.includes("first kiss"), "the days together and the firsts");
+  assert.ok(memory.includes(court.title), "the court scenes she was in");
+  assert.ok(/personal quest/.test(memory) && /not yet happened/.test(memory), "how far her quest is, and what hasn't happened");
+  assert.ok(/main story is at Chapter/.test(memory), "and where the main story is");
   const p = buildFreeTalkPrompt(c, st, [{ id: "a", role: "user", text: "Hello", at: 1 }], "Walk with me?", { alignmentLabel: "Immortal" });
   assert.ok(p.systemInstruction.includes("Lin Yue") && p.systemInstruction.includes("lotus pond froze"), "she knows the story so far");
   assert.ok(/refuse, deflect or tease/.test(p.systemInstruction), "the romance follows the story's pace");

@@ -14,6 +14,12 @@ import { PERSONA_GUIDES } from "./personas";
 import { getCompanionMilestones } from "../data/guidedDialogue";
 import { bondRung } from "../game/bondLadder";
 import { REALMS } from "../data/gameData";
+import { MAIN_STORY_CHAPTERS } from "../data/mainStory";
+import { COMPANION_TALKS, PAIR_ARCS } from "../data/companions";
+import { COURT_SCENES } from "../data/companions/courtScenes";
+import { JOINT_SCENES } from "../data/companions/jointScenes";
+import { COMPANION_GIFT_CATALOG } from "../data/guidedDialogue";
+import { getCompanionBondQuest } from "../data/storyQuests";
 import { AI_AVAILABLE } from "../utils/platform";
 import { getPref } from "../game/prefs";
 
@@ -82,26 +88,116 @@ function describeCompanion(c: Companion): string {
     : `You are ${c.name}, ${c.title}${c.sectRole ? ` (${c.sectRole} of Cloudpeak Sect)` : ""}.\n${details}`;
 }
 
-/** What she and the player have lived through together (read only). */
-function storySoFar(c: Companion, state: GameState): string {
-  const done = new Set(c.completedMilestones ?? []);
-  const shared = getCompanionMilestones(c)
-    .filter((m) => done.has(m.id))
-    .map((m) => m.title);
+const ACTIVITY: Record<string, string> = {
+  tea: "tea on the terrace",
+  spar: "sparring in the arena",
+  herbwalk: "herb walks along the ridge",
+  cooking: "cooking in the kitchen",
+  stargazing: "stargazing from the rooftops",
+  market: "trips down to the valley market",
+};
+
+const latest = <T,>(xs: T[], n: number) => xs.slice(Math.max(0, xs.length - n));
+const nameOf = (state: GameState, id: string) => state.companions.find((x) => x.id === id)?.name ?? id;
+
+/**
+ * What she and the player have lived through together, from the game's own records (read only):
+ * the main story's chapter, her personal quest, the talks, milestone scenes, gifts, court and joint
+ * scenes, shared days and firsts, and the threads between her and the others. Kept short: the
+ * latest few of each, so the prompt stays small and the newest memories matter most.
+ */
+export function storySoFar(c: Companion, state: GameState): string {
+  const lines: string[] = [];
+
+  // Where the main story is.
+  const chapter = MAIN_STORY_CHAPTERS[state.storyChapterIndex];
+  if (chapter) {
+    const beat = chapter.beats[state.storyBeatIndex];
+    lines.push(`The main story is at ${chapter.title}${beat ? `, “${beat.title}”` : ""}.`);
+  }
+
+  // The bond in numbers you'd feel, and the ladder.
+  lines.push(
+    `Bond: ${c.gender === "male" ? "Brotherhood" : "Affection"} ${c.affection}/100, Trust ${c.trust}/100${
+      bondRung(c) > 0 ? `, rung ${bondRung(c)} of 5 on your bond ladder` : ""
+    }${c.recruited ? "" : " (not yet part of his sect)"}.`
+  );
+
+  // Her personal quest.
+  const quest = getCompanionBondQuest(c, state);
+  const stage = state.companionQuests?.[c.id] ?? 0;
+  if (quest.steps.length) {
+    const done = quest.steps.slice(0, stage).map((st) => st.title);
+    const next = quest.steps[stage];
+    lines.push(
+      `Your personal quest, “${quest.title}”: ${done.length ? `done so far: ${done.join("; ")}` : "not begun"}${
+        next ? `; next: ${next.title} (not yet happened)` : "; complete"
+      }.`
+    );
+  }
+
+  // Milestone scenes and talks you've had.
+  const doneMs = new Set(c.completedMilestones ?? []);
+  const shared = getCompanionMilestones(c).filter((m) => doneMs.has(m.id)).map((m) => m.title);
+  if (shared.length) lines.push(`Great moments you have shared: ${shared.join("; ")}.`);
+  const talkIds = state.companionStoryProgress?.[c.id]?.completedEpisodes ?? [];
+  const talkTitle = new Map((COMPANION_TALKS[c.id] ?? []).map((t) => [t.id, t.title]));
+  const talks = latest(talkIds.map((id) => talkTitle.get(id)).filter(Boolean) as string[], 8);
+  if (talks.length) lines.push(`Talks you've had lately: ${talks.join("; ")}.`);
+
+  // Gifts.
+  const gifts = (state.giftsTried?.[c.id] ?? []).map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.name ?? k);
+  if (gifts.length) lines.push(`Gifts he has given you: ${gifts.join(", ")}.`);
+
+  // Days together and firsts.
+  const lv = state.living?.[c.id];
+  if (lv) {
+    const acts = (lv.tried ?? []).map((t) => ACTIVITY[t] ?? t);
+    if (acts.length) lines.push(`Things you've done together: ${acts.join(", ")}.`);
+    const firsts = [
+      lv.firstKiss ? `your first kiss${lv.kisses ? ` (and ${lv.kisses} since)` : ""}` : "",
+      lv.firstNight ? "your first night together" : "",
+      lv.firstOath ? "a sworn oath between you" : "",
+    ].filter(Boolean);
+    if (firsts.length) lines.push(`Firsts: ${firsts.join(", ")}.`);
+  }
+
+  // Court and joint scenes she was part of (newest first).
+  const log = state.sceneLog ?? {};
+  const court = COURT_SCENES.filter((sc) => (sc.actorId === c.id || sc.targetId === c.id) && log[`court_${sc.id}`])
+    .sort((x, y) => log[`court_${y.id}`].last - log[`court_${x.id}`].last)
+    .slice(0, 5)
+    .map((sc) => `${sc.title} (with ${nameOf(state, sc.actorId === c.id ? sc.targetId : sc.actorId)}): ${plain(sc.summary)}`);
+  if (court.length) lines.push(`Court scenes you were part of:\n- ${court.join("\n- ")}`);
+  const joint = JOINT_SCENES.filter((j) => (j.hostId === c.id || j.guestId === c.id) && log[`joint_${j.id}`])
+    .slice(0, 4)
+    .map((j) => `${j.title} (with ${nameOf(state, j.hostId === c.id ? j.guestId : j.hostId)})`);
+  if (joint.length) lines.push(`Evenings shared with him and another: ${joint.join("; ")}.`);
+
+  // Threads between her and the others.
+  const arcs = PAIR_ARCS.filter((arc) => (arc.a === c.id || arc.b === c.id) && (state.pairArcs?.[arc.id]?.step ?? 0) > 0)
+    .slice(0, 4)
+    .map((arc) => {
+      const step = state.pairArcs![arc.id].step;
+      return `${arc.title} with ${nameOf(state, arc.a === c.id ? arc.b : arc.a)} (${arc.kind}; ${step >= arc.steps.length ? "resolved" : `${step} of ${arc.steps.length} steps`})`;
+    });
+  if (arcs.length) lines.push(`Your story with others in the sect: ${arcs.join("; ")}.`);
+
+  // Standing and feelings.
+  if (state.innerCircle?.includes(c.id)) lines.push("You are in his Inner Circle, the people he keeps closest.");
+  if (state.favoriteCompanionId === c.id) lines.push("He has crowned you his favourite.");
+  if (c.lastThought) lines.push(`Lately you've been thinking: ${plain(c.lastThought)}`);
+
+  // The latest words in the story chat.
   const recent = (state.chatHistory?.[c.id] ?? [])
     .slice(-6)
     .map((m) => `${m.role === "user" ? "He" : c.name}: ${plain(m.text).slice(0, 220)}`);
-  const lines = [
-    `Bond: ${c.gender === "male" ? "Brotherhood" : "Affection"} ${c.affection}/100, Trust ${c.trust}/100${
-      bondRung(c) > 0 ? `, rung ${bondRung(c)} of 5 on your bond ladder` : ""
-    }${c.recruited ? "" : " (not yet part of his sect)"}.`,
-    shared.length ? `Moments you have shared with him: ${shared.join("; ")}.` : "You have shared no great moments with him yet.",
-    state.innerCircle?.includes(c.id) ? "You are in his Inner Circle, the people he keeps closest." : "",
-    state.favoriteCompanionId === c.id ? "He has crowned you his favourite." : "",
-    c.lastThought ? `Lately you've been thinking: ${plain(c.lastThought)}` : "",
-    recent.length ? `The last things said between you in the story:\n${recent.join("\n")}` : "",
-  ];
-  return lines.filter(Boolean).join("\n");
+  if (recent.length) lines.push(`The last things said between you in the story:\n${recent.join("\n")}`);
+
+  lines.push(
+    "Use these memories naturally when they fit (a gift, a scene, a quarrel, a promise), the way someone remembers; don't recite them. Anything marked “not yet happened” hasn't happened yet."
+  );
+  return lines.join("\n");
 }
 
 export function buildFreeTalkPrompt(

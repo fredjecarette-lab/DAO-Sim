@@ -289,7 +289,7 @@ Instructions:
 
 /** /api/companion/gathering */
 export async function companionGathering(body: any, ai: AiClient): Promise<unknown> {
-      const { companions, occasion, playerLine, gameState, previousTurns } = body ?? {};
+      const { companions, occasion, playerLine, gameState, previousTurns, canonicalBeats } = body ?? {};
       if (!Array.isArray(companions) || companions.length < 2) {
         throw new AiHttpError(400, "At least 2 companions are required for a pavilion gathering.");
       }
@@ -359,9 +359,22 @@ Rules:
 5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
 6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;
 
-      const promptContent = playerLine
+      // The written version of this turn (who speaks, what they mean): re-voice it, don't replace it,
+      // so the words match the game's own outcome for the turn.
+      const canon = Array.isArray(canonicalBeats)
+        ? canonicalBeats
+            .slice(0, 6)
+            .map((b: { speakerId?: string; speakerName?: string; text?: string; innerThought?: string }) =>
+              `- ${b.speakerName} (id="${b.speakerId}"): ${String(b.text ?? "")}${b.innerThought ? ` [thinks: ${b.innerThought}]` : ""}`
+            )
+            .join("\n")
+        : "";
+      const canonNote = canon
+        ? `\n\nWRITTEN VERSION OF THIS TURN (CRITICAL): re-voice these lines in fresh, vivid wording. Keep the same speakers in the same order, the same meaning, mood and feelings (warmth, jealousy, teasing, rivalry). Do not add new events or change how anyone feels:\n${canon}`
+        : "";
+      const promptContent = (playerLine
         ? `Previous scene:\n${recentScene || "Guests just arrived."}\n\nProtagonist acts/speaks: "${String(playerLine)}"`
-        : `The guests have just gathered together for the ${occasionLabels[String(occasion)] ?? "banquet"}. Start the scene with lively chemistry and immediate interplay between them.`;
+        : `The guests have just gathered together for the ${occasionLabels[String(occasion)] ?? "banquet"}. Start the scene with lively chemistry and immediate interplay between them.`) + canonNote;
 
       const response = await ai.models.generateContent({
         model: "gemini-4-hydrogen",

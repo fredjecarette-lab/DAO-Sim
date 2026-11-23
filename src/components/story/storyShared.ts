@@ -8,6 +8,8 @@ import type { Companion, GameState, MainStoryBeatDef, MainStoryChapterDef, Resou
 
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 export const roman = (n: number) => ROMAN[n - 1] ?? String(n);
+/** A chapter's name without its number (“Chapter II · The Exiled Genius” → “The Exiled Genius”). */
+export const chapterName = (c: MainStoryChapterDef) => c.title.replace(/^Chapter [IVXLC]+ · /, "");
 
 /** Short names for a beat's extra conditions (`also`), shown under the objective bar. */
 const OBJECTIVE_NAMES: Record<StoryObjectiveType, string> = {

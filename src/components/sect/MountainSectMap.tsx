@@ -83,9 +83,6 @@ const SCOPED_CSS = `
 .msm-halo { animation: msmHalo 4.8s ease-in-out infinite; }
 .msm-btn .msm-medal { transition: transform 180ms cubic-bezier(.2,.9,.3,1.2); }
 @media (hover: hover) { .msm-btn:hover .msm-medal { transform: translateY(-2px); } }
-.msm-btn:active .msm-medal { transform: scale(.96); }
-.msm-btn[data-tapped] .msm-medal { transform: scale(.92); transition-duration: 70ms; }
-.msm-btn[data-tapped] .msm-medal::after { content: ""; position: absolute; inset: -6%; border-radius: 9999px; box-shadow: 0 0 0 3px rgba(232,185,84,.85), 0 0 14px rgba(232,185,84,.6); }
 @keyframes msmMistA { from { transform: translate3d(-12%, 0, 0); } to { transform: translate3d(12%, 0, 0); } }
 @keyframes msmMistB { from { transform: translate3d(10%, 0, 0); } to { transform: translate3d(-10%, 0, 0); } }
 .msm-mist { position: absolute; left: -25%; width: 150%; pointer-events: none; will-change: transform; }
@@ -93,7 +90,7 @@ const SCOPED_CSS = `
 .msm-mist-b { animation: msmMistB 62s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
   .msm-twinkle, .msm-pulse, .msm-halo, .msm-mist-a, .msm-mist-b { animation: none !important; }
-  .msm-btn .msm-medal, .msm-btn:hover .msm-medal, .msm-btn:active .msm-medal { transition: none !important; transform: none !important; }
+  .msm-btn .msm-medal, .msm-btn:hover .msm-medal { transition: none !important; transform: none !important; }
 }
 `;
 

@@ -30,9 +30,24 @@ export const StoryScene: React.FC<{
   const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
   return (
     <div>
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
-        Chapter {roman(chapter.chapterNum)} · Scene {game.storyBeatIndex + 1} of {chapter.beats.length}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">Chapter {roman(chapter.chapterNum)}</p>
+        {/* How far into the chapter: one ink dot per scene, the current one in vermilion. */}
+        <span className="flex items-center gap-1" aria-label={`Scene ${game.storyBeatIndex + 1} of ${chapter.beats.length}`}>
+          {chapter.beats.map((b, i) => (
+            <span
+              key={b.id}
+              className={
+                i < game.storyBeatIndex
+                  ? "h-1.5 w-1.5 rounded-full bg-ink/55"
+                  : i === game.storyBeatIndex
+                    ? "h-2 w-2 rounded-full bg-vermilion"
+                    : "h-1.5 w-1.5 rounded-full bg-ink/15"
+              }
+            />
+          ))}
+        </span>
+      </div>
       <h3 className="mt-0.5 font-heading text-[21px] leading-tight text-ink">{beat.title}</h3>
       <p className="mt-0.5 text-[11.5px] font-semibold text-gold">{chapter.realmTheme}</p>
       <SceneCast cast={sceneCompanions(beat, game.companions)} className="mt-3" />

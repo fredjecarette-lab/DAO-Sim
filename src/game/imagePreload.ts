@@ -4,10 +4,13 @@
 // one picture per idle slot.
 
 const seen = new Set<string>();
-const queue: string[] = [];
+const queue: { url: string; pin: boolean }[] = [];
 // Keep a reference to recent ones so the browser keeps them decoded (bounded, oldest dropped).
 const kept: HTMLImageElement[] = [];
 const MAX_KEPT = 36;
+// Pictures that must be ready whenever their screen opens (the sect and world maps, the halls on the
+// sect map): kept for good, outside the rolling window, so a wave of portraits can't push them out.
+const pinned: HTMLImageElement[] = [];
 let running = false;
 
 type IdleFn = (cb: () => void) => void;
@@ -18,16 +21,19 @@ const idle: IdleFn = (cb) => {
 };
 
 function next() {
-  const url = queue.shift();
-  if (!url) {
+  const item = queue.shift();
+  if (!item) {
     running = false;
     return;
   }
   const img = new Image();
   img.decoding = "async";
-  img.src = url;
-  kept.push(img);
-  if (kept.length > MAX_KEPT) kept.shift();
+  img.src = item.url;
+  if (item.pin) pinned.push(img);
+  else {
+    kept.push(img);
+    if (kept.length > MAX_KEPT) kept.shift();
+  }
   const done = () => idle(next);
   if (img.decode) img.decode().then(done, done);
   else {
@@ -36,15 +42,20 @@ function next() {
   }
 }
 
-/** Queue pictures to warm up (duplicates and empties are ignored). */
-export function preloadImages(urls: (string | undefined | null)[]): void {
+/** Queue pictures to warm up (duplicates and empties are ignored). `pin` keeps them decoded for good
+ *  and puts them first in the queue (map screens). */
+export function preloadImages(urls: (string | undefined | null)[], opts: { pin?: boolean } = {}): void {
   if (typeof window === "undefined") return;
+  const pin = Boolean(opts.pin);
+  const fresh: { url: string; pin: boolean }[] = [];
   for (const u of urls) {
     if (u && !seen.has(u)) {
       seen.add(u);
-      queue.push(u);
+      fresh.push({ url: u, pin });
     }
   }
+  if (pin) queue.unshift(...fresh);
+  else queue.push(...fresh);
   if (!running && queue.length) {
     running = true;
     idle(next);

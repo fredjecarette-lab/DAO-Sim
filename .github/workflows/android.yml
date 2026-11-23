@@ -1,7 +1,8 @@
 # Builds the Android app (APK) of the game.
 # - Every push: builds the APK and keeps it as a workflow artifact (checks the build still works).
-# - Push to main, or "Run workflow" by hand: also publishes it as a GitHub Release, so it can be
-#   downloaded straight onto the phone from the repo's Releases page.
+# - Push to main: also publishes it as the latest GitHub Release, so it can be downloaded straight
+#   onto the phone from the repo's Releases page.
+# - "Run workflow" by hand on another branch: publishes a pre-release marked TEST BUILD (never "latest").
 name: Android APK
 
 on:
@@ -63,13 +64,24 @@ jobs:
           path: out/*.apk
           retention-days: 14
 
+      # Only main makes "the latest version". A hand-run build from any other branch is published as a
+      # pre-release marked TEST BUILD, so it can never replace the real latest release (in November 2026
+      # branch builds did, and the next release from main looked like it had lost features).
       - name: Publish as a release
         if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "app-${APP_VERSION_NAME}" out/*.apk \
-            --target "${GITHUB_SHA}" \
-            --title "Fated Dao ${APP_VERSION_NAME}" \
-            --notes "Android app built from ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). On the phone: download the .apk below, open it, and allow installing from this source if asked. It installs over the previous version and keeps your saves." \
-            --latest
+          if [ "${GITHUB_REF}" = "refs/heads/main" ]; then
+            gh release create "app-${APP_VERSION_NAME}" out/*.apk \
+              --target "${GITHUB_SHA}" \
+              --title "Fated Dao ${APP_VERSION_NAME}" \
+              --notes "Android app built from main (${GITHUB_SHA::7}). On the phone: download the .apk below, open it, and allow installing from this source if asked. It installs over the previous version and keeps your saves." \
+              --latest
+          else
+            gh release create "test-${APP_VERSION_NAME}" out/*.apk \
+              --target "${GITHUB_SHA}" \
+              --title "TEST BUILD ${APP_VERSION_NAME} (${GITHUB_REF_NAME})" \
+              --notes "Test build from branch ${GITHUB_REF_NAME} (${GITHUB_SHA::7}), not from main: it may lack work that is on main. For trying a change only; the real version is the latest release." \
+              --prerelease --latest=false
+          fi

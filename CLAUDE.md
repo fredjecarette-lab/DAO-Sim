@@ -1,0 +1,51 @@
+# Sovereign of the Fated Dao: notes for Claude
+
+A xianxia idle game: React 19 + TypeScript + Vite + Tailwind v4, shipped as an Android app with Capacitor.
+The owner plays the APK on their phone; Gemini paints the art and writes some content.
+
+## Checks (run all before a commit that touches code or data)
+- `npx tsc --noEmit`
+- `npm test` (engine tests, scripts/test-engine.ts)
+- `npx tsx scripts/text-lint.ts`: house style (below)
+- `npx vite build`
+- Dev server: `npx tsx server.ts` (port 3000). Playwright and Chromium are preinstalled.
+
+## Releases (read before merging or building)
+- **Only `main` makes a real release.** Every push to `main` builds the APK and publishes it as the latest
+  GitHub Release (`app-1.0.<run>`). A hand-run build on another branch becomes a pre-release marked
+  TEST BUILD and never "latest".
+- **Before releasing, make sure all finished work is on main.** In November 2026 a branch with 22 commits
+  was released by hand and never merged, so the next releases from main looked like a big regression.
+  Check for branches with unmerged commits (`git branch -r --no-merged origin/main`) and merge the ones the
+  owner wants, by pull request.
+- After a merge, confirm the release: its `target_commitish` must be the merge commit, and its APK size
+  should be in line with the last one (about 130 MB with full-quality art; a much smaller APK means the
+  art is missing).
+- Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
+
+## Art
+- Gemini doesn't read the repo. It works from zips we send (brief + reference files) and sends zips back.
+  There is **no repo size budget**: keep pictures at full quality.
+- Drop-in art: `src/art/gemini/<category>/<id>.webp`, looked up with `artFor(category, id)`
+  (src/data/artRegistry.ts); no code needed to wire it.
+- **A zip from Gemini:** `npm run art-intake -- <zip>` (add `--dry` to check first). It places each picture,
+  flags names the game doesn't know (with the closest real id), and writes a review sheet to
+  `art-review/<zip>.html/.png` for the owner. `npm run art-coverage` lists what's still missing
+  (`-- --missing` for the ids). A test fails if any picture's id no longer exists in the data.
+- Other pictures (portraits, illustrations) live in `src/assets/images`; `npm run optimize-images` converts
+  JPG/PNG to WebP at quality 90 without shrinking.
+- Briefs for Gemini: `docs/GEMINI_BRIEF*.md`, `docs/gemini-content/` (e.g. WARDROBE_BRIEF.md).
+
+## Writing (text-lint enforces most of it)
+- British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.
+- Use `{name}`, `{surname}`, `{fullName}` for the player, never a hard-coded name in companion text.
+- The player is Mo Xuanye; story canon is in `docs/STORY_BIBLE.md`.
+- In-world wording in the UI: no game lingo like "Your turn", "Scene complete", "Req Trust 40".
+- Women companions have Affection, men Brotherhood; check `companion.gender` in shared UI text.
+
+## Where things are
+- State: `GameState` in `src/types/game.ts`; app shell and actions: `src/App.tsx`.
+- Systems: `src/game/` (bounties, bond ladder, inner circle, expeditions, …); content in `src/data/`.
+- The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
+  a system changes.
+- Ideas for later: `docs/BACKLOG.md`.

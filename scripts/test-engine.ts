@@ -4,6 +4,7 @@
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import assert from "node:assert/strict";
+import { buildCatalogue, existingArt } from "./art-catalogue";
 import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
@@ -738,6 +739,17 @@ test("expeditions: pay, send a squad, come home with loot and a tale", () => {
   assert.ok(Object.values(home.expeditions!.report!.loot).some((n) => (n ?? 0) > 0), "and materials");
   assert.equal(home.expeditions!.active, null);
   assert.equal(startExpedition({ ...st, realmIndex: 0 }, EXPEDITIONS[5].id, 1, t0), null, "higher realms stay closed");
+});
+
+test("every drop-in picture fills a slot the game looks up", () => {
+  // A picture whose id was renamed in the data never shows; npm run art-intake checks new zips the same way.
+  const cat = buildCatalogue();
+  const orphans: string[] = [];
+  for (const [c, ids] of existingArt()) {
+    const known = new Set(cat[c] ?? []);
+    for (const id of ids) if (!known.has(id)) orphans.push(`${c}/${id}`);
+  }
+  assert.deepEqual(orphans, [], "pictures in src/art/gemini with no matching id");
 });
 
 // ----------------------------------------------------------------------------- report

@@ -1,0 +1,111 @@
+// Every drop-in picture slot the game knows: category → the ids that the code looks up with
+// artFor(category, id) (src/data/artRegistry.ts). Used by scripts/art-intake.ts to check a
+// Gemini zip (misnamed or unknown files) and to report what is still missing.
+//
+//   npx tsx scripts/art-catalogue.ts            prints coverage per category
+//   npx tsx scripts/art-catalogue.ts --missing  also lists the missing ids
+
+import fs from "node:fs";
+import path from "node:path";
+import { createFullCompanionRoster } from "../src/data/companionsRoster";
+import { getCompanionMilestones } from "../src/data/guidedDialogue";
+import { JOINT_SCENES } from "../src/data/companions/jointScenes";
+import { ZONES } from "../src/data/martial/zones";
+import { RESOURCES, FORGE_RECIPES, SCROLL_RECIPES } from "../src/data/craftingData";
+import { SKILL_DEFS } from "../src/data/skills/skillDefs";
+import { CROP_DEFS } from "../src/data/skills/farming";
+import { SPIRIT_PETS } from "../src/data/skills/milestones";
+import { DISHES } from "../src/data/skills/recipes";
+import { TOOLS } from "../src/data/skills/tools";
+import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
+import { PILLS, TECHNIQUES } from "../src/data/gameData";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+export const ART_DIR = path.join(ROOT, "src/art/gemini");
+
+const MINIGAMES = [
+  "cultivate", "craft", "garden", "build", "tribulation", "mine", "chop", "forage",
+  "fish", "hunt", "breath", "comprehend", "tribFire", "tribWind",
+];
+const WEAPON_TYPES = ["sword", "saber", "halberd", "glaive", "fan", "brush", "flyingsword"];
+const SECT_STYLES = ["sect"]; // sect_<style> variants are optional extras
+
+/** The Sovereign's Wardrobe (docs/gemini-content/WARDROBE_BRIEF.md): hero_<outfit>_<stance>. */
+export const WARDROBE_OUTFITS = [
+  "jade", "marshal", "snow", "obsidian", "monarch",
+  "farmer", "angler", "alchemist", "forgemaster", "pathfinder", "warden", "host", "homesilk",
+  "vow", "brother", "goldencore", "nascent", "tribulation", "saintmask", "reborn",
+];
+export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
+
+const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
+
+export function buildCatalogue(): Record<string, string[]> {
+  const roster = createFullCompanionRoster();
+  return {
+    walk: ["sky", "far", "mid", "near", "fore"],
+    maps: ["world", ...SECT_STYLES],
+    minigames: MINIGAMES,
+    "minigames/garden": ["weed", "dry", "ripe", "done"],
+    creatures: uniq(ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => m.id))),
+    zones: uniq(ZONES.map((z) => z.id)),
+    milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
+    joint: uniq(JOINT_SCENES.map((j) => j.id)),
+    "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),
+    "gear/type": WEAPON_TYPES,
+    "gear/recipe": uniq(FORGE_RECIPES.map((r) => r.id)),
+    "items/resource": Object.keys(RESOURCES),
+    "items/crop": Object.keys(CROP_DEFS),
+    "items/seed": Object.keys(CROP_DEFS),
+    "items/pet": SPIRIT_PETS.map((p) => p.id),
+    "items/dish": DISHES.map((d) => d.id),
+    "items/tool": TOOLS.map((t) => t.id),
+    "items/pill": PILLS.map((p) => p.key),
+    "items/scroll": SCROLL_RECIPES.map((r) => r.key),
+    skills: Object.keys(SKILL_DEFS),
+    spots: MEDITATION_SPOTS.map((s) => s.id),
+    blessings: BLESSINGS.map((b) => b.id),
+    techniques: TECHNIQUES.map((t) => t.id),
+    hero: WARDROBE_OUTFITS.flatMap((o) => WARDROBE_STANCES.map((s) => `hero_${o}_${s}`)),
+  };
+}
+
+/** Ids that already have a picture, per category. */
+export function existingArt(): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  const walk = (dir: string) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(svg|webp|png|jpe?g)$/i.test(e.name)) {
+        const rel = path.relative(ART_DIR, p).replace(/\\/g, "/");
+        const cat = path.posix.dirname(rel);
+        const id = path.posix.basename(rel).replace(/\.[^.]+$/, "");
+        if (!out.has(cat)) out.set(cat, new Set());
+        out.get(cat)!.add(id);
+      }
+    }
+  };
+  walk(ART_DIR);
+  return out;
+}
+
+if (process.argv[1] && /art-catalogue\.ts$/.test(process.argv[1])) {
+  const cat = buildCatalogue();
+  const have = existingArt();
+  const showMissing = process.argv.includes("--missing");
+  let total = 0;
+  let done = 0;
+  for (const [c, ids] of Object.entries(cat)) {
+    const got = ids.filter((id) => have.get(c)?.has(id)).length;
+    total += ids.length;
+    done += got;
+    console.log(`${c.padEnd(18)} ${String(got).padStart(4)} / ${ids.length}`);
+    if (showMissing && got < ids.length) {
+      const miss = ids.filter((id) => !have.get(c)?.has(id));
+      console.log("   missing: " + miss.join(", "));
+    }
+  }
+  console.log(`${"all".padEnd(18)} ${String(done).padStart(4)} / ${total}`);
+}

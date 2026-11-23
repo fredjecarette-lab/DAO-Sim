@@ -34,7 +34,7 @@ const VARIANT: Record<ButtonVariant, string> = {
   gold: "bg-[linear-gradient(#c79a43,#a27526)] text-[#fffcf6] shadow-[0_2px_0_#7a5718,inset_0_0_0_1px_rgba(255,255,255,0.18)] hover:brightness-105",
   jade: "bg-[linear-gradient(#3a8d6f,#2a6f56)] text-white shadow-[0_2px_0_#1f5341,inset_0_0_0_1px_rgba(255,255,255,0.15)] hover:brightness-105",
   // Parchment tablet with gold corner fittings (.btn-ghost in index.css), in both themes.
-  ghost: "btn-ghost text-ink hover:brightness-[1.02]",
+  ghost: "btn-ghost text-[color:var(--ink-button)] hover:brightness-[1.02]",
   quiet: "bg-transparent text-vermilion hover:underline underline-offset-2",
 };
 
@@ -76,7 +76,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={cx(
-        "pressable relative isolate inline-flex items-center justify-center gap-2 font-bold leading-tight disabled:cursor-not-allowed disabled:opacity-45",
+        "pressable relative isolate inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] leading-tight disabled:cursor-not-allowed disabled:opacity-45",
         VARIANT[variant],
         lacquer && "btn-lacquer",
         SIZE[size],

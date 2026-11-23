@@ -1107,15 +1107,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
                           {dynamicBeat.conclusionSummary}
                         </p>
+                        {/* Free talk lives in the Story choices | Free talk switch just above. */}
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={onOpenFreeTalk}
-                            icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
-                          >
-                            Talk freely
-                          </Button>
                           {onGiftItem && !giftLimitReached && (
                             <Button
                               variant="gold"

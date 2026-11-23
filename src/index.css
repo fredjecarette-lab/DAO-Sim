@@ -23,10 +23,11 @@
 :root {
   /* Light parchment by default: never let Android/WebView auto-darken the art (system dark mode). */
   color-scheme: light only;
-  --paper: #f2f0ea;
-  --paper-2: #f8f7f3;
-  --paper-3: #e3e0d7;
-  --paper-4: #fcfbf8;
+  /* Warm rice paper, in tune with the cream of the paintings. */
+  --paper: #f1ece1;
+  --paper-2: #f8f4ea;
+  --paper-3: #e4dccb;
+  --paper-4: #fcf8ef;
   --ink: #15151a;
   --ink-2: #43434b;
   --ink-3: #7b7a82;
@@ -156,7 +157,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 .ui-panel {
   position: relative;
   /* Rice paper with visible fibre and a faint grey wash toward the bottom. */
-  background: var(--paper-noise), linear-gradient(var(--paper-2), #eeece5);
+  background: var(--grain) 0 0 / 320px 320px, var(--paper-noise), linear-gradient(var(--paper-2), #efe8d9);
   border-radius: 8px;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.7) inset,
@@ -1351,8 +1352,161 @@ img[data-dao-img="in"] {
   }
 }
 
-/* Ghost buttons in the dark theme: a faint top light (the light theme's white highlight reads as a
-   bright line on dark paper) and a deeper lower edge. */
+/* =========================================================================
+ * Parchment & lacquer (Nov 2026 pass: "buttons lost the paper texture, parchment, mythical Dao
+ * vibes"). Warm rice-paper grain on every light surface, parchment tablets with gold corner
+ * fittings for secondary buttons, an inlaid gold thread on lacquer buttons, and gold corner
+ * ornaments on panels, so the UI sits in the same world as the paintings.
+ * All static images (no animation), cheap on phones.
+ * ========================================================================= */
+:root {
+  /* Warm mottled parchment with fibres (tiles seamlessly, 320px). */
+  --grain: url("./art/parchment-grain.webp");
+  --parch-top: #fcf7ea;
+  --parch-bot: #efe4ca;
+  --parch-edge: rgba(122, 90, 38, 0.38);
+  --parch-press: rgba(96, 70, 30, 0.22);
+  --corners:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(180 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px bottom 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(270 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px bottom 3px / 12px 12px no-repeat;
+  --corners-lacquer:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23f3d79a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23f3d79a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(180 7 7)' fill='none' stroke='%23f3d79a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px bottom 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(270 7 7)' fill='none' stroke='%23f3d79a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px bottom 3px / 12px 12px no-repeat;
+  --corners-panel:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23b08f45' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 1px top 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23b08f45' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 1px top 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(180 7 7)' fill='none' stroke='%23b08f45' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 1px bottom 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(270 7 7)' fill='none' stroke='%23b08f45' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 1px bottom 1px / 15px 15px no-repeat;
+}
+:root[data-theme="dark"] {
+  --parch-top: #2c2d33;
+  --parch-bot: #232429;
+  --parch-edge: rgba(208, 171, 92, 0.34);
+  --parch-press: rgba(0, 0, 0, 0.4);
+  --corners:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px top 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(180 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px bottom 3px / 12px 12px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(270 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px bottom 3px / 12px 12px no-repeat;
+  --corners-panel:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 1px top 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 1px top 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(180 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 1px bottom 1px / 15px 15px no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(270 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 1px bottom 1px / 15px 15px no-repeat;
+}
+
+/* Light surfaces (wells, rows, tiles, chips) get the paper's grain. :where() keeps this weaker than
+   any gradient a component sets itself. */
+@layer utilities {
+  :where(.bg-paper-4, .bg-paper-2, .bg-paper-3, .bg-white, [class*="bg-paper-4/"], [class*="bg-paper-2/"]) {
+    background-image: var(--grain);
+    background-size: 320px 320px;
+  }
+  /* Opaque light wells also get a faint sepia edge, like a sheet laid on the page. */
+  :where(.bg-paper-4, .bg-white) {
+    box-shadow: inset 0 0 0 1px rgba(122, 90, 38, 0.13);
+  }
+  :root[data-theme="dark"] :where(.bg-paper-4, .bg-white) {
+    box-shadow: inset 0 0 0 1px rgba(236, 230, 216, 0.06);
+  }
+}
+
+/* Secondary buttons: a parchment tablet with gold corner fittings and a pressed lower edge. */
+.btn-ghost {
+  border: 1px solid var(--parch-edge);
+  background:
+    var(--corners),
+    var(--grain) 0 0 / 320px 320px,
+    linear-gradient(var(--parch-top), var(--parch-bot));
+  box-shadow:
+    0 2px 0 var(--parch-press),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -8px 12px -10px rgba(122, 90, 38, 0.45);
+}
+.btn-ghost:not(:disabled):hover {
+  border-color: rgba(122, 90, 38, 0.55);
+}
 :root[data-theme="dark"] .btn-ghost {
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  box-shadow: 0 2px 0 var(--parch-press), inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -8px 12px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Lacquer buttons (vermilion, gold, jade): grain in the lacquer, an inlaid gold thread and gold
+   corner fittings; the label reads as carved. */
+.btn-lacquer {
+  text-shadow: 0 1px 0 rgba(40, 12, 6, 0.35);
+}
+.btn-lacquer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--corners-lacquer), var(--grain) 0 0 / 320px 320px;
+  outline: 1px solid rgba(255, 226, 160, 0.4);
+  outline-offset: -4px;
+}
+
+/* Panels: gold corner ornaments on the inner thread. */
+.ui-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--corners-panel);
+}
+
+/* Windows (Sheet): a parchment leaf with a gold inner thread and corner ornaments along the top,
+   and a gold divider with a diamond under the title (was a grey hairline). */
+.ui-sheet {
+  background:
+    var(--grain) 0 0 / 320px 320px,
+    var(--paper-noise),
+    linear-gradient(var(--paper-2), var(--paper));
+}
+.ui-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--corners-panel);
+  background-size: 15px 15px;
+  background-position: left 3px top 3px, right 3px top 3px, right 3px bottom 3px, left 3px bottom 3px;
+}
+.ui-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid var(--thread);
+  border-radius: 12px 12px 6px 6px;
+}
+.ui-sheet-head::after,
+.ui-sheet-foot::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7'><rect x='1.5' y='1.5' width='4' height='4' transform='rotate(45 3.5 3.5)' fill='%23b8954a'/></svg>") center / 7px 7px no-repeat,
+    linear-gradient(90deg, rgba(184, 149, 74, 0), rgba(184, 149, 74, 0.65) 38%, rgba(184, 149, 74, 0) 47%, rgba(184, 149, 74, 0) 53%, rgba(184, 149, 74, 0.65) 62%, rgba(184, 149, 74, 0)) center / 100% 1px no-repeat;
+}
+.ui-sheet-head::after {
+  bottom: -3px;
+}
+.ui-sheet-foot {
+  position: relative;
+}
+.ui-sheet-foot::before {
+  top: -3px;
 }

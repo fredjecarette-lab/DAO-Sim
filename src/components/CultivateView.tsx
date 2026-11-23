@@ -24,7 +24,7 @@ import { absorbInfo, inSeclusion } from "../game/cultivationEngine";
 import type { DeepCultivationActions } from "../hooks/useDeepCultivationActions";
 import { aiReady } from "../ai/transport";
 
-const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
+export const ABODE_IMAGE = "/src/assets/images/abode_meditation_cave_1794843100710.webp";
 
 // The Dao Path (story, rumors, bond arcs) and daily mandates now live in the Dao Journal.
 export type CultivateSubView = "abode" | "path" | "meridians" | "walk";

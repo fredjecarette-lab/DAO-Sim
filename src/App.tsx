@@ -19,7 +19,10 @@ import { GATHERING_NODES, RESOURCES, SECRET_GROVES } from "./data/craftingData";
 import { CITIES, REALM_OUTPOSTS, SECT_HOME_TRAVEL_SEC, getLocationDisplayName } from "./data/worldData";
 import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueTone, GameState, GatheringOccasion, JumpTarget, MilestoneSceneDef, PillKey, ResourceKey, ScrollKey, StoryDispatchEvent, TabId } from "./types/game";
 import { sound } from "./utils/sound";
-import { CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
+import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
+import { StartupScreen } from "./components/StartupScreen";
+import { ITEM_ART } from "./data/itemIllustrations";
+import { getDynamicCompanionOverviewArt } from "./data/companionIllustrations";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
 import { ExpeditionsView, ExpSubView } from "./components/ExpeditionsView";
 import { CompanionsView, CompSubTab, RosterFilter, type CompanionPageTab } from "./components/CompanionsView";
@@ -104,8 +107,8 @@ import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { aiFetch, aiReady } from "./ai/transport";
-import { preloadImages } from "./game/imagePreload";
-import { artFor } from "./data/artRegistry";
+import { preloadImages, preloadNow } from "./game/imagePreload";
+import { artFor, artUrls } from "./data/artRegistry";
 
 
 /**
@@ -175,6 +178,78 @@ export default function App() {
   useEffect(() => {
     seedSeenArt(game.seenArt ?? []);
     onArtSeen((keys) => setGame((prev) => ({ ...prev, seenArt: [...new Set([...(prev.seenArt ?? []), ...keys])] })));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Start-up screen: prepare every picture the main screens need before the game shows, so nothing
+  // pops in while playing (maps, halls, portraits kept decoded; every small icon loaded). At least a
+  // moment on screen so it doesn't flash, at most ~15 s on a slow phone, then it fades out.
+  const [boot, setBoot] = useState<{ phase: "loading" | "leaving" | "done"; done: number; total: number }>({
+    phase: "loading",
+    done: 0,
+    total: 1,
+  });
+  const bootWork = useRef<Promise<unknown> | null>(null);
+  const bootStarted = useRef(0);
+  useEffect(() => {
+    const g = latestGame.current;
+    if (!bootStarted.current) bootStarted.current = performance.now();
+    const started = bootStarted.current;
+    const critical = [
+      artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
+      artFor("maps", "world"),
+      ABODE_IMAGE,
+      ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
+      getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", g.protagonist?.poseId),
+      ...worldScreenArt(),
+      // Your companions as the roster shows them (their current mood) and their portraits: Inner Circle
+      // first, at most 16 pictures (a portrait is ~4 MB decoded; a full roster would be too much for a
+      // phone's memory). Anyone beyond fades in softly as before.
+      ...[...new Set(
+        [...g.companions.filter((c) => c.recruited)]
+          .sort((a, b) => Number((g.innerCircle ?? []).includes(b.id)) - Number((g.innerCircle ?? []).includes(a.id)))
+          .flatMap((c) => [getDynamicCompanionOverviewArt(c, g.chatHistory?.[c.id] ?? []).portraitUrl, c.portraitUrl])
+      )].slice(0, 16),
+    ];
+    const small = [
+      ...artUrls(["items", "gear", "creatures", "zones", "techniques", "spots", "blessings", "skills"]),
+      ...Object.values(ITEM_ART),
+    ];
+    const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
+    const report = () =>
+      setBoot((b) =>
+        b.phase === "loading"
+          ? {
+              ...b,
+              done: parts.fonts[0] + parts.critical[0] + parts.small[0],
+              total: Math.max(1, parts.fonts[1] + parts.critical[1] + parts.small[1]),
+            }
+          : b
+      );
+    // Started once (React's strict mode runs this effect twice in development).
+    const work = (bootWork.current ??= Promise.all([
+      (document.fonts?.ready ?? Promise.resolve()).then(() => {
+        parts.fonts = [1, 1];
+        report();
+      }),
+      preloadNow(critical, (d, t) => ((parts.critical = [d, t]), report()), { pin: true }),
+      preloadNow(small, (d, t) => ((parts.small = [d, t]), report()), { concurrency: 12 }),
+    ]));
+    let cancelled = false;
+    const timers: number[] = [];
+    void Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))]).then(() => {
+      if (cancelled) return;
+      const wait = Math.max(0, 900 - (performance.now() - started));
+      timers.push(
+        window.setTimeout(() => {
+          setBoot((b) => ({ ...b, phase: "leaving", done: b.total }));
+          timers.push(window.setTimeout(() => setBoot((b) => ({ ...b, phase: "done" })), 720));
+        }, wait)
+      );
+    });
+    return () => {
+      cancelled = true;
+      timers.forEach((t) => window.clearTimeout(t));
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Warm up the pictures most windows open with (your companions' portraits, the maps), one at a
@@ -4111,6 +4186,7 @@ export default function App() {
         }}
       />
       <RewardFlyOverlay />
+      {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
       {game.tutorial?.status !== "active" && (
         <LevelUpToast game={game} onOpen={(skill) => openSkillInPlace(skill)} />
       )}

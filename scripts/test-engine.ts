@@ -6,6 +6,7 @@
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
 import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from "../src/ai/models";
+import { addGroupTalk, buildGroupTalkPrompt, groupKey, parseGroupReply } from "../src/ai/groupTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
@@ -816,6 +817,42 @@ test("free talk pictures follow her mood, within what the story has unlocked", (
   assert.notEqual(calm, heated, "and the picture changes with her mood");
   const bro = base.companions.find((x) => x.gender === "male")!;
   assert.equal(clampMood(bro, st, "intimate"), "charm", "sworn brothers stay brothers");
+});
+
+test("group free talk: everyone's story, how they get along, and no changes to the game", () => {
+  const base = fresh();
+  const lin = { ...base.companions.find((x) => x.id === "linyue")!, recruited: true, affection: 20, trust: 10 };
+  const other = base.companions.find((x) => x.gender === "female" && x.id !== "linyue")!;
+  const wan = { ...other, recruited: true, likes: ["linyue"], dislikes: [] as string[] };
+  const st: GameState = {
+    ...base,
+    companions: base.companions.map((x) => (x.id === lin.id ? lin : x.id === wan.id ? wan : x)),
+    giftsTried: { linyue: ["lotus"] },
+  };
+  assert.equal(groupKey([wan.id, lin.id]), groupKey([lin.id, wan.id]), "one thread per set of people");
+  const p = buildGroupTalkPrompt([lin, wan], st, [], "Tea, both of you?", { alignmentLabel: "Immortal" });
+  assert.ok(p.systemInstruction.includes(`speakerId "${lin.id}"`) && p.systemInstruction.includes(`speakerId "${wan.id}"`), "both voices");
+  assert.ok(p.systemInstruction.includes(COMPANION_GIFT_CATALOG.find((g) => g.key === "lotus")!.name), "each one's memories with him");
+  assert.ok(p.systemInstruction.includes(`${wan.name} is fond of ${lin.name}`), "and how they feel about each other");
+  const reply = parseGroupReply(
+    JSON.stringify({
+      lines: [
+        { speakerId: lin.id, text: "Gladly.", mood: "sultry" },
+        { speakerId: "stranger", text: "Who let me in?" },
+        { speakerId: wan.name, text: "Only if I pour.", mood: "charm" },
+      ],
+      suggestions: ["Pour, then."],
+    }),
+    [lin, wan],
+    st
+  );
+  assert.deepEqual(reply.lines.map((l) => l.speakerId), [lin.id, wan.id], "only the people present speak (a name works too)");
+  assert.equal(reply.lines[0].mood, "charm", "moods stay within what each bond allows");
+  assert.throws(() => parseGroupReply(JSON.stringify({ lines: [] }), [lin, wan], st), /say nothing/);
+  const after = addGroupTalk(st, groupKey([lin.id, wan.id]), [{ id: "u", role: "user", text: "Tea?", at: 1 }]);
+  assert.equal(after.groupTalk?.[groupKey([lin.id, wan.id])]?.length, 1);
+  assert.deepEqual(after.companions, st.companions, "no bond or stat changes");
+  assert.deepEqual(after.freeTalk ?? {}, st.freeTalk ?? {}, "one-on-one threads untouched");
 });
 
 test("free talk memory folds older talk into her notes", () => {

@@ -33,6 +33,8 @@ export interface FreeTalkMessage {
   thought?: string;
   /** The mood of her reply (companion lines only): picks the illustration, like the story chat. */
   mood?: DialogueTone;
+  /** Who said it, in a group talk (companion lines only; one-on-one talks leave it out). */
+  speakerId?: string;
   at: number;
 }
 
@@ -65,7 +67,7 @@ export const freeTalkModel = () => currentModel();
 /** Free talk works with a key on this device, or on the web dev server (its own key). */
 export const freeTalkAvailable = () => Boolean(freeTalkKey()) || AI_AVAILABLE;
 
-const plain = (s: string) => s.replace(/\s+/g, " ").trim();
+export const plain = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type RomanceLevel = "brother" | "guarded" | "flirt" | "kiss" | "night";
 
@@ -89,7 +91,7 @@ export function allowedMoods(c: Companion, state: GameState): DialogueTone[] {
   return level === "night" ? [...base, "intimate", "sultry"] : level === "kiss" ? [...base, "intimate"] : base;
 }
 
-const MOOD_HINT: Record<DialogueTone, string> = {
+export const MOOD_HINT: Record<DialogueTone, string> = {
   noble: "noble (earnest, dutiful, sincere)",
   charm: "charm (warm, playful, teasing, tender)",
   villain: "villain (sharp, scheming, cold, defiant)",
@@ -97,7 +99,7 @@ const MOOD_HINT: Record<DialogueTone, string> = {
   sultry: "sultry (heated, seductive, candlelit)",
 };
 
-function romanceBoundary(c: Companion, state: GameState): string {
+export function romanceBoundary(c: Companion, state: GameState): string {
   const level = romanceLevel(c, state);
   if (level === "brother")
     return "You are his sworn brother (or ally): banter, loyalty, rivalry, scheming. Never romantic interest in him or in any of the women.";
@@ -113,7 +115,7 @@ function romanceBoundary(c: Companion, state: GameState): string {
   return "You are deeply devoted. Kisses and intimacy are welcome; anything past a kiss fades to black (never explicit).";
 }
 
-function describeCompanion(c: Companion): string {
+export function describeCompanion(c: Companion): string {
   const guide = PERSONA_GUIDES[c.id];
   const details = [
     c.bio ? `Who you are: ${c.bio}` : "",
@@ -345,6 +347,20 @@ function explain(err: unknown): FreeTalkError {
 
 /** Ask Gemini for her reply. Throws FreeTalkError with a readable message. */
 export async function requestFreeTalk(prompt: { systemInstruction: string; contents: string }): Promise<FreeTalkReply> {
+  const raw = await requestJson(prompt, SCHEMA);
+  try {
+    return parseReply(raw);
+  } catch (err) {
+    throw explain(err);
+  }
+}
+
+/**
+ * One Gemini call that answers as JSON (the given schema), returning the raw text. With the
+ * player's key it goes straight to Gemini; on the web dev server it falls back to its own key.
+ * Throws FreeTalkError with a readable message.
+ */
+export async function requestJson(prompt: { systemInstruction: string; contents: string }, schema: unknown): Promise<string> {
   const key = freeTalkKey();
   try {
     if (key) {
@@ -357,7 +373,7 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
             systemInstruction: prompt.systemInstruction,
             temperature: 0.95,
             responseMimeType: "application/json",
-            responseSchema: SCHEMA,
+            responseSchema: schema,
             // A romance story: only clearly harmful content is blocked (the prompt keeps it tasteful).
             safetySettings: [
               "HARM_CATEGORY_HARASSMENT",
@@ -370,17 +386,17 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
       );
       const text = response.text ?? "";
       if (!text && response.promptFeedback?.blockReason) throw new Error(`blocked: ${response.promptFeedback.blockReason}`);
-      return parseReply(text);
+      return text;
     }
-    if (!AI_AVAILABLE) throw new FreeTalkError("nokey", "Add your Gemini API key in Settings › Free talk to talk freely.");
+    if (!AI_AVAILABLE) throw new FreeTalkError("nokey", "Add your Gemini API key in Settings › Free talk & Gemini to talk freely.");
     const res = await fetch("/api/companion/freetalk", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(prompt),
+      body: JSON.stringify({ ...prompt, schema }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : `HTTP ${res.status}`);
-    return parseReply(typeof data.text === "string" ? data.text : "");
+    return typeof data.text === "string" ? data.text : "";
   } catch (err) {
     throw explain(err);
   }

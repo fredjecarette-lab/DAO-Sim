@@ -1092,16 +1092,27 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 {chatMode === "scripted" ? (
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-paper-3 px-2.5 py-1 text-[11px] font-bold tabular-nums text-ink-2">
-                        {dynamicBeat.episodeConcluded
-                          ? "Scene complete"
-                          : `Part ${dynamicBeat.beatNumber}/${dynamicBeat.totalBeats}`}
-                      </span>
+                      {/* How far the moment has gone, as quiet ink dots (no "Part 2/3"). */}
+                      {dynamicBeat.episodeConcluded ? (
+                        <span className="px-1 text-[11.5px] italic text-ink-3">The moment settles</span>
+                      ) : (
+                        <span
+                          className="inline-flex items-center gap-1 px-1"
+                          aria-label={`${dynamicBeat.beatNumber} of ${dynamicBeat.totalBeats}`}
+                        >
+                          {Array.from({ length: dynamicBeat.totalBeats }, (_, i) => (
+                            <span
+                              key={i}
+                              className={`h-1.5 w-1.5 rounded-full ${i < dynamicBeat.beatNumber ? "bg-vermilion/80" : "bg-ink/20"}`}
+                            />
+                          ))}
+                        </span>
+                      )}
                       {AI_AVAILABLE && <button
                         type="button"
                         onClick={onToggleAiFreshProse}
                         aria-pressed={gameState.aiFreshProse}
-                        title="Let the AI re-word scripted replies"
+                        title="Let each telling be worded a little differently"
                         className="pressable inline-flex min-h-[36px] items-center"
                       >
                         <span
@@ -1112,7 +1123,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                           }`}
                         >
                           <Sparkles className="h-3 w-3" />
-                          AI prose {gameState.aiFreshProse ? "on" : "off"}
+                          Varied wording {gameState.aiFreshProse ? "on" : "off"}
                         </span>
                       </button>}
                     </div>
@@ -1124,7 +1135,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                     {dynamicBeat.episodeConcluded ? (
                       <div className="rounded-lg bg-paper-4 p-3">
                         <div className="font-heading text-[14.5px] font-bold text-ink">
-                          Today&apos;s Story Scene Concluded
+                          The moment draws to a close
                         </div>
                         <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
                           {dynamicBeat.conclusionSummary}
@@ -1180,13 +1191,13 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                                   </span>
                                   {opt.isFadeToBlack && (
                                     <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#fbfaf6]">
-                                      Bedchamber Tryst
+                                      A night together
                                     </span>
                                   )}
                                   {/* An option that exists because of an earlier choice says so (Session 6). */}
                                   {check.met && opt.req?.flag && isChoiceFlag(opt.req.flag) && (
                                     <span className="rounded border border-gold/50 bg-gold/15 px-1.5 py-px text-[10px] font-semibold text-[#7c5410]">
-                                      Remembers your choice
+                                      Remembers what you did
                                     </span>
                                   )}
                                 </>
@@ -1425,11 +1436,7 @@ const Bubble: React.FC<BubbleProps> = ({
             )}
             {isProactive ? <span className="font-body font-semibold text-ink-3"> · sought you out</span> : null}
           </span>
-          {clickable && (
-            <span className="shrink-0 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-bold text-[#7c5410]">
-              {isResponseOpen ? "Choices open" : episodeConcluded ? "Scene complete" : "Your turn"}
-            </span>
-          )}
+
         </div>
         {tone === "fade" && (
           <div className="mb-1 flex items-center gap-1.5 text-[11.5px] font-semibold text-vermilion">
@@ -1451,10 +1458,10 @@ const Bubble: React.FC<BubbleProps> = ({
               <MessageSquare className="h-3.5 w-3.5 shrink-0 text-gold-2" />
               <span className="truncate">
                 {isResponseOpen
-                  ? "Hide choices"
+                  ? "Hold your words"
                   : episodeConcluded
-                  ? "Scene complete · AI chat, gifts & quests"
-                  : `Choose your reply · ${choiceCount}`}
+                  ? "Linger a while: talk, a gift, a favour"
+                  : "Answer"}
               </span>
             </span>
             {isResponseOpen ? (

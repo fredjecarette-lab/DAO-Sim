@@ -53,8 +53,8 @@ const OCCASIONS: {
   },
   {
     id: "tryst",
-    label: "Silken Canopy Tryst (Fade to Black)",
-    desc: "Intimate kisses behind crimson curtains with high-affection ladies.",
+    label: "Behind the Silken Canopy",
+    desc: "Kisses behind crimson curtains with the ladies closest to you; the rest is left to the dark.",
     icon: Moon,
   },
 ];
@@ -342,7 +342,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
               )}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              {(gameState.gatheringAiProse ?? true) ? "AI prose on" : "Prebaked"}
+              {(gameState.gatheringAiProse ?? true) ? "Varied wording" : "Written wording"}
             </span>
           </button>}
           <button
@@ -433,8 +433,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
       {/* Guided prebaked pavilion choices */}
       <Panel>
         <ScrollHeader
-          title="Your move"
-          meta={AI_AVAILABLE && (gameState.gatheringAiProse ?? true) ? "AI varies reactions" : "Prebaked canon"}
+          title="Your words"
         />
         <div className="space-y-1.5">
           {guidedChoices.map((opt: DialogueOption, idx: number) => {
@@ -453,7 +452,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                     </span>
                     {opt.isFadeToBlack && (
                       <span className="rounded border border-[#c8b5e3] bg-[#492f75] px-1.5 py-px text-[10px] font-semibold text-[#fbfaf6]">
-                        Curtain Tryst
+                        A night together
                       </span>
                     )}
                   </>

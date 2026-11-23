@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget } from "./game/martialEngine";
 import { gatherNodeId } from "./data/skills/state";
-import { CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { getBuildingStageArt } from "./data/buildingIllustrations";
+import { worldScreenArt } from "./components/world/art";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, getCompanionBondQuest, pickEligibleDispatch, laterText } from "./data/storyQuests";
 import {
@@ -181,15 +183,30 @@ export default function App() {
     const t = window.setTimeout(() => {
       const g = latestGame.current;
       const mine = g.companions.filter((c) => c.recruited);
-      preloadImages([
-        artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
-        artFor("maps", "world"),
-        ...mine.map((c) => c.portraitUrl),
-        ...g.companions.filter((c) => !c.recruited).slice(0, 6).map((c) => c.portraitUrl),
-      ]);
-    }, 3000);
+      // The map screens first, kept decoded for good: the paintings, every hall's picture on the sect
+      // map at its current level, and your portrait that travels the world map (playtest: halls and
+      // icons popped in when the maps opened).
+      preloadImages(
+        [
+          artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
+          artFor("maps", "world"),
+          ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
+          getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", g.protagonist?.poseId),
+          ...worldScreenArt(),
+        ],
+        { pin: true }
+      );
+      preloadImages([...mine.map((c) => c.portraitUrl), ...g.companions.filter((c) => !c.recruited).slice(0, 6).map((c) => c.portraitUrl)]);
+    }, 1200);
     return () => window.clearTimeout(t);
   }, []);
+  // A hall that grows to its next look gets its new picture ready too.
+  useEffect(() => {
+    preloadImages(
+      BUILDINGS.map((b) => getBuildingStageArt(b.id, game.buildings[b.id] ?? 0)?.imageUrl),
+      { pin: true }
+    );
+  }, [game.buildings]);
   useEffect(() => {
     loadCompanionTalks()
       .then(() => {
@@ -361,7 +378,7 @@ export default function App() {
   } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
-  const [expSubView, setExpSubView] = useState<ExpSubView>("raids");
+  const [expSubView, setExpSubView] = useState<ExpSubView>("world");
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
@@ -849,6 +866,21 @@ export default function App() {
   const handleSelectTab = (tab: TabId) => {
     setJournalOpen(false);
     setMenuOpen(false);
+    // The bottom bar opens an area's main page (the sect map, the world map, the roster…), not the
+    // last page visited inside it (playtest, Nov 2026). The guided tour routes on its own.
+    if (game.tutorial?.status !== "active") {
+      if (tab === "cultivate") setCultivateSubView("abode");
+      if (tab === "sect") setSectSubView("city");
+      if (tab === "expeditions") setExpSubView("world");
+      if (tab === "companions") {
+        setCompSubTab("roster");
+        setCompanionPageId(null);
+      }
+      if (tab === "character") {
+        setCharacterSubView("hero");
+        setLifeSkillOpen(null);
+      }
+    }
     setCurrentTab(tab);
   };
 

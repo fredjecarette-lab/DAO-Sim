@@ -17,6 +17,11 @@ const CITY_BACKDROPS = [
   SCENE_BACKDROPS.dragon,
 ];
 
+/** Pictures the World screen shows right under the map (where you are, the city cards), for preloading. */
+export function worldScreenArt(): string[] {
+  return [SECT_ART, FRONTIER_ART, ...CITIES.map((c) => cityArt(c.id))];
+}
+
 export function cityArt(cityId: string): string {
   // A city's own painting (src/art/gemini/cities/<id>.webp) wins over the shared backdrops.
   const own = artFor("cities", cityId);

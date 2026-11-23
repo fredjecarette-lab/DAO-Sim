@@ -4,11 +4,13 @@ import {MotionConfig} from 'motion/react';
 import './data/nameVariables';
 import App from './App.tsx';
 import {installArtSeenCapture, setGalleryUniverse} from './game/artSeen';
+import {installPageScrollLock} from './utils/pageScrollLock';
 import {galleryUniverse} from './data/loreArchive';
 
 // The gallery records each picture the first time it is shown (src/game/artSeen.ts).
 setGalleryUniverse(galleryUniverse());
 installArtSeenCapture();
+installPageScrollLock();
 // Fonts ship with the game (no Google Fonts request), so it looks the same offline and in the Android app.
 import '@fontsource/spectral/400.css';
 import '@fontsource/spectral/500.css';

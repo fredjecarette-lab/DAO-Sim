@@ -74,10 +74,9 @@ export const Sheet: React.FC<SheetProps> = ({
             aria-modal="true"
             aria-labelledby={titleId}
             className={cx(
-              "relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
+              "ui-sheet relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
               className
             )}
-            style={{ backgroundImage: "var(--paper-noise)" }}
             // Solid from the first frame and slides up from below (a fading sheet over the page
             // reads as a flicker).
             // A whole transform string (not x/y), so the slide runs on the compositor and stays
@@ -89,7 +88,7 @@ export const Sheet: React.FC<SheetProps> = ({
             transition={{ duration: 0.26, ease: EASE_INK }}
           >
             <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
-            <div className="flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-5 pb-3.5 pt-3">
+            <div className="ui-sheet-head relative flex shrink-0 items-center gap-3 px-5 pb-3.5 pt-3">
               {leading}
               <div className="min-w-0 flex-1">
                 <h2 id={titleId} className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">
@@ -109,7 +108,7 @@ export const Sheet: React.FC<SheetProps> = ({
             <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
             {footer && (
               <div
-                className="shrink-0 border-t border-[color:var(--hairline)] px-5 pt-3"
+                className="ui-sheet-foot shrink-0 px-5 pt-3"
                 style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
               >
                 {footer}

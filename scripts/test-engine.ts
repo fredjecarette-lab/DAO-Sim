@@ -5,6 +5,7 @@
 
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
+import { isModelMissing, pickModel } from "../src/ai/models";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
@@ -870,6 +871,19 @@ async function aiHandlerBody() {
   assert.ok(enc.choices.every((ch) => ch.r <= 18), "rewards stay clamped");
   assert.ok(seen.every((r) => typeof r.contents === "string" && r.contents.length > 20), "every handler sends a real prompt");
 }
+
+test("Gemini model picker finds a fast, current model from the key's own list", () => {
+  const listed = [
+    "gemini-2.0-flash-lite", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash",
+    "gemini-3-flash-preview", "gemini-3.8-flash-tts", "gemini-4-hydrogen", "gemini-4-carbon-preview",
+  ];
+  assert.equal(pickModel(listed), "gemini-3.8-flash", "the newest stable Flash");
+  assert.equal(pickModel(["gemini-4-hydrogen", "gemini-3.5-flash-lite"]), "gemini-4-hydrogen", "a stable model when there's no Flash");
+  assert.equal(pickModel(["gemini-3-flash-preview"]), "gemini-3-flash-preview", "a preview as a last resort");
+  assert.equal(pickModel([]), null);
+  assert.ok(isModelMissing(new Error('{"error":{"code":404,"message":"models/gemini-2.5-flash is not found for API version v1beta"}}')));
+  assert.ok(!isModelMissing(new Error("API key not valid")));
+});
 
 test("every drop-in picture fills a slot the game looks up", () => {
   // A picture whose id was renamed in the data never shows; npm run art-intake checks new zips the same way.

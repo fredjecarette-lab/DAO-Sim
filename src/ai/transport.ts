@@ -6,7 +6,8 @@
 // aiFetch keeps fetch's shape so the call sites stay as they were.
 
 import { AI_AVAILABLE } from "../utils/platform";
-import { freeTalkKey, freeTalkModel } from "./freeTalk";
+import { freeTalkKey } from "./freeTalk";
+import { withModel } from "./models";
 
 /** True when the AI touches can run here: a key on this device, or the web dev server. */
 export const aiReady = (): boolean => Boolean(freeTalkKey()) || AI_AVAILABLE;
@@ -28,9 +29,12 @@ export async function aiFetch(path: Route, init: RequestInit & { body: string })
       "/api/encounter/generate": handlers.encounterGenerate,
     }[path];
     const genai = new GoogleGenAI({ apiKey: key });
-    // The player's chosen model replaces the server's.
+    // The player's model replaces the server's (found from the key's own model list if it's gone).
     const client = {
-      models: { generateContent: (req: { model?: string }) => genai.models.generateContent({ ...req, model: freeTalkModel() } as never) },
+      models: {
+        generateContent: (req: { model?: string }) =>
+          withModel(key, (model) => genai.models.generateContent({ ...req, model } as never)),
+      },
     };
     try {
       return json(await handler(JSON.parse(init.body), client), 200);

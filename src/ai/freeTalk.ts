@@ -346,26 +346,26 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
   const key = freeTalkKey();
   try {
     if (key) {
-      const { GoogleGenAI, HarmCategory, HarmBlockThreshold } = await import("@google/genai");
-      const ai = new GoogleGenAI({ apiKey: key });
       // The current model; if Google has retired it, the key's own model list picks a new one.
-      const response = await withModel(key, (model) => generateQuick(ai as never, {
-        model,
-        contents: prompt.contents,
-        config: {
-          systemInstruction: prompt.systemInstruction,
-          temperature: 0.95,
-          responseMimeType: "application/json",
-          responseSchema: SCHEMA as never,
-          // A romance story: only clearly harmful content is blocked (the prompt keeps it tasteful).
-          safetySettings: [
-            HarmCategory.HARM_CATEGORY_HARASSMENT,
-            HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-            HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
-            HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
-          ].map((category) => ({ category, threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH })),
-        },
-      }));
+      const response = await withModel(key, (model) =>
+        generateQuick(key, {
+          model,
+          contents: prompt.contents,
+          config: {
+            systemInstruction: prompt.systemInstruction,
+            temperature: 0.95,
+            responseMimeType: "application/json",
+            responseSchema: SCHEMA,
+            // A romance story: only clearly harmful content is blocked (the prompt keeps it tasteful).
+            safetySettings: [
+              "HARM_CATEGORY_HARASSMENT",
+              "HARM_CATEGORY_HATE_SPEECH",
+              "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+              "HARM_CATEGORY_DANGEROUS_CONTENT",
+            ].map((category) => ({ category, threshold: "BLOCK_ONLY_HIGH" })),
+          },
+        })
+      );
       const text = response.text ?? "";
       if (!text && response.promptFeedback?.blockReason) throw new Error(`blocked: ${response.promptFeedback.blockReason}`);
       return parseReply(text);

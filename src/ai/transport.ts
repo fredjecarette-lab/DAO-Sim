@@ -22,18 +22,17 @@ export async function aiFetch(path: Route, init: RequestInit & { body: string })
   const key = freeTalkKey();
   if (!key) return fetch(path, init);
   try {
-    const [handlers, { GoogleGenAI }] = await Promise.all([import("./handlers"), import("@google/genai")]);
+    const handlers = await import("./handlers");
     const handler = {
       "/api/companion/chat": handlers.companionChat,
       "/api/companion/gathering": handlers.companionGathering,
       "/api/encounter/generate": handlers.encounterGenerate,
     }[path];
-    const genai = new GoogleGenAI({ apiKey: key });
     // The player's model replaces the server's (found from the key's own model list if it's gone).
     const client = {
       models: {
-        generateContent: (req: { model?: string }) =>
-          withModel(key, (model) => generateQuick(genai as never, { ...(req as { contents: unknown; config?: Record<string, unknown> }), model })),
+        generateContent: (req: { contents: unknown; config?: Record<string, unknown> }) =>
+          withModel(key, (model) => generateQuick(key, { ...req, model })),
       },
     };
     try {

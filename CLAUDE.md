@@ -56,6 +56,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - Gemini model names change often (gemini-2.5-flash was retired Oct 2026): never hard-code one. `src/ai/models.ts`
   lists the key's models, picks a stable Flash (`pickModel`) and re-picks when one disappears (`withModel`).
   Keys may be the new `AQ.` format; never validate a key by its prefix.
+- In the app, Gemini is called over REST via `src/ai/geminiRest.ts` (Capacitor native HTTP on Android: the WebView's
+  fetch failed on answer calls with "Failed to fetch"). Don't call the @google/genai SDK from app code; it's for server.ts.
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

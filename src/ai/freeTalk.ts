@@ -334,6 +334,8 @@ function explain(err: unknown): FreeTalkError {
     return make("model", "No Gemini model this key can use was found. Clear the model field in Settings › Free talk & Gemini and tap Test.");
   if (/SAFETY|blocked|PROHIBITED/i.test(msg))
     return make("blocked", "Gemini declined to answer that one. Try putting it another way.");
+  if (/\b503\b|UNAVAILABLE|overloaded|high demand/i.test(msg))
+    return make("network", "Gemini's servers are very busy right now (Google's side, not the game). Try again in a minute.");
   if (/timeout|took too long|abort/i.test(msg))
     return make("network", "Gemini took too long to answer. Try again; the first reply of the day can be slow.");
   if (/fetch|network|Failed to|ECONN/i.test(msg))

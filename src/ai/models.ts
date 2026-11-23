@@ -21,8 +21,12 @@ export async function listTextModels(key: string): Promise<string[]> {
   return (data.models ?? [])
     .filter((m) => (m.supportedGenerationMethods ?? []).includes("generateContent"))
     .map((m) => String(m.name ?? "").replace(/^models\//, ""))
-    .filter((id) => /gemini/i.test(id) && !/(tts|image|imagen|live|embed|audio|native|vision|robotics|computer-use|veo|lyria)/i.test(id));
+    .filter(isChatModel);
 }
+
+/** A Gemini text model fit for conversation (not speech, images, live audio, embeddings…). */
+const isChatModel = (id: string) =>
+  /gemini/i.test(id) && !/(tts|image|imagen|live|embed|audio|native|vision|robotics|computer-use|veo|lyria)/i.test(id);
 
 const version = (id: string) => {
   const m = /gemini-(\d+(?:\.\d+)?)/i.exec(id);
@@ -34,18 +38,39 @@ const version = (id: string) => {
  * then any stable model, then previews. Null when none is listed.
  */
 export function pickModel(ids: string[]): string | null {
+  return rankModels(ids)[0] ?? null;
+}
+
+/** All usable models, best first (stable Flash newest first, other stable, Flash previews, the rest). */
+export function rankModels(ids: string[]): string[] {
+  ids = ids.filter(isChatModel);
   const unstable = (id: string) => /(preview|exp|experimental|latest)/i.test(id);
   const tiers = [
     (id: string) => /flash/i.test(id) && !/lite/i.test(id) && !unstable(id),
     (id: string) => !unstable(id) && !/lite/i.test(id),
+    (id: string) => /flash/i.test(id) && !unstable(id),
     (id: string) => /flash/i.test(id),
     () => true,
   ];
+  const out: string[] = [];
   for (const tier of tiers) {
-    const pool = ids.filter(tier).sort((a, b) => version(b) - version(a) || a.length - b.length);
-    if (pool.length) return pool[0];
+    const pool = ids.filter((id) => tier(id) && !out.includes(id)).sort((a, b) => version(b) - version(a) || a.length - b.length);
+    out.push(...pool);
   }
-  return null;
+  return out;
+}
+
+// The key's models, read once per session (for falling back when one is busy).
+let knownModels: string[] | null = null;
+async function modelsFor(key: string): Promise<string[]> {
+  if (!knownModels) {
+    try {
+      knownModels = rankModels(await listTextModels(key));
+    } catch {
+      return [];
+    }
+  }
+  return knownModels;
 }
 
 /** The model in use: the one in Settings, else the one found before, else the fallback. */
@@ -54,7 +79,8 @@ export const currentModel = () => getPref("geminiModel").trim() || FALLBACK_MODE
 /** Looks up the models this key can use, picks one and saves it in Settings. */
 export async function discoverModel(key: string): Promise<string | null> {
   try {
-    const chosen = pickModel(await listTextModels(key));
+    knownModels = rankModels(await listTextModels(key));
+    const chosen = knownModels[0] ?? null;
     if (chosen) setPref("geminiModel", chosen);
     return chosen;
   } catch {
@@ -65,9 +91,17 @@ export async function discoverModel(key: string): Promise<string | null> {
 export const isModelMissing = (err: unknown) =>
   /not found|404|is not supported|no longer available|deprecated|retired/i.test(err instanceof Error ? err.message : String(err));
 
+/** Google's servers are overloaded for that model (503 "high demand"), not a problem with the call. */
+export const isBusy = (err: unknown) =>
+  /\b503\b|UNAVAILABLE|overloaded|high demand|try again later/i.test(err instanceof Error ? err.message : String(err));
+
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
 /**
- * Runs a Gemini call with the current model; if that model is gone (or none was ever chosen), finds
- * one this key can use and tries once more with it.
+ * Runs a Gemini call with the current model.
+ * - If that model is gone (or none was ever chosen), finds one this key can use and tries again.
+ * - If it's busy (503), waits a moment and tries once more, then borrows the next-best models for
+ *   this one call (the saved choice stays, so the best model is used again once it's free).
  */
 export async function withModel<T>(key: string, call: (model: string) => Promise<T>): Promise<T> {
   if (!getPref("geminiModel").trim()) await discoverModel(key);
@@ -75,10 +109,28 @@ export async function withModel<T>(key: string, call: (model: string) => Promise
   try {
     return await call(first);
   } catch (err) {
-    if (!isModelMissing(err)) throw err;
-    const next = await discoverModel(key);
-    if (!next || next === first) throw err;
-    return call(next);
+    if (isModelMissing(err)) {
+      const next = await discoverModel(key);
+      if (!next || next === first) throw err;
+      return call(next);
+    }
+    if (!isBusy(err)) throw err;
+    await pause(1500);
+    try {
+      return await call(first);
+    } catch (again) {
+      if (!isBusy(again)) throw again;
+      let last: unknown = again;
+      for (const alt of (await modelsFor(key)).filter((m) => m !== first).slice(0, 3)) {
+        try {
+          return await call(alt);
+        } catch (e) {
+          last = e;
+          if (!isBusy(e) && !isModelMissing(e)) throw e;
+        }
+      }
+      throw last;
+    }
   }
 }
 

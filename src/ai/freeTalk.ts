@@ -9,7 +9,8 @@
 // The app calls Gemini straight from the device with the player's own API key (Settings ›
 // Free talk); on the web dev server without a key it falls back to /api/companion/freetalk.
 
-import type { Companion, GameState } from "../types/game";
+import type { ChatMessage, Companion, DialogueTone, GameState } from "../types/game";
+import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { PERSONA_GUIDES } from "./personas";
 import { getCompanionMilestones } from "../data/guidedDialogue";
 import { bondRung } from "../game/bondLadder";
@@ -29,6 +30,8 @@ export interface FreeTalkMessage {
   text: string;
   /** Her unspoken thought (companion lines only). */
   thought?: string;
+  /** The mood of her reply (companion lines only): picks the illustration, like the story chat. */
+  mood?: DialogueTone;
   at: number;
 }
 
@@ -37,6 +40,8 @@ export interface FreeTalkReply {
   thought: string;
   /** Three short things the player might say next. */
   suggestions: string[];
+  /** The mood she gave her reply (checked against what the romance allows). */
+  mood?: DialogueTone;
 }
 
 /** The default model; can be changed in Settings › Free talk. */
@@ -61,18 +66,43 @@ export const freeTalkAvailable = () => Boolean(freeTalkKey()) || AI_AVAILABLE;
 
 const plain = (s: string) => s.replace(/\s+/g, " ").trim();
 
+type RomanceLevel = "brother" | "guarded" | "flirt" | "kiss" | "night";
+
 /** How far the romance has gone, as the scripted story allows it (mirrors server.ts). */
-function romanceBoundary(c: Companion, state: GameState): string {
-  const isMale = c.gender === "male";
+export function romanceLevel(c: Companion, state: GameState): RomanceLevel {
+  if (c.gender === "male") return "brother";
   const questStage = state.companionQuests?.[c.id] ?? 0;
   const weighted = Math.round(c.affection * 0.58 + c.trust * 0.28 + c.awe * 0.14);
   const cap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
   const hearts = Math.min(Math.max(0, Math.min(10, Math.floor(weighted / 9.8))), cap);
-  if (isMale)
+  if (hearts >= 7 && c.affection >= 68 && c.trust >= 52 && questStage >= 3 && (c.kissCount ?? 0) > 0) return "night";
+  if (hearts >= 5 && c.affection >= 48 && c.trust >= 38 && questStage >= 2) return "kiss";
+  if (hearts >= 3 && c.trust >= 24 && questStage >= 1) return "flirt";
+  return "guarded";
+}
+
+/** Moods her reply may take: the intimate ones only once the story has opened them. */
+export function allowedMoods(c: Companion, state: GameState): DialogueTone[] {
+  const level = romanceLevel(c, state);
+  const base: DialogueTone[] = ["noble", "charm", "villain"];
+  return level === "night" ? [...base, "intimate", "sultry"] : level === "kiss" ? [...base, "intimate"] : base;
+}
+
+const MOOD_HINT: Record<DialogueTone, string> = {
+  noble: "noble (earnest, dutiful, sincere)",
+  charm: "charm (warm, playful, teasing, tender)",
+  villain: "villain (sharp, scheming, cold, defiant)",
+  intimate: "intimate (close, loving, romantic)",
+  sultry: "sultry (heated, seductive, candlelit)",
+};
+
+function romanceBoundary(c: Companion, state: GameState): string {
+  const level = romanceLevel(c, state);
+  if (level === "brother")
     return "You are his sworn brother (or ally): banter, loyalty, rivalry, scheming. Never romantic interest in him or in any of the women.";
-  const flirt = hearts >= 3 && c.trust >= 24 && questStage >= 1;
-  const kiss = hearts >= 5 && c.affection >= 48 && c.trust >= 38 && questStage >= 2;
-  const night = hearts >= 7 && c.affection >= 68 && c.trust >= 52 && questStage >= 3 && (c.kissCount ?? 0) > 0;
+  const flirt = level !== "guarded";
+  const kiss = level === "kiss" || level === "night";
+  const night = level === "night";
   if (!flirt)
     return "You have not fallen for him. Kisses, romantic touching or invitations to bed: refuse, deflect or tease him firmly, in character; he has to earn it.";
   if (!kiss)
@@ -235,7 +265,8 @@ This is a quiet, unscripted moment between the events of the story: talking over
 - Women companions are loyal to him alone; no romance with any other man.
 - Reply in 2 to 4 sentences of vivid spoken dialogue in your own voice. Short actions in *asterisks* are welcome. No emoji.
 - House style: British spelling (colour, honour), curly quotes “ ” ‘ ’, no em dashes.
-- Also give a one-sentence unspoken thought, and three short things he might say next (under 12 words each, his voice).`;
+- Also give a one-sentence unspoken thought, and three short things he might say next (under 12 words each, his voice).
+- And the mood of your reply, one of: ${allowedMoods(c, state).map((m) => MOOD_HINT[m]).join("; ")}.`;
 
   const memory = state.freeTalkMemory?.[c.id]?.summary;
   const history = thread
@@ -254,6 +285,7 @@ const SCHEMA = {
     reply: { type: "STRING" },
     thought: { type: "STRING" },
     suggestions: { type: "ARRAY", items: { type: "STRING" } },
+    mood: { type: "STRING" },
   },
   required: ["reply", "thought", "suggestions"],
 } as const;
@@ -271,6 +303,7 @@ function parseReply(raw: string): FreeTalkReply {
     reply,
     thought: typeof data.thought === "string" ? data.thought.trim() : "",
     suggestions: Array.isArray(data.suggestions) ? data.suggestions.filter((s) => typeof s === "string" && s.trim()).slice(0, 3) : [],
+    mood: typeof data.mood === "string" ? (data.mood.trim().toLowerCase() as DialogueTone) : undefined,
   };
 }
 
@@ -380,4 +413,27 @@ export async function summariseFreeTalk(
   } catch {
     return null;
   }
+}
+
+/** Her mood, kept within what the story allows (an unknown or not-yet-earned mood becomes "charm"). */
+export function clampMood(c: Companion, state: GameState, mood?: string): DialogueTone {
+  const ok = allowedMoods(c, state);
+  return mood && (ok as string[]).includes(mood) ? (mood as DialogueTone) : ok.includes("charm") ? "charm" : ok[0];
+}
+
+/**
+ * The illustration for Free talk: the story chat's own picker (resolveConversationMoodIllustration),
+ * fed with her latest mood and words, so the same bond and milestone rules decide which art shows.
+ */
+export function freeTalkIllustration(c: Companion, thread: FreeTalkMessage[]) {
+  const messages: ChatMessage[] = thread.slice(-4).map((m) => ({
+    id: m.id,
+    role: m.role,
+    text: m.text,
+    innerThought: m.thought,
+    tone: m.mood,
+    timestamp: m.at,
+  }));
+  const lastMood = [...thread].reverse().find((m) => m.role === "companion" && m.mood)?.mood ?? null;
+  return resolveConversationMoodIllustration(c, { messages, explicitTone: lastMood });
 }

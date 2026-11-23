@@ -4,7 +4,7 @@
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
 import assert from "node:assert/strict";
-import { addFreeTalk, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
+import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
@@ -36,7 +36,7 @@ import {
 import { ZONES } from "../src/data/martial/zones";
 import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
-import type { GameState } from "../src/types/game";
+import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
 import { flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
@@ -787,6 +787,34 @@ test("free talk reads the story but never changes it", () => {
   assert.equal(after.log, st.log, "nothing in the chronicle");
   const long = addFreeTalk(after, "linyue", Array.from({ length: 200 }, (_, i) => ({ id: `m${i}`, role: "user" as const, text: "x", at: i })));
   assert.equal(long.freeTalk?.linyue?.length, FREE_TALK_KEEP, "the thread stays a sensible size");
+});
+
+test("free talk pictures follow her mood, within what the story has unlocked", () => {
+  const base = fresh();
+  const her = { ...base.companions.find((x) => x.id === "linyue")!, recruited: true, affection: 10, trust: 5, completedMilestones: [] };
+  const st: GameState = { ...base, companions: base.companions.map((x) => (x.id === her.id ? her : x)) };
+  assert.deepEqual(allowedMoods(her, st), ["noble", "charm", "villain"], "no intimate moods before the story opens them");
+  assert.equal(clampMood(her, st, "sultry"), "charm", "an unearned mood softens to charm");
+  assert.equal(clampMood(her, st, "villain"), "villain");
+  assert.equal(clampMood(her, st, "nonsense"), "charm");
+  const line = (mood: DialogueTone) => [{ id: "c", role: "companion" as const, text: "…", mood, at: 1 }];
+  const lingerie = new Set(lingeriePortraits(her));
+  assert.ok(!lingerie.has(freeTalkIllustration(her, line("sultry")).portraitUrl), "never the candlelit art before it's unlocked");
+  const devoted = {
+    ...her,
+    affection: 90,
+    trust: 80,
+    awe: 60,
+    kissCount: 3,
+    completedMilestones: ["linyue_m1", "linyue_m2", "linyue_m3", "linyue_m4"],
+  };
+  const st2: GameState = { ...st, companions: st.companions.map((x) => (x.id === her.id ? devoted : x)), companionQuests: { ...st.companionQuests, linyue: 4 } };
+  assert.ok(allowedMoods(devoted, st2).includes("sultry"), "a devoted bond opens every mood");
+  const calm = freeTalkIllustration(devoted, line("noble")).portraitUrl;
+  const heated = freeTalkIllustration(devoted, line("sultry")).portraitUrl;
+  assert.notEqual(calm, heated, "and the picture changes with her mood");
+  const bro = base.companions.find((x) => x.gender === "male")!;
+  assert.equal(clampMood(bro, st, "intimate"), "charm", "sworn brothers stay brothers");
 });
 
 test("free talk memory folds older talk into her notes", () => {

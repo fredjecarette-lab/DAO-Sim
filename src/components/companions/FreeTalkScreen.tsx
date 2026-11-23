@@ -2,12 +2,14 @@
 
 import React from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, KeyRound, Send } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronUp, KeyRound, Send } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
 import {
   addFreeTalk,
   buildFreeTalkPrompt,
+  clampMood,
   freeTalkAvailable,
+  freeTalkIllustration,
   needsSummary,
   requestFreeTalk,
   summariseFreeTalk,
@@ -34,6 +36,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   const [error, setError] = React.useState<string | null>(null);
   const [suggestions, setSuggestions] = React.useState<string[]>([]);
   const [confirmAfresh, setConfirmAfresh] = React.useState(false);
+  // The large illustration folds away while typing (more room for the talk) and opens again on tap.
+  const [artFolded, setArtFolded] = React.useState(false);
   const listRef = React.useRef<HTMLDivElement>(null);
   // Re-render when the key is added in Settings.
   usePref("geminiKey");
@@ -53,6 +57,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
 
   if (!c) return null;
   const him = c.gender === "male" ? "him" : "her";
+  // Same picker as the story chat: her latest mood and words, within what the bond has unlocked.
+  const art = freeTalkIllustration(c, thread);
 
   const send = async (text: string) => {
     const message = text.trim();
@@ -68,7 +74,14 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
       const prompt = buildFreeTalkPrompt(c, game, thread, message, { alignmentLabel });
       const r = await requestFreeTalk(prompt);
       const at = Date.now();
-      const herLine: FreeTalkMessage = { id: `ft_c_${at}`, role: "companion", text: r.reply, thought: r.thought, at };
+      const herLine: FreeTalkMessage = {
+        id: `ft_c_${at}`,
+        role: "companion",
+        text: r.reply,
+        thought: r.thought,
+        mood: clampMood(c, game, r.mood),
+        at,
+      };
       setGame((prev) => addFreeTalk(prev, c.id, [herLine]));
       setSuggestions(r.suggestions);
       // Older talk slipping out of her word-for-word window is folded into her memory, quietly.
@@ -94,45 +107,86 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
 
   return createPortal(
     <div className="fixed inset-0 z-[58] flex flex-col bg-paper-2" role="dialog" aria-label={`Free talk with ${c.name}`}>
-      {/* Header: who, and a way back to the story. */}
-      <div className="relative flex items-center gap-3 border-b border-[color:var(--hairline)] bg-paper-3 px-2 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
-        <button type="button" onClick={onClose} aria-label="Back" className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2">
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-        <span className="h-11 w-11 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/70">
-          <DaoImg src={c.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate font-heading text-[17px] leading-tight text-ink">{c.name}</span>
-          <span className="block truncate text-[11.5px] text-ink-3">Free talk · away from the story</span>
-        </span>
-        {thread.length > 0 &&
-          (confirmAfresh ? (
-            <span className="flex shrink-0 items-center gap-1">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setGame((prev) => ({
-                    ...prev,
-                    freeTalk: { ...(prev.freeTalk ?? {}), [c.id]: [] },
-                    freeTalkMemory: Object.fromEntries(Object.entries(prev.freeTalkMemory ?? {}).filter(([id]) => id !== c.id)),
-                  }));
-                  setConfirmAfresh(false);
-                  setSuggestions([]);
-                }}
-              >
-                Clear it
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => setConfirmAfresh(false)}>
-                Keep
-              </Button>
-            </span>
-          ) : (
-            <Button variant="ghost" size="sm" className="shrink-0" onClick={() => setConfirmAfresh(true)}>
-              Start afresh
-            </Button>
-          ))}
+      {/* Header: her illustration (changes with her mood, like the story chat), who, and a way back. */}
+      <div
+        className={cx(
+          "relative shrink-0 overflow-hidden bg-[#17181d] transition-[height] duration-300 ease-out",
+          artFolded ? "h-[calc(64px+env(safe-area-inset-top))]" : "h-[38dvh] max-h-[400px] min-h-[220px]"
+        )}
+      >
+        <DaoImg
+          key={art.portraitUrl}
+          src={art.portraitUrl}
+          alt={c.name}
+          className={cx("absolute inset-0 h-full w-full animate-[uiFade_.5s_ease] object-cover", artFolded ? "object-[50%_18%]" : "object-top")}
+          style={art.imageFilter ? { filter: art.imageFilter } : undefined}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-[#14151a]/10 to-[#14151a]/40" />
+        <div className="absolute inset-x-0 top-0 flex items-center gap-1 px-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Back"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          {artFolded && (
+            <span className="min-w-0 flex-1 truncate pl-1 font-heading text-[17px] text-[#fbfaf6]">{c.name}</span>
+          )}
+          <span className={cx("flex shrink-0 items-center gap-1", !artFolded && "ml-auto")}>
+            {thread.length > 0 &&
+              (confirmAfresh ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGame((prev) => ({
+                        ...prev,
+                        freeTalk: { ...(prev.freeTalk ?? {}), [c.id]: [] },
+                        freeTalkMemory: Object.fromEntries(Object.entries(prev.freeTalkMemory ?? {}).filter(([id]) => id !== c.id)),
+                      }));
+                      setConfirmAfresh(false);
+                      setSuggestions([]);
+                    }}
+                    className="pressable min-h-[40px] rounded-lg bg-vermilion/90 px-3 text-[12.5px] font-semibold text-white"
+                  >
+                    Clear it
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmAfresh(false)}
+                    className="pressable min-h-[40px] rounded-lg bg-[#14151a]/55 px-3 text-[12.5px] font-semibold text-[#f1eee6]"
+                  >
+                    Keep
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmAfresh(true)}
+                  className="pressable min-h-[40px] rounded-lg bg-[#14151a]/55 px-3 text-[12.5px] font-semibold text-[#f1eee6]"
+                >
+                  Start afresh
+                </button>
+              ))}
+            <button
+              type="button"
+              onClick={() => setArtFolded((v) => !v)}
+              aria-label={artFolded ? "Show her picture" : "Fold the picture away"}
+              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
+            >
+              {artFolded ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
+            </button>
+          </span>
+        </div>
+        {!artFolded && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-2">Free talk · {art.moodReason}</p>
+            <h2 className="font-heading text-[24px] leading-tight text-[#fbfaf6]">{c.name}</h2>
+            <p className="text-[12px] text-[#e7e2d6]">Away from the story</p>
+          </div>
+        )}
       </div>
 
       {/* The conversation. */}
@@ -220,6 +274,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
               <textarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
+                onFocus={() => setArtFolded(true)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();

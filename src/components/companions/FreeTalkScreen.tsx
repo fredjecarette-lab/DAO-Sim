@@ -35,6 +35,12 @@ interface Props {
   onOpenSettings: () => void;
 }
 
+// Header buttons: the same round dark buttons as the story chat (FullscreenDialogueModal).
+const HEADER_SHELL =
+  "pressable rounded-full border border-gold-2/35 bg-[#18191e]/86 text-[#f1eee6] shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-colors";
+const HEADER_BTN = `${HEADER_SHELL} grid h-11 w-11 place-items-center`;
+const HEADER_PILL = `${HEADER_SHELL} min-h-[40px] px-3.5 text-[12.5px] font-semibold`;
+
 export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabel, setGame, onClose, onOpenSettings }) => {
   const [draft, setDraft] = React.useState("");
   const [sending, setSending] = React.useState(false);
@@ -204,7 +210,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
             type="button"
             onClick={onClose}
             aria-label="Back"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
+            className={`${HEADER_BTN} shrink-0`}
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
@@ -233,14 +239,14 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
                       setConfirmAfresh(false);
                       setSuggestions([]);
                     }}
-                    className="pressable min-h-[40px] rounded-lg bg-vermilion/90 px-3 text-[12.5px] font-semibold text-white"
+                    className="pressable min-h-[40px] rounded-full border border-vermilion/60 bg-vermilion/90 px-3.5 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
                   >
                     Clear it
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmAfresh(false)}
-                    className="pressable min-h-[40px] rounded-lg bg-[#14151a]/55 px-3 text-[12.5px] font-semibold text-[#f1eee6]"
+                    className={`${HEADER_PILL}`}
                   >
                     Keep
                   </button>
@@ -249,7 +255,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
                 <button
                   type="button"
                   onClick={() => setConfirmAfresh(true)}
-                  className="pressable min-h-[40px] rounded-lg bg-[#14151a]/55 px-3 text-[12.5px] font-semibold text-[#f1eee6]"
+                  className={`${HEADER_PILL}`}
                 >
                   Start afresh
                 </button>
@@ -259,7 +265,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
                 type="button"
                 onClick={() => setPicking(true)}
                 aria-label="Invite someone to join"
-                className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
+                className={`${HEADER_BTN}`}
               >
                 <UserPlus className="h-5 w-5" />
               </button>
@@ -269,7 +275,7 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
               onClick={() => setArtOnly(true)}
               aria-label="Show the whole illustration"
               title="Show the whole illustration"
-              className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
+              className={`${HEADER_BTN}`}
             >
               <ImageIcon className="h-5 w-5" />
             </button>

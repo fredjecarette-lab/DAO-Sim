@@ -48,7 +48,7 @@ export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> 
         type="button"
         onClick={onClose}
         aria-label="Show the conversation"
-        className="pressable absolute right-3 grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/60 text-[#f1eee6]"
+        className="pressable absolute right-3 grid h-11 w-11 place-items-center rounded-full border border-gold-2/35 bg-[#18191e]/86 text-[#f1eee6] shadow-[0_2px_8px_rgba(0,0,0,0.35)]"
         style={{ top: "calc(var(--safe-top) + 8px)" }}
       >
         <Minimize2 className="h-5 w-5" />

@@ -188,33 +188,33 @@ export function checkOptionRequirements(
   if (req.affection !== undefined && companion.affection < req.affection) {
     return {
       met: false,
-      reason: `Req ${companion.gender === "male" ? "Brotherhood" : "Affection"} ${req.affection}`,
+      reason: `Needs a closer bond (${companion.gender === "male" ? "Brotherhood" : "Affection"} ${req.affection})`,
     };
   }
   if (req.trust !== undefined && companion.trust < req.trust) {
-    return { met: false, reason: `Req Trust ${req.trust}` };
+    return { met: false, reason: `Needs deeper trust (Trust ${req.trust})` };
   }
   if (req.awe !== undefined && companion.awe < req.awe) {
-    return { met: false, reason: `Req Awe ${req.awe}` };
+    return { met: false, reason: `Needs more awe of you (Awe ${req.awe})` };
   }
   if (req.renown !== undefined && state.fame.renown < req.renown) {
-    return { met: false, reason: `Req Renown ${req.renown}` };
+    return { met: false, reason: `Needs a greater name (Renown ${req.renown})` };
   }
   if (req.dread !== undefined && state.fame.dread < req.dread) {
-    return { met: false, reason: `Req Dread ${req.dread}` };
+    return { met: false, reason: `Needs a more feared name (Dread ${req.dread})` };
   }
   if (req.influence !== undefined && state.fame.influence < req.influence) {
-    return { met: false, reason: `Req Influence ${req.influence}` };
+    return { met: false, reason: `Needs more sway (Influence ${req.influence})` };
   }
   if (req.realmIndex !== undefined && state.realmIndex < req.realmIndex) {
-    return { met: false, reason: `Req ${REALM_NAMES_SHORT[req.realmIndex] ?? "Higher Realm"}` };
+    return { met: false, reason: `Needs ${REALM_NAMES_SHORT[req.realmIndex] ?? "a higher realm"}` };
   }
   if (req.alignment && req.alignment.length > 0) {
     const align = getAlignmentTypeFromState(state);
     if (!req.alignment.includes(align)) {
       return {
         met: false,
-        reason: `Req ${req.alignment.map((a) => (a === "right" ? "Immortal" : a === "villain" ? "Fated Villain" : a === "demon" ? "Demon" : "Neutral")).join("/")} Path`,
+        reason: `Only on the ${req.alignment.map((a) => (a === "right" ? "Immortal" : a === "villain" ? "Fated Villain" : a === "demon" ? "Demon" : "Neutral")).join(" or ")} path`,
       };
     }
   }

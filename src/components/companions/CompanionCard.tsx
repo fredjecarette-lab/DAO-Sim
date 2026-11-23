@@ -1,4 +1,5 @@
 import React from "react";
+import { REALM_TARGETS } from "../../data/gameData";
 import { talkedRecently } from "../../game/socialClock";
 import { Heart, MessageSquare } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
@@ -118,8 +119,17 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             Greet
           </Button>
         ) : (
-          <div className="flex min-h-[44px] items-center justify-center rounded-md bg-paper-4 px-2 text-center text-[12px] font-medium leading-tight text-ink-3">
-            {!arrived && !c.staysInDomain ? "Not arrived yet" : "Locked"}
+          <div className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-paper-4 px-2 text-center text-[12px] font-medium leading-tight text-ink-3">
+            {c.staysInDomain ? (
+              <>
+                <InkIcon name="lock" size={13} />
+                Win {REALM_TARGETS.find((r) => r.id === c.homeRealmId)?.name ?? "her domain"} first
+              </>
+            ) : !arrived ? (
+              "Not arrived yet"
+            ) : (
+              "Locked"
+            )}
           </div>
         )}
         <Button variant="ghost" size="sm" data-tutorial={`companion-open-${c.id}`} onClick={onOpen}>

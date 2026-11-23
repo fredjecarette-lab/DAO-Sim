@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface DaoImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -15,6 +15,10 @@ interface DaoImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
  * (decoding="async") so scrolling and taps never wait on one, and load only as they near the
  * screen (loading="lazy"), so a long roster or gallery doesn't decode every portrait at once.
  * A caller can still pass loading="eager" for a picture that must be ready instantly.
+ *
+ * Polish: a picture that isn't ready yet stays invisible and fades in when it arrives (no white
+ * box snapping to a picture); one that's already decoded shows at once, with no fade, so
+ * switching back and forth never flickers. See img[data-dao-img] in index.css.
  */
 export const DaoImg: React.FC<DaoImgProps> = ({
   src,
@@ -26,6 +30,9 @@ export const DaoImg: React.FC<DaoImgProps> = ({
   loading = "lazy",
   ...rest
 }) => {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  // "ready": show as is; "loading": invisible until it arrives; "in": fading in.
+  const [phase, setPhase] = useState<"ready" | "loading" | "in">("ready");
   const [attempt, setAttempt] = useState(0);
   const [retryTick, setRetryTick] = useState(0);
   const [failed, setFailed] = useState(false);
@@ -54,9 +61,21 @@ export const DaoImg: React.FC<DaoImgProps> = ({
       ? `${src}${src.includes("?") ? "&" : "?"}_r=${retryTick}`
       : src;
 
+  // Before the first paint of a new picture: already decoded (cached) shows straight away.
+  useLayoutEffect(() => {
+    const el = imgRef.current;
+    setPhase(el && el.complete && el.naturalWidth > 0 ? "ready" : "loading");
+  }, [effectiveSrc]);
+
   return (
     <img
       {...rest}
+      ref={imgRef}
+      data-dao-img={phase === "ready" ? undefined : phase}
+      onLoad={(e) => {
+        setPhase((p) => (p === "loading" ? "in" : p));
+        rest.onLoad?.(e);
+      }}
       src={effectiveSrc}
       referrerPolicy={referrerPolicy}
       decoding={decoding}

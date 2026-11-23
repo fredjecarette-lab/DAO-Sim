@@ -1,4 +1,5 @@
 import React, { memo, useId, useMemo } from "react";
+import { DaoImg } from "../DaoImg";
 import { tapThen } from "../ui/tapThen";
 import { BakedSvg } from "../ui/bakedSvg";
 import { artFor } from "../../data/artRegistry";
@@ -1090,7 +1091,7 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
       {/* A painted map dropped in at src/art/gemini/maps/world.webp (same 1000 × 2600 frame, see
           docs/art-guides/) replaces the generated one; places, roads and the traveller stay on top. */}
       {PAINTED_WORLD ? (
-        <img src={PAINTED_WORLD} alt="" aria-hidden="true" draggable={false} decoding="async" className="block h-auto w-full" />
+        <DaoImg src={PAINTED_WORLD} alt="" aria-hidden="true" draggable={false} loading="eager" className="block h-auto w-full" />
       ) : (
         <BakedSvg cacheKey={`world:${dim}`} render={() => <Painting uid="iwm" dim={dim} />} className="block h-auto w-full" />
       )}

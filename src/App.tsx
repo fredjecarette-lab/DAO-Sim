@@ -102,6 +102,8 @@ import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { aiFetch, aiReady } from "./ai/transport";
+import { preloadImages } from "./game/imagePreload";
+import { artFor } from "./data/artRegistry";
 
 
 /**
@@ -172,6 +174,21 @@ export default function App() {
     seedSeenArt(game.seenArt ?? []);
     onArtSeen((keys) => setGame((prev) => ({ ...prev, seenArt: [...new Set([...(prev.seenArt ?? []), ...keys])] })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Warm up the pictures most windows open with (your companions' portraits, the maps), one at a
+  // time in idle moments after the game has settled, so they don't pop in on first opening.
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      const g = latestGame.current;
+      const mine = g.companions.filter((c) => c.recruited);
+      preloadImages([
+        artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
+        artFor("maps", "world"),
+        ...mine.map((c) => c.portraitUrl),
+        ...g.companions.filter((c) => !c.recruited).slice(0, 6).map((c) => c.portraitUrl),
+      ]);
+    }, 3000);
+    return () => window.clearTimeout(t);
   }, []);
   useEffect(() => {
     loadCompanionTalks()

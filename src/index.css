@@ -239,9 +239,11 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
+/* Entrances start half-visible, never from nothing: on a busy phone the first painted frame of a
+   fade-from-zero is an empty screen, which reads as a flash (playtest, Nov 2026). */
 @keyframes uiStaggerUp {
   from {
-    opacity: 0;
+    opacity: 0.45;
     transform: translate3d(0, 8px, 0);
   }
   to {
@@ -291,7 +293,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 /* Motion: scroll unroll entrance + seal stamp. */
 @keyframes uiUnroll {
   0% {
-    opacity: 0;
+    opacity: 0.45;
     transform: translate3d(0, 6px, 0) scaleY(0.97);
   }
   100% {
@@ -559,7 +561,7 @@ h1, h2, h3, h4, .font-heading, .font-seal {
 
 @keyframes daoPanelEnter {
   0% {
-    opacity: 0;
+    opacity: 0.5;
     transform: translate3d(0, 5px, 0);
   }
   100% {
@@ -1314,4 +1316,26 @@ button:not(:disabled):active {
   .sm\:text-\[11px\] { font-size: calc(11px * var(--ts)); }
   .sm\:text-\[12px\] { font-size: calc(12px * var(--ts)); }
   .sm\:text-base { font-size: calc(1rem * var(--ts)); }
+}
+
+/* Pictures that weren't ready yet fade in when they arrive instead of popping (DaoImg). Pictures
+   already decoded show at once, with no fade, so going back and forth never flickers. */
+img[data-dao-img="loading"] {
+  opacity: 0;
+}
+img[data-dao-img="in"] {
+  animation: daoImgIn 240ms ease-out both;
+}
+@keyframes daoImgIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  img[data-dao-img="in"] {
+    animation: none;
+  }
 }

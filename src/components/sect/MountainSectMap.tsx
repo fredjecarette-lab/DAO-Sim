@@ -274,7 +274,7 @@ export const MountainSectMap: React.FC<MountainSectMapProps> = memo(({
         {/* A painted mountain dropped in at src/art/gemini/maps/sect_<style>.webp or sect.webp (same
             1000 × 1560 frame, see docs/art-guides/) replaces the generated one; halls stay on top. */}
         {paintedSect ? (
-          <img src={paintedSect} alt="" aria-hidden="true" draggable={false} decoding="async" className="pointer-events-none block h-auto w-full" />
+          <DaoImg src={paintedSect} alt="" aria-hidden="true" draggable={false} loading="eager" className="pointer-events-none block h-auto w-full" />
         ) : (
           <BakedSvg
             cacheKey={`sect:${sectStyle}:${["alchemy_hall", "artifact_forge", "spirit_vein"].map((b) => ((buildings[b] ?? 0) > 0 ? 1 : 0)).join("")}`}

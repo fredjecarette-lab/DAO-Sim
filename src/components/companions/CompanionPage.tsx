@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Check, Crown, Heart, MessageSquare, Moon, Shield, Flame, Sparkles, Gift, Lock } from "lucide-react";
 import {
   COMPANION_GIFT_CATALOG,
@@ -21,7 +21,8 @@ import {
   getEffectiveGearStats,
   isCompanionFavoredGear,
 } from "../../data/craftingData";
-import { getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
+import { COMPANION_ART_SETS, LINGERIE_POSE_INDEX, getCharacterIllustrationSet, getDynamicCompanionOverviewArt } from "../../data/companionIllustrations";
+import { preloadImages } from "../../game/imagePreload";
 import type {
   AlignmentInfo,
   Companion,
@@ -133,6 +134,14 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
 
   const court = getCompanionCourtingProfile(c, gameState);
   const art = getDynamicCompanionOverviewArt(c, gameState.chatHistory?.[c.id] ?? []);
+  // "Talk" is the likely next tap: warm up her chat illustrations and backdrops so it opens ready.
+  useEffect(() => {
+    preloadImages([
+      ...(COMPANION_ART_SETS[c.id] ?? []).filter((_, i) => i !== LINGERIE_POSE_INDEX),
+      ...getCharacterIllustrationSet(c).map((v) => v.backdropUrl),
+    ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [c.id]);
   const rStatus = realmStatus[c.homeRealmId];
   const domainOpen = rStatus === "allied" || rStatus === "dominated";
   const homeRealm = REALM_TARGETS.find((r) => r.id === c.homeRealmId);

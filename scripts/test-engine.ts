@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
-import { generateQuick, isModelMissing, pickModel } from "../src/ai/models";
+import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from "../src/ai/models";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
@@ -896,6 +896,25 @@ async function aiHandlerBody() {
   } finally {
     globalThis.fetch = realFetch;
   }
+  // A busy model (503) gets one more try, then the next-best model from the key's list.
+  globalThis.fetch = (async () =>
+    new Response(
+      JSON.stringify({ models: ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].map((id) => ({ name: `models/${id}`, supportedGenerationMethods: ["generateContent"] })) }),
+      { status: 200 }
+    )) as typeof fetch;
+  try {
+    const tried: string[] = [];
+    const answer = await withModel("AQ.test", async (model) => {
+      tried.push(model);
+      if (model === "gemini-3.8-flash") throw new Error("503 UNAVAILABLE This model is currently experiencing high demand.");
+      return `answered by ${model}`;
+    });
+    assert.equal(answer, "answered by gemini-3.6-flash");
+    assert.deepEqual(tried, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash"], "retried once, then the next-best model");
+    await assert.rejects(() => withModel("AQ.test", async () => { throw new Error("400 API key not valid"); }), /API key/, "other errors aren't retried");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 }
 
 test("Gemini model picker finds a fast, current model from the key's own list", () => {
@@ -907,6 +926,7 @@ test("Gemini model picker finds a fast, current model from the key's own list", 
   assert.equal(pickModel(["gemini-4-hydrogen", "gemini-3.5-flash-lite"]), "gemini-4-hydrogen", "a stable model when there's no Flash");
   assert.equal(pickModel(["gemini-3-flash-preview"]), "gemini-3-flash-preview", "a preview as a last resort");
   assert.equal(pickModel([]), null);
+  assert.deepEqual(rankModels(listed).slice(0, 3), ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-4-hydrogen"], "fallbacks in order");
   assert.ok(isModelMissing(new Error('{"error":{"code":404,"message":"models/gemini-2.5-flash is not found for API version v1beta"}}')));
   assert.ok(!isModelMissing(new Error("API key not valid")));
 });

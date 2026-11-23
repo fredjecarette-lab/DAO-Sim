@@ -29,7 +29,7 @@ import {
   zoneUnlocked,
 } from "../../game/martialEngine";
 import type { MartialActions } from "../../hooks/useMartialActions";
-import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx } from "../ui";
+import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx } from "../ui";
 import type { SealTone } from "../ui";
 import { PlaceBanner } from "./parts";
 import { artFor } from "../../data/artRegistry";
@@ -253,7 +253,7 @@ export const HuntingGrounds: React.FC<{
                   Lv {first}–{last} · {open ? `${zoneKills(game, zone).toLocaleString()} slain` : lock}
                 </span>
               </span>
-              {open && <span className={cx("shrink-0 text-[18px] text-ink-3 transition-transform", expanded && "rotate-180")}>⌄</span>}
+              {open && <FoldToggle open={expanded} />}
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">

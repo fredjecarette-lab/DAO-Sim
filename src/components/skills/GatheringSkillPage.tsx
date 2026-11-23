@@ -19,7 +19,7 @@ import { PlaceBanner } from "../world/parts";
 import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
-import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
+import { Button, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 
 export type GatherTab = "locations" | "tools" | "overseer";
@@ -256,7 +256,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 </span>
               </span>
               {here && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
-              {open && <span className={cx("shrink-0 text-[18px] text-ink-3 transition-transform", expanded && "rotate-180")}>⌄</span>}
+              {open && <FoldToggle open={expanded} />}
             </button>
             {expanded && (
               <div className="anim-unroll mt-2">

@@ -35,6 +35,7 @@ export { Chip, FilterChips } from "./Chip";
 export { EmptyState } from "./EmptyState";
 export { Sheet, FullScreenPage } from "./Sheet";
 export { InkIcon } from "./InkIcons";
+export { FoldToggle } from "./FoldToggle";
 /** ItemIcon: the one item tile (art from itemIllustrations.ts, glyph placeholder otherwise). */
 export { ItemIcon, resolveItemArt } from "./ItemIcon";
 export type { ItemKind } from "./ItemIcon";

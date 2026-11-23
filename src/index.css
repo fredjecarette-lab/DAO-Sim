@@ -45,6 +45,7 @@
   --font-heading: "Dao Arrows", "Yuji Syuku", "Shippori Mincho", Georgia, serif;
   --font-body: "Dao Arrows", "Spectral", Georgia, "Times New Roman", serif;
   --font-seal: "Ma Shan Zheng", "Yuji Syuku", serif;
+  --font-button: "Dao Arrows", "Cormorant Garamond", "Spectral", Georgia, serif;
 
   /* Shell metrics (top bar / bottom nav) used by layout + tutorial spotlight. */
   --topbar-h: 56px;
@@ -1368,7 +1369,6 @@ img[data-dao-img="in"] {
   --parch-press: rgba(96, 70, 30, 0.22);
   /* Button labels on parchment: brown-black sepia ink, softer than the near-black body ink. */
   --ink-button: #2e2217;
-  --ink-bleed: rgba(46, 34, 23, 0.5);
   --corners:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px top 3px / 12px 12px no-repeat,
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23a8853a' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px top 3px / 12px 12px no-repeat,
@@ -1391,7 +1391,6 @@ img[data-dao-img="in"] {
   --parch-edge: rgba(208, 171, 92, 0.34);
   --parch-press: rgba(0, 0, 0, 0.4);
   --ink-button: var(--ink);
-  --ink-bleed: rgba(236, 230, 216, 0.28);
   --corners:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(0 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") left 3px top 3px / 12px 12px no-repeat,
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cg transform='rotate(90 7 7)' fill='none' stroke='%23d0ab5c' stroke-linecap='round'%3E%3Cpath d='M1.5 11.5V4.2Q1.5 1.5 4.2 1.5H11.5' stroke-width='1.3'/%3E%3Cpath d='M4.6 8.6V6.3Q4.6 4.6 6.3 4.6H8.6' stroke-width='.9' opacity='.75'/%3E%3Ccircle cx='4.6' cy='4.6' r='.2' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") right 3px top 3px / 12px 12px no-repeat,
@@ -1432,16 +1431,29 @@ img[data-dao-img="in"] {
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
     inset 0 -8px 12px -10px rgba(122, 90, 38, 0.45);
 }
-/* Labels written in ink rather than printed: a faint bleed into the paper. */
-.btn-ghost {
-  letter-spacing: 0.02em;
-  text-shadow: 0 0 0.7px var(--ink-bleed), 0 0.4px 0.5px var(--ink-bleed);
+/* Button labels look pen-written on the scroll but stay crisp (playtest, Nov 2026: "written in ink
+   rather than a computer font", without going murky): Cormorant Garamond, a calligraphic serif with
+   real thick-and-thin strokes, no blur. font-size-adjust matches its small letters to the body
+   font's height, so labels and sub-labels keep their size; numbers are lining, not old-style. */
+.btn-ghost,
+.btn-lacquer {
+  font-family: var(--font-button);
+  font-weight: 700;
+  font-size-adjust: 0.5;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.015em;
 }
-/* Sub-labels inside (costs, "+12 Qi") follow the label instead of standing out bolder. */
+.btn-ghost *,
+.btn-lacquer * {
+  font-variant-numeric: lining-nums;
+}
+/* Sub-labels inside (costs, "+12 Qi") stay in the same hand instead of standing out bolder. */
 .btn-ghost .font-semibold,
 .btn-ghost .font-bold,
-.btn-ghost .font-extrabold {
-  font-weight: 500;
+.btn-ghost .font-extrabold,
+.btn-lacquer .font-semibold,
+.btn-lacquer .font-bold {
+  font-weight: 700;
 }
 .btn-ghost:not(:disabled):hover {
   border-color: rgba(122, 90, 38, 0.55);

@@ -101,9 +101,11 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
             style={{ backgroundImage: "var(--paper-noise)" }}
             // Solid from the first frame: a half-transparent card over the page reads as a flicker
             // (text on text). Sheets slide up from below; centred cards grow slightly into place.
-            initial={center ? { opacity: 0.75, scale: 0.96, y: 10 } : { y: "100%", opacity: 1 }}
-            animate={center ? { opacity: 1, scale: 1, y: 0 } : { y: 0, opacity: 1 }}
-            exit={center ? { opacity: 0, scale: 0.97, y: 8 } : { y: "100%", opacity: 1 }}
+            // Whole transform strings (not x/y/scale), so it runs on the compositor and stays smooth
+            // while the phone is busy building the content.
+            initial={center ? { opacity: 0.75, transform: "translateY(10px) scale(0.96)" } : { transform: "translateY(100%)" }}
+            animate={center ? { opacity: 1, transform: "translateY(0px) scale(1)" } : { transform: "translateY(0%)" }}
+            exit={center ? { opacity: 0, transform: "translateY(8px) scale(0.97)" } : { transform: "translateY(100%)" }}
             transition={{ duration: 0.26, ease: EASE_INK }}
           >
             {!center && !hero && (

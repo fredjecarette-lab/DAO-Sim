@@ -337,7 +337,7 @@ function explain(err: unknown): FreeTalkError {
   if (/\b503\b|UNAVAILABLE|overloaded|high demand/i.test(msg))
     return make("network", "Gemini's servers are very busy right now (Google's side, not the game). Try again in a minute.");
   if (/timeout|took too long|abort/i.test(msg))
-    return make("network", "Gemini took too long to answer. Try again; the first reply of the day can be slow.");
+    return make("network", "Gemini is answering very slowly right now (Google's side, not the game). Try again in a minute.");
   if (/fetch|network|Failed to|ECONN/i.test(msg))
     return make("network", "Couldn't reach Gemini. Check your connection and try again.");
   return make("network", "Gemini didn't answer.");

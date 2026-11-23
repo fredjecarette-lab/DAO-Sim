@@ -912,6 +912,19 @@ async function aiHandlerBody() {
     assert.equal(answer, "answered by gemini-3.6-flash");
     assert.deepEqual(tried, ["gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.6-flash"], "retried once, then the next-best model");
     await assert.rejects(() => withModel("AQ.test", async () => { throw new Error("400 API key not valid"); }), /API key/, "other errors aren't retried");
+    // The saved model is now resting after being busy: the next message goes straight to a stand-in.
+    const next: string[] = [];
+    await withModel("AQ.test", async (model) => (next.push(model), "ok"));
+    assert.equal(next[0], "gemini-3.6-flash", "a resting model isn't waited on again");
+    // A slow stand-in (timeout) isn't retried; the next one takes over and the slow one rests.
+    const slow: string[] = [];
+    const out = await withModel("AQ.test", async (model) => {
+      slow.push(model);
+      if (model === "gemini-3.6-flash") throw new Error("timeout");
+      return model;
+    });
+    assert.equal(out, "gemini-3.5-flash-lite");
+    assert.deepEqual(slow, ["gemini-3.6-flash", "gemini-3.5-flash-lite"], "no second wait on a slow model");
   } finally {
     globalThis.fetch = realFetch;
   }

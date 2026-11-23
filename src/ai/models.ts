@@ -94,48 +94,76 @@ export const isModelMissing = (err: unknown) =>
 /** Google's servers are overloaded for that model (503 "high demand"), not a problem with the call. */
 export const isBusy = (err: unknown) =>
   /\b503\b|UNAVAILABLE|overloaded|high demand|try again later/i.test(err instanceof Error ? err.message : String(err));
+/** The model didn't answer in time (our limit, or the phone's own read timeout). */
+export const isSlow = (err: unknown) => /timeout|timed out|took too long|abort/i.test(err instanceof Error ? err.message : String(err));
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// Models that were busy or slow lately rest for a while, so every message doesn't wait on them.
+const RESTING_MS = 10 * 60_000;
+const resting = new Map<string, number>();
+const isResting = (m: string, now = Date.now()) => (resting.get(m) ?? 0) > now;
+/** The model that answered last (may be a stand-in while the saved one rests). */
+let lastUsed: string | null = null;
+export const lastUsedModel = () => lastUsed ?? currentModel();
+
 /**
- * Runs a Gemini call with the current model.
- * - If that model is gone (or none was ever chosen), finds one this key can use and tries again.
- * - If it's busy (503), waits a moment and tries once more, then borrows the next-best models for
- *   this one call (the saved choice stays, so the best model is used again once it's free).
+ * Runs a Gemini call with the best model available right now.
+ * - If the saved model is gone (or none was ever chosen), finds one this key can use.
+ * - If it's busy (503), tries once more after a moment; if it's busy again or too slow, it rests for
+ *   ten minutes and the next-best models from the key's list stand in. The saved choice stays, so it
+ *   comes back once it has rested.
  */
 export async function withModel<T>(key: string, call: (model: string) => Promise<T>): Promise<T> {
   if (!getPref("geminiModel").trim()) await discoverModel(key);
-  const first = currentModel();
-  try {
-    return await call(first);
-  } catch (err) {
-    if (isModelMissing(err)) {
-      const next = await discoverModel(key);
-      if (!next || next === first) throw err;
-      return call(next);
-    }
-    if (!isBusy(err)) throw err;
-    await pause(1500);
+  const saved = currentModel();
+  const attempt = async (model: string) => {
+    const out = await call(model);
+    lastUsed = model;
+    return out;
+  };
+
+  let last: unknown = null;
+  if (!isResting(saved)) {
     try {
-      return await call(first);
-    } catch (again) {
-      if (!isBusy(again)) throw again;
-      let last: unknown = again;
-      for (const alt of (await modelsFor(key)).filter((m) => m !== first).slice(0, 3)) {
+      return await attempt(saved);
+    } catch (err) {
+      if (isModelMissing(err)) {
+        const next = await discoverModel(key);
+        if (!next || next === saved) throw err;
+        return attempt(next);
+      }
+      if (!isBusy(err) && !isSlow(err)) throw err;
+      last = err;
+      if (isBusy(err)) {
+        await pause(1500);
         try {
-          return await call(alt);
-        } catch (e) {
-          last = e;
-          if (!isBusy(e) && !isModelMissing(e)) throw e;
+          return await attempt(saved);
+        } catch (again) {
+          if (!isBusy(again) && !isSlow(again)) throw again;
+          last = again;
         }
       }
-      throw last;
+      resting.set(saved, Date.now() + RESTING_MS);
     }
   }
+  const standIns = (await modelsFor(key)).filter((m) => m !== saved && !isResting(m)).slice(0, 2);
+  for (const alt of standIns) {
+    try {
+      return await attempt(alt);
+    } catch (e) {
+      last = e;
+      if (!isBusy(e) && !isSlow(e) && !isModelMissing(e)) throw e;
+      resting.set(alt, Date.now() + RESTING_MS);
+    }
+  }
+  // Everything is resting: give the saved model one more go rather than failing without trying.
+  if (!last) return attempt(saved);
+  throw last;
 }
 
 /** How long a Gemini call may take before the game gives up (it never waits forever). */
-export const AI_TIMEOUT_MS = 45_000;
+export const AI_TIMEOUT_MS = 30_000;
 // Newer models "think" before answering, which can take long; ask for little thinking (a chat
 // reply doesn't need it). A model that refuses the setting gets plain calls from then on.
 let lowThinking = true;

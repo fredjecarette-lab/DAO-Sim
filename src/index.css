@@ -1350,3 +1350,9 @@ img[data-dao-img="in"] {
     animation: none;
   }
 }
+
+/* Ghost buttons in the dark theme: a faint top light (the light theme's white highlight reads as a
+   bright line on dark paper) and a deeper lower edge. */
+:root[data-theme="dark"] .btn-ghost {
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}

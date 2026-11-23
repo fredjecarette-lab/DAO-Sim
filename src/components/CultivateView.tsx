@@ -471,18 +471,24 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                       Attempt Breakthrough
                     </Button>
                   )}
+                  {/* At the peak, preparing is the main thing to do: a gilded button with its seal
+                      beside the text (it used to be a plain outline with the seal stacked on top). */}
                   {canBreak && !allReady && (
                     <Button
-                      variant="ghost"
-                      size="md"
+                      variant="gold"
+                      size="lg"
                       block
                       data-tutorial="breakthrough"
                       onClick={onBreakthrough}
-                      icon={<Seal glyph="備" tone="ink" size={22} />}
-                      className="flex-col !gap-0"
+                      className="anim-unroll"
+                      icon={<Seal glyph="備" tone="vermilion" size={26} />}
                     >
-                      <span>Prepare for Breakthrough</span>
-                      <span className="max-w-full truncate text-[11px] font-semibold text-vermilion">Missing: {missingNames.join(", ")}</span>
+                      <span className="flex min-w-0 flex-col items-start leading-tight">
+                        <span>Prepare for Breakthrough</span>
+                        <span className="max-w-full truncate text-[11.5px] font-semibold text-[#fff1d6]/90">
+                          Still needed: {missingNames.join(", ")}
+                        </span>
+                      </span>
                     </Button>
                   )}
                   <Button

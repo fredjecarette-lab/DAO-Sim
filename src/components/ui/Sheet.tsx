@@ -78,9 +78,11 @@ export const Sheet: React.FC<SheetProps> = ({
               className
             )}
             style={{ backgroundImage: "var(--paper-noise)" }}
-            initial={{ y: 56, opacity: 0 }}
+            // Solid from the first frame and slides up from below (a fading sheet over the page
+            // reads as a flicker).
+            initial={{ y: "100%", opacity: 1 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 56, opacity: 0 }}
+            exit={{ y: "100%", opacity: 1 }}
             transition={{ duration: 0.26, ease: EASE_INK }}
           >
             <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
@@ -158,9 +160,10 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
       aria-label={typeof title === "string" ? title : undefined}
       data-tutorial-host={tutorialHost ? "" : undefined}
       className="fixed inset-0 z-40 flex flex-col"
-      initial={{ opacity: 0, y: 28 }}
+      // A full page: opaque from the first frame, rising a little into place.
+      initial={{ opacity: 1, y: 28 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 28, pointerEvents: "none" }}
+      exit={{ opacity: 0, y: 16, pointerEvents: "none" }}
       transition={{ duration: 0.26, ease: EASE_INK }}
       style={{
         backgroundColor: "var(--paper)",

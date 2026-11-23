@@ -25,9 +25,9 @@ export const CULTIVATION_TUNING = {
     21_000_000_000, // Void Tribulation
     82_000_000_000, // Dao Sovereign
     350_000_000_000, // Mahayana Ascension
-    1_600_000_000_000, // Half-Step Immortal
-    4_800_000_000_000, // True Immortal
-    17_000_000_000_000, // Eternal Dao Monarch (final realm: its 9 layers are the endgame)
+    1_800_000_000_000, // Half-Step Immortal (recalibrated Nov 2026 for the late techniques and spots)
+    5_900_000_000_000, // True Immortal (recalibrated Nov 2026)
+    31_000_000_000_000, // Eternal Dao Monarch (final realm: its 9 layers are the endgame; recalibrated Nov 2026)
   ],
   /** Old realm totals (before Phase 8), only used to migrate saves. */
   legacyRealmQi: [150, 600, 1500, 3200, 8000, 18000, 40000, 84000, 162000, 300000, 552000, 1008000, 1800000, 3360000],

@@ -12,7 +12,7 @@ import { RESOURCES } from "../src/data/craftingData";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
-import { REALM_TARGETS } from "../src/data/gameData";
+import { REALM_TARGETS, TECHNIQUES } from "../src/data/gameData";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
 import { existingArt } from "./art-catalogue";
@@ -53,7 +53,9 @@ const dom = REALM_TARGETS.filter((r) => missing("domains", r.id));
 const cit = CITIES.filter((c) => missing("cities", c.id));
 const spo = MEDITATION_SPOTS.filter((s) => missing("spots", s.id));
 const spec = REGION_SPECIALTIES.filter((s) => missing("items/scroll", s.key));
-count += exp.length + dom.length + cit.length + spo.length + spec.length;
+const tech = [...TECHNIQUES].filter((t) => missing("techniques", t.id)).sort((a, b) => a.unlockRealm - b.unlockRealm);
+const PATH: Record<string, string> = { right: "Immortal (orthodox)", demon: "Heavenly Demon", villain: "Fated Villain", neutral: "Balanced" };
+count += exp.length + dom.length + cit.length + spo.length + spec.length + tech.length;
 
 const md = `# Gemini brief: painted places (the fourteen regions, secret realms, domains and more)
 
@@ -87,7 +89,7 @@ hand as the references in \`references/\` (the world map painting and the painte
 |---|---|---|---|
 | A, C, D, E (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
 | B (creatures) | **square** | **1024 × 1024** | One creature, whole body, **facing left** (towards the hero), feet or base near the lower edge, **transparent background** (like the references). Must still read at 64 px: a strong silhouette. |
-| F, G (spots, specialties) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
+| F, G, H (spots, specialties, arts) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
 
 PNG or WebP. We keep full quality; there is no size limit.
 
@@ -133,6 +135,16 @@ in it (the fang tied to bamboo paper, the amber poured over the plate).
 
 ${table(["File", "Specialty", "Region", "What it is"], spec.map((s) => [`\`items/scroll/${s.key}.webp\``, s.name, ZONES.find((z) => z.id === s.regionId)?.name ?? s.regionId, s.flavour]))}
 
+## Part H: cultivation arts (square emblems)
+The cultivation methods the Sovereign can practise (Character › Arts), shown as a seal-sized emblem
+(about 34 px) and larger on the art's card. Paint an emblem of the art, not a person: a scroll, a symbol or
+the art's effect in its element's colour (Metal silver-white, Wood green, Water blue-black, Fire vermilion,
+Earth ochre, Ice pale blue, Thunder violet-gold). Its path sets the mood: Immortal clear and bright, Heavenly
+Demon dark and hungry, Fated Villain beautiful with something hidden, Balanced calm. One clear motif, centred,
+on plain rice paper fading out at the edges.
+
+${table(["File", "Art", "Element · path", "What it is"], tech.map((t) => [`\`techniques/${t.id}.webp\``, t.name, `${t.element ?? "Earth"} · ${PATH[t.path] ?? t.path}`, t.desc]))}
+
 ## What to deliver
 \`\`\`
 places-batch-N.zip
@@ -143,6 +155,7 @@ places-batch-N.zip
   cities/<id>.webp           (Part E)
   spots/<id>.webp            (Part F)
   items/scroll/<key>.webp    (Part G)
+  techniques/<id>.webp       (Part H)
 \`\`\`
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

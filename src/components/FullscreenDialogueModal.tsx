@@ -12,6 +12,7 @@ import {
   EyeOff,
   Gift,
   Heart,
+  Image as ImageIcon,
   Lock,
   MessageSquare,
   Moon,
@@ -43,6 +44,7 @@ import { isChoiceFlag } from "../data/guidedDialogue";
 import { aiReady } from "../ai/transport";
 import { personalize } from "../game/playerName";
 import { DaoImg } from "./DaoImg";
+import { ArtView } from "./ArtView";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
 import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
@@ -105,6 +107,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 }) => {
   const [lastTurnMoodTone, setLastTurnMoodTone] = useState<DialogueTone | null>(null);
   const [lastTurnFade, setLastTurnFade] = useState(false);
+  /** The illustration on its own, conversation hidden (picture button in the header). */
+  const [artOnly, setArtOnly] = useState(false);
   const [usedOptionIds, setUsedOptionIds] = useState<string[]>([]);
   const [episodeBeatStep, setEpisodeBeatStep] = useState(0);
   const [activeChatTab, setActiveChatTab] = useState<"chat" | "details">("chat");
@@ -495,7 +499,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                 {companion.name}
               </h2>
               <span
-                className={`mt-0.5 inline-flex items-center gap-1 rounded-full border px-2 py-px text-[11.5px] font-semibold tabular-nums ${
+                className={`mt-0.5 inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-px text-[11.5px] font-semibold tabular-nums ${
                   pulsingStats.affection
                     ? "anim-counter-pop border-[#ff8fa6] bg-[#9e2433]/92 text-[#ffe4ea]"
                     : "border-[#ff9fb4]/40 bg-[#18191e]/70 text-[#ffb3c3]"
@@ -562,6 +566,15 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
               className={headerBtn}
             >
               {showThoughts ? <Eye className="h-[18px] w-[18px]" /> : <EyeOff className="h-[18px] w-[18px]" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setArtOnly(true)}
+              aria-label="Show the whole illustration"
+              title="Show the whole illustration"
+              className={headerBtn}
+            >
+              <ImageIcon className="h-[18px] w-[18px]" />
             </button>
           </div>
 
@@ -1185,6 +1198,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
           </div>
         )}
       </div>
+      {artOnly && (
+        <ArtView images={[{ src: art.portraitUrl, alt: companion.name, filter: art.imageFilter }]} onClose={() => setArtOnly(false)} />
+      )}
     </div>,
     document.body
   );

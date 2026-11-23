@@ -46,6 +46,9 @@ import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
 import { VENTURES } from "../src/data/patronage/ventures";
 import { collectLifeBonuses } from "../src/data/skills/bonuses";
+import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
+import { gatheringInRegion } from "../src/data/regions";
+import { RESOURCES, SCROLL_RECIPES } from "../src/data/craftingData";
 import { DISCOVERIES, DISCOVERY_COOLDOWN_MS, markDiscoverySeen, nextDiscovery } from "../src/data/discoveries";
 import { buildLocalGatheringTurn, generateSectPulseEvent } from "../src/data/companionsRoster";
 import type { SectPulseEvent } from "../src/types/game";
@@ -1007,6 +1010,28 @@ test("every drop-in picture fills a slot the game looks up", () => {
     for (const id of ids) if (!known.has(id)) orphans.push(`${c}/${id}`);
   }
   assert.deepEqual(orphans, [], "pictures in src/art/gemini with no matching id");
+});
+
+test("every region has a specialty made from all five crafts there and its trophy", () => {
+  assert.equal(REGION_SPECIALTIES.length, ZONES.length, "one specialty per region");
+  for (const [zi, z] of ZONES.entries()) {
+    const spec = REGION_SPECIALTIES.find((s) => s.regionId === z.id);
+    assert.ok(spec, `${z.id} has a specialty`);
+    const recipe = SCROLL_RECIPES.find((r) => r.key === spec!.key);
+    assert.ok(recipe, `${spec!.key} is a Talisman Desk recipe`);
+    const mats = Object.keys(recipe!.materials);
+    for (const n of gatheringInRegion(zi)) assert.ok(mats.includes(n.primaryDrop.key), `${spec!.key} needs ${n.primaryDrop.key}`);
+    assert.ok(mats.includes(z.material), `${spec!.key} needs the trophy ${z.material}`);
+    for (const k of mats) assert.ok(RESOURCES[k as keyof typeof RESOURCES], `${k} is a real material`);
+  }
+});
+
+test("a regional specialty's first writing keeps its bonus for good", () => {
+  const g = normalizeState(defaultState());
+  const before = collectLifeBonuses(g).gatherSpeed;
+  const after = collectLifeBonuses({ ...g, specialtiesMade: ["spec_bamboo_hollows"] }).gatherSpeed;
+  assert.ok(Math.abs(after - before - 0.02) < 1e-9, "Mist-Fox Bamboo Charm: +2% gathering speed");
+  assert.equal(collectLifeBonuses({ ...g, specialtiesMade: ["not_a_specialty"] }).gatherSpeed, before, "unknown keys are ignored");
 });
 
 // ----------------------------------------------------------------------------- report

@@ -243,7 +243,7 @@ export const HuntingGrounds: React.FC<{
                     />
                   ))}
                 </ul>
-                <GatheredHere zi={zi} title="Also gathered here" onOpenSkill={onOpenSkill} />
+                <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
               </div>
             )}
           </Panel>

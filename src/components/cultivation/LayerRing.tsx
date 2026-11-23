@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface LayerRingProps {
   /** Current layer 1..9. */
@@ -10,11 +10,65 @@ interface LayerRingProps {
   size?: number;
 }
 
+/** Qi arrives once a second (the idle tick), so the arc glides for one second between updates. */
+const GLIDE_MS = 1000;
+
+type Shown = { v: number; ms: number; ease: string };
+
+/**
+ * The arc's fill, smoothed: it glides linearly between the once-a-second updates instead of jumping
+ * in steps, and when a layer completes it runs on to the top first, then starts the next layer from
+ * the top (it used to sweep backwards from nearly full to empty). Playtest, Nov 2026.
+ */
+function useSmoothArc(layer: number, frac: number, peakFull: boolean): Shown {
+  const target = peakFull ? 1 : frac;
+  const [shown, setShown] = useState<Shown>({ v: target, ms: 0, ease: "linear" });
+  const last = useRef({ layer, target });
+  const wrapping = useRef(false);
+  const latest = useRef(target);
+  latest.current = target;
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
+
+  useEffect(() => {
+    const prev = last.current;
+    last.current = { layer, target };
+    if (wrapping.current) return; // finishing the old layer; the newest value is picked up after
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    // A new realm starts again at layer 1: show it at once rather than sweeping back.
+    if (reduced || layer < prev.layer) {
+      setShown({ v: target, ms: 0, ease: "linear" });
+      return;
+    }
+    if (layer > prev.layer && !peakFull) {
+      // Layer complete: fill to the top, then restart the arc at the top with no sweep back.
+      wrapping.current = true;
+      setShown({ v: 1, ms: 450, ease: "ease-out" });
+      const t1 = window.setTimeout(() => {
+        setShown({ v: 0, ms: 0, ease: "linear" });
+        const t2 = window.setTimeout(() => {
+          wrapping.current = false;
+          setShown({ v: latest.current, ms: 600, ease: "ease-out" });
+        }, 40);
+        timers.current.push(t2);
+      }, 500);
+      timers.current.push(t1);
+      return;
+    }
+    // Steps glide linearly across the whole second, so the arc never pauses between ticks (even early
+    // on, when one tick is a large share of a layer). Only a huge jump or Qi going down eases instead.
+    const big = target - prev.target > 0.35 || target < prev.target;
+    setShown({ v: target, ms: big ? 500 : GLIDE_MS, ease: big ? "ease-out" : "linear" });
+  }, [layer, target, peakFull]);
+  return shown;
+}
+
 /**
  * Nine beads around an ink circle: filled beads are completed layers, the current
  * layer's bead fills as a jade arc. At the peak the whole ring turns gold.
  */
 export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, size = 112 }) => {
+  const arc = useSmoothArc(layer, frac, peakFull);
   const c = 60;
   const r = 46;
   const arcR = 38;
@@ -50,9 +104,9 @@ export const LayerRing: React.FC<LayerRingProps> = ({ layer, frac, peakFull, siz
         stroke={gold ? "var(--gold)" : "var(--jade)"}
         strokeWidth="6"
         strokeLinecap="round"
-        strokeDasharray={`${circ * (peakFull ? 1 : Math.max(0.01, frac))} ${circ}`}
+        strokeDasharray={`${circ * Math.max(0.01, arc.v)} ${circ}`}
         transform={`rotate(-90 ${c} ${c})`}
-        style={{ transition: "stroke-dasharray 300ms ease-out" }}
+        style={{ transition: arc.ms ? `stroke-dasharray ${arc.ms}ms ${arc.ease}` : "none" }}
       />
       <circle cx={c} cy={c} r={28} fill="url(#lr-core)" />
       <text x={c} y={c - 3} textAnchor="middle" className="font-heading" fontSize="24" fontWeight="700" fill="var(--ink)">

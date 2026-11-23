@@ -17,6 +17,8 @@ import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
 import { PlaceBanner } from "../world/parts";
 import { artFor } from "../../data/artRegistry";
+import { ZONES } from "../../data/martial/zones";
+import { regionIndexOf } from "../../data/regions";
 import { Button, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
 
@@ -100,6 +102,10 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   const level = skillLevel(game, skill);
   const activeNode = nodes.find((n) => n.id === gatherNodeId(game.activeTask)) ?? null;
   const otherActive = game.activeTask && !activeNode ? (gatherNodeId(game.activeTask) ?? "hunt") : null;
+  const [openRegion, setOpenRegion] = useState<number>(() => {
+    if (activeNode) return regionIndexOf(activeNode);
+    return nodes.reduce((best, n) => (canUseNode(game, n) ? Math.max(best, regionIndexOf(n)) : best), 0);
+  });
 
   if (tab === "tools") return <ToolsTab game={game} skill={skill} actions={actions} onOpenForge={() => onOpenSkill("forging")} />;
   if (tab === "overseer") return <OverseerTab game={game} skill={skill} actions={actions} />;
@@ -110,62 +116,12 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
   // Where the current action stands, read when the bar mounts (it then runs on its own).
   const elapsedMs = activeNode && game.activeTask ? game.activeTask.progressMs + Math.max(0, Date.now() - game.lastTickAt) : 0;
 
-  return (
-    <div className="space-y-4">
-      {activeNode && active ? (
-        <Panel animate data-tutorial="life-active-node">
-          <PlaceBanner src={artFor("grounds", activeNode.id)} className="mb-3 h-32" />
-          <div className="flex items-center gap-3">
-            <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
-            <div className="min-w-0 flex-1">
-              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
-              <div className="truncate text-[15px] font-bold leading-tight text-ink">{nodeItemName(activeNode)}</div>
-              <div className="truncate text-[11.5px] text-ink-3">at {activeNode.name}</div>
-              <div className="text-[11.5px] tabular-nums text-ink-3">
-                {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
-              </div>
-            </div>
-          </div>
-          <CycleBar
-            key={`${activeNode.id}_${Math.round(activeMs)}_${syncKey}`}
-            className="mt-2.5"
-            durationMs={activeMs}
-            elapsedMs={elapsedMs}
-            label={`${activeNode.name} progress`}
-          />
-          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-            Keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h).
-          </p>
-          <div className="mt-2 grid grid-cols-2 gap-2">
-            <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
-              {HANDS_ON_LABEL[skill] ?? "Work by hand"}
-            </Button>
-            <Button variant="ghost" onClick={actions.stopGather}>
-              Stop
-            </Button>
-          </div>
-          <p className="mt-1.5 text-center text-[11px] text-ink-3">
-            A short minigame by your own hand. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
-            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
-          </p>
-        </Panel>
-      ) : (
-        <Panel padding="sm" className="flex items-center gap-3">
-          <ArtSeal category="skills" id={def.id} glyph={def.glyph} tone="muted" size={30} />
-          <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
-            {otherActive
-              ? otherActive === "hunt"
-                ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
-                : "You are gathering somewhere else. Starting here switches your one idle action."
-              : "Pick a material to gather. You can run one gathering action at a time."}
-          </p>
-        </Panel>
-      )}
+  // The fourteen regions of the world are the hunting grounds (one per realm of power): spot n of
+  // every craft lies in hunting ground n, so each region's painting serves all the crafts.
+  const regions = ZONES.map((zone, zi) => ({ zone, zi, list: nodes.filter((n) => regionIndexOf(n) === zi) })).filter((r) => r.list.length);
+  const highestOpenRegion = regions.reduce((best, r) => (r.list.some((n) => canUseNode(game, n)) ? Math.max(best, r.zi) : best), 0);
 
-      <Panel>
-        <ScrollHeader title="Materials" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} />
-        <Stagger as="ul" className="divide-y divide-[color:var(--hairline)]">
-          {nodes.map((node) => {
+  const renderNode = (node: GatheringNodeDef) => {
             const open = canUseNode(game, node);
             const sp = speedOf(node);
             const m = masteryProgress(game.lifeSkills.mastery[node.id] ?? 0);
@@ -173,7 +129,6 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             const realmLocked = game.realmIndex < (node.reqRealm ?? 0);
             return (
               <li key={node.id} className={cx("py-3 first:pt-0 last:pb-0", !open && "opacity-70")}>
-                <PlaceBanner src={artFor("grounds", node.id)} className="mb-2.5 h-24" />
                 <div className="flex items-start gap-3">
                   <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
                   <div className="min-w-0 flex-1">
@@ -221,13 +176,102 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                 )}
               </li>
             );
-          })}
-        </Stagger>
-        <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[11.5px] leading-snug text-ink-3">
+  };
+
+  return (
+    <div className="space-y-4">
+      {activeNode && active ? (
+        <Panel animate data-tutorial="life-active-node">
+          <PlaceBanner src={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")} className="mb-3 h-32" />
+          <div className="flex items-center gap-3">
+            <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
+            <div className="min-w-0 flex-1">
+              <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
+              <div className="truncate text-[15px] font-bold leading-tight text-ink">{nodeItemName(activeNode)}</div>
+              <div className="truncate text-[11.5px] text-ink-3">
+                at {activeNode.name}, {ZONES[regionIndexOf(activeNode)]?.name}
+              </div>
+              <div className="text-[11.5px] tabular-nums text-ink-3">
+                {fmtSec(activeMs)} per action · Mastery {active.masteryLevel}/{SKILL_TUNING.masteryMaxLevel}
+              </div>
+            </div>
+          </div>
+          <CycleBar
+            key={`${activeNode.id}_${Math.round(activeMs)}_${syncKey}`}
+            className="mt-2.5"
+            durationMs={activeMs}
+            elapsedMs={elapsedMs}
+            label={`${activeNode.name} progress`}
+          />
+          <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+            Keeps going while you do other things and while the app is closed (up to {SKILL_TUNING.offlineCapHours}h).
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <Button variant="primary" onClick={() => onPlayLive(skill)} data-tutorial="life-play-live">
+              {HANDS_ON_LABEL[skill] ?? "Work by hand"}
+            </Button>
+            <Button variant="ghost" onClick={actions.stopGather}>
+              Stop
+            </Button>
+          </div>
+          <p className="mt-1.5 text-center text-[11px] text-ink-3">
+            A short minigame by your own hand. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
+            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
+          </p>
+        </Panel>
+      ) : (
+        <Panel padding="sm" className="flex items-center gap-3">
+          <ArtSeal category="skills" id={def.id} glyph={def.glyph} tone="muted" size={30} />
+          <p className="min-w-0 flex-1 text-[12.5px] leading-snug text-ink-2">
+            {otherActive
+              ? otherActive === "hunt"
+                ? "You are out hunting. Starting here ends the hunt and switches your one idle action."
+                : "You are gathering somewhere else. Starting here switches your one idle action."
+              : "Pick a material to gather. You can run one gathering action at a time."}
+          </p>
+        </Panel>
+      )}
+
+      <ScrollHeader title="Regions" meta={`${nodes.filter((n) => canUseNode(game, n)).length}/${nodes.length} open`} className="mb-0 mt-1" />
+      {regions.map(({ zone, zi, list }) => {
+        const open = list.some((n) => canUseNode(game, n));
+        if (!open && zi > highestOpenRegion + 1) return null; // like the hunting grounds: only the next locked region shows
+        const expanded = open && openRegion === zi;
+        const here = list.some((n) => n.id === activeNode?.id);
+        const minLv = Math.min(...list.map((n) => n.reqLevel));
+        return (
+          <Panel key={zone.id} padding="sm" className={cx(!open && "opacity-70")}>
+            <button
+              type="button"
+              className="pressable flex w-full items-center gap-3 text-left"
+              onClick={() => open && setOpenRegion(expanded ? -1 : zi)}
+              aria-expanded={expanded}
+              disabled={!open}
+            >
+              <Seal glyph={open ? String(zi + 1) : "鎖"} tone={here ? "vermilion" : open ? "ink" : "muted"} size={30} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
+                <span className="block truncate text-[11.5px] leading-snug text-ink-3">
+                  {open ? list.map((n) => nodeItemName(n)).join(" · ") : `${def.name} Lv.${minLv} · ${REALMS[zone.realmIndex]?.name ?? ""}`}
+                </span>
+              </span>
+              {here && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
+              {open && <span className={cx("shrink-0 text-[18px] text-ink-3 transition-transform", expanded && "rotate-180")}>⌄</span>}
+            </button>
+            {expanded && (
+              <div className="anim-unroll mt-2">
+                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[110px] w-full" />
+                <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
+              </div>
+            )}
+          </Panel>
+        );
+      })}
+      <p className="px-1 text-[11.5px] leading-snug text-ink-3">
+
           Mastery: every level makes that location {pct(SKILL_TUNING.masterySpeedPerLevel)} faster and adds {pct(SKILL_TUNING.masteryDoublePerLevel)} double-drop chance.
           Mastery {SKILL_TUNING.masteryBonusMinLevel}: +1 to every main drop. Mastery {SKILL_TUNING.masteryRareLevel}: rare finds twice as often.
-        </p>
-      </Panel>
+      </p>
     </div>
   );
 };

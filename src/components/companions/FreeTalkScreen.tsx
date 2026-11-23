@@ -2,7 +2,7 @@
 
 import React from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, ChevronLeft, ChevronUp, KeyRound, Send, UserPlus, X } from "lucide-react";
+import { ChevronLeft, Image as ImageIcon, KeyRound, Send, UserPlus, X } from "lucide-react";
 import type { Companion, GameState } from "../../types/game";
 import {
   addFreeTalk,
@@ -20,6 +20,10 @@ import { GROUP_MAX, addGroupTalk, buildGroupTalkPrompt, groupKey, requestGroupTa
 import { personalize } from "../../game/playerName";
 import { Button, cx } from "../ui";
 import { DaoImg } from "../DaoImg";
+import { ArtView, type ArtViewImage } from "../ArtView";
+
+/** Same fade as the story chat's illustration: solid at the top, gone well before the bottom. */
+const FADE_MASK = "linear-gradient(to bottom, #000 0%, #000 54%, transparent 96%)";
 import { sceneText } from "../ui/SceneText";
 
 interface Props {
@@ -38,7 +42,10 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   const [suggestions, setSuggestions] = React.useState<string[]>([]);
   const [confirmAfresh, setConfirmAfresh] = React.useState(false);
   // The large illustration folds away while typing (more room for the talk) and opens again on tap.
-  const [artFolded, setArtFolded] = React.useState(false);
+  /** While writing, the conversation rises over the picture (more room above the keyboard). */
+  const [writing, setWriting] = React.useState(false);
+  /** The illustration on its own, conversation hidden. */
+  const [artOnly, setArtOnly] = React.useState(false);
   // Group talk: up to two more companions invited in (their own thread for that set of people).
   const [guestIds, setGuestIds] = React.useState<string[]>([]);
   const [picking, setPicking] = React.useState(false);
@@ -82,6 +89,13 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   );
   // Same picker as the story chat: her latest mood and words, within what the bond has unlocked.
   const art = freeTalkIllustration(c, thread);
+  // Each companion in the mood of their own latest line.
+  const artImages: ArtViewImage[] = isGroup
+    ? members.map((m) => {
+        const mine = freeTalkIllustration(m, thread.filter((t) => t.role === "user" || t.speakerId === m.id));
+        return { src: mine.portraitUrl, alt: m.name, filter: mine.imageFilter };
+      })
+    : [{ src: art.portraitUrl, alt: c.name, filter: art.imageFilter }];
 
   const send = async (text: string) => {
     const message = text.trim();
@@ -157,41 +171,35 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[58] flex flex-col bg-paper-2" role="dialog" aria-label={`Free talk with ${c.name}`}>
-      {/* Header: her illustration (changes with her mood, like the story chat), who, and a way back. */}
-      <div
-        className={cx(
-          "relative shrink-0 overflow-hidden bg-[#17181d] transition-[height] duration-300 ease-out",
-          artFolded ? "h-[calc(64px+env(safe-area-inset-top))]" : "h-[38dvh] max-h-[400px] min-h-[220px]"
-        )}
-      >
-        {isGroup ? (
-          // Everyone side by side, each in the mood of their own latest line.
-          <div className="absolute inset-0 flex">
-            {members.map((m) => {
-              const mine = freeTalkIllustration(m, thread.filter((t) => t.role === "user" || t.speakerId === m.id));
-              return (
-                <DaoImg
-                  key={`${m.id}_${mine.portraitUrl}`}
-                  src={mine.portraitUrl}
-                  alt={m.name}
-                  className={cx("h-full min-w-0 flex-1 animate-[uiFade_.5s_ease] object-cover", artFolded ? "object-[50%_18%]" : "object-top")}
-                  style={mine.imageFilter ? { filter: mine.imageFilter } : undefined}
-                />
-              );
-            })}
-          </div>
-        ) : (
-          <DaoImg
-            key={art.portraitUrl}
-            src={art.portraitUrl}
-            alt={c.name}
-            className={cx("absolute inset-0 h-full w-full animate-[uiFade_.5s_ease] object-cover", artFolded ? "object-[50%_18%]" : "object-top")}
-            style={art.imageFilter ? { filter: art.imageFilter } : undefined}
-          />
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14151a]/90 via-[#14151a]/10 to-[#14151a]/40" />
-        <div className="absolute inset-x-0 top-0 flex items-center gap-1 px-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
+    <div
+      className="fixed inset-0 z-[58] flex flex-col overflow-hidden"
+      role="dialog"
+      aria-label={`Free talk with ${c.name}`}
+      style={{
+        backgroundColor: "var(--paper)",
+        backgroundImage: "var(--paper-noise), radial-gradient(120% 70% at 50% 100%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
+      }}
+    >
+      {/* The illustration fills the top and fades into the paper, like the story chat; it changes with
+          the mood of the latest line (each companion their own in group talk). */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden" aria-hidden="true">
+        <div className="absolute inset-0 flex">
+          {artImages.map((img) => (
+            <DaoImg
+              key={img.src}
+              src={img.src}
+              alt=""
+              className="h-full min-w-0 flex-1 animate-[uiFade_.5s_ease] object-cover object-top"
+              style={{ filter: img.filter, WebkitMaskImage: FADE_MASK, maskImage: FADE_MASK }}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#120e0a]/80 via-[#120e0a]/30 to-transparent" />
+      </div>
+
+      {/* Header: back, who and the mood, start afresh, invite, the whole picture. */}
+      <header className="relative z-10 px-2" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={onClose}
@@ -200,10 +208,13 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
           >
             <ChevronLeft className="h-6 w-6" />
           </button>
-          {artFolded && (
-            <span className="min-w-0 flex-1 truncate pl-1 font-heading text-[17px] text-[#fbfaf6]">{namesText}</span>
-          )}
-          <span className={cx("flex shrink-0 items-center gap-1", !artFolded && "ml-auto")}>
+          <div className="min-w-0 flex-1 pl-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)]">
+            <h2 className={cx("truncate font-heading leading-tight text-[#fbfaf6]", isGroup ? "text-[17px]" : "text-[19px]")}>{namesText}</h2>
+            <p className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-gold-2">
+              {isGroup ? "Free talk together" : `Free talk · ${art.moodReason}`}
+            </p>
+          </div>
+          <span className="flex shrink-0 items-center gap-1">
             {thread.length > 0 &&
               (confirmAfresh ? (
                 <>
@@ -255,52 +266,20 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
             )}
             <button
               type="button"
-              onClick={() => setArtFolded((v) => !v)}
-              aria-label={artFolded ? "Show her picture" : "Fold the picture away"}
+              onClick={() => setArtOnly(true)}
+              aria-label="Show the whole illustration"
+              title="Show the whole illustration"
               className="pressable grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/55 text-[#f1eee6]"
             >
-              {artFolded ? <ChevronDown className="h-5 w-5" /> : <ChevronUp className="h-5 w-5" />}
+              <ImageIcon className="h-5 w-5" />
             </button>
           </span>
         </div>
-        {!artFolded && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 px-4 pb-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-gold-2">
-              {isGroup ? "Free talk together" : `Free talk · ${art.moodReason}`}
-            </p>
-            <h2 className={cx("font-heading leading-tight text-[#fbfaf6]", isGroup ? "text-[19px]" : "text-[24px]")}>{namesText}</h2>
-            <p className="text-[12px] text-[#e7e2d6]">Away from the story</p>
-          </div>
-        )}
-      </div>
-
-      {/* Who's here (guests can be sent off again). */}
-      {isGroup && (
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-[color:var(--hairline)] bg-paper-3 px-3 py-1.5">
-          {members.map((m, i) => (
-            <span key={m.id} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/15 bg-paper-4 py-0.5 pl-0.5 pr-2 text-[12px] font-semibold text-ink-2">
-              <span className="h-6 w-6 overflow-hidden rounded-full">
-                <DaoImg src={m.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
-              </span>
-              {m.name}
-              {i > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setGuestIds((g) => g.filter((id) => id !== m.id))}
-                  aria-label={`${m.name} leaves`}
-                  className="pressable -mr-1 grid h-7 w-7 place-items-center rounded-full text-ink-3"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </span>
-          ))}
-        </div>
-      )}
+      </header>
 
       {/* Inviting someone to join. */}
       {picking && (
-        <div className="absolute inset-0 z-10 flex items-end bg-[#14151a]/50" onClick={() => setPicking(false)}>
+        <div className="absolute inset-0 z-30 flex items-end bg-[#14151a]/50" onClick={() => setPicking(false)}>
           <div
             className="max-h-[70dvh] w-full overflow-y-auto rounded-t-2xl bg-paper-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3"
             onClick={(e) => e.stopPropagation()}
@@ -332,52 +311,87 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
         </div>
       )}
 
-      {/* The conversation. */}
-      <div ref={listRef} className="smooth-scroll min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4">
+      {/* The conversation: starts below the face (higher while writing) and fades softly at its top. */}
+      <div
+        ref={listRef}
+        className={cx(
+          "smooth-scroll relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-3 pt-6 transition-[margin] duration-300",
+          writing ? "mt-[6dvh]" : "mt-[24dvh]"
+        )}
+        style={{ WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 42px)", maskImage: "linear-gradient(to bottom, transparent 0, #000 42px)" }}
+      >
+        <div className="mt-auto space-y-3">
         {thread.length === 0 && (
-          <div className="mx-auto max-w-md rounded-xl border border-[color:var(--thread)] bg-paper-4 px-4 py-3 text-center">
-            <p className="text-[13.5px] leading-relaxed text-ink-2">
-              {isGroup
-                ? `A quiet moment with ${namesText}, away from the story. Say whatever you like; they know what each of them has been through with you, and how they feel about each other.`
-                : `A quiet moment with ${c.name}, away from the story. Say whatever you like; ${c.gender === "male" ? "he" : "she"} knows what you've been through together.`}
-            </p>
-            <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
-              Nothing said here changes the story, your bond or anything else in the game.
-            </p>
-          </div>
-        )}
-        {thread.map((m) =>
-          m.role === "user" ? (
-            <div key={m.id} className="ml-10 rounded-xl rounded-tr-sm border border-jade/30 bg-[#e6f0e6] px-3 py-2 text-[14px] leading-relaxed text-[#123d2d]">
-              <span className="block font-heading text-[11.5px] font-bold text-jade">You</span>
-              {m.text}
+            <div className="mx-auto max-w-md rounded-xl border border-[color:var(--thread)] bg-paper-2/94 px-4 py-3 text-center shadow-[0_3px_12px_rgba(40,25,10,0.22)]">
+              <p className="text-[13.5px] leading-relaxed text-ink-2">
+                {isGroup
+                  ? `A quiet moment with ${namesText}, away from the story. Say whatever you like; they know what each of them has been through with you, and how they feel about each other.`
+                  : `A quiet moment with ${c.name}, away from the story. Say whatever you like; ${c.gender === "male" ? "he" : "she"} knows what you've been through together.`}
+              </p>
+              <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+                Nothing said here changes the story, your bond or anything else in the game.
+              </p>
             </div>
-          ) : (
-            <div key={m.id} className="mr-6 rounded-xl rounded-tl-sm border border-[color:var(--thread)] bg-paper-4 px-3 py-2 text-[14px] leading-relaxed text-ink">
-              <span className="block font-heading text-[11.5px] font-bold text-gold">{speaker(m).name}</span>
-              <span className="whitespace-pre-wrap">{sceneText(personalize(m.text))}</span>
-              {m.thought && (
-                <span className="mt-1.5 block border-t border-[color:var(--hairline)] pt-1 text-[12.5px] italic text-[#593b8b]">
-                  {personalize(m.thought)}
-                </span>
-              )}
+          )}
+          {thread.map((m) =>
+            m.role === "user" ? (
+              <div key={m.id} className="ml-10 rounded-xl rounded-tr-sm border border-jade/30 bg-[#e6f0e6]/94 px-3 py-2 text-[14px] leading-relaxed text-[#123d2d] shadow-[0_3px_12px_rgba(40,25,10,0.18)]">
+                <span className="block font-heading text-[11.5px] font-bold text-jade">You</span>
+                {m.text}
+              </div>
+            ) : (
+              <div key={m.id} className="mr-6 rounded-xl rounded-tl-sm border border-[color:var(--thread)] bg-paper-2/94 px-3 py-2 text-[14px] leading-relaxed text-ink shadow-[0_3px_12px_rgba(40,25,10,0.22)]">
+                <span className="block font-heading text-[11.5px] font-bold text-gold">{speaker(m).name}</span>
+                <span className="whitespace-pre-wrap">{sceneText(personalize(m.text))}</span>
+                {m.thought && (
+                  <span className="mt-1.5 block border-t border-[color:var(--hairline)] pt-1 text-[12.5px] italic text-[#593b8b]">
+                    {personalize(m.thought)}
+                  </span>
+                )}
+              </div>
+            )
+          )}
+          {sending && (
+            <div className="mr-6 inline-flex items-center gap-1.5 rounded-xl bg-paper-2/94 px-3 py-2 text-[12.5px] italic text-ink-3 shadow-[0_3px_12px_rgba(40,25,10,0.18)]">
+              {isGroup ? "They're thinking" : `${c.name} is thinking`}
+              <span className="inline-flex gap-0.5">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="h-1 w-1 animate-pulse rounded-full bg-ink-3" style={{ animationDelay: `${i * 0.2}s` }} />
+                ))}
+              </span>
             </div>
-          )
-        )}
-        {sending && (
-          <div className="mr-6 inline-flex items-center gap-1.5 rounded-xl bg-paper-4 px-3 py-2 text-[12.5px] italic text-ink-3">
-            {isGroup ? "They're thinking" : `${c.name} is thinking`}
-            <span className="inline-flex gap-0.5">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className="h-1 w-1 animate-pulse rounded-full bg-ink-3" style={{ animationDelay: `${i * 0.2}s` }} />
-              ))}
-            </span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
+      {artOnly && <ArtView images={artImages} onClose={() => setArtOnly(false)} />}
+
       {/* Writing. */}
-      <div className="border-t border-[color:var(--hairline)] bg-paper-3 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2">
+      <div className="relative z-10 border-t border-[color:var(--thread)] bg-paper-2/96 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-6px_18px_rgba(40,25,10,0.12)]">
+        {/* Who's here (guests can be sent off again). */}
+        {isGroup && (
+          <div className="no-scrollbar -mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1">
+            {members.map((m, i) => (
+              <span key={m.id} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/15 bg-paper-4 py-0.5 pl-0.5 pr-2 text-[12px] font-semibold text-ink-2">
+                <span className="h-6 w-6 overflow-hidden rounded-full">
+                  <DaoImg src={m.portraitUrl} alt="" className="h-full w-full object-cover object-top" />
+                </span>
+                {m.name}
+                {i > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setGuestIds((g) => g.filter((id) => id !== m.id))}
+                    aria-label={`${m.name} leaves`}
+                    className="pressable -mr-1 grid h-7 w-7 place-items-center rounded-full text-ink-3"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </span>
+            ))}
+          </div>
+        )}
+
         {!ready ? (
           <div className="space-y-2 py-1">
             <p className="flex items-start gap-2 text-[13px] leading-snug text-ink-2">
@@ -418,7 +432,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
               <textarea
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                onFocus={() => setArtFolded(true)}
+                onFocus={() => setWriting(true)}
+                onBlur={() => setWriting(false)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();

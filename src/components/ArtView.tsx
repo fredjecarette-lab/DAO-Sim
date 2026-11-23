@@ -1,0 +1,58 @@
+import React, { useEffect } from "react";
+import { Minimize2 } from "lucide-react";
+import { DaoImg } from "./DaoImg";
+
+export interface ArtViewImage {
+  src: string;
+  alt?: string;
+  filter?: string;
+}
+
+/**
+ * The illustration on its own, whole and uncropped, with the conversation hidden (the eye button in a
+ * chat's header, a picture icon). Several images (group talk) stand side by side. Tap anywhere, the eye, or the phone's
+ * back button to return to the conversation.
+ */
+export const ArtView: React.FC<{ images: ArtViewImage[]; onClose: () => void }> = ({ images, onClose }) => {
+  // Back / Escape closes only this view, not the conversation underneath.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      onClose();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+  return (
+    <div
+      className="anim-fade fixed inset-0 z-[80] bg-[#0e0f13]"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Illustration"
+      onClick={onClose}
+    >
+      <div className="absolute inset-0 flex" style={{ paddingTop: "var(--safe-top)", paddingBottom: "var(--safe-bottom)" }}>
+        {images.map((img, i) => (
+          <DaoImg
+            key={`${img.src}_${i}`}
+            src={img.src}
+            alt={img.alt ?? ""}
+            className="h-full min-w-0 flex-1 object-contain"
+            style={img.filter ? { filter: img.filter } : undefined}
+          />
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Show the conversation"
+        className="pressable absolute right-3 grid h-11 w-11 place-items-center rounded-lg bg-[#14151a]/60 text-[#f1eee6]"
+        style={{ top: "calc(var(--safe-top) + 8px)" }}
+      >
+        <Minimize2 className="h-5 w-5" />
+      </button>
+    </div>
+  );
+};

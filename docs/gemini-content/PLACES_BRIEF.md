@@ -1,8 +1,8 @@
-# Gemini brief: painted places (hunting grounds, secret realms, domains and more)
+# Gemini brief: painted places (the fourteen regions, secret realms, domains and more)
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**235 pictures** below; they can come over many batches, in the order of the parts.
+**165 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -10,7 +10,9 @@ Please send your work back as zips with the same folder layout (see “What to d
 *Sovereign of the Fated Dao* is a cosy-but-scheming xianxia idle game. The player is **Mo Xuanye**, a legendary
 sect founder reborn in a weak mortal body among the ruins of Cloudpeak Sect. He rebuilds the sect, cultivates
 through the realms, hunts spirit beasts, gathers materials, sends companions into secret realms and conquers the
-ten domains of the Nine Provinces. Right now many of these places are only a name and a line of text in the
+ten domains of the Nine Provinces. The world has **fourteen regions**, one per realm of power, from a bamboo
+hollow below the sect to the edge of the Heavenly Script. Each region is a hunting ground and also where the
+crafts gather: its ore seam, its timber, its herbs, its waters and its beasts. Right now many of these places are only a name and a line of text in the
 game. We want each one to feel like a real place you could walk into.
 
 ## Style (all parts)
@@ -26,26 +28,29 @@ hand as the references in `references/` (the world map painting and the painted 
 ## Shapes
 | Part | Shape | Size | Notes |
 |---|---|---|---|
-| A, C, D, E, F (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
+| A, C, D, E (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
 | B (creatures) | **square** | **1024 × 1024** | One creature, whole body, **facing left** (towards the hero), feet or base near the lower edge, **transparent background** (like the references). Must still read at 64 px: a strong silhouette. |
-| G (meditation spots) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
+| F (meditation spots) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
 
 PNG or WebP. We keep full quality; there is no size limit.
 
-## Part A: the hunting grounds (World › Hunt), banners
-Fourteen hunting grounds, one per realm of power, from a bamboo hollow near the sect to the edge of the world.
-They have only rough placeholder sketches now. Paint each as a place to hunt in: its terrain, weather, light,
-the sense of danger; hint at its creatures only in the distance or as tracks and shadows.
-Files: `zones/<id>.webp`, listed under each ground in Part B.
+## Part A: the fourteen regions (World › Hunt and every gathering craft)
+Fourteen regions, one per realm of power. They have only rough placeholder sketches now. Each painting is
+used in three places: as the hunting ground (World › Hunt), and as the region heading on the Mining, Logging,
+Foraging, Fishing and Hunting craft pages. So paint the whole region, not one spot: its terrain, weather and
+light, the sense of danger, and room for what is found there (listed under each region in Part B: the ore
+seam in a cliff, a grove, a lake or river, the herb ledges, beast tracks). Creatures only in the distance or
+as shadows and tracks. Files: `zones/<id>.webp`, listed under each region in Part B.
 
-## Part B: the creatures of the hunting grounds
+## Part B: each region and its creatures
 Each ground has ten creatures (an elite and a guardian among them). **110** still need a picture.
-Please deliver **whole grounds** (the banner and all its creatures together) so a ground goes into the game complete.
+Please deliver **whole regions** (the painting and all its creatures together) so a region goes into the game complete.
 
 ### 1. The Bamboo Hollows: Mist and green shadow below the ruins of Cloudpeak
 *Below the burned terraces of Cloudpeak, a sea of bamboo has grown over ten thousand years of silence. Fog pools in its hollows like milk in a bowl, and the mist foxes who rule it shed fangs the way trees shed leaves; everything that dies here has one caught in its fur or its pockets. Every hunter Cloudpeak ever trained took their first blood in these hollows.*
 
-- **Banner:** `zones/bamboo_hollows.webp`
+- **Also in this region** (one painting serves them all): Spirit Copper Seam (mining: Spirit Copper Ore); Cloudpeak Bamboo Grove (woodcutting: Cloudpeak Bamboo); Misty Meadow (herb foraging: Morning Dew Grass); Clearbrook Shallows (spirit fishing: Silver Spirit Minnow); Misty Valley Spirit Beasts (beast trapping: Spirit Beast Hide).
+- **Painting:** `zones/bamboo_hollows.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -59,7 +64,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 2. The Misty Thickets: Fog-bound valley trails toward Azure Mist
 *Past the bamboo sea the land falls into a valley of thorn, cedar and endless fog: the old road to Azure Mist Spirit Valley. The jade stags shed their antlers here each autumn, and everything in the thickets gnaws them for the Qi locked inside. Bandits, sprites and disgraced swordsmen hunt the same trails, and the fog hides them all.*
 
-- **Banner:** `zones/misty_thickets.webp`
+- **Also in this region** (one painting serves them all): Frost-Mist Cold Iron Vein (mining: Cold Iron Ore); Black Ironwood Ridge (woodcutting: Black Ironwood); Bamboo Shade Hollow (herb foraging: Cloudcap Mushroom); Jade Carp Pond (spirit fishing: Jade Carp); Iron-Back Beast Ravine (beast trapping: Demon-Beast Core).
+- **Painting:** `zones/misty_thickets.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -75,7 +81,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 3. Ironback Ravine: Where the mountain grows armour
 *A wound in the hills where cold-iron veins break the surface and everything that lives there grows armour to match. Ironback boars plough the gravel, rock lizards bask on rust-red stone, and rogue disciples temper their bodies by fighting whatever the ravine produces. Every hunter leaves with hide-plates in the pack and bruises to the bone.*
 
-- **Banner:** `zones/ironback_ravine.webp`
+- **Also in this region** (one painting serves them all): Spirit-Stone Vein (mining: Spirit Crystal); Resin-Pine Slope (woodcutting: Resin-Pine Amber); Cliffside Ginseng Ledge (herb foraging: Cliff Spirit Ginseng); Mist Lake (spirit fishing: Mist Lake Eel); Frost Wolf Steppe (beast trapping: Frost Wolf Pelt).
+- **Painting:** `zones/ironback_ravine.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -91,7 +98,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 4. The Blood-Lotus Marshes: Steam and crimson water below the Gorge
 *Below the hot springs of Crimson Lotus Gorge the water runs warm, red and shallow, and blood-lotus grows in carpets that smell of honey and rot. Three-eyed crows nest in the reeds and shed their crimson plumes over everything that dies, and the drowned do not always stay drowned. Travellers to the Gorge come here for herbs and pearls, and learn to fear the lanterns at dusk.*
 
-- **Banner:** `zones/lotus_marshes.webp`
+- **Also in this region** (one painting serves them all): Astral Starsteel Crater (mining: Astral Starsteel); Thunder-Peach Sanctuary (woodcutting: Thunder-Peach Wood); Frost Lotus Marsh (herb foraging: Frost Lotus); Thunder River Rapids (spirit fishing: Thunder Sturgeon); Crimson Wyrm Gorge (beast trapping: Crimson Wyrm Scale).
+- **Painting:** `zones/lotus_marshes.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -107,7 +115,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 5. The Cold-Iron Caverns: Old quarries in the mountain's frozen heart
 *Under the mountains between Cloudpeak and the Jade Metropolis runs a maze of frozen quarries, cut ten thousand years ago and never closed. Cold-iron veins glitter in the dark, ore spirits drift through solid stone, and golems raised by a forgotten order still guard halls nobody visits. Every guardian here was built around a heartstone, and every smuggler in the Metropolis wants one.*
 
-- **Banner:** `zones/coldiron_caverns.webp`
+- **Also in this region** (one painting serves them all): Cinnabar Deep (mining: Cinnabar Ore); Ghost Willow Marsh (woodcutting: Ghost Willow Bough); Flame Lily Crater (herb foraging: Crater Flame Lily); Frost Abyss Lake (spirit fishing: Frostfin); Thunder Roc Cliffs (beast trapping: Thunder Roc Feather).
+- **Painting:** `zones/coldiron_caverns.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -123,7 +132,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 6. The Frostveil Steppe: White grass, broken stars and endless wind
 *North of the passes the land opens into a white steppe under the broken sky of the Frostveil Shattered Star Domain, where star-fragments lie half-buried in the snow. Frost wolves run the plains in packs, ice wraiths ride the blizzards, and deserters from the Snow Queen's purges hide in the drifts. The cold here is a living thing, and it is patient.*
 
-- **Banner:** `zones/frostveil_steppe.webp`
+- **Also in this region** (one painting serves them all): Nine-Heavens Dragon Vein (mining: Nine-Heavens Jade); Immortal Mulberry Canopy (woodcutting: Immortal Mulberry); Snow Lotus Peak (herb foraging: Peak Snow Lotus); Dragon-Gate Falls (spirit fishing: Dragon-Gate Koi); Qilin Highlands (beast trapping: Qilin Horn).
+- **Painting:** `zones/frostveil_steppe.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -139,7 +149,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 7. The Ashen Blade Wastes: Ten thousand battlefields under one grey sky
 *A grey plain where ash falls instead of snow and every hill is a burial mound. Blades from a hundred wars lie half-buried in the dust, some still whispering, and the war-beasts of dead armies roam where their legions fell. The War-Queen's banners march along its edge, and somewhere in the ash a reborn war-god is waiting to remember himself.*
 
-- **Banner:** `zones/ashen_wastes.webp`
+- **Also in this region** (one painting serves them all): Void Crystal Rift (mining: Void Crystal Essence); Phoenix Wutong Grove (woodcutting: Phoenix Wutong Wood); Nether Bloodvine Gorge (herb foraging: Nether Bloodvine); Starlit Sea (spirit fishing: Starlit Ray); Abyssal Rift Outskirts (beast trapping: Abyssal Fiend Core).
+- **Painting:** `zones/ashen_wastes.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -155,7 +166,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 8. Crimson Wyrm Trench: A forge-mouth torn in the black sand
 *South of the Ashen Blade Wastes the earth splits open into a fissure so deep its floor glows like a furnace door. War-Queen Feng Ling's legions cut wyrm scale from the upper ledges and sell the hearts to the forges; nothing that climbs lower comes back unburned. At the bottom, something enormous breathes, slow as a bellows.*
 
-- **Banner:** `zones/wyrm_trench.webp`
+- **Also in this region** (one painting serves them all): Primordial Chaos Lode (mining: Primordial Chaos Ore); World-Tree Sapling (woodcutting: World-Tree Bark); Dao Fruit Grove (herb foraging: Dao Fruit); Void Tide (spirit fishing: Void Angler); Ancient Dragon Graveyard (beast trapping: Ancient Dragon Bone).
+- **Painting:** `zones/wyrm_trench.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -171,7 +183,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 9. The Abyss Underways: The silk-hung dark beneath the Obsidian Throne
 *Below the Velvet Abyss Citadel a second city hangs upside down in the dark, a maze of galleries strung with night-black silk. Fox-fire burns where no fox walks, the ghost lanterns of the Dark Market drift down from above, and Cardinal Yin's broken blood altars still drip into the lower halls. Empress Ye Mo calls it the cellar; her executioners call it the drain.*
 
-- **Banner:** `zones/abyss_underways.webp`
+- **Also in this region** (one painting serves them all): Velvet Abyss Silver Seam (mining: Nether Silver); Velvet Abyss Cypress Hollow (woodcutting: Nether Cypress); Velvet Dreamshade Hollow (herb foraging: Velvet Dreamshade); Abyss Lantern Pool (spirit fishing: Abyss Lanternfish); Abyss Panther Warrens (beast trapping: Nether Panther Hide).
+- **Painting:** `zones/abyss_underways.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -187,7 +200,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 10. Thunder Roc Peaks: The storm-road to the floating Citadel
 *A crown of black crags rises out of the Nine Provinces toward the Upper Realm, and every summit is a lightning rod. Thunder rocs nest on the peaks, storm-pilgrims climb the passes to be struck on purpose, and the Tribunal's sky-riders patrol the last ascent to the Citadel. The weather here is a gatekeeper, and it has opinions.*
 
-- **Banner:** `zones/roc_peaks.webp`
+- **Also in this region** (one painting serves them all): Thunderhead Storm-Iron Crag (mining: Storm Iron); Roc-Peak Storm Pines (woodcutting: Storm Pine Heartwood); Roc-Nest Thunder Moss (herb foraging: Thunder Moss); Storm-Leap Falls (spirit fishing: Storm-Leap Salmon); Thunder Kui Plateau (beast trapping: Thunder Kui Hide).
+- **Painting:** `zones/roc_peaks.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -203,7 +217,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 11. The Sea of Clouds: Where the Citadel's shadow swims
 *Beneath the floating Citadel of the Upper Realm an ocean of cloud rolls from horizon to horizon, deep enough to drown a mountain. Cloud whales sound in its billows, celestial sentinels stand on islands of white jade, and the Heavenly Hounds bay at anyone who climbs the Verdict Stair without leave. Look down and you see the Nine Provinces; look up and you see the Tribunal's foundations, and the chains.*
 
-- **Banner:** `zones/cloud_sea.webp`
+- **Also in this region** (one painting serves them all): Cloud-Sea Skystone Reef (mining: Cloud-Sea Skystone); Floating Cloudwood Isles (woodcutting: Floating Cloudwood); Cloud-Sea Fern Banks (herb foraging: Cloud-Sea Fern); Cloud-Sea Shallows (spirit fishing: Cloud-Sea Jellyfish); Cloud-Whale Migration (beast trapping: Cloud-Whale Ambergris).
+- **Painting:** `zones/cloud_sea.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -219,7 +234,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 12. Ruins of the Starfall Court: Where the mandate charts went dark
 *On the Starfall Court's broken outer rings, terraces of pale crystal float among the wreckage of fallen stars and toppled astrolabes. For ten thousand years astrologers read Heaven's mandate here; now the charts are dark, the outer observatories abandoned, and the things that once served the Script wander the ruins without orders. Some of them are still reading.*
 
-- **Banner:** `zones/starfall_ruins.webp`
+- **Also in this region** (one painting serves them all): Starfall Meteor Field (mining: Starfall Astral Gold); Moon-Osmanthus Terrace (woodcutting: Moon Osmanthus Bough); Seven-Star Meadow (herb foraging: Seven-Star Grass); Heavenly River Ford (spirit fishing: Heavenly River Star Carp); Constellation Beast Plains (beast trapping: Constellation Beast Horn).
+- **Painting:** `zones/starfall_ruins.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -235,7 +251,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 13. Nine-Heavens Relic Ruins: A broken pagoda in the shadow of the Eclipse
 *Where the sky thins toward the Crimson Eclipse, the shattered Nine-Heavens Pagoda drifts on islands of floating rubble, each floor a ruin from a different age. Its bells still toll for immortals dead for ten thousand years, dragon bones lie coiled across its stairs, and since Heaven raised the Echo Legion the rewritten Sons of Destiny walk its halls in ink and ash. Matriarch Chi Yue's exiles call it the attic of history.*
 
-- **Banner:** `zones/relic_ruins.webp`
+- **Also in this region** (one painting serves them all): Nine-Heavens Profound Vein (mining: Nine-Heavens Profound Iron); Fusang Sun-Tree Grove (woodcutting: Fusang Sunwood); Ruined Immortal Herb Garden (herb foraging: Nine-Leaf Immortal Grass); Pool of the Northern Dark (spirit fishing: Kun Fry); Pixiu Treasure Den (beast trapping: Pixiu Treasure-Claw).
+- **Painting:** `zones/relic_ruins.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -251,7 +268,8 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 ### 14. The Unwritten Edge: Beyond the last page of the Heavenly Script
 *Past the Crimson Eclipse, where Matriarch Chi Yue's wound in the sky opens onto nothing, the world simply stops being written. Ash of burned pages drifts over half-finished mountains, Correction wardens patrol the margins in red lacquer, and the Echoes of every Son of Destiny march toward the one desk at the end of everything. Somewhere ahead the Scribe is still writing, and the ink is still wet.*
 
-- **Banner:** `zones/unwritten_edge.webp`
+- **Also in this region** (one painting serves them all): Unwritten Origin Quarry (mining: Unwritten Origin Stone); Jianmu Heaven-Ladder (woodcutting: Jianmu Ladder-Wood); Unwritten Blossom Field (herb foraging: Unwritten Blossom); Shore of Spilled Ink (spirit fishing: Unwritten Ink Koi); Hundun's Wandering Ground (beast trapping: Hundun Heart).
+- **Painting:** `zones/unwritten_edge.webp`
 
 | File | Creature | What it is | Look |
 |---|---|---|---|
@@ -264,107 +282,7 @@ Please deliver **whole grounds** (the banner and all its creatures together) so 
 | `creatures/unwritten_edge_erasure_moth.webp` | Erasure Moth | Eater of Names (spirit) | Moths of white paper the size of eagles that settle on people and eat their names. The victims are not hurt; they are simply forgotten, by everyone, all at once. |
 | `creatures/unwritten_edge_discarded_villain.webp` | Discarded Villain | A Draft of You (cultivator) | A tall, handsome cultivator in black and gold, with a courteous smile and dead eyes, who wanders the edge alone. He fights with your techniques, and is always a little worse at them. |
 
-## Part C: gathering grounds (the crafts)
-Where the Sovereign and his disciples mine, cut timber, forage, fish and track beasts. Each list goes from an easy
-place near home to legendary ones. Paint the place with the material in it: the ore vein in the rock face, the
-spirit pines, the lake at dawn. Hunting first, please.
-
-### Hunting (the craft: tracking beasts for hides, horns and cores)
-
-| File | Place | What is gathered here | Description |
-|---|---|---|---|
-| `grounds/hunt_fox.webp` | Misty Valley Spirit Beasts | Spirit Beast Hide | Track mist-foxes and spirit stags through the valley fog. |
-| `grounds/hunt_boar.webp` | Iron-Back Beast Ravine | Demon-Beast Core | Iron-backed boars that charge through shields. Cores inside. |
-| `grounds/hunt_wolf.webp` | Frost Wolf Steppe | Frost Wolf Pelt | Frost wolves hunt the white steppe in silent packs. |
-| `grounds/hunt_wyrm.webp` | Crimson Wyrm Gorge | Crimson Wyrm Scale | Lesser flame wyrms coil in the gorge vents. Mind the breath. |
-| `grounds/hunt_roc.webp` | Thunder Roc Cliffs | Thunder Roc Feather | Thunder rocs nest on cliffs that ring with every storm. |
-| `grounds/hunt_qilin.webp` | Qilin Highlands | Qilin Horn | Qilin graze the high plateau and fight only the unworthy. |
-| `grounds/hunt_void.webp` | Abyssal Rift Outskirts | Abyssal Fiend Core | Void-touched fiends slip through the rift edge to feed. |
-| `grounds/hunt_dragon.webp` | Ancient Dragon Graveyard | Ancient Dragon Bone | Bones of true dragons, guarded by their restless kin. |
-| `grounds/hunt_nether_panther.webp` | Abyss Panther Warrens | Nether Panther Hide | Shadow panthers stalk the silk-hung tunnels below the Velvet Abyss. |
-| `grounds/hunt_kui.webp` | Thunder Kui Plateau | Thunder Kui Hide | The one-legged Kui stamps and thunder answers. Its hide makes war drums. |
-| `grounds/hunt_cloud_whale.webp` | Cloud-Whale Migration | Cloud-Whale Ambergris | Cloud whales sing as they pass. What they leave behind is worth a fortune. |
-| `grounds/hunt_star_beast.webp` | Constellation Beast Plains | Constellation Beast Horn | Beasts that stepped down from the star charts and kept their horns. |
-| `grounds/hunt_pixiu.webp` | Pixiu Treasure Den | Pixiu Treasure-Claw | Pixiu eat gold and never give it back. Their claws are another matter. |
-| `grounds/hunt_hundun.webp` | Hundun's Wandering Ground | Hundun Heart | Faceless Hundun roam where the Script forgot to draw them a face. |
-
-### Spirit Fishing
-
-| File | Place | What is gathered here | Description |
-|---|---|---|---|
-| `grounds/fish_brook.webp` | Clearbrook Shallows | Silver Spirit Minnow | A cold stream full of darting spirit minnows. |
-| `grounds/fish_carp_pond.webp` | Jade Carp Pond | Jade Carp | The old sect pond, green with lotus leaves. |
-| `grounds/fish_mist_lake.webp` | Mist Lake | Mist Lake Eel | A lake that can only be found at dawn. |
-| `grounds/fish_thunder_river.webp` | Thunder River Rapids | Thunder Sturgeon | Rapids that crackle with stray lightning. |
-| `grounds/fish_frost_abyss.webp` | Frost Abyss Lake | Frostfin | A bottomless lake under ice that never thaws. |
-| `grounds/fish_dragon_gate.webp` | Dragon-Gate Falls | Dragon-Gate Koi | Koi leap the falls here, hoping to become dragons. |
-| `grounds/fish_starlit_sea.webp` | Starlit Sea | Starlit Ray | A sea that reflects a sky no one has ever seen. |
-| `grounds/fish_void_tide.webp` | Void Tide | Void Angler | Waves of nothing lap at a shore of glass. |
-| `grounds/fish_abyss_pool.webp` | Abyss Lantern Pool | Abyss Lanternfish | A black pool where small lights rise to meet your line. |
-| `grounds/fish_storm_falls.webp` | Storm-Leap Falls | Storm-Leap Salmon | Salmon leap the falls through lightning and come down shining. |
-| `grounds/fish_cloud_sea.webp` | Cloud-Sea Shallows | Cloud-Sea Jellyfish | Jellyfish drift through the cloud sea like lanterns no one lit. |
-| `grounds/fish_heaven_river.webp` | Heavenly River Ford | Heavenly River Star Carp | The river of stars runs shallow here. The carp swim in constellations. |
-| `grounds/fish_north_dark.webp` | Pool of the Northern Dark | Kun Fry | Kun fry circle in the deep. One day they will rise as Peng and cover the sky. |
-| `grounds/fish_ink_shore.webp` | Shore of Spilled Ink | Unwritten Ink Koi | Koi of living ink swim out of half-written pages into the dark. |
-
-### Foraging
-
-| File | Place | What is gathered here | Description |
-|---|---|---|---|
-| `grounds/forage_meadow.webp` | Misty Meadow | Morning Dew Grass | Dewy slopes below the sect. Wild Spirit Grass seeds blow in. |
-| `grounds/forage_mushroom.webp` | Bamboo Shade Hollow | Cloudcap Mushroom | Damp hollows where cloudcaps grow. |
-| `grounds/forage_ginseng.webp` | Cliffside Ginseng Ledge | Cliff Spirit Ginseng | Narrow ledges where the ginseng hides from greedy hands. |
-| `grounds/forage_frost_lotus.webp` | Frost Lotus Marsh | Frost Lotus | A frozen marsh under a cold moon. |
-| `grounds/forage_flame_lily.webp` | Flame Lily Crater | Crater Flame Lily | Fire lilies bloom on the rim of a dormant volcano. |
-| `grounds/forage_snow_lotus.webp` | Snow Lotus Peak | Peak Snow Lotus | Above the cloud sea, where few cultivators dare to climb. |
-| `grounds/forage_bloodvine.webp` | Nether Bloodvine Gorge | Nether Bloodvine | Red vines creep over an old battlefield, fat on its blood-Qi. |
-| `grounds/forage_dao_fruit.webp` | Dao Fruit Grove | Dao Fruit | A hidden grove where the Dao itself bears fruit. |
-| `grounds/forage_dreamshade.webp` | Velvet Dreamshade Hollow | Velvet Dreamshade | Violet leaves that show each forager a different garden. |
-| `grounds/forage_thunder_moss.webp` | Roc-Nest Thunder Moss | Thunder Moss | Moss that grows only where lightning has struck twice. |
-| `grounds/forage_cloud_fern.webp` | Cloud-Sea Fern Banks | Cloud-Sea Fern | Ferns that root in cloud and drink the dew of heaven. |
-| `grounds/forage_star_grass.webp` | Seven-Star Meadow | Seven-Star Grass | Each blade bears seven pale stars at its tip. They fall if you breathe wrong. |
-| `grounds/forage_nine_leaf.webp` | Ruined Immortal Herb Garden | Nine-Leaf Immortal Grass | The overgrown garden of a vanished immortal, guarded by nothing but time. |
-| `grounds/forage_blank_blossom.webp` | Unwritten Blossom Field | Unwritten Blossom | Flowers with no colour yet. They wait for someone to decide what they are. |
-
-### Logging
-
-| File | Place | What is gathered here | Description |
-|---|---|---|---|
-| `grounds/log_bamboo.webp` | Cloudpeak Bamboo Grove | Cloudpeak Bamboo | Cloudpeak's own bamboo, for scroll rods and light gear. |
-| `grounds/log_ironwood.webp` | Black Ironwood Ridge | Black Ironwood | Dark-barked trees harder than mortal bronze. |
-| `grounds/log_pine.webp` | Resin-Pine Slope | Resin-Pine Amber | Old pines weeping golden amber down their bark. |
-| `grounds/log_thunderwood.webp` | Thunder-Peach Sanctuary | Thunder-Peach Wood | Sacred peach trees scarred by tribulation lightning. |
-| `grounds/log_willow.webp` | Ghost Willow Marsh | Ghost Willow Bough | Pale willows that sway with no wind. |
-| `grounds/log_immortal.webp` | Immortal Mulberry Canopy | Immortal Mulberry | Golden-veined boughs humming with a thousand years of life. |
-| `grounds/log_wutong.webp` | Phoenix Wutong Grove | Phoenix Wutong Wood | Red-leaved trees where phoenixes once nested. |
-| `grounds/log_world_tree.webp` | World-Tree Sapling | World-Tree Bark | A sapling of the tree that holds up heaven. |
-| `grounds/log_nether_cypress.webp` | Velvet Abyss Cypress Hollow | Nether Cypress | Cypresses that grow downward toward a sky that is not there. |
-| `grounds/log_storm_pine.webp` | Roc-Peak Storm Pines | Storm Pine Heartwood | Pines that lean into the gale, their heartwood ringed with lightning. |
-| `grounds/log_cloudwood.webp` | Floating Cloudwood Isles | Floating Cloudwood | Groves rooted in drifting cloud. The timber weighs less than its shadow. |
-| `grounds/log_osmanthus.webp` | Moon-Osmanthus Terrace | Moon Osmanthus Bough | Osmanthus trees the Starfall Court planted to scent the moon. |
-| `grounds/log_fusang.webp` | Fusang Sun-Tree Grove | Fusang Sunwood | The tree where the ten suns once rested. Its bark is warm at midnight. |
-| `grounds/log_jianmu.webp` | Jianmu Heaven-Ladder | Jianmu Ladder-Wood | The ladder-tree gods climbed between worlds. Its top is still unwritten. |
-
-### Mining
-
-| File | Place | What is gathered here | Description |
-|---|---|---|---|
-| `grounds/mine_copper.webp` | Spirit Copper Seam | Spirit Copper Ore | A shallow cliffside seam of Spirit Copper, flecked with quartz. |
-| `grounds/mine_iron.webp` | Frost-Mist Cold Iron Vein | Cold Iron Ore | A seam so cold the pick sticks to it. Cold Iron and runic sand. |
-| `grounds/mine_spirit_stone.webp` | Spirit-Stone Vein | Spirit Crystal | A living vein of raw Spirit Stones. Pays the sect directly. |
-| `grounds/mine_starsteel.webp` | Astral Starsteel Crater | Astral Starsteel | A crater where a star fell, still bathed in midnight Qi. |
-| `grounds/mine_cinnabar.webp` | Cinnabar Deep | Cinnabar Ore | Red tunnels where the earth-fire runs close to the stone. |
-| `grounds/mine_heaven_jade.webp` | Nine-Heavens Dragon Vein | Nine-Heavens Jade | An ancestral dragon vein whose pressure crushes the unready. |
-| `grounds/mine_void.webp` | Void Crystal Rift | Void Crystal Essence | A crack in the mountain that opens onto nothing. |
-| `grounds/mine_chaos.webp` | Primordial Chaos Lode | Primordial Chaos Ore | Ore from before heaven and earth parted. |
-| `grounds/mine_nether_silver.webp` | Velvet Abyss Silver Seam | Nether Silver | Black tunnels under the Velvet Abyss where silver grows like frost on the dark. |
-| `grounds/mine_storm_iron.webp` | Thunderhead Storm-Iron Crag | Storm Iron | A crag the thunder rocs strike every night. The iron remembers each bolt. |
-| `grounds/mine_skystone.webp` | Cloud-Sea Skystone Reef | Cloud-Sea Skystone | Floating reefs of pale stone adrift on the sea of clouds. Mind the drop. |
-| `grounds/mine_astral_gold.webp` | Starfall Meteor Field | Starfall Astral Gold | Craters of the Starfall Court's fallen stars, veined with cold gold. |
-| `grounds/mine_profound_iron.webp` | Nine-Heavens Profound Vein | Nine-Heavens Profound Iron | The black iron vein that once anchored the Nine-Heavens pagoda to the earth. |
-| `grounds/mine_origin_stone.webp` | Unwritten Origin Quarry | Unwritten Origin Stone | Where the Heavenly Script stops, the world is still raw stone waiting for a word. |
-
-## Part D: secret realms (World › Expeditions)
+## Part C: secret realms (World › Expeditions)
 Small hidden worlds a squad of companions explores for days. Paint the mood of the place as the squad
 first sees it: the entrance, the scale, the mystery.
 
@@ -385,7 +303,7 @@ first sees it: the entrance, the scale, the mystery.
 | `expeditions/exp_nine_heavens_banquet_pagoda.webp` | The Nine-Heavens Relic Pagoda | Crown of the Relic Ruins | A nine-tiered immortal pagoda frozen mid-collapse, its lacquer halls still holding ancient monarch regalia and sealed celestial larders. Guardian seals test the Dao Heart of every intruder who sets foot on the stair. |
 | `expeditions/exp_unwritten_margin_rift.webp` | The Unwritten Margin | Beyond the Unwritten Edge | A pale frontier where mountains dissolve into blank silk and discarded drafts drift like grey snow. Correction wardens patrol the white horizon, erasing anything that lacks the will to insist upon its own name. |
 
-## Part E: the ten domains (the Outer Realms)
+## Part D: the ten domains (the Outer Realms)
 The great domains the Sovereign conquers through campaigns, each with a ruler. Paint the domain as a grand
 landscape, its seat of power in it.
 
@@ -402,7 +320,7 @@ landscape, its seat of power in it.
 | `domains/starfall_celestial_court.webp` | Starfall Celestial Court | Saintess Xing Lan (Heavenly Maiden) | Celestial spires of starlight and astrolabes, where Saintess Xing Lan reads the heavens. |
 | `domains/crimson_eclipse_abyss.webp` | Crimson Eclipse Abyss | Matriarch Chi Yue (Demoness) | The scarlet scar beyond the sky, ruled for thirty thousand years by Matriarch Chi Yue. |
 
-## Part F: cities
+## Part E: cities
 | File | City | Subtitle | Description |
 |---|---|---|---|
 | `cities/qingyun_market.webp` | Qingyun Border Market | Border Crossroads below Cloudpeak · Herbs, Bamboo & Rumours | Lantern-strung stalls at the foot of Cloudpeak Ridge, where wandering cultivators trade herbs, beast hides and gossip. Every tea house here has a theory about the gentle young master who rebuilt the ruins on the ridge. |
@@ -410,7 +328,7 @@ landscape, its seat of power in it.
 | `cities/cinnabar_valley.webp` | Cinnabar Pill Valley | Steaming Cauldron Ravine · Herbs, Elixirs & Old Grudges | An aromatic canyon warmed by earth-fire, where apothecaries trade Jade Lotuses, Blood Orchids and furnace sutras, and still gossip about the alchemist Shen Lian, whom the Bamboo Sanctuary expelled and the valley never stopped buying from. |
 | `cities/starfall_citadel.webp` | Starfall Citadel | Floating Observatory Market · High-Realm Relics | Marble terraces floating above meteoric clouds, in the shadow of the Upper Realm. Old cultivators trade Starsteel, Wyrm Scales, Void Essence and forbidden manuals here, and speak of the Upper Tribunal only in whispers. |
 
-## Part G: meditation spots (square vignettes)
+## Part F: meditation spots (square vignettes)
 Where the Sovereign sits to cultivate. Square, see “Shapes”.
 
 | File | Spot | Description |
@@ -432,16 +350,15 @@ Where the Sovereign sits to cultivate. Square, see “Shapes”.
 ## What to deliver
 ```
 places-batch-N.zip
-  zones/<id>.webp            (Part A)
+  zones/<id>.webp            (Part A: region paintings)
   creatures/<id>.webp        (Part B)
-  grounds/<id>.webp          (Part C)
-  expeditions/<id>.webp      (Part D)
-  domains/<id>.webp          (Part E)
-  cities/<id>.webp           (Part F)
-  spots/<id>.webp            (Part G)
+  expeditions/<id>.webp      (Part C)
+  domains/<id>.webp          (Part D)
+  cities/<id>.webp           (Part E)
+  spots/<id>.webp            (Part F)
 ```
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
-hunting grounds per batch (banner and creatures), then the hunting-craft grounds, then the rest in order.
+regions per batch (painting and creatures), then the rest in order.
 
 ## Thank you
 If a picture would look at home hanging next to `references/world_map.webp`, it's right.

@@ -19,7 +19,6 @@ import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS } from "../src/data/skills/tools";
 import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
 import { PILLS, TECHNIQUES, REALM_TARGETS } from "../src/data/gameData";
-import { GATHERING_NODES } from "../src/data/skills/nodes";
 import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
 
@@ -53,8 +52,8 @@ export function buildCatalogue(): Record<string, string[]> {
     "minigames/garden": ["weed", "dry", "ripe", "done"],
     creatures: uniq(ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => m.id))),
     zones: uniq(ZONES.map((z) => z.id)),
-    // Places (docs/gemini-content/PLACES_BRIEF.md): painted 16:9 landscapes.
-    grounds: GATHERING_NODES.map((n) => n.id),
+    // Places (docs/gemini-content/PLACES_BRIEF.md): painted 16:9 landscapes. Gathering spots have no
+    // picture of their own: they lie in the regions (zones), see src/data/regions.ts.
     expeditions: EXPEDITIONS.map((e) => e.id),
     cities: CITIES.map((c) => c.id),
     domains: REALM_TARGETS.map((r) => r.id),

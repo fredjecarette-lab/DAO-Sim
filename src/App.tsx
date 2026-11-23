@@ -3758,6 +3758,7 @@ export default function App() {
             onStartGroveCombat={handleStartGroveCombat}
             martialActions={martialActions}
             onOpenCooking={() => openSkillInPlace("cooking")}
+            onOpenSkill={openSkillInPlace}
             onCombatAction={handleCombatAction}
             onUseCombatItem={handleUseCombatItem}
             onToggleAutoBattle={handleToggleAutoBattle}

@@ -43,7 +43,7 @@ const SPEC = (cat: string): Spec => {
   if (cat === "minigames" || cat === "hero") return { ratio: 3 / 4, min: 1200, view: "portrait" };
   if (cat === "milestones" || cat === "joint") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "zones") return { ratio: 16 / 9, min: 1280, view: "cg" };
-  if (cat === "grounds" || cat === "expeditions" || cat === "cities" || cat === "domains") return { ratio: 16 / 9, min: 1280, view: "cg" };
+  if (cat === "expeditions" || cat === "cities" || cat === "domains") return { ratio: 16 / 9, min: 1280, view: "cg" };
   if (cat === "creatures") return { ratio: 1, min: 512, view: "creature" };
   return { ratio: 1, min: 256, view: "icon" };
 };

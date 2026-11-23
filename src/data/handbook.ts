@@ -359,7 +359,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Gathering",
         items: [
           "**One activity at a time** (hunting shares the slot), running offline too.",
-          "Each skill has 14 locations; deeper tiers need both skill level and realm.",
+          "Each skill has 14 locations, one in each of the world's **14 regions** (the hunting grounds of World › Hunt); deeper regions need both skill level and realm. Open a hunting ground to see what every craft gathers there.",
           "Working one location builds its **mastery** (faster, more double drops).",
           "**Tools** from the Forge add up to +75% speed. Win the gathering minigame for an instant bundle of actions.",
           "Assign a companion as **overseer** of a skill: they gather at 25–50% of your speed alongside you (materials only, no XP).",

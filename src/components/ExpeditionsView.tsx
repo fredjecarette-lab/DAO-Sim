@@ -84,6 +84,8 @@ interface ExpeditionsViewProps {
   onStartGroveCombat: (groveId: string) => void;
   martialActions?: import("../hooks/useMartialActions").MartialActions;
   onOpenCooking?: () => void;
+  /** Open a gathering craft (from a hunting ground's "Also gathered here"). */
+  onOpenSkill?: (skill: import("../types/game").IdleSkillId) => void;
   onCombatAction: (
     action: "strike" | "palm" | "guard" | "dodge" | "combo" | "retreat"
   ) => void;
@@ -153,6 +155,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
   onStartGroveCombat,
   martialActions,
   onOpenCooking,
+  onOpenSkill,
   onCombatAction,
   onUseCombatItem,
   onToggleAutoBattle,
@@ -456,7 +459,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
 
             {subView === "groves" && !activeCombat && (
               <>
-                {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} heroPortrait={protagonistPortrait} />}
+                {martialActions && <HuntingGrounds game={gameState} actions={martialActions} onOpenCooking={onOpenCooking} onOpenSkill={onOpenSkill} heroPortrait={protagonistPortrait} />}
                 <ScrollHeader title="Secret groves" meta="Duels · repeatable" className="mb-0 mt-1" />
                 <Stagger className="space-y-4">
                   {openGroves.map((grove) => (

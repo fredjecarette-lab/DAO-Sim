@@ -3,14 +3,13 @@
 // every asset, its file name and a prompt.
 //
 //   creatures/<monsterId>.svg        hunting-ground creatures (World › Hunt, Bestiary)
-//   zones/<zoneId>.svg               hunting-ground banners
+//   zones/<zoneId>.svg               the fourteen regions: hunting grounds and the gathering crafts' regions
 //   gear/slot/<slot>.svg             one icon per equipment slot (weapon, offhand, head, …)
 //   gear/recipe/<recipeId>.svg       a specific piece (e.g. legendary_<zoneId>)
 //   items/<kind>/<key>.svg           resource, pill, scroll, dish, tool, crop, pet
 //   maps/world.webp                  the World map painting (1000 × 2600 frame, docs/art-guides/)
 //   maps/sect.webp, maps/sect_<style>.webp   the Sect mountain painting (1000 × 1560 frame)
 //   minigames/<minigameId>.webp      backdrop behind a minigame (portrait 3:4, dark, quiet)
-//   grounds/<nodeId>.webp            a gathering ground (mining, logging, foraging, fishing, hunting craft)
 //   expeditions/<id>.webp            a secret realm (World › Expeditions)
 //   cities/<cityId>.webp, domains/<realmId>.webp   cities and the ten domains (world map place sheet)
 //   (places: docs/gemini-content/PLACES_BRIEF.md; all 16:9 landscapes)

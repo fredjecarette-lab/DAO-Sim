@@ -14,6 +14,7 @@ import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
 import { REALM_TARGETS } from "../src/data/gameData";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
+import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
 import { existingArt } from "./art-catalogue";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -51,7 +52,8 @@ const exp = EXPEDITIONS.filter((e) => missing("expeditions", e.id));
 const dom = REALM_TARGETS.filter((r) => missing("domains", r.id));
 const cit = CITIES.filter((c) => missing("cities", c.id));
 const spo = MEDITATION_SPOTS.filter((s) => missing("spots", s.id));
-count += exp.length + dom.length + cit.length + spo.length;
+const spec = REGION_SPECIALTIES.filter((s) => missing("items/scroll", s.key));
+count += exp.length + dom.length + cit.length + spo.length + spec.length;
 
 const md = `# Gemini brief: painted places (the fourteen regions, secret realms, domains and more)
 
@@ -85,7 +87,7 @@ hand as the references in \`references/\` (the world map painting and the painte
 |---|---|---|---|
 | A, C, D, E (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
 | B (creatures) | **square** | **1024 × 1024** | One creature, whole body, **facing left** (towards the hero), feet or base near the lower edge, **transparent background** (like the references). Must still read at 64 px: a strong silhouette. |
-| F (meditation spots) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
+| F, G (spots, specialties) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
 
 PNG or WebP. We keep full quality; there is no size limit.
 
@@ -123,6 +125,14 @@ Where the Sovereign sits to cultivate. Square, see “Shapes”.
 
 ${table(["File", "Spot", "Description"], spo.map((s) => [`\`spots/${s.id}.webp\``, s.name, s.desc]))}
 
+## Part G: regional specialties (square item icons)
+Each region has a specialty: a talisman written from what all five crafts gather there and the region's
+hunting trophy. Paint the talisman itself as an item icon, in the style of the item icons in the game: the
+object alone, centred, on plain rice paper (we cut the paper away), strong silhouette, its materials visible
+in it (the fang tied to bamboo paper, the amber poured over the plate).
+
+${table(["File", "Specialty", "Region", "What it is"], spec.map((s) => [`\`items/scroll/${s.key}.webp\``, s.name, ZONES.find((z) => z.id === s.regionId)?.name ?? s.regionId, s.flavour]))}
+
 ## What to deliver
 \`\`\`
 places-batch-N.zip
@@ -132,6 +142,7 @@ places-batch-N.zip
   domains/<id>.webp          (Part D)
   cities/<id>.webp           (Part E)
   spots/<id>.webp            (Part F)
+  items/scroll/<key>.webp    (Part G)
 \`\`\`
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

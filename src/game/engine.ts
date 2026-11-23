@@ -4,6 +4,7 @@
 import { BUILDINGS, CROPS, PILLS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
 import { admitGateVisitors } from "../data/companionsRoster";
 import { FORGE_RECIPES, GATHERING_NODES, SCROLL_RECIPES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
+import { SPECIALTY_BY_KEY, effectsText } from "../data/regionSpecialties";
 import { REALM_OUTPOSTS, getLocationDisplayName } from "../data/worldData";
 import { CropKey, DailyQuest, GameState, QuestActionType, ResourceKey } from "../types/game";
 import { RewardBurstKind, captureRewardOrigin, emitRewardBurst, noteIncomingReward } from "../components/RewardFlyOverlay";
@@ -334,9 +335,13 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
         resources[k] = (resources[k] ?? 0) + v;
       }
     }
+    // A regional specialty written for the first time keeps its permanent bonus.
+    const spec = SPECIALTY_BY_KEY.get(key);
+    const firstSpecialty = Boolean(spec) && !(prev.specialtiesMade ?? []).includes(key);
     return {
       ...prev,
       resources,
+      ...(firstSpecialty ? { specialtiesMade: [...(prev.specialtiesMade ?? []), key] } : null),
       scrolls: { ...prev.scrolls, [key]: (prev.scrolls[key] ?? 0) + 1 },
       skillXp: {
         ...prev.skillXp,
@@ -346,7 +351,12 @@ function finishClassicJob(prev: GameState, job: TimedJob, focusNote: string): Ga
       counters: { ...prev.counters, scribed: (prev.counters?.scribed ?? 0) + 1 },
       dailyQuests: advanceQuestProgress(prev.dailyQuests, "scribe", 1),
       discoveredIds: addDiscoveries(prev.discoveredIds, [`scroll:${key}`]),
-      log: appendLog(prev.log, prev.day, `Scribed ${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.`),
+      log: appendLog(
+        prev.log,
+        prev.day,
+        `Scribed ${recipe.name}${focusNote}${saveMats ? " (materials preserved!)" : ""}.` +
+          (firstSpecialty && spec ? ` The first of its kind: ${effectsText(spec.permanent)} for good.` : "")
+      ),
     };
   }
   if (job.station === "library") {

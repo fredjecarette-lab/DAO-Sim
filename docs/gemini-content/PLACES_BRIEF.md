@@ -2,7 +2,7 @@
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**165 pictures** below; they can come over many batches, in the order of the parts.
+**179 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -30,7 +30,7 @@ hand as the references in `references/` (the world map painting and the painted 
 |---|---|---|---|
 | A, C, D, E (places) | **landscape 16:9** | at least **1600 × 900** (bigger welcome) | Shown as a wide strip across a card, cropped to about 3:1 through the **middle**: keep the key shapes in the middle band; the top and bottom fifth may be cut. No people in the foreground (a tiny distant figure is fine). |
 | B (creatures) | **square** | **1024 × 1024** | One creature, whole body, **facing left** (towards the hero), feet or base near the lower edge, **transparent background** (like the references). Must still read at 64 px: a strong silhouette. |
-| F (meditation spots) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
+| F, G (spots, specialties) | **square** | **1024 × 1024** | A small vignette of the place on paper, centred, fading out at the edges. Shown tiny (about 36 px) as a seal and larger in lists: one clear motif. |
 
 PNG or WebP. We keep full quality; there is no size limit.
 
@@ -347,6 +347,29 @@ Where the Sovereign sits to cultivate. Square, see “Shapes”.
 | `spots/starfall_court.webp` | Starfall Observatory | The celestial court's observatory, now yours. |
 | `spots/dao_heart.webp` | Heart of the Dao | Where heaven and earth meet in your own chest. |
 
+## Part G: regional specialties (square item icons)
+Each region has a specialty: a talisman written from what all five crafts gather there and the region's
+hunting trophy. Paint the talisman itself as an item icon, in the style of the item icons in the game: the
+object alone, centred, on plain rice paper (we cut the paper away), strong silhouette, its materials visible
+in it (the fang tied to bamboo paper, the amber poured over the plate).
+
+| File | Specialty | Region | What it is |
+|---|---|---|---|
+| `items/scroll/spec_bamboo_hollows.webp` | Mist-Fox Bamboo Charm | The Bamboo Hollows | Bamboo paper inked with copper and dew, tied with a fox's fang. The hollows open their paths to whoever carries it. |
+| `items/scroll/spec_misty_thickets.webp` | Stag-Antler Fog Ward | The Misty Thickets | Antler dust and ironwood ash pressed into a ward. The fog of the thickets will not let anything hurt its bearer twice. |
+| `items/scroll/spec_ironback_ravine.webp` | Ironback Amber Seal | Ironback Ravine | Resin amber poured over a shard of ironback plate. The seal strikes like a charging boar. |
+| `items/scroll/spec_lotus_marshes.webp` | Blood-Lotus Crow Talisman | The Blood-Lotus Marshes | Frost lotus and a blood-crow plume on peach-wood paper. The marsh's stillness settles in the chest. |
+| `items/scroll/spec_coldiron_caverns.webp` | Golem-Heart Forge Seal | The Cold-Iron Caverns | Cinnabar and ghost willow wound around a golem's heartstone. Every hand that works near it works quicker. |
+| `items/scroll/spec_frostveil_steppe.webp` | Frostfang Snow-Lotus Ward | The Frostveil Steppe | Snow lotus and frostfang ivory in a ward of white jade. It keeps the heart cold when Heaven tests it. |
+| `items/scroll/spec_ashen_wastes.webp` | Ashsteel Battle Edict | The Ashen Blade Wastes | An old war edict copied in bloodvine ink onto wutong paper, weighted with ashsteel. The dead armies still answer it. |
+| `items/scroll/spec_wyrm_trench.webp` | Wyrm-Ember Dao Seal | Crimson Wyrm Trench | A Dao fruit sealed in world-tree bark over a wyrm's ember heart. Lessons come quickly in its warmth. |
+| `items/scroll/spec_abyss_underways.webp` | Abyssal Silk Dream Lantern | The Abyss Underways | Dreamshade and lanternfish oil behind a screen of abyssal silk. Poisons fade and the mind sinks deep. |
+| `items/scroll/spec_roc_peaks.webp` | Storm-Talon Thunder Drum | Thunder Roc Peaks | A charm drum of kui hide and storm-pine, struck with a roc's talon. Beasts drop more when it sounds. |
+| `items/scroll/spec_cloud_sea.webp` | Cloud-Whale Ambergris Censer | The Sea of Clouds | Ambergris burned on cloudwood over skystone. The smoke carries Qi the way the cloud sea carries whales. |
+| `items/scroll/spec_starfall_ruins.webp` | Fallen-Star Osmanthus Chart | Ruins of the Starfall Court | A star chart drawn in osmanthus ink around a fallen star's core. It shows the gap in Heaven's guard. |
+| `items/scroll/spec_relic_ruins.webp` | Pagoda-Relic Fusang Seal | Nine-Heavens Relic Ruins | Fusang wood and a pagoda relic shard bound with immortal herbs. Old masters seem to guide every hand. |
+| `items/scroll/spec_unwritten_edge.webp` | Script-Ash Unwritten Edict | The Unwritten Edge | An edict written in the ash of the Heavenly Script on jianmu paper. For an hour, nothing is written for you. |
+
 ## What to deliver
 ```
 places-batch-N.zip
@@ -356,6 +379,7 @@ places-batch-N.zip
   domains/<id>.webp          (Part D)
   cities/<id>.webp           (Part E)
   spots/<id>.webp            (Part F)
+  items/scroll/<key>.webp    (Part G)
 ```
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

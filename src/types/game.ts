@@ -855,7 +855,22 @@ export type ScrollKey =
   | "starCompass"
   | "pixiuSeal"
   | "jianmuLadder"
-  | "unwrittenEdict";
+  | "unwrittenEdict"
+  // Regional specialties (src/data/regionSpecialties.ts)
+  | "spec_bamboo_hollows"
+  | "spec_misty_thickets"
+  | "spec_ironback_ravine"
+  | "spec_lotus_marshes"
+  | "spec_coldiron_caverns"
+  | "spec_frostveil_steppe"
+  | "spec_ashen_wastes"
+  | "spec_wyrm_trench"
+  | "spec_abyss_underways"
+  | "spec_roc_peaks"
+  | "spec_cloud_sea"
+  | "spec_starfall_ruins"
+  | "spec_relic_ruins"
+  | "spec_unwritten_edge";
 
 export type { SkillsState } from "./skills";
 
@@ -1175,6 +1190,8 @@ export interface GameState {
   pills: Record<PillKey, number>;
   resources: Record<ResourceKey, number>;
   scrolls: Record<ScrollKey, number>;
+  /** Regional specialties written at least once (keys); each adds its permanent bonus. Optional: old saves. */
+  specialtiesMade?: string[];
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
   inventoryGear: GearInstance[];

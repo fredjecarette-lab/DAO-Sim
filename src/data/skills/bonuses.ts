@@ -18,6 +18,7 @@ import { channelBonuses } from "../cultivation/meridians";
 import { rootSkillSpeed } from "../cultivation/roots";
 import { CULTIVATION_TUNING } from "../cultivation/tuning";
 import { computeSkillBonuses } from "../skillsAndQuests";
+import { specialtyPermanentEffects } from "../regionSpecialties";
 
 export type LifeBonuses = Required<Omit<BuffEffects, never>> & {
   /** Combat max-health multiplier. */
@@ -72,6 +73,8 @@ export function collectLifeBonuses(state: GameState, now = Date.now()): LifeBonu
   patronageEffects(state).forEach((e) => add(out, e));
   // Bond Ladder: each companion's signature perk, growing with her milestone scenes.
   bondLadderEffects(state).forEach((e) => add(out, e));
+  // Regional specialties: each one written at least once keeps a small bonus for good.
+  specialtyPermanentEffects(state.specialtiesMade).forEach((e) => add(out, e));
   ls.activeBlessings.forEach((id) => add(out, BLESSINGS.find((b) => b.id === id)?.effects));
   const spot = getMeditationSpot(ls.meditationSpot);
   add(out, spot.effects);

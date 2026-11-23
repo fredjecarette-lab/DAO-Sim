@@ -20,6 +20,7 @@ import {
 } from "../types/game";
 import { NEW_RESOURCES } from "./skills/items";
 import { LIFE_FORGE_RECIPES, LIFE_SCROLL_RECIPES } from "./skills/gear";
+import { REGION_SPECIALTY_RECIPES } from "./regionSpecialties";
 import { autoCraftXp } from "./skills/recipes";
 import { levelForXp, levelProgress } from "./skills/xp";
 import { forgeDurationMs, scribeDurationMs } from "./timedActions";
@@ -708,7 +709,7 @@ export const FORGE_RECIPES: ForgeRecipeDef[] = [...BASE_FORGE_RECIPES, ...LIFE_F
   xp: Math.max(r.xp, autoCraftXp(forgeDurationMs(r.minForgeLevel, 0) / 1000, r.reqSkillLevel)),
 }));
 
-export const SCROLL_RECIPES: ScrollDef[] = [...BASE_SCROLL_RECIPES, ...LIFE_SCROLL_RECIPES].map((r) => ({
+export const SCROLL_RECIPES: ScrollDef[] = [...BASE_SCROLL_RECIPES, ...LIFE_SCROLL_RECIPES, ...REGION_SPECIALTY_RECIPES].map((r) => ({
   ...r,
   xp: Math.max(r.xp, autoCraftXp(scribeDurationMs(r.minWorkshopLevel, 0) / 1000, r.reqSkillLevel)),
 }));

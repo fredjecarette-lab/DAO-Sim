@@ -264,7 +264,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <div className="anim-unroll mt-2">
                 <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[110px] w-full" />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
-                <GatheredHere zi={zi} exclude={skill} title="Also in this region" onOpenSkill={onOpenSkill} />
+                <GatheredHere zi={zi} exclude={skill} title="Also in this region" game={game} onOpenSkill={onOpenSkill} />
               </div>
             )}
           </Panel>

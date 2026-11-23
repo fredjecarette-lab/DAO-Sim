@@ -74,6 +74,7 @@ async function startServer() {
               reply: { type: Type.STRING },
               thought: { type: Type.STRING },
               suggestions: { type: Type.ARRAY, items: { type: Type.STRING } },
+              mood: { type: Type.STRING },
             },
             required: ["reply", "thought", "suggestions"],
           },

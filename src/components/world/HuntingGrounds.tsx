@@ -3,8 +3,6 @@
 
 import React, { useMemo, useState } from "react";
 import type { GameState, IdleSkillId } from "../../types/game";
-import { gatheringInRegion } from "../../data/regions";
-import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { ZONES } from "../../data/martial/zones";
 import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
@@ -32,6 +30,7 @@ import type { MartialActions } from "../../hooks/useMartialActions";
 import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx } from "../ui";
 import type { SealTone } from "../ui";
 import { PlaceBanner } from "./parts";
+import { GatheredHere } from "./GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 
@@ -81,35 +80,6 @@ const IdleBadge: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfile
 
 const fmtSec = (ms: number) => (ms < 60000 ? `${Math.round(ms / 1000)}s` : `${(ms / 60000).toFixed(1)}m`);
 const n = (v: number) => (v >= 10000 ? `${(v / 1000).toFixed(v >= 100000 ? 0 : 1)}K` : Math.round(v).toLocaleString());
-
-/** The gathering spots of every craft that lie in this hunting ground (same region, same realm). */
-const GatheredHere: React.FC<{ zi: number; onOpenSkill?: (skill: IdleSkillId) => void }> = ({ zi, onOpenSkill }) => {
-  const spots = gatheringInRegion(zi);
-  if (!spots.length) return null;
-  return (
-    <div className="mt-2.5 border-t border-[color:var(--hairline)] pt-2.5">
-      <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-3">Also gathered here</div>
-      <div className="flex flex-wrap gap-1.5">
-        {spots.map((n) => (
-          <button
-            key={n.id}
-            type="button"
-            title={`${n.name} (${SKILL_DEFS[n.skill]?.name})`}
-            onClick={() => onOpenSkill?.(n.skill)}
-            disabled={!onOpenSkill}
-            className="pressable inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-ink-2/20 bg-paper-4 py-0.5 pl-1 pr-2.5 text-left text-[11.5px] font-semibold leading-tight text-ink-2"
-          >
-            <ItemIcon kind="resource" itemKey={n.primaryDrop.key} size={22} />
-            <span>
-              {RESOURCES[n.primaryDrop.key]?.name ?? n.primaryDrop.key}
-              <span className="font-normal text-ink-3"> · {SKILL_DEFS[n.skill]?.name}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-};
 
 export const HuntingGrounds: React.FC<{
   game: GameState;
@@ -273,7 +243,7 @@ export const HuntingGrounds: React.FC<{
                     />
                   ))}
                 </ul>
-                <GatheredHere zi={zi} onOpenSkill={onOpenSkill} />
+                <GatheredHere zi={zi} title="Also gathered here" onOpenSkill={onOpenSkill} />
               </div>
             )}
           </Panel>

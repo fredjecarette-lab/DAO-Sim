@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
-import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
+import type { GameState, GatheringNodeDef, GatheringSkillId, IdleSkillId, ResourceKey } from "../../types/game";
 import { REALMS, calculateEconomyRates } from "../../data/gameData";
 import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
@@ -16,6 +16,7 @@ import { canUseNode, overseerSpeed, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { DaoImg } from "../DaoImg";
 import { PlaceBanner } from "../world/parts";
+import { GatheredHere } from "../world/GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
@@ -30,7 +31,8 @@ interface Props {
   tab: GatherTab;
   actions: LifeSkillActions;
   onPlayLive: (skill: GatheringSkillId) => void;
-  onOpenSkill: (skill: "forging") => void;
+  /** Open another skill (the Forge from Tools; another craft from a region's "Also in this region"). */
+  onOpenSkill: (skill: IdleSkillId) => void;
 }
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -262,6 +264,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <div className="anim-unroll mt-2">
                 <PlaceBanner src={artFor("zones", zone.id)} className="mb-2.5 h-[110px] w-full" />
                 <ul className="divide-y divide-[color:var(--hairline)]">{list.map(renderNode)}</ul>
+                <GatheredHere zi={zi} exclude={skill} title="Also in this region" onOpenSkill={onOpenSkill} />
               </div>
             )}
           </Panel>

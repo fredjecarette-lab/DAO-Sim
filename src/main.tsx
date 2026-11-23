@@ -21,6 +21,8 @@ import '@fontsource/spectral/400-italic.css';
 import '@fontsource/spectral/500-italic.css';
 import '@fontsource/yuji-syuku/400.css';
 import '@fontsource/ma-shan-zheng/400.css';
+// Button labels: a calligraphic serif, crisp but pen-written (see .btn-ghost / .btn-lacquer).
+import '@fontsource/cormorant-garamond/latin-700.css';
 import './index.css';
 // Dark theme (Settings > Theme): token flips + generated remaps of hard-coded colours.
 import './theme-dark.css';

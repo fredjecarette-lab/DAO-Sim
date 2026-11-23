@@ -6,6 +6,10 @@ import { lastSaveExport, markSaveExported } from "../data/gameData";
 import { setPref, usePref } from "../game/prefs";
 import { FreeTalkError, requestFreeTalk } from "../ai/freeTalk";
 import { lastUsedModel } from "../ai/models";
+
+declare const __APP_VERSION__: string;
+/** The installed build ("1.0.104"; "dev" outside the APK build). */
+const APP_VERSION = typeof __APP_VERSION__ === "string" ? __APP_VERSION__ : "dev";
 import { TEXT_SCALES, readTextScale, saveTextScale, type TextScaleId } from "../utils/textScale";
 import { THEMES, readTheme, saveTheme, type ThemeId } from "../utils/theme";
 
@@ -409,6 +413,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </button>
         )}
       </section>
+      <p className="mt-4 text-center text-[11.5px] tabular-nums text-ink-3">Fated Dao {APP_VERSION}</p>
     </ParchmentDialog>
   );
 };

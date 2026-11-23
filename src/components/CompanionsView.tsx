@@ -336,7 +336,8 @@ export const CompanionsView: React.FC<CompanionsViewProps> = ({
     const personalBondQuest = c.recruited ? getCompanionBondQuest(c, gameState) : null;
     const hasQuest =
       (!c.recruited && !c.staysInDomain && arrived && Boolean(currentRecruitStep)) ||
-      Boolean(c.staysInDomain && questDef) ||
+      // A sovereign's questline starts once her domain is yours (allied or conquered on the World map).
+      Boolean(c.staysInDomain && questDef && domainOpen) ||
       Boolean(personalBondQuest && onAdvanceCompanionBondQuest && bondStage < personalBondQuest.steps.length);
     const milestoneReady = getCompanionMilestones(c).some(
       (m) =>

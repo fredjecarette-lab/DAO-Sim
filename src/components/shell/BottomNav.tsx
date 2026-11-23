@@ -52,11 +52,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
               active ? "text-[#f3cf7a]" : "text-[#cdb98f] hover:text-[#f1eee6]"
             )}
           >
+            {/* Active: a soft lantern glow behind the icon and a thin brush stroke under the label
+                (no marker on the top edge: it read as a bump on the gold border). */}
             {active && (
-              <>
-                <span aria-hidden="true" className="nav-bar absolute left-1/2 top-0 h-[3px] w-9 -translate-x-1/2 rounded-b bg-[#f3cf7a]" />
-                <span aria-hidden="true" className="nav-glow pointer-events-none absolute left-1/2 top-1 h-10 w-12 -translate-x-1/2 rounded-full" />
-              </>
+              <span aria-hidden="true" className="nav-glow pointer-events-none absolute left-1/2 top-1 h-11 w-14 -translate-x-1/2 rounded-full" />
             )}
             <span key={active ? "on" : "off"} className={cx("relative", active && "nav-pop")}>
               <InkIcon name={item.icon} size={23} />
@@ -66,8 +65,9 @@ export const BottomNav: React.FC<BottomNavProps> = ({ current, onSelect, badges 
                 </span>
               )}
             </span>
-            <span className="max-w-full whitespace-nowrap px-0.5 text-[10.5px] font-semibold leading-none tracking-[-0.01em]">
+            <span className="relative max-w-full whitespace-nowrap px-0.5 text-[10.5px] font-semibold leading-none tracking-[-0.01em]">
               {item.label}
+              {active && <span aria-hidden="true" className="nav-stroke absolute -bottom-[5px] left-1/2 h-[1.5px] w-7 -translate-x-1/2" />}
             </span>
           </button>
         );

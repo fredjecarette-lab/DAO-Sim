@@ -430,7 +430,9 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
       <div
         role="radiogroup"
         aria-label="Seed to plant"
-        className="-mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]"
+        // A scrolling row clips anything outside it on every side: room around the chips, and the
+        // selected chip's highlight drawn inside its border (it was cut off at the top).
+        className="-mx-1.5 mt-2.5 flex snap-x gap-2 overflow-x-auto px-1.5 py-1 [scrollbar-width:thin]"
       >
         {CROP_KEYS.map((key) => {
           const active = selectedSeed === key;
@@ -449,7 +451,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
               onClick={() => onSelectSeed(key)}
               className={cx(
                 "pressable flex min-h-[48px] w-[112px] shrink-0 snap-start items-center gap-1.5 rounded-lg border p-1.5 text-left transition-colors",
-                active ? "border-jade bg-[#e3efe7] shadow-[0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
+                active ? "border-jade bg-[#e3efe7] shadow-[inset_0_0_0_1px_var(--jade)]" : "border-ink-2/20 bg-paper-4/60",
                 !unlocked && "cursor-not-allowed opacity-55 grayscale"
               )}
             >

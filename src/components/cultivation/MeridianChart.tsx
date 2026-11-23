@@ -1,5 +1,8 @@
 import React, { useId, useMemo, useRef, useState } from "react";
 import { bakeSvg } from "../ui/bakedSvg";
+import { artFor } from "../../data/artRegistry";
+
+const PAINTED_BODY = artFor("cultivation", "meridian_body");
 import { cx } from "../ui/cx";
 
 /**
@@ -151,6 +154,8 @@ const CHANNEL_IDS = Object.keys(LAYOUT) as ChannelId[];
 const PATHS = Object.fromEntries(CHANNEL_IDS.map((id) => [id, curve(LAYOUT[id].pts, LAYOUT[id].closed)])) as Record<ChannelId, string>;
 const SAMPLES = Object.fromEntries(CHANNEL_IDS.map((id) => [id, samples(LAYOUT[id].pts, LAYOUT[id].closed)])) as Record<ChannelId, P[]>;
 const BODY_PATH = curve(BODY, true);
+/** For docs/art-guides/meridian_body_guide (scripts/meridian-guide.ts): the exact shapes the game draws. */
+export const MERIDIAN_GUIDE = { BODY_PATH, PATHS, LAYOUT, DANTIAN };
 
 /**
  * The figure as an ink-wash painting (baked to an image once, no live filters): a brushed ensō
@@ -386,7 +391,9 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
         </defs>
 
         {/* Silhouette: mist, ink wash and a wavering brush outline (baked once, no live filter) */}
-        <image href={silhouetteUrl()} x={0} y={0} width={240} height={420} aria-hidden="true" pointerEvents="none" />
+        {/* A painted figure (Gemini, src/art/gemini/cultivation/meridian_body.webp, painted on
+            docs/art-guides/meridian_body_guide.png so the channels line up) replaces the drawn one. */}
+        <image href={PAINTED_BODY ?? silhouetteUrl()} x={0} y={0} width={240} height={420} preserveAspectRatio="xMidYMid slice" aria-hidden="true" pointerEvents="none" />
 
         {/* Channels (visual only) */}
         <g aria-hidden="true" pointerEvents="none" fill="none" strokeLinecap="round" strokeLinejoin="round">

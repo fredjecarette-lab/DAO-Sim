@@ -45,6 +45,7 @@ export function buildCatalogue(): Record<string, string[]> {
   return {
     walk: ["sky", "far", "mid", "near", "fore"],
     maps: ["world", ...SECT_STYLES],
+    cultivation: ["meridian_body"],
     minigames: MINIGAMES,
     "minigames/garden": ["weed", "dry", "ripe", "done"],
     creatures: uniq(ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => m.id))),

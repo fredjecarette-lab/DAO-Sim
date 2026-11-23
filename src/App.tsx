@@ -21,6 +21,7 @@ import { ChatMessage, CombatState, Companion, CropKey, DialogueOption, DialogueT
 import { sound } from "./utils/sound";
 import { ABODE_IMAGE, CultivateView, CultivateSubView, CULTIVATE_SUBVIEWS, StoryFlashNotice } from "./components/CultivateView";
 import { StartupScreen } from "./components/StartupScreen";
+import { ZONES } from "./data/martial/zones";
 import { ITEM_ART } from "./data/itemIllustrations";
 import { getDynamicCompanionOverviewArt } from "./data/companionIllustrations";
 import { SectAndAlchemyView, SectSubView } from "./components/SectAndAlchemyView";
@@ -210,9 +211,13 @@ export default function App() {
           .flatMap((c) => [getDynamicCompanionOverviewArt(c, g.chatHistory?.[c.id] ?? []).portraitUrl, c.portraitUrl])
       )].slice(0, 16),
     ];
+    // Small pictures lists are made of, all of them; creatures and region paintings (big, and growing
+    // with every art batch) only for the regions you've reached and the next one.
+    const reached = ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 1);
     const small = [
-      ...artUrls(["items", "gear", "creatures", "zones", "techniques", "spots", "blessings", "skills"]),
+      ...artUrls(["items", "gear", "techniques", "spots", "blessings", "skills"]),
       ...Object.values(ITEM_ART),
+      ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id))]),
     ];
     const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
     const report = () =>
@@ -272,6 +277,13 @@ export default function App() {
         { pin: true }
       );
       preloadImages([...mine.map((c) => c.portraitUrl), ...g.companions.filter((c) => !c.recruited).slice(0, 6).map((c) => c.portraitUrl)]);
+      // The next regions' paintings and creatures, quietly, one at a time in idle moments.
+      preloadImages(
+        ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [
+          artFor("zones", z.id),
+          ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id)),
+        ])
+      );
     }, 1200);
     return () => window.clearTimeout(t);
   }, []);

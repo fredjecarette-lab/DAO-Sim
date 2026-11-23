@@ -23,7 +23,7 @@ import { COMPANION_GIFT_CATALOG } from "../data/guidedDialogue";
 import { getCompanionBondQuest } from "../data/storyQuests";
 import { AI_AVAILABLE } from "../utils/platform";
 import { getPref } from "../game/prefs";
-import { currentModel, withModel } from "./models";
+import { currentModel, generateQuick, withModel } from "./models";
 
 export interface FreeTalkMessage {
   id: string;
@@ -334,7 +334,9 @@ function explain(err: unknown): FreeTalkError {
     return make("model", "No Gemini model this key can use was found. Clear the model field in Settings › Free talk & Gemini and tap Test.");
   if (/SAFETY|blocked|PROHIBITED/i.test(msg))
     return make("blocked", "Gemini declined to answer that one. Try putting it another way.");
-  if (/fetch|network|Failed to|ECONN|timeout/i.test(msg))
+  if (/timeout|took too long|abort/i.test(msg))
+    return make("network", "Gemini took too long to answer. Try again; the first reply of the day can be slow.");
+  if (/fetch|network|Failed to|ECONN/i.test(msg))
     return make("network", "Couldn't reach Gemini. Check your connection and try again.");
   return make("network", "Gemini didn't answer.");
 }
@@ -347,7 +349,7 @@ export async function requestFreeTalk(prompt: { systemInstruction: string; conte
       const { GoogleGenAI, HarmCategory, HarmBlockThreshold } = await import("@google/genai");
       const ai = new GoogleGenAI({ apiKey: key });
       // The current model; if Google has retired it, the key's own model list picks a new one.
-      const response = await withModel(key, (model) => ai.models.generateContent({
+      const response = await withModel(key, (model) => generateQuick(ai as never, {
         model,
         contents: prompt.contents,
         config: {

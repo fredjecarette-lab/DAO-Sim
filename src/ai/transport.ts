@@ -7,7 +7,7 @@
 
 import { AI_AVAILABLE } from "../utils/platform";
 import { freeTalkKey } from "./freeTalk";
-import { withModel } from "./models";
+import { generateQuick, withModel } from "./models";
 
 /** True when the AI touches can run here: a key on this device, or the web dev server. */
 export const aiReady = (): boolean => Boolean(freeTalkKey()) || AI_AVAILABLE;
@@ -33,7 +33,7 @@ export async function aiFetch(path: Route, init: RequestInit & { body: string })
     const client = {
       models: {
         generateContent: (req: { model?: string }) =>
-          withModel(key, (model) => genai.models.generateContent({ ...req, model } as never)),
+          withModel(key, (model) => generateQuick(genai as never, { ...(req as { contents: unknown; config?: Record<string, unknown> }), model })),
       },
     };
     try {

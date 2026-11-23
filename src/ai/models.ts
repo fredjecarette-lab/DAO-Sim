@@ -83,3 +83,46 @@ export async function withModel<T>(key: string, call: (model: string) => Promise
     return call(next);
   }
 }
+
+/** How long a Gemini call may take before the game gives up (it never waits forever). */
+export const AI_TIMEOUT_MS = 45_000;
+// Newer models "think" before answering, which can take long; ask for little thinking (a chat
+// reply doesn't need it). A model that refuses the setting gets plain calls from then on.
+let lowThinking = true;
+
+interface GenClient {
+  models: { generateContent(req: never): Promise<{ text?: string; promptFeedback?: { blockReason?: string } }> };
+}
+
+/** generateContent with a time limit and light thinking (falls back without it if unsupported). */
+export async function generateQuick(
+  genai: GenClient,
+  req: { model: string; contents: unknown; config?: Record<string, unknown> }
+): Promise<{ text?: string; promptFeedback?: { blockReason?: string } }> {
+  const run = async (thinking: boolean) => {
+    const ctrl = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        ctrl.abort();
+        reject(new Error("timeout: Gemini took too long to answer"));
+      }, AI_TIMEOUT_MS);
+    });
+    try {
+      const config = { ...(req.config ?? {}), abortSignal: ctrl.signal, ...(thinking ? { thinkingConfig: { thinkingLevel: "LOW" } } : {}) };
+      return await Promise.race([genai.models.generateContent({ ...req, config } as never), timeout]);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  if (lowThinking) {
+    try {
+      return await run(true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/thinking/i.test(msg)) throw err;
+      lowThinking = false;
+    }
+  }
+  return run(false);
+}

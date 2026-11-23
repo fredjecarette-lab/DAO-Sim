@@ -5,7 +5,7 @@
 
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
-import { isModelMissing, pickModel } from "../src/ai/models";
+import { generateQuick, isModelMissing, pickModel } from "../src/ai/models";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
@@ -870,6 +870,21 @@ async function aiHandlerBody() {
   assert.equal(enc.choices.length, 3);
   assert.ok(enc.choices.every((ch) => ch.r <= 18), "rewards stay clamped");
   assert.ok(seen.every((r) => typeof r.contents === "string" && r.contents.length > 20), "every handler sends a real prompt");
+  // Quick calls ask for light thinking, and drop it for a model that refuses the setting.
+  const configs: Record<string, unknown>[] = [];
+  const picky = {
+    models: {
+      generateContent: async (req: { config?: Record<string, unknown> }) => {
+        configs.push(req.config ?? {});
+        if (req.config?.thinkingConfig) throw new Error("400: thinking level is not supported for this model");
+        return { text: "ok" };
+      },
+    },
+  };
+  const quick = await generateQuick(picky as never, { model: "m", contents: "hi" });
+  assert.equal(quick.text, "ok");
+  assert.ok(configs[0].thinkingConfig && !configs[1].thinkingConfig, "retried without thinking");
+  assert.ok(configs.every((c) => c.abortSignal), "every call can be cut off");
 }
 
 test("Gemini model picker finds a fast, current model from the key's own list", () => {

@@ -480,6 +480,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "To use it in the app, paste your own **Gemini API key** in Settings › Free talk (free from aistudio.google.com/apikey) and tap Test. The key stays on your phone and is never part of your save file.",
           "Her illustration changes with the mood of her replies, just like in the story chat, and only shows the pictures your bond has already unlocked; tap the arrow (or start typing) to fold it away.",
           "Each companion keeps her own Free talk thread (open it from her story chat or her page); “Start afresh” clears it. Long talks aren't forgotten: older parts are folded into her own short notes of what you said, promised and shared.",
+          "**Talk together:** in Free talk, the invite button brings in up to two more companions from your sect. Each answers in her own voice (or stays quiet), they talk to each other as they really get along, and every picture follows its owner's mood. Each group keeps its own thread; the × on a guest sends them off again.",
           "The same key also turns on **Varied wording** (story chats and gatherings worded a little differently each time, same story) and the woven **Encounter** beside Seek Fate (a fate written just for you).",
         ],
       },

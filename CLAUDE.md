@@ -50,6 +50,7 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (`GameState.freeTalk`); it reads the story but must never change stats, story or chronicle. The app calls
   Gemini with the player's key (prefs `geminiKey`, never in the save); the dev server falls back to
   `/api/companion/freetalk`. Free talk keeps a running summary of older talk (`GameState.freeTalkMemory`).
+  Group Free talk (2–3 companions): `src/ai/groupTalk.ts`, threads in `GameState.groupTalk` keyed by `groupKey(ids)`.
 - Other AI touches (Varied wording in chats/gatherings, the woven Encounter): prompts live in
   `src/ai/handlers.ts`, shared by server.ts and the app; call them with `aiFetch` and gate UI with `aiReady()`
   (`src/ai/transport.ts`), never with `AI_AVAILABLE` alone.

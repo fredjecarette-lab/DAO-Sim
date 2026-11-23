@@ -57,7 +57,7 @@ async function startServer() {
   // is built by the game (src/ai/freeTalk.ts); this only runs it with the server's key.
   app.post("/api/companion/freetalk", async (req, res) => {
     try {
-      const { systemInstruction, contents } = req.body ?? {};
+      const { systemInstruction, contents, schema } = req.body ?? {};
       if (typeof systemInstruction !== "string" || typeof contents !== "string") {
         return res.status(400).json({ error: "systemInstruction and contents are required." });
       }
@@ -68,7 +68,8 @@ async function startServer() {
           systemInstruction,
           temperature: 0.95,
           responseMimeType: "application/json",
-          responseSchema: {
+          // The game sends its own schema (one-on-one or group talk); this is the one-on-one shape.
+          responseSchema: schema ?? {
             type: Type.OBJECT,
             properties: {
               reply: { type: Type.STRING },

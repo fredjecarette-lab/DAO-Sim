@@ -88,14 +88,21 @@ export function monsterStats(zi: number, rank: number): MonsterStats {
     const mix = (a: number, b: number) => a * Math.pow(b / a, t);
     const ref = t < 1 ? { atk: mix(T.newcomer.atk, full.atk), def: mix(T.newcomer.def, full.def), hp: mix(T.newcomer.hp, full.hp) } : full;
     const def = ref.atk * 0.35 * (0.8 + 0.05 * rank);
-    const hitRef = dmg(ref.atk, def);
+    // The typical hunter's crits and lifesteal count too (tuning pass, Nov 2026): without them, late
+    // grounds, where gear brings more of both, drifted far below the designed hits and damage per fight.
+    // Only what gear adds above the early grounds counts: the designed hits and damage were tuned there.
+    const crit = t < 1 ? 0 : Math.max(0, (full.crit ?? 0) - T.baseCrit);
+    const critMult = full.critMult ?? T.critMult;
+    const leech = t < 1 ? 0 : Math.max(0, (full.leech ?? 0) - T.baseLeech);
+    const hitRef = dmg(ref.atk, def) * (1 + crit * (critMult - 1));
+    const hp = hitRef * T.rankHits[rank];
     const fightMsRef = T.rankHits[rank] * T.styles.blade.attackMs;
     const swings = Math.max(1, fightMsRef / T.monsterAttackMs);
-    const d = (T.rankDamage[rank] * ref.hp) / swings;
+    const d = (T.rankDamage[rank] * ref.hp + leech * hp) / swings;
     const atk = (d + Math.sqrt(d * d + 4 * d * ref.def)) / 2;
     out = {
       level: monsterLevel(zi, rank),
-      hp: Math.round(hitRef * T.rankHits[rank]),
+      hp: Math.round(hp),
       atk: Math.round(atk),
       def: Math.round(def),
       attackMs: T.monsterAttackMs,

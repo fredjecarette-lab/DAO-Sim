@@ -33,7 +33,8 @@ export const FadeSwitch: React.FC<FadeSwitchProps> = ({ switchKey, index, classN
     <motion.div
       key={switchKey}
       className={className}
-      initial={{ opacity: 0, x: dir * 18, y: dir === 0 ? 6 : 0 }}
+      // Half-visible from the first frame: a fade from nothing shows an empty screen on a busy phone.
+      initial={{ opacity: 0.5, x: dir * 14, y: dir === 0 ? 5 : 0 }}
       animate={{ opacity: 1, x: 0, y: 0 }}
       transition={{ duration: 0.22, ease: EASE_INK }}
     >
@@ -54,7 +55,7 @@ export const Reveal: React.FC<RevealProps> = ({ className, children, delay = 0 }
   <motion.div
     className={className}
     style={{ transformOrigin: "top center" }}
-    initial={{ opacity: 0, scaleY: 0.96, y: 6 }}
+    initial={{ opacity: 0.5, scaleY: 0.97, y: 5 }}
     animate={{ opacity: 1, scaleY: 1, y: 0 }}
     transition={{ duration: 0.24, ease: EASE_INK, delay }}
   >

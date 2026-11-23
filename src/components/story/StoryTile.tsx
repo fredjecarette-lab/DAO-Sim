@@ -1,7 +1,8 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { currentStory, roman } from "./storyShared";
+import { currentStory, roman, sceneCompanions } from "./storyShared";
+import { SceneCast } from "./SceneCast";
 
 /**
  * The main story on the Cultivate screen (and the Journal): the scene you're in and what it asks;
@@ -58,6 +59,7 @@ export const StoryTile: React.FC<{
         )}
         {!story && <span className="block text-[12px] text-ink-3">Read the story you wrote</span>}
       </span>
+      {story && <SceneCast cast={sceneCompanions(story.beat, game.companions)} size="tile" />}
       <span aria-hidden="true" className="shrink-0 pl-1 text-[18px] text-vermilion">
         ›
       </span>

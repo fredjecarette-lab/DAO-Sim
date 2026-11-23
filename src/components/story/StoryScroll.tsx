@@ -1,11 +1,12 @@
-import React from "react";
+import React, { useEffect } from "react";
 import type { GameState } from "../../types/game";
-import { artFor } from "../../data/artRegistry";
 import { ParchmentDialog } from "../cultivate/ParchmentDialog";
 import { DaoImg } from "../DaoImg";
 import { Button, Seal } from "../ui";
 import { StoryScene } from "./StoryScene";
-import { currentStory, roman } from "./storyShared";
+import { chapterArt, currentStory, roman } from "./storyShared";
+import { MAIN_STORY_CHAPTERS } from "../../data/storyQuests";
+import { preloadImages } from "../../game/imagePreload";
 
 /**
  * The story scroll: the current scene to read, and where it goes on. A scene without a choice turns
@@ -20,7 +21,12 @@ export const StoryScroll: React.FC<{
   onOpenChronicle: () => void;
 }> = ({ open, onClose, game, playerPower, onClaim, onOpenChronicle }) => {
   const story = currentStory(game, playerPower);
-  const painting = story ? artFor("chapters", story.chapter.id) : undefined;
+  const painting = chapterArt(story ? story.chapter.id : "ch12_pen_of_heaven");
+  // The next chapter's picture, ready before its title card opens.
+  const nextChapter = MAIN_STORY_CHAPTERS[game.storyChapterIndex + 1];
+  useEffect(() => {
+    if (open) preloadImages([painting, ...(nextChapter ? [chapterArt(nextChapter.id)] : [])]);
+  }, [open, painting, nextChapter]);
   return (
     <ParchmentDialog
       open={open}
@@ -30,12 +36,10 @@ export const StoryScroll: React.FC<{
       leading={<Seal glyph="章" tone="vermilion" size={30} />}
       width="lg"
       hero={
-        painting ? (
-          <div className="relative h-40 w-full overflow-hidden">
-            <DaoImg src={painting} alt="" className="h-full w-full object-cover" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
-          </div>
-        ) : undefined
+        <div className="relative h-40 w-full overflow-hidden">
+          <DaoImg src={painting} alt="" className="h-full w-full object-cover" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+        </div>
       }
       footer={
         <Button variant="ghost" block onClick={onOpenChronicle}>

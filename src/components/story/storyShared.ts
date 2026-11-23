@@ -2,7 +2,9 @@
 import { BUILDINGS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, storyObjectiveProgress } from "../../data/storyQuests";
-import type { GameState, MainStoryBeatDef, MainStoryChapterDef, ResourceKey, StoryObjectiveType } from "../../types/game";
+import { artFor } from "../../data/artRegistry";
+import { domainArt } from "../world/art";
+import type { Companion, GameState, MainStoryBeatDef, MainStoryChapterDef, ResourceKey, StoryObjectiveType } from "../../types/game";
 
 export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 export const roman = (n: number) => ROMAN[n - 1] ?? String(n);
@@ -102,4 +104,77 @@ export function chronicleScenes(game: GameState): ChronicleScene[] {
     });
   });
   return out;
+}
+
+// --- Pictures for the story ---------------------------------------------------------------
+
+/** Where each chapter is set: chapters II to XI take place in the ten domains, in order. */
+const CHAPTER_DOMAIN: Record<string, string> = {
+  ch2_exiled_genius: "azure_mist_valley",
+  ch3_lotus_and_lantern: "crimson_lotus_gorge",
+  ch4_golden_ledger: "jade_merchant_city",
+  ch5_bamboo_and_cauldron: "emerald_bamboo_sanctuary",
+  ch6_frost_crown: "frostveil_domain",
+  ch7_ash_and_iron: "ashen_blade_wastes",
+  ch8_velvet_throne: "velvet_abyss_citadel",
+  ch9_upper_tribunal: "immortal_citadel",
+  ch10_starfall_oracle: "starfall_celestial_court",
+  ch11_crimson_eclipse: "crimson_eclipse_abyss",
+};
+
+/** Paintings already in the game that suit each chapter, until its own painting arrives. */
+const IMG = "/src/assets/images/";
+const CHAPTER_STAND_IN: Record<string, string> = {
+  ch1_ashes_of_cloudpeak: `${IMG}bldg_gate_ruins_1795075698551.webp`,
+  ch2_exiled_genius: `${IMG}bldg_arena_grand_1794998418231.webp`,
+  ch3_lotus_and_lantern: `${IMG}pavilion_lantern_hall_1794843101470.webp`,
+  ch4_golden_ledger: `${IMG}bldg_pavilion_grand_1794998418477.webp`,
+  ch5_bamboo_and_cauldron: `${IMG}bldg_alchemy_ruins_1794998414203.webp`,
+  ch6_frost_crown: `${IMG}bldg_shadow_grand.webp`,
+  ch7_ash_and_iron: `${IMG}bldg_forge_grand_1795076763625.webp`,
+  ch8_velvet_throne: `${IMG}sect_village_vista_1794841687084.webp`,
+  ch9_upper_tribunal: `${IMG}bldg_gate_grand_1795075700249.webp`,
+  ch10_starfall_oracle: `${IMG}bldg_talisman_grand.webp`,
+  ch11_crimson_eclipse: `${IMG}expedition_dragon_inkwash_1794843255056.webp`,
+  ch12_pen_of_heaven: `${IMG}bldg_archive_grand.webp`,
+};
+
+/**
+ * The picture for a chapter: its own painting (chapters/<id>), else the painting of the domain it is
+ * set in, else a fitting painting the game already has. Always returns one.
+ */
+export function chapterArt(chapterId: string): string {
+  const domain = CHAPTER_DOMAIN[chapterId];
+  return (
+    artFor("chapters", chapterId) ??
+    (domain ? domainArt(domain) : undefined) ??
+    CHAPTER_STAND_IN[chapterId] ??
+    CHAPTER_STAND_IN.ch1_ashes_of_cloudpeak
+  );
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const sceneCast = new Map<string, string[]>();
+
+/**
+ * The companions a scene is about: everyone named in its title or narration (by personal name, so
+ * “Demoness Chi Lian” is found as “Chi Lian”), in the order they appear, at most three.
+ */
+export function sceneCompanions(beat: MainStoryBeatDef, companions: Companion[]): Companion[] {
+  let ids = sceneCast.get(beat.id);
+  if (!ids) {
+    const text = `${beat.title} ${beat.narrator}`;
+    ids = companions
+      .map((c) => {
+        const personal = c.name.split(" ").slice(-2).join(" ");
+        const m = new RegExp(`(^|[^\\p{L}'])${escapeRe(personal)}(?![\\p{L}])`, "u").exec(text);
+        return { id: c.id, at: m ? m.index : -1 };
+      })
+      .filter((x) => x.at >= 0)
+      .sort((a, b) => a.at - b.at)
+      .slice(0, 3)
+      .map((x) => x.id);
+    sceneCast.set(beat.id, ids);
+  }
+  return ids.map((id) => companions.find((c) => c.id === id)).filter((c): c is Companion => Boolean(c));
 }

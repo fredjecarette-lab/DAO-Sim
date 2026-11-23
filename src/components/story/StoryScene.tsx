@@ -5,7 +5,8 @@ import { chapterRecall } from "../../data/mainStory";
 import { personalize } from "../../game/playerName";
 import { sceneText } from "../ui/SceneText";
 import { Button, ProgressBar, Seal } from "../ui";
-import { extraConditions, rewardLine, roman, type CurrentStory } from "./storyShared";
+import { extraConditions, rewardLine, roman, sceneCompanions, type CurrentStory } from "./storyShared";
+import { SceneCast } from "./SceneCast";
 
 /**
  * One scene of the main story, laid out for reading: where it sits, the narration, then what it
@@ -34,6 +35,7 @@ export const StoryScene: React.FC<{
       </p>
       <h3 className="mt-0.5 font-heading text-[21px] leading-tight text-ink">{beat.title}</h3>
       <p className="mt-0.5 text-[11.5px] font-semibold text-gold">{chapter.realmTheme}</p>
+      <SceneCast cast={sceneCompanions(beat, game.companions)} className="mt-3" />
 
       {echo && (
         <p className="mt-3 border-l-2 border-vermilion/50 pl-2.5 text-[13px] italic leading-relaxed text-ink-2">

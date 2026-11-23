@@ -113,6 +113,7 @@ import { artFor, artUrls } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
 import { ChapterCard } from "./components/story/ChapterCard";
+import { chapterArt, sceneCompanions } from "./components/story/storyShared";
 
 
 /**
@@ -202,6 +203,12 @@ export default function App() {
       artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
       artFor("maps", "world"),
       ABODE_IMAGE,
+      // The story tile and scroll: the current chapter's picture and the faces in the current scene.
+      ...(() => {
+        const ch = MAIN_STORY_CHAPTERS[g.storyChapterIndex];
+        const bt = ch?.beats[g.storyBeatIndex];
+        return ch && bt ? [chapterArt(ch.id), ...sceneCompanions(bt, g.companions).map((c) => c.portraitUrl)] : [];
+      })(),
       ...BUILDINGS.map((b) => getBuildingStageArt(b.id, g.buildings[b.id] ?? 0)?.imageUrl),
       getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", g.protagonist?.poseId),
       ...worldScreenArt(),

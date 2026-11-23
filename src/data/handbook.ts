@@ -43,6 +43,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Claim the daily Mandates** in the Dao Journal (scroll button, top bar). Four a day, 35–125 stones each plus Qi and Renown.",
           "**Hand in Sect Bounties** (Sect screen, below the map) and **welcome your expedition home** (World › Expeditions) when they are ready.",
           "**Break through** when the Qi bar is full and you have the items.",
+          "**Read on in the main story.** The story tile on the Abode (Cultivate) glows gold when the next scene is ready: tap it to read it and choose your stance.",
         ],
       },
       {
@@ -501,8 +502,16 @@ export const HANDBOOK: HandbookChapter[] = [
     id: "world",
     glyph: "界",
     title: "The wider world",
-    summary: "Campaigns, domains, cities and travel",
+    summary: "The main story, campaigns, domains, cities and travel",
     sections: [
+      {
+        heading: "The main story",
+        items: [
+          "Twelve chapters against the Sons of Destiny, from the ashes of Cloudpeak to the Pen of Heaven. The **story tile** on the Abode (Cultivate) shows the scene you're in and what it asks of you: a realm, a hall, a companion, a craft.",
+          "When the objective is met the tile glows. Tap it to open the **story scroll**: read the scene, then go on, or choose your stance when the scene asks (Immortal 仙, Demon 魔 or Balance 衡). Choices are remembered by the story and by the people who were there.",
+          "A new chapter opens with its own title card. Every scene you've lived, with the choices you made and what came of them, gathers in **the Chronicle** (from the story scroll, or Dao Journal › Dao Path).",
+        ],
+      },
       {
         items: [
           "**Campaigns** (World › Campaigns): ten Outer Realms, opened by Mountain Gate level. Two story stages, then a boss duel. Your verdict matters: **Help** (stones, Renown), **Take over** (stones and permanent tribute per second), **Destroy** (stones, herbs, Dread). The first win of each realm gives +2 Insight.",

@@ -110,6 +110,9 @@ import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { aiFetch, aiReady } from "./ai/transport";
 import { preloadImages, preloadNow } from "./game/imagePreload";
 import { artFor, artUrls } from "./data/artRegistry";
+import { StoryScroll } from "./components/story/StoryScroll";
+import { Chronicle } from "./components/story/Chronicle";
+import { ChapterCard } from "./components/story/ChapterCard";
 
 
 /**
@@ -476,6 +479,20 @@ export default function App() {
   // Phase 8: one-time spirit root awakening (new characters after creation; old saves on load).
 
   const [pivotalScene, setPivotalScene] = useState<PivotalSceneData | null>(null);
+  // Main story: the scroll to read and continue the current scene, the Chronicle (the story so far)
+  // and the full-screen title card when a new chapter begins.
+  const [storyOpen, setStoryOpen] = useState(false);
+  const [chronicleOpen, setChronicleOpen] = useState(false);
+  const [chapterCardIdx, setChapterCardIdx] = useState<number | null>(null);
+  const lastChapterIdx = useRef(game.storyChapterIndex);
+  useEffect(() => {
+    const prevIdx = lastChapterIdx.current;
+    lastChapterIdx.current = game.storyChapterIndex;
+    if (game.storyChapterIndex > prevIdx && MAIN_STORY_CHAPTERS[game.storyChapterIndex] && game.tutorial?.status !== "active") {
+      setStoryOpen(false);
+      setChapterCardIdx(game.storyChapterIndex);
+    }
+  }, [game.storyChapterIndex, game.tutorial?.status]);
   // Phase 8: one-time spirit root awakening (new characters after the prologue; old saves on load).
   const [rootOpen, setRootOpen] = useState(false);
   const rootPromptShown = useRef(false);
@@ -763,7 +780,7 @@ export default function App() {
     return () => window.clearInterval(id);
   }, []);
 
-  // Auto-dismiss chronicle blossom notice cleanly after 6.5s
+  // The story slip fades away by itself after 6.5 s (the story tile keeps glowing).
   useEffect(() => {
     if (!storyFlash) return;
     const id = window.setTimeout(() => setStoryFlash(null), 6500);
@@ -783,84 +800,23 @@ export default function App() {
     game.protagonist.poseId
   );
 
-  // Organic Auto-Blossom for non-choice Main Story Stages (no dry tab-hunting required)
+  // The main story waits for the player to read on (the story tile glows); when a scene becomes
+  // ready, a slip says so once, on whichever screen the player is on, and opens the story scroll.
+  const storyReadyNotified = useRef<string | null>(null);
   useEffect(() => {
     const ch = MAIN_STORY_CHAPTERS[game.storyChapterIndex];
     const bt = ch?.beats[game.storyBeatIndex];
     if (!ch || !bt) return;
-    if (bt.choices && bt.choices.length > 0) return;
+    if (storyReadyNotified.current === bt.id) return;
     if (!evaluateStoryObjective(bt, game, economy.playerPower).met) return;
-
-    sound.breakthrough();
-    queueRewardBurst("stones", bt.rewardStones, 0);
-    queueRewardBurst("insight", bt.rewardInsight, 110);
+    storyReadyNotified.current = bt.id;
+    if (game.tutorial?.status === "active") return;
+    sound.message();
     setStoryFlash({
       title: bt.title,
       chapterTitle: ch.title,
       text: bt.narrator,
-      rewardLine: `+${bt.rewardInsight} Dao Insight · +${bt.rewardStones.toLocaleString()} Spirit Stones`,
-    });
-
-    setGame((prev) => {
-      const pCh = MAIN_STORY_CHAPTERS[prev.storyChapterIndex];
-      const pBt = pCh?.beats[prev.storyBeatIndex];
-      if (!pCh || !pBt || (pBt.choices && pBt.choices.length > 0)) return prev;
-
-      const nextHerbs = { ...prev.herbs };
-      if (pBt.rewardHerbs) {
-        (Object.entries(pBt.rewardHerbs) as [CropKey, number][]).forEach(([k, amt]) => {
-          nextHerbs[k] = (nextHerbs[k] ?? 0) + amt;
-        });
-      }
-      const nextSeeds = { ...prev.seeds };
-      if (pBt.rewardSeeds) {
-        (Object.entries(pBt.rewardSeeds) as [CropKey, number][]).forEach(([k, amt]) => {
-          nextSeeds[k] = (nextSeeds[k] ?? 0) + amt;
-        });
-      }
-      const nextResources = { ...prev.resources };
-      if (pBt.rewardResources) {
-        (Object.entries(pBt.rewardResources) as [ResourceKey, number][]).forEach(([k, amt]) => {
-          nextResources[k] = (nextResources[k] ?? 0) + amt;
-        });
-      }
-      const nextPills = { ...prev.pills };
-      if (pBt.rewardPills) {
-        (Object.entries(pBt.rewardPills) as [PillKey, number][]).forEach(([k, amt]) => {
-          nextPills[k] = (nextPills[k] ?? 0) + amt;
-        });
-      }
-      const nextScrolls = { ...prev.scrolls };
-      if (pBt.rewardScrolls) {
-        (Object.entries(pBt.rewardScrolls) as [ScrollKey, number][]).forEach(([k, amt]) => {
-          nextScrolls[k] = (nextScrolls[k] ?? 0) + amt;
-        });
-      }
-
-      let nextChapterIdx = prev.storyChapterIndex;
-      let nextBeatIdx = prev.storyBeatIndex + 1;
-      if (nextBeatIdx >= pCh.beats.length) {
-        nextChapterIdx = prev.storyChapterIndex + 1;
-        nextBeatIdx = 0;
-      }
-
-      return {
-        ...prev,
-        stones: prev.stones + pBt.rewardStones,
-        insightPoints: prev.insightPoints + pBt.rewardInsight,
-        herbs: nextHerbs,
-        seeds: nextSeeds,
-        resources: nextResources,
-        pills: nextPills,
-        scrolls: nextScrolls,
-        storyChapterIndex: nextChapterIdx,
-        storyBeatIndex: nextBeatIdx,
-        log: appendLog(
-          prev.log,
-          prev.day,
-          `Chronicle Blossomed [${pBt.title}]: +${pBt.rewardInsight} Dao Insight, +${pBt.rewardStones} Stones.`
-        ),
-      };
+      rewardLine: "",
     });
   }, [
     game.storyChapterIndex,
@@ -876,6 +832,7 @@ export default function App() {
     game.qi,
     game.cultivation,
     game.storyFlags,
+    game.tutorial?.status,
     economy.playerPower,
   ]);
 
@@ -2998,6 +2955,7 @@ export default function App() {
         pills: nextPills,
         scrolls: nextScrolls,
         storyFlags: nextFlags,
+        storyLog: [...(prev.storyLog ?? []), { beatId: bt.id, choice: chosen ? choiceIndex : undefined, at: Date.now() }],
         storyChapterIndex: nextChapterIdx,
         storyBeatIndex: nextBeatIdx,
         log: appendLog(prev.log, prev.day, summaryMsg),
@@ -3314,7 +3272,8 @@ export default function App() {
   const somethingOpen =
     journalOpen || menuOpen || breakthroughOpen || Boolean(minigame) || settingsOpen || samsaraOpen || creatorOpen ||
     guideOpen || Boolean(pivotalScene) || rootOpen || Boolean(activeChatId) || Boolean(activeDispatch) ||
-    Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId);
+    Boolean(lifeSkillOpen) || Boolean(skillSheet) || Boolean(gateGreetId) || Boolean(freeTalkId) ||
+    storyOpen || chronicleOpen || chapterCardIdx !== null;
   // The breakthrough word pops up by itself once (after the breakthrough screen closes).
   const wordAuto =
     Boolean(game.companionWord && !game.companionWord.seen) && !somethingOpen && !discovery && game.tutorial?.status !== "active";
@@ -3421,20 +3380,29 @@ export default function App() {
 
   // Transient notices (story auto-claim, background battle, timed jobs) as slim slips.
   const storyFlashSlip = storyFlash && (
-    <div className="anim-unroll mb-3 flex items-start gap-2.5 rounded-[2px_8px_8px_2px] border-l-4 border-jade bg-paper-4 px-3 py-2.5 shadow-[0_1px_3px_rgba(20,20,30,0.15)]">
-      <Seal glyph="道" tone="jade" size={28} stamp />
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[11px] font-bold uppercase tracking-[0.08em] text-jade">
-          Chronicle blossomed · {storyFlash.chapterTitle}
-        </p>
-        <p className="text-[13px] font-bold leading-snug text-ink">{storyFlash.title}</p>
-        <p className="text-[11.5px] font-semibold tabular-nums text-jade">{storyFlash.rewardLine}</p>
-      </div>
+    <div className="anim-unroll mb-3 flex items-stretch rounded-[2px_8px_8px_2px] border-l-4 border-gold bg-paper-4 shadow-[0_1px_3px_rgba(20,20,30,0.15)]">
+      <button
+        type="button"
+        onClick={() => {
+          setStoryFlash(null);
+          setStoryOpen(true);
+        }}
+        className="pressable flex min-h-[52px] min-w-0 flex-1 items-center gap-2.5 py-2 pl-3 text-left"
+      >
+        <Seal glyph="章" tone="gold" size={28} stamp />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">
+            The story continues · {storyFlash.chapterTitle.replace(/^Chapter [IVXLC]+ · /, "")}
+          </span>
+          <span className="block truncate text-[13px] font-bold leading-snug text-ink">{storyFlash.title}</span>
+        </span>
+        <span className="shrink-0 whitespace-nowrap pl-1 text-[13px] font-bold text-vermilion">Read on ›</span>
+      </button>
       <button
         type="button"
         onClick={() => setStoryFlash(null)}
-        aria-label="Dismiss chronicle blossom notice"
-        className="-mr-2 -mt-1.5 grid h-11 w-11 shrink-0 place-items-center text-ink-3"
+        aria-label="Dismiss"
+        className="grid w-11 shrink-0 place-items-center text-ink-3"
       >
         <InkIcon name="close" size={16} />
       </button>
@@ -3562,8 +3530,7 @@ export default function App() {
         />
       )}
       <DiscoveryCard discovery={discovery} onClose={closeDiscovery} onGo={followDiscovery} />
-      {/* The Abode shows the seclusion itself; skip its slip here. */}
-      {storyFlashSlip}
+      {/* The Abode shows the seclusion itself, and the story tile glows when the story can go on. */}
       {combatSlip}
       {jobsStrip}
     </>
@@ -3660,6 +3627,7 @@ export default function App() {
             playerPower={economy.playerPower}
             realm={realm}
             realmIndex={game.realmIndex}
+            onOpenStory={() => setStoryOpen(true)}
             totalRealms={REALMS.length}
             qi={game.qi}
             tapQi={economy.tapQi}
@@ -3980,7 +3948,8 @@ export default function App() {
         onClose={() => setJournalOpen(false)}
         game={game}
         playerPower={economy.playerPower}
-        onClaimStoryBeat={handleClaimStoryBeat}
+        onOpenStory={() => setStoryOpen(true)}
+        onOpenChronicle={() => setChronicleOpen(true)}
         onClaimQuest={handleClaimQuest}
         onRefreshQuests={handleRefreshQuests}
         onOpenDispatch={(d) => setActiveDispatch(d)}
@@ -4082,6 +4051,30 @@ export default function App() {
         scene={pivotalScene}
         onClose={() => setPivotalScene(null)}
       />
+
+      <StoryScroll
+        open={storyOpen}
+        onClose={() => setStoryOpen(false)}
+        game={game}
+        playerPower={economy.playerPower}
+        onClaim={(choice) => {
+          setStoryFlash(null);
+          handleClaimStoryBeat(choice);
+        }}
+        onOpenChronicle={() => {
+          setStoryOpen(false);
+          setChronicleOpen(true);
+        }}
+      />
+      <Chronicle
+        open={chronicleOpen}
+        onClose={() => setChronicleOpen(false)}
+        game={game}
+        onOpenCurrent={() => setStoryOpen(true)}
+      />
+      {chapterCardIdx !== null && !pivotalScene && MAIN_STORY_CHAPTERS[chapterCardIdx] && (
+        <ChapterCard chapter={MAIN_STORY_CHAPTERS[chapterCardIdx]} onDone={() => setChapterCardIdx(null)} />
+      )}
 
       <StoryDispatchModal
         dispatch={activeDispatch}

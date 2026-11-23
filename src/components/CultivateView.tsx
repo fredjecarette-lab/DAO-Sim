@@ -9,6 +9,7 @@ import { Button, FadeSwitch, InkIcon, Panel, ProgressBar, RibbonTabs, ribbonTapJ
 import { SpiritWalkPanel } from "./SpiritWalkPanel";
 import { formatDuration } from "../data/timedActions";
 import { DaoImg } from "./DaoImg";
+import { StoryTile } from "./story/StoryTile";
 import { ChoiceList } from "./cultivate/ChoiceList";
 import { LayerRing } from "./cultivation/LayerRing";
 import { PathView } from "./cultivation/PathView";
@@ -84,6 +85,8 @@ interface CultivateViewProps {
   onSpiritWalkStride: () => void;
   onResolveWalkEncounter: (choiceIdx: number) => void;
   onOpenCompanionChat: (companionId: string) => void;
+  /** Opens the main-story scroll (the story tile on the Abode page). */
+  onOpenStory?: () => void;
 }
 
 /** One status line inside the Abode panel (injury, favourite, domain). */
@@ -110,6 +113,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onChangeSubView,
   gameState,
   protagonistCostume,
+  playerPower,
   realm,
   realmIndex,
   totalRealms,
@@ -132,6 +136,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   onSpiritWalkStride,
   onResolveWalkEncounter,
   onOpenCompanionChat,
+  onOpenStory,
 }) => {
   const [internalSubView, setInternalSubView] = useState<CultivateSubView>("abode");
   const subView = controlledSubView ?? internalSubView;
@@ -314,6 +319,8 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                 />
               </Panel>
             )}
+
+            {onOpenStory && <StoryTile data-tutorial="story-tile" game={gameState} playerPower={playerPower} onOpen={onOpenStory} />}
 
             {/* Abode: illustration, idle Qi, one main action, two quiet ones */}
             <Panel padding="none" animate>

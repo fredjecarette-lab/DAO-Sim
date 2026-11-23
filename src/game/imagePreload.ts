@@ -61,3 +61,57 @@ export function preloadImages(urls: (string | undefined | null)[], opts: { pin?:
     idle(next);
   }
 }
+
+// Pictures loaded by the start-up screen: kept for the whole session so every list and window opens
+// with them ready (small icons, a few MB in all).
+const warm: HTMLImageElement[] = [];
+
+/**
+ * Loads and decodes pictures now, several at a time, reporting progress (the start-up screen).
+ * Never rejects: a picture that fails or takes too long is simply skipped.
+ */
+export function preloadNow(
+  urls: (string | undefined | null)[],
+  onProgress?: (done: number, total: number) => void,
+  opts: { pin?: boolean; concurrency?: number } = {}
+): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve();
+  const list = [...new Set(urls.filter((u): u is string => Boolean(u)))].filter((u) => !seen.has(u));
+  list.forEach((u) => seen.add(u));
+  const total = list.length;
+  let done = 0;
+  let index = 0;
+  const one = (url: string) =>
+    new Promise<void>((resolve) => {
+      const img = new Image();
+      img.decoding = "async";
+      (opts.pin ? pinned : warm).push(img);
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        done += 1;
+        onProgress?.(done, total);
+        resolve();
+      };
+      const timer = window.setTimeout(finish, 8000);
+      img.onload = () => {
+        const end = () => {
+          window.clearTimeout(timer);
+          finish();
+        };
+        if (img.decode) img.decode().then(end, end);
+        else end();
+      };
+      img.onerror = () => {
+        window.clearTimeout(timer);
+        finish();
+      };
+      img.src = url;
+    });
+  const worker = async () => {
+    while (index < list.length) await one(list[index++]);
+  };
+  onProgress?.(0, total);
+  return Promise.all(Array.from({ length: Math.min(opts.concurrency ?? 6, Math.max(1, total)) }, worker)).then(() => undefined);
+}

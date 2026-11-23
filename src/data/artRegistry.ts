@@ -49,3 +49,11 @@ export function artFor(category: string, id: string): string | undefined {
 export function artCount(): number {
   return BY_KEY.size;
 }
+
+/** Every drop-in picture under these categories (e.g. "items", "gear", "creatures"), for the loading
+ *  screen: the small pictures lists are made of. */
+export function artUrls(prefixes: string[]): string[] {
+  const out: string[] = [];
+  for (const [key, url] of BY_KEY) if (prefixes.some((p) => key === p || key.startsWith(`${p}/`))) out.push(url);
+  return out;
+}

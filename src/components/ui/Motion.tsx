@@ -34,8 +34,10 @@ export const FadeSwitch: React.FC<FadeSwitchProps> = ({ switchKey, index, classN
       key={switchKey}
       className={className}
       // Half-visible from the first frame: a fade from nothing shows an empty screen on a busy phone.
-      initial={{ opacity: 0.5, x: dir * 14, y: dir === 0 ? 5 : 0 }}
-      animate={{ opacity: 1, x: 0, y: 0 }}
+      // Transform strings run on the compositor (x/y would be driven from JavaScript and stutter
+      // while the new screen is still being built).
+      initial={{ opacity: 0.5, transform: `translate(${dir * 14}px, ${dir === 0 ? 5 : 0}px)` }}
+      animate={{ opacity: 1, transform: "translate(0px, 0px)" }}
       transition={{ duration: 0.22, ease: EASE_INK }}
     >
       {children}
@@ -55,8 +57,8 @@ export const Reveal: React.FC<RevealProps> = ({ className, children, delay = 0 }
   <motion.div
     className={className}
     style={{ transformOrigin: "top center" }}
-    initial={{ opacity: 0.5, scaleY: 0.97, y: 5 }}
-    animate={{ opacity: 1, scaleY: 1, y: 0 }}
+    initial={{ opacity: 0.5, transform: "translateY(5px) scaleY(0.97)" }}
+    animate={{ opacity: 1, transform: "translateY(0px) scaleY(1)" }}
     transition={{ duration: 0.24, ease: EASE_INK, delay }}
   >
     {children}

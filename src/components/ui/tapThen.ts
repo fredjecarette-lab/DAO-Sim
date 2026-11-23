@@ -6,7 +6,7 @@ import { startTransition } from "react";
  * Without this the browser renders the new screen before it paints anything, and the tap feels ignored.
  * Style the pressed look with `[data-tapped]`.
  */
-export function tapThen(el: HTMLElement | null, run: () => void): void {
+export function tapThen(el: HTMLElement | null, run: () => void, opts: { urgent?: boolean } = {}): void {
   if (!el || typeof requestAnimationFrame === "undefined") {
     run();
     return;
@@ -14,7 +14,9 @@ export function tapThen(el: HTMLElement | null, run: () => void): void {
   el.dataset.tapped = "";
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      startTransition(run);
+      // Opening a sheet should happen at once (urgent); a heavy screen change can wait (transition).
+      if (opts.urgent) run();
+      else startTransition(run);
       window.setTimeout(() => delete el.dataset.tapped, 280);
     })
   );

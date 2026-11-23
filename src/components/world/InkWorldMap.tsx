@@ -1140,7 +1140,7 @@ export const InkWorldMap: React.FC<InkWorldMapProps> = React.memo(function InkWo
             style={{ left: `${(x / MAP_W) * 100}%`, top: `${(y / MAP_H) * 100}%` }}
             aria-label={nodeLabel(n)}
             aria-pressed={selected}
-            onClick={(e) => tapThen(e.currentTarget, () => onSelect(n.id))}
+            onClick={(e) => tapThen(e.currentTarget, () => onSelect(n.id), { urgent: true })}
           >
             <span className="iwm-hit" aria-hidden="true">
               {n.destination && (

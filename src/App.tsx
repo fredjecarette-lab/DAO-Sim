@@ -2123,6 +2123,9 @@ export default function App() {
     const recordPavilionFlag = (flags: string[]) =>
       flags.includes("secret_pavilion_pact") ? flags : [...flags, "secret_pavilion_pact"];
 
+    // The written version decides the turn (stat changes, next choices); Gemini only re-words it.
+    const written = buildLocalGatheringTurn(invited, occasion, undefined, alignment.type, game.favoriteCompanionId);
+
     try {
       if (!aiReady() || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
@@ -2132,6 +2135,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           companions: invited,
+          canonicalBeats: written.turn.beats,
           occasion,
           gameState: {
             protagonistName: game.protagonist.name,
@@ -2165,7 +2169,7 @@ export default function App() {
           storyFlags: recordPavilionFlag(prev.storyFlags),
           companions: applyGatheringDeltas(
             prev.companions,
-            data.deltas ?? {},
+            written.deltas,
             rates.skillBonuses.affectionMult,
             rates.skillBonuses.jealousyMult
           ),
@@ -2173,18 +2177,12 @@ export default function App() {
             invitedIds,
             occasion,
             turns: [turn],
-            followUpChoices: data.followUpChoices ?? [],
+            followUpChoices: written.followUpChoices,
           },
         };
       });
     } catch {
-      const local = buildLocalGatheringTurn(
-        invited,
-        occasion,
-        undefined,
-        alignment.type,
-        game.favoriteCompanionId
-      );
+      const local = written;
       sound.message();
       setGame((prev) => {
         const rates = calculateEconomyRates(prev);
@@ -2222,6 +2220,21 @@ export default function App() {
     setGatheringError(null);
     setIsHostingGathering(true);
 
+    // The written version decides the turn: stat changes and the next choices. With Varied wording
+    // on, Gemini only re-words what the guests say (same story, different words).
+    const written = buildLocalGatheringTurn(
+      invited,
+      isCurtainTurn ? "tryst" : occasion,
+      option.prompt,
+      alignment.type,
+      game.favoriteCompanionId,
+      (game.gathering?.turns ?? []).flatMap((t) => [
+        ...(t.playerLine ? [t.playerLine] : []),
+        ...t.beats.flatMap((b) => [b.text, ...(b.innerThought ? [b.innerThought] : [])]),
+      ]),
+      game.gathering?.turns.length ?? 0
+    );
+
     try {
       if (!aiReady() || !(game.gatheringAiProse ?? true)) {
         throw new Error("Prebaked canon mode");
@@ -2231,6 +2244,7 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           companions: invited,
+          canonicalBeats: written.turn.beats,
           occasion: isCurtainTurn ? "tryst" : occasion,
           playerLine: option.prompt,
           previousTurns: game.gathering.turns.slice(-3),
@@ -2267,30 +2281,19 @@ export default function App() {
           ...prev,
           companions: applyGatheringDeltas(
             prev.companions,
-            data.deltas ?? {},
+            written.deltas,
             rates.skillBonuses.affectionMult,
             rates.skillBonuses.jealousyMult
           ),
           gathering: {
             ...prev.gathering,
             turns: [...prev.gathering.turns, turn],
-            followUpChoices: data.followUpChoices ?? [],
+            followUpChoices: written.followUpChoices,
           },
         };
       });
     } catch {
-      const local = buildLocalGatheringTurn(
-        invited,
-        isCurtainTurn ? "tryst" : occasion,
-        option.prompt,
-        alignment.type,
-        game.favoriteCompanionId,
-        (game.gathering?.turns ?? []).flatMap((t) => [
-          ...(t.playerLine ? [t.playerLine] : []),
-          ...t.beats.flatMap((b) => [b.text, ...(b.innerThought ? [b.innerThought] : [])]),
-        ]),
-        game.gathering?.turns.length ?? 0
-      );
+      const local = written;
       sound.message();
       setGame((prev) => {
         if (!prev.gathering) return prev;

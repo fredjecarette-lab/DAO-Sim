@@ -863,6 +863,12 @@ async function aiHandlerBody() {
   )) as { beats: { speakerId: string }[] };
   assert.equal(gath.beats[0].speakerId, a.id);
   await assert.rejects(() => companionGathering({ companions: [a] }, fake({})), /At least 2/, "bad requests are refused");
+  const before = seen.length;
+  await companionGathering(
+    { companions: [a, b], occasion: "banquet", gameState: {}, canonicalBeats: [{ speakerId: a.id, speakerName: a.name, text: "The plum wine is sour tonight." }] },
+    fake({ narratorNote: "", beats: [], deltas: [], followUpChoices: [] })
+  );
+  assert.ok(String(seen[before].contents).includes("The plum wine is sour tonight."), "gatherings re-voice the written turn");
   const enc = (await encounterGenerate(
     { realmName: "Mortal Body", maxQi: 100, day: 1 },
     fake({ title: "A Fork", text: "Two paths.", choices: [1, 2, 3].map((i) => ({ tag: `c${i}`, type: "neutral", r: 99, d: 0, qi: 10, stones: 5, msg: "ok" })) })

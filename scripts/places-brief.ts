@@ -15,6 +15,7 @@ import { CITIES } from "../src/data/worldData";
 import { REALM_TARGETS, TECHNIQUES } from "../src/data/gameData";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
 import { REGION_SPECIALTIES } from "../src/data/regionSpecialties";
+import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { existingArt } from "./art-catalogue";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -54,8 +55,36 @@ const cit = CITIES.filter((c) => missing("cities", c.id));
 const spo = MEDITATION_SPOTS.filter((s) => missing("spots", s.id));
 const spec = REGION_SPECIALTIES.filter((s) => missing("items/scroll", s.key));
 const tech = [...TECHNIQUES].filter((t) => missing("techniques", t.id)).sort((a, b) => a.unlockRealm - b.unlockRealm);
+// What each chapter painting shows (one moment that stands for the whole chapter).
+const CHAPTER_SCENES: Record<string, string> = {
+  ch1_ashes_of_cloudpeak:
+    "Dawn over a ruined mountain sect: toppled halls, a gate split in two, a stone tablet with its name chiselled away. A lone figure in dark robes stands on a cracked altar amid drifting ash, the first thin thread of qi rising around him.",
+  ch2_exiled_genius:
+    "Azure Mist Spirit Valley: a tournament stage on a misty terrace, crowds on the slopes; below the valley a young exile in a camp by firelight speaks to a glowing ring on his hand.",
+  ch3_lotus_and_lantern:
+    "Crimson Lotus Gorge under a blood-red moon: lanterns over dark water, peach blossoms falling out of season, steam from hot springs; a meditating figure at the centre as foundation light breaks around him.",
+  ch4_golden_ledger:
+    "The Jade Merchant Metropolis at night: a grand banquet hall of gold and jade, an auction floor below, and high above the clouds a single drop of ink falling toward the city.",
+  ch5_bamboo_and_cauldron:
+    "The Emerald Bamboo Sanctuary: a great bronze cauldron that fell from a clear sky sits cracked in a courtyard among tall bamboo, green alchemical smoke curling up; a faint golden script glows on its side.",
+  ch6_frost_crown:
+    "Frostveil under falling stars: a frozen lake with two duellists far apart on the ice, an ice palace behind, a crown of frost on an empty throne, starlight letters written in the snow.",
+  ch7_ash_and_iron:
+    "The Ashen Blade Wastes: a field of empty war banners in grey ash, a volcano forge glowing on the horizon, an iron mountain, and a sealed letter in black lacquer lying on the ash in the foreground.",
+  ch8_velvet_throne:
+    "The Velvet Abyss Citadel: a city of silk, smoke and red lanterns around a black throne hall; an eclipse overhead and the dark clouds of a void tribulation gathering above the palace.",
+  ch9_upper_tribunal:
+    "A vast stair climbing through the clouds to the Upper Realm, a court of small figures climbing behind its leader, and at the top a white citadel of judges, its gates half open.",
+  ch10_starfall_oracle:
+    "The Starfall Celestial Court: a palace on the bones of fallen stars at the edge of the sky, every burning star a destiny; a lone tower holds one page with no name on it, glowing.",
+  ch11_crimson_eclipse:
+    "The Crimson Eclipse Abyss: a wound torn in the sky, a red eclipse, an old door hanging in the void, and countless pale echoes of the same hero marching out of it.",
+  ch12_pen_of_heaven:
+    "The library beyond the sky: endless shelves with no walls, every book a life, ink running dry from a giant brush; a small figure stands before a vast desk where the Pen of Heaven rests.",
+};
+const chap = MAIN_STORY_CHAPTERS.filter((c) => missing("chapters", c.id));
 const PATH: Record<string, string> = { right: "Immortal (orthodox)", demon: "Heavenly Demon", villain: "Fated Villain", neutral: "Balanced" };
-count += exp.length + dom.length + cit.length + spo.length + spec.length + tech.length;
+count += exp.length + dom.length + cit.length + spo.length + spec.length + tech.length + chap.length;
 
 const md = `# Gemini brief: painted places (the fourteen regions, secret realms, domains and more)
 
@@ -145,6 +174,16 @@ on plain rice paper fading out at the edges.
 
 ${table(["File", "Art", "Element · path", "What it is"], tech.map((t) => [`\`techniques/${t.id}.webp\``, t.name, `${t.element ?? "Earth"} · ${PATH[t.path] ?? t.path}`, t.desc]))}
 
+## Part I: the twelve chapters of the main story (16:9 paintings)
+The main story has twelve chapters. Each gets one painting: shown behind the chapter's title card when the
+chapter begins (full screen on a phone held upright, so it is cropped to its centre), at the top of the
+story scroll and in the Chronicle. Paint one grand moment that stands for the chapter, in the same style as
+the regions. **Keep the heart of the picture in the middle third** (it must still read when cropped to a
+tall phone shape), and keep people small or seen from behind: the Sovereign's face is the player's own.
+No text or letters in the picture, except where the scene asks for glowing script.
+
+${table(["File", "Chapter", "Realm and place", "What it shows"], chap.map((c) => [`\`chapters/${c.id}.webp\``, c.title.replace(/^Chapter ([IVXLC]+) · /, "$1. "), c.realmTheme, CHAPTER_SCENES[c.id] ?? c.unlockSummary]))}
+
 ## What to deliver
 \`\`\`
 places-batch-N.zip
@@ -156,6 +195,7 @@ places-batch-N.zip
   spots/<id>.webp            (Part F)
   items/scroll/<key>.webp    (Part G)
   techniques/<id>.webp       (Part H)
+  chapters/<id>.webp         (Part I)
 \`\`\`
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

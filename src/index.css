@@ -1597,3 +1597,63 @@ img[data-dao-img="in"] {
 @media (prefers-reduced-motion: reduce) {
   .startup-seal, .startup-rise { animation: none; }
 }
+
+/* Main story (components/story): the Cultivate tile, the story scroll, chapter cards, the Chronicle. */
+.story-tile {
+  background:
+    var(--grain) 0 0 / 320px 320px,
+    linear-gradient(100deg, var(--paper-4), var(--paper-2));
+  box-shadow: 0 1px 3px rgba(20, 20, 30, 0.12);
+}
+/* When the scene can go on: a slow gold breath around the tile (opacity only, cheap). */
+.story-tile-ready::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.55), 0 0 18px rgba(201, 162, 39, 0.45);
+  animation: storyGlow 2.8s ease-in-out infinite;
+}
+@keyframes storyGlow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+/* The next scene turns in like a page. */
+.story-page-turn {
+  animation: storyPage 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes storyPage {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* A drop cap opens each scene, like a printed tale. */
+.story-prose::first-letter {
+  float: left;
+  margin: 0.08em 0.05em 0 -0.02em;
+  font-family: var(--font-heading);
+  font-size: 2.7em;
+  line-height: 0.82;
+  color: var(--vermilion);
+}
+.chapter-card {
+  background:
+    var(--stardust),
+    linear-gradient(#1d1e24, #121317);
+  animation: chapterIn 700ms ease-out both;
+}
+@keyframes chapterIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.chapter-card-leave {
+  animation: chapterOut 520ms ease-in forwards;
+  pointer-events: none;
+}
+@keyframes chapterOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-tile-ready::after, .story-page-turn, .chapter-card { animation: none; }
+}

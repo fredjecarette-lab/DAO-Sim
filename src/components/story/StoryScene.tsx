@@ -1,0 +1,107 @@
+import React from "react";
+import type { GameState } from "../../types/game";
+import { CHAPTER_ECHOES } from "../../data/companions";
+import { chapterRecall } from "../../data/mainStory";
+import { personalize } from "../../game/playerName";
+import { sceneText } from "../ui/SceneText";
+import { Button, ProgressBar, Seal } from "../ui";
+import { extraConditions, rewardLine, roman, type CurrentStory } from "./storyShared";
+
+/**
+ * One scene of the main story, laid out for reading: where it sits, the narration, then what it
+ * asks of you, its rewards, and the choice or the way on once it's done. Used by the story scroll.
+ */
+export const StoryScene: React.FC<{
+  game: GameState;
+  playerPower: number;
+  story: CurrentStory;
+  onClaim: (choiceIndex?: number) => void;
+}> = ({ game, playerPower, story, onClaim }) => {
+  const { chapter, beat, progress } = story;
+  const extras = extraConditions(beat, game, playerPower);
+  const echo =
+    (game.samsaraCount ?? 0) > 0 &&
+    game.storyBeatIndex === 0 &&
+    CHAPTER_ECHOES[chapter.chapterNum] &&
+    (game.pastLives?.[game.pastLives.length - 1]?.chapter ?? 0) >= chapter.chapterNum
+      ? CHAPTER_ECHOES[chapter.chapterNum]
+      : null;
+  const recall = game.storyBeatIndex === 0 ? chapterRecall(chapter.chapterNum, game.storyFlags) : null;
+  return (
+    <div>
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
+        Chapter {roman(chapter.chapterNum)} · Scene {game.storyBeatIndex + 1} of {chapter.beats.length}
+      </p>
+      <h3 className="mt-0.5 font-heading text-[21px] leading-tight text-ink">{beat.title}</h3>
+      <p className="mt-0.5 text-[11.5px] font-semibold text-gold">{chapter.realmTheme}</p>
+
+      {echo && (
+        <p className="mt-3 border-l-2 border-vermilion/50 pl-2.5 text-[13px] italic leading-relaxed text-ink-2">
+          <span className="font-semibold not-italic text-vermilion">Samsara echo · </span>
+          {echo}
+        </p>
+      )}
+      {recall && (
+        <p className="mt-3 border-l-2 border-gold/60 pl-2.5 text-[13px] italic leading-relaxed text-ink-2">
+          <span className="font-semibold not-italic text-[#8a6418]">Remembered · </span>
+          {recall}
+        </p>
+      )}
+
+      <p className="story-prose mt-3 text-[15px] leading-[1.7] text-ink">{sceneText(personalize(beat.narrator))}</p>
+
+      <div className="mt-4 rounded-lg border border-[color:var(--thread)] bg-paper-4 px-3 py-2.5">
+        <div className="mb-1.5 flex items-baseline justify-between gap-2 text-[12.5px] font-semibold text-ink">
+          <span className="min-w-0">{beat.objectiveLabel}</span>
+          <span className="shrink-0 tabular-nums">
+            {Math.min(progress.current, progress.target)}/{progress.target}
+          </span>
+        </div>
+        <ProgressBar tone="gold" value={progress.current / Math.max(1, progress.target)} label="Story objective" />
+        {extras.length > 0 && (
+          <ul className="mt-1.5 space-y-0.5 text-[11.5px] text-ink-2">
+            {extras.map((x, i) => (
+              <li key={i} className="flex justify-between gap-2">
+                <span className={x.met ? "text-jade" : undefined}>
+                  {x.met ? "\u2713 " : "\u00b7 "}
+                  {x.name}
+                </span>
+                <span className="shrink-0 tabular-nums">
+                  {x.current}/{x.target}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-2 text-[11.5px] font-semibold text-jade">Reward: {rewardLine(beat)}</p>
+      </div>
+
+      {progress.met &&
+        (beat.choices && beat.choices.length > 0 ? (
+          <div className="mt-4 space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Choose your stance</p>
+            {beat.choices.map((ch, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => onClaim(idx)}
+                className="pressable flex min-h-[48px] w-full items-center gap-2.5 rounded-lg border border-gold/50 bg-paper-4 px-3 py-2 text-left text-[13.5px] font-semibold text-ink hover:border-vermilion"
+              >
+                <Seal
+                  glyph={ch.type === "right" ? "仙" : ch.type === "demon" ? "魔" : "衡"}
+                  tone={ch.type === "right" ? "jade" : ch.type === "demon" ? "vermilion" : "gold"}
+                  size={24}
+                />
+                <span className="min-w-0 flex-1">{ch.label}</span>
+                <span className="text-vermilion">›</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <Button fx="shimmer" variant="primary" block className="mt-4" onClick={() => onClaim()}>
+            Continue the story
+          </Button>
+        ))}
+    </div>
+  );
+};

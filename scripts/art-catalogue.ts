@@ -11,6 +11,7 @@ import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { getCompanionMilestones } from "../src/data/guidedDialogue";
 import { JOINT_SCENES } from "../src/data/companions/jointScenes";
 import { ZONES } from "../src/data/martial/zones";
+import { MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { RESOURCES, FORGE_RECIPES, SCROLL_RECIPES } from "../src/data/craftingData";
 import { SKILL_DEFS } from "../src/data/skills/skillDefs";
 import { CROP_DEFS } from "../src/data/skills/farming";
@@ -57,6 +58,8 @@ export function buildCatalogue(): Record<string, string[]> {
     expeditions: EXPEDITIONS.map((e) => e.id),
     cities: CITIES.map((c) => c.id),
     domains: REALM_TARGETS.map((r) => r.id),
+    // The main story: one painting per chapter (story scroll, chapter title card, Chronicle).
+    chapters: MAIN_STORY_CHAPTERS.map((c) => c.id),
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

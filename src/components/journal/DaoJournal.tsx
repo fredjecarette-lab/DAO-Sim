@@ -20,7 +20,8 @@ interface DaoJournalProps {
   onClose: () => void;
   game: GameState;
   playerPower: number;
-  onClaimStoryBeat: (choiceIndex?: number) => void;
+  onOpenStory: () => void;
+  onOpenChronicle: () => void;
   onClaimQuest: (id: string) => void;
   onRefreshQuests: () => void;
   onOpenDispatch: (d: StoryDispatchEvent) => void;
@@ -41,7 +42,8 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   onClose,
   game,
   playerPower,
-  onClaimStoryBeat,
+  onOpenStory,
+  onOpenChronicle,
   onClaimQuest,
   onRefreshQuests,
   onOpenDispatch,
@@ -121,7 +123,8 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
         <DaoPathTab
           game={game}
           playerPower={playerPower}
-          onClaimStoryBeat={onClaimStoryBeat}
+          onOpenStory={onOpenStory}
+          onOpenChronicle={onOpenChronicle}
           onOpenDispatch={onOpenDispatch}
           onTriggerManualDispatch={onTriggerManualDispatch}
           onAdvanceCompanionBondQuest={onAdvanceCompanionBondQuest}

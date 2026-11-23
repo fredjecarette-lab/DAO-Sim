@@ -187,7 +187,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“Ten thousand years ago you founded this sect and read the Heavenly Script—the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.”",
     body:
-      "You are the Sovereign, reborn. The top bar shows your Realm, your Qi and your Spirit Stones. The scroll button opens your Dao Journal, where the main story lives. Cloudpeak keeps cultivating even while you are away.",
+      "You are the Sovereign, reborn. The top bar shows your Realm, your Qi and your Spirit Stones. The main story waits on the story tile in your Abode, and the scroll button opens your Dao Journal. Cloudpeak keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "status-bar" }],
     buttonLabel: "Begin Initiation",
@@ -518,11 +518,11 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "dao_path",
     storyQuote:
-      "“The Script has its chapters; so will your defiance. When you are unsure where to tread, unroll the Dao Path—every thread you cut is written there.”",
+      "“The Script has its chapters; so will your defiance. Read each one as it unfolds, and every thread you cut will be written down.”",
     body:
-      "The Main Story lives in the Dao Journal (scroll button, top bar): twelve chapters against the Sons of Destiny, with daily Mandates, the Bestiary and Lore beside it. Reach each objective to unlock the next twist.",
-    nav: { tab: "journal", sub: "path" },
-    targets: [{ id: "story-panel" }],
+      "The Main Story waits on this tile in your Abode: twelve chapters against the Sons of Destiny. Meet a scene’s objective and the tile glows; tap it to read on and choose your stance. Every scene you live gathers in the Chronicle, and the Dao Journal (scroll button, top bar) keeps the daily Mandates, the Bestiary and Lore.",
+    nav: { tab: "cultivate", sub: "abode" },
+    targets: [{ id: "story-tile" }],
     buttonLabel: "Continue",
   },
   {

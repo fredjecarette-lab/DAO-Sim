@@ -2,7 +2,7 @@
 
 Hello Gemini! This is a standalone brief: you don't need the game's code. Everything you need is in this zip.
 Please send your work back as zips with the same folder layout (see “What to deliver”). There are
-**209 pictures** below; they can come over many batches, in the order of the parts.
+**221 pictures** below; they can come over many batches, in the order of the parts.
 
 > Generated from the game data by `scripts/places-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
 
@@ -411,6 +411,29 @@ on plain rice paper fading out at the edges.
 | `techniques/eclipse_devouring.webp` | Eclipse-Devouring Scripture | Fire · Heavenly Demon | Swallow the sun at the Crimson Eclipse and burn with it. Fire arts empower your Martial Arts. |
 | `techniques/unwritten_heart_sutra.webp` | Unwritten Heart Sutra | Earth · Balanced | No Heaven wrote this art. You breathe as you chose in your first lesson, and the world breathes with you. Earth arts soften the blows you take. |
 
+## Part I: the twelve chapters of the main story (16:9 paintings)
+The main story has twelve chapters. Each gets one painting: shown behind the chapter's title card when the
+chapter begins (full screen on a phone held upright, so it is cropped to its centre), at the top of the
+story scroll and in the Chronicle. Paint one grand moment that stands for the chapter, in the same style as
+the regions. **Keep the heart of the picture in the middle third** (it must still read when cropped to a
+tall phone shape), and keep people small or seen from behind: the Sovereign's face is the player's own.
+No text or letters in the picture, except where the scene asks for glowing script.
+
+| File | Chapter | Realm and place | What it shows |
+|---|---|---|---|
+| `chapters/ch1_ashes_of_cloudpeak.webp` | I. Ashes of Cloudpeak | Mortal Body → Qi Condensation I | Dawn over a ruined mountain sect: toppled halls, a gate split in two, a stone tablet with its name chiselled away. A lone figure in dark robes stands on a cracked altar amid drifting ash, the first thin thread of qi rising around him. |
+| `chapters/ch2_exiled_genius.webp` | II. The Exiled Genius | Qi Condensation I → III · Azure Mist Spirit Valley | Azure Mist Spirit Valley: a tournament stage on a misty terrace, crowds on the slopes; below the valley a young exile in a camp by firelight speaks to a glowing ring on his hand. |
+| `chapters/ch3_lotus_and_lantern.webp` | III. Lotus and Lantern | Qi Condensation III → Foundation Establishment · Crimson Lotus Gorge | Crimson Lotus Gorge under a blood-red moon: lanterns over dark water, peach blossoms falling out of season, steam from hot springs; a meditating figure at the centre as foundation light breaks around him. |
+| `chapters/ch4_golden_ledger.webp` | IV. The Golden Ledger | Foundation Establishment · Jade Merchant Metropolis | The Jade Merchant Metropolis at night: a grand banquet hall of gold and jade, an auction floor below, and high above the clouds a single drop of ink falling toward the city. |
+| `chapters/ch5_bamboo_and_cauldron.webp` | V. Bamboo and Cauldron | Foundation Establishment → Golden Core · Emerald Bamboo Sanctuary | The Emerald Bamboo Sanctuary: a great bronze cauldron that fell from a clear sky sits cracked in a courtyard among tall bamboo, green alchemical smoke curling up; a faint golden script glows on its side. |
+| `chapters/ch6_frost_crown.webp` | VI. The Frost Crown | Golden Core → Nascent Soul · Frostveil Shattered Star Domain | Frostveil under falling stars: a frozen lake with two duellists far apart on the ice, an ice palace behind, a crown of frost on an empty throne, starlight letters written in the snow. |
+| `chapters/ch7_ash_and_iron.webp` | VII. Ash and Iron | Nascent Soul → Soul Transformation · Ashen Blade Wastes | The Ashen Blade Wastes: a field of empty war banners in grey ash, a volcano forge glowing on the horizon, an iron mountain, and a sealed letter in black lacquer lying on the ash in the foreground. |
+| `chapters/ch8_velvet_throne.webp` | VIII. The Velvet Throne | Soul Transformation → Void Tribulation · Velvet Abyss Citadel | The Velvet Abyss Citadel: a city of silk, smoke and red lanterns around a black throne hall; an eclipse overhead and the dark clouds of a void tribulation gathering above the palace. |
+| `chapters/ch9_upper_tribunal.webp` | IX. The Upper Tribunal | Void Tribulation → Dao Sovereign · Upper Realm Sovereign Citadel | A vast stair climbing through the clouds to the Upper Realm, a court of small figures climbing behind its leader, and at the top a white citadel of judges, its gates half open. |
+| `chapters/ch10_starfall_oracle.webp` | X. The Starfall Oracle | Dao Sovereign → Mahayana Ascension · Starfall Celestial Court | The Starfall Celestial Court: a palace on the bones of fallen stars at the edge of the sky, every burning star a destiny; a lone tower holds one page with no name on it, glowing. |
+| `chapters/ch11_crimson_eclipse.webp` | XI. Crimson Eclipse | Mahayana Ascension → True Immortal · Crimson Eclipse Abyss | The Crimson Eclipse Abyss: a wound torn in the sky, a red eclipse, an old door hanging in the void, and countless pale echoes of the same hero marching out of it. |
+| `chapters/ch12_pen_of_heaven.webp` | XII. The Pen of Heaven | True Immortal → Eternal Dao Monarch · Beyond the Sky | The library beyond the sky: endless shelves with no walls, every book a life, ink running dry from a giant brush; a small figure stands before a vast desk where the Pen of Heaven rests. |
+
 ## What to deliver
 ```
 places-batch-N.zip
@@ -422,6 +445,7 @@ places-batch-N.zip
   spots/<id>.webp            (Part F)
   items/scroll/<key>.webp    (Part G)
   techniques/<id>.webp       (Part H)
+  chapters/<id>.webp         (Part I)
 ```
 File names must be exactly the ids above (lowercase as written, no spaces). Suggested batches: two or three
 regions per batch (painting and creatures), then the rest in order.

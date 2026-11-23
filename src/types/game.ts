@@ -1220,6 +1220,9 @@ export interface GameState {
   gathering: GatheringSession | null;
   livingEvents: SectPulseEvent[];
   storyFlags: string[];
+  /** Main-story scenes completed, with the choice made (index into the beat's choices), for the
+   *  Chronicle. Optional: old saves (their earlier scenes are rebuilt from where the story stands). */
+  storyLog?: { beatId: string; choice?: number; at: number }[];
   aiFreshProse: boolean;
   gatheringAiProse?: boolean;
   spiritWalkSteps?: number;

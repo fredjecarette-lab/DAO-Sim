@@ -99,9 +99,11 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
               className
             )}
             style={{ backgroundImage: "var(--paper-noise)" }}
-            initial={center ? { opacity: 0, scale: 0.96, y: 12 } : { y: 56, opacity: 0 }}
+            // Solid from the first frame: a half-transparent card over the page reads as a flicker
+            // (text on text). Sheets slide up from below; centred cards grow slightly into place.
+            initial={center ? { opacity: 0.75, scale: 0.96, y: 10 } : { y: "100%", opacity: 1 }}
             animate={center ? { opacity: 1, scale: 1, y: 0 } : { y: 0, opacity: 1 }}
-            exit={center ? { opacity: 0, scale: 0.97, y: 8 } : { y: 56, opacity: 0 }}
+            exit={center ? { opacity: 0, scale: 0.97, y: 8 } : { y: "100%", opacity: 1 }}
             transition={{ duration: 0.26, ease: EASE_INK }}
           >
             {!center && !hero && (

@@ -152,35 +152,66 @@ const PATHS = Object.fromEntries(CHANNEL_IDS.map((id) => [id, curve(LAYOUT[id].p
 const SAMPLES = Object.fromEntries(CHANNEL_IDS.map((id) => [id, samples(LAYOUT[id].pts, LAYOUT[id].closed)])) as Record<ChannelId, P[]>;
 const BODY_PATH = curve(BODY, true);
 
-/** The body silhouette with its brush filter, baked to an image the first time it's needed. */
+/**
+ * The figure as an ink-wash painting (baked to an image once, no live filters): a brushed ensō
+ * circle and golden qi mist behind, a soft wash giving the body volume (darker towards the edges),
+ * a double brush outline (broad faint stroke + fine dark line), and a few anatomy strokes.
+ */
 function silhouetteUrl(): string {
   return bakeSvg(
-    "meridian-silhouette",
+    "meridian-silhouette-v3",
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420">
       <defs>
         <filter id="b" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={2} seed={11} result="n" />
           <feDisplacementMap in="SourceGraphic" in2="n" scale={2.6} result="d" />
-          <feGaussianBlur in="d" stdDeviation={0.25} />
+          <feGaussianBlur in="d" stdDeviation={0.3} />
         </filter>
-        <radialGradient id="w" cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor={INK} stopOpacity={0.1} />
-          <stop offset="100%" stopColor={INK} stopOpacity={0.03} />
+        <filter id="ens" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={3} seed={4} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={7} result="d" />
+          <feGaussianBlur in="d" stdDeviation={0.6} />
+        </filter>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation={5} />
+        </filter>
+        <radialGradient id="vol" cx="50%" cy="42%" r="58%">
+          <stop offset="0%" stopColor="#fbf6ea" stopOpacity={0.95} />
+          <stop offset="70%" stopColor="#efe4cc" stopOpacity={0.9} />
+          <stop offset="100%" stopColor={INK} stopOpacity={0.22} />
         </radialGradient>
         <radialGradient id="m">
-          <stop offset="0%" stopColor={GOLD_2} stopOpacity={0.2} />
+          <stop offset="0%" stopColor={GOLD_2} stopOpacity={0.34} />
+          <stop offset="60%" stopColor={GOLD_2} stopOpacity={0.12} />
           <stop offset="100%" stopColor={GOLD_2} stopOpacity={0} />
         </radialGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={INK} stopOpacity={0} />
+          <stop offset="100%" stopColor={INK} stopOpacity={0.14} />
+        </linearGradient>
       </defs>
-      <ellipse cx={120} cy={210} rx={100} ry={205} fill="url(#m)" />
-      <g filter="url(#b)" fill="url(#w)" stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-        <path d={BODY_PATH} strokeOpacity={0.12} strokeWidth={3.2} />
-        <path d={BODY_PATH} fill="none" strokeOpacity={0.55} strokeWidth={1.1} />
-        <ellipse cx={120} cy={34} rx={19} ry={23} strokeOpacity={0.55} strokeWidth={1.2} />
+      {/* Golden qi mist and a brushed ensō circle behind the figure. */}
+      <ellipse cx={120} cy={200} rx={112} ry={200} fill="url(#m)" />
+      <g filter="url(#ens)" fill="none" stroke={INK} strokeLinecap="round">
+        {/* Nearly closed, the brush lifting at the top right, centred on the body. */}
+        <path d="M 172.5 114.1 A 105 105 0 1 1 101.8 101.6" strokeOpacity={0.07} strokeWidth={11} />
+        <path d="M 170 117 A 101 101 0 1 1 103 106" strokeOpacity={0.14} strokeWidth={1.8} />
+      </g>
+      {/* Ink ground wash under the feet. */}
+      <ellipse cx={120} cy={408} rx={70} ry={9} fill="url(#ground)" filter="url(#soft)" />
+      {/* The body: shadow, volume wash, broad faint stroke, fine brush line. */}
+      <path d={BODY_PATH} fill={INK} fillOpacity={0.12} transform="translate(2.5 3)" filter="url(#soft)" />
+      <g filter="url(#b)" strokeLinecap="round" strokeLinejoin="round">
+        <path d={BODY_PATH} fill="url(#vol)" stroke={INK} strokeOpacity={0.16} strokeWidth={4.2} />
+        <path d={BODY_PATH} fill="none" stroke={INK} strokeOpacity={0.72} strokeWidth={1.15} />
+        <ellipse cx={120} cy={34} rx={19} ry={23} fill="url(#vol)" stroke={INK} strokeOpacity={0.72} strokeWidth={1.25} />
+        {/* Hair knot, brows, eyes closed in meditation, collarbones, chest, navel, knees. */}
+        <path d="M110 13 q10 -9 20 0 q-2 -9 -10 -10 q-8 1 -10 10 z" fill={INK} fillOpacity={0.55} stroke="none" />
         <path
-          d="M109 31 q4 2.4 8 0 M123 31 q4 2.4 8 0 M117 47 q3 1.2 6 0 M104 112 q6 4 12 1 M124 113 q6 3 12 -1 M119.6 162 q1 1.5 0 2.6"
+          d="M108 30 q4 -2 8 0 M124 30 q4 -2 8 0 M109 35 q4 2.4 7 0 M124 35 q4 2.4 7 0 M117 49 q3 1.2 6 0 M96 82 q12 6 22 1 M122 83 q12 5 22 -1 M104 112 q6 4 12 1 M124 113 q6 3 12 -1 M119.6 162 q1 1.5 0 2.6 M92 318 q4 3 8 0 M140 318 q4 3 8 0"
           fill="none"
-          strokeOpacity={0.4}
+          stroke={INK}
+          strokeOpacity={0.42}
           strokeWidth={0.9}
         />
       </g>
@@ -209,9 +240,12 @@ const STYLES = `
 @keyframes mcPulse { 0% { transform: scale(.75); opacity: .9 } 70%, 100% { transform: scale(2); opacity: 0 } }
 .mc-pulse { transform-box: fill-box; transform-origin: center; animation: mcPulse 1.6s ease-out infinite; }
 .mc-hit { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+@keyframes mcFlow { to { stroke-dashoffset: -28; } }
+.mc-flow { animation: mcFlow 1.4s linear infinite; }
 .mc-fade { transition: opacity 180ms ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .mc-pulse { animation: none; transform: scale(1.35); opacity: .55; }
+  .mc-flow { animation: none; }
   .mc-fade { transition: none; }
 }`;
 
@@ -230,22 +264,30 @@ const AcupointNode: React.FC<NodeProps> = ({ x, y, state, color, glowId, still }
   if (state === "open")
     return (
       <g>
-        <circle cx={x} cy={y} r={7.5} fill={`url(#${glowId})`} />
-        <circle cx={x} cy={y} r={3.2} fill={color} stroke={INK} strokeOpacity={0.5} strokeWidth={0.6} />
-        <circle cx={x - 0.9} cy={y - 0.9} r={0.9} fill="#fff" opacity={0.6} />
+        <circle cx={x} cy={y} r={10} fill={`url(#${glowId})`} />
+        <circle cx={x} cy={y} r={4.3} fill={color} stroke={INK} strokeOpacity={0.55} strokeWidth={0.7} />
+        <circle cx={x - 1.2} cy={y - 1.2} r={1.2} fill="#fff" opacity={0.65} />
       </g>
     );
   if (state === "opening")
     return (
       <g>
-        <circle className={still ? undefined : "mc-pulse"} cx={x} cy={y} r={still ? 4.6 : 3.6} fill="none"
-          stroke={color} strokeWidth={still ? 0.8 : 1.1} opacity={still ? 0.6 : undefined} />
-        <circle cx={x} cy={y} r={2.9} fill={PAPER} stroke={color} strokeWidth={1.2} />
-        <circle cx={x} cy={y} r={1.2} fill={color} />
+        <circle className={still ? undefined : "mc-pulse"} cx={x} cy={y} r={still ? 4.6 : 4.6} fill="none"
+          stroke={color} strokeWidth={still ? 0.8 : 1.3} opacity={still ? 0.6 : undefined} />
+        <circle cx={x} cy={y} r={3.9} fill={PAPER} stroke={color} strokeWidth={1.5} />
+        <circle cx={x} cy={y} r={1.7} fill={color} />
       </g>
     );
-  if (state === "available") return <circle cx={x} cy={y} r={2.9} fill={PAPER} stroke={GOLD} strokeWidth={1.3} />;
-  return <circle cx={x} cy={y} r={1.8} fill={INK} opacity={0.38} />;
+  // Ready to open: a gold ring that pulses, so what you can do stands out among the locked dots.
+  if (state === "available")
+    return (
+      <g>
+        {!still && <circle className="mc-pulse" cx={x} cy={y} r={4.4} fill="none" stroke={GOLD} strokeWidth={1.4} />}
+        <circle cx={x} cy={y} r={4} fill={PAPER} stroke={GOLD} strokeWidth={1.7} />
+        <circle cx={x} cy={y} r={1.4} fill={GOLD} />
+      </g>
+    );
+  return <circle cx={x} cy={y} r={2.3} fill={INK} opacity={0.4} />;
 };
 
 /** Tiny channel glyph for list rows: element-tinted arc with its three acupoint states. */
@@ -361,9 +403,12 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
                     strokeDasharray={sel ? undefined : "3 3"} />
                 )}
                 {n === 3 && !sel && <path d={d} stroke={tint} strokeOpacity={0.22} strokeWidth={5} />}
+                {n > 0 && !sel && <path d={d} stroke={tint} strokeOpacity={0.16} strokeWidth={4 + n} />}
                 <path d={d} stroke={sel ? VERMILION : n > 0 ? tint : INK}
-                  strokeOpacity={sel ? 0.95 : n > 0 ? 0.4 + 0.2 * n : 0.32}
-                  strokeWidth={c.kind === "vessel" ? 2.5 : sel ? 2.4 : 1.4 + 0.25 * n} />
+                  strokeOpacity={sel ? 0.95 : n > 0 ? 0.5 + 0.17 * n : 0.3}
+                  strokeWidth={c.kind === "vessel" ? 2.6 : sel ? 2.8 : 1.4 + 0.35 * n} />
+                {/* Qi flowing along the chosen channel. */}
+                {sel && <path className="mc-flow" d={d} stroke="#ffe9a8" strokeOpacity={0.95} strokeWidth={1.3} strokeDasharray="3 11" />}
                 {c.kind === "vessel" && <path d={d} stroke={PAPER} strokeOpacity={0.95} strokeWidth={0.8} strokeDasharray="4 3" />}
               </g>
             );
@@ -399,7 +444,7 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
             const c = byId.get(id)!;
             const sel = id === selectedChannelId;
             return (
-              <path key={id} d={PATHS[id]} data-channel={id} strokeWidth={16} pointerEvents="stroke" className="mc-hit"
+              <path key={id} d={PATHS[id]} data-channel={id} strokeWidth={18} pointerEvents="stroke" className="mc-hit"
                 role="button" tabIndex={0} aria-pressed={sel}
                 aria-label={`${c.name}: ${openCount(c)} of 3 acupoints open${sel ? ", selected" : ""}`}
                 onClick={onTap(id)} onKeyDown={onKey(id)}
@@ -410,17 +455,17 @@ export const MeridianChart: React.FC<MeridianChartProps> = ({
         <g fill="transparent">
           {ordered.map((id) =>
             LAYOUT[id].nodes.map((pi, i) => (
-              <circle key={`${id}-${i}`} data-channel={id} cx={LAYOUT[id].pts[pi][0]} cy={LAYOUT[id].pts[pi][1]} r={6.5}
+              <circle key={`${id}-${i}`} data-channel={id} cx={LAYOUT[id].pts[pi][0]} cy={LAYOUT[id].pts[pi][1]} r={11}
                 className="mc-hit" aria-hidden="true" onClick={onTap(id)} />
             ))
           )}
         </g>
       </svg>
 
-      <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] leading-4 text-ink-2" aria-label="Acupoint legend">
+      <ul className="mt-2 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-[12px] leading-4 text-ink-2" aria-label="Acupoint legend">
         {LEGEND.map(({ state, label }) => (
           <li key={state} className="flex items-center gap-1">
-            <svg viewBox="-6 -6 12 12" width={12} height={12} aria-hidden="true">
+            <svg viewBox="-7 -7 14 14" width={16} height={16} aria-hidden="true">
               <AcupointNode x={0} y={0} state={state} color={ELEMENT_COLOR.water} glowId={glow("water")} still />
             </svg>
             {label}

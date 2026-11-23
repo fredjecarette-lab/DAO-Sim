@@ -8,7 +8,8 @@ import { formatDuration } from "../../data/timedActions";
 import { CULTIVATION_TUNING as T } from "../../data/cultivation/tuning";
 import { acupointCostFor, acupointStatus, canOpenAcupoint } from "../../game/cultivationEngine";
 import { Button, Panel, ProgressBar, ScrollHeader, Seal } from "../ui";
-import { ChartChannel, MeridianChart } from "./MeridianChart";
+import { ChannelGlyph, ChartChannel, MeridianChart } from "./MeridianChart";
+import { cx } from "../ui/cx";
 import { formatQi } from "./format";
 
 interface MeridiansViewProps {
@@ -49,6 +50,15 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
   const opened = c.acupoints.length;
   const opening = c.opening ? CHANNELS.find((x) => c.opening?.id.startsWith(`${x.id}:`)) : null;
   const openingLeft = c.opening ? Math.max(0, c.opening.endsAt - Date.now()) : 0;
+  // What can be opened right now, and a quick way to go to it.
+  const readyChannels = channels.filter((x) => x.acupoints.some((a) => a.state === "available"));
+  const readyPoints = channels.reduce((t, x) => t + x.acupoints.filter((a) => a.state === "available").length, 0);
+  const nextReady = () => {
+    const i = readyChannels.findIndex((x) => x.id === selected);
+    const next = readyChannels[(i + 1) % readyChannels.length];
+    if (next) setSelected(next.id);
+  };
+  const shortName = (name: string) => name.replace(/ (Meridian|Vessel)$/, "");
 
   return (
     <div className="space-y-4">
@@ -56,9 +66,61 @@ export const MeridiansView: React.FC<MeridiansViewProps> = ({ game, onOpenAcupoi
         <ScrollHeader title="Meridians & Vessels" meta={`${opened}/${ACUPOINT_COUNT} acupoints`} />
         <p className="mb-1 text-[12px] leading-snug text-ink-3">
           Each acupoint: +{Math.round(T.acupointQi * 100)}% Qi and +{T.acupointPower} power. Open a whole channel for its own bonus. Tap a
-          channel to see it.
+          channel on the figure or below to see it.
         </p>
         <MeridianChart channels={channels} selectedChannelId={selected} onSelectChannel={setSelected} dantianFill={reserveFill} />
+
+        {/* Picking a channel without aiming at a thin line: one button per channel, with its three
+            acupoints and a gold mark when one can be opened now. */}
+        <div className="mt-3 rounded-lg bg-paper-4 px-3 py-2">
+          {readyPoints > 0 ? (
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-gold" aria-hidden="true" />
+              <p className="min-w-0 flex-1 text-[13px] font-semibold leading-snug text-ink">
+                {readyPoints} acupoint{readyPoints === 1 ? "" : "s"} ready to open
+              </p>
+              <Button variant="gold" size="sm" className="shrink-0" onClick={nextReady}>
+                {readyChannels.length > 1 || !readyChannels.some((x) => x.id === selected) ? "Show next" : "Shown below"}
+              </Button>
+            </div>
+          ) : (
+            <p className="text-[12.5px] leading-snug text-ink-3">Nothing to open right now: each channel opens in order, and some need a higher realm.</p>
+          )}
+        </div>
+        {(["meridian", "vessel"] as const).map((kind) => (
+          <div key={kind} className="mt-2.5">
+            <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.1em] text-ink-3">
+              {kind === "meridian" ? "Primary meridians" : "Extraordinary vessels"}
+            </p>
+            <div className="no-scrollbar -mx-1 flex snap-x gap-1.5 overflow-x-auto px-1 pb-1">
+              {channels
+                .filter((x) => x.kind === kind)
+                .map((x) => {
+                  const sel = x.id === selected;
+                  const ready = x.acupoints.some((a) => a.state === "available");
+                  const done = x.acupoints.every((a) => a.state === "open");
+                  return (
+                    <button
+                      key={x.id}
+                      type="button"
+                      onClick={() => setSelected(x.id)}
+                      aria-pressed={sel}
+                      className={cx(
+                        "pressable relative flex min-h-[48px] shrink-0 snap-start items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-left",
+                        sel ? "border-vermilion bg-vermilion/10" : ready ? "border-gold/70 bg-gold/10" : "border-ink/15 bg-paper-2"
+                      )}
+                    >
+                      <ChannelGlyph channel={x} size={24} />
+                      <span className={cx("text-[12.5px] font-semibold leading-tight", done ? "text-jade" : "text-ink")}>
+                        {shortName(x.name)}
+                      </span>
+                      {ready && <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-paper-2" aria-label="ready" />}
+                    </button>
+                  );
+                })}
+            </div>
+          </div>
+        ))}
         <div className="mt-2">
           <div className="mb-1 flex items-baseline justify-between gap-2 text-[12px]">
             <span className="font-semibold text-ink-2">Dantian reserve</span>

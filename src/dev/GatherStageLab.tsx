@@ -52,6 +52,18 @@ const Lab: React.FC = () => {
   const tier = Number(q.get("tier") ?? 0);
   const w = Number(q.get("w") ?? 390);
   const list = only != null ? [SKILLS[Number(only)]] : SKILLS;
+  // ?all=<skill>: every spot of one craft (to look over the drawings).
+  const all = q.get("all") as GatheringSkillId | null;
+  if (all) {
+    return (
+      <div style={{ width: w, padding: 12, background: "var(--paper)", minHeight: "100vh" }}>
+        {nodesForSkill(all).map((_, i) => (
+          <Stage key={i} skill={all} ms={ms} tier={i} />
+        ))}
+        <RewardFlyOverlay />
+      </div>
+    );
+  }
   return (
     <div style={{ width: w, padding: 12, background: "var(--paper)", minHeight: "100vh" }}>
       {list.map((s) => (

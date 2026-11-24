@@ -1,5 +1,5 @@
 // Writes docs/gemini-content/FIGURES_BRIEF.md: the Gemini brief for the cut-out figures of the hunting and
-// gathering scenes (the Sovereign's poses, one figure per companion, the gathering poses and their targets).
+// gathering scenes (the Sovereign's poses, one figure per companion, the gathering poses; the rocks, trees and herbs are drawn by the game).
 // Generated from the game data, so ids and names always match; pictures that already exist are left out.
 //
 //   npx tsx scripts/figures-brief.ts
@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createFullCompanionRoster } from "../src/data/companionsRoster";
 import { HUNT_PERKS, huntPerkLabel } from "../src/data/martial/huntCompanions";
-import { FIGURE_GATHER_POSES, FIGURE_HERO_POSES, FIGURE_TARGETS, existingArt } from "./art-catalogue";
+import { FIGURE_GATHER_POSES, FIGURE_HERO_POSES, existingArt } from "./art-catalogue";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/FIGURES_BRIEF.md");
@@ -41,12 +41,6 @@ const GATHER: Record<string, string> = {
   hunting_set: "Beast trapping: crouched low, setting a snare on the ground to the right, looking around warily.",
   hunting_wait: "Beast trapping: half hidden behind a tuft of grass, watching to the right, a coil of rope in hand.",
 };
-const TARGETS: Record<string, string> = {
-  ore_vein: "A rock outcrop with a glowing seam of spirit ore (jade-gold light in the cracks), on the ground.",
-  spirit_tree: "A thick, old trunk of a spirit tree with gnarled bark and a few leaves, cut off above the canvas (the tree is taller).",
-  herb_patch: "A low patch of spirit herbs and ferns with two or three glowing buds.",
-  snare: "A rope snare with a bent sapling and a little bait, set in the grass.",
-};
 
 const roster = createFullCompanionRoster();
 const heroRows = FIGURE_HERO_POSES.filter((id) => missing("figures/hero", id)).map((id) => [`\`figures/hero/${id}.webp\``, HERO[id] ?? id]);
@@ -58,8 +52,7 @@ const compRows = roster
     return [`\`figures/companions/${c.id}.webp\``, c.name, `${c.combatRole} · ${c.signatureSkill}${perks ? ` (${perks})` : ""}`, `\`references/companions/${ref}\``];
   });
 const gatherRows = FIGURE_GATHER_POSES.filter((id) => missing("figures/gather", id)).map((id) => [`\`figures/gather/${id}.webp\``, GATHER[id] ?? id]);
-const targetRows = FIGURE_TARGETS.filter((id) => missing("figures/targets", id)).map((id) => [`\`figures/targets/${id}.webp\``, TARGETS[id] ?? id]);
-const count = heroRows.length + compRows.length + gatherRows.length + targetRows.length;
+const count = heroRows.length + compRows.length + gatherRows.length;
 
 const md = `# Gemini brief: cut-out figures for the hunting and gathering scenes
 
@@ -90,7 +83,7 @@ picture is **one still pose of one full figure, cut out on a transparent backgro
   Same scale for everyone, so the Sovereign and companions stand together correctly.
 - The figure's centre on the canvas's centre line; leave room in front for a weapon swing (the canvas is the
   limit: nothing cut off).
-- Smaller objects (the flying sword, Part D targets) sit on the same canvas at their real size next to a person.
+- Smaller objects (the flying sword) sit on the same canvas at their real size next to a person.
 
 ## Part A: the Sovereign (the player)
 Mo Xuanye in his starting **jade novice robes** (see \`references/hero/\`: same face, hair, robes and colours in
@@ -113,18 +106,12 @@ them on every action.
 
 ${table(["File", "Pose"], gatherRows)}
 
-## Part D: what is gathered (targets)
-Placed on the right of the scene, standing on the same ground line as the figures. Same canvas and scale.
-
-${table(["File", "Target"], targetRows)}
-
 ## What to deliver
 \`\`\`
 figures-batch-N.zip
   figures/hero/<pose>.webp          (Part A)
   figures/companions/<id>.webp      (Part B)
   figures/gather/<pose>.webp        (Part C)
-  figures/targets/<id>.webp         (Part D)
 \`\`\`
 File names must be exactly the ids above (lowercase, no spaces). Transparent background, 1000 × 1250.
 

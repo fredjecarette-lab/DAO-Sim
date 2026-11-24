@@ -1,7 +1,7 @@
 # Gemini brief: cut-out figures for the hunting and gathering scenes
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as
-zips with the folder layout under “What to deliver”. There are **62 pictures**; they can come over several
+zips with the folder layout under “What to deliver”. There are **58 pictures**; they can come over several
 batches (suggested order: Part A, then Part B for the first ten companions, then the rest).
 
 > Generated from the game data by `scripts/figures-brief.ts`; ids and names are exact. Pictures that already exist are not listed.
@@ -27,7 +27,7 @@ picture is **one still pose of one full figure, cut out on a transparent backgro
   Same scale for everyone, so the Sovereign and companions stand together correctly.
 - The figure's centre on the canvas's centre line; leave room in front for a weapon swing (the canvas is the
   limit: nothing cut off).
-- Smaller objects (the flying sword, Part D targets) sit on the same canvas at their real size next to a person.
+- Smaller objects (the flying sword) sit on the same canvas at their real size next to a person.
 
 ## Part A: the Sovereign (the player)
 Mo Xuanye in his starting **jade novice robes** (see `references/hero/`: same face, hair, robes and colours in
@@ -111,23 +111,12 @@ them on every action.
 | `figures/gather/hunting_set.webp` | Beast trapping: crouched low, setting a snare on the ground to the right, looking around warily. |
 | `figures/gather/hunting_wait.webp` | Beast trapping: half hidden behind a tuft of grass, watching to the right, a coil of rope in hand. |
 
-## Part D: what is gathered (targets)
-Placed on the right of the scene, standing on the same ground line as the figures. Same canvas and scale.
-
-| File | Target |
-|---|---|
-| `figures/targets/ore_vein.webp` | A rock outcrop with a glowing seam of spirit ore (jade-gold light in the cracks), on the ground. |
-| `figures/targets/spirit_tree.webp` | A thick, old trunk of a spirit tree with gnarled bark and a few leaves, cut off above the canvas (the tree is taller). |
-| `figures/targets/herb_patch.webp` | A low patch of spirit herbs and ferns with two or three glowing buds. |
-| `figures/targets/snare.webp` | A rope snare with a bent sapling and a little bait, set in the grass. |
-
 ## What to deliver
 ```
 figures-batch-N.zip
   figures/hero/<pose>.webp          (Part A)
   figures/companions/<id>.webp      (Part B)
   figures/gather/<pose>.webp        (Part C)
-  figures/targets/<id>.webp         (Part D)
 ```
 File names must be exactly the ids above (lowercase, no spaces). Transparent background, 1000 × 1250.
 

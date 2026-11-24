@@ -46,7 +46,6 @@ export const FIGURE_GATHER_POSES = [
   "mining_raise", "mining_strike", "logging_raise", "logging_strike", "foraging_reach", "foraging_gather",
   "fishing_cast", "fishing_reel", "hunting_set", "hunting_wait",
 ];
-export const FIGURE_TARGETS = ["ore_vein", "spirit_tree", "herb_patch", "snare"];
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
@@ -73,7 +72,6 @@ export function buildCatalogue(): Record<string, string[]> {
     "figures/hero": FIGURE_HERO_POSES,
     "figures/companions": roster.map((c) => c.id),
     "figures/gather": FIGURE_GATHER_POSES,
-    "figures/targets": FIGURE_TARGETS,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

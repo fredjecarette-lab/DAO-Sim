@@ -1,0 +1,720 @@
+// Hand-drawn spots for the gathering scene (GatherStage): the rock you mine, the tree you fell, the herbs
+// you pick, the water you fish and the snare you set. Each is drawn in the game's ink-and-wash manner and
+// takes the look of what it yields: copper glows orange in its seams, spirit crystal grows clear blue
+// prisms, bamboo is a bamboo clump, Fusang Sunwood wears a red-gold crown. The scene animates the parts
+// that react (cracks, the notch, the crown, the buds) through the refs these components hand back.
+// Shapes are deterministic per item (seeded), so a spot always looks the same.
+
+import React, { useId } from "react";
+import type { GatheringSkillId } from "../../types/game";
+
+// ------------------------------------------------------------------------------------------ profiles
+
+export interface Tint {
+  main: string;
+  light: string;
+  dark: string;
+}
+export type RockKind = "ore" | "crystal" | "jade" | "stone";
+export type TreeKind = "broad" | "conifer" | "bamboo" | "willow";
+export type PlantKind = "grass" | "flower" | "mushroom" | "lotus" | "leafy" | "fruit" | "vine" | "moss";
+
+interface RockProfile { kind: RockKind; tint: Tint; stone: [string, string, string]; sparkle?: boolean }
+interface TreeProfile { kind: TreeKind; bark: string; leaf: string; accent?: string }
+interface PlantProfile { kind: PlantKind; leaf: string; tint: Tint }
+
+const t = (main: string, light: string, dark: string): Tint => ({ main, light, dark });
+const GREY: [string, string, string] = ["#7d7983", "#4d4a54", "#24222a"];
+const WARM: [string, string, string] = ["#857668", "#55483f", "#2a221d"];
+const COOL: [string, string, string] = ["#77808c", "#4a515c", "#22262e"];
+const DUSK: [string, string, string] = ["#6a6378", "#3e384a", "#1c1824"];
+
+export const ROCKS: Record<string, RockProfile> = {
+  copper_ore: { kind: "ore", tint: t("#cf7a3c", "#f6b878", "#7a3d18"), stone: WARM },
+  cold_iron: { kind: "ore", tint: t("#94a8b8", "#e2eef6", "#4a5a66"), stone: COOL },
+  spirit_crystal: { kind: "crystal", tint: t("#6fd0e0", "#e0fbff", "#2b7f92"), stone: COOL },
+  starsteel: { kind: "ore", tint: t("#b9c4ec", "#ffffff", "#5c6aa0"), stone: ["#5c6280", "#363b54", "#191c2c"], sparkle: true },
+  cinnabar_ore: { kind: "crystal", tint: t("#d0382c", "#ff8a66", "#6e1410"), stone: WARM },
+  heaven_jade: { kind: "jade", tint: t("#4fae84", "#c2f4da", "#1f5e44"), stone: GREY },
+  void_essence: { kind: "crystal", tint: t("#8a64d8", "#e4d6ff", "#3a2370"), stone: DUSK },
+  chaos_ore: { kind: "ore", tint: t("#a452c8", "#f0b6ff", "#3d1a52"), stone: DUSK, sparkle: true },
+  nether_silver: { kind: "ore", tint: t("#cdd0da", "#ffffff", "#6b6f7c"), stone: DUSK },
+  storm_iron: { kind: "ore", tint: t("#7a92b8", "#d8e8ff", "#2f3f58"), stone: COOL, sparkle: true },
+  skystone: { kind: "stone", tint: t("#e4eef8", "#ffffff", "#8aa0b8"), stone: ["#c9d5e2", "#98a8ba", "#5e6e82"] },
+  astral_gold: { kind: "ore", tint: t("#e6b84e", "#fff2b8", "#8a5d14"), stone: WARM, sparkle: true },
+  profound_iron: { kind: "ore", tint: t("#d9a53c", "#ffe2a0", "#6a4a14"), stone: ["#6a6e78", "#3e424c", "#1c1e24"] },
+  origin_stone: { kind: "stone", tint: t("#2a2620", "#5a544a", "#0e0c0a"), stone: ["#e8e2d4", "#c4bcaa", "#8a8274"] },
+};
+
+export const TREES: Record<string, TreeProfile> = {
+  spirit_bamboo: { kind: "bamboo", bark: "#5f9a6e", leaf: "#4f8a5e", accent: "#b8e0b0" },
+  ironwood: { kind: "broad", bark: "#24201e", leaf: "#3a4840" },
+  pine_resin: { kind: "conifer", bark: "#5a3e2a", leaf: "#3d5a44", accent: "#e8a840" },
+  thunder_wood: { kind: "broad", bark: "#4a3a30", leaf: "#58705a", accent: "#ef9ab4" },
+  ghost_willow: { kind: "willow", bark: "#6e6e76", leaf: "#b4c6c0", accent: "#e8f0ff" },
+  immortal_wood: { kind: "broad", bark: "#5a4632", leaf: "#41704a", accent: "#7a2a62" },
+  wutong_wood: { kind: "broad", bark: "#6a5a3a", leaf: "#5e8e5a", accent: "#e8703a" },
+  world_tree_bark: { kind: "broad", bark: "#4a3c2c", leaf: "#30603c", accent: "#e0bc5e" },
+  nether_cypress: { kind: "conifer", bark: "#2a2030", leaf: "#2e2840", accent: "#9a6ad8" },
+  storm_pine: { kind: "conifer", bark: "#4a4a52", leaf: "#3a4c5e", accent: "#d8e8ff" },
+  cloudwood: { kind: "broad", bark: "#a8a090", leaf: "#cfd8d6", accent: "#ffffff" },
+  moon_osmanthus: { kind: "broad", bark: "#5a4a3a", leaf: "#3f5c4a", accent: "#f4d470" },
+  fusang_wood: { kind: "broad", bark: "#6a3426", leaf: "#c0542c", accent: "#ffd25e" },
+  jianmu_wood: { kind: "broad", bark: "#7a6a40", leaf: "#8e8c3c", accent: "#f0c850" },
+};
+
+export const PLANTS: Record<string, PlantProfile> = {
+  dew_grass: { kind: "grass", leaf: "#4a7a5a", tint: t("#cfeeff", "#ffffff", "#6aa0c0") },
+  cloud_mushroom: { kind: "mushroom", leaf: "#5a6a52", tint: t("#ebe4d2", "#ffffff", "#a8987a") },
+  spirit_ginseng: { kind: "leafy", leaf: "#3f7a4e", tint: t("#d0382c", "#ff8a6e", "#7a1a14") },
+  frost_lotus: { kind: "lotus", leaf: "#4a7a72", tint: t("#d6e8fa", "#ffffff", "#7aa4d0") },
+  flame_lily: { kind: "flower", leaf: "#3f6a40", tint: t("#e8502a", "#ffc04a", "#8a2410") },
+  snow_lotus: { kind: "lotus", leaf: "#5a7a70", tint: t("#f2f2ee", "#ffffff", "#b4c4d4") },
+  bloodvine: { kind: "vine", leaf: "#4a2a30", tint: t("#b0202e", "#ff5a66", "#5a0a14") },
+  dao_fruit: { kind: "fruit", leaf: "#3f6a46", tint: t("#e8b444", "#fff0a8", "#9a6414") },
+  dreamshade: { kind: "flower", leaf: "#4a5a58", tint: t("#9466d4", "#e6d4ff", "#4a2a7a") },
+  thunder_moss: { kind: "moss", leaf: "#4a6a5a", tint: t("#cfe2ff", "#ffffff", "#5a7aa8") },
+  cloud_fern: { kind: "leafy", leaf: "#6a9a8a", tint: t("#e8f4f0", "#ffffff", "#8ab4a8") },
+  star_grass: { kind: "grass", leaf: "#4a6a7a", tint: t("#ffe8a0", "#fffbe0", "#c09a3a") },
+  nine_leaf_grass: { kind: "leafy", leaf: "#3f8a5a", tint: t("#e8c050", "#fff0b0", "#8a6414") },
+  blank_blossom: { kind: "flower", leaf: "#5a5a54", tint: t("#f4efe2", "#ffffff", "#2a2620") },
+};
+
+export const FISH_TINT: Record<string, string> = {
+  silver_minnow: "#c9d2da", jade_carp: "#4fae84", mist_eel: "#6a7a6e", thunder_sturgeon: "#6a7a8a", frostfin: "#bfe0f0",
+  dragon_koi: "#e0702a", star_ray: "#4a5a8a", void_angler: "#4a3a6a", lanternfish: "#e6c050", storm_salmon: "#d06a4a",
+  cloud_jelly: "#e0e8f4", star_carp: "#f0d070", kun_fry: "#2a3a5a", ink_koi: "#1a1a1a",
+};
+
+const fallbackRock: RockProfile = { kind: "ore", tint: t("#c9a24a", "#f4dc96", "#6a4e1a"), stone: GREY };
+const fallbackTree: TreeProfile = { kind: "broad", bark: "#4a3c2e", leaf: "#41604a" };
+const fallbackPlant: PlantProfile = { kind: "flower", leaf: "#4a7a5a", tint: t("#e8d070", "#fff4c0", "#8a6a1a") };
+export const rockOf = (key: string) => ROCKS[key] ?? fallbackRock;
+export const treeOf = (key: string) => TREES[key] ?? fallbackTree;
+export const plantOf = (key: string) => PLANTS[key] ?? fallbackPlant;
+
+/** The colour of a spot's flying bits (sparks, chips, motes) for a skill and item. */
+export function speckColour(skill: GatheringSkillId, key: string): string {
+  if (skill === "mining") return rockOf(key).tint.light;
+  if (skill === "logging") return "#d9bd8c";
+  if (skill === "foraging") return plantOf(key).tint.light;
+  return "#efe6d2";
+}
+
+// ------------------------------------------------------------------------------------------ helpers
+
+/** A seeded random stream, so a spot is drawn the same every time. */
+function rng(seed: string) {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return () => {
+    h += 0x6d2b79f5;
+    let x = Math.imul(h ^ (h >>> 15), 1 | h);
+    x ^= x + Math.imul(x ^ (x >>> 7), 61 | x);
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A soft, bumpy blob (a canopy cloud, a bush), closed path around (cx, cy). */
+function blob(cx: number, cy: number, rx: number, ry: number, bumps: number, r: () => number, depth = 0.16) {
+  const pts: [number, number][] = [];
+  for (let i = 0; i < bumps; i++) {
+    const a = (i / bumps) * Math.PI * 2;
+    const k = 1 - depth + r() * depth * 2;
+    pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+  }
+  // Rounded through the midpoints (quadratic curves): a hand-drawn cloud, not a polygon.
+  const mid = (a: [number, number], b: [number, number]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = "";
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const n = pts[(i + 1) % pts.length];
+    const m = mid(p, n);
+    if (i === 0) {
+      const s = mid(pts[pts.length - 1], p);
+      d += `M${s[0].toFixed(1)} ${s[1].toFixed(1)}`;
+    }
+    d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;
+  }
+  return d + " Z";
+}
+
+/** A jagged line from a to b (a crack, a vein), with `n` kinks. */
+function jag(ax: number, ay: number, bx: number, by: number, n: number, amp: number, r: () => number) {
+  let d = `M${ax.toFixed(1)} ${ay.toFixed(1)}`;
+  for (let i = 1; i < n; i++) {
+    const f = i / n;
+    const x = ax + (bx - ax) * f + (r() - 0.5) * amp;
+    const y = ay + (by - ay) * f + (r() - 0.5) * amp;
+    d += ` L${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d + ` L${bx.toFixed(1)} ${by.toFixed(1)}`;
+}
+
+/** Mix two #rrggbb colours (0 = a, 1 = b). */
+export function mix(a: string, b: string, k: number): string {
+  const pa = parseInt(a.slice(1), 16);
+  const pb = parseInt(b.slice(1), 16);
+  const ch = (s: number) => Math.round(((pa >> s) & 255) * (1 - k) + ((pb >> s) & 255) * k);
+  return `#${((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1)}`;
+}
+
+const INK = "#1c1915";
+
+// ------------------------------------------------------------------------------------------ the rock
+
+export interface RockRefs {
+  cracks: (SVGPathElement | null)[];
+  glints: SVGGElement | null;
+}
+
+/**
+ * Rock silhouettes in the manner of a scholar's-rock painting: a main mass with a split and a ledge, and
+ * a smaller stone or two at its foot. Facets light from the upper left.
+ */
+const ROCK_SHAPES = [
+  {
+    body: "M8 96 C6 88 10 80 18 76 C20 66 28 58 38 56 C42 46 52 38 63 36 C70 28 83 25 93 30 C103 32 111 40 114 50 C123 55 130 66 130 78 C132 86 131 93 129 96 Z",
+    small: ["M-6 96 C-6 90 -2 86 4 86 C10 85 14 89 14 96 Z", "M124 96 C123 91 127 87 132 88 C137 89 140 92 140 96 Z"],
+    lit: "M63 36 C70 28 83 25 93 30 L86 44 L70 48 Z",
+    side: "M18 76 C20 66 28 58 38 56 L48 62 L34 80 Z",
+    shade: "M93 30 C103 32 111 40 114 50 C123 55 130 66 130 78 C132 86 131 93 129 96 L102 92 L98 64 L86 44 Z",
+    ridges: ["M38 56 L48 62 L70 48 L86 44", "M86 44 L98 64 L102 92", "M48 62 L46 92", "M70 48 L72 70"],
+    seams: [[26, 82, 58, 78], [60, 64, 92, 66], [56, 88, 84, 86], [100, 76, 122, 72]],
+    crackFrom: [[84, 34], [58, 50], [96, 58], [68, 72], [110, 54], [34, 66]],
+    crystals: [[72, 38, 10, 30, -8], [86, 40, 8, 24, 14], [60, 44, 7, 18, -24], [98, 50, 6, 16, 26]],
+    moss: [[40, 56], [50, 46], [66, 36], [80, 28], [96, 31], [110, 44], [22, 74]],
+  },
+  {
+    body: "M12 96 C10 86 14 76 22 70 C24 58 32 48 42 44 C44 32 52 20 64 15 C74 12 82 18 86 28 C96 32 104 42 106 54 C116 60 124 72 124 84 C125 90 124 94 122 96 Z",
+    small: ["M-4 96 C-4 89 1 85 7 86 C13 87 16 91 16 96 Z", "M118 96 C118 92 121 89 126 89 C131 89 134 92 134 96 Z"],
+    lit: "M64 15 C74 12 82 18 86 28 L78 40 L62 40 Z",
+    side: "M22 70 C24 58 32 48 42 44 L50 54 L34 74 Z",
+    shade: "M86 28 C96 32 104 42 106 54 C116 60 124 72 124 84 C125 90 124 94 122 96 L98 90 L94 58 L78 40 Z",
+    ridges: ["M42 44 L50 54 L62 40 L78 40", "M78 40 L94 58 L98 90", "M50 54 L48 92", "M64 15 L62 40"],
+    seams: [[28, 82, 58, 76], [60, 58, 90, 62], [54, 88, 82, 86], [96, 74, 118, 72]],
+    crackFrom: [[74, 22], [54, 48], [92, 56], [66, 70], [106, 62], [34, 70]],
+    crystals: [[66, 22, 10, 30, -6], [80, 26, 8, 24, 16], [54, 34, 7, 18, -22], [92, 42, 6, 16, 24]],
+    moss: [[44, 44], [56, 22], [70, 14], [84, 24], [100, 40], [26, 68]],
+  },
+];
+
+const BRUSH = "#1c1915";
+
+export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<RockRefs> }> = ({ itemKey, refs }) => {
+  const id = useId().replace(/:/g, "");
+  const p = rockOf(itemKey);
+  const r = rng(itemKey);
+  const shape = ROCK_SHAPES[Math.floor(r() * ROCK_SHAPES.length)];
+  const [sL, sM, sD] = p.kind === "stone" ? p.stone : (p.stone.map((c, i) => mix(c, p.tint.main, i === 0 ? 0.1 : 0.06)) as [string, string, string]);
+  const cracks = shape.crackFrom.map(([x, y]) => jag(x, y, x + (r() - 0.5) * 26, y + 14 + r() * 16, 4, 7, r));
+  const seams = shape.seams.map(([ax, ay, bx, by]) => jag(ax, ay, bx, by, 5, 6, r));
+  const nuggets = shape.seams.flatMap(([ax, ay, bx, by]) => [0.3, 0.7].map((f) => [ax + (bx - ax) * f + (r() - 0.5) * 6, ay + (by - ay) * f + (r() - 0.5) * 5, 3 + r() * 2.6] as const));
+  // Texture strokes (the painter's "wrinkles"): short curved marks, denser in the shade.
+  const cun = Array.from({ length: 16 }, () => {
+    const x = 20 + r() * 100;
+    const y = 44 + r() * 46;
+    const l = 4 + r() * 7;
+    return `M${x.toFixed(1)} ${y.toFixed(1)} q ${(l * 0.4).toFixed(1)} ${(l * 0.5).toFixed(1)} ${(l * 0.1).toFixed(1)} ${l.toFixed(1)}`;
+  });
+  const specks = Array.from({ length: 18 }, () => [12 + r() * 114, 34 + r() * 58, 0.5 + r() * 0.8] as const);
+  return (
+    <svg viewBox="0 0 140 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}s`} x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0" stopColor={sL} />
+          <stop offset="0.55" stopColor={sM} />
+          <stop offset="1" stopColor={sD} />
+        </linearGradient>
+        <radialGradient id={`${id}g`}>
+          <stop offset="0" stopColor={p.tint.light} stopOpacity="0.85" />
+          <stop offset="0.45" stopColor={p.tint.main} stopOpacity="0.35" />
+          <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
+        </radialGradient>
+        <clipPath id={`${id}k`}>
+          <path d={shape.body} />
+        </clipPath>
+      </defs>
+      <ellipse cx="66" cy="96" rx="72" ry="5" fill="#000" opacity="0.26" />
+      {/* Stones at its foot */}
+      {shape.small.map((d, i) => (
+        <g key={`sm${i}`}>
+          <path d={d} fill={mix(sM, "#000000", 0.1)} stroke={BRUSH} strokeWidth="1.2" strokeLinejoin="round" />
+          <path d={d} fill="#fff" opacity="0.1" transform="translate(-1 -1) scale(0.98)" />
+        </g>
+      ))}
+      <path d={shape.body} fill={`url(#${id}s)`} />
+      <g clipPath={`url(#${id}k)`}>
+        <path d={shape.lit} fill="#fff" opacity="0.17" />
+        <path d={shape.side} fill="#fff" opacity="0.08" />
+        <path d={shape.shade} fill="#000" opacity="0.22" />
+        {cun.map((d, i) => (
+          <path key={`c${i}`} d={d} fill="none" stroke={i % 4 ? BRUSH : "#ffffff"} strokeWidth={i % 4 ? 0.8 : 0.6} opacity={i % 4 ? 0.38 : 0.25} strokeLinecap="round" />
+        ))}
+        {specks.map(([x, y, sz], i) => (
+          <circle key={i} cx={x} cy={y} r={sz} fill={i % 3 ? "#000" : "#fff"} opacity={i % 3 ? 0.2 : 0.16} />
+        ))}
+        {/* The ore in the rock: glowing seams with nuggets, or rounded jade, or ink veins in pale stone */}
+        {p.kind !== "crystal" && (
+          <>
+            {p.kind !== "stone" && nuggets.map(([x, y], i) => <circle key={`h${i}`} cx={x} cy={y} r={9} fill={`url(#${id}g)`} />)}
+            {seams.map((d, i) => (
+              <g key={`v${i}`}>
+                <path d={d} fill="none" stroke={p.tint.dark} strokeWidth={p.kind === "stone" ? 1.3 : 3.2} strokeLinecap="round" strokeLinejoin="round" opacity={p.kind === "stone" ? 0.8 : 1} />
+                {p.kind !== "stone" && <path d={d} fill="none" stroke={p.tint.main} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />}
+              </g>
+            ))}
+            {p.kind !== "stone" &&
+              nuggets.map(([x, y, sz], i) =>
+                p.kind === "jade" ? (
+                  <g key={`n${i}`}>
+                    <ellipse cx={x} cy={y} rx={sz + 1.4} ry={sz} fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.8" />
+                    <ellipse cx={x - sz * 0.35} cy={y - sz * 0.35} rx={sz * 0.45} ry={sz * 0.3} fill={p.tint.light} opacity="0.85" />
+                  </g>
+                ) : (
+                  <g key={`n${i}`}>
+                    <path d={`M${x} ${y - sz} L${x + sz} ${y} L${x} ${y + sz * 0.9} L${x - sz} ${y} Z`} fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.7" />
+                    <path d={`M${x} ${y - sz} L${x + sz} ${y} L${x} ${y} Z`} fill={p.tint.light} opacity="0.8" />
+                  </g>
+                )
+              )}
+          </>
+        )}
+      </g>
+      {/* Crystals growing out of the top (spirit crystal, cinnabar, void essence) */}
+      {p.kind === "crystal" &&
+        shape.crystals.map(([x, y, w, h, rot], i) => (
+          <g key={i} transform={`rotate(${rot} ${x} ${y})`}>
+            <ellipse cx={x} cy={y - h * 0.4} rx={w * 1.8} ry={h * 0.7} fill={`url(#${id}g)`} opacity="0.7" />
+            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x} ${y} Z`} fill={p.tint.light} />
+            <path d={`M${x} ${y} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y} Z`} fill={p.tint.dark} />
+            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y}`} fill="none" stroke={BRUSH} strokeWidth="0.9" strokeLinejoin="round" />
+            <path d={`M${x - w * 0.2} ${y - h * 0.15} L${x - w * 0.2} ${y - h * 0.7}`} stroke="#fff" strokeWidth="0.8" opacity="0.7" />
+          </g>
+        ))}
+      {/* The brush outline (thin on the lit side, heavier in the shade), chisel ridges */}
+      <path d={shape.body} fill="none" stroke={BRUSH} strokeWidth="1.5" strokeLinejoin="round" />
+      <path d={shape.shade} fill="none" stroke={BRUSH} strokeWidth="1" opacity="0.45" strokeLinejoin="round" clipPath={`url(#${id}k)`} />
+      {shape.ridges.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke={BRUSH} strokeWidth="0.9" opacity="0.5" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+      {shape.ridges.slice(0, 2).map((d, i) => (
+        <path key={`l${i}`} d={d} fill="none" stroke="#fff" strokeWidth="0.7" opacity="0.3" transform="translate(-1.1 -1.1)" strokeLinecap="round" />
+      ))}
+      {/* Moss dots along the top, the ink painter's touch */}
+      {shape.moss.map(([x, y], i) => (
+        <g key={`m${i}`}>
+          <ellipse cx={x} cy={y + 1} rx={1.8 + (i % 3) * 0.5} ry={1.2} fill="#24301f" opacity="0.85" />
+          <ellipse cx={x + 3} cy={y + 2.4} rx={1.1} ry={0.8} fill="#24301f" opacity="0.7" />
+        </g>
+      ))}
+      {/* Cracks, drawn in blow by blow (GatherStage) */}
+      {cracks.map((d, i) => (
+        <path
+          key={`k${i}`}
+          ref={(el) => void (refs.current.cracks[i] = el)}
+          d={d}
+          pathLength={1}
+          fill="none"
+          stroke={BRUSH}
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
+        />
+      ))}
+      {/* Little stars of light on the ore, twinkling */}
+      <g ref={(el) => void (refs.current.glints = el)} opacity={p.sparkle ? 1 : 0.7}>
+        {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 5 : 3)).map(([x, y], i) => (
+          <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 1} ${y - 1} L${x + 4} ${y} L${x + 1} ${y + 1} L${x} ${y + 4} L${x - 1} ${y + 1} L${x - 4} ${y} L${x - 1} ${y - 1} Z`} fill="#fff" />
+        ))}
+      </g>
+      <path d="M2 96 C3 90 1 86 -2 83 M18 96 C19 89 22 85 26 82 M120 96 C120 89 123 85 127 83 M136 96 C137 91 140 88 143 87" fill="none" stroke={BRUSH} strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+    </svg>
+  );
+};
+
+// ------------------------------------------------------------------------------------------ the tree
+
+export interface TreeRefs {
+  crown: SVGGElement | null;
+  notch: SVGPathElement | null;
+}
+
+/** Where on the tree's box the axe bites (fraction of the box), for the scene's chips and drops. */
+export const NOTCH_AT = { x: 0.42, y: 0.78 };
+
+const BROAD_PADS = [
+  [26, 60, 20, 14],
+  [42, 38, 22, 15],
+  [72, 34, 24, 16],
+  [96, 74, 20, 13],
+  [62, 52, 22, 14],
+];
+const PINE_PADS = [
+  [20, 100, 22, 8],
+  [100, 76, 22, 8],
+  [28, 54, 20, 7],
+  [92, 40, 18, 7],
+  [60, 34, 16, 8],
+];
+
+/** A cluster of foliage painted in dabs: a dark mass, then mid and light dabs, heavier to the upper left. */
+function Foliage({ cx, cy, rx, ry, leaf, r, flat = false }: { cx: number; cy: number; rx: number; ry: number; leaf: string; r: () => number; flat?: boolean }) {
+  const dark = mix(leaf, "#000000", 0.42);
+  const light = mix(leaf, "#ffffff", 0.24);
+  const mass = blob(cx, cy, rx, ry, 12, r, 0.22);
+  const dabs = Array.from({ length: flat ? 16 : 20 }, () => {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r());
+    const x = cx + Math.cos(a) * rx * d * 0.92;
+    const y = cy + Math.sin(a) * ry * d * 0.85;
+    const upperLeft = x < cx && y < cy;
+    return { x, y, w: flat ? 3.4 + r() * 3 : 2.2 + r() * 2.4, h: flat ? 0.9 + r() * 0.8 : 1.4 + r() * 1.4, rot: flat ? (r() - 0.5) * 20 : r() * 180, c: upperLeft || r() < 0.3 ? light : leaf, o: 0.75 + r() * 0.25 };
+  });
+  return (
+    <g>
+      <path d={mass} fill={dark} stroke={BRUSH} strokeWidth="0.8" strokeOpacity="0.7" />
+      {dabs.map((b, i) => (
+        <ellipse key={i} cx={b.x} cy={b.y} rx={b.w} ry={b.h} fill={b.c} opacity={b.o} transform={`rotate(${b.rot} ${b.x} ${b.y})`} />
+      ))}
+    </g>
+  );
+}
+
+export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<TreeRefs> }> = ({ itemKey, refs }) => {
+  const id = useId().replace(/:/g, "");
+  const p = treeOf(itemKey);
+  const r = rng(itemKey);
+  const barkL = mix(p.bark, "#ffffff", 0.22);
+  const barkD = mix(p.bark, "#000000", 0.45);
+  const shape = p.kind === "conifer" ? (itemKey === "nether_cypress" ? "cypress" : "pine") : p.kind;
+  // Crooked trunks with a lean and branches, rooted bottom middle; the notch on the side facing you.
+  const TRUNKS: Record<string, { trunk: string; branches: string[] }> = {
+    broad: {
+      trunk: "M50 158 C53 142 52 128 49 114 C46 102 47 92 53 82 C57 74 57 66 53 58 L59 56 C63 64 63 72 61 80 C67 72 75 66 85 62 L87 66 C79 72 71 80 67 90 C63 100 63 114 65 128 C66 142 68 150 72 158 Z",
+      branches: ["M53 82 C44 74 36 70 26 66", "M60 70 C64 58 68 48 72 40", "M59 94 C70 90 82 86 94 80", "M54 64 C48 54 44 48 40 40"],
+    },
+    pine: {
+      trunk: "M56 158 C54 142 58 128 55 112 C51 98 55 86 61 74 C65 64 63 54 59 44 L63 42 C69 52 69 64 65 76 C61 88 59 100 63 114 C67 128 63 144 66 158 Z",
+      branches: ["M58 106 C46 102 34 102 20 104", "M62 84 C74 80 86 78 100 80", "M60 64 C50 58 40 56 28 58", "M62 50 C70 44 80 42 92 44"],
+    },
+    cypress: { trunk: "M56 158 C56 140 57 120 58 100 L62 100 C63 120 64 140 64 158 Z", branches: [] },
+    willow: {
+      trunk: "M50 158 C53 144 51 130 48 118 C45 106 48 96 54 88 C50 80 46 74 40 70 L44 66 C50 70 55 76 58 82 C62 74 68 68 76 64 L79 68 C72 74 66 82 64 92 C62 104 64 120 66 134 C67 146 69 152 72 158 Z",
+      branches: ["M42 68 C34 56 26 50 16 48", "M77 66 C86 56 96 52 106 52", "M58 82 C58 68 60 56 64 44"],
+    },
+  };
+  const tk = TRUNKS[shape];
+  const bark =
+    tk && p.kind !== "bamboo" ? (
+      <>
+        <defs>
+          <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={barkD} />
+            <stop offset="0.38" stopColor={barkL} />
+            <stop offset="1" stopColor={barkD} />
+          </linearGradient>
+        </defs>
+        {tk.branches.map((d, i) => (
+          <g key={i}>
+            <path d={d} fill="none" stroke={BRUSH} strokeWidth={4.2 - i * 0.4} strokeLinecap="round" />
+            <path d={d} fill="none" stroke={barkL} strokeWidth={2.4 - i * 0.3} strokeLinecap="round" />
+          </g>
+        ))}
+        <path d={tk.trunk} fill={`url(#${id}b)`} stroke={BRUSH} strokeWidth="1.3" strokeLinejoin="round" />
+        {Array.from({ length: 8 }, (_, i) => {
+          const y = 92 + i * 8 + r() * 4;
+          const x = 53 + r() * 9;
+          return <path key={i} d={`M${x} ${y} c ${1 + r() * 2} ${3 + r() * 3}, ${-1 - r() * 2} ${5 + r() * 3}, 0 ${7 + r() * 4}`} fill="none" stroke={BRUSH} strokeWidth="0.8" opacity="0.5" />;
+        })}
+        {/* A knot and the roots */}
+        <ellipse cx="60" cy="104" rx="2.2" ry="3" fill={barkD} stroke={BRUSH} strokeWidth="0.6" />
+        <path d="M50 158 C44 154 38 154 30 157 M70 158 C76 153 84 153 92 156" fill="none" stroke={barkD} strokeWidth="3.4" strokeLinecap="round" />
+      </>
+    ) : null;
+  const notch = (
+    <path
+      ref={(el) => void (refs.current.notch = el)}
+      d="M50 118 L59 124 L50 130 Z"
+      fill="#e6d2a6"
+      stroke="#5a4028"
+      strokeWidth="0.7"
+      style={{ transformOrigin: "50px 124px", transformBox: "view-box", transform: "scaleX(0.25)" }}
+    />
+  );
+  /** Blossoms, fruit or resin beads, scattered inside the given foliage clusters [cx, cy, rx, ry]. */
+  const accents = (n: number, pads: number[][]) =>
+    p.accent
+      ? Array.from({ length: n }, (_, i) => {
+          const [cx, cy, rx, ry] = pads[i % pads.length];
+          const a = r() * Math.PI * 2;
+          const d = Math.sqrt(r()) * 0.85;
+          const x = cx + Math.cos(a) * rx * d;
+          const y = cy + Math.sin(a) * ry * d;
+          return <circle key={`a${i}`} cx={x} cy={y} r={1.1 + r() * 1.1} fill={p.accent} stroke={mix(p.accent ?? "#000000", "#000000", 0.4)} strokeWidth="0.35" />;
+        })
+      : null;
+  let crown: React.ReactNode = null;
+  if (shape === "broad") {
+    crown = (
+      <>
+        {BROAD_PADS.map(([x, y, rx, ry], i) => (
+          <Foliage key={i} cx={x} cy={y} rx={rx} ry={ry} leaf={p.leaf} r={r} />
+        ))}
+        {accents(14, BROAD_PADS)}
+      </>
+    );
+  } else if (shape === "pine") {
+    // The mountain pine: flat clouds of needles held out on crooked branches.
+    crown = (
+      <>
+        {PINE_PADS.map(([x, y, rx, ry], i) => (
+          <Foliage key={i} cx={x} cy={y} rx={rx} ry={ry} leaf={p.leaf} r={r} flat />
+        ))}
+        {accents(9, PINE_PADS)}
+      </>
+    );
+  } else if (shape === "cypress") {
+    crown = (
+      <>
+        <Foliage cx={60} cy={72} rx={17} ry={58} leaf={p.leaf} r={r} />
+        <Foliage cx={60} cy={44} rx={12} ry={34} leaf={mix(p.leaf, "#ffffff", 0.06)} r={r} />
+        {accents(10, [[60, 72, 15, 52]])}
+      </>
+    );
+  } else if (shape === "willow") {
+    // A fountain of boughs rising from the crown and bending down, long strands of leaves hanging from them.
+    const boughs: [number, number, number, number, number, number, number, number][] = [
+      [56, 66, 46, 30, 28, 24, 12, 44],
+      [58, 60, 54, 26, 40, 14, 30, 22],
+      [62, 60, 66, 24, 82, 14, 92, 22],
+      [64, 66, 76, 30, 94, 24, 108, 44],
+      [60, 62, 60, 30, 60, 18, 60, 16],
+    ];
+    const at = (b: (typeof boughs)[number], k: number) => {
+      const u = 1 - k;
+      return [
+        u * u * u * b[0] + 3 * u * u * k * b[2] + 3 * u * k * k * b[4] + k * k * k * b[6],
+        u * u * u * b[1] + 3 * u * u * k * b[3] + 3 * u * k * k * b[5] + k * k * k * b[7],
+      ];
+    };
+    const strands = boughs.flatMap((b, bi) =>
+      [0.45, 0.6, 0.72, 0.84, 0.95].map((k, si) => {
+        const [x, y] = at(b, k);
+        const len = 36 + r() * 46 - (bi === 4 ? 18 : 0);
+        const lean = (x < 60 ? -1 : 1) * (2 + r() * 4);
+        return { d: `M${x.toFixed(1)} ${y.toFixed(1)} C ${(x + lean).toFixed(1)} ${(y + len * 0.35).toFixed(1)}, ${(x + lean * 0.4).toFixed(1)} ${(y + len * 0.75).toFixed(1)}, ${(x + lean * 0.8).toFixed(1)} ${(y + len).toFixed(1)}`, light: (bi + si) % 3 === 0 };
+      })
+    );
+    crown = (
+      <>
+        {boughs.map((b, i) => (
+          <path key={`h${i}`} d={`M${b[0]} ${b[1]} C ${b[2]} ${b[3]}, ${b[4]} ${b[5]}, ${b[6]} ${b[7]}`} fill="none" stroke={BRUSH} strokeWidth={i === 4 ? 1.4 : 2} strokeLinecap="round" opacity="0.85" />
+        ))}
+        {boughs.slice(0, 4).map((b, i) => {
+          const [x, y] = at(b, 0.6);
+          return <Foliage key={`f${i}`} cx={x} cy={y} rx={11} ry={5} leaf={p.leaf} r={r} flat />;
+        })}
+        {strands.map((s, i) => (
+          <path key={i} d={s.d} fill="none" stroke={s.light ? mix(p.leaf, "#ffffff", 0.3) : p.leaf} strokeWidth={i % 4 ? 1.2 : 1.8} strokeLinecap="round" opacity="0.9" strokeDasharray="5 1.6" />
+        ))}
+        {accents(10, boughs.slice(0, 4).map((b) => [...at(b, 0.7), 10, 30]))}
+      </>
+    );
+  } else if (p.kind === "bamboo") {
+    // A clump of stalks, segmented, with dark lance leaves in the ink painter's manner.
+    const stalks = [
+      [38, 8, -3, 6],
+      [50, 2, 2, 7],
+      [64, 6, -2, 8],
+      [76, 14, 3, 6],
+    ];
+    const leafDark = mix(p.leaf, "#000000", 0.35);
+    const leaves = Array.from({ length: 22 }, () => {
+      const st = stalks[Math.floor(r() * stalks.length)];
+      const y = 12 + r() * 74;
+      const x = st[0] + (st[2] * y) / 160;
+      const dir = r() < 0.5 ? -1 : 1;
+      const len = 13 + r() * 10;
+      const droop = 3 + r() * 6;
+      return `M${x} ${y} q ${dir * len * 0.5} ${-2} ${dir * len} ${droop} q ${-dir * len * 0.55} ${-0.6} ${-dir * len} ${-droop + 1.4} Z`;
+    });
+    crown = (
+      <>
+        {stalks.map(([x, top, lean, w], i) => (
+          <g key={i}>
+            <path d={`M${x - w / 2} 158 L${x - w / 2 + lean} ${top} L${x + w / 2 + lean} ${top} L${x + w / 2} 158 Z`} fill={i === 1 ? p.bark : mix(p.bark, "#000000", 0.14 + i * 0.05)} stroke={BRUSH} strokeWidth="0.9" />
+            <path d={`M${x - w / 2 + 1.3} 158 L${x - w / 2 + lean + 1.3} ${top}`} stroke={p.accent} strokeWidth="0.9" opacity="0.55" />
+            {Array.from({ length: 6 }, (_, k) => {
+              const y = top + 18 + k * 24;
+              const xx = x + (lean * (158 - y)) / (158 - top);
+              return <path key={k} d={`M${xx - w / 2 - 0.6} ${y} Q${xx} ${y + 2.2} ${xx + w / 2 + 0.6} ${y}`} fill="none" stroke={BRUSH} strokeWidth="1.1" />;
+            })}
+          </g>
+        ))}
+        {leaves.map((d, i) => (
+          <path key={`l${i}`} d={d} fill={i % 3 ? leafDark : p.leaf} opacity="0.92" />
+        ))}
+      </>
+    );
+  }
+  return (
+    <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <ellipse cx="60" cy="158" rx="42" ry="4" fill="#000" opacity="0.24" />
+      {bark}
+      <g ref={(el) => void (refs.current.crown = el)} style={{ transformOrigin: "60px 150px", transformBox: "view-box" }}>
+        {crown}
+      </g>
+      {notch}
+      <path d="M30 158 C31 152 29 148 26 145 M38 158 C39 151 42 148 46 146 M84 158 C84 151 87 147 91 145 M92 158 C93 153 96 150 99 149" fill="none" stroke={BRUSH} strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+    </svg>
+  );
+};
+
+// ------------------------------------------------------------------------------------------ the herbs
+
+export interface PlantRefs {
+  buds: (SVGGElement | null)[];
+  sway: SVGGElement | null;
+}
+
+export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<PlantRefs> }> = ({ itemKey, refs }) => {
+  const id = useId().replace(/:/g, "");
+  const p = plantOf(itemKey);
+  const r = rng(itemKey);
+  const leafD = mix(p.leaf, "#000000", 0.35);
+  const leafL = mix(p.leaf, "#ffffff", 0.25);
+  const blades = Array.from({ length: 16 }, (_, i) => {
+    const x = 14 + i * 4.6 + (r() - 0.5) * 3;
+    const h = 18 + r() * 22;
+    const bend = (r() - 0.5) * 16;
+    return `M${x} 78 C ${x + bend * 0.2} ${78 - h * 0.5}, ${x + bend * 0.8} ${78 - h * 0.8}, ${x + bend} ${78 - h}`;
+  });
+  // Where the yields grow: three of them (a bud, a cap, a fruit…), picked one at a time.
+  const spots = [
+    [32, 36],
+    [52, 26],
+    [70, 38],
+  ].map(([x, y]) => [x + (r() - 0.5) * 6, y + (r() - 0.5) * 6] as const);
+  const bud = (x: number, y: number, i: number) => {
+    switch (p.kind) {
+      case "mushroom":
+        return (
+          <>
+            <path d={`M${x - 2.4} 78 Q${x - 1.6} ${y + 10} ${x - 1.8} ${y + 4} L${x + 1.8} ${y + 4} Q${x + 1.6} ${y + 10} ${x + 2.4} 78 Z`} fill="#efe8d8" stroke={INK} strokeWidth="0.7" />
+            <path d={`M${x - 11} ${y + 5} Q${x} ${y - 9} ${x + 11} ${y + 5} Q${x} ${y + 8} ${x - 11} ${y + 5} Z`} fill={p.tint.main} stroke={INK} strokeWidth="0.9" />
+            <path d={`M${x - 6} ${y} Q${x - 2} ${y - 4} ${x + 3} ${y - 3}`} fill="none" stroke="#fff" strokeWidth="1" opacity="0.7" />
+            <circle cx={x + 4} cy={y + 1} r="1.1" fill={p.tint.dark} opacity="0.6" />
+          </>
+        );
+      case "lotus":
+        return (
+          <>
+            <path d={`M${x} 78 L${x} ${y + 6}`} stroke={leafD} strokeWidth="1.4" />
+            {[-50, -25, 0, 25, 50].map((a, k) => (
+              <path key={k} transform={`rotate(${a} ${x} ${y + 6})`} d={`M${x} ${y + 6} Q${x - 4} ${y - 2} ${x} ${y - 8} Q${x + 4} ${y - 2} ${x} ${y + 6} Z`} fill={k % 2 ? p.tint.light : p.tint.main} stroke={p.tint.dark} strokeWidth="0.6" />
+            ))}
+            <circle cx={x} cy={y + 3} r="1.8" fill="#f4d470" />
+          </>
+        );
+      case "fruit":
+        return (
+          <>
+            <path d={`M${x} ${y - 7} q 2 -3 5 -3`} fill="none" stroke={leafD} strokeWidth="1" />
+            <circle cx={x} cy={y} r="6" fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.8" />
+            <ellipse cx={x - 2} cy={y - 2} rx="2" ry="1.4" fill={p.tint.light} opacity="0.85" />
+          </>
+        );
+      case "grass":
+      case "moss":
+        return (
+          <>
+            <circle cx={x} cy={y + 4} r="3.2" fill={p.tint.main} opacity="0.95" />
+            <circle cx={x - 1} cy={y + 3} r="1.2" fill="#fff" />
+          </>
+        );
+      default:
+        // flower, leafy, vine: a bloom or berry cluster on a stem
+        return (
+          <>
+            <path d={`M${x} 78 C ${x - 3} ${y + 26}, ${x + 3} ${y + 14}, ${x} ${y + 4}`} fill="none" stroke={leafD} strokeWidth="1.4" />
+            {p.kind === "flower"
+              ? [0, 72, 144, 216, 288].map((a, k) => (
+                  <path key={k} transform={`rotate(${a + i * 11} ${x} ${y})`} d={`M${x} ${y} Q${x - 4} ${y - 5} ${x} ${y - 10} Q${x + 4} ${y - 5} ${x} ${y} Z`} fill={k % 2 ? p.tint.main : p.tint.light} stroke={p.tint.dark} strokeWidth="0.6" />
+                ))
+              : [[-3, 0], [3, 0], [0, -4], [-1.5, 4], [2.5, 4]].map(([dx, dy], k) => <circle key={k} cx={x + dx} cy={y + dy} r="2.4" fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.5" />)}
+            <circle cx={x} cy={y} r="1.6" fill={p.tint.light} />
+          </>
+        );
+    }
+  };
+  return (
+    <svg viewBox="0 0 100 80" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <radialGradient id={`${id}g`}>
+          <stop offset="0" stopColor={p.tint.light} stopOpacity="0.7" />
+          <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="50" cy="78" rx="44" ry="4" fill="#000" opacity="0.24" />
+      {/* An earth mound under the leaves */}
+      <path d="M8 79 C 18 70, 34 66, 50 66 C 66 66, 82 70, 92 79 Z" fill="#3a3028" opacity="0.85" />
+      <g ref={(el) => void (refs.current.sway = el)} style={{ transformOrigin: "50px 78px", transformBox: "view-box" }}>
+        {p.kind === "lotus" ? (
+          <>
+            <ellipse cx="50" cy="76" rx="40" ry="5" fill="#5a7a84" opacity="0.6" />
+            {[28, 70].map((x, i) => (
+              <path key={i} d={`M${x - 12} 74 A 12 4 0 1 0 ${x + 12} 74 L ${x} 74 Z`} fill={p.leaf} stroke={INK} strokeWidth="0.8" />
+            ))}
+          </>
+        ) : p.kind === "vine" ? (
+          Array.from({ length: 5 }, (_, i) => (
+            <path key={i} d={`M${18 + i * 16} 78 C ${10 + i * 16} 60, ${30 + i * 14} 50, ${20 + i * 16} 30`} fill="none" stroke={i % 2 ? p.leaf : leafD} strokeWidth="2" strokeLinecap="round" />
+          ))
+        ) : p.kind === "moss" ? (
+          <path d={blob(50, 70, 36, 10, 14, r, 0.2)} fill={p.leaf} stroke={INK} strokeWidth="0.9" />
+        ) : (
+          blades.map((d, i) => (
+            <path key={i} d={d} fill="none" stroke={i % 3 ? p.leaf : i % 2 ? leafD : leafL} strokeWidth={p.kind === "leafy" ? 3 : 1.6} strokeLinecap="round" />
+          ))
+        )}
+        {spots.map(([x, y], i) => (
+          <g key={i} ref={(el) => void (refs.current.buds[i] = el)} style={{ transformOrigin: `${x}px ${y + 6}px`, transformBox: "view-box" }}>
+            <circle cx={x} cy={y + 2} r="11" fill={`url(#${id}g)`} className="gs-breathe" style={{ animationDelay: `${i * 0.8}s` }} />
+            {bud(x, y, i)}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+// ------------------------------------------------------------------------------------------ the snare
+
+export interface SnareRefs {
+  spring: SVGGElement | null;
+  bush: SVGGElement | null;
+}
+
+export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs> }> = ({ refs }) => {
+  const r = rng("snare");
+  return (
+    <svg viewBox="0 0 110 90" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <ellipse cx="60" cy="88" rx="48" ry="3.6" fill="#000" opacity="0.24" />
+      <g ref={(el) => void (refs.current.bush = el)} style={{ transformOrigin: "86px 88px", transformBox: "view-box" }}>
+        <Foliage cx={90} cy={70} rx={20} ry={17} leaf="#46583e" r={r} />
+        <Foliage cx={78} cy={78} rx={13} ry={10} leaf="#52664a" r={r} />
+        <path d="M84 88 C 84 82, 86 78, 90 74 M92 88 C 93 82, 96 78, 100 76" fill="none" stroke={BRUSH} strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+      </g>
+      <g ref={(el) => void (refs.current.spring = el)} style={{ transformOrigin: "22px 88px", transformBox: "view-box" }}>
+        <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#3b2c1e" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M26 66 l -8 -6 M30 48 l 8 -8 M44 30 l -4 -9" stroke="#3b2c1e" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M76 24 L 70 76" stroke="#d8c49a" strokeWidth="1.1" />
+      </g>
+      <ellipse cx="66" cy="81" rx="13" ry="4.6" fill="none" stroke="#d8c49a" strokeWidth="1.5" />
+      <circle cx="66" cy="82" r="2.4" fill="#a8502e" />
+      <path d="M6 88 C8 82 6 78 2 75 M14 88 C15 81 18 78 22 76 M50 88 C51 83 49 80 46 78 M100 88 C101 82 104 79 108 78" fill="none" stroke={INK} strokeWidth="1.2" strokeLinecap="round" opacity="0.85" />
+    </svg>
+  );
+};

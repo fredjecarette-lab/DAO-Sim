@@ -1,13 +1,16 @@
 // The gathering scene (Character › Life › a gathering skill, while it runs): you at work on a strip of
-// the region's painting, like the hunting scene. Mining and woodcutting swing a pick or an axe into the
-// vein or the trunk (sparks, chips, a shudder); foraging stoops to the herbs; fishing watches the float
-// bob; trapping waits by the snare. When an action completes (the engine's lastGather), the spot gives
-// up its yield: every item pops out as its own illustration and flies to the reward box.
+// the region's painting, like the hunting scene, at a hand-drawn spot that looks like what it yields
+// (gatherArt.tsx: the rock, the tree, the herbs, the water, the snare).
 //
-// Until Gemini's cut-outs exist (figures/gather/<skill>_<pose>, figures/targets/<id>) your portrait is
-// feathered into the mist and the tools and targets are drawn in ink here, with the item's own
-// illustration in them. Like HuntStage, nothing re-renders per frame: the strokes run on the Web
-// Animations API against refs, transform and opacity only.
+// Every blow lands on the action's own clock and leaves a mark: cracks spread through the rock, sparks
+// and stone chips fly and bounce; the notch in the trunk deepens, chips fly, the crown shakes and loose
+// leaves drift down; the herbs sway and glow as you reach for one; the float dips and rings spread; the
+// bush by the snare rustles. When the game completes an action (lifeSkills.lastGather) the spot gives up
+// what it really yielded: each item breaks out as its own illustration, lands with a bounce and a glint,
+// then flies to the reward box. The rock's cracks then close, the notch heals, a plucked bud regrows.
+//
+// Like HuntStage, nothing re-renders per frame: everything runs on the Web Animations API against refs,
+// transform and opacity (and the cracks' dash offset) only.
 
 import React, { useEffect, useLayoutEffect, useRef } from "react";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
@@ -19,6 +22,23 @@ import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
+import {
+  FISH_TINT,
+  NOTCH_AT,
+  PlantNode,
+  RockNode,
+  SnareNode,
+  TreeNode,
+  mix,
+  plantOf,
+  rockOf,
+  speckColour,
+  treeOf,
+  type PlantRefs,
+  type RockRefs,
+  type SnareRefs,
+  type TreeRefs,
+} from "./gatherArt";
 import "../world/huntStage.css";
 import "./gatherStage.css";
 
@@ -30,13 +50,23 @@ const POSES: Record<GatheringSkillId, [string, string]> = {
   fishing: ["fishing_cast", "fishing_reel"],
   hunting: ["hunting_wait", "hunting_set"],
 };
-/** Gemini's painted targets (figures/targets/<id>); fishing's is the water itself. */
-const TARGET: Partial<Record<GatheringSkillId, string>> = { mining: "ore_vein", logging: "spirit_tree", foraging: "herb_patch", hunting: "snare" };
 
-/** How long one stroke takes, and how many fit in an action (the last lands as it completes). */
+/** How long one stroke takes; its blow lands at CONTACT of it. */
 const STROKE_MS = 760;
+const CONTACT = 0.55;
 const strokesPer = (actionMs: number, skill: GatheringSkillId) =>
   skill === "fishing" || skill === "hunting" ? Math.max(1, Math.min(4, Math.round(actionMs / 1800))) : Math.max(1, Math.min(6, Math.round(actionMs / 1250)));
+
+/** Where you stand: up to the rock, the trunk or the herbs; back on the bank, or in cover away from the snare. */
+const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "34%", foraging: "29%", fishing: "6%", hunting: "8%" };
+/** The spot's box (the drawings keep their own aspect inside it). */
+const SPOT_BOX: Record<GatheringSkillId, React.CSSProperties> = {
+  mining: { right: "8%", bottom: 6, width: 138, height: 98 },
+  logging: { right: "15%", bottom: 4, width: 112, height: 148 },
+  foraging: { right: "11%", bottom: 6, width: 112, height: 90 },
+  hunting: { right: "5%", bottom: 6, width: 124, height: 100 },
+  fishing: { left: "calc(76% - 8px)", bottom: 24, width: 16, height: 12 },
+};
 
 export interface GatherStageProps {
   game: GameState;
@@ -50,19 +80,18 @@ export interface GatherStageProps {
 }
 
 interface Rig {
+  world: HTMLDivElement | null;
   hero: HTMLDivElement | null;
   tool: HTMLDivElement | null;
-  target: HTMLDivElement | null;
-  targetFlash: HTMLDivElement | null;
+  spot: HTMLDivElement | null;
+  flash: HTMLDivElement | null;
   fx: HTMLDivElement | null;
   float: HTMLDivElement | null;
   rod: SVGGElement | null;
-  spring: HTMLDivElement | null;
-  poseA: HTMLImageElement | null;
   poseB: HTMLImageElement | null;
 }
 
-function play(el: Element | null, frames: Keyframe[], opts: KeyframeAnimationOptions) {
+function play(el: Element | null | undefined, frames: Keyframe[], opts: KeyframeAnimationOptions) {
   if (!el || typeof (el as HTMLElement).animate !== "function") return null;
   return (el as HTMLElement).animate(frames, opts);
 }
@@ -72,321 +101,397 @@ function useReducedMotion(): boolean {
   return ref.current;
 }
 
-/** Specks thrown from a point: sparks (mining), chips (woodcutting), motes (foraging), drops (fishing), dust (trapping). */
-function burstSpecks(fx: HTMLDivElement | null, x: number, y: number, kind: "spark" | "chip" | "mote" | "drop" | "dust", n: number) {
-  if (!fx || document.hidden) return;
-  while (fx.childElementCount > 40) fx.firstElementChild?.remove();
-  for (let i = 0; i < n; i++) {
-    const el = document.createElement("span");
-    el.className = `gs-speck gs-speck-${kind}`;
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    fx.appendChild(el);
-    const up = kind === "mote" || kind === "dust";
-    const a = kind === "drop" ? -Math.PI / 2 + (Math.random() - 0.5) * 1.6 : up ? -Math.PI / 2 + (Math.random() - 0.5) * 1.2 : Math.PI + (Math.random() - 0.5) * 2.2;
-    const d = (kind === "mote" ? 26 : kind === "dust" ? 18 : 22) + Math.random() * 22;
-    const dx = Math.cos(a) * d;
-    const dy = Math.sin(a) * d;
-    const fall = kind === "chip" || kind === "drop" ? 26 : kind === "spark" ? 10 : 0;
-    const anim = el.animate(
-      [
-        { opacity: 0, transform: "translate3d(0, 0, 0) scale(0.6)" },
-        { opacity: 1, transform: `translate3d(${dx * 0.35}px, ${dy * 0.35}px, 0) scale(1)`, offset: 0.18 },
-        { opacity: 0, transform: `translate3d(${dx}px, ${dy + fall}px, 0) scale(${kind === "mote" ? 0.4 : 0.7}) rotate(${(Math.random() - 0.5) * 220}deg)` },
-      ],
-      { duration: (kind === "mote" ? 1100 : kind === "dust" ? 700 : 560) + Math.random() * 200, delay: i * (kind === "mote" ? 70 : 12), easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "backwards" }
-    );
-    const done = () => el.remove();
-    anim.onfinish = done;
-    anim.oncancel = done;
-  }
+/** A box relative to the scene. */
+function boxIn(el: Element | null | undefined, world: HTMLElement | null) {
+  if (!el || !world) return { x: 0, y: 0, w: 0, h: 0 };
+  const a = el.getBoundingClientRect();
+  const b = world.getBoundingClientRect();
+  return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
 }
 
-/** One stroke of work. `final`: the stroke that completes the action. */
-function stroke(rig: Rig, skill: GatheringSkillId, reduced: boolean, final: boolean, world: HTMLElement | null) {
-  const box = (el: Element | null) => {
-    if (!el || !world) return { x: 0, y: 0, w: 0, h: 0 };
-    const a = el.getBoundingClientRect();
-    const b = world.getBoundingClientRect();
-    return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
-  };
-  const t = box(rig.target);
-  const swap = () => {
-    // A painted figure swaps to its action pose for the stroke.
-    play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
-  };
-  if (skill === "mining" || skill === "logging") {
-    if (!reduced) {
-      play(rig.hero, [
-        { transform: "none", easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" },
-        { transform: "translate3d(-5px, -2px, 0) rotate(-4deg)", offset: 0.4, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
-        { transform: "translate3d(20px, 1px, 0) rotate(4deg)", offset: 0.55 },
-        { transform: "translate3d(20px, 1px, 0) rotate(4deg)", offset: 0.62, easing: "ease-out" },
-        { transform: "none" },
-      ], { duration: STROKE_MS });
-      play(rig.tool, [
-        { transform: "rotate(-12deg)", easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" },
-        { transform: "rotate(-74deg)", offset: 0.4, easing: "cubic-bezier(0.7, 0, 0.9, 0.4)" },
-        { transform: "rotate(96deg)", offset: 0.55 },
-        { transform: "rotate(90deg)", offset: 0.62, easing: "ease-out" },
-        { transform: "rotate(-12deg)" },
-      ], { duration: STROKE_MS });
-    }
-    swap();
-    window.setTimeout(() => {
-      if (!reduced) play(rig.target, [{ transform: "none" }, { transform: "translate3d(3px, 0, 0) rotate(0.8deg)", offset: 0.2 }, { transform: "translate3d(-2px, 0, 0)", offset: 0.5 }, { transform: "none" }], { duration: 300 });
-      play(rig.targetFlash, [{ opacity: 0 }, { opacity: final ? 0.9 : 0.55, offset: 0.15 }, { opacity: 0 }], { duration: final ? 520 : 320 });
-      burstSpecks(rig.fx, t.x + t.w * 0.3, t.y + t.h * (skill === "mining" ? 0.55 : 0.6), skill === "mining" ? "spark" : "chip", final ? 12 : 7);
-    }, STROKE_MS * 0.55);
-  } else if (skill === "foraging") {
-    if (!reduced) {
-      play(rig.hero, [
-        { transform: "none", easing: "ease-in-out" },
-        { transform: "translate3d(9px, 5px, 0) rotate(5deg)", offset: 0.45 },
-        { transform: "translate3d(9px, 5px, 0) rotate(5deg)", offset: 0.6, easing: "ease-in-out" },
-        { transform: "none" },
-      ], { duration: STROKE_MS * 1.3 });
-      play(rig.target, [{ transform: "none" }, { transform: "rotate(-5deg)", offset: 0.3 }, { transform: "rotate(3deg)", offset: 0.6 }, { transform: "none" }], { duration: 900, delay: STROKE_MS * 0.4, easing: "ease-in-out" });
-    }
-    swap();
-    window.setTimeout(() => burstSpecks(rig.fx, t.x + t.w * 0.5, t.y + t.h * 0.45, "mote", final ? 9 : 4), STROKE_MS * 0.5);
-  } else if (skill === "fishing") {
-    // A bite: the float dips, a ring spreads; the rod twitches.
-    play(rig.float, [{ transform: "none" }, { transform: "translate3d(0, 5px, 0)", offset: 0.25, easing: "ease-in" }, { transform: "translate3d(0, -1px, 0)", offset: 0.55 }, { transform: "none" }], { duration: 900 });
-    if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
-    const f = box(rig.float);
-    spawnRing(rig.fx, f.x + f.w / 2, f.y + f.h * 0.8);
-    swap();
-  } else {
-    // Trapping: the grass by the snare stirs; you lean in to watch.
-    if (!reduced) {
-      play(rig.hero, [{ transform: "none" }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.4 }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 1400, easing: "ease-in-out" });
-      play(rig.target, [{ transform: "none" }, { transform: "rotate(2.5deg)", offset: 0.2 }, { transform: "rotate(-2deg)", offset: 0.45 }, { transform: "none" }], { duration: 700, delay: 200 });
-    }
-    swap();
-  }
-}
-
-function spawnRing(fx: HTMLDivElement | null, x: number, y: number) {
-  if (!fx || document.hidden) return;
+function spawn(fx: HTMLDivElement | null, className: string, x: number, y: number, style?: Partial<CSSStyleDeclaration>) {
+  if (!fx || document.hidden) return null;
+  while (fx.childElementCount > 60) fx.firstElementChild?.remove();
   const el = document.createElement("span");
-  el.className = "gs-ring";
+  el.className = className;
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
+  if (style) Object.assign(el.style, style);
   fx.appendChild(el);
-  const a = el.animate([{ opacity: 0.9, transform: "translate(-50%, -50%) scale(0.3, 0.3)" }, { opacity: 0, transform: "translate(-50%, -50%) scale(1.6, 1.2)" }], { duration: 900, easing: "ease-out" });
+  return el;
+}
+const removeOnEnd = (a: Animation | null, el: Element) => {
+  if (!a) return el.remove();
   a.onfinish = () => el.remove();
   a.oncancel = () => el.remove();
-}
+};
 
-/** The action completes: the spot gives up its yield (a flourish here; the items fly from it). */
-function yieldFx(rig: Rig, skill: GatheringSkillId, reduced: boolean, world: HTMLElement | null) {
-  const wb = world?.getBoundingClientRect();
-  const tb = rig.target?.getBoundingClientRect();
-  if (!wb || !tb) return;
-  const x = tb.left - wb.left + tb.width / 2;
-  const y = tb.top - wb.top + tb.height * 0.5;
-  play(rig.targetFlash, [{ opacity: 0 }, { opacity: 0.85, offset: 0.2 }, { opacity: 0 }], { duration: 600 });
-  if (skill === "fishing") {
-    const f = rig.float?.getBoundingClientRect();
-    const fx = f ? f.left - wb.left + f.width / 2 : x;
-    const fy = f ? f.top - wb.top + f.height : y;
-    burstSpecks(rig.fx, fx, fy, "drop", 12);
-    spawnRing(rig.fx, fx, fy);
-    if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(-7deg)", offset: 0.3 }, { transform: "rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 800, easing: "ease-out" });
-  } else if (skill === "hunting") {
-    if (!reduced) play(rig.spring, [{ transform: "none" }, { transform: "rotate(-24deg)", offset: 0.25, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)" }, { transform: "rotate(-18deg)", offset: 0.6 }, { transform: "none" }], { duration: 1400 });
-    burstSpecks(rig.fx, x, tb.bottom - wb.top - 6, "dust", 10);
-  } else if (skill === "foraging") {
-    burstSpecks(rig.fx, x, y, "mote", 12);
+/** Bits thrown from a blow that fall under gravity and bounce once on the ground (stone chips, wood chips). */
+function debris(fx: HTMLDivElement | null, x: number, y: number, groundY: number, colours: string[], n: number, dir: -1 | 1, kind: "stone" | "wood") {
+  for (let i = 0; i < n; i++) {
+    const s = kind === "stone" ? 3 + Math.random() * 4 : 2.5 + Math.random() * 2.5;
+    const el = spawn(fx, `gs-chip gs-chip-${kind}`, x, y, {
+      width: `${kind === "wood" ? s * 2 : s}px`,
+      height: `${s}px`,
+      background: colours[i % colours.length],
+    });
+    if (!el) return;
+    const vx = dir * (14 + Math.random() * 38);
+    const up = 18 + Math.random() * 26;
+    const fall = Math.max(4, groundY - y);
+    const spin = (Math.random() - 0.5) * 540;
+    const a = el.animate(
+      [
+        { transform: "translate3d(0, 0, 0) rotate(0deg)", opacity: 1, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+        { transform: `translate3d(${vx * 0.45}px, ${-up}px, 0) rotate(${spin * 0.4}deg)`, offset: 0.32, easing: "cubic-bezier(0.5, 0, 0.9, 0.6)" },
+        { transform: `translate3d(${vx}px, ${fall}px, 0) rotate(${spin}deg)`, offset: 0.7, easing: "ease-out" },
+        { transform: `translate3d(${vx * 1.12}px, ${fall - 5}px, 0) rotate(${spin * 1.1}deg)`, offset: 0.8, easing: "ease-in" },
+        { transform: `translate3d(${vx * 1.2}px, ${fall}px, 0) rotate(${spin * 1.15}deg)`, opacity: 1, offset: 0.88 },
+        { transform: `translate3d(${vx * 1.2}px, ${fall}px, 0) rotate(${spin * 1.15}deg)`, opacity: 0 },
+      ],
+      { duration: 900 + Math.random() * 250, delay: i * 14, fill: "backwards" }
+    );
+    removeOnEnd(a, el);
   }
 }
 
-/** Where an item's illustration comes from: resources, herbs and seeds have their own. */
-function itemsOf(g: NonNullable<GameState["lifeSkills"]["lastGather"]>) {
-  const out: { src?: string; name: string; qty: number }[] = [];
-  for (const [k, q] of Object.entries(g.resources)) if (q && q > 0) out.push({ src: resolveItemArt("resource", k).src, name: RESOURCES[k as ResourceKey]?.name ?? k, qty: q });
-  for (const [k, q] of Object.entries(g.herbs)) if (q && q > 0) out.push({ src: resolveItemArt("crop", k).src, name: CROPS[k as keyof typeof CROPS]?.name ?? k, qty: q });
-  for (const [k, q] of Object.entries(g.seeds)) if (q && q > 0) out.push({ src: resolveItemArt("seed", k).src, name: `${CROPS[k as keyof typeof CROPS]?.name ?? k} seed`, qty: q });
-  if (g.stones > 0) out.push({ name: "Spirit Stones", qty: g.stones });
-  return out;
+/** Bright streaks flying from the point of impact (mining sparks). */
+function sparks(fx: HTMLDivElement | null, x: number, y: number, colour: string, n: number) {
+  for (let i = 0; i < n; i++) {
+    const ang = Math.PI + (Math.random() - 0.5) * 2.2;
+    const len = 18 + Math.random() * 26;
+    const el = spawn(fx, "gs-streak", x, y, { background: `linear-gradient(90deg, rgba(255,255,255,0), ${colour}, #fff)`, rotate: `${(ang * 180) / Math.PI}deg` });
+    if (!el) return;
+    const dx = Math.cos(ang) * len;
+    const dy = Math.sin(ang) * len;
+    const a = el.animate(
+      [
+        { transform: "translate3d(0,0,0) scaleX(0.3)", opacity: 1 },
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scaleX(1)`, opacity: 1, offset: 0.5 },
+        { transform: `translate3d(${dx * 1.4}px, ${dy * 1.4 + 6}px, 0) scaleX(0.2)`, opacity: 0 },
+      ],
+      { duration: 300 + Math.random() * 160, easing: "cubic-bezier(0.1, 0.8, 0.3, 1)" }
+    );
+    removeOnEnd(a, el);
+  }
 }
 
-// ---------------------------------------------------------------- ink stand-ins (tools and targets)
+/** Soft motes rising (foraging), droplets (fishing) or a dust puff (trapping, a rock's foot). */
+function puffs(fx: HTMLDivElement | null, x: number, y: number, kind: "mote" | "drop" | "dust", n: number, colour?: string) {
+  for (let i = 0; i < n; i++) {
+    const el = spawn(fx, `gs-speck gs-speck-${kind}`, x + (Math.random() - 0.5) * (kind === "dust" ? 30 : 12), y, colour ? { background: colour } : undefined);
+    if (!el) return;
+    const a0 = kind === "drop" ? -Math.PI / 2 + (Math.random() - 0.5) * 1.6 : -Math.PI / 2 + (Math.random() - 0.5) * (kind === "dust" ? 2.6 : 1.1);
+    const d = (kind === "mote" ? 26 : kind === "dust" ? 14 : 24) + Math.random() * 22;
+    const dx = Math.cos(a0) * d;
+    const dy = Math.sin(a0) * d;
+    const fall = kind === "drop" ? 34 : 0;
+    const a = el.animate(
+      [
+        { opacity: 0, transform: "translate3d(0, 0, 0) scale(0.6)" },
+        { opacity: 1, transform: `translate3d(${dx * 0.4}px, ${dy * 0.4}px, 0) scale(1)`, offset: 0.2 },
+        { opacity: 0, transform: `translate3d(${dx}px, ${dy + fall}px, 0) scale(${kind === "dust" ? 1.8 : 0.5})` },
+      ],
+      { duration: (kind === "mote" ? 1300 : kind === "dust" ? 800 : 700) + Math.random() * 300, delay: i * (kind === "mote" ? 80 : 14), easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "backwards" }
+    );
+    removeOnEnd(a, el);
+  }
+}
 
-const PICK = (
-  <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-    <path d="M30 56 L30 14" stroke="#5b3d22" strokeWidth="4" strokeLinecap="round" />
-    <path d="M30 56 L30 14" stroke="#8a6338" strokeWidth="1.4" strokeLinecap="round" opacity=".8" />
-    <path d="M6 18 C 16 8, 44 8, 54 18 C 44 13, 16 13, 6 18 Z" fill="#2a2a30" stroke="#c9c2b2" strokeWidth=".8" />
-    <path d="M26 10 h8 v7 h-8 z" fill="#3a3a42" />
-  </svg>
-);
-const AXE = (
-  <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-    <path d="M30 56 L30 12" stroke="#5b3d22" strokeWidth="4" strokeLinecap="round" />
-    <path d="M30 56 L30 12" stroke="#8a6338" strokeWidth="1.4" strokeLinecap="round" opacity=".8" />
-    <path d="M31 10 C 44 8, 52 14, 54 26 C 46 22, 38 22, 31 24 Z" fill="#2a2a30" stroke="#c9c2b2" strokeWidth=".8" />
-  </svg>
-);
+/** A leaf shaken loose, drifting down in a lazy sway. */
+function leaf(fx: HTMLDivElement | null, x: number, y: number, groundY: number, colour: string) {
+  const el = spawn(fx, "gs-leaf", x, y, { background: colour });
+  if (!el) return;
+  const fall = Math.max(20, groundY - y - 4);
+  const sway = 10 + Math.random() * 14;
+  const drift = (Math.random() - 0.5) * 30;
+  const frames: Keyframe[] = [];
+  for (let k = 0; k <= 8; k++) {
+    const f = k / 8;
+    frames.push({
+      transform: `translate3d(${drift * f + Math.sin(f * Math.PI * 3) * sway}px, ${fall * f}px, 0) rotate(${Math.sin(f * Math.PI * 3 + 1) * 50}deg)`,
+      opacity: k === 8 ? 0 : 1,
+      offset: f,
+    });
+  }
+  const a = el.animate(frames, { duration: 1800 + Math.random() * 900, easing: "linear" });
+  removeOnEnd(a, el);
+}
 
-/** The ore itself (its own illustration is a lump of rock with the seam in it), a big one and a smaller one behind. */
-const OreStandIn: React.FC<{ ore?: string }> = ({ ore }) =>
-  ore ? (
-    <div className="relative h-full w-full">
-      <img src={ore} alt="" decoding="async" className="gs-ore-back absolute bottom-[4%] left-0 h-[58%] w-[58%] object-contain object-bottom" />
-      <img src={ore} alt="" decoding="async" className="absolute bottom-0 right-0 h-[96%] w-[84%] object-contain object-bottom" />
-    </div>
-  ) : (
-    <div className="grid h-full w-full place-items-end justify-center">
-      <Seal glyph="礦" tone="ink" size={52} />
-    </div>
-  );
+function ring(fx: HTMLDivElement | null, x: number, y: number) {
+  const el = spawn(fx, "gs-ring", x, y);
+  if (!el) return;
+  const a = el.animate([{ opacity: 0.9, transform: "translate(-50%, -50%) scale(0.3, 0.3)" }, { opacity: 0, transform: "translate(-50%, -50%) scale(1.7, 1.2)" }], { duration: 1000, easing: "ease-out" });
+  removeOnEnd(a, el);
+}
 
-/** A chopping stump with the wood across it (the wood's own illustration). */
-const WoodStandIn: React.FC<{ wood?: string }> = ({ wood }) => (
-  <div className="relative h-full w-full">
-    <svg viewBox="0 0 100 60" className="absolute inset-x-0 bottom-0 h-[46%] w-full" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <defs>
-        <linearGradient id="gs-stump" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#241d17" />
-          <stop offset=".5" stopColor="#4d3f31" />
-          <stop offset="1" stopColor="#1d1713" />
-        </linearGradient>
-      </defs>
-      <path d="M18 20 L 16 56 C 30 61, 70 61, 84 56 L 82 20 Z" fill="url(#gs-stump)" />
-      <path d="M10 60 C 14 54, 16 52, 18 48 M90 60 C 86 54, 84 52, 82 48" fill="none" stroke="#1d1713" strokeWidth="4" strokeLinecap="round" />
-      <ellipse cx="50" cy="20" rx="32" ry="8" fill="#b89a6c" />
-      <ellipse cx="50" cy="20" rx="22" ry="5" fill="none" stroke="#7d6242" strokeWidth="1" />
-      <ellipse cx="50" cy="20" rx="12" ry="2.6" fill="none" stroke="#7d6242" strokeWidth="1" />
-      <path d="M34 34 C 36 44, 34 50, 36 56 M62 32 C 60 42, 63 48, 61 56" fill="none" stroke="#0f0c0a" strokeWidth="1.2" opacity=".55" />
-    </svg>
-    {wood ? (
-      <img src={wood} alt="" decoding="async" className="gs-wood absolute" />
-    ) : (
-      <div className="absolute inset-x-0 top-0 grid place-items-center">
-        <Seal glyph="木" tone="ink" size={40} />
-      </div>
-    )}
-  </div>
-);
-
-/** The herbs themselves (their illustration), a patch of two or three. */
-const HerbStandIn: React.FC<{ herb?: string }> = ({ herb }) =>
-  herb ? (
-    <div className="relative h-full w-full">
-      <img src={herb} alt="" decoding="async" className="absolute bottom-0 left-[2%] h-[62%] w-[62%] object-contain object-bottom opacity-80" style={{ transform: "scaleX(-1)" }} />
-      <img src={herb} alt="" decoding="async" className="absolute bottom-0 right-0 h-[88%] w-[88%] object-contain object-bottom" />
-    </div>
-  ) : (
-    <div className="grid h-full w-full place-items-end justify-center">
-      <Seal glyph="草" tone="jade" size={44} />
-    </div>
-  );
-
-/** A snare: a bent sapling holding a noose over a little bait. */
-const SnareStandIn: React.FC<{ springRef: (el: HTMLDivElement | null) => void }> = ({ springRef }) => (
-  <div className="relative h-full w-full">
-    <div ref={springRef} className="absolute inset-0" style={{ transformOrigin: "22% 100%" }}>
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <path d="M22 100 C 22 70, 30 40, 58 22 C 70 16, 80 18, 84 24" fill="none" stroke="#3b2c1e" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M26 72 l -8 -6 M30 52 l 8 -8 M44 32 l -4 -9" stroke="#3b2c1e" strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M84 24 L 84 70" stroke="#c8b48a" strokeWidth="1.2" />
-      </svg>
-    </div>
-    <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <ellipse cx="84" cy="92" rx="14" ry="5" fill="none" stroke="#c8b48a" strokeWidth="1.6" />
-      <circle cx="84" cy="93" r="2.6" fill="#9c4a2a" />
-      <path d="M70 100 C 72 92, 70 88, 66 84 M98 100 C 96 93, 98 89, 100 86 M8 100 C 10 94, 8 90, 4 87" fill="none" stroke="#1b1714" strokeWidth="1.3" strokeLinecap="round" opacity=".8" />
-    </svg>
-  </div>
-);
+/** The yield: each item breaks out of the spot, lands with a bounce and a glint, then flies to the reward box. */
+function dropItems(rig: Rig, items: { src?: string; name: string; qty: number }[], from: { x: number; y: number }, groundY: number, toLeft: boolean, high = false, landAt?: number) {
+  const fx = rig.fx;
+  if (!fx || !rig.world) return;
+  const size = 30;
+  items.slice(0, 4).forEach((it, i) => {
+    const el = spawn(fx, "gs-drop", from.x - size / 2, from.y - size / 2, { width: `${size}px`, height: `${size}px` });
+    if (!el) return;
+    if (it.src) {
+      const img = document.createElement("img");
+      img.src = it.src;
+      img.alt = "";
+      img.decoding = "async";
+      el.appendChild(img);
+    } else {
+      el.classList.add("gs-drop-stone");
+    }
+    // Where it lands: a little way from the spot, or at a set place (the catch lands on the bank).
+    const landX = landAt != null ? landAt - from.x - i * 24 : (toLeft ? -1 : 1) * (26 + i * 26 + Math.random() * 8);
+    const landY = groundY - size / 2 - from.y;
+    const apex = -(high ? 70 : 38) - Math.random() * 10;
+    const spin = (toLeft ? -1 : 1) * (200 + Math.random() * 160);
+    const a = el.animate(
+      [
+        { transform: "translate3d(0, 0, 0) scale(0.35) rotate(0deg)", opacity: 0, easing: "cubic-bezier(0.2, 0.8, 0.4, 1)" },
+        { transform: `translate3d(${landX * 0.45}px, ${apex}px, 0) scale(1.1) rotate(${spin * 0.5}deg)`, opacity: 1, offset: 0.36, easing: "cubic-bezier(0.55, 0, 0.9, 0.5)" },
+        { transform: `translate3d(${landX}px, ${landY}px, 0) scale(1, 1) rotate(${spin}deg)`, offset: 0.66, easing: "ease-out" },
+        { transform: `translate3d(${landX * 1.08}px, ${landY - 9}px, 0) scale(1) rotate(${spin + 8}deg)`, offset: 0.78, easing: "ease-in" },
+        { transform: `translate3d(${landX * 1.12}px, ${landY}px, 0) scale(1.08, 0.92) rotate(${spin + 10}deg)`, offset: 0.86, easing: "ease-out" },
+        { transform: `translate3d(${landX * 1.12}px, ${landY}px, 0) scale(1) rotate(${spin + 10}deg)`, opacity: 1 },
+      ],
+      { duration: 900, delay: i * 120, fill: "forwards" }
+    );
+    // A glint on the ground, then it flies off to the reward box.
+    window.setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      const wb = rig.world!.getBoundingClientRect();
+      const g = spawn(fx, "gs-glint", r.left - wb.left + r.width * 0.7, r.top - wb.top + r.height * 0.2);
+      if (g) removeOnEnd(g.animate([{ opacity: 0, transform: "translate(-50%,-50%) scale(0.2) rotate(0deg)" }, { opacity: 1, transform: "translate(-50%,-50%) scale(1) rotate(45deg)", offset: 0.4 }, { opacity: 0, transform: "translate(-50%,-50%) scale(0.3) rotate(90deg)" }], { duration: 520 }), g);
+    }, 900 + i * 120 + 60);
+    window.setTimeout(() => {
+      const r = el.getBoundingClientRect();
+      el.remove();
+      a?.cancel();
+      if (r.width > 0 && !windowOpen()) emitItemBurst([it], { x: r.left + r.width / 2, y: r.top + r.height / 2 }, { lift: 46, size, placed: true });
+    }, 900 + i * 120 + 520);
+  });
+}
 
 // ---------------------------------------------------------------------------------- the scene
 
-/** Where you stand: right up to the vein, stump or herbs; back on the bank or in cover by the snare. */
-const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "27%", logging: "27%", foraging: "30%", fishing: "8%", hunting: "10%" };
-
 export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, className }) => {
   const skill = node.skill;
+  const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
-  const rig = useRef<Rig>({ hero: null, tool: null, target: null, targetFlash: null, fx: null, float: null, rod: null, spring: null, poseA: null, poseB: null }).current;
-  const world = useRef<HTMLDivElement>(null);
+  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, poseB: null }).current;
+  const rock = useRef<RockRefs>({ cracks: [], glints: null });
+  const tree = useRef<TreeRefs>({ crown: null, notch: null });
+  const plant = useRef<PlantRefs>({ buds: [], sway: null });
+  const snare = useRef<SnareRefs>({ spring: null, bush: null });
+  // Marks that build up through an action (cracks, the notch) and are undone when it yields.
+  const marks = useRef<Animation[]>([]);
+  const picked = useRef(0);
 
   const [poseIdA, poseIdB] = POSES[skill];
   const poseA = artFor("figures/gather", poseIdA);
   const poseB = artFor("figures/gather", poseIdB);
-  const targetArt = TARGET[skill] ? artFor("figures/targets", TARGET[skill]!) : undefined;
-  const itemArt = resolveItemArt("resource", node.primaryDrop.key).src;
+
+  /** One blow (k of n in this action). */
+  const stroke = (k: number, n: number) => {
+    const world = rig.world;
+    if (!world) return;
+    const H = world.clientHeight;
+    const groundY = H - 9;
+    const final = k === n;
+    const swap = () => play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
+    const sp = boxIn(rig.spot, world);
+    if (skill === "mining" || skill === "logging") {
+      if (!reduced) {
+        play(rig.hero, [
+          { transform: "none", easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" },
+          { transform: "translate3d(-6px, -2px, 0) rotate(-4deg)", offset: 0.4, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
+          { transform: "translate3d(18px, 1px, 0) rotate(4deg)", offset: CONTACT },
+          { transform: "translate3d(18px, 1px, 0) rotate(4deg)", offset: 0.64, easing: "ease-out" },
+          { transform: "none" },
+        ], { duration: STROKE_MS });
+        play(rig.tool, [
+          { transform: "rotate(-12deg)", easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" },
+          { transform: "rotate(-80deg)", offset: 0.4, easing: "cubic-bezier(0.7, 0, 0.9, 0.4)" },
+          { transform: "rotate(96deg)", offset: CONTACT },
+          { transform: "rotate(88deg)", offset: 0.66, easing: "ease-out" },
+          { transform: "rotate(-12deg)" },
+        ], { duration: STROKE_MS });
+      }
+      swap();
+      window.setTimeout(() => {
+        if (skill === "mining") {
+          const p = rockOf(key);
+          const hitX = sp.x + sp.w * 0.2;
+          const hitY = sp.y + sp.h * 0.55;
+          if (!reduced) play(rig.spot, [{ transform: "none" }, { transform: "translate3d(3px, 0, 0) scale(1.015, 0.985)", offset: 0.15 }, { transform: "translate3d(-2px, 0, 0)", offset: 0.45 }, { transform: "translate3d(1px, 0, 0)", offset: 0.7 }, { transform: "none" }], { duration: 320 });
+          // The next crack runs through the rock.
+          const crack = rock.current.cracks[(k - 1) % Math.max(1, rock.current.cracks.length)];
+          const ca = play(crack, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 160, easing: "ease-out", fill: "forwards" });
+          if (ca) marks.current.push(ca);
+          play(rig.flash, [{ opacity: 0 }, { opacity: final ? 0.85 : 0.5, offset: 0.12 }, { opacity: 0 }], { duration: final ? 500 : 300 });
+          sparks(rig.fx, hitX, hitY, p.tint.light, final ? 10 : 6);
+          debris(rig.fx, hitX, hitY, groundY, [p.stone[0], p.stone[1], p.tint.main], final ? 7 : 4, -1, "stone");
+          if (final) puffs(rig.fx, sp.x + sp.w * 0.5, groundY - 2, "dust", 6);
+        } else {
+          const p = treeOf(key);
+          const hitX = sp.x + sp.w * NOTCH_AT.x;
+          const hitY = sp.y + sp.h * NOTCH_AT.y;
+          // The notch deepens blow by blow; the crown shudders and sheds a leaf or two.
+          const depth = 0.25 + 0.75 * (k / n);
+          const na = play(tree.current.notch, [{ transform: `scaleX(${0.25 + 0.75 * ((k - 1) / n)})` }, { transform: `scaleX(${depth})` }], { duration: 120, fill: "forwards", easing: "ease-out" });
+          if (na) marks.current.push(na);
+          if (!reduced) {
+            play(rig.spot, [{ transform: "none" }, { transform: "translate3d(2px, 0, 0)", offset: 0.15 }, { transform: "translate3d(-1px, 0, 0)", offset: 0.5 }, { transform: "none" }], { duration: 260 });
+            const amp = final ? 3.2 : 1.6;
+            play(tree.current.crown, [{ transform: "rotate(0deg)" }, { transform: `rotate(${amp}deg)`, offset: 0.18 }, { transform: `rotate(${-amp * 0.6}deg)`, offset: 0.42 }, { transform: `rotate(${amp * 0.3}deg)`, offset: 0.66 }, { transform: "rotate(0deg)" }], { duration: final ? 1100 : 800, easing: "ease-out" });
+          }
+          play(rig.flash, [{ opacity: 0 }, { opacity: final ? 0.6 : 0.35, offset: 0.12 }, { opacity: 0 }], { duration: 280 });
+          debris(rig.fx, hitX, hitY, groundY, ["#e8d2a2", "#cdb084", mix(p.bark, "#ffffff", 0.3)], final ? 7 : 4, -1, "wood");
+          const nLeaves = p.kind === "bamboo" || p.kind === "conifer" ? (final ? 3 : 1) : final ? 4 : 2;
+          for (let i = 0; i < nLeaves; i++) {
+            window.setTimeout(() => leaf(rig.fx, sp.x + sp.w * (0.2 + Math.random() * 0.6), sp.y + sp.h * (0.1 + Math.random() * 0.25), groundY, Math.random() < 0.3 && p.accent ? p.accent : p.leaf), i * 120);
+          }
+        }
+      }, STROKE_MS * CONTACT);
+    } else if (skill === "foraging") {
+      const p = plantOf(key);
+      if (!reduced) {
+        play(rig.hero, [
+          { transform: "none", easing: "ease-in-out" },
+          { transform: "translate3d(12px, 6px, 0) rotate(6deg)", offset: 0.45 },
+          { transform: "translate3d(12px, 6px, 0) rotate(6deg)", offset: 0.62, easing: "ease-in-out" },
+          { transform: "none" },
+        ], { duration: STROKE_MS * 1.4 });
+        play(plant.current.sway, [{ transform: "none" }, { transform: "rotate(-3deg)", offset: 0.3 }, { transform: "rotate(2deg)", offset: 0.6 }, { transform: "none" }], { duration: 1100, delay: STROKE_MS * 0.4, easing: "ease-in-out" });
+      }
+      swap();
+      // The bud you reach for brightens.
+      const bud = plant.current.buds[picked.current % 3];
+      play(bud, [{ transform: "scale(1)" }, { transform: "scale(1.16)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 700, delay: STROKE_MS * 0.4, easing: "ease-in-out" });
+      window.setTimeout(() => {
+        const b = boxIn(bud, world);
+        puffs(rig.fx, b.x + b.w / 2, b.y + b.h / 2, "mote", final ? 8 : 4, p.tint.light);
+      }, STROKE_MS * 0.5);
+    } else if (skill === "fishing") {
+      // A bite: the float dips, rings spread, the rod twitches.
+      play(rig.float, [{ transform: "none" }, { transform: "translate3d(0, 5px, 0)", offset: 0.25, easing: "ease-in" }, { transform: "translate3d(0, -1px, 0)", offset: 0.55 }, { transform: "none" }], { duration: 900 });
+      if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
+      const f = boxIn(rig.float, world);
+      ring(rig.fx, f.x + f.w / 2, f.y + f.h);
+      window.setTimeout(() => ring(rig.fx, f.x + f.w / 2, f.y + f.h), 260);
+      swap();
+    } else {
+      // Trapping: the bush by the snare stirs; you lean in to watch.
+      if (!reduced) {
+        play(rig.hero, [{ transform: "none" }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.4 }, { transform: "translate3d(4px, 2px, 0) rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 1400, easing: "ease-in-out" });
+        play(snare.current.bush, [{ transform: "none" }, { transform: "rotate(3deg)", offset: 0.15 }, { transform: "rotate(-2.5deg)", offset: 0.35 }, { transform: "rotate(1.5deg)", offset: 0.55 }, { transform: "none" }], { duration: 900, delay: 200 });
+      }
+      swap();
+    }
+  };
+
+  /** The action completes: the spot gives up the real yield, then mends. */
+  const yieldNow = (items: { src?: string; name: string; qty: number }[]) => {
+    const world = rig.world;
+    if (!world) return;
+    const groundY = world.clientHeight - 9;
+    const sp = boxIn(rig.spot, world);
+    if (skill === "mining") {
+      dropItems(rig, items, { x: sp.x + sp.w * 0.32, y: sp.y + sp.h * 0.5 }, groundY, true);
+      // The cracks close as the vein settles (a fresh face of rock).
+      const done = marks.current.splice(0);
+      window.setTimeout(() => {
+        for (const c of rock.current.cracks) play(c, [{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: "ease-in" });
+        window.setTimeout(() => done.forEach((a) => a.cancel()), 520);
+      }, 700);
+    } else if (skill === "logging") {
+      dropItems(rig, items, { x: sp.x + sp.w * NOTCH_AT.x, y: sp.y + sp.h * NOTCH_AT.y }, groundY, true);
+      const done = marks.current.splice(0);
+      window.setTimeout(() => {
+        play(tree.current.notch, [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 700 });
+        window.setTimeout(() => done.forEach((a) => a.cancel()), 350);
+      }, 600);
+    } else if (skill === "foraging") {
+      const bud = plant.current.buds[picked.current % 3];
+      picked.current += 1;
+      const b = boxIn(bud, world);
+      play(bud, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(0.2)", opacity: 0, offset: 0.25 }, { transform: "scale(0.2)", opacity: 0, offset: 0.55 }, { transform: "scale(1)", opacity: 1 }], { duration: 2600, easing: "ease-in-out" });
+      puffs(rig.fx, b.x + b.w / 2, b.y + b.h / 2, "mote", 10, plantOf(key).tint.light);
+      dropItems(rig, items, { x: b.x + b.w / 2, y: b.y + b.h / 2 }, groundY, true);
+    } else if (skill === "fishing") {
+      const f = boxIn(rig.float, world);
+      puffs(rig.fx, f.x + f.w / 2, f.y + f.h, "drop", 14);
+      ring(rig.fx, f.x + f.w / 2, f.y + f.h);
+      if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(-8deg)", offset: 0.3 }, { transform: "rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 900, easing: "ease-out" });
+      // The catch leaps out and lands on the bank.
+      dropItems(rig, items, { x: f.x + f.w / 2, y: f.y }, groundY, true, true, world.clientWidth * 0.36);
+    } else {
+      if (!reduced) play(snare.current.spring, [{ transform: "none" }, { transform: "rotate(-22deg)", offset: 0.22, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)" }, { transform: "rotate(-17deg)", offset: 0.6 }, { transform: "none" }], { duration: 1500 });
+      puffs(rig.fx, sp.x + sp.w * 0.6, groundY - 4, "dust", 8);
+      dropItems(rig, items, { x: sp.x + sp.w * 0.6, y: sp.y + sp.h * 0.7 }, groundY, true);
+    }
+  };
 
   // The stroke rhythm, anchored to the action's own clock (re-anchored when the game reports in).
   const anchor = useRef(performance.now() - elapsedMs);
-  const live = useRef({ actionMs, skill, reduced });
-  live.current = { actionMs, skill, reduced };
+  const live = useRef({ actionMs, stroke });
+  live.current = { actionMs, stroke };
   useLayoutEffect(() => {
     const want = performance.now() - elapsedMs;
     // Small drift is the 1-second tick; only a real jump (resumed, a new action length) moves the beat.
     if (Math.abs(want - anchor.current) > 400) anchor.current = want;
   }, [elapsedMs]);
-
   useEffect(() => {
     let timer = 0;
-    let lastStroke = -1;
+    let last = -1;
     const loop = () => {
-      const { actionMs: ams, skill: sk, reduced: rd } = live.current;
-      const n = strokesPer(ams, sk);
+      const { actionMs: ams, stroke: doStroke } = live.current;
+      const n = strokesPer(ams, skill);
       const now = performance.now();
       const pos = (((now - anchor.current) % ams) + ams) % ams;
       const cycle = Math.floor((now - anchor.current) / ams);
-      // Strokes land at k/n of the action (k = 1..n), so the last one lands as it completes.
       const gap = ams / n;
-      const k = Math.floor((pos + STROKE_MS * 0.55) / gap); // the stroke whose contact is next
-      const contactAt = k * gap - STROKE_MS * 0.55;
+      // Strokes land at k/n of the action (k = 1..n), so the last one lands as it completes.
+      const k = Math.floor((pos + STROKE_MS * CONTACT) / gap);
       const id = cycle * 100 + k;
-      if (k >= 1 && k <= n && pos >= contactAt && id !== lastStroke && !document.hidden) {
-        lastStroke = id;
-        stroke(rig, sk, rd, k === n, world.current);
+      if (k >= 1 && k <= n && id !== last && !document.hidden) {
+        last = id;
+        doStroke(k, n);
       }
-      timer = window.setTimeout(loop, 60);
+      timer = window.setTimeout(loop, 50);
     };
     timer = window.setTimeout(loop, 120);
     return () => window.clearTimeout(timer);
-  }, [rig]);
+  }, [skill]);
 
-  // The yield: when the game completes an action, its items pop out of the spot and fly to the reward box.
+  // A new spot: start clean.
+  useEffect(() => {
+    marks.current.splice(0).forEach((a) => a.cancel());
+  }, [node.id]);
+
+  // The yield: when the game completes an action, what it really brought in breaks out of the spot.
   const lastAt = useRef(game.lifeSkills.lastGather?.at ?? 0);
+  const yieldRef = useRef(yieldNow);
+  yieldRef.current = yieldNow;
   useEffect(() => {
     const g = game.lifeSkills.lastGather;
     if (!g || g.at <= lastAt.current) return;
     lastAt.current = g.at;
     // Offline catch-up, or a window over the scene (the top bar's shortcut shows the "+N"): no fireworks.
-    if (g.nodeId !== node.id || Date.now() - g.at > 4000 || windowOpen()) return;
-    yieldFx(rig, skill, reduced, world.current);
-    const t = rig.target?.getBoundingClientRect();
-    const items = itemsOf(g);
-    if (t && items.length) emitItemBurst(items, { x: t.left + t.width * 0.5, y: t.top + t.height * (skill === "fishing" ? 0.2 : 0.4) });
-  }, [game.lifeSkills.lastGather, node.id, rig, skill, reduced]);
+    if (g.nodeId !== node.id || Date.now() - g.at > 4000 || windowOpen() || document.hidden) return;
+    yieldRef.current(itemsOf(g));
+  }, [game.lifeSkills.lastGather, node.id]);
 
   const sky = backdrop ?? inkMountains;
   const skyBg = backdrop ? `url(${sky})` : `url(${sky}), linear-gradient(var(--paper-4), var(--paper-2))`;
   const tool = skill === "mining" ? PICK : skill === "logging" ? AXE : null;
-  const mask = (src?: string): React.CSSProperties | undefined => (src ? { WebkitMaskImage: `url(${src})`, maskImage: `url(${src})` } : undefined);
-
-  // Target box per craft (the tree is tall, the herb patch and snare low).
-  const targetBox: React.CSSProperties =
-    skill === "logging"
-      ? { right: "14%", bottom: 8, width: 110, height: 100 }
-      : skill === "mining"
-        ? { right: "13%", bottom: 8, width: 124, height: 98 }
-        : skill === "foraging"
-          ? { right: "17%", bottom: 10, width: 100, height: 88 }
-          : skill === "hunting"
-            ? { right: "8%", bottom: 8, width: 112, height: 92 }
-            : { left: "calc(78% - 8px)", bottom: 22, width: 16, height: 22 }; // fishing: the float, where the line ends
+  const fishTint = FISH_TINT[key] ?? "#3a4a52";
 
   return (
     <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", className)} aria-hidden="true">
-      <div ref={world} className="absolute inset-0">
+      <div ref={(el) => void (rig.world = el)} className="absolute inset-0">
         <div className="absolute inset-0 overflow-hidden">
           <div className="hs-tile gs-sky" style={{ left: 0, width: "100%", backgroundImage: skyBg }} />
         </div>
@@ -394,46 +499,49 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         <div className="hs-shade absolute inset-0" />
         {skill === "fishing" && (
           <div className="gs-water absolute bottom-0 right-0">
-            <svg viewBox="0 0 200 40" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <path className="gs-wave" d="M0 9 C 25 6, 45 12, 70 9 S 120 6, 150 9 S 185 12, 200 9" fill="none" stroke="#f2ede2" strokeWidth="1.1" opacity=".55" vectorEffect="non-scaling-stroke" />
-              <path className="gs-wave gs-wave-b" d="M10 19 C 40 16, 60 22, 95 19 S 150 16, 190 19" fill="none" stroke="#f2ede2" strokeWidth="1" opacity=".35" vectorEffect="non-scaling-stroke" />
-              <path className="gs-wave" d="M30 29 C 60 27, 90 31, 120 29 S 170 27, 200 29" fill="none" stroke="#f2ede2" strokeWidth=".9" opacity=".25" vectorEffect="non-scaling-stroke" />
+            <svg viewBox="0 0 200 44" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <linearGradient id="gs-water-g" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#7d969c" stopOpacity="0.55" />
+                  <stop offset="1" stopColor="#1e2c30" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="200" height="44" fill="url(#gs-water-g)" />
+              <path d="M0 1 L200 1" stroke="#f2ede2" strokeWidth="1.2" opacity=".5" vectorEffect="non-scaling-stroke" />
+              <path className="gs-wave" d="M0 11 C 25 8, 45 14, 70 11 S 120 8, 150 11 S 185 14, 200 11" fill="none" stroke="#f2ede2" strokeWidth="1.1" opacity=".5" vectorEffect="non-scaling-stroke" />
+              <path className="gs-wave gs-wave-b" d="M10 22 C 40 19, 60 25, 95 22 S 150 19, 190 22" fill="none" stroke="#f2ede2" strokeWidth="1" opacity=".32" vectorEffect="non-scaling-stroke" />
+              <path className="gs-wave" d="M30 33 C 60 31, 90 35, 120 33 S 170 31, 200 33" fill="none" stroke="#f2ede2" strokeWidth=".9" opacity=".22" vectorEffect="non-scaling-stroke" />
             </svg>
+            {/* A fish's shadow circling under the surface */}
+            <div className="gs-fish" style={{ ["--fish" as string]: fishTint }} />
           </div>
         )}
         <div className="hs-groundline absolute inset-x-0" style={skill === "fishing" ? { opacity: 0 } : undefined} />
         {skill !== "fishing" && <div className="hs-tufts absolute bottom-0 left-0" style={{ backgroundImage: TUFTS }} />}
 
         {/* What you work on */}
-        <div ref={(el) => void (rig.target = el)} className="absolute z-[1]" style={{ ...targetBox, transformOrigin: "50% 100%" }}>
+        <div ref={(el) => void (rig.spot = el)} className="absolute z-[1]" style={{ ...SPOT_BOX[skill], transformOrigin: "50% 100%" }}>
           {skill === "fishing" ? (
             <div ref={(el) => void (rig.float = el)} className="gs-float absolute inset-0" />
-          ) : targetArt ? (
-            <img src={targetArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
           ) : skill === "mining" ? (
-            <OreStandIn ore={itemArt} />
+            <RockNode itemKey={key} refs={rock} />
           ) : skill === "logging" ? (
-            <WoodStandIn wood={itemArt} />
+            <TreeNode itemKey={key} refs={tree} />
           ) : skill === "foraging" ? (
-            <HerbStandIn herb={itemArt} />
+            <PlantNode itemKey={key} refs={plant} />
           ) : (
-            <SnareStandIn springRef={(el) => void (rig.spring = el)} />
+            <SnareNode refs={snare} />
           )}
-          {skill !== "fishing" && (
-            <div
-              ref={(el) => void (rig.targetFlash = el)}
-              className="gs-flash absolute inset-0"
-              style={targetArt ? mask(targetArt) : (skill === "foraging" || skill === "mining") && itemArt ? mask(itemArt) : undefined}
-            />
-          )}
+          {skill !== "fishing" && <div ref={(el) => void (rig.flash = el)} className="gs-flash absolute" style={skill === "logging" ? { left: "20%", top: "62%", width: "46%", height: "30%" } : { inset: 0 }} />}
         </div>
 
         {/* The rod and line (fishing) */}
         {skill === "fishing" && (
           <svg className="pointer-events-none absolute inset-0 z-[2] h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <g ref={(el) => void (rig.rod = el)} style={{ transformOrigin: "30% 70%", transformBox: "view-box" }}>
-              <path d="M30 70 Q 52 24, 74 14" fill="none" stroke="#3b2c1e" strokeWidth="2.2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
-              <path d="M74 14 L 78 79" fill="none" stroke="#efe6d2" strokeWidth="0.8" vectorEffect="non-scaling-stroke" opacity=".85" />
+            <g ref={(el) => void (rig.rod = el)} style={{ transformOrigin: "27% 68%", transformBox: "view-box" }}>
+              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#3b2c1e" strokeWidth="2.4" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#8a6a44" strokeWidth="0.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" opacity=".7" />
+              <path d="M72 12 Q 75 50, 76 76" fill="none" stroke="#efe6d2" strokeWidth="0.8" vectorEffect="non-scaling-stroke" opacity=".85" />
             </g>
           </svg>
         )}
@@ -445,7 +553,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
             <div className="hs-idle">
               {poseA ? (
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
-                  <img ref={(el) => void (rig.poseA = el)} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                   {poseB && <img ref={(el) => void (rig.poseB = el)} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
                 </div>
               ) : (
@@ -477,7 +585,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           )}
           {/* The tool in your hands (until the painted poses hold their own). */}
           {tool && !poseA && (
-            <div className="gs-tool-slot absolute" style={{ right: -10, bottom: 50 }}>
+            <div className="absolute" style={{ right: -10, bottom: 50 }}>
               <div ref={(el) => void (rig.tool = el)} className="gs-tool" style={{ transform: "rotate(-12deg)" }}>
                 {tool}
               </div>
@@ -490,6 +598,48 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     </div>
   );
 };
+
+/** Where an item's illustration comes from: resources, herbs and seeds have their own. */
+function itemsOf(g: NonNullable<GameState["lifeSkills"]["lastGather"]>) {
+  const out: { src?: string; name: string; qty: number }[] = [];
+  for (const [k, q] of Object.entries(g.resources)) if (q && q > 0) out.push({ src: resolveItemArt("resource", k).src, name: RESOURCES[k as ResourceKey]?.name ?? k, qty: q });
+  for (const [k, q] of Object.entries(g.herbs)) if (q && q > 0) out.push({ src: resolveItemArt("crop", k).src, name: CROPS[k as keyof typeof CROPS]?.name ?? k, qty: q });
+  for (const [k, q] of Object.entries(g.seeds)) if (q && q > 0) out.push({ src: resolveItemArt("seed", k).src, name: `${CROPS[k as keyof typeof CROPS]?.name ?? k} seed`, qty: q });
+  if (g.stones > 0) out.push({ name: "Spirit Stones", qty: g.stones });
+  return out;
+}
+
+// Ink tools: a pick with a steel head, a broad-bladed axe (handles of ash wood).
+const PICK = (
+  <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <linearGradient id="gs-steel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#c9ced8" />
+        <stop offset="1" stopColor="#4a4e58" />
+      </linearGradient>
+    </defs>
+    <path d="M30 57 L30 13" stroke="#4a3220" strokeWidth="4.4" strokeLinecap="round" />
+    <path d="M29 56 L29 14" stroke="#9a744a" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
+    <path d="M4 19 C 14 7, 46 7, 56 19 C 46 13.5, 14 13.5, 4 19 Z" fill="url(#gs-steel)" stroke="#141218" strokeWidth="1.1" strokeLinejoin="round" />
+    <path d="M10 15 C 20 10, 40 10, 50 15" fill="none" stroke="#fff" strokeWidth=".7" opacity=".6" />
+    <rect x="26" y="9" width="8" height="8" rx="1.5" fill="#2a2a30" stroke="#141218" strokeWidth=".8" />
+  </svg>
+);
+const AXE = (
+  <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <linearGradient id="gs-steel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#c9ced8" />
+        <stop offset="1" stopColor="#4a4e58" />
+      </linearGradient>
+    </defs>
+    <path d="M30 57 L30 11" stroke="#4a3220" strokeWidth="4.4" strokeLinecap="round" />
+    <path d="M29 56 L29 12" stroke="#9a744a" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
+    <path d="M31 9 C 44 6, 54 13, 55 27 C 47 22, 39 22, 31 25 Z" fill="url(#gs-steel)" stroke="#141218" strokeWidth="1.1" strokeLinejoin="round" />
+    <path d="M52 14 C 54 18, 55 22, 55 26" fill="none" stroke="#fff" strokeWidth=".9" opacity=".7" />
+    <rect x="26" y="8" width="7" height="8" rx="1.5" fill="#2a2a30" stroke="#141218" strokeWidth=".8" />
+  </svg>
+);
 
 /** The same ink grass strip as the hunting scene. */
 const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(

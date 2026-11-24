@@ -1,7 +1,7 @@
 // Takes in a zip of pictures from Gemini, in one go:
 //   1. unpacks it and finds each picture's slot (category folder + id, as in src/art/gemini);
 //   2. flags names the game doesn't know (with the closest real id), wrong shapes and small sizes;
-//   3. converts the good ones to WebP at quality 90 (full size) into src/art/gemini/<category>/;
+//   3. places the good ones in src/art/gemini/<category>/ (WebP kept as delivered, other formats converted at quality 90, full size);
 //   4. writes a review sheet, art-review/<zip>.html (+ .png), showing every new picture at its
 //      in-game size, so a whole batch can be approved at a glance.
 //
@@ -134,7 +134,10 @@ for (const it of placeable) {
   const dir = path.join(ART_DIR, it.cat!);
   const out = path.join(dir, `${it.id}.${/\.svg$/i.test(it.src) ? "svg" : "webp"}`);
   it.out = out;
-  const siblings = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.replace(/\.[^.]+$/, "") === it.id) : [];
+  // Only files: a folder with the same name holds a slot's own sub-pictures (minigames/garden/).
+  const siblings = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.replace(/\.[^.]+$/, "") === it.id && fs.statSync(path.join(dir, f)).isFile())
+    : [];
   if (siblings.length) replaced++;
   else added++;
   if (DRY) continue;
@@ -142,10 +145,19 @@ for (const it of placeable) {
   for (const f of siblings) fs.rmSync(path.join(dir, f)); // one picture per slot
   if (out.endsWith(".svg")) fs.copyFileSync(it.src, out);
   else {
-    let img = sharp(it.src);
-    if (it.cat === "maps") img = img.resize({ width: 1000 });
-    else if (it.cat !== "walk") img = img.resize({ width: 4096, height: 4096, fit: "inside", withoutEnlargement: true });
-    fs.writeFileSync(out, await img.webp({ quality: 90 }).toBuffer());
+    // A WebP that already has the right size is kept exactly as delivered: re-encoding it would only
+    // lose detail (full quality, no size budget). Anything else is converted at quality 90.
+    const meta = await sharp(it.src).metadata();
+    const w = meta.width ?? 0;
+    const h = meta.height ?? 0;
+    const sizeOk = it.cat === "maps" ? w === 1000 : it.cat === "walk" || (w <= 4096 && h <= 4096);
+    if (meta.format === "webp" && sizeOk) fs.copyFileSync(it.src, out);
+    else {
+      let img = sharp(it.src);
+      if (it.cat === "maps") img = img.resize({ width: 1000 });
+      else if (it.cat !== "walk") img = img.resize({ width: 4096, height: 4096, fit: "inside", withoutEnlargement: true });
+      fs.writeFileSync(out, await img.webp({ quality: 90 }).toBuffer());
+    }
     // Item icons show as cut-outs in chips and lists: remove a painted paper background.
     if (it.cat!.startsWith("items/")) {
       const { cutout } = await import("./cutout-icons.mjs");

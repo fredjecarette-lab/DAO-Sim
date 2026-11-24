@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findDuelTarget } from "./game/martialEngine";
 import { gatherNodeId } from "./data/skills/state";
-import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
@@ -109,6 +109,13 @@ import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
 import { aiFetch, aiReady } from "./ai/transport";
 import { preloadImages, preloadNow } from "./game/imagePreload";
+import { warmFonts } from "./game/fontWarmup";
+import paperNoiseUrl from "./art/paper-noise.webp";
+import parchmentGrainUrl from "./art/parchment-grain.webp";
+import inkMistUrl from "./art/ink-mist.webp";
+import inkMountainsUrl from "./art/ink-mountains.webp";
+const CSS_TEXTURES = [paperNoiseUrl, parchmentGrainUrl, inkMistUrl, inkMountainsUrl];
+import { walkSceneArt } from "./components/walk/InkLandscape";
 import { artFor, artUrls } from "./data/artRegistry";
 import { StoryScroll } from "./components/story/StoryScroll";
 import { Chronicle } from "./components/story/Chronicle";
@@ -203,6 +210,9 @@ export default function App() {
       artFor("maps", `sect_${g.sectStyle ?? ""}`) ?? artFor("maps", "sect"),
       artFor("maps", "world"),
       ABODE_IMAGE,
+      // The textures the stylesheet paints panels and sheets with (in the dark theme the first sheet
+      // fetched its paper texture as it opened).
+      ...CSS_TEXTURES,
       // The story tile and scroll: the current chapter's picture and the faces in the current scene.
       ...(() => {
         const ch = MAIN_STORY_CHAPTERS[g.storyChapterIndex];
@@ -242,10 +252,14 @@ export default function App() {
       );
     // Started once (React's strict mode runs this effect twice in development).
     const work = (bootWork.current ??= Promise.all([
-      (document.fonts?.ready ?? Promise.resolve()).then(() => {
-        parts.fonts = [1, 1];
-        report();
-      }),
+      // Every font piece the game's lettering needs (src/game/fontWarmup.ts), then whatever else the
+      // first screen asked for.
+      warmFonts((d, t) => ((parts.fonts = [d, Math.max(1, t)]), report()))
+        .then(() => document.fonts?.ready)
+        .then(() => {
+          parts.fonts = [Math.max(1, parts.fonts[1]), Math.max(1, parts.fonts[1])];
+          report();
+        }),
       preloadNow(critical, (d, t) => ((parts.critical = [d, t]), report()), { pin: true }),
       preloadNow(small, (d, t) => ((parts.small = [d, t]), report()), { concurrency: 12 }),
     ]));
@@ -309,6 +323,13 @@ export default function App() {
         { pin: true }
       );
       preloadImages([...mine.map((c) => c.portraitUrl), ...g.companions.filter((c) => !c.recruited).slice(0, 6).map((c) => c.portraitUrl)]);
+      // The pictures other windows open with (measured: each was fetched only when its window first
+      // opened): the Spirit Walk's painted layers, the meridian figure, your poses in the Wardrobe.
+      preloadImages([
+        ...walkSceneArt(),
+        artFor("cultivation", "meridian_body"),
+        ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
+      ]);
       // The next regions' paintings and creatures, quietly, one at a time in idle moments.
       preloadImages(
         ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [

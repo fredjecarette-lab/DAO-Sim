@@ -15,6 +15,9 @@ const WALK_ART = {
   fore: artFor("walk", "fore"),
 };
 
+/** The scene's pictures, for warming up before the Walk tab first opens (App). */
+export const walkSceneArt = (): (string | undefined)[] => [walkPaper, ...Object.values(WALK_ART)];
+
 /**
  * Shan-shui ink-wash landscape for the Spirit Walk (Cultivate › Walk).
  *

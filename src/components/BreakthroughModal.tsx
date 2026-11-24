@@ -229,7 +229,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
       className="fixed inset-0 z-[75] flex flex-col text-[#f1eee6]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.22 }}
+      transition={{ duration: 0.16, ease: "easeOut" }}
       style={{
         paddingTop: "var(--safe-top)",
         paddingBottom: "var(--safe-bottom)",
@@ -249,7 +249,9 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
       </svg>
 
       {/* Lacquer header */}
-      <header className="relative z-10 mx-auto flex w-full max-w-md shrink-0 items-center gap-2.5 border-b border-gold/40 px-4 py-2">
+      {/* The dark backdrop covers the page first, then the content comes in (fading both at once
+          showed the two screens' text through each other: a flicker). */}
+      <header className="anim-after-backdrop relative z-10 mx-auto flex w-full max-w-md shrink-0 items-center gap-2.5 border-b border-gold/40 px-4 py-2">
         <Seal glyph="破" tone="vermilion" size={28} />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="font-heading text-[16px] font-bold text-[#f1eee6]">Realm Breakthrough</p>
@@ -267,7 +269,7 @@ export const BreakthroughModal: React.FC<BreakthroughModalProps> = ({
         )}
       </header>
 
-      <div className="smooth-scroll relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
+      <div className="anim-after-backdrop smooth-scroll relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col overflow-y-auto overscroll-contain px-4 pb-4 pt-3">
         {stage === "requirements" && (
           <div className="anim-unroll flex flex-1 flex-col gap-3">
             <div className="py-2 text-center">

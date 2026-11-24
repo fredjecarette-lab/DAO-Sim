@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
 import { EASE_INK } from "./Motion";
+import { useWindowReady } from "./useWindowReady";
 
 function useEscape(open: boolean, onClose: () => void) {
   const ref = useRef(onClose);
@@ -53,73 +54,101 @@ export const Sheet: React.FC<SheetProps> = ({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div
+        <SheetLayer
           key="sheet"
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 1, pointerEvents: "none" }}
+          onClose={onClose}
+          titleId={titleId}
+          title={title}
+          leading={leading}
+          subtitle={subtitle}
+          footer={footer}
+          className={className}
         >
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#0f1013]/55"
-            onClick={onClose}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className={cx(
-              "ui-sheet relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
-              className
-            )}
-            // Solid from the first frame and slides up from below (a fading sheet over the page
-            // reads as a flicker).
-            // A whole transform string (not x/y), so the slide runs on the compositor and stays
-            // smooth even while the phone is busy building the sheet (x/y are driven frame by
-            // frame from JavaScript and drop frames then: the sheet jumped in half-way up).
-            initial={{ transform: "translateY(100%)" }}
-            animate={{ transform: "translateY(0%)" }}
-            exit={{ transform: "translateY(100%)" }}
-            transition={{ duration: 0.26, ease: EASE_INK }}
-          >
-            <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
-            <div className="ui-sheet-head relative flex shrink-0 items-center gap-3 px-5 pb-3.5 pt-3">
-              {leading}
-              <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">
-                  {title}
-                </h2>
-                {subtitle && <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-3">{subtitle}</p>}
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close"
-                className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
-              >
-                <InkIcon name="close" size={20} />
-              </button>
-            </div>
-            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
-            {footer && (
-              <div
-                className="ui-sheet-foot shrink-0 px-5 pt-3"
-                style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}
-              >
-                {footer}
-              </div>
-            )}
-            {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
-          </motion.div>
-        </motion.div>
+          {children}
+        </SheetLayer>
       )}
     </AnimatePresence>,
     document.body
+  );
+};
+
+/** The open sheet (mounts with each opening, so it can wait for its pictures: useWindowReady). */
+const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
+  onClose,
+  titleId,
+  title,
+  leading,
+  subtitle,
+  children,
+  footer,
+  className,
+}) => {
+  const panelRef = useRef<HTMLDivElement>(null);
+  // The page dims at once (the tap is felt); the sheet slides up when its pictures and lettering are
+  // ready, so it never arrives with blanks that pop in.
+  const ready = useWindowReady(panelRef);
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 1, pointerEvents: "none" }}
+    >
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#0f1013]/55"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
+      />
+      <motion.div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={cx(
+          "ui-sheet relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
+          className
+        )}
+        // Solid from the first frame and slides up from below (a fading sheet over the page
+        // reads as a flicker).
+        // A whole transform string (not x/y), so the slide runs on the compositor and stays
+        // smooth even while the phone is busy building the sheet (x/y are driven frame by
+        // frame from JavaScript and drop frames then: the sheet jumped in half-way up).
+        initial={{ transform: "translateY(100%)" }}
+        animate={{ transform: ready ? "translateY(0%)" : "translateY(100%)" }}
+        exit={{ transform: "translateY(100%)" }}
+        transition={{ duration: 0.26, ease: EASE_INK }}
+      >
+        <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
+        <div className="ui-sheet-head relative flex shrink-0 items-center gap-3 px-5 pb-3.5 pt-3">
+          {leading}
+          <div className="min-w-0 flex-1">
+            <h2 id={titleId} className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">
+              {title}
+            </h2>
+            {subtitle && <p className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-ink-3">{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+          >
+            <InkIcon name="close" size={20} />
+          </button>
+        </div>
+        <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
+        {footer && (
+          <div className="ui-sheet-foot shrink-0 px-5 pt-3" style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}>
+            {footer}
+          </div>
+        )}
+        {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
+      </motion.div>
+    </motion.div>
   );
 };
 
@@ -154,17 +183,36 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
   useEscape(open, onClose);
   return createPortal(
     <AnimatePresence>
-    {open && (
+      {open && (
+        <PageLayer key="page" onClose={onClose} title={title} subtitle={subtitle} toolbar={toolbar} tutorialHost={tutorialHost} bodyRef={bodyRef}>
+          {children}
+        </PageLayer>
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};
+
+/** The open page (mounts with each opening, so it can wait for its pictures: useWindowReady). */
+const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, tutorialHost = false, bodyRef }) => {
+  const pageRef = useRef<HTMLDivElement>(null);
+  const ready = useWindowReady(pageRef);
+  return (
     <motion.div
-      key="page"
+      ref={pageRef}
       role="dialog"
       aria-modal="true"
       aria-label={typeof title === "string" ? title : undefined}
       data-tutorial-host={tutorialHost ? "" : undefined}
       className="fixed inset-0 z-40 flex flex-col"
-      // A full page: opaque from the first frame, rising a little into place.
-      initial={{ opacity: 1, transform: "translateY(28px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)" }}
+      // A full page: opaque from its first visible frame, rising a little into place. It waits (unseen)
+      // until its pictures and lettering are ready, so it never rises half-drawn.
+      initial={{ opacity: 0, transform: "translateY(28px)" }}
+      animate={
+        ready
+          ? { opacity: 1, transform: "translateY(0px)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0 } } }
+          : { opacity: 0, transform: "translateY(28px)" }
+      }
       exit={{ opacity: 0, transform: "translateY(16px)", pointerEvents: "none" }}
       transition={{ duration: 0.26, ease: EASE_INK }}
       style={{
@@ -212,8 +260,5 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
         </div>
       </div>
     </motion.div>
-    )}
-    </AnimatePresence>,
-    document.body
   );
 };

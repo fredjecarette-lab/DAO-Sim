@@ -32,6 +32,39 @@ async function shrinkLargeImages(dir: string): Promise<void> {
   }
 }
 
+/**
+ * `virtual:game-glyphs`: every character beyond plain ASCII that the game's source uses (seal glyphs,
+ * curly quotes, arrows, ♥…). The start-up screen loads the font pieces that draw them, so no window
+ * shows a glyph in a stand-in font first and swaps it a moment later (the brush and heading fonts come
+ * in ~200 pieces by Unicode range, each fetched only when first needed). Worked out at build time, so
+ * new content is covered without upkeep.
+ */
+function gameGlyphs() {
+  const id = 'virtual:game-glyphs';
+  const scan = (dir: string, out: Set<string>) => {
+    for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) {
+        if (e.name !== 'assets' && e.name !== 'art') scan(p, out);
+      } else if (/\.(tsx?|css|json)$/.test(e.name)) {
+        for (const ch of fs.readFileSync(p, 'utf8')) if (ch.codePointAt(0)! > 0x7e) out.add(ch);
+      }
+    }
+  };
+  return {
+    name: 'game-glyphs',
+    resolveId(source: string) {
+      return source === id ? '\0' + id : undefined;
+    },
+    load(resolved: string) {
+      if (resolved !== '\0' + id) return undefined;
+      const set = new Set<string>();
+      scan(path.resolve(import.meta.dirname, 'src'), set);
+      return `export default ${JSON.stringify([...set].sort().join(''))};`;
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     // The app's version (set by the APK build, .github/workflows/android.yml), shown in Settings so
@@ -42,6 +75,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      gameGlyphs(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

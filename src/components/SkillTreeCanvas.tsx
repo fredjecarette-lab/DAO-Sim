@@ -361,7 +361,7 @@ export const SkillTreeCanvas: React.FC<SkillTreeCanvasProps> = ({
     <div
       className={
         isFullscreen
-          ? "fixed inset-0 z-50 flex flex-col gap-2 bg-[#efe7d6] p-3"
+          ? "fixed inset-0 z-[56] flex flex-col gap-2 bg-[#efe7d6] p-3"
           : "space-y-2"
       }
       style={

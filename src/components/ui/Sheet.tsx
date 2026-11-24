@@ -5,6 +5,7 @@ import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
 import { EASE_INK } from "./Motion";
 import { useWindowReady } from "./useWindowReady";
+import { onCloseWindows } from "../../utils/windowNav";
 
 function useEscape(open: boolean, onClose: () => void) {
   const ref = useRef(onClose);
@@ -87,6 +88,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   // The page dims at once (the tap is felt); the sheet slides up when its pictures and lettering are
   // ready, so it never arrives with blanks that pop in.
   const ready = useWindowReady(panelRef);
+  // The top bar stays usable above it; tapping it closes the sheet (utils/windowNav.ts).
+  useEffect(() => onCloseWindows(onClose), [onClose]);
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
@@ -109,9 +112,10 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cx(
-          "ui-sheet relative flex max-h-[88dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
+          "ui-sheet relative flex w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
           className
         )}
+        style={{ maxHeight: "min(88dvh, calc(100dvh - var(--topbar-bottom, 0px) - 10px))" }}
         // Solid from the first frame and slides up from below (a fading sheet over the page
         // reads as a flicker).
         // A whole transform string (not x/y), so the slide runs on the compositor and stays
@@ -197,6 +201,8 @@ export const FullScreenPage: React.FC<FullScreenPageProps> = ({
 const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title, subtitle, toolbar, children, tutorialHost = false, bodyRef }) => {
   const pageRef = useRef<HTMLDivElement>(null);
   const ready = useWindowReady(pageRef);
+  // A page opens under the top bar, which stays usable; tapping it closes the page (utils/windowNav.ts).
+  useEffect(() => onCloseWindows(onClose), [onClose]);
   return (
     <motion.div
       ref={pageRef}
@@ -204,7 +210,7 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       aria-modal="true"
       aria-label={typeof title === "string" ? title : undefined}
       data-tutorial-host={tutorialHost ? "" : undefined}
-      className="fixed inset-0 z-40 flex flex-col"
+      className="fixed inset-x-0 bottom-0 z-40 flex flex-col"
       // A full page: opaque from its first visible frame, rising a little into place. It waits (unseen)
       // until its pictures and lettering are ready, so it never rises half-drawn.
       initial={{ opacity: 0, transform: "translateY(28px)" }}
@@ -216,36 +222,26 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       exit={{ opacity: 0, transform: "translateY(16px)", pointerEvents: "none" }}
       transition={{ duration: 0.26, ease: EASE_INK }}
       style={{
+        top: "var(--topbar-bottom, 0px)",
         backgroundColor: "var(--paper)",
         backgroundImage:
           "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
       }}
     >
-      <header
-        data-app-topbar=""
-        className="ui-lacquer shrink-0 border-b-2 border-gold"
-        style={{ paddingTop: "var(--safe-top)" }}
-      >
-        <div className="mx-auto flex min-h-[var(--topbar-h)] py-1.5 w-full max-w-3xl items-center gap-2 px-2">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Back"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-[#f1eee6] hover:bg-white/5"
-          >
-            <InkIcon name="back" size={22} />
-          </button>
+      {/* The page's own title strip, in paper under the lacquer top bar (like a sheet's header). */}
+      <header data-app-topbar="" className="ui-sheet-head relative shrink-0 bg-paper-2/80">
+        <div className="mx-auto flex w-full max-w-3xl items-center gap-2 py-1.5 pl-4 pr-2">
           <div className="min-w-0 flex-1 leading-tight">
-            <div className="line-clamp-2 font-heading text-[17px] font-bold leading-snug tracking-[0.02em]">{title}</div>
-            {subtitle && <div className="line-clamp-2 text-[11px] leading-snug text-gold-2">{subtitle}</div>}
+            <h2 className="line-clamp-2 font-heading text-[17px] font-extrabold leading-snug text-ink">{title}</h2>
+            {subtitle && <div className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{subtitle}</div>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
+            className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
           >
-            <InkIcon name="close" size={18} />
+            <InkIcon name="close" size={20} />
           </button>
         </div>
       </header>

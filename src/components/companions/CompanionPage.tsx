@@ -932,22 +932,23 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
               <StatTile label="Awe" value={c.awe} tone="gold" />
               {c.gender === "female" && <StatTile label="Jealousy" value={c.jealousy} />}
             </div>
-            <div className="flex gap-2 p-3.5">
-              <Button
-                variant="primary"
-                size="md"
-                className="flex-1"
-                data-tutorial={`companion-talk-${c.id}`}
-                onClick={() => p.onOpenChat(c.id)}
-                icon={<MessageSquare className="h-4 w-4" />}
-              >
-                {c.staysInDomain ? "Visit & Talk" : "Talk"}
-                {milestoneReady && (
-                  <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
-                )}
-              </Button>
+            {/* Free talk beside Pin and Crown; the story Talk (used most) is the large red button below. */}
+            <div className="flex gap-2 px-3.5 pt-3.5">
+              {p.onOpenFreeTalk && (
+                <Button
+                  variant="ghost"
+                  size="md"
+                  className="flex-1"
+                  onClick={() => p.onOpenFreeTalk?.(c.id)}
+                  title="Free talk, away from the story"
+                  icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
+                >
+                  Free talk
+                </Button>
+              )}
               {p.onToggleInnerCircle && c.recruited && (
                 <Button
+                  className={p.onOpenFreeTalk ? undefined : "flex-1"}
                   variant={pinned ? "jade" : "ghost"}
                   size="md"
                   disabled={!pinned && circleFull}
@@ -978,20 +979,22 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 </Button>
               )}
             </div>
+            <div className="p-3.5 pt-2">
+              <Button
+                variant="primary"
+                size="md"
+                block
+                data-tutorial={`companion-talk-${c.id}`}
+                onClick={() => p.onOpenChat(c.id)}
+                icon={<MessageSquare className="h-4 w-4" />}
+              >
+                {c.staysInDomain ? "Visit & Talk" : "Talk"}
+                {milestoneReady && (
+                  <span className="rounded-full bg-[#fffaf2] px-2 py-0.5 text-[10px] font-bold text-vermilion">Scene ready</span>
+                )}
+              </Button>
+            </div>
           </>
-        )}
-        {canTalk && p.onOpenFreeTalk && (
-          <div className="-mt-1.5 px-3.5 pb-3.5">
-            <Button
-              variant="ghost"
-              size="sm"
-              block
-              onClick={() => p.onOpenFreeTalk?.(c.id)}
-              icon={<Sparkles className="h-4 w-4 text-[#593b8b]" />}
-            >
-              Free talk, away from the story
-            </Button>
-          </div>
         )}
         {!canTalk && <div className="h-0.5" />}
       </Panel>

@@ -22,6 +22,7 @@ import { ZONES } from "../../data/martial/zones";
 import { regionIndexOf } from "../../data/regions";
 import { Button, FoldToggle, EmptyState, InkIcon, ItemIcon, Panel, ProgressBar, CycleBar, ScrollHeader, ArtSeal, Seal, Stagger, cx } from "../ui";
 import { MetaLine, fmtSec } from "./skillUi";
+import { GatherStage } from "./GatherStage";
 
 export type GatherTab = "locations" | "tools" | "overseer";
 
@@ -33,6 +34,8 @@ interface Props {
   onPlayLive: (skill: GatheringSkillId) => void;
   /** Open another skill (the Forge from Tools; another craft from a region's "Also in this region"). */
   onOpenSkill: (skill: IdleSkillId) => void;
+  /** Your portrait, standing in the gathering scene until the painted poses exist. */
+  heroPortrait?: string;
 }
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -90,7 +93,7 @@ const HANDS_ON_LABEL: Record<GatheringSkillId, string> = {
   hunting: "Set the snares yourself",
 };
 
-export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill }) => {
+export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions, onPlayLive, onOpenSkill, heroPortrait }) => {
   const def = SKILL_DEFS[skill];
   // Re-sync the smooth progress bar with the game when the app comes back to the foreground.
   const [syncKey, setSyncKey] = useState(0);
@@ -184,9 +187,17 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
     <div className="space-y-4">
       {activeNode && active ? (
         <Panel animate data-tutorial="life-active-node">
-          <PlaceBanner src={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")} className="mb-3 h-32" />
+          <GatherStage
+            className="mb-3"
+            game={game}
+            node={activeNode}
+            actionMs={activeMs}
+            elapsedMs={elapsedMs}
+            heroPortrait={heroPortrait}
+            backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")}
+          />
           <div className="flex items-center gap-3">
-            <ItemIcon kind="resource" itemKey={activeNode.primaryDrop.key} size={46} />
+            {/* The scene above shows what you gather; no icon repeating it here. */}
             <div className="min-w-0 flex-1">
               <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">{def.verb}</div>
               <div className="truncate text-[15px] font-bold leading-tight text-ink">{nodeItemName(activeNode)}</div>

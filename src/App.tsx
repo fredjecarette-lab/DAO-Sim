@@ -3605,6 +3605,7 @@ export default function App() {
     onDeliverCommission: handleAdvanceCompanionBondQuest,
     onManageGear: () => handleActionJump("character", "hero"),
     onGoHunt: () => handleActionJump("expeditions", "groves"),
+    heroPortrait: protagonistPortraitUrl,
   };
 
   // The running gathering action, for the top-bar shortcut (hidden on its own skill page).

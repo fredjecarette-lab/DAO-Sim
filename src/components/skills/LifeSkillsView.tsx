@@ -39,6 +39,8 @@ export interface LifeSkillsViewProps {
   onGoHunt?: () => void;
   /** Label of the back button on a skill screen (inside a Sect building it returns to the hall). */
   backLabel?: string;
+  /** Your portrait (the gathering scene). */
+  heroPortrait?: string;
 }
 
 export const SKILL_STATION: Partial<Record<IdleSkillId, JobStation>> = {
@@ -223,6 +225,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         actions={props.actions}
         onPlayLive={props.onPlayLive}
         onOpenSkill={(s) => onOpenSkill(s)}
+        heroPortrait={props.heroPortrait}
       />
     );
   else if (SKILL_DEFS[skill].group === "combat") content = <CombatSkillPage game={game} skill={skill} onGoHunt={props.onGoHunt} />;

@@ -377,7 +377,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           kills={m.kills[mon.id] ?? 0}
           crit={prof.crit}
           heroHp={{ value: shownHp, max: prof.maxHp, low: hpShare < m.eatAt }}
-          foeLevel={ms.level}
+          foeHp={ms.hp}
           backdrop={artFor("zones", zone.id)}
           companion={
             comp

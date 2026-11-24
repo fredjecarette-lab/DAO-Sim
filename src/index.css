@@ -1730,3 +1730,12 @@ img[data-dao-img="in"] {
 @media (prefers-reduced-motion: reduce) {
   .story-tile-ready::after, .story-page-turn, .chapter-card { animation: none; }
 }
+
+/* Inside an open window, a list scrolled to its end doesn't hand the swipe on to the page behind
+   (utils/pageScrollLock.ts cancels the rest). Vertical only, so a swipe on a sideways strip still
+   scrolls the window. */
+[aria-modal="true"] .overflow-y-auto,
+[aria-modal="true"] .overflow-auto,
+[aria-modal="true"] .overflow-y-scroll {
+  overscroll-behavior-y: contain;
+}

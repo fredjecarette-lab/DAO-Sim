@@ -14,6 +14,7 @@ import { DISHES, TEMPERING_SESSIONS, dishDurationSec, temperingDurationSec } fro
 import { planCraft, skillLevel } from "../../game/skillsEngine";
 import type { LifeSkillActions } from "../../hooks/useLifeSkillActions";
 import { JobProgressCard } from "../JobProgressCard";
+import { CraftStage, SCENE_STATIONS } from "./CraftStage";
 import { AlchemyPanel } from "../sect/AlchemyPanel";
 import { ForgePanel, ScrollsPanel } from "../CraftingAndGatheringView";
 import { NeedChip, LockNote } from "../sect/SectParts";
@@ -32,6 +33,8 @@ export interface ProductionStationProps {
   onManageGear: () => void;
   /** Opens the building's Upgrades tab (Sect screens only). */
   onOpenUpgrades?: () => void;
+  /** Your portrait, at work in the crafting scene. */
+  heroPortrait?: string;
 }
 
 const IDLE_HINT: Partial<Record<JobStation, string>> = {
@@ -64,6 +67,7 @@ export const ProductionStation: React.FC<ProductionStationProps> = (props) => {
         idleHint={IDLE_HINT[station] ?? ""}
         onFocus={onFocusJob}
         onCancel={actions.cancelJob}
+        scene={jobs[0] && SCENE_STATIONS.includes(station) ? <CraftStage game={game} job={jobs[0]} heroPortrait={props.heroPortrait} /> : undefined}
       />
       <Panel padding="sm">
         <BatchPicker value={count} max={max} onChange={setBatch} />

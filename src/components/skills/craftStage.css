@@ -1,0 +1,61 @@
+/* The crafting scene (CraftStage.tsx): flames, steam, the brew's glow, qi motes, the light column of a
+   finished pill, the warm light of a fire. Transform and opacity only. */
+
+.cs-warm { background: radial-gradient(60% 70% at 78% 85%, rgba(255, 150, 60, 0.16), transparent 70%); animation: csWarm 2.4s ease-in-out infinite; }
+@keyframes csWarm { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+
+.cs-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: csFlame 0.9s ease-in-out infinite; }
+.cs-flame-b { animation-duration: 1.15s; animation-delay: -0.3s; }
+.cs-flame-c { animation-duration: 0.7s; animation-delay: -0.5s; }
+@keyframes csFlame {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.9, 1.15) skewX(-4deg); }
+  60% { transform: scale(1.08, 0.92) skewX(3deg); }
+}
+.cs-flicker { animation: csFlicker 1.3s ease-in-out infinite; }
+@keyframes csFlicker { 0%, 100% { opacity: 0.85; } 40% { opacity: 1; } 70% { opacity: 0.7; } }
+.cs-brew { animation: csFlicker 2.2s ease-in-out infinite; }
+.cs-breathe { animation: csFlicker 2.8s ease-in-out infinite; }
+
+/* Steam: three soft puffs rising and widening in turn. */
+.cs-steam i {
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  opacity: 0;
+  animation: csSteam 2.6s ease-out infinite;
+}
+.cs-steam i:nth-child(2) { animation-delay: -0.9s; left: -2px; }
+.cs-steam i:nth-child(3) { animation-delay: -1.7s; left: -16px; }
+@keyframes csSteam {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.5); }
+  25% { opacity: 0.8; }
+  100% { opacity: 0; transform: translate3d(6px, -46px, 0) scale(2.2); }
+}
+
+/* Ingredients tossed in the wok; qi streaming into the cauldron; a pill's column of light. */
+.cs-bit { position: absolute; width: 6px; height: 4px; border-radius: 40%; pointer-events: none; box-shadow: inset 0 0 0 0.5px rgba(20, 18, 24, 0.5); }
+.cs-qi { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #eafff2; box-shadow: 0 0 0 1px rgba(80, 200, 150, 0.6), 0 0 8px 2px rgba(90, 220, 160, 0.75); pointer-events: none; }
+.cs-column {
+  position: absolute;
+  width: 34px;
+  height: 120px;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 236, 170, 0.9), rgba(255, 236, 170, 0));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-flame, .cs-flicker, .cs-brew, .cs-breathe, .cs-warm, .cs-steam i { animation: none; }
+  .cs-steam i { opacity: 0; }
+}
+
+/* The hall's painting, far behind: softer and paler than a region painting. */
+.cs-sky { filter: saturate(0.45) contrast(0.8) brightness(1.06) blur(1.4px); }
+.cs-wash { opacity: 0.48; }

@@ -44,6 +44,8 @@ interface JobProgressCardProps {
   capacity?: number;
   /** Cancel a job (unfinished units are refunded). */
   onCancel?: (jobId: string) => void;
+  /** The work being done, drawn (CraftStage), shown at the top of a running job. */
+  scene?: React.ReactNode;
 }
 
 /**
@@ -58,6 +60,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
   queued = [],
   capacity = 1,
   onCancel,
+  scene,
 }) => {
   const now = useNow();
   const bonusPct = Math.round(ACTION_TUNING.activeBonus * 100);
@@ -83,6 +86,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
 
   return (
     <Panel padding="sm" data-tutorial={`job-${station}`}>
+      {scene && <div className="mb-2.5">{scene}</div>}
       <div className="flex items-center gap-3">
         <Seal glyph={STATION_GLYPH[station]} tone="gold" size={30} />
         <div className="min-w-0 flex-1">

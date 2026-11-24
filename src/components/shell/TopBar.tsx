@@ -1,7 +1,11 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { closeWindows } from "../../utils/windowNav";
+import type { IdleSkillId } from "../../types/game";
+import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import type { LevelUpAnnouncement } from "../skills/LevelUpToast";
+import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
-import { InkIcon, ItemIcon } from "../ui";
+import { InkIcon, ItemIcon, cx } from "../ui";
 
 /** The idle gathering action that is running, shown as a small button in the top bar. */
 export interface ActiveGatherInfo {
@@ -80,7 +84,44 @@ interface TopBarProps {
   onOpenMenu: () => void;
   /** The running idle gathering action, if any (hidden while its own page is open). */
   activeGather?: ActiveGatherInfo | null;
+  /** A skill just levelled up: the bar announces it for a moment (tap opens the skill). */
+  levelUp?: LevelUpAnnouncement | null;
+  onOpenLevelUp?: (skill: IdleSkillId) => void;
 }
+
+/**
+ * The bar turns into the news for a moment: the skill's seal, "Mining reached Lv.12" in gold, a sheen
+ * sweeping across and a few glints on the words; the usual row fades back when it ends.
+ */
+const LevelUpBanner: React.FC<{ news: LevelUpAnnouncement; onOpen?: (skill: IdleSkillId) => void }> = ({ news, onOpen }) => (
+  <button
+    key={news.key}
+    type="button"
+    onClick={() => {
+      closeWindows();
+      onOpen?.(news.skill);
+    }}
+    className="topbar-news pressable absolute inset-0 flex items-center gap-2.5 overflow-hidden pl-3 pr-3 text-left"
+    role="status"
+    aria-label={`${SKILL_DEFS[news.skill].name} reached Lv.${news.level}: open the skill`}
+  >
+    <span className="topbar-news-seal shrink-0">
+      <SkillSeal skill={news.skill} size={32} stamp />
+    </span>
+    <span className="min-w-0 flex-1 leading-tight">
+      <span className="topbar-news-title block truncate font-heading text-[15px] font-bold tracking-[0.02em]">
+        {SKILL_DEFS[news.skill].name} reached Lv.{news.level}
+      </span>
+      <span className="block truncate text-[11px] text-[#c9c3b4]">{news.reward ?? "Your craft deepens."}</span>
+    </span>
+    <span className="topbar-news-glints pointer-events-none absolute inset-y-0 left-12 w-[60%]" aria-hidden="true">
+      <i style={{ left: "18%", top: "26%", animationDelay: "420ms" }} />
+      <i style={{ left: "52%", top: "18%", animationDelay: "760ms" }} />
+      <i style={{ left: "78%", top: "38%", animationDelay: "1080ms" }} />
+    </span>
+    <span className="topbar-news-sheen pointer-events-none absolute inset-y-0 w-1/3" aria-hidden="true" />
+  </button>
+);
 
 /** Sticky lacquer top bar: identity, spirit stones, Journal + menu, Qi bar underneath. */
 export const TopBar: React.FC<TopBarProps> = ({
@@ -97,6 +138,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onOpenJournal,
   onOpenMenu,
   activeGather,
+  levelUp,
+  onOpenLevelUp,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
   // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
@@ -125,7 +168,9 @@ export const TopBar: React.FC<TopBarProps> = ({
       className="ui-lacquer sticky top-0 z-[52] border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
       style={{ paddingTop: "var(--safe-top)" }}
     >
-      <div className="mx-auto flex h-[var(--topbar-h)] w-full max-w-3xl items-center gap-2 pl-3 pr-2">
+      <div className="relative mx-auto h-[var(--topbar-h)] w-full max-w-3xl">
+      {levelUp && <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} />}
+      <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", levelUp && "topbar-row-away")}>
         <button
           type="button"
           onClick={go(onOpenCharacter)}
@@ -190,6 +235,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <InkIcon name="menu" size={21} />
         </button>
+      </div>
       </div>
       <div
         data-reward-target="qi"

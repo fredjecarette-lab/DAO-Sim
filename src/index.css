@@ -1739,3 +1739,64 @@ img[data-dao-img="in"] {
 [aria-modal="true"] .overflow-y-scroll {
   overscroll-behavior-y: contain;
 }
+
+/* The top bar announcing a level-up (TopBar › LevelUpBanner): the usual row steps aside, the news rises in,
+   a sheen sweeps across it once, a few glints twinkle on the words, and it all settles back. */
+.topbar-row { transition: opacity 280ms ease, transform 380ms cubic-bezier(0.16, 1, 0.3, 1); }
+.topbar-row-away { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.topbar-news {
+  z-index: 1;
+  animation: topbarNews 3600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes topbarNews {
+  0% { opacity: 0; transform: translateY(12px); }
+  9% { opacity: 1; transform: none; }
+  90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+.topbar-news-seal { animation: topbarSeal 720ms cubic-bezier(0.3, 1.6, 0.5, 1) 160ms both; }
+@keyframes topbarSeal {
+  from { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.topbar-news-title {
+  color: #f1d796;
+  background: linear-gradient(100deg, #e8c46e 0%, #fff4d0 45%, #e8c46e 60%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: topbarGild 1600ms ease-in-out 300ms both;
+}
+@keyframes topbarGild {
+  from { background-position: 120% 0; }
+  to { background-position: -40% 0; }
+}
+.topbar-news-sheen {
+  left: -40%;
+  background: linear-gradient(100deg, rgba(255, 240, 200, 0) 0%, rgba(255, 240, 200, 0.22) 50%, rgba(255, 240, 200, 0) 100%);
+  transform: skewX(-18deg);
+  animation: topbarSheen 1300ms cubic-bezier(0.45, 0, 0.3, 1) 260ms both;
+}
+@keyframes topbarSheen {
+  from { transform: translateX(0) skewX(-18deg); }
+  to { transform: translateX(460%) skewX(-18deg); }
+}
+.topbar-news-glints i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  opacity: 0;
+  background: conic-gradient(from 0deg, transparent 0 20%, #fff6dc 25%, transparent 30% 45%, #fff6dc 50%, transparent 55% 70%, #fff6dc 75%, transparent 80% 95%, #fff6dc 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent 100%);
+  animation: topbarGlint 900ms ease-out both;
+}
+@keyframes topbarGlint {
+  0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  40% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0.3) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i { animation-duration: 1ms; }
+  .topbar-news { animation: none; }
+}

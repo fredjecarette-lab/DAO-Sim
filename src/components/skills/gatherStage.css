@@ -118,3 +118,29 @@
 @media (prefers-reduced-motion: reduce) {
   .gs-float, .gs-wave, .gs-fish, .gs-twinkle, .gs-breathe { animation: none; }
 }
+
+/* The arc of a swing: a crescent smear in the air. */
+.gs-trail {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  pointer-events: none;
+  filter: blur(0.4px);
+  -webkit-mask-image: conic-gradient(from 0deg, transparent 0deg, #000 70deg, #000 110deg, transparent 180deg);
+  mask-image: conic-gradient(from 0deg, transparent 0deg, #000 70deg, #000 110deg, transparent 180deg);
+}
+
+/* The pile of gathered items beside you: each piece settles in with a small drop. */
+.gs-heap-piece {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.45));
+  animation: gsHeapIn 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes gsHeapIn {
+  from { opacity: 0; translate: 0 -12px; scale: 0.6; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}

@@ -380,6 +380,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           heroHp={{ value: shownHp, max: prof.maxHp, low: hpShare < m.eatAt }}
           foeHp={ms.hp}
           backdrop={artFor("zones", zone.id)}
+          region={zone.id}
           companion={
             comp
               ? {

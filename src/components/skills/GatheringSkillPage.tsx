@@ -195,6 +195,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             elapsedMs={elapsedMs}
             heroPortrait={heroPortrait}
             backdrop={artFor("zones", ZONES[regionIndexOf(activeNode)]?.id ?? "")}
+            region={ZONES[regionIndexOf(activeNode)]?.id}
           />
           <div className="flex items-center gap-3">
             {/* The scene above shows what you gather; no icon repeating it here. */}

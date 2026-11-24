@@ -15,6 +15,7 @@ import { artFor } from "../../data/artRegistry";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
 import { StrikeFx } from "./StrikeFx";
+import { SceneWeather } from "./SceneWeather";
 import "./huntStage.css";
 
 export const KIND_GLYPH: Record<MonsterDef["kind"], string> = {
@@ -96,6 +97,8 @@ export interface HuntStageProps {
   heroHp?: { value: number; max: number; low?: boolean };
   /** The creature's full health (its number shows by its bar, as yours does). */
   foeHp?: number;
+  /** The region (its weather drifts through the scene). */
+  region?: string;
   /** The region painting (16:9) behind the scene; ink mountains when missing. */
   backdrop?: string;
   /** The companion hunting with you, if any (acts on its first perk). */
@@ -617,6 +620,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   companion,
   heroHp,
   foeHp,
+  region,
 }) => {
   const style: CombatStyle = combatStyle ?? "blade";
   const reduced = useReducedMotion();
@@ -886,6 +890,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         </div>
         <div className="hs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
+        <SceneWeather region={region} />
         <div className="hs-groundline absolute inset-x-0" />
         <div ref={tufts} className="hs-tufts absolute bottom-0 left-0" style={{ backgroundImage: TUFTS }} />
 

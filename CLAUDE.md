@@ -44,7 +44,10 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.
 - Use `{name}`, `{surname}`, `{fullName}` for the player, never a hard-coded name in companion text.
 - The player is Mo Xuanye; story canon is in `docs/STORY_BIBLE.md`.
-- In-world wording in the UI: no game lingo like "Your turn", "Scene complete", "Req Trust 40".
+- In-world wording in the UI: no menu-speak like "Your turn", "Scene complete", "Req Trust 40", "Quest Ch. II"
+  (text-lint's game-lingo check flags them). But quick checks stay compact: requirements, locks, perks and progress
+  read at a glance ("First kiss · 5♥ · Trust 38 · Tale II", "Needs Forge Lv.3", "Lv.", "XP", "+15%"); keep prose for
+  story and flavour. A companion's personal quest is "her/his tale" ("Tale II").
 - Women companions have Affection, men Brotherhood; check `companion.gender` in shared UI text.
 
 ## Where things are

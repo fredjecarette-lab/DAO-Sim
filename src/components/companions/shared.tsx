@@ -53,7 +53,7 @@ export function getMilestoneGaps(
   if (c.affection < m.reqAffection) gaps.push(`${affLabel} ${c.affection}/${m.reqAffection}`);
   if (c.trust < m.reqTrust) gaps.push(`Trust ${c.trust}/${m.reqTrust}`);
   if (m.reqQuestStage !== undefined && (game.companionQuests?.[c.id] ?? 0) < m.reqQuestStage) {
-    gaps.push(`Chapter ${["", "I", "II", "III", "IV", "V"][m.reqQuestStage] ?? m.reqQuestStage} of ${c.gender === "male" ? "his" : "her"} tale`);
+    gaps.push(`Tale ${["", "I", "II", "III", "IV", "V"][m.reqQuestStage] ?? m.reqQuestStage}`);
   }
   if (m.reqTalk && !heardTalk(game, c.id, m.reqTalk)) gaps.push("After your next talk");
   if (m.reqAwe !== undefined && c.awe < m.reqAwe) gaps.push(`Awe ${c.awe}/${m.reqAwe}`);

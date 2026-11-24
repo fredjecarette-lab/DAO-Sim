@@ -31,7 +31,8 @@ const MINIGAMES = [
   "fish", "hunt", "breath", "comprehend", "tribFire", "tribWind",
 ];
 const WEAPON_TYPES = ["sword", "saber", "halberd", "glaive", "fan", "brush", "flyingsword"];
-const SECT_STYLES = ["sect"]; // sect_<style> variants are optional extras
+// The sect map ("sect"), plus one painting per sect style (sect_<style>, see SectStyleId), looked up first.
+const SECT_STYLES = ["sect", "sect_inkwash", "sect_azure", "sect_crimson", "sect_imperial"];
 
 /** The Sovereign's Wardrobe (docs/gemini-content/WARDROBE_BRIEF.md): hero_<outfit>_<stance>. */
 export const WARDROBE_OUTFITS = [

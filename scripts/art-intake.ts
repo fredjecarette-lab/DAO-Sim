@@ -134,7 +134,10 @@ for (const it of placeable) {
   const dir = path.join(ART_DIR, it.cat!);
   const out = path.join(dir, `${it.id}.${/\.svg$/i.test(it.src) ? "svg" : "webp"}`);
   it.out = out;
-  const siblings = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.replace(/\.[^.]+$/, "") === it.id) : [];
+  // Only files: a folder with the same name holds a slot's own sub-pictures (minigames/garden/).
+  const siblings = fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.replace(/\.[^.]+$/, "") === it.id && fs.statSync(path.join(dir, f)).isFile())
+    : [];
   if (siblings.length) replaced++;
   else added++;
   if (DRY) continue;

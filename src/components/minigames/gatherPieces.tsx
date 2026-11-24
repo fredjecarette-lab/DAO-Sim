@@ -2,7 +2,8 @@
 // The painting is the scene: these pieces sit on it, translucent and framed. Every animation is
 // transform/opacity only and stops under prefers-reduced-motion.
 
-import React from "react";
+import React, { useState } from "react";
+import { artFor } from "../../data/artRegistry";
 
 export const INK = "#111115";
 export const INK_SOFT = "#2a2620";
@@ -69,6 +70,19 @@ const CSS = `
 .gp-arc { animation: gpArc 320ms ${EASE} both; transform-origin: 100% 100%; }
 @keyframes gpArc { 0% { opacity: 1; transform: rotate(-38deg); } 100% { opacity: 0; transform: rotate(22deg); } }
 .gp-gallop { animation: gpGallop 300ms ease-in-out infinite; }
+/* The beast dash (trapping): a painted beast bounding across, body pitching, shadow stretching, dust behind. */
+.gp-bound { animation: gpBound 360ms cubic-bezier(.45,0,.55,1) infinite; transform-origin: 50% 85%; }
+@keyframes gpBound {
+  0%, 100% { transform: translateY(0) rotate(2deg) scale(1.02, .97); }
+  35% { transform: translateY(-9px) rotate(-6deg) scale(.98, 1.03); }
+  65% { transform: translateY(-4px) rotate(-1deg) scale(1, 1); }
+}
+.gp-bound-shadow { animation: gpBoundShadow 360ms cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes gpBoundShadow { 0%, 100% { transform: scale(1, 1); opacity: .5; } 35% { transform: scale(.7, .8); opacity: .25; } }
+.gp-dust { animation: gpDust 520ms ease-out infinite; }
+@keyframes gpDust { 0% { opacity: .55; transform: translate(0, 0) scale(.5); } 100% { opacity: 0; transform: translate(-26px, -6px) scale(1.4); } }
+.gp-streak { animation: gpStreak 360ms linear infinite; }
+@keyframes gpStreak { 0% { opacity: 0; transform: translateX(10px) scaleX(.6); } 40% { opacity: .5; } 100% { opacity: 0; transform: translateX(-22px) scaleX(1.2); } }
 @keyframes gpGallop { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(-2deg); } }
 .gp-leg-f { animation: gpLegF 300ms ease-in-out infinite; transform-box: view-box; }
 .gp-leg-h { animation: gpLegH 300ms ease-in-out infinite; transform-box: view-box; }
@@ -80,6 +94,7 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) {
   .gp-ring, .gp-speck, .gp-chip, .gp-arc, .gp-splash, .gp-glint { animation: none; opacity: 0; }
   .gp-shake, .gp-pop, .gp-fade-in, .gp-countdown, .gp-pulse, .gp-bob, .gp-ripple, .gp-gallop,
+  .gp-bound, .gp-bound-shadow, .gp-dust, .gp-streak,
   .gp-leg-f, .gp-leg-h, .gp-rise, .gp-flash { animation: none; }
   .gp-flash { opacity: .7; }
   .gp-ripple { opacity: .35; }
@@ -362,6 +377,56 @@ export const PawPrint: React.FC<{ tint?: string }> = ({ tint }) => (
 );
 
 /** A running spirit wolf in ink, rimmed in gold; legs gallop unless motion is reduced. */
+/** Painted beasts (creature cut-outs, painted facing left) that can dash through the trapping scene. */
+const DASH_BEASTS = [
+  "bamboo_hollows_ironclaw_fox",
+  "misty_thickets_antler_king",
+  "cloud_sea_hound_lord",
+  "frostveil_steppe_white_calamity",
+  "misty_thickets_shrine_lion",
+];
+
+/**
+ * A painted beast bounding to the right (flipped, since the cut-outs face left): a gallop rhythm (rise,
+ * pitch, land), a ground shadow that stretches with each bound, wind streaks and dust behind. Picks one of
+ * the beasts at random for each hunt; without the pictures it falls back to the ink drawing.
+ */
+export const BeastDash: React.FC<{ running: boolean }> = ({ running }) => {
+  const [src] = useState(() => {
+    const have = DASH_BEASTS.map((id) => artFor("creatures", id)).filter((u): u is string => Boolean(u));
+    return have.length ? have[Math.floor(Math.random() * have.length)] : null;
+  });
+  if (!src) return <RunningBeast />;
+  return (
+    <span className="relative block h-full w-full">
+      {/* ground shadow */}
+      <span
+        className={`absolute bottom-[2%] left-[18%] h-[10%] w-[64%] rounded-[50%] bg-black/50 blur-[1px] ${running ? "gp-bound-shadow" : ""}`}
+      />
+      {running && (
+        <>
+          {/* wind streaks and dust behind (to the left) */}
+          <span className="gp-streak absolute left-[2%] top-[38%] h-[2px] w-[34%] rounded-full bg-[#ece6d6]/45" style={{ animationDelay: "-120ms" }} />
+          <span className="gp-streak absolute left-[8%] top-[56%] h-[1.5px] w-[26%] rounded-full bg-[#ece6d6]/35" style={{ animationDelay: "-240ms" }} />
+          <span className="gp-dust absolute bottom-[4%] left-[22%] h-3 w-3 rounded-full bg-[#cfc3a8]/45" />
+          <span className="gp-dust absolute bottom-[2%] left-[30%] h-2 w-2 rounded-full bg-[#cfc3a8]/40" style={{ animationDelay: "-260ms" }} />
+        </>
+      )}
+      <span className={`absolute inset-x-[6%] bottom-[6%] top-0 ${running ? "gp-bound" : ""}`}>
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          decoding="async"
+          className="h-full w-full object-contain object-bottom"
+          style={{ transform: "scaleX(-1)", filter: "drop-shadow(0 2px 3px rgba(0,0,0,.45))" }}
+        />
+      </span>
+    </span>
+  );
+};
+
+/** The ink drawing (fallback when no beast picture exists). */
 export const RunningBeast: React.FC = () => (
   <svg viewBox="0 0 80 44" className="h-full w-full overflow-visible">
     <g stroke={PAPER} strokeOpacity=".28" strokeWidth=".8" strokeLinecap="round">

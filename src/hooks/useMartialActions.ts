@@ -4,7 +4,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { EquipPos, GameState } from "../types/game";
 import type { CombatStyle } from "../types/martial";
-import { getMartial, isGuardianUnlocked, setCombatStyle, setEatAt, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
+import { getMartial, isGuardianUnlocked, setCombatStyle, setEatAt, setHuntCompanion, startHunt, stopHunt, zoneIndexOf } from "../game/martialEngine";
 import { setProvisionDish } from "../game/skillsEngine";
 import { sound } from "../utils/sound";
 
@@ -16,6 +16,8 @@ export interface MartialActions {
   toggleAutoEat: () => void;
   setProvision: (dishId: string | null) => void;
   challengeGuardian: (zoneId: string) => void;
+  /** The one companion hunting beside you (null: hunt alone). */
+  setCompanion: (companionId: string | null) => void;
 }
 
 /** Gear worn by companions can't be part of your loadout. */
@@ -56,6 +58,7 @@ export function useMartialActions(
     setEatAt: (eatAt) => setGame((prev) => setEatAt(prev, eatAt)),
     toggleAutoEat: () => setGame((prev) => setEatAt(prev, getMartial(prev).eatAt, !getMartial(prev).autoEat)),
     setProvision: (dishId) => setGame((prev) => setProvisionDish(prev, dishId)),
+    setCompanion: (companionId) => setGame((prev) => setHuntCompanion(prev, companionId)),
     challengeGuardian: (zoneId) => {
       let ok = false;
       setGame((prev) => {

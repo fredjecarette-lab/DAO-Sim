@@ -13,6 +13,8 @@ import { RESOURCES, SECRET_GROVES, createGearInstance, rollGearRarity } from "..
 import { SET_BONUS, gearDropRecipe } from "../data/martial/gearLines";
 import { addSkillXp } from "./skillsEngine";
 import { collectLifeBonuses } from "../data/skills/bonuses";
+import { huntPerks } from "../data/martial/huntCompanions";
+import type { Companion } from "../types/game";
 
 // ----------------------------------------------------------------------------- state
 
@@ -38,6 +40,25 @@ export function getMartial(state: GameState): MartialState {
 
 function withMartial(state: GameState, patch: Partial<MartialState>): GameState {
   return { ...state, martial: { ...getMartial(state), ...patch } };
+}
+
+// ----------------------------------------------------------------------------- the hunting companion
+
+/** Companions who could hunt with you now: in your sect, not on a mission or an expedition. */
+export function huntCompanionChoices(state: GameState): Companion[] {
+  const away = new Set([...(state.activeMissions ?? []).flatMap((m) => m.companionIds), ...(state.expeditions?.active?.squad ?? [])]);
+  return state.companions.filter((c) => c.recruited && !c.staysInDomain && !away.has(c.id));
+}
+
+/** The companion hunting beside you, if still free to (away on a mission: hunts alone meanwhile). */
+export function huntCompanion(state: GameState, override?: string | null): Companion | null {
+  const id = override === undefined ? getMartial(state).companionId : override;
+  if (!id) return null;
+  return huntCompanionChoices(state).find((c) => c.id === id) ?? null;
+}
+
+export function setHuntCompanion(state: GameState, companionId: string | null): GameState {
+  return withMartial(state, { companionId: companionId ?? undefined });
 }
 
 const logLine = (state: GameState, msg: string) => [`Day ${state.day}: ${msg}`, ...state.log].slice(0, 30);
@@ -174,6 +195,20 @@ export interface HuntProfile {
   power: number;
   /** 6-piece set bonus: extra damage / spoils against one zone's creatures (zone index). */
   zoneBonus: Record<number, { dmg: number; spoils: number }>;
+  /** The hunting companion's effects (huntCompanions.ts); all 0 when you hunt alone. */
+  companionId: string | null;
+  /** Less damage taken (0–1). */
+  guard: number;
+  /** The foe swings this much more slowly (0.15 = 15% longer between its swings). */
+  foeSlow: number;
+  /** Health healed after each kill, as a share of max health. */
+  mendPerKill: number;
+  /** Extra hunting XP (0.1 = +10%). */
+  xpBonus: number;
+  /** Chance that an eaten dish isn't used up. */
+  foodSave: number;
+  /** Extra damage against one kind of creature. */
+  bane: { kind: MonsterDef["kind"]; pct: number } | null;
 }
 
 const skillLv = (state: GameState, id: string) => levelForXp((state.skillXp as Record<string, number>)?.[id] ?? 0);
@@ -183,7 +218,8 @@ export function combatLevel(state: GameState): number {
   return Math.max(1, Math.floor((styles[0] * 2 + skillLv(state, "ironbody") + styles[1]) / 4));
 }
 
-export function huntProfile(state: GameState, rates = calculateEconomyRates(state)): HuntProfile {
+/** Your hunting stats. `companionOverride`: undefined = the chosen companion, null = alone, an id = that one. */
+export function huntProfile(state: GameState, rates = calculateEconomyRates(state), companionOverride?: string | null): HuntProfile {
   const m = getMartial(state);
   const style = m.style;
   const trait = T.styles[style];
@@ -211,7 +247,23 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
   const power = rates.playerPower;
   // Timed dishes, pills and talismans that sharpen you for the hunt.
   const life = collectLifeBonuses(state);
-  const atk = (power * T.attackPerPower + gearAtk) * (1 + (styleLevel - 1) * T.attackPerStyleLevel) * trait.dmg * (1 + attackPct + life.huntAttack);
+  // The companion beside you (one at most): add up their two effects.
+  const comp = huntCompanion(state, companionOverride);
+  const cp = { strike: 0, crit: 0, guard: 0, weaken: 0, mend: 0, leech: 0, haste: 0, spoils: 0, insight: 0, provision: 0, style: 0 };
+  let bane: HuntProfile["bane"] = null;
+  if (comp) {
+    for (const d of huntPerks(comp)) {
+      if (d.kind === "bane") bane = { kind: d.target ?? "beast", pct: d.value };
+      else if (d.kind === "style") cp.style += d.style === style ? d.value : 0;
+      else cp[d.kind] += d.value;
+    }
+  }
+  const atk =
+    (power * T.attackPerPower + gearAtk) *
+    (1 + (styleLevel - 1) * T.attackPerStyleLevel) *
+    trait.dmg *
+    (1 + attackPct + life.huntAttack) *
+    (1 + cp.strike + cp.style);
   const def = (power * T.defensePerPower + gear.defense) * (1 + (ironLevel - 1) * T.defensePerIronLevel) * (1 + defensePct + life.huntDefense);
   const maxHp = Math.round((rates.playerMaxHp + gear.hp) * (1 + (ironLevel - 1) * T.hpPerIronLevel) * (1 + hpPct + life.huntHp));
   return {
@@ -221,13 +273,20 @@ export function huntProfile(state: GameState, rates = calculateEconomyRates(stat
     atk,
     def,
     maxHp,
-    attackMs: trait.attackMs,
-    crit: Math.min(0.75, trait.crit + (gear.critChanceBonus ?? 0)),
+    attackMs: trait.attackMs / (1 + cp.haste),
+    crit: Math.min(0.75, trait.crit + (gear.critChanceBonus ?? 0) + cp.crit),
     critMult: T.critMult,
-    lifesteal: Math.min(0.5, (gear.lifestealPct ?? 0) / 100),
-      spoilsPct: (gear.spoilsPct ?? 0) + life.huntSpoils * 100,
+    lifesteal: Math.min(0.5, (gear.lifestealPct ?? 0) / 100 + cp.leech),
+    spoilsPct: (gear.spoilsPct ?? 0) + life.huntSpoils * 100 + cp.spoils * 100,
     power,
     zoneBonus,
+    companionId: comp?.id ?? null,
+    guard: Math.min(0.6, cp.guard),
+    foeSlow: cp.weaken,
+    mendPerKill: cp.mend,
+    xpBonus: cp.insight,
+    foodSave: Math.min(0.6, cp.provision),
+    bane,
   };
 }
 
@@ -250,12 +309,13 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
   const zi = findMonster(monster.id)?.zi ?? -1;
   const mult =
     (matchup === "weak" ? T.weakMult : matchup === "resist" ? T.resistMult : 1) *
-    (1 + masteryDamage(kills) + (p.zoneBonus[zi]?.dmg ?? 0));
+    (1 + masteryDamage(kills) + (p.zoneBonus[zi]?.dmg ?? 0)) *
+    (p.bane && p.bane.kind === monster.kind ? 1 + p.bane.pct : 1);
   const hit = Math.max(1, dmg(p.atk, ms.def) * mult * (1 + p.crit * (p.critMult - 1)));
   const hits = Math.max(1, Math.ceil(ms.hp / hit));
   const fightMs = hits * p.attackMs;
-  const swings = Math.floor(fightMs / ms.attackMs);
-  const taken = swings * dmg(ms.atk, p.def);
+  const swings = Math.floor(fightMs / (ms.attackMs * (1 + (p.foeSlow ?? 0))));
+  const taken = swings * dmg(ms.atk, p.def) * (1 - (p.guard ?? 0));
   const dmgPerFight = Math.max(0, taken - p.lifesteal * ms.hp);
   const cycle = fightMs + T.respawnMs;
   const share = dmgPerFight / Math.max(1, p.maxHp);
@@ -266,7 +326,7 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
     fightMs,
     dmgPerFight,
     killsPerHour: 3_600_000 / cycle,
-    xpPerHour: (3_600_000 / cycle) * ms.xp,
+    xpPerHour: (3_600_000 / cycle) * ms.xp * (1 + (p.xpBonus ?? 0)),
     risk,
     matchup,
   };
@@ -279,11 +339,12 @@ export function fightPreview(p: HuntProfile, monster: MonsterDef, ms: MonsterSta
  */
 export function idleEndurance(state: GameState, p: HuntProfile, fp: FightPreview): { hours: number; verdict: "safe" | "risky" | "short" } {
   if (fp.risk === "deadly") return { hours: 0, verdict: "short" };
-  const netPerFight = fp.dmgPerFight - p.maxHp * T.respawnRegen;
+  const netPerFight = fp.dmgPerFight - p.maxHp * (T.respawnRegen + (p.mendPerKill ?? 0));
   if (netPerFight <= 0) return { hours: Infinity, verdict: "safe" };
   const m = getMartial(state);
   const owned = state.lifeSkills?.dishes ?? {};
-  const foodHp = m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * d.heal * p.maxHp, 0) : 0;
+  const foodHp =
+    (m.autoEat ? foodQueue(state).reduce((sum, d) => sum + (owned[d.id] ?? 0) * d.heal * p.maxHp, 0) : 0) / (1 - (p.foodSave ?? 0));
   const hours = (p.maxHp + foodHp) / (netPerFight * fp.killsPerHour);
   return { hours, verdict: hours >= 8 ? "safe" : hours >= 1 ? "risky" : "short" };
 }
@@ -367,7 +428,8 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const eat = (): boolean => {
     const next = queue.find((d) => (dishes[d.id] ?? 0) > 0);
     if (!next) return false;
-    dishes[next.id] -= 1;
+    // A companion who keeps the larder sometimes makes a dish last.
+    if (Math.random() >= p.foodSave) dishes[next.id] -= 1;
     hp = Math.min(p.maxHp, hp + next.heal * p.maxHp);
     report.eaten += 1;
     return true;
@@ -380,7 +442,9 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
 
-  while (total >= cycleMs && report.kills + report.deaths < T.maxFightsPerStep) {
+  // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
+  // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
+  while (total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep) {
     // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
     while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
       /* keep eating */
@@ -413,14 +477,14 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
         report.gear.push(`[${g.rarity}] ${g.name}`);
       }
     }
-    // Catch your breath; top up if you set Auto-eat.
-    hp = Math.min(p.maxHp, hp + p.maxHp * T.respawnRegen);
+    // Catch your breath (and your companion's mending); top up if you set Auto-eat.
+    hp = Math.min(p.maxHp, hp + p.maxHp * (T.respawnRegen + p.mendPerKill));
     while (m0.autoEat && hp < p.maxHp * m0.eatAt && eat()) {
       /* eat up to the threshold */
     }
   }
   report.stones += Math.round(stonesPerKill * report.kills);
-  report.xp = ms.xp * report.kills;
+  report.xp = Math.round(ms.xp * report.kills * (1 + p.xpBonus));
 
   // Write back.
   let state: GameState = {
@@ -435,7 +499,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     resources,
     inventoryGear: newGear.length > 0 ? [...newGear, ...prev.inventoryGear] : prev.inventoryGear,
     lifeSkills: { ...prev.lifeSkills, dishes },
-    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, cycleMs) },
+    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, fp.fightMs) },
   };
   const recent = [...m0.recent];
   if (report.kills > 0)
@@ -458,6 +522,10 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       ...m0,
       hp: retreated ? p.maxHp : hp,
       kills: report.kills > 0 ? { ...m0.kills, [monster.id]: kills0 + report.kills } : m0.kills,
+      lastSpoils:
+        report.kills > 0
+          ? { at: now, monsterId: monster.id, kills: report.kills, stones: report.stones, drops: report.drops }
+          : m0.lastSpoils,
       totals: {
         kills: m0.totals.kills + report.kills,
         deaths: m0.totals.deaths + report.deaths,
@@ -471,13 +539,13 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     state = { ...state, log: logLine(state, `Fell back from ${monster.name} in ${zone.name}: out of food. Cook more, or hunt something easier.`) };
   if (newGear.length > 0) state = { ...state, log: logLine(state, `Hunting spoils: ${report.gear.join(", ")}.`) };
   if (report.xp > 0) {
-    // Party companions fight beside you and grow from it.
+    // Your hunting companion (and your party) fight beside you and grow from it.
     const share = Math.round(report.xp * T.companionXpShare);
     const raised: string[] = [];
     state = {
       ...state,
       companions: state.companions.map((c) => {
-        if (!prev.partyIds.includes(c.id) || !c.recruited) return c;
+        if ((!prev.partyIds.includes(c.id) && c.id !== p.companionId) || !c.recruited) return c;
         const combatXp = (c.combatXp ?? 0) + share;
         let level = c.level;
         while (level < 99 && combatXp >= XP_TABLE[level + 1]) level += 1;

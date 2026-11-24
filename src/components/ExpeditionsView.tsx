@@ -397,7 +397,8 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 onResolveGroveVictory={onResolveGroveVictory}
                 onHuntGroveAgain={onHuntGroveAgain}
               />
-            ) : (
+            ) : subView === "raids" ? (
+              // The campaign party; the Hunt tab has its own companion (one, under your food).
               <PartyBar
                 heroName={protagonistName}
                 heroPortrait={protagonistPortrait}
@@ -411,7 +412,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
                 storyHint={storyCombatHint}
                 onToggle={onTogglePartyMember}
               />
-            )}
+            ) : null}
 
             {subView === "raids" && !activeCombat && gameState.activeCampaign && (() => {
               const campTarget = REALM_TARGETS.find((t) => t.id === gameState.activeCampaign?.realmId);

@@ -875,6 +875,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
             <div className="hs-tile" style={tileStyle(2)} />
           </div>
         </div>
+        <div className="hs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
         <div className="hs-groundline absolute inset-x-0" />
         <div ref={tufts} className="hs-tufts absolute bottom-0 left-0" style={{ backgroundImage: TUFTS }} />

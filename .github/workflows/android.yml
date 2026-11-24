@@ -1,12 +1,16 @@
 # Builds the Android app (APK) of the game.
-# - Every push: builds the APK and keeps it as a workflow artifact (checks the build still works).
-# - Push to main: also publishes it as the latest GitHub Release, so it can be downloaded straight
-#   onto the phone from the repo's Releases page.
+# - Push to main: builds the APK and publishes it as the latest GitHub Release, so it can be downloaded
+#   straight onto the phone from the repo's Releases page.
 # - "Run workflow" by hand on another branch: publishes a pre-release marked TEST BUILD (never "latest").
+# Other branches don't build on push, and no workflow artifact is kept: the repo is private, its free
+# Actions storage is 500 MB, and a 141 MB APK copy per push, kept 14 days, far exceeds it (with a $0 budget a
+# full store makes the upload, and so the whole build and release, fail). The release asset is the download; it doesn't
+# count against that storage.
 name: Android APK
 
 on:
   push:
+    branches: [main]
     paths-ignore:
       - "docs/**"
       - "**/*.md"
@@ -57,12 +61,6 @@ jobs:
           ./gradlew --no-daemon assembleRelease
           mkdir -p ../out
           cp app/build/outputs/apk/release/app-release.apk "../out/FatedDao-${APP_VERSION_NAME}.apk"
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FatedDao-${{ env.APP_VERSION_NAME }}
-          path: out/*.apk
-          retention-days: 14
 
       # Only main makes "the latest version". A hand-run build from any other branch is published as a
       # pre-release marked TEST BUILD, so it can never replace the real latest release (in November 2026

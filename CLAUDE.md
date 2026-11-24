@@ -13,7 +13,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
 ## Releases (read before merging or building)
 - **Only `main` makes a real release.** Every push to `main` builds the APK and publishes it as the latest
   GitHub Release (`app-1.0.<run>`). A hand-run build on another branch becomes a pre-release marked
-  TEST BUILD and never "latest".
+  TEST BUILD and never "latest". Pushes to other branches don't build (the repo is private: free Actions
+  storage is 500 MB and minutes are 2,000 a month, under $0 budgets), so run the checks below locally.
 - **Before releasing, make sure all finished work is on main.** In November 2026 a branch with 22 commits
   was released by hand and never merged, so the next releases from main looked like a big regression.
   Check for branches with unmerged commits (`git branch -r --no-merged origin/main`) and merge the ones the

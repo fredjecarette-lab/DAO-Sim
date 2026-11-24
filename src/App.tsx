@@ -474,6 +474,12 @@ export default function App() {
     onDone: (result: MinigameResult) => void;
   } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
+  // Dev only: open any minigame from the console or a test script (window.__daoMinigame("fish")).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    (window as unknown as { __daoMinigame?: unknown }).__daoMinigame = (id: MinigameId, params?: MinigameParams) =>
+      setMinigame({ id, title: `Test: ${id}`, bonusLabel: "a test", params, onDone: () => {} });
+  }, []);
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("world");
 

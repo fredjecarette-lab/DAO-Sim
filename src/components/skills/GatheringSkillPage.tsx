@@ -217,8 +217,8 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
             </Button>
           </div>
           <p className="mt-1.5 text-center text-[11px] text-ink-3">
-            A short minigame by your own hand. Win for an instant haul of {SKILL_TUNING.liveBaseActions}–
-            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} actions.
+            Gather by your own hand: done well, it brings in {SKILL_TUNING.liveBaseActions}–
+            {SKILL_TUNING.liveBaseActions + SKILL_TUNING.liveQualityActions} rounds of gathering at once.
           </p>
         </Panel>
       ) : (

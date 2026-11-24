@@ -30,13 +30,13 @@ function scene(
   extra: { elevationRank?: CompanionFormalRank; reqAwe?: number; isFadeToBlack?: boolean } = {}
 ): MilestoneSceneDef {
   const g = GATE[stageNum];
-  const stat = male ? "Brotherhood" : "Aff";
+  const stat = male ? "Brotherhood" : "Affection";
   const awe = extra.reqAwe ? ` · Awe ${extra.reqAwe}` : "";
   return {
     id: `${companionId}_m${stageNum}`,
     stageNum,
     title,
-    subtitle: `Req ${g.hearts} (${stat} ${g.aff} · Trust ${g.trust}${awe}) & Quest Ch. ${g.roman}`,
+    subtitle: `At ${g.hearts} (${stat} ${g.aff} · Trust ${g.trust}${awe}), after chapter ${g.roman} of ${male ? "his" : "her"} tale`,
     kind,
     reqAffection: g.aff,
     reqTrust: g.trust,

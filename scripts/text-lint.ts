@@ -7,7 +7,8 @@
 //
 // Checks: doubled words, unbalanced *actions* and “quotes”, straight quotes, spacing around punctuation,
 // a missing space after a sentence, leftover placeholders, near-miss spellings of
-// companion names, and British/American spelling mixes (the house style is British).
+// companion names, British/American spelling mixes (the house style is British) and menu talk
+// that breaks immersion (“Req”, “Quest Ch.”).
 
 import fs from "node:fs";
 import path from "node:path";
@@ -198,6 +199,16 @@ const CHECKS: Check[] = [
         if (m) return `${m[0]} → ${uk}…`;
       }
       return null;
+    },
+  },
+  {
+    id: "game-lingo",
+    about: "Menu talk instead of in-world wording (“Req 5♥”, “Quest Ch. II”, “Your turn”): say “at 5♥, after the second chapter of her tale”",
+    test: (s) => {
+      // “Your turn” is fine in a companion's mouth; only flag it as a bare label.
+      if (/^(Your turn|Scene complete)[.!]?$/.test(s.trim())) return s.trim();
+      const m = s.match(/\bReq\b|\bQuest Ch\.|\bWin for\b/);
+      return m ? m[0] : null;
     },
   },
 ];

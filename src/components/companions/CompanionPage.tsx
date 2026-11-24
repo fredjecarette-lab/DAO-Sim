@@ -250,9 +250,9 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
   const showGearTab = c.recruited && !c.staysInDomain && Boolean(p.onEquipCompanionGear);
 
   const tabs: { id: CompanionPageTab; label: string; badge?: boolean }[] = [
-    { id: "stats", label: "Stats" },
+    { id: "stats", label: "Bond" },
     { id: "gifts", label: "Gifts" },
-    { id: "quests", label: "Quests", badge: questActionable },
+    { id: "quests", label: c.gender === "male" ? "His tale" : "Her tale", badge: questActionable },
     ...(showGearTab ? [{ id: "gear" as const, label: "Gear" }] : []),
     { id: "history", label: "History", badge: canTalk && milestoneReady },
   ];

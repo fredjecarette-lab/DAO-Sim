@@ -124,6 +124,8 @@ const DUST = [
   { x: 70, dx: 24, s: 28 },
 ];
 
+/** The backdrop strip resting on tile i (0 painting, 1 mirrored, 2 painting again). */
+const tileX = (i: number) => `translate3d(${(-i * 100) / 3}%, 0, 0)`;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const jitter = (v: number, spread = 0.14) => v * (1 - spread + Math.random() * spread * 2);
 const fmtDmg = (v: number) => Math.max(1, Math.round(v)).toLocaleString();
@@ -276,8 +278,8 @@ function spawnBit(rig: Rig, className: string, x: number, y: number, frames: Key
   a.oncancel = done;
 }
 
-const GLINT_SVG = (c: string) =>
-  `<svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z" fill="${c}"/><circle cx="9" cy="9" r="2" fill="#fffdf5"/></svg>`;
+const GLINT_SVG = (c: string, size = 18) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 18 18"><path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z" fill="${c}"/><circle cx="9" cy="9" r="2" fill="#fffdf5"/></svg>`;
 
 /** Your swing: lean back, a fast lunge, the strike at contact, a short hit-stop, recover. */
 function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
@@ -287,7 +289,7 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
   const hero = boxIn(rig.heroSlot, rig.world);
   const foe = boxIn(rig.foeSlot, rig.world);
   const gap = foe.x + foe.w * 0.3 - (hero.x + hero.w);
-  const crit = finisher || live.marked || Math.random() < live.crit;
+  const crit = live.marked || Math.random() < live.crit;
   const antic = t(160);
   const lungeEnd = t(250);
   const contact = style === "blade" ? lungeEnd : t(style === "flyingsword" ? 300 : 320);
@@ -317,6 +319,7 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
   if (style !== "blade") {
     const missile = crit ? rig.missileCrit : rig.missile;
     const fromX = hero.x + hero.w * 0.85 - (foe.x + foe.w * 0.42);
+    // Arrives at 82% of its run (exactly at contact), then passes through and fades.
     const fly = contact - t(200);
     play(
       missile,
@@ -324,11 +327,11 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
         ? [{ opacity: 0 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }]
         : [
             { opacity: 0, transform: `translate3d(${fromX}px, -6px, 0)` },
-            { opacity: 1, transform: `translate3d(${fromX * 0.8}px, -5px, 0)`, offset: 0.15 },
-            { opacity: 1, transform: "translate3d(0, 0, 0)", offset: 0.82 },
+            { opacity: 1, transform: `translate3d(${fromX * 0.8}px, -5px, 0)`, offset: 0.15, easing: "cubic-bezier(0.4, 0, 1, 1)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0)", offset: 0.82, easing: "ease-out" },
             { opacity: 0, transform: `translate3d(${style === "flyingsword" ? 26 : 0}px, 0, 0) scale(${style === "flyingsword" ? "0.6, 1" : "1.4"})` },
           ],
-      { duration: fly + t(90), delay: t(200), easing: "cubic-bezier(0.5, 0, 0.9, 0.7)" }
+      { duration: fly / 0.82, delay: t(200) }
     );
   }
   later(contact, () => impact(rig, live, crit, stop, finisher));
@@ -748,38 +751,33 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   }, [scene.phase, seq]);
 
   // Walking on: the backdrop pans one full width (onto the mirrored copy, so it rests seamlessly)
-  // and the near grass passes faster.
+  // and the near grass passes faster. It runs on through the entrance, so it is not tied to the phase.
+  const pan = useRef<Animation[]>([]);
+  const settlePan = () => {
+    for (const a of pan.current) {
+      a.onfinish = null;
+      a.cancel();
+    }
+    pan.current = [];
+    if (strip.current) strip.current.style.transform = tileX(tile.current);
+  };
   useEffect(() => {
     if (scene.phase !== "walk" || reduced) return;
+    settlePan();
     const dur = panMs.current;
     const from = tile.current;
-    const to = from + 1;
-    const tx = (i: number) => `translate3d(${(-i * 100) / 3}%, 0, 0)`;
-    const anims: Animation[] = [];
-    const a = play(strip.current, [{ transform: tx(from) }, { transform: tx(to) }], { duration: dur, easing: "cubic-bezier(0.45, 0, 0.35, 1)", fill: "forwards" });
-    if (a) {
-      anims.push(a);
-      a.onfinish = () => {
-        tile.current = to % 2;
-        if (strip.current) strip.current.style.transform = tx(tile.current);
-        a.cancel();
-      };
-    } else tile.current = to % 2;
+    tile.current = (from + 1) % 2;
+    const ease = "cubic-bezier(0.45, 0, 0.35, 1)";
+    const a = play(strip.current, [{ transform: tileX(from) }, { transform: tileX(from + 1) }], { duration: dur, easing: ease, fill: "forwards" });
     const w = strip.current?.parentElement?.clientWidth ?? 360;
     const near = Math.min(6, Math.max(2, Math.round((w * 1.5) / 160))) * 160;
-    const b = play(tufts.current, [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-near}px, 0, 0)` }], { duration: dur, easing: "cubic-bezier(0.45, 0, 0.35, 1)" });
-    if (b) anims.push(b);
-    return () => {
-      // Interrupted (a new creature chosen): settle on the next tile anyway.
-      if (a && a.playState !== "finished" && a.playState !== "idle") {
-        a.onfinish = null;
-        a.cancel();
-        tile.current = to % 2;
-        if (strip.current) strip.current.style.transform = tx(tile.current);
-      }
-      b?.cancel();
-    };
+    const b = play(tufts.current, [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(${-near}px, 0, 0)` }], { duration: dur, easing: ease });
+    pan.current = [a, b].filter((x): x is Animation => !!x);
+    if (a) a.onfinish = settlePan;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene.phase, reduced]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => settlePan, []);
 
   const walking = scene.phase === "walk" || scene.phase === "enter";
   const foeMode = scene.phase === "dying" || (scene.phase === "walk" && scene.died) ? "die" : scene.phase === "walk" ? "away" : scene.phase === "enter" ? "enter" : "fight";
@@ -812,7 +810,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
             <img src={portrait} alt="" decoding="async" className="h-full w-full object-cover object-top" />
           ) : (
             <div className="grid h-full w-full place-items-center bg-paper-3">
-              <Seal glyph={isHero ? "主" : (companion?.name ?? "友").slice(0, 1)} tone={isHero ? "vermilion" : "jade"} size={isHero ? 40 : 32} />
+              <Seal glyph={isHero ? "主" : "友"} tone={isHero ? "vermilion" : "jade"} size={isHero ? 40 : 32} />
             </div>
           )}
           <div className="hs-standee-gloss absolute inset-0" />
@@ -828,7 +826,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
       <div ref={(el) => void (rig.world = el)} className="absolute inset-0">
         {/* Backdrop and near ground */}
         <div className="absolute inset-0 overflow-hidden">
-          <div ref={strip} className="hs-strip absolute inset-y-0 left-0" style={{ transform: `translate3d(${(-tile.current * 100) / 3}%, 0, 0)` }}>
+          <div ref={strip} className="hs-strip absolute inset-y-0 left-0" style={{ transform: tileX(tile.current) }}>
             <div className="hs-tile" style={tileStyle(0)} />
             <div className="hs-tile hs-tile-m" style={tileStyle(1)} />
             <div className="hs-tile" style={tileStyle(2)} />
@@ -921,7 +919,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
               </div>
             </>
           )}
-          <div ref={(el) => void (rig.spark = el)} className="hs-at" style={{ left: "42%", top: "46%" }} dangerouslySetInnerHTML={{ __html: GLINT_SVG("#fffaf0").replace(/18/g, "30") }} />
+          <div ref={(el) => void (rig.spark = el)} className="hs-at" style={{ left: "42%", top: "46%" }} dangerouslySetInnerHTML={{ __html: GLINT_SVG("#fffaf0", 30) }} />
           {perk === "strike" && (
             <div ref={(el) => void (rig.allyStrike = el)} className="hs-at" style={{ left: "58%", top: "40%" }}>
               <StrikeFx style="blade" color={ALLY_COLOR} size={56} />

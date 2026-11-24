@@ -104,7 +104,7 @@ export function speckColour(skill: GatheringSkillId, key: string): string {
 // ------------------------------------------------------------------------------------------ helpers
 
 /** A seeded random stream, so a spot is drawn the same every time. */
-function rng(seed: string) {
+export function rng(seed: string) {
   let h = 2166136261;
   for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return () => {
@@ -116,7 +116,7 @@ function rng(seed: string) {
 }
 
 /** A soft, bumpy blob (a canopy cloud, a bush), closed path around (cx, cy). */
-function blob(cx: number, cy: number, rx: number, ry: number, bumps: number, r: () => number, depth = 0.16) {
+export function blob(cx: number, cy: number, rx: number, ry: number, bumps: number, r: () => number, depth = 0.16) {
   const pts: [number, number][] = [];
   for (let i = 0; i < bumps; i++) {
     const a = (i / bumps) * Math.PI * 2;
@@ -140,7 +140,7 @@ function blob(cx: number, cy: number, rx: number, ry: number, bumps: number, r: 
 }
 
 /** A jagged line from a to b (a crack, a vein), with `n` kinks. */
-function jag(ax: number, ay: number, bx: number, by: number, n: number, amp: number, r: () => number) {
+export function jag(ax: number, ay: number, bx: number, by: number, n: number, amp: number, r: () => number) {
   let d = `M${ax.toFixed(1)} ${ay.toFixed(1)}`;
   for (let i = 1; i < n; i++) {
     const f = i / n;
@@ -360,7 +360,7 @@ const PINE_PADS = [
 ];
 
 /** A cluster of foliage painted in dabs: a dark mass, then mid and light dabs, heavier to the upper left. */
-function Foliage({ cx, cy, rx, ry, leaf, r, flat = false }: { cx: number; cy: number; rx: number; ry: number; leaf: string; r: () => number; flat?: boolean }) {
+export function Foliage({ cx, cy, rx, ry, leaf, r, flat = false }: { cx: number; cy: number; rx: number; ry: number; leaf: string; r: () => number; flat?: boolean }) {
   const dark = mix(leaf, "#000000", 0.42);
   const light = mix(leaf, "#ffffff", 0.24);
   const mass = blob(cx, cy, rx, ry, 12, r, 0.22);

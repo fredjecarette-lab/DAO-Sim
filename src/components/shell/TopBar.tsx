@@ -147,12 +147,21 @@ export const TopBar: React.FC<TopBarProps> = ({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const set = () => document.documentElement.style.setProperty("--topbar-bottom", `${Math.round(el.getBoundingClientRect().height)}px`);
+    // Its full height, status-bar padding included: the padding (the phone's safe area) is often
+    // only known after the first layout, and a content-box observer never sees it change.
+    const set = () => document.documentElement.style.setProperty("--topbar-bottom", `${Math.round(el.getBoundingClientRect().bottom)}px`);
     set();
-    if (typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(set);
-    ro.observe(el);
-    return () => ro.disconnect();
+    const raf = requestAnimationFrame(set);
+    window.addEventListener("resize", set);
+    window.addEventListener("orientationchange", set);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(set) : null;
+    ro?.observe(el, { box: "border-box" });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", set);
+      window.removeEventListener("orientationchange", set);
+      ro?.disconnect();
+    };
   }, []);
   // Its buttons close any open window first, then go where you tapped.
   const go = (fn: () => void) => () => {

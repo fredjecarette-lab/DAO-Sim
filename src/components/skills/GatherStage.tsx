@@ -12,7 +12,7 @@
 // Like HuntStage, nothing re-renders per frame: everything runs on the Web Animations API against refs,
 // transform and opacity (and the cracks' dash offset) only.
 
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GameState, GatheringNodeDef, GatheringSkillId, ResourceKey } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
 import { RESOURCES } from "../../data/craftingData";
@@ -22,6 +22,7 @@ import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
+import { SceneWeather } from "../world/SceneWeather";
 import {
   FISH_TINT,
   NOTCH_AT,
@@ -51,6 +52,10 @@ const POSES: Record<GatheringSkillId, [string, string]> = {
   hunting: ["hunting_wait", "hunting_set"],
 };
 
+/** Pieces in the pile of gathered items, and where it lies (left edge, % of the scene). */
+const HEAP_MAX = 6;
+const HEAP_LEFT: Record<GatheringSkillId, string> = { mining: "4%", logging: "5%", foraging: "6%", fishing: "30%", hunting: "33%" };
+
 /** How long one stroke takes; its blow lands at CONTACT of it. */
 const STROKE_MS = 760;
 const CONTACT = 0.55;
@@ -76,6 +81,8 @@ export interface GatherStageProps {
   elapsedMs: number;
   heroPortrait?: string;
   backdrop?: string;
+  /** The region (its weather drifts through the scene). */
+  region?: string;
   className?: string;
 }
 
@@ -176,6 +183,21 @@ function sparks(fx: HTMLDivElement | null, x: number, y: number, colour: string,
   }
 }
 
+/** The arc a swung pick or axe leaves in the air: a pale crescent smear that fades as the blow lands. */
+function swingTrail(fx: HTMLDivElement | null, x: number, y: number, tint: string) {
+  const el = spawn(fx, "gs-trail", x, y, { borderTopColor: tint, borderRightColor: tint });
+  if (!el) return;
+  const a = el.animate(
+    [
+      { opacity: 0, transform: "translate(-50%, -50%) rotate(-150deg) scale(0.9)" },
+      { opacity: 0.85, transform: "translate(-50%, -50%) rotate(-60deg) scale(1)", offset: 0.45 },
+      { opacity: 0, transform: "translate(-50%, -50%) rotate(10deg) scale(1.06)" },
+    ],
+    { duration: 260, easing: "cubic-bezier(0.5, 0, 0.6, 1)" }
+  );
+  removeOnEnd(a, el);
+}
+
 /** Soft motes rising (foraging), droplets (fishing) or a dust puff (trapping, a rock's foot). */
 function puffs(fx: HTMLDivElement | null, x: number, y: number, kind: "mote" | "drop" | "dust", n: number, colour?: string) {
   for (let i = 0; i < n; i++) {
@@ -226,7 +248,16 @@ function ring(fx: HTMLDivElement | null, x: number, y: number) {
 }
 
 /** The yield: each item breaks out of the spot, lands with a bounce and a glint, then flies to the reward box. */
-function dropItems(rig: Rig, items: { src?: string; name: string; qty: number }[], from: { x: number; y: number }, groundY: number, toLeft: boolean, high = false, landAt?: number) {
+function dropItems(
+  rig: Rig,
+  items: { src?: string; name: string; qty: number }[],
+  from: { x: number; y: number },
+  groundY: number,
+  toLeft: boolean,
+  high = false,
+  landAt?: number,
+  onAway?: (src?: string) => void
+) {
   const fx = rig.fx;
   if (!fx || !rig.world) return;
   const size = 30;
@@ -270,13 +301,14 @@ function dropItems(rig: Rig, items: { src?: string; name: string; qty: number }[
       el.remove();
       a?.cancel();
       if (r.width > 0 && !windowOpen()) emitItemBurst([it], { x: r.left + r.width / 2, y: r.top + r.height / 2 }, { lift: 46, size, placed: true });
+      onAway?.(it.src);
     }, 900 + i * 120 + 520);
   });
 }
 
 // ---------------------------------------------------------------------------------- the scene
 
-export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, className }) => {
+export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, elapsedMs, heroPortrait, backdrop, region, className }) => {
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
@@ -285,6 +317,21 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const tree = useRef<TreeRefs>({ crown: null, notch: null });
   const plant = useRef<PlantRefs>({ buds: [], sway: null });
   const snare = useRef<SnareRefs>({ spring: null, bush: null });
+  // What you've gathered this sitting piles up on the ground beside you (a few pieces, then it just grows
+  // taller in your imagination). It starts afresh at a new spot.
+  const [heap, setHeap] = useState<{ id: number; src?: string; x: number; rot: number; y: number }[]>([]);
+  const heapId = useRef(0);
+  const addToHeap = (src?: string) => {
+    if (!src) return;
+    setHeap((h) => {
+      if (h.length >= HEAP_MAX) return h;
+      const i = h.length;
+      const row = i < 4 ? 0 : 1;
+      const x = row === 0 ? i * 15 + (Math.random() - 0.5) * 4 : 8 + (i - 4) * 15 + (Math.random() - 0.5) * 4;
+      return [...h, { id: heapId.current++, src, x, y: row * 10, rot: (Math.random() - 0.5) * 50 }];
+    });
+  };
+  useEffect(() => setHeap([]), [node.id]);
   // Marks that build up through an action (cracks, the notch) and are undone when it yields.
   const marks = useRef<Animation[]>([]);
   const picked = useRef(0);
@@ -320,6 +367,12 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         ], { duration: STROKE_MS });
       }
       swap();
+      if (!reduced && rig.tool) {
+        window.setTimeout(() => {
+          const t = boxIn(rig.tool, world);
+          swingTrail(rig.fx, t.x + t.w * 0.55, t.y + t.h * 0.75, skill === "mining" ? rockOf(key).tint.light : "#f2ead6");
+        }, STROKE_MS * 0.42);
+      }
       window.setTimeout(() => {
         if (skill === "mining") {
           const p = rockOf(key);
@@ -399,7 +452,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     const groundY = world.clientHeight - 9;
     const sp = boxIn(rig.spot, world);
     if (skill === "mining") {
-      dropItems(rig, items, { x: sp.x + sp.w * 0.32, y: sp.y + sp.h * 0.5 }, groundY, true);
+      dropItems(rig, items, { x: sp.x + sp.w * 0.32, y: sp.y + sp.h * 0.5 }, groundY, true, false, undefined, addToHeap);
       // The cracks close as the vein settles (a fresh face of rock).
       const done = marks.current.splice(0);
       window.setTimeout(() => {
@@ -407,7 +460,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         window.setTimeout(() => done.forEach((a) => a.cancel()), 520);
       }, 700);
     } else if (skill === "logging") {
-      dropItems(rig, items, { x: sp.x + sp.w * NOTCH_AT.x, y: sp.y + sp.h * NOTCH_AT.y }, groundY, true);
+      dropItems(rig, items, { x: sp.x + sp.w * NOTCH_AT.x, y: sp.y + sp.h * NOTCH_AT.y }, groundY, true, false, undefined, addToHeap);
       const done = marks.current.splice(0);
       window.setTimeout(() => {
         play(tree.current.notch, [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 700 });
@@ -419,18 +472,18 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
       const b = boxIn(bud, world);
       play(bud, [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(0.2)", opacity: 0, offset: 0.25 }, { transform: "scale(0.2)", opacity: 0, offset: 0.55 }, { transform: "scale(1)", opacity: 1 }], { duration: 2600, easing: "ease-in-out" });
       puffs(rig.fx, b.x + b.w / 2, b.y + b.h / 2, "mote", 10, plantOf(key).tint.light);
-      dropItems(rig, items, { x: b.x + b.w / 2, y: b.y + b.h / 2 }, groundY, true);
+      dropItems(rig, items, { x: b.x + b.w / 2, y: b.y + b.h / 2 }, groundY, true, false, undefined, addToHeap);
     } else if (skill === "fishing") {
       const f = boxIn(rig.float, world);
       puffs(rig.fx, f.x + f.w / 2, f.y + f.h, "drop", 14);
       ring(rig.fx, f.x + f.w / 2, f.y + f.h);
       if (!reduced) play(rig.rod, [{ transform: "none" }, { transform: "rotate(-8deg)", offset: 0.3 }, { transform: "rotate(2deg)", offset: 0.7 }, { transform: "none" }], { duration: 900, easing: "ease-out" });
       // The catch leaps out and lands on the bank.
-      dropItems(rig, items, { x: f.x + f.w / 2, y: f.y }, groundY, true, true, world.clientWidth * 0.36);
+      dropItems(rig, items, { x: f.x + f.w / 2, y: f.y }, groundY, true, true, world.clientWidth * 0.36, addToHeap);
     } else {
       if (!reduced) play(snare.current.spring, [{ transform: "none" }, { transform: "rotate(-22deg)", offset: 0.22, easing: "cubic-bezier(0.2, 1.4, 0.4, 1)" }, { transform: "rotate(-17deg)", offset: 0.6 }, { transform: "none" }], { duration: 1500 });
       puffs(rig.fx, sp.x + sp.w * 0.6, groundY - 4, "dust", 8);
-      dropItems(rig, items, { x: sp.x + sp.w * 0.6, y: sp.y + sp.h * 0.7 }, groundY, true);
+      dropItems(rig, items, { x: sp.x + sp.w * 0.6, y: sp.y + sp.h * 0.7 }, groundY, true, false, undefined, addToHeap);
     }
   };
 
@@ -497,6 +550,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         </div>
         <div className="hs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
+        <SceneWeather region={region} />
         {skill === "fishing" && (
           <div className="gs-water absolute bottom-0 right-0">
             <svg viewBox="0 0 200 44" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -591,6 +645,20 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
               </div>
             </div>
           )}
+        </div>
+
+        {/* The pile of what you've gathered here */}
+        <div className="pointer-events-none absolute z-[1]" style={{ left: HEAP_LEFT[skill], bottom: 7, width: 76, height: 34 }}>
+          {heap.map((p) => (
+            <img
+              key={p.id}
+              src={p.src}
+              alt=""
+              decoding="async"
+              className="gs-heap-piece absolute"
+              style={{ left: p.x, bottom: p.y, transform: `rotate(${p.rot}deg)` }}
+            />
+          ))}
         </div>
 
         <div ref={(el) => void (rig.fx = el)} className="pointer-events-none absolute inset-0 z-[3]" />

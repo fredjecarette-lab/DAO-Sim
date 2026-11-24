@@ -40,7 +40,7 @@ const Stage: React.FC<{ skill: GatheringSkillId; ms: number; tier: number }> = (
       <div style={{ font: "12px sans-serif", color: "#555", marginBottom: 4 }}>
         {skill} · {node.name} · {elapsed} ms
       </div>
-      <GatherStage game={game} node={node} actionMs={ms} elapsedMs={elapsed} heroPortrait={hero} backdrop={artFor("zones", ZONES[regionIndexOf(node)]?.id ?? "")} />
+      <GatherStage game={game} node={node} actionMs={ms} elapsedMs={elapsed} heroPortrait={hero} backdrop={artFor("zones", ZONES[regionIndexOf(node)]?.id ?? "")} region={ZONES[regionIndexOf(node)]?.id} />
     </div>
   );
 };

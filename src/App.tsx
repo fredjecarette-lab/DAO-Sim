@@ -94,7 +94,7 @@ import { useLifeSkillActions } from "./hooks/useLifeSkillActions";
 import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
-import { LevelUpToast } from "./components/skills/LevelUpToast";
+import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
@@ -3592,6 +3592,9 @@ export default function App() {
     </>
   );
 
+  // A skill levels up: the top bar announces it for a moment (TopBar).
+  const levelUpNews = useLevelUpAnnouncement(game);
+
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
     game,
@@ -3659,6 +3662,8 @@ export default function App() {
         }
         onOpenMenu={() => setMenuOpen(true)}
         activeGather={activeGatherInfo}
+        levelUp={game.tutorial?.status !== "active" ? levelUpNews : null}
+        onOpenLevelUp={(skill) => openSkillInPlace(skill)}
       />
       {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
       <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
@@ -4249,9 +4254,6 @@ export default function App() {
       />
       <RewardFlyOverlay />
       {boot.phase !== "done" && <StartupScreen done={boot.done} total={boot.total} leaving={boot.phase === "leaving"} />}
-      {game.tutorial?.status !== "active" && (
-        <LevelUpToast game={game} onOpen={(skill) => openSkillInPlace(skill)} />
-      )}
     </div>
     </GameNavContext.Provider>
   );

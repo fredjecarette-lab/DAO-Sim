@@ -15,6 +15,7 @@ import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
 import { boxIn, dropItems, play, puffs, spawn, removeOnEnd } from "../skills/sceneFx";
+import { BedArt, CropPlant } from "./gardenArt";
 import "../world/huntStage.css";
 import "../skills/gatherStage.css";
 import "../skills/craftStage.css";
@@ -34,65 +35,23 @@ export interface GardenStageProps {
   className?: string;
 }
 
-/** One bed: soil (wet when tended) and what grows in it. */
-const Bed: React.FC<{ plot: PlotState | undefined; stage: GrowthStage; open: boolean; small?: boolean }> = ({ plot, stage, open, small }) => {
+/** One bed: the drawn bed (gardenArt.tsx) and what grows in it, at its stage. */
+const Bed: React.FC<{ index: number; plot: PlotState | undefined; stage: GrowthStage; open: boolean; small?: boolean }> = ({ index, plot, stage, open, small }) => {
   const crop = plot?.crop ? CROPS[plot.crop] : null;
   const colour = crop?.color ?? "#6fa860";
-  const art = plot?.crop ? resolveItemArt("crop", plot.crop).src : undefined;
   const wet = Boolean(plot?.watered) && stage !== "Empty";
   return (
     <div className={cx("gd-bed relative", small && "gd-bed-small")} data-stage={stage}>
-      {/* What grows */}
-      {open && stage === "Mature" && (
-        <div className="gd-ripe absolute bottom-[38%] left-1/2">
-          <span className="gd-glow" style={{ background: `radial-gradient(closest-side, ${colour}aa, transparent)` }} />
-          {art ? <img src={art} alt="" decoding="async" /> : <Seal glyph={crop?.glyph ?? "草"} tone="jade" size={22} />}
+      <BedArt seed={`bed${index}`} open={open} wet={wet} planted={Boolean(plot?.crop)} />
+      {open && plot?.crop && stage !== "Empty" && (
+        <div className={cx("absolute inset-x-0", stage === "Mature" ? "gd-ripe" : "gd-plant")} style={{ bottom: "22%", height: "92%" }}>
+          {stage === "Mature" && <span className="gd-glow" style={{ background: `radial-gradient(closest-side, ${colour}88, transparent)` }} />}
+          <svg viewBox="0 0 60 60" className="relative h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <CropPlant crop={plot.crop} colour={colour} stage={stage} seed={`bed${index}`} />
+          </svg>
+          {stage === "Mature" && <span className="gd-sparkle" style={{ animationDelay: `${(index % 4) * 0.7}s` }} />}
         </div>
       )}
-      {open && (stage === "Sprout" || stage === "Growing" || stage === "Seed") && (
-        <svg viewBox="0 0 40 40" className="gd-plant absolute bottom-[38%] left-1/2" aria-hidden="true">
-          {stage === "Seed" && <ellipse cx="20" cy="37" rx="3" ry="2" fill="#c9a86a" stroke={INK} strokeWidth="0.6" />}
-          {stage !== "Seed" && <path d={`M20 40 C 20 ${stage === "Growing" ? 26 : 34}, 19 ${stage === "Growing" ? 18 : 30}, 20 ${stage === "Growing" ? 12 : 28}`} stroke="#3f6a40" strokeWidth="1.6" fill="none" strokeLinecap="round" />}
-          {stage === "Sprout" && (
-            <>
-              <path d="M20 30 Q13 25 11 28 Q15 33 20 31 Z" fill="#6fa860" stroke={INK} strokeWidth="0.5" />
-              <path d="M20 30 Q27 25 29 28 Q25 33 20 31 Z" fill="#7fb870" stroke={INK} strokeWidth="0.5" />
-            </>
-          )}
-          {stage === "Growing" && (
-            <>
-              <path d="M20 30 Q11 26 9 30 Q14 35 20 32 Z" fill="#5f9a56" stroke={INK} strokeWidth="0.5" />
-              <path d="M20 24 Q29 19 31 23 Q26 28 20 26 Z" fill="#6fa860" stroke={INK} strokeWidth="0.5" />
-              <path d="M20 18 Q13 14 12 17 Q16 21 20 19.5 Z" fill="#7fb870" stroke={INK} strokeWidth="0.5" />
-              <ellipse cx="20" cy="11" rx="3" ry="4" fill={colour} stroke={INK} strokeWidth="0.6" />
-            </>
-          )}
-        </svg>
-      )}
-      {/* The soil mound (or rubble and weeds while the terrace is still in ruins) */}
-      <svg viewBox="0 0 60 22" className="absolute inset-x-0 bottom-0 h-[42%] w-full" preserveAspectRatio="none" aria-hidden="true">
-        {open ? (
-          <>
-            {/* Soil heaped in a wooden planter (front plank with its grain and pegs) */}
-            <path d="M5 15 C 10 7, 20 5, 30 5 C 40 5, 50 7, 55 15 Z" fill={wet ? "#3e2c1e" : "#6a4e34"} stroke={INK} strokeWidth="0.9" />
-            <path d="M12 12 Q30 7 48 12" fill="none" stroke={wet ? "#251a12" : "#4a3624"} strokeWidth="1" />
-            {[14, 22, 31, 39, 46].map((x, i) => (
-              <circle key={i} cx={x} cy={9 + (i % 2) * 2.5} r="0.8" fill={wet ? "#1c140e" : "#8a6a48"} />
-            ))}
-            {wet && <path d="M15 8.5 Q24 6 34 7" fill="none" stroke="#a8c8d8" strokeWidth="1" opacity="0.6" strokeLinecap="round" />}
-            <path d="M2 14 L58 14 L57 21 L3 21 Z" fill="#7a5638" stroke={INK} strokeWidth="1" strokeLinejoin="round" />
-            <path d="M4 15.5 L56 15.5" stroke="#b08660" strokeWidth="0.8" opacity="0.8" />
-            <path d="M12 17.5 Q20 16.8 28 17.6 M34 18.4 Q44 17.6 52 18.2" fill="none" stroke="#4a3220" strokeWidth="0.6" opacity="0.6" />
-            <circle cx="6" cy="17.5" r="1" fill="#3a2418" />
-            <circle cx="54" cy="17.5" r="1" fill="#3a2418" />
-          </>
-        ) : (
-          <>
-            <path d="M2 21 C 10 13, 20 12, 30 13 C 42 12, 52 14, 58 21 Z" fill="#5a5048" stroke={INK} strokeWidth="0.8" opacity="0.7" />
-            <path d="M12 20 C 12 14, 10 11, 7 9 M30 20 C 31 13, 34 10, 37 8 M46 20 C 46 15, 49 12, 52 11" fill="none" stroke="#3a4a30" strokeWidth="1.1" strokeLinecap="round" />
-          </>
-        )}
-      </svg>
     </div>
   );
 };
@@ -221,7 +180,7 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
 
   const bedAt = (i: number, small: boolean) => (
     <div key={i} ref={(el) => void (beds.current[i] = el)} className="relative" style={{ width: small ? 52 : 62, height: small ? 46 : 56, transformOrigin: "50% 100%" }}>
-      <Bed plot={plots[i]} stage={stageOf(i)} open={plotOpen(i, terraceLevel)} small={small} />
+      <Bed index={i} plot={plots[i]} stage={stageOf(i)} open={plotOpen(i, terraceLevel)} small={small} />
     </div>
   );
   // Your place on the path: just behind the bed you tend.

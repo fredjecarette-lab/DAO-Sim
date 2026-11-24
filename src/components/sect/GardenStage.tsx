@@ -59,11 +59,20 @@ const Bed: React.FC<{ index: number; plot: PlotState | undefined; stage: GrowthS
 /** A watering can, tipped as it pours. */
 const CAN = (
   <svg viewBox="0 0 40 30" width="100%" height="100%" aria-hidden="true">
-    <path d="M8 10 L26 10 L28 26 L6 26 Z" fill="#6a7c84" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
-    <path d="M10 13 L24 13" stroke="#c9d8de" strokeWidth="1" opacity="0.7" />
-    <path d="M26 16 L38 8" stroke="#6a7c84" strokeWidth="2.6" strokeLinecap="round" />
-    <path d="M36 6 L40 10" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-    <path d="M10 10 Q17 1 24 10" fill="none" stroke={INK} strokeWidth="1.6" />
+    <defs>
+      <linearGradient id="gd-can" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#1e2226" />
+        <stop offset="0.45" stopColor="#4a5258" />
+        <stop offset="1" stopColor="#16181c" />
+      </linearGradient>
+    </defs>
+    <path d="M8 10 L26 10 L28 26 L6 26 Z" fill="url(#gd-can)" stroke="#d9b465" strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
+    <path d="M7.4 14 L26.6 14 M6.8 22 L27.4 22" stroke="#d9b465" strokeWidth="0.5" opacity="0.6" />
+    <path d="M26 16 L38 8" stroke="#2a3034" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M26 16 L38 8" stroke="#d9b465" strokeWidth="0.4" opacity="0.55" />
+    <path d="M36 6 L40 10" stroke="#d9b465" strokeWidth="1.4" strokeLinecap="round" />
+    <path d="M10 10 Q17 1 24 10" fill="none" stroke="#2a3034" strokeWidth="1.4" />
+    <path d="M10 10 Q17 1 24 10" fill="none" stroke="#d9b465" strokeWidth="0.4" opacity="0.6" />
   </svg>
 );
 

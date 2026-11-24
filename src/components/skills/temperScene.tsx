@@ -40,16 +40,18 @@ export const TEMPER_THEME: Record<string, TemperTheme> = {
 export const temperTheme = (id: string): TemperTheme => TEMPER_THEME[id] ?? { kind: "needles", tint: "#b77a4a", light: "#f0d2a8" };
 
 const INK = "#1c1915";
+/** The hairline gold of the minigames' pieces. */
+const GOLD = "#d9b465";
 
-/** A painted flame: a dark-red body, an orange heart, a pale tip, swaying on its CSS loop. */
-const Flame: React.FC<{ x: number; base: number; h: number; w: number; tint: string; light: string; delay: number; id: string }> = ({ x, base, h, w, tint, light, delay, id }) => {
+/** A flame in the minigames' manner: a translucent body fading upward, a soft heart, a fine pale hairline at its core. */
+const Flame: React.FC<{ x: number; base: number; h: number; w: number; tint: string; light: string; delay: number; id: string }> = ({ x, base, h, w, light, delay, id }) => {
   const d = (k: number) =>
     `M${x - w * k} ${base} C ${x - w * k * 1.15} ${base - h * 0.45 * k}, ${x - w * 0.25 * k} ${base - h * 0.6 * k}, ${x + w * 0.08} ${base - h * k} C ${x + w * 0.35 * k} ${base - h * 0.55 * k}, ${x + w * k * 1.2} ${base - h * 0.4 * k}, ${x + w * k} ${base} Z`;
   return (
     <g className="cs-flame" style={{ animationDelay: `${delay}s` }}>
-      <path d={d(1)} fill={`url(#${id})`} opacity="0.92" />
-      <path d={d(0.62)} fill={light} opacity="0.85" />
-      <path d={d(0.3)} fill="#fffbe8" opacity="0.9" />
+      <path d={d(1)} fill={`url(#${id})`} opacity="0.8" />
+      <path d={d(0.58)} fill={`url(#${id}h)`} opacity="0.75" />
+      <path d={`M${x} ${base - 1} Q ${x - w * 0.2} ${base - h * 0.4}, ${x + w * 0.06} ${base - h * 0.78}`} fill="none" stroke="#fff6dc" strokeWidth="0.5" strokeLinecap="round" opacity="0.7" />
     </g>
   );
 };
@@ -57,15 +59,49 @@ const FlameDefs: React.FC<{ id: string; tint: string; light: string }> = ({ id, 
   <defs>
     <linearGradient id={id} x1="0" y1="1" x2="0" y2="0">
       <stop offset="0" stopColor={tint} />
-      <stop offset="0.6" stopColor={light} />
-      <stop offset="1" stopColor={light} stopOpacity="0.2" />
+      <stop offset="0.55" stopColor={tint} stopOpacity="0.75" />
+      <stop offset="1" stopColor={light} stopOpacity="0" />
+    </linearGradient>
+    <linearGradient id={`${id}h`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stopColor="#fff2c8" />
+      <stop offset="0.5" stopColor={light} stopOpacity="0.8" />
+      <stop offset="1" stopColor={light} stopOpacity="0" />
     </linearGradient>
     <radialGradient id={`${id}g`}>
-      <stop offset="0" stopColor={light} stopOpacity="0.55" />
+      <stop offset="0" stopColor={light} stopOpacity="0.4" />
       <stop offset="1" stopColor={tint} stopOpacity="0" />
     </radialGradient>
+    <linearGradient id={`${id}r`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#4a3a2a" />
+      <stop offset="1" stopColor="#17110e" />
+    </linearGradient>
   </defs>
 );
+/** The low bronze ring the flames rise from, gold-edged, with the fire's light on its lip. */
+const FireRing: React.FC<{ id: string; cy: number; rx: number; ry: number; tint: string; front: boolean }> = ({ id, cy, rx, ry, tint, front }) => {
+  const arc = (r: number, ry2: number) => (front ? `M${60 - r} ${cy} A ${r} ${ry2} 0 0 0 ${60 + r} ${cy}` : `M${60 - r} ${cy} A ${r} ${ry2} 0 0 1 ${60 + r} ${cy}`);
+  return (
+    <g>
+      <path d={arc(rx, ry)} fill="none" stroke={`url(#${id}r)`} strokeWidth="3.2" strokeLinecap="round" />
+      <path d={arc(rx, ry)} fill="none" stroke={tint} strokeWidth="1.2" opacity="0.35" transform="translate(0 -1.2)" strokeLinecap="round" />
+      <path d={arc(rx + 1.5, ry + 1.2)} fill="none" stroke={GOLD} strokeWidth="0.45" opacity="0.7" />
+      <path d={arc(rx - 1.5, ry - 1.2)} fill="none" stroke={GOLD} strokeWidth="0.35" opacity="0.45" />
+    </g>
+  );
+};
+
+/** A floating skystone: dark faceted rock, a lit face, a gold hairline edge, a faint glow of the void's light. */
+const SkyStone: React.FC<{ tint: string; light: string; seed: number }> = ({ tint, light, seed }) => {
+  const shapes = ["M2 8 L6 2 L14 1 L19 6 L16 12 L7 13 Z", "M1 6 L5 1 L12 2 L19 4 L18 11 L9 13 L3 11 Z", "M3 7 L8 1 L15 3 L18 9 L12 13 L5 12 Z"];
+  const facets = ["M6 2 L9 7 L14 1 M9 7 L16 12", "M5 1 L10 6 L19 4 M10 6 L9 13", "M8 1 L10 7 L18 9 M10 7 L5 12"];
+  return (
+    <svg viewBox="0 0 20 14" width="100%" height="100%" overflow="visible" aria-hidden="true">
+      <path d={shapes[seed % 3]} fill={light} opacity="0.18" transform="translate(10 7) scale(1.35) translate(-10 -7)" style={{ filter: "blur(1.5px)" }} />
+      <path d={shapes[seed % 3]} fill={`color-mix(in srgb, ${tint} 45%, #121016)`} stroke={GOLD} strokeWidth="0.5" strokeOpacity="0.7" strokeLinejoin="round" />
+      <path d={facets[seed % 3]} fill="none" stroke={light} strokeWidth="0.35" opacity="0.45" />
+    </svg>
+  );
+};
 
 export interface TemperRefs {
   prop: SVGGElement | null;
@@ -79,15 +115,27 @@ export const TemperBack: React.FC<{ theme: TemperTheme; refs: React.MutableRefOb
     return (
       <svg viewBox="0 0 120 110" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <g ref={(el) => void (refs.current.prop = el)} style={{ transformOrigin: "60px 60px", transformBox: "view-box" }}>
-          <path d="M30 104 L40 84 M90 104 L80 84" stroke="#3a2418" strokeWidth="4" strokeLinecap="round" />
-          <ellipse cx="60" cy="58" rx="40" ry="38" fill="#7a2a1e" stroke={INK} strokeWidth="1.6" />
-          <ellipse cx="60" cy="58" rx="32" ry="30" fill="#e8d8b4" stroke={INK} strokeWidth="1.2" />
-          <ellipse cx="60" cy="58" rx="32" ry="30" fill={theme.tint} opacity="0.12" />
-          <circle cx="60" cy="58" r="12" fill="none" stroke="#b02a1e" strokeWidth="2" />
-          <path d="M60 46 L60 70 M48 58 L72 58" stroke="#b02a1e" strokeWidth="1.6" />
+          <path d="M30 104 L40 84 M90 104 L80 84" stroke="#241a14" strokeWidth="3" strokeLinecap="round" />
+          <path d="M30 104 L40 84 M90 104 L80 84" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
+          <ellipse cx="60" cy="58" rx="40" ry="38" fill="#4a1814" stroke={GOLD} strokeOpacity="0.75" strokeWidth="0.7" />
+          <ellipse cx="60" cy="58" rx="37" ry="35" fill="none" stroke={GOLD} strokeWidth="0.4" opacity="0.45" />
+          <defs>
+            <radialGradient id="tm-skin" cx="0.42" cy="0.38" r="0.7">
+              <stop offset="0" stopColor="#d6c49c" />
+              <stop offset="0.7" stopColor="#b9a47a" />
+              <stop offset="1" stopColor="#8a7552" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="60" cy="58" rx="32" ry="30" fill="url(#tm-skin)" stroke={GOLD} strokeWidth="0.6" />
+          <ellipse cx="60" cy="58" rx="32" ry="30" fill={theme.tint} opacity="0.1" />
+          <circle cx="60" cy="58" r="13" fill="none" stroke="#9a2a1e" strokeWidth="0.9" opacity="0.8" />
+          <circle cx="60" cy="58" r="10.5" fill="none" stroke="#9a2a1e" strokeWidth="0.4" opacity="0.6" />
+          <path d="M60 47.5 Q 66 52.5 60 58 Q 54 63.5 60 68.5" fill="none" stroke="#9a2a1e" strokeWidth="0.9" opacity="0.8" strokeLinecap="round" />
+          <circle cx="60" cy="52.5" r="1.4" fill="#9a2a1e" opacity="0.75" />
+          <circle cx="60" cy="63.5" r="1.4" fill="none" stroke="#9a2a1e" strokeWidth="0.5" opacity="0.75" />
           {Array.from({ length: 16 }, (_, i) => {
             const a = (i / 16) * Math.PI * 2;
-            return <circle key={i} cx={60 + Math.cos(a) * 36} cy={58 + Math.sin(a) * 34} r="1.6" fill="#d9b25a" stroke={INK} strokeWidth="0.4" />;
+            return <circle key={i} cx={60 + Math.cos(a) * 34.5} cy={58 + Math.sin(a) * 32.5} r="1.1" fill="#ecc66e" stroke="#7a5a1e" strokeWidth="0.3" />;
           })}
         </g>
       </svg>
@@ -96,9 +144,11 @@ export const TemperBack: React.FC<{ theme: TemperTheme; refs: React.MutableRefOb
   if (theme.kind === "void") {
     return (
       <div className="tm-void absolute inset-0" style={{ ["--tm" as string]: theme.tint, ["--tm-l" as string]: theme.light }}>
-        <i />
-        <i />
-        <i />
+        {[0, 1, 2].map((i) => (
+          <i key={i}>
+            <SkyStone tint={theme.tint} light={theme.light} seed={i} />
+          </i>
+        ))}
       </div>
     );
   }
@@ -122,8 +172,9 @@ const FireBack: React.FC<{ theme: TemperTheme }> = ({ theme }) => {
     <svg viewBox="0 0 120 60" className="absolute inset-x-0 bottom-0 h-[62%] w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <FlameDefs id={id} tint={theme.tint} light={theme.light} />
       <ellipse cx="60" cy="50" rx="58" ry="16" fill={`url(#${id}g)`} />
-      {[14, 30, 46, 74, 90, 106].map((x, i) => (
-        <Flame key={i} id={id} x={x} base={56} h={30 + (i % 3) * 7} w={8} tint={theme.tint} light={theme.light} delay={-i * 0.21} />
+      <FireRing id={id} cy={55} rx={50} ry={7} tint={theme.tint} front={false} />
+      {[16, 31, 46, 74, 89, 104].map((x, i) => (
+        <Flame key={i} id={id} x={x} base={55 - Math.sqrt(Math.max(0, 1 - ((x - 60) / 50) ** 2)) * 7} h={24 + (i % 3) * 6} w={5.5} tint={theme.tint} light={theme.light} delay={-i * 0.21} />
       ))}
     </svg>
   );
@@ -137,21 +188,21 @@ export const TemperFront: React.FC<{ theme: TemperTheme; refs: React.MutableRefO
       <svg viewBox="0 0 120 60" className="absolute inset-x-0 bottom-0 h-[52%] w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <defs>
           <linearGradient id="tm-wood" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#4a3020" />
-            <stop offset="0.4" stopColor="#8a6040" />
-            <stop offset="1" stopColor="#3a2418" />
+            <stop offset="0" stopColor="#1e1612" />
+            <stop offset="0.4" stopColor="#4a3424" />
+            <stop offset="1" stopColor="#17110e" />
           </linearGradient>
         </defs>
         <g ref={(el) => void (refs.current.prop = el)}>
-          <ellipse cx="60" cy="14" rx="46" ry="8" fill={theme.tint} stroke={INK} strokeWidth="1.2" />
+          <ellipse cx="60" cy="14" rx="46" ry="8" fill={theme.tint} stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" />
           <ellipse cx="54" cy="12" rx="22" ry="3" fill={theme.light} opacity={sand ? 0.25 : 0.4} />
           {sand && Array.from({ length: 14 }, (_, i) => <circle key={i} cx={22 + i * 5.5} cy={14 + ((i * 7) % 5) - 2} r="0.9" fill="#2a2c30" opacity="0.6" />)}
-          <path d="M14 14 Q16 54 30 58 L90 58 Q104 54 106 14 Q60 26 14 14 Z" fill="url(#tm-wood)" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M14 14 Q16 54 30 58 L90 58 Q104 54 106 14 Q60 26 14 14 Z" fill="url(#tm-wood)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.6" strokeLinejoin="round" />
           {[24, 38, 52, 66, 80, 94].map((x) => (
-            <path key={x} d={`M${x} ${17 + Math.abs(x - 60) * 0.06} L${x + (x < 60 ? 1 : -1)} 57`} stroke={INK} strokeWidth="0.7" opacity="0.4" />
+            <path key={x} d={`M${x} ${17 + Math.abs(x - 60) * 0.06} L${x + (x < 60 ? 1 : -1)} 57`} stroke="#c9a878" strokeWidth="0.35" opacity="0.3" />
           ))}
-          <path d="M15 26 Q60 38 105 26 M18 46 Q60 56 102 46" fill="none" stroke="#b08a3a" strokeWidth="2.4" />
-          <path d="M15 26 Q60 38 105 26 M18 46 Q60 56 102 46" fill="none" stroke={INK} strokeWidth="0.6" opacity="0.5" />
+          <path d="M15 26 Q60 38 105 26 M18 46 Q60 56 102 46" fill="none" stroke="#6a5226" strokeWidth="1.8" />
+          <path d="M15 25.4 Q60 37.4 105 25.4 M18 45.4 Q60 55.4 102 45.4" fill="none" stroke={GOLD} strokeWidth="0.5" opacity="0.85" />
         </g>
       </svg>
     );
@@ -160,10 +211,27 @@ export const TemperFront: React.FC<{ theme: TemperTheme; refs: React.MutableRefO
     return (
       <svg viewBox="0 0 120 40" className="absolute inset-x-0 bottom-0 h-[34%] w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <g ref={(el) => void (refs.current.prop = el)}>
-          <path d="M4 38 L14 26 L106 26 L116 38 Z" fill="#cfe6f4" stroke="#6a96b8" strokeWidth="1.2" opacity="0.92" />
-          <path d="M20 30 L40 34 L36 37 M70 28 L90 33 M54 31 L60 36" stroke="#ffffff" strokeWidth="1" opacity="0.8" fill="none" />
+          <defs>
+            <linearGradient id="tm-ice" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#e6f4fc" stopOpacity="0.7" />
+              <stop offset="0.45" stopColor="#7fa6c2" stopOpacity="0.55" />
+              <stop offset="1" stopColor="#1e3446" stopOpacity="0.75" />
+            </linearGradient>
+            <linearGradient id="tm-icicle" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stopColor="#4a6e88" stopOpacity="0.7" />
+              <stop offset="1" stopColor="#f2fbff" stopOpacity="0.85" />
+            </linearGradient>
+          </defs>
+          <path d="M4 38 L14 26 L106 26 L116 38 Z" fill="url(#tm-ice)" />
+          <path d="M14 26 L106 26" stroke="#ffffff" strokeWidth="0.6" opacity="0.75" />
+          <path d="M4 38 L14 26 M116 38 L106 26 M4 38 L116 38" stroke="rgba(242, 248, 255, 0.55)" strokeWidth="0.45" fill="none" />
+          <path d="M20 29.5 L40 33.5 L36 36.5 M70 28 L90 32.5 L94 36 M54 30.5 L60 35.5" stroke="#f2fbff" strokeWidth="0.45" opacity="0.7" fill="none" />
+          <path d="M28 27.2 L48 27.2 M66 27.2 L80 27.2" stroke="#ffffff" strokeWidth="0.9" opacity="0.35" strokeLinecap="round" />
           {[18, 36, 84, 102].map((x, i) => (
-            <path key={i} d={`M${x} 27 L${x + 3} ${14 - (i % 2) * 6} L${x + 6} 27 Z`} fill="#e8f6ff" stroke="#6a96b8" strokeWidth="0.8" />
+            <g key={i}>
+              <path d={`M${x} 27 L${x + 3} ${14 - (i % 2) * 6} L${x + 6} 27 Z`} fill="url(#tm-icicle)" stroke="rgba(242, 251, 255, 0.75)" strokeWidth="0.4" strokeLinejoin="round" />
+              <path d={`M${x + 3} ${15 - (i % 2) * 6} L${x + 3.4} 26.5`} stroke="#ffffff" strokeWidth="0.35" opacity="0.6" />
+            </g>
           ))}
         </g>
       </svg>
@@ -180,8 +248,9 @@ const FireFront: React.FC<{ theme: TemperTheme; refs: React.MutableRefObject<Tem
       <FlameDefs id={id} tint={theme.tint} light={theme.light} />
       <g ref={(el) => void (refs.current.prop = el)} style={{ transformOrigin: "60px 40px", transformBox: "view-box" }}>
         {[22, 40, 80, 98].map((x, i) => (
-          <Flame key={i} id={id} x={x} base={39} h={26 + (i % 2) * 6} w={7} tint={theme.tint} light={theme.light} delay={-i * 0.27} />
+          <Flame key={i} id={id} x={x} base={33 + Math.sqrt(Math.max(0, 1 - ((x - 60) / 50) ** 2)) * 5} h={20 + (i % 2) * 5} w={5} tint={theme.tint} light={theme.light} delay={-i * 0.27} />
         ))}
+        <FireRing id={id} cy={33} rx={50} ry={6} tint={theme.tint} front={true} />
       </g>
     </svg>
   );

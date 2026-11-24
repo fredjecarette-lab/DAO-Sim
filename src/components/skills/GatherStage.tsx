@@ -390,9 +390,10 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
         {skill === "fishing" && (
           <svg className="pointer-events-none absolute inset-0 z-[2] h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <g ref={(el) => void (rig.rod = el)} style={{ transformOrigin: "27% 68%", transformBox: "view-box" }}>
-              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#3b2c1e" strokeWidth="2.4" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
-              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#8a6a44" strokeWidth="0.8" vectorEffect="non-scaling-stroke" strokeLinecap="round" opacity=".7" />
-              <path d="M72 12 Q 75 50, 76 76" fill="none" stroke="#efe6d2" strokeWidth="0.8" vectorEffect="non-scaling-stroke" opacity=".85" />
+              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#241a14" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#d9b465" strokeWidth="0.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" opacity=".45" />
+              <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#d9b465" strokeWidth="2.6" vectorEffect="non-scaling-stroke" strokeDasharray="0.9 18" strokeLinecap="butt" opacity=".9" />
+              <path d="M72 12 Q 75 50, 76 76" fill="none" stroke="#f2ead6" strokeWidth="0.5" vectorEffect="non-scaling-stroke" opacity=".85" />
             </g>
           </svg>
         )}
@@ -500,17 +501,12 @@ const PICK = (
 );
 const AXE = (
   <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-    <defs>
-      <linearGradient id="gs-steel" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#c9ced8" />
-        <stop offset="1" stopColor="#4a4e58" />
-      </linearGradient>
-    </defs>
-    <path d="M30 57 L30 11" stroke="#4a3220" strokeWidth="4.4" strokeLinecap="round" />
-    <path d="M29 56 L29 12" stroke="#9a744a" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
-    <path d="M31 9 C 44 6, 54 13, 55 27 C 47 22, 39 22, 31 25 Z" fill="url(#gs-steel)" stroke="#141218" strokeWidth="1.1" strokeLinejoin="round" />
-    <path d="M52 14 C 54 18, 55 22, 55 26" fill="none" stroke="#fff" strokeWidth=".9" opacity=".7" />
-    <rect x="26" y="8" width="7" height="8" rx="1.5" fill="#2a2a30" stroke="#141218" strokeWidth=".8" />
+    <rect x="28.2" y="11" width="3.6" height="47" rx="1.6" fill="url(#gs-haft)" stroke="#d9b465" strokeOpacity=".45" strokeWidth=".5" />
+    <path d="M28 52 h4 M28 49.5 h4" stroke="#d9b465" strokeWidth=".9" />
+    <path d="M31 9 C 44 6, 54 13, 55 27 C 47 22, 39 22, 31 25 Z" fill="url(#gs-steel)" stroke="#d9b465" strokeOpacity=".7" strokeWidth=".6" strokeLinejoin="round" />
+    <path d="M52.5 14 C 54.2 18, 55 22, 55 26" fill="none" stroke="#fff" strokeWidth=".6" opacity=".7" />
+    <path d="M36 12.5 C 43 11.5, 48 14, 50 18" fill="none" stroke="#d9b465" strokeWidth=".4" opacity=".6" />
+    <rect x="26.4" y="8" width="7.2" height="8" rx="1.2" fill="#1e1c20" stroke="#d9b465" strokeWidth=".7" />
   </svg>
 );
 

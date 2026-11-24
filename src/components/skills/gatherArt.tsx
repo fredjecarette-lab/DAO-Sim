@@ -357,24 +357,40 @@ const PINE_PADS = [
   [60, 34, 16, 8],
 ];
 
-/** A cluster of foliage painted in dabs: a dark mass, then mid and light dabs, heavier to the upper left. */
+/**
+ * A cluster of foliage in the minigames' manner: a dark, quiet mass with a hairline edge in its own lighter
+ * green, soft dabs of light heavier to the upper left, and a scatter of fine leaf strokes.
+ */
 export function Foliage({ cx, cy, rx, ry, leaf, r, flat = false }: { cx: number; cy: number; rx: number; ry: number; leaf: string; r: () => number; flat?: boolean }) {
-  const dark = mix(leaf, "#000000", 0.42);
-  const light = mix(leaf, "#ffffff", 0.24);
+  const dark = mix(leaf, "#0e120f", 0.55);
+  const mid = mix(leaf, "#0e120f", 0.2);
+  const light = mix(leaf, "#f4f0d8", 0.3);
   const mass = blob(cx, cy, rx, ry, 12, r, 0.22);
-  const dabs = Array.from({ length: flat ? 16 : 20 }, () => {
+  const dabs = Array.from({ length: flat ? 12 : 14 }, () => {
     const a = r() * Math.PI * 2;
     const d = Math.sqrt(r());
-    const x = cx + Math.cos(a) * rx * d * 0.92;
-    const y = cy + Math.sin(a) * ry * d * 0.85;
+    const x = cx + Math.cos(a) * rx * d * 0.85;
+    const y = cy + Math.sin(a) * ry * d * 0.8;
     const upperLeft = x < cx && y < cy;
-    return { x, y, w: flat ? 3.4 + r() * 3 : 2.2 + r() * 2.4, h: flat ? 0.9 + r() * 0.8 : 1.4 + r() * 1.4, rot: flat ? (r() - 0.5) * 20 : r() * 180, c: upperLeft || r() < 0.3 ? light : leaf, o: 0.75 + r() * 0.25 };
+    return { x, y, w: flat ? 3 + r() * 2.6 : 2 + r() * 2, h: flat ? 0.8 + r() * 0.6 : 1.2 + r() * 1.1, rot: flat ? (r() - 0.5) * 20 : r() * 180, c: upperLeft ? light : mid, o: upperLeft ? 0.5 + r() * 0.25 : 0.6 + r() * 0.3 };
+  });
+  const strokes = Array.from({ length: flat ? 7 : 9 }, () => {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r()) * 0.8;
+    const x = cx + Math.cos(a) * rx * d;
+    const y = cy + Math.sin(a) * ry * d;
+    const ang = flat ? (r() - 0.5) * 0.5 : r() * Math.PI;
+    const l = flat ? 4 + r() * 3 : 2.4 + r() * 2;
+    return `M${(x - Math.cos(ang) * l).toFixed(1)} ${(y - Math.sin(ang) * l).toFixed(1)} Q${x.toFixed(1)} ${(y - 0.8).toFixed(1)} ${(x + Math.cos(ang) * l).toFixed(1)} ${(y + Math.sin(ang) * l).toFixed(1)}`;
   });
   return (
     <g>
-      <path d={mass} fill={dark} stroke={BRUSH} strokeWidth="0.8" strokeOpacity="0.7" />
+      <path d={mass} fill={dark} stroke={light} strokeWidth="0.45" strokeOpacity="0.5" />
       {dabs.map((b, i) => (
         <ellipse key={i} cx={b.x} cy={b.y} rx={b.w} ry={b.h} fill={b.c} opacity={b.o} transform={`rotate(${b.rot} ${b.x} ${b.y})`} />
+      ))}
+      {strokes.map((d, i) => (
+        <path key={`s${i}`} d={d} fill="none" stroke={light} strokeWidth="0.4" opacity="0.55" strokeLinecap="round" />
       ))}
     </g>
   );
@@ -384,8 +400,9 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
   const id = useId().replace(/:/g, "");
   const p = treeOf(itemKey);
   const r = rng(itemKey);
-  const barkL = mix(p.bark, "#ffffff", 0.22);
-  const barkD = mix(p.bark, "#000000", 0.45);
+  const barkL = mix(p.bark, "#ffffff", 0.12);
+  const barkD = mix(p.bark, "#000000", 0.55);
+  const barkLine = mix(p.bark, "#f4e8cc", 0.45);
   const shape = p.kind === "conifer" ? (itemKey === "nether_cypress" ? "cypress" : "pine") : p.kind;
   // Crooked trunks with a lean and branches, rooted bottom middle; the notch on the side facing you.
   const TRUNKS: Record<string, { trunk: string; branches: string[] }> = {
@@ -410,25 +427,26 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
         <defs>
           <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor={barkD} />
-            <stop offset="0.38" stopColor={barkL} />
-            <stop offset="1" stopColor={barkD} />
+            <stop offset="0.38" stopColor={mix(p.bark, "#000000", 0.15)} />
+            <stop offset="1" stopColor={mix(barkD, "#000000", 0.3)} />
           </linearGradient>
         </defs>
         {tk.branches.map((d, i) => (
           <g key={i}>
-            <path d={d} fill="none" stroke={BRUSH} strokeWidth={4.2 - i * 0.4} strokeLinecap="round" />
-            <path d={d} fill="none" stroke={barkL} strokeWidth={2.4 - i * 0.3} strokeLinecap="round" />
+            <path d={d} fill="none" stroke={barkD} strokeWidth={3.4 - i * 0.35} strokeLinecap="round" />
+            <path d={d} fill="none" stroke={barkLine} strokeWidth="0.45" strokeLinecap="round" opacity="0.55" transform="translate(-0.6 -0.6)" />
           </g>
         ))}
-        <path d={tk.trunk} fill={`url(#${id}b)`} stroke={BRUSH} strokeWidth="1.3" strokeLinejoin="round" />
-        {Array.from({ length: 8 }, (_, i) => {
-          const y = 92 + i * 8 + r() * 4;
-          const x = 53 + r() * 9;
-          return <path key={i} d={`M${x} ${y} c ${1 + r() * 2} ${3 + r() * 3}, ${-1 - r() * 2} ${5 + r() * 3}, 0 ${7 + r() * 4}`} fill="none" stroke={BRUSH} strokeWidth="0.8" opacity="0.5" />;
+        <path d={tk.trunk} fill={`url(#${id}b)`} stroke={barkLine} strokeOpacity="0.5" strokeWidth="0.5" strokeLinejoin="round" />
+        {/* The grain: fine pale lines running up the trunk */}
+        {Array.from({ length: 9 }, (_, i) => {
+          const y = 90 + i * 7.5 + r() * 4;
+          const x = 52 + r() * 11;
+          return <path key={i} d={`M${x} ${y} c ${1 + r() * 2} ${4 + r() * 3}, ${-1 - r() * 2} ${6 + r() * 3}, 0 ${9 + r() * 4}`} fill="none" stroke={barkLine} strokeWidth="0.4" opacity="0.4" />;
         })}
         {/* A knot and the roots */}
-        <ellipse cx="60" cy="104" rx="2.2" ry="3" fill={barkD} stroke={BRUSH} strokeWidth="0.6" />
-        <path d="M50 158 C44 154 38 154 30 157 M70 158 C76 153 84 153 92 156" fill="none" stroke={barkD} strokeWidth="3.4" strokeLinecap="round" />
+        <ellipse cx="60" cy="104" rx="2" ry="2.8" fill={barkD} stroke={barkLine} strokeOpacity="0.6" strokeWidth="0.45" />
+        <path d="M50 158 C44 154 38 154 30 157 M70 158 C76 153 84 153 92 156" fill="none" stroke={barkD} strokeWidth="2.8" strokeLinecap="round" />
       </>
     ) : null;
   const notch = (
@@ -436,8 +454,8 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
       ref={(el) => void (refs.current.notch = el)}
       d="M50 118 L59 124 L50 130 Z"
       fill="#e6d2a6"
-      stroke="#5a4028"
-      strokeWidth="0.7"
+      stroke={GOLD}
+      strokeWidth="0.4"
       style={{ transformOrigin: "50px 124px", transformBox: "view-box", transform: "scaleX(0.25)" }}
     />
   );
@@ -450,7 +468,12 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
           const d = Math.sqrt(r()) * 0.85;
           const x = cx + Math.cos(a) * rx * d;
           const y = cy + Math.sin(a) * ry * d;
-          return <circle key={`a${i}`} cx={x} cy={y} r={1.1 + r() * 1.1} fill={p.accent} stroke={mix(p.accent ?? "#000000", "#000000", 0.4)} strokeWidth="0.35" />;
+          return (
+            <g key={`a${i}`}>
+              <circle cx={x} cy={y} r={2.6} fill={p.accent} opacity="0.18" />
+              <circle cx={x} cy={y} r={1 + r() * 0.9} fill={p.accent} stroke={mix(p.accent ?? "#ffffff", "#ffffff", 0.5)} strokeWidth="0.3" />
+            </g>
+          );
         })
       : null;
   let crown: React.ReactNode = null;
@@ -508,14 +531,14 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
     crown = (
       <>
         {boughs.map((b, i) => (
-          <path key={`h${i}`} d={`M${b[0]} ${b[1]} C ${b[2]} ${b[3]}, ${b[4]} ${b[5]}, ${b[6]} ${b[7]}`} fill="none" stroke={BRUSH} strokeWidth={i === 4 ? 1.4 : 2} strokeLinecap="round" opacity="0.85" />
+          <path key={`h${i}`} d={`M${b[0]} ${b[1]} C ${b[2]} ${b[3]}, ${b[4]} ${b[5]}, ${b[6]} ${b[7]}`} fill="none" stroke={barkD} strokeWidth={i === 4 ? 1.2 : 1.7} strokeLinecap="round" opacity="0.9" />
         ))}
         {boughs.slice(0, 4).map((b, i) => {
           const [x, y] = at(b, 0.6);
           return <Foliage key={`f${i}`} cx={x} cy={y} rx={11} ry={5} leaf={p.leaf} r={r} flat />;
         })}
         {strands.map((s, i) => (
-          <path key={i} d={s.d} fill="none" stroke={s.light ? mix(p.leaf, "#ffffff", 0.3) : p.leaf} strokeWidth={i % 4 ? 1.2 : 1.8} strokeLinecap="round" opacity="0.9" strokeDasharray="5 1.6" />
+          <path key={i} d={s.d} fill="none" stroke={s.light ? mix(p.leaf, "#f4f0d8", 0.35) : mix(p.leaf, "#0e120f", 0.25)} strokeWidth={i % 4 ? 0.9 : 1.3} strokeLinecap="round" opacity="0.85" strokeDasharray="5 1.6" />
         ))}
         {accents(10, boughs.slice(0, 4).map((b) => [...at(b, 0.7), 10, 30]))}
       </>
@@ -528,7 +551,8 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
       [64, 6, -2, 8],
       [76, 14, 3, 6],
     ];
-    const leafDark = mix(p.leaf, "#000000", 0.35);
+    const leafDark = mix(p.leaf, "#0e120f", 0.5);
+    const leafLine = mix(p.leaf, "#f4f0d8", 0.45);
     const leaves = Array.from({ length: 22 }, () => {
       const st = stalks[Math.floor(r() * stalks.length)];
       const y = 12 + r() * 74;
@@ -540,32 +564,44 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
     });
     crown = (
       <>
+        <defs>
+          <linearGradient id={`${id}bb`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={mix(p.bark, "#0e120f", 0.55)} />
+            <stop offset="0.4" stopColor={mix(p.bark, "#0e120f", 0.15)} />
+            <stop offset="1" stopColor={mix(p.bark, "#0e120f", 0.6)} />
+          </linearGradient>
+        </defs>
         {stalks.map(([x, top, lean, w], i) => (
           <g key={i}>
-            <path d={`M${x - w / 2} 158 L${x - w / 2 + lean} ${top} L${x + w / 2 + lean} ${top} L${x + w / 2} 158 Z`} fill={i === 1 ? p.bark : mix(p.bark, "#000000", 0.14 + i * 0.05)} stroke={BRUSH} strokeWidth="0.9" />
-            <path d={`M${x - w / 2 + 1.3} 158 L${x - w / 2 + lean + 1.3} ${top}`} stroke={p.accent} strokeWidth="0.9" opacity="0.55" />
+            <path d={`M${x - w / 2} 158 L${x - w / 2 + lean} ${top} L${x + w / 2 + lean} ${top} L${x + w / 2} 158 Z`} fill={`url(#${id}bb)`} opacity={1 - i * 0.08} stroke={leafLine} strokeOpacity="0.45" strokeWidth="0.45" />
+            <path d={`M${x - w / 2 + 1.2} 158 L${x - w / 2 + lean + 1.2} ${top}`} stroke={p.accent} strokeWidth="0.5" opacity="0.5" />
             {Array.from({ length: 6 }, (_, k) => {
               const y = top + 18 + k * 24;
               const xx = x + (lean * (158 - y)) / (158 - top);
-              return <path key={k} d={`M${xx - w / 2 - 0.6} ${y} Q${xx} ${y + 2.2} ${xx + w / 2 + 0.6} ${y}`} fill="none" stroke={BRUSH} strokeWidth="1.1" />;
+              return (
+                <g key={k}>
+                  <path d={`M${xx - w / 2} ${y} Q${xx} ${y + 1.8} ${xx + w / 2} ${y}`} fill="none" stroke={leafDark} strokeWidth="1.2" />
+                  <path d={`M${xx - w / 2} ${y - 0.9} Q${xx} ${y + 0.9} ${xx + w / 2} ${y - 0.9}`} fill="none" stroke={GOLD} strokeWidth="0.4" opacity="0.6" />
+                </g>
+              );
             })}
           </g>
         ))}
         {leaves.map((d, i) => (
-          <path key={`l${i}`} d={d} fill={i % 3 ? leafDark : p.leaf} opacity="0.92" />
+          <path key={`l${i}`} d={d} fill={i % 3 ? leafDark : mix(p.leaf, "#0e120f", 0.25)} stroke={leafLine} strokeWidth="0.35" strokeOpacity="0.5" opacity="0.95" />
         ))}
       </>
     );
   }
   return (
     <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <ellipse cx="60" cy="158" rx="42" ry="4" fill="#000" opacity="0.24" />
+      <ellipse cx="60" cy="158" rx="40" ry="3.6" fill="#000" opacity="0.2" />
       {bark}
       <g ref={(el) => void (refs.current.crown = el)} style={{ transformOrigin: "60px 150px", transformBox: "view-box" }}>
         {crown}
       </g>
       {notch}
-      <path d="M30 158 C31 152 29 148 26 145 M38 158 C39 151 42 148 46 146 M84 158 C84 151 87 147 91 145 M92 158 C93 153 96 150 99 149" fill="none" stroke={BRUSH} strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+      <path d="M30 158 C31 152 29 148 26 145 M38 158 C39 151 42 148 46 146 M84 158 C84 151 87 147 91 145 M92 158 C93 153 96 150 99 149" fill="none" stroke="#3a4a34" strokeWidth="0.6" strokeLinecap="round" opacity="0.7" />
     </svg>
   );
 };
@@ -581,8 +617,9 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
   const id = useId().replace(/:/g, "");
   const p = plantOf(itemKey);
   const r = rng(itemKey);
-  const leafD = mix(p.leaf, "#000000", 0.35);
-  const leafL = mix(p.leaf, "#ffffff", 0.25);
+  const leafD = mix(p.leaf, "#0e120f", 0.45);
+  const leafL = mix(p.leaf, "#f4f0d8", 0.3);
+  const line = mix(p.tint.main, "#ffffff", 0.55);
   const blades = Array.from({ length: 16 }, (_, i) => {
     const x = 14 + i * 4.6 + (r() - 0.5) * 3;
     const h = 18 + r() * 22;
@@ -600,10 +637,12 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
       case "mushroom":
         return (
           <>
-            <path d={`M${x - 2.4} 78 Q${x - 1.6} ${y + 10} ${x - 1.8} ${y + 4} L${x + 1.8} ${y + 4} Q${x + 1.6} ${y + 10} ${x + 2.4} 78 Z`} fill="#efe8d8" stroke={INK} strokeWidth="0.7" />
-            <path d={`M${x - 11} ${y + 5} Q${x} ${y - 9} ${x + 11} ${y + 5} Q${x} ${y + 8} ${x - 11} ${y + 5} Z`} fill={p.tint.main} stroke={INK} strokeWidth="0.9" />
-            <path d={`M${x - 6} ${y} Q${x - 2} ${y - 4} ${x + 3} ${y - 3}`} fill="none" stroke="#fff" strokeWidth="1" opacity="0.7" />
-            <circle cx={x + 4} cy={y + 1} r="1.1" fill={p.tint.dark} opacity="0.6" />
+            <path d={`M${x - 2.2} 78 Q${x - 1.5} ${y + 10} ${x - 1.6} ${y + 4} L${x + 1.6} ${y + 4} Q${x + 1.5} ${y + 10} ${x + 2.2} 78 Z`} fill="#cfc6b2" stroke={line} strokeOpacity="0.6" strokeWidth="0.4" />
+            <path d={`M${x - 11} ${y + 5} Q${x} ${y - 9} ${x + 11} ${y + 5} Q${x} ${y + 8} ${x - 11} ${y + 5} Z`} fill={mix(p.tint.main, "#2a2620", 0.3)} stroke={line} strokeOpacity="0.8" strokeWidth="0.5" />
+            {[-6, -3, 0, 3, 6].map((dx) => (
+              <path key={dx} d={`M${x + dx * 1.2} ${y + 5.6} L${x + dx} ${y + 4}`} stroke={p.tint.dark} strokeWidth="0.35" opacity="0.7" />
+            ))}
+            <path d={`M${x - 6} ${y} Q${x - 2} ${y - 4} ${x + 3} ${y - 3}`} fill="none" stroke="#fff" strokeWidth="0.6" opacity="0.65" />
           </>
         );
       case "lotus":
@@ -611,7 +650,7 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
           <>
             <path d={`M${x} 78 L${x} ${y + 6}`} stroke={leafD} strokeWidth="1.4" />
             {[-50, -25, 0, 25, 50].map((a, k) => (
-              <path key={k} transform={`rotate(${a} ${x} ${y + 6})`} d={`M${x} ${y + 6} Q${x - 4} ${y - 2} ${x} ${y - 8} Q${x + 4} ${y - 2} ${x} ${y + 6} Z`} fill={k % 2 ? p.tint.light : p.tint.main} stroke={p.tint.dark} strokeWidth="0.6" />
+              <path key={k} transform={`rotate(${a} ${x} ${y + 6})`} d={`M${x} ${y + 6} Q${x - 4} ${y - 2} ${x} ${y - 8} Q${x + 4} ${y - 2} ${x} ${y + 6} Z`} fill={k % 2 ? p.tint.light : p.tint.main} opacity="0.9" stroke={line} strokeWidth="0.4" />
             ))}
             <circle cx={x} cy={y + 3} r="1.8" fill="#f4d470" />
           </>
@@ -620,7 +659,7 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
         return (
           <>
             <path d={`M${x} ${y - 7} q 2 -3 5 -3`} fill="none" stroke={leafD} strokeWidth="1" />
-            <circle cx={x} cy={y} r="6" fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.8" />
+            <circle cx={x} cy={y} r="6" fill={p.tint.main} stroke={line} strokeWidth="0.45" />
             <ellipse cx={x - 2} cy={y - 2} rx="2" ry="1.4" fill={p.tint.light} opacity="0.85" />
           </>
         );
@@ -639,9 +678,9 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
             <path d={`M${x} 78 C ${x - 3} ${y + 26}, ${x + 3} ${y + 14}, ${x} ${y + 4}`} fill="none" stroke={leafD} strokeWidth="1.4" />
             {p.kind === "flower"
               ? [0, 72, 144, 216, 288].map((a, k) => (
-                  <path key={k} transform={`rotate(${a + i * 11} ${x} ${y})`} d={`M${x} ${y} Q${x - 4} ${y - 5} ${x} ${y - 10} Q${x + 4} ${y - 5} ${x} ${y} Z`} fill={k % 2 ? p.tint.main : p.tint.light} stroke={p.tint.dark} strokeWidth="0.6" />
+                  <path key={k} transform={`rotate(${a + i * 11} ${x} ${y})`} d={`M${x} ${y} Q${x - 4} ${y - 5} ${x} ${y - 10} Q${x + 4} ${y - 5} ${x} ${y} Z`} fill={k % 2 ? p.tint.main : p.tint.light} opacity="0.92" stroke={line} strokeWidth="0.4" />
                 ))
-              : [[-3, 0], [3, 0], [0, -4], [-1.5, 4], [2.5, 4]].map(([dx, dy], k) => <circle key={k} cx={x + dx} cy={y + dy} r="2.4" fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.5" />)}
+              : [[-3, 0], [3, 0], [0, -4], [-1.5, 4], [2.5, 4]].map(([dx, dy], k) => <circle key={k} cx={x + dx} cy={y + dy} r="2.2" fill={p.tint.main} stroke={line} strokeWidth="0.35" />)}
             <circle cx={x} cy={y} r="1.6" fill={p.tint.light} />
           </>
         );
@@ -655,15 +694,15 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
           <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
         </radialGradient>
       </defs>
-      <ellipse cx="50" cy="78" rx="44" ry="4" fill="#000" opacity="0.24" />
-      {/* An earth mound under the leaves */}
-      <path d="M8 79 C 18 70, 34 66, 50 66 C 66 66, 82 70, 92 79 Z" fill="#3a3028" opacity="0.85" />
+      <ellipse cx="50" cy="78" rx="42" ry="3.6" fill="#000" opacity="0.2" />
+      {/* An earth mound under the leaves, hairline-edged */}
+      <path d="M8 79 C 18 70, 34 66, 50 66 C 66 66, 82 70, 92 79 Z" fill="#2a2420" stroke={GOLD} strokeOpacity="0.35" strokeWidth="0.45" />
       <g ref={(el) => void (refs.current.sway = el)} style={{ transformOrigin: "50px 78px", transformBox: "view-box" }}>
         {p.kind === "lotus" ? (
           <>
             <ellipse cx="50" cy="76" rx="40" ry="5" fill="#5a7a84" opacity="0.6" />
             {[28, 70].map((x, i) => (
-              <path key={i} d={`M${x - 12} 74 A 12 4 0 1 0 ${x + 12} 74 L ${x} 74 Z`} fill={p.leaf} stroke={INK} strokeWidth="0.8" />
+              <path key={i} d={`M${x - 12} 74 A 12 4 0 1 0 ${x + 12} 74 L ${x} 74 Z`} fill={leafD} stroke={leafL} strokeOpacity="0.6" strokeWidth="0.45" />
             ))}
           </>
         ) : p.kind === "vine" ? (
@@ -671,10 +710,10 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
             <path key={i} d={`M${18 + i * 16} 78 C ${10 + i * 16} 60, ${30 + i * 14} 50, ${20 + i * 16} 30`} fill="none" stroke={i % 2 ? p.leaf : leafD} strokeWidth="2" strokeLinecap="round" />
           ))
         ) : p.kind === "moss" ? (
-          <path d={blob(50, 70, 36, 10, 14, r, 0.2)} fill={p.leaf} stroke={INK} strokeWidth="0.9" />
+          <path d={blob(50, 70, 36, 10, 14, r, 0.2)} fill={leafD} stroke={leafL} strokeOpacity="0.6" strokeWidth="0.45" />
         ) : (
           blades.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke={i % 3 ? p.leaf : i % 2 ? leafD : leafL} strokeWidth={p.kind === "leafy" ? 3 : 1.6} strokeLinecap="round" />
+            <path key={i} d={d} fill="none" stroke={i % 3 ? mix(p.leaf, "#0e120f", 0.2) : i % 2 ? leafD : leafL} strokeWidth={p.kind === "leafy" ? 2.4 : 1.2} strokeLinecap="round" />
           ))
         )}
         {spots.map(([x, y], i) => (
@@ -703,16 +742,18 @@ export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs> }> = 
       <g ref={(el) => void (refs.current.bush = el)} style={{ transformOrigin: "86px 88px", transformBox: "view-box" }}>
         <Foliage cx={90} cy={70} rx={20} ry={17} leaf="#46583e" r={r} />
         <Foliage cx={78} cy={78} rx={13} ry={10} leaf="#52664a" r={r} />
-        <path d="M84 88 C 84 82, 86 78, 90 74 M92 88 C 93 82, 96 78, 100 76" fill="none" stroke={BRUSH} strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+        <path d="M84 88 C 84 82, 86 78, 90 74 M92 88 C 93 82, 96 78, 100 76" fill="none" stroke="#2a2018" strokeWidth="0.8" strokeLinecap="round" opacity="0.8" />
       </g>
       <g ref={(el) => void (refs.current.spring = el)} style={{ transformOrigin: "22px 88px", transformBox: "view-box" }}>
-        <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#3b2c1e" strokeWidth="3.2" strokeLinecap="round" />
-        <path d="M26 66 l -8 -6 M30 48 l 8 -8 M44 30 l -4 -9" stroke="#3b2c1e" strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M76 24 L 70 76" stroke="#d8c49a" strokeWidth="1.1" />
+        <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#2a2018" strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#c9a878" strokeWidth="0.4" strokeLinecap="round" opacity="0.5" transform="translate(-0.7 -0.4)" />
+        <path d="M26 66 l -8 -6 M30 48 l 8 -8 M44 30 l -4 -9" stroke="#2a2018" strokeWidth="1.2" strokeLinecap="round" />
+        <path d="M76 24 L 70 76" stroke="#e8d8b0" strokeWidth="0.6" opacity="0.9" />
       </g>
-      <ellipse cx="66" cy="81" rx="13" ry="4.6" fill="none" stroke="#d8c49a" strokeWidth="1.5" />
-      <circle cx="66" cy="82" r="2.4" fill="#a8502e" />
-      <path d="M6 88 C8 82 6 78 2 75 M14 88 C15 81 18 78 22 76 M50 88 C51 83 49 80 46 78 M100 88 C101 82 104 79 108 78" fill="none" stroke={INK} strokeWidth="1.2" strokeLinecap="round" opacity="0.85" />
+      <ellipse cx="66" cy="81" rx="13" ry="4.6" fill="none" stroke="#e8d8b0" strokeWidth="0.7" opacity="0.9" />
+      <ellipse cx="66" cy="81" rx="13" ry="4.6" fill="none" stroke={GOLD} strokeWidth="0.3" strokeDasharray="1.4 1.2" opacity="0.8" />
+      <circle cx="66" cy="82" r="2" fill="#b0503a" stroke="#f0c8a8" strokeWidth="0.35" />
+      <path d="M6 88 C8 82 6 78 2 75 M14 88 C15 81 18 78 22 76 M50 88 C51 83 49 80 46 78 M100 88 C101 82 104 79 108 78" fill="none" stroke="#3a4a34" strokeWidth="0.6" strokeLinecap="round" opacity="0.75" />
     </svg>
   );
 };

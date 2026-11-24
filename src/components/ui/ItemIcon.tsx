@@ -225,7 +225,8 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
         placeholder
       )}
       {count != null && count > 1 && (
-        <span className="absolute bottom-0.5 right-0.5 rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink">
+        // Inside a rarity frame it sits above the coloured bottom edge, never on it.
+        <span className={cx("absolute rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink shadow-[0_0_0_1px_rgba(21,21,26,0.08)]", framed ? "bottom-[5px] right-[3px]" : "bottom-0.5 right-0.5")}>
           {count}
         </span>
       )}

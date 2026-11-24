@@ -645,6 +645,7 @@ const BuildingScreen: React.FC<
       onDeliverCommission={onAdvanceCompanionBondQuest}
       onManageGear={onManageGear}
       onOpenUpgrades={openUpgrades}
+      heroPortrait={lifeView?.heroPortrait}
     />
   );
 

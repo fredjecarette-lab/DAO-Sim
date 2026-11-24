@@ -250,6 +250,7 @@ export const SkillScreen: React.FC<LifeSkillsViewProps & { skill: IdleSkillId; i
         onUseUtilityScroll={props.onUseUtilityScroll}
         onDeliverCommission={props.onDeliverCommission}
         onManageGear={props.onManageGear}
+        heroPortrait={props.heroPortrait}
       />
     );
 

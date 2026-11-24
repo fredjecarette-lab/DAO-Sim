@@ -169,7 +169,7 @@ export function stationJobs(state: GameState, station: JobStation): TimedJob[] {
   return (state.jobs ?? []).filter((j) => j.station === station);
 }
 
-function stationBuildingLevel(state: GameState | undefined, station: JobStation): number {
+export function stationBuildingLevel(state: GameState | undefined, station: JobStation): number {
   const b = STATION_BUILDING[station];
   return b && state ? state.buildings?.[b] ?? 0 : 0;
 }

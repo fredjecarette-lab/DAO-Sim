@@ -682,6 +682,7 @@ const BuildingScreen: React.FC<
             onWaterAll={onWaterAll}
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
+            heroPortrait={lifeView?.heroPortrait}
           />
         );
       case "alchemy_hall":

@@ -19,11 +19,12 @@ import { resolveItemArt } from "../ui/ItemIcon";
 import { windowOpen } from "../../utils/windowNav";
 import { Seal, cx } from "../ui";
 import { boxIn, dropItems, play, puffs, ring, sparks, spawn, removeOnEnd, swingTrail } from "./sceneFx";
+import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type TemperRefs } from "./temperScene";
 import "../world/huntStage.css";
 import "./gatherStage.css";
 import "./craftStage.css";
 
-export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe"];
+export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
 /** The hall's painting is only the far atmosphere: framed on a quiet part of it (the alchemy hall's own
  *  cauldron stays out of shot), softened and washed out so the station in front leads. */
@@ -32,10 +33,11 @@ const BACKDROP_FRAME: Partial<Record<JobStation, React.CSSProperties>> = {
   alchemy: { backgroundSize: "175%", backgroundPosition: "0% 35%" },
   forge: { backgroundSize: "150%", backgroundPosition: "0% 30%" },
   scribe: { backgroundSize: "150%", backgroundPosition: "15% 40%" },
+  tempering: { backgroundSize: "150%", backgroundPosition: "50% 40%" },
 };
 
 /** One beat of work (a toss, a palm push, a hammer blow, a brush stroke). */
-const BEAT_MS: Partial<Record<JobStation, number>> = { cooking: 1500, alchemy: 1800, forge: 1100, scribe: 1300 };
+const BEAT_MS: Partial<Record<JobStation, number>> = { cooking: 1500, alchemy: 1800, forge: 1100, scribe: 1300, tempering: 1700 };
 
 const svgUrl = (svg: string) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 /** Until dishes and tools are painted: a steaming bowl, a forged tool head. */
@@ -308,6 +310,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const ingot = useRef<SVGGElement | null>(null);
   const paper = useRef<SVGGElement | null>(null);
   const strokes = useRef<(SVGPathElement | null)[]>([]);
+  const temper = useRef<TemperRefs>({ prop: null, aura: null });
+  const theme = temperTheme(job.targetId);
 
   const level = stationBuildingLevel(game, station);
   const building = STATION_BUILDING[station];
@@ -408,6 +412,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         play(ingot.current, [{ filter: "brightness(1.6)" }, { filter: "brightness(1)" }], { duration: 260 });
         if (!reduced) play(spot.current, [{ transform: "none" }, { transform: "translate3d(0, 1.5px, 0)", offset: 0.2 }, { transform: "none" }], { duration: 180 });
       }, 760 * 0.55);
+    } else if (station === "tempering") {
+      temperBeat(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current, reduced);
     } else if (station === "scribe") {
       // One stroke of the script goes down.
       if (!reduced) play(hero.current, [{ transform: "none" }, { transform: "translate3d(5px, 3px, 0) rotate(3deg)", offset: 0.4 }, { transform: "none" }], { duration: 900, easing: "ease-in-out" });
@@ -443,6 +449,8 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       puffs(fx.current, ix, iy, "mote", 8, "rgba(240,240,240,0.9)");
       play(ingot.current, [{ opacity: 1 }, { opacity: 0, offset: 0.2 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }], { duration: 1600 });
       dropItems({ fx: fx.current, world: w }, item, { x: ix, y: iy }, ground, true, false, sp.x - 16);
+    } else if (station === "tempering") {
+      temperDone(temperTheme(live.current.targetId), fx.current, temper.current, w, hero.current);
     } else if (station === "scribe") {
       play(paper.current, [{ filter: "brightness(1)" }, { filter: "brightness(1.5) drop-shadow(0 0 6px #ffe08a)", offset: 0.3 }, { filter: "brightness(1)" }], { duration: 900 });
       const px = sp.x + sp.w * 0.55;
@@ -498,8 +506,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     alchemy: { right: "12%", bottom: 6, width: 116, height: 108 },
     forge: { right: "4%", bottom: 6, width: 150, height: 116 },
     scribe: { right: "12%", bottom: 6, width: 122, height: 102 },
+    tempering: { left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 },
   };
-  const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%" };
+  const HERO_LEFT: Record<string, string> = { cooking: "24%", alchemy: "20%", forge: "18%", scribe: "26%", tempering: "calc(50% - 40px)" };
 
   return (
     <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", className)} aria-hidden="true">
@@ -510,7 +519,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
         <div className="hs-wash cs-wash absolute inset-0" />
         <div className="hs-shade absolute inset-0" />
         {/* Warm light from the fire or furnace */}
-        {station !== "scribe" && <div className="cs-warm absolute inset-0" />}
+        {station !== "scribe" && (station !== "tempering" || theme.kind === "fire") && <div className="cs-warm absolute inset-0" />}
         <div className="hs-groundline absolute inset-x-0" />
 
         <div ref={spot} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
@@ -520,6 +529,11 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
             <Cauldron lidRef={(el) => void (lid.current = el)} glowRef={(el) => void (brew.current = el)} />
           ) : station === "forge" ? (
             <Anvil ingotRef={(el) => void (ingot.current = el)} />
+          ) : station === "tempering" ? (
+            // The war drum stands behind you, off to your right; everything else surrounds you.
+            <div className="absolute inset-0" style={theme.kind === "drum" ? { transform: "translate3d(46px, -6px, 0) scale(1.15)", transformOrigin: "50% 100%" } : undefined}>
+              <TemperBack theme={theme} refs={temper} />
+            </div>
           ) : (
             <Desk strokeRefs={strokes} paperRef={(el) => void (paper.current = el)} />
           )}
@@ -546,6 +560,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
                     <Seal glyph="主" tone="vermilion" size={38} />
                   </div>
                 )}
+                {station === "tempering" && <div ref={(el) => void (temper.current.aura = el)} className="tm-aura absolute inset-0" />}
               </div>
             </div>
           </div>
@@ -557,6 +572,12 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
             </div>
           )}
         </div>
+
+        {station === "tempering" && (
+          <div className="pointer-events-none absolute z-[2]" style={{ left: "calc(50% - 75px)", bottom: 4, width: 150, height: 130 }}>
+            <TemperFront theme={theme} refs={temper} />
+          </div>
+        )}
 
         <div ref={fx} className="pointer-events-none absolute inset-0 z-[3]" />
       </div>

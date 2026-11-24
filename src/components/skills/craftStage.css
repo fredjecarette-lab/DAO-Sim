@@ -59,3 +59,73 @@
 /* The hall's painting, far behind: softer and paler than a region painting. */
 .cs-sky { filter: saturate(0.45) contrast(0.8) brightness(1.06) blur(1.4px); }
 .cs-wash { opacity: 0.48; }
+
+/* Tempering: the void's dark dome pressing down, frost crystals, needles, the golden pulse through you. */
+.tm-void { pointer-events: none; }
+.tm-void::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 4%;
+  bottom: 2%;
+  border-radius: 50% 50% 8% 8%;
+  background: radial-gradient(60% 70% at 50% 60%, transparent 40%, color-mix(in srgb, var(--tm) 70%, transparent) 100%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tm-l) 40%, transparent);
+  animation: csFlicker 3s ease-in-out infinite;
+}
+.tm-void i {
+  position: absolute;
+  width: 14px;
+  height: 10px;
+  border-radius: 40% 60% 50% 50%;
+  background: color-mix(in srgb, var(--tm) 85%, #000);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--tm-l) 50%, transparent);
+  animation: tmFloat 5s ease-in-out infinite;
+}
+.tm-void i:nth-child(1) { left: 28%; top: 12%; }
+.tm-void i:nth-child(2) { left: 64%; top: 8%; width: 18px; animation-delay: -1.7s; }
+.tm-void i:nth-child(3) { left: 46%; top: 2%; width: 10px; height: 8px; animation-delay: -3.2s; }
+@keyframes tmFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 6px, 0) rotate(8deg); }
+}
+.tm-frost {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0 10%, #fff 12%, transparent 14% 26%, #fff 28%, transparent 30% 43%, #fff 45%, transparent 47% 60%, #fff 62%, transparent 64% 76%, #fff 78%, transparent 80% 93%, #fff 95%, transparent 97%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  filter: drop-shadow(0 0 2px #bfe6ff);
+}
+.tm-needle { position: absolute; width: 18px; height: 2px; margin-top: -1px; transform-origin: 100% 50%; pointer-events: none; box-shadow: 0 0 2px rgba(0, 0, 0, 0.35); }
+.tm-press { position: absolute; width: 70px; height: 96px; border-radius: 50%; border: 2px solid; pointer-events: none; }
+.tm-aura {
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 236, 170, 0.95), rgba(255, 200, 90, 0.5) 60%, transparent);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-void::before, .tm-void i { animation: none; }
+}
+/* The needles waiting in a slow ring around you. */
+.tm-orbit { width: 0; height: 0; animation: tmSpin 18s linear infinite; }
+.tm-orbit i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 2px;
+  margin-top: -1px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, #3a3e48 30%, #f2f5fa 92%);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.35);
+  opacity: 0.95;
+}
+@keyframes tmSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tm-orbit { animation: none; } }

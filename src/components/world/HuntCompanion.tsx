@@ -64,11 +64,17 @@ const ImpactLine: React.FC<{ game: GameState; refHunt: HuntRef; companionId: str
   const d = impact(game, refHunt, companionId);
   const parts = [
     d.kills ? `${d.kills > 0 ? "+" : ""}${d.kills}% kills/h` : "",
-    d.xp ? `${d.xp > 0 ? "+" : ""}${d.xp}% XP/h` : "",
+    // XP follows kills, so it is only worth its own number when the companion adds to it.
+    d.xp && d.xp !== d.kills ? `${d.xp > 0 ? "+" : ""}${d.xp}% XP/h` : "",
     fmtHours(d.lastsWith) !== fmtHours(d.lastsAlone) ? `lasts ${fmtHours(d.lastsAlone)} → ${fmtHours(d.lastsWith)}` : "",
   ].filter(Boolean);
   if (!parts.length) return null;
-  return <span className="block text-[11px] font-semibold tabular-nums text-jade">{parts.join(" · ")}</span>;
+  return (
+    <span className="block text-[11.5px] leading-snug">
+      <span className="font-semibold text-ink-2">Together</span>
+      <span className="font-semibold tabular-nums text-jade"> · {parts.join(" · ")}</span>
+    </span>
+  );
 };
 
 /** The block on the Martial Path panel: who hunts beside you, their effects, and the picker. */

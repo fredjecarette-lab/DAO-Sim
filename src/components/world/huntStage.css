@@ -57,19 +57,26 @@
   background: radial-gradient(closest-side, rgba(10, 8, 8, 0.5), rgba(10, 8, 8, 0));
   pointer-events: none;
 }
-.hs-standee-frame {
-  border-radius: 999px 999px 6px 6px;
-  box-shadow: 0 0 0 1.5px rgba(214, 188, 124, 0.95), 0 0 0 3px rgba(30, 22, 16, 0.55), 0 6px 10px -4px rgba(0, 0, 0, 0.55);
-  background: #2a2622;
+/* Until a cut-out exists: the portrait feathered into the scene (soft at the sides, gone at the feet). */
+.hs-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 50%, rgba(0, 0, 0, 0.55) 74%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 52% at 50% 46%, #000 50%, rgba(0, 0, 0, 0.55) 74%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 16%, #000 68%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
-.hs-standee-gloss {
-  background: linear-gradient(160deg, rgba(255, 250, 235, 0.22) 0%, rgba(255, 250, 235, 0) 38%), linear-gradient(to top, rgba(20, 14, 10, 0.35) 0%, rgba(20, 14, 10, 0) 30%);
-}
-.hs-plinth {
-  height: 7px;
-  border-radius: 3px;
-  background: linear-gradient(#3b2f25, #1c1612);
-  box-shadow: inset 0 1px 0 rgba(214, 188, 124, 0.85);
+.hs-vignette > img { filter: saturate(0.9) contrast(1.04); object-position: 50% 4%; }
+/* A creature without its own painting: an ink silhouette of one of its kind, with a pale misty rim. */
+.hs-silhouette { filter: drop-shadow(0 0 1px rgba(245, 238, 222, 0.75)) drop-shadow(0 0 6px rgba(245, 238, 222, 0.35)); }
+.hs-silhouette-ink {
+  background:
+    radial-gradient(70% 50% at 45% 30%, rgba(92, 86, 96, 0.55), rgba(92, 86, 96, 0) 70%),
+    linear-gradient(to top, #141216 0%, #24222a 55%, #3a3740 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
 }
 .hs-tint {
   position: absolute;
@@ -192,6 +199,13 @@
 }
 .hs-hud { transition: opacity 400ms ease; }
 .hs-hud-off { opacity: 0; transition: opacity 500ms ease 450ms; }
+.hs-track { background: rgba(0, 0, 0, 0.5); }
+.hs-bar-hero {
+  transform-origin: 0 50%;
+  background: linear-gradient(#58c79a, #23795a);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.3, 1), background-color 400ms ease;
+}
+.hs-bar-hero-low { background: linear-gradient(#e0703f, #9c2a1c); }
 .hs-bar-fill,
 .hs-bar-ghost {
   transform-origin: 0 50%;
@@ -279,18 +293,31 @@
   pointer-events: none;
   opacity: 0;
 }
+/* A companion's mark on the creature: a small seal stamp (gold: an opening, violet: hindered). */
 .hs-mark {
   font-family: var(--font-seal);
   width: 22px;
   height: 22px;
   display: grid;
   place-items: center;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 14px;
   line-height: 1;
+  rotate: -6deg;
 }
-.hs-mark-gold { background: #c79a3c; color: #fff6e0; box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.6), 0 0 8px 2px rgba(230, 180, 70, 0.55); }
-.hs-mark-violet { background: #6b4aa8; color: #f1e9ff; box-shadow: 0 0 0 1px rgba(230, 215, 255, 0.55), 0 0 8px 2px rgba(120, 80, 200, 0.5); width: 26px; height: 26px; font-size: 17px; }
+.hs-mark-gold {
+  background: #b98a2e;
+  color: #fff6e0;
+  box-shadow: inset 0 0 0 1.5px #b98a2e, inset 0 0 0 2.5px rgba(255, 240, 205, 0.75), 0 0 10px 2px rgba(230, 180, 70, 0.45);
+}
+.hs-mark-violet {
+  background: #5d3f95;
+  color: #f1e9ff;
+  box-shadow: inset 0 0 0 1.5px #5d3f95, inset 0 0 0 2.5px rgba(235, 222, 255, 0.7), 0 0 10px 2px rgba(120, 80, 200, 0.4);
+  width: 25px;
+  height: 25px;
+  font-size: 16px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hs-idle,

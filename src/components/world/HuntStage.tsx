@@ -43,6 +43,28 @@ export const CreatureArt: React.FC<{ monster: MonsterDef; size: number; classNam
   );
 };
 
+/**
+ * Most creatures have no painting yet. Rather than a seal tile, the scene shows an ink silhouette
+ * of a painted creature of the same kind (picked steadily by id), so it reads as a shape in the
+ * mist; the creature's own painting replaces it the moment it exists.
+ */
+const STAND_IN: Record<MonsterDef["kind"], string[]> = {
+  beast: ["bamboo_hollows_ironclaw_fox", "frostveil_steppe_white_calamity", "ironback_ravine_mountain_splitter", "misty_thickets_shrine_lion", "misty_thickets_antler_king", "cloud_sea_hound_lord"],
+  spirit: ["bamboo_hollows_mistweaver_moth", "bamboo_hollows_withered_shade", "abyss_underways_nine_mirror_vixen", "cloud_sea_taixu"],
+  cultivator: ["bamboo_hollows_ruin_scavenger", "relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant"],
+  construct: ["coldiron_caverns_frost_golem", "starfall_ruins_mandate_orrery", "ashen_wastes_unburied_marshal"],
+  undead: ["ironback_ravine_gravecrag_ghoul", "bamboo_hollows_withered_shade", "ashen_wastes_unburied_marshal", "relic_ruins_three_crowned_revenant"],
+  dragon: ["starfall_ruins_stardrake", "wyrm_trench_huoluan", "coldiron_caverns_old_silt_coil", "wyrm_trench_ashwing_matriarch"],
+  demon: ["abyss_underways_yinsi", "lotus_marshes_nine_petal_lotus", "lotus_marshes_crow_mother", "ashen_wastes_blood_trial_revenant"],
+  celestial: ["roc_peaks_tribunal_skyrider", "unwritten_edge_proofreader", "unwritten_edge_last_correction", "roc_peaks_kunlei"],
+};
+const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+/** A silhouette for a creature without its own painting (or undefined when none of its kind is painted). */
+export function creatureStandIn(monster: MonsterDef): string | undefined {
+  const pool = (STAND_IN[monster.kind] ?? []).map((id) => artFor("creatures", id)).filter((x): x is string => !!x);
+  return pool.length ? pool[hashId(monster.id) % pool.length] : undefined;
+}
+
 export type HuntPerk = "strike" | "crit" | "guard" | "weaken" | "mend" | "leech" | "haste" | "spoils" | "insight" | "provision" | "bane" | "style";
 
 export interface HuntStageProps {
@@ -70,6 +92,10 @@ export interface HuntStageProps {
   kills?: number;
   /** Your crit chance (0..1): that share of hits shows as crits. */
   crit?: number;
+  /** Your health now (shown on the scene, top left); `low` turns the bar red. */
+  heroHp?: { value: number; max: number; low?: boolean };
+  /** The creature's level (shown by its health bar). */
+  foeLevel?: number;
   /** The region painting (16:9) behind the scene; ink mountains when missing. */
   backdrop?: string;
   /** The companion hunting with you, if any (acts on its first perk). */
@@ -583,6 +609,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   crit = 0,
   backdrop,
   companion,
+  heroHp,
+  foeLevel,
 }) => {
   const style: CombatStyle = combatStyle ?? "blade";
   const reduced = useReducedMotion();
@@ -592,9 +620,12 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   const propWalking = hasClock ? progressMs >= fightMs : fightDone >= 1;
   const walkElapsed = hasClock ? Math.max(0, progressMs - fightMs) : 0;
   const perk = companion?.perks[0];
-  const foeArt = artFor("creatures", monster.id);
+  const ownArt = artFor("creatures", monster.id);
+  const standIn = ownArt ? undefined : creatureStandIn(monster);
+  const foeArt = ownArt ?? standIn;
   const bigFoe = monster.rank >= 9;
-  const foeSize = bigFoe ? 136 : 122;
+  // Small fry stand smaller than the region's elite and guardian.
+  const foeSize = bigFoe ? 140 : Math.round(104 + clamp(monster.rank, 1, 8) * 3);
 
   const rig = useRef<Rig>({ ...NO_RIG }).current;
   const live = useRef<Live>({
@@ -806,8 +837,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     const isHero = who === "hero";
     const cut = isHero ? heroFigure?.ready : companion?.figure;
     const portrait = isHero ? heroPortrait : companion?.portrait;
-    const w = isHero ? 64 : 52;
-    const h = isHero ? 86 : 70;
+    const w = isHero ? 84 : 68;
+    const h = isHero ? 118 : 96;
     if (cut) {
       const fh = isHero ? 132 : 108;
       return (
@@ -818,20 +849,17 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         </div>
       );
     }
+    // No cut-out yet: the portrait, feathered into the mist (a painted figure emerging from the scene).
     return (
-      <div className="relative flex flex-col items-center">
-        <div className="hs-standee-frame relative overflow-hidden" style={{ width: w, height: h }}>
-          {portrait ? (
-            <img src={portrait} alt="" decoding="async" className="h-full w-full object-cover object-top" />
-          ) : (
-            <div className="grid h-full w-full place-items-center bg-paper-3">
-              <Seal glyph={isHero ? "主" : "友"} tone={isHero ? "vermilion" : "jade"} size={isHero ? 40 : 32} />
-            </div>
-          )}
-          <div className="hs-standee-gloss absolute inset-0" />
-          {isHero && <div ref={(el) => void (rig.heroTint = el)} className="hs-tint hs-tint-red" />}
-        </div>
-        <div className="hs-plinth -mt-px" style={{ width: w + 10 }} />
+      <div className="hs-vignette relative" style={{ width: w, height: h }}>
+        {portrait ? (
+          <img src={portrait} alt="" decoding="async" className="h-full w-full object-cover" />
+        ) : (
+          <div className="grid h-full w-full place-items-center">
+            <Seal glyph={isHero ? "主" : "友"} tone={isHero ? "vermilion" : "jade"} size={isHero ? 40 : 32} />
+          </div>
+        )}
+        {isHero && <div ref={(el) => void (rig.heroTint = el)} className="hs-tint hs-tint-red hs-vignette" />}
       </div>
     );
   };
@@ -853,7 +881,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
 
         {/* The companion, a step behind you */}
         {companion && (
-          <div ref={(el) => void (rig.compSlot = el)} className="absolute z-[1]" style={{ left: "3.5%", bottom: 20 }}>
+          <div ref={(el) => void (rig.compSlot = el)} className="absolute z-[1]" style={{ left: "1.5%", bottom: 18 }}>
             <div ref={(el) => void (rig.compAct = el)}>
               <div className="hs-bob hs-bob-b">
                 <div className="hs-idle-slow">{figure("comp")}</div>
@@ -864,7 +892,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         )}
 
         {/* You */}
-        <div ref={(el) => void (rig.heroSlot = el)} className="absolute z-[2]" style={{ left: companion ? "19%" : "9%", bottom: 12 }}>
+        <div ref={(el) => void (rig.heroSlot = el)} className="absolute z-[2]" style={{ left: companion ? "17%" : "8%", bottom: 10 }}>
           <div className="hs-shadow" style={{ width: 74 }} />
           <div ref={(el) => void (rig.heroAct = el)} style={{ transformOrigin: "50% 100%" }}>
             <div ref={(el) => void (rig.heroReact = el)} style={{ transformOrigin: "50% 100%" }}>
@@ -896,10 +924,19 @@ export const HuntStage: React.FC<HuntStageProps> = ({
                   <div className="hs-idle absolute inset-0">
                     {foeArt ? (
                       <>
-                        <img src={foeArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                        {standIn ? (
+                          <div className="hs-silhouette absolute inset-0">
+                            <div className="hs-silhouette-ink absolute inset-0" style={mask(foeArt)} />
+                          </div>
+                        ) : (
+                          <img src={foeArt} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                        )}
                         <div className="hs-tint hs-tint-die" style={mask(foeArt)} />
                         <div ref={(el) => void (rig.foeRed = el)} className="hs-tint hs-tint-red" style={mask(foeArt)} />
-                        <div ref={(el) => void (rig.foeWhite = el)} className="hs-tint hs-tint-white" style={mask(foeArt)} />
+                        {/* On an ink silhouette a full white flash would turn it into a ghost: half as strong. */}
+                        <div className="absolute inset-0" style={standIn ? { opacity: 0.5 } : undefined}>
+                          <div ref={(el) => void (rig.foeWhite = el)} className="hs-tint hs-tint-white" style={mask(foeArt)} />
+                        </div>
                       </>
                     ) : (
                       <div className="absolute inset-x-0 bottom-0 flex flex-col items-center">
@@ -909,7 +946,6 @@ export const HuntStage: React.FC<HuntStageProps> = ({
                           <div ref={(el) => void (rig.foeRed = el)} className="hs-tint hs-tint-red rounded-[4px]" />
                           <div ref={(el) => void (rig.foeWhite = el)} className="hs-tint hs-tint-white rounded-[4px]" />
                         </div>
-                        <div className="hs-plinth -mt-px" style={{ width: bigFoe ? 88 : 78 }} />
                       </div>
                     )}
                   </div>
@@ -982,11 +1018,24 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         <div ref={(el) => void (rig.fx = el)} className="pointer-events-none absolute inset-0 z-[3]" />
       </div>
 
-      {/* Its name and health */}
-      <div className={cx("hs-hud absolute right-2 top-2 z-[4] w-[46%] max-w-[220px]", (foeMode === "die" || foeMode === "away") && "hs-hud-off")}>
-        <div className="hs-plaque rounded-[5px] px-1.5 pb-1 pt-[3px]">
-          <div className="truncate text-[10.5px] font-semibold leading-tight">{monster.name}</div>
-          <div className="relative mt-[3px] h-[5px] overflow-hidden rounded-full bg-[rgba(0,0,0,0.5)]">
+      {/* Your health (left) and the creature's (right), facing each other like the fighters below. */}
+      {heroHp && (
+        <div className="hs-hud absolute left-2 top-2 z-[4] w-[40%] max-w-[190px]">
+          <div className="hs-plaque flex items-center gap-1.5 rounded-[5px] px-1.5 py-[4px]">
+            <div className="hs-track relative h-[5px] min-w-0 flex-1 overflow-hidden rounded-full">
+              <div
+                className={cx("hs-bar-hero absolute inset-0 rounded-full", heroHp.low && "hs-bar-hero-low")}
+                style={{ transform: `scaleX(${clamp(heroHp.value / Math.max(1, heroHp.max), 0, 1)})` }}
+              />
+            </div>
+            <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums">{fmtDmg(heroHp.value)}</span>
+          </div>
+        </div>
+      )}
+      <div className={cx("hs-hud absolute right-2 top-2 z-[4] w-[40%] max-w-[190px]", (foeMode === "die" || foeMode === "away") && "hs-hud-off")}>
+        <div className="hs-plaque flex items-center gap-1.5 rounded-[5px] px-1.5 py-[4px]">
+          {foeLevel != null && <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums">Lv {foeLevel}</span>}
+          <div className="hs-track relative h-[5px] min-w-0 flex-1 overflow-hidden rounded-full">
             <div ref={(el) => void (rig.barGhost = el)} className="hs-bar-ghost absolute inset-0 rounded-full" />
             <div ref={(el) => void (rig.barFill = el)} className="hs-bar-fill absolute inset-0 rounded-full" />
           </div>

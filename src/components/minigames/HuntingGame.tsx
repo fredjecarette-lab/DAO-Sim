@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { motion } from "../ui";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { DiamondPip, GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, PawPrint, RunningBeast, VERMILION } from "./gatherPieces";
 
 const PRINTS = 3;
 const LEAD_MS = 350;
@@ -189,60 +189,58 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
 
   const beastInRing = Math.abs(beastX - ringX) <= ringW / 2;
   const showBeast = phase === "strike" || (phase === "done" && strike !== "fled");
+  const lastPrint = printHits.length - 1;
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
+      <GatherStyle />
+      <p className="mg-prompt">
         {phase === "track" ? (
-          <>Tap each <span className="font-semibold text-[#e8b954]">footprint</span> as it appears.</>
+          <>Tap each <span className="mg-em">footprint</span> as it appears.</>
         ) : (
-          <>Strike the beast while it is inside the <span className="font-semibold text-[#e8b954]">gold ring</span>.</>
+          <>Strike the beast while it is inside the <span className="mg-em">gold ring</span>.</>
         )}
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
-        <span>{phase === "track" ? "Tracking" : "Strike"}</span>
-        <span className="flex gap-1">
-          {Array.from({ length: PRINTS }, (_, i) => (
-            <span
-              key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                printHits[i] === undefined ? "bg-[#4a4a52]" : printHits[i] ? "bg-[#36a67d]" : "bg-[#c2414f]"
-              }`}
-            />
-          ))}
-          <span
-            className={`ml-1 h-2.5 w-2.5 rotate-45 ${
-              strike == null ? "bg-[#4a4a52]" : strike === "hit" ? "bg-[#e8b954]" : "bg-[#c2414f]"
-            }`}
+      <GatherHud
+        label={phase === "track" ? "Tracking" : "Strike"}
+        pips={Array.from({ length: PRINTS }, (_, i) =>
+          printHits[i] === undefined ? (i === printIdx ? "now" : undefined) : printHits[i] ? "done" : "miss"
+        )}
+        extra={
+          <DiamondPip
+            state={strike == null ? (phase === "strike" ? "now" : undefined) : strike === "hit" ? "done" : "miss"}
           />
-        </span>
-      </div>
+        }
+      />
 
       <div
-        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
-        style={{ background: "linear-gradient(#34331f 0%, #26261a 60%, #1c1c13 100%)", touchAction: "none" }}
+        className="mg-stage h-56 w-full"
+        style={{ touchAction: "none" }}
         onPointerDown={onFieldDown}
         onContextMenu={(e) => e.preventDefault()}
       >
-        {/* Grass tufts */}
+        {/* The forest floor: a faint trail and ink grass at the edges */}
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          <g fill="none" stroke="#4b5a33" strokeWidth="1.2" opacity="0.7">
-            {[
-              [8, 90],
-              [30, 14],
-              [47, 92],
-              [72, 18],
-              [90, 88],
-            ].map(([x, y]) => (
+          <path
+            d="M-4 70 C18 58 30 36 50 42 S82 62 104 40"
+            fill="none"
+            stroke={PAPER}
+            strokeOpacity=".06"
+            strokeWidth="26"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+          <g fill="none" stroke={PAPER} strokeOpacity=".2" strokeWidth="1" strokeLinecap="round">
+            {[4, 11, 23, 30, 44, 57, 66, 79, 88, 96].map((x, k) => (
               <path
-                key={`${x}-${y}`}
-                d={`M${x} ${y} l-2 -6 M${x} ${y} l0 -7 M${x} ${y} l2 -6`}
+                key={x}
+                d={`M${x} 100 q${-1 - (k % 3)} -${6 + (k % 4) * 2} ${-3 - (k % 2) * 2} -${10 + (k % 3) * 3} M${x + 1} 100 q1 -${5 + (k % 3) * 2} ${2 + (k % 2)} -${8 + (k % 4) * 2}`}
                 vectorEffect="non-scaling-stroke"
               />
             ))}
@@ -262,84 +260,110 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
                 data-hunt="print"
                 aria-label={live ? "Fresh footprint" : "Old footprint"}
                 disabled={!live}
-                className="absolute grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
-                style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                className="absolute grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+                style={{ left: `${p.x}%`, top: `${p.y}%`, WebkitTapHighlightColor: "transparent" }}
               >
-                {live &&
-                  (reduce ? (
-                    <span aria-hidden="true" className="absolute inset-0 rounded-full border-2 border-[#e8b954]/70" />
-                  ) : (
-                    <motion.span
+                {live && (
+                  <>
+                    <span
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full border-2 border-[#e8b954]"
-                      initial={{ scale: 1.25, opacity: 1 }}
-                      animate={{ scale: 0.7, opacity: 0.2 }}
-                      transition={{ duration: printMs / 1000, ease: "linear" }}
+                      className="gp-pulse pointer-events-none absolute inset-1 rounded-full"
+                      style={{ background: "radial-gradient(circle, rgba(232,185,84,.32) 0%, rgba(232,185,84,.08) 55%, transparent 72%)" }}
                     />
-                  ))}
-                <svg
+                    <span
+                      key={`cd-${i}`}
+                      aria-hidden="true"
+                      className="gp-countdown pointer-events-none absolute inset-0 rounded-full"
+                      style={{
+                        boxShadow: `inset 0 0 0 1.5px ${GOLD_HI}, 0 0 10px rgba(232,185,84,.3)`,
+                        ["--dur" as string]: `${printMs}ms`,
+                      }}
+                    />
+                  </>
+                )}
+                <span
                   aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  className="h-8 w-8"
-                  style={{ transform: `rotate(${p.rot}deg)`, opacity: live ? 1 : 0.3 }}
+                  className={`pointer-events-none block h-11 w-11 ${live ? "gp-pop" : ""}`}
+                  style={{ opacity: live ? 1 : 0.4, transition: "opacity 260ms ease-out" }}
                 >
-                  <g fill={past ? (printHits[i] ? "#7ee3bc" : "#c2414f") : "#e3dfd4"}>
-                    <ellipse cx="12" cy="15" rx="5" ry="4.2" />
-                    <circle cx="6.2" cy="9.5" r="1.9" />
-                    <circle cx="10" cy="6.5" r="1.9" />
-                    <circle cx="14" cy="6.5" r="1.9" />
-                    <circle cx="17.8" cy="9.5" r="1.9" />
-                  </g>
-                </svg>
+                  <span className="block h-full w-full" style={{ transform: `rotate(${p.rot}deg)` }}>
+                    <PawPrint tint={past ? (printHits[i] ? GOLD : VERMILION) : undefined} />
+                  </span>
+                </span>
               </button>
             );
           })}
+        {phase === "track" && lastPrint >= 0 && !reduce && (
+          <InkBurst
+            key={`pfx-${lastPrint}`}
+            x={trail[lastPrint].x}
+            y={trail[lastPrint].y}
+            tone={printHits[lastPrint] ? "gold" : "miss"}
+            size={printHits[lastPrint] ? 88 : 64}
+          />
+        )}
 
-        {/* Strike phase: ring + beast */}
+        {/* Strike phase: the gold ring (a hunter's sight) and the running beast */}
         {phase !== "track" && (
           <span
             data-hunt="ring"
             aria-hidden="true"
-            className={`absolute top-[60%] aspect-square min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] transition-colors duration-75 ${
-              showBeast && beastInRing
-                ? "border-[#f5d78a] bg-[#e8b954]/25 shadow-[0_0_18px_rgba(232,185,84,0.7)]"
-                : "border-[#e8b954]/70 bg-[#e8b954]/5"
-            }`}
-            style={{ left: `${ringX}%`, width: `${ringW}%` }}
-          />
+            className="gp-fade-in absolute top-[60%] aspect-square min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              left: `${ringX}%`,
+              width: `${ringW}%`,
+              boxShadow: `inset 0 0 0 1.5px ${GOLD_HI}, inset 0 0 0 5px rgba(8,8,11,.3), inset 0 0 0 6px rgba(236,198,110,.35)`,
+            }}
+          >
+            <span
+              className="pointer-events-none absolute inset-0 rounded-full"
+              style={{
+                background: "radial-gradient(circle, rgba(255,233,168,.32) 0%, rgba(232,185,84,.12) 50%, transparent 70%)",
+                boxShadow: "0 0 22px rgba(232,185,84,.5)",
+                opacity: showBeast && beastInRing ? 1 : 0,
+                transition: "opacity 90ms ease-out",
+              }}
+            />
+            <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+              <g stroke={GOLD_HI} strokeWidth="2.2" strokeLinecap="round" opacity=".85">
+                <path d="M50 -8 V6 M50 94 V108 M-8 50 H6 M94 50 H108" />
+              </g>
+            </svg>
+          </span>
         )}
         {phase === "ready" && (
-          <span className="absolute left-1/2 top-[22%] -translate-x-1/2 font-heading text-[18px] font-bold text-[#e8b954]">
+          <span className="gp-word gp-rise pointer-events-none absolute inset-x-0 top-[16%] text-center text-[19px] text-[#ecc66e]">
             Ready…
           </span>
         )}
         {showBeast && (
-          <button
-            type="button"
-            data-hunt="beast"
-            aria-label="Beast"
-            className="absolute top-[60%] grid h-12 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center"
-            style={{ left: `${beastX}%` }}
+          <span
+            className="pointer-events-none absolute inset-0"
+            style={{ transform: `translateX(${beastX}%)` }}
           >
-            <svg aria-hidden="true" viewBox="0 0 64 40" className="h-10 w-16">
-              <g fill="#0b0806" stroke="#b0832b" strokeWidth="1">
-                <rect x="16" y="27" width="3.5" height="11" rx="1" />
-                <rect x="23" y="28" width="3.5" height="10" rx="1" />
-                <rect x="37" y="28" width="3.5" height="10" rx="1" />
-                <rect x="43" y="27" width="3.5" height="11" rx="1" />
-                <ellipse cx="30" cy="22" rx="20" ry="11" />
-                <path d="M45 14 L60 21 L58 28 L45 29 Z" />
-                <path d="M14 14 L18 9 L22 13 L26 8 L30 12 L34 8 L38 12 L42 9" fill="none" />
-              </g>
-              <path d="M57 26 q4 -1 3 -6" fill="none" stroke="#f1eee6" strokeWidth="1.4" />
-              <circle cx="52" cy="19" r="1.5" fill="#e8b954" />
-            </svg>
-          </button>
+            <button
+              type="button"
+              data-hunt="beast"
+              aria-label="Beast"
+              className="pointer-events-auto absolute left-0 top-[60%] grid h-16 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center"
+              style={{ WebkitTapHighlightColor: "transparent" }}
+            >
+              <span className={`pointer-events-none block h-[3.3rem] w-24 ${phase === "strike" ? "gp-gallop" : ""}`}>
+                <RunningBeast />
+              </span>
+            </button>
+          </span>
+        )}
+        {phase === "done" && strike === "hit" && !reduce && (
+          <InkBurst key="hit" x={ringX} y={60} tone="gold" size={130} />
+        )}
+        {phase === "done" && strike === "miss" && !reduce && (
+          <InkBurst key="miss" x={beastX} y={60} tone="miss" size={90} />
         )}
         {phase === "done" && strike && (
           <span
-            className={`absolute left-1/2 top-[18%] -translate-x-1/2 whitespace-nowrap font-heading text-[18px] font-bold ${
-              strike === "hit" ? "text-[#e8b954]" : "text-[#f0a3a0]"
+            className={`gp-word gp-rise pointer-events-none absolute inset-x-0 top-[14%] whitespace-nowrap text-center text-[19px] ${
+              strike === "hit" ? "text-[#ecc66e]" : "text-[#eba79f]"
             }`}
           >
             {strike === "hit" ? "Struck!" : strike === "miss" ? "Missed!" : "It escaped"}
@@ -347,9 +371,7 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
         )}
       </div>
 
-      <p className="text-xs text-[#cbc7be]">
-        {phase === "track" ? "Follow the trail…" : "Tap the beast inside the ring"}
-      </p>
+      <p className="mg-caption">{phase === "track" ? "Follow the trail…" : "Tap the beast inside the ring"}</p>
     </div>
   );
 };

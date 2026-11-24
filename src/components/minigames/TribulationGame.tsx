@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { InkIcon } from "../ui";
+import { BoltStrike, Cultivator, EASE, GOLD, GOLD_2, TribStyle, jaggedRing, useShake } from "./tribulationPieces";
+import { useReducedMotion } from "motion/react";
 
 const GAP_MS = 650;
 const DRAIN_PER_SEC = 45;
@@ -39,6 +40,8 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
   const resultsRef = useRef<boolean[]>([]);
   const doneRef = useRef(false);
   const lastPulse = useRef(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   const finish = () => {
     if (doneRef.current) return;
@@ -122,82 +125,140 @@ export const TribulationGame: React.FC<MinigameProps> = ({ params, onComplete })
   };
 
   const shieldUp = holding && reserve > 0;
+  const misses = results.filter((r) => !r).length;
+  useShake(stageRef, misses, reduce);
+  const last = results.length ? results[results.length - 1] : null;
+  const ringScale = 0.4 + ring * 0.6;
+  const low = reserve < 25;
 
   return (
     <div
-      className="flex h-full w-full select-none flex-col items-center justify-between gap-4 py-2"
+      className="flex w-full select-none flex-col items-center gap-3.5 py-1"
       style={{ touchAction: "none" }}
       onPointerDown={down}
       onPointerUp={up}
       onPointerCancel={up}
       onContextMenu={(e) => e.preventDefault()}
     >
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
+      <TribStyle />
+      <p className="mg-prompt max-w-[320px]">
+        Heavenly lightning gathers. <span className="mg-em">Hold anywhere</span> as the ring closes; holding drains your Qi.
+      </p>
+
+      <div className="mg-hud w-full" style={{ maxWidth: STAGE_W }}>
         <span>
           Bolt {Math.min(boltIdx + 1, boltCount)} / {boltCount}
         </span>
-        <span className="flex gap-1">
+        <span className="mg-pips" aria-hidden="true">
           {Array.from({ length: boltCount }, (_, i) => (
             <span
               key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
-              }`}
+              className="mg-pip"
+              data-state={results[i] === undefined ? (i === boltIdx ? "now" : undefined) : results[i] ? "done" : "miss"}
             />
           ))}
         </span>
       </div>
 
-      <div className="relative flex h-64 w-64 items-center justify-center">
-        {/* Closing warning ring */}
-        {boltIdx < boltCount && (
-          <div
-            className="absolute rounded-full border-4 border-[#b9a6ff]"
+      <div className="relative aspect-square" style={{ width: STAGE_W }}>
+        <div ref={stageRef} className="mg-stage" style={{ position: "absolute", inset: 0, borderRadius: 9999 }}>
+          {/* the storm darkens as the bolt gathers */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0"
             style={{
-              width: `${40 + ring * 60}%`,
-              height: `${40 + ring * 60}%`,
-              opacity: 0.35 + (1 - ring) * 0.65,
-              boxShadow: `0 0 ${10 + (1 - ring) * 30}px rgba(185,166,255,0.8)`,
+              background: "radial-gradient(circle, rgba(8,8,14,0) 30%, rgba(8,8,14,.7) 100%)",
+              opacity: boltIdx < boltCount ? (1 - ring) * 0.85 : 0,
             }}
           />
-        )}
-        {/* Impact flash */}
-        {flash && (
-          <div
-            className={`absolute inset-0 rounded-full ${
-              flash === "blocked" ? "bg-[#7ee3bc]/40" : "bg-[#f4f0ff]/80"
-            }`}
+          {/* the formation drawn on the rock */}
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full">
+            <g fill="none" stroke={GOLD} strokeLinecap="round">
+              <circle cx="50" cy="50" r="44" strokeOpacity=".16" strokeWidth=".5" />
+              <circle cx="50" cy="50" r="31" strokeOpacity=".12" strokeWidth=".4" strokeDasharray="1 2.2" />
+              {Array.from({ length: 8 }, (_, k) => {
+                const a = (k / 8) * Math.PI * 2;
+                return (
+                  <path
+                    key={k}
+                    d={`M${50 + Math.cos(a) * 38} ${50 + Math.sin(a) * 38} L${50 + Math.cos(a) * 42} ${50 + Math.sin(a) * 42}`}
+                    strokeOpacity=".28"
+                    strokeWidth=".8"
+                  />
+                );
+              })}
+              {/* where the bolt lands: the shield's edge */}
+              <circle cx="50" cy="50" r="20" stroke={GOLD_2} strokeOpacity={0.25 + (1 - ring) * 0.35} strokeWidth=".6" strokeDasharray="2 1.6" />
+            </g>
+          </svg>
+
+          {/* the closing ring of lightning */}
+          {boltIdx < boltCount && (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              className="absolute inset-0 h-full w-full overflow-visible"
+              style={{ transform: `scale(${ringScale})`, opacity: 0.3 + (1 - ring) * 0.7 }}
+            >
+              <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+                <circle cx="50" cy="50" r="47" stroke="#c9ccff" strokeOpacity=".16" strokeWidth="5" />
+                <g className="trib-ring-spin">
+                  <path d={RING_A} stroke="#eef0ff" strokeWidth="1.1" />
+                </g>
+                <g className="trib-ring-spin rev trib-crackle">
+                  <path d={RING_B} stroke={ring < 0.3 ? GOLD_2 : "#c9ccff"} strokeOpacity=".75" strokeWidth=".6" />
+                </g>
+              </g>
+            </svg>
+          )}
+
+          {/* the golden shield */}
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 h-[38%] w-[38%] rounded-full"
+            style={{
+              opacity: shieldUp ? 1 : 0,
+              transform: `translate(-50%, -50%) scale(${shieldUp ? 1 : 0.82})`,
+              transition: `opacity 140ms ease-out, transform 220ms ${EASE}`,
+              background: "radial-gradient(circle, rgba(236,198,110,.05) 40%, rgba(236,198,110,.28) 78%, rgba(236,198,110,0) 100%)",
+              boxShadow: `inset 0 0 0 1.5px ${GOLD_2}, 0 0 22px rgba(232,185,84,.45)`,
+            }}
           />
-        )}
-        {/* Shield */}
-        <div
-          className={`absolute h-[38%] w-[38%] rounded-full border-4 transition-colors duration-100 ${
-            shieldUp
-              ? "border-[#e8b954] bg-[#e8b954]/25 shadow-[0_0_40px_rgba(232,185,84,0.8)]"
-              : "border-transparent"
-          }`}
-        />
-        {/* Placeholder cultivator */}
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#25262d] text-gold-2 shadow-[0_0_0_1px_rgba(176,131,43,0.55)]">
-          <InkIcon name="character" size={34} />
+          <span aria-hidden="true" className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%]">
+            <Cultivator size={84} tone={flash === "hit" ? "bad" : shieldUp ? "good" : "calm"} />
+          </span>
+        </div>
+        {last !== null && <BoltStrike key={results.length} ok={last} seed={results.length * 7 + 1} shieldR={0.19} />}
+      </div>
+
+      <div className="w-full" style={{ maxWidth: STAGE_W }}>
+        <div className="mg-hud mb-1.5">
+          <span>Qi reserve</span>
+          <span className="tabular-nums">{Math.round(reserve)}%</span>
+        </div>
+        <div className="mg-meter">
+          <div
+            className="mg-meter-fill"
+            data-tone={low ? "fire" : "jade"}
+            style={{ width: "100%", transform: `scaleX(${reserve / 100})`, transformOrigin: "0 50%", transition: "none" }}
+          />
         </div>
       </div>
 
-      <div className="w-full max-w-xs">
-        <div className="mb-1 flex justify-between text-[11px] text-[#cbc7be]">
-          <span>Qi Reserve</span>
-          <span className="tabular-nums">{Math.round(reserve)}%</span>
-        </div>
-        <div className="h-2 overflow-hidden rounded-full bg-[#0f1014]">
-          <div
-            className={`h-full ${reserve < 25 ? "bg-[#c2414f]" : "bg-[#36a67d]"}`}
-            style={{ width: `${reserve}%` }}
-          />
-        </div>
-        <p className="mt-3 text-center font-heading text-[15px] font-bold text-[#fbfaf6]">
-          {shieldUp ? "Shield raised!" : "Hold anywhere as the ring closes"}
-        </p>
-      </div>
+      <span aria-hidden="true" className="mg-hold" data-active={holding ? "" : undefined} style={{ width: 96, height: 96 }}>
+        <span className="flex flex-col items-center leading-tight">
+          <span className="font-seal text-[26px] text-[#ecc66e]">{shieldUp ? "盾" : "雷"}</span>
+          <span className="text-[13px]">{shieldUp ? "Shielded" : holding ? "Spent" : "Brace"}</span>
+        </span>
+      </span>
+
+      <p className="mg-caption" aria-live="polite">
+        {shieldUp ? "Shield raised!" : low ? "Your Qi runs thin; let it gather." : "Hold anywhere as the ring closes"}
+      </p>
     </div>
   );
 };
+
+const STAGE_W = "min(100%, 300px, 38vh)";
+const RING_A = jaggedRing(47, 56, 1.8, 3);
+const RING_B = jaggedRing(46, 40, 2.6, 9);

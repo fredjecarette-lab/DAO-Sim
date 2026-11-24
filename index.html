@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="booting">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,6 +10,11 @@
     <meta name="apple-mobile-web-app-title" content="Fated Dao" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="theme-color" content="#241a14" />
+    <!-- Dark from the very first frame while the app starts (the start-up screen removes the class). -->
+    <style>
+      html.booting, html.booting body { background: #121317; }
+      @keyframes bootSealIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+    </style>
     <title>Sovereign of the Fated Dao</title>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
@@ -28,8 +33,8 @@
   </head>
   <body class="antialiased">
     <!-- Shown the instant the app opens, until the game's own start-up screen takes over in the same place. -->
-    <div id="boot-splash" style="position:fixed;inset:0;z-index:300;background:linear-gradient(#1d1e24,#121317)">
-      <span style="position:absolute;left:50%;top:42%;width:56px;height:56px;margin:-28px 0 0 -28px;display:grid;place-items:center;border-radius:6px;background:#a8322a;color:#fbe9c9;font-size:34px;line-height:1;font-family:serif">道</span>
+    <div id="boot-splash" style="position:fixed;inset:0;z-index:300;background:radial-gradient(70% 45% at 50% 42%,rgba(168,133,58,0.16) 0%,rgba(168,133,58,0) 70%),linear-gradient(#1d1e24,#121317)">
+      <img src="/boot-seal.png" alt="" width="96" height="96" style="position:absolute;left:50%;top:42%;margin:-48px 0 0 -48px;animation:bootSealIn 420ms ease-out both" />
     </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

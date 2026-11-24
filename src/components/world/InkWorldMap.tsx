@@ -995,6 +995,9 @@ const STYLES = `
 .iwm-node { position: absolute; display: flex; flex-direction: column; align-items: center; width: max-content; max-width: var(--iwm-pw);
   transform: translate(-50%, calc(var(--iwm-hit) / -2)); padding: 0; border: 0; background: none; cursor: pointer;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; outline: none; color: inherit; }
+/* A press must not move a place: the global button:active nudge would replace this centring transform
+   (the place jumped half its width right and down while held). */
+.iwm-node:not(:disabled):active { transform: translate(-50%, calc(var(--iwm-hit) / -2)); transition: none; }
 .iwm-hit { position: relative; display: block; width: var(--iwm-hit); height: var(--iwm-hit); border-radius: 9999px; }
 .iwm-node:focus-visible .iwm-hit { box-shadow: inset 0 0 0 2px ${C.gold}, 0 0 0 2px ${C.paper4}; }
 .iwm-node:focus-visible .iwm-plaque { outline: 2px solid ${C.gold}; outline-offset: 3px; }

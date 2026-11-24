@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { motion } from "../ui";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { DrainMeter, FernClump, GatherHud, GatherStyle, InkBurst, SpiritHerb } from "./gatherPieces";
 
 const ROUNDS = 3;
 const COLS = 4;
@@ -13,9 +13,6 @@ const GAP_MS = 450;
 
 type Outcome = { found: boolean; speed: number };
 type Mark = { tile: number; kind: "found" | "wrong" | "reveal" };
-
-/** Leaf tint per tile so the thicket does not look tiled. */
-const LEAF_TINTS = ["#2f4a26", "#365429", "#2b4423", "#3c5e30"];
 
 /**
  * Foraging: a spirit herb hides under one foliage tile. A faint shimmer flickers over it
@@ -150,120 +147,133 @@ export const ForagingGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
     }
   };
 
+  const found = outcomes.filter((o) => o.found).length;
+
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
-        Watch for the <span className="font-semibold text-[#e8b954]">faint shimmer</span>, then tap where the herb hides.
+      <GatherStyle />
+      <p className="mg-prompt">
+        Watch for the <span className="mg-em">faint shimmer</span>, then tap where the herb hides.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
-        <span className="tabular-nums">
-          Patch {Math.min(Math.max(round, 0) + 1, ROUNDS)} / {ROUNDS}
-        </span>
-        <span className="flex gap-1">
-          {Array.from({ length: ROUNDS }, (_, i) => (
-            <span
-              key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                outcomes[i] === undefined ? "bg-[#4a4a52]" : outcomes[i].found ? "bg-[#36a67d]" : "bg-[#c2414f]"
-              }`}
-            />
-          ))}
-        </span>
+      <div className="flex w-full flex-col gap-2">
+        <GatherHud
+          label={`Patch ${Math.min(Math.max(round, 0) + 1, ROUNDS)} / ${ROUNDS}`}
+          pips={Array.from({ length: ROUNDS }, (_, i) =>
+            outcomes[i] === undefined
+              ? i === outcomes.length && target != null
+                ? "now"
+                : undefined
+              : outcomes[i].found
+              ? "done"
+              : "miss"
+          )}
+        />
+        {/* Round timer */}
+        <DrainMeter key={`timer-${round}`} ms={roundMs} running={target != null} tone="jade" />
       </div>
 
-      {/* Round timer */}
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#0f1014]">
-        {target != null && (
-          <motion.div
-            key={`timer-${round}`}
-            className="h-full bg-[#36a67d]"
-            initial={{ width: "100%" }}
-            animate={{ width: "0%" }}
-            transition={{ duration: roundMs / 1000, ease: "linear" }}
-          />
-        )}
-      </div>
-
-      <div className="grid w-full gap-2.5" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
-        {Array.from({ length: TILES }, (_, i) => {
-          const m = mark.find((x) => x.tile === i);
-          const shimmering = hint && target === i;
-          const tint = LEAF_TINTS[(i * 7) % LEAF_TINTS.length];
-          return (
-            <button
-              key={i}
-              type="button"
-              aria-label="Foliage"
-              onPointerDown={(e) => {
-                e.preventDefault();
-                tap(i);
-              }}
-              onContextMenu={(e) => e.preventDefault()}
-              className={`relative aspect-square min-h-11 overflow-hidden rounded-xl border-2 transition-colors duration-100 ${
-                m?.kind === "found"
-                  ? "border-[#e8b954] bg-[#3a2f17]"
-                  : m?.kind === "wrong"
-                  ? "border-[#c2414f] bg-[#3a1a1a]"
-                  : m?.kind === "reveal"
-                  ? "border-[#e8b954]/60 bg-[#22301a]"
-                  : "border-[#3d5530] bg-[#1d2a17]"
-              }`}
-              style={{ touchAction: "manipulation" }}
-            >
-              {/* Leaves (ink shapes) */}
-              <svg aria-hidden="true" viewBox="0 0 40 40" className="absolute inset-0 h-full w-full">
-                <g fill={tint} stroke="#0f1014" strokeWidth="0.8">
-                  <ellipse cx="14" cy="22" rx="9" ry="5" transform={`rotate(${-30 + (i % 3) * 8} 14 22)`} />
-                  <ellipse cx="26" cy="20" rx="9" ry="5" transform={`rotate(${35 - (i % 4) * 6} 26 20)`} />
-                  <ellipse cx="20" cy="28" rx="8" ry="4.5" transform="rotate(85 20 28)" />
-                </g>
-              </svg>
-
-              {/* Hidden herb, shown once found or revealed */}
-              {(m?.kind === "found" || m?.kind === "reveal") && (
-                <svg
+      <div className="mg-stage w-full p-2">
+        <div className="grid w-full gap-1" style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
+          {Array.from({ length: TILES }, (_, i) => {
+            const m = mark.find((x) => x.tile === i);
+            const shimmering = hint && target === i;
+            const herb = m?.kind === "found" || m?.kind === "reveal";
+            return (
+              <button
+                key={i}
+                type="button"
+                aria-label="Foliage"
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  tap(i);
+                }}
+                onContextMenu={(e) => e.preventDefault()}
+                className="relative aspect-square min-h-11 rounded-full"
+                style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
+              >
+                {/* The fern clump (shakes on a wrong guess) */}
+                <span
+                  key={m?.kind === "wrong" ? `w-${outcomes.length}` : "f"}
                   aria-hidden="true"
-                  viewBox="0 0 40 40"
-                  className={`absolute inset-0 h-full w-full ${m.kind === "reveal" ? "opacity-60" : ""}`}
+                  className={`pointer-events-none absolute inset-[6%] ${m?.kind === "wrong" ? "gp-shake" : ""}`}
                 >
-                  <g fill="#f1eee6">
-                    {[0, 72, 144, 216, 288].map((a) => (
-                      <ellipse key={a} cx="20" cy="13" rx="3" ry="6" transform={`rotate(${a} 20 19)`} />
-                    ))}
-                  </g>
-                  <circle cx="20" cy="19" r="3.5" fill="#e8b954" />
-                </svg>
-              )}
+                  <span
+                    className="block h-full w-full"
+                    style={{
+                      transform: `translate(${((i * 37) % 9) - 4}px, ${((i * 23) % 7) - 3}px) rotate(${((i * 53) % 13) - 6}deg) scale(${0.88 + ((i * 29) % 21) / 100})`,
+                    }}
+                  >
+                    <FernClump variant={(i * 7) % 4} dim={herb} />
+                  </span>
+                </span>
 
-              {/* The shimmer hint */}
-              {shimmering &&
-                (reduce ? (
+                {/* The hidden herb, shown once found or revealed */}
+                {herb && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[10px] border-2 border-[#e8b954]/70 bg-[#e8b954]/15"
-                  />
-                ) : (
-                  <motion.span
+                    className={`pointer-events-none absolute inset-[22%] ${m.kind === "found" ? "gp-pop" : "gp-fade-in"}`}
+                    style={{ opacity: m.kind === "reveal" ? 0.6 : 1 }}
+                  >
+                    <SpiritHerb />
+                  </span>
+                )}
+
+                {/* The shimmer hint: a soft gold breath and rising motes */}
+                {shimmering && (
+                  <span
                     aria-hidden="true"
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 50% 45%, rgba(245,215,138,0.55) 0%, rgba(232,185,84,0.18) 45%, transparent 70%)",
-                    }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 0.9, 0.4, 0.85, 0] }}
-                    transition={{ duration: hintMs / 1000, ease: "easeInOut" }}
+                    className="gp-shimmer pointer-events-none absolute inset-0"
+                    style={{ ["--dur" as string]: `${hintMs}ms` }}
+                  >
+                    <span
+                      className="absolute inset-0 rounded-full"
+                      style={{
+                        background:
+                          "radial-gradient(circle at 50% 55%, rgba(255,233,168,.5) 0%, rgba(232,185,84,.18) 42%, transparent 68%)",
+                      }}
+                    />
+                    {[
+                      [34, 58, 0],
+                      [58, 48, 120],
+                      [46, 36, 240],
+                    ].map(([x, y, delay]) => (
+                      <span
+                        key={x}
+                        className="gp-glint absolute block h-[7px] w-[7px]"
+                        style={
+                          {
+                            left: `${x}%`,
+                            top: `${y}%`,
+                            animationDelay: `${delay}ms`,
+                            "--dur": `${Math.max(300, hintMs - delay)}ms`,
+                          } as React.CSSProperties
+                        }
+                      >
+                        <svg viewBox="0 0 10 10" className="h-full w-full overflow-visible">
+                          <path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#fff1c4" />
+                        </svg>
+                      </span>
+                    ))}
+                  </span>
+                )}
+
+                {m && m.kind !== "reveal" && !reduce && (
+                  <InkBurst
+                    key={`fx-${outcomes.length}`}
+                    x={50}
+                    y={50}
+                    tone={m.kind === "found" ? "gold" : "miss"}
+                    size={m.kind === "found" ? 96 : 70}
                   />
-                ))}
-            </button>
-          );
-        })}
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <p className="text-xs tabular-nums text-[#cbc7be]">
-        Found: {outcomes.filter((o) => o.found).length}
-      </p>
+      <p className="mg-caption tabular-nums">Herbs found: {found}</p>
     </div>
   );
 };

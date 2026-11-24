@@ -1559,20 +1559,13 @@ img[data-dao-img="in"] {
     linear-gradient(#1d1e24, #121317);
 }
 .startup-seal {
+  /* public/boot-seal.png: the 56 px seal with its glow, in a 96 px box centred on the same spot. */
   position: absolute;
   left: 50%;
   top: 42%;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  border-radius: 6px;
-  background: #a8322a;
-  color: #fbe9c9;
-  font-size: 34px;
-  line-height: 1;
-  box-shadow: 0 0 0 1px rgba(255, 230, 190, 0.25) inset, 0 6px 24px rgba(168, 50, 42, 0.35);
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
   animation: startupBreathe 3.2s ease-in-out infinite;
 }
 @keyframes startupBreathe {

@@ -7,10 +7,11 @@ const config: CapacitorConfig = {
   appId: "app.fateddao.sovereign",
   appName: "Fated Dao",
   webDir: "dist",
-  backgroundColor: "#efe3c8",
+  // The dark lacquer of the start-up screen behind the page while it loads (a parchment colour here
+  // showed as a pale strip under the splash).
+  backgroundColor: "#121317",
   android: {
-    // Parchment behind the page while it loads, matching the web app's manifest.
-    backgroundColor: "#efe3c8",
+    backgroundColor: "#121317",
   },
 };
 

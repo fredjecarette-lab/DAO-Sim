@@ -251,7 +251,29 @@ export default function App() {
     ]));
     let cancelled = false;
     const timers: number[] = [];
-    void Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))]).then(() => {
+    // Behind the start-up screen, open the Sect and World screens once and wait until their pictures
+    // are decoded: the first time a screen is built and its big paintings drawn costs a phone a moment
+    // (playtest: "the first time you open world map and sect map it still loads in a split second").
+    // Done here, every later opening is as quick as a second one. Skipped during the tutorial.
+    const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    const sleep = (ms: number) => new Promise<void>((r) => timers.push(window.setTimeout(r, ms)));
+    const warmScreens = async () => {
+      if (latestGame.current.tutorial?.status === "active") return;
+      for (const tab of ["sect", "expeditions"] as TabId[]) {
+        if (cancelled) return;
+        setCurrentTab(tab);
+        await nextFrame();
+        await sleep(120); // the page-turn swap
+        const imgs = [...document.querySelectorAll<HTMLImageElement>("main img")];
+        await Promise.race([Promise.all(imgs.map((i) => i.decode().catch(() => undefined))), sleep(1500)]);
+        await nextFrame();
+      }
+      if (!cancelled) setCurrentTab("cultivate");
+      await nextFrame();
+    };
+    void Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))])
+      .then(() => Promise.race([warmScreens(), sleep(4000)]))
+      .then(() => {
       if (cancelled) return;
       const wait = Math.max(0, 900 - (performance.now() - started));
       timers.push(
@@ -474,6 +496,12 @@ export default function App() {
     onDone: (result: MinigameResult) => void;
   } | null>(null);
   const [compSubTab, setCompSubTab] = useState<CompSubTab>("roster");
+  // Dev only: open any minigame from the console or a test script (window.__daoMinigame("fish")).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    (window as unknown as { __daoMinigame?: unknown }).__daoMinigame = (id: MinigameId, params?: MinigameParams) =>
+      setMinigame({ id, title: `Test: ${id}`, bonusLabel: "a test", params, onDone: () => {} });
+  }, []);
   const [compRosterFilter, setCompRosterFilter] = useState<RosterFilter>("active");
   const [expSubView, setExpSubView] = useState<ExpSubView>("world");
 

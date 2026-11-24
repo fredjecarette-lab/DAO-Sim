@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { CultivationStyles, InkBurst, ScaleMeter } from "./cultivationPieces";
 
 /**
  * Dao Comprehension: connect the constellation. A brush stroke traces a path through
@@ -168,51 +169,85 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
   const timeLeft = phase === "play" ? Math.max(0, timeMs - clock) : phase === "show" ? timeMs : 0;
   const litByTrace = (i: number) => phase === "show" && i <= shownSegs + 0.02;
 
+  const whole = phase === "done" && connected >= total;
+  const brush = phase === "show" && shownSegs < total - 1 + 1e-6 && traceOpacity > 0 ? tracePts[tracePts.length - 1] : null;
+
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
+      <CultivationStyles />
+      <style>{STAR_CSS}</style>
+      <p className="mg-prompt">
         {phase === "show" ? (
           <>Watch the brush trace the constellation…</>
         ) : (
           <>
-            Tap the stars <span className="font-semibold text-[#e8b954]">in the same order</span>.
+            Tap the stars <span className="mg-em">in the same order</span>.
           </>
         )}
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
-        <span>
-          {connected} / {total} stars · misses {misses}/{MAX_MISSES}
-        </span>
-        <span className="tabular-nums" aria-label={`${Math.ceil(timeLeft / 1000)} seconds left`}>
-          {Math.ceil(timeLeft / 1000)}s
-        </span>
-      </div>
-      <div className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-[#0f1014]" aria-hidden="true">
-        <div
-          className={`h-full ${timeLeft < 4000 ? "bg-[#c4473c]" : "bg-[#d9b465]/70"}`}
-          style={{ width: `${(timeLeft / timeMs) * 100}%` }}
-        />
+      <div className="w-full max-w-[320px]">
+        <div className="mg-hud">
+          <span>
+            {connected} / {total} stars
+          </span>
+          <span className="inline-flex items-center gap-2">
+            Slips
+            <span className="sr-only">
+              {misses} of {MAX_MISSES}
+            </span>
+            <span className="mg-pips" aria-hidden="true">
+              {Array.from({ length: MAX_MISSES }, (_, k) => (
+                <span key={k} className="mg-pip" data-state={k < misses ? "miss" : undefined} />
+              ))}
+            </span>
+          </span>
+        </div>
+        <div className="mt-2 flex items-center gap-2.5">
+          <ScaleMeter className="flex-1" value={timeLeft / timeMs} tone={timeLeft < 4000 ? "fire" : undefined} />
+          <span
+            className="mg-hud w-8 justify-end tabular-nums"
+            style={{ textTransform: "none" }}
+            data-low={timeLeft < 4000 ? "" : undefined}
+            aria-label={`${Math.ceil(timeLeft / 1000)} seconds left`}
+          >
+            {Math.ceil(timeLeft / 1000)}s
+          </span>
+        </div>
       </div>
 
-      <div
-        className="relative aspect-square w-full max-w-[300px] rounded-xl border-2 border-[#4a4a52]"
-        style={{ background: "radial-gradient(circle at 50% 40%, #241c2c 0%, #16121a 70%, #100d0c 100%)" }}
-      >
+      <div className="mg-stage cm-sky aspect-square w-full max-w-[320px]" data-whole={whole ? "" : undefined}>
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
-          {/* Demo brush trace: a wide faint bleed under a firm stroke */}
-          <g opacity={traceOpacity} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points={tracePts.join(" ")} stroke="#e3dfd4" strokeWidth="3.4" opacity="0.18" />
-            <polyline points={tracePts.join(" ")} stroke="#f1eee6" strokeWidth="1.3" opacity="0.85" />
+          {/* Faint star-chart rings, as drawn on an old astronomer's scroll */}
+          <g fill="none" stroke="#d9b465" strokeOpacity=".12" strokeWidth=".35">
+            <circle cx="50" cy="50" r="44" />
+            <circle cx="50" cy="50" r="30" strokeDasharray="1 2.2" />
+            <path d="M50 4 V96 M4 50 H96" strokeDasharray=".6 3" />
           </g>
-          {/* Player's gold ink lines */}
-          <g fill="none" strokeLinecap="round">
+          {/* Demo brush trace: a wide faint bleed under a firm stroke, with the brush tip leading */}
+          <g opacity={traceOpacity} fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points={tracePts.join(" ")} stroke="#ece6d6" strokeWidth="4.2" opacity="0.12" />
+            <polyline points={tracePts.join(" ")} stroke="#ece6d6" strokeWidth="2.2" opacity="0.22" />
+            <polyline points={tracePts.join(" ")} stroke="#f6f1e4" strokeWidth="1.05" opacity="0.92" />
+            {brush && (
+              <g transform={`translate(${brush})`}>
+                <circle r="3.2" fill="#ece6d6" opacity=".18" />
+                <circle r="1.5" fill="#fbf8ee" />
+              </g>
+            )}
+          </g>
+          {/* The player's gold ink lines, each drawn on with a brush sweep */}
+          <g fill="none" strokeLinecap="round" className="cm-lines">
             {stars.slice(1, Math.max(1, connected)).map((b, k) => {
               const a = stars[k];
+              const len = Math.hypot(b.x - a.x, b.y - a.y);
+              const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
               return (
-                <g key={k}>
-                  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e8b954" strokeWidth="3" opacity="0.25" />
-                  <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e8b954" strokeWidth="1.4" />
+                <g key={k} transform={`translate(${a.x} ${a.y}) rotate(${deg})`}>
+                  <g className="cm-draw">
+                    <line x1="0" y1="0" x2={len} y2="0" stroke="#e2b85c" strokeWidth="3.4" opacity="0.2" />
+                    <line x1="0" y1="0" x2={len} y2="0" stroke="#ecc66e" strokeWidth="1.3" />
+                  </g>
                 </g>
               );
             })}
@@ -222,6 +257,7 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
         {tabOrder.map((i) => {
           const s = stars[i];
           const lit = i < connected || litByTrace(i);
+          const state = wrong === i ? "wrong" : lit ? "lit" : undefined;
           return (
             <button
               key={i}
@@ -229,27 +265,63 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
               aria-label={`Star ${tabOrder.indexOf(i) + 1}${i < connected ? ", connected" : ""}`}
               disabled={phase !== "play"}
               onClick={() => tap(i)}
-              className="absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8b954]"
+              className="cm-star absolute grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e2b85c]"
               style={{ left: `${s.x}%`, top: `${s.y}%`, touchAction: "manipulation" }}
+              data-state={state}
             >
-              <span
-                aria-hidden="true"
-                className={`block rounded-full transition-all duration-150 ${
-                  wrong === i
-                    ? "h-4 w-4 bg-[#c4473c] shadow-[0_0_14px_rgba(196,71,60,0.9)]"
-                    : lit
-                    ? "h-4 w-4 bg-[#f5d78a] shadow-[0_0_14px_rgba(232,185,84,0.9)]"
-                    : "h-3 w-3 bg-[#cfc2a6] shadow-[0_0_6px_rgba(243,230,200,0.5)]"
-                }`}
-              />
+              <span aria-hidden="true" key={wrong === i ? `w${misses}` : "s"} className={`cm-star-body ${wrong === i ? "cv-shake" : ""}`}>
+                <svg viewBox="-12 -12 24 24" className="cm-star-svg" style={{ animationDelay: `${-(i * 0.77) % 3}s` }}>
+                  <circle className="cm-halo" r="10" />
+                  <path className="cm-glint cm-glint-dim" d="M0 -8 Q1 -1 8 0 Q1 1 0 8 Q-1 1 -8 0 Q-1 -1 0 -8 Z" />
+                  <path className="cm-glint cm-glint-lit" d="M0 -10 Q1.2 -1.2 10 0 Q1.2 1.2 0 10 Q-1.2 1.2 -10 0 Q-1.2 -1.2 0 -10 Z" />
+                  <path className="cm-glint cm-glint-bad" d="M0 -9 Q1.2 -1.2 9 0 Q1.2 1.2 0 9 Q-1.2 1.2 -9 0 Q-1.2 -1.2 0 -9 Z" />
+                  <circle className="cm-core" r="1.8" />
+                </svg>
+              </span>
             </button>
           );
         })}
+
+        {/* Gold ink bloom where the latest star was joined */}
+        {phase !== "show" && connected > 0 && (
+          <InkBurst key={`c${connected}`} x={`${stars[connected - 1].x}%`} y={`${stars[connected - 1].y}%`} size={58} />
+        )}
+        {wrong !== null && <InkBurst key={`m${misses}`} x={`${stars[wrong].x}%`} y={`${stars[wrong].y}%`} tone="vermilion" size={46} />}
       </div>
 
-      <p className="h-5 text-center text-[13px] text-[#cbc7be]" aria-live="polite">
+      <p className="mg-caption h-5" aria-live="polite">
         {phase === "show" ? "Remember the path" : phase === "play" ? (wrong !== null ? "Not that star" : "Follow the Dao") : "…"}
       </p>
     </div>
   );
 };
+
+const STAR_CSS = `
+.cm-sky { background: radial-gradient(120% 100% at 50% 30%, rgba(30,26,40,.18) 0%, rgba(10,10,16,.55) 100%); }
+.cm-star { -webkit-tap-highlight-color: transparent; }
+.cm-star-body { display: block; width: 26px; height: 26px; }
+.cm-star-svg { width: 100%; height: 100%; overflow: visible; transition: transform 320ms cubic-bezier(.16,1,.3,1); animation: cmTwinkle 3s ease-in-out infinite; }
+.cm-halo { fill: rgba(243,230,200,.16); transition: opacity 320ms ease; opacity: .7; }
+.cm-glint { transition: opacity 260ms ease; }
+.cm-glint-dim { fill: #dcd2bb; opacity: .82; }
+.cm-glint-lit { fill: #f5d78a; opacity: 0; }
+.cm-glint-bad { fill: #d66054; opacity: 0; }
+.cm-core { fill: #fffaf0; opacity: .9; }
+.cm-star[data-state="lit"] .cm-star-svg { transform: scale(1.22); animation: none; }
+.cm-star[data-state="lit"] .cm-halo { fill: rgba(232,185,84,.32); opacity: 1; }
+.cm-star[data-state="lit"] .cm-glint-dim { opacity: 0; }
+.cm-star[data-state="lit"] .cm-glint-lit { opacity: 1; }
+.cm-star[data-state="wrong"] .cm-star-svg { animation: none; }
+.cm-star[data-state="wrong"] .cm-halo { fill: rgba(184,69,60,.4); opacity: 1; }
+.cm-star[data-state="wrong"] .cm-glint-dim { opacity: 0; }
+.cm-star[data-state="wrong"] .cm-glint-bad { opacity: 1; }
+@keyframes cmTwinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.86); opacity: .72; } }
+.cm-draw { transform-box: fill-box; transform-origin: 0% 50%; animation: cmDraw 420ms cubic-bezier(.16,1,.3,1) both; }
+@keyframes cmDraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cm-sky[data-whole] .cm-star[data-state="lit"] .cm-star-svg { transform: scale(1.5); }
+.mg-hud[data-low] { color: #e8897c; }
+@media (prefers-reduced-motion: reduce) {
+  .cm-star-svg, .cm-draw { animation: none; }
+  .cm-star-svg, .cm-halo, .cm-glint { transition: none; }
+}
+`;

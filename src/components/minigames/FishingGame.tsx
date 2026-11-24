@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { motion } from "../ui";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { GOLD, GOLD_HI, GatherHud, GatherStyle, INK, InkBurst, PAPER, VERMILION } from "./gatherPieces";
 
 const CASTS = 3;
 const PAUSE_MS = 450;
@@ -138,130 +138,172 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
     }
   };
 
-  const floatY = phase === "bite" ? 14 : phase === "hooked" ? -10 : 0;
+  // Visual only: how far the float sits below its rest line (px); it dips on a bite and jumps when hooked.
+  const floatY = phase === "bite" ? 14 : phase === "hooked" ? -16 : phase === "missed" ? 4 : 0;
+  const failed = phase === "spooked" || phase === "missed";
+
+  /** The float, drawn twice: bright above the water line, faint below it. */
+  const floatBody = (
+    <svg viewBox="0 0 20 64" width="24" height="77" className="block overflow-visible">
+      <path d="M10 1 V15" stroke={PAPER} strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M10 1 V8" stroke={VERMILION} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M10 14 C15.5 22 15.5 40 10 52 C4.5 40 4.5 22 10 14 Z" fill="url(#gp-float)" stroke={INK} strokeWidth="1" />
+      <path d="M5.6 28 H14.4" stroke={GOLD} strokeWidth="2" />
+      <path d="M6 34 H14" stroke={INK} strokeWidth="1" opacity=".6" />
+      <path d="M10 52 V62" stroke={PAPER} strokeWidth="1.2" strokeLinecap="round" opacity=".7" />
+    </svg>
+  );
+  const floatMotion = (child: React.ReactNode) => (
+    <span
+      className="absolute inset-0 block"
+      style={{
+        transform: `translateY(${floatY}px)`,
+        transition: reduce ? "none" : `transform ${phase === "hooked" ? 220 : 120}ms cubic-bezier(.16,1,.3,1)`,
+      }}
+    >
+      <span key={`bob-${castIdx}-${phase}`} className={`absolute inset-0 block ${phase === "waiting" ? "gp-bob" : ""} ${phase === "spooked" ? "gp-shake" : ""}`}>
+        {child}
+      </span>
+    </span>
+  );
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
-        Wait for the float to <span className="font-semibold text-[#e8b954]">dip</span>, then tap at once.
+      <GatherStyle />
+      <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
+        <defs>
+          <linearGradient id="gp-float" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#bdb39a" />
+            <stop offset=".45" stopColor="#f6f0e0" />
+            <stop offset="1" stopColor="#a89e86" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <p className="mg-prompt">
+        Wait for the float to <span className="mg-em">dip</span>, then tap at once.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
-        <span className="tabular-nums">
-          Cast {Math.min(castIdx + 1, CASTS)} / {CASTS}
-        </span>
-        <span className="flex gap-1">
-          {Array.from({ length: CASTS }, (_, i) => (
-            <span
-              key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                casts[i] === undefined
-                  ? "bg-[#4a4a52]"
-                  : casts[i].outcome === "hooked"
-                  ? "bg-[#e8b954]"
-                  : "bg-[#c2414f]"
-              }`}
-            />
-          ))}
-        </span>
-      </div>
+      <GatherHud
+        label={`Cast ${Math.min(castIdx + 1, CASTS)} / ${CASTS}`}
+        pips={Array.from({ length: CASTS }, (_, i) =>
+          casts[i] === undefined ? (i === casts.length ? "now" : undefined) : casts[i].outcome === "hooked" ? "done" : "miss"
+        )}
+      />
 
       <button
         type="button"
         aria-label={phase === "bite" ? "The float dipped, hook now" : "Water, tap when the float dips"}
         onPointerDown={tap}
         onContextMenu={(e) => e.preventDefault()}
-        className="relative h-56 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
-        style={{ background: "linear-gradient(#1d2c2f 0%, #132022 55%, #0d1719 100%)", touchAction: "manipulation" }}
+        className="mg-stage block h-72 w-full"
+        style={{
+          touchAction: "manipulation",
+          WebkitTapHighlightColor: "transparent",
+          background: "radial-gradient(120% 90% at 50% 45%, rgba(10,11,14,0) 0%, rgba(10,11,14,.08) 55%, rgba(10,11,14,.42) 100%)",
+        }}
       >
-        {/* Ink wave strokes + fishing line */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-        >
-          <g fill="none" stroke="#3e5a5c" strokeWidth="1" opacity="0.6">
-            <path d="M6 30 q6 -3 12 0 t12 0" vectorEffect="non-scaling-stroke" />
-            <path d="M62 22 q6 -3 12 0 t12 0" vectorEffect="non-scaling-stroke" />
-            <path d="M10 82 q6 -3 12 0 t12 0" vectorEffect="non-scaling-stroke" />
-            <path d="M66 86 q6 -3 12 0 t12 0" vectorEffect="non-scaling-stroke" />
-          </g>
-          <line
-            x1="100"
-            y1="0"
-            x2="50"
-            y2={phase === "bite" ? 60 : 52}
-            stroke="#cbc7be"
-            strokeWidth="1"
-            opacity="0.55"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
+        {/* Two lily pads resting on the painted pond */}
+        {[
+          { x: 13, y: 80, r: 30, rot: 20 },
+          { x: 87, y: 17, r: 22, rot: 200 },
+        ].map((pad) => (
+          <svg
+            key={pad.x}
+            aria-hidden="true"
+            viewBox="-12 -12 24 24"
+            className="pointer-events-none absolute"
+            style={{
+              left: `${pad.x}%`,
+              top: `${pad.y}%`,
+              width: pad.r * 2,
+              height: pad.r * 1.4,
+              marginLeft: -pad.r,
+              marginTop: -pad.r * 0.7,
+            }}
+            preserveAspectRatio="none"
+          >
+            <g transform={`rotate(${pad.rot})`}>
+              <path d="M0 0 L10.2 -2.6 A10.5 10.5 0 1 1 10.2 2.6 Z" fill="#141b18" fillOpacity=".85" stroke="#9fc2ae" strokeOpacity=".35" strokeWidth=".5" />
+              <g stroke="#9fc2ae" strokeOpacity=".18" strokeWidth=".4">
+                <path d="M0 0 L-9 -5 M0 0 L-10 1 M0 0 L-7 7.5 M0 0 L-1 10 M0 0 L5 9 M0 0 L-2 -10 M0 0 L5 -9" />
+              </g>
+            </g>
+          </svg>
+        ))}
 
-        {/* Ripple under the float */}
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 top-[62%] h-3 w-16 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-[#5f8486]/60"
-        />
-
-        {/* Splash rings on the dip */}
-        {phase === "bite" &&
-          (reduce ? (
-            <span
-              aria-hidden="true"
-              className="absolute left-1/2 top-[62%] h-8 w-28 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-[#e8b954]"
-            />
-          ) : (
-            [0, 0.12].map((delay) => (
-              <motion.span
-                key={`${castIdx}-${delay}`}
-                aria-hidden="true"
-                className="absolute left-1/2 top-[62%] -ml-10 -mt-3 h-6 w-20 rounded-[50%] border-2 border-[#e8b954]"
-                initial={{ scale: 0.4, opacity: 1 }}
-                animate={{ scale: 1.9, opacity: 0 }}
-                transition={{ duration: 0.5, delay, ease: "easeOut" }}
+        {/* Ink ripples around the float */}
+        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[56%] h-0 w-0">
+          <svg viewBox="-60 -20 120 40" className="absolute -left-[60px] -top-[20px] h-[40px] w-[120px] overflow-visible">
+            <ellipse cx="0" cy="0" rx="20" ry="5" fill="none" stroke={PAPER} strokeOpacity=".35" strokeWidth="1" />
+            {phase === "waiting" && !reduce && (
+              <g key={`rip-${castIdx}`} fill="none" stroke={PAPER} strokeWidth="1">
+                <ellipse className="gp-ripple" cx="0" cy="0" rx="30" ry="7.5" strokeOpacity=".55" />
+                <ellipse className="gp-ripple b" cx="0" cy="0" rx="30" ry="7.5" strokeOpacity=".55" />
+              </g>
+            )}
+            {(phase === "bite" || phase === "hooked") && (
+              <g key={`splash-${castIdx}`} fill="none" stroke={GOLD_HI}>
+                <ellipse className="gp-splash" cx="0" cy="0" rx="24" ry="6" strokeWidth="2" />
+                <ellipse className="gp-splash b" cx="0" cy="0" rx="24" ry="6" strokeWidth="1.2" opacity=".7" />
+              </g>
+            )}
+            {failed && (
+              <ellipse
+                key={`fail-${castIdx}`}
+                className="gp-splash"
+                cx="0"
+                cy="0"
+                rx="24"
+                ry="6"
+                fill="none"
+                stroke={phase === "spooked" ? VERMILION : PAPER}
+                strokeOpacity={phase === "spooked" ? 1 : 0.5}
+                strokeWidth="1.6"
               />
-            ))
-          ))}
+            )}
+          </svg>
+          {phase === "hooked" && !reduce && <InkBurst key={`hook-${castIdx}`} x={0} y={-28} tone="gold" size={110} />}
+          {phase === "spooked" && !reduce && <InkBurst key={`spook-${castIdx}`} x={0} y={0} tone="miss" size={90} />}
+        </span>
 
-        {/* Float */}
-        <motion.span
-          aria-hidden="true"
-          className="absolute left-1/2 top-[52%] -ml-[7px] block"
-          animate={
-            reduce
-              ? { y: floatY }
-              : phase === "waiting"
-              ? { y: [0, -3, 0] }
-              : { y: floatY }
-          }
-          transition={
-            !reduce && phase === "waiting"
-              ? { duration: 1.1, repeat: Infinity, ease: "easeInOut" }
-              : { duration: reduce ? 0 : 0.12 }
-          }
-        >
-          <span className="mx-auto block h-2.5 w-0.5 bg-[#cbc7be]" />
-          <span className="block h-3 w-3.5 rounded-t-full bg-[#c2414f]" />
-          <span className="block h-3 w-3.5 rounded-b-full bg-[#f1eee6]" />
-        </motion.span>
-
-        {phase === "bite" && (
-          <span className="absolute left-1/2 top-[22%] -translate-x-1/2 font-heading text-[28px] font-bold text-[#e8b954]">
-            !
-          </span>
-        )}
+        {/* Above the water: the float and the line running up to the rod */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[56%] overflow-hidden">
+          {floatMotion(
+            <>
+              <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute left-1/2 h-full w-1/2 overflow-visible"
+                style={{ bottom: 47 }}
+              >
+                <path
+                  d="M0 100 C30 80 62 34 104 -6"
+                  fill="none"
+                  stroke={PAPER}
+                  strokeOpacity={phase === "bite" ? 0.75 : 0.45}
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+              <span className="absolute left-1/2 -ml-[12px]" style={{ bottom: -29 }}>
+                {floatBody}
+              </span>
+            </>
+          )}
+        </span>
+        {/* Below the water: the float's sunken half, dim */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 top-[56%] overflow-hidden opacity-30">
+          {floatMotion(
+            <span className="absolute left-1/2 -ml-[12px]" style={{ top: -48 }}>
+              {floatBody}
+            </span>
+          )}
+        </span>
       </button>
 
       <p
-        className={`h-5 text-center font-heading text-[15px] font-bold ${
-          phase === "bite" || phase === "hooked"
-            ? "text-[#e8b954]"
-            : phase === "waiting"
-            ? "text-[#fbfaf6]"
-            : "text-[#f0a3a0]"
-        }`}
+        className="mg-caption h-5"
+        style={{ color: phase === "bite" || phase === "hooked" ? GOLD_HI : failed ? "#eba79f" : undefined }}
       >
         {phase === "waiting"
           ? "Steady… wait for it"

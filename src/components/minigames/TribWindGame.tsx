@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { capturePointer, haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { InkIcon } from "../ui";
+import { Cultivator, GOLD, GOLD_2, GustSwirl, PAPER, TribStyle, VERMILION, useShake } from "./tribulationPieces";
 
 /**
  * Wind Tribulation: each gust is telegraphed by ink streaks building from one side.
@@ -21,7 +21,6 @@ const END_PAUSE_MS = 500;
 type Dir = "N" | "E" | "S" | "W";
 const DIRS: Dir[] = ["N", "E", "S", "W"];
 const NAME: Record<Dir, string> = { N: "North", E: "East", S: "South", W: "West" };
-const ARROW: Record<Dir, string> = { N: "↑", E: "→", S: "↓", W: "←" };
 const ROT: Record<Dir, number> = { W: 0, N: 90, E: 180, S: 270 }; // streaks drawn "from West", rotated
 const KEYS: Record<string, Dir> = {
   ArrowUp: "N", ArrowRight: "E", ArrowDown: "S", ArrowLeft: "W", w: "N", d: "E", s: "S", a: "W",
@@ -54,6 +53,7 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const doneRef = useRef(false);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const timers = useRef(new Set<number>());
+  const figRef = useRef<HTMLSpanElement>(null);
 
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -161,86 +161,122 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
 
   const dir = idx < n ? plan[idx] : null;
   const live = dir !== null && prog >= 0;
-  const now = performance.now();
+  const misses = results.filter((r) => !r).length;
+  const lastDir = results.length ? plan[results.length - 1] : null;
+  useShake(figRef, misses, reduce, lastDir ? PUSH[lastDir] : undefined);
+  const lastOk = results.length ? results[results.length - 1] : null;
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
-        Swipe <span className="font-semibold text-[#8fd6b4]">toward</span> the gust, or tap its direction, before it lands.
+      <TribStyle />
+      <p className="mg-prompt max-w-[320px]">
+        Swipe <span className="mg-em">toward</span> the gust, or tap its direction, before it lands.
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
+      <div className="mg-hud w-full" style={{ maxWidth: STAGE_W }}>
         <span>
           Gust {Math.min(idx + 1, n)} / {n}
         </span>
-        <span className="flex gap-1" aria-hidden="true">
+        <span className="mg-pips" aria-hidden="true">
           {Array.from({ length: n }, (_, i) => (
             <span
               key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#7ee3bc]" : "bg-[#c2414f]"
-              }`}
+              className="mg-pip"
+              data-state={results[i] === undefined ? (i === idx ? "now" : undefined) : results[i] ? "done" : "miss"}
             />
           ))}
         </span>
       </div>
 
       <div
-        className="relative aspect-square w-full max-w-[230px] overflow-hidden rounded-xl border-2 border-[#4a4a52]"
-        style={{ background: "radial-gradient(circle, #23241f 0%, #181914 65%, #11120e 100%)", touchAction: "none" }}
+        className="mg-stage aspect-square"
+        style={{ width: STAGE_W, touchAction: "none" }}
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerCancel={() => (swipe.current = null)}
         onContextMenu={(e) => e.preventDefault()}
       >
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
+          <defs>
+            <linearGradient id="tribWash" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor={PAPER} stopOpacity=".28" />
+              <stop offset="100%" stopColor={PAPER} stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="tribStreak" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor={PAPER} stopOpacity=".9" />
+              <stop offset="70%" stopColor={PAPER} stopOpacity=".45" />
+              <stop offset="100%" stopColor={PAPER} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {/* the gorge's own wind: faint ink strokes that are always there */}
+          <g fill="none" stroke={PAPER} strokeLinecap="round">
+            <path d="M-4 18 C20 10 44 22 66 14 S96 8 104 12" strokeOpacity=".07" strokeWidth="1.4" />
+            <path d="M-4 86 C22 92 46 80 70 88 S96 94 104 90" strokeOpacity=".07" strokeWidth="1.4" />
+            <path d="M8 26 C26 20 40 28 56 23" strokeOpacity=".05" strokeWidth=".8" />
+            <path d="M44 78 C60 72 74 80 92 74" strokeOpacity=".05" strokeWidth=".8" />
+          </g>
+          {/* the compass: four gold ticks at the edges */}
+          <g stroke={GOLD} strokeOpacity=".35" strokeWidth=".8" strokeLinecap="round">
+            <path d="M50 4 V9 M50 91 V96 M4 50 H9 M91 50 H96" />
+          </g>
+          <circle cx="50" cy="50" r="27" fill="none" stroke={GOLD} strokeOpacity=".16" strokeWidth=".5" strokeDasharray="1 2" />
+
           {live && dir && (
-            <g transform={`rotate(${ROT[dir]} 50 50)`} fill="none" strokeLinecap="round">
+            <g transform={`rotate(${ROT[dir]} 50 50)`}>
+              <rect x="0" y="0" width={18 + prog * 26} height="100" fill="url(#tribWash)" opacity={0.3 + prog * 0.7} />
+              {/* brush streaks, like the painting's: thick at the source, thinning to a dry tip */}
               {STREAKS.map((y, k) => {
-                const len = 8 + prog * (24 + (k % 2) * 10);
+                const len = 18 + prog * (40 + (k % 2) * 14);
+                const w = 0.55 + prog * 1.05 - (k % 2) * 0.2;
+                const b = (k % 2 ? -7 : 6) * (0.5 + prog * 0.5);
                 return (
                   <path
                     key={k}
-                    d={`M0 ${y} q ${len / 2} ${k % 2 ? -3 : 3} ${len} 0`}
-                    stroke="#e3dfd4"
-                    strokeWidth={1 + prog * 1.6}
-                    opacity={0.25 + prog * 0.6}
-                    strokeDasharray={reduce ? undefined : "10 4"}
-                    strokeDashoffset={reduce ? undefined : -(now / 18) % 14}
+                    d={`M-2 ${y - w} C${len * 0.4} ${y - w * 0.9 + b * 0.5} ${len * 0.8} ${y - w * 0.2 + b} ${len} ${y + b} C${len * 0.8} ${y + w * 0.2 + b} ${len * 0.4} ${y + w * 0.9 + b * 0.5} -2 ${y + w} Z`}
+                    fill="url(#tribStreak)"
+                    opacity={0.3 + prog * 0.6}
                   />
                 );
               })}
-              {/* Ink arrowhead pointing inward from the source side */}
-              <path
-                d="M10 40 L22 50 L10 60"
-                stroke={prog > 0.7 ? "#c4473c" : "#d9b465"}
-                strokeWidth="3"
-                strokeLinejoin="round"
-                opacity={0.4 + prog * 0.6}
-              />
+              <g className="trib-flow" fill="none" stroke={PAPER} strokeLinecap="round" strokeDasharray="18 9">
+                {[28, 42, 58, 71].map((y, k) => (
+                  <path key={k} d={`M-14 ${y} q ${(28 + prog * 30) / 2} ${k % 2 ? 2 : -2} ${28 + prog * 30} 0`} strokeWidth=".45" opacity={0.2 + prog * 0.45} />
+                ))}
+              </g>
+              {/* leaves torn loose by the gust */}
+              {LEAVES.map((l, k) => (
+                <g key={k} transform={`translate(4 ${l.y})`}>
+                  <path
+                    className="trib-leaf"
+                    d="M0 0 C2 -2.2 5 -2.2 7 0 C5 2.2 2 2.2 0 0 Z"
+                    fill="#111115"
+                    stroke={PAPER}
+                    strokeOpacity=".5"
+                    strokeWidth=".35"
+                    style={{ animationDelay: `${l.delay}ms`, ["--dy" as string]: `${l.dy}px` }}
+                  />
+                </g>
+              ))}
+              {/* the ink chevron on the side the gust comes from */}
+              <g fill="none" stroke={prog > 0.7 ? VERMILION : GOLD_2} strokeLinecap="round" strokeLinejoin="round" opacity={0.45 + prog * 0.55}>
+                <path d="M7 39.5 C11 43 15 46.5 19 50 C15 53.5 11 57 7 60.5" strokeWidth="2.6" />
+                <path d="M3 42 C6 44.8 9 47.4 12 50 C9 52.6 6 55.2 3 58" strokeWidth="1.2" strokeOpacity=".5" />
+              </g>
             </g>
           )}
         </svg>
-        {flash && (
-          <div
-            aria-hidden="true"
-            className={`absolute inset-0 ${flash === "braced" ? "bg-[#7ee3bc]/25" : "bg-[#f4f0ff]/35"}`}
-          />
-        )}
-        <div
-          className={`absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#25262d] text-gold-2 transition-shadow duration-100 ${
-            flash === "braced" ? "shadow-[0_0_30px_rgba(232,185,84,0.8)]" : "shadow-[0_0_0_1px_rgba(176,131,43,0.55)]"
-          }`}
-        >
-          <InkIcon name="character" size={32} />
-        </div>
+
+        <span ref={figRef} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -ml-[38px] -mt-[42px]">
+          <Cultivator size={76} tone={flash === "hit" ? "bad" : flash === "braced" ? "good" : "calm"} />
+        </span>
+        {lastOk !== null && lastDir && <GustSwirl key={results.length} ok={lastOk} fromDeg={ROT[lastDir]} />}
       </div>
 
-      <p className="h-5 text-center font-heading text-[15px] font-bold text-[#fbfaf6]" aria-live="assertive">
+      <p className="mg-caption h-5" aria-live="assertive">
         {live && dir ? `Gust from the ${NAME[dir]}!` : idx >= n ? "The winds fall still" : "The air stirs…"}
       </p>
 
-      <div className="grid w-full max-w-[300px] grid-cols-3 gap-2">
+      <div className="grid w-full grid-cols-3 gap-2" style={{ maxWidth: 320 }}>
         {(["", "N", "", "W", "S", "E"] as const).map((d, k) =>
           d === "" ? (
             <span key={k} />
@@ -250,12 +286,13 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
               type="button"
               aria-label={`Brace ${NAME[d]}`}
               onClick={() => brace(d)}
-              className="pressable flex h-12 items-center justify-center gap-1 rounded-lg border border-[#4a4a52] bg-[#212228] text-[13px] font-semibold text-[#e3dfd4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8b954]"
+              className="mg-pill w-full px-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8b954]"
               style={{ touchAction: "manipulation" }}
             >
-              <span aria-hidden="true" className="text-[17px] leading-none">
-                {ARROW[d]}
-              </span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" style={{ transform: `rotate(${ARROW_DEG[d]}deg)` }}>
+                <path d="M10 17 C9.6 12 10.4 8 10 3.5" fill="none" stroke={GOLD_2} strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M5.5 8 L10 3 L14.5 8" fill="none" stroke={GOLD_2} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
               {NAME[d]}
             </button>
           )
@@ -264,3 +301,13 @@ export const TribWindGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
     </div>
   );
 };
+
+const STAGE_W = "min(100%, 300px, 36vh)";
+const ARROW_DEG: Record<Dir, number> = { N: 0, E: 90, S: 180, W: 270 };
+/** Which way a gust knocks you: away from the side it comes from. */
+const PUSH: Record<Dir, [number, number]> = { W: [9, 0], E: [-9, 0], N: [0, 9], S: [0, -9] };
+const LEAVES = [
+  { y: 30, delay: 0, dy: 6 },
+  { y: 57, delay: 430, dy: -8 },
+  { y: 74, delay: 860, dy: 4 },
+];

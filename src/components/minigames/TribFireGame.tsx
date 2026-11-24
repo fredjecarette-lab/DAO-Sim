@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { InkIcon } from "../ui";
+import { Cultivator, EmberBurst, GOLD, HeavenlyFlame, TribStyle, VERMILION, useShake, useWidth } from "./tribulationPieces";
 
 /**
  * Fire Tribulation: heavenly fire sparks kindle at the rim of the arena and creep
@@ -59,6 +59,7 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const missedRef = useRef(0);
   const doneRef = useRef(false);
   const timers = useRef(new Set<number>());
+  const [arenaRef, arenaW] = useWidth<HTMLDivElement>(280);
 
   const later = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -153,70 +154,106 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
   const live = sparks.current.filter((s) => s.state === "live");
   const pressure = live.reduce((m, s) => Math.max(m, s.p), 0);
   const heat = Math.min(100, ((missed + pressure * 0.5) / failAt) * 100);
+  useShake(arenaRef, missed, reduce);
+  const half = arenaW / 2;
+  const at = (angle: number, rPct: number) => [Math.cos(angle) * (rPct / 100) * arenaW, Math.sin(angle) * (rPct / 100) * arenaW];
+  const coreSize = arenaW * (CORE * 2.6) / 100;
 
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
-        Tap each <span className="font-semibold text-[#f0a05a]">heavenly spark</span> before it reaches your dantian.
+      <TribStyle />
+      <p className="mg-prompt max-w-[320px]">
+        Tap each <span className="mg-em">heavenly spark</span> before it reaches your dantian.
       </p>
 
-      <div className="flex w-full max-w-xs items-center justify-between text-xs text-[#cbc7be]">
+      <div className="mg-hud w-full" style={{ maxWidth: ARENA_W }}>
         <span>
           Quenched {blocked} · Burned {missed}
         </span>
-        <span className="flex gap-1" aria-hidden="true">
+        <span className="mg-pips" aria-hidden="true">
           {sparks.current.map((s, i) => (
             <span
               key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                s.state === "quenched" ? "bg-[#7ee3bc]" : s.state === "burned" ? "bg-[#c2414f]" : "bg-[#4a4a52]"
-              }`}
+              className="mg-pip"
+              data-state={s.state === "quenched" ? "done" : s.state === "burned" ? "miss" : s.state === "live" ? "now" : undefined}
             />
           ))}
         </span>
       </div>
 
       <div
-        className="relative aspect-square w-full max-w-[280px] rounded-full border-2 border-[#4a4a52]"
-        style={{ background: "radial-gradient(circle, #2a1a12 0%, #1a120d 60%, #0e0f12 100%)", touchAction: "manipulation" }}
+        ref={arenaRef}
+        className="mg-stage aspect-square"
+        style={{ width: ARENA_W, borderRadius: 9999, touchAction: "manipulation" }}
         onContextMenu={(e) => e.preventDefault()}
       >
+        {/* a crimson glow that deepens with the heat */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "radial-gradient(circle, rgba(184,69,60,.34) 0%, rgba(120,36,24,.18) 38%, rgba(20,8,6,0) 70%)", opacity: 0.35 + (heat / 100) * 0.65 }}
+        />
         <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
-          <circle cx="50" cy="50" r={RIM} fill="none" stroke="#4a4a52" strokeWidth="0.6" strokeDasharray="1 2.5" />
-          <circle cx="50" cy="50" r={radiusAt(KEY_REACH)} fill="none" stroke="#8a5a3a" strokeWidth="0.5" strokeDasharray="2 2" opacity="0.7" />
-          {/* Ember trails: ink brush streaks from the rim to each live spark */}
-          {live.map((s, i) => {
-            const r = radiusAt(s.p);
+          <defs>
+            <linearGradient id="tribTrail" x1="1" y1="0" x2="0" y2="0">
+              <stop offset="0%" stopColor={VERMILION} stopOpacity="0" />
+              <stop offset="100%" stopColor="#f0a05a" stopOpacity=".7" />
+            </linearGradient>
+          </defs>
+          {/* the rim where heavenly fire kindles, and the inner ring */}
+          <circle cx="50" cy="50" r={RIM} fill="none" stroke={GOLD} strokeOpacity=".3" strokeWidth=".5" />
+          <circle cx="50" cy="50" r={RIM + 1.6} fill="none" stroke={GOLD} strokeOpacity=".14" strokeWidth=".35" />
+          {Array.from({ length: 24 }, (_, k) => {
+            const a = (k / 24) * Math.PI * 2;
             return (
-              <line
-                key={i}
-                x1={50 + Math.cos(s.angle) * RIM}
-                y1={50 + Math.sin(s.angle) * RIM}
-                x2={50 + Math.cos(s.angle) * r}
-                y2={50 + Math.sin(s.angle) * r}
-                stroke="#c4473c"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                opacity="0.35"
-              />
+              <circle key={k} cx={50 + Math.cos(a) * RIM} cy={50 + Math.sin(a) * RIM} r={k % 3 ? 0.35 : 0.65} fill={k % 3 ? GOLD : "#f0a05a"} opacity=".55" />
+            );
+          })}
+          <circle cx="50" cy="50" r={radiusAt(KEY_REACH)} fill="none" stroke={VERMILION} strokeOpacity=".45" strokeWidth=".45" strokeDasharray="1.6 2" />
+          {/* ember trails: tapered brush strokes from the rim to each live spark */}
+          {live.map((s) => {
+            const r = radiusAt(s.p);
+            const deg = (s.angle * 180) / Math.PI;
+            const len = RIM - r;
+            const w = 0.8 + s.p * 1.6;
+            return (
+              <g key={s.spawnAt} transform={`translate(50 50) rotate(${deg}) translate(${r} 0)`}>
+                <path d={`M0 ${-w} Q${len * 0.5} ${-w * 0.4} ${len} 0 Q${len * 0.5} ${w * 0.4} 0 ${w} Z`} fill="url(#tribTrail)" />
+              </g>
             );
           })}
         </svg>
 
-        {/* Dantian */}
-        <div
-          className={`absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-gold-2 transition-shadow duration-150 ${
-            burn ? "bg-[#7a2a1c] shadow-[0_0_34px_rgba(240,120,60,0.9)]" : "bg-[#25262d] shadow-[0_0_0_1px_rgba(176,131,43,0.55)]"
-          }`}
-          style={{ width: `${CORE * 2}%`, height: `${CORE * 2}%` }}
+        {/* Dantian: the cultivator at the heart of the arena */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2"
+          style={{ width: coreSize, height: coreSize, marginLeft: -coreSize / 2, marginTop: -coreSize * 0.56 }}
         >
-          <InkIcon name="character" size={24} />
-        </div>
+          <span
+            className="absolute inset-[-30%] rounded-full"
+            style={{
+              background: "radial-gradient(circle, rgba(214,96,84,.55) 0%, rgba(214,96,84,0) 65%)",
+              opacity: burn ? 1 : 0,
+              transition: "opacity 260ms ease-out",
+            }}
+          />
+          <Cultivator size={coreSize} tone={burn ? "bad" : "calm"} />
+        </span>
+
+        {/* quenched sparks and burns leave an ember burst (mounted once, fades out by itself) */}
+        {sparks.current.map((s) => {
+          if (s.state === "quenched") {
+            const [x, y] = at(s.angle, radiusAt(s.p));
+            return <EmberBurst key={s.spawnAt} ok x={half + x} y={half + y} />;
+          }
+          if (s.state === "burned") return <EmberBurst key={s.spawnAt} ok={false} big x={half} y={half} />;
+          return null;
+        })}
 
         {live.map((s) => {
-          const r = radiusAt(s.p);
-          const glow = 14 + s.p * 22; // px, telegraph grows as it nears
-          const flicker = reduce ? 1 : 0.9 + Math.sin(performance.now() / 70 + s.angle * 10) * 0.1;
+          const [x, y] = at(s.angle, radiusAt(s.p));
+          const size = 38 + s.p * 18;
           return (
             <button
               key={s.spawnAt}
@@ -227,32 +264,22 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
                 e.preventDefault();
                 quench(s);
               }}
-              className="absolute grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
-              style={{ left: `${50 + Math.cos(s.angle) * r}%`, top: `${50 + Math.sin(s.angle) * r}%` }}
+              className="absolute left-1/2 top-1/2 -ml-6 -mt-6 grid h-12 w-12 place-items-center rounded-full"
+              style={{ transform: `translate3d(${x}px, ${y}px, 0)`, WebkitTapHighlightColor: "transparent" }}
             >
-              <span
-                aria-hidden="true"
-                className="absolute rounded-full"
-                style={{
-                  width: glow * 1.6,
-                  height: glow * 1.6,
-                  background: `radial-gradient(circle, rgba(255,${200 - s.p * 90},${90 - s.p * 60},${0.55 + s.p * 0.35}) 0%, rgba(196,71,60,0.25) 55%, transparent 72%)`,
-                  transform: `scale(${flicker})`,
-                }}
-              />
-              <span aria-hidden="true" className="relative h-2.5 w-2.5 rounded-full bg-[#fff1c8]" />
+              <HeavenlyFlame heat={s.p} angleDeg={(s.angle * 180) / Math.PI - 90} size={size} />
             </button>
           );
         })}
       </div>
 
-      <div className="w-full max-w-xs">
-        <div className="mb-1 flex justify-between text-[11px] text-[#cbc7be]">
+      <div className="w-full" style={{ maxWidth: ARENA_W }}>
+        <div className="mg-hud mb-1.5">
           <span>Dantian heat</span>
           <span className="tabular-nums">{Math.round(heat)}%</span>
         </div>
         <div
-          className="h-2 overflow-hidden rounded-full bg-[#0f1014]"
+          className="mg-meter"
           role="meter"
           aria-label="Dantian heat"
           aria-valuemin={0}
@@ -260,12 +287,15 @@ export const TribFireGame: React.FC<MinigameProps> = ({ params, onComplete }) =>
           aria-valuenow={Math.round(heat)}
         >
           <div
-            className={`h-full ${heat >= 70 ? "bg-[#c2414f]" : "bg-[#e0873f]"}`}
-            style={{ width: `${heat}%` }}
+            className="mg-meter-fill"
+            data-tone="fire"
+            style={{ width: "100%", transform: `scaleX(${heat / 100})`, transformOrigin: "0 50%", transition: "none", opacity: heat >= 70 ? 1 : 0.8 }}
           />
         </div>
-        <p className="mt-2 hidden text-center text-[12px] text-[#cbc7be] [@media(pointer:fine)]:block">Keyboard: Space / Enter quenches inside the inner ring</p>
+        <p className="mg-caption mt-3 hidden text-[12.5px] [@media(pointer:fine)]:block">Keyboard: Space / Enter quenches inside the inner ring</p>
       </div>
     </div>
   );
 };
+
+const ARENA_W = "min(100%, 320px, 42vh)";

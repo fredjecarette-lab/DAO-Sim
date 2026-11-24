@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { motion } from "../ui";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
+import { GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, OreVein, PAPER } from "./gatherPieces";
 
 const ROUNDS = 7;
 const LEAD_MS = 400;
@@ -32,6 +32,8 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
   const [round, setRound] = useState(0);
   const [results, setResults] = useState<boolean[]>([]);
   const [flash, setFlash] = useState<{ spot: number; hit: boolean } | null>(null);
+  // Visual only: the last strike's burst (kept until the next one so its animation can finish).
+  const [fx, setFx] = useState<{ spot: number; hit: boolean; n: number } | null>(null);
 
   const activeRef = useRef<number | null>(null);
   const lastSpotRef = useRef<number | null>(null);
@@ -100,6 +102,7 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
     resultsRef.current = [...resultsRef.current, hit];
     setResults(resultsRef.current);
     setFlash({ spot: wrongSpot ?? spot, hit });
+    setFx({ spot: wrongSpot ?? spot, hit, n: resultsRef.current.length });
     later(() => setFlash(null), GAP_MS);
     const next = resultsRef.current.length;
     later(() => startRound(next), GAP_MS);
@@ -128,53 +131,51 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
     }
   };
 
+  const struck = results.filter(Boolean).length;
+
   return (
     <div className="flex w-full select-none flex-col items-center gap-3">
-      <p className="text-center text-sm text-[#e3dfd4]">
-        Tap the <span className="font-semibold text-[#e8b954]">glowing vein</span> before it fades.
+      <GatherStyle />
+      <p className="mg-prompt">
+        Tap the <span className="mg-em">glowing vein</span> before it fades.
       </p>
 
-      <div className="flex w-full items-center justify-between text-xs text-[#cbc7be]">
-        <span className="tabular-nums">
-          Vein {Math.min(round + 1, ROUNDS)} / {ROUNDS}
-        </span>
-        <span className="flex gap-1">
-          {Array.from({ length: ROUNDS }, (_, i) => (
-            <span
-              key={i}
-              className={`h-2.5 w-2.5 rounded-full ${
-                results[i] === undefined ? "bg-[#4a4a52]" : results[i] ? "bg-[#e8b954]" : "bg-[#c2414f]"
-              }`}
-            />
-          ))}
-        </span>
-      </div>
+      <GatherHud
+        label={`Vein ${Math.min(round + 1, ROUNDS)} / ${ROUNDS}`}
+        pips={Array.from({ length: ROUNDS }, (_, i) =>
+          results[i] === undefined ? (i === results.length ? "now" : undefined) : results[i] ? "done" : "miss"
+        )}
+      />
 
-      <div
-        className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-[#4a4a52]"
-        style={{
-          background: "radial-gradient(circle at 30% 20%, #3a3029 0%, #241d18 55%, #17120e 100%)",
-          touchAction: "manipulation",
-        }}
-      >
-        {/* Ink cracks in the rock */}
+      <div className="mg-stage h-[15.5rem] w-full" style={{ touchAction: "manipulation" }}>
+        {/* The seam: faint ink cracks with a thread of gold running between the veins */}
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
         >
-          <g fill="none" stroke="#0b0b0e" strokeWidth="1.4" opacity="0.7" vectorEffect="non-scaling-stroke">
-            <polyline points="0,48 14,44 30,52 46,46 60,50 74,44 100,52" vectorEffect="non-scaling-stroke" />
-            <polyline points="34,0 36,14 32,30 38,46" vectorEffect="non-scaling-stroke" />
-            <polyline points="66,100 64,84 70,66 66,50" vectorEffect="non-scaling-stroke" />
-            <polyline points="88,0 84,12 90,22" vectorEffect="non-scaling-stroke" />
+          <g fill="none" stroke={PAPER} strokeOpacity="0.13" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="0,50 12,46 26,53 40,47 56,51 70,45 86,52 100,48" vectorEffect="non-scaling-stroke" />
+            <polyline points="34,0 36,12 31,27 38,47" vectorEffect="non-scaling-stroke" />
+            <polyline points="66,100 63,86 69,68 65,51" vectorEffect="non-scaling-stroke" />
+            <polyline points="90,0 85,11 90,22" vectorEffect="non-scaling-stroke" />
+            <polyline points="8,100 12,90 7,80" vectorEffect="non-scaling-stroke" />
           </g>
+          <path
+            d="M0 51 C14 45 24 56 40 48 S64 52 76 46 S94 53 100 49"
+            fill="none"
+            stroke={GOLD}
+            strokeOpacity="0.28"
+            strokeWidth="1.6"
+            vectorEffect="non-scaling-stroke"
+          />
         </svg>
 
         {SPOTS.map((s, i) => {
           const isActive = active === i;
           const f = flash?.spot === i ? flash : null;
+          const mine = fx?.spot === i ? fx : null;
           return (
             <button
               key={i}
@@ -185,45 +186,36 @@ export const MiningGame: React.FC<MinigameProps> = ({ params, onComplete }) => {
                 tap(i);
               }}
               onContextMenu={(e) => e.preventDefault()}
-              className="absolute grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
-              style={{ left: `${s.x}%`, top: `${s.y}%` }}
+              className="absolute grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
+              style={{ left: `${s.x}%`, top: `${s.y}%`, WebkitTapHighlightColor: "transparent" }}
             >
               {isActive && (
-                <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[#e8b954]/20" />
+                <span
+                  key={`ring-${round}`}
+                  aria-hidden="true"
+                  className="gp-countdown pointer-events-none absolute inset-0 rounded-full"
+                  style={{
+                    boxShadow: `inset 0 0 0 1.5px ${GOLD_HI}, 0 0 10px rgba(232,185,84,.35)`,
+                    ["--dur" as string]: `${windowMs}ms`,
+                  }}
+                />
               )}
-              {isActive &&
-                (reduce ? (
-                  <span aria-hidden="true" className="absolute inset-1 rounded-full border-2 border-[#e8b954]" />
-                ) : (
-                  <motion.span
-                    key={`ring-${round}`}
-                    aria-hidden="true"
-                    className="absolute inset-1 rounded-full border-2 border-[#e8b954]"
-                    initial={{ scale: 1.3, opacity: 1 }}
-                    animate={{ scale: 0.55, opacity: 0.25 }}
-                    transition={{ duration: windowMs / 1000, ease: "linear" }}
-                  />
-                ))}
               <span
+                key={mine && !mine.hit ? `v-${mine.n}` : "v"}
                 aria-hidden="true"
-                className={`relative block h-6 w-6 rotate-45 rounded-[3px] border-2 transition-colors duration-100 ${
-                  f
-                    ? f.hit
-                      ? "border-[#7ee3bc] bg-[#36a67d]"
-                      : "border-[#f0a3a0] bg-[#c2414f]"
-                    : isActive
-                    ? "border-[#f5d78a] bg-[#e8b954] shadow-[0_0_22px_rgba(232,185,84,0.85)]"
-                    : "border-[#4a4a52] bg-[#2f2822]"
-                }`}
-              />
+                className={`pointer-events-none relative block h-14 w-14 ${mine && !mine.hit ? "gp-shake" : ""}`}
+              >
+                <OreVein lit={isActive || !!f?.hit} variant={i} />
+              </span>
+              {mine && !reduce && (
+                <InkBurst key={`fx-${mine.n}`} x={50} y={50} tone={mine.hit ? "gold" : "miss"} size={mine.hit ? 96 : 76} />
+              )}
             </button>
           );
         })}
       </div>
 
-      <p className="text-xs tabular-nums text-[#cbc7be]">
-        Struck: {results.filter(Boolean).length}
-      </p>
+      <p className="mg-caption tabular-nums">Veins struck: {struck}</p>
     </div>
   );
 };

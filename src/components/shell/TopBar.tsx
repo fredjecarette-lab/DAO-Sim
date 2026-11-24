@@ -178,9 +178,14 @@ export const TopBar: React.FC<TopBarProps> = ({
         className="relative h-[var(--qibar-h)] overflow-hidden bg-[#18191e]"
       >
         <div
-          className="absolute inset-y-0 left-0 bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] w-full transition-transform duration-300 ease-out"
+          data-qi-fill=""
+          className="absolute inset-y-0 left-0 w-full overflow-hidden bg-[linear-gradient(90deg,var(--jade),var(--jade-2))] transition-transform duration-300 ease-out"
           style={{ transform: `translateX(${qiPct - 100}%)` }}
-        />
+        >
+          {/* Earned Qi flows in: a glint runs through the filled part (RewardFlyOverlay adds anim-qibar-surge). */}
+          <span aria-hidden="true" className="qibar-flash" />
+          <span aria-hidden="true" className="qibar-glint" />
+        </div>
       </div>
     </header>
   );

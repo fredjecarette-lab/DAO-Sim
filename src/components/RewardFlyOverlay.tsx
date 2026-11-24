@@ -201,6 +201,27 @@ export function emitRewardBurst(
   );
 }
 
+/**
+ * Where a reward lands. Qi flows into the green Qi bar under the top bar, at the edge of its fill
+ * (where your Qi actually is), not the middle of a screen-wide line; stones land on the gem counter.
+ */
+function getLandingPoint(kind: RewardBurstKind): { x: number; y: number; alongBar: boolean } | null {
+  if (kind === "qi") {
+    const bar = document.querySelector('[data-reward-target="qi"]');
+    const fill = bar?.querySelector("[data-qi-fill]");
+    if (bar && fill) {
+      const b = bar.getBoundingClientRect();
+      const f = fill.getBoundingClientRect();
+      if (b.width > 0) {
+        const edge = Math.min(b.right - 10, Math.max(b.left + 18, f.right));
+        return { x: edge, y: b.top + b.height / 2, alongBar: true };
+      }
+    }
+  }
+  const rect = getTargetRect(kind);
+  return rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, alongBar: false } : null;
+}
+
 function getTargetRect(kind: RewardBurstKind): DOMRect | null {
   const selectorOrder =
     kind === "stones"
@@ -248,9 +269,16 @@ function pulseTargetElement(kind: RewardBurstKind) {
       : '[data-reward-target="stones"]';
   const el = document.querySelector(sel);
   if (!(el instanceof HTMLElement)) return;
-  el.classList.remove("anim-counter-pop");
+  // The Qi bar: a glint runs through the filled part. Counters: a pop with a soft glow.
+  const cls = sel.includes('"qi"') ? "anim-qibar-surge" : "anim-counter-pop";
+  el.classList.remove(cls);
   void el.offsetWidth;
-  el.classList.add("anim-counter-pop");
+  el.classList.add(cls);
+  if (cls === "anim-counter-pop") {
+    el.classList.remove("anim-counter-glow");
+    void el.offsetWidth;
+    el.classList.add("anim-counter-glow");
+  }
 }
 
 const KIND_STYLE: Record<
@@ -326,28 +354,29 @@ export const RewardFlyOverlay: React.FC = () => {
       if (!detail) return;
       setHudPos(getTopLeftSlotPosition());
 
-      const targetRect = getTargetRect(detail.kind);
-      const endX = targetRect
-        ? targetRect.left + targetRect.width / 2
-        : window.innerWidth - 96;
-      const endY = targetRect ? targetRect.top + targetRect.height / 2 : 28;
+      const land = getLandingPoint(detail.kind);
+      const endX = land ? land.x : window.innerWidth - 96;
+      const endY = land ? land.y : 28;
       const startX = detail.originX ?? window.innerWidth * 0.5;
       const startY = detail.originY ?? window.innerHeight * 0.55;
 
-      // Unhurried, luminous particle stream (3-5 icons + 3-5 soft spirit motes)
-      const iconCount = Math.min(
-        5,
-        Math.max(3, Math.ceil(Math.log10(detail.amount + 10) * 1.6))
-      );
-      const dustCount = iconCount;
+      // Qi: a stream of small jade motes that pours into the bar (no big icons). Stones and the
+      // rest: a few icons with small sparks trailing them into the counter.
+      const stream = detail.kind === "qi";
+      const scaleCount = Math.log10(detail.amount + 10);
+      const iconCount = stream ? 0 : Math.min(5, Math.max(3, Math.ceil(scaleCount * 1.6)));
+      const dustCount = stream ? Math.min(16, Math.max(10, Math.ceil(scaleCount * 4))) : iconCount + 3;
       const created: FlyingParticle[] = [];
 
       for (let i = 0; i < iconCount + dustCount; i += 1) {
         const isDust = i >= iconCount;
-        const spreadX = (Math.random() - 0.5) * (isDust ? 76 : 58);
-        const spreadY = (Math.random() - 0.5) * 44 - 36;
+        const k = isDust ? i - iconCount : i;
+        const spreadX = (Math.random() - 0.5) * (isDust ? 70 : 58);
+        const spreadY = (Math.random() - 0.5) * 40 - 36;
         const midX = (startX + endX) / 2 + spreadX;
         const midY = Math.min(startY, endY) - 28 + spreadY;
+        // Along the bar the motes are absorbed just behind the edge of the fill.
+        const landX = land?.alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 8;
 
         created.push({
           id: nextIdRef.current++,
@@ -357,11 +386,11 @@ export const RewardFlyOverlay: React.FC = () => {
           startY: startY + (Math.random() - 0.5) * 12,
           ctrlX: midX,
           ctrlY: Math.max(16, midY),
-          endX: endX + (Math.random() - 0.5) * 8,
-          endY: endY + (Math.random() - 0.5) * 5,
-          delayMs: isDust ? 30 + Math.random() * 140 : i * ICON_STAGGER_MS,
-          durationMs: isDust ? ICON_FLIGHT_MS - 40 + Math.random() * 160 : ICON_FLIGHT_MS,
-          size: isDust ? 6 + Math.random() * 3 : 16,
+          endX: landX,
+          endY: endY + (land?.alongBar ? 0 : (Math.random() - 0.5) * 5),
+          delayMs: stream ? k * 26 + Math.random() * 30 : isDust ? 40 + k * 45 + Math.random() * 60 : i * ICON_STAGGER_MS,
+          durationMs: isDust ? ICON_FLIGHT_MS - 60 + Math.random() * 140 : ICON_FLIGHT_MS,
+          size: isDust ? (stream ? 3.5 + Math.random() * 4 : 3 + Math.random() * 3) : 16,
           spinDeg: (Math.random() - 0.5) * 140,
         });
       }
@@ -406,9 +435,14 @@ export const RewardFlyOverlay: React.FC = () => {
         delete entryTimersRef.current[detail.kind];
       }, 1550);
 
-      // Pulse the counter the moment the first icon lands (the counter starts ticking then too).
+      // Pulse the counter (or run a glint through the Qi bar) the moment the first one lands, with a
+      // small ring where it lands; the counter starts ticking then too.
+      const st = KIND_STYLE[detail.kind];
       const impactTimer = window.setTimeout(() => {
         pulseTargetElement(detail.kind);
+        const id = nextIdRef.current++;
+        setRipples((prev) => [...prev.slice(-7), { id, x: endX, y: endY, ringColor: st.color, glowColor: st.glow }]);
+        timersRef.current.push(window.setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 480));
       }, FIRST_LAND_MS);
 
       const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);

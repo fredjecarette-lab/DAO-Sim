@@ -207,6 +207,10 @@
   100% { opacity: 0; transform: rotate(var(--r)) translateX(62px) scaleX(1); }
 }
 
+/* The Continue button of a result that closes by itself: a thin bar fills until it does. */
+.mg-countdown { transform: scaleX(0); animation: mgCountdown linear forwards; }
+@keyframes mgCountdown { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   .mg-painting, .mg-body, .mg-result { animation: none; }
   .mg-burst, .mg-ray { animation: none; opacity: 0; }

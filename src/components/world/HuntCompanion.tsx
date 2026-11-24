@@ -33,9 +33,9 @@ export const PerkLines: React.FC<{ c: Companion; className?: string }> = ({ c, c
     {huntPerks(c).map((d, i) => {
       const l = huntPerkLabel(d);
       return (
-        <li key={i} className="flex min-w-0 items-baseline gap-1 text-[11.5px] leading-snug">
+        <li key={i} className="flex min-w-0 flex-wrap items-baseline gap-x-1 text-[11.5px] leading-snug">
           <span className={cx("shrink-0 font-semibold", i === 0 ? "text-ink-2" : "text-[#8a6418]")}>{l.title}</span>
-          <span className="truncate text-ink-3">· {l.effect}</span>
+          <span className="min-w-0 text-ink-3">· {l.effect}</span>
         </li>
       );
     })}
@@ -90,19 +90,21 @@ export const HuntCompanionBlock: React.FC<{ game: GameState; refHunt: HuntRef | 
         </button>
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13px] font-bold text-ink">{comp ? comp.name : "Hunting alone"}</div>
-          {comp ? (
-            <>
-              <PerkLines c={comp} />
-              {refHunt && <ImpactLine game={game} refHunt={refHunt} companionId={comp.id} />}
-            </>
-          ) : (
-            <div className="text-[11.5px] leading-snug text-ink-3">{awayNote ?? "One companion can hunt beside you, each in their own way."}</div>
-          )}
+          <div className="text-[11.5px] leading-snug text-ink-3">
+            {comp ? `${comp.combatRole} · Lv ${comp.level} · hunts beside you` : awayNote ?? "One companion can hunt beside you, each in their own way."}
+          </div>
         </div>
         <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
           {comp ? "Change" : "Choose"}
         </Button>
       </div>
+      {/* Their two effects and what they change in this hunt, at full width so nothing is cut off. */}
+      {comp && (
+        <div className="mt-1.5 border-t border-[color:var(--hairline)] pt-1.5">
+          <PerkLines c={comp} />
+          {refHunt && <ImpactLine game={game} refHunt={refHunt} companionId={comp.id} />}
+        </div>
+      )}
       <HuntCompanionSheet game={game} refHunt={refHunt} open={open} onClose={() => setOpen(false)} onPick={onPick} />
     </div>
   );

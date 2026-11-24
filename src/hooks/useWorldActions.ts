@@ -2,7 +2,7 @@
 
 import { queueReactions } from "../game/livingTogether";
 import { REALMS, REALM_TARGETS, TRAINING_MISSIONS, calculateEconomyRates, computeRomanceStage } from "../data/gameData";
-import { findDuelTarget, getMartial, recordBossVictory, zoneIndexOf } from "../game/martialEngine";
+import { findDuelTarget, getMartial, huntCompanion, recordBossVictory, zoneIndexOf } from "../game/martialEngine";
 import { LEGENDARY_RECIPES, gearDropRecipe } from "../data/martial/gearLines";
 import { FORGE_RECIPES, RESOURCES, createGearInstance, getIdleSkillLevel, rollGearRarity } from "../data/craftingData";
 import { CITIES, MAX_ACTIVE_OUTPOSTS, REALM_OUTPOSTS, evaluateCampaignPrep, getLocationDisplayName } from "../data/worldData";
@@ -318,7 +318,12 @@ export function useWorldActions(
           enemyMaxHp: grove.enemyMaxHp,
           turn: 1,
           roundStamp: Date.now(),
-          partyIds: prev.partyIds,
+          // Duels started from the Hunt tab (groves, guardians) take your hunting companion, if any: one
+          // companion at most there, chosen in one place. Campaigns keep their party.
+          partyIds: (() => {
+            const c = huntCompanion(prev);
+            return c ? [c.id] : [];
+          })(),
           comboReady: true,
           autoBattle: true,
           speed: 1,

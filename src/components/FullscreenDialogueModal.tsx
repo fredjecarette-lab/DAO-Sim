@@ -43,6 +43,7 @@ import { isStatDelta, usePref, withoutStatNumbers } from "../game/prefs";
 import { isChoiceFlag } from "../data/guidedDialogue";
 import { aiReady } from "../ai/transport";
 import { personalize } from "../game/playerName";
+import { useWindowReady } from "./ui/useWindowReady";
 import { DaoImg } from "./DaoImg";
 import { ArtView } from "./ArtView";
 import { resolveConversationMoodIllustration } from "../data/companionIllustrations";
@@ -140,6 +141,10 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   const showChoiceEffects = usePref("showChoiceEffects");
   const [sceneExpanded, setSceneExpanded] = useState(false);
   const feedRef = useRef<HTMLDivElement | null>(null);
+  // The talk opens once her picture and the scene behind her are decoded (it used to open on bare
+  // paper, then the scene and then her portrait faded in one after the other).
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const ready = useWindowReady(rootRef);
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const chatSettledRef = useRef(false);
 
@@ -152,6 +157,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       lastTurnMoodTone,
     isFadeToBlack: lastTurnFade,
   });
+  const artKey = `${art.portraitUrl}_${art.mood}`;
+  const firstArtKey = useRef(artKey);
 
   const courtingProfile = getCompanionCourtingProfile(companion, gameState);
 
@@ -429,7 +436,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex justify-center bg-[#120e0a]"
+      ref={rootRef}
+      className={`fixed inset-0 z-50 flex justify-center bg-[#120e0a] ${ready ? "anim-window-rise" : "opacity-0"}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="companion-chat-name"
@@ -444,8 +452,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
       >
         {/* ===== Character illustration: ink-washed scene that fades into the paper below ===== */}
         <div
-          key={`${art.portraitUrl}_${art.mood}`}
-          className="anim-fade pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden"
+          key={artKey}
+          // Fades only when her mood changes the picture; the first one arrives with the window.
+          className={`${artKey !== firstArtKey.current ? "anim-fade " : ""}pointer-events-none absolute inset-x-0 top-0 h-[68dvh] overflow-hidden`}
           aria-hidden="true"
         >
           {!backdropFailed && (

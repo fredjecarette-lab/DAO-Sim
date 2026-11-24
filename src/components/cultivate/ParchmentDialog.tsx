@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
+import { useWindowReady } from "../ui/useWindowReady";
 
 export interface ParchmentDialogProps {
   open: boolean;
@@ -35,8 +36,32 @@ export interface ParchmentDialogProps {
  * configurable close label, an optional hero illustration and a centred placement.
  * Portalled to <body>; closes on backdrop tap, ✕ or Escape.
  */
-export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
-  open,
+export const ParchmentDialog: React.FC<ParchmentDialogProps> = (props) => {
+  const { open, onClose } = props;
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  const titleId = useRef(`pd-${Math.random().toString(36).slice(2, 8)}`).current;
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <DialogLayer key="pd" {...props} titleId={titleId} />
+      )}
+    </AnimatePresence>,
+    document.body
+  );
+};
+
+/** The open dialog (mounts with each opening, so it can wait for its pictures: useWindowReady). */
+const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   onClose,
   title,
   subtitle,
@@ -51,113 +76,110 @@ export const ParchmentDialog: React.FC<ParchmentDialogProps> = ({
   className,
   bodyClassName,
   children,
+  titleId,
 }) => {
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-  const titleId = useRef(`pd-${Math.random().toString(36).slice(2, 8)}`).current;
   const center = placement === "center";
-
-  return createPortal(
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          key="pd"
-          className={cx(
-            "fixed inset-0 flex justify-center",
-            center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
-          )}
-          style={{ zIndex: z }}
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 1, pointerEvents: "none" }}
-        >
-          <motion.div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#0f1013]/60"
-            onClick={onClose}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className={cx(
-              "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
-              center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
-              width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
-              className
-            )}
-            style={{ backgroundImage: "var(--paper-noise)" }}
-            // Solid from the first frame: a half-transparent card over the page reads as a flicker
-            // (text on text). Sheets slide up from below; centred cards grow slightly into place.
-            // Whole transform strings (not x/y/scale), so it runs on the compositor and stays smooth
-            // while the phone is busy building the content.
-            initial={center ? { opacity: 0.75, transform: "translateY(10px) scale(0.96)" } : { transform: "translateY(100%)" }}
-            animate={center ? { opacity: 1, transform: "translateY(0px) scale(1)" } : { transform: "translateY(0%)" }}
-            exit={center ? { opacity: 0, transform: "translateY(8px) scale(0.97)" } : { transform: "translateY(100%)" }}
-            transition={{ duration: 0.26, ease: EASE_INK }}
-          >
-            {!center && !hero && (
-              <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
-            )}
-            {!bare && (
-              <div
-                className={cx(
-                  "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
-                  !center && !hero ? "pt-2" : "pt-2.5"
-                )}
-              >
-                {leading}
-                <div className="min-w-0 flex-1">
-                  <h2 id={titleId} className="font-heading text-[17px] font-extrabold leading-tight text-ink">
-                    {title}
-                  </h2>
-                  {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
-                </div>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label={closeLabel}
-                  className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
-                >
-                  <InkIcon name="close" size={20} />
-                </button>
-              </div>
-            )}
-            <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
-              {hero}
-              {bare && (
-                <h2 id={titleId} className="sr-only">
-                  {title}
-                </h2>
-              )}
-              <div className={cx("px-4 py-3", bodyClassName)}>{children}</div>
-            </div>
-            {footer ? (
-              <div
-                className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
-                style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom))" }}
-              >
-                {footer}
-              </div>
-            ) : (
-              !center && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />
-            )}
-          </motion.div>
-        </motion.div>
+  const panelRef = useRef<HTMLDivElement>(null);
+  // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
+  const ready = useWindowReady(panelRef);
+  return (
+    <motion.div
+      className={cx(
+        "fixed inset-0 flex justify-center",
+        center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
       )}
-    </AnimatePresence>,
-    document.body
+      style={{ zIndex: z }}
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 1, pointerEvents: "none" }}
+    >
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[#0f1013]/60"
+        onClick={onClose}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
+      />
+      <motion.div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        className={cx(
+          "relative flex w-full flex-col overflow-hidden bg-paper-2 shadow-[0_-8px_30px_rgba(10,10,16,0.35)]",
+          center ? "max-h-[92dvh] rounded-2xl" : "max-h-[90dvh] rounded-t-2xl sm:rounded-2xl",
+          width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
+          className
+        )}
+        style={{ backgroundImage: "var(--paper-noise)" }}
+        // Solid from its first visible frame: a half-transparent card over the page reads as a flicker
+        // (text on text). Sheets slide up from below; centred cards grow slightly into place. Both
+        // wait (unseen) until the pictures and lettering are ready.
+        // Whole transform strings (not x/y/scale), so it runs on the compositor and stays smooth
+        // while the phone is busy building the content.
+        initial={center ? { opacity: 0, transform: "translateY(10px) scale(0.96)" } : { transform: "translateY(100%)" }}
+        animate={
+          !ready
+            ? center
+              ? { opacity: 0, transform: "translateY(10px) scale(0.96)" }
+              : { transform: "translateY(100%)" }
+            : center
+            ? // Turns solid quickly (a half-transparent card over the page reads as text on text).
+              { opacity: 1, transform: "translateY(0px) scale(1)", transition: { duration: 0.26, ease: EASE_INK, opacity: { duration: 0.1 } } }
+            : { transform: "translateY(0%)" }
+        }
+        exit={center ? { opacity: 0, transform: "translateY(8px) scale(0.97)" } : { transform: "translateY(100%)" }}
+        transition={{ duration: 0.26, ease: EASE_INK }}
+      >
+        {!center && !hero && (
+          <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
+        )}
+        {!bare && (
+          <div
+            className={cx(
+              "flex shrink-0 items-center gap-3 border-b border-[color:var(--hairline)] px-4 pb-2.5",
+              !center && !hero ? "pt-2" : "pt-2.5"
+            )}
+          >
+            {leading}
+            <div className="min-w-0 flex-1">
+              <h2 id={titleId} className="font-heading text-[17px] font-extrabold leading-tight text-ink">
+                {title}
+              </h2>
+              {subtitle && <p className="mt-0.5 truncate text-[12px] text-ink-3">{subtitle}</p>}
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={closeLabel}
+              className="pressable -mr-1.5 grid h-11 w-11 shrink-0 place-items-center rounded-lg text-ink-2 hover:bg-ink/5"
+            >
+              <InkIcon name="close" size={20} />
+            </button>
+          </div>
+        )}
+        <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
+          {hero}
+          {bare && (
+            <h2 id={titleId} className="sr-only">
+              {title}
+            </h2>
+          )}
+          <div className={cx("px-4 py-3", bodyClassName)}>{children}</div>
+        </div>
+        {footer ? (
+          <div
+            className="shrink-0 border-t border-[color:var(--hairline)] px-4 pt-3"
+            style={{ paddingBottom: center ? 12 : "calc(12px + var(--safe-bottom))" }}
+          >
+            {footer}
+          </div>
+        ) : (
+          !center && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />
+        )}
+      </motion.div>
+    </motion.div>
   );
 };

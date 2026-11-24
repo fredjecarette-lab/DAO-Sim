@@ -52,10 +52,6 @@ export const DaoImg: React.FC<DaoImgProps> = ({
     return () => window.clearTimeout(id);
   }, [attempt, maxRetries]);
 
-  if (failed && fallback) {
-    return <>{fallback}</>;
-  }
-
   const effectiveSrc =
     retryTick > 0
       ? `${src}${src.includes("?") ? "&" : "?"}_r=${retryTick}`
@@ -67,13 +63,20 @@ export const DaoImg: React.FC<DaoImgProps> = ({
     setPhase(el && el.complete && el.naturalWidth > 0 ? "ready" : "loading");
   }, [effectiveSrc]);
 
+  if (failed && fallback) {
+    return <>{fallback}</>;
+  }
+
   return (
     <img
       {...rest}
       ref={imgRef}
       data-dao-img={phase === "ready" ? undefined : phase}
       onLoad={(e) => {
-        setPhase((p) => (p === "loading" ? "in" : p));
+        // Arrived while its window was still holding back (useWindowReady): the window's entrance is
+        // the reveal, so no fade of its own.
+        const waiting = Boolean(e.currentTarget.closest("[data-window-wait]"));
+        setPhase((p) => (p === "loading" ? (waiting ? "ready" : "in") : p));
         rest.onLoad?.(e);
       }}
       src={effectiveSrc}

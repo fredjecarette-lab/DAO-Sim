@@ -25,6 +25,10 @@ interface FlyingParticle {
   durationMs: number;
   size: number;
   spinDeg: number;
+  /** Swirl: each grain circles its path, widest at the start, tightening as it pours in. */
+  swirlAmp: number;
+  swirlTurns: number;
+  swirlPhase: number;
 }
 
 interface TopLeftRewardEntry {
@@ -360,42 +364,46 @@ export const RewardFlyOverlay: React.FC = () => {
       const startX = detail.originX ?? window.innerWidth * 0.5;
       const startY = detail.originY ?? window.innerHeight * 0.55;
 
-      // Qi: a stream of small jade motes that pours into the bar (no big icons). Stones and the
-      // rest: a few icons with small sparks trailing them into the counter.
+      // Grains of light like sand, mostly tiny with a few bigger motes, swirling as they pour into the
+      // bar (Qi) or the counter (stones, with a few small gem icons carried in the swirl).
       const stream = detail.kind === "qi";
       const scaleCount = Math.log10(detail.amount + 10);
-      const iconCount = stream ? 0 : Math.min(5, Math.max(3, Math.ceil(scaleCount * 1.6)));
-      const dustCount = stream ? Math.min(16, Math.max(10, Math.ceil(scaleCount * 4))) : iconCount + 3;
+      const iconCount = stream ? 0 : Math.min(3, Math.max(2, Math.ceil(scaleCount)));
+      const dustCount = Math.min(30, Math.max(18, Math.ceil(scaleCount * 7)));
       const created: FlyingParticle[] = [];
 
       for (let i = 0; i < iconCount + dustCount; i += 1) {
         const isDust = i >= iconCount;
         const k = isDust ? i - iconCount : i;
-        const spreadX = (Math.random() - 0.5) * (isDust ? 70 : 58);
+        const spreadX = (Math.random() - 0.5) * 60;
         const spreadY = (Math.random() - 0.5) * 40 - 36;
         const midX = (startX + endX) / 2 + spreadX;
         const midY = Math.min(startY, endY) - 28 + spreadY;
-        // Along the bar the motes are absorbed just behind the edge of the fill.
-        const landX = land?.alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 8;
+        // Along the bar the grains are absorbed just behind the edge of the fill.
+        const landX = land?.alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 6;
+        const big = isDust && Math.random() < 0.16;
 
         created.push({
           id: nextIdRef.current++,
           kind: detail.kind,
           isDust,
-          startX: startX + (Math.random() - 0.5) * 18,
-          startY: startY + (Math.random() - 0.5) * 12,
+          startX: startX + (Math.random() - 0.5) * 26,
+          startY: startY + (Math.random() - 0.5) * 18,
           ctrlX: midX,
           ctrlY: Math.max(16, midY),
           endX: landX,
-          endY: endY + (land?.alongBar ? 0 : (Math.random() - 0.5) * 5),
-          delayMs: stream ? k * 26 + Math.random() * 30 : isDust ? 40 + k * 45 + Math.random() * 60 : i * ICON_STAGGER_MS,
-          durationMs: isDust ? ICON_FLIGHT_MS - 60 + Math.random() * 140 : ICON_FLIGHT_MS,
-          size: isDust ? (stream ? 3.5 + Math.random() * 4 : 3 + Math.random() * 3) : 16,
-          spinDeg: (Math.random() - 0.5) * 140,
+          endY: endY + (land?.alongBar ? 0 : (Math.random() - 0.5) * 4),
+          delayMs: isDust ? k * 22 + Math.random() * 40 : i * 90,
+          durationMs: isDust ? ICON_FLIGHT_MS - 40 + Math.random() * 220 : ICON_FLIGHT_MS + 60,
+          size: isDust ? (big ? 4 + Math.random() * 2.5 : 1.5 + Math.random() * 1.6) : 12,
+          spinDeg: (Math.random() - 0.5) * 220,
+          swirlAmp: isDust ? 10 + Math.random() * 22 : 8 + Math.random() * 8,
+          swirlTurns: 0.8 + Math.random() * 1.4,
+          swirlPhase: Math.random() * Math.PI * 2,
         });
       }
 
-      setParticles((prev) => [...prev.slice(-40), ...created]);
+      setParticles((prev) => [...prev.slice(-70), ...created]);
 
       // Update the single clear Top-Left Numeric Reward Box (accumulating same-kind gains smoothly)
       const nowTs = Date.now();
@@ -533,8 +541,11 @@ function flightFrame(p: FlyingParticle, rawT: number) {
   // Ease-out launch blended into an ease-in pull: the mote leaps off the button, hangs, then is drawn in.
   const t = rawT < 0.35 ? 0.42 * (1 - Math.pow(1 - rawT / 0.35, 2)) : 0.42 + 0.58 * Math.pow((rawT - 0.35) / 0.65, 2);
   const inv = 1 - t;
-  const x = inv * inv * p.startX + 2 * inv * t * p.ctrlX + t * t * p.endX;
-  const y = inv * inv * p.startY + 2 * inv * t * p.ctrlY + t * t * p.endY;
+  // The swirl: a circle around the path whose radius shrinks to nothing at the landing point.
+  const orbit = p.swirlAmp * Math.sin(Math.PI * Math.min(1, t * 1.15)) * (1 - t * 0.6);
+  const ang = p.swirlPhase + Math.PI * 2 * p.swirlTurns * t;
+  const x = inv * inv * p.startX + 2 * inv * t * p.ctrlX + t * t * p.endX + orbit * Math.cos(ang);
+  const y = inv * inv * p.startY + 2 * inv * t * p.ctrlY + t * t * p.endY + orbit * Math.sin(ang) * 0.7;
   const scale = rawT < 0.15 ? 0.4 + (rawT / 0.15) * 0.85 : rawT > 0.82 ? 1.25 - ((rawT - 0.82) / 0.18) * 0.85 : 1.25 - (rawT - 0.15) * 0.2;
   const opacity = rawT < 0.08 ? rawT / 0.08 : rawT > 0.9 ? Math.max(0, (1 - rawT) / 0.1) : 1;
   return {
@@ -555,7 +566,7 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
   useEffect(() => {
     const node = ref.current;
     if (!node || typeof node.animate !== "function") return;
-    const STEPS = 18;
+    const STEPS = 32; // enough keyframes for the swirl to stay round
     const frames: Keyframe[] = Array.from({ length: STEPS + 1 }, (_, i) => ({ ...flightFrame(particle, i / STEPS), offset: i / STEPS }));
     const anim = node.animate(frames, { duration: particle.durationMs, delay: particle.delayMs, easing: "linear", fill: "both" });
     return () => anim.cancel();
@@ -575,12 +586,16 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
       {particle.isDust ? (
         <span
           className="block rounded-full"
-          style={{
-            width: particle.size,
-            height: particle.size,
-            background: `radial-gradient(circle, #fffdf5 12%, ${st.dust} 58%, transparent 100%)`,
-            boxShadow: `0 0 8px ${st.glow}`,
-          }}
+          style={
+            particle.size < 3.5
+              ? { width: particle.size, height: particle.size, background: `radial-gradient(circle, ${st.dust} 0%, ${st.color} 70%)`, boxShadow: `0 0 3px ${st.glow}` }
+              : {
+                  width: particle.size,
+                  height: particle.size,
+                  background: `radial-gradient(circle, #fffdf5 12%, ${st.dust} 58%, transparent 100%)`,
+                  boxShadow: `0 0 8px ${st.glow}`,
+                }
+          }
         />
       ) : (
         <>
@@ -598,7 +613,7 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
 
 const ParticleIcon: React.FC<{ kind: RewardBurstKind; color: string }> = ({ kind, color }) => {
   const Icon = kind === "stones" ? Gem : kind === "qi" ? Flame : kind === "insight" ? Sparkles : Leaf;
-  return <Icon className="relative h-4 w-4" style={{ color }} />;
+  return <Icon className="relative h-3 w-3" style={{ color }} />;
 };
 
 /**

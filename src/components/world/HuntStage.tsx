@@ -502,7 +502,7 @@ function foeSwing(rig: Rig, live: Live, later: Later) {
       play(rig.heroTint, [{ opacity: 0 }, { opacity: 0.45, offset: 0.2 }, { opacity: 0 }], { duration: 300 });
     }
     const h = boxIn(rig.heroSlot, rig.world);
-    popNumber(rig, live, h.x + h.w * (0.35 + Math.random() * 0.3), h.y + 6, `−${fmtDmg(jitter(live.foeHit))}`, "foe");
+    popNumber(rig, live, h.x + h.w * (0.35 + Math.random() * 0.3), h.y + h.h * 0.32, `−${fmtDmg(jitter(live.foeHit))}`, "foe");
   });
 }
 

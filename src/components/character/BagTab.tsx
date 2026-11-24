@@ -14,9 +14,10 @@ import type {
   ScrollKey,
 } from "../../types/game";
 import { Button, EmptyState, FilterChips, ItemIcon, ItemKind, Panel, ScrollHeader, Sheet, Stagger } from "../ui";
-import { SLOT_LABEL, gearStatLine, rarityColor, temperCost, wornByMap } from "./gear";
+import { SLOT_LABEL, gearStatLine, temperCost, wornByMap } from "./gear";
+import { itemRarity } from "../../data/itemRarity";
 import { canAfford, canReroll, nextRarity, reforgeCost } from "../../game/reforge";
-import { RESOURCES } from "../../data/craftingData";
+import { RARITY_STYLE, RESOURCES } from "../../data/craftingData";
 import { GATHERING_NODES } from "../../data/craftingData";
 import { RARE_FIND } from "../../data/skills/nodes";
 import { NEW_RESOURCE_DEFS } from "../../data/skills/items";
@@ -485,7 +486,6 @@ export const BagTab: React.FC<BagTabProps> = ({
       ) : (
         <Stagger key={filter} as="ul" className="grid grid-cols-4 gap-2 min-[400px]:grid-cols-5">
           {shown.map((it) => {
-            const edge = it.kind === "gear" ? rarityColor(it.gear) : undefined;
             const isWorn = it.kind === "gear" && worn.has(it.gear.uid);
             return (
               <li key={`${it.kind}:${it.key}`} className="min-w-0">
@@ -499,7 +499,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   <ItemIcon
                     kind={iconKind(it)}
                     itemKey={iconKey(it)}
-                    edgeColor={edge}
+                    rarity={it.kind === "gear" ? it.gear.rarity : undefined}
                     count={it.count}
                     marker={
                       isWorn ? (
@@ -522,14 +522,26 @@ export const BagTab: React.FC<BagTabProps> = ({
         open={Boolean(selected)}
         onClose={close}
         title={sheetItem?.name ?? ""}
-        subtitle={sheetItem ? kindLabel(sheetItem) : undefined}
+        subtitle={
+          sheetItem ? (
+            <>
+              {/* The rarity named in its own colour, for everything but gear (gear says it in its label). */}
+              {sheetItem.kind !== "gear" && itemRarity(iconKind(sheetItem), iconKey(sheetItem)) && (
+                <span className="font-semibold" style={{ color: RARITY_STYLE[itemRarity(iconKind(sheetItem), iconKey(sheetItem))!].text }}>
+                  {itemRarity(iconKind(sheetItem), iconKey(sheetItem))} ·{" "}
+                </span>
+              )}
+              {kindLabel(sheetItem)}
+            </>
+          ) : undefined
+        }
         leading={
           sheetItem ? (
             <ItemIcon
               kind={iconKind(sheetItem)}
               itemKey={iconKey(sheetItem)}
               size={48}
-              edgeColor={sheetItem.kind === "gear" ? rarityColor(sheetItem.gear) : undefined}
+              rarity={sheetItem.kind === "gear" ? sheetItem.gear.rarity : undefined}
             />
           ) : undefined
         }

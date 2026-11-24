@@ -306,6 +306,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "12 slots for you (weapon, off-hand, crown, pendant, robe, mantle, bracers, sash, greaves, boots, two rings); companions wear a weapon, robe and pendant. Gear only counts while equipped.",
           "Rarity: Common, Spirit, Earth, Heaven, Immortal, Legendary (×1 to ×3.2 stats, more bonus stats).",
+          "**Every item wears its rarity as a frame**: plain for Common, then jade (Spirit), blue (Earth), violet (Heaven), crimson (Immortal) and shimmering gold (Legendary); Heaven and up glow. Materials, herbs, pills, talismans, dishes and tools take theirs from how rare and advanced they are; the item's sheet names it.",
           "Wearing pieces from **one zone’s line** gives set bonuses at 2, 4 and 6 pieces.",
           "**Temper** to +10 (+12% stats per level), **re-forge** for better rolls or rarity, **salvage** spare pieces into Refining Essence.",
           "A weapon of another style works at only 25% of its attack.",

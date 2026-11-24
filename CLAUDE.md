@@ -39,7 +39,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   (the 14 regions = hunting grounds + creatures, secret realms, domains, cities, spots; gathering spots
   lie in the regions, `src/data/regions.ts`) is generated from the
   data by `npx tsx scripts/places-brief.ts`; re-run it after an art batch so it lists only what's still missing.
-  A painted webp/png wins over an SVG sketch with the same id (`artRegistry.ts`).
+  A painted webp/png wins over an SVG sketch with the same id (`artRegistry.ts`). Item icons still missing
+  (dishes, tools, materials, talismans): `docs/gemini-content/ITEMS_BRIEF.md`, from `npx tsx scripts/items-brief.ts --zip <out>`.
 
 ## Writing (text-lint enforces most of it)
 - British spelling (colour, honour, armour), curly quotes (“ ” ‘ ’), no em dashes.

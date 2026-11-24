@@ -1,0 +1,27 @@
+/* The Herb Terraces scene (GardenStage.tsx). */
+.gd-bed { width: 100%; height: 100%; }
+.gd-plant { width: 34px; height: 34px; margin-left: -17px; transform-origin: 50% 100%; animation: gdSway 4.2s ease-in-out infinite; }
+.gd-bed-small .gd-plant { width: 28px; height: 28px; margin-left: -14px; }
+.gd-ripe { width: 34px; height: 34px; margin-left: -17px; transform-origin: 50% 100%; animation: gdSway 3.4s ease-in-out infinite; }
+.gd-bed-small .gd-ripe { width: 28px; height: 28px; margin-left: -14px; }
+.gd-ripe img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.4)); }
+.gd-glow { position: absolute; inset: -30%; border-radius: 50%; animation: csFlicker 2.6s ease-in-out infinite; }
+@keyframes gdSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+/* The back terrace's stone retaining wall. */
+.gd-terrace {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(20, 18, 16, 0.35) 34px 35px),
+    linear-gradient(to bottom, #8a8278, #5a544c);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.3);
+  opacity: 0.85;
+}
+/* You walk the path from bed to bed. */
+.gd-walker { transition: left 1.4s cubic-bezier(0.45, 0, 0.35, 1); }
+.gd-drop { position: absolute; width: 3px; height: 4px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #dff2fa; box-shadow: 0 0 2px rgba(160, 210, 235, 0.9); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gd-plant, .gd-ripe, .gd-glow { animation: none; }
+  .gd-walker { transition: none; }
+}

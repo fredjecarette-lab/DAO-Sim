@@ -6,6 +6,7 @@ import { GrowthStage, getGrowthStage, plotGrade, plotOpen, plotUnlockTerrace } f
 import { formatDuration } from "../data/timedActions";
 import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Stagger, cx } from "./ui";
 import { AboutNote, StoneCoin } from "./sect/SectParts";
+import { GardenStage } from "./sect/GardenStage";
 
 interface VisualSpiritGardenProps {
   /** "plots" = the garden field, "seeds" = the seed merchant. */
@@ -24,6 +25,8 @@ interface VisualSpiritGardenProps {
   onWaterAll: () => void;
   onHarvestAll: () => void;
   onBuySeed: (key: CropKey) => void;
+  /** Your portrait, tending the beds in the scene above the plots. */
+  heroPortrait?: string;
 }
 
 /** Every crop in unlock order; the founding three are open from Farming Lv.1. */
@@ -340,6 +343,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onWaterAll,
   onHarvestAll,
   onBuySeed,
+  heroPortrait,
 }) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -410,6 +414,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   return (
     <Panel animate>
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
+      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} />
 
       {/* Main actions: tend and harvest */}
       <div className="grid grid-cols-2 gap-2">

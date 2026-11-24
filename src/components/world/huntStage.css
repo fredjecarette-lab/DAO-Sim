@@ -1,0 +1,308 @@
+/* The hunting scene (HuntStage.tsx). Everything that moves animates transform or opacity only;
+   the swings themselves run on the Web Animations API from HuntStage, these are the phase loops
+   (idle, walking, death, entrance) and the static looks. */
+
+.hs-stage {
+  --hs-ground: 14px;
+  contain: layout paint;
+  background: #d9d1bf;
+  isolation: isolate;
+}
+
+/* The backdrop: three tiles (painting, mirrored painting, painting) so the walk can pan one
+   whole width and land on a seamless rest position. */
+.hs-strip {
+  width: 300%;
+  will-change: transform;
+}
+.hs-tile {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 33.3334%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 58%;
+}
+.hs-tile-m {
+  transform: scaleX(-1);
+}
+.hs-shade {
+  background: linear-gradient(to bottom, rgba(18, 14, 12, 0.18) 0%, rgba(18, 14, 12, 0) 26%, rgba(18, 14, 12, 0) 52%, rgba(24, 18, 14, 0.34) 82%, rgba(20, 15, 12, 0.6) 100%);
+}
+.hs-groundline {
+  height: 2px;
+  bottom: var(--hs-ground);
+  background: linear-gradient(to right, rgba(20, 16, 14, 0) 0%, rgba(20, 16, 14, 0.38) 12%, rgba(20, 16, 14, 0.38) 88%, rgba(20, 16, 14, 0) 100%);
+}
+/* Near ground: a strip of ink grass, scrolled faster than the backdrop while walking. */
+.hs-tufts {
+  height: 26px;
+  width: calc(100% + 960px);
+  background-repeat: repeat-x;
+  background-size: 160px 26px;
+  background-position: left bottom;
+  opacity: 0.7;
+  will-change: transform;
+}
+
+/* Figures */
+.hs-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10, 8, 8, 0.5), rgba(10, 8, 8, 0));
+  pointer-events: none;
+}
+.hs-standee-frame {
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 0 0 1.5px rgba(214, 188, 124, 0.95), 0 0 0 3px rgba(30, 22, 16, 0.55), 0 6px 10px -4px rgba(0, 0, 0, 0.55);
+  background: #2a2622;
+}
+.hs-standee-gloss {
+  background: linear-gradient(160deg, rgba(255, 250, 235, 0.22) 0%, rgba(255, 250, 235, 0) 38%), linear-gradient(to top, rgba(20, 14, 10, 0.35) 0%, rgba(20, 14, 10, 0) 30%);
+}
+.hs-plinth {
+  height: 7px;
+  border-radius: 3px;
+  background: linear-gradient(#3b2f25, #1c1612);
+  box-shadow: inset 0 1px 0 rgba(214, 188, 124, 0.85);
+}
+.hs-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+}
+.hs-tint-white { background: #fffaf0; }
+.hs-tint-red { background: #b0241b; }
+.hs-tint-die { background: #5e0b0b; }
+
+.hs-idle { animation: hsBreathe 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.hs-idle-slow { animation: hsBreathe 3.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes hsBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.028); }
+}
+
+/* Walking on: the hero and companion bob in step. */
+.hs-walking .hs-bob { animation: hsWalkBob 440ms ease-in-out infinite; transform-origin: 50% 100%; }
+.hs-walking .hs-bob-b { animation-delay: -220ms; }
+@keyframes hsWalkBob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+  25% { transform: translate3d(1px, -4px, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 0, 0) rotate(1.5deg); }
+  75% { transform: translate3d(-1px, -4px, 0) rotate(0deg); }
+}
+
+/* The creature's states. */
+.hs-foe-body { transform-origin: 50% 96%; }
+.hs-foe-away .hs-foe-body { opacity: 0; }
+.hs-foe-away .hs-shadow,
+.hs-foe-die .hs-shadow { opacity: 0; transition: opacity 600ms ease 500ms; }
+.hs-foe-enter .hs-shadow { animation: hsFadeIn 500ms ease-out both; }
+.hs-foe-die .hs-foe-body { animation: hsDie 1050ms cubic-bezier(0.3, 0.1, 0.4, 1) 140ms both; }
+.hs-foe-die .hs-tint-die { animation: hsDieFlush 1050ms ease-out 140ms both; }
+.hs-foe-enter .hs-foe-body { animation: hsEnter 720ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+
+/* Stagger, topple onto its back (it faces left, so it falls to the right), then thin into smoke. */
+@keyframes hsDie {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  7% { transform: translate3d(9px, 0, 0) rotate(5deg); }
+  15% { transform: translate3d(2px, 0, 0) rotate(-3deg); }
+  24% { transform: translate3d(7px, 1px, 0) rotate(6deg); }
+  50% { transform: translate3d(-22px, 8px, 0) rotate(80deg); }
+  56% { transform: translate3d(-22px, 3px, 0) rotate(72deg); }
+  63% { transform: translate3d(-22px, 9px, 0) rotate(82deg); opacity: 1; }
+  100% { transform: translate3d(-20px, 14px, 0) rotate(84deg) scale(0.96); opacity: 0; }
+}
+@keyframes hsDieFlush {
+  0% { opacity: 0; }
+  14% { opacity: 0.88; }
+  100% { opacity: 0.88; }
+}
+@keyframes hsEnter {
+  0% { transform: translate3d(130px, 0, 0); opacity: 0; }
+  14% { opacity: 1; }
+  32% { transform: translate3d(76px, -7px, 0) rotate(-2deg); }
+  50% { transform: translate3d(44px, 0, 0) rotate(0deg); }
+  70% { transform: translate3d(14px, -5px, 0) rotate(-1.5deg); }
+  86% { transform: translate3d(-3px, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes hsFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Ink smoke, embers (death) and dust (entrance). Sizes and drift come in as custom properties. */
+.hs-smoke,
+.hs-ember,
+.hs-dust {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+}
+.hs-smoke {
+  background: radial-gradient(closest-side, rgba(28, 24, 28, 0.62), rgba(28, 24, 28, 0.25) 55%, rgba(28, 24, 28, 0));
+  animation: hsSmoke 950ms ease-out both;
+}
+@keyframes hsSmoke {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.3); }
+  25% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.7); }
+}
+.hs-ember {
+  width: 4px;
+  height: 4px;
+  background: #f0a04a;
+  box-shadow: 0 0 4px 1px rgba(240, 120, 50, 0.75);
+  animation: hsEmber 1100ms ease-out both;
+}
+@keyframes hsEmber {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(0.4); }
+}
+.hs-dust {
+  background: radial-gradient(closest-side, rgba(196, 178, 146, 0.75), rgba(196, 178, 146, 0));
+  animation: hsDust 650ms ease-out both;
+}
+@keyframes hsDust {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4, 0.4); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(var(--dx), -6px, 0) scale(1.6, 1.1); }
+}
+
+/* Words on the painting sit on a small lacquer plaque so they read on any backdrop. */
+.hs-plaque {
+  background: rgba(20, 18, 22, 0.58);
+  box-shadow: inset 0 0 0 1px rgba(214, 188, 124, 0.35);
+  color: #f6efe0;
+}
+.hs-hud { transition: opacity 400ms ease; }
+.hs-hud-off { opacity: 0; transition: opacity 500ms ease 450ms; }
+.hs-bar-fill,
+.hs-bar-ghost {
+  transform-origin: 0 50%;
+}
+.hs-bar-fill {
+  background: linear-gradient(#d4523f, #8e2219);
+  transition: transform 140ms ease-out;
+}
+.hs-bar-ghost {
+  background: #f1d9a8;
+  transition: transform 520ms ease-in 260ms;
+}
+.hs-caption {
+  opacity: 0;
+  transform: translate3d(-50%, 4px, 0);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.hs-caption-on {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* Things the swings show (positioned, then animated from HuntStage). */
+.hs-at {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.hs-at-tip { translate: -100% -50%; }
+.hs-orb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fffdf5 0%, #fffdf5 30%, rgba(47, 157, 124, 0.8) 60%, rgba(47, 157, 124, 0));
+}
+.hs-orb-crit {
+  background: radial-gradient(closest-side, #fffdf5 0%, #fffdf5 30%, rgba(217, 165, 60, 0.85) 60%, rgba(217, 165, 60, 0));
+}
+.hs-num {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+.hs-num-hit {
+  font-size: 17px;
+  color: #fff4e6;
+  text-shadow: 0 0 1px #6e140e, 1px 1px 0 #6e140e, -1px 1px 0 #6e140e, 1px -1px 0 #6e140e, -1px -1px 0 #6e140e, 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.hs-num-crit {
+  font-size: 24px;
+  color: #ffd76a;
+  text-shadow: 1px 1px 0 #5a3a08, -1px 1px 0 #5a3a08, 1px -1px 0 #5a3a08, -1px -1px 0 #5a3a08, 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.hs-num-foe {
+  font-size: 13px;
+  color: #a3241b;
+  text-shadow: 1px 1px 0 #fff6e8, -1px 1px 0 #fff6e8, 1px -1px 0 #fff6e8, -1px -1px 0 #fff6e8;
+}
+.hs-num-ally {
+  font-size: 12.5px;
+  color: #e6fff2;
+  text-shadow: 1px 1px 0 #1d5a45, -1px 1px 0 #1d5a45, 1px -1px 0 #1d5a45, -1px -1px 0 #1d5a45;
+}
+.hs-mote {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8fe0b4;
+  box-shadow: 0 0 5px 1px rgba(90, 200, 140, 0.7);
+  pointer-events: none;
+  opacity: 0;
+}
+.hs-glint {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: none;
+  opacity: 0;
+}
+.hs-mark {
+  font-family: var(--font-seal);
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1;
+}
+.hs-mark-gold { background: #c79a3c; color: #fff6e0; box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.6), 0 0 8px 2px rgba(230, 180, 70, 0.55); }
+.hs-mark-violet { background: #6b4aa8; color: #f1e9ff; box-shadow: 0 0 0 1px rgba(230, 215, 255, 0.55), 0 0 8px 2px rgba(120, 80, 200, 0.5); width: 26px; height: 26px; font-size: 17px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-idle,
+  .hs-idle-slow,
+  .hs-walking .hs-bob { animation: none; }
+  .hs-foe-die .hs-foe-body { animation: hsFadeOut 700ms ease-out 140ms both; }
+  .hs-foe-enter .hs-foe-body { animation: hsFadeIn 500ms ease-out both; }
+  .hs-smoke,
+  .hs-ember,
+  .hs-dust { animation: none; opacity: 0; }
+  .hs-caption { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes hsFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}

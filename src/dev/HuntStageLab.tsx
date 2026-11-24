@@ -99,7 +99,7 @@ const Stage: React.FC<{ c: Case }> = ({ c }) => {
       {c.oldCall ? (
         <HuntStage {...c.props} fightDone={fightDone} />
       ) : (
-        <HuntStage {...c.props} fightDone={fightDone} progressMs={progress} fightMs={c.fightMs} kills={kills} heroHp={{ value: 240 - fightDone * 90, max: 240, low: fightDone > 0.8 }} foeLevel={3} />
+        <HuntStage {...c.props} fightDone={fightDone} progressMs={progress} fightMs={c.fightMs} kills={kills} heroHp={{ value: 240 - fightDone * 90, max: 240, low: fightDone > 0.8 }} foeHp={1200} />
       )}
     </div>
   );

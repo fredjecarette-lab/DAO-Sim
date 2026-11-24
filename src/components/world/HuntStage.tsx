@@ -94,8 +94,8 @@ export interface HuntStageProps {
   crit?: number;
   /** Your health now (shown on the scene, top left); `low` turns the bar red. */
   heroHp?: { value: number; max: number; low?: boolean };
-  /** The creature's level (shown by its health bar). */
-  foeLevel?: number;
+  /** The creature's full health (its number shows by its bar, as yours does). */
+  foeHp?: number;
   /** The region painting (16:9) behind the scene; ink mountains when missing. */
   backdrop?: string;
   /** The companion hunting with you, if any (acts on its first perk). */
@@ -156,6 +156,7 @@ const tileX = (i: number) => `translate3d(${(-i * 100) / 3}%, 0, 0)`;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const jitter = (v: number, spread = 0.14) => v * (1 - spread + Math.random() * spread * 2);
 const fmtDmg = (v: number) => Math.max(1, Math.round(v)).toLocaleString();
+const fmtHp = (v: number) => Math.max(0, Math.ceil(v)).toLocaleString();
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
@@ -197,6 +198,7 @@ interface Rig {
   seal: HTMLDivElement | null;
   barFill: HTMLDivElement | null;
   barGhost: HTMLDivElement | null;
+  barNum: HTMLSpanElement | null;
 }
 
 /** The latest props and a little shared state, read by the swing loops. */
@@ -211,8 +213,10 @@ interface Live {
   reduced: boolean;
   /** A companion's mark is on the creature: the next hit is a crit. */
   marked: boolean;
-  /** Creature health shown (0..1); falls with each hit, refills when the next one steps in. */
+  /** Creature health shown (0..1); falls with each hit (never between hits), refills when the next one steps in. */
   bar: number;
+  /** The creature's full health, for the number by its bar. */
+  foeMaxHp: number;
   /** Where the fight is (for the health bar between ticks). */
   sync: { done: number; at: number; perMs: number };
 }
@@ -221,7 +225,7 @@ const NO_RIG: Rig = {
   world: null, fx: null, heroSlot: null, heroAct: null, heroReact: null, heroTint: null, heroStrikeImg: null, shield: null,
   compSlot: null, compAct: null, foeSlot: null, foeAct: null, foeReact: null, foeWeaken: null, foeWhite: null, foeRed: null,
   strike: null, strikeCrit: null, allyStrike: null, missile: null, missileCrit: null, spark: null, mark: null, seal: null,
-  barFill: null, barGhost: null,
+  barFill: null, barGhost: null, barNum: null,
 };
 
 type Later = (ms: number, fn: () => void) => void;
@@ -251,6 +255,7 @@ function setBar(rig: Rig, live: Live, v: number, instant = false) {
       el.style.transition = "";
     }
   }
+  if (rig.barNum) rig.barNum.textContent = live.foeMaxHp > 0 ? fmtHp(live.bar * live.foeMaxHp) : "";
 }
 
 /** Where the fight should be now (0..1 done), carried forward from the last tick for at most ~1 s. */
@@ -528,6 +533,7 @@ function allyAct(rig: Rig, live: Live, later: Later) {
       if (!reduced) play(rig.foeReact, [{ transform: "none" }, { transform: "translate3d(6px, 0, 0) rotate(2deg)", offset: 0.25 }, { transform: "none" }], { duration: 240 });
       play(rig.foeWhite, [{ opacity: 0.6 }, { opacity: 0 }], { duration: 140 });
       popNumber(rig, live, foe.x + foe.w * 0.62, foe.y + foe.h * 0.42, fmtDmg(jitter(live.hit * 0.3)), "ally");
+      setBar(rig, live, Math.min(live.bar, 1 - doneNow(live)));
     });
   } else if (perk === "crit" || perk === "bane" || perk === "style") {
     // A gold mark on the creature; your next hit is a crit.
@@ -610,7 +616,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   backdrop,
   companion,
   heroHp,
-  foeLevel,
+  foeHp,
 }) => {
   const style: CombatStyle = combatStyle ?? "blade";
   const reduced = useReducedMotion();
@@ -639,9 +645,10 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     reduced,
     marked: false,
     bar: 1,
+    foeMaxHp: foeHp ?? 0,
     sync: { done: 0, at: 0, perMs: 0 },
   }).current;
-  Object.assign(live, { style, heroMs, foeMs, hit, foeHit, crit: clamp(crit, 0, 1), perk, reduced });
+  Object.assign(live, { style, heroMs, foeMs, hit, foeHit, crit: clamp(crit, 0, 1), perk, reduced, foeMaxHp: foeHp ?? 0 });
 
   const [scene, setScene] = useState<Scene>(() => ({ phase: propWalking ? "walk" : "enter", died: false }));
   const [seq, setSeq] = useState(0);
@@ -706,7 +713,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
     const recent = now - lastSeqAt.current < respawn + 300;
     if (sc.phase === "fight") {
       const v = 1 - done;
-      if (v < live.bar || v > live.bar + 0.3) setBar(rig, live, v);
+      // Only a blow lowers the bar (impact); the clock just lifts it back if the scene fell out of step.
+      if (v > live.bar + 0.3) setBar(rig, live, v);
     }
     if (propWalking && sc.phase === "fight" && !recent) {
       runSequence(Math.max(1800, respawn - walkElapsed), true);
@@ -742,7 +750,8 @@ export const HuntStage: React.FC<HuntStageProps> = ({
 
   // Health bar per phase: empties as it dies, refills as the next one steps in.
   useLayoutEffect(() => {
-    if (scene.phase === "dying" || (scene.phase === "walk" && scene.died)) setBar(rig, live, 0);
+    // Dying: the killing blow empties it (impact, finisher) as it lands, not before.
+    if (scene.phase === "walk" && scene.died) setBar(rig, live, 0);
     else if (scene.phase === "walk") setBar(rig, live, 0, true);
     else if (scene.phase === "enter") {
       setBar(rig, live, 0, true);
@@ -1029,13 +1038,14 @@ export const HuntStage: React.FC<HuntStageProps> = ({
                 style={{ transform: `scaleX(${clamp(heroHp.value / Math.max(1, heroHp.max), 0, 1)})` }}
               />
             </div>
-            <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums">{fmtDmg(heroHp.value)}</span>
+            <span className="min-w-[2.6ch] shrink-0 text-right text-[10px] font-semibold leading-none tabular-nums">{fmtHp(heroHp.value)}</span>
           </div>
         </div>
       )}
       <div className={cx("hs-hud absolute right-2 top-2 z-[4] w-[40%] max-w-[190px]", (foeMode === "die" || foeMode === "away") && "hs-hud-off")}>
         <div className="hs-plaque flex items-center gap-1.5 rounded-[5px] px-1.5 py-[4px]">
-          {foeLevel != null && <span className="shrink-0 text-[10px] font-semibold leading-none tabular-nums">Lv {foeLevel}</span>}
+          {/* Mirrored: the numbers face each other across the scene. */}
+          {foeHp != null && <span ref={(el) => void (rig.barNum = el)} className="min-w-[2.6ch] shrink-0 text-[10px] font-semibold leading-none tabular-nums" />}
           <div className="hs-track relative h-[5px] min-w-0 flex-1 overflow-hidden rounded-full">
             <div ref={(el) => void (rig.barGhost = el)} className="hs-bar-ghost absolute inset-0 rounded-full" />
             <div ref={(el) => void (rig.barFill = el)} className="hs-bar-fill absolute inset-0 rounded-full" />

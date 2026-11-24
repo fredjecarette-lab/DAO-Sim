@@ -104,11 +104,12 @@ const TUFTS = `url("data:image/svg+xml;utf8,${encodeURIComponent(
 
 /** Smoke puffs and embers for a death (position in % of the creature box, drift in px). */
 const SMOKE = [
-  { x: 34, y: 18, s: 46, dx: -16, dy: -26, d: 560 },
-  { x: 52, y: 10, s: 54, dx: 8, dy: -34, d: 620 },
-  { x: 66, y: 14, s: 42, dx: 22, dy: -22, d: 680 },
-  { x: 46, y: 26, s: 38, dx: -4, dy: -40, d: 720 },
-  { x: 74, y: 6, s: 34, dx: 26, dy: -14, d: 760 },
+  { x: 22, y: 8, s: 56, dx: -18, dy: -24, d: 540 },
+  { x: 40, y: 14, s: 66, dx: -4, dy: -34, d: 590 },
+  { x: 58, y: 10, s: 60, dx: 12, dy: -30, d: 640 },
+  { x: 76, y: 6, s: 50, dx: 24, dy: -20, d: 700 },
+  { x: 48, y: 26, s: 46, dx: 2, dy: -42, d: 760 },
+  { x: 30, y: 22, s: 40, dx: -14, dy: -38, d: 820 },
 ];
 const EMBERS = [
   { x: 40, y: 22, dx: -10, dy: -52, d: 600 },
@@ -288,11 +289,11 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
   const t = (ms: number) => ms * s;
   const hero = boxIn(rig.heroSlot, rig.world);
   const foe = boxIn(rig.foeSlot, rig.world);
-  const gap = foe.x + foe.w * 0.3 - (hero.x + hero.w);
+  const gap = foe.x + foe.w * 0.2 - (hero.x + hero.w);
   const crit = live.marked || Math.random() < live.crit;
   const antic = t(160);
   const lungeEnd = t(250);
-  const contact = style === "blade" ? lungeEnd : t(style === "flyingsword" ? 300 : 320);
+  const contact = style === "blade" ? lungeEnd : t(style === "flyingsword" ? 350 : 330);
   const total = t(640);
   const stop = reduced ? 0 : 60;
 
@@ -339,8 +340,10 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
 }
 
 /** The hit lands: strike effect, flash, knockback, number, maybe a crit shake. */
-function impact(rig: Rig, live: Live, crit: boolean, stop: number, finisher: boolean) {
+function impact(rig: Rig, live: Live, rolled: boolean, stop: number, finisher: boolean) {
   const { style, reduced } = live;
+  // A companion's mark that landed while this swing was already under way still makes it a crit.
+  const crit = rolled || live.marked;
   const fxEl = crit ? rig.strikeCrit : rig.strike;
   if (style === "blade") {
     play(
@@ -354,6 +357,18 @@ function impact(rig: Rig, live: Live, crit: boolean, stop: number, finisher: boo
             { opacity: 0, transform: "rotate(10deg) scale(1.22)" },
           ],
       { duration: 300, easing: "ease-out" }
+    );
+  } else if (style === "flyingsword") {
+    play(
+      fxEl,
+      reduced
+        ? [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }]
+        : [
+            { opacity: 0, transform: "translate3d(-18px, 0, 0) scale(0.7, 1)" },
+            { opacity: 1, transform: "translate3d(4px, 0, 0) scale(1.15, 1.3)", offset: 0.25 },
+            { opacity: 0, transform: "translate3d(30px, 0, 0) scale(0.5, 0.6)" },
+          ],
+      { duration: 260, easing: "ease-out" }
     );
   } else if (style === "spellcraft") {
     play(
@@ -375,7 +390,7 @@ function impact(rig: Rig, live: Live, crit: boolean, stop: number, finisher: boo
     { duration: crit ? 260 : 200, easing: "ease-out" }
   );
   // Flash white for the hit-stop, then a red pulse as it reels.
-  play(rig.foeWhite, [{ opacity: 0.92 }, { opacity: 0.92, offset: 0.3 }, { opacity: 0 }], { duration: stop + 140 });
+  play(rig.foeWhite, [{ opacity: 0.78 }, { opacity: 0.78, offset: 0.3 }, { opacity: 0 }], { duration: stop + 140 });
   play(rig.foeRed, [{ opacity: 0 }, { opacity: 0.5, offset: 0.3 }, { opacity: 0 }], { duration: 300, delay: stop });
   if (!reduced) {
     const k = finisher ? 24 : crit ? 20 : 11;
@@ -521,8 +536,8 @@ function allyAct(rig: Rig, live: Live, later: Later) {
         );
     });
   } else if (perk === "mend" || perk === "leech") {
-    for (let i = 0; i < 6; i++) {
-      const x = hero.x + hero.w * (0.15 + Math.random() * 0.7);
+    for (let i = 0; i < 8; i++) {
+      const x = hero.x + hero.w * (0.1 + Math.random() * 0.8);
       const y = hero.y + hero.h * (0.55 + Math.random() * 0.35);
       spawnBit(
         rig,
@@ -537,7 +552,7 @@ function allyAct(rig: Rig, live: Live, later: Later) {
     // spoils, provision (gold) · insight, haste, guard (jade): a small glint.
     const gold = perk === "spoils" || perk === "provision";
     const x = (perk === "guard" ? hero.x + hero.w * 0.9 : comp.x + comp.w * 0.75) || hero.x;
-    const y = (perk === "guard" ? hero.y + hero.h * 0.3 : comp.y + comp.h * 0.15) || hero.y;
+    const y = (perk === "guard" ? hero.y + hero.h * 0.3 : comp.y + 8) || hero.y;
     spawnBit(
       rig,
       "hs-glint",
@@ -545,7 +560,7 @@ function allyAct(rig: Rig, live: Live, later: Later) {
       y,
       reduced ? [{ opacity: 0 }, { opacity: 1, offset: 0.4 }, { opacity: 0 }] : [{ opacity: 0, transform: "scale(0.2) rotate(0deg)" }, { opacity: 1, transform: "scale(1.1) rotate(45deg)", offset: 0.4 }, { opacity: 0, transform: "scale(0.3) rotate(90deg)" }],
       { duration: 700, delay: 150, easing: "ease-out", fill: "backwards" },
-      GLINT_SVG(gold ? "#e2b54e" : "#4fbf95")
+      GLINT_SVG(gold ? "#e2b54e" : "#4fbf95", 28)
     );
   }
 }
@@ -785,7 +800,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
   const skyBg = backdrop ? `url(${sky})` : `url(${sky}), linear-gradient(var(--paper-4), var(--paper-2))`;
   const tileStyle = (i: number): React.CSSProperties => ({ left: `${(i * 100) / 3}%`, backgroundImage: skyBg });
   const mask = (src?: string): React.CSSProperties | undefined => (src ? { WebkitMaskImage: `url(${src})`, maskImage: `url(${src})` } : undefined);
-  const strikeSize = style === "flyingsword" ? 58 : style === "spellcraft" ? 92 : 88;
+  const strikeSize = style === "flyingsword" ? 72 : style === "spellcraft" ? 92 : 88;
 
   const figure = (who: "hero" | "comp") => {
     const isHero = who === "hero";
@@ -978,7 +993,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
         </div>
       </div>
       {/* Walking on */}
-      <div className={cx("hs-caption hs-plaque absolute left-1/2 top-2 z-[4] rounded-full px-3 py-[3px] font-heading text-[12px] italic", scene.phase === "walk" && "hs-caption-on")}>Walking on…</div>
+      <div className={cx("hs-caption hs-plaque absolute left-1/2 top-[38px] z-[4] rounded-full px-3 py-[3px] font-heading text-[12px] italic", scene.phase === "walk" && "hs-caption-on")}>Walking on…</div>
     </div>
   );
 };

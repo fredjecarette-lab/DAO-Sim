@@ -17,6 +17,10 @@ import shen from "../assets/images/portrait_shen_lian_1794841688556.webp";
 import dragon from "../assets/images/expedition_dragon_inkwash_1794843255056.webp";
 import garden from "../assets/images/spirit_herb_garden_1794843101433.webp";
 import vista from "../assets/images/sect_village_vista_1794841687084.webp";
+// Stand-ins for future cut-out figures (any transparent picture will do for the layout).
+import cutReady from "../art/gemini/creatures/relic_ruins_exiled_genius_echo.webp";
+import cutStrike from "../art/gemini/creatures/frostveil_steppe_frozen_bannerman.webp";
+import cutAlly from "../art/gemini/creatures/abyss_underways_yinsi.webp";
 
 const Z0 = ZONES[0];
 const byId = (id: string) => [...ZONES.flatMap((z) => [...z.monsters, z.elite, z.boss])].find((m) => m.id === id)!;
@@ -60,6 +64,11 @@ const CASES: Case[] = [
     fightMs: 5000,
     oldCall: true,
     props: { monster: byId("bamboo_hollows_ruin_scavenger"), heroMs: 1100, foeMs: 1700, hit: 55, foeHit: 12, combatStyle: "blade" },
+  },
+  {
+    label: "Cut-out figures (stand-ins) · blade · glint companion",
+    fightMs: 6000,
+    props: { monster: byId("bamboo_hollows_ironclaw_fox"), heroFigure: { ready: cutReady, strike: cutStrike }, heroMs: 1400, foeMs: 2000, hit: 300, foeHit: 50, combatStyle: "blade", crit: 0.25, backdrop: garden, respawnMs: 2500, companion: { name: "Yinsi", figure: cutAlly, perks: ["spoils"] } },
   },
 ];
 

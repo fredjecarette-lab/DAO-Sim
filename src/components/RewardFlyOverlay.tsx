@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Flame, Gem, Leaf, Sparkles } from "lucide-react";
 
-export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs";
+export type RewardBurstKind = "stones" | "qi" | "insight" | "herbs" | "item";
 
 interface BurstDetail {
   kind: RewardBurstKind;
@@ -29,12 +29,17 @@ interface FlyingParticle {
   swirlAmp: number;
   swirlTurns: number;
   swirlPhase: number;
+  /** An item's own illustration (drops and gathered resources). */
+  img?: string;
 }
 
 interface TopLeftRewardEntry {
   kind: RewardBurstKind;
   amount: number;
   customLabel?: string;
+  /** For items: the item's name and its illustration. */
+  itemName?: string;
+  img?: string;
   updatedAt: number;
   pulseKey: number;
 }
@@ -317,7 +322,30 @@ const KIND_STYLE: Record<
     chipCls: "text-[#145c42] bg-[#e9f9f2] border-[#78c599]",
     unit: "Herbs",
   },
+  item: {
+    color: "#e2b85c",
+    glow: "rgba(232, 185, 84, 0.75)",
+    dust: "#ffebb5",
+    chipCls: "text-[#5c4413] bg-[#fff8e6] border-[#d8ad4c]",
+    unit: "",
+  },
 };
+
+const ITEM_EVENT = "dao:item-burst";
+interface ItemBurstDetail {
+  items: { src?: string; name: string; qty: number }[];
+  originX: number;
+  originY: number;
+}
+
+/**
+ * Items (hunting drops, gathered resources) pop out of where they were won, each as its own small
+ * illustration, and arc up to the reward box with a trail of gold grains; the box lists what came in.
+ */
+export function emitItemBurst(items: ItemBurstDetail["items"], origin: { x: number; y: number }): void {
+  if (typeof window === "undefined" || items.length === 0 || prefersReducedMotion()) return;
+  window.dispatchEvent(new CustomEvent<ItemBurstDetail>(ITEM_EVENT, { detail: { items: items.slice(0, 4), originX: origin.x, originY: origin.y } }));
+}
 
 export const RewardFlyOverlay: React.FC = () => {
   const [particles, setParticles] = useState<FlyingParticle[]>([]);
@@ -466,10 +494,91 @@ export const RewardFlyOverlay: React.FC = () => {
     };
 
     window.addEventListener(RIPPLE_EVENT, handleRipple);
+    const handleItems = (e: Event) => {
+      const detail = (e as CustomEvent<ItemBurstDetail>).detail;
+      if (!detail) return;
+      const hud = getTopLeftSlotPosition();
+      setHudPos(hud);
+      const endX = hud.left + 56;
+      const endY = hud.top + 17;
+      const created: FlyingParticle[] = [];
+      detail.items.forEach((it, idx) => {
+        const delay = idx * 160;
+        const sx = detail.originX + (idx - (detail.items.length - 1) / 2) * 22;
+        // The item itself: pops up out of the spot, then arcs over to the reward box.
+        created.push({
+          id: nextIdRef.current++,
+          kind: "item",
+          isDust: false,
+          startX: sx,
+          startY: detail.originY,
+          ctrlX: sx + (Math.random() - 0.5) * 40,
+          ctrlY: Math.max(16, detail.originY - 120 - Math.random() * 40),
+          endX,
+          endY,
+          delayMs: delay,
+          durationMs: ICON_FLIGHT_MS + 260,
+          size: 26,
+          spinDeg: (Math.random() - 0.5) * 60,
+          swirlAmp: 0,
+          swirlTurns: 0,
+          swirlPhase: 0,
+          img: it.src,
+        });
+        // A short trail of gold grains swirling after it.
+        for (let k = 0; k < 10; k += 1) {
+          created.push({
+            id: nextIdRef.current++,
+            kind: "item",
+            isDust: true,
+            startX: sx + (Math.random() - 0.5) * 16,
+            startY: detail.originY + (Math.random() - 0.5) * 10,
+            ctrlX: sx + (Math.random() - 0.5) * 50,
+            ctrlY: Math.max(16, detail.originY - 110 - Math.random() * 50),
+            endX: endX + (Math.random() - 0.5) * 8,
+            endY,
+            delayMs: delay + 40 + k * 18,
+            durationMs: ICON_FLIGHT_MS + 200 + Math.random() * 140,
+            size: 2 + Math.random() * 1.8,
+            spinDeg: 0,
+            swirlAmp: 6 + Math.random() * 10,
+            swirlTurns: 0.8 + Math.random(),
+            swirlPhase: Math.random() * Math.PI * 2,
+          });
+        }
+      });
+      setParticles((prev) => [...prev.slice(-120), ...created]);
+      // The reward box: one chip per item (accumulating while the box is up).
+      const nowTs = Date.now();
+      window.setTimeout(() => {
+        setHudEntries((prev) => {
+          let next = [...prev];
+          for (const it of detail.items) {
+            const pulseKey = nextIdRef.current++;
+            const ex = next.find((x) => x.kind === "item" && x.itemName === it.name);
+            next = ex
+              ? next.map((x) => (x === ex ? { ...x, amount: x.amount + it.qty, updatedAt: nowTs, pulseKey } : x))
+              : [...next, { kind: "item" as const, amount: it.qty, itemName: it.name, img: it.src, updatedAt: nowTs, pulseKey }];
+          }
+          return next.slice(-3);
+        });
+        if (entryTimersRef.current.item) window.clearTimeout(entryTimersRef.current.item);
+        entryTimersRef.current.item = window.setTimeout(() => {
+          setHudEntries((prev) => prev.filter((x) => x.kind !== "item"));
+          delete entryTimersRef.current.item;
+        }, 1900);
+      }, ICON_FLIGHT_MS + 200);
+      const lastLand = created.reduce((m, c) => Math.max(m, c.delayMs + c.durationMs), 0);
+      const ids = new Set(created.map((c) => c.id));
+      timersRef.current.push(window.setTimeout(() => setParticles((prev) => prev.filter((p) => !ids.has(p.id))), lastLand + 60));
+    };
+
+    window.addEventListener(ITEM_EVENT, handleItems);
     window.addEventListener(BURST_EVENT, handleBurst);
     return () => {
       window.removeEventListener(RIPPLE_EVENT, handleRipple);
       window.removeEventListener(BURST_EVENT, handleBurst);
+      window.removeEventListener(ITEM_EVENT, handleItems);
       timersRef.current.forEach((t) => window.clearTimeout(t));
       Object.values(entryTimersRef.current).forEach((t) => window.clearTimeout(t));
     };
@@ -518,7 +627,13 @@ export const RewardFlyOverlay: React.FC = () => {
                 key={`${entry.kind}-${entry.pulseKey}`}
                 className={`anim-counter-pop flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-bold tabular-nums shadow-xs ${st.chipCls}`}
               >
-                {entry.kind === "stones" ? (
+                {entry.kind === "item" ? (
+                  entry.img ? (
+                    <img src={entry.img} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                  ) : (
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
+                  )
+                ) : entry.kind === "stones" ? (
                   <Gem className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
                 ) : entry.kind === "qi" ? (
                   <Flame className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
@@ -528,7 +643,9 @@ export const RewardFlyOverlay: React.FC = () => {
                   <Leaf className="h-3.5 w-3.5 shrink-0" style={{ color: st.color }} />
                 )}
                 <span>
-                  {entry.customLabel ?? `+${entry.amount.toLocaleString()} ${st.unit}`}
+                  {entry.kind === "item"
+                    ? `+${entry.amount.toLocaleString()} ${entry.itemName ?? ""}`
+                    : entry.customLabel ?? `+${entry.amount.toLocaleString()} ${st.unit}`}
                 </span>
               </div>
             );
@@ -607,7 +724,11 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
             className="absolute -inset-1.5 rounded-full"
             style={{ background: `radial-gradient(circle, ${st.glow} 0%, transparent 70%)` }}
           />
-          <ParticleIcon kind={particle.kind} color={st.color} />
+          {particle.img ? (
+            <img src={particle.img} alt="" draggable={false} className="relative h-full w-full object-contain" />
+          ) : (
+            <ParticleIcon kind={particle.kind} color={st.color} />
+          )}
         </>
       )}
     </div>

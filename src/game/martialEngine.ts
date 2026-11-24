@@ -442,7 +442,9 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
   const newGear = [] as GameState["inventoryGear"];
   let retreated = false;
 
-  while (total >= cycleMs && report.kills + report.deaths < T.maxFightsPerStep) {
+  // A cycle is the fight, then the walk to the next creature. The kill (and its spoils) counts the moment
+  // the fight ends; the walk follows as negative progress ([-respawnMs, 0) while walking).
+  while (total >= fp.fightMs && report.kills + report.deaths < T.maxFightsPerStep) {
     // Not enough health for this fight: eat (if allowed), otherwise fall back before it kills you.
     while (hp <= fp.dmgPerFight && m0.autoEat && eat()) {
       /* keep eating */
@@ -497,7 +499,7 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
     resources,
     inventoryGear: newGear.length > 0 ? [...newGear, ...prev.inventoryGear] : prev.inventoryGear,
     lifeSkills: { ...prev.lifeSkills, dishes },
-    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, cycleMs) },
+    activeTask: retreated ? null : { ...task, progressMs: Math.min(total, fp.fightMs) },
   };
   const recent = [...m0.recent];
   if (report.kills > 0)
@@ -520,6 +522,10 @@ export function stepHunt(prev: GameState, elapsedMs: number, now = Date.now()): 
       ...m0,
       hp: retreated ? p.maxHp : hp,
       kills: report.kills > 0 ? { ...m0.kills, [monster.id]: kills0 + report.kills } : m0.kills,
+      lastSpoils:
+        report.kills > 0
+          ? { at: now, monsterId: monster.id, kills: report.kills, stones: report.stones, drops: report.drops }
+          : m0.lastSpoils,
       totals: {
         kills: m0.totals.kills + report.kills,
         deaths: m0.totals.deaths + report.deaths,

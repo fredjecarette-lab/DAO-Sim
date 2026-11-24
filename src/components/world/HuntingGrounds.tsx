@@ -1,8 +1,8 @@
 // World › Hunt: the hunting grounds (Martial Path). Your hunting stats, style and food on top,
 // the hunt running in your activity slot, then the fourteen zones with their creatures.
 
-import React, { useMemo, useState } from "react";
-import type { GameState, IdleSkillId } from "../../types/game";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import type { GameState, IdleSkillId, ResourceKey } from "../../types/game";
 import type { CombatStyle, MonsterDef, ZoneDef } from "../../types/martial";
 import { ZONES } from "../../data/martial/zones";
 import { MARTIAL_TUNING as T } from "../../data/martial/tuning";
@@ -16,6 +16,7 @@ import {
   combatLevel,
   fightPreview,
   getMartial,
+  huntCompanion,
   huntProfile,
   idleEndurance,
   masteryDamage,
@@ -27,13 +28,15 @@ import {
   zoneUnlocked,
 } from "../../game/martialEngine";
 import type { MartialActions } from "../../hooks/useMartialActions";
-import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx } from "../ui";
+import { Button, FoldToggle, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, Sheet, StatTile, cx, resolveItemArt } from "../ui";
 import type { SealTone } from "../ui";
 import { PlaceBanner } from "./parts";
 import { GatheredHere } from "./GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
+import { huntPerks } from "../../data/martial/huntCompanions";
+import { emitItemBurst } from "../RewardFlyOverlay";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
   blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
@@ -286,6 +289,28 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
 }) => {
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const m = getMartial(game);
+  const comp = huntCompanion(game);
+  const stageRef = useRef<HTMLDivElement>(null);
+  // Your cut-out figure (Gemini, figures/hero/*) once it exists: the ready pose and this style's strike.
+  const heroFigure = useMemo(() => {
+    const ready = artFor("figures/hero", "ready");
+    if (!ready) return undefined;
+    const strikeId = prof.style === "blade" ? "blade_strike" : prof.style === "flyingsword" ? "flyingsword_cast" : "spellcraft_cast";
+    return { ready, strike: artFor("figures/hero", strikeId) };
+  }, [prof.style]);
+  // Each kill's spoils pop out of the fallen creature, each as its own illustration, and fly to the reward box.
+  const lastSpoilsAt = useRef(m.lastSpoils?.at ?? 0);
+  useEffect(() => {
+    const sp = m.lastSpoils;
+    if (!sp || sp.at <= lastSpoilsAt.current) return;
+    lastSpoilsAt.current = sp.at;
+    if (Date.now() - sp.at > 4000) return; // offline catch-up: no fireworks
+    const items = (Object.entries(sp.drops) as [ResourceKey, number][])
+      .filter(([, q]) => q > 0)
+      .map(([k, q]) => ({ src: resolveItemArt("resource", k).src ?? undefined, name: RESOURCES[k]?.name ?? k, qty: q }));
+    const r = stageRef.current?.getBoundingClientRect();
+    if (items.length && r) emitItemBurst(items, { x: r.left + r.width * 0.76, y: r.top + r.height * 0.6 });
+  }, [m.lastSpoils]);
   if (!hunt) return null;
   const zi = ZONES.findIndex((z) => z.id === hunt.zoneId);
   const zone = ZONES[zi];
@@ -294,12 +319,13 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   const ms = monsterStats(zi, mon.rank);
   const fp = fightPreview(prof, mon, ms, m.kills[mon.id] ?? 0);
   const cycle = fp.fightMs + T.respawnMs;
-  // The engine settles a fight's damage when the fight ends (martialEngine.ts). Show it as it lands
-  // instead: health drains through the fight, then recovers a little while the next creature comes.
+  // The engine settles a fight the moment it ends (damage, the kill, spoils, the breather), then the walk to
+  // the next creature runs as negative progress. Show the damage as it lands through the fight instead.
+  const walking = hunt.progressMs < 0;
+  const cyclePos = walking ? fp.fightMs + T.respawnMs + hunt.progressMs : hunt.progressMs;
   const storedHp = Math.min(m.hp || prof.maxHp, prof.maxHp);
-  const fightShare = Math.min(1, hunt.progressMs / fp.fightMs);
-  const restShare = Math.max(0, Math.min(1, (hunt.progressMs - fp.fightMs) / T.respawnMs));
-  const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare + prof.maxHp * T.respawnRegen * restShare);
+  const fightShare = walking ? 0 : Math.min(1, hunt.progressMs / fp.fightMs);
+  const liveHp = Math.min(prof.maxHp, storedHp - fp.dmgPerFight * fightShare);
   const shownHp = Math.max(0, liveHp);
   const hpShare = Math.max(0, Math.min(1, shownHp / prof.maxHp));
   return (
@@ -317,17 +343,36 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           Stop
         </Button>
       </div>
-      <HuntStage
-        className="mt-2.5"
-        monster={mon}
-        heroPortrait={heroPortrait}
-        heroMs={prof.attackMs}
-        foeMs={ms.attackMs}
-        fightDone={Math.min(1, hunt.progressMs / fp.fightMs)}
-        hit={fp.hit}
-        foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / ms.attackMs))}
-        combatStyle={prof.style}
-      />
+      <div ref={stageRef}>
+        <HuntStage
+          className="mt-2.5"
+          monster={mon}
+          heroPortrait={heroPortrait}
+          heroFigure={heroFigure}
+          heroMs={prof.attackMs}
+          foeMs={ms.attackMs * (1 + prof.foeSlow)}
+          fightDone={walking ? 1 : Math.min(1, hunt.progressMs / fp.fightMs)}
+          hit={fp.hit}
+          foeHit={fp.dmgPerFight / Math.max(1, Math.floor(fp.fightMs / (ms.attackMs * (1 + prof.foeSlow))))}
+          combatStyle={prof.style}
+          progressMs={cyclePos}
+          fightMs={fp.fightMs}
+          respawnMs={T.respawnMs}
+          kills={m.kills[mon.id] ?? 0}
+          crit={prof.crit}
+          backdrop={artFor("zones", zone.id)}
+          companion={
+            comp
+              ? {
+                  name: comp.name,
+                  portrait: comp.portraitUrl,
+                  figure: artFor("figures/companions", comp.id),
+                  perks: huntPerks(comp).map((d) => d.kind),
+                }
+              : undefined
+          }
+        />
+      </div>
       <div className="mt-2.5 space-y-1.5">
         <div className="flex justify-between text-[11px] text-ink-3">
           <span>Your health</span>
@@ -340,7 +385,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           <span>This fight</span>
           <span className="tabular-nums">{fmtSec(cycle)}</span>
         </div>
-        <ProgressBar value={Math.min(1, hunt.progressMs / cycle)} tone="gold" size="sm" label="Fight progress" />
+        <ProgressBar value={Math.min(1, cyclePos / cycle)} tone="gold" size="sm" label="Fight progress" />
       </div>
       {m.recent.length > 0 && (
         <ul className="mt-2 space-y-0.5 text-[11.5px] leading-snug text-ink-2">

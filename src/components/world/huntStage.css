@@ -120,10 +120,10 @@
   7% { transform: translate3d(9px, 0, 0) rotate(5deg); }
   15% { transform: translate3d(2px, 0, 0) rotate(-3deg); }
   24% { transform: translate3d(7px, 1px, 0) rotate(6deg); }
-  50% { transform: translate3d(-22px, 8px, 0) rotate(80deg); }
-  56% { transform: translate3d(-22px, 3px, 0) rotate(72deg); }
-  63% { transform: translate3d(-22px, 9px, 0) rotate(82deg); opacity: 1; }
-  100% { transform: translate3d(-20px, 14px, 0) rotate(84deg) scale(0.96); opacity: 0; }
+  50% { transform: translate3d(-46px, -30px, 0) rotate(82deg); }
+  56% { transform: translate3d(-46px, -36px, 0) rotate(74deg); }
+  63% { transform: translate3d(-46px, -29px, 0) rotate(84deg); opacity: 1; }
+  100% { transform: translate3d(-44px, -24px, 0) rotate(86deg) scale(0.96); opacity: 0; }
 }
 @keyframes hsDieFlush {
   0% { opacity: 0; }
@@ -154,13 +154,13 @@
   opacity: 0;
 }
 .hs-smoke {
-  background: radial-gradient(closest-side, rgba(28, 24, 28, 0.62), rgba(28, 24, 28, 0.25) 55%, rgba(28, 24, 28, 0));
-  animation: hsSmoke 950ms ease-out both;
+  background: radial-gradient(closest-side, rgba(24, 20, 24, 0.85), rgba(24, 20, 24, 0.4) 55%, rgba(24, 20, 24, 0));
+  animation: hsSmoke 1100ms ease-out both;
 }
 @keyframes hsSmoke {
   0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.3); }
-  25% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.7); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) scale(1.8); }
 }
 .hs-ember {
   width: 4px;
@@ -264,16 +264,17 @@
 }
 .hs-mote {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #8fe0b4;
-  box-shadow: 0 0 5px 1px rgba(90, 200, 140, 0.7);
+  background: #f0fff6;
+  box-shadow: 0 0 0 1.5px rgba(40, 150, 100, 0.9), 0 0 8px 3px rgba(80, 210, 140, 0.85);
   pointer-events: none;
   opacity: 0;
 }
 .hs-glint {
   position: absolute;
+  filter: drop-shadow(0 0 4px rgba(255, 240, 190, 0.9));
   translate: -50% -50%;
   pointer-events: none;
   opacity: 0;

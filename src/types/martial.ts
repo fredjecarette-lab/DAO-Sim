@@ -105,6 +105,8 @@ export interface MartialState {
   recent: { at: number; monsterId: string; text: string }[];
   /** The one companion hunting beside you (World › Hunt), if any. Optional: older saves have none. */
   companionId?: string;
+  /** The spoils of the latest kill(s), for the live view to show them flying out (optional). */
+  lastSpoils?: { at: number; monsterId: string; kills: number; stones: number; drops: Partial<Record<string, number>> };
 }
 
 /** The hunt running in the activity slot. */

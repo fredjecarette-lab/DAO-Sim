@@ -38,7 +38,6 @@
 }
 
 /* Ingredients tossed in the wok; qi streaming into the cauldron; a pill's column of light. */
-.cs-bit { position: absolute; width: 6px; height: 4px; border-radius: 40%; pointer-events: none; box-shadow: inset 0 0 0 0.5px rgba(20, 18, 24, 0.5); }
 .cs-qi { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #eafff2; box-shadow: 0 0 0 1px rgba(80, 200, 150, 0.6), 0 0 8px 2px rgba(90, 220, 160, 0.75); pointer-events: none; }
 .cs-column {
   position: absolute;

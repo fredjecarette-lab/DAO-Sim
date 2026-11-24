@@ -5,6 +5,7 @@
 // that react (cracks, the notch, the crown, the buds) through the refs these components hand back.
 // Shapes are deterministic per item (seeded), so a spot always looks the same.
 
+import { Grain } from "./grain";
 import React, { useId } from "react";
 import type { GatheringSkillId } from "../../types/game";
 
@@ -241,8 +242,10 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
         <clipPath id={`${id}k`}>
           <path d={shape.body} />
         </clipPath>
+        <Grain id={`${id}n`} freq={1.1} />
       </defs>
       <ellipse cx="66" cy="96" rx="70" ry="4.5" fill="#000" opacity="0.22" />
+      <g filter={`url(#${id}n)`}>
       {/* Stones at its foot */}
       {shape.small.map((d, i) => (
         <g key={`sm${i}`}>
@@ -289,6 +292,7 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
           seams.map((d, i) => (
             <path key={`v${i}`} d={d} fill="none" stroke={p.tint.dark} strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
           ))}
+      </g>
       </g>
       {/* Crystals growing out of the top (spirit crystal, cinnabar, void essence): glass-like, hairline-edged */}
       {p.kind === "crystal" &&
@@ -595,10 +599,13 @@ export const TreeNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
   }
   return (
     <svg viewBox="0 0 120 160" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <Grain id={`${id}n`} freq={1} />
+      </defs>
       <ellipse cx="60" cy="158" rx="40" ry="3.6" fill="#000" opacity="0.2" />
-      {bark}
+      <g filter={`url(#${id}n)`}>{bark}</g>
       <g ref={(el) => void (refs.current.crown = el)} style={{ transformOrigin: "60px 150px", transformBox: "view-box" }}>
-        {crown}
+        <g filter={`url(#${id}n)`}>{crown}</g>
       </g>
       {notch}
       <path d="M30 158 C31 152 29 148 26 145 M38 158 C39 151 42 148 46 146 M84 158 C84 151 87 147 91 145 M92 158 C93 153 96 150 99 149" fill="none" stroke="#3a4a34" strokeWidth="0.6" strokeLinecap="round" opacity="0.7" />
@@ -693,11 +700,13 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
           <stop offset="0" stopColor={p.tint.light} stopOpacity="0.7" />
           <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
         </radialGradient>
+        <Grain id={`${id}n`} freq={1.1} />
       </defs>
       <ellipse cx="50" cy="78" rx="42" ry="3.6" fill="#000" opacity="0.2" />
       {/* An earth mound under the leaves, hairline-edged */}
-      <path d="M8 79 C 18 70, 34 66, 50 66 C 66 66, 82 70, 92 79 Z" fill="#2a2420" stroke={GOLD} strokeOpacity="0.35" strokeWidth="0.45" />
+      <path d="M8 79 C 18 70, 34 66, 50 66 C 66 66, 82 70, 92 79 Z" fill="#2a2420" stroke={GOLD} strokeOpacity="0.35" strokeWidth="0.45" filter={`url(#${id}n)`} />
       <g ref={(el) => void (refs.current.sway = el)} style={{ transformOrigin: "50px 78px", transformBox: "view-box" }}>
+        <g filter={`url(#${id}n)`}>
         {p.kind === "lotus" ? (
           <>
             <ellipse cx="50" cy="76" rx="40" ry="5" fill="#5a7a84" opacity="0.6" />
@@ -716,6 +725,7 @@ export const PlantNode: React.FC<{ itemKey: string; refs: React.MutableRefObject
             <path key={i} d={d} fill="none" stroke={i % 3 ? mix(p.leaf, "#0e120f", 0.2) : i % 2 ? leafD : leafL} strokeWidth={p.kind === "leafy" ? 2.4 : 1.2} strokeLinecap="round" />
           ))
         )}
+        </g>
         {spots.map(([x, y], i) => (
           <g key={i} ref={(el) => void (refs.current.buds[i] = el)} style={{ transformOrigin: `${x}px ${y + 6}px`, transformBox: "view-box" }}>
             <circle cx={x} cy={y + 2} r="11" fill={`url(#${id}g)`} className="gs-breathe" style={{ animationDelay: `${i * 0.8}s` }} />
@@ -735,16 +745,20 @@ export interface SnareRefs {
 }
 
 export const SnareNode: React.FC<{ refs: React.MutableRefObject<SnareRefs> }> = ({ refs }) => {
+  const id = useId().replace(/:/g, "");
   const r = rng("snare");
   return (
     <svg viewBox="0 0 110 90" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <Grain id={`${id}n`} freq={1.1} />
+      </defs>
       <ellipse cx="60" cy="88" rx="48" ry="3.6" fill="#000" opacity="0.24" />
-      <g ref={(el) => void (refs.current.bush = el)} style={{ transformOrigin: "86px 88px", transformBox: "view-box" }}>
+      <g ref={(el) => void (refs.current.bush = el)} filter={`url(#${id}n)`} style={{ transformOrigin: "86px 88px", transformBox: "view-box" }}>
         <Foliage cx={90} cy={70} rx={20} ry={17} leaf="#46583e" r={r} />
         <Foliage cx={78} cy={78} rx={13} ry={10} leaf="#52664a" r={r} />
         <path d="M84 88 C 84 82, 86 78, 90 74 M92 88 C 93 82, 96 78, 100 76" fill="none" stroke="#2a2018" strokeWidth="0.8" strokeLinecap="round" opacity="0.8" />
       </g>
-      <g ref={(el) => void (refs.current.spring = el)} style={{ transformOrigin: "22px 88px", transformBox: "view-box" }}>
+      <g ref={(el) => void (refs.current.spring = el)} filter={`url(#${id}n)`} style={{ transformOrigin: "22px 88px", transformBox: "view-box" }}>
         <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#2a2018" strokeWidth="2.6" strokeLinecap="round" />
         <path d="M22 88 C22 64, 30 38, 54 22 C64 16, 72 18, 76 24" fill="none" stroke="#c9a878" strokeWidth="0.4" strokeLinecap="round" opacity="0.5" transform="translate(-0.7 -0.4)" />
         <path d="M26 66 l -8 -6 M30 48 l 8 -8 M44 30 l -4 -9" stroke="#2a2018" strokeWidth="1.2" strokeLinecap="round" />

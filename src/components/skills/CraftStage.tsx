@@ -24,6 +24,7 @@ import "../world/huntStage.css";
 import "./gatherStage.css";
 import "./craftStage.css";
 import { GOLD } from "./gatherArt";
+import { Grain } from "./grain";
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
@@ -78,9 +79,40 @@ const INK = "#1c1915";
 // ------------------------------------------------------------------------------------------ the stations
 
 /** A lacquered clay stove (dark, hairline gold trim) with live flames in its mouth and the wok on top. */
-const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el: SVGGElement | null) => void }> = ({ wokRef, flameRef }) => (
+/** What's in the wok: greens, chilli, carrot coins, mushroom, tofu, each edged in a pale hairline. */
+const FOOD_EDGE = "rgba(255, 244, 220, 0.55)";
+const WOK_FOOD: React.ReactNode[] = [
+  <>
+    <path d="M40 40.6 Q44 37.2 49 39 Q45 42 40 40.6 Z" fill="#4e8a46" stroke={FOOD_EDGE} strokeWidth="0.3" />
+    <path d="M41.5 40.3 Q45 39.4 48 39.1" fill="none" stroke="#d8f0c0" strokeWidth="0.3" opacity="0.6" />
+  </>,
+  <ellipse cx="53" cy="40.4" rx="2.4" ry="1.2" fill="#d2612c" stroke={FOOD_EDGE} strokeWidth="0.3" />,
+  <path d="M57 39.6 q2.6 -1.6 5.4 0.4 q-2.8 1.2 -5.4 -0.4 Z" fill="#b8321e" stroke={FOOD_EDGE} strokeWidth="0.3" />,
+  <rect x="63.6" y="39" width="3.2" height="2.6" rx="0.5" fill="#efe2c2" stroke="rgba(120, 96, 60, 0.6)" strokeWidth="0.3" />,
+  <path d="M69 41 q0 -2.6 2.6 -2.6 q2.6 0 2.6 2.6 Z" fill="#8a6a4a" stroke={FOOD_EDGE} strokeWidth="0.3" />,
+  <path d="M74.5 40.4 Q78 37.4 82 39.2 Q78.4 41.6 74.5 40.4 Z" fill="#5e9a50" stroke={FOOD_EDGE} strokeWidth="0.3" />,
+  <ellipse cx="48" cy="41.2" rx="1.8" ry="1" fill="#e6a43a" stroke={FOOD_EDGE} strokeWidth="0.3" />,
+];
+/** The food's toss: each piece leaps out of the wok (in its own time) and drops back in behind the front wall. */
+function tossFood(pieces: (SVGGElement | null)[]) {
+  pieces.forEach((el, i) => {
+    if (!el) return;
+    const up = 14 + ((i * 7) % 5) * 2.6 + Math.random() * 4;
+    const dx = (i - 3.5) * 0.9 + (Math.random() - 0.5) * 3;
+    const spin = (i % 2 ? 1 : -1) * (160 + Math.random() * 200);
+    play(el, [
+      { transform: "translate(0, 0) rotate(0deg)", easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+      { transform: `translate(${dx}px, ${-up}px) rotate(${spin * 0.5}deg)`, offset: 0.46, easing: "cubic-bezier(0.6, 0, 0.85, 0.45)" },
+      { transform: `translate(${dx * 0.2}px, 0.8px) rotate(${spin}deg)`, offset: 0.9 },
+      { transform: "translate(0, 0) rotate(0deg)" },
+    ], { duration: 640, delay: 150 + i * 22 });
+  });
+}
+
+const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el: SVGGElement | null) => void; foodRef: (i: number, el: SVGGElement | null) => void }> = ({ wokRef, flameRef, foodRef }) => (
   <svg viewBox="0 0 120 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
+      <Grain id="cs-grain" light={0.22} dark={0.3} />
       <linearGradient id="cs-clay" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stopColor="#4a3a32" />
         <stop offset="0.55" stopColor="#2c2420" />
@@ -99,11 +131,15 @@ const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el:
         <stop offset="0" stopColor="#4a4e58" />
         <stop offset="1" stopColor="#141518" />
       </linearGradient>
+      <linearGradient id="cs-wokin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#0c0c0e" />
+        <stop offset="1" stopColor="#3a3c44" />
+      </linearGradient>
     </defs>
     <ellipse cx="60" cy="98" rx="50" ry="3.6" fill="#000" opacity="0.22" />
     {/* Footing and body */}
-    <path d="M14 98 L16 91 L104 91 L106 98 Z" fill="#1c1a1e" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.6" />
-    <path d="M18 91 L21 58 Q22 52 28 52 L92 52 Q98 52 99 58 L102 91 Z" fill="url(#cs-clay)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.75" strokeLinejoin="round" />
+    <path filter="url(#cs-grain)" d="M14 98 L16 91 L104 91 L106 98 Z" fill="#1c1a1e" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.6" />
+    <path filter="url(#cs-grain)" d="M18 91 L21 58 Q22 52 28 52 L92 52 Q98 52 99 58 L102 91 Z" fill="url(#cs-clay)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.75" strokeLinejoin="round" />
     <path d="M22 60 Q24 55 30 55 L38 55 L34 90 L21 90 Z" fill="#fff4dc" opacity="0.05" />
     {["M22 64 L44 64 M50 64 L76 64 M82 64 L99 64", "M21 76 L36 76 M42 76 L58 76 M64 76 L84 76 M90 76 L100 76"].map((d, i) => (
       <path key={i} d={d} stroke={GOLD} strokeWidth="0.45" opacity="0.22" strokeLinecap="round" />
@@ -120,18 +156,27 @@ const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el:
       <path className="cs-flame cs-flame-c" d="M56 90 C 56 85, 60 83, 60 79 C 63 83, 64 87, 63 90 Z" fill="#fff0a8" />
     </g>
     {/* The stone slab on top, gold-edged */}
-    <path d="M18 52 L102 52 L100 47.5 L20 47.5 Z" fill="#3a363e" stroke={GOLD} strokeOpacity="0.65" strokeWidth="0.6" strokeLinejoin="round" />
+    <path filter="url(#cs-grain)" d="M18 52 L102 52 L100 47.5 L20 47.5 Z" fill="#3a363e" stroke={GOLD} strokeOpacity="0.65" strokeWidth="0.6" strokeLinejoin="round" />
     <path d="M22 48.6 L98 48.6" stroke="#fff" strokeWidth="0.5" opacity="0.2" />
-    {/* The wok: dark iron, a gold rim, the food bright in it */}
+    {/* The wok: dark iron, a gold rim; the food sits inside, behind its front wall, and is tossed out of it */}
     <g ref={wokRef} style={{ transformOrigin: "60px 48px", transformBox: "view-box" }}>
-      <path d="M28 40 Q60 63 92 40 Z" fill="url(#cs-wok)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
-      <path d="M28 40 L92 40" stroke={GOLD} strokeWidth="0.9" />
-      <path d="M36 45 Q46 51 56 51" fill="none" stroke="#fff" strokeWidth="0.6" opacity="0.3" strokeLinecap="round" />
       <path d="M92 40 L112 34" stroke="#2a1e16" strokeWidth="3" strokeLinecap="round" />
+      <path d="M92.4 39 L111.6 33.4" stroke={GOLD} strokeWidth="0.4" opacity="0.45" strokeLinecap="round" />
       <path d="M104 36.4 L106 35.8" stroke={GOLD} strokeWidth="3" />
-      <ellipse cx="50" cy="40.5" rx="5.5" ry="1.8" fill="#6fa860" />
-      <ellipse cx="63" cy="41" rx="4.5" ry="1.6" fill="#e05a3a" />
-      <ellipse cx="73" cy="40.6" rx="4" ry="1.4" fill="#e8b444" />
+      {/* The inside, seen through the opening */}
+      <ellipse cx="60" cy="40" rx="32" ry="5" fill="url(#cs-wokin)" />
+      <path d="M28 40 A32 5 0 0 1 92 40" fill="none" stroke={GOLD} strokeWidth="0.5" opacity="0.6" />
+      <ellipse cx="60" cy="41.4" rx="22" ry="2.6" fill="#7a4a1e" opacity="0.35" />
+      {WOK_FOOD.map((f, i) => (
+        <g key={i} ref={(el) => foodRef(i, el)} style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+          {f}
+        </g>
+      ))}
+      {/* The front wall, in front of the food */}
+      <path filter="url(#cs-grain)" d="M28 40 A32 5 0 0 0 92 40 Q60 66 28 40 Z" fill="url(#cs-wok)" />
+      <path d="M28 40 A32 5 0 0 0 92 40" fill="none" stroke={GOLD} strokeWidth="0.85" />
+      <path d="M28 40 Q60 66 92 40" fill="none" stroke={GOLD} strokeWidth="0.5" opacity="0.55" />
+      <path d="M38 47.5 Q47 52 56 52.4" fill="none" stroke="#fff" strokeWidth="0.6" opacity="0.28" strokeLinecap="round" />
     </g>
   </svg>
 );
@@ -140,6 +185,7 @@ const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el:
 const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (el: SVGEllipseElement | null) => void }> = ({ lidRef, glowRef }) => (
   <svg viewBox="0 0 120 110" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
+      <Grain id="cs-grain" light={0.22} dark={0.3} />
       <linearGradient id="cs-bronze" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stopColor="#1e1c16" />
         <stop offset="0.35" stopColor="#4a4430" />
@@ -167,7 +213,7 @@ const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (e
     <path d="M37 84 L31 106 M83 84 L89 106 M60 90 L60 106" stroke="#24211a" strokeWidth="3.4" strokeLinecap="round" />
     <path d="M31 106 l -2 0 M89 106 l 2 0 M58 106 l 4 0" stroke={GOLD} strokeWidth="1.2" strokeLinecap="round" />
     {/* The belly */}
-    <path d="M24 46 Q22 92 60 94 Q98 92 96 46 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.75" strokeLinejoin="round" />
+    <path filter="url(#cs-grain)" d="M24 46 Q22 92 60 94 Q98 92 96 46 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.75" strokeLinejoin="round" />
     <path d="M30 52 Q28 80 44 88" fill="none" stroke="#fff4dc" strokeWidth="0.6" opacity="0.18" strokeLinecap="round" />
     {/* A band of cloud scrolls in gold hairline between two rules */}
     <path d="M27 58 Q60 64 93 58 M28 70 Q60 76 92 70" fill="none" stroke={GOLD} strokeWidth="0.55" opacity="0.65" />
@@ -179,7 +225,7 @@ const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (e
     <ellipse ref={glowRef} cx="60" cy="45" rx="30" ry="5" fill="url(#cs-brew)" className="cs-brew" />
     {/* The lid (lifts and rattles) */}
     <g ref={lidRef} style={{ transformOrigin: "60px 44px", transformBox: "view-box" }}>
-      <path d="M30 44 Q60 30 90 44 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
+      <path filter="url(#cs-grain)" d="M30 44 Q60 30 90 44 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
       <path d="M40 41 Q60 34 80 41" fill="none" stroke={GOLD} strokeWidth="0.45" opacity="0.5" />
       <circle cx="60" cy="33" r="3.4" fill="#2e2a1e" stroke={GOLD} strokeWidth="0.7" />
       <circle cx="59.2" cy="32.2" r="0.9" fill="#ecc66e" />
@@ -191,6 +237,7 @@ const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (e
 const Anvil: React.FC<{ ingotRef: (el: SVGGElement | null) => void }> = ({ ingotRef }) => (
   <svg viewBox="0 0 130 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
+      <Grain id="cs-grain" light={0.22} dark={0.3} />
       <linearGradient id="cs-iron" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#4e525c" />
         <stop offset="0.5" stopColor="#2a2c32" />
@@ -218,18 +265,18 @@ const Anvil: React.FC<{ ingotRef: (el: SVGGElement | null) => void }> = ({ ingot
     </defs>
     {/* The furnace behind (right) */}
     {/* The furnace behind (right): dark brick with gold trim, its mouth breathing light */}
-    <path d="M96 100 L98 30 Q110 18 122 30 L124 100 Z" fill="url(#cs-brick)" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.6" />
+    <path filter="url(#cs-grain)" d="M96 100 L98 30 Q110 18 122 30 L124 100 Z" fill="url(#cs-brick)" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.6" />
     <path d="M100 46 L122 46 M99 66 L123 66 M99 84 L123 84" stroke={GOLD} strokeWidth="0.4" opacity="0.25" />
     <path d="M110 46 L110 66 M104 66 L104 84 M116 66 L116 84" stroke={GOLD} strokeWidth="0.4" opacity="0.18" />
     <path d="M102 100 L102 72 Q110 62 118 72 L118 100 Z" fill="url(#cs-mouth)" className="cs-breathe" />
     <path d="M100 100 L100 71 Q110 58 120 71 L120 100" fill="none" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.5" />
     <ellipse cx="60" cy="98" rx="44" ry="3.4" fill="#000" opacity="0.22" />
     {/* Stump and anvil: dark wood with a pale cut top, dark iron edged in gold */}
-    <path d="M40 98 L42 68 L78 68 L80 98 Z" fill="url(#cs-stump)" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.5" />
+    <path filter="url(#cs-grain)" d="M40 98 L42 68 L78 68 L80 98 Z" fill="url(#cs-stump)" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.5" />
     <path d="M47 76 C 48 84, 46 90, 47 96 M70 74 C 69 82, 71 88, 70 96" fill="none" stroke="#c9a878" strokeWidth="0.35" opacity="0.4" />
     <ellipse cx="60" cy="68" rx="18" ry="3.2" fill="#8a7050" stroke={GOLD} strokeOpacity="0.5" strokeWidth="0.45" />
     <ellipse cx="60" cy="68" rx="10" ry="1.6" fill="none" stroke="#5a4430" strokeWidth="0.4" />
-    <path d="M22 50 L36 50 L42 46 L92 46 L92 56 L74 58 L72 66 L48 66 L46 58 Q30 58 22 50 Z" fill="url(#cs-iron)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.65" strokeLinejoin="round" />
+    <path filter="url(#cs-grain)" d="M22 50 L36 50 L42 46 L92 46 L92 56 L74 58 L72 66 L48 66 L46 58 Q30 58 22 50 Z" fill="url(#cs-iron)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.65" strokeLinejoin="round" />
     <path d="M42 47.2 L90 47.2" stroke="#fff" strokeWidth="0.5" opacity="0.35" />
     <path d="M46 58 L74 58" stroke={GOLD} strokeWidth="0.4" opacity="0.4" />
     {/* The glowing ingot */}
@@ -255,6 +302,7 @@ const Desk: React.FC<{ strokeRefs: React.MutableRefObject<(SVGPathElement | null
   return (
     <svg viewBox="0 0 120 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
+        <Grain id="cs-grain" light={0.22} dark={0.3} />
         <linearGradient id="cs-paper" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
           <stop offset="0.6" stopColor="#fff" stopOpacity="0" />
@@ -263,7 +311,7 @@ const Desk: React.FC<{ strokeRefs: React.MutableRefObject<(SVGPathElement | null
       </defs>
       <ellipse cx="60" cy="98" rx="50" ry="3.4" fill="#000" opacity="0.22" />
       {/* A low lacquered desk with gold edging and slim cabriole legs */}
-      <path d="M10 76 L110 76 L106 82 L14 82 Z" fill="#241a18" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" />
+      <path filter="url(#cs-grain)" d="M10 76 L110 76 L106 82 L14 82 Z" fill="#241a18" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" />
       <path d="M12 77.2 L108 77.2" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
       <path d="M20 82 C 19 88, 22 92, 18 98 M100 82 C 101 88, 98 92, 102 98" fill="none" stroke="#241a18" strokeWidth="2.6" strokeLinecap="round" />
       <path d="M20 82 C 19 88, 22 92, 18 98 M100 82 C 101 88, 98 92, 102 98" fill="none" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
@@ -354,6 +402,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
   const tool = useRef<HTMLDivElement>(null);
   const spot = useRef<HTMLDivElement>(null);
   const wok = useRef<SVGGElement | null>(null);
+  const food = useRef<(SVGGElement | null)[]>([]);
   const flame = useRef<SVGGElement | null>(null);
   const lid = useRef<SVGGElement | null>(null);
   const brew = useRef<SVGEllipseElement | null>(null);
@@ -389,24 +438,9 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
       }
       play(flame.current, [{ transform: "scale(1)" }, { transform: "scale(1.25, 1.45)", offset: 0.3 }, { transform: "scale(1)" }], { duration: 700 });
       // The ingredients leap up out of the wok and fall back in.
+      if (!reduced) tossFood(food.current);
       const cx = sp.x + sp.w * 0.5;
       const cy = sp.y + sp.h * 0.36;
-      ["#6fa860", "#e05a3a", "#e8b444", "#f2ead8", "#6fa860"].forEach((c, i) => {
-        const el = spawn(fx.current, "cs-bit", cx + (i - 2) * 6, cy, { background: c });
-        if (!el) return;
-        const up = 26 + Math.random() * 18;
-        const dx = (Math.random() - 0.5) * 22;
-        const a = el.animate(
-          [
-            { transform: "translate3d(0, 0, 0) rotate(0deg)", opacity: 1, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
-            { transform: `translate3d(${dx * 0.6}px, ${-up}px, 0) rotate(${200 + i * 40}deg)`, offset: 0.45, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
-            { transform: `translate3d(${dx * 0.3}px, 2px, 0) rotate(${360 + i * 50}deg)`, opacity: 1, offset: 0.92 },
-            { transform: `translate3d(${dx * 0.3}px, 2px, 0)`, opacity: 0 },
-          ],
-          { duration: 780, delay: 120 + i * 30, fill: "backwards" }
-        );
-        removeOnEnd(a, el);
-      });
       puffs(fx.current, cx, cy - 6, "mote", 3, "rgba(255,255,255,0.85)");
     } else if (station === "alchemy") {
       // Your palm streams qi into the cauldron; it glows, the lid rattles.
@@ -483,6 +517,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
     const item = [{ src: art, name: live.current.label.replace(/\s*[×x]\s*\d+$/, ""), qty: 1 }];
     if (station === "cooking") {
       play(wok.current, [{ transform: "none" }, { transform: "translate3d(6px, -14px, 0) rotate(-14deg)", offset: 0.3 }, { transform: "none" }], { duration: 700 });
+      if (!reduced) tossFood(food.current);
       dropItems({ fx: fx.current, world: w }, item, { x: sp.x + sp.w * 0.5, y: sp.y + sp.h * 0.3 }, ground, true, true, sp.x - 16);
     } else if (station === "alchemy") {
       if (!reduced) play(lid.current, [{ transform: "none" }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.25 }, { transform: "translate3d(0, -16px, 0) rotate(-10deg)", offset: 0.6 }, { transform: "none" }], { duration: 1400, easing: "cubic-bezier(0.3, 0.6, 0.4, 1)" });
@@ -574,7 +609,7 @@ export const CraftStage: React.FC<CraftStageProps> = ({ game, job, heroPortrait,
 
         <div ref={spot} className="absolute z-[1]" style={{ ...SPOT[station], transformOrigin: "50% 100%" }}>
           {station === "cooking" ? (
-            <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} />
+            <Stove wokRef={(el) => void (wok.current = el)} flameRef={(el) => void (flame.current = el)} foodRef={(i, el) => void (food.current[i] = el)} />
           ) : station === "alchemy" ? (
             <Cauldron lidRef={(el) => void (lid.current = el)} glowRef={(el) => void (brew.current = el)} />
           ) : station === "forge" ? (

@@ -10,6 +10,7 @@
 
 import React, { useId } from "react";
 import { play, puffs, ring, spawn, removeOnEnd, boxIn } from "./sceneFx";
+import { Grain } from "./grain";
 
 export type TemperKind = "tub" | "fire" | "ice" | "void" | "drum" | "needles";
 
@@ -117,16 +118,17 @@ export const TemperBack: React.FC<{ theme: TemperTheme; refs: React.MutableRefOb
         <g ref={(el) => void (refs.current.prop = el)} style={{ transformOrigin: "60px 60px", transformBox: "view-box" }}>
           <path d="M30 104 L40 84 M90 104 L80 84" stroke="#241a14" strokeWidth="3" strokeLinecap="round" />
           <path d="M30 104 L40 84 M90 104 L80 84" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
-          <ellipse cx="60" cy="58" rx="40" ry="38" fill="#4a1814" stroke={GOLD} strokeOpacity="0.75" strokeWidth="0.7" />
+          <ellipse filter="url(#tm-grain)" cx="60" cy="58" rx="40" ry="38" fill="#4a1814" stroke={GOLD} strokeOpacity="0.75" strokeWidth="0.7" />
           <ellipse cx="60" cy="58" rx="37" ry="35" fill="none" stroke={GOLD} strokeWidth="0.4" opacity="0.45" />
           <defs>
+            <Grain id="tm-grain" />
             <radialGradient id="tm-skin" cx="0.42" cy="0.38" r="0.7">
               <stop offset="0" stopColor="#d6c49c" />
               <stop offset="0.7" stopColor="#b9a47a" />
               <stop offset="1" stopColor="#8a7552" />
             </radialGradient>
           </defs>
-          <ellipse cx="60" cy="58" rx="32" ry="30" fill="url(#tm-skin)" stroke={GOLD} strokeWidth="0.6" />
+          <ellipse filter="url(#tm-grain)" cx="60" cy="58" rx="32" ry="30" fill="url(#tm-skin)" stroke={GOLD} strokeWidth="0.6" />
           <ellipse cx="60" cy="58" rx="32" ry="30" fill={theme.tint} opacity="0.1" />
           <circle cx="60" cy="58" r="13" fill="none" stroke="#9a2a1e" strokeWidth="0.9" opacity="0.8" />
           <circle cx="60" cy="58" r="10.5" fill="none" stroke="#9a2a1e" strokeWidth="0.4" opacity="0.6" />
@@ -187,6 +189,7 @@ export const TemperFront: React.FC<{ theme: TemperTheme; refs: React.MutableRefO
     return (
       <svg viewBox="0 0 120 60" className="absolute inset-x-0 bottom-0 h-[52%] w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <defs>
+          <Grain id="tm-grain" />
           <linearGradient id="tm-wood" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#1e1612" />
             <stop offset="0.4" stopColor="#4a3424" />
@@ -197,7 +200,7 @@ export const TemperFront: React.FC<{ theme: TemperTheme; refs: React.MutableRefO
           <ellipse cx="60" cy="14" rx="46" ry="8" fill={theme.tint} stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" />
           <ellipse cx="54" cy="12" rx="22" ry="3" fill={theme.light} opacity={sand ? 0.25 : 0.4} />
           {sand && Array.from({ length: 14 }, (_, i) => <circle key={i} cx={22 + i * 5.5} cy={14 + ((i * 7) % 5) - 2} r="0.9" fill="#2a2c30" opacity="0.6" />)}
-          <path d="M14 14 Q16 54 30 58 L90 58 Q104 54 106 14 Q60 26 14 14 Z" fill="url(#tm-wood)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.6" strokeLinejoin="round" />
+          <path filter="url(#tm-grain)" d="M14 14 Q16 54 30 58 L90 58 Q104 54 106 14 Q60 26 14 14 Z" fill="url(#tm-wood)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.6" strokeLinejoin="round" />
           {[24, 38, 52, 66, 80, 94].map((x) => (
             <path key={x} d={`M${x} ${17 + Math.abs(x - 60) * 0.06} L${x + (x < 60 ? 1 : -1)} 57`} stroke="#c9a878" strokeWidth="0.35" opacity="0.3" />
           ))}

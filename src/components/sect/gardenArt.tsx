@@ -5,6 +5,7 @@
 // into the soil, two seed-leaves, the young plant, then the plant in full flower or fruit in its colour.
 // Shapes are seeded by bed and crop, so a bed always looks the same.
 
+import { Grain } from "../skills/grain";
 import React, { useId } from "react";
 import type { CropKey } from "../../types/game";
 import type { GrowthStage } from "../../data/garden";
@@ -352,10 +353,11 @@ export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; plant
           <stop offset="0" stopColor="#5c5850" />
           <stop offset="1" stopColor="#25232a" />
         </linearGradient>
+        <Grain id={`${id}n`} freq={1.7} />
       </defs>
       <ellipse cx="30" cy="29" rx="31" ry="2.4" fill="#000" opacity="0.25" />
       {/* The soil heap */}
-      <path d={blob(30, 16, 27.5, 9.5, 14, r, 0.08)} fill={`url(#${id}s)`} stroke={GOLD} strokeWidth="0.45" strokeOpacity="0.45" />
+      <path d={blob(30, 16, 27.5, 9.5, 14, r, 0.08)} fill={`url(#${id}s)`} stroke={GOLD} strokeWidth="0.45" strokeOpacity="0.45" filter={`url(#${id}n)`} />
       {open ? (
         <>
           {furrows.map((d, i) => (
@@ -393,6 +395,7 @@ export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; plant
         </>
       )}
       {/* The curb of stones in front (one missing, one tumbled, while in ruins) */}
+      <g filter={`url(#${id}n)`}>
       {stones.map((st, i) =>
         st.broken ? (
           <g key={i}>
@@ -406,6 +409,7 @@ export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; plant
           </g>
         )
       )}
+      </g>
     </svg>
   );
 };

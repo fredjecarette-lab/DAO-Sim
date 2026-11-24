@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { haptic, stopVibration } from "./haptics";
 import { MinigameProps } from "./types";
-import { DiamondPip, GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, PawPrint, RunningBeast, VERMILION } from "./gatherPieces";
+import { BeastDash, DiamondPip, GOLD, GOLD_HI, GatherHud, GatherStyle, InkBurst, PAPER, PawPrint, VERMILION } from "./gatherPieces";
 
 const PRINTS = 3;
 const LEAD_MS = 350;
@@ -345,11 +345,11 @@ export const HuntingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
               type="button"
               data-hunt="beast"
               aria-label="Beast"
-              className="pointer-events-auto absolute left-0 top-[60%] grid h-16 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center"
+              className="pointer-events-auto absolute left-0 top-[56%] grid h-24 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center"
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
-              <span className={`pointer-events-none block h-[3.3rem] w-24 ${phase === "strike" ? "gp-gallop" : ""}`}>
-                <RunningBeast />
+              <span className="pointer-events-none block h-24 w-28">
+                <BeastDash running={phase === "strike"} />
               </span>
             </button>
           </span>

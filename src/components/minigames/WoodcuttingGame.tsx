@@ -19,28 +19,28 @@ const randomZone = (width: number): Zone => ({
   width,
 });
 
-/** Ink bark plates on the trunk (viewBox 120 x 220): irregular, like old pine. */
-const BARK: string[] = (() => {
+/** Ink bark on the trunk (viewBox 120 x 220): long broken furrows down the trunk and a few cross-cracks,
+ *  the way ink paintings draw old pine (a grid of plates read as windows). */
+const BARK: { furrows: string[]; cracks: string[] } = (() => {
   let seed = 7;
   const rnd = () => {
     seed = (seed * 9301 + 49297) % 233280;
     return seed / 233280;
   };
-  const out: string[] = [];
-  for (let y = 2; y < 196; ) {
-    const h = 12 + rnd() * 12;
-    for (let x = 42 + rnd() * 4; x < 80; ) {
-      const w = 7 + rnd() * 7;
-      const t = (v: number) => v.toFixed(1);
-      const j = () => rnd() * 2 - 1;
-      out.push(
-        `M${t(x + 1)} ${t(y + 1 + j())} L${t(x + w - 1)} ${t(y + j())} L${t(x + w + j())} ${t(y + h * 0.55)} L${t(x + w - 1.5)} ${t(y + h - 1 + j())} L${t(x + 1.5)} ${t(y + h + j())} L${t(x + j())} ${t(y + h * 0.45)} Z`
-      );
-      x += w + 1.5 + rnd() * 2;
+  const t = (v: number) => v.toFixed(1);
+  const furrows: string[] = [];
+  const cracks: string[] = [];
+  for (let x = 47; x < 78; x += 4.2 + rnd() * 2.2) {
+    for (let y = 4 + rnd() * 18; y < 186; ) {
+      const len = 22 + rnd() * 46;
+      const end = Math.min(190, y + len);
+      const bend = (rnd() - 0.5) * 3;
+      furrows.push(`M${t(x)} ${t(y)} C${t(x + bend)} ${t(y + len * 0.35)} ${t(x - bend)} ${t(y + len * 0.7)} ${t(x + bend * 0.4)} ${t(end)}`);
+      if (rnd() < 0.35) cracks.push(`M${t(x - 1.5)} ${t(end + 2)} q${t(2 + rnd() * 3)} ${t(-1 - rnd() * 2)} ${t(5 + rnd() * 3)} 0`);
+      y = end + 5 + rnd() * 10;
     }
-    y += h + 2 + rnd() * 2;
   }
-  return out;
+  return { furrows, cracks };
 })();
 
 /**
@@ -221,9 +221,15 @@ export const WoodcuttingGame: React.FC<MinigameProps> = ({ params, onComplete })
                 strokeWidth="1"
               />
               {/* bark plates */}
-              <g fill="#000" fillOpacity=".16" stroke={PAPER} strokeOpacity=".1" strokeWidth=".8" strokeLinejoin="round">
-                {BARK.map((d, k) => (
-                  <path key={k} d={d} />
+              <g fill="none" strokeLinecap="round">
+                {BARK.furrows.map((d, k) => (
+                  <path key={k} d={d} stroke="#000" strokeOpacity={k % 3 === 0 ? ".42" : ".26"} strokeWidth={k % 4 === 0 ? 1.6 : 1.05} />
+                ))}
+                {BARK.furrows.map((d, k) =>
+                  k % 2 === 0 ? <path key={`h${k}`} d={d} transform="translate(1.4 0)" stroke={PAPER} strokeOpacity=".07" strokeWidth=".8" /> : null
+                )}
+                {BARK.cracks.map((d, k) => (
+                  <path key={`c${k}`} d={d} stroke="#000" strokeOpacity=".32" strokeWidth=".9" />
                 ))}
               </g>
               <path d="M44 4 C42 70 42 140 39 190" fill="none" stroke="#000" strokeOpacity=".35" strokeWidth="3" />

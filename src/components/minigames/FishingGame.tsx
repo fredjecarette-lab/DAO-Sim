@@ -223,7 +223,7 @@ export const FishingGame: React.FC<MinigameProps> = ({ params, onComplete }) => 
             preserveAspectRatio="none"
           >
             <g transform={`rotate(${pad.rot})`}>
-              <path d="M0 0 L10.2 -2.6 A10.5 10.5 0 1 1 10.2 2.6 Z" fill="#141b18" fillOpacity=".85" stroke="#9fc2ae" strokeOpacity=".35" strokeWidth=".5" />
+              <path d="M0 0 L10.2 -2.6 A10.5 10.5 0 1 0 10.2 2.6 Z" fill="#141b18" fillOpacity=".85" stroke="#9fc2ae" strokeOpacity=".35" strokeWidth=".5" />
               <g stroke="#9fc2ae" strokeOpacity=".18" strokeWidth=".4">
                 <path d="M0 0 L-9 -5 M0 0 L-10 1 M0 0 L-7 7.5 M0 0 L-1 10 M0 0 L5 9 M0 0 L-2 -10 M0 0 L5 -9" />
               </g>

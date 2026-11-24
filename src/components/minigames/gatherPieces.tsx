@@ -84,7 +84,6 @@ const CSS = `
   .gp-flash { opacity: .7; }
   .gp-ripple { opacity: .35; }
   .gp-shimmer { animation: none; opacity: .8; }
-  .gp-drain { animation: none; }
 }
 `;
 
@@ -348,7 +347,7 @@ export const SpiritHerb: React.FC = () => (
 
 /** A beast's paw print pressed into the earth (moonlit paper tone). */
 export const PawPrint: React.FC<{ tint?: string }> = ({ tint }) => (
-  <svg viewBox="0 0 24 24" className="h-full w-full overflow-visible">
+  <svg viewBox="3 1.5 18 21" className="h-full w-full overflow-visible">
     <g fill={tint ?? "url(#gp-print)"} stroke={INK} strokeOpacity=".55" strokeWidth=".6">
       <path d="M12 22 C7.4 22 5.8 19.2 6.8 16.6 C7.8 14.1 10 13.4 12 13.4 C14 13.4 16.2 14.1 17.2 16.6 C18.2 19.2 16.6 22 12 22 Z" />
       <ellipse cx="6.3" cy="10.6" rx="1.9" ry="2.6" transform="rotate(-28 6.3 10.6)" />

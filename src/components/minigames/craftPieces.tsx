@@ -18,7 +18,7 @@ export const DRAWN_MOUTH = { x: 0.5, y: 0.28, w: 0.575 };
 
 export const CRAFT_CSS = `
 .cg-recipe { display: flex; justify-content: center; align-items: flex-start; gap: 4px; }
-.cg-step { position: relative; display: flex; width: 74px; flex-direction: column; align-items: center; gap: 6px; }
+.cg-step { position: relative; display: flex; width: 74px; flex-direction: column; align-items: center; gap: 12px; }
 .cg-step + .cg-step::before {
   content: ""; position: absolute; top: 23px; right: calc(50% + 27px); width: 28px; height: 1px;
   background: linear-gradient(90deg, rgba(226,184,92,0), rgba(226,184,92,.55), rgba(226,184,92,0));
@@ -164,14 +164,14 @@ export const BronzeCauldron: React.FC<{ width?: number; fire?: boolean }> = ({ w
   <svg viewBox="0 0 160 150" width={width} height={(width * 150) / 160} aria-hidden="true" className="cg-body block overflow-visible">
     <defs>
       <linearGradient id="cgBronze" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#40372a" />
-        <stop offset=".28" stopColor="#332b20" />
-        <stop offset=".7" stopColor="#1f1b16" />
-        <stop offset="1" stopColor="#141210" />
+        <stop offset="0" stopColor="#332c22" />
+        <stop offset=".28" stopColor="#26211a" />
+        <stop offset=".7" stopColor="#17140f" />
+        <stop offset="1" stopColor="#0e0c0a" />
       </linearGradient>
       <linearGradient id="cgLeg" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#3b3226" />
-        <stop offset="1" stopColor="#16130f" />
+        <stop offset="0" stopColor="#2c261d" />
+        <stop offset="1" stopColor="#100e0b" />
       </linearGradient>
       <radialGradient id="cgBrew" cx=".42" cy=".4" r=".7">
         <stop offset="0" stopColor="#6d5a2c" />
@@ -183,9 +183,9 @@ export const BronzeCauldron: React.FC<{ width?: number; fire?: boolean }> = ({ w
         <stop offset="1" stopColor="#b8453c" stopOpacity="0" />
       </radialGradient>
       <linearGradient id="cgFlameFill" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stopColor="#b8453c" />
-        <stop offset=".55" stopColor="#e8894a" />
-        <stop offset="1" stopColor="#f6d98a" />
+        <stop offset="0" stopColor="#b8453c" stopOpacity=".9" />
+        <stop offset=".55" stopColor="#e2a04e" stopOpacity=".85" />
+        <stop offset="1" stopColor="#f3dc9c" stopOpacity=".2" />
       </linearGradient>
     </defs>
 
@@ -226,12 +226,12 @@ export const BronzeCauldron: React.FC<{ width?: number; fire?: boolean }> = ({ w
     {/* rim light on the left flank */}
     <path d="M36 50 C35 70 42 88 60 98" fill="none" stroke="#e2b85c" strokeOpacity=".4" strokeWidth="1.4" strokeLinecap="round" />
     {/* taotie band with leiwen (thunder fret), as on old bronzes */}
-    <path d="M35 58 C60 63 100 63 125 58" fill="none" stroke="#e2b85c" strokeOpacity=".5" strokeWidth="1" />
-    <path d="M37 74 C60 79 100 79 123 74" fill="none" stroke="#e2b85c" strokeOpacity=".5" strokeWidth="1" />
+    <path d="M35 58 C60 63 100 63 125 58" fill="none" stroke="#e2b85c" strokeOpacity=".38" strokeWidth="1" />
+    <path d="M37 74 C60 79 100 79 123 74" fill="none" stroke="#e2b85c" strokeOpacity=".38" strokeWidth="1" />
     <path
       d="M44 70 h5 v-5 h-3 v3 M56 71 h5 v-5 h-3 v3 M68 71.5 h5 v-5 h-3 v3 M80 71.5 h5 v-5 h-3 v3 M92 71 h5 v-5 h-3 v3 M104 70.5 h5 v-5 h-3 v3 M115 69.5 h4"
       stroke="#e2b85c"
-      strokeOpacity=".5"
+      strokeOpacity=".4"
       strokeWidth="1.1"
       fill="none"
       strokeLinejoin="round"
@@ -240,7 +240,7 @@ export const BronzeCauldron: React.FC<{ width?: number; fire?: boolean }> = ({ w
 
     {/* rim and brew */}
     <ellipse cx="80" cy="43" rx="50" ry="9" fill="#17140f" stroke="#0d0c0a" strokeWidth="2.4" />
-    <ellipse cx="80" cy="43" rx="50" ry="9" fill="none" stroke="#e2b85c" strokeOpacity=".7" strokeWidth="1.2" />
+    <ellipse cx="80" cy="43" rx="50" ry="9" fill="none" stroke="#e2b85c" strokeOpacity=".55" strokeWidth="1" />
     <ellipse cx="80" cy="43.5" rx="42" ry="5.6" fill="url(#cgBrew)" />
     <path d="M52 42 C62 39 72 39 80 40" fill="none" stroke="#f3dc9c" strokeOpacity=".45" strokeWidth="1" strokeLinecap="round" />
   </svg>
@@ -355,6 +355,7 @@ export const GARDEN_CSS = `
 .gd-bed { position: absolute; left: 8%; right: 8%; bottom: 20%; height: 26%; pointer-events: none; }
 .gd-scene { position: relative; display: grid; place-items: center; width: 68%; aspect-ratio: 1 / 1; margin-bottom: 2px; pointer-events: none; }
 .gd-sprite { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)); }
+.gd-sprite[data-need="weed"], .gd-sprite[data-need="ripe"] { filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)) brightness(.86); }
 .gd-in { animation: gdIn 460ms ${EASE} both; }
 .gd-hint { position: relative; min-height: 13px; font-size: 10.5px; line-height: 13px; color: #d9d2bf; text-shadow: 0 1px 2px rgba(0,0,0,.95); pointer-events: none; }
 .gd-plot[data-need="ripe"] .gd-hint { color: #f3dc9c; }
@@ -380,7 +381,7 @@ export const GARDEN_CSS = `
 }
 .gd-ripple {
   position: absolute; left: 14%; right: 14%; top: 60%; height: 22%; border-radius: 50%; pointer-events: none;
-  border: 1.5px solid rgba(206,232,220,.85); opacity: 0; animation: gdRipple 820ms ${EASE} both;
+  border: 2px solid rgba(206,232,220,.9); opacity: 0; animation: gdRipple 820ms ${EASE} both;
 }
 .gd-ripple.b { animation-delay: 160ms; border-color: rgba(111,196,160,.7); }
 .gd-rain {
@@ -454,9 +455,9 @@ export const SoilBed: React.FC<{ dry?: boolean }> = ({ dry }) => (
         <stop offset="1" stopColor="#141210" />
       </radialGradient>
       <radialGradient id="gdEarthDry" cx=".45" cy=".35" r=".75">
-        <stop offset="0" stopColor="#6b5236" />
-        <stop offset=".7" stopColor="#3d2f20" />
-        <stop offset="1" stopColor="#221a12" />
+        <stop offset="0" stopColor="#4d3c29" />
+        <stop offset=".7" stopColor="#2e241a" />
+        <stop offset="1" stopColor="#1a1510" />
       </radialGradient>
     </defs>
     {/* the stone edging */}

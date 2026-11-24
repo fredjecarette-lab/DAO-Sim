@@ -206,7 +206,8 @@ export const ComprehendGame: React.FC<MinigameProps> = ({ params, onComplete }) 
         <div className="mt-2 flex items-center gap-2.5">
           <ScaleMeter className="flex-1" value={timeLeft / timeMs} tone={timeLeft < 4000 ? "fire" : undefined} />
           <span
-            className="mg-hud w-8 justify-end tabular-nums normal-case"
+            className="mg-hud w-8 justify-end tabular-nums"
+            style={{ textTransform: "none" }}
             data-low={timeLeft < 4000 ? "" : undefined}
             aria-label={`${Math.ceil(timeLeft / 1000)} seconds left`}
           >

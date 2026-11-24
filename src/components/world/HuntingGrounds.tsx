@@ -37,6 +37,7 @@ import { CreatureArt, HuntStage } from "./HuntStage";
 import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 import { huntPerks } from "../../data/martial/huntCompanions";
 import { emitItemBurst } from "../RewardFlyOverlay";
+import { windowOpen } from "../../utils/windowNav";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
   blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
@@ -321,7 +322,7 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
     const sp = m.lastSpoils;
     if (!sp || sp.at <= lastSpoilsAt.current) return;
     lastSpoilsAt.current = sp.at;
-    if (Date.now() - sp.at > 4000) return; // offline catch-up: no fireworks
+    if (Date.now() - sp.at > 4000 || windowOpen()) return; // offline catch-up, or a window over the scene: no fireworks
     const items = (Object.entries(sp.drops) as [ResourceKey, number][])
       .filter(([, q]) => q > 0)
       .map(([k, q]) => ({ src: resolveItemArt("resource", k).src ?? undefined, name: RESOURCES[k]?.name ?? k, qty: q }));

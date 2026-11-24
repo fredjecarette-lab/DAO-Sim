@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
+import { onCloseWindows } from "../../utils/windowNav";
 
 export interface ParchmentDialogProps {
   open: boolean;
@@ -82,13 +83,17 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
   const ready = useWindowReady(panelRef);
+  // A window (the default layer) sits under the top bar, which stays usable and closes it when tapped;
+  // a story moment (z above 50) covers the whole screen instead (utils/windowNav.ts).
+  const windowed = z <= 50;
+  useEffect(() => (windowed && onClose ? onCloseWindows(onClose) : undefined), [windowed, onClose]);
   return (
     <motion.div
       className={cx(
         "fixed inset-0 flex justify-center",
         center ? "items-center p-3" : "items-end sm:items-center sm:p-4"
       )}
-      style={{ zIndex: z }}
+      style={{ zIndex: z, paddingTop: windowed ? `calc(var(--topbar-bottom, 0px) + ${center ? 10 : 0}px)` : undefined }}
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 1, pointerEvents: "none" }}
@@ -113,7 +118,10 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           width === "lg" ? "max-w-[640px]" : "max-w-[520px]",
           className
         )}
-        style={{ backgroundImage: "var(--paper-noise)" }}
+        style={{
+          backgroundImage: "var(--paper-noise)",
+          maxHeight: windowed ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px))` : undefined,
+        }}
         // Solid from its first visible frame: a half-transparent card over the page reads as a flicker
         // (text on text). Sheets slide up from below; centred cards grow slightly into place. Both
         // wait (unseen) until the pictures and lettering are ready.

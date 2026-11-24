@@ -437,7 +437,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
   return createPortal(
     <div
       ref={rootRef}
-      className={`fixed inset-0 z-50 flex justify-center bg-[#120e0a] ${ready ? "anim-window-rise" : "opacity-0"}`}
+      className={`fixed inset-0 z-[56] flex justify-center bg-[#120e0a] ${ready ? "anim-window-rise" : "opacity-0"}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="companion-chat-name"

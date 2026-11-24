@@ -16,6 +16,7 @@ import { RESOURCES } from "../../data/craftingData";
 import { CROPS } from "../../data/gameData";
 import { resolveItemArt } from "../ui/ItemIcon";
 import { emitItemBurst } from "../RewardFlyOverlay";
+import { windowOpen } from "../../utils/windowNav";
 import inkMountains from "../../art/ink-mountains.webp";
 import { Seal, cx } from "../ui";
 import "../world/huntStage.css";
@@ -358,7 +359,8 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     const g = game.lifeSkills.lastGather;
     if (!g || g.at <= lastAt.current) return;
     lastAt.current = g.at;
-    if (g.nodeId !== node.id || Date.now() - g.at > 4000) return; // offline catch-up: no fireworks
+    // Offline catch-up, or a window over the scene (the top bar's shortcut shows the "+N"): no fireworks.
+    if (g.nodeId !== node.id || Date.now() - g.at > 4000 || windowOpen()) return;
     yieldFx(rig, skill, reduced, world.current);
     const t = rig.target?.getBoundingClientRect();
     const items = itemsOf(g);

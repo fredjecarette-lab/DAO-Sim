@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { closeWindows } from "../../utils/windowNav";
 import { DaoImg } from "../DaoImg";
 import { InkIcon, ItemIcon } from "../ui";
 
@@ -32,7 +33,10 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
   return (
     <button
       type="button"
-      onClick={info.onOpen}
+      onClick={() => {
+        closeWindows();
+        info.onOpen();
+      }}
       aria-label={`${info.label}: open the skill`}
       title={info.label}
       className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 hover:bg-white/5"
@@ -95,17 +99,36 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeGather,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
+  // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--topbar-bottom", `${Math.round(el.getBoundingClientRect().height)}px`);
+    set();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Its buttons close any open window first, then go where you tapped.
+  const go = (fn: () => void) => () => {
+    closeWindows();
+    fn();
+  };
   return (
     <header
+      ref={ref}
       data-app-topbar=""
       data-tutorial="status-bar"
-      className="ui-lacquer sticky top-0 z-30 border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
+      // Above sheets, dialogs and pages (z 40-50), below scenes and story moments (z 55+): see utils/windowNav.ts.
+      className="ui-lacquer sticky top-0 z-[52] border-b-2 border-gold shadow-[0_4px_14px_-6px_rgba(10,10,16,0.6)]"
       style={{ paddingTop: "var(--safe-top)" }}
     >
       <div className="mx-auto flex h-[var(--topbar-h)] w-full max-w-3xl items-center gap-2 pl-3 pr-2">
         <button
           type="button"
-          onClick={onOpenCharacter}
+          onClick={go(onOpenCharacter)}
           aria-label={`${name}: open Character`}
           className="pressable flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 rounded-lg text-left"
         >
@@ -147,7 +170,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         <button
           type="button"
-          onClick={onOpenJournal}
+          onClick={go(onOpenJournal)}
           data-tutorial="journal-button"
           aria-label={journalCount > 0 ? `Dao Journal, ${journalCount} waiting` : "Dao Journal"}
           className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
@@ -161,7 +184,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         </button>
         <button
           type="button"
-          onClick={onOpenMenu}
+          onClick={go(onOpenMenu)}
           aria-label="Menu"
           className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 text-[#f1eee6] hover:bg-white/5"
         >

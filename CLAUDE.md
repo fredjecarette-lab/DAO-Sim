@@ -67,6 +67,9 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Keys may be the new `AQ.` format; never validate a key by its prefix.
 - In the app, Gemini is called over REST via `src/ai/geminiRest.ts` (Capacitor native HTTP on Android: the WebView's
   fetch failed on answer calls with "Failed to fetch"). Don't call the @google/genai SDK from app code; it's for server.ts.
+- Windows vs scenes (`src/utils/windowNav.ts`): sheets, dialogs and full-screen pages open under the top bar, which
+  stays usable and closes them when tapped; scenes and story moments (dialogue, Free talk, minigames, breakthrough,
+  pivotal choices) cover it. Keep new overlays in one of the two layers (z 40-50 windows, top bar 52, scenes 55+).
 - The player's guide: `src/data/handbook.ts` and `src/components/GameplayGuideModal.tsx`; update them when
   a system changes.
 - Ideas for later: `docs/BACKLOG.md`.

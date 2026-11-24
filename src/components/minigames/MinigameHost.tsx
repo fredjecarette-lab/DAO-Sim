@@ -61,12 +61,16 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
   const backdrop = artFor("minigames", id);
   const Game = MINIGAMES[id];
 
+  // Quick repeat actions (meditation, breathing) close their result by themselves, but never before it
+  // can be read and tapped (playtest: it vanished before Continue could be pressed); the Continue
+  // button shows the time running out.
+  const closeMs = autoCloseMs ? Math.max(autoCloseMs, AUTO_CLOSE_MIN_MS) : 0;
   useEffect(() => {
-    if (!result || !autoCloseMs) return;
-    const t = window.setTimeout(() => onFinish(result), autoCloseMs);
+    if (!result || !closeMs) return;
+    const t = window.setTimeout(() => onFinish(result), closeMs);
     return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result, autoCloseMs]);
+  }, [result, closeMs]);
 
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="mg-root fixed inset-0 z-[70] overflow-hidden bg-[#0d0d10]">
@@ -160,10 +164,17 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
                 variant="gold"
                 size="md"
                 fx={result.success ? "shimmer" : undefined}
-                className="mt-3 w-full max-w-[260px]"
+                className="relative mt-3 w-full max-w-[260px] overflow-hidden"
                 onClick={() => onFinish(result)}
               >
                 Continue
+                {closeMs > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="mg-countdown pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[#fff6dc]/70"
+                    style={{ animationDuration: `${closeMs}ms` }}
+                  />
+                )}
               </Button>
             </div>
           )}
@@ -172,6 +183,9 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
     </div>
   );
 };
+
+/** A result that closes by itself stays up at least this long. */
+const AUTO_CLOSE_MIN_MS = 2600;
 
 const GLYPH: Partial<Record<MinigameId, string>> = {
   cultivate: "氣",

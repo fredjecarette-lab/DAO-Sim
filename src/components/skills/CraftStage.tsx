@@ -23,6 +23,7 @@ import { TemperBack, TemperFront, temperBeat, temperDone, temperTheme, type Temp
 import "../world/huntStage.css";
 import "./gatherStage.css";
 import "./craftStage.css";
+import { GOLD } from "./gatherArt";
 
 export const SCENE_STATIONS: JobStation[] = ["cooking", "alchemy", "forge", "scribe", "tempering"];
 
@@ -76,67 +77,74 @@ const INK = "#1c1915";
 
 // ------------------------------------------------------------------------------------------ the stations
 
-/** A clay stove with a firebox and the wok on top (the wok is its own ref so it can be tossed). */
+/** A lacquered clay stove (dark, hairline gold trim) with live flames in its mouth and the wok on top. */
 const Stove: React.FC<{ wokRef: (el: SVGGElement | null) => void; flameRef: (el: SVGGElement | null) => void }> = ({ wokRef, flameRef }) => (
   <svg viewBox="0 0 120 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="cs-clay" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#a8724c" />
-        <stop offset="1" stopColor="#5a3826" />
+        <stop offset="0" stopColor="#4a3a32" />
+        <stop offset="0.55" stopColor="#2c2420" />
+        <stop offset="1" stopColor="#17131a" />
       </linearGradient>
       <radialGradient id="cs-fire" cx="0.5" cy="0.8" r="0.7">
         <stop offset="0" stopColor="#fff2b0" />
         <stop offset="0.4" stopColor="#ff9a3a" />
         <stop offset="1" stopColor="#c0321a" stopOpacity="0" />
       </radialGradient>
+      <radialGradient id="cs-mouthglow" cx="0.5" cy="0.9" r="0.8">
+        <stop offset="0" stopColor="#ffb35a" stopOpacity="0.55" />
+        <stop offset="1" stopColor="#ffb35a" stopOpacity="0" />
+      </radialGradient>
+      <linearGradient id="cs-wok" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#4a4e58" />
+        <stop offset="1" stopColor="#141518" />
+      </linearGradient>
     </defs>
-    <ellipse cx="60" cy="98" rx="52" ry="4" fill="#000" opacity="0.26" />
-    {/* The stove: a clay block on a stone footing, a stone slab on top, soot around the firebox mouth */}
-    <path d="M14 98 L16 90 L104 90 L106 98 Z" fill="#6a6470" stroke={INK} strokeWidth="1.2" />
-    <path d="M18 90 L21 58 Q22 52 28 52 L92 52 Q98 52 99 58 L102 90 Z" fill="url(#cs-clay)" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" />
-    <path d="M22 58 Q24 54 30 54 L40 54 L36 90 L20 90 Z" fill="#fff" opacity="0.09" />
-    <path d="M78 54 L92 54 Q97 54 97 60 L100 90 L84 90 Z" fill="#000" opacity="0.16" />
-    {[
-      "M22 64 L44 64 M50 64 L76 64 M82 64 L99 64",
-      "M21 76 L36 76 M42 76 L58 76 M64 76 L84 76 M90 76 L100 76",
-      "M33 52 L31 64 M47 64 L45 76 M70 52 L69 64 M79 64 L80 76 M60 76 L61 90 M88 76 L89 90",
-    ].map((d, i) => (
-      <path key={i} d={d} stroke={INK} strokeWidth="0.8" opacity="0.32" strokeLinecap="round" />
+    <ellipse cx="60" cy="98" rx="50" ry="3.6" fill="#000" opacity="0.22" />
+    {/* Footing and body */}
+    <path d="M14 98 L16 91 L104 91 L106 98 Z" fill="#1c1a1e" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.6" />
+    <path d="M18 91 L21 58 Q22 52 28 52 L92 52 Q98 52 99 58 L102 91 Z" fill="url(#cs-clay)" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.75" strokeLinejoin="round" />
+    <path d="M22 60 Q24 55 30 55 L38 55 L34 90 L21 90 Z" fill="#fff4dc" opacity="0.05" />
+    {["M22 64 L44 64 M50 64 L76 64 M82 64 L99 64", "M21 76 L36 76 M42 76 L58 76 M64 76 L84 76 M90 76 L100 76"].map((d, i) => (
+      <path key={i} d={d} stroke={GOLD} strokeWidth="0.45" opacity="0.22" strokeLinecap="round" />
     ))}
-    <path d="M34 90 L34 78 Q60 58 86 78 L86 90 Z" fill="#000" opacity="0.28" />
-    <path d="M40 90 L40 80 Q60 66 80 80 L80 90 Z" fill="#1a0e0a" stroke={INK} strokeWidth="1.2" />
-    {/* Logs in the firebox */}
-    <path d="M44 89 L58 85 M62 86 L76 89" stroke="#3a2418" strokeWidth="3.4" strokeLinecap="round" />
-    <path d="M18 52 L102 52 L100 47 L20 47 Z" fill="#7d7884" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" />
-    <path d="M22 48 L98 48" stroke="#fff" strokeWidth="0.8" opacity="0.35" />
+    {/* The firebox mouth, its glow spilling out over the clay */}
+    <ellipse cx="60" cy="84" rx="34" ry="16" fill="url(#cs-mouthglow)" />
+    <path d="M40 91 L40 80 Q60 66 80 80 L80 91 Z" fill="#0e0808" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.7" />
+    <path d="M37 91 L37 79 Q60 62 83 79 L83 91" fill="none" stroke={GOLD} strokeOpacity="0.35" strokeWidth="0.5" />
+    <path d="M44 90 L58 86 M62 87 L76 90" stroke="#3a2418" strokeWidth="2.6" strokeLinecap="round" />
     <g ref={flameRef} style={{ transformOrigin: "60px 98px", transformBox: "view-box" }}>
-      <ellipse cx="60" cy="90" rx="16" ry="12" fill="url(#cs-fire)" className="cs-flicker" />
-      <path className="cs-flame" d="M52 98 C 50 90, 56 86, 55 80 C 60 86, 62 88, 60 98 Z" fill="#ffb347" />
-      <path className="cs-flame cs-flame-b" d="M60 98 C 58 88, 66 84, 64 76 C 70 84, 72 90, 68 98 Z" fill="#ff7a2e" />
-      <path className="cs-flame cs-flame-c" d="M56 98 C 56 92, 60 90, 60 86 C 63 90, 64 94, 63 98 Z" fill="#fff0a8" />
+      <ellipse cx="60" cy="88" rx="15" ry="10" fill="url(#cs-fire)" className="cs-flicker" />
+      <path className="cs-flame" d="M52 90 C 50 83, 56 79, 55 73 C 60 79, 62 82, 60 90 Z" fill="#ffb347" />
+      <path className="cs-flame cs-flame-b" d="M60 90 C 58 81, 66 77, 64 70 C 70 77, 72 83, 68 90 Z" fill="#ff7a2e" />
+      <path className="cs-flame cs-flame-c" d="M56 90 C 56 85, 60 83, 60 79 C 63 83, 64 87, 63 90 Z" fill="#fff0a8" />
     </g>
-    {/* The wok */}
+    {/* The stone slab on top, gold-edged */}
+    <path d="M18 52 L102 52 L100 47.5 L20 47.5 Z" fill="#3a363e" stroke={GOLD} strokeOpacity="0.65" strokeWidth="0.6" strokeLinejoin="round" />
+    <path d="M22 48.6 L98 48.6" stroke="#fff" strokeWidth="0.5" opacity="0.2" />
+    {/* The wok: dark iron, a gold rim, the food bright in it */}
     <g ref={wokRef} style={{ transformOrigin: "60px 48px", transformBox: "view-box" }}>
-      <path d="M28 40 Q60 64 92 40 Z" fill="#2a2a30" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
-      <path d="M34 42 Q60 56 86 42" fill="none" stroke="#6a6a74" strokeWidth="1" opacity="0.7" />
-      <path d="M36 46 Q46 52 56 52" fill="none" stroke="#fff" strokeWidth="1.2" opacity="0.35" strokeLinecap="round" />
-      <path d="M92 40 L112 34" stroke="#4a3220" strokeWidth="3.4" strokeLinecap="round" />
-      <ellipse cx="50" cy="42" rx="6" ry="2.2" fill="#6fa860" />
-      <ellipse cx="64" cy="43" rx="5" ry="2" fill="#e05a3a" />
-      <ellipse cx="74" cy="42" rx="4.5" ry="1.8" fill="#e8b444" />
+      <path d="M28 40 Q60 63 92 40 Z" fill="url(#cs-wok)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
+      <path d="M28 40 L92 40" stroke={GOLD} strokeWidth="0.9" />
+      <path d="M36 45 Q46 51 56 51" fill="none" stroke="#fff" strokeWidth="0.6" opacity="0.3" strokeLinecap="round" />
+      <path d="M92 40 L112 34" stroke="#2a1e16" strokeWidth="3" strokeLinecap="round" />
+      <path d="M104 36.4 L106 35.8" stroke={GOLD} strokeWidth="3" />
+      <ellipse cx="50" cy="40.5" rx="5.5" ry="1.8" fill="#6fa860" />
+      <ellipse cx="63" cy="41" rx="4.5" ry="1.6" fill="#e05a3a" />
+      <ellipse cx="73" cy="40.6" rx="4" ry="1.4" fill="#e8b444" />
     </g>
   </svg>
 );
 
-/** A bronze ding cauldron on three legs over its fire; the lid is its own ref. */
+/** A bronze ding on three legs over its fire, in dark bronze with hairline gold: rim, cloud band, handles. */
 const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (el: SVGEllipseElement | null) => void }> = ({ lidRef, glowRef }) => (
   <svg viewBox="0 0 120 110" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="cs-bronze" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#3e3a22" />
-        <stop offset="0.38" stopColor="#9a8a4a" />
-        <stop offset="0.6" stopColor="#6a5e30" />
-        <stop offset="1" stopColor="#2e2a18" />
+        <stop offset="0" stopColor="#1e1c16" />
+        <stop offset="0.35" stopColor="#4a4430" />
+        <stop offset="0.6" stopColor="#2e2a1e" />
+        <stop offset="1" stopColor="#141210" />
       </linearGradient>
       <radialGradient id="cs-brew" cx="0.5" cy="0.5" r="0.5">
         <stop offset="0" stopColor="#f6ffd8" />
@@ -149,26 +157,32 @@ const Cauldron: React.FC<{ lidRef: (el: SVGGElement | null) => void; glowRef: (e
         <stop offset="1" stopColor="#c0321a" stopOpacity="0" />
       </radialGradient>
     </defs>
-    <ellipse cx="60" cy="108" rx="48" ry="4" fill="#000" opacity="0.26" />
+    <ellipse cx="60" cy="108" rx="46" ry="3.6" fill="#000" opacity="0.22" />
     {/* Fire under the belly */}
     <ellipse cx="60" cy="100" rx="22" ry="10" fill="url(#cs-fire2)" className="cs-flicker" />
     <path className="cs-flame" d="M50 108 C 48 100, 54 96, 53 90 C 58 96, 60 100, 58 108 Z" fill="#ffb347" />
     <path className="cs-flame cs-flame-b" d="M60 108 C 58 98, 66 94, 64 86 C 70 94, 72 100, 68 108 Z" fill="#ff7a2e" />
     <path className="cs-flame cs-flame-c" d="M66 108 C 66 102, 70 100, 70 96 C 73 100, 74 104, 73 108 Z" fill="#fff0a8" />
-    {/* Legs */}
-    <path d="M36 84 L30 106 M84 84 L90 106 M60 90 L60 106" stroke="#3e3a22" strokeWidth="5" strokeLinecap="round" />
-    {/* Belly with a band of cloud pattern */}
-    <path d="M24 46 Q22 92 60 94 Q98 92 96 46 Z" fill="url(#cs-bronze)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M28 60 Q60 66 92 60" fill="none" stroke="#c9b36a" strokeWidth="1.2" opacity="0.6" />
-    <path d="M36 70 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#2a2614" strokeWidth="1.2" opacity="0.55" />
+    {/* Legs, slender, with gold-tipped feet */}
+    <path d="M37 84 L31 106 M83 84 L89 106 M60 90 L60 106" stroke="#24211a" strokeWidth="3.4" strokeLinecap="round" />
+    <path d="M31 106 l -2 0 M89 106 l 2 0 M58 106 l 4 0" stroke={GOLD} strokeWidth="1.2" strokeLinecap="round" />
+    {/* The belly */}
+    <path d="M24 46 Q22 92 60 94 Q98 92 96 46 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.75" strokeLinejoin="round" />
+    <path d="M30 52 Q28 80 44 88" fill="none" stroke="#fff4dc" strokeWidth="0.6" opacity="0.18" strokeLinecap="round" />
+    {/* A band of cloud scrolls in gold hairline between two rules */}
+    <path d="M27 58 Q60 64 93 58 M28 70 Q60 76 92 70" fill="none" stroke={GOLD} strokeWidth="0.55" opacity="0.65" />
+    <path d="M33 64 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0 q3 3.4 6 0 q3 -3.4 6 0" fill="none" stroke={GOLD} strokeWidth="0.55" opacity="0.55" />
     {/* Handles and rim */}
-    <path d="M28 46 L24 30 L34 30 L36 44 M92 46 L96 30 L86 30 L84 44" fill="none" stroke="#5e542a" strokeWidth="3.4" strokeLinejoin="round" />
-    <ellipse cx="60" cy="46" rx="36" ry="7" fill="#2a2614" stroke={INK} strokeWidth="1.4" />
+    <path d="M28 46 L24 30 L34 30 L36 44 M92 46 L96 30 L86 30 L84 44" fill="none" stroke="#2e2a1e" strokeWidth="3" strokeLinejoin="round" />
+    <path d="M28 46 L24 30 L34 30 L36 44 M92 46 L96 30 L86 30 L84 44" fill="none" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.5" strokeLinejoin="round" />
+    <ellipse cx="60" cy="46" rx="36" ry="7" fill="#141210" stroke={GOLD} strokeWidth="0.8" />
     <ellipse ref={glowRef} cx="60" cy="45" rx="30" ry="5" fill="url(#cs-brew)" className="cs-brew" />
     {/* The lid (lifts and rattles) */}
     <g ref={lidRef} style={{ transformOrigin: "60px 44px", transformBox: "view-box" }}>
-      <path d="M30 44 Q60 30 90 44 Z" fill="url(#cs-bronze)" stroke={INK} strokeWidth="1.3" strokeLinejoin="round" />
-      <circle cx="60" cy="33" r="4" fill="#9a8a4a" stroke={INK} strokeWidth="1" />
+      <path d="M30 44 Q60 30 90 44 Z" fill="url(#cs-bronze)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" strokeLinejoin="round" />
+      <path d="M40 41 Q60 34 80 41" fill="none" stroke={GOLD} strokeWidth="0.45" opacity="0.5" />
+      <circle cx="60" cy="33" r="3.4" fill="#2e2a1e" stroke={GOLD} strokeWidth="0.7" />
+      <circle cx="59.2" cy="32.2" r="0.9" fill="#ecc66e" />
     </g>
   </svg>
 );
@@ -178,8 +192,18 @@ const Anvil: React.FC<{ ingotRef: (el: SVGGElement | null) => void }> = ({ ingot
   <svg viewBox="0 0 130 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="cs-iron" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#6a6e78" />
-        <stop offset="1" stopColor="#24262c" />
+        <stop offset="0" stopColor="#4e525c" />
+        <stop offset="0.5" stopColor="#2a2c32" />
+        <stop offset="1" stopColor="#141518" />
+      </linearGradient>
+      <linearGradient id="cs-brick" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#3e322c" />
+        <stop offset="1" stopColor="#17131a" />
+      </linearGradient>
+      <linearGradient id="cs-stump" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#1e1612" />
+        <stop offset="0.45" stopColor="#3e2c20" />
+        <stop offset="1" stopColor="#17110e" />
       </linearGradient>
       <radialGradient id="cs-hot" cx="0.5" cy="0.5" r="0.6">
         <stop offset="0" stopColor="#fffbe0" />
@@ -193,19 +217,25 @@ const Anvil: React.FC<{ ingotRef: (el: SVGGElement | null) => void }> = ({ ingot
       </radialGradient>
     </defs>
     {/* The furnace behind (right) */}
-    <path d="M96 100 L98 30 Q110 18 122 30 L124 100 Z" fill="#4a3a30" stroke={INK} strokeWidth="1.3" />
-    <path d="M100 46 L122 46 M99 66 L123 66 M99 84 L123 84" stroke={INK} strokeWidth="0.7" opacity="0.4" />
+    {/* The furnace behind (right): dark brick with gold trim, its mouth breathing light */}
+    <path d="M96 100 L98 30 Q110 18 122 30 L124 100 Z" fill="url(#cs-brick)" stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.6" />
+    <path d="M100 46 L122 46 M99 66 L123 66 M99 84 L123 84" stroke={GOLD} strokeWidth="0.4" opacity="0.25" />
+    <path d="M110 46 L110 66 M104 66 L104 84 M116 66 L116 84" stroke={GOLD} strokeWidth="0.4" opacity="0.18" />
     <path d="M102 100 L102 72 Q110 62 118 72 L118 100 Z" fill="url(#cs-mouth)" className="cs-breathe" />
-    <ellipse cx="60" cy="98" rx="46" ry="4" fill="#000" opacity="0.26" />
-    {/* Stump and anvil */}
-    <path d="M40 98 L42 68 L78 68 L80 98 Z" fill="#5a4230" stroke={INK} strokeWidth="1.3" />
-    <ellipse cx="60" cy="68" rx="18" ry="3.4" fill="#b89a6c" stroke={INK} strokeWidth="0.9" />
-    <path d="M22 50 L36 50 L42 46 L92 46 L92 56 L74 58 L72 66 L48 66 L46 58 Q30 58 22 50 Z" fill="url(#cs-iron)" stroke={INK} strokeWidth="1.4" strokeLinejoin="round" />
-    <path d="M42 47 L90 47" stroke="#c9ced8" strokeWidth="1" opacity="0.7" />
+    <path d="M100 100 L100 71 Q110 58 120 71 L120 100" fill="none" stroke={GOLD} strokeOpacity="0.6" strokeWidth="0.5" />
+    <ellipse cx="60" cy="98" rx="44" ry="3.4" fill="#000" opacity="0.22" />
+    {/* Stump and anvil: dark wood with a pale cut top, dark iron edged in gold */}
+    <path d="M40 98 L42 68 L78 68 L80 98 Z" fill="url(#cs-stump)" stroke={GOLD} strokeOpacity="0.4" strokeWidth="0.5" />
+    <path d="M47 76 C 48 84, 46 90, 47 96 M70 74 C 69 82, 71 88, 70 96" fill="none" stroke="#c9a878" strokeWidth="0.35" opacity="0.4" />
+    <ellipse cx="60" cy="68" rx="18" ry="3.2" fill="#8a7050" stroke={GOLD} strokeOpacity="0.5" strokeWidth="0.45" />
+    <ellipse cx="60" cy="68" rx="10" ry="1.6" fill="none" stroke="#5a4430" strokeWidth="0.4" />
+    <path d="M22 50 L36 50 L42 46 L92 46 L92 56 L74 58 L72 66 L48 66 L46 58 Q30 58 22 50 Z" fill="url(#cs-iron)" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.65" strokeLinejoin="round" />
+    <path d="M42 47.2 L90 47.2" stroke="#fff" strokeWidth="0.5" opacity="0.35" />
+    <path d="M46 58 L74 58" stroke={GOLD} strokeWidth="0.4" opacity="0.4" />
     {/* The glowing ingot */}
     <g ref={ingotRef}>
-      <ellipse cx="62" cy="42" rx="20" ry="7" fill="#ff9a3a" opacity="0.35" className="cs-breathe" />
-      <path d="M48 46 L52 38 L76 38 L80 46 Z" fill="url(#cs-hot)" stroke="#7a2a10" strokeWidth="0.8" />
+      <ellipse cx="62" cy="42" rx="20" ry="7" fill="#ff9a3a" opacity="0.32" className="cs-breathe" />
+      <path d="M48 46 L52 38 L76 38 L80 46 Z" fill="url(#cs-hot)" stroke="#ffe2a0" strokeWidth="0.45" />
     </g>
   </svg>
 );
@@ -231,18 +261,22 @@ const Desk: React.FC<{ strokeRefs: React.MutableRefObject<(SVGPathElement | null
           <stop offset="1" stopColor="#8a6414" stopOpacity="0.18" />
         </linearGradient>
       </defs>
-      <ellipse cx="60" cy="98" rx="52" ry="4" fill="#000" opacity="0.26" />
-      {/* Desk */}
-      <path d="M10 76 L110 76 L106 82 L14 82 Z" fill="#5a3826" stroke={INK} strokeWidth="1.3" />
-      <path d="M20 82 L18 98 M100 82 L102 98" stroke="#3a2418" strokeWidth="4" strokeLinecap="round" />
-      {/* Inkstone and a seal */}
-      <ellipse cx="22" cy="73" rx="8" ry="3" fill="#1c1915" />
-      <ellipse cx="21" cy="72" rx="4" ry="1.4" fill="#3a3540" />
-      <rect x="92" y="66" width="8" height="9" rx="1.4" fill="#b02a1e" stroke={INK} strokeWidth="0.8" />
+      <ellipse cx="60" cy="98" rx="50" ry="3.4" fill="#000" opacity="0.22" />
+      {/* A low lacquered desk with gold edging and slim cabriole legs */}
+      <path d="M10 76 L110 76 L106 82 L14 82 Z" fill="#241a18" stroke={GOLD} strokeOpacity="0.7" strokeWidth="0.6" />
+      <path d="M12 77.2 L108 77.2" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
+      <path d="M20 82 C 19 88, 22 92, 18 98 M100 82 C 101 88, 98 92, 102 98" fill="none" stroke="#241a18" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M20 82 C 19 88, 22 92, 18 98 M100 82 C 101 88, 98 92, 102 98" fill="none" stroke={GOLD} strokeWidth="0.4" opacity="0.5" />
+      {/* Inkstone, brush rest and a seal */}
+      <ellipse cx="22" cy="73" rx="8" ry="3" fill="#141216" stroke={GOLD} strokeOpacity="0.5" strokeWidth="0.45" />
+      <ellipse cx="21" cy="72.4" rx="4" ry="1.3" fill="#2a2830" />
+      <path d="M30 75 q2 -3 4 0 q2 -3 4 0" fill="none" stroke={GOLD} strokeWidth="0.5" opacity="0.7" />
+      <rect x="92" y="66" width="8" height="9" rx="1.4" fill="#9a2418" stroke={GOLD} strokeWidth="0.5" />
+      <path d="M93.5 67.5 h5" stroke="#f0c8a0" strokeWidth="0.4" opacity="0.7" />
       {/* The talisman */}
       <g ref={paperRef} style={{ transformOrigin: "58px 74px", transformBox: "view-box" }}>
         <g transform="skewX(-8) translate(10 0)">
-          <path d="M42 12 L74 12 L74 74 L42 74 Z" fill="#f2d478" stroke="#8a6414" strokeWidth="0.9" />
+          <path d="M42 12 L74 12 L74 74 L42 74 Z" fill="#ecd28a" stroke={GOLD} strokeWidth="0.5" />
           <path d="M42 12 L74 12 L74 74 L42 74 Z" fill="url(#cs-paper)" />
           <rect x="45" y="15" width="26" height="56" fill="none" stroke="#b8241a" strokeWidth="0.9" opacity="0.7" />
           <rect x="47" y="17" width="22" height="52" fill="none" stroke="#b8241a" strokeWidth="0.5" opacity="0.6" />
@@ -257,7 +291,7 @@ const Desk: React.FC<{ strokeRefs: React.MutableRefObject<(SVGPathElement | null
               pathLength={1}
               fill="none"
               stroke="#b8241a"
-              strokeWidth="2.6"
+              strokeWidth="2.1"
               strokeLinecap="round"
               strokeLinejoin="round"
               style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
@@ -272,17 +306,33 @@ const Desk: React.FC<{ strokeRefs: React.MutableRefObject<(SVGPathElement | null
 /** Tools in your hands (until the painted poses hold them). */
 const HAMMER = (
   <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-    <path d="M30 57 L30 16" stroke="#4a3220" strokeWidth="4.4" strokeLinecap="round" />
-    <path d="M29 56 L29 17" stroke="#9a744a" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
-    <rect x="16" y="6" width="28" height="13" rx="2" fill="#5a5e68" stroke="#141218" strokeWidth="1.2" />
-    <path d="M18 9 L42 9" stroke="#c9ced8" strokeWidth="1" opacity=".7" />
+    <defs>
+      <linearGradient id="cs-haft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#1e1612" />
+        <stop offset="0.45" stopColor="#4a3424" />
+        <stop offset="1" stopColor="#1a1310" />
+      </linearGradient>
+      <linearGradient id="cs-head" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#7c828c" />
+        <stop offset="0.5" stopColor="#3e424a" />
+        <stop offset="1" stopColor="#1e2026" />
+      </linearGradient>
+    </defs>
+    <rect x="28.2" y="16" width="3.6" height="42" rx="1.6" fill="url(#cs-haft)" stroke={GOLD} strokeOpacity=".45" strokeWidth=".5" />
+    <path d="M28 52 h4 M28 49.5 h4" stroke={GOLD} strokeWidth=".9" />
+    <rect x="16" y="6" width="28" height="12" rx="1.6" fill="url(#cs-head)" stroke={GOLD} strokeOpacity=".75" strokeWidth=".6" />
+    <path d="M18 8.4 L42 8.4" stroke="#fff" strokeWidth=".5" opacity=".5" />
+    <path d="M22 6 V18 M38 6 V18" stroke={GOLD} strokeWidth=".4" opacity=".55" />
   </svg>
 );
 const BRUSH = (
   <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
-    <path d="M30 58 L30 14" stroke="#6a4a2a" strokeWidth="3" strokeLinecap="round" />
-    <path d="M30 14 C 26 8, 28 2, 30 0 C 32 2, 34 8, 30 14 Z" fill="#1c1915" />
-    <path d="M28 56 L32 56" stroke="#b02a1e" strokeWidth="3" />
+    <path d="M30 58 L30 15" stroke="#3a2a1a" strokeWidth="2.4" strokeLinecap="round" />
+    <path d="M30 58 L30 15" stroke={GOLD} strokeWidth="0.4" opacity=".55" transform="translate(-0.6 0)" />
+    <path d="M28.6 17 h2.8 M28.6 54 h2.8" stroke={GOLD} strokeWidth="1.2" />
+    <path d="M30 15 C 26.6 9, 28.4 3, 30 0.6 C 31.6 3, 33.4 9, 30 15 Z" fill="#141216" stroke={GOLD} strokeOpacity=".5" strokeWidth=".4" />
+    <path d="M30 1 C 29.6 3, 29.6 5, 30 7" stroke="#b02a1e" strokeWidth="0.9" strokeLinecap="round" />
+    <circle cx="30" cy="58.2" r="1" fill="#b02a1e" />
   </svg>
 );
 

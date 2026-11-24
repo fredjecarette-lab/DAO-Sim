@@ -11,6 +11,9 @@ import type { GrowthStage } from "../../data/garden";
 import { Foliage, blob, jag, mix, rng } from "../skills/gatherArt";
 
 const INK = "#1c1915";
+/** Organic outlines are hairlines of pale light (like the minigames' ferns), never black ink. */
+const HAIR = "rgba(242, 230, 200, 0.5)";
+const GOLD = "#d9b465";
 
 type PlantKind = "grass" | "grain" | "lotus" | "orchid" | "chrysanthemum" | "bell" | "berry" | "ginseng" | "peach" | "plum" | "dragonfruit" | "shoot";
 const CROP_KIND: Record<string, PlantKind> = {
@@ -46,7 +49,7 @@ function Leaf({ x, y, len, ang, w, c, vein = true }: { x: number; y: number; len
   const d = `M${x.toFixed(1)} ${y.toFixed(1)} Q${(mx + nx).toFixed(1)} ${(my + ny).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q${(mx - nx * 0.8).toFixed(1)} ${(my - ny * 0.8).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} Z`;
   return (
     <g>
-      <path d={d} fill={c} stroke={INK} strokeWidth="0.45" strokeOpacity="0.8" />
+      <path d={d} fill={c} stroke={HAIR} strokeWidth="0.4" />
       {/* Shade on the far side of the vein, so each leaf turns in the light */}
       <path d={`M${x.toFixed(1)} ${y.toFixed(1)} Q${(mx - nx * 0.8).toFixed(1)} ${(my - ny * 0.8).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q${(mx - nx * 0.1).toFixed(1)} ${(my - ny * 0.1).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)} Z`} fill="#000" opacity="0.18" />
       {vein && <path d={`M${x.toFixed(1)} ${y.toFixed(1)} Q${(mx + nx * 0.2).toFixed(1)} ${(my + ny * 0.2).toFixed(1)} ${(x + (tx - x) * 0.85).toFixed(1)} ${(y + (ty - y) * 0.85).toFixed(1)}`} fill="none" stroke={mix(c, "#ffffff", 0.55)} strokeWidth="0.5" opacity="0.85" />}
@@ -60,7 +63,7 @@ function Bloom({ x, y, r, n, c, heart, rot = 0, cup = false }: { x: number; y: n
     const a = rot + (i / n) * 360;
     return (
       <g key={i} transform={`rotate(${a} ${x} ${y})`}>
-        <path d={`M${x} ${y} Q${x - r * 0.55} ${y - r * 0.55} ${x} ${y - r} Q${x + r * 0.55} ${y - r * 0.55} ${x} ${y} Z`} fill={c} stroke={mix(c, "#000000", 0.45)} strokeWidth="0.4" />
+        <path d={`M${x} ${y} Q${x - r * 0.55} ${y - r * 0.55} ${x} ${y - r} Q${x + r * 0.55} ${y - r * 0.55} ${x} ${y} Z`} fill={c} stroke={mix(c, "#ffffff", 0.5)} strokeWidth="0.4" />
         <path d={`M${x - r * 0.15} ${y - r * 0.6} Q${x} ${y - r * 0.9} ${x + r * 0.15} ${y - r * 0.6}`} fill="none" stroke="#ffffff" strokeWidth="0.45" opacity="0.7" />
       </g>
     );
@@ -68,7 +71,7 @@ function Bloom({ x, y, r, n, c, heart, rot = 0, cup = false }: { x: number; y: n
   return (
     <g transform={cup ? `translate(0 ${r * 0.2}) scale(1 0.7)` : undefined} style={cup ? { transformOrigin: `${x}px ${y}px`, transformBox: "view-box" } : undefined}>
       {petals}
-      <circle cx={x} cy={y} r={r * 0.28} fill={heart} stroke={INK} strokeWidth="0.35" />
+      <circle cx={x} cy={y} r={r * 0.28} fill={heart} stroke={HAIR} strokeWidth="0.35" />
       <circle cx={x - r * 0.08} cy={y - r * 0.08} r={r * 0.1} fill="#fff8d8" opacity="0.9" />
     </g>
   );
@@ -94,8 +97,8 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
   const r = rng(seed + crop);
   const kind = CROP_KIND[crop] ?? "grass";
   const leaf = kind === "plum" || kind === "peach" ? "#4f7a46" : kind === "dragonfruit" ? "#5f8a4a" : kind === "lotus" ? "#3f7a6a" : "#4a8a52";
-  const leafL = mix(leaf, "#ffffff", 0.2);
-  const leafD = mix(leaf, "#000000", 0.25);
+  const leafL = mix(leaf, "#e8ecd8", 0.12);
+  const leafD = mix(leaf, "#0e120f", 0.4);
   const ripe = stage === "Mature";
   const G = 58; // soil line
 
@@ -103,7 +106,7 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
     return (
       <g>
         <ellipse cx="30" cy={G - 0.5} rx="5" ry="1.6" fill="#2a1e14" opacity="0.7" />
-        <ellipse cx="30" cy={G - 1.4} rx="2.4" ry="1.6" fill={mix(colour, "#c9a86a", 0.6)} stroke={INK} strokeWidth="0.45" />
+        <ellipse cx="30" cy={G - 1.4} rx="2.4" ry="1.6" fill={mix(colour, "#c9a86a", 0.6)} stroke={HAIR} strokeWidth="0.4" />
         <circle cx="29.3" cy={G - 2} r="0.5" fill="#fff" opacity="0.8" />
         {[[-6, 0.4], [5, 0.2], [8, -0.3], [-9, -0.1]].map(([dx, dy], i) => (
           <circle key={i} cx={30 + dx} cy={G - 0.5 + dy} r="0.7" fill="#4a3624" />
@@ -156,7 +159,7 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
               {stem(`M${st.x} ${G} C ${st.x} ${G - st.h * 0.5}, ${st.x + st.lean * 0.3} ${G - st.h * 0.9}, ${st.x + st.lean} ${G - st.h}`, i % 2 ? leaf : leafD, 1)}
               <Leaf x={st.x} y={G - 8 - i} len={11} ang={i % 2 ? -150 : -30} w={1.8} c={leafL} vein={false} />
               {Array.from({ length: ripe ? 6 : 4 }, (_, k) => (
-                <ellipse key={k} cx={st.x + st.lean + k * 0.8} cy={G - st.h + 2 + k * 2.3} rx="1.3" ry="2" fill={ripe ? colour : mix(colour, leaf, 0.6)} stroke={mix(colour, "#000000", 0.4)} strokeWidth="0.3" transform={`rotate(${20 + k * 4} ${st.x + st.lean + k * 0.8} ${G - st.h + 2 + k * 2.3})`} />
+                <ellipse key={k} cx={st.x + st.lean + k * 0.8} cy={G - st.h + 2 + k * 2.3} rx="1.3" ry="2" fill={ripe ? colour : mix(colour, leaf, 0.6)} stroke={mix(colour, "#ffffff", 0.5)} strokeWidth="0.3" transform={`rotate(${20 + k * 4} ${st.x + st.lean + k * 0.8} ${G - st.h + 2 + k * 2.3})`} />
               ))}
             </g>
           ))}
@@ -167,19 +170,19 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
       return T(
         <g>
           <ellipse cx="30" cy={G - 1} rx="20" ry="3" fill="#5a8a94" opacity="0.5" />
-          <path d={`M14 ${G - 3} a 10 3.4 0 1 0 14 1 l -5 -1 Z`} fill={leafD} stroke={INK} strokeWidth="0.5" />
-          <path d={`M33 ${G - 2} a 11 3.6 0 1 0 14 -2 l -6 0 Z`} fill={leaf} stroke={INK} strokeWidth="0.5" />
+          <path d={`M14 ${G - 3} a 10 3.4 0 1 0 14 1 l -5 -1 Z`} fill={leafD} stroke={HAIR} strokeWidth="0.4" />
+          <path d={`M33 ${G - 2} a 11 3.6 0 1 0 14 -2 l -6 0 Z`} fill={leaf} stroke={HAIR} strokeWidth="0.4" />
           <path d={`M21 ${G - 3.5} L 22 ${G - 1.6} M40 ${G - 3} L 40.5 ${G - 1}`} stroke={mix(leaf, "#ffffff", 0.4)} strokeWidth="0.5" />
           {stem(`M30 ${G - 1} C 30 ${G - 12}, 31 ${G - 20}, 30 ${G - 28}`, "#3f6a50", 1.3)}
           {ripe ? (
             <g>
               {[-62, -32, 0, 32, 62].map((a, i) => (
-                <path key={i} transform={`rotate(${a} 30 ${G - 26})`} d={`M30 ${G - 26} Q 25 ${G - 34} 30 ${G - 42} Q 35 ${G - 34} 30 ${G - 26} Z`} fill={i % 2 ? colour : mix(colour, "#ffffff", 0.35)} stroke={mix(colour, "#000000", 0.4)} strokeWidth="0.45" />
+                <path key={i} transform={`rotate(${a} 30 ${G - 26})`} d={`M30 ${G - 26} Q 25 ${G - 34} 30 ${G - 42} Q 35 ${G - 34} 30 ${G - 26} Z`} fill={i % 2 ? colour : mix(colour, "#ffffff", 0.35)} stroke={mix(colour, "#ffffff", 0.5)} strokeWidth="0.45" />
               ))}
-              <ellipse cx="30" cy={G - 28} rx="3.2" ry="1.8" fill="#e8c44a" stroke={INK} strokeWidth="0.4" />
+              <ellipse cx="30" cy={G - 28} rx="3.2" ry="1.8" fill="#e8c44a" stroke={HAIR} strokeWidth="0.35" />
             </g>
           ) : (
-            <path d={`M30 ${G - 27} Q 25 ${G - 33} 30 ${G - 40} Q 35 ${G - 33} 30 ${G - 27} Z`} fill={mix(colour, leaf, 0.4)} stroke={INK} strokeWidth="0.5" />
+            <path d={`M30 ${G - 27} Q 25 ${G - 33} 30 ${G - 40} Q 35 ${G - 33} 30 ${G - 27} Z`} fill={mix(colour, leaf, 0.4)} stroke={HAIR} strokeWidth="0.4" />
           )}
         </g>
       );
@@ -191,7 +194,7 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
           ))}
           {stem(`M30 ${G - 2} C 31 ${G - 18}, 36 ${G - 30}, 44 ${G - 34}`, "#4a6a3a", 0.9)}
           {(ripe ? [[37, G - 28], [41, G - 32], [45, G - 34]] : [[44, G - 34]]).map(([x, y], i) =>
-            ripe ? <Bloom key={i} x={x} y={y} r={4.2} n={5} c={colour} heart="#f4e08a" rot={i * 20} /> : <ellipse key={i} cx={x} cy={y} rx="1.8" ry="2.6" fill={mix(colour, leaf, 0.5)} stroke={INK} strokeWidth="0.4" />
+            ripe ? <Bloom key={i} x={x} y={y} r={4.2} n={5} c={colour} heart="#f4e08a" rot={i * 20} /> : <ellipse key={i} cx={x} cy={y} rx="1.8" ry="2.6" fill={mix(colour, leaf, 0.5)} stroke={HAIR} strokeWidth="0.35" />
           )}
         </g>
       );
@@ -207,14 +210,14 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
           ))}
           {heads.map(([x, y], i) =>
             !ripe ? (
-              <ellipse key={i} cx={x} cy={y} rx="2.4" ry="2.8" fill={mix(colour, leaf, 0.55)} stroke={INK} strokeWidth="0.4" />
+              <ellipse key={i} cx={x} cy={y} rx="2.4" ry="2.8" fill={mix(colour, leaf, 0.55)} stroke={HAIR} strokeWidth="0.35" />
             ) : kind === "chrysanthemum" ? (
               <g key={i}>
                 <Bloom x={x} y={y} r={5.4} n={14} c={colour} heart="#c08a2a" rot={i * 13} />
               </g>
             ) : (
               <g key={i}>
-                <path d={`M${x - 4} ${y - 2} Q ${x} ${y - 7} ${x + 4} ${y - 2} L ${x + 3} ${y + 3} Q ${x} ${y + 1.5} ${x - 3} ${y + 3} Z`} fill={colour} stroke={mix(colour, "#000000", 0.45)} strokeWidth="0.45" />
+                <path d={`M${x - 4} ${y - 2} Q ${x} ${y - 7} ${x + 4} ${y - 2} L ${x + 3} ${y + 3} Q ${x} ${y + 1.5} ${x - 3} ${y + 3} Z`} fill={colour} stroke={mix(colour, "#ffffff", 0.5)} strokeWidth="0.45" />
                 <path d={`M${x - 2} ${y - 3} Q ${x} ${y - 5} ${x + 2} ${y - 3}`} fill="none" stroke="#fff" strokeWidth="0.5" opacity="0.8" />
                 <circle cx={x} cy={y + 3.6} r="0.9" fill="#f4e08a" />
               </g>
@@ -252,7 +255,7 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
                 })}
               </g>
             ) : (
-              <circle key={i} cx={x} cy={y} r="1.6" fill={mix(colour, leaf, 0.65)} stroke={INK} strokeWidth="0.35" />
+              <circle key={i} cx={x} cy={y} r="1.6" fill={mix(colour, leaf, 0.65)} stroke={HAIR} strokeWidth="0.35" />
             )
           )}
         </g>
@@ -285,7 +288,7 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
             [[20, G - 32], [37, G - 34], [44, G - 21]].map(([x, y], i) =>
               dragon ? (
                 <g key={i}>
-                  <ellipse cx={x} cy={y} rx="3" ry="3.8" fill={colour} stroke={mix(colour, "#000000", 0.45)} strokeWidth="0.45" />
+                  <ellipse cx={x} cy={y} rx="3" ry="3.8" fill={colour} stroke={mix(colour, "#ffffff", 0.5)} strokeWidth="0.45" />
                   {[-1, 1].map((sgn) => (
                     <path key={sgn} d={`M${x + sgn * 2} ${y - 1} q ${sgn * 2.5} -1.5 ${sgn * 3} -4`} fill="none" stroke="#7aa84a" strokeWidth="1" strokeLinecap="round" />
                   ))}
@@ -293,8 +296,8 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
                 </g>
               ) : (
                 <g key={i}>
-                  <path d={`M${x} ${y - 3.6} C ${x + 4.5} ${y - 3}, ${x + 4} ${y + 3.6}, ${x} ${y + 3.4} C ${x - 4} ${y + 3.6}, ${x - 4.5} ${y - 3}, ${x} ${y - 3.6} Z`} fill={colour} stroke={mix(colour, "#000000", 0.45)} strokeWidth="0.45" />
-                  <path d={`M${x} ${y - 3.4} Q ${x + 0.8} ${y} ${x} ${y + 3.2}`} fill="none" stroke={mix(colour, "#000000", 0.25)} strokeWidth="0.5" />
+                  <path d={`M${x} ${y - 3.6} C ${x + 4.5} ${y - 3}, ${x + 4} ${y + 3.6}, ${x} ${y + 3.4} C ${x - 4} ${y + 3.6}, ${x - 4.5} ${y - 3}, ${x} ${y - 3.6} Z`} fill={colour} stroke={mix(colour, "#ffffff", 0.5)} strokeWidth="0.45" />
+                  <path d={`M${x} ${y - 3.4} Q ${x + 0.8} ${y} ${x} ${y + 3.2}`} fill="none" stroke={mix(colour, "#ffffff", 0.35)} strokeWidth="0.5" />
                   <ellipse cx={x - 1.4} cy={y - 1.2} rx="1" ry="0.7" fill="#fff" opacity="0.7" />
                   <Leaf x={x} y={y - 3.4} len={4} ang={-40} w={1.3} c={leafL} vein={false} />
                 </g>
@@ -312,9 +315,9 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
           {Array.from({ length: 5 }, (_, k) => {
             const y0 = G - k * 7;
             const half = 7 - k * 1.2;
-            return <path key={k} d={`M${30 - half} ${y0} Q 30 ${y0 - 12 + k} ${30 + half} ${y0} Z`} fill={k % 2 ? colour : mix(colour, "#3a2a1e", 0.35)} stroke={INK} strokeWidth="0.5" />;
+            return <path key={k} d={`M${30 - half} ${y0} Q 30 ${y0 - 12 + k} ${30 + half} ${y0} Z`} fill={k % 2 ? colour : mix(colour, "#3a2a1e", 0.35)} stroke={HAIR} strokeWidth="0.4" />;
           })}
-          <path d={`M30 ${G - 38} L 30 ${G - 32}`} stroke={mix(colour, "#000000", 0.3)} strokeWidth="1.2" strokeLinecap="round" />
+          <path d={`M30 ${G - 38} L 30 ${G - 32}`} stroke={mix(colour, "#ffffff", 0.2)} strokeWidth="1.2" strokeLinecap="round" />
           {ripe && <path d={`M35 ${G - 34} l -3 4 h 3 l -3 5`} fill="none" stroke="#fff6b0" strokeWidth="1" strokeLinejoin="round" opacity="0.9" />}
         </g>
       );
@@ -327,8 +330,8 @@ export const CropPlant: React.FC<{ crop: CropKey; colour: string; stage: GrowthS
 export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; planted: boolean }> = ({ seed, open, wet, planted }) => {
   const id = useId().replace(/:/g, "");
   const r = rng(seed);
-  const soilTop = wet ? "#5a4030" : open ? "#8a6a48" : "#9a8c78";
-  const soilBot = wet ? "#2a1c12" : open ? "#4e3826" : "#6a5e50";
+  const soilTop = wet ? "#3e2c22" : open ? "#5e4634" : "#6e6458";
+  const soilBot = wet ? "#140e0a" : open ? "#221812" : "#34302a";
   const stones = Array.from({ length: 5 }, (_, i) => {
     const x = 1.5 + i * 11.6 + (r() - 0.5) * 1.6;
     const w = 8.6 + r() * 2.4;
@@ -346,22 +349,25 @@ export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; plant
           <stop offset="1" stopColor={soilBot} />
         </linearGradient>
         <linearGradient id={`${id}k`} x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor="#a8a29a" />
-          <stop offset="1" stopColor="#4e4a46" />
+          <stop offset="0" stopColor="#5c5850" />
+          <stop offset="1" stopColor="#25232a" />
         </linearGradient>
       </defs>
       <ellipse cx="30" cy="29" rx="31" ry="2.4" fill="#000" opacity="0.25" />
       {/* The soil heap */}
-      <path d={blob(30, 16, 27.5, 9.5, 14, r, 0.08)} fill={`url(#${id}s)`} stroke={INK} strokeWidth="0.8" strokeOpacity="0.8" />
+      <path d={blob(30, 16, 27.5, 9.5, 14, r, 0.08)} fill={`url(#${id}s)`} stroke={GOLD} strokeWidth="0.45" strokeOpacity="0.45" />
       {open ? (
         <>
           {furrows.map((d, i) => (
-            <path key={i} d={d} fill="none" stroke={wet ? "#1a120c" : "#3e2c1c"} strokeWidth="0.8" opacity="0.75" strokeLinecap="round" />
+            <g key={i}>
+              <path d={d} fill="none" stroke={wet ? "#0e0a06" : "#1a120c"} strokeWidth="0.8" opacity="0.6" strokeLinecap="round" />
+              <path d={d} fill="none" stroke={HAIR} strokeWidth="0.3" opacity="0.55" transform="translate(0 -0.6)" strokeLinecap="round" />
+            </g>
           ))}
           {clods.map(([x, y, s], i) => (
-            <ellipse key={i} cx={x} cy={y} rx={s} ry={s * 0.7} fill={i % 3 ? (wet ? "#1e140c" : "#5a4028") : wet ? "#6a5040" : "#a88a64"} opacity="0.85" />
+            <ellipse key={i} cx={x} cy={y} rx={s} ry={s * 0.7} fill={i % 3 ? (wet ? "#0e0a06" : "#2a1e14") : wet ? "#5a4636" : "#8a7258"} opacity="0.7" />
           ))}
-          {!planted && <path d="M18 10 Q30 7.5 42 10" fill="none" stroke={wet ? "#7a6050" : "#b08e66"} strokeWidth="0.6" opacity="0.7" />}
+          {!planted && <path d="M18 10 Q30 7.5 42 10" fill="none" stroke={GOLD} strokeWidth="0.35" opacity="0.5" />}
           {wet && (
             <>
               <path d="M14 10.5 Q20 8.6 27 9.4" fill="none" stroke="#c8e4f0" strokeWidth="0.7" opacity="0.7" strokeLinecap="round" />
@@ -390,11 +396,11 @@ export const BedArt: React.FC<{ seed: string; open: boolean; wet: boolean; plant
       {stones.map((st, i) =>
         st.broken ? (
           <g key={i}>
-            <path d={`M${st.x + 1} 28.6 L${st.x + 3} 25.4 L${st.x + 5.6} 26.4 L${st.x + 6.4} 28.6 Z`} fill={`url(#${id}k)`} stroke={INK} strokeWidth="0.5" />
+            <path d={`M${st.x + 1} 28.6 L${st.x + 3} 25.4 L${st.x + 5.6} 26.4 L${st.x + 6.4} 28.6 Z`} fill={`url(#${id}k)`} stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.35" />
           </g>
         ) : (
           <g key={i}>
-            <path d={blob(st.x + st.w / 2, 28.6 - st.h / 2, st.w / 2, st.h / 2, 8, r, 0.12)} fill={`url(#${id}k)`} stroke={INK} strokeWidth="0.55" />
+            <path d={blob(st.x + st.w / 2, 28.6 - st.h / 2, st.w / 2, st.h / 2, 8, r, 0.12)} fill={`url(#${id}k)`} stroke={GOLD} strokeOpacity="0.55" strokeWidth="0.35" />
             <path d={`M${st.x + 1.2} ${28.6 - st.h * 0.7} Q ${st.x + st.w * 0.4} ${28.6 - st.h * 0.95} ${st.x + st.w * 0.7} ${28.6 - st.h * 0.8}`} fill="none" stroke="#fff" strokeWidth="0.45" opacity="0.4" />
             {i % 2 === 0 && <ellipse cx={st.x + st.w * 0.6} cy={28.6 - st.h * 0.92} rx="1.1" ry="0.55" fill="#3a4a2a" opacity="0.85" />}
           </g>

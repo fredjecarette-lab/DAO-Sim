@@ -10,6 +10,8 @@ import { cx } from "./ui";
 export const StartupScreen: React.FC<{ done: number; total: number; leaving: boolean }> = ({ done, total, leaving }) => {
   useEffect(() => {
     document.getElementById("boot-splash")?.remove();
+    // The page behind the start-up screen stays dark until the game shows (index.html).
+    return () => document.documentElement.classList.remove("booting");
   }, []);
   const pct = total > 0 ? Math.min(1, done / total) : 0;
   const line =
@@ -21,9 +23,9 @@ export const StartupScreen: React.FC<{ done: number; total: number; leaving: boo
       aria-label={`Preparing the world: ${Math.round(pct * 100)}%`}
       className={cx("startup-screen fixed inset-0 z-[200] select-none", leaving && "startup-leave")}
     >
-      <span className="startup-seal font-seal" aria-hidden="true">
-        道
-      </span>
+      {/* The same seal picture as the splash in index.html (public/boot-seal.png, scripts/boot-art.cjs),
+          so it never changes font or shape while the app starts. */}
+      <img className="startup-seal" src="/boot-seal.png" alt="" width={96} height={96} aria-hidden="true" />
       <div className="absolute inset-x-0 flex flex-col items-center px-6 text-center" style={{ top: "calc(42% + 52px)" }}>
         <h1 className="startup-rise font-heading text-[26px] leading-tight text-[#e9d7a6]">Sovereign of the Fated Dao</h1>
         <div className="startup-rise relative mt-6 h-[3px] w-[220px] max-w-[70vw] rounded-full bg-[#e9d7a6]/15" style={{ animationDelay: "120ms" }}>

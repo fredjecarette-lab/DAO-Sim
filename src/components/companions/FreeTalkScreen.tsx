@@ -25,6 +25,7 @@ import { ArtView, type ArtViewImage } from "../ArtView";
 /** Same fade as the story chat's illustration: solid at the top, gone well before the bottom. */
 const FADE_MASK = "linear-gradient(to bottom, #000 0%, #000 54%, transparent 96%)";
 import { sceneText } from "../ui/SceneText";
+import { useWindowReady } from "../ui/useWindowReady";
 
 interface Props {
   companion: Companion | null;
@@ -84,8 +85,12 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
   }, [thread.length, sending]);
 
+  // Opens once the illustration is decoded (not on bare paper with the picture fading in after).
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const shown = useWindowReady(rootRef, { active: Boolean(c) });
+
   if (!c) return null;
-  const him = isGroup ? "them" : c.gender === "male" ? "him" : "her";
+  const him =isGroup ? "them" : c.gender === "male" ? "him" : "her";
   const names = members.map((m) => m.name);
   const namesText = names.length <= 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   const speaker = (m: FreeTalkMessage) => members.find((x) => x.id === m.speakerId) ?? game.companions.find((x) => x.id === m.speakerId) ?? c;
@@ -178,7 +183,8 @@ export const FreeTalkScreen: React.FC<Props> = ({ companion, game, alignmentLabe
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[58] flex flex-col overflow-hidden"
+      ref={rootRef}
+      className={cx("fixed inset-0 z-[58] flex flex-col overflow-hidden", shown ? "anim-window-rise" : "opacity-0")}
       role="dialog"
       aria-label={`Free talk with ${c.name}`}
       style={{

@@ -99,7 +99,20 @@ export const HuntingGrounds: React.FC<{
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
   const huntZone = hunt ? ZONES.findIndex((z) => z.id === hunt.zoneId) : -1;
-  const [openZone, setOpenZone] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
+  const [openZone, setOpenZoneRaw] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
+  // The ground being folded away stays mounted while it eases shut, so the list below glides up
+  // instead of jumping in a single frame.
+  const [closingZone, setClosingZone] = useState(-1);
+  const closeTimer = useRef(0);
+  const setOpenZone = (zi: number) => {
+    if (openZone >= 0 && openZone !== zi) {
+      setClosingZone(openZone);
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = window.setTimeout(() => setClosingZone(-1), 320);
+    }
+    setOpenZoneRaw(zi);
+  };
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
   const [sheet, setSheet] = useState<{ zi: number; monster: MonsterDef } | null>(null);
   const [foodOpen, setFoodOpen] = useState(false);
 
@@ -241,25 +254,29 @@ export const HuntingGrounds: React.FC<{
               </span>
               {open && <FoldToggle open={expanded} />}
             </button>
-            {expanded && (
-              <div className="anim-unroll mt-2">
-                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
-                <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
-                <ul className="divide-y divide-[color:var(--hairline)]">
-                  {zoneCreatures(zone).map((mon) => (
-                    <MonsterRow
-                      key={mon.id}
-                      game={game}
-                      zone={zone}
-                      zi={zi}
-                      monster={mon}
-                      prof={prof}
-                      hunting={hunt?.monsterId === mon.id}
-                      onOpen={() => setSheet({ zi, monster: mon })}
-                    />
-                  ))}
-                </ul>
-                <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
+            {(expanded || closingZone === zi) && (
+              <div className={cx("hg-fold", expanded ? "anim-unroll" : "hg-fold-shut")}>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="pt-2">
+                    <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
+                    <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
+                    <ul className="divide-y divide-[color:var(--hairline)]">
+                      {zoneCreatures(zone).map((mon) => (
+                        <MonsterRow
+                          key={mon.id}
+                          game={game}
+                          zone={zone}
+                          zi={zi}
+                          monster={mon}
+                          prof={prof}
+                          hunting={hunt?.monsterId === mon.id}
+                          onOpen={() => setSheet({ zi, monster: mon })}
+                        />
+                      ))}
+                    </ul>
+                    <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
+                  </div>
+                </div>
               </div>
             )}
           </Panel>
@@ -331,12 +348,11 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
   return (
     <Panel animate className="border-l-4 border-vermilion">
       <div className="flex items-center gap-3">
-        <CreatureArt monster={mon} tone="vermilion" size={40} />
         <div className="min-w-0 flex-1">
-          <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
-          <div className="line-clamp-2 font-heading text-[16px] leading-snug text-ink">{mon.name}</div>
+          <div className="truncate text-[11px] font-bold uppercase tracking-[0.1em] text-vermilion">Hunting · {zone.name}</div>
+          <div className="truncate font-heading text-[16.5px] leading-snug text-ink">{mon.name}</div>
           <div className="text-[11.5px] tabular-nums text-ink-3">
-            Lv {ms.level} · {(m.kills[mon.id] ?? 0).toLocaleString()} slain · ~{Math.round(fp.killsPerHour)}/h
+            Lv {ms.level} · {(m.kills[mon.id] ?? 0).toLocaleString()} slain · ~{Math.round(fp.killsPerHour)}/h · {fmtSec(cycle)} each
           </div>
         </div>
         <Button variant="ghost" size="sm" onClick={onStop}>
@@ -360,6 +376,8 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           respawnMs={T.respawnMs}
           kills={m.kills[mon.id] ?? 0}
           crit={prof.crit}
+          heroHp={{ value: shownHp, max: prof.maxHp, low: hpShare < m.eatAt }}
+          foeLevel={ms.level}
           backdrop={artFor("zones", zone.id)}
           companion={
             comp
@@ -373,29 +391,14 @@ const ActiveHunt: React.FC<{ game: GameState; prof: ReturnType<typeof huntProfil
           }
         />
       </div>
-      <div className="mt-2.5 space-y-1.5">
-        <div className="flex justify-between text-[11px] text-ink-3">
-          <span>Your health</span>
-          <span className="tabular-nums">
-            {n(shownHp)} / {n(prof.maxHp)}
+      {/* The last kill, on one line of its own (the space is kept, so nothing below moves when it changes). */}
+      <p className="mt-2 h-[17px] truncate text-[11.5px] leading-[17px] text-ink-3">
+        {m.recent[0] && (
+          <span key={m.recent[0].at} className="anim-fade">
+            {m.recent[0].text}
           </span>
-        </div>
-        <ProgressBar value={hpShare} tone={hpShare < m.eatAt ? "vermilion" : "jade"} size="sm" label="Your health" />
-        <div className="flex justify-between text-[11px] text-ink-3">
-          <span>This fight</span>
-          <span className="tabular-nums">{fmtSec(cycle)}</span>
-        </div>
-        <ProgressBar value={Math.min(1, cyclePos / cycle)} tone="gold" size="sm" label="Fight progress" />
-      </div>
-      {m.recent.length > 0 && (
-        <ul className="mt-2 space-y-0.5 text-[11.5px] leading-snug text-ink-2">
-          {m.recent.slice(0, 3).map((r, i) => (
-            <li key={r.at + i} className={cx(i > 0 && "text-ink-3")}>
-              · {r.text}
-            </li>
-          ))}
-        </ul>
-      )}
+        )}
+      </p>
     </Panel>
   );
 };

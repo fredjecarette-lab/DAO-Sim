@@ -10,13 +10,13 @@ import "@fontsource/ma-shan-zheng/400.css";
 import "../index.css";
 import { HuntStage, type HuntStageProps } from "../components/world/HuntStage";
 import { ZONES } from "../data/martial/zones";
-import heroImg from "../assets/images/hero_jade_blade_1794906357124.webp";
-import linYue from "../assets/images/portrait_lin_yue_1794841691206.webp";
-import bai from "../assets/images/portrait_bai_ruoxi_1794841689504.webp";
-import shen from "../assets/images/portrait_shen_lian_1794841688556.webp";
-import dragon from "../assets/images/expedition_dragon_inkwash_1794843255056.webp";
-import garden from "../assets/images/spirit_herb_garden_1794843101433.webp";
-import vista from "../assets/images/sect_village_vista_1794841687084.webp";
+const heroImg = "/src/assets/images/hero_jade_blade_1794906357124.webp"; // served as a file by server.ts
+const linYue = "/src/assets/images/portrait_lin_yue_1794841691206.webp"; // served as a file by server.ts
+const bai = "/src/assets/images/portrait_bai_ruoxi_1794841689504.webp"; // served as a file by server.ts
+const shen = "/src/assets/images/portrait_shen_lian_1794841688556.webp"; // served as a file by server.ts
+const dragon = "/src/assets/images/expedition_dragon_inkwash_1794843255056.webp"; // served as a file by server.ts
+const garden = "/src/assets/images/spirit_herb_garden_1794843101433.webp"; // served as a file by server.ts
+const vista = "/src/assets/images/sect_village_vista_1794841687084.webp"; // served as a file by server.ts
 // Stand-ins for future cut-out figures (any transparent picture will do for the layout).
 import cutReady from "../art/gemini/creatures/relic_ruins_exiled_genius_echo.webp";
 import cutStrike from "../art/gemini/creatures/frostveil_steppe_frozen_bannerman.webp";
@@ -99,7 +99,7 @@ const Stage: React.FC<{ c: Case }> = ({ c }) => {
       {c.oldCall ? (
         <HuntStage {...c.props} fightDone={fightDone} />
       ) : (
-        <HuntStage {...c.props} fightDone={fightDone} progressMs={progress} fightMs={c.fightMs} kills={kills} />
+        <HuntStage {...c.props} fightDone={fightDone} progressMs={progress} fightMs={c.fightMs} kills={kills} heroHp={{ value: 240 - fightDone * 90, max: 240, low: fightDone > 0.8 }} foeLevel={3} />
       )}
     </div>
   );

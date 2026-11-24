@@ -294,6 +294,15 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
   const petitionCompanion = petition ? companions.find((c) => c.id === petition.companionId) ?? null : null;
   const petitionFit =
     petition && petitionCompanion ? getCompanionHallFit(petitionCompanion, petition.buildingId, "asked") : null;
+  // "Hear petition" sits in the Halls list, far below where the petition appears (top of the page): bring
+  // it into view, or the tap seemed to do nothing while the list jumped.
+  const petitionRef = useRef<HTMLDivElement>(null);
+  const askedPetition = useRef(false);
+  useEffect(() => {
+    if (!petition || !askedPetition.current) return;
+    askedPetition.current = false;
+    petitionRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [petition]);
 
   const hallState = (id: string, lvl: number): HallState => {
     const usable = lvl > 0 || BUILDING_WORKS_UNBUILT.has(id);
@@ -310,6 +319,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
     <div className="space-y-4">
       {/* A companion asks to oversee a hall */}
       {petition && petitionCompanion && onResolveHallPetition && (
+        <div ref={petitionRef} className="scroll-mt-[calc(var(--topbar-h)+var(--safe-top)+16px)]">
         <Panel animate>
           <div className="flex items-start gap-3">
             <DaoImg
@@ -348,6 +358,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
             Set aside for later
           </Button>
         </Panel>
+        </div>
       )}
 
       {buildJob && <JobProgressCard station="build" job={buildJob} idleHint="" onFocus={onFocusJob} />}
@@ -399,7 +410,14 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           meta={hallBonuses.assignedCount > 0 ? `${hallBonuses.assignedCount} overseen` : undefined}
           right={
             !petition && recruitedCompanions.length > 0 && onRequestHallPetition ? (
-              <Button variant="quiet" size="sm" onClick={onRequestHallPetition}>
+              <Button
+                variant="quiet"
+                size="sm"
+                onClick={() => {
+                  askedPetition.current = true;
+                  onRequestHallPetition();
+                }}
+              >
                 Hear petition
               </Button>
             ) : undefined

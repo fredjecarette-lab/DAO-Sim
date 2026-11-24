@@ -1,4 +1,6 @@
 import React from "react";
+import { itemRarity } from "../../data/itemRarity";
+import type { GearRarity } from "../../types/game";
 import { artFor } from "../../data/artRegistry";
 import { FORGE_RECIPES, RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
@@ -133,8 +135,13 @@ export interface ItemIconProps {
   itemKey: string;
   /** Edge length in px; omit to fill the parent (square via aspect-ratio). */
   size?: number;
-  /** Rarity / tier colour: border + inset bottom edge. */
+  /** A colour edge for other meanings (loved gift, pet). Rarity has its own frame: see `rarity`. */
   edgeColor?: string;
+  /**
+   * The rarity frame (gear passes its rolled rarity). Omitted: taken from the item's tier
+   * (data/itemRarity.ts); null: no frame.
+   */
+  rarity?: GearRarity | null;
   /** Stack count badge (shown when > 1). */
   count?: number;
   /** Small corner marker, e.g. equipped (裝). */
@@ -162,11 +169,14 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   glyph,
   artKey,
   className,
+  rarity,
 }) => {
   const art = resolveItemArt(kind, itemKey, artKey);
+  const r = rarity === undefined ? (edgeColor ? null : itemRarity(kind, itemKey)) : rarity;
   // Small icons (chips, lists, costs) show just the cut-out illustration: a tile with a border
   // inside a chip read as a square within a square. Inventory-size icons keep their tile.
-  const bare = size != null && size <= 30 && !edgeColor && (count == null || count <= 1) && !marker;
+  const bare = size != null && size <= 30 && !edgeColor && rarity == null && (count == null || count <= 1) && !marker;
+  const framed = Boolean(r) && !bare;
   const placeholder = (
     <span className={cx("grid h-full w-full place-items-center", !bare && "bg-[radial-gradient(circle_at_50%_40%,var(--paper-2),var(--paper-3))]")}>
       <span className="font-seal leading-none text-ink-2/80" style={{ fontSize: size ? Math.round(size * 0.46) : "1.6em" }}>
@@ -176,14 +186,16 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
   );
   return (
     <span
-      title={itemName(kind, itemKey)}
+      title={r && !bare ? `${itemName(kind, itemKey)} · ${r}` : itemName(kind, itemKey)}
       className={cx(
         "relative block shrink-0",
         bare ? "rounded-[3px]" : "overflow-hidden rounded-lg border bg-paper-4",
         !size && "aspect-square w-full",
-        !edgeColor && !bare && "border-ink-2/25",
+        !edgeColor && !bare && !framed && "border-ink-2/25",
+        framed && "item-rarity",
         className
       )}
+      data-rarity={framed ? r!.toLowerCase() : undefined}
       style={{
         ...(size ? { width: size, height: size } : null),
         ...(edgeColor

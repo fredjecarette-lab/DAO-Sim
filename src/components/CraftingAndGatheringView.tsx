@@ -1,3 +1,4 @@
+import { tierRarity } from "../data/itemRarity";
 import { ZONES } from "../data/martial/zones";
 import React, { useState } from "react";
 import { SLOT_NAMES } from "../data/martial/slots";
@@ -46,13 +47,6 @@ import {
 import { CommissionsPanel, LockNote, NeedChip } from "./sect/SectParts";
 
 /** Tier edge colours for forged gear tiles (T1 plain → T5 gilded). */
-const TIER_EDGE: Record<number, string> = {
-  1: "#b5a383",
-  2: "#2f7d62",
-  3: "#3d6fb0",
-  4: "#7a4fb0",
-  5: "#b0832b",
-};
 
 const SLOT_LABEL: Record<EquipSlot, string> = SLOT_NAMES;
 
@@ -402,7 +396,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               return (
                 <li key={recipe.id} className="py-3 last:pb-0">
                   <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
-                    <ItemIcon kind="gear" itemKey={recipe.slot} size={50} edgeColor={TIER_EDGE[recipe.tier]} />
+                    <ItemIcon kind="gear" itemKey={recipe.slot} size={50} rarity={tierRarity(recipe.tier)} />
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
                       <div className="text-[11.5px] font-semibold text-gold">
@@ -505,7 +499,7 @@ const ToolRecipeList: React.FC<{
       return (
         <li key={tool.id} className="py-3 last:pb-0">
           <div className={cx("flex items-start gap-3", !skillOk && "opacity-70")}>
-            <ItemIcon kind="tool" itemKey={tool.id} size={50} edgeColor={TIER_EDGE[Math.min(5, tool.tier)]} />
+            <ItemIcon kind="tool" itemKey={tool.id} size={50} />
             <div className="min-w-0 flex-1">
               <div className="truncate text-[14px] font-bold leading-tight text-ink">{tool.name}</div>
               <div className="text-[11.5px] font-semibold text-gold">

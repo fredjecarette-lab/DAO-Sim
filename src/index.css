@@ -1800,3 +1800,45 @@ img[data-dao-img="in"] {
   .topbar-news, .topbar-news-seal, .topbar-news-title, .topbar-news-sheen, .topbar-news-glints i { animation-duration: 1ms; }
   .topbar-news { animation: none; }
 }
+
+/* Item rarity frames (ItemIcon, data/itemRarity.ts): the border, a wash of the colour behind the art, a
+   bright bottom edge and, from Heaven up, a glow; Legendary shimmers. Lighter colours in the dark theme. */
+.item-rarity {
+  --r: #b9a888;
+  --r-glow: 0;
+  border-width: 2px;
+  border-color: var(--r);
+  background-image: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--r) 30%, transparent), transparent 72%);
+  box-shadow:
+    inset 0 -3px 0 var(--r),
+    0 0 calc(10px * var(--r-glow)) calc(1px * var(--r-glow)) color-mix(in srgb, var(--r) 70%, transparent);
+}
+.item-rarity[data-rarity="common"] { --r: #b9a888; background-image: none; box-shadow: inset 0 -2px 0 var(--r); }
+.item-rarity[data-rarity="spirit"] { --r: #1f8a62; }
+.item-rarity[data-rarity="earth"] { --r: #2f6fb8; }
+.item-rarity[data-rarity="heaven"] { --r: #6a46a8; --r-glow: 0.7; }
+.item-rarity[data-rarity="immortal"] { --r: #b02a3c; --r-glow: 0.9; }
+.item-rarity[data-rarity="legendary"] { --r: #e08a12; --r-glow: 1.1; }
+:root[data-theme="dark"] .item-rarity[data-rarity="common"] { --r: #6e6658; }
+:root[data-theme="dark"] .item-rarity[data-rarity="spirit"] { --r: #3fbf8c; }
+:root[data-theme="dark"] .item-rarity[data-rarity="earth"] { --r: #64a4ee; }
+:root[data-theme="dark"] .item-rarity[data-rarity="heaven"] { --r: #a07ae6; }
+:root[data-theme="dark"] .item-rarity[data-rarity="immortal"] { --r: #e2566a; }
+:root[data-theme="dark"] .item-rarity[data-rarity="legendary"] { --r: #ffb43c; }
+/* Legendary: a slow sheen passes over the tile every few seconds. */
+.item-rarity[data-rarity="legendary"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 246, 214, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: itemLegendSheen 3.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+@keyframes itemLegendSheen {
+  0%, 55% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-rarity[data-rarity="legendary"]::after { animation: none; opacity: 0; }
+}

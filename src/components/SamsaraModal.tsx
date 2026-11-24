@@ -216,7 +216,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
                         kind="gear"
                         itemKey={item.slot}
                         size={40}
-                        edgeColor={RARITY_STYLE[item.rarity]?.border}
+                        rarity={item.rarity}
                       />
                     ) : (
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border-[1.5px] border-dashed border-ink/25 text-ink-3">

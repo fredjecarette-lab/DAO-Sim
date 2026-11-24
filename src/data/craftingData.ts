@@ -852,9 +852,9 @@ export const RARITY_STYLE: Record<
     text: "#1b7a58",
   },
   Earth: {
-    badge: "border-[#d8c08a] bg-[#f9efdc] text-[#8a570b]",
-    border: "#a46a10",
-    text: "#a46a10",
+    badge: "border-[#a9c4e6] bg-[#e8f0fa] text-[#1f4f8a]",
+    border: "#2f6fb8",
+    text: "#2a5fa0",
   },
   Heaven: {
     badge: "border-[#c3b1e6] bg-[#efe9f7] text-[#492f75]",

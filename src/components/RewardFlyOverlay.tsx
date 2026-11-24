@@ -336,15 +336,25 @@ interface ItemBurstDetail {
   items: { src?: string; name: string; qty: number }[];
   originX: number;
   originY: number;
+  /** How high the items rise before arcing over (default 120 px: they pop up out of the spot). */
+  lift?: number;
+  /** Their size at the start (default 26 px), to take over seamlessly from a picture already on screen. */
+  size?: number;
+  /** Already laid out side by side by the caller (no spreading). */
+  placed?: boolean;
 }
 
 /**
  * Items (hunting drops, gathered resources) pop out of where they were won, each as its own small
  * illustration, and arc up to the reward box with a trail of gold grains; the box lists what came in.
  */
-export function emitItemBurst(items: ItemBurstDetail["items"], origin: { x: number; y: number }): void {
+export function emitItemBurst(
+  items: ItemBurstDetail["items"],
+  origin: { x: number; y: number },
+  opts: { lift?: number; size?: number; placed?: boolean } = {}
+): void {
   if (typeof window === "undefined" || items.length === 0 || prefersReducedMotion()) return;
-  window.dispatchEvent(new CustomEvent<ItemBurstDetail>(ITEM_EVENT, { detail: { items: items.slice(0, 4), originX: origin.x, originY: origin.y } }));
+  window.dispatchEvent(new CustomEvent<ItemBurstDetail>(ITEM_EVENT, { detail: { items: items.slice(0, 4), originX: origin.x, originY: origin.y, ...opts } }));
 }
 
 export const RewardFlyOverlay: React.FC = () => {
@@ -503,8 +513,9 @@ export const RewardFlyOverlay: React.FC = () => {
       const endY = hud.top + 17;
       const created: FlyingParticle[] = [];
       detail.items.forEach((it, idx) => {
-        const delay = idx * 160;
-        const sx = detail.originX + (idx - (detail.items.length - 1) / 2) * 22;
+        const delay = detail.placed ? 0 : idx * 160;
+        const sx = detail.placed ? detail.originX : detail.originX + (idx - (detail.items.length - 1) / 2) * 22;
+        const lift = detail.lift ?? 120;
         // The item itself: pops up out of the spot, then arcs over to the reward box.
         created.push({
           id: nextIdRef.current++,
@@ -513,12 +524,12 @@ export const RewardFlyOverlay: React.FC = () => {
           startX: sx,
           startY: detail.originY,
           ctrlX: sx + (Math.random() - 0.5) * 40,
-          ctrlY: Math.max(16, detail.originY - 120 - Math.random() * 40),
+          ctrlY: Math.max(16, detail.originY - lift - Math.random() * 40),
           endX,
           endY,
           delayMs: delay,
           durationMs: ICON_FLIGHT_MS + 260,
-          size: 26,
+          size: detail.size ?? 26,
           spinDeg: (Math.random() - 0.5) * 60,
           swirlAmp: 0,
           swirlTurns: 0,
@@ -534,7 +545,7 @@ export const RewardFlyOverlay: React.FC = () => {
             startX: sx + (Math.random() - 0.5) * 16,
             startY: detail.originY + (Math.random() - 0.5) * 10,
             ctrlX: sx + (Math.random() - 0.5) * 50,
-            ctrlY: Math.max(16, detail.originY - 110 - Math.random() * 50),
+            ctrlY: Math.max(16, detail.originY - lift + 10 - Math.random() * 50),
             endX: endX + (Math.random() - 0.5) * 8,
             endY,
             delayMs: delay + 40 + k * 18,

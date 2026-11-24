@@ -369,16 +369,19 @@ export const RewardFlyOverlay: React.FC = () => {
       const stream = detail.kind === "qi";
       const scaleCount = Math.log10(detail.amount + 10);
       const iconCount = stream ? 0 : Math.min(3, Math.max(2, Math.ceil(scaleCount)));
-      const dustCount = Math.min(30, Math.max(18, Math.ceil(scaleCount * 7)));
+      const dustCount = Math.min(60, Math.max(40, Math.ceil(scaleCount * 14)));
       const created: FlyingParticle[] = [];
 
+      // One shared arc (bowing out to the side, then up into the target), so the grains flow as a
+      // ribbon of light with the swirl around it, not a scattered cloud.
+      const bow = (startX > endX ? 1 : -1) * Math.min(90, 40 + Math.abs(startY - endY) * 0.12);
+      const arcX = (startX + endX) / 2 + bow;
+      const arcY = Math.min(startY, endY) + Math.abs(startY - endY) * 0.25;
       for (let i = 0; i < iconCount + dustCount; i += 1) {
         const isDust = i >= iconCount;
         const k = isDust ? i - iconCount : i;
-        const spreadX = (Math.random() - 0.5) * 60;
-        const spreadY = (Math.random() - 0.5) * 40 - 36;
-        const midX = (startX + endX) / 2 + spreadX;
-        const midY = Math.min(startY, endY) - 28 + spreadY;
+        const midX = arcX + (Math.random() - 0.5) * 22;
+        const midY = arcY + (Math.random() - 0.5) * 22;
         // Along the bar the grains are absorbed just behind the edge of the fill.
         const landX = land?.alongBar ? endX - Math.random() * 34 : endX + (Math.random() - 0.5) * 6;
         const big = isDust && Math.random() < 0.16;
@@ -387,23 +390,23 @@ export const RewardFlyOverlay: React.FC = () => {
           id: nextIdRef.current++,
           kind: detail.kind,
           isDust,
-          startX: startX + (Math.random() - 0.5) * 26,
-          startY: startY + (Math.random() - 0.5) * 18,
+          startX: startX + (Math.random() - 0.5) * 30,
+          startY: startY + (Math.random() - 0.5) * 20,
           ctrlX: midX,
           ctrlY: Math.max(16, midY),
           endX: landX,
           endY: endY + (land?.alongBar ? 0 : (Math.random() - 0.5) * 4),
-          delayMs: isDust ? k * 22 + Math.random() * 40 : i * 90,
-          durationMs: isDust ? ICON_FLIGHT_MS - 40 + Math.random() * 220 : ICON_FLIGHT_MS + 60,
-          size: isDust ? (big ? 4 + Math.random() * 2.5 : 1.5 + Math.random() * 1.6) : 12,
+          delayMs: isDust ? k * 13 + Math.random() * 30 : i * 110,
+          durationMs: isDust ? ICON_FLIGHT_MS + Math.random() * 160 : ICON_FLIGHT_MS + 80,
+          size: isDust ? (big ? 4.5 + Math.random() * 2 : 2 + Math.random() * 1.5) : 12,
           spinDeg: (Math.random() - 0.5) * 220,
-          swirlAmp: isDust ? 10 + Math.random() * 22 : 8 + Math.random() * 8,
+          swirlAmp: isDust ? 8 + Math.random() * 18 : 6 + Math.random() * 6,
           swirlTurns: 0.8 + Math.random() * 1.4,
           swirlPhase: Math.random() * Math.PI * 2,
         });
       }
 
-      setParticles((prev) => [...prev.slice(-70), ...created]);
+      setParticles((prev) => [...prev.slice(-120), ...created]);
 
       // Update the single clear Top-Left Numeric Reward Box (accumulating same-kind gains smoothly)
       const nowTs = Date.now();
@@ -588,7 +591,7 @@ const FlyingParticleNode: React.FC<{ particle: FlyingParticle }> = ({ particle }
           className="block rounded-full"
           style={
             particle.size < 3.5
-              ? { width: particle.size, height: particle.size, background: `radial-gradient(circle, ${st.dust} 0%, ${st.color} 70%)`, boxShadow: `0 0 3px ${st.glow}` }
+              ? { width: particle.size, height: particle.size, background: `radial-gradient(circle, ${st.dust} 0%, ${st.color} 70%)`, boxShadow: `0 0 4px ${st.glow}` }
               : {
                   width: particle.size,
                   height: particle.size,

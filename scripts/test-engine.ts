@@ -210,6 +210,24 @@ test("every zone has 8 regulars, an elite and a guardian with unique ids and ful
   }
 });
 
+test("a finished gathering action records what it brought in (the gathering scene shows it)", () => {
+  const s = { ...fresh(), activeTask: { kind: "gather" as const, nodeId: "mine_copper", progressMs: 0 } };
+  const before = s.resources.copper_ore ?? 0;
+  const now = Date.now();
+  const after = stepLifeSkills(s, 10_000, now);
+  const g = after.lifeSkills.lastGather;
+  assert.ok(g, "lastGather is set after a completed action");
+  assert.equal(g!.nodeId, "mine_copper");
+  assert.equal(g!.at, now);
+  assert.ok(g!.actions >= 1);
+  const got = Object.values(g!.resources).reduce<number>((a, b) => a + (b ?? 0), 0);
+  assert.ok(got > 0, "it lists the items");
+  assert.ok((after.resources.copper_ore ?? 0) > before || got > 0);
+  // A step too short to finish an action leaves the record alone.
+  const idle = stepLifeSkills({ ...s, lifeSkills: { ...s.lifeSkills, lastGather: undefined } }, 100, now);
+  assert.equal(idle.lifeSkills.lastGather, undefined);
+});
+
 test("an hour of hunting live and eight hours offline stay sane", () => {
   const z = ZONES[0];
   let s = startHunt(fresh(), z.id, z.monsters[0].id);

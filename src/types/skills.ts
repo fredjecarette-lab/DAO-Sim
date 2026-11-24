@@ -119,4 +119,17 @@ export interface SkillsState {
   insightCarrySec?: number;
   /** Partial Meditation XP carried between ticks. */
   meditationXpCarry?: number;
+  /**
+   * What your own gathering action brought in at its last completion (the gathering scene shows each
+   * item coming out of the vein, tree, herb patch, water or snare). Kept only for the screen.
+   */
+  lastGather?: {
+    at: number;
+    nodeId: string;
+    actions: number;
+    resources: Partial<Record<string, number>>;
+    herbs: Partial<Record<string, number>>;
+    seeds: Partial<Record<string, number>>;
+    stones: number;
+  };
 }

@@ -1,0 +1,74 @@
+/* The gathering scene (GatherStage.tsx). Shares the hunting scene's backdrop, wash, ground, shadows and
+   feathered portrait (world/huntStage.css); these are its own pieces. Transform and opacity only. */
+
+.gs-sky { position: absolute; top: 0; bottom: 0; }
+
+/* The tool in your hands swings about its grip (the bottom of the handle). */
+.gs-tool { width: 46px; height: 46px; transform-origin: 50% 93%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
+
+/* The ore behind (smaller, in shadow) and the wood laid across the stump. */
+.gs-ore-back { filter: brightness(0.62) saturate(0.8); }
+.gs-wood { left: 6%; bottom: 27%; width: 88%; height: 70%; object-fit: contain; object-position: center bottom; transform: rotate(-6deg); transform-origin: 50% 100%; }
+
+/* What a blow lights up: a warm flash over the spot. */
+.gs-flash {
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 236, 190, 0.85), rgba(255, 236, 190, 0) 80%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+}
+
+/* Fishing: still water from the bank to the far side, and the float on it. */
+.gs-water {
+  width: 66%;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(84, 104, 108, 0.42), rgba(30, 42, 46, 0.7));
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+.gs-wave { animation: gsWave 5s ease-in-out infinite; }
+.gs-wave-b { animation-duration: 6.5s; animation-direction: reverse; }
+@keyframes gsWave {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+}
+.gs-float {
+  border-radius: 50% 50% 45% 45%;
+  background: linear-gradient(to bottom, #c8432f 0 46%, #f4ecdc 46% 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  height: 12px !important;
+  top: 4px !important;
+  animation: gsBob 2.6s ease-in-out infinite;
+}
+@keyframes gsBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 1.5px; }
+}
+.gs-ring {
+  position: absolute;
+  width: 34px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 236, 226, 0.85);
+  pointer-events: none;
+}
+
+/* Specks a stroke throws. */
+.gs-speck { position: absolute; pointer-events: none; opacity: 0; }
+.gs-speck-spark { width: 4px; height: 4px; border-radius: 50%; background: #ffe3a1; box-shadow: 0 0 5px 1px rgba(255, 190, 90, 0.85); }
+.gs-speck-chip { width: 6px; height: 3px; border-radius: 1px; background: #c9a978; box-shadow: inset 0 0 0 0.5px rgba(60, 40, 20, 0.6); }
+.gs-speck-mote { width: 6px; height: 6px; border-radius: 50%; background: #effff6; box-shadow: 0 0 0 1px rgba(60, 170, 120, 0.8), 0 0 8px 2px rgba(90, 210, 150, 0.7); }
+.gs-speck-drop { width: 4px; height: 5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #eef6f6; box-shadow: 0 0 3px rgba(200, 230, 235, 0.9); }
+.gs-speck-dust { width: 16px; height: 9px; border-radius: 50%; background: radial-gradient(closest-side, rgba(196, 178, 146, 0.8), rgba(196, 178, 146, 0)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-float, .gs-wave { animation: none; }
+}
+
+/* Trapping: you wait in cover, a screen of tall grass in front of you. */
+.gs-cover { position: absolute; left: -14px; right: -14px; bottom: -4px; height: 46px; pointer-events: none; }

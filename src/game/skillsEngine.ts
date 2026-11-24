@@ -382,7 +382,17 @@ export function stepLifeSkills(prev: GameState, elapsedMs: number, now = Date.no
       const total = state.activeTask.progressMs + playerMs;
       const cycles = Math.min(50000, Math.floor(total / actionMs));
       const rem = total - cycles * actionMs;
-      if (cycles > 0) state = performGatherActions(state, node, cycles, { player: true }, now).state;
+      if (cycles > 0) {
+        const done = performGatherActions(state, node, cycles, { player: true }, now);
+        const g = done.gains;
+        state = {
+          ...done.state,
+          lifeSkills: {
+            ...done.state.lifeSkills,
+            lastGather: { at: now, nodeId: node.id, actions: cycles, resources: g.resources, herbs: g.herbs, seeds: g.seeds, stones: g.stones },
+          },
+        };
+      }
       state = { ...state, activeTask: state.activeTask ? { ...state.activeTask, progressMs: Math.max(0, rem) } : null };
     } else {
       state = { ...state, activeTask: null };

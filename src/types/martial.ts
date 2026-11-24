@@ -103,6 +103,8 @@ export interface MartialState {
   totals: { kills: number; deaths: number; foodEaten: number; gearFound: number };
   /** Latest fight results for the live view (newest first). */
   recent: { at: number; monsterId: string; text: string }[];
+  /** The one companion hunting beside you (World › Hunt), if any. Optional: older saves have none. */
+  companionId?: string;
 }
 
 /** The hunt running in the activity slot. */

@@ -40,6 +40,13 @@ export const WARDROBE_OUTFITS = [
   "farmer", "angler", "alchemist", "forgemaster", "pathfinder", "warden", "host", "homesilk",
   "vow", "brother", "goldencore", "nascent", "tribulation", "saintmask", "reborn",
 ];
+/** The Sovereign's fighting figures (one outfit), and the pieces the scenes need. */
+export const FIGURE_HERO_POSES = ["ready", "walk", "hurt", "blade_strike", "flyingsword_cast", "flyingsword_sword", "spellcraft_cast"];
+export const FIGURE_GATHER_POSES = [
+  "mining_raise", "mining_strike", "logging_raise", "logging_strike", "foraging_reach", "foraging_gather",
+  "fishing_cast", "fishing_reel", "hunting_set", "hunting_wait",
+];
+export const FIGURE_TARGETS = ["ore_vein", "spirit_tree", "herb_patch", "snare"];
 export const WARDROBE_STANCES = ["sovereign", "blade", "ascend", "tea", "ease"];
 
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
@@ -61,6 +68,12 @@ export function buildCatalogue(): Record<string, string[]> {
     domains: REALM_TARGETS.map((r) => r.id),
     // The main story: one painting per chapter (story scroll, chapter title card, Chronicle).
     chapters: MAIN_STORY_CHAPTERS.map((c) => c.id),
+    // Cut-out figures for the hunting and gathering scenes (docs/gemini-content/FIGURES_BRIEF.md): full
+    // figures on a transparent background, side view, all on one 4:5 canvas with the feet on one line.
+    "figures/hero": FIGURE_HERO_POSES,
+    "figures/companions": roster.map((c) => c.id),
+    "figures/gather": FIGURE_GATHER_POSES,
+    "figures/targets": FIGURE_TARGETS,
     milestones: uniq(roster.flatMap((c) => getCompanionMilestones(c).map((m) => m.id))),
     joint: uniq(JOINT_SCENES.map((j) => j.id)),
     "gear/slot": uniq(FORGE_RECIPES.map((r) => r.slot)),

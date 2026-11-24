@@ -33,6 +33,7 @@ import { PlaceBanner } from "./parts";
 import { GatheredHere } from "./GatheredHere";
 import { artFor } from "../../data/artRegistry";
 import { CreatureArt, HuntStage } from "./HuntStage";
+import { HuntCompanionBlock, type HuntRef } from "./HuntCompanion";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
   blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
@@ -103,6 +104,15 @@ export const HuntingGrounds: React.FC<{
   const dishCount = dish ? game.lifeSkills.dishes[dish.id] ?? 0 : 0;
   const totalFood = Object.values(game.lifeSkills?.dishes ?? {}).reduce((s, v) => s + (v ?? 0), 0);
   const sets = Object.entries(rates.protoGearBonus.sets).filter(([, c]) => c >= 2);
+  // What a companion's effects are measured against: the creature you hunt, or the first of your best open region.
+  const refHunt = useMemo<HuntRef | null>(() => {
+    const zi = huntZone >= 0 ? huntZone : highestOpen;
+    const zone = ZONES[zi];
+    if (!zone) return null;
+    const mon = (hunt ? zoneCreatures(zone).find((x) => x.id === hunt.monsterId) : undefined) ?? zone.monsters[0];
+    return mon ? { monster: mon, ms: monsterStats(zi, mon.rank), kills: m.kills[mon.id] ?? 0 } : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [huntZone, highestOpen, hunt?.monsterId, m.kills]);
 
   return (
     <div className="space-y-4">
@@ -193,6 +203,9 @@ export const HuntingGrounds: React.FC<{
             </p>
           )}
         </div>
+
+        {/* The companion hunting beside you (one at most). */}
+        <HuntCompanionBlock game={game} refHunt={refHunt} onPick={actions.setCompanion} />
       </Panel>
 
       {/* ------------------------------------------------ the hunt in progress */}

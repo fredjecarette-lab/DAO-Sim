@@ -3,6 +3,8 @@
 //
 //   npm test        (or: npx tsx scripts/test-engine.ts)
 
+import { huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
+import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
 import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
 import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from "../src/ai/models";
@@ -1032,6 +1034,35 @@ test("a regional specialty's first writing keeps its bonus for good", () => {
   const after = collectLifeBonuses({ ...g, specialtiesMade: ["spec_bamboo_hollows"] }).gatherSpeed;
   assert.ok(Math.abs(after - before - 0.02) < 1e-9, "Mist-Fox Bamboo Charm: +2% gathering speed");
   assert.equal(collectLifeBonuses({ ...g, specialtiesMade: ["not_a_specialty"] }).gatherSpeed, before, "unknown keys are ignored");
+});
+
+test("a hunting companion helps in their own way, grows with you, and can only hunt when free", () => {
+  const Z = ZONES;
+  const base = normalizeState(defaultState());
+  const withCompanions = { ...base, companions: base.companions.map((c) => ({ ...c, recruited: c.id === "qingxue" || c.id === "linyue" ? true : c.recruited, staysInDomain: false })) };
+  const mon = Z[0].monsters[0];
+  const ms = monsterStats(0, mon.rank);
+  const alone = huntProfile(withCompanions);
+  assert.equal(alone.companionId, null, "no companion by default");
+  // Qingxue (strike + blade): more damage per swing with the blade.
+  const qx = huntProfile(setHuntCompanion(withCompanions, "qingxue"));
+  assert.equal(qx.companionId, "qingxue");
+  assert.ok(fightPreview(qx, mon, ms).hit > fightPreview(alone, mon, ms).hit, "a Vanguard adds damage");
+  // Lin Yue (mend + insight): longer idle hunts and more XP.
+  const ly = huntProfile(setHuntCompanion(withCompanions, "linyue"));
+  assert.ok(ly.mendPerKill > 0 && ly.xpBonus > 0, "a Support mends and shares lessons");
+  assert.ok(fightPreview(ly, mon, ms).xpPerHour > fightPreview(alone, mon, ms).xpPerHour, "more XP per hour");
+  assert.ok(idleEndurance(withCompanions, ly, fightPreview(ly, mon, ms)).hours >= idleEndurance(withCompanions, alone, fightPreview(alone, mon, ms)).hours, "lasts at least as long");
+  // Away on a mission: the hunt goes on alone.
+  const away = { ...setHuntCompanion(withCompanions, "qingxue"), activeMissions: [{ ...(withCompanions.activeMissions[0] ?? {}), companionIds: ["qingxue"] } as never] };
+  assert.equal(huntProfile(away).companionId, null, "a companion on a mission doesn't hunt");
+  // Effects grow with level and bond.
+  const q = withCompanions.companions.find((c) => c.id === "qingxue")!;
+  assert.ok(huntPerks({ ...q, level: 60, affection: 100 })[0].value > huntPerks({ ...q, level: 1, affection: 0 })[0].value, "stronger when seasoned and close");
+  // Every companion in the roster has their own pair.
+  for (const c of withCompanions.companions) assert.ok(HUNT_PERKS[c.id], `${c.id} has hunting effects`);
+  const pairs = Object.values(HUNT_PERKS).map((ps) => ps.map((x) => x.kind + (x.target ?? "") + (x.style ?? "")).sort().join("+"));
+  assert.equal(new Set(pairs).size, pairs.length, "no two companions share the same pair");
 });
 
 // ----------------------------------------------------------------------------- report

@@ -114,9 +114,9 @@ export function choiceLockHint(state: GameState, arc: PairArc, ch: PairArcChoice
   const { realmIndex, minRenown, minDread, ...rest } = r;
   if (realmIndex === undefined && minRenown === undefined && minDread === undefined) return null;
   if (!choiceVisible(state, arc, { ...ch, req: rest })) return null; // something else hides it too
-  if (realmIndex && state.realmIndex < realmIndex) return `Once you reach ${realmName(realmIndex)}`;
-  if (minRenown && (state.fame?.renown ?? 0) < minRenown) return `Once your Renown reaches ${minRenown}`;
-  if (minDread && (state.fame?.dread ?? 0) < minDread) return `Once your Dread reaches ${minDread}`;
+  if (realmIndex && state.realmIndex < realmIndex) return `Needs ${realmName(realmIndex)}`;
+  if (minRenown && (state.fame?.renown ?? 0) < minRenown) return `Needs Renown ${minRenown}`;
+  if (minDread && (state.fame?.dread ?? 0) < minDread) return `Needs Dread ${minDread}`;
   return null;
 }
 

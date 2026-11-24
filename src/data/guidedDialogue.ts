@@ -219,7 +219,7 @@ export function checkOptionRequirements(
     }
   }
   if (req.flag && !state.storyFlags.includes(req.flag)) {
-    return { met: false, reason: `Only after: ${getFlagDisplayName(req.flag)}` };
+    return { met: false, reason: `Needs: ${getFlagDisplayName(req.flag)}` };
   }
   if (req.notFlag && state.storyFlags.includes(req.notFlag)) {
     return { met: false, reason: `Already Chosen` };
@@ -2372,43 +2372,37 @@ export function getCompanionCourtingProfile(
     companion.trust >= 62 &&
     questStage >= 4;
 
-  // In-world wording (no "Req", "Quest Ch."): a companion's personal quest is their tale, told in chapters.
-  const pos = isFemale ? "her" : "his";
-  const ORD = ["", "first", "second", "third", "fourth", "fifth"];
-  const tale = (n: number) => `the ${ORD[n] ?? n} chapter of ${pos} tale`;
+  // Quick-check wording: what opens next and what it needs, scannable at a glance (no "Req", no
+  // "Quest Ch."). A companion's personal quest is their tale (the "Her tale" tab): "Tale II".
+  const TALE = ["", "I", "II", "III", "IV", "V"];
+  const tale = (n: number) => `Tale ${TALE[n] ?? n}`;
   let intimacyGateReason = "";
   if (!isFemale) {
     if (questStage < 1) {
-      intimacyGateReason = `See ${tale(1)} through to deepen your brotherhood beyond 3♥.`;
+      intimacyGateReason = `Deeper brotherhood: ${tale(1)}`;
     } else if (questStage < 2 || hearts < 5) {
-      intimacyGateReason = `At 5♥ (Brotherhood 48 · Trust 38) and after ${tale(2)}, he will cross blades with you by moonlight.`;
+      intimacyGateReason = `Moonlit blade spar: 5♥ · Brotherhood 48 · Trust 38 · ${tale(2)}`;
     } else if (questStage < 4 || hearts < 8) {
-      intimacyGateReason = `At 8♥ (Brotherhood 76 · Trust 62) and after ${tale(4)}, you can name him your Sworn Brother.`;
+      intimacyGateReason = `Sworn Brother: 8♥ · Brotherhood 76 · Trust 62 · ${tale(4)}`;
     } else {
-      intimacyGateReason = "Your sworn brotherhood is complete.";
+      intimacyGateReason = "Sworn brotherhood complete.";
     }
   } else if (!flirtUnlocked) {
     intimacyGateReason =
-      questStage < 1
-        ? `She will flirt back once you have seen ${tale(1)} through and her heart reaches 3♥ (Trust 24).`
-        : `Win her Trust (24) and 3♥ with talks, story scenes and gifts, and she will start to flirt back.`;
+      questStage < 1 ? `Flirting: 3♥ · Trust 24 · ${tale(1)}` : `Flirting: 3♥ · Trust 24 (talks, story scenes, gifts)`;
   } else if (!kissUnlocked) {
     intimacyGateReason =
-      questStage < 2
-        ? `After ${tale(2)}, at 5♥ (Affection 48 · Trust 38), she will welcome a first kiss.`
-        : `At 5♥ (Affection 48 · Trust 38), grown through deeper talks and gifts, she will welcome a first kiss.`;
+      questStage < 2 ? `First kiss: 5♥ · Affection 48 · Trust 38 · ${tale(2)}` : `First kiss: 5♥ · Affection 48 · Trust 38`;
   } else if (!hasSharedFirstKiss) {
-    intimacyGateReason = `Share your first kiss with her before the bedchamber.`;
+    intimacyGateReason = `Next: share your first kiss.`;
   } else if (!trystUnlocked) {
     intimacyGateReason =
-      questStage < 3
-        ? `After ${tale(3)}, at 7♥ (Affection 68 · Trust 52), she will draw you behind the bedchamber curtains.`
-        : `At 7♥ (Affection 68 · Trust 52), she will draw you behind the bedchamber curtains.`;
+      questStage < 3 ? `Bedchamber: 7♥ · Affection 68 · Trust 52 · ${tale(3)}` : `Bedchamber: 7♥ · Affection 68 · Trust 52`;
   } else if (!elevationUnlocked) {
     intimacyGateReason =
       questStage < 4
-        ? `After ${tale(4)}, at 8♥ (Affection 76 · Trust 62), you can crown her your concubine or Dao Partner.`
-        : `At 8♥ (Affection 76 · Trust 62), you can crown her your Imperial Concubine or Dao Partner.`;
+        ? `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62 · ${tale(4)}`
+        : `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62`;
   } else {
     intimacyGateReason = "Her heart is wholly yours.";
   }
@@ -2444,7 +2438,7 @@ export function getCompanionCourtingProfile(
       dispositionStage = "Wholeheartedly Devoted Consort";
       dispositionDesc = `You have earned her heart, body, and soul through steady devotion and shared trials.`;
     }
-    pacingHint = `Steady warmth · ${questStage} of ${maxQuestStages} chapters of her tale`;
+    pacingHint = `Steady warmth · Tale ${questStage}/${maxQuestStages}`;
   } else if (archetype === "hesitant_aloof") {
     archetypeLabel = "Hesitant & Guarded";
     arcanaTitle = "Frost-Lotus Heart";
@@ -2467,8 +2461,8 @@ export function getCompanionCourtingProfile(
       dispositionDesc = `Once the hardest heart to win, she now loves you with a fierce, exclusive intensity behind closed doors.`;
     }
     pacingHint = guardMelted
-      ? `Her guard has thawed · ${questStage} of ${maxQuestStages} chapters of her tale`
-      : `Slow to warm · win her Trust (36) and see the first chapter of her tale through first`;
+      ? `Guard thawed · Tale ${questStage}/${maxQuestStages}`
+      : `Slow to warm · needs Trust 36 · ${tale(1)}`;
   } else if (archetype === "forced_defiant") {
     archetypeLabel = "Proud → Won Over";
     arcanaTitle = "Sovereign's Conquest";
@@ -2492,8 +2486,8 @@ export function getCompanionCourtingProfile(
       dispositionDesc = `What began as a proud challenge is now unbreakable devotion; she takes pride in having chosen you.`;
     }
     pacingHint = wonOver
-      ? `Her pride is won over · ${questStage} of ${maxQuestStages} chapters of her tale`
-      : `Proud · win her Awe (30) or Trust (36), and see the first chapter of her tale through`;
+      ? `Pride won over · Tale ${questStage}/${maxQuestStages}`
+      : `Proud · needs Awe 30 or Trust 36 · ${tale(1)}`;
   } else if (archetype === "temptress_schemer") {
     archetypeLabel = "Playful Schemer";
     arcanaTitle = "Velvet Fox Karma";
@@ -2514,7 +2508,7 @@ export function getCompanionCourtingProfile(
       dispositionStage = "Devoted Queen of Your Shadow Court";
       dispositionDesc = `Every scheme she weaves and every whisper in the dark belongs exclusively to you.`;
     }
-    pacingHint = `Wit and ambition · ${questStage} of ${maxQuestStages} chapters of her tale`;
+    pacingHint = `Wit and ambition · Tale ${questStage}/${maxQuestStages}`;
   } else {
     archetypeLabel = "Sworn Martial Vanguard";
     arcanaTitle = "Sworn Dragon Oath";
@@ -2535,7 +2529,7 @@ export function getCompanionCourtingProfile(
       dispositionStage = "Immortal Sworn Brother";
       dispositionDesc = `Not even the Nine Heavens could make him turn his back on your brotherhood.`;
     }
-    pacingHint = `Martial brotherhood · ${questStage} of ${maxQuestStages} chapters of his tale`;
+    pacingHint = `Martial brotherhood · Tale ${questStage}/${maxQuestStages}`;
   }
 
   const lovedGiftNames = lovedGifts.map(
@@ -2545,39 +2539,39 @@ export function getCompanionCourtingProfile(
   const activePerks = [
     {
       rank: 2,
-      label: "II · Spirit Tea Resonance: gifts mean 15% more",
+      label: "II · Spirit Tea Resonance · gifts +15%",
       unlocked: confidantRank >= 2,
     },
     {
       rank: 3,
       label:
         companion.gender === "male"
-          ? `III · Courtyard comradeship, after ${tale(1)}`
-          : `III · Flirting and holding hands, after ${tale(1)}`,
+          ? `III · Courtyard comradeship · ${tale(1)}`
+          : `III · Flirting and hand-holding · ${tale(1)}`,
       unlocked: flirtUnlocked,
     },
     {
       rank: 5,
       label:
         companion.gender === "male"
-          ? `V · A moonlit blade spar, after ${tale(2)}`
-          : `V · A first kiss, at 5♥ and after ${tale(2)}`,
+          ? `V · Moonlit blade spar · ${tale(2)}`
+          : `V · First kiss · 5♥ · ${tale(2)}`,
       unlocked: companion.gender === "male" ? hearts >= 5 && questStage >= 2 : kissUnlocked,
     },
     {
       rank: 7,
       label:
         companion.gender === "male"
-          ? `VII · The blood-wine vanguard pact, after ${tale(3)}`
-          : `VII · Crimson bedchamber trysts, at 7♥ and after ${tale(3)}`,
+          ? `VII · Blood-wine vanguard pact · ${tale(3)}`
+          : `VII · Bedchamber trysts · 7♥ · ${tale(3)}`,
       unlocked: companion.gender === "male" ? hearts >= 7 && questStage >= 3 : trystUnlocked,
     },
     {
       rank: 8,
       label:
         companion.gender === "male"
-          ? `VIII · Crowned Sworn Brother or Marshal, after ${tale(4)}`
-          : `VIII · Crowned concubine or Dao Partner, at 8♥ and after ${tale(4)}`,
+          ? `VIII · Sworn Brother or Marshal crown · ${tale(4)}`
+          : `VIII · Concubine or Dao Partner crown · 8♥ · ${tale(4)}`,
       unlocked: elevationUnlocked,
     },
   ];
@@ -3151,7 +3145,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m1",
         stageNum: 1,
         title: "Milestone I: Tavern Steel & Old Scars",
-        subtitle: "At 3♥ (Brotherhood 28 · Trust 24), after chapter I of his tale",
+        subtitle: "3♥ · Brotherhood 28 · Trust 24 · Tale I",
         kind: "fun",
         reqAffection: 28,
         reqTrust: 24,
@@ -3164,7 +3158,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m2",
         stageNum: 2,
         title: "Milestone II: Moonlit Blade Spar",
-        subtitle: "At 5♥ (Brotherhood 48 · Trust 38), after chapter II of his tale",
+        subtitle: "5♥ · Brotherhood 48 · Trust 38 · Tale II",
         kind: "fun",
         reqAffection: 48,
         reqTrust: 38,
@@ -3177,7 +3171,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m3",
         stageNum: 3,
         title: "Milestone III: Blood-Wine War Pact",
-        subtitle: "At 7♥ (Brotherhood 68 · Trust 52), after chapter III of his tale",
+        subtitle: "7♥ · Brotherhood 68 · Trust 52 · Tale III",
         kind: "intimate",
         reqAffection: 68,
         reqTrust: 52,
@@ -3190,7 +3184,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m4_brother",
         stageNum: 4,
         title: "Crown as Sworn Brother",
-        subtitle: "At 8♥ (Brotherhood 78 · Trust 62), after chapter IV of his tale",
+        subtitle: "8♥ · Brotherhood 78 · Trust 62 · Tale IV",
         kind: "elevation",
         reqAffection: 78,
         reqTrust: 62,
@@ -3204,7 +3198,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m4_marshal",
         stageNum: 4,
         title: "Appoint Blood-Banner Marshal",
-        subtitle: "At 8♥ (Brotherhood 78 · Awe 50), after chapter IV of his tale",
+        subtitle: "8♥ · Brotherhood 78 · Awe 50 · Tale IV",
         kind: "elevation",
         reqAffection: 78,
         reqTrust: 50,
@@ -3219,7 +3213,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         id: "m5_eternal_oath",
         stageNum: 5,
         title: "Milestone V: Immortal Vanguard Feast",
-        subtitle: "At 9♥+ (Brotherhood 92 · Trust 78), after chapter V of his tale",
+        subtitle: "9♥+ · Brotherhood 92 · Trust 78 · Tale V",
         kind: "fun",
         reqAffection: 92,
         reqTrust: 78,
@@ -3236,7 +3230,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m1",
       stageNum: 1,
       title: "Milestone I: Lantern Confidences",
-      subtitle: "At 3♥ (Affection 28 · Trust 24), after chapter I of her tale",
+      subtitle: "3♥ · Affection 28 · Trust 24 · Tale I",
       kind: "fun",
       reqAffection: 28,
       reqTrust: 24,
@@ -3249,7 +3243,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m2",
       stageNum: 2,
       title: "Milestone II: Moonlit Pavilion First Kiss",
-      subtitle: "At 5♥ (Affection 48 · Trust 38), after chapter II of her tale",
+      subtitle: "5♥ · Affection 48 · Trust 38 · Tale II",
       kind: "kiss",
       reqAffection: 48,
       reqTrust: 38,
@@ -3262,7 +3256,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m3",
       stageNum: 3,
       title: "Milestone III: Behind the Crimson Silk Canopy",
-      subtitle: "At 7♥ (Affection 68 · Trust 52), after chapter III of her tale",
+      subtitle: "7♥ · Affection 68 · Trust 52 · Tale III",
       kind: "intimate",
       isFadeToBlack: true,
       reqAffection: 68,
@@ -3276,7 +3270,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m4_concubine",
       stageNum: 4,
       title: "Elevate as Imperial Concubine",
-      subtitle: "At 8♥ (Affection 78 · Trust 62), after chapter IV of her tale",
+      subtitle: "8♥ · Affection 78 · Trust 62 · Tale IV",
       kind: "elevation",
       reqAffection: 78,
       reqTrust: 62,
@@ -3290,7 +3284,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m4_partner",
       stageNum: 4,
       title: "Crown as Dao Partner",
-      subtitle: "At 8♥ (Affection 82 · Trust 68), after chapter IV of her tale",
+      subtitle: "8♥ · Affection 82 · Trust 68 · Tale IV",
       kind: "elevation",
       reqAffection: 82,
       reqTrust: 68,
@@ -3304,7 +3298,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m4_devotee",
       stageNum: 4,
       title: "Seal as Corrupted Devotee",
-      subtitle: "At 8♥ (Affection 78 · Awe 50), after chapter IV of her tale",
+      subtitle: "8♥ · Affection 78 · Awe 50 · Tale IV",
       kind: "elevation",
       reqAffection: 78,
       reqTrust: 52,
@@ -3319,7 +3313,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       id: "m5_velvet_dawn",
       stageNum: 5,
       title: "Milestone V: Eternal Velvet Bridal Dawn",
-      subtitle: "At 9♥+ (Affection 92 · Trust 78), after chapter V of her tale",
+      subtitle: "9♥+ · Affection 92 · Trust 78 · Tale V",
       kind: "intimate",
       isFadeToBlack: true,
       reqAffection: 92,

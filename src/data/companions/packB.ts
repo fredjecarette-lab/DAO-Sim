@@ -36,7 +36,7 @@ function scene(
     id: `${companionId}_m${stageNum}`,
     stageNum,
     title,
-    subtitle: `At ${g.hearts} (${stat} ${g.aff} · Trust ${g.trust}${awe}), after chapter ${g.roman} of ${male ? "his" : "her"} tale`,
+    subtitle: `${g.hearts} · ${stat} ${g.aff} · Trust ${g.trust}${awe} · Tale ${g.roman}`,
     kind,
     reqAffection: g.aff,
     reqTrust: g.trust,

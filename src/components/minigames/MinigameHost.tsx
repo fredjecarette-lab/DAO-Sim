@@ -99,7 +99,7 @@ export const MinigameHost: React.FC<MinigameHostProps> = ({
           <Seal glyph={GLYPH[id] ?? "功"} tone="vermilion" size={32} />
           <div className="min-w-0 flex-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
             <h3 className="line-clamp-2 font-heading text-[19px] leading-snug text-[#fbf6e8]">{title}</h3>
-            <p className="truncate text-[11.5px] font-semibold text-[#e2c27a]">Win for {bonusLabel}</p>
+            <p className="truncate text-[11.5px] font-semibold text-[#e2c27a]">Done well: {bonusLabel}</p>
           </div>
           {!result && (
             <button

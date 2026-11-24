@@ -180,7 +180,7 @@ export const DomainCourtPanel: React.FC<{
           <p className="text-[12.5px] leading-relaxed text-ink-2">
             {maidenQuestDone(game, her.id)
               ? `${short} is ready to swear herself to you.`
-              : `Finish ${short}'s maiden questline (her profile › Quests) and she will swear herself to you. Then a pact, and one day a wedding.`}
+              : `Finish ${short}'s maiden questline (her page › Her tale) and she will swear herself to you. Then a pact, and one day a wedding.`}
           </p>
         </Panel>
       )}

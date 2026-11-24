@@ -461,7 +461,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "The Bond Ladder",
         items: [
-          "Her five bond scenes are the five **rungs** (her page › Stats). Locked rungs show a hint of what is to come.",
+          "Her five bond scenes are the five **rungs** (her page › Bond). Locked rungs show a hint of what is to come.",
           "From the second rung, each companion gives a **signature gift** that grows with every rung: more Qi, crafting or gathering speed, breakthrough chance, stone income, Renown, hunting strength… The label says exactly what it does.",
           "At the fifth rung she gives you her **keepsake**. Her Gifts tab hints at what she loves, and loved gifts get her own reply.",
         ],

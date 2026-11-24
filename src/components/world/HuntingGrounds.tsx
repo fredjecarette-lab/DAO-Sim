@@ -99,7 +99,20 @@ export const HuntingGrounds: React.FC<{
   const hunt = game.activeTask?.kind === "hunt" ? game.activeTask : null;
   const highestOpen = ZONES.reduce((best, _z, i) => (zoneUnlocked(game, i) ? i : best), 0);
   const huntZone = hunt ? ZONES.findIndex((z) => z.id === hunt.zoneId) : -1;
-  const [openZone, setOpenZone] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
+  const [openZone, setOpenZoneRaw] = useState<number>(huntZone >= 0 ? huntZone : highestOpen);
+  // The ground being folded away stays mounted while it eases shut, so the list below glides up
+  // instead of jumping in a single frame.
+  const [closingZone, setClosingZone] = useState(-1);
+  const closeTimer = useRef(0);
+  const setOpenZone = (zi: number) => {
+    if (openZone >= 0 && openZone !== zi) {
+      setClosingZone(openZone);
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = window.setTimeout(() => setClosingZone(-1), 320);
+    }
+    setOpenZoneRaw(zi);
+  };
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
   const [sheet, setSheet] = useState<{ zi: number; monster: MonsterDef } | null>(null);
   const [foodOpen, setFoodOpen] = useState(false);
 
@@ -241,25 +254,29 @@ export const HuntingGrounds: React.FC<{
               </span>
               {open && <FoldToggle open={expanded} />}
             </button>
-            {expanded && (
-              <div className="anim-unroll mt-2">
-                <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
-                <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
-                <ul className="divide-y divide-[color:var(--hairline)]">
-                  {zoneCreatures(zone).map((mon) => (
-                    <MonsterRow
-                      key={mon.id}
-                      game={game}
-                      zone={zone}
-                      zi={zi}
-                      monster={mon}
-                      prof={prof}
-                      hunting={hunt?.monsterId === mon.id}
-                      onOpen={() => setSheet({ zi, monster: mon })}
-                    />
-                  ))}
-                </ul>
-                <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
+            {(expanded || closingZone === zi) && (
+              <div className={cx("hg-fold", expanded ? "anim-unroll" : "hg-fold-shut")}>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="pt-2">
+                    <PlaceBanner src={artFor("zones", zone.id)} className="mb-2 h-[110px] w-full" />
+                    <p className="mb-2 text-[12px] italic leading-relaxed text-ink-2">{zone.desc}</p>
+                    <ul className="divide-y divide-[color:var(--hairline)]">
+                      {zoneCreatures(zone).map((mon) => (
+                        <MonsterRow
+                          key={mon.id}
+                          game={game}
+                          zone={zone}
+                          zi={zi}
+                          monster={mon}
+                          prof={prof}
+                          hunting={hunt?.monsterId === mon.id}
+                          onOpen={() => setSheet({ zi, monster: mon })}
+                        />
+                      ))}
+                    </ul>
+                    <GatheredHere zi={zi} title="Also gathered here" game={game} onOpenSkill={onOpenSkill} />
+                  </div>
+                </div>
               </div>
             )}
           </Panel>

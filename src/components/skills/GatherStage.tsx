@@ -479,15 +479,23 @@ const PICK = (
   <svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">
     <defs>
       <linearGradient id="gs-steel" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#c9ced8" />
-        <stop offset="1" stopColor="#4a4e58" />
+        <stop offset="0" stopColor="#7c828c" />
+        <stop offset="0.5" stopColor="#3e424a" />
+        <stop offset="1" stopColor="#1e2026" />
+      </linearGradient>
+      <linearGradient id="gs-haft" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#1e1612" />
+        <stop offset="0.45" stopColor="#4a3424" />
+        <stop offset="1" stopColor="#1a1310" />
       </linearGradient>
     </defs>
-    <path d="M30 57 L30 13" stroke="#4a3220" strokeWidth="4.4" strokeLinecap="round" />
-    <path d="M29 56 L29 14" stroke="#9a744a" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
-    <path d="M4 19 C 14 7, 46 7, 56 19 C 46 13.5, 14 13.5, 4 19 Z" fill="url(#gs-steel)" stroke="#141218" strokeWidth="1.1" strokeLinejoin="round" />
-    <path d="M10 15 C 20 10, 40 10, 50 15" fill="none" stroke="#fff" strokeWidth=".7" opacity=".6" />
-    <rect x="26" y="9" width="8" height="8" rx="1.5" fill="#2a2a30" stroke="#141218" strokeWidth=".8" />
+    {/* A dark lacquered haft with gold bands; a steel head edged in a gold hairline */}
+    <rect x="28.2" y="13" width="3.6" height="45" rx="1.6" fill="url(#gs-haft)" stroke="#d9b465" strokeOpacity=".45" strokeWidth=".5" />
+    <path d="M28 52 h4 M28 49.5 h4" stroke="#d9b465" strokeWidth=".9" />
+    <path d="M4 19 C 14 7.5, 46 7.5, 56 19 C 46 13.6, 14 13.6, 4 19 Z" fill="url(#gs-steel)" stroke="#d9b465" strokeOpacity=".7" strokeWidth=".6" strokeLinejoin="round" />
+    <path d="M10 14.6 C 20 10, 40 10, 50 14.6" fill="none" stroke="#fff" strokeWidth=".5" opacity=".55" />
+    <rect x="26.4" y="9.6" width="7.2" height="7.4" rx="1.2" fill="#1e1c20" stroke="#d9b465" strokeWidth=".7" />
+    <path d="M28 13.3 h4" stroke="#d9b465" strokeOpacity=".7" strokeWidth=".5" />
   </svg>
 );
 const AXE = (

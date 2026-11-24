@@ -200,6 +200,8 @@ const ROCK_SHAPES = [
 ];
 
 const BRUSH = "#1c1915";
+/** The hairline gold of the minigames' pieces (the qi vial, the ore veins). */
+export const GOLD = "#d9b465";
 
 export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<RockRefs> }> = ({ itemKey, refs }) => {
   const id = useId().replace(/:/g, "");
@@ -218,97 +220,93 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
     return `M${x.toFixed(1)} ${y.toFixed(1)} q ${(l * 0.4).toFixed(1)} ${(l * 0.5).toFixed(1)} ${(l * 0.1).toFixed(1)} ${l.toFixed(1)}`;
   });
   const specks = Array.from({ length: 18 }, () => [12 + r() * 114, 34 + r() * 58, 0.5 + r() * 0.8] as const);
+  // Lacquer-and-gold manner (like the minigames' pieces): a dark stone body with hairline gold edges, the
+  // ore only as light (seams, faceted nuggets edged in its colour, a glow), cracks that open in its light.
+  const pale = p.kind === "stone";
+  const body = pale ? [sL, sM, sD] : [mix("#4a443e", p.tint.main, 0.06), mix("#2a2622", p.tint.main, 0.04), "#151318"];
+  const edge = pale ? mix(sD, "#000000", 0.2) : GOLD;
   return (
     <svg viewBox="0 0 140 100" className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}s`} x1="0.1" y1="0" x2="0.9" y2="1">
-          <stop offset="0" stopColor={sL} />
-          <stop offset="0.55" stopColor={sM} />
-          <stop offset="1" stopColor={sD} />
+        <linearGradient id={`${id}s`} x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor={body[0]} />
+          <stop offset="0.55" stopColor={body[1]} />
+          <stop offset="1" stopColor={body[2]} />
         </linearGradient>
         <radialGradient id={`${id}g`}>
-          <stop offset="0" stopColor={p.tint.light} stopOpacity="0.85" />
-          <stop offset="0.45" stopColor={p.tint.main} stopOpacity="0.35" />
+          <stop offset="0" stopColor={p.tint.light} stopOpacity="0.75" />
+          <stop offset="0.4" stopColor={p.tint.main} stopOpacity="0.3" />
           <stop offset="1" stopColor={p.tint.main} stopOpacity="0" />
         </radialGradient>
         <clipPath id={`${id}k`}>
           <path d={shape.body} />
         </clipPath>
       </defs>
-      <ellipse cx="66" cy="96" rx="72" ry="5" fill="#000" opacity="0.26" />
+      <ellipse cx="66" cy="96" rx="70" ry="4.5" fill="#000" opacity="0.22" />
       {/* Stones at its foot */}
       {shape.small.map((d, i) => (
         <g key={`sm${i}`}>
-          <path d={d} fill={mix(sM, "#000000", 0.1)} stroke={BRUSH} strokeWidth="1.2" strokeLinejoin="round" />
-          <path d={d} fill="#fff" opacity="0.1" transform="translate(-1 -1) scale(0.98)" />
+          <path d={d} fill={`url(#${id}s)`} stroke={edge} strokeOpacity="0.45" strokeWidth="0.6" strokeLinejoin="round" />
         </g>
       ))}
       <path d={shape.body} fill={`url(#${id}s)`} />
       <g clipPath={`url(#${id}k)`}>
-        <path d={shape.lit} fill="#fff" opacity="0.17" />
-        <path d={shape.side} fill="#fff" opacity="0.08" />
-        <path d={shape.shade} fill="#000" opacity="0.22" />
-        {cun.map((d, i) => (
-          <path key={`c${i}`} d={d} fill="none" stroke={i % 4 ? BRUSH : "#ffffff"} strokeWidth={i % 4 ? 0.8 : 0.6} opacity={i % 4 ? 0.38 : 0.25} strokeLinecap="round" />
+        <path d={shape.lit} fill="#fff4dc" opacity={pale ? 0.18 : 0.07} />
+        <path d={shape.side} fill="#fff4dc" opacity={pale ? 0.08 : 0.035} />
+        <path d={shape.shade} fill="#000" opacity="0.28" />
+        {cun.slice(0, 10).map((d, i) => (
+          <path key={`c${i}`} d={d} fill="none" stroke={edge} strokeWidth="0.45" opacity={pale ? 0.35 : 0.16} strokeLinecap="round" />
         ))}
-        {specks.map(([x, y, sz], i) => (
-          <circle key={i} cx={x} cy={y} r={sz} fill={i % 3 ? "#000" : "#fff"} opacity={i % 3 ? 0.2 : 0.16} />
-        ))}
-        {/* The ore in the rock: glowing seams with nuggets, or rounded jade, or ink veins in pale stone */}
-        {p.kind !== "crystal" && (
+        {/* The ore: a soft glow, the seam as a thread of light, small faceted nuggets edged in its colour */}
+        {p.kind !== "crystal" && !pale && (
           <>
-            {p.kind !== "stone" && nuggets.map(([x, y], i) => <circle key={`h${i}`} cx={x} cy={y} r={9} fill={`url(#${id}g)`} />)}
+            {nuggets.map(([x, y], i) => (
+              <circle key={`h${i}`} cx={x} cy={y} r={8} fill={`url(#${id}g)`} />
+            ))}
             {seams.map((d, i) => (
               <g key={`v${i}`}>
-                <path d={d} fill="none" stroke={p.tint.dark} strokeWidth={p.kind === "stone" ? 1.3 : 3.2} strokeLinecap="round" strokeLinejoin="round" opacity={p.kind === "stone" ? 0.8 : 1} />
-                {p.kind !== "stone" && <path d={d} fill="none" stroke={p.tint.main} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />}
+                <path d={d} fill="none" stroke={p.tint.main} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.28" />
+                <path d={d} fill="none" stroke={p.tint.light} strokeWidth="0.7" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
               </g>
             ))}
-            {p.kind !== "stone" &&
-              nuggets.map(([x, y, sz], i) =>
-                p.kind === "jade" ? (
-                  <g key={`n${i}`}>
-                    <ellipse cx={x} cy={y} rx={sz + 1.4} ry={sz} fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.8" />
-                    <ellipse cx={x - sz * 0.35} cy={y - sz * 0.35} rx={sz * 0.45} ry={sz * 0.3} fill={p.tint.light} opacity="0.85" />
-                  </g>
-                ) : (
-                  <g key={`n${i}`}>
-                    <path d={`M${x} ${y - sz} L${x + sz} ${y} L${x} ${y + sz * 0.9} L${x - sz} ${y} Z`} fill={p.tint.main} stroke={p.tint.dark} strokeWidth="0.7" />
-                    <path d={`M${x} ${y - sz} L${x + sz} ${y} L${x} ${y} Z`} fill={p.tint.light} opacity="0.8" />
-                  </g>
-                )
-              )}
+            {nuggets.map(([x, y, sz], i) =>
+              p.kind === "jade" ? (
+                <g key={`n${i}`}>
+                  <ellipse cx={x} cy={y} rx={sz + 1} ry={sz * 0.85} fill={mix(p.tint.main, "#0e1a14", 0.35)} stroke={p.tint.light} strokeWidth="0.55" strokeOpacity="0.85" />
+                  <ellipse cx={x - sz * 0.3} cy={y - sz * 0.3} rx={sz * 0.4} ry={sz * 0.22} fill={p.tint.light} opacity="0.55" />
+                </g>
+              ) : (
+                <g key={`n${i}`}>
+                  <path d={`M${x} ${y - sz} L${x + sz * 0.9} ${y} L${x} ${y + sz * 0.85} L${x - sz * 0.9} ${y} Z`} fill="#1e1b1c" stroke={p.tint.light} strokeWidth="0.55" strokeLinejoin="round" />
+                  <path d={`M${x} ${y - sz} L${x + sz * 0.9} ${y} L${x} ${y} Z`} fill={p.tint.main} opacity="0.75" />
+                  <path d={`M${x} ${y - sz} L${x} ${y + sz * 0.85}`} stroke={p.tint.light} strokeWidth="0.35" opacity="0.6" />
+                </g>
+              )
+            )}
           </>
         )}
+        {pale &&
+          seams.map((d, i) => (
+            <path key={`v${i}`} d={d} fill="none" stroke={p.tint.dark} strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
+          ))}
       </g>
-      {/* Crystals growing out of the top (spirit crystal, cinnabar, void essence) */}
+      {/* Crystals growing out of the top (spirit crystal, cinnabar, void essence): glass-like, hairline-edged */}
       {p.kind === "crystal" &&
         shape.crystals.map(([x, y, w, h, rot], i) => (
           <g key={i} transform={`rotate(${rot} ${x} ${y})`}>
-            <ellipse cx={x} cy={y - h * 0.4} rx={w * 1.8} ry={h * 0.7} fill={`url(#${id}g)`} opacity="0.7" />
-            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x} ${y} Z`} fill={p.tint.light} />
-            <path d={`M${x} ${y} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y} Z`} fill={p.tint.dark} />
-            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y}`} fill="none" stroke={BRUSH} strokeWidth="0.9" strokeLinejoin="round" />
-            <path d={`M${x - w * 0.2} ${y - h * 0.15} L${x - w * 0.2} ${y - h * 0.7}`} stroke="#fff" strokeWidth="0.8" opacity="0.7" />
+            <ellipse cx={x} cy={y - h * 0.4} rx={w * 1.8} ry={h * 0.7} fill={`url(#${id}g)`} opacity="0.75" />
+            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x} ${y} Z`} fill={p.tint.light} opacity="0.72" />
+            <path d={`M${x} ${y} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y} Z`} fill={p.tint.main} opacity="0.62" />
+            <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.72} L${x} ${y - h} L${x + w / 2} ${y - h * 0.72} L${x + w / 2} ${y}`} fill="none" stroke={p.tint.light} strokeWidth="0.55" strokeLinejoin="round" />
+            <path d={`M${x - w * 0.22} ${y - h * 0.15} L${x - w * 0.22} ${y - h * 0.68}`} stroke="#fff" strokeWidth="0.5" opacity="0.8" />
           </g>
         ))}
-      {/* The brush outline (thin on the lit side, heavier in the shade), chisel ridges */}
-      <path d={shape.body} fill="none" stroke={BRUSH} strokeWidth="1.5" strokeLinejoin="round" />
-      <path d={shape.shade} fill="none" stroke={BRUSH} strokeWidth="1" opacity="0.45" strokeLinejoin="round" clipPath={`url(#${id}k)`} />
+      {/* Hairline edges: the outline and the chisel ridges, gold on dark stone */}
+      <path d={shape.body} fill="none" stroke={edge} strokeOpacity={pale ? 0.7 : 0.62} strokeWidth="0.75" strokeLinejoin="round" />
       {shape.ridges.map((d, i) => (
-        <path key={i} d={d} fill="none" stroke={BRUSH} strokeWidth="0.9" opacity="0.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path key={i} d={d} fill="none" stroke={edge} strokeWidth="0.5" opacity={pale ? 0.5 : 0.34} strokeLinecap="round" strokeLinejoin="round" />
       ))}
-      {shape.ridges.slice(0, 2).map((d, i) => (
-        <path key={`l${i}`} d={d} fill="none" stroke="#fff" strokeWidth="0.7" opacity="0.3" transform="translate(-1.1 -1.1)" strokeLinecap="round" />
-      ))}
-      {/* Moss dots along the top, the ink painter's touch */}
-      {shape.moss.map(([x, y], i) => (
-        <g key={`m${i}`}>
-          <ellipse cx={x} cy={y + 1} rx={1.8 + (i % 3) * 0.5} ry={1.2} fill="#24301f" opacity="0.85" />
-          <ellipse cx={x + 3} cy={y + 2.4} rx={1.1} ry={0.8} fill="#24301f" opacity="0.7" />
-        </g>
-      ))}
-      {/* Cracks, drawn in blow by blow (GatherStage) */}
+      {/* Cracks, opening in the ore's light blow by blow (GatherStage) */}
       {cracks.map((d, i) => (
         <path
           key={`k${i}`}
@@ -316,8 +314,8 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
           d={d}
           pathLength={1}
           fill="none"
-          stroke={BRUSH}
-          strokeWidth="1.4"
+          stroke={pale ? "#2a2620" : p.tint.light}
+          strokeWidth="0.85"
           strokeLinecap="round"
           strokeLinejoin="round"
           style={{ strokeDasharray: 1, strokeDashoffset: 1 }}
@@ -325,11 +323,11 @@ export const RockNode: React.FC<{ itemKey: string; refs: React.MutableRefObject<
       ))}
       {/* Little stars of light on the ore, twinkling */}
       <g ref={(el) => void (refs.current.glints = el)} opacity={p.sparkle ? 1 : 0.7}>
-        {(p.kind === "stone" ? [] : nuggets.slice(0, p.sparkle ? 5 : 3)).map(([x, y], i) => (
-          <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 1} ${y - 1} L${x + 4} ${y} L${x + 1} ${y + 1} L${x} ${y + 4} L${x - 1} ${y + 1} L${x - 4} ${y} L${x - 1} ${y - 1} Z`} fill="#fff" />
+        {(pale ? [] : nuggets.slice(0, p.sparkle ? 5 : 3)).map(([x, y], i) => (
+          <path key={i} className="gs-twinkle" style={{ animationDelay: `${i * 0.7}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 4} L${x + 0.8} ${y - 0.8} L${x + 4} ${y} L${x + 0.8} ${y + 0.8} L${x} ${y + 4} L${x - 0.8} ${y + 0.8} L${x - 4} ${y} L${x - 0.8} ${y - 0.8} Z`} fill="#fff" />
         ))}
       </g>
-      <path d="M2 96 C3 90 1 86 -2 83 M18 96 C19 89 22 85 26 82 M120 96 C120 89 123 85 127 83 M136 96 C137 91 140 88 143 87" fill="none" stroke={BRUSH} strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+      <path d="M2 96 C3 90 1 86 -2 83 M18 96 C19 89 22 85 26 82 M120 96 C120 89 123 85 127 83 M136 96 C137 91 140 88 143 87" fill="none" stroke="#2a3324" strokeWidth="0.7" strokeLinecap="round" opacity="0.7" />
     </svg>
   );
 };

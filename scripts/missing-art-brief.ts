@@ -165,7 +165,13 @@ batch are easiest to check.
 ## Thank you
 The references are the anchor: if a picture would sit happily next to them, it's right.
 `;
-fs.writeFileSync(OUT, md);
+const complete = !msRows.length && !jointRows.length && !recipes.length;
+fs.writeFileSync(
+  OUT,
+  complete
+    ? "# Gemini brief: the last missing art\n\nNothing is missing: every milestone and joint-scene CG and every forge piece has its picture\n(the final batches, missing-art-1 to 4, arrived in November 2026). Run `npx tsx scripts/missing-art-brief.ts`\nagain after adding new companions, scenes or forge recipes to list what they need.\n"
+    : md
+);
 console.log(
   `Wrote ${path.relative(ROOT, OUT)}: ${msRows.length} milestone CGs, ${jointRows.length} joint CGs, ${named.length} named pieces, ${lines.length} set pieces.`
 );

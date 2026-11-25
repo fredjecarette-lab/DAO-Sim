@@ -181,6 +181,7 @@ interface Rig {
   heroAct: HTMLDivElement | null;
   heroReact: HTMLDivElement | null;
   heroTint: HTMLDivElement | null;
+  heroReadyImg: HTMLImageElement | null;
   heroStrikeImg: HTMLImageElement | null;
   shield: HTMLDivElement | null;
   compSlot: HTMLDivElement | null;
@@ -225,7 +226,7 @@ interface Live {
 }
 
 const NO_RIG: Rig = {
-  world: null, fx: null, heroSlot: null, heroAct: null, heroReact: null, heroTint: null, heroStrikeImg: null, shield: null,
+  world: null, fx: null, heroSlot: null, heroAct: null, heroReact: null, heroTint: null, heroReadyImg: null, heroStrikeImg: null, shield: null,
   compSlot: null, compAct: null, foeSlot: null, foeAct: null, foeReact: null, foeWeaken: null, foeWhite: null, foeRed: null,
   strike: null, strikeCrit: null, allyStrike: null, missile: null, missileCrit: null, spark: null, mark: null, seal: null,
   barFill: null, barGhost: null, barNum: null,
@@ -348,7 +349,11 @@ function heroSwing(rig: Rig, live: Live, later: Later, finisher = false) {
     );
   }
   // The cut-out swaps to its striking pose around the hit.
-  play(rig.heroStrikeImg, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.36 }, { opacity: 1, offset: 0.7 }, { opacity: 0, offset: 0.76 }], { duration: total });
+  // One pose at a time: the ready stance gives way while the strike shows.
+  if (rig.heroStrikeImg) {
+    play(rig.heroStrikeImg, [{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.36 }, { opacity: 1, offset: 0.7 }, { opacity: 0, offset: 0.76 }], { duration: total });
+    play(rig.heroReadyImg, [{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.36 }, { opacity: 0, offset: 0.7 }, { opacity: 1, offset: 0.76 }], { duration: total });
+  }
 
   // Ranged styles: the sword or qi bolt flies across the gap to land at contact.
   if (style !== "blade") {
@@ -856,7 +861,7 @@ export const HuntStage: React.FC<HuntStageProps> = ({
       const fh = isHero ? 132 : 108;
       return (
         <div className="relative" style={{ height: fh, width: fh * 0.7 }}>
-          <img src={cut} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+          <img ref={isHero ? (el) => void (rig.heroReadyImg = el) : undefined} src={cut} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
           {isHero && heroFigure?.strike && <img ref={(el) => void (rig.heroStrikeImg = el)} src={heroFigure.strike} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
           {isHero && <div ref={(el) => void (rig.heroTint = el)} className="hs-tint hs-tint-red" style={mask(cut)} />}
         </div>

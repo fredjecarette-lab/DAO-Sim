@@ -41,6 +41,7 @@ import { VisualSpiritGarden } from "./VisualSpiritGarden";
 import { JobProgressCard, STATION_GLYPH } from "./JobProgressCard";
 import { JobStation, TimedJob, stationCapacity } from "../data/timedActions";
 import { CompendiumAndSamsaraPanel, ForgePanel, GatherPanel, ScrollsPanel } from "./CraftingAndGatheringView";
+import { CollectionTab } from "./journal/CollectionTab";
 import { DaoImg } from "./DaoImg";
 import { CompanionCard } from "./companions/CompanionCard";
 import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
@@ -73,6 +74,8 @@ export type SectSubView =
   | "forge"
   | "scrolls"
   | "compendium"
+  | "bestiary"
+  | "collection"
   | "library"
   | "training"
   | "gate"
@@ -88,6 +91,8 @@ const SCREEN_BUILDING: Record<Exclude<SectSubView, "city">, string> = {
   forge: "artifact_forge",
   scrolls: "talisman_pavilion",
   compendium: "scripture_tower",
+  bestiary: "scripture_tower",
+  collection: "scripture_tower",
   library: "scripture_tower",
   training: "martial_arena",
   gate: "grand_gate",
@@ -122,6 +127,8 @@ const SCREEN_TABS: Record<string, { id: string; label: string }[]> = {
   scripture_tower: [
     { id: "study", label: "Study" },
     { id: "codex", label: "Archive" },
+    { id: "bestiary", label: "Bestiary" },
+    { id: "collection", label: "Collection" },
     { id: "gallery", label: "Gallery" },
   ],
   martial_arena: [{ id: "train", label: "Train" }],
@@ -246,7 +253,7 @@ export const SectAndAlchemyView: React.FC<SectAndAlchemyViewProps> = (props) => 
         key={subView}
         {...props}
         buildingId={SCREEN_BUILDING[subView] ?? "spirit_vein"}
-        initialTab={subView === "compendium" ? "codex" : undefined}
+        initialTab={subView === "compendium" ? "codex" : subView === "bestiary" || subView === "collection" ? subView : undefined}
         onBack={() => setSubView("city")}
       />
     );
@@ -742,13 +749,18 @@ const BuildingScreen: React.FC<
             />
           );
         }
+        // The Collection (items you've found) is open before the Archive is restored, as it always was.
+        if (tab === "collection") return <CollectionTab game={game} />;
         return level === 0 ? (
           <BuildFirstNotice name="The Archive" onOpenUpgrades={openUpgrades} />
         ) : (
           <CompendiumAndSamsaraPanel
             key={tab}
             game={game}
-            initialCategory={tab === "gallery" ? "art_gallery" : undefined}
+            initialCategory={tab === "gallery" ? "art_gallery" : tab === "bestiary" ? "bestiary" : undefined}
+            categories={
+              tab === "gallery" ? ["art_gallery"] : tab === "bestiary" ? ["bestiary"] : ["companions", "world", "alchemy_relics", "chronicles"]
+            }
             onOpenSamsara={onOpenSamsara}
             onOpenCompanionChat={onOpenCompanionChat}
           />

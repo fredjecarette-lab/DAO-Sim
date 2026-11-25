@@ -30,7 +30,7 @@ import { pauseArtSeen } from "../game/artSeen";
 interface LoreArchiveViewProps {
   game: GameState;
   initialCategory?: LoreCategoryId;
-  /** Only offer these categories (the Journal splits Bestiary from the rest). */
+  /** Only offer these categories (the Archive Pavilion splits Archive, Bestiary and Gallery into tabs). */
   categories?: LoreCategoryId[];
   /** Hide the compendium-mastery header (the Journal shows it once). */
   hideHeader?: boolean;

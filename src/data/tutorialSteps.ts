@@ -520,7 +520,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“The Script has its chapters; so will your defiance. Read each one as it unfolds, and every thread you cut will be written down.”",
     body:
-      "The Main Story waits on this tile in your Abode: twelve chapters against the Sons of Destiny. Meet a scene’s objective and the tile glows; tap it to read on and choose your stance. Every scene you live gathers in the Chronicle, and the Dao Journal (scroll button, top bar) keeps the daily Mandates, the Bestiary and Lore.",
+      "The Main Story waits on this tile in your Abode: twelve chapters against the Sons of Destiny. Meet a scene’s objective and the tile glows; tap it to read on and choose your stance. Every scene you live gathers in the Chronicle, and the Dao Journal (scroll button, top bar) keeps the daily Mandates; the Bestiary and Lore are kept in the Archive Pavilion in your Sect.",
     nav: { tab: "cultivate", sub: "abode" },
     targets: [{ id: "story-tile" }],
     buttonLabel: "Continue",

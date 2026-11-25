@@ -927,11 +927,13 @@ export default function App() {
       tab = "journal";
     } else if (tab === "cultivate" && (sub === "skills" || sub === "techniques")) {
       tab = "character";
-    } else if (tab === "character" && (sub === "archive" || sub === "lore")) {
+    } else if (tab === "character" && sub === "unlocks") {
       tab = "journal";
-      sub = "lore";
-    } else if (tab === "character" && (sub === "bestiary" || sub === "unlocks")) {
-      tab = "journal";
+    }
+    // The Bestiary, the Collection and the Lore live in the Archive Pavilion in the Sect (not the Journal).
+    if ((tab === "journal" || tab === "character") && (sub === "bestiary" || sub === "collection" || sub === "lore" || sub === "archive")) {
+      tab = "sect";
+      sub = sub === "lore" || sub === "archive" ? "compendium" : sub;
     } else if (tab === "expeditions" && sub === "fame") {
       tab = "character";
       sub = "hero";

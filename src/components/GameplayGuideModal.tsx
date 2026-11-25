@@ -40,7 +40,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll IV",
     title: "Bind Spirit Gear & Follow the Main Story",
-    desc: "Equip forged weapons, armour and treasures in Character › Hero (everything you own is in the Bag). The main story waits on the story tile in your Abode: it glows when the next scene is ready. Daily Mandates, the Bestiary, Lore and the Chronicle of past scenes live in the Dao Journal, the scroll button in the top bar.",
+    desc: "Equip forged weapons, armour and treasures in Character › Hero (everything you own is in the Bag). The main story waits on the story tile in your Abode: it glows when the next scene is ready. Daily Mandates and the Chronicle of past scenes live in the Dao Journal, the scroll button in the top bar; the Bestiary, your Collection and the Lore are kept in the Archive Pavilion in your Sect.",
     sceneUrl: "/src/assets/images/alchemy_cauldron_hall_1794843100617.webp",
     icon: Castle,
     tone: "text-jade",

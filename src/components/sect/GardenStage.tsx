@@ -32,6 +32,8 @@ export interface GardenStageProps {
   terraceLevel: number;
   growTimeMult: number;
   heroPortrait?: string;
+  /** A painted cut-out of whoever tends the beds (the Garden Steward, or you); wins over the portrait. */
+  figure?: string;
   className?: string;
 }
 
@@ -76,7 +78,7 @@ const CAN = (
   </svg>
 );
 
-export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, className }) => {
+export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceLevel, growTimeMult, heroPortrait, figure, className }) => {
   const now = Date.now();
   const world = useRef<HTMLDivElement>(null);
   const fx = useRef<HTMLDivElement>(null);
@@ -193,7 +195,7 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
     </div>
   );
   // Your place on the path: just behind the bed you tend.
-  const heroX = `calc(${((FRONT.indexOf(at) + 0.5) / FRONT.length) * 100}% - 46px)`;
+  const heroX = `calc(${((FRONT.indexOf(at) + 0.5) / FRONT.length) * 100}% - ${figure ? 42 : 46}px)`;
 
   return (
     <div className={cx("hs-stage gs-stage relative h-[150px] overflow-hidden rounded-md border border-ink/15", className)} aria-hidden="true">
@@ -212,6 +214,11 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
         <div className="gd-walker absolute z-[2]" style={{ left: heroX, bottom: 20 }}>
           <div className="hs-shadow" style={{ width: 54 }} />
           <div ref={heroRef} className={cx("hs-idle", "gd-walk")}>
+            {figure ? (
+              <div className="relative" style={{ width: 84, height: 105 }}>
+                <img src={figure} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+              </div>
+            ) : (
             <div className="hs-vignette relative" style={{ width: 62, height: 88 }}>
               {heroPortrait ? (
                 <img src={heroPortrait} alt="" decoding="async" className="h-full w-full object-cover" />
@@ -221,8 +228,9 @@ export const GardenStage: React.FC<GardenStageProps> = ({ plots, herbs, terraceL
                 </div>
               )}
             </div>
+            )}
           </div>
-          <div className="absolute" style={{ right: -14, bottom: 26, width: 30, height: 22 }}>
+          <div className="absolute" style={{ right: figure ? -2 : -14, bottom: figure ? 34 : 26, width: 30, height: 22 }}>
             <div ref={canRef} style={{ width: "100%", height: "100%", transformOrigin: "30% 80%" }}>
               {CAN}
             </div>

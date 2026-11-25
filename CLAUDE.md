@@ -20,8 +20,8 @@ The owner plays the APK on their phone; Gemini paints the art and writes some co
   Check for branches with unmerged commits (`git branch -r --no-merged origin/main`) and merge the ones the
   owner wants, by pull request.
 - After a merge, confirm the release: its `target_commitish` must be the merge commit, and its APK size
-  should be in line with the last one (about 130 MB with full-quality art; a much smaller APK means the
-  art is missing).
+  should be in line with the last one (about 400 MB since the final Gemini batches, app-1.0.206; a much
+  smaller APK means the art is missing).
 - Saves must keep loading: `normalizeState` spreads old saves, so new fields stay optional.
 
 ## Art

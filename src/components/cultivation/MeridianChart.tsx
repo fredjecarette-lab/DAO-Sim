@@ -261,7 +261,7 @@ interface NodeProps {
   state: AcupointVisualState;
   color: string;
   glowId: string;
-  /** Static ring instead of the pulse (legend). */
+  /** Static ring instead of the pulse, and no halo (legend). */
   still?: boolean;
 }
 
@@ -269,7 +269,8 @@ const AcupointNode: React.FC<NodeProps> = ({ x, y, state, color, glowId, still }
   if (state === "open")
     return (
       <g>
-        <circle cx={x} cy={y} r={10} fill={`url(#${glowId})`} />
+        {/* The halo only on the chart: in the small legend box it fills the box as a grey square. */}
+        {!still && <circle cx={x} cy={y} r={10} fill={`url(#${glowId})`} />}
         <circle cx={x} cy={y} r={4.3} fill={color} stroke={INK} strokeOpacity={0.55} strokeWidth={0.7} />
         <circle cx={x - 1.2} cy={y - 1.2} r={1.2} fill="#fff" opacity={0.65} />
       </g>

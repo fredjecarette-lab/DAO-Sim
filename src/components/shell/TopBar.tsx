@@ -8,13 +8,16 @@ import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
 import { InkIcon, ItemIcon, cx } from "../ui";
 
-/** The idle gathering action that is running, shown as a small button in the top bar. */
+/** The idle action that is running (gathering or hunting), shown as a small button in the top bar. */
 export interface ActiveGatherInfo {
+  /** What it yields (gathering: the resource; hunting: the creature's id). */
   itemKey: string;
-  /** "Woodcutting · Cloudpeak Bamboo" */
+  /** "Woodcutting · Cloudpeak Bamboo", "Hunting · Ironclaw Mist Fox" */
   label: string;
-  /** How many of the item the player owns (a rise shows a "+N" pop). */
+  /** A count that rises with each yield (items owned, or kills): a rise shows a "+N" pop. */
   owned: number;
+  /** The picture, when it isn't the resource's icon (hunting: the creature's painting). */
+  picture?: React.ReactNode;
   onOpen: () => void;
 }
 
@@ -42,12 +45,12 @@ const GatherChip: React.FC<{ info: ActiveGatherInfo }> = ({ info }) => {
         closeWindows();
         info.onOpen();
       }}
-      aria-label={`${info.label}: open the skill`}
+      aria-label={`${info.label}: open it`}
       title={info.label}
       className="pressable relative grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border border-gold-2/45 hover:bg-white/5"
     >
       <span className="gather-chip-ring absolute inset-[3px] rounded-[8px]" aria-hidden="true" />
-      <ItemIcon kind="resource" itemKey={info.itemKey} size={30} className="rounded-md" />
+      {info.picture ?? <ItemIcon kind="resource" itemKey={info.itemKey} size={30} className="rounded-md" />}
       {pop && (
         <span
           key={pop.id}

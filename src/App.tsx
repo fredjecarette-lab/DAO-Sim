@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { findDuelTarget } from "./game/martialEngine";
+import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
+import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
 import { BUILDINGS, CROPS, ENCOUNTERS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
@@ -3631,15 +3632,31 @@ export default function App() {
   })();
   const onOwnGatherPage =
     currentTab === "character" && characterSubView === "life" && lifeSkillOpen === activeGatherNode?.skill;
+  // The running hunt, too: it carries on in the background, so it shows in the top bar like gathering
+  // (playtest: "I was hunting in the background and I had no idea"). Hidden on the Hunt tab itself.
+  const huntTask = game.activeTask?.kind === "hunt" ? game.activeTask : null;
+  const huntMonster = huntTask ? findMonster(huntTask.monsterId)?.monster ?? null : null;
+  const onHuntPage = currentTab === "expeditions" && expSubView === "groves";
+  const activeHuntInfo: ActiveGatherInfo | null =
+    huntTask && huntMonster && !onHuntPage
+      ? {
+          itemKey: huntMonster.id,
+          label: `Hunting · ${huntMonster.name}`,
+          owned: getMartial(game).kills[huntMonster.id] ?? 0,
+          picture: <CreatureArt monster={huntMonster} size={32} tone="vermilion" />,
+          onOpen: () => handleActionJump("expeditions", "groves"),
+        }
+      : null;
   const activeGatherInfo: ActiveGatherInfo | null =
-    activeGatherNode && !onOwnGatherPage
+    activeHuntInfo ??
+    (activeGatherNode && !onOwnGatherPage
       ? {
           itemKey: activeGatherNode.primaryDrop.key,
           label: `${SKILL_DEFS[activeGatherNode.skill]?.name ?? "Gathering"} · ${RESOURCES[activeGatherNode.primaryDrop.key]?.name ?? activeGatherNode.name}`,
           owned: game.resources?.[activeGatherNode.primaryDrop.key] ?? 0,
           onOpen: () => handleActionJump("character", `life:${activeGatherNode.skill}`),
         }
-      : null;
+      : null);
 
   return (
     <GameNavContext.Provider value={{ jump: handleActionJump }}>

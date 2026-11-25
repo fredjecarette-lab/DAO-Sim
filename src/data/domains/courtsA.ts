@@ -392,7 +392,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       {
         id: "chilian_grow_realm",
         realmIndex: 6,
-        text: "“Boy. Come—” *She stops with the finger half crooked and looks you over the way she looks over a rim sect's tribute, hunting for flaws.* “...Hm. That isn't a boy's qi rolling across my water. Who gave you leave to grow up while I wasn't looking?” *She crooks the finger anyway.*",
+        text: "“Boy. Come…” *She stops with the finger half crooked and looks you over the way she looks over a rim sect's tribute, hunting for flaws.* “...Hm. That isn't a boy's qi rolling across my water. Who gave you leave to grow up while I wasn't looking?” *She crooks the finger anyway.*",
       },
       {
         id: "chilian_grow_renown",
@@ -1445,7 +1445,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
     greetings: {
       aligned: [
         "*The court falls silent as you enter; it was silent already, so it falls quieter. Queen Leng Shuang regards you from her ice throne.* “Sovereign. You may approach.” *A long pause.* “...You were going to approach regardless. We are learning that about you.”",
-        "“Kneel—” *She stops herself mid-word, as she always does with you, and the court pretends not to notice.* “...Sit. There is a chair. We had one brought. That is all.”",
+        "“Kneel…” *She stops herself mid-word, as she always does with you, and the court pretends not to notice.* “...Sit. There is a chair. We had one brought. That is all.”",
         "*She does not look up from the border reports.* “You came through the north pass. In a snowstorm. Without an escort.” *Silence.* “We disapprove. Sit down.”",
       ],
       sworn: [
@@ -1461,7 +1461,7 @@ export const DOMAIN_COURTS_A: DomainCourtDef[] = [
       wed: [
         "*The hearth in the warm room is roaring. She stands before it in a white silk under-robe and nothing else, silver hair loose to her waist, crown on the mantel.* “Husband.” *Then, softer than snow:* “Warm me. All of me. That is all.”",
         "*She takes your face in both bare hands the moment the door closes and kisses you, hard and hungry, the way she fights.* “Ten years no one touched me,” *she breathes against your mouth.* “I am making up for it. Do not argue with your Queen.”",
-        "“Kneel—” *She stops, as always. Then a slow, very un-queenly smile.* “No. Tonight, I will.” *She sinks onto the furs before the hearth and draws you down after her by your sash.*",
+        "“Kneel…” *She stops, as always. Then a slow, very un-queenly smile.* “No. Tonight, I will.” *She sinks onto the furs before the hearth and draws you down after her by your sash.*",
       ],
     },
     growthGreetings: [

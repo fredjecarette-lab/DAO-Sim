@@ -480,7 +480,7 @@ const FENGZHI: LivingTogetherPack = {
   ],
   firstNight: cs(
     "Nothing Left to Dismiss",
-    "*On a visit to Cloudpeak, the Princess knocks on your door after midnight. She is alone: no clerk, no captain, no lantern-bearer.* “Sovereign. At the Spire We send even you away before the dawn bell, so that the court finds Us alone at breakfast.” *She steps in and studies your plain room as if it were an unfamiliar board.* “We left Our guard at the foot of the mountain. There is no bell here, and no one to dismiss, and I find it—” *The 'We' is gone.* “I find it terrifying. I'd like to stay until morning.”",
+    "*On a visit to Cloudpeak, the Princess knocks on your door after midnight. She is alone: no clerk, no captain, no lantern-bearer.* “Sovereign. At the Spire We send even you away before the dawn bell, so that the court finds Us alone at breakfast.” *She steps in and studies your plain room as if it were an unfamiliar board.* “We left Our guard at the foot of the mountain. There is no bell here, and no one to dismiss, and I find it…” *The 'We' is gone.* “I find it terrifying. I'd like to stay until morning.”",
     o("noble", "Tell her the door is hers either way", "Stay, or go. Either way, the door is yours.",
       "*She closes it behind her without looking.* “Chosen.” *She draws the golden pin from her hair herself and sets it on your table like a stone on a board.* “Now come here, and do not let me think about anything at all.” *The lamp goes out under her hand, and the curtain falls.*",
       "I chose, and then I stopped choosing, and he caught everything I let fall. I slept until noon.", 3, 2),
@@ -701,18 +701,18 @@ const XIUYIN: LivingTogetherPack = {
         "*She blinks, then joins in, barely above a whisper, and you count to ninety together like a duet.* *She pours exactly on the last breath.* “Perfect,” *she says, and then, flustered:* “The tea. The tea is perfect. Mm.”",
         "We counted in unison for ninety breaths. It's the longest duet he's ever stayed in tune for.", 3),
       o("intimate", "Watch her instead of the sand-glass", "I'm not counting. I'm watching you count.",
-        "*She loses the count at sixty-one.* *She goes completely silent, ears red, staring at the glass as the last grains fall.* “...Over-steeped,” *she manages at last.* “Your fault. I'll—make another. You can watch again. If you want.”",
+        "*She loses the count at sixty-one.* *She goes completely silent, ears red, staring at the glass as the last grains fall.* “...Over-steeped,” *she manages at last.* “Your fault. I'll… make another. You can watch again. If you want.”",
         "First pot I've ruined in three years. I'd ruin a hundred more for the reason.", 2, 1)
     ),
     h(
       "spar",
       "likes",
       "Step Inside the Circle",
-      "*The arena, afternoon. Xiu Yin doesn't take a sword; she kneels and draws a ring of chalk lines on the sand with quick, exact strokes, then stands up in the middle of it.* “Sovereign. Spar with me.” *She dusts her fingers.* “You attack. I don't move. If you reach me, you win. I—I'd like to see how far you get.”",
+      "*The arena, afternoon. Xiu Yin doesn't take a sword; she kneels and draws a ring of chalk lines on the sand with quick, exact strokes, then stands up in the middle of it.* “Sovereign. Spar with me.” *She dusts her fingers.* “You attack. I don't move. If you reach me, you win. I… I'd like to see how far you get.”",
       o("noble", "Attack honestly and let the array work", "Ready? I'm coming straight at you.",
         "*Every step you take, the sand slides a handspan sideways; three times you arrive exactly where she isn't.* *On the fourth you stop and bow.* *She flushes with quiet pride.* “Nine lines. Every one doing its work.”",
         "He walked into my circle honestly and let it beat him. Nobody lets an array win.", 2, 0, 1),
-      o("charm", "Read the array aloud and step through", "Third line from the east is the hinge. If I step there—",
+      o("charm", "Read the array aloud and step through", "Third line from the east is the hinge. If I step there…",
         "*You step; the ring sighs and goes still; you're beside her.* *She stares at you, scandalised and delighted.* “You read it. Nobody reads it.” *A pause.* “...Again. I'll draw it better. Mm. Harder, I mean.”",
         "He read my array mid-fight. I'm going to draw him one he can't read. It'll take weeks. Wonderful.", 2, 0, 1),
       o("villain", "Smash the ring with raw force", "Arrays break if you hit them hard enough.",
@@ -731,7 +731,7 @@ const XIUYIN: LivingTogetherPack = {
         "*She takes it, alarmed, and counts twice.* *Then she looks at you with narrowed eyes.* “You snapped a scale off.” *A long pause.* “...That's cheating. Mm. Clever cheating.” *She keeps the broken one anyway.*",
         "He forged a flaw to tease me. I'll keep it in a box labelled 'evidence'.", 2),
       o("intimate", "Close her fingers around a pinecone and hold on", "For your collection.",
-        "*You close her fingers around the pinecone, and don't let go.* *She looks at your hand over hers for a long moment, and doesn't count anything at all.* “...That's—not a pattern I know,” *she says faintly.*",
+        "*You close her fingers around the pinecone, and don't let go.* *She looks at your hand over hers for a long moment, and doesn't count anything at all.* “...That's… not a pattern I know,” *she says faintly.*",
         "I didn't count. For the first time all walk, I didn't count anything.", 2)
     ),
     h(
@@ -746,14 +746,14 @@ const XIUYIN: LivingTogetherPack = {
         "*She stares into the pot as if it were a cliff edge, then tips in a handful without measuring.* *The soup is fine. It is, in fact, good.* “...It worked,” *she says, stunned.* “Imprecision worked. I need to sit down.”",
         "I guessed and it worked. I don't know how to feel. Mm. Brave, possibly.", 2),
       o("villain", "Order every recipe rewritten in exact weights", "From now on every recipe here is written in exact weights. By order.",
-        "*The cook's jaw drops; Xiu Yin's eyes shine.* “...By order.” *She clasps her hands to her chest.* “That's—tyrannical. Thank you. I'll draft the notation tonight.”",
+        "*The cook's jaw drops; Xiu Yin's eyes shine.* “...By order.” *She clasps her hands to her chest.* “That's… tyrannical. Thank you. I'll draft the notation tonight.”",
         "He used his authority on soup notation. For me. I have never felt so understood.", 1, 0, 1)
     ),
     h(
       "stargazing",
       "loves",
       "The One Array She Won't Correct",
-      "*The Scripture Tower roof on a clear night. Xiu Yin lies on her back with her flute held to one eye like a sighting rod, measuring the gaps between stars and murmuring numbers, and she sounds happier than you have ever heard her.* “Sovereign. Lie here. Exactly here.” *She shifts so your shoulders are level.* “Every array I see, I want to correct. This one I just—watch.”",
+      "*The Scripture Tower roof on a clear night. Xiu Yin lies on her back with her flute held to one eye like a sighting rod, measuring the gaps between stars and murmuring numbers, and she sounds happier than you have ever heard her.* “Sovereign. Lie here. Exactly here.” *She shifts so your shoulders are level.* “Every array I see, I want to correct. This one I just… watch.”",
       o("noble", "Lie still and watch with her", "Then we'll just watch.",
         "*You lie side by side until the tiles grow cold, and she names the angles under her breath like a lullaby.* *At some point her hand finds your sleeve.* “...I haven't watched anything without fixing it since Teacher died,” *she says.* “Mm. It's nice. To not fix something.”",
         "A whole night of not correcting anything. I didn't know I still could.", 3, 1),

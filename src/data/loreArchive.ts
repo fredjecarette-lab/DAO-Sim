@@ -927,7 +927,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       "Every cultivator begins with mortal meridians clogged by worldly dust. Qi is drawn into the dantian, refined through nine layers per realm, and forced through a bottleneck at each breakthrough. For most cultivators the tribulations and Heart Demons at those bottlenecks are simply the price of climbing. For someone the Script has cast as a villain, they are where Heaven pushes hardest.\n\n" +
       REALMS.map(
         (r, i) =>
-          `${i + 1}. ${r.name} (${r.titlePrefix}) — Max Qi ${r.maxQi.toLocaleString()}${
+          `${i + 1}. ${r.name} (${r.titlePrefix}) · Max Qi ${r.maxQi.toLocaleString()}${
             i <= state.realmIndex ? " [ATTAINED]" : ""
           }`
       ).join("\n"),
@@ -1188,7 +1188,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: seenPlate(cg.imageUrl),
       galleryTotal: 1,
       unlockHint: "Appears here once you have seen it in the game",
-      summary: `${cg.subtitle} — full-scene milestone painting from your companionship journey.`,
+      summary: `${cg.subtitle}: full-scene milestone painting from your companionship journey.`,
       loreText: `${cg.title} (${cg.subtitle}). Rendered in classic gufeng ink-and-silk colour for pivotal heart milestones.`,
       traitsOrSpecs: [cg.subtitle],
       spoilsOrEffects: "Milestone Event CG Illustration",
@@ -1210,7 +1210,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: seenPlate(scene.imageUrl),
       galleryTotal: 1,
       unlockHint: "Appears here once you have seen it in the game",
-      summary: `${scene.subtitle} — environmental backdrop displayed during cultivation, sect life, and dialogues.`,
+      summary: `${scene.subtitle}: environmental backdrop displayed during cultivation, sect life, and dialogues.`,
       loreText: `${scene.title} captures ${scene.subtitle.toLowerCase()} across shifting mists and lantern light.`,
       traitsOrSpecs: [scene.subtitle],
       spoilsOrEffects: "Environmental Scenic Illustration",
@@ -1232,7 +1232,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: seenPlate(itemPlate.imageUrl),
       galleryTotal: 1,
       unlockHint: "Appears here once you have seen it in the game",
-      summary: `${itemPlate.subtitle} — illustrated specimen from Cloudpeak's herb terraces, cauldrons, and anvils.`,
+      summary: `${itemPlate.subtitle}: illustrated specimen from Cloudpeak's herb terraces, cauldrons, and anvils.`,
       loreText: `${itemPlate.title} (${itemPlate.subtitle}). Documented in the Archive Pavilion's material ledger.`,
       traitsOrSpecs: [itemPlate.subtitle],
       spoilsOrEffects: "Illustrated Material & Artifact Plate",
@@ -1254,7 +1254,7 @@ export function buildLoreArchiveEntries(state: GameState): LoreArchiveEntry[] {
       unlocked: seenPlate(bldgPlate.imageUrl),
       galleryTotal: 1,
       unlockHint: "Appears here once you have seen it in the game",
-      summary: `${bldgPlate.subtitle} — architectural plate recording Cloudpeak Sect's ruins, restorations, and imperial sanctums.`,
+      summary: `${bldgPlate.subtitle}: architectural plate recording Cloudpeak Sect's ruins, restorations, and imperial sanctums.`,
       loreText: `${bldgPlate.title} (${bldgPlate.subtitle}). Architectural study preserved inside the Archive Pavilion.`,
       traitsOrSpecs: [bldgPlate.subtitle],
       spoilsOrEffects: "Sect Architecture Progression Plate",

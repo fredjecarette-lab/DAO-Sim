@@ -151,7 +151,7 @@ export const CharacterCreatorModal: React.FC<CharacterCreatorModalProps> = ({
         >
           <DaoImg
             src={livePortraitUrl}
-            alt={`${equippedCostume.name} — ${activePoseMeta.name}`}
+            alt={`${equippedCostume.name} · ${activePoseMeta.name}`}
             className="h-full w-full object-cover object-top"
           />
         </div>

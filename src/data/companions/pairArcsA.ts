@@ -372,7 +372,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Still Braiding Her Hair",
         hook: "Yun Xi has come to Cloudpeak for the new moon and is braiding Lin Yue's hair, as she has since Lin Yue was nine. Lin Yue has been trying to say something for an hour.",
         scene:
-          "*Yun Xi's fingers move through the girl's hair with a century's patience, plaiting in a sprig of Azure Mist lotus.* “Hold still, Little Yue. You have always fidgeted at the third twist.” *Lin Yue holds still, then blurts:* “I want to guard the valley. For a season. In your place... so you can rest. You've never rested, not once in a hundred years, and I—” *The temperature in the room drops until the tea skins over.* “No,” Yun Xi says gently, and finishes the braid. *Lin Yue turns around, cheeks red, and looks to you, and for once she doesn't apologise.*",
+          "*Yun Xi's fingers move through the girl's hair with a century's patience, plaiting in a sprig of Azure Mist lotus.* “Hold still, Little Yue. You have always fidgeted at the third twist.” *Lin Yue holds still, then blurts:* “I want to guard the valley. For a season. In your place... so you can rest. You've never rested, not once in a hundred years, and I…” *The temperature in the room drops until the tea skins over.* “No,” Yun Xi says gently, and finishes the braid. *Lin Yue turns around, cheeks red, and looks to you, and for once she doesn't apologise.*",
         choices: [
           {
             label: "“She is not nine any more, Fairy.”",
@@ -723,7 +723,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Stay out of it. Watch.",
             outcome:
-              "Qingcheng inclines her head a precise degree: approval. Su Tang squares her shoulders, says “Right, then, they say the harbour's busy this time of year—”, and is off, talking, which means she is thinking.",
+              "Qingcheng inclines her head a precise degree: approval. Su Tang squares her shoulders, says “Right, then, they say the harbour's busy this time of year…”, and is off, talking, which means she is thinking.",
             aAff: 3,
             bTrust: 2,
           },
@@ -913,7 +913,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "The Anonymous Patron",
         hook: "Four years ago Ming Yue and Liu Qing bought their way off Madam Rong's boat together, or so Ming Yue has always believed. The sums never added up. Tonight, in front of you, she finally asks where the rest of the money came from.",
         scene:
-          "*Lamplight, plum wine, and Ming Yue's pipa between them on the table like a third guest.* “Who really paid my contract, Qing-jie?” *Liu Qing pours, unhurried.* “Our savings. Shall we say two very thrifty girls with—” *A string snaps by itself, a sound like a slap.* *Silence; Liu Qing looks at the curling string, and something in her face that has been held up for four years quietly comes down.* “Me. With five years of blackmail money. I never told you because then you'd have owed me, and I didn't want you to stay because you owed me.” *Ming Yue doesn't move. The broken string trembles.*",
+          "*Lamplight, plum wine, and Ming Yue's pipa between them on the table like a third guest.* “Who really paid my contract, Qing-jie?” *Liu Qing pours, unhurried.* “Our savings. Shall we say two very thrifty girls with…” *A string snaps by itself, a sound like a slap.* *Silence; Liu Qing looks at the curling string, and something in her face that has been held up for four years quietly comes down.* “Me. With five years of blackmail money. I never told you because then you'd have owed me, and I didn't want you to stay because you owed me.” *Ming Yue doesn't move. The broken string trembles.*",
         restHours: 36,
         req: { minAffection: 60 },
         choices: [
@@ -1126,7 +1126,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Who Pays the Bill",
         hook: "The two queens of the Metropolis have agreed to dine together, in public, for the first time. The whole city is watching to see who pays.",
         scene:
-          "*The private room above the Moon-Pearl Hall is gilded, quiet and extremely tense.* *Feng Zhi orders the wine; Linyu orders the food; both order dessert and pretend not to have.* *When the bill comes, two hands reach for it at once and stop an inch apart.* “We are the city,” Feng Zhi says, in her plain voice, the one without the royal ‘We’. “I own the gold, you own the walls,” Linyu says, “and he—” *she nods at you* “—owns both of us, apparently. So. Who's paying?” *They both look at you.*",
+          "*The private room above the Moon-Pearl Hall is gilded, quiet and extremely tense.* *Feng Zhi orders the wine; Linyu orders the food; both order dessert and pretend not to have.* *When the bill comes, two hands reach for it at once and stop an inch apart.* “We are the city,” Feng Zhi says, in her plain voice, the one without the royal ‘We’. “I own the gold, you own the walls,” Linyu says, “and he…” *she nods at you* “…owns both of us, apparently. So. Who's paying?” *They both look at you.*",
         restHours: 20,
         choices: [
           {
@@ -1382,7 +1382,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Tell Xiu Yin she's being counted.",
             outcome:
-              "Xiu Yin goes completely silent, then very red. “...She's counting wrong. I say her name every night. To the array. It doesn't— mm. It doesn't count, if she can't hear.”",
+              "Xiu Yin goes completely silent, then very red. “...She's counting wrong. I say her name every night. To the array. It doesn't… mm. It doesn't count, if she can't hear.”",
             aAff: 2,
             aTrust: 3,
           },
@@ -1392,7 +1392,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Spore Season",
         hook: "Once a century a lingzhi spirit flowers. Yao Ling has begun to glow at night and shed golden spores that make everyone nearby blurt the truth. Xiu Yin needs spirit bamboo to ring the herb terrace with a containment array before the whole sect starts confessing.",
         scene:
-          "*The Mystic Herb Terrace shimmers like a lantern festival, and Yao Ling sits in the middle of it giggling helplessly, golden dust lifting from her hair with every breath.* *Su Tang walked past an hour ago and confessed to three thefts and a crush; Gu Wen has locked himself in the clinic.* *Xiu Yin plants bamboo stakes in a perfect ring, a cloth tied over her nose and mouth, measuring each angle twice.* “Don't—come closer,” *she manages, as Yao Ling drifts toward her.* *Yao Ling comes closer anyway, breathes gold onto her and laughs.* *The cloth slips, and Xiu Yin opens her mouth, and you can see her fighting it with every line of formation she has ever learned.*",
+          "*The Mystic Herb Terrace shimmers like a lantern festival, and Yao Ling sits in the middle of it giggling helplessly, golden dust lifting from her hair with every breath.* *Su Tang walked past an hour ago and confessed to three thefts and a crush; Gu Wen has locked himself in the clinic.* *Xiu Yin plants bamboo stakes in a perfect ring, a cloth tied over her nose and mouth, measuring each angle twice.* “Don't… come closer,” *she manages, as Yao Ling drifts toward her.* *Yao Ling comes closer anyway, breathes gold onto her and laughs.* *The cloth slips, and Xiu Yin opens her mouth, and you can see her fighting it with every line of formation she has ever learned.*",
         restHours: 20,
         req: { resources: { spirit_bamboo: 10 } },
         choices: [
@@ -1434,7 +1434,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "A Line With No Ink",
         hook: "The flowering is over. Xiu Yin has come to you at midnight with her teacher's notebook and a request: she wants to write one sentence into the old grammar hidden in Cloudpeak's arrays, and she wants to know if she is allowed.",
         scene:
-          "*Lamplight on Song Heng's notebook; Xiu Yin's finger traces a line of formation script, the strange grammar her teacher found in the world's oldest arrays.* “The Script writes in this,” *she whispers.* “Every red thread is a sentence. Hers said—‘offers her heart to the cauldron’. It's crossed out now. But the line is still there, empty.” *Yao Ling stands in the doorway in her night-robe, a blanket around her shoulders, very quiet for once.* “I can write in it. One line, with no ink, like yours.” *Xiu Yin doesn't look at Yao Ling.* “But it would be... mm. A vow. In Heaven's own grammar. I couldn't take it back.”",
+          "*Lamplight on Song Heng's notebook; Xiu Yin's finger traces a line of formation script, the strange grammar her teacher found in the world's oldest arrays.* “The Script writes in this,” *she whispers.* “Every red thread is a sentence. Hers said: ‘offers her heart to the cauldron’. It's crossed out now. But the line is still there, empty.” *Yao Ling stands in the doorway in her night-robe, a blanket around her shoulders, very quiet for once.* “I can write in it. One line, with no ink, like yours.” *Xiu Yin doesn't look at Yao Ling.* “But it would be... mm. A vow. In Heaven's own grammar. I couldn't take it back.”",
         restHours: 36,
         req: { minAffection: 60 },
         choices: [
@@ -1525,7 +1525,7 @@ export const PAIR_ARCS_A: PairArc[] = [
         title: "Gu Wen's Worst Handwriting",
         hook: "A letter from Bamboo Sanctuary: Mu Qingyang, Gu Wen's old student, is burning from the inside. His heaven-sent cauldron has been refining Shen Lian's dual-qi formulas through one body instead of two.",
         scene:
-          "*Gu Wen holds the letter out to Shen Lian across the Alchemy Hall, and his hand, which can thread a needle through a meridian, is shaking.* “Hm. Fever for nineteen days. Qi reversing at the Heart Gate. Burns along both arms, like—” “Like a furnace with only one breath in it.” *Shen Lian doesn't take the letter.* “I know what my formulas do when a greedy child brews them alone. I wrote the warning in the margin, Gu Wen. They burned the margin with the rest.” *She turns to you, eyes bright and hard.* “He's asking me to save the boy who holds my master's cauldron. Tell me why I should, little Sovereign.”",
+          "*Gu Wen holds the letter out to Shen Lian across the Alchemy Hall, and his hand, which can thread a needle through a meridian, is shaking.* “Hm. Fever for nineteen days. Qi reversing at the Heart Gate. Burns along both arms, like…” “Like a furnace with only one breath in it.” *Shen Lian doesn't take the letter.* “I know what my formulas do when a greedy child brews them alone. I wrote the warning in the margin, Gu Wen. They burned the margin with the rest.” *She turns to you, eyes bright and hard.* “He's asking me to save the boy who holds my master's cauldron. Tell me why I should, little Sovereign.”",
         choices: [
           {
             label: "“Because a dying boy is a patient first.”",
@@ -1807,7 +1807,7 @@ export const PAIR_ARCS_A: PairArc[] = [
           {
             label: "Write ‘Draw’, and ‘sisters-in-arms’ beneath it.",
             outcome:
-              "Qin Shuang reads it twice, then snaps the notebook shut. “That doesn't— fine. That counts.” Ruoxi turns her face to the wall, but you see her mouth move: counting something that isn't duels.",
+              "Qin Shuang reads it twice, then snaps the notebook shut. “That doesn't… fine. That counts.” Ruoxi turns her face to the wall, but you see her mouth move: counting something that isn't duels.",
             aAff: 3,
             aTrust: 2,
             bAff: 3,

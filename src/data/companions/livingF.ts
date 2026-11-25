@@ -194,7 +194,7 @@ export const LIVING: LivingTogetherPack[] = [
         "Two days. I counted the hours and told my ministers I was counting petitions."
       ),
       guardianWon: r(
-        "*Frostveil's envoy delivers a formal letter of congratulation, forty lines of flawless protocol, with a second slip folded inside it in the Queen's hand.* “The forty lines are for your elders. This is for you: well struck. Kneel— no. Stand. Stand exactly as you are.”",
+        "*Frostveil's envoy delivers a formal letter of congratulation, forty lines of flawless protocol, with a second slip folded inside it in the Queen's hand.* “The forty lines are for your elders. This is for you: well struck. Kneel… no. Stand. Stand exactly as you are.”",
         "I nearly wrote 'kneel'. I want him standing, so I can picture looking up."
       ),
     },
@@ -232,7 +232,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*You don't hold back. It lasts nineteen exchanges and ends with a thin red line across her sleeve and her flat on her back in the sand, laughing until she coughs.* “There. THERE. That's what I wanted.” *She sticks up a hand to be hauled to her feet.* “Again.”",
           "He fought me like I was worth it. Nineteen exchanges. I'll remember every one.", { affection: 3, trust: 1 }),
         o("charm", "Call out her next move before she makes it", "You'll go high on the third. Then you'll be annoyed.",
-          "*She goes high on the third. She is annoyed.* “Tomb take you!” *She's laughing too hard to attack properly.* “Don't tell me! Don't— you're doing it on purpose, aren't you?”",
+          "*She goes high on the third. She is annoyed.* “Tomb take you!” *She's laughing too hard to attack properly.* “Don't tell me! Don't… you're doing it on purpose, aren't you?”",
           "He reads me like a scroll and narrates it out loud. I hate it. I'm grinning so wide my lip's bleeding again.", { affection: 3, awe: 1 }),
         o("villain", "Kick sand at her eyes and come in low", "Kick sand at her eyes and come in low while she blinks.",
           "*She blinks the grit away, catches your blade a hair from her ribs, and howls with delight.* “Dirty! Finally! Nobody fights me dirty, they're all too scared!” *She spits sand.* “Do it again. I'll be ready this time.”",

@@ -229,7 +229,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "By a meltwater hole glowing blue beneath the ice, {squad} spotted a neat stack of freshly caught sturgeon laid beside an old Frostveil compass—and a sleek otter unapologetically chewing the tenth fish.",
+        text: "By a meltwater hole glowing blue beneath the ice, {squad} spotted a neat stack of freshly caught sturgeon laid beside an old Frostveil compass, and a sleek otter unapologetically chewing the tenth fish.",
       },
     ],
   },
@@ -265,7 +265,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "Beside the largest cracked anvil, {squad} found a neat line of practice notches cut into solid basalt—and a metallic green mantis shadow-boxing furiously against its own reflection.",
+        text: "Beside the largest cracked anvil, {squad} found a neat line of practice notches cut into solid basalt, and a metallic green mantis shadow-boxing furiously against its own reflection.",
       },
     ],
   },
@@ -338,7 +338,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "In an alcove smelling faintly of plum smoke, {squad} found a four-century-old lacquer censer still faintly warm—and a small fox curled neatly beside the ash tray, sniffing every passing sleeve.",
+        text: "In an alcove smelling faintly of plum smoke, {squad} found a four-century-old lacquer censer still faintly warm, and a small fox curled neatly beside the ash tray, sniffing every passing sleeve.",
       },
     ],
   },
@@ -412,7 +412,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "In a quiet moonlit courtyard untouched by wind, {squad} found an overgrown herb terrace neatly weeded in tiny rows—with a snow-white rabbit sternly pounding dew-leaves in a stone mortar.",
+        text: "In a quiet moonlit courtyard untouched by wind, {squad} found an overgrown herb terrace neatly weeded in tiny rows, with a snow-white rabbit sternly pounding dew-leaves in a stone mortar.",
       },
     ],
   },
@@ -486,7 +486,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "Inside the immortal kitchen vault, {squad} found three untouched jars of celestial honey—and a round pink piglet fast asleep in an overturned steamer basket, entirely unbothered by three millennia of history.",
+        text: "Inside the immortal kitchen vault, {squad} found three untouched jars of celestial honey, and a round pink piglet fast asleep in an overturned steamer basket, entirely unbothered by three millennia of history.",
       },
     ],
   },
@@ -522,7 +522,7 @@ export const EXPEDITIONS: ExpeditionDraft[] = [
       },
       {
         kind: "strangeFind",
-        text: "Tucked beneath a half-drawn pavilion roof that had never been finished, {squad} found a flawless blank blossom pressed between two uncut pages—neither signed nor dated, waiting for a mortal hand.",
+        text: "Tucked beneath a half-drawn pavilion roof that had never been finished, {squad} found a flawless blank blossom pressed between two uncut pages, neither signed nor dated, waiting for a mortal hand.",
       },
     ],
   },

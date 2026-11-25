@@ -686,7 +686,7 @@ const CHILIAN: LivingTogetherPack = {
         "*She searches your face for the gloat and doesn't find one, and something in her finally unclenches.* *She draws you toward the great bed by both hands, walking backward, the gauze slipping from one shoulder.* “No winner tonight,” *she murmurs.* “Just us.” *A wave of her hand, and every lamp in the room goes out.*",
         "He didn't win, and he didn't let me lose. He just came. That's the move I never learned.", 3, 2),
       o("charm", "Gloat, just a little, then kiss the gloat away", "You asked first. I'll remember that for a very long time.",
-        "*Her eyes flash.* “You little—” *You kiss the rest of it off her mouth, and she laughs into you, low and wicked, and pulls you down onto the silks with her.* “Remember it, then.” *Her fingers find the knot of your sash.* “I'll give you something else to remember.” *The lamps die in a breath of red steam.*",
+        "*Her eyes flash.* “You little…” *You kiss the rest of it off her mouth, and she laughs into you, low and wicked, and pulls you down onto the silks with her.* “Remember it, then.” *Her fingers find the knot of your sash.* “I'll give you something else to remember.” *The lamps die in a breath of red steam.*",
         "He gloated. I'll make him pay all night. Luckiest woman in the Gorge.", 3, 1, 1),
       o("intimate", "Kneel and press your lips to the inside of her wrist", "*You kneel at her feet and press your lips to the inside of her wrist.*",
         "*She inhales sharply.* *Then she sinks down to the rug before you, eye to eye, both of you kneeling, the gauze pooling around her.* “No,” *she whispers.* “Not tonight. Tonight neither of us kneels alone.” *She draws you down with her, and the lamps go out one by one, as if the room itself were holding its breath.*",
@@ -781,7 +781,7 @@ const ZHAOLINYU: LivingTogetherPack = {
       "cooking",
       "likes",
       "The True Cost of a Noodle",
-      "*The Spirit Kitchen, and Zhao Linyu has insisted on making the noodles herself, from scratch, to see where the money goes. There is flour on her sleeves, her cheek and, somehow, her abacus.* “Flour, two coppers. Egg, one. Labour—” *She draws a long, wobbly, deeply uneven noodle from the dough and stares at it.* “Labour is clearly much harder than I've been paying for.”",
+      "*The Spirit Kitchen, and Zhao Linyu has insisted on making the noodles herself, from scratch, to see where the money goes. There is flour on her sleeves, her cheek and, somehow, her abacus.* “Flour, two coppers. Egg, one. Labour…” *She draws a long, wobbly, deeply uneven noodle from the dough and stares at it.* “Labour is clearly much harder than I've been paying for.”",
       [
         o("noble", "Show her how to fold and stretch the dough", "*You take the dough, fold it, stretch it, and hand it back.* Fold, pull, fold. Don't fight it.",
           "*She copies you, tongue between her teeth, and on the fifth fold a decent noodle hangs from her hands.* “Oh.” *She looks at it the way she looks at a first-edition scroll.* “I'm raising the kitchen's wages. Ten percent. Don't argue.”",

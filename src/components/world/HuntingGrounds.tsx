@@ -530,7 +530,7 @@ const MonsterSheet: React.FC<{
           {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">
               A duel in the arena, not an idle hunt. Recommended Power {n(T.refPower[zi] * T.bossPower)} (yours {n(prof.power)}). Defeat it to open the next hunting ground and claim
-              its gear — the first victory always yields its legendary artifact.
+              its gear; the first victory always yields its legendary artifact.
             </p>
           )}
           <div className="flex flex-wrap gap-1.5 text-[12px]">

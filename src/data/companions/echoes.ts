@@ -93,7 +93,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*Lin Yue's voice steadies, the way it does at a sickbed.* “One question, then I'll stop being strange. In the other life... did I live? Not survive. Live. Did I get old enough to be annoying?”",
         o("noble", "You lived. You scolded the whole sect", "You lived. You scolded every disciple in Cloudpeak about their posture, and me most of all.", "*She laughs out loud, startled.* “Good. Good! I'll start now, then, so I don't fall behind.” *She pokes your shoulder.* “Sit up straight, Senior Brother.”", "I lived. Long enough to be a nuisance. That's the most beautiful thing anyone has ever told me.", { affection: 3, trust: 2 }),
-        o("charm", "Long enough to call me {name} without blushing", "Long enough to call me {name} without blushing. Mostly.", "*She opens her mouth, tries it, and turns crimson halfway through.* “Xuan— no. Not yet. I'll get there.” *Firmly:* “I got there once. I can get there twice.”", "{name}. It sits on my tongue like a word I learned before I could read.", { affection: 4 }),
+        o("charm", "Long enough to call me {name} without blushing", "Long enough to call me {name} without blushing. Mostly.", "*She opens her mouth, tries it, and turns crimson halfway through.* “Xuan… no. Not yet. I'll get there.” *Firmly:* “I got there once. I can get there twice.”", "{name}. It sits on my tongue like a word I learned before I could read.", { affection: 4 }),
         o("villain", "Say it doesn't matter; this life she'll live", "That life is finished. In this one you'll live because I've decided it.", "*She looks at you, then nods once, small and serious.* “All right. Then I'll stop asking about her.” *A beat.* “...She was lucky, I think. The other me.”", "He won't give me the old life. Only this one. Maybe that's what keeping someone means.", { trust: 2, awe: 2 })
       )
     ),
@@ -693,7 +693,7 @@ const TALKS_A: Record<string, CompanionTalk[]> = {
       st(
         "*Crimson steam. Chi Lian lounges on her lotus-stone throne and holds your eyes, as she always does, until someone looks away.* *She looks away.* *Then she sits up, scandalised.* “Boy. I have not looked away first in three hundred years. My eyes did it on their own.” *Narrow-eyed:* “They seem to think they've lost to you before. Many times.”",
         o("noble", "They did. In another life", "They did. In another life, you lost often and pretended you hadn't.", "*She laughs, low and furious and delighted.* “Pretended. I don't pretend, boy.” *Pause.* “...Often?”", "Often. I lost to him often. All that boredom, and I spent a whole life losing. How wonderful.", { affection: 3, trust: 2 }),
-        o("charm", "Offer a rematch, loser pours", "Rematch. Loser pours.", "*She leans forward, steam curling.* “Done.” *Three breaths later she looks away again and swears in a language nobody speaks any more.* “Pour, boy. I mean— damn it.”", "Lost twice in one night. My body has betrayed me utterly. I want to keep losing.", { affection: 4, awe: 1 }),
+        o("charm", "Offer a rematch, loser pours", "Rematch. Loser pours.", "*She leans forward, steam curling.* “Done.” *Three breaths later she looks away again and swears in a language nobody speaks any more.* “Pour, boy. I mean… damn it.”", "Lost twice in one night. My body has betrayed me utterly. I want to keep losing.", { affection: 4, awe: 1 }),
         o("villain", "Tell her she knelt to me, too", "Your eyes aren't the only thing that remembers losing to me.", "*The steam goes still.* “Careful, boy.” *A slow smile.* “Very careful. I might want to find out what else.”", "Kneel, boy. Except I'm the one who knelt. In some other life. I need to know.", { awe: 3, corruption: 1 })
       ),
       st(
@@ -1144,7 +1144,7 @@ const TALKS_B: Record<string, CompanionTalk[]> = {
     e1(
       "qinshuang",
       "Forty-Two, Again",
-      "Qin Shuang's tally wall has a single mark at the top in a different colour, labelled ‘42 — doesn't count, other life’. She insists it counts.",
+      "Qin Shuang's tally wall has a single mark at the top in a different colour, labelled ‘42: doesn't count, other life’. She insists it counts.",
       st(
         "*Qin Shuang lands in front of you, sabre crackling.* “That's forty-one! I've lost forty-one to my cousin!” *She stops.* “And forty-two... I won. I remember winning. With you behind me.” *She glares.* “That doesn't count! I never fought forty-two!”",
         o("noble", "You did. In another life", "You fought it in another life. You won.", "*She stares.* “...I won.” *Then, very loud:* “Then it counts!”", "Forty-two. Won. Counts. Doesn't count. COUNTS.", { affection: 3, trust: 2 }),
@@ -1281,7 +1281,7 @@ const TALKS_B: Record<string, CompanionTalk[]> = {
       "The Gauntlet Removed",
       "Queen Leng Shuang has begun removing one gauntlet before you enter her throne room. She tells her guards it is a new court custom. They do not believe her.",
       st(
-        "*The Frozen Citadel. Leng Shuang begins, as always:* “Kneel—” *and stops.* *Then, without a word, she removes one white gauntlet and holds out her bare hand.* *She stares at it as though it belonged to someone else.* “...We did not intend that.” *Long silence.* “That is a near-proposal in Frostveil. Explain why Our hand did it.”",
+        "*The Frozen Citadel. Leng Shuang begins, as always:* “Kneel…” *and stops.* *Then, without a word, she removes one white gauntlet and holds out her bare hand.* *She stares at it as though it belonged to someone else.* “...We did not intend that.” *Long silence.* “That is a near-proposal in Frostveil. Explain why Our hand did it.”",
         o("noble", "Your hand remembers another life", "Your hand remembers. In another life, I warmed it often.", "*Silence, long enough to freeze breath.* “Often.” *Very quietly, the I:* “...I believe it. I don't know why I believe it.”", "I. I said I. Twice in one breath. That has not happened in ten years.", { affection: 3, trust: 2 }),
         o("intimate", "Take her hand and warm it", "*You take her bare hand between yours and warm it.*", "*She does not move. Her eyes close for one breath.* “That is all,” she says, and does not take it back.", "That is all. It is not all. It is everything.", { affection: 4, awe: 1 }),
         o("villain", "Say even queens remember who conquered them", "Even a queen remembers who conquered her.", "*Frost spreads across the throne room.* “No one conquered Us.” *A pause.* “...You did not conquer. You were invited. That is worse.”", "Invited. Not conquered. My hand invited him. Traitor hand.", { awe: 3, trust: 1 })
@@ -1715,20 +1715,20 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       "An Irregular Warrant",
       "Shen Yi has submitted a formal report to the Pavilion: the warrant for the Sect Master of Cloudpeak contains ‘a memory irregularity’. She has not specified whose memory. It is hers.",
       st(
-        "*Shen Yi bows with perfect form.* “By the Pavilion's rites, this one apologises for—” *She stops.* *Her ribbons go still.* “This one was about to apologise before a... before a kiss.” *She is crimson.* “This one has never kissed anyone. Why does this one have a rite for it, Sect Master?”",
+        "*Shen Yi bows with perfect form.* “By the Pavilion's rites, this one apologises for…” *She stops.* *Her ribbons go still.* “This one was about to apologise before a... before a kiss.” *She is crimson.* “This one has never kissed anyone. Why does this one have a rite for it, Sect Master?”",
         o("noble", "You made that rite, in another life", "You made that rite yourself, in another life. You never once finished it.", "*She stares, mortified.* “Never finished?” *Small voice:* “...That sounds correct. This one is very bad at finishing apologies.”", "This one invented a rite. For him. In a life this one cannot recall. Irregular. Wonderful.", { affection: 3, trust: 2 }),
-        o("charm", "Ask her to try finishing it now", "Try finishing it now. I'll wait.", "*She takes a breath.* “This one apologises for the—” *She looks at your mouth and loses the thread entirely.* “...This one requests more time.”", "Did not finish. Again. Like before. Like always.", { affection: 4, awe: 1 }),
+        o("charm", "Ask her to try finishing it now", "Try finishing it now. I'll wait.", "*She takes a breath.* “This one apologises for the…” *She looks at your mouth and loses the thread entirely.* “...This one requests more time.”", "Did not finish. Again. Like before. Like always.", { affection: 4, awe: 1 }),
         o("villain", "Say the Tribunal must have trained it into her", "The Tribunal trains its blades thoroughly. Perhaps even this.", "*Her composure cracks into blunt honesty.* “The Tribunal trained this one to marry Jiang Wuya. Not to apologise. This is not theirs.”", "Not theirs. Mine. A rite the Tribunal never wrote. That is the first thing this one owns.", { trust: 2, awe: 2 })
       ),
       st(
         "*She draws the warrant from her sleeve.* “The warrant describes a demon. Beneath it, in this one's hand, someone has written a counter-verdict. ‘Not a demon. A farmer of fates. Kind to this one.’ ” *Earnestly:* “This one has never written in a warrant. It is forbidden.”",
         o("noble", "You wrote it after you saw the truth", "You wrote that after you'd seen what the Tribunal really is.", "*She folds the warrant very carefully.* “Then this one will see it again.” *Quietly:* “This one is already seeing it.”", "Already seeing it. The farmer's face. The kindness. The truth.", { affection: 3, trust: 3, righteous: 1 }),
-        o("intimate", "Ask about ‘kind to this one’", "And ‘kind to this one’?", "*Her composure shatters.* “That is— this one— a clerical note.” *A pause.* “...It is not a clerical note.”", "Not clerical. Not at all. This one is mortified and does not want to stop.", { affection: 4 })
+        o("intimate", "Ask about ‘kind to this one’", "And ‘kind to this one’?", "*Her composure shatters.* “That is… this one… a clerical note.” *A pause.* “...It is not a clerical note.”", "Not clerical. Not at all. This one is mortified and does not want to stop.", { affection: 4 })
       ),
       st(
         "*She sheathes her sword.* “Then answer this one plainly. In that life, did this one marry the Saint-Son?”",
         o("noble", "No. You chose your own sword", "No. You took his name off your sword and chose your own path.", "*She touches the hilt.* “No master's name.” *A firm nod.* “Then this one will do it again.”", "No master's name. This one's own blade. This one's own choice.", { affection: 3, trust: 3 }),
-        o("charm", "No. You married someone much less pure", "No. You married someone far less pure, and liked it.", "*Scarlet.* “This one—” *She bows sharply.* “This one has no further questions!” *She flees, ribbons streaming.*", "Married. Him. Much less pure. This one needs to meditate. For a year.", { affection: 4, awe: 1 })
+        o("charm", "No. You married someone much less pure", "No. You married someone far less pure, and liked it.", "*Scarlet.* “This one…” *She bows sharply.* “This one has no further questions!” *She flees, ribbons streaming.*", "Married. Him. Much less pure. This one needs to meditate. For a year.", { affection: 4, awe: 1 })
       )
     ),
     e2(
@@ -1738,7 +1738,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
       st(
         "*Shen Yi kneels formally in your study.* “This one remembers how it ended. You went into the great wheel. This one stood guard with a sword that bore no master's name.” *Her voice cracks into blunt honesty.* “This one did not know whom to serve after. So this one served no one. For twenty years.”",
         o("noble", "Tell her she served herself, at last", "You served yourself, at last. That was what I wanted for you.", "*She looks up.* “Herself.” *Very earnest:* “This one did not know that was permitted.”", "Permitted. To serve myself. This one has a great deal of practice to do.", { affection: 3, trust: 3 }),
-        o("intimate", "Raise her up from kneeling", "*You take her hands and draw her up.* Don't kneel to me.", "*She stands, very close.* “This one apologises for—” *She doesn't finish. She never does.*", "Unfinished. Like before. This time this one will not stop.", { affection: 4 })
+        o("intimate", "Raise her up from kneeling", "*You take her hands and draw her up.* Don't kneel to me.", "*She stands, very close.* “This one apologises for…” *She doesn't finish. She never does.*", "Unfinished. Like before. This time this one will not stop.", { affection: 4 })
       ),
       st(
         "*She draws her sword and shows you the blank space on the hilt.* “Before you went, you said: ‘Engrave your own name there.’ This one could not. This one did not know it.” *Small:* “What is this one's name, without the Tribunal?”",
@@ -1746,7 +1746,7 @@ const TALKS_C: Record<string, CompanionTalk[]> = {
         o("charm", "Suggest she engrave both our names", "Engrave two names. Yours, and mine beneath it.", "*Scarlet.* “That is a marriage custom.” *A pause.* “...This one is aware.”", "Two names. A marriage custom. This one is very aware.", { affection: 4, awe: 1 })
       ),
       st(
-        "*She sheathes the sword.* “If you go again, this one— I— will stand guard at your side. Not behind. That is my rite now.”",
+        "*She sheathes the sword.* “If you go again, this one… I… will stand guard at your side. Not behind. That is my rite now.”",
         o("noble", "Accept her rite", "I accept your rite, Shen Yi.", "*She bows, perfectly, then spoils it by kissing your cheek.* “Rite concluded.” *Mortified:* “...Irregularly.”", "Concluded. Irregularly. The best kind.", { affection: 4, trust: 3 }),
         o("intimate", "Let her finish the apology tonight", "Then finish your apology tonight. All of it.", "*She takes a breath.* “I apologise for nothing,” she says, and very nearly kisses you, and then stops, with visible effort, a hand flat on your chest. “This one remembers how the sentence ended last time.” *Scarlet, very straight:* “She would like to earn the ending in this life, not recite it from the last. The verdict is pending.”", "Two lives to finish one sentence. I'll finish it properly this time, on the record.", { affection: 4, awe: 1 })
       )
@@ -2076,7 +2076,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   linyue:
     "Rain hisses on the broken roof tiles of Cloudpeak's gate, and this time you are already standing on the steps when the girl in the mud-soaked healer's robe stumbles up them. Lin Yue stops dead, bruised wrist pressed to her chest, the torches still laughing somewhere below. “Senior Brother,” she breathes, before anyone has told her what to call you. Then she reaches for your wrist instead of her own, as if checking that you are still alive is the first thing she has always done.",
   sutang:
-    "The morning after Lin Yue arrives, a girl appears at the gate with a bamboo tea chest on her back and a wooden ladle raised like a sword. “Where is she? If you've hurt Little Mushroom I'll—” She stops, lowers the ladle, and stares at you. “...Osmanthus. One leaf. First pour thrown out.” She goes pale. “I don't know why I said that. Do you need a maid? I'm very cheap, and I already know how you take your tea.”",
+    "The morning after Lin Yue arrives, a girl appears at the gate with a bamboo tea chest on her back and a wooden ladle raised like a sword. “Where is she? If you've hurt Little Mushroom I'll…” She stops, lowers the ladle, and stares at you. “...Osmanthus. One leaf. First pour thrown out.” She goes pale. “I don't know why I said that. Do you need a maid? I'm very cheap, and I already know how you take your tea.”",
   waner:
     "On your first night as Sect Master, a woman in crimson silk sits on your half-collapsed gate wall, swinging one bare foot and eating your only peach. “Everyone says the new Sect Master is a kind, gentle young man,” Ye Wan'er begins, and then her voice falters on a line she seems to have delivered before. “...{name}.” She stares at the peach in her hand. “Oh, how strange. I came to see the liar for myself, and I already know how this act ends~”",
   qingxue:
@@ -2118,13 +2118,13 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   xuanji:
     "When Cloudpeak's banners reach the Emerald Bamboo Sanctuary, Matron Xuan Ji is already pouring two cups of tea, as if she knew the hour you'd arrive. She looks you over, slowly, and the usual question does not come. “Ten thousand,” she says instead, and sets the pot down very carefully. “Isn't it? You haven't told me yet. Sit, young man. I'd like to know why I already know.”",
   qinshuang:
-    "Thunder cracks over the Mountain Gate on a cloudless day, and a young woman in storm-black leather lands on the broken arch, sabre humming with lightning. “You're the one who says my losses weren't my fault—” Qin Shuang stops, blade wavering. “Forty-two,” she mutters. “Why do I remember forty-two? That doesn't count! Fight me anyway!”",
+    "Thunder cracks over the Mountain Gate on a cloudless day, and a young woman in storm-black leather lands on the broken arch, sabre humming with lightning. “You're the one who says my losses weren't my fault…” Qin Shuang stops, blade wavering. “Forty-two,” she mutters. “Why do I remember forty-two? That doesn't count! Fight me anyway!”",
   yingxue:
     "One moment the Mountain Gate is empty; the next, a woman in white wolf-fur is crouched on the gatepost, amber eyes fixed on you. Ying Xue sniffs the wind and frowns. “Tracked you from the river. Old trail.” A pause. “My own steps beside it. Never walked it.” She drops down, light as snowfall, and settles against your side as if she always has. “Big Cat. Warm, same as before.”",
   yanfeiyan:
     "Eight hundred men in rusted crimson stand at parade rest below the Mountain Gate, thin as fence-posts. Their marshal comes forward alone and kneels, and before he can give his name he hears himself ask: “How many?” Then, hoarse, he answers his own question with your words: “Eight hundred. And none hungry.” Yan Feiyan stares at you. “...That was your line, My Lord. Brother. Why do I know your line?”",
   lengshuang:
-    "When Cloudpeak's banners reach the Frozen Citadel, Queen Leng Shuang sits her ice throne alone. “Kneel—” she begins, and stops. Then, without a word, she removes one white gauntlet and holds out her bare hand to you, the gesture that in Frostveil is very nearly a proposal. She stares at her own fingers in the long, freezing silence. “...We did not intend that. Speak carefully, Sovereign. Our hand appears to know you.”",
+    "When Cloudpeak's banners reach the Frozen Citadel, Queen Leng Shuang sits her ice throne alone. “Kneel…” she begins, and stops. Then, without a word, she removes one white gauntlet and holds out her bare hand to you, the gesture that in Frostveil is very nearly a proposal. She stares at her own fingers in the long, freezing silence. “...We did not intend that. Speak carefully, Sovereign. Our hand appears to know you.”",
   duguxue:
     "A woman in torn crimson-black silks walks through the Grand Mountain Gate with a broken sword on her back and a whole one in her hand. She plants the blade in your flagstones and grins, and then the grin falters. “By the Tomb,” Dugu Xue says slowly. “Sloppy guard on the left. Always was.” She squints at you. “I came to see which of you is worth killing first. Why do I already know where you open?”",
   yanming:
@@ -2142,7 +2142,7 @@ export const ECHO_ARRIVALS: Record<string, string> = {
   yemo:
     "The Empress receives you in a hall of black glass where every courtier holds their breath. Ye Mo draws out her ivory tablet to mark the first time you surprise her, and finds it already full, every line scored by her own nail. She looks at it, then at you, and waves the whole court out. “Sit, villain,” she says, and drops the ‘we’. “I seem to have tallied you before. I would like to know what happens when it's full.”",
   shenyi:
-    "A woman in white with ribbons floating as if underwater lands on your Mountain Gate on a flying sword. Shen Yi bows with perfect form. “By order of the Upper Tribunal, this one apologises for—” She stops, crimson to the ears. “This one meant to say: this one has come to judge you.” She unrolls the warrant, and under the Tribunal's charges there is a line in her own hand: ‘Not a demon. Kind to this one.’ “...That is irregular,” she whispers.",
+    "A woman in white with ribbons floating as if underwater lands on your Mountain Gate on a flying sword. Shen Yi bows with perfect form. “By order of the Upper Tribunal, this one apologises for…” She stops, crimson to the ears. “This one meant to say: this one has come to judge you.” She unrolls the warrant, and under the Tribunal's charges there is a line in her own hand: ‘Not a demon. Kind to this one.’ “...That is irregular,” she whispers.",
   qingmo:
     "A carriage of black lacquer stops at the Mountain Gate, and a woman in scholar's robes steps out holding a brush still wet. Qing Mo opens her heavy book to show you how the ink crawls when she writes your victories, but the page is already full: a whole chapter, in her own hand, about a life you haven't lived yet. “Strictly speaking,” she says, very quietly, “I have not written this. I should like to know why I remember writing it.”",
   lingxiao:

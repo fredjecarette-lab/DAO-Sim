@@ -33,7 +33,7 @@ export const MORE_THOUGHTS: Record<
       "He leaned in just to ask if the night breeze was cold, and now my ears will not cool down.",
     ],
     male: [
-      "A full table, honest liquor and blades left by the door—worth fighting a whole campaign for.",
+      "A full table, honest liquor and blades left by the door: worth fighting a whole campaign for.",
       "Sworn brothers rarely get an evening this quiet, so I intend to drain every drop in the jar.",
       "Look at him holding the whole room together without raising his voice once.",
       "The cook outdid himself tonight; tomorrow I am asking for the broth recipe.",
@@ -69,7 +69,7 @@ export const MORE_THOUGHTS: Record<
     ],
     male: [
       "Nothing irons out a week of sword-drills like boiling mountain water up to the chin.",
-      "Brother finally stopped frowning over the sect ledgers—about time he soaked his bones.",
+      "Brother finally stopped frowning over the sect ledgers. About time he soaked his bones.",
       "Hot stone, cold plum wine and no assassins on the roof; a man could get spoiled.",
       "My old frontier ribs haven't felt this quiet in ten winters.",
       "Good to sit shoulder to shoulder without armour for once.",
@@ -104,7 +104,7 @@ export const MORE_THOUGHTS: Record<
     ],
     male: [
       "Give me the vanguard line and a clear target, and I will hold it till dawn.",
-      "A clean campaign map and honest officers—this is how you win without bleeding your men dry.",
+      "A clean campaign map and honest officers: this is how you win without bleeding your men dry.",
       "Brother's instincts haven't missed a beat yet; I'll back this move with my blade.",
       "Let the rival courts trade flowery edicts while we take the passes under their noses.",
       "Good council tonight; everyone spoke plain and nobody hid behind rank.",
@@ -125,7 +125,7 @@ export const MORE_THOUGHTS: Record<
     dislikes: [
       "{other} can pretend to be coy all evening, yet I was the one who loosened his sash first.",
       "I am willing to share the candlelight with {other}, provided she remembers whose name he sighed last.",
-      "Watch {other} tilt her chin like a stage siren—two can play that game far better.",
+      "Watch {other} tilt her chin like a stage siren; two can play that game far better.",
       "If {other} thinks a bold glance will make me blush and retreat, she barely knows me.",
       "Fine, {other} may pour the wine, so long as I get to decide where he sits afterwards.",
       "Even rival sparks with {other} feel strangely thrilling when he is right between us laughing softly.",

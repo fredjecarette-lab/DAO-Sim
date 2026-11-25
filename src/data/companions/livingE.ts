@@ -366,10 +366,10 @@ export const LIVING: LivingTogetherPack[] = [
           "*Her knee stops bouncing.* *For a long moment she glares into her cup.* “Losing.” *She sets the cup down hard.* “Forty-one times, every time it's quiet. That's why I don't sit still. Now you know. Happy? Spar me.”",
           "Told him. In the stupid quiet. It's his fault for having such a quiet terrace.", { affection: 1, trust: 2 }),
         o("charm", "New rule: first one to speak loses", "New rules. First one to speak loses.",
-          "*Her eyes light up. She sets her jaw and holds out for one magnificent, crimson-faced minute.* *Then a sparrow lands on the tray.* “Ha—!” *She claps a hand over her mouth, then glares at you through her fingers.* “That doesn't count. Birds don't count. Again.”",
+          "*Her eyes light up. She sets her jaw and holds out for one magnificent, crimson-faced minute.* *Then a sparrow lands on the tray.* “Ha!” *She claps a hand over her mouth, then glares at you through her fingers.* “That doesn't count. Birds don't count. Again.”",
           "I lost at being quiet. To him. That's a whole new category of losses.", { affection: 1 }),
         o("villain", "Tell her the bouncing knee betrays her feints", "Your knee's been telling me your next feint for ten minutes.",
-          "*She looks down at her knee as if it has sold her to the enemy.* “It— what? Since WHEN?” *She pins it down with both hands and drains the cup in one swallow.* “Fine. I'm learning to sit still. Not because I like it. Because you're a cheater.”",
+          "*She looks down at her knee as if it has sold her to the enemy.* “It… what? Since WHEN?” *She pins it down with both hands and drains the cup in one swallow.* “Fine. I'm learning to sit still. Not because I like it. Because you're a cheater.”",
           "My knee's been giving away my feints. For how many duels? I have to sit on this terrace every day now. I hate him.", { affection: 1, awe: 1 })
       ),
       h(
@@ -399,7 +399,7 @@ export const LIVING: LivingTogetherPack[] = [
           "*She goes red from the collar up.* “It's a TREE.” *She stomps on up the path, then stops, comes back, and carves a small tally mark into the bark with her knife.* “...So I can find it again. Not for any other reason.”",
           "The scar makes it. He said it about a tree. He meant it about me. I think. I'll be thinking about it for a week.", { affection: 2 }),
         o("intimate", "Trace the lightning split slowly with a finger", "Trace the blackened split down the trunk, slowly.",
-          "*She watches your finger follow the split from crown to root, and her breath catches.* “...Stop it.” *She doesn't stop you.* “That's not fair. You know what that's— you know.” *She grabs your hand mid-trace and doesn't let go of it for the rest of the walk.*",
+          "*She watches your finger follow the split from crown to root, and her breath catches.* “...Stop it.” *She doesn't stop you.* “That's not fair. You know what that's… you know.” *She grabs your hand mid-trace and doesn't let go of it for the rest of the walk.*",
           "He traced that tree like it was something precious. I know what he meant. I held his hand all the way down the ridge. In daylight.", { affection: 2, trust: 1 })
       ),
       h(
@@ -421,7 +421,7 @@ export const LIVING: LivingTogetherPack[] = [
         "stargazing",
         "likes",
         "Counting the Far Lightning",
-        "*On the gallery roof above the arena, Qin Shuang lies on her back with her arms folded, glaring at a clear sky.* “Stars are boring. They just sit there.” *Far off over the north, a faint thread of heat-lightning flickers, and she sits bolt upright.* “There! Count with me. One, two—”",
+        "*On the gallery roof above the arena, Qin Shuang lies on her back with her arms folded, glaring at a clear sky.* “Stars are boring. They just sit there.” *Far off over the north, a faint thread of heat-lightning flickers, and she sits bolt upright.* “There! Count with me. One, two…”",
         o("noble", "Count with her until the thunder comes", "Three. Four. Five... Count with her, side by side.",
           "*You reach thirty-eight before a faint grumble of thunder rolls over the ridge.* *She flops back down, satisfied.* “Thirty-eight. Told you. Miles and miles off.” *She doesn't notice her shoulder is pressed against yours. Or she notices, and doesn't move.*",
           "Counted thunder with him on a roof. Stupid. Best night this month.", { affection: 2, trust: 1 }),
@@ -441,10 +441,10 @@ export const LIVING: LivingTogetherPack[] = [
           "*The crowd gasps at the stake. Qin Shuang sees it, and something in her arm turns to iron.* *The smith's fist goes down with a bang that rattles every pair of tongs.* *She leaps up, whetstone held high.* “You bet on me! Everything! Before I'd won!” *She's beaming so hard she forgets to glare at you.*",
           "He bet everything on me before I'd won. Nobody has ever bet on me. Not once. Not in Frostveil.", { affection: 3, trust: 2 }),
         o("charm", "Cheer louder than the whole crowd", "Cheer for her at the top of your voice.",
-          "*She glances over at the noise, startled, and nearly loses.* “STOP— you're— distracting—” *She slams the smith down anyway and rounds on you, crimson.* “The whole market heard that! The WHOLE market!” *She buys you a skewer with the money she saved. The hottest one on the grill.*",
+          "*She glances over at the noise, startled, and nearly loses.* “STOP… you're… distracting…” *She slams the smith down anyway and rounds on you, crimson.* “The whole market heard that! The WHOLE market!” *She buys you a skewer with the money she saved. The hottest one on the grill.*",
           "He shouted for me in front of a hundred strangers. I almost lost. I'm buying him lunch forever.", { affection: 3 }),
         o("intimate", "Take the winner's challenge yourself", "My turn. Elbow on the anvil. Loser buys lunch.",
-          "*She slaps her elbow back onto the anvil before you've finished and grabs your hand.* *It's a long, even, straining minute, her palm hot against yours, your faces close over the iron.* *Then she realises how close, her arm wavers, and the whole market cheers you.* “That— doesn't— count,” *she gasps, not letting go.*",
+          "*She slaps her elbow back onto the anvil before you've finished and grabs your hand.* *It's a long, even, straining minute, her palm hot against yours, your faces close over the iron.* *Then she realises how close, her arm wavers, and the whole market cheers you.* “That… doesn't… count,” *she gasps, not letting go.*",
           "Lost because his face was too close. That's not a weakness. It's a... new weakness. I'll train it out.", { affection: 3 })
       ),
     ],
@@ -488,7 +488,7 @@ export const LIVING: LivingTogetherPack[] = [
         "*She goes scarlet to the hairline, and then, astonishingly, she laughs.* “Waited nine days for one.” *She grabs your collar and walks you backwards into the room, kicking the door shut.* “Stop talking, my rival.” *She knocks the lamp shade askew on the way past, and neither of you fixes it.*",
         "Nine days waiting for a clear sky. He'll never know I counted. He knows. Of course he knows.", { affection: 3, awe: 1 }),
       o("intimate", "Kiss the top of her lightning scar", "Step in behind her and kiss the nape of her neck, where the scar begins.",
-        "*Your lips find the first branch of the scar just below her hairline, and her whole body shivers so hard she has to grab your arm.* “That's— cheating,” *she breathes.* “Still no guard for that.” *She turns in your arms, her mouth finds yours, and behind her the door slides shut.*",
+        "*Your lips find the first branch of the scar just below her hairline, and her whole body shivers so hard she has to grab your arm.* “That's… cheating,” *she breathes.* “Still no guard for that.” *She turns in your arms, her mouth finds yours, and behind her the door slides shut.*",
         "He went to the scar again. As if it's the best part. My own room, no storm to hide in, and I didn't want to hide.", { affection: 3, trust: 1 })
     ),
     nights: [

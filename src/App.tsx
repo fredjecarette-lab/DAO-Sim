@@ -287,8 +287,13 @@ export default function App() {
       if (!cancelled) setCurrentTab("cultivate");
       await nextFrame();
     };
-    void Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))])
-      .then(() => Promise.race([warmScreens(), sleep(4000)]))
+    // The pictures load while the Sect and World screens are opened behind the start-up screen: a
+    // picture's decode waits for it to arrive anyway, so the two run side by side (they took turns,
+    // ~2–3 s longer on a phone).
+    void Promise.all([
+      Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))]),
+      Promise.race([warmScreens(), sleep(4000)]),
+    ])
       .then(() => {
       if (cancelled) return;
       const wait = Math.max(0, 900 - (performance.now() - started));
@@ -814,7 +819,7 @@ export default function App() {
           log: appendLog(
             prev.log,
             prev.day,
-            `${reach.companionName} sought you out at your abode — open Companions or Abode to answer.`
+            `${reach.companionName} sought you out at your abode. Answer from Companions or the Abode.`
           ),
         };
       });
@@ -2230,7 +2235,7 @@ export default function App() {
         protagonistName: game.protagonist.name,
         narrative: step.replyLine,
         innerThought: step.innerThought,
-        statLine: `Joined Active Sect Roster · ${comp.combatRole} (${comp.signatureSkill})`,
+        statLine: `Sworn to Cloudpeak · ${comp.combatRole} · ${comp.signatureSkill}`,
         sealText: "Sect Oath",
       });
     }
@@ -2892,7 +2897,7 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: cleanName,
-        narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet—but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
+        narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet, but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
         innerThought: `My name is ${cleanName}. From this single courtyard, the Nine Provinces will remember my Dao.`,
         statLine: `${origin.bonusLabel} · Trait: ${trait.name}`,
         sealText: "Prologue Begins",
@@ -2991,7 +2996,7 @@ export default function App() {
       }
 
       const summaryMsg = chosen
-        ? `Story Saga [${ch.title} — ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
+        ? `Story Saga [${ch.title}: ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
         : `Story Stage Complete [${bt.title}]: +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
 
       queueRewardBurst("stones", bt.rewardStones, 0);
@@ -3601,7 +3606,7 @@ export default function App() {
 
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
-  const wardrobeNews = useWardrobeAnnouncement(game, setGame);
+  const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
 
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
@@ -3670,7 +3675,7 @@ export default function App() {
         }
         onOpenMenu={() => setMenuOpen(true)}
         activeGather={activeGatherInfo}
-        levelUp={game.tutorial?.status !== "active" ? levelUpNews : null}
+        levelUp={game.tutorial?.status !== "active" && game.protagonist.customized ? levelUpNews : null}
         onOpenLevelUp={(skill) => openSkillInPlace(skill)}
         wardrobeNews={game.tutorial?.status !== "active" ? wardrobeNews : null}
         onOpenWardrobe={() => {

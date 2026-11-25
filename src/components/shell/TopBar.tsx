@@ -104,14 +104,14 @@ const WardrobeBanner: React.FC<{ news: WardrobeAnnouncement; onOpen?: () => void
     }}
     className="topbar-news pressable absolute inset-0 flex items-center gap-2.5 overflow-hidden pl-3 pr-3 text-left"
     role="status"
-    aria-label={`A new look: ${news.name}. Open the Wardrobe`}
+    aria-label={`${news.blessed ? "New vestments" : "A new look"}: ${news.name}. Open the Wardrobe`}
   >
     <span className="topbar-news-seal block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
       <DaoImg src={news.portraitUrl} alt="" className="h-full w-full scale-[1.35] object-cover object-[center_14%]" />
     </span>
     <span className="min-w-0 flex-1 leading-tight">
       <span className="topbar-news-title block truncate font-heading text-[15px] font-bold tracking-[0.02em]">
-        A new look: {news.name}
+        {news.blessed ? "New vestments" : "A new look"}: {news.name}
       </span>
       <span className="block truncate text-[11px] text-[#c9c3b4]">
         {news.more > 0 ? `And ${news.more} more. ` : ""}Tap to try it on in the Wardrobe.

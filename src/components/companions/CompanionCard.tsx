@@ -46,7 +46,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
   const talk = canTalk ? nextAuthoredTalk(c, gameState) : null;
   const talkedToday = talkedRecently(gameState, c.id);
   const status = c.strained
-    ? "Strained — make amends"
+    ? "Strained: make amends"
     : unread
     ? "New messages to read"
     : talk && !talkedToday

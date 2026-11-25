@@ -48,7 +48,7 @@ export const LIVING: LivingTogetherPack[] = [
         `*In the Celestial Martial Arena Mei Ying faces you with nothing but a folded silk fan, and immediately begins to cheat.* *A second you appears behind you, then a crowd chanting her name, then a very convincing limp.* “Ow. Oh no. Darling liar, my ankle. Come closer and check.”`,
         o("noble", "Kneel and check the ankle. Properly.", `Hold. Let me see the ankle. Properly.`, `*You kneel; the fan taps you smartly on the crown of the head.* “Point to the fox.” *But she's smiling down at you, oddly soft.* “You knew it was a lie and knelt anyway. In case it wasn't.”`, `He'd kneel for the one time in a hundred that I'm telling the truth. That's not fair.`, { affection: 2, trust: 1 }),
         o("charm", "Tap her fan aside without turning around.", `Tap the fan aside without turning around. The real you was never behind me.`, `*Her fan clatters onto the sand; the illusions sigh out of existence.* “You didn't even look.” *She's genuinely offended.* “Do you know how much work went into that limp? I studied a lame goose for a week.”`, `He didn't look. He never looks at the lies. He looks straight at me. Infuriating.`, { affection: 1, awe: 2 }),
-        o("villain", "Lose on purpose, and make sure she sees it.", `Drop your guard on purpose, slowly, and let her see exactly how deliberate it is.`, `*She stops dead, fan raised, as you go down in the sand with theatrical grace.* “You LET me—” *She stands over you, furious and delighted.* “You lied to me, little villain. To my face. Beautifully. Do it again.”`, `He out-cheated a fox. I've never been so insulted, or so pleased.`, { affection: 2, awe: 1 }),
+        o("villain", "Lose on purpose, and make sure she sees it.", `Drop your guard on purpose, slowly, and let her see exactly how deliberate it is.`, `*She stops dead, fan raised, as you go down in the sand with theatrical grace.* “You LET me…” *She stands over you, furious and delighted.* “You lied to me, little villain. To my face. Beautifully. Do it again.”`, `He out-cheated a fox. I've never been so insulted, or so pleased.`, { affection: 2, awe: 1 }),
       ),
       h(
         "herbwalk",
@@ -570,7 +570,7 @@ export const LIVING: LivingTogetherPack[] = [
     kisses: [
       v(
         "Rite Suspended",
-        `*Shen Yi bows before you in the corridor.* “Sect Master. By the Pavilion's rites, this one must first apologise for—” *She gives up halfway, straightens, and kisses you.* “Rite suspended,” she mutters, and walks off very fast.`,
+        `*Shen Yi bows before you in the corridor.* “Sect Master. By the Pavilion's rites, this one must first apologise for…” *She gives up halfway, straightens, and kisses you.* “Rite suspended,” she mutters, and walks off very fast.`,
         `I will finish the apology one day. Not today. Probably not ever.`,
       ),
       v(

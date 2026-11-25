@@ -100,11 +100,11 @@ const guwen: CompanionTalk[] = [
         `*He's quiet a moment.* “Remember who gave it.” *He looks at the child with the bad arm.* “They will. I'll make sure it's the right man they remember.” *Dry:* “A physician is the best spy a lord can have, Brother. Everyone tells us where it hurts.”`,
         "He wants gratitude as a harvest. I can live with that, so long as the child's arm gets set first.", { awe: 2, trust: 1 }),
       o("charm", "Ask which of them he's already diagnosed", "Which of them have you diagnosed from here?",
-        `“All of them.” *Without looking.* “Goitre, goitre, wet lung, a liar—he wants a pill for his wife's temper—broken arm, pregnant and doesn't know, goitre.” *He sighs.* “Iodine. The well below the ridge. I'll need kelp from the coast. And a word with that liar.”`,
+        `“All of them.” *Without looking.* “Goitre, goitre, wet lung, a liar (he wants a pill for his wife's temper), broken arm, pregnant and doesn't know, goitre.” *He sighs.* “Iodine. The well below the ridge. I'll need kelp from the coast. And a word with that liar.”`,
         "He asked how much I see. He likes watching me work. Most lords like watching me bow.", { affection: 2, awe: 1 })
     ),
     S(
-      `*Noon. The child's arm is reset and splinted; the child is eating a sweet bun and glaring at Gu Wen with deep betrayal. He washes his hands in a basin and studies the queue that hasn't shortened.* “I need a ruling, Brother. Not a feeling. The stores won't stretch to both. A free clinic at the Gate for the villages, or a war clinic for the sect—surgeons, field kits, triage drills for the battles you keep walking into.” *He dries his hands.* “Choose. I'll make whichever one excellent.”`,
+      `*Noon. The child's arm is reset and splinted; the child is eating a sweet bun and glaring at Gu Wen with deep betrayal. He washes his hands in a basin and studies the queue that hasn't shortened.* “I need a ruling, Brother. Not a feeling. The stores won't stretch to both. A free clinic at the Gate for the villages, or a war clinic for the sect: surgeons, field kits, triage drills for the battles you keep walking into.” *He dries his hands.* “Choose. I'll make whichever one excellent.”`,
       o("noble", "The free clinic. Every first and fifteenth", "The free clinic. Open the Gate every first and fifteenth of the month.",
         `*He writes it on a board in large characters and hangs it on the Gate himself: 'Clinic. First and fifteenth. Free. Bring your own liar.'* *He steps back.* “Hm. The last part's a joke.” *Pause.* “Mostly.”`,
         "A free clinic with a sect's name over it. My mother would have walked three days for one.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "guwen_life_free_clinic" }),
@@ -112,7 +112,7 @@ const guwen: CompanionTalk[] = [
         `*He nods once, unsentimental.* “Field kits. Triage drills. Every disciple taught to pack a wound before they're taught to wave a sword.” *He looks at the villagers.* “I'll see these today anyway. Off the books.” *A beat.* “Don't argue. You'll lose.”`,
         "He chose armies. He's right about the armies. I'll treat the villages at night and he'll pretend not to know.", { awe: 2, trust: 2 }, { setFlag: "guwen_life_war_clinic" }),
       o("intimate", "Both. I'll find the stores myself", "Both. I'll find the stores. You've carried enough rulings alone.",
-        `*He looks at you for a long moment.* “Both.” *He takes your wrist—out of habit—and doesn't check anything.* “Hm. You'd rob the Spirit Vein for my kelp.” *He lets go.* “Free clinic first. War clinic when you've robbed it. Entry forty-three.”`,
+        `*He looks at you for a long moment.* “Both.” *He takes your wrist, out of habit, and doesn't check anything.* “Hm. You'd rob the Spirit Vein for my kelp.” *He lets go.* “Free clinic first. War clinic when you've robbed it. Entry forty-three.”`,
         "He'd steal for my clinic. Forty-three entries. I'll need a second folio for him by spring.", { affection: 3, trust: 2 }, { req: { affection: 85 }, setFlag: "guwen_life_free_clinic" })
     )
   ),
@@ -135,7 +135,7 @@ const guwen: CompanionTalk[] = [
         "He wanted eyes on me. He thinks he wanted eyes on the clinic. I know which.", { awe: 1, trust: 2 })
     ),
     S(
-      `*Two names are written on the slate by the door. 'Lin Yue — the Healer. Already better than me at kindness. Will cry at amputations.' And beneath it: 'Ah Shu — village orphan, 14, set her own brother's arm with a fence post. Can't read.'* *Gu Wen taps the slate with his pestle.* “I'd take either. I can't train both. Hm.” *He doesn't look at you.* “The orphan reminds me of someone. That's not a qualification. It's a symptom.”`,
+      `*Two names are written on the slate by the door. 'Lin Yue: the Healer. Already better than me at kindness. Will cry at amputations.' And beneath it: 'Ah Shu: village orphan, 14, set her own brother's arm with a fence post. Can't read.'* *Gu Wen taps the slate with his pestle.* “I'd take either. I can't train both. Hm.” *He doesn't look at you.* “The orphan reminds me of someone. That's not a qualification. It's a symptom.”`,
       o("noble", "Say Mu Qingyang turned out well", "The last orphan with clever hands you trained turned out a genius.",
         `*He's quiet.* “Turned out a genius. Turned out a hero. Turned out a man the Script wanted to watch me die for.” *He sets the pestle down.* “That's what frightens me, Brother. I don't know if I'm choosing her or choosing to do it over.”`,
         "He named it. I couldn't. That's what brothers are for, apparently.", { trust: 3, affection: 1 }),
@@ -178,7 +178,7 @@ const guwen: CompanionTalk[] = [
         "He offered me the answer early. I refused it. Physicians examine their own patients.", { awe: 2, trust: 1 })
     ),
     S(
-      `*Mu Qingyang arrives on time, taller, with a scar across one palm and cauldron-rune ink in the lines of his hands. He bows to Gu Wen the old way—all the way to the floor—and Gu Wen takes his pulse before he's upright.* *Later, while the boy is out admiring Yao Ling's beds, Gu Wen sits very still.* “He's well.” *Hm.* “He asked about the ledger. The forged one. He's heard rumours in the Sanctuary.” *His hand rests on the drawer.* “It's in here. He doesn't know I'm the one it framed.”`,
+      `*Mu Qingyang arrives on time, taller, with a scar across one palm and cauldron-rune ink in the lines of his hands. He bows to Gu Wen the old way, all the way to the floor, and Gu Wen takes his pulse before he's upright.* *Later, while the boy is out admiring Yao Ling's beds, Gu Wen sits very still.* “He's well.” *Hm.* “He asked about the ledger. The forged one. He's heard rumours in the Sanctuary.” *His hand rests on the drawer.* “It's in here. He doesn't know I'm the one it framed.”`,
       o("noble", "He's whole. That's the promise kept", "He's whole, Brother. That was the promise, and it's kept.",
         `*He breathes out.* “Kept.” *He rubs his eyes with the heel of his hand.* “Prognosis: alive. I wrote that. I didn't let myself believe it.” *Very low:* “Thank you.”`,
         "He kept it. Whatever else he did in the Sanctuary, he kept it. That's in the folio in red.", { trust: 3, affection: 2 }, { req: { flag: "guwen_promised_student" } }),
@@ -193,7 +193,7 @@ const guwen: CompanionTalk[] = [
         "He asked the physician's question. Nobody asks me the physician's question.", { affection: 2, trust: 2 })
     ),
     S(
-      `*Footsteps outside. Mu Qingyang is coming back up the path. Gu Wen unlocks the drawer, takes out the forged ledger—his own handwriting, better than his own—and holds it in both hands.* “Honesty's my one rule. I learned from Shen Lian to follow it with kindness.” *Hm.* “I don't know which this is. Tell him, or keep it. Brother?”`,
+      `*Footsteps outside. Mu Qingyang is coming back up the path. Gu Wen unlocks the drawer, takes out the forged ledger (his own handwriting, better than his own) and holds it in both hands.* “Honesty's my one rule. I learned from Shen Lian to follow it with kindness.” *Hm.* “I don't know which this is. Tell him, or keep it. Brother?”`,
       o("noble", "Tell him. And tell him who stopped it", "Tell him all of it. The forgery, the Script, and that you stayed.",
         `*When the boy comes in, Gu Wen hands him the ledger and talks for a long time, quietly. Mu Qingyang reads every page. At the end he closes it and says, hoarsely,* “Teacher, you should have told me in the valley.” *Gu Wen:* “Yes.” *The boy sits down beside him, as he did at fourteen, and neither of them says anything else.*`,
         "I told the truth and stayed in the room. Twenty years late, and the boy sat down beside me.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "guwen_life_ledger_told" }),
@@ -238,9 +238,9 @@ const guwen: CompanionTalk[] = [
     S(
       `*Three days later. The clinic. Gu Wen has the scroll pinned flat under four stones and a page of his own notes beside it, every line ticked.* “It's clean, Brother. Cleaner than mine would be.” *He holds his brush over the signature line.* “Last question before I put my name where I swore it would never go. What would you do?”`,
       o("noble", "Sign it. Truth changes when the formula does", "Sign it. Honesty means telling the truth about the formula in front of you, not the old one.",
-        `*He signs: neat, cramped, unmistakable.* *Then, under it, in smaller characters:* 'Tested. Safe. I was right in the past and wrong to stay there. — Gu Wen.' *He sends it to Shen Lian by runner. Her reply comes inside an hour: a single dried mushroom, wrapped in silk.*`,
+        `*He signs: neat, cramped, unmistakable.* *Then, under it, in smaller characters:* 'Tested. Safe. I was right in the past and wrong to stay there. Gu Wen.' *He sends it to Shen Lian by runner. Her reply comes inside an hour: a single dried mushroom, wrapped in silk.*`,
         "Signed. Twenty years, and the ink went on smoothly. She sent a mushroom. I'm keeping it.", { trust: 3, affection: 2 }, { setFlag: "guwen_life_cosigned" }),
-      o("villain", "Sign—and keep the Alliance's copy for leverage", "Sign it. And keep a copy for the day the Alliance's elders need reminding what they bought.",
+      o("villain", "Sign, and keep the Alliance's copy for leverage", "Sign it. And keep a copy for the day the Alliance's elders need reminding what they bought.",
         `*He signs, then pauses over a second blank scroll.* “One copy for the Tower.” *He looks at you.* “And one for your Shadow Hall, I suppose.” *He makes it, line by line, with visible distaste.* “Hm. A physician's signature as blackmail. Entry forty-five: 'Made me complicit. I didn't stop him.'”`,
         "Signed it and copied it for his knife. I said it plainly in the folio. Honesty first.", { awe: 2, trust: 1, corruption: 1 }, { setFlag: "guwen_life_cosigned" }),
       o("charm", "Refuse. Make her come and ask in person", "Don't sign yet. Make her come and ask you to your face. Without wine.",
@@ -270,7 +270,7 @@ const guwen: CompanionTalk[] = [
         "He asked the practical question. I answered it. We are now commandeering a brothel.", { affection: 3 })
     ),
     S(
-      `*The Pavilion of Nine Silks, now a hospital. The madam—a fox-eyed woman who looks at you as if she's heard about you—has turned out every room and is boiling sheets in the courtyard. Gu Wen has rolled his sleeves to the shoulder.* “Brother. Scrub to the elbow. Hot water, lye, count to two hundred.” *He's not joking.* “I don't care whose palace you're dining in next week. You don't touch a soul-rot case with ink on your hands.”`,
+      `*The Pavilion of Nine Silks, now a hospital. The madam, a fox-eyed woman who looks at you as if she's heard about you, has turned out every room and is boiling sheets in the courtyard. Gu Wen has rolled his sleeves to the shoulder.* “Brother. Scrub to the elbow. Hot water, lye, count to two hundred.” *He's not joking.* “I don't care whose palace you're dining in next week. You don't touch a soul-rot case with ink on your hands.”`,
       o("noble", "Scrub. Count aloud. All two hundred", "Scrub to the elbow and count aloud. All two hundred.",
         `*He listens to you count all two hundred while he triages the hall. At two hundred he hands you a basin and a man who can't stop shaking.* “Hold his hands. Talk to him. Anything.” *Hm.* “Sovereigns are good at talking.”`,
         "He scrubbed. Counted out loud. Sat with a dying silk-weaver for an hour. My brother.", { trust: 3, affection: 1 }),
@@ -307,7 +307,7 @@ const guwen: CompanionTalk[] = [
     { afterTalk: "guwen_life05", restHours: 30 },
     "Gu Wen refused to clear you for a breakthrough, and you went anyway. Then he came to your seclusion chamber to have it out, as brothers do.",
     S(
-      `*Outside your Closed-door Seclusion chamber, a notice in Gu Wen's precise hand has been nailed to the door: 'NOT CLEARED. Meridian stress, third grade. Patient will rest nine days. — Physician of the Sworn Hall.' Somebody has scratched through it with a sword-tip. That somebody was you.* *Gu Wen stands in the corridor with his folio closed, which is how you know he's angry.* “Hm. You went in.”`,
+      `*Outside your Closed-door Seclusion chamber, a notice in Gu Wen's precise hand has been nailed to the door: 'NOT CLEARED. Meridian stress, third grade. Patient will rest nine days. Physician of the Sworn Hall.' Somebody has scratched through it with a sword-tip. That somebody was you.* *Gu Wen stands in the corridor with his folio closed, which is how you know he's angry.* “Hm. You went in.”`,
       o("villain", "I outrank my physician. That's the order", "I went in. I outrank my physician. That's the order of things.",
         `*He nods slowly.* “You do.” *He opens the folio, writes one line, closes it again.* “Entry forty-six: 'Pulled rank.'” *He looks at you.* “First entry I've ever written that doesn't belong in a brother's list. I wrote it there anyway. You'll want to know what it costs.”`,
         "He pulled rank. On my notice. On his own meridians. I've had emperors do it. It's worse from him.", { awe: 2, affection: -1 }),
@@ -321,7 +321,7 @@ const guwen: CompanionTalk[] = [
     S(
       `*He sits on the bench outside the chamber, the folio on his knees, and for a while he doesn't say anything at all. Then:* “I swore my hands for the patient I choose. I chose you.” *He looks at his hands.* “And you made them useless. You walked past my notice like it was a beggar's sign.” *Quietly:* “Is that what I am in this sect? A man who writes notices the Sovereign scratches out?”`,
       o("intimate", "No. You're the one I'd let stop me", "No. You're the only one in this sect I'd ever let stop me. That's why I didn't ask.",
-        `*He goes still.* “You didn't ask because I'd have said no and you'd have listened.” *Hm.* “That's—” *He stops. Starts again.* “That's the most backhanded compliment I've ever received. And the most honest thing you've said to me in a month.”`,
+        `*He goes still.* “You didn't ask because I'd have said no and you'd have listened.” *Hm.* “That's…” *He stops. Starts again.* “That's the most backhanded compliment I've ever received. And the most honest thing you've said to me in a month.”`,
         "He didn't ask because he'd have obeyed me. I don't know whether to be furious or flattered. Both. Writing both.", { affection: 3, trust: 2 }),
       o("noble", "Apologise. Plainly", "I'm sorry, Brother. I was wrong to scratch it out. I should have argued with you, not the door.",
         `*He blinks, as though he expected anything but that.* “Plainly.” *Hm.* “You apologise like a man reading a diagnosis.” *He nods slowly.* “Accepted. The notice stays. I'm reissuing it: nine days, starting now.” *Pause.* “Argue with me tomorrow.”`,
@@ -393,7 +393,7 @@ const guwen: CompanionTalk[] = [
     { afterTalk: "guwen_life07", restHours: 36, minChapter: 11 },
     "After Starfall told you your rebirth was written, Gu Wen re-examined the strangest pulse he has ever taken and gave you his diagnosis.",
     S(
-      `*Night, after the Starfall Court. Gu Wen has been waiting in your chambers with a lamp, the folio, and the expression he wears when a case has been bothering him for a year.* “Hm. Sit, Brother. I heard what the Saintess told you. That your rebirth was written. That your starved body, your burned sect, the heroes walking up your stair—all of it was a prescription by somebody else.” *He holds out his hand for your wrist.* “I'd like to examine the patient again. With that history.”`,
+      `*Night, after the Starfall Court. Gu Wen has been waiting in your chambers with a lamp, the folio, and the expression he wears when a case has been bothering him for a year.* “Hm. Sit, Brother. I heard what the Saintess told you. That your rebirth was written. That your starved body, your burned sect, the heroes walking up your stair: all of it was a prescription by somebody else.” *He holds out his hand for your wrist.* “I'd like to examine the patient again. With that history.”`,
       o("noble", "Give him your wrist. Ask what he finds", "Give him your wrist and ask what he finds now.",
         `*He takes it, closes his eyes, and stays like that so long the lamp gutters.* “I always said your core was regrowing like a bone set wrong.” *Hm.* “I was wrong about one thing. It wasn't set wrong by accident. It was set wrong on purpose. By a careful hand.” *He opens his eyes.* “And you've been resetting it yourself. Every realm. Breaking it again.”`,
         "He's been rebreaking a bone Heaven set crooked. Every breakthrough. No wonder he never sleeps.", { trust: 3, awe: 1 }),
@@ -428,7 +428,7 @@ const guwen: CompanionTalk[] = [
         `*A slow, very dry smile.* “Hm. The first patient I'd ever examine with intent.” *He packs a second roll of silver needles into his coat.* “I've never hurt anyone with these on purpose.” *He pats the pocket.* “I'll make an exception.”`,
         "Needles for Heaven. I'll go to the end of the sky with this man. That's the honest thing.", { awe: 3, trust: 1 }),
       o("intimate", "Take his wrist this time. Check his pulse", "Take his wrist, for once, and check his pulse.",
-        `*He freezes, utterly thrown.* “That's—” *He lets you.* *His pulse is fast and uneven.* “Hm. Elevated.” *He looks away.* “Nobody's ever taken mine back.” *He doesn't pull his hand free for a while.*`,
+        `*He freezes, utterly thrown.* “That's…” *He lets you.* *His pulse is fast and uneven.* “Hm. Elevated.” *He looks away.* “Nobody's ever taken mine back.” *He doesn't pull his hand free for a while.*`,
         "He took my pulse. It was terrible. He didn't say so. Brother.", { affection: 4 })
     )
   ),
@@ -451,9 +451,9 @@ const guwen: CompanionTalk[] = [
         "He asked for numbers. I gave him numbers and the cost. He'll pay the cost to their faces. Good.", { awe: 2, trust: 1 })
     ),
     S(
-      `*Past midnight. The tent flap opens and someone walks in who should not exist: Mu Qingyang, but perfect—no scar on his palm, no tiredness under his eyes, cauldron humming at his hip like a hymn. The Echo. It looks at Gu Wen with exactly the expression the Script wrote for this scene.* *“Old master,”* it says. *“You stole from me. I've come to see you die as written.”* *Gu Wen doesn't drop his needle.* “Hm. Wrong patient.”`,
+      `*Past midnight. The tent flap opens and someone walks in who should not exist: Mu Qingyang, but perfect: no scar on his palm, no tiredness under his eyes, cauldron humming at his hip like a hymn. The Echo. It looks at Gu Wen with exactly the expression the Script wrote for this scene.* *“Old master,”* it says. *“You stole from me. I've come to see you die as written.”* *Gu Wen doesn't drop his needle.* “Hm. Wrong patient.”`,
       o("noble", "Stand between them. Let Gu Wen speak", "Step between them, and let Gu Wen speak.",
-        `*Gu Wen stands up behind you.* “You're not him,” *he says to the Echo, very calmly.* “He has a scar on his left palm. He holds his breath before he asks me something hard. He knows the truth about the ledger.” *Hm.* “You're a chart without a patient.” *The Echo's perfect face flickers—and it hesitates, for the first time in its written life.*`,
+        `*Gu Wen stands up behind you.* “You're not him,” *he says to the Echo, very calmly.* “He has a scar on his left palm. He holds his breath before he asks me something hard. He knows the truth about the ledger.” *Hm.* “You're a chart without a patient.” *The Echo's perfect face flickers, and it hesitates, for the first time in its written life.*`,
         "Told a copy of my son what it lacked. It flinched. Heaven's heroes don't flinch.", { trust: 3, affection: 2 }, { req: { flag: "guwen_life_ledger_told" } }),
       o("villain", "Kill it before it finishes its line", "Don't let it finish the speech. End it.",
         `*Your strike takes it mid-sentence. The Echo comes apart like wet ink.* *Gu Wen looks at the place it stood for a long moment.* “Hm. It had his face.” *He sits down and goes back to his stitch, and his hands are steady.* “Good. It didn't have his pulse.”`,
@@ -485,7 +485,7 @@ const guwen: CompanionTalk[] = [
     { afterTalk: "guwen_life09", restHours: 48, minChapter: 12 },
     "With the pen of Heaven settled, Gu Wen came to the last blank page of his folio and asked you to help him decide what goes on it.",
     S(
-      `*The clinic at Cloudpeak, spring. The free clinic line or the war clinic's drills—whichever you chose—have become as ordinary as weather. Gu Wen sits at his desk with the forty-year folio open to its very last page.* “Hm. Out of pages, Brother.” *He turns it toward you: a blank leaf, and the two dried drops of blood from the oath above it.* “I've written cures in this book since I was nineteen. I'd like the last page to be something other than a cure.” *He looks at you.* “I don't know what.”`,
+      `*The clinic at Cloudpeak, spring. The free clinic line or the war clinic's drills (whichever you chose) have become as ordinary as weather. Gu Wen sits at his desk with the forty-year folio open to its very last page.* “Hm. Out of pages, Brother.” *He turns it toward you: a blank leaf, and the two dried drops of blood from the oath above it.* “I've written cures in this book since I was nineteen. I'd like the last page to be something other than a cure.” *He looks at you.* “I don't know what.”`,
       o("noble", "Ask what he's proudest of", "What are you proudest of, in all the pages before this one?",
         `*He doesn't need to think.* “Page three hundred and eleven. A village with no physician. Twelve children with summer fever. All twelve lived.” *Hm.* “I've never told anyone. It's not interesting. Nobody died.”`,
         "Twelve children who didn't die. Not interesting to anyone. He asked anyway.", { trust: 3, affection: 1 }),
@@ -497,7 +497,7 @@ const guwen: CompanionTalk[] = [
         "He wanted the costly page. I gave him the one I hoped never to write.", { awe: 2, trust: 2 }, { req: { flag: "guwen_life_recipe_kept" } })
     ),
     S(
-      `*Outside, the clinic yard is busy: his apprentices are lecturing a line of outer disciples on wound-packing, and somebody is complaining about the noon nap rule, which has survived three wars.* *Gu Wen watches them through the window.* “When I'm gone—” *He raises a hand.* “I'm forty-one, Brother, and a mortal-born physician in a world of immortals. Let me finish a sentence.” *Hm.* “When I'm gone, I'd like the folio to be the sect's. I'd like the clinic to keep being whatever it's become.”`,
+      `*Outside, the clinic yard is busy: his apprentices are lecturing a line of outer disciples on wound-packing, and somebody is complaining about the noon nap rule, which has survived three wars.* *Gu Wen watches them through the window.* “When I'm gone…” *He raises a hand.* “I'm forty-one, Brother, and a mortal-born physician in a world of immortals. Let me finish a sentence.” *Hm.* “When I'm gone, I'd like the folio to be the sect's. I'd like the clinic to keep being whatever it's become.”`,
       o("noble", "The Gu Wen Clinic. Free, forever", "The Gu Wen Clinic of Cloudpeak. Open to every line at the Gate, forever.",
         `*He winces.* “My name over a door. Terrible.” *Hm.* “…First and fifteenth of every month, forever.” *He looks at the window.* “Fine. But spell it plainly. No gold. Gold flakes into wounds.”`,
         "My name over a free door. Forever. Plain letters. My mother walked three days for less.", { trust: 3, affection: 2, righteous: 1 }, { req: { flag: "guwen_life_free_clinic" } }),
@@ -514,10 +514,10 @@ const guwen: CompanionTalk[] = [
     S(
       `*He dips his brush and holds it over the last page.* “One page, Brother. I'm thorough. I'd like to be brief, for once.” *He looks at you.* “You write the first line. I'll write the rest.”`,
       o("noble", "Write: 'Honesty, then stay.'", "Write: 'Honesty first. Then kindness. Then stay.'",
-        `*He reads it three times.* *Then he writes beneath it, cramped and neat:* 'Learned late. From a sanctimonious woman, a boy with clever hands, and a patient who lied about his age. — Gu Wen, Physician of the Sworn Hall.' *He blows on the ink.* “Hm. Done.”`,
+        `*He reads it three times.* *Then he writes beneath it, cramped and neat:* 'Learned late. From a sanctimonious woman, a boy with clever hands, and a patient who lied about his age. Gu Wen, Physician of the Sworn Hall.' *He blows on the ink.* “Hm. Done.”`,
         "Last page. Three lines. Twenty years. He found the medicine I'd been brewing all along.", { trust: 3, affection: 3 }),
       o("intimate", "Write: 'Fifty-three entries. And counting.'", "Write: 'The brothers' list continues in the next folio.'",
-        `*He looks at the line a long time.* “Next folio.” *Hm.* *He opens the drawer and takes out a new book, blank, bound in green with gold—like the robes he refused.* “Bought it last month. Didn't know why.” *He writes on its first page:* 'Entry one.' *He looks at you.* “Well? Do something brotherly.”`,
+        `*He looks at the line a long time.* “Next folio.” *Hm.* *He opens the drawer and takes out a new book, blank, bound in green with gold, like the robes he refused.* “Bought it last month. Didn't know why.” *He writes on its first page:* 'Entry one.' *He looks at you.* “Well? Do something brotherly.”`,
         "A new folio. He knew I'd bought it. Of course he knew. Entry one.", { affection: 4, trust: 1 }),
       o("charm", "Write: 'Patient survived. Irritatingly long.'", "Write: 'Diagnosis confirmed. Patient survived. Irritatingly long.'",
         `*He laughs, helplessly, the laugh from the ceremony.* “Hm. My own words.” *He writes beneath:* 'Physician also. Surprisingly.' *He closes the folio, and for the first time in forty years, leaves the ink to dry on its own.*`,
@@ -613,7 +613,7 @@ const xuanji: CompanionTalk[] = [
       o("noble", "Their elder. They need someone who pours first", "Be their elder. The Pavilion needs someone who pours tea before anyone draws a sword.",
         `*She nods slowly.* “Tea before swords.” *She looks out at the dark courtyard.* “Very well. Every tenth day, the Pavilion drinks with me, and quarrels are settled before the second cup.” *Dry:* “Wan'er will be first. She'll enjoy it far too much.”`,
         "Matron of his house. Two hundred years of training for exactly this, and I thought I was retiring.", { trust: 3, affection: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
-      o("villain", "Their elder—and you'll know every secret first", "Take it. Every quarrel crosses your teapot first, and every secret with it.",
+      o("villain", "Their elder, and you'll know every secret first", "Take it. Every quarrel crosses your teapot first, and every secret with it.",
         `*Her smile is very slow.* “Every secret.” *Mm.* “You want an old woman's ears in your own house.” *She considers.* “I've been the Alliance's medicine chest and its confessor for two centuries. They told me everything over tea.” *She pours.* “They'll tell me everything here, too. I'll tell you what you need.”`,
         "He wants my teapot as a listening post. It always was one. Nobody's ever been honest enough to say so.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_pavilion_elder" }),
       o("intimate", "Keep your distance. Be mine, not theirs", "Keep your springs and your distance. You've raised enough children. Be mine.",
@@ -691,18 +691,18 @@ const xuanji: CompanionTalk[] = [
         `*Her fingers close on yours, hard.* *Then she speaks, very evenly.* “I loved your brother for a hundred and forty years, Ji. He told me, in a letter you've never read, to live loudly.” *She lifts her chin.* “I'm doing what my husband asked. You're doing what you think he'd want. Only one of us has his handwriting.”`,
         "He held my hand. I said everything. I didn't shake until afterwards.", { affection: 3, trust: 2 }),
       o("villain", "Remind him whose arrays protect the groves now", "The groves are warded by Xiu Yin's flute and Cloudpeak's banners now. Ask who'd protect them under you.",
-        `*Song Ji's jaw works.* “The Alliance would—” *He stops. He hears it.* *Xuan Ji pours him a fresh cup.* “The Alliance executed your brother, Ji. Mm. Drink. You've had a long road and a bad argument.”`,
+        `*Song Ji's jaw works.* “The Alliance would…” *He stops. He hears it.* *Xuan Ji pours him a fresh cup.* “The Alliance executed your brother, Ji. Mm. Drink. You've had a long road and a bad argument.”`,
         "He frightened Ji with the truth. I poured the tea to soften it. We work well, he and I.", { awe: 2, trust: 1 })
     ),
     S(
       `*Song Ji has finally drunk his tea. He stares at the empty cup.* “Show me the letter.” *Xuan Ji takes it from her sleeve and hands it to him. He reads it three times. His shoulders shake.* *When he's composed himself, Xuan Ji looks at you.* “The groves, young man. I could give the clan the eastern groves, where Song Heng was born. Or I could tell them to go home, and keep every stalk his hands planted.” *Mm.* “I've given things away all my life. You know that better than anyone.”`,
       o("noble", "Share them. Let his blood tend his groves too", "Give the clan the eastern grove, with Xiu Yin to teach them his paths. He'd want both families there.",
         `*Song Ji looks up, stunned.* *Xuan Ji nods slowly.* “The eastern grove. And Xiu Yin will teach the nephews his paths, and they'll learn them properly, not the way you did, Ji.” *She smiles, a little.* “Come for the Lantern Festival. Bring wine. He always drank too much of yours.”`,
-        "Shared. Not given away—shared. There's a difference. He taught me the difference with the Spring Heart.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" }),
+        "Shared. Not given away: shared. There's a difference. He taught me the difference with the Spring Heart.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" }),
       o("intimate", "Keep them. Every stalk. You've given enough", "Keep them. Every stalk. You've given away enough in two hundred years.",
         `*She closes her eyes for a moment.* “Every stalk.” *She turns to Song Ji.* “The groves stay, Ji. You may walk them whenever you like. You may not have them.” *Song Ji stands, bows stiffly, and leaves.* *At the door he pauses.* “…He'd have said the same,” *he mutters, and goes.*`,
         "Kept them. I didn't apologise. I didn't explain. I just said no, to family. That's the hardest no there is.", { affection: 3, trust: 1 }, { setFlag: "xuanji_life_song_clan_refused" }),
-      o("villain", "Lease them—at a Song clan's price", "Lease them the eastern grove. At a fair price, paid in Song formation-masters for Cloudpeak.",
+      o("villain", "Lease them, at a Song clan's price", "Lease them the eastern grove. At a fair price, paid in Song formation-masters for Cloudpeak.",
         `*Song Ji opens his mouth to protest. Xuan Ji raises one finger, and he closes it.* “Three formation-masters a generation,” *she says pleasantly,* “to work under Xiu Yin at Cloudpeak. In exchange, the eastern grove.” *Mm.* “Your clan gets its roots back. My husband's art gets a future. And you, Ji, get to visit his widow's new husband every year.” *She smiles.* “Drink to it.”`,
         "A lease. With interest. He taught me to give with strings. I'm finding I like strings.", { awe: 2, trust: 1 }, { setFlag: "xuanji_life_song_clan_welcomed" })
     )
@@ -726,7 +726,7 @@ const xuanji: CompanionTalk[] = [
         "He made me laugh about my husband's ghost. I haven't been able to laugh about Song Heng since the gate.", { affection: 3 })
     ),
     S(
-      `*She's quiet for a long time.* “Here's what I can't settle.” *She sets the cup down.* “I've married again. I took a lover in his grove at noon. I've been living loudly, as he asked.” *Her hands tighten.* “And all the while, he was there. Awake, in a fashion. Perhaps watching.” *Mm.* “I don't feel guilty, young man. I feel—caught. As if I've been reading a letter over someone's shoulder, and they turned round.”`,
+      `*She's quiet for a long time.* “Here's what I can't settle.” *She sets the cup down.* “I've married again. I took a lover in his grove at noon. I've been living loudly, as he asked.” *Her hands tighten.* “And all the while, he was there. Awake, in a fashion. Perhaps watching.” *Mm.* “I don't feel guilty, young man. I feel… caught. As if I've been reading a letter over someone's shoulder, and they turned round.”`,
       o("noble", "He told you to live loudly. He meant it", "He wrote 'live loudly' knowing he'd be watching from somewhere. He meant every word.",
         `*She looks at the dark water.* “Knowing.” *Mm.* “He read one line of the Script. Perhaps he read the line after it too, and didn't tell me.” *A slow breath.* “That would be like him. To give me permission in advance, so I'd never have to ask.”`,
         "Permission in advance. Song Heng, you sly old array-drawer. Of course you did.", { trust: 3, affection: 1 }),
@@ -757,7 +757,7 @@ const xuanji: CompanionTalk[] = [
     { recruited: false, afterTalk: "xuanji_life05", restHours: 30, minChapter: 9 },
     "You drew water from the Spring Heart for the Citadel campaign without asking her. Xuan Ji served you cold tea, which in the Sanctuary is a declaration of war.",
     S(
-      `*You return from the stair to the Upper Realm to find her spring arranged exactly as always: two cups, cushions, the pot. She pours for you with perfect grace.* *The tea is stone cold.* *Xuan Ji sips her own—which steams—and says pleasantly,* “Welcome home, young man. You look tired. Drink.”`,
+      `*You return from the stair to the Upper Realm to find her spring arranged exactly as always: two cups, cushions, the pot. She pours for you with perfect grace.* *The tea is stone cold.* *Xuan Ji sips her own (which steams) and says pleasantly,* “Welcome home, young man. You look tired. Drink.”`,
       o("noble", "Drink it. All of it. Then ask what you did", "Drink the cold tea to the last drop, set the cup down, and ask what you did.",
         `*She watches you drink it, every drop, without expression.* “Mm. You drank it.” *She sets her cup down.* “Most men in the Sanctuary would have thrown it.” *Her voice stays soft.* “You drew from the Spring Heart. Nine cartloads, for the Citadel campaign. Lu told me. You didn't.”`,
         "He drank the insult. All of it. I'm still angry. I'm less angry. Annoying.", { trust: 2 }),
@@ -786,7 +786,7 @@ const xuanji: CompanionTalk[] = [
         `*She takes the cup in both hands.* “Always.” *She drinks.* “Mm. Too strong.” *She drinks again.* “Very well. The quarrel's over.” *She sets the cup down.* “And so you know, young man: if you'd asked, I'd have given you twenty cartloads.”`,
         "Ask first. Always. He swore it over tea. In the Sanctuary that's binding until the springs run dry.", { trust: 3, affection: 2 }, { setFlag: "xuanji_life_ask_first" }),
       fade("intimate", "Make it up the other way. In the spring", "Skip the tea. Take her hand and lead her down into the warm spring, robes and all.",
-        `*She gasps as the water takes the hem of her robe.* “Young man—” *You kiss her, and she stops arguing.* *Later, against your shoulder, voice low and unsteady:* “Mm. That's a custom from elsewhere, is it.” *Her fingers tighten in your wet collar.* “Ask first next time.” *A breath.* “Not about this.”`,
+        `*She gasps as the water takes the hem of her robe.* “Young man…” *You kiss her, and she stops arguing.* *Later, against your shoulder, voice low and unsteady:* “Mm. That's a custom from elsewhere, is it.” *Her fingers tighten in your wet collar.* “Ask first next time.” *A breath.* “Not about this.”`,
         "Made up in the spring. Wet silk and too much steam. I'll still make him swear tomorrow. Tonight he's forgiven.", { affection: 4 }, { setFlag: "xuanji_life_ask_first" }),
       o("charm", "Serve her a cup of cold tea, very solemnly", "Pour her a cup of cold tea, with great ceremony. Now we're even.",
         `*She stares at the cup.* *Then she laughs, outraged, helpless.* “You impossible man.” *She drinks it, every drop, eyes on yours.* “Mm. Even.” *She sets it down.* “The Spring Heart is mine. You ask. And if you ever serve me cold tea again, you'll sleep in Gu Wen's clinic.”`,
@@ -812,7 +812,7 @@ const xuanji: CompanionTalk[] = [
         "He wanted to carry my pot. Nobody carries my pot. He'll learn. He never does.", { affection: 3 })
     ),
     S(
-      `*Whatever has become of Patriarch Cang—forgiven, devoured, or kept on a leash—he is still able to sit at a table. Xuan Ji sits across from him, unwraps her pot, and pours. He looks at the tea for a long time.* *She says, pleasantly,* “Bamboo Sanctuary leaf. My husband's favourite. Song Heng. You signed his death on paper before his trial.” *Cang's hand trembles. He drinks.* “I signed ten thousand of those,” *he says.* “I don't remember his.”`,
+      `*Whatever has become of Patriarch Cang (forgiven, devoured, or kept on a leash), he is still able to sit at a table. Xuan Ji sits across from him, unwraps her pot, and pours. He looks at the tea for a long time.* *She says, pleasantly,* “Bamboo Sanctuary leaf. My husband's favourite. Song Heng. You signed his death on paper before his trial.” *Cang's hand trembles. He drinks.* “I signed ten thousand of those,” *he says.* “I don't remember his.”`,
       o("noble", "Tell Cang her husband's name, slowly", "Tell him the name again, slowly, so he'll remember this one.",
         `*Cang looks at you, then at her.* “Song Heng,” *he repeats.* “Bamboo Formation Patriarch.” *Xuan Ji nods.* “He read one line of your Script. You killed him for it.” *Mm.* “Now you'll remember. That's all I came for.”`,
         "One name out of ten thousand. He'll carry it now. That's the only weight I could add.", { trust: 2, affection: 2 }),
@@ -824,7 +824,7 @@ const xuanji: CompanionTalk[] = [
         "I told the Patriarch about my husband for an hour while holding my husband's hand. Both of them. It was right.", { affection: 3, trust: 2 })
     ),
     S(
-      `*On the Citadel wall afterwards, with the clouds far below.* “He wept, at the end,” *she says.* “Did you see? I told him about the morning tea, and he wept.” *She rewraps her teapot carefully.* “I thought I'd feel avenged. I feel—finished. Like a long steep.” *Mm.* “What should I have felt, young man?”`,
+      `*On the Citadel wall afterwards, with the clouds far below.* “He wept, at the end,” *she says.* “Did you see? I told him about the morning tea, and he wept.” *She rewraps her teapot carefully.* “I thought I'd feel avenged. I feel… finished. Like a long steep.” *Mm.* “What should I have felt, young man?”`,
       o("noble", "Finished is the best thing to feel", "Finished is the best thing anyone can feel after something like that.",
         `*She nods slowly.* “Finished.” *She tucks the pot under her arm.* “Then I'll go home and pour the first cup of the rest of my life.” *Mm.* “You'll pour it, actually. That's the arrangement.”`,
         "Finished. Not avenged. Better than avenged. I can go home light.", { trust: 3, affection: 1 }, { req: { flag: "cang_released" } }),
@@ -900,28 +900,28 @@ const xuanji: CompanionTalk[] = [
         `*The Echo doesn't turn. It isn't written to notice you.* *Xuan Ji raises one finger, very slightly: wait.* “Not yet, young man. He's a guest.” *Mm.* “I've never refused anyone at my table violence-first. I won't start with a copy.”`,
         "He drew his sword behind the guest and waited for my finger. A wolf at my tea table, obedient. I like it.", { awe: 2, trust: 1 }),
       o("charm", "Ask the Echo how it takes its tea", "Ask the Echo, very politely, how it takes its tea.",
-        `*The Echo's perfect face flickers—there's no line in its script for that.* “I—” *It bows.* “The Spring Heart, Matron.” *Xuan Ji, delighted:* “He doesn't know how he takes his tea, young man. The real one took it with too much honey.” *Mm.* “Poor thing.”`,
+        `*The Echo's perfect face flickers; there's no line in its script for that.* “I…” *It bows.* “The Spring Heart, Matron.” *Xuan Ji, delighted:* “He doesn't know how he takes his tea, young man. The real one took it with too much honey.” *Mm.* “Poor thing.”`,
         "He found the gap in the Echo with one question. Song Heng would have loved him.", { affection: 3 })
     ),
     S(
-      `*The Echo bows a third time. The cauldron's hum deepens, and the spring's water begins to tremble and run toward it. Its voice is beautiful.* “Matron. You have always given. It is your nature. Give, and rest. Your old wounds—” *Xuan Ji sets down her cup.* “I don't have old wounds,” *she says.* “I have a very young husband and a new realm.” *She turns to you.* “Young man. Should I give the Script its line? Just to see its face?”`,
+      `*The Echo bows a third time. The cauldron's hum deepens, and the spring's water begins to tremble and run toward it. Its voice is beautiful.* “Matron. You have always given. It is your nature. Give, and rest. Your old wounds…” *Xuan Ji sets down her cup.* “I don't have old wounds,” *she says.* “I have a very young husband and a new realm.” *She turns to you.* “Young man. Should I give the Script its line? Just to see its face?”`,
       o("noble", "No. Tell it what you told the real one", "No. Pour it a cup, and say no, pleasantly. Exactly as before.",
-        `*She pours.* “No,” *she says pleasantly.* *The Echo waits for her to soften. She doesn't.* *It bows a fourth time—a bow the Script never wrote—and something in its perfect face starts to crack.* “Mm. That's the thing about my no, dear. It doesn't come in copies.”`,
+        `*She pours.* “No,” *she says pleasantly.* *The Echo waits for her to soften. She doesn't.* *It bows a fourth time, a bow the Script never wrote, and something in its perfect face starts to crack.* “Mm. That's the thing about my no, dear. It doesn't come in copies.”`,
         "No, again. Pleasantly, again. The Script ran out of bows before I ran out of tea.", { trust: 3, affection: 2 }),
       o("intimate", "Say: it's yours to keep. It always was", "It's yours. You kept it. Nobody gets it now, not even the Script.",
         `*She smiles.* “Kept.” *She stands, and puts one hand flat on the stone where the Spring Heart beats below.* “This is mine,” *she tells the Echo.* “I shared it once, with a man I chose. I'll never give it.” *The spring stops trembling. The Echo's cauldron goes quiet.*`,
         "Mine, said aloud to the Script's face. I've been waiting two hundred and thirty years to say it to exactly that face.", { affection: 3, trust: 2 }, { req: { flag: "pact_xuanji" } }),
       o("villain", "Let it reach for it. Then let the spring drown it", "Let it reach for the Spring Heart. Then let the spring take it.",
-        `*Her eyes gleam.* “Mm. A trap at a tea table.” *She inclines her head to the Echo.* “Go on, then.” *It reaches for the water—and the Spring Heart, which has known her touch for two hundred years and yours since the pact, rises like a hand and pulls it under. The cauldron sinks last, still humming.* *Xuan Ji sips her tea.* “Rude guest.”`,
+        `*Her eyes gleam.* “Mm. A trap at a tea table.” *She inclines her head to the Echo.* “Go on, then.” *It reaches for the water, and the Spring Heart, which has known her touch for two hundred years and yours since the pact, rises like a hand and pulls it under. The cauldron sinks last, still humming.* *Xuan Ji sips her tea.* “Rude guest.”`,
         "The spring drowned the Script's hero at my table. I didn't spill a drop. I've never been prouder.", { awe: 3, corruption: 1 }),
       o("charm", "Offer it the cold cauldron from the storehouse", "Offer it the real cauldron, cold in the storehouse. See if it knows the difference.",
-        `*Xuan Ji's mouth twitches.* “The old cauldron.” *She sends for it. When the apprentices carry it in, wrapped in silk, the Echo turns toward it like a flower to the sun—and stops, confused, because the cauldron is cold, and so, suddenly, is it.* “Mm.” *She pours.* “Heaven's copy of a hungry thing, meeting the real thing, sated. Fascinating.”`,
+        `*Xuan Ji's mouth twitches.* “The old cauldron.” *She sends for it. When the apprentices carry it in, wrapped in silk, the Echo turns toward it like a flower to the sun, and stops, confused, because the cauldron is cold, and so, suddenly, is it.* “Mm.” *She pours.* “Heaven's copy of a hungry thing, meeting the real thing, sated. Fascinating.”`,
         "Two empty vessels facing each other. I thought of it as tea. He thought of it as war. Both worked.", { affection: 2, awe: 2 })
     ),
     S(
-      `*The Echo is gone—unmade, drowned, or simply ended for want of a line. Xuan Ji sits for a long time looking at the untouched cup she poured it.* “Mm. Two hundred and thirty years, I never refused a guest.” *She picks up the cup and pours it, carefully, into the spring.* “Now I've refused the same one twice.” *She looks at you.* “Is it wicked of me to be this pleased?”`,
+      `*The Echo is gone: unmade, drowned, or simply ended for want of a line. Xuan Ji sits for a long time looking at the untouched cup she poured it.* “Mm. Two hundred and thirty years, I never refused a guest.” *She picks up the cup and pours it, carefully, into the spring.* “Now I've refused the same one twice.” *She looks at you.* “Is it wicked of me to be this pleased?”`,
       o("charm", "Wicked would suit you. Try it on", "A little wickedness would suit you. Try it on.",
-        `*She laughs.* “At my age?” *Mm.* “Very well. Just this once.” *She pours the last cup—hers—and lifts it, wicked as anything.* “To refusing heroes.” *She drinks.* “Oh, that's delicious.”`,
+        `*She laughs.* “At my age?” *Mm.* “Very well. Just this once.” *She pours the last cup (hers) and lifts it, wicked as anything.* “To refusing heroes.” *She drinks.* “Oh, that's delicious.”`,
         "Wicked, for one cup. It tasted better than anything I've brewed in a century.", { affection: 3, awe: 1 }),
       o("noble", "It's not wicked. It's yours", "It's not wicked to be pleased with your own no. It's yours. Enjoy it.",
         `*She smiles slowly.* “Mine.” *Mm.* “Everything's mine lately. My springs, my years, my no.” *She takes your hand.* “My husband.”`,
@@ -950,7 +950,7 @@ const xuanji: CompanionTalk[] = [
         "A happy widow is the most frightening sign there is. He taught me that, without meaning to.", { awe: 2, affection: 1 })
     ),
     S(
-      `*She sits on the edge of the spring with her feet in the water and pats the stone beside her.* “There's a harder question under the easy one.” *She pours you a cup.* “When I go—” *A raised finger.* “I'm not going soon. I've arranged that. But someday. When I go, someone keeps the springs.” *Mm.* “Xiu Yin keeps the bamboo. Elder Lu is ninety. And I've never once trained a spring-keeper of my own. I always thought I'd have time.”`,
+      `*She sits on the edge of the spring with her feet in the water and pats the stone beside her.* “There's a harder question under the easy one.” *She pours you a cup.* “When I go…” *A raised finger.* “I'm not going soon. I've arranged that. But someday. When I go, someone keeps the springs.” *Mm.* “Xiu Yin keeps the bamboo. Elder Lu is ninety. And I've never once trained a spring-keeper of my own. I always thought I'd have time.”`,
       o("noble", "Train one now. A disciple, chosen by you", "Train one now. Choose her yourself. Someone who'll learn to say no.",
         `*She smiles over her cup.* “Someone who'll learn to say no.” *Mm.* “That'll be the first lesson. Before the water, even.” *She looks at the orphans playing at the spring's far edge.* “There's a girl who refuses to share her peaches with anybody. I've been watching her for a month.” *Dry:* “She's perfect.”`,
         "A spring-keeper who says no. The first of a new line. My mother would be appalled.", { trust: 3, affection: 2 }),
@@ -967,7 +967,7 @@ const xuanji: CompanionTalk[] = [
     S(
       `*She stands, takes up the chisel, and sets its point against the blank stone. Then she holds it out to you.* “You carve it, young man. I've had two hundred and thirty years of my own handwriting.” *Mm.* “I'd like the gate to have yours.”`,
       o("noble", "Carve: 'And comes back as rain.'", "Beneath her mother's line, carve: 'And comes back as rain.'",
-        `*It takes you all afternoon. She sits in the spring, sipping, and corrects your strokes three times.* *When it's done, she reads the two lines together—'The water flows out. And comes back as rain.'—and doesn't say anything for a long time.* “Mm.” *She touches the new characters.* “Now it's a whole sentence.”`,
+        `*It takes you all afternoon. She sits in the spring, sipping, and corrects your strokes three times.* *When it's done, she reads the two lines together ('The water flows out. And comes back as rain.') and doesn't say anything for a long time.* “Mm.” *She touches the new characters.* “Now it's a whole sentence.”`,
         "Mother's line and his, in one sentence. Out and back. That's the whole of my life on a gate.", { trust: 3, affection: 3 }),
       o("intimate", "Carve: 'She kept something.'", "Carve: 'Here a spring-keeper kept something for herself.'",
         `*She watches you carve every stroke. When you finish, she reads it twice and laughs, then cries, then laughs again.* “Mm. The aunties will gossip for a century.” *She takes your face in her wet hands.* “Let them. It's the truest thing on any gate in the Nine Provinces.”`,
@@ -1009,7 +1009,7 @@ const qinshuang: CompanionTalk[] = [
         "He pinned me in a bed. Nobody's ever pinned me in a bed. A hundred and seven. Doesn't count. Counts.", { affection: 2, awe: 2 })
     ),
     S(
-      `*She sits up, twisting the ring on her finger. It catches on the callus her sabre's left.* “It's on the wrong hand. Sword hand. It'll scratch the hilt.” *She doesn't take it off.* “Ruoxi says Dao Partners wear it on the left. Ying Xue says it doesn't matter. The Queen says—” *She stops.* “The Queen said 'congratulations', very coldly, and gave me a whetstone.” *A pause.* “I think that was a joke.”`,
+      `*She sits up, twisting the ring on her finger. It catches on the callus her sabre's left.* “It's on the wrong hand. Sword hand. It'll scratch the hilt.” *She doesn't take it off.* “Ruoxi says Dao Partners wear it on the left. Ying Xue says it doesn't matter. The Queen says…” *She stops.* “The Queen said 'congratulations', very coldly, and gave me a whetstone.” *A pause.* “I think that was a joke.”`,
       o("charm", "That was absolutely a joke", "That was a joke. Leng Shuang made a joke. That's historic.",
         `“I KNOW!” *She grabs your arm.* “I nearly fell over! She's never joked in her life!” *She looks at the ring.* “…I'm keeping the whetstone. On the altar. Next to the ring. It's the funniest thing anyone's ever given me.”`,
         "The Queen joked at me. My partner noticed. Nobody else would have. He notices the Queen.", { affection: 3 }),
@@ -1017,13 +1017,13 @@ const qinshuang: CompanionTalk[] = [
         `*She goes very still, then very red.* “Every hilt.” *She closes her fist; the ring clicks against her calluses.* “Okay. Sword hand. Forever.” *Mutter:* “That was a good line. Don't do good lines before breakfast.”`,
         "Sword hand. Every hilt knows. He says things like that and I can't fight back.", { trust: 2, affection: 2 }),
       o("intimate", "Kiss the callus where the ring sits", "Take her hand and kiss the callus where the ring rubs.",
-        `*She makes a noise like a kettle.* *She doesn't pull away.* “That's—a sword callus. It's ugly. It's from nine thousand hours of drills.” *Her voice cracks.* “…Do it again. The other one. On the palm.”`,
+        `*She makes a noise like a kettle.* *She doesn't pull away.* “That's… a sword callus. It's ugly. It's from nine thousand hours of drills.” *Her voice cracks.* “…Do it again. The other one. On the palm.”`,
         "He kissed my callus. Nine thousand hours of drills and he kissed them. I'll never hold a hilt the same.", { affection: 4 })
     ),
     S(
-      `*She digs under the pillow and pulls out the old tally notebook—forty-one losses, then 'FORTY-TWO' in huge letters across a whole page.* “I've carried this since I was nine.” *She flips through it.* “It's done now. Haoran's done. Losses are done.” *She closes it.* “But I don't know how to not count things. I'll go mad.” *She looks at you.* “What do I count now?”`,
+      `*She digs under the pillow and pulls out the old tally notebook: forty-one losses, then 'FORTY-TWO' in huge letters across a whole page.* “I've carried this since I was nine.” *She flips through it.* “It's done now. Haoran's done. Losses are done.” *She closes it.* “But I don't know how to not count things. I'll go mad.” *She looks at you.* “What do I count now?”`,
       o("intimate", "Start a new book. Count what's yours now", "Start a new book. Count the things that are yours now.",
-        `*She stares at you.* *Then she pulls a blank notebook from her pack—she's been carrying one, just in case—and writes on the first page in big, careful strokes:* 'MINE.' *Under it:* '1. Ring.' *She looks up.* “…2. You. Is that allowed? You can't be a thing.”`,
+        `*She stares at you.* *Then she pulls a blank notebook from her pack (she's been carrying one, just in case) and writes on the first page in big, careful strokes:* 'MINE.' *Under it:* '1. Ring.' *She looks up.* “…2. You. Is that allowed? You can't be a thing.”`,
         "Mine. Number one, the ring. Number two, him. I'm going to fill this book by spring.", { affection: 3, trust: 2 }, { setFlag: "qinshuang_life_new_tally" }),
       o("noble", "Stop counting. You don't need the score any more", "Stop counting. You won. You don't need a score any more.",
         `*She looks at the notebook a long time.* “Don't need the score.” *She tries the idea like a new stance.* “…Hard.” *She puts the book in the chest at the foot of the bed and shuts the lid.* “Okay. No counting. If I start counting again, stop me.” *Pause.* “That's one. Oh no.”`,
@@ -1052,7 +1052,7 @@ const qinshuang: CompanionTalk[] = [
         "Wake earlier. He said it like an order. I'll wake earlier. I'll wake at midnight. He'll see.", { awe: 1, affection: -2 })
     ),
     S(
-      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* “Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to.” *She scrapes the blade with a whetstone—the Queen's.* “And she's beautiful and calm and her family betrayed her and she's—” *She stops.* “She counts everything and says none of it. She doesn't shout. Are you going to like her better? Because she's quiet?”`,
+      `*Later. She's on the arena wall, sabre across her knees, not looking at you.* “Ruoxi and me, fourteen duels, seven each. She's the only one I like losing to.” *She scrapes the blade with a whetstone: the Queen's.* “And she's beautiful and calm and her family betrayed her and she's…” *She stops.* “She counts everything and says none of it. She doesn't shout. Are you going to like her better? Because she's quiet?”`,
       o("intimate", "Tell her you married the loud one on purpose", "I married the loudest woman in the Nine Provinces. On purpose. In front of witnesses.",
         `*Scrape. Scrape.* “…On purpose.” *She glances at you sideways.* “In front of the whole sect.” *She stops scraping.* “That's true. You did.” *She sets the whetstone down.* “Say it again. The loud part.”`,
         "Loudest woman in the Nine Provinces. On purpose. I'm writing that down. In the MINE book.", { affection: 3, trust: 1 }),
@@ -1085,7 +1085,7 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*She comes into your study without knocking and slaps a letter on the desk so hard the inkstone jumps. Frostveil seal. Clan elders' hand.* “Read it.” *She's not red. She's white.* “They've got a new one. Qin Yao, eleven, Haoran's little brother. 'Showing great promise.'” *Her finger stabs a line.* “And a sparring partner. Qin Lan. Fifteen. 'A fine whetstone.' That's what they wrote. That's the word.”`,
       o("noble", "Read it all, slowly, then ask what she wants", "Read the whole letter, slowly. Then ask her what she wants to do.",
-        `*She paces while you read.* “What I want.” *She stops.* “I want to go there and break every practice sword in the yard.” *She breathes.* “No. I want—Lan's fifteen. She lost to Yao four times last month. A cracked blade. A slip. A gust.” *She looks at you.* “I want someone to tell her she isn't imagining it.”`,
+        `*She paces while you read.* “What I want.” *She stops.* “I want to go there and break every practice sword in the yard.” *She breathes.* “No. I want… Lan's fifteen. She lost to Yao four times last month. A cracked blade. A slip. A gust.” *She looks at you.* “I want someone to tell her she isn't imagining it.”`,
         "He asked. I said it. 'Someone to tell her.' Like he told me. That's what I want.", { trust: 3 }),
       o("villain", "Check the girl's thread for you", "Want me to read her thread? I can tell you from here if Heaven's leaning on her.",
         `*She stops pacing.* “From here?” *She waits, fists clenched, while you look north.* *Red. Thin, but red, tied to the boy's.* *She sees it in your face.* “It's happening again.” *Her sabre hand flexes.* “They're doing it again.”`,
@@ -1097,7 +1097,7 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*She sits on the edge of your desk, boots swinging.* “Here's what frightens me.” *Short sentences, like blows.* “If I go back, they'll want me to stay. Heir to the sabre hall. Haoran's out. I won forty-two. I'm the best blade they've got.” *She looks at her ring.* “And I'd do it. For Lan. I'd stand in that yard every day and make sure nobody slips. And I'd never come home.”`,
       o("intimate", "Then don't stay. Bring her here", "Then don't stay there. Bring her here.",
-        `*She stares at you.* “Here.” *She hadn't thought of it.* “Steal her.” *Slowly, a grin.* “Steal my clan's whetstone. In front of the elders. Like you stole me.” *She's on her feet.* “That's—that's the best idea you've ever had.”`,
+        `*She stares at you.* “Here.” *She hadn't thought of it.* “Steal her.” *Slowly, a grin.* “Steal my clan's whetstone. In front of the elders. Like you stole me.” *She's on her feet.* “That's… that's the best idea you've ever had.”`,
         "Steal her. Like he stole me. I didn't think of it. He thinks of things.", { affection: 3, trust: 1 }),
       o("noble", "Tell her she can choose both, for a season", "Go for a season. Teach Lan to feel it lean. Then come home. I'll wait.",
         `*She chews her lip.* “A season.” *She looks at you.* “You hate waiting.” *Pause.* “I hate waiting. Neither of us is good at this.” *She takes a breath.* “One season. Then I'm back. If I'm not back, come and get me.”`,
@@ -1107,7 +1107,7 @@ const qinshuang: CompanionTalk[] = [
         "Rule the clan. For him. I don't like it. I like what it would do. I hate that.", { awe: 2, corruption: 1 })
     ),
     S(
-      `*Frostveil, a week later. The Qin sabre hall's yard, snow swept back, the elders on the steps. A thin girl of fifteen with a cracked practice sabre stands across the ice from a confident boy of eleven. Qin Shuang watches from the gate, your hand on her shoulder.* *The boy lunges. The ice under the girl's foot shifts—exactly as it always shifted under Qin Shuang's.* *Qin Shuang's hand goes to her hilt.* “Now?” *she breathes.* “Tell me now.”`,
+      `*Frostveil, a week later. The Qin sabre hall's yard, snow swept back, the elders on the steps. A thin girl of fifteen with a cracked practice sabre stands across the ice from a confident boy of eleven. Qin Shuang watches from the gate, your hand on her shoulder.* *The boy lunges. The ice under the girl's foot shifts, exactly as it always shifted under Qin Shuang's.* *Qin Shuang's hand goes to her hilt.* “Now?” *she breathes.* “Tell me now.”`,
       o("noble", "Now. Go. Bring her home", "Now. Go and get her.",
         `*She's across the yard before the girl falls. She catches her by the collar, sets her on her feet, takes the cracked sabre out of her hands and snaps it over her knee.* “Qin Lan. You're coming with me. You're not imagining it.” *To the elders, very loud:* “THAT DOESN'T COUNT.” *Lan stares at her as if she's lightning.*`,
         "I said it to her. 'You're not imagining it.' The words he gave me. I gave them on.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "qinshuang_life_cousin_taken" }),
@@ -1115,7 +1115,7 @@ const qinshuang: CompanionTalk[] = [
         `*She trembles, but waits. The girl falls. The boy's sabre stops at her throat.* *Then Qin Shuang walks out onto the ice, slowly, into the silence.* “Forty-one times,” *she says to the elders.* “I fell forty-one times. You watched. You called it luck.” *She lifts Lan up.* “She's mine now. Try to stop me.”`,
         "I let her fall so they'd have to watch me pick her up. He taught me that. It worked. I'll feel bad later.", { awe: 3, trust: 1 }, { setFlag: "qinshuang_life_cousin_taken" }),
       o("charm", "Tell her to challenge the boy herself", "Don't take the girl. Challenge the boy yourself, right now. Show them what a whetstone can do.",
-        `*Her grin is all teeth.* “Oh.” *She walks into the ring, takes the girl's cracked sabre, and faces the eleven-year-old golden child.* *It takes three moves. She doesn't hurt him. She just puts him on his back in the snow very, very precisely.* *To the elders:* “Luck's a lie. Train them both properly. I'll be back to check.” *She hands Lan a new sabre—her own spare.*`,
+        `*Her grin is all teeth.* “Oh.” *She walks into the ring, takes the girl's cracked sabre, and faces the eleven-year-old golden child.* *It takes three moves. She doesn't hurt him. She just puts him on his back in the snow very, very precisely.* *To the elders:* “Luck's a lie. Train them both properly. I'll be back to check.” *She hands Lan a new sabre: her own spare.*`,
         "Beat their golden boy in three. Gave Lan my spare. Left them to think. Didn't stay. Good.", { affection: 2, awe: 2 }, { setFlag: "qinshuang_life_clan_cut" })
     )
   ),
@@ -1140,13 +1140,13 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*The summit. Rain sheets sideways. The air tastes of iron. Qin Shuang stands in the middle of it, arms spread, face up, and the lightning scar down her spine is glowing faintly through the wet leather, answering the sky.* “Feel it?” *Her hair is standing on end.* “It knows me. The storm. It's been looking for me since I was seven.” *She turns to you, eyes huge and bright.* “It's never found me with somebody before.”`,
       o("intimate", "Step close and put your hand on her scar", "Step close, slide your hand under her collar, and lay your palm over the glowing scar.",
-        `*She gasps—a real, startled gasp—as qi jumps between your palm and her spine like a spark between blades.* “Oh.” *Her knees nearly go.* “That's—don't stop. Don't you dare stop.”`,
+        `*She gasps (a real, startled gasp) as qi jumps between your palm and her spine like a spark between blades.* “Oh.” *Her knees nearly go.* “That's… don't stop. Don't you dare stop.”`,
         "His hand on the scar in the storm. The sky and him in the same place. I didn't know a body could do that.", { affection: 4 }),
       o("noble", "Ask what it feels like", "Tell me what it feels like.",
         `*She closes her eyes.* “Like someone shouting my name. From very far away. Angry.” *A crack of thunder.* “Used to scare me. Now it's just loud.” *She opens her eyes and looks at you.* “You're louder. That's the thing. You're louder than the storm.”`,
         "He asked. I told him the storm shouts. He's louder. I said that out loud. On a mountain.", { trust: 2, affection: 2 }),
       o("charm", "Note her hair is standing completely on end", "Your hair is standing completely straight up. It's magnificent.",
-        `*She grabs at it.* “IT DOES THAT.” *Then she sees yours.* *She laughs so hard she has to hold your shoulders.* “You look like a—a startled cat—” *Lightning cracks twenty paces away and she doesn't even flinch, just keeps laughing into your chest.*`,
+        `*She grabs at it.* “IT DOES THAT.” *Then she sees yours.* *She laughs so hard she has to hold your shoulders.* “You look like a… a startled cat…” *Lightning cracks twenty paces away and she doesn't even flinch, just keeps laughing into your chest.*`,
         "Both of us like cats in a storm. Laughing on a mountaintop. Best night of my life so far.", { affection: 3 })
     ),
     S(
@@ -1177,7 +1177,7 @@ const qinshuang: CompanionTalk[] = [
         `*She stops.* “You'd do that.” *She looks at the scar in the mirror for a long moment.* “No.” *Her chin comes up.* “Haoran called it Heaven's mistake. Let them all look. Let them see Heaven missed.”`,
         "He offered me a way to hide it. I didn't need it. That's the gift. Knowing I could.", { trust: 3, affection: 1 }),
       o("intimate", "Trace the scar from collar to waist", "Step behind her and trace the scar with one finger, from her nape to the small of her back.",
-        `*She shivers so hard the silk rustles.* “Not—fair—” *She watches you in the mirror, scarlet to the collarbone.* “We have to go to a banquet. With an empress. You can't do that and then make me sit through nine courses.”`,
+        `*She shivers so hard the silk rustles.* “Not… fair…” *She watches you in the mirror, scarlet to the collarbone.* “We have to go to a banquet. With an empress. You can't do that and then make me sit through nine courses.”`,
         "Nine courses, thinking about that. He did it on purpose. I'll get him back under the table.", { affection: 4 })
     ),
     S(
@@ -1236,15 +1236,15 @@ const qinshuang: CompanionTalk[] = [
         "He gave me a true reason. Not the real one. I know the difference. I've lost forty-one duels to true reasons.", { awe: 1, trust: 1 })
     ),
     S(
-      `*The court is waiting on the stair. Qin Shuang stands in front of you, ring back on—or still in her fist—and waiting too.* “Well?” *Quietly, which she never is.* “Ask me.”`,
+      `*The court is waiting on the stair. Qin Shuang stands in front of you, ring back on (or still in her fist) and waiting too.* “Well?” *Quietly, which she never is.* “Ask me.”`,
       o("noble", "Ask her to come. Equal. Always", "Will you climb with me, Shuang? Equal blade. Always.",
         `*She grins, sudden and blinding, and slings the pack back on her shoulder.* “Yes.” *She punches your arm, hard.* “And you never tell me to wait again. Ever. Swear it.” *You swear it. She writes it in the MINE book, then and there, on the stair.* “Number forty. 'He'll never tell me to wait.'”`,
         "He asked. I said yes. He swore. Written in ink. I'm climbing to Heaven with my partner.", { trust: 3, affection: 3 }),
-      o("intimate", "Ask her to stay, and say why, honestly", "Ask her, honestly, if she'll stay—and tell her that if she says no, you'll take her.",
+      o("intimate", "Ask her to stay, and say why, honestly", "Ask her, honestly, if she'll stay, and tell her that if she says no, you'll take her.",
         `*She's quiet a long time.* “You'd take me.” *She looks at the gate, then the stair.* “…I'll stay. This once. Because you asked. Because you'd have let me come.” *She grabs your collar and kisses you hard in front of the whole court.* “And if you get hurt up there I'll climb those stairs in an hour and kill whoever did it.”`,
         "I stayed. My choice. Not his. That's the difference. That's the whole difference.", { affection: 3, trust: 2 }),
-      o("charm", "Challenge her: win a spar and she comes", "One spar, here, now. You win, you climb. I win, you still climb—you just lose face.",
-        `*She stares, then bursts out laughing—her own proposal, thrown back at her.* “You—” *She draws.* *You fight on the cliff edge while the whole court watches, and she wins, fair, and doesn't even care that you let her.* “Climbing,” *she announces.* “With face.”`,
+      o("charm", "Challenge her: win a spar and she comes", "One spar, here, now. You win, you climb. I win, you still climb; you just lose face.",
+        `*She stares, then bursts out laughing: her own proposal, thrown back at her.* “You…” *She draws.* *You fight on the cliff edge while the whole court watches, and she wins, fair, and doesn't even care that you let her.* “Climbing,” *she announces.* “With face.”`,
         "My own words. Back at me. On a cliff. I won. He let me. I let him let me. Climbing.", { affection: 3, awe: 1 })
     )
   ),
@@ -1255,12 +1255,12 @@ const qinshuang: CompanionTalk[] = [
     { afterTalk: "qinshuang_life06", restHours: 36 },
     "Qin Shuang told you what she wants next: a title no Frostveil woman has ever held, and someone worth taking it from.",
     S(
-      `*The arena. She's drawn a circle in the sand and is standing in the middle of it with a scroll—the Martial Registry of the Nine Provinces, the list of every recognised blade-master, in order.* “Look.” *She unrolls it to the top.* “'First Sabre Under Heaven.' Empty. Seventy years. Last one died.” *She points to the sword list beside it.* “Dugu Xue's top of the swords. Nobody's top of sabres.” *She looks at you, burning.* “I want it.”`,
+      `*The arena. She's drawn a circle in the sand and is standing in the middle of it with a scroll: the Martial Registry of the Nine Provinces, the list of every recognised blade-master, in order.* “Look.” *She unrolls it to the top.* “'First Sabre Under Heaven.' Empty. Seventy years. Last one died.” *She points to the sword list beside it.* “Dugu Xue's top of the swords. Nobody's top of sabres.” *She looks at you, burning.* “I want it.”`,
       o("noble", "Then take it. What do you need?", "Then it's yours to take. What do you need from me?",
         `*She's already talking before you've finished.* “Three challenges. Registered. Witnessed. Against three masters the Registry recognises.” *She ticks them on her fingers.* “Then a fourth. Against the best blade in the provinces, sabre or not.” *She doesn't look at you.* “…Which is Dugu Xue. Probably. Or you.”`,
-        "He said take it. Didn't ask why. Didn't say 'are you ready'. Just—what do you need. That's love.", { trust: 3, affection: 1 }),
+        "He said take it. Didn't ask why. Didn't say 'are you ready'. Just… what do you need. That's love.", { trust: 3, affection: 1 }),
       o("charm", "Ask if she'll make me call her 'First Sabre'", "Will I have to call you 'First Sabre' at breakfast?",
-        `“YES.” *Immediately.* “And at dinner. And in bed.” *She goes scarlet.* “…Not in bed. That was a—that's a feint. Forget it.”`,
+        `“YES.” *Immediately.* “And at dinner. And in bed.” *She goes scarlet.* “…Not in bed. That was a… that's a feint. Forget it.”`,
         "In bed. I said in bed. Out loud. In the arena. Ying Xue was on the roof. Gods.", { affection: 3 }),
       o("villain", "A title is a target. Are you ready to be hunted?", "A title is a target. Every young idiot in the provinces will want your head. Ready for that?",
         `*Her grin is fierce.* “Every single one.” *She swings her sabre once, whistling.* “Fourteen years of being somebody's whetstone.” *She plants the blade.* “Now I want to be the one they sharpen on. Let them come. I'll be nicer to them than I was treated.”`,
@@ -1269,7 +1269,7 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*She sits on the arena steps, the scroll across her knees.* “Here's the thing.” *She doesn't look up.* “When I won forty-two, everyone looked at you. 'He told her where the luck would strike.'” *She clenches the scroll.* “I know it was me. I swung the sabre. But they say it was you.” *Quiet:* “I want something that's mine. No luck. No reading. No you. Just me.”`,
       o("intimate", "Then I won't come. Not to a single challenge", "Then I won't be there. Not one challenge. You'll tell me about them after.",
-        `*She looks up, shocked.* “You'd stay away?” *She thinks about it.* “…That's—” *She swallows.* “That's the hardest thing you could give me. Not being there.” *She nods slowly.* “Yes. Stay away. Then I'll come home and tell you everything. Every move.”`,
+        `*She looks up, shocked.* “You'd stay away?” *She thinks about it.* “…That's…” *She swallows.* “That's the hardest thing you could give me. Not being there.” *She nods slowly.* “Yes. Stay away. Then I'll come home and tell you everything. Every move.”`,
         "He'll stay away. For me. So it's mine. That's the opposite of what everyone else would give.", { affection: 3, trust: 2 }),
       o("noble", "Tell her they'll know. Fighters always know", "Every fighter who watched you knows it was you. The crowd forgets. The blades remember.",
         `*She turns that over.* “The blades remember.” *She looks at her hands.* “Ruoxi knew. Yan Luo knew. The Queen knew.” *Slowly:* “Okay. Maybe it doesn't matter what the crowd says.” *Beat.* “I still want the title.”`,
@@ -1279,15 +1279,15 @@ const qinshuang: CompanionTalk[] = [
         "Frightening. He'd make me a monster if I asked. I'm asking a little. Not a lot. A little.", { awe: 2, corruption: 2 })
     ),
     S(
-      `*Three registered challenges later—a monk in the Bamboo Sanctuary, an old general in the Ashen Wastes, a duellist in the Jade Metropolis, three clean wins—Qin Shuang stands in the arena with the Registry scroll, her name written in at second place behind an empty line.* “One more. The big one.” *She looks at you.* “Dugu Xue says yes. Or—” *She stops.* “Or I don't fight her. I start a school instead. Teach Lan and the next ones. Become first the slow way. Whichever you think.” *Scarlet:* “Don't say 'whatever you want'. I hate that.”`,
+      `*Three registered challenges later (a monk in the Bamboo Sanctuary, an old general in the Ashen Wastes, a duellist in the Jade Metropolis, three clean wins), Qin Shuang stands in the arena with the Registry scroll, her name written in at second place behind an empty line.* “One more. The big one.” *She looks at you.* “Dugu Xue says yes. Or…” *She stops.* “Or I don't fight her. I start a school instead. Teach Lan and the next ones. Become first the slow way. Whichever you think.” *Scarlet:* “Don't say 'whatever you want'. I hate that.”`,
       o("villain", "Fight Dugu Xue. Take it in one night", "Fight Dugu Xue. Take the title in one night, in front of everyone.",
-        `*The duel is talked about for a year: sabre against sword, thunder against edge, from dusk until the third bell. It ends with both women on their backs in the sand, laughing like maniacs, and the Registry's judge writing 'Qin Shuang—First Sabre Under Heaven' with shaking hands.* *Dugu Xue, flat on her back:* “Again. Next year.” *Qin Shuang:* “AGAIN!”`,
+        `*The duel is talked about for a year: sabre against sword, thunder against edge, from dusk until the third bell. It ends with both women on their backs in the sand, laughing like maniacs, and the Registry's judge writing 'Qin Shuang, First Sabre Under Heaven' with shaking hands.* *Dugu Xue, flat on her back:* “Again. Next year.” *Qin Shuang:* “AGAIN!”`,
         "First Sabre Under Heaven. Dugu Xue wants a rematch. I have a rival who loves the edge. Best night of my life.", { awe: 3, affection: 2 }, { setFlag: "qinshuang_life_title_duel" }),
       o("noble", "Start the school. Let the title come to you", "Start the school. Take Lan and every girl they call a whetstone. Let the title come to you.",
         `*She's quiet a long time.* “The slow way.” *She rolls the scroll.* “I hate the slow way.” *She looks out at the arena, where Qin Lan is practising alone.* “…The Thunder-Sabre Hall. For whetstones.” *She nods.* “First lesson: feel it lean. Second lesson: THAT DOESN'T COUNT.” *She grins.* “Okay. Slow way.”`,
         "A school for whetstones. Slow way. My name, my students. Mine. Number seventy-something.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "qinshuang_life_school" }),
       o("charm", "Both. Fight her, then teach whoever's watching", "Both. Fight Dugu Xue, and make every girl watching your first class.",
-        `*Her eyes go huge.* “Both.” *She grabs your face and kisses you, loud, in the middle of the arena.* “You greedy—both!” *The duel happens. She doesn't win. She doesn't lose either. The Registry writes 'Undecided', and the next morning forty girls are lined up at the arena gate asking for the woman who fought the sword-maniac to a draw.*`,
+        `*Her eyes go huge.* “Both.” *She grabs your face and kisses you, loud, in the middle of the arena.* “You greedy… both!” *The duel happens. She doesn't win. She doesn't lose either. The Registry writes 'Undecided', and the next morning forty girls are lined up at the arena gate asking for the woman who fought the sword-maniac to a draw.*`,
         "Undecided. Forty girls at the gate. I didn't get the title. I got something better. Don't tell Dugu Xue.", { affection: 3, awe: 1 }, { setFlag: "qinshuang_life_school" })
     )
   ),
@@ -1310,15 +1310,15 @@ const qinshuang: CompanionTalk[] = [
         "He held my hand first. Then told me. That's the right order. I was just practising.", { affection: 3, trust: 2 })
     ),
     S(
-      `*She stands up and starts unbuckling her storm-leathers—not with the shaking fingers of the first storm night, but quickly, angrily.* “Haoran called it Heaven's mistake. The clan called it a blessing. The healers called it a miracle.” *The leather drops. She turns her back to you, the scar branching from nape to waist in the lamplight.* “You. What do you call it. Now you know.”`,
+      `*She stands up and starts unbuckling her storm-leathers, not with the shaking fingers of the first storm night, but quickly, angrily.* “Haoran called it Heaven's mistake. The clan called it a blessing. The healers called it a miracle.” *The leather drops. She turns her back to you, the scar branching from nape to waist in the lamplight.* “You. What do you call it. Now you know.”`,
       o("noble", "Heaven's signature, on a page it couldn't finish", "Heaven's signature, on the one page it couldn't finish.",
         `*Her shoulders shake once.* “Couldn't finish.” *She doesn't turn around.* “You called it that before. At the storm night.” *Her voice cracks.* “You didn't know then. You just said it.” *A breath.* “You were right before you knew.”`,
         "Signature on an unfinished page. He said it before he knew. He was right. He's always right first.", { trust: 3, affection: 2 }),
       o("charm", "The first time you beat Heaven", "Your first win. Forty-one losses after it, but this one came first.",
-        `*She laughs, wet and startled.* “First win.” *She cranes round to try to see her own back.* “It's—a tally mark. A big one.” *She wipes her eyes on her wrist.* “Count it. Write it in the book. 'Zero. Beat Heaven.'”`,
+        `*She laughs, wet and startled.* “First win.” *She cranes round to try to see her own back.* “It's… a tally mark. A big one.” *She wipes her eyes on her wrist.* “Count it. Write it in the book. 'Zero. Beat Heaven.'”`,
         "Number zero: beat Heaven. Before all the others. He found the first entry.", { affection: 3, awe: 1 }),
       o("intimate", "Say nothing. Kiss the top of the scar", "Say nothing. Step behind her and kiss the top of the scar, where it begins.",
-        `*She gasps.* *Then she reaches back blindly, finds your hand, and pulls it round her waist.* “Again,” *she whispers.* “Lower. Where it branches. Nobody's ever—” *She doesn't finish.*`,
+        `*She gasps.* *Then she reaches back blindly, finds your hand, and pulls it round her waist.* “Again,” *she whispers.* “Lower. Where it branches. Nobody's ever…” *She doesn't finish.*`,
         "He didn't call it anything. He kissed it. That's what I call it now.", { affection: 4 })
     ),
     S(
@@ -1329,7 +1329,7 @@ const qinshuang: CompanionTalk[] = [
       fade("villain", "'Show me what Heaven was afraid of.'", "Show me what Heaven was so afraid of.",
         `*Her grin is all teeth.* “Everything,” *she says,* *and pins you, and the scar down her back blazes faintly in the dark like the summit in a storm.*`,
         "What Heaven feared. I showed him. He wasn't afraid. That's why he's mine.", { affection: 3, awe: 1 }),
-      fade("charm", "'That's one hundred and—I've lost count.'", "One hundred and—I've honestly lost count.",
+      fade("charm", "'That's one hundred and… I've lost count.'", "One hundred and… I've honestly lost count.",
         `*She laughs into your mouth.* “Good,” *she breathes.* “Stop counting.” *Her hands find your belt.* “That's my line. You stole it. Pay me back.”`,
         "He lost count. Finally. Me too. I'll find the number in the morning. Maybe.", { affection: 3 })
     )
@@ -1343,9 +1343,9 @@ const qinshuang: CompanionTalk[] = [
     S(
       `*The mouth of the Crimson Eclipse. The Echoes have come. Across the scorched field you see him: Qin Haoran, perfected, frost-thunder sword blazing, snow falling around him out of a clear sky because the Script says it should.* *Qin Shuang goes very still beside you.* “Him.” *Her sabre is already out.* “Perfect luck. Every gust, every crack, every slip. On purpose now.” *She looks at you.* “Forty-three. Let me.”`,
       o("noble", "Go. I'll call the luck", "Go. I'll stand at the edge and call every lean, like the forty-second.",
-        `*She nods once, the battle nod.* “Like forty-two.” *She steps onto the field.* *The Echo turns to her as the Script wrote—the loyal cousin, here to shield him—and pauses, puzzled, when she raises her sabre against it instead.* “Hello, cousin,” *she says.* “Wrong scene.”`,
+        `*She nods once, the battle nod.* “Like forty-two.” *She steps onto the field.* *The Echo turns to her as the Script wrote (the loyal cousin, here to shield him) and pauses, puzzled, when she raises her sabre against it instead.* “Hello, cousin,” *she says.* “Wrong scene.”`,
         "He'll call it. Like forty-two. I'll swing. Like forty-two. Heaven never learns.", { trust: 3, affection: 1 }),
-      o("villain", "Go—and don't call it a duel. Kill it", "Go. And this time it isn't a duel. It's a correction of your own.",
+      o("villain", "Go, and don't call it a duel. Kill it", "Go. And this time it isn't a duel. It's a correction of your own.",
         `*Her jaw sets.* “A correction.” *She tests the word.* “Heaven's been correcting me since I was seven.” *She walks out onto the field.* “My turn.”`,
         "My correction. On Heaven's copy. That's a fair trade for a lightning bolt at seven.", { awe: 2, affection: 1 }),
       o("intimate", "Remind her: you choose this. Not the Script", "You're not going because the Script put you here. Tell me you're choosing it.",
@@ -1353,7 +1353,7 @@ const qinshuang: CompanionTalk[] = [
         "Choosing. He made me check. I checked. It's me. Not the page. Me.", { affection: 3, trust: 2 })
     ),
     S(
-      `*The duel on the burning field. The Echo's luck is relentless: the ground cracks under her feet, wind tears at her eyes, her sabre catches on a falling stone. But she feels every lean a breath early now—your voice calling them from the edge—and she's already moved. Twenty exchanges. Thirty.* *Then from the left, the air goes white with cold: Queen Leng Shuang, arriving with her frost, raising a hand to freeze the Echo where it stands, exactly as the Script's last battle is turning.* *Qin Shuang screams across the field:* “MY QUEEN—THIS ONE'S MINE—”`,
+      `*The duel on the burning field. The Echo's luck is relentless: the ground cracks under her feet, wind tears at her eyes, her sabre catches on a falling stone. But she feels every lean a breath early now (your voice calling them from the edge), and she's already moved. Twenty exchanges. Thirty.* *Then from the left, the air goes white with cold: Queen Leng Shuang, arriving with her frost, raising a hand to freeze the Echo where it stands, exactly as the Script's last battle is turning.* *Qin Shuang screams across the field:* “MY QUEEN, THIS ONE'S MINE…”`,
       o("noble", "Ask the Queen to hold. It's Shuang's duel", "Call out to Leng Shuang: hold. This one is Qin Shuang's.",
         `*The Queen's hand stops in the air. For a heartbeat, frost hangs unmoving.* *Then Leng Shuang lowers her hand and says, very coldly,* “Finish it, then. Quickly.” *Qin Shuang laughs out loud, ducks a gust the Echo was written to win with, and puts her sabre through the perfect hero's perfect heart.* “FORTY-THREE.”`,
         "The Queen held for me. He asked her. Forty-three. Mine. The Queen watched.", { trust: 3, affection: 2 }),
@@ -1416,7 +1416,7 @@ const qinshuang: CompanionTalk[] = [
         `*She goes quiet, then scarlet, then quiet again.* “You'll outlive me.” *Not a question.* “I know. Ying Xue said. The Queen said.” *She grips your hand.* “Then remember them right. Every one. Especially the ones I won.” *Fiercely:* “And don't round up the ones you won.”`,
         "He'll remember. All of them. He'll cheat on the count. I'll haunt him about it.", { affection: 4, trust: 1 }),
       o("charm", "The skewer stall. A monument for the ages", "The skewer stall by the arena. Rename it after you. A monument.",
-        `*She laughs so hard she drops both notebooks.* “Qin Shuang's Reparations.” *She wipes her eyes.* “That's—that's actually—” *She stops laughing.* “…I want that. I want people eating skewers after losing and not feeling bad about it.” *She punches your arm.* “You got me again.”`,
+        `*She laughs so hard she drops both notebooks.* “Qin Shuang's Reparations.” *She wipes her eyes.* “That's… that's actually…” *She stops laughing.* “…I want that. I want people eating skewers after losing and not feeling bad about it.” *She punches your arm.* “You got me again.”`,
         "Qin Shuang's Reparations. Skewers for losers. Most honest monument in the provinces.", { affection: 3 })
     ),
     S(
@@ -1495,12 +1495,12 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life01", restHours: 30 },
     "Ying Xue and Hua Qian proposed that the Inner Pavilion be guarded by two knives. Zhao Linyu proposed otherwise, with an invoice.",
     S(
-      `*The Inner Pavilion's courtyard. Ying Xue and Hua Qian, both on the mountain this week, lounge on opposite ends of a bench, sharing a brazier in comfortable, murderous silence. Zhao Linyu, up on caravan business, stands in front of them with a ledger.* *Linyu:* “Two armed killers in the women's quarters. The insurance alone—” *Ying Xue, without opening her eyes:* “Heiress smells nervous.” *Hua Qian:* “She always smells nervous. It's the abacus.”`,
+      `*The Inner Pavilion's courtyard. Ying Xue and Hua Qian, both on the mountain this week, lounge on opposite ends of a bench, sharing a brazier in comfortable, murderous silence. Zhao Linyu, up on caravan business, stands in front of them with a ledger.* *Linyu:* “Two armed killers in the women's quarters. The insurance alone…” *Ying Xue, without opening her eyes:* “Heiress smells nervous.” *Hua Qian:* “She always smells nervous. It's the abacus.”`,
       o("charm", "Sit down between the two killers", "Sit down on the bench between Ying Xue and Hua Qian.",
         `*They both shift to make room without looking.* *Linyu stares at the three of you.* “Oh, wonderful. Now he's a killer too.” *Ying Xue, eyes still closed:* “Always was. Heiress just didn't have the nose for it.”`,
         "Big Cat sat in the middle. Two knives, one cat. Linyu's face. Worth a winter.", { affection: 3 }),
       o("noble", "Ask what the knives are proposing", "What exactly are you two proposing?",
-        `*Ying Xue sniffs and sits up.* “Two watches. Day and night. Her by day—she's prettier in daylight.” *Hua Qian smiles thinly.* “And she by night. She can't see in daylight; it's all that snow.” *Ying Xue:* “Anything comes into the Pavilion, it smells like blood before it smells like perfume.”`,
+        `*Ying Xue sniffs and sits up.* “Two watches. Day and night. Her by day; she's prettier in daylight.” *Hua Qian smiles thinly.* “And she by night. She can't see in daylight; it's all that snow.” *Ying Xue:* “Anything comes into the Pavilion, it smells like blood before it smells like perfume.”`,
         "He asked for the plan. Hua Qian and me, we had one. He listened. Linyu didn't.", { trust: 3 }),
       o("villain", "Tell Linyu the knives stay", "The knives stay, Linyu. Send the insurance bill to me.",
         `*Linyu's jaw tightens.* “Fine.” *She writes something.* “Billed.” *She turns on her heel.* *Ying Xue opens one eye and watches her go.* “Big Cat picked the knives.” *Satisfied:* “Hua Qian. You owe me a skewer.”`,
@@ -1519,14 +1519,14 @@ const yingxue: CompanionTalk[] = [
         "Pack. I said pack about the heiress. He heard it before I did.", { affection: 3, trust: 1 })
     ),
     S(
-      `*At the end of the wall, Ying Xue stops and sniffs toward the lit window of Linyu's counting room, where an abacus is clicking furiously.* “Two choices, Big Cat.” *Flat.* “Hua Qian and me make it official. The Two Knives of the Pavilion. Heiress hates it, gets used to it.” *Sniff.* “Or I go up there and—” *She grimaces as if the words taste bad.* “Make peace. Somehow. Don't know how. Never done it.”`,
+      `*At the end of the wall, Ying Xue stops and sniffs toward the lit window of Linyu's counting room, where an abacus is clicking furiously.* “Two choices, Big Cat.” *Flat.* “Hua Qian and me make it official. The Two Knives of the Pavilion. Heiress hates it, gets used to it.” *Sniff.* “Or I go up there and…” *She grimaces as if the words taste bad.* “Make peace. Somehow. Don't know how. Never done it.”`,
       o("villain", "Make it official. The Two Knives", "Make it official. The Two Knives of the Inner Pavilion. Linyu will adjust.",
         `*Her eyes gleam.* “Two Knives.” *She whistles, sharp; Hua Qian appears on the roof as if summoned.* “Big Cat says yes.” *Hua Qian:* “Of course he does.” *By morning there are two thin knife-marks cut into the Pavilion's gatepost, one high, one low. Nobody asks.*`,
         "Two Knives. Official. Marks on the gate. Linyu will invoice us. Let her.", { awe: 2, affection: 2 }, { setFlag: "yingxue_life_knives_pact" }),
       o("noble", "Go up. Bring her something you killed", "Go up there. Bring her something you killed. It's how you say sorry without the word.",
-        `*She stares at you.* *Then she disappears into the dusk.* *An hour later, the abacus stops clicking. A fine white fox pelt—perfectly cured, clearly days of work—lies across Linyu's desk, with a crude map drawn on the inside: the real way through the northern passes, every caravan-safe route.* *Linyu's voice, through the window, very quietly:* “…Oh.”`,
+        `*She stares at you.* *Then she disappears into the dusk.* *An hour later, the abacus stops clicking. A fine white fox pelt, perfectly cured, clearly days of work, lies across Linyu's desk, with a crude map drawn on the inside: the real way through the northern passes, every caravan-safe route.* *Linyu's voice, through the window, very quietly:* “…Oh.”`,
         "Brought her the real map. Inside a pelt. Never said the word. She heard it.", { trust: 3, affection: 2 }, { setFlag: "yingxue_life_linyu_truce" }),
-      o("charm", "Both. Two Knives, and one bribe for the heiress", "Both. The Two Knives—and bring Linyu something nice, so she can't object.",
+      o("charm", "Both. Two Knives, and one bribe for the heiress", "Both. The Two Knives, and bring Linyu something nice, so she can't object.",
         `*She sniffs, considering.* “Bribe the heiress.” *She thinks about it.* “Mink. Southern mink. She likes mink.” *Pause.* “I burned the last one.” *She sighs.* “Fine. I'll catch her a mink. Then she shuts up about the knives.” *She does, and Linyu does, almost.*`,
         "Caught the heiress a mink. She took it. Two Knives stay. Big Cat's a merchant at heart.", { affection: 3 }, { setFlag: "yingxue_life_knives_pact" })
     )
@@ -1562,11 +1562,11 @@ const yingxue: CompanionTalk[] = [
         "An hour. I let them bang an hour. Same as Lu. Then I knocked. That's fair. I think that's fair.", { awe: 2, corruption: 2 })
     ),
     S(
-      `*The door can be opened—with your strength and her knowledge of the seals. The star-beast that guards this tomb is stirring further in; open it, and you'll have to hold the passage while eleven rangers crawl out. Ma Shen's voice comes through the stone, hoarse.* “Xue. Didn't send for you to forgive us. Sent because you're the only one who walks out of these.” *A long silence.* “Lu would've wanted us to ask.”`,
+      `*The door can be opened, with your strength and her knowledge of the seals. The star-beast that guards this tomb is stirring further in; open it, and you'll have to hold the passage while eleven rangers crawl out. Ma Shen's voice comes through the stone, hoarse.* “Xue. Didn't send for you to forgive us. Sent because you're the only one who walks out of these.” *A long silence.* “Lu would've wanted us to ask.”`,
       o("noble", "Open it. Hold the passage together", "Open it. We hold the passage together while every one of them walks out.",
-        `*It takes the two of you to hold the beast back. Eleven rangers crawl past you, one by one. Ma Shen is last—old, frostbitten—and he stops in front of Ying Xue.* “Kinslayer,” *he says.* *Then he kneels in the tomb dust.* “Sorry. Seven years slow.” *She looks at him a long time.* “…Same,” *she says.*`,
+        `*It takes the two of you to hold the beast back. Eleven rangers crawl past you, one by one. Ma Shen is last, old, frostbitten, and he stops in front of Ying Xue.* “Kinslayer,” *he says.* *Then he kneels in the tomb dust.* “Sorry. Seven years slow.” *She looks at him a long time.* “…Same,” *she says.*`,
         "Ma Shen knelt. Said sorry. Seven years slow. Same words I said to Lu. We're square. Strange.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "yingxue_life_band_saved" }),
-      o("villain", "Open it—for a price: the band swears to her", "Open it—on one condition. The band swears to the Hound of Cloudpeak, or the door stays shut.",
+      o("villain", "Open it, for a price: the band swears to her", "Open it, on one condition. The band swears to the Hound of Cloudpeak, or the door stays shut.",
         `*She relays it through the stone, flat.* *A long silence. Then Ma Shen:* “…Sworn.” *You open it. Eleven rangers crawl out and kneel to her, one by one, in the tomb dust.* *Ying Xue looks down at them, collar gleaming.* “Up. You track for Cloudpeak now.” *To you, quietly:* “Feels good. Shouldn't. Does.”`,
         "Eleven rangers kneeling to me. The band that spat at me. Big Cat bought them for me with a door.", { awe: 3, corruption: 2 }, { setFlag: "yingxue_life_band_saved" }),
       o("intimate", "Leave it to her. It's her door", "This is your door, Xue. Your choice. I'll back either one.",
@@ -1593,7 +1593,7 @@ const yingxue: CompanionTalk[] = [
         "He wants to hunt me. In first snow. Nobody's ever been good enough to try.", { awe: 2, affection: 2 })
     ),
     S(
-      `*Deep in the snowbound pines, the world gone white and silent. You've found her—or she's let you find her—at the edge of a hot spring steaming in a hollow of black rock, snow melting as it falls on the water.* *She's crouched on a stone, cloak off, watching you come with half-lidded amber eyes.* “Took you long enough.” *Sniff.* “Smelled you from the ridge. Waited.”`,
+      `*Deep in the snowbound pines, the world gone white and silent. You've found her (or she's let you find her) at the edge of a hot spring steaming in a hollow of black rock, snow melting as it falls on the water.* *She's crouched on a stone, cloak off, watching you come with half-lidded amber eyes.* “Took you long enough.” *Sniff.* “Smelled you from the ridge. Waited.”`,
       o("intimate", "Kneel in the snow in front of her", "Kneel in the snow in front of her stone, so your eyes are level.",
         `*Something shifts in her face.* “Kneeling.” *She reaches out and puts one cold hand flat on your chest.* “Hound kneels. Not the cat.” *Her voice drops.* “…Don't get up yet.”`,
         "He knelt in the snow for me. Hound's supposed to kneel. He did it anyway. My throat went tight.", { affection: 4 }),
@@ -1601,7 +1601,7 @@ const yingxue: CompanionTalk[] = [
         `“Am.” *She looks down at herself, then at you.* “Ran hard. Rangers run hot.” *She tilts her head toward the steaming water.* “Spring's warmer.” *She stands, and the white winter silks she was wearing slide off into the snow.* “Practical.”`,
         "He noticed the snow melting. Of course he noticed. That's what I wanted him to notice.", { affection: 3, awe: 1 }),
       o("villain", "Tell her you've caught her, and claim her", "Tell her she's been caught, fair and square, and now she's yours.",
-        `*She doesn't move.* “Caught.” *A long pause, eyes gleaming.* “Rangers' rule. Whoever tracks the quarry—” *She slides off the stone toward you.* “—eats it.”`,
+        `*She doesn't move.* “Caught.” *A long pause, eyes gleaming.* “Rangers' rule. Whoever tracks the quarry…” *She slides off the stone toward you.* “…eats it.”`,
         "Caught. In first snow. Fair and square. I let him. Mostly. He tracked well.", { affection: 3, corruption: 1 })
     ),
     S(
@@ -1613,7 +1613,7 @@ const yingxue: CompanionTalk[] = [
         `*Her eyes go dark.* “Rangers' rule,” *she breathes approvingly,* *and lies back against the black rock in the steam, and the noise you both make scares every bird out of the pines.*`,
         "He used the rangers' rule on me. Every bird for ten li left. Good hunt.", { affection: 3, awe: 1 }),
       fade("charm", "'Practical woman. Very practical.'", "Very practical, Xue. Very, very practical.",
-        `*She laughs—a real, startled laugh that echoes off the rocks.* “Shut up.” *She drags you deeper into the water by your collar.* “Shut up and be practical.”`,
+        `*She laughs, a real, startled laugh that echoes off the rocks.* “Shut up.” *She drags you deeper into the water by your collar.* “Shut up and be practical.”`,
         "He laughed at my excuse. I laughed back. In a spring, in the snow. I don't laugh.", { affection: 3 })
     )
   ),
@@ -1624,7 +1624,7 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life04", restHours: 36, minChapter: 9 },
     "In the Velvet Abyss after the coup, Ying Xue hunted Cardinal Yin's men through a city of illusions. A nine-tailed fox tried to distract her. With you.",
     S(
-      `*The Velvet Abyss, the night after the eclipse coup. The city is a maze of silk and smoke, and half of what you see isn't there—fox-fire illusions spun by Mei Ying to confuse the Cardinal's fleeing men.* *Ying Xue moves through it as if it isn't there at all, nose up.* “Illusions smell of nothing.” *Sniff.* “Cardinal's men smell of incense and fear. Six of them. That way.”`,
+      `*The Velvet Abyss, the night after the eclipse coup. The city is a maze of silk and smoke, and half of what you see isn't there: fox-fire illusions spun by Mei Ying to confuse the Cardinal's fleeing men.* *Ying Xue moves through it as if it isn't there at all, nose up.* “Illusions smell of nothing.” *Sniff.* “Cardinal's men smell of incense and fear. Six of them. That way.”`,
       o("noble", "Follow her lead, no questions", "Follow her lead through the illusions without a single question.",
         `*She leads you through a wall that isn't a wall, across a bridge that's actually a bridge, down an alley full of phantom lanterns.* “Good,” *she mutters.* “Didn't ask. Most people ask. Then they stop to look. Then they get lost.”`,
         "He didn't ask. Followed my nose. Trusted it more than his eyes. That's what a cat does with a hound.", { trust: 3 }),
@@ -1648,7 +1648,7 @@ const yingxue: CompanionTalk[] = [
         "He threatened the fox for me. Fox liked it. I'll be watching the fox. Closely.", { awe: 2, affection: 1 })
     ),
     S(
-      `*Dawn. Six of the Cardinal's men kneel in the courtyard, tied with ranger's cord, alive—Ying Xue has kept her word on fingers. One of them, an older man in grey, smells different to her. She keeps sniffing him, frowning.* “This one's not incense.” *Sniff.* “Tribunal ink. Like the scout at your door, back then.” *She looks at you, eyes narrow.* “Same office. Maybe the same master.”`,
+      `*Dawn. Six of the Cardinal's men kneel in the courtyard, tied with ranger's cord, alive; Ying Xue has kept her word on fingers. One of them, an older man in grey, smells different to her. She keeps sniffing him, frowning.* “This one's not incense.” *Sniff.* “Tribunal ink. Like the scout at your door, back then.” *She looks at you, eyes narrow.* “Same office. Maybe the same master.”`,
       o("noble", "The scout I sent home. His master kept him on", "The scout I sent home. His master never stopped watching.",
         `*She nods slowly.* “Mercy has a long trail.” *She doesn't sound angry. She sounds like she's reading tracks.* “You let one go. He went home and told them where to send six more.” *Sniff.* “Still glad you let him go?” *She waits for the answer.*`,
         "Big Cat's mercy came back on him. He'll do it again anyway. That's the kind of cat he is.", { trust: 2, awe: 1 }, { req: { flag: "yingxue_scout_spared" } }),
@@ -1670,7 +1670,7 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life05", restHours: 30, minChapter: 9 },
     "In the Upper Citadel, Ying Xue killed a Tribunal minister you had wanted alive. Then you had the first real fight of your life together.",
     S(
-      `*The Upper Citadel. You come down the white jade corridor to find Ying Xue crouched over a body in a minister's robes, wiping Lu's knife on his sleeve. Minister Wen of the Tribunal's Ledger Office—the man you had spent a month arranging to turn.* *She looks up, completely calm.* “Smelled him plotting. Third time this week. He was going to poison your wine at the ninth bell.” *She stands.* “Not any more.”`,
+      `*The Upper Citadel. You come down the white jade corridor to find Ying Xue crouched over a body in a minister's robes, wiping Lu's knife on his sleeve. Minister Wen of the Tribunal's Ledger Office: the man you had spent a month arranging to turn.* *She looks up, completely calm.* “Smelled him plotting. Third time this week. He was going to poison your wine at the ninth bell.” *She stands.* “Not any more.”`,
       o("villain", "Tell her coldly she's ruined a month's work", "That man was mine to turn, Xue. A month of work. You've ruined it.",
         `*Her eyes narrow.* “Yours to turn.” *Flat.* “He was going to poison you.” *She sheathes the knife with a sharp click.* “Next time I'll wait till you've drunk it. Then you can turn him while you die.”`,
         "He's angry. At me. For keeping him alive. I don't understand cats.", { awe: 1, affection: -2 }),
@@ -1694,9 +1694,9 @@ const yingxue: CompanionTalk[] = [
         "Clever hound. He wants the dangerous kind. Of course he does. Big Cat.", { awe: 2, trust: 1 })
     ),
     S(
-      `*The clouds turn gold with sunset. She pulls Lu's knife from her belt and lays it across her knees.* “So.” *Flat.* “New rule. You make it. I keep it.” *She touches the collar at her throat.* “Leash short—I ask before every bite. Or leash long—I bite what I smell, and you clean up after.” *She looks at you.* “Pick. I'll sulk either way. Then I'll stop.”`,
-      o("noble", "Short. Ask first, unless I'm in danger that moment", "Ask first, every time—unless the danger is right in front of you, that very moment.",
-        `*She turns the rule over carefully.* “Ask first. Unless the knife's already moving.” *She nods once.* “Good rule. Clear trail.” *She sheathes Lu's knife.* “Minister Wen—his knife wasn't moving yet.” *Gruff:* “I should've asked. …Sorry. There. Rangers don't. Hound does.”`,
+      `*The clouds turn gold with sunset. She pulls Lu's knife from her belt and lays it across her knees.* “So.” *Flat.* “New rule. You make it. I keep it.” *She touches the collar at her throat.* “Leash short: I ask before every bite. Or leash long: I bite what I smell, and you clean up after.” *She looks at you.* “Pick. I'll sulk either way. Then I'll stop.”`,
+      o("noble", "Short. Ask first, unless I'm in danger that moment", "Ask first, every time, unless the danger is right in front of you, that very moment.",
+        `*She turns the rule over carefully.* “Ask first. Unless the knife's already moving.” *She nods once.* “Good rule. Clear trail.” *She sheathes Lu's knife.* “Minister Wen: his knife wasn't moving yet.” *Gruff:* “I should've asked. …Sorry. There. Rangers don't. Hound does.”`,
         "Ask first unless it's moving. Good rule. And I said sorry. To him. On a wall above Heaven.", { trust: 3, affection: 2 }, { setFlag: "yingxue_life_leash_kept" }),
       o("villain", "Long. I'll clean up. I always do", "Long. Bite what you smell. I'll clean up after you. I always do.",
         `*Her eyes gleam in the gold light.* “Long.” *She slides a little closer on the wall.* “You'll clean up.” *Sniff.* “Tribunal won't like it.” *A slow wolf's smile.* “Good. Let them smell me in every corridor.”`,
@@ -1725,7 +1725,7 @@ const yingxue: CompanionTalk[] = [
         "Seven red circles. He noticed. I planned it. He'll come. Every time.", { affection: 3 })
     ),
     S(
-      `*She rolls a stone across the map, idly.* “Problem.” *Flat.* “Forty-one tombs. One hound. Takes my whole life. Takes me away from you for seasons.” *Sniff.* “Or—I make a band. Rangers. Trained right. Mine. Tomb-wardens.” *She doesn't look up.* “Never led anyone. Always went alone. Even with the old band. Point, never chief.”`,
+      `*She rolls a stone across the map, idly.* “Problem.” *Flat.* “Forty-one tombs. One hound. Takes my whole life. Takes me away from you for seasons.” *Sniff.* “Or… I make a band. Rangers. Trained right. Mine. Tomb-wardens.” *She doesn't look up.* “Never led anyone. Always went alone. Even with the old band. Point, never chief.”`,
       o("intimate", "Tell her she'd be a good chief", "You'd be a good chief. You already keep everyone alive. You just never admit it.",
         `*She stops the stone.* “Keep everyone alive.” *She thinks about it.* “Qin Shuang. Hua Qian. The heiress's caravans, now.” *Sniff.* “…Ma Shen's band.” *She looks at you sideways.* “Didn't notice. You noticed.”`,
         "I keep everyone alive. He said it like it was obvious. I never noticed. He notices everything.", { affection: 3, trust: 1 }),
@@ -1744,7 +1744,7 @@ const yingxue: CompanionTalk[] = [
       o("villain", "The old way. Every tomb is yours alone", "The old way. Every tomb is yours. Nobody else's hands on Heaven's treasures.",
         `*A slow, satisfied nod.* “Mine.” *She tucks the roll inside her fur.* “Gone by spring. Back by first snow.” *She looks at you.* “Hot spring, first snow. You remember.” *She leans close and sniffs your throat once, as if memorising.* “So I can find you after.”`,
         "Alone, and his. Back by first snow. He'll be at the spring. He'll be there.", { awe: 2, affection: 2 }, { setFlag: "yingxue_life_lone_hunter" }),
-      o("intimate", "A band—and I walk the first tomb with you", "A band. And I walk the first tomb with you, at the front. Then they follow.",
+      o("intimate", "A band, and I walk the first tomb with you", "A band. And I walk the first tomb with you, at the front. Then they follow.",
         `*She stares at you.* “The front.” *A long pause.* “Point position. That's mine.” *Sniff.* “…Share it. Once. First tomb.” *She grips your wrist, hard.* “If something comes through a door, I'm holding it. Not you. That's the rule.”`,
         "First tomb, side by side. He'll want to hold the door. I won't let him. That's love, for rangers.", { affection: 3, trust: 2 }, { setFlag: "yingxue_life_new_band" })
     )
@@ -1756,7 +1756,7 @@ const yingxue: CompanionTalk[] = [
     { afterTalk: "yingxue_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, Ying Xue told you that you'd started to smell of the Script. She had her own way of covering it.",
     S(
-      `*Night, after the Starfall Court. She comes to your chamber without knocking, as always, and stops dead in the doorway, sniffing. Her hackles—there's no other word—are up.* “Big Cat.” *Her voice is very low.* “You smell of ink.” *She doesn't come closer.* “Old ink. Same as the lucky boys smell. Same as the tomb door with Haoran's name.” *She grips Lu's knife.* “What did the star-woman do to you?”`,
+      `*Night, after the Starfall Court. She comes to your chamber without knocking, as always, and stops dead in the doorway, sniffing. Her hackles (there's no other word) are up.* “Big Cat.” *Her voice is very low.* “You smell of ink.” *She doesn't come closer.* “Old ink. Same as the lucky boys smell. Same as the tomb door with Haoran's name.” *She grips Lu's knife.* “What did the star-woman do to you?”`,
       o("noble", "Tell her the truth Xing Lan told you", "Tell her plainly: Xing Lan showed you that your rebirth was written. Every step of it.",
         `*She listens without moving, just her nostrils flaring.* “Written.” *Flat.* “Your body. Your sect burning. Every boy who came up the stair.” *She finally steps inside.* “So the smell was always there. Underneath. Tonight it's on top.” *She circles you, slowly, sniffing.* “Because you know now.”`,
         "Written. He was written, like the boys. But he smells like a cat underneath. I checked.", { trust: 3 }),
@@ -1813,13 +1813,13 @@ const yingxue: CompanionTalk[] = [
     S(
       `*The ravine below the wound. Eight perfect Echoes follow a figure in white wolf-fur down a narrow trail between black cliffs, every step the Script's step: the guide leads, the heroes trust. At the ravine's deepest point, the guide stops.* *“Here,”* says the Echo of Lin Feng, perfect and certain, an old soul murmuring in his ring. *“Here's where you die, so we escape.”* *Ying Xue turns around and smiles at them.* “No,” *she says.* “Here's where I leave.” *She looks up the cliff at you.* “Big Cat. Now.”`,
       o("villain", "Bring the cliffs down on all eight", "Bring the cliffs down on all eight of them.",
-        `*The ravine roars. Black stone pours down in a single avalanche.* *Ying Xue is already gone—up a ranger's rope she hid there the night before, hand over hand, out of the dust.* *She hauls herself over the edge beside you, coughing, grinning, white with stone dust.* “Three lines,” *she rasps.* “I wrote them a fourth.”`,
+        `*The ravine roars. Black stone pours down in a single avalanche.* *Ying Xue is already gone: up a ranger's rope she hid there the night before, hand over hand, out of the dust.* *She hauls herself over the edge beside you, coughing, grinning, white with stone dust.* “Three lines,” *she rasps.* “I wrote them a fourth.”`,
         "Eight heroes in a trap. The guide walked out. Script couldn't follow. I promised. I kept it.", { awe: 3, affection: 2 }),
       o("noble", "Wait until she's clear. Then bring them down", "Wait. Don't move until she's on the rope and clear.",
-        `*It costs a heartbeat—the Echoes are already lunging. She's on the rope, climbing, and one perfect blade grazes her boot.* *Then she's clear, and you bring the cliffs down.* *She rolls over the edge, panting, and looks at you.* “You waited.” *Sniff.* “Almost lost two of them, waiting.” *She grips your hand.* “Don't care. You waited.”`,
+        `*It costs a heartbeat; the Echoes are already lunging. She's on the rope, climbing, and one perfect blade grazes her boot.* *Then she's clear, and you bring the cliffs down.* *She rolls over the edge, panting, and looks at you.* “You waited.” *Sniff.* “Almost lost two of them, waiting.” *She grips your hand.* “Don't care. You waited.”`,
         "He waited for me. Risked two Echoes for a heartbeat of my climb. Big Cat chose the hound.", { affection: 3, trust: 2 }),
       o("charm", "Call down that she's a terrible guide", "Call down to the Echoes that she's the worst guide in the north.",
-        `*The Echoes look up, confused—there's no line for that.* *Ying Xue, halfway up the rope, laughs out loud.* “WORST!” *She's over the edge before they've worked it out, and the cliffs come down on eight puzzled heroes.* *She sprawls in the dust beside you.* “Worst guide,” *she wheezes.* “Best trap.”`,
+        `*The Echoes look up, confused; there's no line for that.* *Ying Xue, halfway up the rope, laughs out loud.* “WORST!” *She's over the edge before they've worked it out, and the cliffs come down on eight puzzled heroes.* *She sprawls in the dust beside you.* “Worst guide,” *she wheezes.* “Best trap.”`,
         "Worst guide. Best trap. He made them hesitate with a joke. One breath was enough.", { affection: 3, awe: 1 })
     ),
     S(
@@ -1869,7 +1869,7 @@ const yingxue: CompanionTalk[] = [
         "Cat with big teeth. On his Gate. Rangers will laugh for a hundred years. They'll also stay out.", { affection: 3 })
     ),
     S(
-      `*She stands, brushes the snow off, and draws Lu's knife—or her own, if she left his in the ravine—from her belt. She holds it out to you, hilt first, as she did the day she swore.* “Last hunt, Big Cat.” *Flat.* “Point me at something. Anything. One more. Then I'll know what I am after.”`,
+      `*She stands, brushes the snow off, and draws Lu's knife (or her own, if she left his in the ravine) from her belt. She holds it out to you, hilt first, as she did the day she swore.* “Last hunt, Big Cat.” *Flat.* “Point me at something. Anything. One more. Then I'll know what I am after.”`,
       o("noble", "Point at the Gate. Home. Guard it", "Point her at the Grand Mountain Gate. Home. Guard it.",
         `*She turns and looks at the Gate, far below, with the morning light on it.* “Home.” *Sniff.* “Good hunt. Never ends.” *She sheathes the knife.* “Guarding the den.” *She takes your hand, which she rarely does in daylight.* “Okay. That's what I am.”`,
         "Home. The last hunt is home. It never ends. I'm a hound with a den. Good.", { trust: 3, affection: 2 }),
@@ -1913,7 +1913,7 @@ const yanfeiyan: CompanionTalk[] = [
         "Brother checks the edge of the blade. Every general should. Most don't.", { awe: 2, trust: 1 })
     ),
     S(
-      `*He walks you along the lines of men at breakfast, all eating, all fed, many still thin around the eyes.* “Here's the trouble, Brother.” *Clipped.* “Legion's built for one thing. Holding a line while hungry. Nobody's hungry. Nobody's at the line.” *He watches a veteran stare at his full bowl as if it's a trick.* “Men like that, with nothing to hold—they start holding grudges. Or bottles. I've seen it.”`,
+      `*He walks you along the lines of men at breakfast, all eating, all fed, many still thin around the eyes.* “Here's the trouble, Brother.” *Clipped.* “Legion's built for one thing. Holding a line while hungry. Nobody's hungry. Nobody's at the line.” *He watches a veteran stare at his full bowl as if it's a trick.* “Men like that, with nothing to hold, they start holding grudges. Or bottles. I've seen it.”`,
       o("noble", "Ask what he'd have them do", "What would you have them do, if it were your choice alone?",
         `*He doesn't need to think.* “Farm.” *Flat.* “Half of them were farmers' sons before the levy. Give them land below the ridge. Let them grow the grain they eat.” *He looks at the granary.* “Then nobody sells it out from under them. Ever.”`,
         "Brother asked what I'd choose. I said farm. Never said that out loud. Sounds soft. It isn't.", { trust: 3 }),
@@ -1932,7 +1932,7 @@ const yanfeiyan: CompanionTalk[] = [
       o("villain", "Drill. The Script isn't done with us", "Drill. Every day. The Script isn't finished with us, and I want the Banner ready.",
         `*He picks up the war seal and presses it down hard.* “Drill.” *A short nod.* “Twice daily, full kit, rations first.” *He meets your eyes.* “They'll be the most dangerous men in the Nine Provinces in a year.” *Quieter:* “Most of them want that. Some of them don't know they don't.”`,
         "Drill. Brother wants the blade sharp. I'll sharpen it. I'll watch the ones who break.", { awe: 3, trust: 1 }, { setFlag: "yanfeiyan_life_drilled" }),
-      o("intimate", "Both. Spring planting, autumn drill. Ask them", "Both—and let each man choose. Ask them, Brother. Nobody ever asked them anything.",
+      o("intimate", "Both. Spring planting, autumn drill. Ask them", "Both, and let each man choose. Ask them, Brother. Nobody ever asked them anything.",
         `*He stares at you.* “Ask them.” *As if the idea is in a foreign language.* *That afternoon he stands on a barrel in the mess hall and asks three thousand men what they want. It takes four hours. Half choose land. Half choose the spear. Everyone eats twice.* *That night he finds you.* “Nobody ever asked them, Brother.” *That's all he says.*`,
         "Asked them. Three thousand men. Took four hours. Best four hours of my life since the Gate.", { affection: 3, trust: 2 }, { req: { affection: 85 }, setFlag: "yanfeiyan_life_farmers" })
     )
@@ -1999,14 +1999,14 @@ const yanfeiyan: CompanionTalk[] = [
         "He knew I'd packed. Of course. I came to him first. That's the change in me. He saw it.", { affection: 2, trust: 1 })
     ),
     S(
-      `*He traces a route on the map: Cloudpeak to the capital's northern grain city, the same one he broke ten years ago.* “Two ways, Brother. Way one: I march. Three thousand, three days. Break the gates again. Feed the prefectures. Declared traitor again—this time with your name next to mine.” *His finger moves.* “Way two: we buy it. Zhao Linyu's houses, Feng Zhi's Metropolis. Triple price. The ministers get rich off the famine. People eat.” *Flat:* “I know which I want. I want you to pick.”`,
+      `*He traces a route on the map: Cloudpeak to the capital's northern grain city, the same one he broke ten years ago.* “Two ways, Brother. Way one: I march. Three thousand, three days. Break the gates again. Feed the prefectures. Declared traitor again, this time with your name next to mine.” *His finger moves.* “Way two: we buy it. Zhao Linyu's houses, Feng Zhi's Metropolis. Triple price. The ministers get rich off the famine. People eat.” *Flat:* “I know which I want. I want you to pick.”`,
       o("noble", "Ask which he wants. Then ask why", "Tell me which you want. Then tell me why.",
-        `*He doesn't hesitate.* “March.” *Then he does hesitate.* “Why. Because—” *He stops.* “Because if I buy it, I'm paying them. For what they did to my men.” *He looks at the seals.* “That's not a reason to march. That's a grudge.” *A long breath.* “…Forty thousand don't care about my grudge.”`,
+        `*He doesn't hesitate.* “March.” *Then he does hesitate.* “Why. Because…” *He stops.* “Because if I buy it, I'm paying them. For what they did to my men.” *He looks at the seals.* “That's not a reason to march. That's a grudge.” *A long breath.* “…Forty thousand don't care about my grudge.”`,
         "Brother made me say why. The why was a grudge. I hate that he can do that. I'm grateful he can.", { trust: 3, affection: 1 }),
       o("villain", "March. Let the capital see the Banner", "March. Let the old court see what the 'bandit general' does with a real army behind him.",
         `*His eyes go hard and bright.* “Let them see.” *He straightens.* “Ten years ago I had eight hundred starving men. Now I've three thousand fed ones and a sect behind me.” *He taps the grain city.* “They'll open the gates before we reach them. Watch.”`,
         "March. Brother wants them to see. So do I. Gods, so do I.", { awe: 3, demon: 1 }),
-      o("charm", "Buy it—then send the bill to the ministers", "Buy it at triple. Then send the bill to the three ministers, with the Banner's compliments.",
+      o("charm", "Buy it, then send the bill to the ministers", "Buy it at triple. Then send the bill to the three ministers, with the Banner's compliments.",
         `*He stares at you, then makes a sound that might be a laugh.* “Bill them.” *He thinks about it.* “Feng Zhi could make it stick. Debt decree. Their own estates.” *A slow, grim smile.* “They'd pay for the famine they made. Out of their own grain.” *He nods.* “Brother, you're a worse villain than they wrote me.”`,
         "Bill the ministers for their own famine. I'd never have thought it. Soldiers don't think in ledgers.", { affection: 2, awe: 2 })
     ),
@@ -2030,12 +2030,12 @@ const yanfeiyan: CompanionTalk[] = [
     { afterTalk: "yanfeiyan_life03", restHours: 36 },
     "Yan Feiyan showed you the chest he never opens: letters from the families of the men who didn't walk out of the Iron Gate. Every one unanswered.",
     S(
-      `*The marshal's quarters. A battered army chest sits open at the foot of his cot, packed to the lid with letters—tied in bundles, sorted by village, some ten years old.* *He stands over it at parade rest, which is how he stands when he's afraid.* “Families of the two thousand two hundred, Brother.” *Flat.* “They write. Every year. 'Where is my son.' 'Did he suffer.' 'Did he eat.'” *His jaw tightens.* “Never answered one. Couldn't.”`,
+      `*The marshal's quarters. A battered army chest sits open at the foot of his cot, packed to the lid with letters, tied in bundles, sorted by village, some ten years old.* *He stands over it at parade rest, which is how he stands when he's afraid.* “Families of the two thousand two hundred, Brother.” *Flat.* “They write. Every year. 'Where is my son.' 'Did he suffer.' 'Did he eat.'” *His jaw tightens.* “Never answered one. Couldn't.”`,
       o("noble", "Sit down on the floor beside the chest", "Sit down on the floor beside the chest, and pick up the first bundle.",
         `*He watches you untie it.* *After a while he sits too, stiffly, on the other side.* “That one's Shu village.” *He doesn't need to look.* “Eleven men. I know every name.” *A long breath.* “Read one to me, Brother. I can't read them myself.”`,
         "Brother sat on the floor with the letters. I couldn't, alone. Ten years. He just sat.", { trust: 3, affection: 1 }),
       o("charm", "Ask why he kept them, if he never read them", "If you never answer them, why keep them?",
-        `*He doesn't answer for a long time.* “Because burning them is worse.” *Short.* “Because they're the only ones still asking about my men.” *He looks at the chest.* “Everyone else forgot. The court. The army. Them—they still write.”`,
+        `*He doesn't answer for a long time.* “Because burning them is worse.” *Short.* “Because they're the only ones still asking about my men.” *He looks at the chest.* “Everyone else forgot. The court. The army. Them… they still write.”`,
         "Why keep them. Because they're still asking. Nobody else is. Brother made me say it.", { trust: 2, affection: 1 }),
       o("villain", "Note these families must hate the old court", "Two thousand two hundred families who know the old court starved their sons. That's a province's worth of grievance.",
         `*He gives you a long, flat look.* “That's not why I showed you.” *A pause.* “…But you're right. Every village in that chest hates the capital.” *He closes the lid halfway.* “Don't use them, Brother. Not them. Anyone else.”`,
@@ -2056,9 +2056,9 @@ const yanfeiyan: CompanionTalk[] = [
     S(
       `*He looks at the chest, at two thousand two hundred families.* “If I start, Brother, I can't stop. Every one. Years of it.” *He picks up a brush and turns it over.* “Or I close the lid. Let them go on asking.” *Hoarse:* “Which is kinder? I don't know. I'm a soldier. I don't know kind.”`,
       o("noble", "Answer every one. I'll write beside you", "Answer every one. I'll sit here and write beside you, as many nights as it takes.",
-        `*He stares at you.* “Every one.” *He looks at the chest.* “That's—that's a year, Brother.” *You pick up a brush.* *He watches you write the first line of the first letter.* *Then he picks up his own.* *The lamp burns until dawn. And the next night. And the next.*`,
+        `*He stares at you.* “Every one.” *He looks at the chest.* “That's… that's a year, Brother.” *You pick up a brush.* *He watches you write the first line of the first letter.* *Then he picks up his own.* *The lamp burns until dawn. And the next night. And the next.*`,
         "Every one. Brother writes beside me. Two thousand two hundred. We've done forty. Good start.", { trust: 3, affection: 3, righteous: 1 }, { setFlag: "yanfeiyan_life_letters_answered" }),
-      o("charm", "Answer them—and pension every family from the granary", "Answer every one—and send each family a pension from the Cloudpeak granary. Rice, every year.",
+      o("charm", "Answer them, and pension every family from the granary", "Answer every one, and send each family a pension from the Cloudpeak granary. Rice, every year.",
         `*His hand stops on the brush.* “Rice.” *His voice cracks.* “Every year.” *He looks at you as if you've given him something he didn't know he could want.* “They'll know their sons' marshal fed them. Finally.” *He bends over the first letter.* “Brother. I'll never be able to repay this.”`,
         "Rice to their mothers every year. From Cloudpeak. Their sons finally fed, in a way. Brother found the way.", { trust: 3, affection: 3 }, { setFlag: "yanfeiyan_life_letters_answered" }),
       o("villain", "Close the lid. Some wounds should stay shut", "Close the lid, Brother. Some wounds don't heal if you open them.",
@@ -2075,13 +2075,13 @@ const yanfeiyan: CompanionTalk[] = [
     S(
       `*The Velvet Abyss, two days after the eclipse coup. In a barracks behind the Cardinal's palace, the Blood Banner has found his last regiment: two thousand soldiers in grey, still at their posts, thin as rakes. They haven't been fed in a week. The Cardinal fled with the stores.* *Yan Feiyan walks down their lines with a face like a closed gate.* “He starved them, Brother. To keep them loyal. Hungry men don't ask questions.” *Very quietly:* “I know that trick. Never used it on purpose.”`,
       o("noble", "Order the Banner's field kitchens set up here, now", "Get the field kitchens here. Feed them first. Questions after.",
-        `*He's already shouting orders before you've finished.* “Cauldrons! Broth, slow, thin first—they'll be sick on rich food.” *He turns back to you.* “Thank you, Brother.” *Then, raising his ruined voice to the whole grey regiment:* “Sit down. Eat. Nobody asks you anything until you've eaten twice.”`,
+        `*He's already shouting orders before you've finished.* “Cauldrons! Broth, slow, thin first; they'll be sick on rich food.” *He turns back to you.* “Thank you, Brother.” *Then, raising his ruined voice to the whole grey regiment:* “Sit down. Eat. Nobody asks you anything until you've eaten twice.”`,
         "Feed them first. Brother said it. I'd have said it. Same words. We're the same, there.", { trust: 3, righteous: 2 }),
       o("villain", "Note two thousand men who'll owe the Banner their lives", "Two thousand trained men who'll owe the Blood Banner their lives by tonight.",
         `*He looks at you sideways.* “By tonight.” *He watches a grey soldier sway on his feet.* “Fed men owe the man who feeds them.” *Flat:* “I know that too.” *He signals the kitchens.* “I'll feed them because they're hungry, Brother. You can count the debt.”`,
         "Brother counts the debt. I count the bowls. Both counts end up in the same place.", { awe: 2, trust: 1 }),
       o("charm", "Ask whether the Cardinal left any dumplings", "Did the Cardinal at least leave any dumplings behind?",
-        `*A grey soldier in the front rank, hollow-eyed, actually laughs—a cracked, startled sound.* *Yan Feiyan glances at him, then at you.* “No dumplings.” *To the soldier:* “There will be. Tonight.” *The soldier's eyes fill.* *Yan Feiyan turns away fast and starts shouting at the cooks.*`,
+        `*A grey soldier in the front rank, hollow-eyed, actually laughs: a cracked, startled sound.* *Yan Feiyan glances at him, then at you.* “No dumplings.” *To the soldier:* “There will be. Tonight.” *The soldier's eyes fill.* *Yan Feiyan turns away fast and starts shouting at the cooks.*`,
         "Brother made a starving man laugh. I had to turn around. Old Wu's making dumplings tonight.", { affection: 3 })
     ),
     S(
@@ -2104,7 +2104,7 @@ const yanfeiyan: CompanionTalk[] = [
       o("villain", "Take all of them. The Banner needs the numbers", "Take all two thousand. The Banner will need every spear for what's coming.",
         `*He nods slowly.* “Every spear.” *He turns to the regiment.* “You're Blood Banner now. Rations first. Always.” *Two thousand voices answer.* *Later, he says quietly,* “Some of them wanted to go home, Brother. I could see it.” *A pause.* “They'll be fed, at least. That's more than the Cardinal gave.”`,
         "Took them all. Brother wants the numbers. I'll feed them. Some wanted home. I'll remember which.", { awe: 2, trust: 1 }, { setFlag: "yanfeiyan_life_abyss_recruits" }),
-      o("charm", "Give them to Ye Mo—with a cook and your compliments", "Send them to the Empress with a cook, a full granary, and the Banner's compliments.",
+      o("charm", "Give them to Ye Mo, with a cook and your compliments", "Send them to the Empress with a cook, a full granary, and the Banner's compliments.",
         `*He considers it.* “The Empress gets a regiment that knows who fed it.” *A grim smile.* “And she knows we fed them first.” *He nods.* “Good. She'll owe you, Brother. And they'll never starve under her, or they'll know where to come.” *He sends Old Wu's second-best cook with them.*`,
         "Gave the Empress a fed regiment and our cook. She owes Brother. They know our gate. Good trade.", { affection: 2, awe: 2 })
     )
@@ -2132,7 +2132,7 @@ const yanfeiyan: CompanionTalk[] = [
       o("intimate", "No. Tell him you were afraid, and chose wrong", "You weren't wrong. I was afraid of losing the climb, and I made the list you hate. I'm sorry.",
         `*He's quiet a long time.* “Afraid.” *He turns.* “You?” *He looks at you properly, the way he looked at the Iron Gate list for ten years.* “…Every lord's afraid. Most don't say so.” *His jaw works.* “You said so. That's the difference. That's why I swore.”`,
         "Brother said he was afraid. Said sorry. No lord ever said sorry for a list. I'm still here.", { affection: 3, trust: 2 }),
-      o("noble", "Tell him he's right to refuse. That's the oath", "You're right to refuse. 'They come through eight hundred'—you swore to protect me, not to obey me into a grave.",
+      o("noble", "Tell him he's right to refuse. That's the oath", "You're right to refuse. 'They come through eight hundred'; you swore to protect me, not to obey me into a grave.",
         `*He turns slowly.* “Not to obey.” *He considers it like a field report.* “…The oath said 'if they come for you, they come through eight hundred'. Didn't say I'd sign whatever you hand me.” *A breath.* “Didn't know that's what I meant till you said it.”`,
         "Protect, not obey. Brother read my own oath back to me. I meant that. Didn't know I did.", { trust: 3 }),
       o("villain", "Tell him sometimes lists must be signed", "Somebody has to make the lists, Brother. You know that better than anyone.",
@@ -2140,9 +2140,9 @@ const yanfeiyan: CompanionTalk[] = [
         "Brother says someone has to. True. Ten years I've known. I asked him not to make me. Asked.", { awe: 1, trust: 1 })
     ),
     S(
-      `*The Tribunal army's dust is rising on the mountain road. Yan Feiyan stands before you at parade rest, the unsigned order between you.* “Brother. Three ways.” *Clipped.* “Find another plan, now, with me. Sign it yourself, and I'll hold the pass anyway, because you asked. Or—” *He stops.* “Or I go up the stair with you and leave the Banner to Tie Shan, and never forgive either of us.”`,
+      `*The Tribunal army's dust is rising on the mountain road. Yan Feiyan stands before you at parade rest, the unsigned order between you.* “Brother. Three ways.” *Clipped.* “Find another plan, now, with me. Sign it yourself, and I'll hold the pass anyway, because you asked. Or…” *He stops.* “Or I go up the stair with you and leave the Banner to Tie Shan, and never forgive either of us.”`,
       o("noble", "Another plan. Now. Together", "Another plan. Now, together. Show me what you'd do with the pass.",
-        `*He's at the map before you've finished.* “Don't hold the gorge. Collapse it.” *He traces it.* “Two hundred sappers, an hour's work, the White Steps come down. Tribunal goes round—three days.” *He looks up.* “Nobody holds anything. Nobody dies.” *A pause.* “You saw four hundred because you looked at the plan you'd made. Not at the mountain.”`,
+        `*He's at the map before you've finished.* “Don't hold the gorge. Collapse it.” *He traces it.* “Two hundred sappers, an hour's work, the White Steps come down. Tribunal goes round: three days.” *He looks up.* “Nobody holds anything. Nobody dies.” *A pause.* “You saw four hundred because you looked at the plan you'd made. Not at the mountain.”`,
         "Collapsed the gorge. Nobody died. Brother let me find it. He'd have found it himself if he wasn't afraid.", { trust: 3, affection: 3 }, { setFlag: "yanfeiyan_life_no_lists" }),
       o("intimate", "Tear up the order. Swear: no more lists for you", "Tear the order in half. Swear, Brother: I'll never hand you a list again.",
         `*He watches you tear it.* “Never.” *His voice is very rough.* “Swear it on the banner.” *You do, there, on the colours.* *Then he turns to the map with a face like a man set free.* “Right. Gorge. We collapse it. Give me two hundred sappers and an hour.” *Nobody dies at the White Steps.*`,
@@ -2157,9 +2157,9 @@ const yanfeiyan: CompanionTalk[] = [
     "yanfeiyan_life07",
     "The Iron Rations Code",
     { afterTalk: "yanfeiyan_life06", restHours: 36, minChapter: 9 },
-    "Yan Feiyan and Marshal Ling Xiao wrote a code for feeding armies. He asked you to put Cloudpeak's seal on it—and to send it to every court in the provinces.",
+    "Yan Feiyan and Marshal Ling Xiao wrote a code for feeding armies. He asked you to put Cloudpeak's seal on it, and to send it to every court in the provinces.",
     S(
-      `*The war room, late. Yan Feiyan and Ling Xiao—the Upper marshal who defected, on the mountain this week—sit across a table buried in drafts, both in shirtsleeves, both looking like men who've been arguing for nine hours and enjoying every minute.* *Ling Xiao:* “Article four is unenforceable.” *Yan Feiyan:* “Article four is the only one that matters.” *They both look up at you.* “Brother. Settle it.”`,
+      `*The war room, late. Yan Feiyan and Ling Xiao (the Upper marshal who defected, on the mountain this week) sit across a table buried in drafts, both in shirtsleeves, both looking like men who've been arguing for nine hours and enjoying every minute.* *Ling Xiao:* “Article four is unenforceable.” *Yan Feiyan:* “Article four is the only one that matters.” *They both look up at you.* “Brother. Settle it.”`,
       o("charm", "Ask what article four says", "What does article four say?",
         `*Yan Feiyan, immediately:* “'No officer eats before the last soldier.'” *Ling Xiao:* “Which no lord in the provinces will accept.” *Yan Feiyan:* “Which every soldier in the provinces will cheer.” *Ling Xiao, wearily:* “That's not how laws work.” *Yan Feiyan:* “It's how armies work.”`,
         "Brother asked about four. Four is the heart of it. Ling Xiao knows. He's arguing for the sport.", { affection: 2, awe: 1 }),
@@ -2183,11 +2183,11 @@ const yanfeiyan: CompanionTalk[] = [
         "Make it a condition. Brother turns a decent law into a weapon. Then the weapon makes it decent everywhere.", { awe: 2, trust: 2 })
     ),
     S(
-      `*Ling Xiao returns. The final draft lies between them, every article agreed except the last line: who it's sent to.* *Yan Feiyan:* “Brother. Your seal. And then—just Cloudpeak? Or every court, every sect, every banner in the Nine Provinces?” *A pause.* “Every court means enemies. Cloudpeak alone means safe. Your call.”`,
+      `*Ling Xiao returns. The final draft lies between them, every article agreed except the last line: who it's sent to.* *Yan Feiyan:* “Brother. Your seal. And then… just Cloudpeak? Or every court, every sect, every banner in the Nine Provinces?” *A pause.* “Every court means enemies. Cloudpeak alone means safe. Your call.”`,
       o("noble", "Every court. Every banner. Let them refuse it publicly", "Send it to every court and banner in the provinces. Let them refuse it in public, if they dare.",
         `*He presses your seal to the code himself, very carefully, as if it were a wound dressing.* *Within a season, nine banners have adopted it. The old Imperial Court has refused it publicly, and lost two northern prefectures to riots for doing so.* *Yan Feiyan reads the news with no expression at all.* “Noted. Carried on.”`,
         "Nine banners. The court refused, and the prefectures rose. That's the code working. Brother sent it.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "yanfeiyan_life_code_written" }),
-      o("villain", "Every court—as the price of Cloudpeak's friendship", "Every court, as the price of Cloudpeak's friendship. Sign or stand alone.",
+      o("villain", "Every court, as the price of Cloudpeak's friendship", "Every court, as the price of Cloudpeak's friendship. Sign or stand alone.",
         `*He seals it.* *Ling Xiao drafts the cover letter, very politely menacing.* *By spring, every army that wants the Blood Banner as an ally feeds its soldiers first. Several ministers have quietly fled their posts.* *Yan Feiyan:* “Fed armies everywhere, Brother. Because they're afraid of us.” *He shrugs.* “Fed is fed.”`,
         "Fed because they're afraid of Brother. I don't care why. Fed is fed.", { awe: 3, trust: 1 }, { setFlag: "yanfeiyan_life_code_written" }),
       o("charm", "Cloudpeak first. Let it spread on its own", "Cloudpeak first. Let soldiers tell other soldiers. It'll spread faster than any decree.",
@@ -2200,21 +2200,21 @@ const yanfeiyan: CompanionTalk[] = [
     "yanfeiyan_life08",
     "The Author of the Famine",
     { afterTalk: "yanfeiyan_life07", restHours: 40, minChapter: 11 },
-    "After the Starfall Court, you told Yan Feiyan that the Iron Gate famine had been written—every sold wagon, every name on his list—for one line in a hero's story.",
+    "After the Starfall Court, you told Yan Feiyan that the Iron Gate famine had been written (every sold wagon, every name on his list) for one line in a hero's story.",
     S(
       `*Night, the barracks wall. You've just told him: the Script needed a rebel general for Qin Haoran to defeat, and a rebel general needs a reason to rebel. So the ministers sold the grain. So the Gate starved. So he broke the grain city. So he became the bandit general. One line in a hero's tale.* *Yan Feiyan has not moved in a long time.* “Two thousand two hundred,” *he says at last.* “For one line.”`,
       o("noble", "Sit beside him and say nothing", "Sit down beside him on the wall and say nothing at all.",
         `*He doesn't look at you.* *After a very long time:* “Bai Ke. Liu Shun. The Shu village eleven.” *He goes on, name after name, quietly, the way he does on the anniversary.* *This time he doesn't stop at the sick ones.* *Around the third hour, he finishes.* “…They weren't a line,” *he says.* “Tell it that.”`,
         "Said all of them. All. Didn't stop. Brother sat. They weren't a line. They were men.", { trust: 3, affection: 2 }),
       o("villain", "Tell him the author has a name and a library", "The famine had an author, Brother. It has a name and a library, and I know the way there.",
-        `*Something terrible and calm comes into his face.* “A name.” *He stands up.* “Ministers I could forgive. Hunger I could forgive. The Gate—” *He grips the parapet.* “Someone wrote it. On purpose. To make me a villain.” *He turns.* “Brother. When you go to that library, the Banner goes first.”`,
+        `*Something terrible and calm comes into his face.* “A name.” *He stands up.* “Ministers I could forgive. Hunger I could forgive. The Gate…” *He grips the parapet.* “Someone wrote it. On purpose. To make me a villain.” *He turns.* “Brother. When you go to that library, the Banner goes first.”`,
         "Someone wrote the Gate. On purpose. The Banner goes first to that library. Nothing will stop it.", { awe: 3, demon: 1 }),
       o("intimate", "Tell him: it wasn't his fault. It never was", "It was never your fault, Brother. It was written. Every morning of it.",
         `*He shakes his head slowly.* “Written.” *A long breath.* “I made the list. Hand on the brush.” *He looks at his hand.* “Written or not, I chose the order.” *His voice breaks.* “…But I didn't choose the empty wagons. Did I.” *It isn't a question. It's the first time he's ever let himself ask it.*`,
         "Not my fault. Brother said it. I've never let anyone say it. I let him.", { affection: 3, trust: 2 })
     ),
     S(
-      `*He takes the old Iron Gate ration list from his coat—water-stained, ten years folded—and opens it for the first time in front of you.* “Ten years I carried this as my sin.” *He looks at it.* “Now you tell me it's the Script's handwriting, and mine was just the brush.” *He holds it out over the parapet, over the dark drop.* “So what is it now, Brother? A confession? Evidence?”`,
+      `*He takes the old Iron Gate ration list from his coat, water-stained, ten years folded, and opens it for the first time in front of you.* “Ten years I carried this as my sin.” *He looks at it.* “Now you tell me it's the Script's handwriting, and mine was just the brush.” *He holds it out over the parapet, over the dark drop.* “So what is it now, Brother? A confession? Evidence?”`,
       o("noble", "Evidence. Bring it to the library", "Evidence. Bring it to the end. Lay it on the Scribe's desk.",
         `*He folds it again, carefully, along the old creases.* “Evidence.” *He puts it back in his coat.* “Every name, on its desk.” *He nods once.* “I'll carry it a little longer, then. Not as a sin. As a charge sheet.”`,
         "Charge sheet. Not a sin. Same paper. Different weight. Brother changed the weight.", { trust: 3, awe: 1 }),
@@ -2226,12 +2226,12 @@ const yanfeiyan: CompanionTalk[] = [
         "Heaven owes. Not me. Brother turned the ledger around. I'll collect every grain.", { awe: 3 })
     ),
     S(
-      `*He sits back down on the wall, list in his coat, and looks at you sideways.* “Brother. One question.” *Hoarse.* “If it wrote me a villain—a bandit general—to die for a hero.” *He hesitates.* “What did it write you? The same? Worse?”`,
+      `*He sits back down on the wall, list in his coat, and looks at you sideways.* “Brother. One question.” *Hoarse.* “If it wrote me a villain (a bandit general) to die for a hero.” *He hesitates.* “What did it write you? The same? Worse?”`,
       o("noble", "The same. And we both refused", "The same. A villain to die for a hero. And we both refused it.",
         `*He's quiet.* *Then he holds out his forearm, the Iron Legion grip.* “Two villains.” *You take it.* “Refused.” *He grips hard.* “Brother. I'd follow a villain like you into the sky.”`,
         "Two villains who refused. Gripped arms on the wall. He's my Brother. Written or not.", { trust: 3, affection: 2 }),
       o("charm", "Worse. It gave me terrible dumplings at every feast", "Worse. It gave me ten thousand years of terrible feast dumplings.",
-        `*He stares at you, then laughs—the hoarse, helpless laugh from the sect feast, years ago.* “Dumplings.” *He wipes his eyes.* “Old Wu will be offended.” *He pulls a bun out of his pocket and hands it to you.* “For the line, Brother. Heaven owes you better.”`,
+        `*He stares at you, then laughs: the hoarse, helpless laugh from the sect feast, years ago.* “Dumplings.” *He wipes his eyes.* “Old Wu will be offended.” *He pulls a bun out of his pocket and hands it to you.* “For the line, Brother. Heaven owes you better.”`,
         "Brother made me laugh on the worst night. Gave him the bun. For the line. Always.", { affection: 3 }),
       o("villain", "Worse. And I'm going to make it regret every word", "Worse. And I'm going to make it regret every word it ever wrote about either of us.",
         `*He nods once, slowly, a marshal accepting a battle plan.* “Every word.” *He stands and salutes.* “Banner's ready, Brother. Whenever you are.” *He doesn't leave.* *He sits back down.* “…After dawn. Let's watch the dawn first.”`,
@@ -2247,7 +2247,7 @@ const yanfeiyan: CompanionTalk[] = [
     S(
       `*The mouth of the Crimson Eclipse. Across the scorched plain, the Echo of Jiang Wuya, the Tribunal's Saint-Son, stands at the head of ten thousand perfect soldiers who don't eat, don't sleep, and don't die. He raises his spear and points it straight at the Blood Banner's colours.* *His voice is bronze.* “The bandit general. The Script wrote you first to fall. Come and fall.”`,
       o("noble", "Ask Yan Feiyan what he needs", "Brother. What do you need from me?",
-        `*He doesn't take his eyes off the Echo.* “Hold the right flank with the court. Tie Shan holds the centre. I hold the left.” *Clipped.* “And Brother—when it's done, make sure they eat.” *He pulls on his helmet.* “Every one.”`,
+        `*He doesn't take his eyes off the Echo.* “Hold the right flank with the court. Tie Shan holds the centre. I hold the left.” *Clipped.* “And Brother, when it's done, make sure they eat.” *He pulls on his helmet.* “Every one.”`,
         "Brother asked what I need. I need them fed after. Always. He'll see to it. Then I can fight.", { trust: 3 }),
       o("villain", "Tell him to answer the challenge himself", "Answer him, Brother. Let the bandit general speak for once.",
         `*He rides three paces out from the line, alone, and raises his ruined voice across the plain.* “My men ate breakfast!” *It carries.* “Yours never will!” *Behind him, three thousand fed soldiers roar.* *The Echo's perfect army doesn't make a sound. That's worse for them than any answer.*`,
@@ -2257,7 +2257,7 @@ const yanfeiyan: CompanionTalk[] = [
         "Brother made the line laugh before Heaven's hero. Laughing men don't break. I know. I've seen both.", { affection: 3 })
     ),
     S(
-      `*The battle. The Echo army hits the left flank like a bronze wave. The Blood Banner bends—and holds. Tie Shan's shield wall in the centre doesn't move an inch. Bai Zhan's drivers run water and arrows under fire. Then the Echo of Duan Lie breaks through to the colours, and Yan Feiyan meets him with shield and sword, a starved marshal against the Saint-Son.* *He's losing. He knows it. He shouts across the field to you:* “Brother—the colours—”`,
+      `*The battle. The Echo army hits the left flank like a bronze wave. The Blood Banner bends, and holds. Tie Shan's shield wall in the centre doesn't move an inch. Bai Zhan's drivers run water and arrows under fire. Then the Echo of Duan Lie breaks through to the colours, and Yan Feiyan meets him with shield and sword, a starved marshal against the Saint-Son.* *He's losing. He knows it. He shouts across the field to you:* “Brother… the colours…”`,
       o("noble", "Go to him. Fight beside him", "Go to him. Cut your way to the colours and fight at his side.",
         `*You reach him as the Saint-Son's spear comes down. Two blades meet it.* *Yan Feiyan, blood in his teeth, grins at you over the crossed steel.* “They come through eight hundred,” *he rasps.* “Or they come through you.” *Together you drive the Echo back three paces, then six. Then the line closes behind you.*`,
         "Brother came to the colours. We held them together. Banner never fell. The oath held.", { trust: 3, affection: 2 }),
@@ -2265,13 +2265,13 @@ const yanfeiyan: CompanionTalk[] = [
         `*You reach across the field with Fate Sight and pull one gold thread.* *The Echo's perfect footing slips on a perfect stone.* *Yan Feiyan doesn't waste the moment. His sword goes in under the Saint-Son's guard, and the Echo comes apart like scattered ink.* *He stands over the place it fell, breathing hard.* “Luck,” *he says, very dry.* “First time it ever went my way.”`,
         "Brother turned luck for me. First time in my life it broke my way. Felt strange. Felt fair.", { awe: 3, affection: 1 }),
       o("intimate", "Shout: the Banner, not the colours! Hold the men!", "Shout across the field: forget the colours, Brother! The men! Hold the men!",
-        `*He hears you.* *For a heartbeat he looks at the banner, two thousand two hundred names.* *Then he lets it fall, turns his back on the Saint-Son, and throws himself into the gap in the line where his men are breaking.* *The line holds. The Saint-Son takes the banner—and finds himself surrounded by three thousand men who no longer need it.* *They bring him down together.*`,
+        `*He hears you.* *For a heartbeat he looks at the banner, two thousand two hundred names.* *Then he lets it fall, turns his back on the Saint-Son, and throws himself into the gap in the line where his men are breaking.* *The line holds. The Saint-Son takes the banner, and finds himself surrounded by three thousand men who no longer need it.* *They bring him down together.*`,
         "Let the colours fall to hold the men. Brother told me to. The names are on the men, not the cloth.", { affection: 3, trust: 2 })
     ),
     S(
       `*Dusk over the battlefield. The Echo army is gone. Yan Feiyan walks the Blood Banner's lines with a ledger in one hand and a ladle in the other, counting.* *He finds you.* “Brother.” *His voice is almost gone.* “Three thousand one hundred in. Two thousand nine hundred and forty out.” *He looks at the ledger.* “A hundred and sixty.” *He doesn't say anything else.*`,
       o("noble", "Ask him if they've eaten", "Brother. Have they eaten?",
-        `*He looks up at you.* *Then he laughs, a cracked, exhausted sound.* “Not yet.” *He holds up the ladle.* “Doing it now.” *He hands you a bowl.* “You first. No—” *He stops himself.* “Me last. You second-to-last. Help me ladle.”`,
+        `*He looks up at you.* *Then he laughs, a cracked, exhausted sound.* “Not yet.” *He holds up the ladle.* “Doing it now.” *He hands you a bowl.* “You first. No…” *He stops himself.* “Me last. You second-to-last. Help me ladle.”`,
         "Brother asked. My question. He asked it of me. I ladled. He ladled. Everyone ate. Then us.", { affection: 3, trust: 2 }),
       o("intimate", "Read the hundred and sixty with him. Now", "Sit with him and read the hundred and sixty names aloud, now, before the fire's lit.",
         `*He sits on a broken shield and opens the ledger.* *You read them together, by name, by village. When you reach the end he closes the book.* “Never done it the same day,” *he says.* “Always waited a year. Couldn't face them sooner.” *He looks at you.* “Same day. Better. They're still close.”`,
@@ -2293,7 +2293,7 @@ const yanfeiyan: CompanionTalk[] = [
     S(
       `*The Cloudpeak granary at dawn, full to the rafters. Yan Feiyan walks it end to end as he has every morning for years, patting every sack. He stops at the last one and sits down on it.* “Morning report, Brother.” *Hoarse.* “Everyone's eaten.” *He looks at his hands.* “There's no line. There's no Script. There's no war.” *He pulls the old ration list from his coat.* “And I've still got this.”`,
       o("charm", "Hold out your hand for his bun, one more time", "Hold out your hand, palm up, toward the pocket with the bun in it.",
-        `*He looks at your hand. Then he laughs.* *Then he reaches into his pocket—and stops.* “…It's empty.” *He stares at the pocket.* “First morning in ten years I didn't take one.” *He looks up at you, astonished.* “Didn't even notice.”`,
+        `*He looks at your hand. Then he laughs.* *Then he reaches into his pocket, and stops.* “…It's empty.” *He stares at the pocket.* “First morning in ten years I didn't take one.” *He looks up at you, astonished.* “Didn't even notice.”`,
         "No bun. Didn't take one. Didn't notice. Ten years. Brother noticed for me.", { affection: 3, trust: 1 }),
       o("noble", "Ask him what he wants to do with it", "What do you want to do with it, Brother? Now that it's over?",
         `*He turns the list over in his hands.* “Don't know.” *Clipped.* “Burn it, maybe. Bury it, maybe. Frame it, like Gu Wen's appointment.” *He looks at the names.* “Ten years it was a sin. Then a charge sheet. Now…” *He shakes his head.* “Now I don't know what it is.”`,
@@ -2303,7 +2303,7 @@ const yanfeiyan: CompanionTalk[] = [
         "Every marshal sees it first. Before the cloak. That's what it's for now. Brother found the use.", { awe: 2, trust: 1 })
     ),
     S(
-      `*He looks along the granary, at the light coming through the high windows.* “When I'm gone, Brother—” *He holds up a hand before you can speak.* “I'm forty and a soldier. You're Heaven's problem. Let me say it.” *Clipped.* “When I'm gone, I want to leave something. Not a statue. Han Feng can have the statue.” *He pats the sack.* “Something that feeds people.”`,
+      `*He looks along the granary, at the light coming through the high windows.* “When I'm gone, Brother…” *He holds up a hand before you can speak.* “I'm forty and a soldier. You're Heaven's problem. Let me say it.” *Clipped.* “When I'm gone, I want to leave something. Not a statue. Han Feng can have the statue.” *He pats the sack.* “Something that feeds people.”`,
       o("noble", "The code. Every army fed, forever", "The Iron Rations Code. Every army in the provinces, fed first, forever.",
         `*He nods slowly.* “Nine banners. Then fourteen. Then the Ashen Wastes.” *He looks at you.* “Feng Ling's legions eat before they march now. War-Queen. Never fed a soldier in her life.” *Something almost like pride in his ruined voice.* “That's mine. That'll outlast me.”`,
         "The code. Fourteen banners. Feng Ling's legions eat first. That's my monument. Arithmetic, done right.", { trust: 3, affection: 2, righteous: 1 }, { req: { flag: "yanfeiyan_life_code_written" } }),
@@ -2326,7 +2326,7 @@ const yanfeiyan: CompanionTalk[] = [
         `*He looks at the list for a long time.* *Then he holds a corner to the brazier, and you hold the other, and it burns slowly from both ends toward the middle, toward Bai Ke's name.* *When it's ash, he takes a deep breath.* “Breakfast,” *he says.* “Hot. Sitting.” *He sits.* *He eats first.* *Then he notices, and laughs until he cries.*`,
         "Burned it with Brother. Ate first. First time in ten years. Didn't notice till after. That's how I know.", { affection: 4, trust: 1 }),
       o("charm", "Write: 'Noted. Carried on.'", "Write at the bottom, in his own style: 'Noted. Carried on.'",
-        `*He reads it, and his ruined voice cracks into a laugh.* “My words.” *He shakes his head.* “Report closed.” *He folds the list one final time.* “Noted, Brother. Carried on.” *He salutes you—not a marshal's salute, a soldier's, the kind men give each other on the line.*`,
+        `*He reads it, and his ruined voice cracks into a laugh.* “My words.” *He shakes his head.* “Report closed.” *He folds the list one final time.* “Noted, Brother. Carried on.” *He salutes you: not a marshal's salute, a soldier's, the kind men give each other on the line.*`,
         "Noted, carried on. Report closed. Brother closed it. Ten years. Carried on.", { affection: 3, trust: 2 })
     )
   ),
@@ -2355,7 +2355,7 @@ const lengshuang: CompanionTalk[] = [
         `*Her eyes widen by a hair.* “You used Our dismissal.” *Something moves at the corner of her mouth.* “…Insolent.” *She lies back down, very precisely, as if obeying a court summons.* “We are complying. Under protest.” *She moves closer.* “Considerable protest.”`,
         "He said 'That is all' to me. In bed. I should have him exiled. I moved closer instead.", { affection: 3, awe: 1 }),
       fade("intimate", "Reach for her bare hand, and pull her down", "Take her bare hand, kiss the inside of her wrist, and draw her back down beside you.",
-        `*Her breath catches at the wrist—Frostveil's most private place for a kiss, after the hand.* “You know what that means.” *Not a question.* “Of course you know.” *She lets you draw her down, and the formality goes out of her all at once.* “Then mean it,” *she whispers,* *and the hearth burns low before either of you thinks about the morning again.*`,
+        `*Her breath catches at the wrist: Frostveil's most private place for a kiss, after the hand.* “You know what that means.” *Not a question.* “Of course you know.” *She lets you draw her down, and the formality goes out of her all at once.* “Then mean it,” *she whispers,* *and the hearth burns low before either of you thinks about the morning again.*`,
         "The wrist. He knew. Of course he knew. The morning can wait. Frostveil can wait. I have never said that.", { affection: 4 })
     ),
     S(
@@ -2371,7 +2371,7 @@ const lengshuang: CompanionTalk[] = [
         "He would wear my gauntlets to court. Ridiculous. I almost laughed. Twice in a morning.", { affection: 3 })
     ),
     S(
-      `*The court bell rings the hour of audience. She picks up the gauntlets one last time.* “Decide with Us.” *Formal again, but her bare fingers are tight on the steel.* “Bare-handed before the court, every day, from today. Or gauntlets for the court—and bare hands only for you, here, where no one sees.”`,
+      `*The court bell rings the hour of audience. She picks up the gauntlets one last time.* “Decide with Us.” *Formal again, but her bare fingers are tight on the steel.* “Bare-handed before the court, every day, from today. Or gauntlets for the court, and bare hands only for you, here, where no one sees.”`,
       o("noble", "Bare-handed. Let Frostveil see their queen is warm", "Bare-handed. Let Frostveil see that its queen is warm, and that warmth didn't make her weak.",
         `*She sets both gauntlets on the mantel and leaves them there.* *At audience, she sits the ice throne with bare hands folded in her lap, and the hall goes so silent you can hear snow on the roof.* *A minister begins to stammer. She lifts one bare finger.* “Continue.” *He continues. Nobody stammers twice.*`,
         "Bare hands, before them all. Nobody dared look at them for long. Nobody dared look away. Good.", { trust: 3, affection: 2, righteous: 1 }, { setFlag: "lengshuang_life_bare_court" }),
@@ -2402,7 +2402,7 @@ const lengshuang: CompanionTalk[] = [
         "He watched me be jealous. On purpose. I should be furious. I am. I also crossed the courtyard.", { awe: 2, affection: 1 })
     ),
     S(
-      `*Later, in the private warm room. She sits with her gauntlets on, which is how you know she's upset.* “Four times she probed my border. Four times I froze her out.” *Clipped.* “She calls me 'Ice-face'. She sends me war-axes as gifts. She puts her arm around my—” *She stops.* “Around you. In your own court. As if she had the right.”`,
+      `*Later, in the private warm room. She sits with her gauntlets on, which is how you know she's upset.* “Four times she probed my border. Four times I froze her out.” *Clipped.* “She calls me 'Ice-face'. She sends me war-axes as gifts. She puts her arm around my…” *She stops.* “Around you. In your own court. As if she had the right.”`,
       o("intimate", "Tell her nobody has your bare hands but her", "She can lean on my shoulder all she likes. Only one queen has ever had my hands warm hers.",
         `*She's silent a long time.* *Then she removes one gauntlet, slowly, and holds out her hand without looking at you.* *You take it between yours.* “…Only one.” *Her fingers tighten.* “I am being childish. I am thirty-two and a queen and I am being childish.” *She doesn't let go.* “Do not stop.”`,
         "Only one queen. Bare hands. He knew exactly what to say. I am childish, and warm, and I don't care.", { affection: 4 }),
@@ -2424,7 +2424,7 @@ const lengshuang: CompanionTalk[] = [
       o("villain", "Send the ice. Let her come to you", "Send the ice. Let her come to Frostveil and ask properly.",
         `*A slow, cold smile.* “Properly.” *She freezes the message in a perfect cube and has it carried to Feng Ling's quarters on a silver tray.* *An hour later, a reply arrives: the cube, shattered, and a note.* 'Fine. Your citadel. Next month. Wear something warm.' *Leng Shuang reads it.* “She is coming to Us.” *Satisfied:* “As she should.”`,
         "She will come to me. As a rival should. He understood that before I did.", { awe: 2, affection: 1 }, { setFlag: "lengshuang_life_fengling_frozen" }),
-      o("charm", "Accept—and seat me between you", "Accept, and insist I'm seated exactly between you.",
+      o("charm", "Accept, and seat me between you", "Accept, and insist I'm seated exactly between you.",
         `*She looks at you for a long, cold moment.* “Between us.” *A pause.* “So that neither of us may touch you without reaching across the other.” *Her eyes gleam faintly.* “That is either diplomacy or cruelty.” *She accepts. It is both. Nobody touches you all night, and both queens notice the other noticing.*`,
         "Seated him between us. Feng Ling reached for the wine and stopped. So did I. He enjoyed every moment.", { affection: 3, awe: 1 }, { setFlag: "lengshuang_life_fengling_truce" })
     )
@@ -2449,7 +2449,7 @@ const lengshuang: CompanionTalk[] = [
     ),
     S(
       `*She dismisses the court and, for the first time in your presence, speaks from the throne to only you.* “I killed his father in front of him. He was nine. He hid behind a curtain and I saw his boots.” *Her gauntleted hands are very still on the armrests.* “I spared him because he was a child. I have watched him for ten years in case he grew into his father.” *Quiet:* “He grew into a farmer. I do not know what to do with that.”`,
-      o("intimate", "Go up the steps and take her hand", "Climb the steps of the ice throne—which no one does—and take her gauntleted hand.",
+      o("intimate", "Go up the steps and take her hand", "Climb the steps of the ice throne (which no one does) and take her gauntleted hand.",
         `*She stares at you, standing on the throne's steps where no one has stood in ten years.* *Then she removes the gauntlet and gives you her hand.* “His boots,” *she says, very low.* “Small. Red leather. I have dreamed of those boots every winter.” *Her fingers tighten.* “I never told anyone. Not even the stones.”`,
         "He climbed my steps. No one climbs them. I told him about the boots. Ten years.", { affection: 4, trust: 1 }),
       o("noble", "Tell her mercy then was right. Mercy now can be too", "You were right to spare him then. You can be right again now.",
@@ -2460,9 +2460,9 @@ const lengshuang: CompanionTalk[] = [
         "A risk. He's right. I was a risk too, once. My uncles died of underestimating one.", { awe: 2, trust: 1 })
     ),
     S(
-      `*She summons Leng Rui back. He kneels on the cushion. She looks down at him for a long time, then at you.* “Advise Us, Sovereign.” *Formal, cold.* “We may give him his father's fields—not the title, not the seal, only the land he has farmed. Or We may send him south, beyond the passes, with silver enough to begin elsewhere, and never see his father's jaw again.”`,
+      `*She summons Leng Rui back. He kneels on the cushion. She looks down at him for a long time, then at you.* “Advise Us, Sovereign.” *Formal, cold.* “We may give him his father's fields: not the title, not the seal, only the land he has farmed. Or We may send him south, beyond the passes, with silver enough to begin elsewhere, and never see his father's jaw again.”`,
       o("noble", "Give him the fields. He's earned them", "Give him the fields. He's earned them with his own hands. That's the law you want Frostveil to keep.",
-        `*She descends one step—only one—and speaks directly to him.* “The northern valley is yours. The fields. Not the title.” *Leng Rui bows until his forehead touches the cushion.* *As he rises, she adds, very coldly,* “You had red boots. You hid behind the curtain.” *He freezes.* “…I am sorry you saw,” *she says.* “That is all.”`,
+        `*She descends one step, only one, and speaks directly to him.* “The northern valley is yours. The fields. Not the title.” *Leng Rui bows until his forehead touches the cushion.* *As he rises, she adds, very coldly,* “You had red boots. You hid behind the curtain.” *He freezes.* “…I am sorry you saw,” *she says.* “That is all.”`,
         "I said sorry. To my uncle's son. From the throne. The ice did not crack. It held.", { trust: 3, affection: 2, righteous: 2 }, { setFlag: "lengshuang_life_cousin_pardoned" }),
       o("villain", "Send him south. A queen can't afford that jaw", "Send him south, with silver. A queen can't afford to look at that jaw every winter.",
         `*She nods once.* “South.” *She speaks to him without descending.* “You will leave Frostveil by the next thaw. You will have silver enough for a farm of your own, beyond the passes.” *Leng Rui bows, white-faced.* *After he's gone, she says,* “That was not mercy.” *A pause.* “It was not cruelty either. It was distance. I need distance from those boots.”`,
@@ -2479,7 +2479,7 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, afterTalk: "lengshuang_life03", restHours: 36 },
     "The Snow Queen took you to the frozen lake where Qin Haoran fell, at midnight, and showed you the one frivolous thing she has never let anyone see her do.",
     S(
-      `*Midnight. The frozen lake below the Citadel, black ice under a sky full of stars. Leng Shuang meets you at the shore in a plain white cloak—no crown, no mantle—with two pairs of bone skates in her hands.* “When I was a girl, before my uncles, I skated here every night of winter.” *She holds out a pair without looking at you.* “I have not skated since I took the crown. A queen does not skate.” *A pause.* “Tonight I am not a queen.”`,
+      `*Midnight. The frozen lake below the Citadel, black ice under a sky full of stars. Leng Shuang meets you at the shore in a plain white cloak (no crown, no mantle) with two pairs of bone skates in her hands.* “When I was a girl, before my uncles, I skated here every night of winter.” *She holds out a pair without looking at you.* “I have not skated since I took the crown. A queen does not skate.” *A pause.* “Tonight I am not a queen.”`,
       o("charm", "Admit you've never skated in your life", "I should confess: in ten thousand years, I have never once skated.",
         `*She turns and looks at you with naked disbelief.* “Never.” *Something very like delight dawns in her glacial eyes.* “The Sovereign who reads Heaven. Who has never stood on skates.” *She kneels at your feet and begins lacing them for you, very efficiently.* “You will fall. Repeatedly. I will watch.”`,
         "He has never skated. I will teach him. He will fall. I have never anticipated anything so much.", { affection: 3 }),
@@ -2491,7 +2491,7 @@ const lengshuang: CompanionTalk[] = [
         "The spot where the prophecy drowned. He named it. I skated over it. It felt like dancing on a grave. A good grave.", { awe: 2, affection: 1 })
     ),
     S(
-      `*Far out on the lake, under the full sweep of stars. She's taught you enough not to fall—mostly. She skates backward in front of you, holding both your hands, bare.* “My mother taught me here.” *Her voice is softer than you've ever heard it.* “Before she died. Before the uncles. She said a queen should know how to do one thing beautifully that is entirely useless.” *She looks down at your joined hands.* “I had forgotten.”`,
+      `*Far out on the lake, under the full sweep of stars. She's taught you enough not to fall, mostly. She skates backward in front of you, holding both your hands, bare.* “My mother taught me here.” *Her voice is softer than you've ever heard it.* “Before she died. Before the uncles. She said a queen should know how to do one thing beautifully that is entirely useless.” *She looks down at your joined hands.* “I had forgotten.”`,
       o("intimate", "Tell her it's the most beautiful thing you've seen her do", "Tell her the truth: it's the most beautiful thing you've ever seen her do.",
         `*She stops gliding.* *You coast into her, and she catches you, and for a moment you stand together in the middle of the frozen lake with her face very close.* “More beautiful than killing three uncles?” *Dry, but her voice wavers.* “More beautiful than anything,” *you tell her.* *She kisses you, cold and sweet, under the stars.*`,
         "More beautiful than anything. He said it in the middle of the lake. I kissed him. No one saw. Only the stars.", { affection: 4 }),
@@ -2499,7 +2499,7 @@ const lengshuang: CompanionTalk[] = [
         `*She skates a slow circle around you, thinking.* “She laughed loudly. The court disapproved.” *A pause.* “She skated badly and didn't care. She called me 'little frost'.” *Another circle.* “My uncles stopped anyone calling me that after she died.” *Very quietly:* “No one has said it in twenty years.”`,
         "Little frost. I said it out loud. Twenty years. He did not use it. He just listened. That was the right thing.", { trust: 3, affection: 1 }),
       o("charm", "Let go of her hands and attempt a spin", "Let go of her hands and attempt, very boldly, a spin.",
-        `*You do not spin. You fall, magnificently, flat on your back on the black ice.* *There is a silence.* *Then the Snow Queen of Frostveil laughs—out loud, helplessly, the sound ringing across the frozen lake—and skates over and lies down on the ice beside you, still laughing, looking up at the stars.*`,
+        `*You do not spin. You fall, magnificently, flat on your back on the black ice.* *There is a silence.* *Then the Snow Queen of Frostveil laughs, out loud, helplessly, the sound ringing across the frozen lake, and skates over and lies down on the ice beside you, still laughing, looking up at the stars.*`,
         "He fell. I laughed. Out loud, on the lake. Then I lay down beside him. A queen. On the ice. Laughing.", { affection: 3, trust: 1 })
     ),
     S(
@@ -2511,7 +2511,7 @@ const lengshuang: CompanionTalk[] = [
         `*She stands, brushing ice from her cloak.* “We do not request.” *She skates two strokes toward the far shore, then looks back over her shoulder, eyes glinting.* “…I am requesting.” *She doesn't wait to see if you'll follow. She knows.*`,
         "I requested. A queen requested. He followed. He always follows when I ask. I will ask more often.", { affection: 3, awe: 1 }),
       fade("noble", "Carry her there. Badly, on skates", "Gather her up in your arms and attempt to skate to the far shore carrying her.",
-        `*She stiffens in outrage.* “Put Us—” *You wobble. She clutches your neck.* *You make it, somehow, both of you laughing, and stagger through the pavilion door and fall together onto the furs before the fire.* *She's still laughing when she kisses you.* “You are absurd,” *she breathes.* “Don't stop.”`,
+        `*She stiffens in outrage.* “Put Us…” *You wobble. She clutches your neck.* *You make it, somehow, both of you laughing, and stagger through the pavilion door and fall together onto the furs before the fire.* *She's still laughing when she kisses you.* “You are absurd,” *she breathes.* “Don't stop.”`,
         "He carried me across the lake on skates. Badly. We fell in the door. I have never laughed so much in one night.", { affection: 4 })
     )
   ),
@@ -2573,7 +2573,7 @@ const lengshuang: CompanionTalk[] = [
         `*She doesn't look at you. She knows where you are.* *She walks to the Cardinal and looks down at him for a long time.* “You wrote 'ensure the girl is ready to kneel'.” *Her voice is perfectly level.* “We have kept that letter for ten years.” *She takes it from her sleeve and holds it before his face.* “Read it to Us. Aloud.”`,
         "He stood at my shoulder and let me speak. Ten years, and I spoke first. My words. My cell.", { trust: 3 }),
       o("villain", "Tell the Cardinal exactly how this will end", "Tell the Cardinal, softly, that this is the scene he never wrote, and it ends very badly for him.",
-        `*The Cardinal's smile fades.* *Leng Shuang glances at you—approving—then at him.* “The Sovereign is correct.” *Frost spreads across the cell floor and climbs the Cardinal's boots.* “You wrote many scenes. You did not write this one.” *She bends close.* “We are writing it now.”`,
+        `*The Cardinal's smile fades.* *Leng Shuang glances at you, approving, then at him.* “The Sovereign is correct.” *Frost spreads across the cell floor and climbs the Cardinal's boots.* “You wrote many scenes. You did not write this one.” *She bends close.* “We are writing it now.”`,
         "He told the Cardinal the ending. I made it frost. We play well together, he and I.", { awe: 3 }),
       o("charm", "Ask the Cardinal if she was really that difficult", "Was she really that difficult to write? I'd like to hear the specifics.",
         `*The Cardinal blinks, thrown.* “She… executed the uncles. Out of order. Before the swordsman arrived.” *He frowns as if still offended.* “She refused every suitor. She wouldn't cry at the right scenes.” *Leng Shuang, very coldly:* “We do not cry at scenes.” *A pause.* “We cried at one. You were not invited.”`,
@@ -2600,7 +2600,7 @@ const lengshuang: CompanionTalk[] = [
         `*She nods once.* *She lays her bare hand flat on the Cardinal's chest.* *He looks up at her, and his lips move: perhaps an apology, perhaps a line he once wrote.* *She doesn't let him finish.* *When she takes her hand away, a statue of ice sits on the bench, still faintly surprised.* “That is all,” *she says.* *Her hand is shaking. She lets you hold it.*`,
         "Done. With my own hand. Quickly. As before. It is finished. My hand is shaking. He's holding it.", { awe: 3, affection: 1, corruption: 2 }, { setFlag: "lengshuang_life_yin_frozen" }),
       o("intimate", "Tell her you'll stand beside either judgment", "Whichever you choose, I'll stand exactly here. It's your judgment to make.",
-        `*She looks at you a long time.* “Exactly here.” *She turns back to the Cardinal.* *Then she freezes him—not to death, but to the neck, in perfect clear ice, alive and conscious.* “Frostveil,” *she says.* “In chains of Our making. Judged in daylight.” *She looks at you.* “Both. You taught Us both is permitted.”`,
+        `*She looks at you a long time.* “Exactly here.” *She turns back to the Cardinal.* *Then she freezes him: not to death, but to the neck, in perfect clear ice, alive and conscious.* “Frostveil,” *she says.* “In chains of Our making. Judged in daylight.” *She looks at you.* “Both. You taught Us both is permitted.”`,
         "Both. Frozen and judged. He taught me both. I took both.", { affection: 3, trust: 2 }, { setFlag: "lengshuang_life_yin_judged" })
     )
   ),
@@ -2611,19 +2611,19 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, afterTalk: "lengshuang_life06", restHours: 30 },
     "You found frost on Leng Shuang's pillow. The Frost Heart had begun to return, and she had hidden it from you for a month. The Queen who demanded you never lie had lied.",
     S(
-      `*Dawn. You wake to cold. Not the cold of the Citadel—a deeper cold, coming from beside you. There is frost on Leng Shuang's pillow, a thin rime on her lashes. She is already awake, watching you discover it.* *She says nothing.* *Her hand, under the furs, is ice.*`,
+      `*Dawn. You wake to cold. Not the cold of the Citadel: a deeper cold, coming from beside you. There is frost on Leng Shuang's pillow, a thin rime on her lashes. She is already awake, watching you discover it.* *She says nothing.* *Her hand, under the furs, is ice.*`,
       o("noble", "Ask her how long", "How long, Shuang?",
         `*She looks at the ceiling.* “A month.” *Flat.* “After the Citadel. After the Cardinal.” *A pause.* “It began in the fingertips again. Then the wrists.” *She doesn't look at you.* “I did not tell you.”`,
         "He asked how long. One question. I answered. A month. I did not lie this time. Too late.", { trust: 1 }),
       o("villain", "Remind her of the rule she made", "'Never lie to Us. Not once.' Your rule, Majesty.",
-        `*She flinches—actually flinches, which you have never seen.* “Our rule.” *She sits up, rigid.* “Yes.” *Her voice is very cold.* “We made the rule for you. We did not think We would need it for Ourself.” *A pause.* “We were wrong. As We are wrong about very little.”`,
+        `*She flinches, actually flinches, which you have never seen.* “Our rule.” *She sits up, rigid.* “Yes.” *Her voice is very cold.* “We made the rule for you. We did not think We would need it for Ourself.” *A pause.* “We were wrong. As We are wrong about very little.”`,
         "My own rule. Turned on me. He's right. I'm the one who broke it. I can't freeze my way out of this.", { awe: 1, affection: -2 }),
       o("intimate", "Take her frozen hands without a word", "Take both her frozen hands between yours, without a word.",
         `*She lets you.* *Her fingers are colder than the first day on the ice terrace.* *After a long time, her voice comes, very small.* “I didn't want you to see.” *Her fingers twitch in yours.* “I wanted to be warm for you. I didn't want to be the queen who froze again.”`,
         "He took my hands. No questions. I told him why. The truth was easier with his hands around mine.", { affection: 3, trust: 1 })
     ),
     S(
-      `*She stands at the hearth, both gauntlets on, which is how you know she's frightened.* “The physicians say the rite was good. That the Cardinal's death, or his judgment—the anger of it—called the cold back.” *Clipped.* “They say it may pass. Or it may not.” *She turns to you.* “I asked you never to lie to Us. I lied. A month.” *Her jaw is tight.* “Say it. Whatever you are going to say. We will not ask twice.”`,
+      `*She stands at the hearth, both gauntlets on, which is how you know she's frightened.* “The physicians say the rite was good. That the Cardinal's death, or his judgment (the anger of it) called the cold back.” *Clipped.* “They say it may pass. Or it may not.” *She turns to you.* “I asked you never to lie to Us. I lied. A month.” *Her jaw is tight.* “Say it. Whatever you are going to say. We will not ask twice.”`,
       o("noble", "Tell her you're hurt. Plainly", "I'm hurt, Shuang. Not by the cold. By a month of you carrying it alone.",
         `*Her eyes close.* “Hurt.” *She doesn't move.* “I have never hurt you before.” *A breath.* “I did it trying not to.” *She opens her eyes.* “I am sorry.” *She says it as if it costs her blood.* “I have said that to two people in my life. You and my uncle's son.”`,
         "He said he was hurt. Plainly. I said sorry. Plainly. That is the only way through. I learned it from him.", { trust: 3, affection: 1 }),
@@ -2637,7 +2637,7 @@ const lengshuang: CompanionTalk[] = [
     S(
       `*She removes both gauntlets and holds out her bare, frost-white hands.* “The rite again, then. If you will.” *Her voice is very low.* “And a new rule. For Us. Not for you.” *She meets your eyes.* “Tell me what it is. You make this one.”`,
       fade("intimate", "No secrets. Not even cold ones. Then the rite", "No secrets between us. Not even cold ones. Then let me warm you.",
-        `*She nods once.* “No secrets.” *She lets you draw her down into the furs, and the rite begins as it did before—qi circling between you, slow and deep—and then it becomes something else, her frozen hands warming against your skin as her breath quickens.* “No secrets,” *she whispers against your mouth.* “Then know this. I was terrified.” *The frost on the window runs to water.*`,
+        `*She nods once.* “No secrets.” *She lets you draw her down into the furs, and the rite begins as it did before, qi circling between you, slow and deep, and then it becomes something else, her frozen hands warming against your skin as her breath quickens.* “No secrets,” *she whispers against your mouth.* “Then know this. I was terrified.” *The frost on the window runs to water.*`,
         "No secrets. I told him I was terrified. Then he warmed me. Both true. Both needed.", { affection: 4, trust: 2 }),
       o("noble", "Every morning, you show me your hands", "Every morning, you show me your bare hands. Warm or cold. That's the rule.",
         `*She looks at her hands, then at you.* “Every morning.” *She nods slowly.* “Warm or cold. You will see them first.” *She holds them out now, frost-white.* “Then here is this morning's.” *You take them. You begin the rite. By noon, they're pink again.*`,
@@ -2654,7 +2654,7 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, afterTalk: "lengshuang_life07", restHours: 40, minChapter: 11 },
     "After the Starfall Court, you told Leng Shuang who wrote the prophecy she was raised on. She asked to see her own page.",
     S(
-      `*The Frozen Citadel, after Starfall. She has had every copy of the old prophecy brought to her throne room—scrolls, tablets, a carved panel from the Star-Readers' Tower—and laid them in a row on the ice floor.* “The Saintess told you the Scribe wrote all of it.” *She walks the row slowly.* “Every swordsman. Every melted crown.” *She stops.* “The line my uncles raised me on was written by the same hand that wrote your death.”`,
+      `*The Frozen Citadel, after Starfall. She has had every copy of the old prophecy brought to her throne room (scrolls, tablets, a carved panel from the Star-Readers' Tower) and laid them in a row on the ice floor.* “The Saintess told you the Scribe wrote all of it.” *She walks the row slowly.* “Every swordsman. Every melted crown.” *She stops.* “The line my uncles raised me on was written by the same hand that wrote your death.”`,
       o("noble", "Yes. The same hand. And it failed both times", "The same hand. And it failed both times.",
         `*She considers that, standing over the scrolls.* “Failed.” *A long pause.* “Twice.” *She crouches and touches the oldest tablet with a bare finger, and frost spreads across the carved words until they're unreadable.* “Then We are in good company. Failures of the same author.”`,
         "Failures of the same pen. He and I. It's the best thing anyone has ever said about my prophecy.", { trust: 3, affection: 1 }),
@@ -2666,7 +2666,7 @@ const lengshuang: CompanionTalk[] = [
         "Small. I said it to him. Badly written. He didn't laugh. He knelt down and read it with me.", { affection: 3, trust: 2 })
     ),
     S(
-      `*Ying Xue appears in the doorway, sniffing.* “Majesty. Star-Readers sent this. Said you'd want it.” *She hands over a sealed scroll.* *Leng Shuang opens it. Her face does not change. She hands it to you.* *It's a new reading, made last night. In the place where the Queen's fate has always been written—the swordsman, the melting, the kneeling—there is nothing. A blank star-chart, perfectly clean.*`,
+      `*Ying Xue appears in the doorway, sniffing.* “Majesty. Star-Readers sent this. Said you'd want it.” *She hands over a sealed scroll.* *Leng Shuang opens it. Her face does not change. She hands it to you.* *It's a new reading, made last night. In the place where the Queen's fate has always been written (the swordsman, the melting, the kneeling), there is nothing. A blank star-chart, perfectly clean.*`,
       o("noble", "Tell her the page is hers to write", "It's blank, Shuang. The page is yours now. Write it yourself.",
         `*She takes the scroll back and looks at it for a long time.* “Mine.” *She rolls it up.* “Ten years I ruled a kingdom. I never once had a page of my own.” *She tucks it into her sleeve beside her uncles' letters.* “I will write on it. Slowly. In Our own hand.”`,
         "A blank page. Mine. He said write it myself. I will. I don't know the first line yet.", { trust: 3, affection: 2 }),
@@ -2678,12 +2678,12 @@ const lengshuang: CompanionTalk[] = [
         "My readers, reading the Scribe's fate for once. Let it feel what it is to be read.", { awe: 2, trust: 1 }, { req: { flag: "frostveil_readers_yours" } })
     ),
     S(
-      `*Night. She stands at the throne room's ice window, looking out at the stars over the Shattered Star Domain.* “When we go to the library beyond the sky—” *She doesn't turn.* “I want to see my page. The real one. Before it is unmade, or devoured, or whatever you decide.” *A pause.* “Not to change it. Only to read it once. To know what they thought I was.” *She turns.* “Is that foolish?”`,
+      `*Night. She stands at the throne room's ice window, looking out at the stars over the Shattered Star Domain.* “When we go to the library beyond the sky…” *She doesn't turn.* “I want to see my page. The real one. Before it is unmade, or devoured, or whatever you decide.” *A pause.* “Not to change it. Only to read it once. To know what they thought I was.” *She turns.* “Is that foolish?”`,
       o("noble", "Not foolish. You'll read it beside me", "Not foolish. You'll read it, and I'll be beside you when you do.",
-        `*She nods slowly.* “Beside me.” *She returns to the window.* “And afterward—whatever it says—I will tell you what I actually am.” *A faint frost blooms on the glass and spells, in her careful hand, a single character: 'Mine.'*`,
+        `*She nods slowly.* “Beside me.” *She returns to the window.* “And afterward, whatever it says, I will tell you what I actually am.” *A faint frost blooms on the glass and spells, in her careful hand, a single character: 'Mine.'*`,
         "Beside me, at the end of everything. Then I'll tell him what I am. He already knows. I'll say it anyway.", { trust: 3, affection: 2 }),
       o("intimate", "Tell her you already know what she is", "I already know what you are. I'll tell you before you read a word of it.",
-        `*She turns.* “Tell me now.” *You do.* *She listens without moving, her bare hands folded, her face perfectly still—and then, slowly, it isn't, and she crosses the room and puts her forehead against your chest.* “That is not in any book,” *she whispers.* “I am sure of it.”`,
+        `*She turns.* “Tell me now.” *You do.* *She listens without moving, her bare hands folded, her face perfectly still, and then, slowly, it isn't, and she crosses the room and puts her forehead against your chest.* “That is not in any book,” *she whispers.* “I am sure of it.”`,
         "He told me what I am. Not in any book. I'm sure. I'll check, at the library. I won't need to.", { affection: 4 }),
       o("villain", "Read it, then burn it in front of the Scribe", "Read it. Then burn it in front of its author.",
         `*Her eyes flash.* “In front of it.” *A slow, cold smile.* “Yes.” *She pulls on her gauntlets.* “We will read every line aloud, to its face. Then We will freeze it, and shatter it, and leave the pieces on its desk.” *A pause.* “Is that petty?” *You assure her it is.* “Good.”`,
@@ -2697,7 +2697,7 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, afterTalk: "lengshuang_life08", restHours: 40, minChapter: 11 },
     "In the Echo War, the Script sent Qin Haoran's perfect Echo to melt the Snow Queen's crown one last time. She met it on the ice she chose.",
     S(
-      `*The mouth of the Crimson Eclipse. The Echoes have come. Across the field, the Echo of Qin Haoran rides out of the red light on a white horse, sword blazing with yang intent, snow falling around him from a clear sky—and turns, exactly as the Script would have it, toward the Snow Queen.* *“Majesty,”* it calls, in a voice like a ballad. *“I have come to melt your crown.”* *Beside you, Leng Shuang does not move.* “Again,” *she says.*`,
+      `*The mouth of the Crimson Eclipse. The Echoes have come. Across the field, the Echo of Qin Haoran rides out of the red light on a white horse, sword blazing with yang intent, snow falling around him from a clear sky, and turns, exactly as the Script would have it, toward the Snow Queen.* *“Majesty,”* it calls, in a voice like a ballad. *“I have come to melt your crown.”* *Beside you, Leng Shuang does not move.* “Again,” *she says.*`,
       o("noble", "Ask her what she wants to do", "This one's yours, Shuang. What do you want?",
         `*She considers the Echo coldly.* “I want to hear the poem.” *She glances at you.* “Once. To see if Heaven improved it.” *She raises her voice across the field.* “Recite, swordsman.” *The Echo does, perfectly.* *She listens to the end.* “No,” *she says.* “It did not improve.”`,
         "Heard the poem again. Heaven's best copy. Still about my face. Still not about my winters.", { trust: 3, affection: 1 }),
@@ -2705,11 +2705,11 @@ const lengshuang: CompanionTalk[] = [
         `*Her eyes gleam.* “Close.” *She waits, perfectly still, as the Echo rides toward her, sword blazing, the yang intent licking at the frost around her boots.* *At ten paces, she lifts one bare finger.* *The Echo and its horse stop mid-stride, frozen in perfect clear ice, mid-poem, its mouth still open on the word 'melt'.*`,
         "Let it come close. Then stopped it on 'melt'. He planned it. I timed it. Perfect.", { awe: 3, affection: 1 }),
       o("charm", "Ask if she'd like me to recite a better poem first", "Shall I recite a better poem first? I've been working on one.",
-        `*She looks at you, then at the approaching Echo, then back at you.* “Now?” *You begin.* *It's terrible.* *She listens to all four lines with an expression of deep suffering—and then, to the Echo's visible confusion, she laughs out loud on the battlefield.* “Worse,” *she says.* “Much worse. I prefer it.”`,
+        `*She looks at you, then at the approaching Echo, then back at you.* “Now?” *You begin.* *It's terrible.* *She listens to all four lines with an expression of deep suffering, and then, to the Echo's visible confusion, she laughs out loud on the battlefield.* “Worse,” *she says.* “Much worse. I prefer it.”`,
         "His poem was worse than Heaven's. I laughed at the Echo War. I prefer his. Every time.", { affection: 3, awe: 1 })
     ),
     S(
-      `*Qin Shuang is shouting across the field—something about this one being hers. To the right, War-Queen Feng Ling's banners hold the flank. The Echo of the destined swordsman stands before the Snow Queen, sword raised, yang intent burning, waiting for her to kneel as written.* *Leng Shuang removes one gauntlet, slowly.* “You were written to melt Us,” *she says to it.* “Something else did that.” *She looks at you.* “How should this end, Sovereign?”`,
+      `*Qin Shuang is shouting across the field: something about this one being hers. To the right, War-Queen Feng Ling's banners hold the flank. The Echo of the destined swordsman stands before the Snow Queen, sword raised, yang intent burning, waiting for her to kneel as written.* *Leng Shuang removes one gauntlet, slowly.* “You were written to melt Us,” *she says to it.* “Something else did that.” *She looks at you.* “How should this end, Sovereign?”`,
       o("noble", "Let Qin Shuang have him. It's her duel", "Let Qin Shuang have it, Shuang. It's been her duel since she was seven.",
         `*She pauses, the gauntlet half-off.* *She looks at her loudest vanguard, sprinting across the field.* “…Her duel.” *She lowers her hand.* “Finish it, then,” *she calls.* “Quickly.” *Then, to you, very quietly:* “I was going to take it from her. I did not even notice.” *She watches Qin Shuang fight with something like pride.*`,
         "Gave it to Qin Shuang. He reminded me. A queen protects her vanguard by letting her fight.", { trust: 3, affection: 1 }),
@@ -2717,14 +2717,14 @@ const lengshuang: CompanionTalk[] = [
         `*She nods once.* *Her bare hand rises; frost locks the Echo mid-stride.* *Qin Shuang arrives at a dead run and brings her thunder-sabre down on it with a shout, and it shatters into a thousand flakes of snow.* *Leng Shuang regards the drift where the destined swordsman used to be.* “That counts,” *Qin Shuang pants.* *Leng Shuang:* “It counts.”`,
         "Frozen by me. Shattered by my vanguard. Frostveil's way. Together. It should always have been this.", { awe: 2, affection: 2 }),
       o("intimate", "Take her bare hand. Show it", "Take her bare hand in yours, and raise them together for the Echo to see.",
-        `*She lets you lift their joined hands—hers bare, warm, yours around it—into the red light.* *The Echo stares. Its sword's yang intent flickers, then gutters, as if it has nowhere left to go.* *Leng Shuang speaks to it quietly.* “There is no ice left for you to melt.” *The Echo's perfect face cracks like thin frost, and it falls apart into snow.*`,
+        `*She lets you lift their joined hands (hers bare, warm, yours around it) into the red light.* *The Echo stares. Its sword's yang intent flickers, then gutters, as if it has nowhere left to go.* *Leng Shuang speaks to it quietly.* “There is no ice left for you to melt.” *The Echo's perfect face cracks like thin frost, and it falls apart into snow.*`,
         "Our hands, raised. The Echo had nothing to melt. It fell apart. Heaven has no line for warm hands.", { affection: 4, trust: 1 }),
       o("noble", "Look to the right flank. The War-Queen is watching", "Feng Ling's riders hold the right by treaty. Let both queens be seen finishing this.",
         `*Leng Shuang glances right, where Feng Ling sits her warhorse at the head of the Ashen banners, grinning.* *The Snow Queen inclines her head a fraction.* *Then she freezes the Echo solid, and Feng Ling's war-axe shatters it from the other side in the same heartbeat.* *Feng Ling, across the field:* “ADEQUATE!” *Leng Shuang, very quietly:* “Adequate.”`,
         "Two queens, one blow. 'Adequate.' Eleven years of letters, and one word. Enough.", { trust: 2, awe: 2 }, { req: { flag: "lengshuang_life_fengling_truce" } })
     ),
     S(
-      `*After the battle, she stands on a rise above the field, looking at the place where the destined swordsman's Echo fell. Snow is still settling there, out of a sky that has stopped being clear.* “The prophecy is finished,” *she says.* “Twice.” *She looks down at her bare hand.* “I thought I would feel triumph.” *She closes it.* “I feel—free. It is not the same. I don't know what to do with it.”`,
+      `*After the battle, she stands on a rise above the field, looking at the place where the destined swordsman's Echo fell. Snow is still settling there, out of a sky that has stopped being clear.* “The prophecy is finished,” *she says.* “Twice.” *She looks down at her bare hand.* “I thought I would feel triumph.” *She closes it.* “I feel… free. It is not the same. I don't know what to do with it.”`,
       o("noble", "Rule. For the first time without a prophecy", "Go home and rule. For the first time, without a prophecy anywhere in Frostveil.",
         `*She nods slowly.* “Without a prophecy.” *She looks north, toward home.* “Every law I made, I made against it. To prove it wrong.” *A pause.* “Now I can make laws for something.” *She looks at you.* “I do not yet know what for.” *The ghost of a smile.* “I will find out.”`,
         "Laws for something, not against. A new kind of ruling. I will learn it. He'll help.", { trust: 3, affection: 1 }),
@@ -2743,7 +2743,7 @@ const lengshuang: CompanionTalk[] = [
     { recruited: false, afterTalk: "lengshuang_life09", restHours: 48, minChapter: 12 },
     "With the Pen of Heaven settled, Leng Shuang had the steps of her ice throne cut down. She asked what you would carve where they had been.",
     S(
-      `*The throne room of the Frozen Citadel, spring—the first true spring Frostveil has had in a century. The great ice throne still stands, but its nine steps are gone. Masons are smoothing the floor where they were, so the throne sits on level ground.* *Leng Shuang stands beside it, bare-handed or gauntleted as she has chosen, watching.* “Ten years I sat above everyone.” *She doesn't look at you.* “I would like the next queen to have to look her people in the eye.”`,
+      `*The throne room of the Frozen Citadel, spring: the first true spring Frostveil has had in a century. The great ice throne still stands, but its nine steps are gone. Masons are smoothing the floor where they were, so the throne sits on level ground.* *Leng Shuang stands beside it, bare-handed or gauntleted as she has chosen, watching.* “Ten years I sat above everyone.” *She doesn't look at you.* “I would like the next queen to have to look her people in the eye.”`,
       o("noble", "Tell her it's the bravest thing a ruler can do", "Cutting down your own steps. That's the bravest thing I've ever seen a ruler do.",
         `*She considers it.* “Brave.” *She watches a mason chisel away the last ridge.* “My uncles would have called it weakness.” *A pause.* “My uncles are under three stones.” *She turns to you.* “We find We do not care what they would have called it.”`,
         "Brave, he said. My uncles would say weak. My uncles are stones. I am a queen on level ground.", { trust: 3, affection: 1 }),
@@ -2755,14 +2755,14 @@ const lengshuang: CompanionTalk[] = [
         "Level ground. Still frightening. More so. He always sees the edge in a kindness. So do I.", { awe: 2, affection: 1 })
     ),
     S(
-      `*She sits on the lowered throne and looks at you across the level floor.* “When I am gone—” *She raises a bare hand before you can speak.* “The Frost Heart is healed. We will live long. But not as long as you. That is arithmetic, and We do not argue with arithmetic.” *A pause.* “When I am gone, I would like Frostveil to have something of Ours that is not a throne. Something it chose.”`,
+      `*She sits on the lowered throne and looks at you across the level floor.* “When I am gone…” *She raises a bare hand before you can speak.* “The Frost Heart is healed. We will live long. But not as long as you. That is arithmetic, and We do not argue with arithmetic.” *A pause.* “When I am gone, I would like Frostveil to have something of Ours that is not a throne. Something it chose.”`,
       o("noble", "The Winter Law. No one raised for another's sentence", "The Winter Law. No child in Frostveil ever again raised for someone else's sentence.",
         `*She nods slowly.* “Article one.” *She looks at the hall where the Star-Readers' prophecy once hung.* “Every noble in Frostveil has sworn to it. Even Leng Rui, my uncle's son, and he swore it first.” *She looks at you.* “That is Ours. That will outlast the ice.”`,
         "The Winter Law. Article one. Sworn by my uncle's son. That's the thing Frostveil will keep.", { trust: 3, affection: 2, righteous: 1 }),
       o("intimate", "Bare hands at court. Let every queen after you do it", "Bare hands at court. Let every queen of Frostveil after you rule with them.",
         `*She looks down at her bare hands, folded in her lap on the throne.* “Every queen after.” *Her voice is quiet.* “So no girl of twenty-two hides her shaking behind steel.” *She lifts her eyes.* “Yes. That. A custom. The bare-handed queens.” *She almost smiles.* “They will think it began as a romance. They will be right.”`,
         "Bare-handed queens. A custom from a romance. True. My mother would have loved it.", { affection: 4, trust: 1 }, { req: { flag: "lengshuang_life_bare_court" } }),
-      o("intimate", "The gauntlets. Passed down. With the secret", "Pass down the gauntlets—and tell each queen, in private, what they were really for.",
+      o("intimate", "The gauntlets. Passed down. With the secret", "Pass down the gauntlets, and tell each queen, in private, what they were really for.",
         `*She looks at the gauntlets on the arm of the throne.* “In private.” *A long pause.* “'These are for the court. Your hands are for someone who has earned them.'” *She nods slowly.* “Each queen will be told that, on her first night. By the queen before.” *She looks at you.* “It began with you.”`,
         "A secret passed queen to queen. Hands for someone who has earned them. It began with him.", { affection: 4, trust: 1 }, { req: { flag: "lengshuang_life_gauntlets_private" } }),
       o("villain", "The Frozen Cardinal, kept in the hall forever", "Leave them the lesson. Whatever became of the Cardinal, let Frostveil never forget the hand that wrote its queen.",
@@ -2772,13 +2772,13 @@ const lengshuang: CompanionTalk[] = [
     S(
       `*The masons have finished. Where the nine steps stood, there is a smooth, empty stretch of ice floor before the throne. A chisel lies on it.* *Leng Shuang picks it up and holds it out to you, hilt first, the way she once held out her bare hand on the ice terrace.* “Something must be carved there. In the old highland script, which no one has written in three hundred years.” *She waits.* “You choose the words. We will have them carved deep.”`,
       o("intimate", "'Little frost.'", "Carve, small and deep: 'Little frost.'",
-        `*She goes very still.* *She watches you carve it, stroke by stroke, into the floor before her throne where every petitioner will stand.* *When it's done, she kneels on the ice—the Snow Queen, kneeling, for the first time in her life—and traces the characters with a bare fingertip.* “Mother,” *she says, very quietly.* *Then she stands, and takes your hand.* “That is not all.”`,
+        `*She goes very still.* *She watches you carve it, stroke by stroke, into the floor before her throne where every petitioner will stand.* *When it's done, she kneels on the ice (the Snow Queen, kneeling, for the first time in her life) and traces the characters with a bare fingertip.* “Mother,” *she says, very quietly.* *Then she stands, and takes your hand.* “That is not all.”`,
         "Little frost, before my throne. Every petitioner will stand on it. Only he and I will know. I knelt once. For her.", { affection: 4, trust: 2 }),
       o("noble", "'Here no one kneels.'", "Carve: 'Here, no one kneels.'",
         `*She reads it as you carve it.* “No one.” *She sits back on the throne, at eye level with the empty floor.* “Not petitioners. Not queens. Not swordsmen.” *She looks at you.* “We never knelt. We were proud of it. Now no one has to.” *She inclines her head.* “Good words. Highland words. That is all.”`,
         "Here no one kneels. Not me. Not anyone. The prophecy said kneel. The floor says no.", { trust: 3, affection: 2 }),
       o("charm", "'That is not all.'", "Carve: 'That is not all.'",
-        `*She reads it, and for a long moment says nothing.* *Then she laughs—once, out loud, the sound ringing off the ice walls of the empty throne room.* “Every petitioner, every envoy, every minister, standing on 'That is not all'.” *She shakes her head.* “They will think it is a threat.” *She takes your hand.* “Let them. It is a promise.”`,
+        `*She reads it, and for a long moment says nothing.* *Then she laughs, once, out loud, the sound ringing off the ice walls of the empty throne room.* “Every petitioner, every envoy, every minister, standing on 'That is not all'.” *She shakes her head.* “They will think it is a threat.” *She takes your hand.* “Let them. It is a promise.”`,
         "That is not all, carved in my floor. A threat to them. A promise to me. Both. Always both, with him.", { affection: 3, trust: 1 }),
       o("villain", "'The one who wrote her was answered.'", "Carve: 'Here stood a queen whose author was answered.'",
         `*Her eyes glint as you carve it.* “Answered.” *She reads it twice, in the old script.* “Every heir will ask what it means.” *A slow, cold smile.* “And every heir will be told. The whole story. The uncles, the Cardinal, the Scribe.” *She looks at you.* “And the man who walked into my throne room and did not kneel.”`,

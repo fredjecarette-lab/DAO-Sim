@@ -40,12 +40,12 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "sutang",
     name: "The Doorstep Teahouse",
     pitch:
-      "“Between you and me—the Azure Mist teahouse where somebody left me on the step is for sale, they say the owner's drowning in debt, and I'd pay the maids real wages and put a warm basket by the door and—” *The chatter stops dead.* “I want to buy it. Will you help me?”",
+      "“Between you and me, the Azure Mist teahouse where somebody left me on the step is for sale, they say the owner's drowning in debt, and I'd pay the maids real wages and put a warm basket by the door and…” *The chatter stops dead.* “I want to buy it. Will you help me?”",
     tiers: [
       {
         title: "The Deed and a Crooked Sign",
         scene:
-          "“I hung the sign myself—it's crooked, don't say anything. Three maids hired at double wages, and by lunch they'd told me who cheats at mahjong in the east wing and which elder waters his wine.” *She sets a cup in front of you.* “That's worth a hundred cups of tea, that is. You didn't hear it from me.”",
+          "“I hung the sign myself; it's crooked, don't say anything. Three maids hired at double wages, and by lunch they'd told me who cheats at mahjong in the east wing and which elder waters his wine.” *She sets a cup in front of you.* “That's worth a hundred cups of tea, that is. You didn't hear it from me.”",
         effects: { gatherSpeed: 0.01 },
         effectText: "+1% gathering speed",
       },
@@ -71,7 +71,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "waner",
     name: "The Velvet Twin-Bottle Perfumery",
     pitch:
-      "“My saint~ I've poisoned two suitors and never once sold anyone the cure. Think of the profit~” *She sets a stoppered vial on your desk.* “A perfumery where every scent has a twin—the one that kills and the one that saves. Fund it, and you'll always know which is which.”",
+      "“My saint~ I've poisoned two suitors and never once sold anyone the cure. Think of the profit~” *She sets a stoppered vial on your desk.* “A perfumery where every scent has a twin: the one that kills and the one that saves. Fund it, and you'll always know which is which.”",
     tiers: [
       {
         title: "A Shop With Two Doors",
@@ -114,7 +114,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "Frost Forms at Dawn",
         scene:
-          "Forty students run frost forms at dawn now, and they ask her questions after every lesson. “First: they question everything. Second: that includes me. Third—” *She stops, and something in her face eases.* “Third, I find I do not mind it.”",
+          "Forty students run frost forms at dawn now, and they ask her questions after every lesson. “First: they question everything. Second: that includes me. Third…” *She stops, and something in her face eases.* “Third, I find I do not mind it.”",
         effects: { powerMult: 0.02 },
         effectText: "+2% combat power",
       },
@@ -331,14 +331,14 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "Branches in Three Cities",
         scene:
-          "Branches in the Metropolis, the Gorge and the Qingyun Border Market, every one of them profitable. *She slides a document across to you.* “I've written you in as a partner, my lord. Silent. Permanent.” *Her hand covers yours before you can turn the page.* “Read the clause on page nine. No—slowly.”",
+          "Branches in the Metropolis, the Gorge and the Qingyun Border Market, every one of them profitable. *She slides a document across to you.* “I've written you in as a partner, my lord. Silent. Permanent.” *Her hand covers yours before you can turn the page.* “Read the clause on page nine. No. Slowly.”",
         effects: { qiMult: 0.02 },
         effectText: "+2% Qi while idle",
       },
       {
         title: "No One Is Owned Here",
         scene:
-          "Every contract the counting-house has ever bought back is burned in a single bonfire at its doors, and half the Metropolis comes to watch. *She hands you a slip of paper in her own exquisite handwriting: Paid in full—one Gu Qingcheng, to herself.* “I've reserved exactly one line of credit, my lord. Unlimited. In your name.” *A smile like a sealed bargain.* “The terms are mine to set. I expect you to rewrite them.”",
+          "Every contract the counting-house has ever bought back is burned in a single bonfire at its doors, and half the Metropolis comes to watch. *She hands you a slip of paper in her own exquisite handwriting: Paid in full: one Gu Qingcheng, to herself.* “I've reserved exactly one line of credit, my lord. Unlimited. In your name.” *A smile like a sealed bargain.* “The terms are mine to set. I expect you to rewrite them.”",
         effects: { qiMult: 0.03 },
         effectText: "+3% Qi while idle",
       },
@@ -386,7 +386,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "A Lantern in Three Windows",
         scene:
-          "Three ports, three lanterns, and the hunters who see them know exactly which pelts, cores and fangs fetch the best price this week. “Beast cores, spirit pelts, a minor lord's indiscretion—everything sells better when you know who's buying.” *She hums.* “And I always know, patron.”",
+          "Three ports, three lanterns, and the hunters who see them know exactly which pelts, cores and fangs fetch the best price this week. “Beast cores, spirit pelts, a minor lord's indiscretion: everything sells better when you know who's buying.” *She hums.* “And I always know, patron.”",
         effects: { huntSpoils: 0.01 },
         effectText: "+1% hunting spoils",
       },
@@ -448,7 +448,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "A Bar and Thirty-One Cups",
         scene:
-          "A long bar, a roaring stove, and thirty-one cups on a high shelf that nobody drinks from. “A full belly holds the line, kid—Sect Master.” *He pours you sorghum.* “Old habits. Heh.”",
+          "A long bar, a roaring stove, and thirty-one cups on a high shelf that nobody drinks from. “A full belly holds the line, kid… Sect Master.” *He pours you sorghum.* “Old habits. Heh.”",
         effects: { huntHp: 0.01 },
         effectText: "+1% hunting health",
       },
@@ -536,7 +536,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "fengzhi",
     name: "The Third Daughter's Harbour",
     pitch:
-      "“It is decreed—” *she taps her jade seal against her lips* “—that the Metropolis shall have a harbour deep enough to embarrass both our brothers. We would accept your stones as a gift between courts. I would accept them as a move on the board.”",
+      "“It is decreed…” *she taps her jade seal against her lips* “…that the Metropolis shall have a harbour deep enough to embarrass both our brothers. We would accept your stones as a gift between courts. I would accept them as a move on the board.”",
     tiers: [
       {
         title: "The First Pier",
@@ -567,7 +567,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "yaoling",
     name: "The Living Root Garden",
     pitch:
-      "“Sunlight! Mm-hm! I want a garden where nobody pulls anything up by the roots—you take a leaf, you say thank you, it grows back!” *She bounces on her bare toes.* “When I was a sprout, people picked my brothers and sisters by the basket. Help me make a place where the basket asks first?”",
+      "“Sunlight! Mm-hm! I want a garden where nobody pulls anything up by the roots: you take a leaf, you say thank you, it grows back!” *She bounces on her bare toes.* “When I was a sprout, people picked my brothers and sisters by the basket. Help me make a place where the basket asks first?”",
     tiers: [
       {
         title: "Twelve Leaves of Thanks",
@@ -598,7 +598,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "xiuyin",
     name: "The Song Heng Array Academy",
     pitch:
-      "“I would like to… finish my teacher's work. Not alone—an academy. Students, I mean.” *She studies the floor.* “Where arrays are taught as poetry. Lovely—efficient, I mean. Both. …mm.”",
+      "“I would like to… finish my teacher's work. Not alone. An academy. Students, I mean.” *She studies the floor.* “Where arrays are taught as poetry. Lovely… efficient, I mean. Both. …mm.”",
     tiers: [
       {
         title: "Three Desks in the Mist Pavilion",
@@ -796,7 +796,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "A Hundred Fires in the Snow",
         scene:
-          "A hundred hearths glow across Frostveil, and the death toll of the winter is the lowest in the court's records. *She has taken you to the first one, to the corner bench no one else sees her sit on.* “Kneel—” *She stops herself.* “Sit. Beside me.”",
+          "A hundred hearths glow across Frostveil, and the death toll of the winter is the lowest in the court's records. *She has taken you to the first one, to the corner bench no one else sees her sit on.* “Kneel…” *She stops herself.* “Sit. Beside me.”",
         effects: { heartWard: 0.02 },
         effectText: "+2% Heart Demon ward",
       },
@@ -846,12 +846,12 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "yanming",
     name: "The Unbroken Bell Foundry",
     pitch:
-      "*A big, warm laugh.* “Sovereign! My father's last commission was a bell for Furnace Town, and every time I cast it, it cracks. Fund me a foundry with a proper casting pit and I'll get it right—and every bell for every town after.” *She tugs you closer to the furnace.* “Come here. I'll show you where the heat goes.”",
+      "*A big, warm laugh.* “Sovereign! My father's last commission was a bell for Furnace Town, and every time I cast it, it cracks. Fund me a foundry with a proper casting pit and I'll get it right, and every bell for every town after.” *She tugs you closer to the furnace.* “Come here. I'll show you where the heat goes.”",
     tiers: [
       {
         title: "The Casting Pit",
         scene:
-          "A deep casting pit, a new crucible, and a first test bell that came out cracked. “A good crack, though! The honest kind—it tells you exactly where you went wrong.” *She wipes soot off your cheek with her thumb and leaves more than she took.* “Like some people I know.”",
+          "A deep casting pit, a new crucible, and a first test bell that came out cracked. “A good crack, though! The honest kind: it tells you exactly where you went wrong.” *She wipes soot off your cheek with her thumb and leaves more than she took.* “Like some people I know.”",
         effects: { craftSpeed: 0.01 },
         effectText: "+1% crafting speed",
       },
@@ -908,7 +908,7 @@ export const VENTURES: PatronageVenture[] = [
     companionId: "fengling",
     name: "The Twelve Banners War College",
     pitch:
-      "“Sovereign! My captains learned war by losing men. I want a war college where they learn it from books and from me, and cheaper in blood!” *She slams a wine cup down.* “Gift between courts—you send stones, I send you officers who cheat better than your enemies do!”",
+      "“Sovereign! My captains learned war by losing men. I want a war college where they learn it from books and from me, and cheaper in blood!” *She slams a wine cup down.* “Gift between courts: you send stones, I send you officers who cheat better than your enemies do!”",
     tiers: [
       {
         title: "A Tent Full of Captains",
@@ -1175,7 +1175,7 @@ export const VENTURES: PatronageVenture[] = [
       {
         title: "It Was Written",
         scene:
-          "The Blindfold Go House has halls in every city of the Upper Realm, and its players are famous for seeing ten moves past where the stars would let them. *He plays you one game, blindfolded, and loses by half a stone.* “It is written—” *He stops, and laughs softly.* “No. It was written, young master. Now it is merely played.”",
+          "The Blindfold Go House has halls in every city of the Upper Realm, and its players are famous for seeing ten moves past where the stars would let them. *He plays you one game, blindfolded, and loses by half a stone.* “It is written…” *He stops, and laughs softly.* “No. It was written, young master. Now it is merely played.”",
         effects: { breakBonus: 2 },
         effectText: "+2% breakthrough chance",
       },

@@ -966,8 +966,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       <Crown className="h-4 w-4 shrink-0 text-gold-2" />
                       <span className="truncate">
                         {m.elevationRank
-                          ? `Heart Event Ready — Claim as ${m.elevationRank}: ${m.title}`
-                          : `Heart Event Unlocked: ${m.title}`}
+                          ? `${m.title} · rise to ${m.elevationRank}`
+                          : `${m.title} · ready`}
                       </span>
                     </span>
                     <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#16171c]">

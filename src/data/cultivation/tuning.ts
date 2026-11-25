@@ -20,13 +20,13 @@ export const CULTIVATION_TUNING = {
     180_000, // Qi Condensation III
     2_900_000, // Foundation Establishment
     50_000_000, // Golden Core
-    600_000_000, // Nascent Soul
-    3_800_000_000, // Soul Transformation
-    21_000_000_000, // Void Tribulation
-    82_000_000_000, // Dao Sovereign
-    350_000_000_000, // Mahayana Ascension
-    1_800_000_000_000, // Half-Step Immortal (recalibrated Nov 2026 for the late techniques and spots)
-    5_900_000_000_000, // True Immortal (recalibrated Nov 2026)
+    540_000_000, // Nascent Soul (story realms shortened Nov 2026: ×0.9 … ×0.55 through True Immortal)
+    3_230_000_000, // Soul Transformation
+    16_800_000_000, // Void Tribulation
+    59_000_000_000, // Dao Sovereign
+    227_000_000_000, // Mahayana Ascension
+    1_080_000_000_000, // Half-Step Immortal
+    3_250_000_000_000, // True Immortal (reaching the next realm ends the main story)
     31_000_000_000_000, // Eternal Dao Monarch (final realm: its 9 layers are the endgame; recalibrated Nov 2026)
   ],
   /** Old realm totals (before Phase 8), only used to migrate saves. */

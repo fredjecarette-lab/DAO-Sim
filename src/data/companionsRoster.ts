@@ -2820,11 +2820,22 @@ const REALM_GATE_MAP: Record<string, { gate: number; realmName: string }> = {
  * arrivals. `gateArrivals` (id → arrival time) lives in the save; see admitGateVisitors.
  */
 export const GATE_TUNING = {
-  /** The first few visitors come quickly (tutorial); then one about every `gapHours`. */
+  /** The first few visitors come quickly (tutorial)… */
   earlyCount: 3,
   earlyGapMinutes: 2,
-  gapHours: 6,
+  /** …then a handful over the first days (the early chapters ask for 4–8 recruits)… */
+  rampCount: 8,
+  rampGapHours: 8,
+  /** …then one a day, so each newcomer has a day to be met (all ~40 over about five weeks). */
+  gapHours: 24,
 };
+
+/** How long after the last arrival the next visitor may come, given how many have come so far. */
+export function gateGapMs(count: number): number {
+  if (count < GATE_TUNING.earlyCount) return GATE_TUNING.earlyGapMinutes * 60_000;
+  if (count < GATE_TUNING.rampCount) return GATE_TUNING.rampGapHours * 3600_000;
+  return GATE_TUNING.gapHours * 3600_000;
+}
 
 export function getCompanionArrivalInfo(
   c: Companion,
@@ -2835,9 +2846,12 @@ export function getCompanionArrivalInfo(
 ): { arrived: boolean; requirementHint: string } {
   const base = companionGateReady(c, buildings, realmIndex, realmStatus);
   if (!gateArrivals || !base.arrived) return base;
-  return gateArrivals[c.id] != null
-    ? base
-    : { arrived: false, requirementHint: "On the road to Cloudpeak: visitors arrive one at a time" };
+  if (gateArrivals[c.id] != null) return base;
+  const times = Object.values(gateArrivals);
+  const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
+  const hours = Math.ceil(due / 3600_000);
+  const when = due <= 60_000 ? "the next visitor is at the gate any moment" : hours <= 1 ? "the next visitor arrives within the hour" : `the next visitor arrives in about ${hours} hours`;
+  return { arrived: false, requirementHint: `On the road to Cloudpeak: guests come one at a time, and ${when}` };
 }
 
 /** Is this companion's arrival condition met (building / realm / gate level / story chapter)? */
@@ -2969,14 +2983,20 @@ export function admitGateVisitors<T extends {
   const times = Object.values(arrivals);
   const count = times.length;
   const last = times.length ? Math.max(...times) : 0;
-  const gapMs = count < GATE_TUNING.earlyCount ? GATE_TUNING.earlyGapMinutes * 60_000 : GATE_TUNING.gapHours * 3600_000;
-  if (count > 0 && now - last < gapMs) return state;
+  if (count > 0 && now - last < gateGapMs(count)) return state;
   const chapter = state.storyChapterIndex + 1;
-  const order = (c: Companion) => getCompanionPack(c.id)?.chapter ?? 99;
-  const next = state.companions
+  // Turns alternate: someone the current chapter is introducing, then the longest-waiting guest from an
+  // earlier chapter (the opening chapters pass in an evening, so their people would otherwise wait weeks).
+  const chOf = (id: string) => getCompanionPack(id)?.chapter ?? 99;
+  const lastId = count ? Object.keys(arrivals).reduce((a, b) => (arrivals[a] >= arrivals[b] ? a : b)) : undefined;
+  const lastCh = lastId ? chOf(lastId) : 0;
+  const ready = state.companions
     .map((c, i) => ({ c, i }))
     .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
-    .sort((a, b) => order(a.c) - order(b.c) || a.i - b.i)[0];
+    .sort((a, b) => chOf(a.c.id) - chOf(b.c.id) || a.i - b.i);
+  const current = ready.filter(({ c }) => chOf(c.id) === chapter);
+  const backlog = ready.filter(({ c }) => chOf(c.id) < chapter);
+  const next = (lastCh >= chapter ? backlog[0] ?? current[0] : current[0] ?? backlog[0]) ?? ready[0];
   if (!next) return state;
   return { ...state, gateArrivals: { ...arrivals, [next.c.id]: now } };
 }

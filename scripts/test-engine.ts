@@ -13,9 +13,9 @@ import { companionChat, companionGathering, encounterGenerate, type AiClient } f
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
-import { COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
+import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
-import { eligibleJointScenes } from "../src/data/companionsRoster";
+import { admitGateVisitors, eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
@@ -1112,6 +1112,40 @@ test("every lingerie portrait in the rotation exists, three extras per woman", (
     assert.equal(list!.length, 3, `${id} has three extra portraits`);
     for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
   }
+});
+
+test("shorter story realms: an old save past the new total loads full, ready to break through", () => {
+  for (let r = 1; r < REALMS.length; r++) assert.ok(REALMS[r].maxQi > REALMS[r - 1].maxQi, `${REALMS[r].name} still needs more Qi than the realm before`);
+  const a = fresh();
+  a.realmIndex = 12; // True Immortal, holding more Qi than the realm now needs (old total 5.9T)
+  a.qi = 5_900_000_000_000;
+  const b = normalizeState(JSON.parse(JSON.stringify(a)));
+  assert.equal(b.qi, REALMS[12].maxQi);
+  assertFinite(b);
+});
+
+test("gate visitors: three at once, then every 8 hours, then one a day; the early cast is not left behind", () => {
+  const H = 3_600_000;
+  let s = fresh();
+  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
+  s.realmIndex = 13;
+  s.storyChapterIndex = 8; // Chapter 9: the opening chapters are long past
+  s.gateArrivals = {};
+  const t0 = 1_700_000_000_000;
+  const at = (h: number) => (s = admitGateVisitors(s, t0 + h * H), Object.keys(s.gateArrivals ?? {}).length);
+  assert.equal(at(0), 1);
+  at(0.04);
+  assert.equal(at(0.08), 3, "the first three come within minutes");
+  assert.equal(at(4), 3, "then not before 8 hours");
+  assert.equal(at(8.1), 4);
+  for (let h = 16.2; h <= 41; h += 8.1) at(h);
+  assert.equal(Object.keys(s.gateArrivals!).length, 8);
+  const n = Object.keys(s.gateArrivals!).length;
+  assert.equal(at(41 + 20), n, "once eight have come, one a day");
+  assert.equal(at(41 + 24.1), n + 1);
+  const chapters = Object.keys(s.gateArrivals!).map((id) => getCompanionPack(id)?.chapter ?? 99);
+  assert.ok(chapters.some((c) => c === 9), "the current chapter's people come");
+  assert.ok(chapters.filter((c) => c <= 2).length >= 3, "and so do the early chapters' people");
 });
 
 // ----------------------------------------------------------------------------- report

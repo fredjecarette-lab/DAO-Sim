@@ -1,3 +1,4 @@
+import { formatQi } from "../cultivation/format";
 import React, { useState } from "react";
 import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
@@ -268,10 +269,10 @@ export const HeroTab: React.FC<HeroTabProps> = ({
 
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />
-          <StatTile label="Qi/s" value={stats.qiPerSec.toFixed(1)} tone="jade" />
+          <StatTile label="Qi/s" value={stats.qiPerSec < 100 ? stats.qiPerSec.toFixed(1) : formatQi(stats.qiPerSec)} tone="jade" />
           <StatTile label="Crit" value={`${stats.critPct}%`} />
           <StatTile label="Break" value={`+${stats.breakBonus}%`} tone="gold" />
-          <StatTile label="Meditate" value={`+${stats.tapQi}`} />
+          <StatTile label="Meditate" value={`+${formatQi(stats.tapQi)}`} />
           <StatTile label="Lifesteal" value={`${stats.lifestealPct}%`} />
           <StatTile label="Acupoints" value={game.cultivation.acupoints.length} />
           <StatTile

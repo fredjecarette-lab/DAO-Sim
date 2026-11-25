@@ -37,7 +37,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "A good session",
         items: [
           "**Collect and restart work.** Finished brews, forges and builds wait for you; queue the next ones so the stations never sit idle.",
-          "**Keep your one activity running.** You can gather or hunt one thing at a time, live and offline. Never leave it empty.",
+          "**Keep your one activity running.** You can gather or hunt one thing at a time, live and offline. Never leave it empty. While it runs, its picture sits in the top bar (the resource you gather, or the creature you hunt) and pops a “+1” with each yield; tap it to go there.",
           "**Spend stones.** Stones sitting in the counter do nothing. The Spirit Vein (more stones and Qi) and the halls your next goal needs come first.",
           "**Talk to your companions.** Each can have one new conversation every 12 hours, and two gifts per sect day.",
           "**Claim the daily Mandates** in the Dao Journal (scroll button, top bar). Four a day, 35–125 stones each plus Qi and Renown.",

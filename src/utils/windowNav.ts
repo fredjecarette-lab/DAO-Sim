@@ -21,3 +21,23 @@ export function onCloseWindows(fn: () => void): () => void {
 export function windowOpen(): boolean {
   return typeof document !== "undefined" && document.querySelector('[aria-modal="true"]') != null;
 }
+
+// Window-to-window hand-over (playtest: "opening Settings from the menu, another screen flickers in
+// behind it"). When a window opens while another is still open or sliding away, its dimmed backdrop
+// starts fully dimmed instead of fading in, so the page underneath never brightens through between the two.
+let openLayers = 0;
+let lastClosedAt = -Infinity;
+
+/** For a window layer: count it as open while mounted (its exit included). Returns the cleanup. */
+export function registerWindowLayer(): () => void {
+  openLayers++;
+  return () => {
+    openLayers--;
+    lastClosedAt = performance.now();
+  };
+}
+
+/** True when a window is open or has just closed: a new backdrop should start dimmed. */
+export function backdropCarriesOver(): boolean {
+  return openLayers > 0 || performance.now() - lastClosedAt < 250;
+}

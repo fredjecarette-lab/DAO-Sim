@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
-import { onCloseWindows } from "../../utils/windowNav";
+import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 export interface ParchmentDialogProps {
   open: boolean;
@@ -83,6 +83,9 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
   const ready = useWindowReady(panelRef);
+  // Opened over (or straight after) another window: the dim carries over instead of fading in again.
+  const [carry] = useState(backdropCarriesOver);
+  useLayoutEffect(registerWindowLayer, []);
   // A window (the default layer) sits under the top bar, which stays usable and closes it when tapped;
   // a story moment (z above 50) covers the whole screen instead (utils/windowNav.ts).
   const windowed = z <= 50;
@@ -102,7 +105,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         aria-hidden="true"
         className="absolute inset-0 bg-[#0f1013]/60"
         onClick={onClose}
-        initial={{ opacity: 0 }}
+        initial={{ opacity: carry ? 1 : 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}

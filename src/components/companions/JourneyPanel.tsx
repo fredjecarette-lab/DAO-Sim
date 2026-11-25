@@ -78,7 +78,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
           <InfoRow label="Conversations" tone="text-[#593b8b]">
             <ProgressBar value={heard / talks.length} tone="gold" size="sm" label="Conversations heard" className="mb-1.5" />
             {!next
-              ? "You have heard every story she has to tell — for now."
+              ? "You have heard every story she has to tell, for now."
               : nextOpen
               ? <>Ready: <b className="text-ink">{next.title}</b>. Talk to {c.gender === "male" ? "him" : "her"} today.</>
               : <>Next talk unlocks {lockHint(next, c, gameState, done)}.</>}
@@ -106,7 +106,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
                 return `${arc.title} (with ${other}) · ${step >= arc.steps.length ? "woven" : step > 0 ? `step ${step + 1}/${arc.steps.length}` : "not begun"}`;
               })
               .join(" · ")}
-            <span className="mt-0.5 block text-[11px] text-ink-3">Stories she shares with another companion — see Living Pulse.</span>
+            <span className="mt-0.5 block text-[11px] text-ink-3">Stories she shares with another companion (Living Pulse).</span>
           </InfoRow>
         )}
         {romance && (
@@ -125,7 +125,7 @@ export const JourneyPanel: React.FC<{ c: Companion; gameState: GameState; names:
         )}
         {c.gender === "female" && joints.length > 0 && (
           <InfoRow label="Shared nights" tone="text-vermilion">
-            {jointsDone}/{joints.length} · Grow close to her and the women she loves — one of them may invite you in.
+            {jointsDone}/{joints.length} · Grow close to her and the women she loves: one of them may invite you in.
           </InfoRow>
         )}
       </div>

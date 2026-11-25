@@ -70,7 +70,7 @@ export interface HeartDemonScene {
 const SCENES: HeartDemonScene[] = [
   {
     id: "right_halo", alignment: "right", title: "The Hollow Halo",
-    text: "Your own face smiles at you, wearing a saint's halo. Behind it a village burns — the one you did not save because the sect's name mattered more. “Admit it,” it whispers. “Your righteousness is a costume.”",
+    text: "Your own face smiles at you, wearing a saint's halo. Behind it a village burns: the one you did not save because the sect's name mattered more. “Admit it,” it whispers. “Your righteousness is a costume.”",
     choices: [
       { kind: "embrace", label: "Admit the stain and keep walking", hint: "Honest to your path", edge: 0.2 },
       { kind: "deny", label: "Insist you were blameless", hint: "Pride", edge: -0.15 },

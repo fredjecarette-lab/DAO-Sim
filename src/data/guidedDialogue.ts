@@ -1331,7 +1331,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "qx_snow_tea",
           tone: "noble",
           label: "Drink snow-petal tea & ask why she avoids the elders",
-          prompt: "You carry Azure Peak's expectations alone on your shoulders. Sit with me—no titles, no sword stances tonight.",
+          prompt: "You carry Azure Peak's expectations alone on your shoulders. Sit with me. No titles, no sword stances tonight.",
           localReply: "*Her cold fingers pause over the porcelain cup.* Everyone praises the 'peerless Saintess,' yet never asks how heavy frost feels after ten years. Stay... just until the tea cools.",
           localThought: "Around him, my sword heart stops trembling.",
           setFlag: "flag_qingxue_confided",
@@ -1351,9 +1351,9 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "qx_villain_crack",
           tone: "villain",
           label: "Whisper that orthodoxy uses her like an ornament",
-          prompt: "The elders call you a Saintess only so long as you bleed quietly for their pride. How long before you choose yourself—and me?",
+          prompt: "The elders call you a Saintess only so long as you bleed quietly for their pride. How long before you choose yourself, and me?",
           localReply: "*Her gaze narrows sharply, yet she does not draw her sword.* Speak blasphemy like that to anyone else and I'd freeze their tongue... Why do your lies sound truer than their vows?",
-          localThought: "He's poison wrapped in silk—yet I'm leaning closer.",
+          localThought: "He's poison wrapped in silk, yet I'm leaning closer.",
           req: { affection: 30 },
           setFlag: "flag_qingxue_tempted",
           deltas: { awe: 6, affection: 5, corruption: 8, demon: 3 },
@@ -1398,9 +1398,9 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "qx_dread_confront",
           tone: "intimate",
           label: "Own the rumours of your ruthless reputation",
-          prompt: "They whisper I wear a saint's robes over a demon's heart. Tell me—are you afraid to stay in this chamber with me?",
+          prompt: "They whisper I wear a saint's robes over a demon's heart. Tell me: are you afraid to stay in this chamber with me?",
           localReply: "*She steps right up to your chest, lifting her chin defiantly.* Afraid? If you are truly a demon, then try conquering a Saintess right here.",
-          localThought: "Heaven help me—I want him to win.",
+          localThought: "Heaven help me, I want him to win.",
           req: { dread: 35, affection: 40 },
           deltas: { affection: 8, awe: 5, corruption: 6 },
         },
@@ -1416,7 +1416,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "wn_mask_game",
           tone: "charm",
           label: "Pour crimson wine & ask what she really hides",
-          prompt: "You laugh effortlessly through every banquet, Wan'er. Drop the silk fan—show me the woman beneath the Crimson Moon title.",
+          prompt: "You laugh effortlessly through every banquet, Wan'er. Drop the silk fan. Show me the woman beneath the Crimson Moon title.",
           localReply: "*She leans across the low table, tapping your lips with her fan.* Careful, Master~ Peek behind my veil and you'll have to take responsibility for everything you find.",
           localThought: "He actually looked past my smile instead of staring at my sleeves.",
           setFlag: "flag_waner_confided",
@@ -1426,7 +1426,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "wn_schemers_toast",
           tone: "villain",
           label: "Trade blackmail ledgers over spiced wine",
-          prompt: "Here—the three elders secretly skimming herb tributes. Decide tonight whether we ruin them slowly or let them beg.",
+          prompt: "Here: the three elders secretly skimming herb tributes. Decide tonight whether we ruin them slowly or let them beg.",
           localReply: "*Her crimson eyes sparkle with wicked delight.* Oh, how romantic~ Most men bring flowers; you bring me ruined elders on a silver tray.",
           localThought: "Nobody in nine realms matches my appetite like he does.",
           req: { trust: 25 },
@@ -1453,7 +1453,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "wn_framed_applause",
           tone: "villain",
           label: "Laugh over Lin Feng's courtroom humiliation",
-          prompt: "Watching Lin Feng shout his innocence while the elders praised my 'humility'—admit it, you enjoyed the show.",
+          prompt: "Watching Lin Feng shout his innocence while the elders praised my 'humility': admit it, you enjoyed the show.",
           localReply: "*She giggles behind her velvet sleeve.* Enjoyed it? Darling, I nearly wrote poetry about his face when the chains snapped shut~",
           localThought: "So shameless, so vicious... completely irresistible.",
           req: { flag: "framed_lin_feng" },
@@ -1464,7 +1464,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           tone: "charm",
           label: "Tease her about the multi-guest Pavilion Banquet",
           prompt: "Watching you trade velvet barbs across the wine table was half the evening's entertainment.",
-          localReply: "Oh please—you orchestrated every glance in that hall! Don't pretend you didn't love watching us vie for your cup.",
+          localReply: "Oh please, you orchestrated every glance in that hall! Don't pretend you didn't love watching us vie for your cup.",
           localThought: "I'm determined to outshine every single rival at his table.",
           req: { flag: "secret_pavilion_pact" },
           deltas: { affection: 6, trust: 4 },
@@ -1475,7 +1475,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           label: "Plan shadow-court control across the provinces",
           prompt: "Our Influence already shapes half the merchant guilds. Together we'll make every sect bow before a sword is even drawn.",
           localReply: "Now you're speaking my favourite prayer. Name the next target, Sovereign.",
-          localThought: "With him, I won't just rule shadows—I'll crown the night.",
+          localThought: "With him, I won't just rule shadows; I'll crown the night.",
           req: { influence: 35 },
           deltas: { affection: 6, trust: 6, awe: 6 },
         },
@@ -1512,7 +1512,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "ly_thunder_shelter",
           tone: "intimate",
           label: "Hold her close as mountain thunder rolls overhead",
-          prompt: "Your fingers are trembling again. Come here—rest your head against my chest until the storm passes.",
+          prompt: "Your fingers are trembling again. Come here. Rest your head against my chest until the storm passes.",
           localReply: "*She buries her warm cheek against your collar without a second of hesitation, her breath soft against your throat.* Please don't let go yet...",
           localThought: "If this polite mask of his ever breaks, I won't even try to run.",
           req: { affection: 40 },
@@ -1531,7 +1531,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           tone: "charm",
           label: "Join her by the midnight furnace & test her pulse",
           prompt: "Sixty years tending cold tripods alone is too long, Elder Shen. Let me tend the fire tonight while you rest.",
-          localReply: "*A slow, sultry smile warms her emerald-silk poise as she rests two fingers below your wrist.* Careful, young Sovereign—an apothecary knows exactly what a racing pulse means.",
+          localReply: "*A slow, sultry smile warms her emerald-silk poise as she rests two fingers below your wrist.* Careful, young Sovereign. An apothecary knows exactly what a racing pulse means.",
           localThought: "One hour beside him melts sixty years of seclusion.",
           setFlag: "flag_shenlian_confided",
           deltas: { affection: 7, trust: 6, awe: 3 },
@@ -1540,7 +1540,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "sl_taboo_elixir",
           tone: "villain",
           label: "Fund her outlawed Dual-Essence Elixir research",
-          prompt: "The orthodox elders banned your master's Dual-Qi formula out of cowardice. Refine it with me in secret—we'll test its warmth ourselves.",
+          prompt: "The orthodox elders banned your master's Dual-Qi formula out of cowardice. Refine it with me in secret; we'll test its warmth ourselves.",
           localReply: "*Her breath catches near the brazier glow, emerald eyes darkening with desire.* You truly fear no taboo... Lock the hall doors, and I will show you why the elders feared this prescription.",
           localThought: "He turns my forbidden research into pure temptation.",
           req: { trust: 28 },
@@ -1559,7 +1559,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "rx_post_spar",
           tone: "noble",
           label: "Toss her a jar of northern wine after a heavy spar",
-          prompt: "Your glaive nearly cleaved my sleeve on the seventh strike, Ruoxi. Drink—no clan politics on these arena steps.",
+          prompt: "Your glaive nearly cleaved my sleeve on the seventh strike, Ruoxi. Drink. No clan politics on these arena steps.",
           localReply: "*She wipes sweat from her collarbone and drinks deeply, grinning fiercely.* Ha! Every other nobleman begs me to hold back so their pride stays intact. You only strike harder!",
           localThought: "Finally, a man whose back is strong enough to stand beside.",
           setFlag: "flag_ruoxi_confided",
@@ -1569,7 +1569,7 @@ const SIGNATURE_GUIDED_OVERRIDES: Record<string, GuidedTopicGroup[]> = {
           id: "rx_pin_blade",
           tone: "intimate",
           label: "Pin her frost glaive & step inside her guard",
-          prompt: "You always fight like you're still defending a fallen clan alone. Drop your guard for ten breaths—I've got you.",
+          prompt: "You always fight like you're still defending a fallen clan alone. Drop your guard for ten breaths. I've got you.",
           localReply: "*Pinned against the weapon rack, her fierce glare wavers into a hot crimson flush.* T-ten breaths, no more... and don't you dare tell the others I let you this close!",
           localThought: "Why does my heart pound harder now than during the duel?",
           req: { affection: 38, awe: 25 },
@@ -1633,7 +1633,7 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
             : `The mountain is quiet tonight. Drink with me and speak plainly of the oath that brought you to Cloudpeak.`,
         localReply:
           v === 0
-            ? `*${c.name} lets out a quiet breath, setting his weapon beside the bench.* Few ask without wanting a favour afterward. Sit—let me tell you about the autumn my banner first fell.`
+            ? `*${c.name} lets out a quiet breath, setting his weapon beside the bench.* Few ask without wanting a favour afterward. Sit. Let me tell you about the autumn my banner first fell.`
             : v === 1
             ? `*${c.name} laughs roughly, clinking his jar against yours.* That scar taught me never to trust a smiling magistrate. With you leading Cloudpeak, at least our blades strike true.`
             : `*He drains his cup and nods with fierce respect.* From the day you welcomed me at the Mountain Gate, my steel found its real home.`,
@@ -1645,8 +1645,8 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
         id: `${c.id}_heart_strategy`,
         tone: "charm",
         label: "Respect his dislike of hypocrisy & ask straight counsel",
-        prompt: `I know you hate ${peeve}. Give me your unvarnished judgment on Cloudpeak's readiness—no flattery.`,
-        localReply: `*${c.name} grins sharply, clapping a heavy palm to your shoulder.* That's why I follow you. Here's every weak seam in our flank—and how we turn it into a lethal ambush.`,
+        prompt: `I know you hate ${peeve}. Give me your unvarnished judgment on Cloudpeak's readiness, no flattery.`,
+        localReply: `*${c.name} grins sharply, clapping a heavy palm to your shoulder.* That's why I follow you. Here's every weak seam in our flank, and how we turn it into a lethal ambush.`,
         localThought: "A leader who actually listens to blunt steel.",
         req: { trust: 25 },
         deltas: { trust: 7, awe: 5, affection: 5 },
@@ -1670,7 +1670,7 @@ function getArchetypeHeartOptions(c: Companion, visitCount: number): DialogueOpt
       id: `${c.id}_heart_fav`,
       tone: "charm",
       label: `Bring ${fav} & ask what she truly desires`,
-      prompt: `I remembered you favour ${fav}. Leave sect duties at the threshold—tell me what your heart actually seeks beneath Cloudpeak's eaves.`,
+      prompt: `I remembered you favour ${fav}. Leave sect duties at the threshold. Tell me what your heart actually seeks beneath Cloudpeak's eaves.`,
       localReply: `*${c.name}'s lashes lift in genuine surprise as she accepts the gift.* You noticed something so small? Careful... spoiling me like this makes it terribly hard to keep my guard up.`,
       localThought: `How did he remember my fondness for ${fav}?`,
       setFlag: `flag_${c.id}_confided`,
@@ -1721,21 +1721,21 @@ function getFlirtAndChambersOptions(
     `*You hook two fingers beneath ${c.name}'s chin beneath the swaying lantern and claim her lips in a slow, lingering kiss.* *Her fingers curl tightly into your lapel before she parts with a flushed gasp.* “You never play fair when the courtyard grows quiet...”`,
     `*Pinning ${c.name} gently against the carved cedar pillar, your thumb brushes her lower lip before silencing her teasing with a deep kiss.* *${quirk}* “If a patrol walks past right now, my reputation is ruined because of you...”`,
     `*Over a shared cup of ${fav}, you lean across the low table and steal the taste straight from her lips.* *Her eyes flutter shut, leaning into your palm until both of you are breathless.* “Greedy Sovereign... one cup wasn't enough?”`,
-    `*Drawing ${c.name} against your chest on the moonlit balcony, you kiss from the corner of her jaw to her parted lips.* *She shivers warmly against your robes.* “Hold me a little tighter—the mountain wind is cold without you.”`,
+    `*Drawing ${c.name} against your chest on the moonlit balcony, you kiss from the corner of her jaw to her parted lips.* *She shivers warmly against your robes.* “Hold me a little tighter. The mountain wind is cold without you.”`,
   ];
 
   const bathReplies = [
-    `*Steam rises thick across the spirit spring as ${c.name} sinks beside you, wet silk clinging to her shoulders before sliding loose.* *She rests her flushed cheek against your damp collarbone as your hands trace her waist beneath the warm mineral water, gasps echoing softly before the mist veils you both until midnight...*\n\n(Spring Intimacy — Fade to Black)`,
-    `*Inside the private jade bathhouse, ${c.name} pours warm lotus-scented water over your shoulders, her fingers lingering lower down your chest.* *Turning in the water, you pull her straight onto your lap; passionate kisses melt into breathless whispers as the bamboo screen latches shut...*\n\n(Spring Intimacy — Fade to Black)`,
-    `*${c.name} teases you from the edge of the steaming pool until you catch her ankle and draw her into your arms.* *Laughter turns to a soft moan against your throat as wet hair tangles across your shoulders and the lantern light dims behind rising mist...*\n\n(Spring Intimacy — Fade to Black)`,
-    `*Beneath floating jade-lotus petals, ${c.name} presses her warm back against your chest in the deep spring, letting your hands guide her breathing.* *Soon her composure shatters into hungry kisses as the water ripples wildly around the secluded alcove...*\n\n(Spring Intimacy — Fade to Black)`,
+    `*Steam rises thick across the spirit spring as ${c.name} sinks beside you, wet silk clinging to her shoulders before sliding loose.* *She rests her flushed cheek against your damp collarbone as your hands trace her waist beneath the warm mineral water, gasps echoing softly before the mist veils you both until midnight...*\n\n(Spring Intimacy · Fade to Black)`,
+    `*Inside the private jade bathhouse, ${c.name} pours warm lotus-scented water over your shoulders, her fingers lingering lower down your chest.* *Turning in the water, you pull her straight onto your lap; passionate kisses melt into breathless whispers as the bamboo screen latches shut...*\n\n(Spring Intimacy · Fade to Black)`,
+    `*${c.name} teases you from the edge of the steaming pool until you catch her ankle and draw her into your arms.* *Laughter turns to a soft moan against your throat as wet hair tangles across your shoulders and the lantern light dims behind rising mist...*\n\n(Spring Intimacy · Fade to Black)`,
+    `*Beneath floating jade-lotus petals, ${c.name} presses her warm back against your chest in the deep spring, letting your hands guide her breathing.* *Soon her composure shatters into hungry kisses as the water ripples wildly around the secluded alcove...*\n\n(Spring Intimacy · Fade to Black)`,
   ];
 
   const canopyReplies = [
-    `*Velvet lotus incense curls through the bedchamber as you untie ${c.name}'s outer sash.* *${quirk}* *She pulls you down by the collar onto the embroidered cushions; lingering kisses trail down her throat as the heavy crimson silk curtains fall shut until golden dawn warms Cloudpeak...*\n\n(Velvet Canopy Night — Fade to Black)`,
-    `*With the pavilion lattice locked from within, ${c.name} sits waiting upon your silk divan in loose evening gauze.* *The moment you step close, her arms wind around your neck—soft sighs and tangled silk fill the candlelit dark until morning birdsong wakes the eaves...*\n\n(Velvet Canopy Night — Fade to Black)`,
-    `*You lift ${c.name} effortlessly onto the canopy bed, silencing her playful protest with a bruisingly sweet kiss.* *Her fingernails press into your shoulders as dual-cultivation warmth surges between your intertwined silhouettes behind the drawn curtains...*\n\n(Velvet Canopy Night — Fade to Black)`,
-    `*Candlelight gilds ${c.name}'s bare shoulders as she whispers your name against your lips, surrendering every ounce of sect pride to your touch.* *The silk canopy sways gently through the small hours of the night, leaving her curled contentedly against your chest at sunrise...*\n\n(Velvet Canopy Night — Fade to Black)`,
+    `*Velvet lotus incense curls through the bedchamber as you untie ${c.name}'s outer sash.* *${quirk}* *She pulls you down by the collar onto the embroidered cushions; lingering kisses trail down her throat as the heavy crimson silk curtains fall shut until golden dawn warms Cloudpeak...*\n\n(Velvet Canopy Night · Fade to Black)`,
+    `*With the pavilion lattice locked from within, ${c.name} sits waiting upon your silk divan in loose evening gauze.* *The moment you step close, her arms wind around your neck; soft sighs and tangled silk fill the candlelit dark until morning birdsong wakes the eaves...*\n\n(Velvet Canopy Night · Fade to Black)`,
+    `*You lift ${c.name} effortlessly onto the canopy bed, silencing her playful protest with a bruisingly sweet kiss.* *Her fingernails press into your shoulders as dual-cultivation warmth surges between your intertwined silhouettes behind the drawn curtains...*\n\n(Velvet Canopy Night · Fade to Black)`,
+    `*Candlelight gilds ${c.name}'s bare shoulders as she whispers your name against your lips, surrendering every ounce of sect pride to your touch.* *The silk canopy sways gently through the small hours of the night, leaving her curled contentedly against your chest at sunrise...*\n\n(Velvet Canopy Night · Fade to Black)`,
   ];
 
   const options: DialogueOption[] = [
@@ -1745,7 +1745,7 @@ function getFlirtAndChambersOptions(
       label: "Compliment her figure & tease her composure",
       prompt: `That ${c.title} poise fools the outer disciples, ${c.name}, yet your pulse jumps every time my hand brushes your waist.`,
       localReply: `*${quirk}* *A rosy flush climbs her neck as she shoots you a sidelong glance.* “Only because you have zero respect for personal space, Sovereign... Though I didn't tell you to move your hand, did I?”`,
-      localThought: "He knows rearrangements of a single hairpin on me—how am I supposed to resist?",
+      localThought: "He knows rearrangements of a single hairpin on me. How am I supposed to resist?",
       deltas: { affection: 6, trust: 2, jealousy: -3 },
     },
     {
@@ -1793,7 +1793,7 @@ function getFlirtAndChambersOptions(
       id: `${c.id}_flirt_canopy_${trystCycle}`,
       tone: "intimate",
       label: "Draw the crimson silk bedchamber curtains until dawn",
-      prompt: `Tonight the entire sect can wait outside. Come behind the crimson canopy with me, ${c.name}—I want every breath of yours until sunrise.`,
+      prompt: `Tonight the entire sect can wait outside. Come behind the crimson canopy with me, ${c.name}. I want every breath of yours until sunrise.`,
       localReply: canopyReplies[trystCycle],
       localThought: "Body and soul, I belong beneath his silk canopy forever.",
       req: { affection: 70, trust: 55 },
@@ -1812,7 +1812,7 @@ function getFlirtAndChambersOptions(
       prompt: isFav
         ? `You wear my Golden Lotus Hairpin before the entire court, ${c.name}. Now show me in private why you outshine every beauty in the Nine Provinces.`
         : `As my crowned ${c.formalRank}, come claim the Sovereign chamber that belongs to you tonight.`,
-      localReply: `*Her eyes blaze with intoxicating pride and devotion as she unpins her hair, letting it cascade over bare shoulders before climbing onto your lap.* “Let the whole inner court listen outside if they dare—tonight, my Sovereign belongs only to me...” *The gold-threaded curtains sweep shut as passionate whispers echo until dawn.*\n\n(Sovereign Chamber — Fade to Black)`,
+      localReply: `*Her eyes blaze with intoxicating pride and devotion as she unpins her hair, letting it cascade over bare shoulders before climbing onto your lap.* “Let the whole inner court listen outside if they dare. Tonight, my Sovereign belongs only to me...” *The gold-threaded curtains sweep shut as passionate whispers echo until dawn.*\n\n(Sovereign Chamber · Fade to Black)`,
       localThought: "Wearing his crown by day and melting in his arms by night is peak bliss.",
       isFadeToBlack: true,
       deltas: { affection: 12, trust: 7, awe: 5, jealousy: -12 },
@@ -1856,7 +1856,7 @@ function getHaremAndLoreOptions(
             ? `*${c.name} leans over the railing.* “${c.backstory ?? c.bio} The elders there preach tradition, yet every spirit vein was won in blood.”`
             : rot === 1
             ? `*He taps the hilt of his weapon.* “Before Cloudpeak rose, three great clans taxed the border roads dry. Watching our banner break their monopoly still feels unreal, Brother.”`
-            : `*“Keep an eye on the ancient Secret Groves along the ridge—every beast alpha there guards remnants from the Primordial Immortal War.”*`,
+            : `*“Keep an eye on the ancient Secret Groves along the ridge: every beast alpha there guards remnants from the Primordial Immortal War.”*`,
         localThought: "Sharing war history with a true Sovereign sharpens the mind.",
         deltas: { trust: 5, affection: 4, awe: 3 },
       },
@@ -1871,7 +1871,7 @@ function getHaremAndLoreOptions(
           : "How are the younger Cloudpeak recruits holding up under your drills?",
         localReply: likedComp
           ? `*He grins warmly.* “${likedComp.name}'s timing is razor-sharp. Put the two of us at your flank and no realm boss will breach our line!”`
-          : `*“Tougher every week! Half of them used to tremble at Qi Condensation beasts—now they march like veterans.”*`,
+          : `*“Tougher every week! Half of them used to tremble at Qi Condensation beasts; now they march like veterans.”*`,
         localThought: "Our brotherhood is forging an unstoppable army.",
         deltas: { trust: 6, affection: 4 },
       },
@@ -1890,13 +1890,13 @@ function getHaremAndLoreOptions(
       prompt: isFav
         ? `Every sister in the Crimson-Jade Pavilion watches the Golden Lotus Hairpin in your hair, ${c.name}. Does the crown suit you?`
         : favComp
-        ? `Be honest with me, ${c.name}—does seeing ${favComp.name} wear the Crowned Favourite hairpin stir envy in your breast?`
+        ? `Be honest with me, ${c.name}: does seeing ${favComp.name} wear the Crowned Favourite hairpin stir envy in your breast?`
         : `The Inner Court grows livelier every week. Soon I will crown one lady as my First Favourite.`,
       localReply: isFav
         ? `*${c.name} touches the golden lotus pin in her hair with a radiant, possessive smile.* “Let them stare all they like. Wearing your highest favour by day only makes me hungrier to prove why I keep it every night.”`
         : favComp
         ? c.likes.includes(favComp.id)
-          ? `*She sighs with a playful pout.* “I adore ${favComp.name} as a sister, truly—yet don't think I won't steal you into my curtains whenever she's busy!”`
+          ? `*She sighs with a playful pout.* “I adore ${favComp.name} as a sister, truly, yet don't think I won't steal you into my curtains whenever she's busy!”`
           : `*Her eyes flash with delicious competitive fire.* “${favComp.name} carries herself like an empress now, doesn't she? Spend tonight in my pavilion, Sovereign, and we'll see who truly deserves that hairpin.”`
         : `*She steps closer, smoothing your lapel with slow deliberate grace.* “Then look no further than the woman standing right in front of you, Master.”`,
       localThought: isFav
@@ -1920,11 +1920,11 @@ function getHaremAndLoreOptions(
         ? `You and ${rivalComp.name} practically shoot sparks across the courtyard. Can my ladies keep the peace under one roof?`
         : "With so many proud beauties under Cloudpeak's roof, how do you find life inside the Crimson-Jade Pavilion?",
       localReply: likedComp
-        ? `*She smiles fondly.* “${likedComp.name} and I understand each other well—and truth be told, comparing notes on how to spoil you is half our fun.”`
+        ? `*She smiles fondly.* “${likedComp.name} and I understand each other well, and truth be told, comparing notes on how to spoil you is half our fun.”`
         : rivalComp
         ? `*She arches a brow, then softens.* “For anyone else, I'd never share a courtyard with ${rivalComp.name}. For you... I suppose I can refrain from freezing her teacup.”`
-        : `*“At first I thought pride would tear this pavilion apart. Yet your gravity holds us all in orbit—even our rivalries feel lively now.”*`,
-      localThought: "Only a true Sovereign could gather women like us beneath one banner—and keep every heart exclusively his.",
+        : `*“At first I thought pride would tear this pavilion apart. Yet your gravity holds us all in orbit; even our rivalries feel lively now.”*`,
+      localThought: "Only a true Sovereign could gather women like us beneath one banner, and keep every heart exclusively his.",
       setFlag: "velvet_court_truce",
       deltas: { trust: 6, affection: 5, jealousy: -7 },
     },
@@ -1935,7 +1935,7 @@ function getHaremAndLoreOptions(
       prompt: `Tell me something about your past in ${c.homeRealmId.replace(/_/g, " ")} that you've never told another soul.`,
       localReply:
         rot === 0
-          ? `*She gazes out toward the misted peaks.* “${c.backstory ?? c.bio} Back then, I swore I would never belong to any man—until I met you at Cloudpeak.”`
+          ? `*She gazes out toward the misted peaks.* “${c.backstory ?? c.bio} Back then, I swore I would never belong to any man, until I met you at Cloudpeak.”`
           : rot === 1
           ? `*Her fingers trace the jade railing.* “Every noble suitor in my province only saw my ${c.signatureSkill} or my title as ${c.title}. You were the first to look straight into my soul.”`
           : `*She leans her head lightly against your shoulder.* “Sometimes I still dream of the old lantern streets in my homeland... Promise me we'll walk them together once all Nine Provinces kneel to you.”`,
@@ -1972,7 +1972,7 @@ export function getGuidedDialogueTopics(
         prompt: `Half the Nine Provinces speaks of Cloudpeak's honour. Walk beside me openly as my trusted ${isMale ? "commander" : "confidante"}.`,
         localReply: isMale
           ? `“Your name commands respect across every frontier camp, Brother. Our blades are steadier under your banner.”`
-          : `*${companion.name} inclines her head warmly.* “Your reputation shines brighter than most grand elders—I'm proud to stand beside you.”`,
+          : `*${companion.name} inclines her head warmly.* “Your reputation shines brighter than most grand elders. I'm proud to stand beside you.”`,
         localThought: "His renown opens doors swords alone cannot.",
         req: { renown: 30 },
         deltas: { trust: 7, affection: 6, awe: 4 },
@@ -1981,7 +1981,7 @@ export function getGuidedDialogueTopics(
         id: `${companion.id}_rep_dread`,
         tone: "villain",
         label: "Invoke your Fated Villain Dread & authority",
-        prompt: `They fear what happens when our shadow falls across their borders. Tell me—does ruthless power thrill you or frighten you?`,
+        prompt: `They fear what happens when our shadow falls across their borders. Tell me: does ruthless power thrill you or frighten you?`,
         localReply: isMale
           ? `“Fear keeps treacherous elders in line. Better they tremble before us than stab us in the dark.”`
           : `*Her eyes trace your silhouette with breathless fascination.* “Frighten me? No... watching rivals kneel while you smile is intoxicating.”`,
@@ -2025,7 +2025,7 @@ export function getGuidedDialogueTopics(
             id: `${companion.id}_bro_spar`,
             tone: "noble",
             label: "Spar ten stances & sharpen his martial guard",
-            prompt: "Your third strike leaves your ribs open by half an inch. Draw your steel—let's drill until dusk.",
+            prompt: "Your third strike leaves your ribs open by half an inch. Draw your steel; let's drill until dusk.",
             localReply: "*Sweat and sparks fly before he laughs loudly.* Sharp eyes! Ten breaths against you taught me more than three elders all year.",
             localThought: "His martial foundation runs frighteningly deep.",
             deltas: { awe: 6, trust: 5, affection: 4 },
@@ -2035,7 +2035,7 @@ export function getGuidedDialogueTopics(
             tone: "charm",
             label: "Share spirit wine & swap frontier campaign stories",
             prompt: "Pour another bowl of aged sorghum liquor, Brother. Tell me which rival sect we should humble next.",
-            localReply: "*He slams his bowl down with a booming grin.* Ha! Point your spear toward any arrogant citadel—our vanguard will crack their gates before the wine cools!",
+            localReply: "*He slams his bowl down with a booming grin.* Ha! Point your spear toward any arrogant citadel. Our vanguard will crack their gates before the wine cools!",
             localThought: "No finer Sovereign to march beside in the Nine Provinces.",
             deltas: { affection: 6, trust: 5 },
           },
@@ -2059,7 +2059,7 @@ export function getGuidedDialogueTopics(
             id: `${companion.id}_bond_dual`,
             tone: "noble",
             label: "Guide her meridians in calm dual circulation",
-            prompt: "Your Qi catches near your heart-vein. Sit across from me—palms to palms—and let me smooth your flow.",
+            prompt: "Your Qi catches near your heart-vein. Sit across from me, palms to palms, and let me smooth your flow.",
             localReply: "*Warmth blooms where your palms meet.* Such gentle precision... I didn't want the circulation to end.",
             localThought: "Every session leaves me trusting him deeper.",
             deltas: { trust: 6, affection: 5, awe: 3, corruption: -3 },
@@ -2110,9 +2110,9 @@ export function getGuidedDialogueTopics(
         : `Ask how ${isMale ? "he" : "she"} adapts to life inside Cloudpeak Sect`,
       prompt: companion.staysInDomain
         ? "Managing an entire realm alone is exhausting. Rely on my banner whenever external elders press your borders."
-        : "Cloudpeak grows livelier every week with you here. Tell me honestly—does our mountain feel like home yet?",
+        : "Cloudpeak grows livelier every week with you here. Tell me honestly: does our mountain feel like home yet?",
       localReply: companion.staysInDomain
-        ? `*She traces the realm seal on her desk.* Knowing your shadow backs my borders makes ruling infinitely sweeter—and makes me look forward to every visit.`
+        ? `*She traces the realm seal on her desk.* Knowing your shadow backs my borders makes ruling infinitely sweeter, and makes me look forward to every visit.`
         : `*${companion.name} smiles at the lantern-lit eaves.* Far more than any sect I knew before. Just promise you won't leave me behind as you ascend.`,
       localThought: "Our fates are already knotted together.",
       req: { affection: 25 },
@@ -2128,7 +2128,7 @@ export function getGuidedDialogueTopics(
         ? `As my crowned ${companion.formalRank}, your seat beside me is eternal across every tribulation.`
         : `Fill our Trust and ${isMale ? "Brotherhood" : "Affection"} to the pinnacle, and I will formally crown your place beside my throne.`,
       localReply: companion.formalRank
-        ? `${pronounAct} “Eternal—no heaven or abyss can sever this covenant.”`
+        ? `${pronounAct} “Eternal: no heaven or abyss can sever this covenant.”`
         : `*A bright flame lights ${companion.name}'s eyes.* “Then let's see how quickly we reach the summit together, Sovereign.”`,
       localThought: "I want that highest vow beside him.",
       req: { affection: 60, trust: 55 },
@@ -2324,88 +2324,27 @@ export function getCompanionCourtingProfile(
     archetype = "eager_devoted";
   }
 
-  const questStage = state?.companionQuests?.[companion.id] ?? 0;
-  const maxQuestStages = 5;
-
-  // Compute 0..10 Hearts & Rank I..X from weighted Affection + Trust + Awe
-  // Gated by Personal Story Quest progression so hearts must be earned through both talks/gifts AND story quests!
-  const weightedBond = Math.round(
-    companion.affection * 0.58 + companion.trust * 0.28 + companion.awe * 0.14
-  );
-  const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
-  const questHeartCap =
-    questStage <= 0
-      ? 3
-      : questStage === 1
-      ? 5
-      : questStage === 2
-      ? 7
-      : questStage === 3
-      ? 8
-      : 10;
-  const hearts = state ? Math.min(rawHearts, questHeartCap) : rawHearts;
-  const confidantRank = Math.max(1, Math.min(10, hearts === 0 ? 1 : hearts));
-  const confidantRoman = ROMAN_NUMERALS[confidantRank] ?? "I";
-
-  // Earned Intimacy Readiness Checks
-  const isFemale = companion.gender === "female";
-  const flirtUnlocked = hearts >= 3 && companion.trust >= 24 && questStage >= 1;
-  const kissUnlocked =
-    isFemale &&
-    hearts >= 5 &&
-    companion.affection >= 48 &&
-    companion.trust >= 38 &&
-    questStage >= 2;
-  const hasSharedFirstKiss =
-    (companion.kissCount ?? 0) > 0 ||
-    (companion.completedMilestones ?? []).includes("m2");
-  const trystUnlocked =
-    isFemale &&
-    hearts >= 7 &&
-    companion.affection >= 68 &&
-    companion.trust >= 52 &&
-    questStage >= 3 &&
-    hasSharedFirstKiss;
-  const elevationUnlocked =
-    hearts >= 8 &&
-    companion.affection >= 76 &&
-    companion.trust >= 62 &&
-    questStage >= 4;
-
-  // Quick-check wording: what opens next and what it needs, scannable at a glance (no "Req", no
-  // "Quest Ch."). A companion's personal quest is their tale (the "Her tale" tab): "Tale II".
+  const {
+    questStage,
+    maxQuestStages,
+    weightedBond,
+    rawHearts,
+    questHeartCap,
+    hearts,
+    confidantRank,
+    confidantRoman,
+    isFemale,
+    flirtUnlocked,
+    kissUnlocked,
+    hasSharedFirstKiss,
+    trystUnlocked,
+    elevationUnlocked,
+  } = bondReadiness(companion, state);
+  // What opens next and what it needs (the conversation screen shows the same gate as a checklist).
+  const intimacyGateReason = bondGateText(bondGate(companion, state));
+  // A companion's personal quest is their tale (the "Her tale" tab): "Tale II".
   const TALE = ["", "I", "II", "III", "IV", "V"];
   const tale = (n: number) => `Tale ${TALE[n] ?? n}`;
-  let intimacyGateReason = "";
-  if (!isFemale) {
-    if (questStage < 1) {
-      intimacyGateReason = `Deeper brotherhood: ${tale(1)}`;
-    } else if (questStage < 2 || hearts < 5) {
-      intimacyGateReason = `Moonlit blade spar: 5♥ · Brotherhood 48 · Trust 38 · ${tale(2)}`;
-    } else if (questStage < 4 || hearts < 8) {
-      intimacyGateReason = `Sworn Brother: 8♥ · Brotherhood 76 · Trust 62 · ${tale(4)}`;
-    } else {
-      intimacyGateReason = "Sworn brotherhood complete.";
-    }
-  } else if (!flirtUnlocked) {
-    intimacyGateReason =
-      questStage < 1 ? `Flirting: 3♥ · Trust 24 · ${tale(1)}` : `Flirting: 3♥ · Trust 24 (talks, story scenes, gifts)`;
-  } else if (!kissUnlocked) {
-    intimacyGateReason =
-      questStage < 2 ? `First kiss: 5♥ · Affection 48 · Trust 38 · ${tale(2)}` : `First kiss: 5♥ · Affection 48 · Trust 38`;
-  } else if (!hasSharedFirstKiss) {
-    intimacyGateReason = `Next: share your first kiss.`;
-  } else if (!trystUnlocked) {
-    intimacyGateReason =
-      questStage < 3 ? `Bedchamber: 7♥ · Affection 68 · Trust 52 · ${tale(3)}` : `Bedchamber: 7♥ · Affection 68 · Trust 52`;
-  } else if (!elevationUnlocked) {
-    intimacyGateReason =
-      questStage < 4
-        ? `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62 · ${tale(4)}`
-        : `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62`;
-  } else {
-    intimacyGateReason = "Her heart is wholly yours.";
-  }
 
   let archetypeLabel = "Eager & Devoted";
   let arcanaTitle = "Red-Thread Destiny";
@@ -2518,7 +2457,7 @@ export function getCompanionCourtingProfile(
     trustMult = 1.05;
     if (hearts < 3) {
       dispositionStage = "Measuring Your Banner";
-      dispositionDesc = `${companion.name} respects action over titles—spar, drink, and equip the halls to earn his brotherhood.`;
+      dispositionDesc = `${companion.name} respects action over titles: spar, drink, and equip the halls to earn his brotherhood.`;
     } else if (hearts < 6) {
       dispositionStage = "Trusted Shield-Brother";
       dispositionDesc = `He stands ready to hold the front line or oversee your sect's halls without hesitation.`;
@@ -2660,7 +2599,7 @@ export function evaluateTailoredGift(
     replyText = `*${companion.name} accepts the ${item.name} with a pleased smile.* “This ${item.shortName} carries rich spirit energy. Thank you for thinking of me today.”`;
     innerThought = "His steady kindness is impossible to ignore.";
   } else {
-    replyText = `*${companion.name} nods in appreciation as she receives the ${item.name}.* “A thoughtful token for my cultivation—thank you, Sovereign.”`;
+    replyText = `*${companion.name} nods in appreciation as she receives the ${item.name}.* “A thoughtful token for my cultivation. Thank you, Sovereign.”`;
     innerThought = "Even a small gesture from him warms the day.";
   }
 
@@ -2682,6 +2621,85 @@ export function evaluateTailoredGift(
     replyText,
     innerThought,
   };
+}
+
+/** How close a companion is to each step of the romance (or brotherhood): hearts, and what each step needs. */
+function bondReadiness(companion: Companion, state?: GameState) {
+  const questStage = state?.companionQuests?.[companion.id] ?? 0;
+  const maxQuestStages = 5;
+  // 0..10 hearts from weighted Affection + Trust + Awe, capped by how far their tale (personal quest) has
+  // gone, so hearts are earned through talks and gifts AND their story.
+  const weightedBond = Math.round(companion.affection * 0.58 + companion.trust * 0.28 + companion.awe * 0.14);
+  const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
+  const questHeartCap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
+  const hearts = state ? Math.min(rawHearts, questHeartCap) : rawHearts;
+  const confidantRank = Math.max(1, Math.min(10, hearts === 0 ? 1 : hearts));
+  const confidantRoman = ROMAN_NUMERALS[confidantRank] ?? "I";
+  const isFemale = companion.gender === "female";
+  const flirtUnlocked = hearts >= 3 && companion.trust >= 24 && questStage >= 1;
+  const kissUnlocked = isFemale && hearts >= 5 && companion.affection >= 48 && companion.trust >= 38 && questStage >= 2;
+  const hasSharedFirstKiss = (companion.kissCount ?? 0) > 0 || (companion.completedMilestones ?? []).includes("m2");
+  const trystUnlocked =
+    isFemale && hearts >= 7 && companion.affection >= 68 && companion.trust >= 52 && questStage >= 3 && hasSharedFirstKiss;
+  const elevationUnlocked = hearts >= 8 && companion.affection >= 76 && companion.trust >= 62 && questStage >= 4;
+  return {
+    questStage, maxQuestStages, weightedBond, rawHearts, questHeartCap, hearts, confidantRank, confidantRoman,
+    isFemale, flirtUnlocked, kissUnlocked, hasSharedFirstKiss, trystUnlocked, elevationUnlocked,
+  };
+}
+
+/** One thing the next step needs, with where you stand: "Trust 18 of 24". */
+export interface BondGateNeed {
+  label: string;
+  have: number;
+  need: number;
+  met: boolean;
+}
+/** The next step of the romance (or brotherhood) and what it still needs. */
+export interface BondGate {
+  /** "Flirting", "First kiss", …; or a finished state ("Her heart is wholly yours"). */
+  title: string;
+  needs: BondGateNeed[];
+  /** Instead of needs: something to do now ("Share your first kiss"). */
+  note?: string;
+}
+
+export function bondGate(companion: Companion, state?: GameState): BondGate {
+  const r = bondReadiness(companion, state);
+  const male = !r.isFemale;
+  const need = (label: string, have: number, n: number): BondGateNeed => ({ label, have: Math.floor(have), need: n, met: have >= n });
+  const hearts = (n: number) => need("Hearts", r.hearts, n);
+  const aff = (n: number) => need(male ? "Brotherhood" : "Affection", companion.affection, n);
+  const trust = (n: number) => need("Trust", companion.trust, n);
+  const tale = (n: number) => need(male ? "His tale" : "Her tale", r.questStage, n);
+  if (male) {
+    if (r.questStage < 1) return { title: "Deeper brotherhood", needs: [tale(1)] };
+    if (r.questStage < 2 || r.hearts < 5) return { title: "Moonlit blade spar", needs: [hearts(5), aff(48), trust(38), tale(2)] };
+    if (r.questStage < 4 || r.hearts < 8) return { title: "Sworn brother", needs: [hearts(8), aff(76), trust(62), tale(4)] };
+    return { title: "Sworn brothers for life", needs: [] };
+  }
+  if (!r.flirtUnlocked) return { title: "Flirting", needs: [hearts(3), trust(24), tale(1)] };
+  if (!r.kissUnlocked) return { title: "First kiss", needs: [hearts(5), aff(48), trust(38), tale(2)] };
+  if (!r.hasSharedFirstKiss) return { title: "First kiss", needs: [], note: "Ready: share your first kiss" };
+  if (!r.trystUnlocked) return { title: "A night together", needs: [hearts(7), aff(68), trust(52), tale(3)] };
+  if (!r.elevationUnlocked) return { title: "Concubine or Dao Partner", needs: [hearts(8), aff(76), trust(62), tale(4)] };
+  return { title: "Her heart is wholly yours", needs: [] };
+}
+
+/** Loved gifts the player has discovered by giving them (only those are named; giftKnowledge.ts). */
+export function knownLovedGifts(companion: Companion, state: GameState): string[] {
+  return getCompanionCourtingProfile(companion, state)
+    .lovedGifts.filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
+    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+}
+
+/** The gate as one plain line: "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1". */
+export function bondGateText(g: BondGate): string {
+  if (g.note) return `${g.note}.`;
+  if (!g.needs.length) return `${g.title}.`;
+  const part = (n: BondGateNeed) =>
+    n.label === "Hearts" ? `${n.need} hearts` : n.label.endsWith("tale") ? `${n.label}, step ${n.need}` : `${n.label} ${n.need}`;
+  return `Next: ${g.title} · ${g.needs.map(part).join(" · ")}`;
 }
 
 export interface DynamicConversationBeat {
@@ -2722,10 +2740,7 @@ export function getDynamicConversationBeat(
   beatStep: number
 ): DynamicConversationBeat {
   const profile = getCompanionCourtingProfile(companion, state);
-  // Only loved gifts the player has discovered by giving are named (giftKnowledge.ts).
-  const knownLoved = profile.lovedGifts
-    .filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
-    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+  const knownLoved = knownLovedGifts(companion, state);
   const nextGoalHint = knownLoved.length
     ? `${profile.intimacyGateReason} · Loved Gifts: ${knownLoved.join(", ")}`
     : profile.intimacyGateReason;
@@ -3150,7 +3165,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqAffection: 28,
         reqTrust: 24,
         reqQuestStage: 1,
-        sceneText: `*After three jugs of fiery mountain liquor, ${c.name} kicks off his boots on the pavilion veranda and laughs himself breathless recounting the time he accidentally blew up an elder's alchemy furnace.* “Swear you'll never repeat that to the recruits—or I'll tell everyone you nearly fell asleep during your own sword trial!”`,
+        sceneText: `*After three jugs of fiery mountain liquor, ${c.name} kicks off his boots on the pavilion veranda and laughs himself breathless recounting the time he accidentally blew up an elder's alchemy furnace.* “Swear you'll never repeat that to the recruits, or I'll tell everyone you nearly fell asleep during your own sword trial!”`,
         innerThought: "First time in years I've laughed without checking my back for knives.",
         deltas: { affection: 2, trust: 2, awe: 2 },
       },
@@ -3163,7 +3178,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqAffection: 48,
         reqTrust: 38,
         reqQuestStage: 2,
-        sceneText: `*Beneath silver lantern light, steel sparks against steel until both of you drop onto the stone steps, chests heaving.* ${c.name} grins and tosses you a jade flask. “Against anyone else, I hold three stances back. Against you—I have to fight for my life, Brother.”`,
+        sceneText: `*Beneath silver lantern light, steel sparks against steel until both of you drop onto the stone steps, chests heaving.* ${c.name} grins and tosses you a jade flask. “Against anyone else, I hold three stances back. Against you, I have to fight for my life, Brother.”`,
         innerThought: "There isn't another leader in the Nine Provinces worth matching blades with.",
         deltas: { affection: 3, trust: 2, awe: 2 },
       },
@@ -3176,7 +3191,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqAffection: 68,
         reqTrust: 52,
         reqQuestStage: 3,
-        sceneText: `*Nick-drawing steel across your palms, you and ${c.name} let twin drops of crimson Qi fall into porcelain cups and drain them at midnight.* “From Cloudpeak to the Nine Heavens—alive or dead, my banner marches beside yours!”`,
+        sceneText: `*Nick-drawing steel across your palms, you and ${c.name} let twin drops of crimson Qi fall into porcelain cups and drain them at midnight.* “From Cloudpeak to the Nine Heavens, alive or dead, my banner marches beside yours!”`,
         innerThought: "My life and steel belong to this brotherhood forever.",
         deltas: { affection: 3, trust: 3, awe: 3 },
       },
@@ -3190,7 +3205,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqTrust: 62,
         reqQuestStage: 4,
         elevationRank: "Sworn Brother",
-        sceneText: `*Before the Grand Sect banners, you clasp ${c.name}'s forearm and proclaim him your eternal Sworn Brother-in-Arms.* “No decree in heaven outranks a brother's oath—lead our vanguard into legend!”`,
+        sceneText: `*Before the Grand Sect banners, you clasp ${c.name}'s forearm and proclaim him your eternal Sworn Brother-in-Arms.* “No decree in heaven outranks a brother's oath. Lead our vanguard into legend!”`,
         innerThought: "An honour greater than any mortal throne.",
         deltas: { affection: 3, trust: 3, awe: 3, righteous: 5 },
       },
@@ -3205,7 +3220,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
         reqAwe: 50,
         reqQuestStage: 4,
         elevationRank: "Blood Marshal",
-        sceneText: `*You drape the obsidian commander's cloak across ${c.name}'s shoulders beneath crimson war drums.* “Let rival sects tremble when your Blood-Banner crosses their horizon—take full command of my legions!”`,
+        sceneText: `*You drape the obsidian commander's cloak across ${c.name}'s shoulders beneath crimson war drums.* “Let rival sects tremble when your Blood-Banner crosses their horizon. Take full command of my legions!”`,
         innerThought: "Under his sovereign shadow, we will conquer every province.",
         deltas: { affection: 3, trust: 3, awe: 4, corruption: 8, demon: 5 },
       },
@@ -3262,7 +3277,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqAffection: 68,
       reqTrust: 52,
       reqQuestStage: 3,
-      sceneText: `*With lotus incense curling lazily through the warm chamber, ${c.name} lets out a breathless laugh as you untie her outer sash and pull her past the crimson silk curtains.* *Lingering kisses melt into soft gasps against your shoulder—and then the heavy silk drapes fall shut, veiling your intertwined silhouettes until golden dawn warms the eaves.*\n\n(Milestone III Concluded — Fade to Black)`,
+      sceneText: `*With lotus incense curling lazily through the warm chamber, ${c.name} lets out a breathless laugh as you untie her outer sash and pull her past the crimson silk curtains.* *Lingering kisses melt into soft gasps against your shoulder, and then the heavy silk drapes fall shut, veiling your intertwined silhouettes until golden dawn warms the eaves.*\n\n(Milestone III Concluded · Fade to Black)`,
       innerThought: "Not even ten thousand immortal decrees could pull me out of his arms after tonight.",
       deltas: { affection: 3, trust: 3, jealousy: -8 },
     },
@@ -3276,7 +3291,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqTrust: 62,
       reqQuestStage: 4,
       elevationRank: "Imperial Concubine",
-      sceneText: `*Inside the Crimson-Jade Inner Palace, ${c.name} kneels gracefully upon velvet cushions as you drape the imperial phoenix ribbon around her waist.* *Smiling wickedly, she tilts her face up to steal a kiss.* “Share your court with whoever you please, Sovereign—just remember whose pavilion warms your nights first.”`,
+      sceneText: `*Inside the Crimson-Jade Inner Palace, ${c.name} kneels gracefully upon velvet cushions as you drape the imperial phoenix ribbon around her waist.* *Smiling wickedly, she tilts her face up to steal a kiss.* “Share your court with whoever you please, Sovereign. Just remember whose pavilion warms your nights first.”`,
       innerThought: "Being claimed beneath his crimson canopy feels far sweeter than standing alone.",
       deltas: { affection: 3, trust: 3, awe: 3, jealousy: -10 },
     },
@@ -3290,7 +3305,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqTrust: 68,
       reqQuestStage: 4,
       elevationRank: "Dao Partner",
-      sceneText: `*Under starlight lanterns and ringing jade bells, you slip an immortal twin-lotus ring onto ${c.name}'s hand and declare her your Dao Partner.* *Tears shimmer quietly against her smiling lashes as she clasps your fingers.* “Life after life, tribulation after tribulation—I stand equal beside you forever.”`,
+      sceneText: `*Under starlight lanterns and ringing jade bells, you slip an immortal twin-lotus ring onto ${c.name}'s hand and declare her your Dao Partner.* *Tears shimmer quietly against her smiling lashes as she clasps your fingers.* “Life after life, tribulation after tribulation, I stand equal beside you forever.”`,
       innerThought: "All the uncertainty is gone. This hand is mine for eternity.",
       deltas: { affection: 4, trust: 4, jealousy: -12, righteous: 6 },
     },
@@ -3305,7 +3320,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqAwe: 50,
       reqQuestStage: 4,
       elevationRank: "Corrupted Devotee",
-      sceneText: `*Black-gold lotus runes bloom across ${c.name}'s collar as she bows her forehead to your palm, surrendering pride, sect, and soul to your Fated Villain Dao.* “Orthodoxy means nothing beside your whisper, Master. Command me to ruin a kingdom or warm your bed—I am yours entirely.”`,
+      sceneText: `*Black-gold lotus runes bloom across ${c.name}'s collar as she bows her forehead to your palm, surrendering pride, sect, and soul to your Fated Villain Dao.* “Orthodoxy means nothing beside your whisper, Master. Command me to ruin a kingdom or warm your bed; I am yours entirely.”`,
       innerThought: "Complete surrender to him is the sharpest pleasure I have ever known.",
       deltas: { affection: 3, awe: 4, corruption: 14, demon: 8 },
     },
@@ -3319,7 +3334,7 @@ function genericMilestones(c: Companion): MilestoneSceneDef[] {
       reqAffection: 92,
       reqTrust: 78,
       reqQuestStage: 5,
-      sceneText: `*Draped in sheer crimson-and-gold bridal gauze inside your private Sovereign chamber, ${c.name} offers you a twin-cupped marriage chalice with trembling, adoring lashes.* *${quirk}* *Drinking the warm nectar lip-to-lip, she melts into your embrace as twenty-four phoenix candles flicker behind the silk screen—sealing an unbreakable soul-and-body union until sunrise gilds Cloudpeak.*\n\n(Milestone V Concluded — Fade to Black)`,
+      sceneText: `*Draped in sheer crimson-and-gold bridal gauze inside your private Sovereign chamber, ${c.name} offers you a twin-cupped marriage chalice with trembling, adoring lashes.* *${quirk}* *Drinking the warm nectar lip-to-lip, she melts into your embrace as twenty-four phoenix candles flicker behind the silk screen, sealing an unbreakable soul-and-body union until sunrise gilds Cloudpeak.*\n\n(Milestone V Concluded · Fade to Black)`,
       innerThought: "Across every incarnation of Samsara, my body and soul belong solely to my Sovereign.",
       deltas: { affection: 4, trust: 4, awe: 4, jealousy: -15 },
     },
@@ -3347,7 +3362,7 @@ export function getPavilionGuidedChoices(
       tone: "noble",
       label: "Raise a generous toast praising every guest equally",
       prompt:
-        "Tonight no sect rank divides this table. Each of you earned your seat beside me—drink freely and speak plainly.",
+        "Tonight no sect rank divides this table. Each of you earned your seat beside me. Drink freely and speak plainly.",
       req: { renown: 10 },
       deltas: { affection: 4, trust: 5, jealousy: -5 },
     },
@@ -3359,7 +3374,7 @@ export function getPavilionGuidedChoices(
         : "Challenge the table to share an embarrassing sect secret",
       prompt: hasRivals
         ? "Why sit stiffly glaring over porcelain cups? Whoever finishes three lotus cups without blushing chooses tomorrow's pavilion music."
-        : "No cultivation talk for the next ten breaths—every guest must confess one secret before refilling their cup.",
+        : "No cultivation talk for the next ten breaths: every guest must confess one secret before refilling their cup.",
       deltas: { affection: 6, trust: 3, jealousy: hasRivals ? 3 : -2 },
     },
     {
@@ -3389,7 +3404,7 @@ export function getPavilionGuidedChoices(
       tone: "villain",
       label: "Unroll the Nine Provinces map & divide spoils",
       prompt:
-        "Mark your chosen sectors on the jade map—when our vanguard marches next, half the vaults belong to those seated here.",
+        "Mark your chosen sectors on the jade map. When our vanguard marches next, half the vaults belong to those seated here.",
       req: { influence: 15 },
       deltas: { awe: 6, trust: 5, affection: 3 },
     });
@@ -3431,7 +3446,7 @@ export function getPavilionGuidedChoices(
       tone: "charm",
       label: "Celebrate your Cross-Realm Conquest across the Pavilion",
       prompt:
-        "To every realm already beneath our banner—and every sovereign maiden seated beneath these lanterns tonight!",
+        "To every realm already beneath our banner, and every sovereign maiden seated beneath these lanterns tonight!",
       deltas: { affection: 6, awe: 4, trust: 4 },
     });
   }

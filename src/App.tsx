@@ -95,6 +95,7 @@ import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
+import { claimableLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
@@ -231,12 +232,13 @@ export default function App() {
           .flatMap((c) => [getDynamicCompanionOverviewArt(c, g.chatHistory?.[c.id] ?? []).portraitUrl, c.portraitUrl])
       )].slice(0, 16),
     ];
-    // Small pictures lists are made of, all of them; creatures and region paintings (big, and growing
-    // with every art batch) only for the regions you've reached and the next one.
+    // The icons the first screens are made of; creatures and region paintings (big, and growing with
+    // every art batch) only for the regions you've reached and the next one. Item icons (about 300,
+    // painted at up to 1024 px: over a gigabyte decoded) warm up after start-up instead, a few at a
+    // time (below), so the phone never holds them all in memory at once.
     const reached = ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 1);
     const small = [
-      ...artUrls(["items", "gear", "techniques", "spots", "blessings", "skills"]),
-      ...Object.values(ITEM_ART),
+      ...artUrls(["gear", "techniques", "spots", "blessings", "skills", "roots"]),
       ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id))]),
     ];
     const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
@@ -285,8 +287,13 @@ export default function App() {
       if (!cancelled) setCurrentTab("cultivate");
       await nextFrame();
     };
-    void Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))])
-      .then(() => Promise.race([warmScreens(), sleep(4000)]))
+    // The pictures load while the Sect and World screens are opened behind the start-up screen: a
+    // picture's decode waits for it to arrive anyway, so the two run side by side (they took turns,
+    // ~2–3 s longer on a phone).
+    void Promise.all([
+      Promise.race([work, new Promise((r) => timers.push(window.setTimeout(r, 15000)))]),
+      Promise.race([warmScreens(), sleep(4000)]),
+    ])
       .then(() => {
       if (cancelled) return;
       const wait = Math.max(0, 900 - (performance.now() - started));
@@ -330,6 +337,8 @@ export default function App() {
         artFor("cultivation", "meridian_body"),
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
+      // Item icons (bag, crafting, rewards), one at a time in idle moments.
+      preloadImages([...artUrls(["items"]), ...Object.values(ITEM_ART)]);
       // The next regions' paintings and creatures, quietly, one at a time in idle moments.
       preloadImages(
         ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [
@@ -528,6 +537,7 @@ export default function App() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
+  const [creatorTab, setCreatorTab] = useState<"identity" | "wardrobe">("identity");
   const [creatorOpen, setCreatorOpen] = useState<boolean>(
     () => !game.protagonist.customized
   );
@@ -809,7 +819,7 @@ export default function App() {
           log: appendLog(
             prev.log,
             prev.day,
-            `${reach.companionName} sought you out at your abode — open Companions or Abode to answer.`
+            `${reach.companionName} sought you out at your abode. Answer from Companions or the Abode.`
           ),
         };
       });
@@ -1150,7 +1160,7 @@ export default function App() {
       BREAKTHROUGH_TUNING.baseChance +
         g.breakBonus +
         tech.breakBonus +
-        rates.costume.breakBonus +
+        rates.blessing.breakBonus +
         rates.skillBonuses.breakBonus +
         rates.domainBonuses.breakBonus +
         rates.protoGearBonus.breakBonus +
@@ -2225,7 +2235,7 @@ export default function App() {
         protagonistName: game.protagonist.name,
         narrative: step.replyLine,
         innerThought: step.innerThought,
-        statLine: `Joined Active Sect Roster · ${comp.combatRole} (${comp.signatureSkill})`,
+        statLine: `Sworn to Cloudpeak · ${comp.combatRole} · ${comp.signatureSkill}`,
         sealText: "Sect Oath",
       });
     }
@@ -2316,6 +2326,7 @@ export default function App() {
         return {
           ...prev,
           storyFlags: recordPavilionFlag(prev.storyFlags),
+          counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
             prev.companions,
             written.deltas,
@@ -2338,6 +2349,7 @@ export default function App() {
         return {
           ...prev,
           storyFlags: recordPavilionFlag(prev.storyFlags),
+          counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
             prev.companions,
             local.deltas,
@@ -2885,7 +2897,7 @@ export default function App() {
         protagonistPortrait: protagonistPortraitUrl,
         protagonistFilter: economy.costume.portraitFilter,
         protagonistName: cleanName,
-        narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet—but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
+        narrative: `${openingHooks[origin.id] ?? openingHooks.fallen_noble}\n\nYou stand alone in the quiet stone courtyard as morning mist coils around the spirit vein. No companions follow you yet, but as you cultivate Qi, tend your herb terraces, and raise your sect's halls, fated wanderers and proud maidens will soon knock upon the Mountain Gate.`,
         innerThought: `My name is ${cleanName}. From this single courtyard, the Nine Provinces will remember my Dao.`,
         statLine: `${origin.bonusLabel} · Trait: ${trait.name}`,
         sealText: "Prologue Begins",
@@ -2984,7 +2996,7 @@ export default function App() {
       }
 
       const summaryMsg = chosen
-        ? `Story Saga [${ch.title} — ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
+        ? `Story Saga [${ch.title}: ${bt.title}]: ${chosen.outcomeText} (+${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones)`
         : `Story Stage Complete [${bt.title}]: +${bt.rewardInsight} Dao Insight, +${bt.rewardStones} Stones.`;
 
       queueRewardBurst("stones", bt.rewardStones, 0);
@@ -3391,7 +3403,7 @@ export default function App() {
     ) / 10;
   const totalBreakBonus =
     game.breakBonus +
-    economy.costume.breakBonus +
+    economy.blessing.breakBonus +
     economy.skillBonuses.breakBonus +
     economy.domainBonuses.breakBonus +
     economy.protoGearBonus.breakBonus +
@@ -3594,6 +3606,7 @@ export default function App() {
 
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
+  const wardrobeNews = useWardrobeAnnouncement(game, setGame, boot.phase === "done");
 
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
@@ -3662,8 +3675,13 @@ export default function App() {
         }
         onOpenMenu={() => setMenuOpen(true)}
         activeGather={activeGatherInfo}
-        levelUp={game.tutorial?.status !== "active" ? levelUpNews : null}
+        levelUp={game.tutorial?.status !== "active" && game.protagonist.customized ? levelUpNews : null}
         onOpenLevelUp={(skill) => openSkillInPlace(skill)}
+        wardrobeNews={game.tutorial?.status !== "active" ? wardrobeNews : null}
+        onOpenWardrobe={() => {
+          setCreatorTab("wardrobe");
+          setCreatorOpen(true);
+        }}
       />
       {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
       <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
@@ -3758,7 +3776,11 @@ export default function App() {
             costumeName={economy.costume.name}
             alignment={alignment}
             publicTitle={publicTitle}
-            onOpenWardrobe={() => setCreatorOpen(true)}
+            onOpenWardrobe={() => {
+              setCreatorTab("wardrobe");
+              setCreatorOpen(true);
+            }}
+            wardrobeClaimable={claimableLooks(game)}
             onEquip={handleEquipProtagonist}
             onSetStyle={martialActions.setStyle}
             onAutoEquip={handleAutoEquipHero}
@@ -4040,6 +4062,7 @@ export default function App() {
         onReplayTutorial={handleReplayTutorial}
         onOpenWardrobe={() => {
           setMenuOpen(false);
+          setCreatorTab("wardrobe");
           setCreatorOpen(true);
         }}
         onOpenSamsara={() => {
@@ -4165,7 +4188,11 @@ export default function App() {
         <CharacterCreatorModal
           isOpen={creatorOpen}
           game={game}
-          onClose={() => setCreatorOpen(false)}
+          initialTab={creatorTab}
+          onClose={() => {
+            setCreatorOpen(false);
+            setCreatorTab("identity");
+          }}
           onSaveProfile={handleSaveProfile}
           onEquipCostume={handleEquipCostume}
           onSelectPose={handleSelectPose}

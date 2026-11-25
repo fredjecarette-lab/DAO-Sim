@@ -185,7 +185,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.gate,
     visualKey: "status",
     storyQuote:
-      "“Ten thousand years ago you founded this sect and read the Heavenly Script—the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.”",
+      "“Ten thousand years ago you founded this sect and read the Heavenly Script, the story Heaven writes for every era. You refused to play its villain, and it burned Cloudpeak for it. Now you wake again among these ruins… and the Script has cast you as the villain once more.”",
     body:
       "You are the Sovereign, reborn. The top bar shows your Realm, your Qi and your Spirit Stones. The main story waits on the story tile in your Abode, and the scroll button opens your Dao Journal. Cloudpeak keeps cultivating even while you are away.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -223,7 +223,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.cave,
     visualKey: "idle_qi",
     storyQuote:
-      "“The great vein beneath Cloudpeak survived the fire. It still remembers its master—it will feed you day and night, even while you sleep.”",
+      "“The great vein beneath Cloudpeak survived the fire. It still remembers its master; it will feed you day and night, even while you sleep.”",
     body:
       "Every realm has 9 layers. Qi flows in every second, even offline, and each full layer stamps the next one by itself. Fill Layer 9 (the peak) and you are ready to shatter your bottleneck.",
     nav: { tab: "cultivate", sub: "abode" },
@@ -246,7 +246,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     targets: [
       {
         id: "breakthrough",
-        hint: "Tap Prepare Breakthrough, then Begin Breakthrough.",
+        hint: "Tap Attempt Breakthrough, then Begin Breakthrough.",
       },
     ],
     explainIf: (g) => g.realmIndex > 0 || g.realmIndex >= REALMS.length - 1,
@@ -270,7 +270,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "skills",
     storyQuote:
-      "“Insight is what remains when Qi becomes understanding. Inscribe it into the Dao Tree—every branch is a choice the Script cannot take back from you.”",
+      "“Insight is what remains when Qi becomes understanding. Inscribe it into the Dao Tree: every branch is a choice the Script cannot take back from you.”",
     body:
       "Layers 3, 6 and 9 and every breakthrough award Dao Insight. Spend it on permanent passives in five branches; deeper ranks cost more and open at higher realms.",
     nav: { tab: "character", sub: "skills" },
@@ -292,14 +292,14 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.panorama,
     visualKey: "build",
     storyQuote:
-      "“A sect is more than one cave. Your first life began with herb terraces below the waterfall—begin there again. Halls keep building while you are away.”",
+      "“A sect is more than one cave. Your first life began with herb terraces below the waterfall; begin there again. Halls keep building while you are away.”",
     body:
       "Sect halls grant passive bonuses and unlock new arts. Construction runs on real time and completes even while offline.",
     nav: { tab: "sect", sub: "city" },
     targets: [
-      { id: `upgrade-${TUTORIAL_BUILDING_ID}`, hint: "Tap Construct to raise the terrace." },
+      { id: `upgrade-${TUTORIAL_BUILDING_ID}`, hint: "Tap Restore to raise the terrace." },
       { id: `building-tab-${TUTORIAL_BUILDING_ID}-upgrades`, hint: "Open the Upgrades tab." },
-      { id: `sect-row-${TUTORIAL_BUILDING_ID}`, hint: "Tap Spirit Garden to enter." },
+      { id: `sect-row-${TUTORIAL_BUILDING_ID}`, hint: "Tap the Garden to enter." },
     ],
     explainIf: (g) =>
       (g.buildings[TUTORIAL_BUILDING_ID] ?? 0) >= 1 || Boolean(jobAt(g, "build")),
@@ -324,7 +324,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       "Plant seeds to grow herbs for pills and breakthroughs. Tending speeds growth and raises yield; gold plots are ready to harvest.",
     nav: { tab: "sect", sub: "farm" },
     targets: [
-      { id: "garden-tend", hint: "Tap Tend Garden, then tap plots needing dew." },
+      { id: "garden-tend", hint: "Tap Tend, then tend the plots that need you." },
       { id: "garden-plot-empty", hint: "Tap an empty soil plot to sow Spirit Grass." },
       { id: `building-tab-${TUTORIAL_BUILDING_ID}-plots`, hint: "Open the Plots tab." },
     ],
@@ -341,7 +341,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       };
     },
     measure: (g) => g.plots.filter((p) => p.crop && p.watered).length,
-    doneText: "Morning dew settles over the beds—they will bloom soon.",
+    doneText: "Morning dew settles over the beds; they will bloom soon.",
   },
   {
     id: "alchemy",
@@ -378,12 +378,12 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.arena,
     visualKey: "forge",
     storyQuote:
-      "“The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared—start smaller. Ore, wood and beast cores become steel.”",
+      "“The forge-hall's anvil still rings if you strike it. Your first life carried a sword the Heavens feared. Start smaller. Ore, wood and beast cores become steel.”",
     body:
       "Use ores, wood, and beast cores to forge weapons, armour, and relics. Equipped gear permanently boosts Power and Qi flow.",
     nav: { tab: "sect", sub: "forge" },
     targets: [
-      { id: `forge-${TUTORIAL_RECIPE.id}`, hint: `Tap Forge Artifact on ${TUTORIAL_RECIPE.name}.` },
+      { id: `forge-${TUTORIAL_RECIPE.id}`, hint: `Tap Forge on ${TUTORIAL_RECIPE.name}.` },
     ],
     explainIf: (g) => Boolean(jobAt(g, "forge")),
     grant: (g) => {
@@ -394,7 +394,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       return gift.done();
     },
     measure: (g) => (g.counters?.forged ?? 0) + (jobAt(g, "forge") ? 1 : 0),
-    doneText: "Sparks fly from the anvil—we will claim the blade shortly.",
+    doneText: "Sparks fly from the anvil; we will claim the blade shortly.",
   },
   {
     id: "companions",
@@ -405,9 +405,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.pavilion,
     visualKey: "companions",
     storyQuote:
-      "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea—anything. Just don't send me back.”",
+      "*Torches below the steps; a girl with a medicine basket and frightened eyes.* “Please… they say the ruins are haunted, but my brother is worse. I'm Lin Yue. I can set bones, brew fever tea, anything. Just don't send me back.”",
     body:
-      "Your Fate Sight shows her thread: red, tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day—each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows.",
+      "Your Fate Sight shows her thread: red, tied to her brother Lin Feng, a Son of Destiny. Visitors arrive one at a time as your name spreads. Recruit them, then talk every day: each has her own story, choices she remembers, gifts she loves, and secrets that unlock as trust grows.",
     // Visitors are greeted at the Grand Gate; once she has joined, her card is in Companions.
     nav: (g) => (tutorialCompanion(g)?.recruited ? { tab: "companions", sub: "active" } : { tab: "sect", sub: "gate" }),
     targets: [
@@ -438,7 +438,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
       return gift.done();
     },
     measure: (g) => sum(g.companionArtRotation),
-    doneText: "Lin Yue smiles beneath the lantern light—your words shape her trust.",
+    doneText: "Lin Yue smiles beneath the lantern light; your words shape her trust.",
   },
   {
     id: "groves",
@@ -471,16 +471,16 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.arena,
     visualKey: "equip",
     storyQuote:
-      "“Steel in a chest protects no one. Bind it to you—and to the ones who fight beside you.”",
+      "“Steel in a chest protects no one. Bind it to you, and to the ones who fight beside you.”",
     body:
       "Forged weapons, armour, and relics grant their Power and Qi bonuses only once equipped. Your equipment lives in Character › Hero, everything you own in the Bag.",
     nav: { tab: "character", sub: "hero" },
     targets: [
       { id: "gear-equip", hint: "Tap Equip on your newly forged blade." },
-      { id: "gear-slot", hint: "Tap the empty Weapon slot beside your portrait." },
+      { id: "gear-slot", hint: "Tap the empty Weapon slot below your portrait." },
       {
         id: "jobstrip-forge",
-        hint: "Still cooling on the anvil—wait a moment and the blade will appear in your Bag.",
+        hint: "Still cooling on the anvil; wait a moment and the blade will appear in your Bag.",
       },
     ],
     explainIf: (g) => {
@@ -504,7 +504,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     storyQuote:
       "“Ten realms lie beyond these peaks, and the Script has written a part for each of their rulers: a bride for some fated hero, a throne for him to take, a crown for him to win. Ally with them, subdue them, or plunder them. Then travel to their courts.”",
     body:
-      "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact—and one day wed its ruler.",
+      "The World tab holds the map: cities and merchants, Campaigns against the 10 Outer Realms, Groves and Training. Once a realm is yours, travel there and open Her Court to hold court, judge petitions, swear a pact, and one day wed its ruler.",
     nav: { tab: "expeditions", sub: "raids" },
     targets: [{ id: "exp-tabs" }],
     buttonLabel: "Continue",
@@ -534,9 +534,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.panorama,
     visualKey: "life",
     storyQuote:
-      "“In your first life you never needed to swing a pick. This life starts from nothing—learn every art, and each will feed your cultivation.”",
+      "“In your first life you never needed to swing a pick. This life starts from nothing: learn every art, and each will feed your cultivation.”",
     body:
-      "Character › Life holds 17 skills that level to 99: four combat arts, Meditation, Tempering and Rites, six gathering skills and four crafts. Start one gathering action—it keeps working while you're away.",
+      "Character › Life holds 17 skills that level to 99: four combat arts, Meditation, Tempering and Rites, six gathering skills and four crafts. Start one gathering action; it keeps working while you're away.",
     nav: { tab: "character", sub: "life" },
     targets: [
       { id: "life-start-mine_copper", hint: "Tap Start on Spirit Copper Seam." },
@@ -571,9 +571,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     sceneUrl: SCENES.gate,
     visualKey: "finish",
     storyQuote:
-      "*Lin Yue sets a cup of tea by your hand.* “The lanterns are lit on the gate again. People will come now—some to serve you, some to love you, some to kill you.” *A small smile.* “Walk whichever path you like. I'll stay.”",
+      "*Lin Yue sets a cup of tea by your hand.* “The lanterns are lit on the gate again. People will come now: some to serve you, some to love you, some to kill you.” *A small smile.* “Walk whichever path you like. I'll stay.”",
     body:
-      "You know the essentials. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain—the Script reacts to your path. Replay this initiation any time from the menu (top right).",
+      "You know the essentials. From here the story trickles in: new visitors, daily conversations, court whispers, letters, invitations and the main story. Immortal, Heavenly Demon or Fated Villain: the Script reacts to your path. Replay this initiation any time from the menu (top right).",
     nav: { tab: "cultivate", sub: "abode" },
     buttonLabel: "Complete Initiation",
   },

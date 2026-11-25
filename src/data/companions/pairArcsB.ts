@@ -157,7 +157,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "The Scripted Surrender",
         hook: "Heaven corrects the queens. Red fate threads have looped round both their wrists, and in a dream-fog their legions are marching toward Duan Lie's camp to kneel.",
         scene:
-          "*At dawn the two queens stand back to back on the border ridge as fog pours over the valley, and their soldiers walk into it with empty eyes.* “Heaven wants Us on Our knees before that boy,” says Leng Shuang, and the thread on her wrist pulls like a leash. “Kneel—” *She stops herself, horrified that the word came out of her own mouth.* *Feng Ling's sabre is out and shaking.* “It's in my head too, pretty one. 'Surrender to the war-god. He is fated.'” *She spits.* “I'd rather marry the fog.” *Through Fate Sight you can see the two threads plainly: both run down into Duan Lie's camp, and they cross once, in the middle of the valley.*",
+          "*At dawn the two queens stand back to back on the border ridge as fog pours over the valley, and their soldiers walk into it with empty eyes.* “Heaven wants Us on Our knees before that boy,” says Leng Shuang, and the thread on her wrist pulls like a leash. “Kneel…” *She stops herself, horrified that the word came out of her own mouth.* *Feng Ling's sabre is out and shaking.* “It's in my head too, pretty one. 'Surrender to the war-god. He is fated.'” *She spits.* “I'd rather marry the fog.” *Through Fate Sight you can see the two threads plainly: both run down into Duan Lie's camp, and they cross once, in the middle of the valley.*",
         restHours: 36,
         choices: [
           {
@@ -440,7 +440,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Dated Next Spring",
         hook: "A letter in Qing Mo's hand has reached Xing Lan, dated next spring. Qing Mo has not written it. Her ink, it seems, has started writing ahead of her.",
         scene:
-          "*Xing Lan holds the letter at arm's length, as she holds most things.* “'Dearest reader of the stars.' She has never once called me dearest. She calls me 'esteemed correspondent' and, in footnotes, 'that impossible girl.'” *Qing Mo has gone the colour of fresh paper.* “Strictly speaking, I did not write that. I will not write that. The record will show—” “The record,” says Xing Lan, cutting her off, “is in my hand, with your seal on it.” *She turns to you, and for once she has not already read the ending.* “Well. Do we open the rest?”",
+          "*Xing Lan holds the letter at arm's length, as she holds most things.* “'Dearest reader of the stars.' She has never once called me dearest. She calls me 'esteemed correspondent' and, in footnotes, 'that impossible girl.'” *Qing Mo has gone the colour of fresh paper.* “Strictly speaking, I did not write that. I will not write that. The record will show…” “The record,” says Xing Lan, cutting her off, “is in my hand, with your seal on it.” *She turns to you, and for once she has not already read the ending.* “Well. Do we open the rest?”",
         choices: [
           {
             label: "“Seal it. You'll read it in spring, like you're meant to.”",
@@ -1039,7 +1039,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "A Rite of Their Own",
         hook: "There is no rite under Heaven for what they have become. Shen Yi has written one, and wants you to witness it.",
         scene:
-          "*At dawn, on the edge of the Cloudpeak cliffs, the two saintesses kneel facing each other in plain white, as if before a duel or a wedding, and it is not quite either.* “By the Pavilion's rites there is no ceremony for this,” says Shen Yi. “So this one has written a new one.” *Qingxue holds out her sword hilt-first; Shen Yi does the same.* “One,” says Qingxue softly, “we were written as somebody's bride. Two: we were never asked. Three—” *She looks at you, then back at Shen Yi, and leaves the third unsaid, because it is theirs.*",
+          "*At dawn, on the edge of the Cloudpeak cliffs, the two saintesses kneel facing each other in plain white, as if before a duel or a wedding, and it is not quite either.* “By the Pavilion's rites there is no ceremony for this,” says Shen Yi. “So this one has written a new one.” *Qingxue holds out her sword hilt-first; Shen Yi does the same.* “One,” says Qingxue softly, “we were written as somebody's bride. Two: we were never asked. Three…” *She looks at you, then back at Shen Yi, and leaves the third unsaid, because it is theirs.*",
         restHours: 36,
         choices: [
           {
@@ -1299,7 +1299,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Whose Cardinal",
         hook: "Cardinal Yin has been found hiding in a Velvet Abyss salt mine under an Upper Tribunal pardon. Both empresses claim the right to his head.",
         scene:
-          "*The Cardinal kneels in chains in your courtyard, sweating through his silks, and two empresses stand over him like weather systems.* “He raised a boy to overthrow us,” says Ye Mo. “The head is ours by right of grievance.” “He served the Patriarch in my court,” says Hua Qing. “The head is mine by right of jurisdiction.” *Cardinal Yin looks up at you with naked pleading.* “Sovereign! Surely a righteous man—” *Both empresses, in perfect unison: “Be quiet.”*",
+          "*The Cardinal kneels in chains in your courtyard, sweating through his silks, and two empresses stand over him like weather systems.* “He raised a boy to overthrow us,” says Ye Mo. “The head is ours by right of grievance.” “He served the Patriarch in my court,” says Hua Qing. “The head is mine by right of jurisdiction.” *Cardinal Yin looks up at you with naked pleading.* “Sovereign! Surely a righteous man…” *Both empresses, in perfect unison: “Be quiet.”*",
         restHours: 24,
         choices: [
           {
@@ -1689,7 +1689,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Seven Days",
         hook: "A Tribunal crane has brought Shen Yi a reminder: execute the warrant on Yan Luo within seven days, or be declared a rebel herself.",
         scene:
-          "*Shen Yi stands before Yan Luo in the courtyard with the warrant unrolled in both hands, as formally as if she were reading a sentence on the Citadel steps.* “By order of the Upper Tribunal, Yan Luo, headsman of the Velvet Abyss, is condemned for the execution of Envoy Lu of the Nine Heavens, in the—” *Yan Luo leans over and reads it upside down.* “The date is wrong. It was a Tuesday.” *Shen Yi falters.* “...This one does not believe that matters.” “In a death warrant,” says the headsman gently, “everything matters. Do you know what Envoy Lu was carrying when I took his head?”",
+          "*Shen Yi stands before Yan Luo in the courtyard with the warrant unrolled in both hands, as formally as if she were reading a sentence on the Citadel steps.* “By order of the Upper Tribunal, Yan Luo, headsman of the Velvet Abyss, is condemned for the execution of Envoy Lu of the Nine Heavens, in the…” *Yan Luo leans over and reads it upside down.* “The date is wrong. It was a Tuesday.” *Shen Yi falters.* “...This one does not believe that matters.” “In a death warrant,” says the headsman gently, “everything matters. Do you know what Envoy Lu was carrying when I took his head?”",
         choices: [
           {
             label: "“Then we'll have a trial. Here. Before me.”",
@@ -2014,7 +2014,7 @@ export const PAIR_ARCS_B: PairArc[] = [
         title: "Cold Hands",
         hook: "Shu Yao is fading. A ghost stays in the world by what she waits for, and she has stopped waiting for her groom. Mei Ying's fox-fire no longer warms her hands. Bring ghost willow for a soul-anchor.",
         scene:
-          "*In the east wing at the third watch, Mei Ying is holding both of Shu Yao's hands inside a ball of violet fox-fire, and the ghost's fingers are going translucent anyway.* “It's fine,” Mei Ying is saying, much too fast. “It's a draught. I'll make it hotter. I'll make it so hot—” *Shu Yao, calm as snow, watches the fire pass through her palms.* “It is not a draught, fox. This one stopped waiting. A ghost who is not waiting has no reason to stay.” *Mei Ying turns to you, all nine illusory tails bristling, and for the first time in nine centuries there is no flourish at all in her voice.* “Fix it. You see threads. Find one. Please.”",
+          "*In the east wing at the third watch, Mei Ying is holding both of Shu Yao's hands inside a ball of violet fox-fire, and the ghost's fingers are going translucent anyway.* “It's fine,” Mei Ying is saying, much too fast. “It's a draught. I'll make it hotter. I'll make it so hot…” *Shu Yao, calm as snow, watches the fire pass through her palms.* “It is not a draught, fox. This one stopped waiting. A ghost who is not waiting has no reason to stay.” *Mei Ying turns to you, all nine illusory tails bristling, and for the first time in nine centuries there is no flourish at all in her voice.* “Fix it. You see threads. Find one. Please.”",
         req: { resources: { ghost_willow: 8 } },
         restHours: 30,
         choices: [

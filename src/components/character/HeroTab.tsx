@@ -1,3 +1,4 @@
+import { formatQi } from "../cultivation/format";
 import React, { useState } from "react";
 import { TOOL_KIND, getTool, type ToolSkill } from "../../data/skills/tools";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
@@ -27,6 +28,7 @@ interface HeroTabProps {
   portraitUrl: string;
   portraitFilter?: string;
   costumeName: string;
+  wardrobeClaimable?: number;
   alignment: AlignmentInfo;
   publicTitle: string;
   onEquip: (slot: EquipPos, uid: string | null) => void;
@@ -62,6 +64,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   portraitUrl,
   portraitFilter,
   costumeName,
+  wardrobeClaimable,
   alignment,
   publicTitle,
   onEquip,
@@ -154,10 +157,15 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <button
             type="button"
             onClick={onOpenWardrobe}
-            aria-label={`Wardrobe: ${costumeName}`}
+            aria-label={`Wardrobe: ${costumeName}${wardrobeClaimable ? `, ${wardrobeClaimable} new to claim` : ""}`}
             className="pressable absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-gold/60 bg-paper-4/90 px-2.5 py-1 text-[11px] font-semibold text-ink-2"
           >
             <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
+            {!!wardrobeClaimable && (
+              <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
+                {wardrobeClaimable}
+              </span>
+            )}
           </button>
         </div>
 
@@ -261,10 +269,10 @@ export const HeroTab: React.FC<HeroTabProps> = ({
 
         <div className="mt-3 grid grid-cols-4 gap-1.5">
           <StatTile label="Power" value={<TickNumber value={stats.power} />} />
-          <StatTile label="Qi/s" value={stats.qiPerSec.toFixed(1)} tone="jade" />
+          <StatTile label="Qi/s" value={stats.qiPerSec < 100 ? stats.qiPerSec.toFixed(1) : formatQi(stats.qiPerSec)} tone="jade" />
           <StatTile label="Crit" value={`${stats.critPct}%`} />
           <StatTile label="Break" value={`+${stats.breakBonus}%`} tone="gold" />
-          <StatTile label="Meditate" value={`+${stats.tapQi}`} />
+          <StatTile label="Meditate" value={`+${formatQi(stats.tapQi)}`} />
           <StatTile label="Lifesteal" value={`${stats.lifestealPct}%`} />
           <StatTile label="Acupoints" value={game.cultivation.acupoints.length} />
           <StatTile

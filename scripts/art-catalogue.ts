@@ -22,6 +22,7 @@ import { MEDITATION_SPOTS, BLESSINGS } from "../src/data/skills/inner";
 import { PILLS, TECHNIQUES, REALM_TARGETS } from "../src/data/gameData";
 import { EXPEDITIONS } from "../src/data/expeditions";
 import { CITIES } from "../src/data/worldData";
+import { ELEMENTS } from "../src/data/cultivation/roots";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 export const ART_DIR = path.join(ROOT, "src/art/gemini");
@@ -89,6 +90,7 @@ export function buildCatalogue(): Record<string, string[]> {
     spots: MEDITATION_SPOTS.map((s) => s.id),
     blessings: BLESSINGS.map((b) => b.id),
     techniques: TECHNIQUES.map((t) => t.id),
+    roots: Object.keys(ELEMENTS),
     hero: WARDROBE_OUTFITS.flatMap((o) => WARDROBE_STANCES.map((s) => `hero_${o}_${s}`)),
   };
 }

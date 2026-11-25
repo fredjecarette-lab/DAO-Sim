@@ -58,7 +58,7 @@ const LINYUE: CompanionStoryPack = {
       dialogueLine:
         "Stepping between her and the torches, calm as still water: “This mountain is mine. Whoever chases a healer up it will find nothing at the top but me.”",
       replyLine:
-        "*She stares at your back as the torches hesitate, then retreat.* “You didn't even raise your voice... I'm Lin Yue. I can pay you back. I can set bones, brew fever tea, anything—just please don't send me to my brother.”",
+        "*She stares at your back as the torches hesitate, then retreat.* “You didn't even raise your voice... I'm Lin Yue. I can pay you back. I can set bones, brew fever tea, anything. Just please don't send me to my brother.”",
       innerThought: "Everyone says Cloudpeak's ruins are haunted. The ghost here is gentler than my own family.",
     },
     {
@@ -67,7 +67,7 @@ const LINYUE: CompanionStoryPack = {
       reqHerbs: { grass: 1 },
       reqStones: 15,
       dialogueLine:
-        "Setting a steaming cup in her cold hands: “Stay. Heal what breaks here. And if anything strange happens near you—a falling beam, a bad well—tell me first.”",
+        "Setting a steaming cup in her cold hands: “Stay. Heal what breaks here. And if anything strange happens near you (a falling beam, a bad well), tell me first.”",
       replyLine:
         "*She wraps both hands around the cup and laughs shakily.* “You talk as if bad luck follows me. ...It does, doesn't it. Fine. I'll tell you first, Senior Brother.”",
       innerThought: "Why does he look at me as though he's memorising me? As though he's afraid I'll vanish?",
@@ -165,7 +165,7 @@ const LINYUE: CompanionStoryPack = {
       subtitle: "She has been practising a tonic. You are the test subject.",
       kind: "fun",
       sceneText:
-        "*Lin Yue presents a cup with the solemnity of a sect elder. It is green-black and smells of regret.* “It's for your meridians. Drink it all. ...Please?” *You drink it all. She watches your face, waiting for the grimace that never comes, and finally bursts out laughing.* “You're impossible! Brother spat out my medicine for ten years and you just—thank you. Truly. I'll make it sweeter next time. Maybe.”",
+        "*Lin Yue presents a cup with the solemnity of a sect elder. It is green-black and smells of regret.* “It's for your meridians. Drink it all. ...Please?” *You drink it all. She watches your face, waiting for the grimace that never comes, and finally bursts out laughing.* “You're impossible! Brother spat out my medicine for ten years and you just… thank you. Truly. I'll make it sweeter next time. Maybe.”",
       innerThought: "He drank something terrible because I made it. Nobody has ever done that.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -176,7 +176,7 @@ const LINYUE: CompanionStoryPack = {
       subtitle: "A storm, a covered lotus bed, and one brave decision.",
       kind: "kiss",
       sceneText:
-        "*A summer storm catches you both covering the lotus beds with oilcloth. When the last stake is in, she is soaked, laughing, and much closer than she meant to be.* “Senior Brother, the black thread you keep looking at—is it still there?” *You tell her it is thinner every day.* “Then I'm going to do something before it changes its mind.” *She rises on her toes and kisses you, quick and clumsy and certain, then hides her face in your wet collar.* “...That was medicine too.”",
+        "*A summer storm catches you both covering the lotus beds with oilcloth. When the last stake is in, she is soaked, laughing, and much closer than she meant to be.* “Senior Brother, the black thread you keep looking at… is it still there?” *You tell her it is thinner every day.* “Then I'm going to do something before it changes its mind.” *She rises on her toes and kisses you, quick and clumsy and certain, then hides her face in your wet collar.* “...That was medicine too.”",
       innerThought: "I used to think courage was what Brother had. It turns out it's just deciding, and then not taking it back.",
       deltas: { affection: 3, trust: 2 },
     },
@@ -257,9 +257,9 @@ const SUTANG: CompanionStoryPack = {
     { id: "mingyue", kind: "friend", note: "Trades gossip for songs on the Inner Pavilion roof." },
   ],
   voice:
-    "Fast, bright, run-on sentences full of 'they say—', 'between you and me', 'you didn't hear it from me'. Prices everything in cups of tea. When she is frightened or serious, the chatter stops dead and she speaks in very short, flat sentences.",
+    "Fast, bright, run-on sentences full of 'they say…', 'between you and me', 'you didn't hear it from me'. Prices everything in cups of tea. When she is frightened or serious, the chatter stops dead and she speaks in very short, flat sentences.",
   arrivalScene:
-    "The morning after Lin Yue arrives, a second girl appears at the gate with a bamboo tea chest on her back and a wooden ladle held like a sword. “Where is she? If you've hurt Little Mushroom I'll—oh. Oh, you're the one who chased off Lin Hao's boys. Never mind. Do you need a maid? I'm very cheap, and I know who's been paid to poison your well.”",
+    "The morning after Lin Yue arrives, a second girl appears at the gate with a bamboo tea chest on her back and a wooden ladle held like a sword. “Where is she? If you've hurt Little Mushroom I'll… oh. Oh, you're the one who chased off Lin Hao's boys. Never mind. Do you need a maid? I'm very cheap, and I know who's been paid to poison your well.”",
   recruitSteps: [
     {
       title: "1. The Maid Who Brought a List",
@@ -1004,7 +1004,7 @@ const LUCHEN: CompanionStoryPack = {
       subtitle: "Twelve juniors, twelve bamboo swords, and the first thing he learned at your gate.",
       kind: "fun",
       sceneText:
-        "*Lu Chen's juniors have their bamboo swords at last, and he is teaching them the most important technique he knows. It is not a strike.* “Hilt first! A sword handed back blade-first is a threat. Hilt-first is a promise!” *Twelve juniors pass bamboo swords to each other with enormous care. The smallest one, overcome, hands his to you.* *You turn it and hand it back hilt-first. The boy nearly faints. For the rest of the morning all twelve do it exactly your way, with your little turn of the wrist, and not his.* “That's—that's where I learned it!” *Lu Chen tells them, delighted and slightly betrayed.* “Lesson two is footwork. Lesson two is footwork, stop handing Big Brother things!”",
+        "*Lu Chen's juniors have their bamboo swords at last, and he is teaching them the most important technique he knows. It is not a strike.* “Hilt first! A sword handed back blade-first is a threat. Hilt-first is a promise!” *Twelve juniors pass bamboo swords to each other with enormous care. The smallest one, overcome, hands his to you.* *You turn it and hand it back hilt-first. The boy nearly faints. For the rest of the morning all twelve do it exactly your way, with your little turn of the wrist, and not his.* “That's… that's where I learned it!” *Lu Chen tells them, delighted and slightly betrayed.* “Lesson two is footwork. Lesson two is footwork, stop handing Big Brother things!”",
       innerThought: "They copied him, not me. Master said that's how it works: the sword goes hand to hand. I just didn't expect to be the hand in the middle so soon.",
       deltas: { affection: 2, trust: 2, awe: 1 },
     },
@@ -1860,7 +1860,7 @@ const RUOXI: CompanionStoryPack = {
       kind: "elevation",
       elevationRank: "Dao Partner",
       sceneText:
-        "*She asks for no ceremony, only the banner. You give her the right flank's crimson tassels before the whole sect.* “Dao Partner.” *She says it like a stance she is testing.* “Equal. Not above. Not below.” *She plants her glaive beside yours.* “I will still challenge you every morning. I will still win sometimes. And when I win—” *her mouth twitches* “—winner chooses.”",
+        "*She asks for no ceremony, only the banner. You give her the right flank's crimson tassels before the whole sect.* “Dao Partner.” *She says it like a stance she is testing.* “Equal. Not above. Not below.” *She plants her glaive beside yours.* “I will still challenge you every morning. I will still win sometimes. And when I win…” *her mouth twitches* “…winner chooses.”",
       innerThought: "Left flank, right flank. Same side. That is all I ever wanted from anyone, and I had to cross the Nine Provinces to find him.",
       deltas: { affection: 4, trust: 4, awe: 2, righteous: 3 },
     },
@@ -2710,7 +2710,7 @@ const QINGCHENG: CompanionStoryPack = {
   sectRole: "Diplomat & Spymaster",
   bio: "A former imperial concubine-designate who walked out of the Upper Court with its cipher ledgers in her sleeves. She runs the Phoenix Pavilion in the Jade Metropolis, sells secrets by the ounce, and treats romance as a negotiation she intends to win.",
   backstory:
-    "Gu Qingcheng was Empress Hua Qing's favourite lady-in-waiting at fourteen and her political gift at sixteen: presented to Patriarch Cang of the Upper Tribunal as a concubine-designate to buy the Empress a decade of peace. The Patriarch had no interest in her beyond her handwriting, and for nine years she copied his cipher ledgers by lamplight: records of what the Tribunal paid and was paid for its services to Heaven, in lifespans. At twenty-five she walked out of the Citadel with half of them sewn into her phoenix sleeves, and has lived in the Jade Metropolis ever since, running an intelligence house so good that both the Empress and the Patriarch would rather buy from her than kill her. She has never forgiven Hua Qing for giving her away. She has never let anyone own her since. In the oldest ledger, copied forward through ten thousand years of Tribunal clerks, there is a single entry she has never understood: 'Cloudpeak — Corrected'.",
+    "Gu Qingcheng was Empress Hua Qing's favourite lady-in-waiting at fourteen and her political gift at sixteen: presented to Patriarch Cang of the Upper Tribunal as a concubine-designate to buy the Empress a decade of peace. The Patriarch had no interest in her beyond her handwriting, and for nine years she copied his cipher ledgers by lamplight: records of what the Tribunal paid and was paid for its services to Heaven, in lifespans. At twenty-five she walked out of the Citadel with half of them sewn into her phoenix sleeves, and has lived in the Jade Metropolis ever since, running an intelligence house so good that both the Empress and the Patriarch would rather buy from her than kill her. She has never forgiven Hua Qing for giving her away. She has never let anyone own her since. In the oldest ledger, copied forward through ten thousand years of Tribunal clerks, there is a single entry she has never understood: 'Cloudpeak: Corrected'.",
   personalityTags: ["Regal Negotiator", "Velvet Dominance", "Keeps the Receipts"],
   favoriteThings: ["Blackmail ledgers bound in red silk", "Vintage amber wine", "A counter-offer she didn't see coming"],
   petPeeves: ["Sloppy lies", "Men who think she's for sale", "Cheap perfume"],
@@ -2751,7 +2751,7 @@ const QINGCHENG: CompanionStoryPack = {
   ],
   bondQuest: {
     companionId: "qingcheng",
-    title: "Cloudpeak — Corrected",
+    title: "Cloudpeak: Corrected",
     subtitle: "Stolen ledgers, an Empress's debt, and the oldest entry in Heaven's accounts",
     steps: [
       {
@@ -2778,7 +2778,7 @@ const QINGCHENG: CompanionStoryPack = {
         title: "II. The Oldest Entry",
         chapterTheme: "duty",
         storyPrompt:
-          "Deep in the oldest ledger, copied forward through ten thousand years of clerks, Qingcheng finds the entry: 'Cloudpeak — Corrected.' The cost recorded beside it is larger than any other in the book. Supply Runic Sand and an Insight Scroll to restore the faded page, and be in the room when she reads it aloud.",
+          "Deep in the oldest ledger, copied forward through ten thousand years of clerks, Qingcheng finds the entry: 'Cloudpeak: Corrected.' The cost recorded beside it is larger than any other in the book. Supply Runic Sand and an Insight Scroll to restore the faded page, and be in the room when she reads it aloud.",
         completionReply:
           "*She reads the entry, then the restored line beneath it: the name of the Sovereign who was Corrected.* *She looks at you. You do not look away.* “...My lord.” *She closes the ledger very gently.* “Ten thousand years. And they're still afraid enough of you to have sent me here to watch.” *A slow, dangerous smile.* “They sent the wrong woman.”",
         innerThought: "I've been investing in a ghost the whole of Heaven fears. Best decision I have ever made. I will burn the Tribunal down to keep it.",
@@ -2900,7 +2900,7 @@ const QINGCHENG: CompanionStoryPack = {
     "Wan'er asked whether I'm in love. I told her I'm invested. She laughed so hard she fell off the couch.",
     "Xie Wuyou says my cipher is the second-best in the Nine Provinces. I will find out whose is first and destroy them.",
     "Hua Qing sent a letter. I've filed it under 'receivables'.",
-    "'Cloudpeak — Corrected.' Ten thousand years of clerks copied that line forward and none of them asked why. I did.",
+    "'Cloudpeak: Corrected.' Ten thousand years of clerks copied that line forward and none of them asked why. I did.",
     "Clause three is non-negotiable. I've informed the Inner Court. In writing.",
     "He overpays for everything I sell him. On purpose. I've never been courted so expensively.",
     "Nobody owns me. I chose him anyway. That's the most expensive thing I've ever given away.",

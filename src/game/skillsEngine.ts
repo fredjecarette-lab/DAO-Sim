@@ -171,7 +171,7 @@ export function addSkillXp(state: GameState, skill: IdleSkillId, amount: number,
     log: log(
       next.log,
       next.day,
-      `${name} reached Lv.${after}${after >= T.maxLevel ? " — Dao Seal of Mastery earned!" : "!"}${extras.length ? ` (${extras.join(", ")})` : ""}`
+      `${name} reached Lv.${after}${after >= T.maxLevel ? ": Dao Seal of Mastery earned!" : "!"}${extras.length ? ` (${extras.join(", ")})` : ""}`
     ),
   };
   // Phase 8: Body Tempering milestones open 3 acupoints each (was +1 meridian rank).

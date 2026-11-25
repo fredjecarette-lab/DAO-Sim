@@ -134,7 +134,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Delights in sultry dark blossoms and fragrant inner-chamber smoke.",
     lovedGiftReply: {
-      text: "*Shen Lian breathes in the {gift} and smiles slowly.* “Trying to raise my pulse, little Sovereign? Careful—I know far better ways to return the favour.”",
+      text: "*Shen Lian breathes in the {gift} and smiles slowly.* “Trying to raise my pulse, little Sovereign? Careful. I know far better ways to return the favour.”",
       thought: "Not a trace of prudishness in him. Twenty years of exile suddenly feel worth the wait.",
     },
     likedGiftReply: {
@@ -243,7 +243,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Lights up at hearty mountain roots and honest cultivation pills.",
     lovedGiftReply: {
-      text: "*Lu Chen's eyes go wide as saucers as he salutes with the {gift}.* “Big Brother {surname}! Master always said true brothers share their finest tonic—I won't waste a drop!”",
+      text: "*Lu Chen's eyes go wide as saucers as he salutes with the {gift}.* “Big Brother {surname}! Master always said true brothers share their finest tonic; I won't waste a drop!”",
       thought: "Big Brother really looks out for me. I'll train twice as hard tomorrow!",
     },
     likedGiftReply: {
@@ -330,7 +330,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     likedGiftReply: {
       text: "*She smiles lazily, tapping a rhythm beside the {gift}.* “How sweet of you, darling. I'll owe you a tune after sundown.”",
-      thought: "A lovely gesture. Warm, unhurried—just like his low note.",
+      thought: "A lovely gesture. Warm, unhurried, just like his low note.",
     },
   },
 
@@ -345,10 +345,10 @@ export const BOND_LADDER: BondLadderEntry[] = [
       "The shadow chooses whose hand she answers to.",
     ],
     perk: "crit_chance",
-    perkFlavour: "She points out the hairline gap in every guard—once you see it, you never miss.",
+    perkFlavour: "She points out the hairline gap in every guard; once you see it, you never miss.",
     keepsake: {
       name: "Pressed Plum-Blossom Knife",
-      desc: "A slender throwing needle etched with a single five-petal bloom. She places it in your palm handle-first—her highest possible trust.",
+      desc: "A slender throwing needle etched with a single five-petal bloom. She places it in your palm handle-first: her highest possible trust.",
     },
     giftHint: "Quietly favours frost-clean blossoms and pure Qi elixirs.",
     lovedGiftReply: {
@@ -393,7 +393,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     companionId: "chilian",
     rungTeasers: [
       "Steam, red wine, and a contest of who looks away first.",
-      "She commands you to kneel—and waits to see if you dare.",
+      "She commands you to kneel, and waits to see if you dare.",
       "Beneath the heat, an old wound no one in her court names.",
       "Crimson silk parts through rising spring mist.",
       "A demoness claims the only partner bold enough to stay.",
@@ -406,7 +406,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Craves sultry midnight flowers and intoxicating chamber smoke.",
     lovedGiftReply: {
-      text: "*Chi Lian traces the {gift} along her collarbone, eyes narrowing with wicked pleasure.* “Well, well, boy. Are you courting a demoness, or bribing her to behave? Neither works—come closer anyway.”",
+      text: "*Chi Lian traces the {gift} along her collarbone, eyes narrowing with wicked pleasure.* “Well, well, boy. Are you courting a demoness, or bribing her to behave? Neither works. Come closer anyway.”",
       thought: "Three hundred years and he still manages to surprise me. Infuriating.",
     },
     likedGiftReply: {
@@ -464,7 +464,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
       thought: "A gift with no strings and no invoice. I could almost get used to this.",
     },
     likedGiftReply: {
-      text: "*She lifts an eyebrow with languid warmth as she takes the {gift}.* “For me, patron? Three guesses what you're hoping for in return—hm?”",
+      text: "*She lifts an eyebrow with languid warmth as she takes the {gift}.* “For me, patron? Three guesses what you're hoping for in return… hm?”",
       thought: "Thoughtful, smooth, and well-mannered. I do like him.",
     },
   },
@@ -515,11 +515,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Favours dark imperial blossoms and refined velvet incense.",
     lovedGiftReply: {
-      text: "*Feng Zhi taps her seal once against her lip, then sets it down to touch the {gift}.* “It is decreed that your taste is dangerously sound—I truly love it.”",
+      text: "*Feng Zhi taps her seal once against her lip, then sets it down to touch the {gift}.* “It is decreed that your taste is dangerously sound; I truly love it.”",
       thought: "I dropped the royal plural again. He has that effect far too easily.",
     },
     likedGiftReply: {
-      text: "*She accepts the {gift} with a cool, pleased tilt of her head.* “Acceptable tribute. We—I am pleased you thought of it.”",
+      text: "*She accepts the {gift} with a cool, pleased tilt of her head.* “Acceptable tribute. We… I am pleased you thought of it.”",
       thought: "Graceful, understated, and never presumptuous. Well played.",
     },
   },
@@ -542,11 +542,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Beams at moonlit blossoms and gentle fragrant incense.",
     lovedGiftReply: {
-      text: "*Yao Ling bounces on her heels and cups the {gift} like a baby sprout.* “Sunlight! Oh, smell that—even the terrace moss is jealous! Mm-hm!”",
+      text: "*Yao Ling bounces on her heels and cups the {gift} like a baby sprout.* “Sunlight! Oh, smell that! Even the terrace moss is jealous! Mm-hm!”",
       thought: "Three hundred springs and nobody ever brought me something this lovely just to see me grin!",
     },
     likedGiftReply: {
-      text: "*She hums happily, tucking the {gift} behind her ear—then into her basket.* “Ooh, fresh! Thank you, Sunlight! The seedlings say thank you too!”",
+      text: "*She hums happily, tucking the {gift} behind her ear, then into her basket.* “Ooh, fresh! Thank you, Sunlight! The seedlings say thank you too!”",
       thought: "Warm hands, warm gifts. Best Sunlight in three centuries.",
     },
   },
@@ -569,11 +569,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Values pure frost blossoms and clean, balanced Qi pills.",
     lovedGiftReply: {
-      text: "*Xiu Yin freezes, cradling the {gift} with careful symmetry.* “It is... harmonious. Lovely—efficient, I mean. Thank you, Sovereign—mm.”",
+      text: "*Xiu Yin freezes, cradling the {gift} with careful symmetry.* “It is... harmonious. Lovely… efficient, I mean. Thank you, Sovereign. Mm.”",
       thought: "My pulse is off-tempo by three beats. He did that on purpose.",
     },
     likedGiftReply: {
-      text: "*She measures the {gift} with a small, pleased nod.* “Well balanced. I will keep it on my drafting desk—mm.”",
+      text: "*She measures the {gift} with a small, pleased nod.* “Well balanced. I will keep it on my drafting desk. Mm.”",
       thought: "Neat and thoughtful. That fits the array nicely.",
     },
   },
@@ -596,7 +596,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Respects genuine restorative roots and cleanly refined Qi pills.",
     lovedGiftReply: {
-      text: "*Gu Wen holds the {gift} to the light, gives an approving grunt, and nods.* “Hm. Unadulterated quality. You're learning, Patient—my thanks, Brother.”",
+      text: "*Gu Wen holds the {gift} to the light, gives an approving grunt, and nods.* “Hm. Unadulterated quality. You're learning, Patient. My thanks, Brother.”",
       thought: "He actually checked the grade before bringing it. Rare discipline.",
     },
     likedGiftReply: {
@@ -637,7 +637,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     companionId: "qinshuang",
     rungTeasers: [
       "A broken sparring rack and a fiercely kept tally.",
-      "Pinned to the sand—and she refuses to admit who won.",
+      "Pinned to the sand, and she refuses to admit who won.",
       "The lightning scar she never shows to rivals.",
       "Thunder rattles the eaves, and she does not leave.",
       "Two equal blades answering the same storm.",
@@ -650,12 +650,12 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Grins at fiery crimson fruit and bold midnight flowers.",
     lovedGiftReply: {
-      text: "*Qin Shuang catches the {gift}, freezes, and goes bright red to her collar.* “H-hey! That's—fine, that counts as a point for you! Don't grin like that!”",
+      text: "*Qin Shuang catches the {gift}, freezes, and goes bright red to her collar.* “H-hey! That's… fine, that counts as a point for you! Don't grin like that!”",
       thought: "How did he know I like these?! That's forty-three to him and I'm not saying it aloud!",
     },
     likedGiftReply: {
       text: "*She nods briskly, turning the {gift} over while trying to look unimpressed.* “Not bad! Good fuel before we spar again!”",
-      thought: "Actually really nice. Next bout I'm going easy—no I'm not!",
+      thought: "Actually really nice. Next bout I'm going easy… no I'm not!",
     },
   },
 
@@ -678,7 +678,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Softens for moonlit dew-blooms and warm chamber incense.",
     lovedGiftReply: {
-      text: "*Ying Xue sniffs the {gift} once, then looks up at you with quiet, fierce eyes.* “Wind's warm tonight, Big Cat—I'll bring you a fat pheasant tomorrow.”",
+      text: "*Ying Xue sniffs the {gift} once, then looks up at you with quiet, fierce eyes.* “Wind's warm tonight, Big Cat. I'll bring you a fat pheasant tomorrow.”",
       thought: "Don't know how to say thank you right. I'll hunt him something good instead.",
     },
     likedGiftReply: {
@@ -701,11 +701,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "His iron-ration conditioning hardens your breath and stance through brutal campaigns.",
     keepsake: {
       name: "Tattered Vanguard Sash",
-      desc: "Faded crimson cloth mended three times with soldier's twine. He ties it round your bracer—only sworn brothers wear his banner's colour.",
+      desc: "Faded crimson cloth mended three times with soldier's twine. He ties it round your bracer; only sworn brothers wear his banner's colour.",
     },
     giftHint: "Respects hearty restorative roots and reliable Qi pills.",
     lovedGiftReply: {
-      text: "*Yan Feiyan blinks down at the {gift}, then snaps a crisp salute.* “Good stock, Brother. Have you eaten yet? Noted, carry on—and thanks.”",
+      text: "*Yan Feiyan blinks down at the {gift}, then snaps a crisp salute.* “Good stock, Brother. Have you eaten yet? Noted, carry on, and thanks.”",
       thought: "A commander who checks on his marshal's health is rare as spring rain.",
     },
     likedGiftReply: {
@@ -736,7 +736,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
       thought: "I almost used the royal plural. He makes the ice palace feel far less empty.",
     },
     likedGiftReply: {
-      text: "*She inclines her crowned head by a precise degree as she accepts the {gift}.* “Adequate—more than adequate. We thank you.”",
+      text: "*She inclines her crowned head by a precise degree as she accepts the {gift}.* “Adequate… more than adequate. We thank you.”",
       thought: "Restrained and spotless. He understands how to address a queen.",
     },
   },
@@ -746,7 +746,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     companionId: "duguxue",
     rungTeasers: [
       "Her forty-first attempt, and a grin through split knuckles.",
-      "She calls your guard sloppy—and steps in far closer than steel.",
+      "She calls your guard sloppy, and steps in far closer than steel.",
       "A quiet memory of a boy who used to hum in the dark.",
       "Embers, dried blood, and two swords leaning against the wall.",
       "She swears her edge to the only blade that answered back.",
@@ -755,11 +755,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "Her tomb-bred killing instinct sharpens every decisive opening into a clean finish.",
     keepsake: {
       name: "Notched Tomb Whetstone",
-      desc: "Dark slate worn hollow in the centre by a decade of sharpening. She tosses it to you—she never lets anyone else touch her whetstone.",
+      desc: "Dark slate worn hollow in the centre by a decade of sharpening. She tosses it to you; she never lets anyone else touch her whetstone.",
     },
     giftHint: "Grins at fiery crimson fruit and dark midnight petals.",
     lovedGiftReply: {
-      text: "*Dugu Xue laughs aloud, tossing the {gift} once in her palm.* “By the Tomb, you actually brought something with heat! Sit down—you earned a drink.”",
+      text: "*Dugu Xue laughs aloud, tossing the {gift} once in her palm.* “By the Tomb, you actually brought something with heat! Sit down. You earned a drink.”",
       thought: "Not afraid of fire, not afraid of me. Good edge on this one.",
     },
     likedGiftReply: {
@@ -773,7 +773,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     companionId: "yanming",
     rungTeasers: [
       "Spilled ale, glowing coals, and a laugh that shakes the rafters.",
-      "Hot metal hissed cool—and neither of you stepped back.",
+      "Hot metal hissed cool, and neither of you stepped back.",
       "The twelfth hairline crack she refused to hide.",
       "Banked coals glowing steady long after the hammer rests.",
       "The mistress of the volcanic forge claims her inner hearth.",
@@ -786,7 +786,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Loves bold midnight flowers and warm, rich chamber incense.",
     lovedGiftReply: {
-      text: "*Yan Ming lets out a big, earthy laugh and wipes soot from her cheek before taking the {gift}.* “Oh, Sovereign, you smooth devil! Careful—you'll soften my temper if you keep that up.”",
+      text: "*Yan Ming lets out a big, earthy laugh and wipes soot from her cheek before taking the {gift}.* “Oh, Sovereign, you smooth devil! Careful. You'll soften my temper if you keep that up.”",
       thought: "Most men hand a smith coal and call it romance. He brought me something gorgeous.",
     },
     likedGiftReply: {
@@ -809,7 +809,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "Thirty years on siege walls taught him how to turn humble rations into hearty, bone-mending stew.",
     keepsake: {
       name: "Iron-Gate Ladle Token",
-      desc: "A small forged-iron charm hammered from a cracked shield rim. He hands it over gruffly—proof you always have a bowl and a wall at your back.",
+      desc: "A small forged-iron charm hammered from a cracked shield rim. He hands it over gruffly: proof you always have a bowl and a wall at your back.",
     },
     giftHint: "Values hearty roots and honest Qi pills that keep a watchman standing.",
     lovedGiftReply: {
@@ -840,7 +840,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Relishes dark sultry blooms and heady tent incense.",
     lovedGiftReply: {
-      text: "*War-Queen Feng Ling barks a delighted belly laugh and holds the {gift} high.* “Ha! Now THAT is how you court a war-queen, villain! Pour two cups—tonight's truce is yours.”",
+      text: "*War-Queen Feng Ling barks a delighted belly laugh and holds the {gift} high.* “Ha! Now THAT is how you court a war-queen, villain! Pour two cups. Tonight's truce is yours.”",
       thought: "Bold, wicked, and he didn't flinch once. Thirteen banners couldn't buy a grin like this.",
     },
     likedGiftReply: {
@@ -854,7 +854,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     companionId: "meiying",
     rungTeasers: [
       "Nine gleaming reflections, and only one of them is real.",
-      "A kiss she never scripted—and cannot quite laugh away.",
+      "A kiss she never scripted, and cannot quite laugh away.",
       "A soft lantern left waiting outside a ghost's quiet door.",
       "For once, every sleeve is empty and every tail is still.",
       "The last nine-tails claims first place in the inner court.",
@@ -863,12 +863,12 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "Nine centuries of fox-instinct smell hidden cores and relics before the dust even settles.",
     keepsake: {
       name: "Violet Fox-Fire Bell",
-      desc: "A tiny silver bell that chimes only when treasure or lies are near. She ties it to your sash with a dramatic flourish—and very steady fingers.",
+      desc: "A tiny silver bell that chimes only when treasure or lies are near. She ties it to your sash with a dramatic flourish, and very steady fingers.",
     },
     giftHint: "Purrs over dark midnight flowers and intoxicating chamber smoke.",
     lovedGiftReply: {
       text: "*Mei Ying's tails flare once in delight before she drapes herself over the table beside the {gift}.* “Oh, darling liar, how deliciously corrupt of you~ Almost makes me forget to play hard to catch.”",
-      thought: "Quiet, heart. Nine hundred years old and blushing over a single gift—how undignified.",
+      thought: "Quiet, heart. Nine hundred years old and blushing over a single gift. How undignified.",
     },
     likedGiftReply: {
       text: "*She twirls the {gift} with a theatrical flourish and a genuine smile.* “Charming, little villain. A fox always remembers who feeds her well.”",
@@ -936,7 +936,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     rungTeasers: [
       "An undecided board between two smiling predators.",
       "A gilded nail lifting your chin just to test your pulse.",
-      "Tribute laid at an obsidian throne—on your own terms.",
+      "Tribute laid at an obsidian throne, on your own terms.",
       "The Empress clears her entire court with one lazy wave.",
       "Consort in name, equal in shadow, both ways round.",
     ],
@@ -952,7 +952,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
       thought: "Twelve hundred years, and he still makes me drop the imperial plural.",
     },
     likedGiftReply: {
-      text: "*She smiles languidly, fingers lingering near yours as she receives the {gift}.* “Adequate tribute—no, rather clever tribute. Stay for one cup.”",
+      text: "*She smiles languidly, fingers lingering near yours as she receives the {gift}.* “Adequate tribute… no, rather clever tribute. Stay for one cup.”",
       thought: "Polite teeth, sharp instincts. A dangerous friend to keep.",
     },
   },
@@ -975,7 +975,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Honours pure snow-white blossoms and clean furnace pills.",
     lovedGiftReply: {
-      text: "*Shen Yi bows crisply, then flushes as her voice softens.* “By the Pavilion's rites, this one should decline—except I truly wish to keep the {gift}. Thank you.”",
+      text: "*Shen Yi bows crisply, then flushes as her voice softens.* “By the Pavilion's rites, this one should decline, except I truly wish to keep the {gift}. Thank you.”",
       thought: "I broke protocol again and said what I felt. Why am I smiling?",
     },
     likedGiftReply: {
@@ -1002,7 +1002,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Appreciates crisp frost blossoms and pure clarity pills.",
     lovedGiftReply: {
-      text: "*Qing Mo adjusts her sleeve, ink-stained fingers pausing over the {gift}.* “Strictly speaking, gifts to a chronicler invite bias—make a footnote that I am entirely biased.”",
+      text: "*Qing Mo adjusts her sleeve, ink-stained fingers pausing over the {gift}.* “Strictly speaking, gifts to a chronicler invite bias; make a footnote that I am entirely biased.”",
       thought: "Six hundred years of dry parchment, and he brings me something alive.",
     },
     likedGiftReply: {
@@ -1015,7 +1015,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
   {
     companionId: "lingxiao",
     rungTeasers: [
-      "Eleven terse military reports—and the twelfth he tore up.",
+      "Eleven terse military reports, and the twelfth he tore up.",
       "For the first time in a century, the marshal drinks deep.",
       "Four hundred fallen names spoken aloud in the rain.",
       "Sworn brotherhood beneath a scorched cloud banner.",
@@ -1025,7 +1025,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "His cloud-legion defensive posture keeps your guard unbroken under crushing odds.",
     keepsake: {
       name: "Scorched Cloud-Legion Medallion",
-      desc: "Heavy brass singed at one corner from the day he left the Tribunal. He sets it in your palm—his word that his banner never turns back.",
+      desc: "Heavy brass singed at one corner from the day he left the Tribunal. He sets it in your palm: his word that his banner never turns back.",
     },
     giftHint: "Values sturdy mountain roots and dependable Qi elixirs.",
     lovedGiftReply: {
@@ -1052,11 +1052,11 @@ export const BOND_LADDER: BondLadderEntry[] = [
     perkFlavour: "His star-chart cadence aligns your breathing with the quiet gaps between constellations.",
     keepsake: {
       name: "Uncharted Brass Astrolabe Ring",
-      desc: "A single rotating ring missing every orthodox star-mark. He gives it to you with a wry grin—for charting seasons nobody wrote down.",
+      desc: "A single rotating ring missing every orthodox star-mark. He gives it to you with a wry grin: for charting seasons nobody wrote down.",
     },
     giftHint: "Enjoys hearty mountain roots and smooth Qi pills under the stars.",
     lovedGiftReply: {
-      text: "*Mo Qing turns his blindfolded head toward the {gift} and chuckles softly.* “Ah, young master—the stars didn't forecast this, which makes it doubly welcome.”",
+      text: "*Mo Qing turns his blindfolded head toward the {gift} and chuckles softly.* “Ah, young master. The stars didn't forecast this, which makes it doubly welcome.”",
       thought: "Seven hundred years of reading fate, and a surprise still warms old bones.",
     },
     likedGiftReply: {
@@ -1083,7 +1083,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Respects fiery imperial fruit and dark midnight orchids.",
     lovedGiftReply: {
-      text: "*Empress Hua Qing regards the {gift} with a perfectly straight face—then moves it to the centre of her desk.* “You have nerve, and worse, you have taste. Sit down.”",
+      text: "*Empress Hua Qing regards the {gift} with a perfectly straight face, then moves it to the centre of her desk.* “You have nerve, and worse, you have taste. Sit down.”",
       thought: "Three thousand years of sycophants, and the villain brings the only honest gift.",
     },
     likedGiftReply: {
@@ -1137,7 +1137,7 @@ export const BOND_LADDER: BondLadderEntry[] = [
     },
     giftHint: "Relishes dark decadent blooms and rich chamber incense.",
     lovedGiftReply: {
-      text: "*Matriarch Chi Yue laughs softly, inhaling the {gift} with bone-dry delight.* “Oh, boy—still bringing a lady midnight flowers after ten thousand years? Pull up a cushion.”",
+      text: "*Matriarch Chi Yue laughs softly, inhaling the {gift} with bone-dry delight.* “Oh, boy. Still bringing a lady midnight flowers after ten thousand years? Pull up a cushion.”",
       thought: "He still remembers how to make thirty millennia feel short. Good boy.",
     },
     likedGiftReply: {

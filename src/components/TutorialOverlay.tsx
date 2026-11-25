@@ -65,7 +65,15 @@ function scrollTargetIntoRoom(el: HTMLElement, cardHeight: number) {
   if (vh - (desiredTop + r.height) - 16 < cardHeight + 8) {
     desiredTop = Math.max(headerBottom() + 12, vh - cardHeight - r.height - 28);
   }
-  window.scrollBy({ top: r.top - desiredTop, behavior: "smooth" });
+  // Full-screen pages (a companion's profile, a hall) scroll inside their own container, not the window.
+  let box: HTMLElement | null = el.parentElement;
+  while (box && box !== document.body) {
+    const oy = getComputedStyle(box).overflowY;
+    if ((oy === "auto" || oy === "scroll") && box.scrollHeight > box.clientHeight + 4) break;
+    box = box.parentElement;
+  }
+  if (box && box !== document.body) box.scrollBy({ top: r.top - desiredTop, behavior: "smooth" });
+  else window.scrollBy({ top: r.top - desiredTop, behavior: "smooth" });
 }
 
 function navHeight(): number {
@@ -268,9 +276,13 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         };
         const key = `${stepIdx}:${found.id}`;
         if (key !== scrolledKey && !dialogOpen && !found.el.closest("[data-app-topbar]")) {
-          scrolledKey = key;
+          // Decided once the card has been measured (its height says whether it fits beside the target).
+          if (cardHRef.current > 0) scrolledKey = key;
           const vh = window.innerHeight;
-          if (r.top < headerBottom() + 8 || r.bottom > vh - navHeight() - 8) {
+          // Off screen, or on screen with no room for the card above or below it (a tall card on a
+          // phone would otherwise sit on top of the very button it points at).
+          const room = Math.max(vh - r.bottom, r.top - headerBottom()) - 22;
+          if (r.top < headerBottom() + 8 || r.bottom > vh - navHeight() - 8 || room < cardHRef.current + 8) {
             scrollTargetIntoRoom(found.el as HTMLElement, cardHRef.current);
           }
         }
@@ -314,7 +326,8 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
     const el = cardRef.current;
     if (!el) return;
     const sync = () => {
-      const h = el.offsetHeight;
+      // Its full height, even while it is capped to fit beside the target (see cardFitH).
+      const h = el.scrollHeight;
       if (h && Math.abs(h - cardH) > 1) setCardH(h);
     };
     sync();
@@ -326,6 +339,17 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
     return undefined;
     // started / paused / dialogOpen: the card may mount after this first ran (e.g. after a reload).
   }, [stepIdx, confirmSkip, celebratingFallback(celebrate, stepIdx), cardH, started, paused, view.dialogOpen]);
+
+  // A card capped beside a cramped target opens at its end: the "Tap …" line is what matters there.
+  const cappedFor = useRef("");
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el || el.clientHeight >= el.scrollHeight - 4) return;
+    const key = `${stepIdx}:${view.targetId ?? ""}:${Math.round(el.clientHeight / 8)}`;
+    if (cappedFor.current === key) return;
+    cappedFor.current = key;
+    el.scrollTop = el.scrollHeight;
+  });
 
   const advance = (fromStep: number) => {
     setGame((prev) => {
@@ -379,6 +403,9 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
   const gap = 14;
   let cardTop: number;
   let placement: "below" | "above" | "center" = "center";
+  // When the card fits neither above nor below the target (a tall card on a phone, a target that
+  // can't scroll higher), it is capped to the larger side and scrolls inside, so it never covers it.
+  let cardFitH: number | undefined;
   if (!holeVisible || !clip) {
     cardTop = (vh - cardH) / 2;
     placement = "center";
@@ -392,14 +419,17 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
       cardTop = clip.top - gap - cardH;
       placement = "above";
     } else if (below >= above) {
-      cardTop = vh - cardH - 8;
+      cardFitH = Math.max(160, below - 8);
+      cardTop = clip.bottom + gap;
       placement = "below";
     } else {
-      cardTop = 8;
+      cardFitH = Math.max(160, above - 8);
+      cardTop = clip.top - gap - cardFitH;
       placement = "above";
     }
   }
-  cardTop = Math.max(8, Math.min(vh - cardH - 8, cardTop));
+  const shownH = cardFitH ?? cardH;
+  cardTop = Math.max(8, Math.min(vh - shownH - 8, cardTop));
 
   const blocker = (style: React.CSSProperties, key: string) => (
     <div key={key} aria-hidden="true" className="absolute" style={{ ...style, pointerEvents: "auto" }} />
@@ -470,7 +500,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
           style={
             placement === "below"
               ? { top: cardTop - 6, left: targetCenterX, borderLeftWidth: 1, borderTopWidth: 1 }
-              : { top: cardTop + cardH - 6, left: targetCenterX, borderRightWidth: 1, borderBottomWidth: 1 }
+              : { top: cardTop + shownH - 6, left: targetCenterX, borderRightWidth: 1, borderBottomWidth: 1 }
           }
         />
       )}
@@ -485,7 +515,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
         aria-labelledby="tutorial-card-title"
         data-tutorial-card=""
         className="anim-scroll-unroll dao-scroll absolute max-h-[calc(100dvh-16px)] overflow-y-auto rounded-2xl border border-[#c4c0b7] bg-[#fbfaf6] text-[#1d1e23] shadow-2xl transition-[top] duration-200"
-        style={{ top: cardTop, left: (vw - cardW) / 2, width: cardW, pointerEvents: "auto" }}
+        style={{ top: cardTop, left: (vw - cardW) / 2, width: cardW, maxHeight: cardFitH, pointerEvents: "auto" }}
       >
         {/* Illustrated Scenic Header Ribbon */}
         <div className="relative h-20 w-full overflow-hidden border-b border-[#d9b97e]/70 sm:h-24">
@@ -625,7 +655,7 @@ export const TutorialOverlay: React.FC<TutorialOverlayProps> = ({
                 <p className="mt-2 text-xs italic text-[#55555c]">Unfurling the hall…</p>
               ) : step.kind === "action" && t.explainOnly ? (
                 <p className="mt-2 text-xs italic text-[#55555c]">
-                  You have already mastered this rite—read ahead and continue when ready.
+                  You have already mastered this rite: read ahead and continue when ready.
                 </p>
               ) : null}
 

@@ -159,6 +159,14 @@ export interface ItemIconProps {
  * parchment tile with an ink glyph — same frame, size and corners either way, so new
  * art dropped into itemIllustrations.ts appears with no layout change.
  */
+/** A stack count short enough for an icon's corner: 999 · 1.2K · 12K · 1.2M (a long number covered the picture). */
+export function compactCount(n: number): string {
+  if (n < 1000) return String(n);
+  if (n < 10_000) return `${(Math.floor(n / 100) / 10).toString()}K`;
+  if (n < 1_000_000) return `${Math.floor(n / 1000)}K`;
+  return `${(Math.floor(n / 100_000) / 10).toString()}M`;
+}
+
 export const ItemIcon: React.FC<ItemIconProps> = ({
   kind,
   itemKey,
@@ -227,7 +235,7 @@ export const ItemIcon: React.FC<ItemIconProps> = ({
       {count != null && count > 1 && (
         // Inside a rarity frame it sits above the coloured bottom edge, never on it.
         <span className={cx("absolute rounded bg-paper-2/90 px-1 text-[10.5px] font-bold leading-tight tabular-nums text-ink shadow-[0_0_0_1px_rgba(21,21,26,0.08)]", framed ? "bottom-[5px] right-[3px]" : "bottom-0.5 right-0.5")}>
-          {count}
+          {compactCount(count)}
         </span>
       )}
       {marker && <span className="absolute left-0.5 top-0.5">{marker}</span>}

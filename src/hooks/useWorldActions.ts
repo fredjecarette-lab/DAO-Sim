@@ -79,7 +79,7 @@ export function useWorldActions(
           lastSkillText: `${prev.protagonist.name} draws their spirit blade against ${target.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Engaged ${target.enemyName} inside ${target.name}. Idle Auto active — take control anytime with Dodge or Martial Arts!`,
+            `Engaged ${target.enemyName} inside ${target.name}. The duel fights itself; step in any time with Dodge or Martial Arts.`,
           ],
           outcome: "ongoing",
           postResolved: false,
@@ -340,7 +340,7 @@ export function useWorldActions(
           lastSkillText: `${prev.protagonist.name} stalks into ${grove.name} to duel ${grove.enemyName}!`,
           enemyWeakenPct: 0,
           battleLog: [
-            `Entered ${grove.name} against ${grove.enemyName}! Idle Auto active — use Dodge or Martial Arts for extra edge.`,
+            `Entered ${grove.name} against ${grove.enemyName}! The duel fights itself; Dodge or Martial Arts give you an edge.`,
           ],
           outcome: "ongoing",
           postResolved: false,

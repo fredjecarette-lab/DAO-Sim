@@ -40,7 +40,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Su Tang pours your tea exactly right and sets it down exactly right, and says nothing at all. No gossip. No ‘between you and me’. The silence is so loud the cups seem to rattle.* “Tea, Sect Master.” *Flat.* “Anything else.”",
     o(
       "Ask her to say all of it. You'll listen to every word",
-      "*For a breath, nothing. Then it all comes out at once: every grievance priced to the cup, three stories that aren't about you, and one that is.* “—and THAT is why I'm cross, and you didn't hear it from me.” *She drinks your tea herself.* “...Better. Annoyingly. You're a good listener, for a villain.”",
+      "*For a breath, nothing. Then it all comes out at once: every grievance priced to the cup, three stories that aren't about you, and one that is.* “…and THAT is why I'm cross, and you didn't hear it from me.” *She drinks your tea herself.* “...Better. Annoyingly. You're a good listener, for a villain.”",
       4
     ),
     o(
@@ -388,7 +388,7 @@ export const MEND_SCENES: MendScene[] = [
     "*Xiu Yin has drawn an array on the floor of the Scripture Tower and is standing in the middle of it.* “It is a boundary. Not a wall. A boundary.” *She doesn't look up.* “Your thread used to be the blank line in all my arrays. Now it is... mm. A crossed line.”",
     o(
       "Stop at the edge of her array, and wait",
-      "*She watches your feet stop exactly on the line.* “You didn't step over. You... waited.” *She erases one stroke with her toe.* “There. An opening, for you specifically. Efficient—kind, I mean. I meant kind.”",
+      "*She watches your feet stop exactly on the line.* “You didn't step over. You... waited.” *She erases one stroke with her toe.* “There. An opening, for you specifically. Efficient… kind, I mean. I meant kind.”",
       4
     ),
     o(
@@ -501,7 +501,7 @@ export const MEND_SCENES: MendScene[] = [
   ),
   mend(
     "lengshuang",
-    "*The Snow Queen receives you with her gauntlets back on. She does not speak. The silence stretches until frost thickens on the windows.* “We are displeased.” *A pause sharp as a blade.* “Kneel—” *She stops herself, as she always does with you. This time it costs her.*",
+    "*The Snow Queen receives you with her gauntlets back on. She does not speak. The silence stretches until frost thickens on the windows.* “We are displeased.” *A pause sharp as a blade.* “Kneel…” *She stops herself, as she always does with you. This time it costs her.*",
     o(
       "Kneel anyway, of your own will",
       "*For a long moment she only looks at you.* “...We did not command it.” *You tell her you know.* *One gauntlet comes off, then the other, and her bare hand rests on your head.* “Then I accept it. Rise. That is all.”",
@@ -775,7 +775,7 @@ export const MEND_SCENES: MendScene[] = [
   // ---------------------------------------------------------------- Starfall & Eclipse
   mend(
     "xinglan",
-    "*Xing Lan doesn't look up from her book.* “Don't. I know how this conversation goes. You'll say—” *She stops, and turns a page she isn't reading.* “No. I don't, actually. You were never in any draft I read. That's the problem. I don't know whether to forgive you, because nobody wrote it.”",
+    "*Xing Lan doesn't look up from her book.* “Don't. I know how this conversation goes. You'll say…” *She stops, and turns a page she isn't reading.* “No. I don't, actually. You were never in any draft I read. That's the problem. I don't know whether to forgive you, because nobody wrote it.”",
     o(
       "Tell her to write it herself, in the margin",
       "*She stares at the blank margin, brush hovering.* “Write it myself.” *She writes something, small, and hides it with her hand.* “...Done. I'm not showing you.” *A startled almost-smile.* “It ends well. I was surprised too.”",
@@ -783,7 +783,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Say something she can't possibly predict",
-      "*You do. She opens her mouth to cut you off, and can't.* “I didn't—” *She closes the book.* “I didn't see that coming at all.” *She goes quiet with surprise, then laughs once.* “That's the only apology that could ever work on me. Infuriating man.”",
+      "*You do. She opens her mouth to cut you off, and can't.* “I didn't…” *She closes the book.* “I didn't see that coming at all.” *She goes quiet with surprise, then laughs once.* “That's the only apology that could ever work on me. Infuriating man.”",
       4
     ),
     o(
@@ -807,7 +807,7 @@ export const MEND_SCENES: MendScene[] = [
     ),
     o(
       "Offer a forbidden elixir and a long, decadent evening",
-      "*She sniffs the vial and arches a brow.* “Older than the Tribunal. Where did you—” *She laughs, delighted.* “Never mind. Bribery, decadence and good taste. You remembered what I like. The rest of the night, boy, belongs to me.”",
+      "*She sniffs the vial and arches a brow.* “Older than the Tribunal. Where did you…” *She laughs, delighted.* “Never mind. Bribery, decadence and good taste. You remembered what I like. The rest of the night, boy, belongs to me.”",
       3
     )
   ),

@@ -13,8 +13,9 @@ import { companionChat, companionGathering, encounterGenerate, type AiClient } f
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
-import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
-import { eligibleJointScenes } from "../src/data/companionsRoster";
+import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
+import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
+import { admitGateVisitors, eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
 import { NAME_VARIABLE_ROOTS } from "../src/data/nameVariables";
@@ -42,7 +43,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
+import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
@@ -1081,6 +1082,84 @@ test("a hunting companion helps in their own way, grows with you, and can only h
   for (const c of withCompanions.companions) assert.ok(HUNT_PERKS[c.id], `${c.id} has hunting effects`);
   const pairs = Object.values(HUNT_PERKS).map((ps) => ps.map((x) => x.kind + (x.target ?? "") + (x.style ?? "")).sort().join("+"));
   assert.equal(new Set(pairs).size, pairs.length, "no two companions share the same pair");
+});
+
+// ----------------------------------------------------------------------------- the Wardrobe
+test("every Wardrobe outfit has all five stances painted, and a look never changes stats", () => {
+  assert.equal(PROTAGONIST_POSES.length, 5, "five stances");
+  assert.equal(COSTUMES.length, 5 + WARDROBE_OUTFITS.length, "every look with art is in the Wardrobe");
+  const keys = ["jade", "marshal", "snow", "obsidian", "monarch", ...WARDROBE_OUTFITS.map((o) => o.artKey)];
+  for (const k of keys)
+    for (const p of PROTAGONIST_POSES) {
+      const painted = existsSync(`src/art/gemini/hero/hero_${k}_${p.id}.webp`);
+      const older = COSTUMES.some((c) => c.posePortraits?.[p.id]?.includes(`hero_${k}_${p.id}`));
+      assert.ok(painted || older, `hero_${k}_${p.id} is painted`);
+    }
+  assert.equal(getProtagonistPortraitUrl("novice_jade", "nonsense"), getProtagonistPortraitUrl("novice_jade", "sovereign"), "an unknown stance falls back");
+  const g = fresh();
+  assert.ok(!isCostumeEligible("wardrobe_farmer", g), "a look starts locked");
+  assert.ok(isCostumeEligible("wardrobe_reborn", { ...g, samsaraCount: 1 }), "the reborn robes after a Samsara");
+  const monarch = { ...g, protagonist: { ...g.protagonist, equippedCostumeId: "nine_heavens_monarch", unlockedCostumes: ["novice_jade", "nine_heavens_monarch", "wardrobe_reborn"] } };
+  const inLook = { ...monarch, protagonist: { ...monarch.protagonist, equippedCostumeId: "wardrobe_reborn", blessingCostumeId: "nine_heavens_monarch" } };
+  assert.equal(blessingCostume(inLook).id, "nine_heavens_monarch", "the last blessing stays");
+  assert.equal(calculateEconomyRates(inLook).playerPower, calculateEconomyRates(monarch).playerPower, "same Power in a look");
+  const reloaded = normalizeState(JSON.parse(JSON.stringify({ ...inLook, protagonist: { ...inLook.protagonist, poseId: "tea" } })));
+  assert.equal(reloaded.protagonist.poseId, "tea", "a new stance survives a reload");
+});
+
+test("every lingerie portrait in the rotation exists, three extras per woman", () => {
+  for (const [id, list] of Object.entries(COMPANION_LINGERIE)) {
+    assert.equal(list!.length, 3, `${id} has three extra portraits`);
+    for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
+  }
+});
+
+test("shorter story realms: an old save past the new total loads full, ready to break through", () => {
+  for (let r = 1; r < REALMS.length; r++) assert.ok(REALMS[r].maxQi > REALMS[r - 1].maxQi, `${REALMS[r].name} still needs more Qi than the realm before`);
+  const a = fresh();
+  a.realmIndex = 12; // True Immortal, holding more Qi than the realm now needs (old total 5.9T)
+  a.qi = 5_900_000_000_000;
+  const b = normalizeState(JSON.parse(JSON.stringify(a)));
+  assert.equal(b.qi, REALMS[12].maxQi);
+  assertFinite(b);
+});
+
+test("gate visitors: three at once, then every 8 hours, then one a day; the early cast is not left behind", () => {
+  const H = 3_600_000;
+  let s = fresh();
+  s.buildings = Object.fromEntries(Object.keys(s.buildings).map((k) => [k, 20]));
+  s.realmIndex = 13;
+  s.storyChapterIndex = 8; // Chapter 9: the opening chapters are long past
+  s.gateArrivals = {};
+  const t0 = 1_700_000_000_000;
+  const at = (h: number) => (s = admitGateVisitors(s, t0 + h * H), Object.keys(s.gateArrivals ?? {}).length);
+  assert.equal(at(0), 1);
+  at(0.04);
+  assert.equal(at(0.08), 3, "the first three come within minutes");
+  assert.equal(at(4), 3, "then not before 8 hours");
+  assert.equal(at(8.1), 4);
+  for (let h = 16.2; h <= 41; h += 8.1) at(h);
+  assert.equal(Object.keys(s.gateArrivals!).length, 8);
+  const n = Object.keys(s.gateArrivals!).length;
+  assert.equal(at(41 + 20), n, "once eight have come, one a day");
+  assert.equal(at(41 + 24.1), n + 1);
+  const chapters = Object.keys(s.gateArrivals!).map((id) => getCompanionPack(id)?.chapter ?? 99);
+  assert.ok(chapters.some((c) => c === 9), "the current chapter's people come");
+  assert.ok(chapters.filter((c) => c <= 2).length >= 3, "and so do the early chapters' people");
+});
+
+test("the next bond step reads as a checklist with where you stand", () => {
+  const s = fresh();
+  const c = s.companions.find((x) => x.id === "linyue")!;
+  Object.assign(c, { recruited: true, affection: 30, trust: 18, awe: 0 });
+  s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 1 };
+  const g = bondGate(c, s);
+  assert.equal(g.title, "Flirting");
+  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Hearts", 3, false], ["Trust", 24, false], ["Her tale", 1, true]]);
+  assert.equal(bondGateText(g), "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1");
+  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0 });
+  s.companionQuests = { ...s.companionQuests, linyue: 4 };
+  assert.equal(bondGate(c, s).note, "Ready: share your first kiss");
 });
 
 // ----------------------------------------------------------------------------- report

@@ -11,7 +11,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   linyue: [
     {
       minAffection: 0,
-      text: "*A folded note under your teacup, smelling of dried lotus.* “Senior Brother, I left a fever tonic by your door... you didn't eat today. Su Tang counted. Sorry. I mean — please eat.”",
+      text: "*A folded note under your teacup, smelling of dried lotus.* “Senior Brother, I left a fever tonic by your door... you didn't eat today. Su Tang counted. Sorry. I mean… please eat.”",
       thought: "Is it strange to worry about a man who looks like nothing could ever hurt him?",
     },
     {
@@ -53,7 +53,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
   sutang: [
     {
       minAffection: 0,
-      text: "*Your cup is refilled before you notice it was empty.* “They say — between you and me — the new Sect Master drinks his tea too hot and his enemies too cold. Three sects are watching your gate. Two of them badly. You didn't hear it from me.”",
+      text: "*Your cup is refilled before you notice it was empty.* “They say, between you and me, the new Sect Master drinks his tea too hot and his enemies too cold. Three sects are watching your gate. Two of them badly. You didn't hear it from me.”",
       thought: "Nobody notices the girl refilling the cups. He noticed. That's worrying. And nice.",
     },
     {
@@ -81,7 +81,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The kettle's on in my room, not the terrace. Nobody's getting poured for tonight except you. Bring your cup. Or don't — I've a better idea of what to do with my hands, and it isn't pouring.”",
+      text: "“The kettle's on in my room, not the terrace. Nobody's getting poured for tonight except you. Bring your cup. Or don't; I've a better idea of what to do with my hands, and it isn't pouring.”",
       thought: "The Script didn't even give me a name. Tonight I'm writing my own scene.",
     },
     {
@@ -168,7 +168,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three — come and hear the third point in person.”",
+      text: "“{name}. My sword is on the rack. My hair is down. One: I am not cold. Two: I do not wish to be alone. Three: come and hear the third point in person.”",
       thought: "I cut my red thread myself. I am choosing where to tie the next one.",
     },
   ],
@@ -265,7 +265,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Little Yue writes that you feed her and scold her when she forgets to sleep. I spent ten years failing at both. Thank you, Sect Master — and please do not let it go to your head; it is already a very composed head.”",
+      text: "“Little Yue writes that you feed her and scold her when she forgets to sleep. I spent ten years failing at both. Thank you, Sect Master, and please do not let it go to your head; it is already a very composed head.”",
       thought: "I raised her as well as a solitary saintess could. It seems someone else is finishing the work.",
     },
     {
@@ -404,7 +404,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 60,
-      text: "“Liu Qing is in the Jade Metropolis. Four years of silence, and I still tune my pipa to her voice. You've met her. Tell me — did she sound like she missed anyone?”",
+      text: "“Liu Qing is in the Jade Metropolis. Four years of silence, and I still tune my pipa to her voice. You've met her. Tell me: did she sound like she missed anyone?”",
       thought: "If he says yes, I'll weep. If he says no, I'll know he's lying. He doesn't lie. Oh no.",
       minChapter: 4,
     },
@@ -557,7 +557,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“There is an entry in the Tribunal's oldest ledger, copied forward for ten thousand years: 'Cloudpeak — Corrected'. My lord, I don't like debts I can't read. Do you know who wrote it?”",
+      text: "“There is an entry in the Tribunal's oldest ledger, copied forward for ten thousand years: 'Cloudpeak: Corrected'. My lord, I don't like debts I can't read. Do you know who wrote it?”",
       thought: "He went very still. Only for a breath. I have built a career on breaths like that.",
     },
     {
@@ -626,7 +626,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 15,
-      text: "“Fang Yi thinks I'm his lucky little bird. His tips, his treasures, his 'chance' meetings — all through me. Shall we say I've begun charging him for the song?”",
+      text: "“Fang Yi thinks I'm his lucky little bird. His tips, his treasures, his 'chance' meetings: all through me. Shall we say I've begun charging him for the song?”",
       thought: "Every secret I gather runs downhill to that boy. As if I were a pipe. I am nobody's pipe.",
       maxChapter: 4,
     },
@@ -733,7 +733,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“It is decreed — no. I. I want you here tonight. Not as a subject, not as an ally. Come up the spire, {name}. The star maps can wait until dawn.”",
+      text: "“It is decreed… no. I. I want you here tonight. Not as a subject, not as an ally. Come up the spire, {name}. The star maps can wait until dawn.”",
       thought: "A predator with excellent manners, just like me. Tonight neither of us needs the manners.",
     },
   ],
@@ -798,7 +798,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 45,
-      text: "“Yao Ling waters the bamboo outside my window. Constantly. The bamboo is drowning. I have not told her. It is… lovely — efficient. Efficient, I mean.”",
+      text: "“Yao Ling waters the bamboo outside my window. Constantly. The bamboo is drowning. I have not told her. It is… lovely… efficient. Efficient, I mean.”",
       thought: "I write her name in the margins and burn the pages. I am running out of margins.",
     },
     {
@@ -895,7 +895,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     {
       minAffection: 90,
       text: "“I've buried enough. I'd like to want something again, and I do. Come to my springs tonight, {name}. Don't make me pour the tea first.”",
-      thought: "Mm. We'll see. No — I've seen. That's the point.",
+      thought: "Mm. We'll see. No, I've seen. That's the point.",
     },
   ],
 
@@ -1051,7 +1051,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 75,
-      text: "“The Frost Heart is cold tonight. I have removed a gauntlet. I am... waiting. Kneel— no. Come.”",
+      text: "“The Frost Heart is cold tonight. I have removed a gauntlet. I am... waiting. Kneel… no. Come.”",
       thought: "Kneel. I always begin it. With him the word dies in my mouth and something warmer replaces it.",
     },
     {
@@ -1137,7 +1137,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“Forge is banked, apron's off, and I'm sweating for reasons that aren't the furnace. Your blade needs tempering, Sovereign. All night. Ha — don't you dare blush.”",
+      text: "“Forge is banked, apron's off, and I'm sweating for reasons that aren't the furnace. Your blade needs tempering, Sovereign. All night. Ha! Don't you dare blush.”",
       thought: "Fold, heat, quench, again. I know how to make things that last.",
     },
   ],
@@ -1303,7 +1303,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“The veil. Four hundred years. This one would like you to lift it — not to tie a vow. Only to see. And then, if it please you... not to stop.”",
+      text: "“The veil. Four hundred years. This one would like you to lift it, not to tie a vow. Only to see. And then, if it please you... not to stop.”",
       thought: "Who do I want to be when I stop waiting? Someone who is not waiting. Tonight.",
     },
   ],
@@ -1436,7 +1436,7 @@ export const REACH_OUTS: Record<string, ReachOutNote[]> = {
     },
     {
       minAffection: 90,
-      text: "“This one formally apologises in advance for what this one is about to—” *The ink trails off into a blot.* “Come. This one will not finish the apology this time either.”",
+      text: "“This one formally apologises in advance for what this one is about to…” *The ink trails off into a blot.* “Come. This one will not finish the apology this time either.”",
       thought: "A duel salute before every kiss. I have never once finished it. I do not intend to start.",
     },
   ],

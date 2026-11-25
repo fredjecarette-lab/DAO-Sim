@@ -6,7 +6,8 @@ import { formatDuration } from "../../data/timedActions";
 import { TRAVEL_TUNING, TravelPlan } from "../../data/worldTravel";
 import { Button, Seal, Sheet } from "../ui";
 import { formatQi } from "../cultivation/format";
-import { ArtThumb } from "./parts";
+import { ArtThumb, PlaceBanner } from "./parts";
+import { artFor } from "../../data/artRegistry";
 import { FRONTIER_ART, SECT_ART, cityArt, domainArt } from "./art";
 import type { WorldMapNode } from "./InkWorldMap";
 
@@ -62,6 +63,7 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
       : city
         ? cityArt(city.id)
         : (realm && domainArt(realm.id)) ?? game.companions.find((c) => c.id === realm?.linkedCompanionId)?.portraitUrl ?? FRONTIER_ART;
+  const ownArt = city ? artFor("cities", city.id) : realm ? domainArt(realm.id) : undefined;
   const subtitle = !node
     ? ""
     : node.kind === "sect"
@@ -84,6 +86,8 @@ export const PlaceSheet: React.FC<PlaceSheetProps> = ({
     >
       {node && (
         <div className="space-y-4">
+          {/* The place's own painting (Gemini's domains and cities), large enough to be seen. */}
+          {ownArt && <PlaceBanner src={ownArt} className="-mt-1 aspect-[16/9] w-full" />}
           {node.kind === "realm" && realm && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">{realm.desc}</p>
           )}

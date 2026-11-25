@@ -112,10 +112,10 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 2,
     title: "A Guardian Comes Down the Mountain",
     summary:
-      "Fairy Yun Xi has crossed from Azure Mist in plain grey robes just to look at Lin Yue's face — and then, for much longer, at yours.",
+      "Fairy Yun Xi has crossed from Azure Mist in plain grey robes just to look at Lin Yue's face, and then, for much longer, at yours.",
     lines: [
       l("yunxi", "Little Yue. You've put on weight. Good. Your brother never once remembered to feed you.", "Tender"),
-      l("linyue", "Elder Sister Yun Xi, you shouldn't have left the valley. If the Alliance hears you visited a ruined sect—", "Anxious"),
+      l("linyue", "Elder Sister Yun Xi, you shouldn't have left the valley. If the Alliance hears you visited a ruined sect…", "Anxious"),
       l("yunxi", "The Alliance hears what I let it hear. *Her gaze settles on the Sovereign, mild as mist and twice as thick.* I raised two children. One went looking for fortune in a stranger's ring and let it do his thinking.", "Measuring"),
       l("yunxi", "The other I find under your roof. So I will ask once, gently. What do you see when you look at her?", "Grave"),
       l("linyue", "*Very small.* ...Yun Xi.", "Mortified"),
@@ -124,7 +124,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Tell the truth: 'A black thread. Heaven marked her to die for his awakening. I'm cutting it.'",
         outcomeText:
-          "Yun Xi is silent a long time. Then she bows — a guardian saintess, bowing to a ruin. Lin Yue doesn't understand why her own eyes are wet.",
+          "Yun Xi is silent a long time. Then she bows: a guardian saintess, bowing to a ruin. Lin Yue doesn't understand why her own eyes are wet.",
         actorTrust: 5,
         actorAwe: 3,
         targetTrust: 3,
@@ -169,7 +169,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Open the door: 'Enough, Wan'er. She shouldn't hear it like that.'",
         outcomeText:
-          "Wan'er inclines her head — chastened, or pretending to be. Lin Yue sets down the tray and holds your sleeve a moment longer than she needs to.",
+          "Wan'er inclines her head, chastened, or pretending to be. Lin Yue sets down the tray and holds your sleeve a moment longer than she needs to.",
         actorAff: 4,
         actorTrust: 3,
         targetJeal: 2,
@@ -203,7 +203,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Lu Chen is on his back in the practice yard for the ninth time. Han Feng hasn't put down his wine gourd once.",
     lines: [
-      l("luchen", "Again! Senior Han, again — I almost had you that time!", "Fired Up"),
+      l("luchen", "Again! Senior Han, again. I almost had you that time!", "Fired Up"),
       l("hanfeng", "You almost had the ground. Ground's undefeated, boy.", "Dry"),
       l("luchen", "Big Brother! Tell him the Lu family sword doesn't need body tempering. It's a sword art of the spirit!", "Indignant"),
       l("hanfeng", "*A long swallow.* I stood guard in the old court ten years with a body like a brick and a sword like a kitchen knife. The men with sword arts of the spirit are the ones I buried.", "Weary"),
@@ -294,13 +294,13 @@ export const COURT_SCENES: CourtScene[] = [
       l("waner", "Because it was funny, Saintess. An old ghost in a ring whispering him the answers, and all of Azure Peak calling it talent.", "Amused"),
       l("qingxue", "*Frost creeps along the railing toward Wan'er's fingers.* You speak as if you knew how the day would end.", "Suspicious"),
       l("waner", "I know how days like that are always written to end. Then our Sovereign wrote over it. Didn't you feel the page tear? *She leans close enough to fog the frost.* You looked lovely, confused.", "Teasing"),
-      l("qingxue", "The Sovereign is a gentle man. He would never— *Wan'er laughs.* ...Get off my railing.", "Flustered"),
+      l("qingxue", "The Sovereign is a gentle man. He would never… *Wan'er laughs.* ...Get off my railing.", "Flustered"),
     ],
     choices: [
       {
         label: "Side with Qingxue: 'Wan'er. Off the railing.'",
         outcomeText:
-          "Wan'er slides down with a theatrical sigh. Qingxue's frost relaxes — and she glances at you, grateful and annoyed to be grateful.",
+          "Wan'er slides down with a theatrical sigh. Qingxue's frost relaxes, and she glances at you, grateful and annoyed to be grateful.",
         actorJeal: 3,
         targetAff: 4,
         targetTrust: 3,
@@ -309,7 +309,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Tease them both: 'If you two are going to stare like that, at least spar.'",
         outcomeText:
-          "They turn on you in perfect unison — the first thing they have ever agreed on. Later you hear the clash of a sword and a laughing fan until moonset.",
+          "They turn on you in perfect unison: the first thing they have ever agreed on. Later you hear the clash of a sword and a laughing fan until moonset.",
         actorAff: 3,
         targetAff: 2,
         deepenInterRomance: true,
@@ -337,7 +337,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 3,
     title: "Two Frost Blades at Dawn",
     summary:
-      "The arena is rimed white. Bai Ruoxi has just knocked Su Qingxue's sword aside — and Qingxue is, almost, smiling.",
+      "The arena is rimed white. Bai Ruoxi has just knocked Su Qingxue's sword aside, and Qingxue is, almost, smiling.",
     lines: [
       l("ruoxi", "You hold back. Azure Peak teaches its saintesses to lose prettily.", "Blunt"),
       l("qingxue", "Azure Peak teaches restraint. *She re-centres her stance.* You were taught nothing at all.", "Cool"),
@@ -347,7 +347,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Call the bout: 'Again. Qingxue — no restraint this time.'",
+        label: "Call the bout: 'Again. Qingxue, no restraint this time.'",
         outcomeText:
           "The next exchange cracks three arena tiles. Both women are bleeding a little and look happier than you've ever seen them.",
         actorAff: 2,
@@ -358,7 +358,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Step in and cross blades with Ruoxi yourself.",
         outcomeText:
-          "You disarm her in four moves. She stares at her empty hand, then asks — very quietly — to be taught. Qingxue watches you the whole time.",
+          "You disarm her in four moves. She stares at her empty hand, then asks, very quietly, to be taught. Qingxue watches you the whole time.",
         actorAwe: 5,
         actorTrust: 2,
         targetAwe: 3,
@@ -380,9 +380,9 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 3,
     title: "The Assassin Counts the Fan's Ribs",
     summary:
-      "Xie Wuyou is explaining a plan with his fan. Hua Qian is watching the fan — specifically its steel ribs — the way a cat watches a bird.",
+      "Xie Wuyou is explaining a plan with his fan. Hua Qian is watching the fan (specifically its steel ribs) the way a cat watches a bird.",
     lines: [
-      l("xiewuyou", "—and so, as the Classic of Rites observes, the guest who arrives with gifts leaves with secrets. We send the Azure Peak envoy a peach-blossom wine he cannot refuse—", "Eloquent"),
+      l("xiewuyou", "…and so, as the Classic of Rites observes, the guest who arrives with gifts leaves with secrets. We send the Azure Peak envoy a peach-blossom wine he cannot refuse…", "Eloquent"),
       l("huaqian", "Your fan has eleven ribs. Four are sharpened. One is hollow.", "Flat"),
       l("xiewuyou", "*The fan stills.* ...A scholar must have his little comforts.", "Caught"),
       l("huaqian", "The hollow one is bitter cassia. Good for a guest. Better for a host.", "Watchful"),
@@ -402,13 +402,13 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Keep the poison. Use it on the envoy's wine.'",
         outcomeText:
-          "Xie Wuyou beams. Hua Qian revises her estimate of how dangerous you are — upward.",
+          "Xie Wuyou beams. Hua Qian revises her estimate of how dangerous you are: upward.",
         actorAwe: 4,
         targetAff: 4,
         demon: 3,
       },
       {
-        label: "'Lady Hua. The contract on my head — do you still have it?'",
+        label: "'Lady Hua. The contract on my head. Do you still have it?'",
         outcomeText:
           "She produces it from her sleeve, folded small. 'Unpaid,' she says. 'I keep it to remember I chose.' Xie Wuyou looks at her with new respect.",
         actorAff: 4,
@@ -428,9 +428,9 @@ export const COURT_SCENES: CourtScene[] = [
       "Ye Wan'er and Xie Wuyou are drafting, between them, the rumours the Righteous Alliance will hear about you next month.",
     lines: [
       l("waner", "Version one: the Sovereign of Cloudpeak is a mortal fraud. Version two: he is a demon who eats hearts. Wuyou, which do you prefer?", "Delighted"),
-      l("xiewuyou", "Both, in sequence. Let them laugh at the first and fear the second. Then he appears — humble, healing orphans — and they will hate themselves for believing either.", "Smug"),
+      l("xiewuyou", "Both, in sequence. Let them laugh at the first and fear the second. Then he appears (humble, healing orphans) and they will hate themselves for believing either.", "Smug"),
       l("waner", "*Claps softly.* Disgraced ministers are such a treat.", "Purring"),
-      l("xiewuyou", "Enchantresses who saw through him in a single night are rarer. Tell me — what did you see?", "Curious"),
+      l("xiewuyou", "Enchantresses who saw through him in a single night are rarer. Tell me: what did you see?", "Curious"),
       l("waner", "A man the Script wrote as a villain, who decided to read the ending first. *She glances up.* Shall we ask him which mask he'd like?", "Sly"),
     ],
     choices: [
@@ -451,7 +451,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 3,
       },
       {
-        label: "'Version three: a saint with something to hide. Let them dig — and find exactly what we bury.'",
+        label: "'Version three: a saint with something to hide. Let them dig, and find exactly what we bury.'",
         outcomeText:
           "Wan'er laughs so hard she has to sit down. Xie Wuyou writes it in his little book under 'The Lord's Brilliance, Vol. I'.",
         actorAff: 3,
@@ -471,7 +471,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 3,
     title: "The Maid Who Saw the Knife",
     summary:
-      "Su Tang sets a cup of tea in front of Hua Qian, then a second cup — right beside the knife Hua Qian thought nobody had seen.",
+      "Su Tang sets a cup of tea in front of Hua Qian, then a second cup, right beside the knife Hua Qian thought nobody had seen.",
     lines: [
       l("sutang", "Jasmine for you, and a little osmanthus water for your friend under the table. She looks thirsty.", "Sweet"),
       l("huaqian", "*Pause.* You saw.", "Wary"),
@@ -498,7 +498,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 1,
       },
       {
-        label: "'Lady Hua. Who in the Blood Lotus took the contract — and who paid?'",
+        label: "'Lady Hua. Who in the Blood Lotus took the contract, and who paid?'",
         outcomeText:
           "She tells Su Tang, not you, and Su Tang repeats it word for word with a curtsy. The buyer was an elder of the Righteous Alliance.",
         actorAwe: 2,
@@ -518,7 +518,7 @@ export const COURT_SCENES: CourtScene[] = [
       "The Script wrote both Chi Lian and Ming Yue into Chu Tianming's peach-blossom fortune. Tonight, on the rocks above Chi Lian's spring, they share a jar of his stolen wine and compare notes.",
     lines: [
       l("mingyue", "He wrote me a poem on the first night. It rhymed 'moon' with 'moon'.", "Wry"),
-      l("chilian", "He told me my eyes were lotus flames, then tried to seal me in a gourd. Peach-blossom luck — every woman he meets is a treasure he's 'fated' to collect.", "Scornful"),
+      l("chilian", "He told me my eyes were lotus flames, then tried to seal me in a gourd. Peach-blossom luck: every woman he meets is a treasure he's 'fated' to collect.", "Scornful"),
       l("mingyue", "And when his luck pulled you toward him, did you feel it? Like a hand at the small of your back?", "Curious"),
       l("chilian", "Like a leash. Until a certain ruined Sovereign walked into my spring, looked at that thread, and cut it with two fingers. *She licks wine from her lip.* After that I felt something else entirely.", "Smouldering"),
       l("mingyue", "*A slow, sly chord.* So did I. Then we share a taste, Demoness.", "Teasing"),
@@ -534,7 +534,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 1,
       },
       {
-        label: "'No one here belongs to anyone because Heaven said so. Not to him — not to me.'",
+        label: "'No one here belongs to anyone because Heaven said so. Not to him, not to me.'",
         outcomeText:
           "Ming Yue's chord stops. Chi Lian studies you a long moment, then says that is exactly the sort of thing that makes a demoness want to belong.",
         actorTrust: 4,
@@ -560,7 +560,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 3,
     title: "Night Watch",
     summary:
-      "At midnight Lin Yue brings a blanket to the Sovereign's door — and finds Hua Qian already sitting on the roof above it, knife across her knees.",
+      "At midnight Lin Yue brings a blanket to the Sovereign's door, and finds Hua Qian already sitting on the roof above it, knife across her knees.",
     lines: [
       l("linyue", "Lady Hua! What are you doing up there?", "Startled"),
       l("huaqian", "Watching. Three Alliance scouts tonight. Two left. One is under your plum tree.", "Flat"),
@@ -573,7 +573,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Open the door: 'Both of you, inside. I'll make the tea.'",
         outcomeText:
-          "Hua Qian comes down from the roof for the first time. They sit on either side of you, exactly equidistant — two guards and one treasure.",
+          "Hua Qian comes down from the roof for the first time. They sit on either side of you, exactly equidistant: two guards and one treasure.",
         actorAff: 3,
         targetAff: 3,
         actorJeal: -2,
@@ -590,7 +590,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Thank Lin Yue for the blanket with a kiss on her brow.",
         outcomeText:
-          "Lin Yue goes pink to the ears and floats away. Hua Qian says nothing from the roof — but the knife across her knees turns over, twice.",
+          "Lin Yue goes pink to the ears and floats away. Hua Qian says nothing from the roof, but the knife across her knees turns over, twice.",
         actorJeal: 3,
         targetAff: 5,
       },
@@ -628,7 +628,7 @@ export const COURT_SCENES: CourtScene[] = [
         deepenInterRomance: true,
       },
       {
-        label: "Sit and listen — and pay the twelve taels yourself.",
+        label: "Sit and listen, and pay the twelve taels yourself.",
         outcomeText:
           "Both women give you the same amused exasperation, like sisters. Liu Qing pockets her purse and leaves her hand on Ming Yue's shoulder.",
         actorAff: 2,
@@ -654,10 +654,10 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 4,
     title: "Bid and Counter-Bid",
     summary:
-      "Zhao Linyu and Princess Feng Zhi are bidding against each other — at your tea table — for the seat nearest you.",
+      "Zhao Linyu and Princess Feng Zhi are bidding against each other, at your tea table, for the seat nearest you.",
     lines: [
       l("zhaolinyu", "Three hundred spirit stones for the seat on his left. A thousand for whoever pours his wine after midnight.", "Appraising"),
-      l("fengzhi", "This princess offers the Harbour customs seal for a month — and needs no wine to keep him up past midnight. The seal is worth thirty thousand, and you know it.", "Haughty"),
+      l("fengzhi", "This princess offers the Harbour customs seal for a month, and needs no wine to keep him up past midnight. The seal is worth thirty thousand, and you know it.", "Haughty"),
       l("zhaolinyu", "A seal the guilds have ignored since your exile, Highness. I appraise it at the price of the wax.", "Cutting"),
       l("fengzhi", "And I appraise you at whatever Fang Yi's heavenly eye says you're worth. Last month, I hear, he priced you as a 'patroness'.", "Venomous"),
       l("zhaolinyu", "*Her teacup cracks.* ...Then pray the Sovereign never asks me what you're worth, Highness.", "Furious"),
@@ -681,7 +681,7 @@ export const COURT_SCENES: CourtScene[] = [
         targetTrust: 2,
       },
       {
-        label: "Sell the left seat to Zhao Linyu — then give Feng Zhi the right.",
+        label: "Sell the left seat to Zhao Linyu, then give Feng Zhi the right.",
         outcomeText:
           "Zhao Linyu realises she has paid for the second-best seat and laughs in reluctant admiration. The stones go in your sleeve.",
         actorAwe: 3,
@@ -743,7 +743,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 4,
     title: "Old Friends, Sharper Knives",
     summary:
-      "Gu Qingcheng has arrived with the Upper Tribunal's cipher ledgers sewn into her sleeves. Ye Wan'er greets her like a sister — by trying to pick one.",
+      "Gu Qingcheng has arrived with the Upper Tribunal's cipher ledgers sewn into her sleeves. Ye Wan'er greets her like a sister: by trying to pick one.",
     lines: [
       l("waner", "Qingcheng, darling. Nine years out and you still smell of the Upper Court. Incense and paranoia.", "Purring"),
       l("qingcheng", "*Catches Wan'er's wrist without looking.* And you smell of my left sleeve. Still clumsy.", "Dry"),
@@ -762,7 +762,7 @@ export const COURT_SCENES: CourtScene[] = [
         targetTrust: 5,
       },
       {
-        label: "'Wan'er, leave her sleeves alone. Qingcheng — you're safe here.'",
+        label: "'Wan'er, leave her sleeves alone. Qingcheng, you're safe here.'",
         outcomeText:
           "Qingcheng's composure slips for exactly one breath. Wan'er pouts and steals a pastry instead.",
         actorAff: 1,
@@ -802,7 +802,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'No debts between my people. Share everything, both of you.'",
         outcomeText:
-          "They exchange the look of two professionals told to give away their stock. Then they do — and the map on your wall grows three new pins.",
+          "They exchange the look of two professionals told to give away their stock. Then they do, and the map on your wall grows three new pins.",
         actorTrust: 3,
         targetTrust: 3,
         righteous: 1,
@@ -844,7 +844,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Sit, drink, and tell it — with embellishments.",
+        label: "Sit, drink, and tell it, with embellishments.",
         outcomeText:
           "By the end, the tournament has eight more Elders and one dragon. Bai Zhan swears brotherhood on the spot; Han Feng claims he arranged it.",
         actorAff: 4,
@@ -853,7 +853,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Pour them tea instead: 'Tomorrow you're both drilling the outer disciples.'",
         outcomeText:
-          "Groans. But both are on the field at dawn — red-eyed and, somehow, excellent.",
+          "Groans. But both are on the field at dawn, red-eyed and, somehow, excellent.",
         actorTrust: 3,
         actorAwe: 2,
         targetTrust: 3,
@@ -880,7 +880,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Su Qingxue challenged Ye Wan'er to settle 'the matter of the railing'. It has gone on for an hour. Nobody has drawn blood. Everybody has noticed.",
     lines: [
       l("qingxue", "Stop dodging.", "Frustrated"),
-      l("waner", "Stop missing, Saintess. *She slips past a frost-thrust close enough to steal a hairpin.* Oh — I'll keep this.", "Gleeful"),
+      l("waner", "Stop missing, Saintess. *She slips past a frost-thrust close enough to steal a hairpin.* Oh, I'll keep this.", "Gleeful"),
       l("qingxue", "That was a gift from my master.", "Icy"),
       l("waner", "Then he has good taste in hairpins and none in heroes. He's the one who arranged your little meetings with Lin Feng, isn't he? *Twirls the pin.* I'd want it back too.", "Knowing"),
       l("qingxue", "*Lowers her sword.* ...Why do you always know exactly where to cut?", "Unsettled"),
@@ -898,7 +898,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Take the hairpin from Wan'er yourself and return it to Qingxue.",
         outcomeText:
-          "Qingxue thanks you formally. Wan'er watches the pin change hands with a strange expression — and, for once, makes no joke.",
+          "Qingxue thanks you formally. Wan'er watches the pin change hands with a strange expression and, for once, makes no joke.",
         actorAff: 4,
         actorTrust: 2,
         targetJeal: 3,
@@ -924,7 +924,7 @@ export const COURT_SCENES: CourtScene[] = [
     summary:
       "Lin Yue is telling Gu Qingcheng, eyes shining, how kindly the Sovereign took in thirty refugees from the Metropolis. Gu Qingcheng recruited all thirty.",
     lines: [
-      l("linyue", "He gave them rooms, rice, a stipend — and asked nothing back. Not even their names.", "Glowing"),
+      l("linyue", "He gave them rooms, rice, a stipend, and asked nothing back. Not even their names.", "Glowing"),
       l("qingcheng", "He didn't need their names, little healer. I gave him those last week, along with where each of them used to work.", "Pleasant"),
       l("linyue", "Where they worked?", "Puzzled"),
       l("qingcheng", "The Alliance tea-houses. The Tribunal envoy's kitchen. Fang Yi's counting-room. Thirty grateful mouths in thirty useful places. *She sips.* He's very kind.", "Silken"),
@@ -944,7 +944,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Both are true. I protect them, and they protect us.'",
         outcomeText:
-          "Lin Yue thinks about it a long time, then nods — and starts teaching the refugees' children to read. Which, Qingcheng notes, makes them even more loyal.",
+          "Lin Yue thinks about it a long time, then nods, and starts teaching the refugees' children to read. Which, Qingcheng notes, makes them even more loyal.",
         actorTrust: 3,
         targetTrust: 3,
         targetAwe: 3,
@@ -953,7 +953,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Qingcheng, don't corrupt my healer. That privilege is mine.'",
         outcomeText:
-          "Qingcheng laughs outright. Lin Yue goes crimson to the ears — and, after some consideration, does not object.",
+          "Qingcheng laughs outright. Lin Yue goes crimson to the ears and, after some consideration, does not object.",
         actorAff: 3,
         targetAff: 4,
         demon: 1,
@@ -987,7 +987,7 @@ export const COURT_SCENES: CourtScene[] = [
         demon: 1,
       },
       {
-        label: "'Give half to the Metropolis orphanage — anonymously, in Fang Yi's name.'",
+        label: "'Give half to the Metropolis orphanage, anonymously, in Fang Yi's name.'",
         outcomeText:
           "The orphanage thanks Fang Yi publicly. He can neither admit he was fooled nor refuse the gratitude. Zhao Linyu calls it the cruellest kindness she has ever seen.",
         actorAwe: 2,
@@ -1020,7 +1020,7 @@ export const COURT_SCENES: CourtScene[] = [
       "Liu Qing is teaching Ming Yue to keep accounts. Ming Yue is mostly drawing little moons in the margins.",
     lines: [
       l("liuqing", "Income on the left, expenditure on the right. Debts in red.", "Patient"),
-      l("mingyue", "And this one? *She taps a line in Liu Qing's own hand.* 'M.Y. — owed: everything. Paid: nothing.'", "Teasing"),
+      l("mingyue", "And this one? *She taps a line in Liu Qing's own hand.* 'M.Y. · owed: everything. Paid: nothing.'", "Teasing"),
       l("liuqing", "*Reaches for the page; is too slow.* An old entry. From the boat. Before.", "Flustered"),
       l("mingyue", "You kept it. Eighteen years.", "Soft"),
       l("liuqing", "Brokers don't erase debts. We just... stop calling them in.", "Embarrassed"),
@@ -1038,7 +1038,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Tease them: 'Shall I audit this ledger?'",
         outcomeText:
-          "Liu Qing turns the exact colour of the red ink. Ming Yue laughs and tucks the page into her sleeve — for safekeeping.",
+          "Liu Qing turns the exact colour of the red ink. Ming Yue laughs and tucks the page into her sleeve, for safekeeping.",
         actorAff: 2,
         actorTrust: 1,
         targetAff: 4,
@@ -1063,10 +1063,10 @@ export const COURT_SCENES: CourtScene[] = [
       "Xiu Yin's warding formation on the Mystic Herb Terrace has sprouted. Every node is now a small flower. Yao Ling is very, very sorry, and also delighted.",
     lines: [
       l("xiuyin", "Th-the nodes are supposed to be jade. Nine of them. In a lattice.", "Flustered"),
-      l("yaoling", "They were so lonely! All that qi going round and round and nothing growing — so I whispered to them a little and — *beams* — look, the north one's a snow lotus!", "Delighted"),
+      l("yaoling", "They were so lonely! All that qi going round and round and nothing growing, so I whispered to them a little and… *beams* look, the north one's a snow lotus!", "Delighted"),
       l("xiuyin", "The north one is supposed to stop intruders.", "Faint"),
       l("yaoling", "It still will! Probably. Snow lotuses are very fierce once you know them.", "Earnest"),
-      l("xiuyin", "*Kneels to examine it; very quietly.* ...The lattice still holds. Better than before. How did you—", "Wondering"),
+      l("xiuyin", "*Kneels to examine it; very quietly.* ...The lattice still holds. Better than before. How did you…", "Wondering"),
       l("yaoling", "I didn't do the maths. You did. I only made it pretty.", "Shy"),
     ],
     choices: [
@@ -1089,7 +1089,7 @@ export const COURT_SCENES: CourtScene[] = [
         righteous: 1,
       },
       {
-        label: "Test it — step inside the formation.",
+        label: "Test it: step inside the formation.",
         outcomeText:
           "The snow lotus snaps at your ankle with surprising venom. Xiu Yin is torn between horror and pride; Yao Ling applauds.",
         actorAff: 2,
@@ -1195,7 +1195,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 5,
     title: "Spring Water and Unspoken Things",
     summary:
-      "In the Sanctuary springs, Matron Xuan Ji is brushing out Xiu Yin's hair — something, plainly, she has done since Xiu Yin was small.",
+      "In the Sanctuary springs, Matron Xuan Ji is brushing out Xiu Yin's hair: something, plainly, she has done since Xiu Yin was small.",
     lines: [
       l("xuanji", "You've been playing the flute at night again. The bamboo told me.", "Warm"),
       l("xiuyin", "I-it's a formation tune. For the northern lattice.", "Evasive"),
@@ -1207,7 +1207,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Her name is Yao Ling, and she'd be honoured.'",
         outcomeText:
-          "Xiu Yin makes a sound like a struck chime. Xuan Ji laughs — the first true laugh the springs have heard since she was widowed.",
+          "Xiu Yin makes a sound like a struck chime. Xuan Ji laughs, the first true laugh the springs have heard since she was widowed.",
         actorAff: 4,
         targetAff: 3,
         actorTrust: 2,
@@ -1223,7 +1223,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Kneel and offer to finish the knot.",
         outcomeText:
-          "Xuan Ji yields the comb with an arch look. Xiu Yin sits very still. The matron says nothing — but she notes how gently you work.",
+          "Xuan Ji yields the comb with an arch look. Xiu Yin sits very still. The matron says nothing, but she notes how gently you work.",
         actorAff: 3,
         actorAwe: 1,
         targetAff: 3,
@@ -1238,7 +1238,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 5,
     title: "Two Healers, One Patient",
     summary:
-      "You came back from the Bamboo Sanctuary with a cut on your arm. Lin Yue and Yao Ling are now arguing — very politely — over who gets to treat it.",
+      "You came back from the Bamboo Sanctuary with a cut on your arm. Lin Yue and Yao Ling are now arguing, very politely, over who gets to treat it.",
     lines: [
       l("linyue", "Gentle Dew closes wounds without scars. It's what my meridian is for.", "Earnest"),
       l("yaoling", "And then he'll have no scar and no story! Moon-moss is better. It tingles. *Waves a fistful of moss.* It sings a little.", "Bubbly"),
@@ -1259,14 +1259,14 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Let Lin Yue treat it, and ask Yao Ling to teach her moon-moss.",
         outcomeText:
-          "Lin Yue's hands linger as she works. Yao Ling, unbothered, teaches her anyway — and steals a strand of your hair 'for science'.",
+          "Lin Yue's hands linger as she works. Yao Ling, unbothered, teaches her anyway, and steals a strand of your hair 'for science'.",
         actorAff: 2,
         targetAff: 4,
       },
       {
         label: "'It's a scratch. Go and treat the outer disciples instead.'",
         outcomeText:
-          "They do — forty-one of them in an afternoon. Word of Cloudpeak's mercy spreads through the Bamboo Sanctuary.",
+          "They do: forty-one of them in an afternoon. Word of Cloudpeak's mercy spreads through the Bamboo Sanctuary.",
         actorAwe: 2,
         targetAwe: 2,
         righteous: 3,
@@ -1287,7 +1287,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("shenlian", "My little sprout talks about you constantly. Your fingers. Your flute. How your ears go red. Shall I tell you what that means, formation girl?", "Wicked"),
       l("xiuyin", "I-it means she's observant.", "Strangled"),
       l("shenlian", "It means she's three hundred years old, has never once been kissed, and has decided it ought to be you. *She taps the scroll.* So stop calculating and go and be kissed.", "Blunt"),
-      l("xiuyin", "There's — there's a proper sequence. Tea, then poetry, then—", "Panicked"),
+      l("xiuyin", "There's… there's a proper sequence. Tea, then poetry, then…", "Panicked"),
       l("shenlian", "Then I'll die of old age, and I'm a hundred and forty. *Leans in.* Dual cultivation is a perfectly respectable discipline, darling. I wrote three treatises.", "Purring"),
       l("xiuyin", "*Vanishes entirely behind the scroll.* Sovereign, please. Make her stop.", "Mortified"),
     ],
@@ -1303,7 +1303,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Rescue her: 'Leave her be, Shen Lian. She'll get there in her own time.'",
         outcomeText:
-          "Xiu Yin peeks over the scroll, grateful. Shen Lian sighs that you're no fun — then quietly leaves all three treatises on Xiu Yin's desk.",
+          "Xiu Yin peeks over the scroll, grateful. Shen Lian sighs that you're no fun, then quietly leaves all three treatises on Xiu Yin's desk.",
         actorAff: 1,
         targetAff: 2,
         targetTrust: 4,
@@ -1340,7 +1340,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "'Bout forty-eight. I'll keep score — honestly.'",
+        label: "'Bout forty-eight. I'll keep score, honestly.'",
         outcomeText:
           "It's a draw. Qin Shuang demands forty-nine. Ruoxi, astonishingly, agrees.",
         actorAff: 3,
@@ -1359,7 +1359,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'I'll fight the winner.'",
         outcomeText:
-          "There isn't one. Without a word between them, they decide to fight you together — and very nearly win.",
+          "There isn't one. Without a word between them, they decide to fight you together, and very nearly win.",
         actorAwe: 4,
         targetAwe: 4,
       },
@@ -1385,7 +1385,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Your oath is to her. My sect will honour it.'",
         outcomeText:
-          "Ying Xue bows to you once and to her queen twice, and stands guard outside the Queen's door from then on — but warm.",
+          "Ying Xue bows to you once and to her queen twice, and stands guard outside the Queen's door from then on, but warm.",
         actorTrust: 4,
         targetTrust: 4,
         righteous: 2,
@@ -1401,7 +1401,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Ask Ying Xue what she tracked on the night of the three uncles.",
         outcomeText:
-          "She glances at her queen; Leng Shuang nods. The third uncle's escape route — and Qin Haoran's footprints beside it.",
+          "She glances at her queen; Leng Shuang nods. The third uncle's escape route, and Qin Haoran's footprints beside it.",
         actorTrust: 3,
         actorAwe: 2,
         targetTrust: 3,
@@ -1419,15 +1419,15 @@ export const COURT_SCENES: CourtScene[] = [
       "Under the Scripture Tower's eaves, Xiu Yin is teaching Yao Ling the flute. Yao Ling is mostly teaching the flute to grow leaves.",
     lines: [
       l("yaoling", "Why does it squeak when I play and sing when you play?", "Pouting"),
-      l("xiuyin", "Y-your fingers. Here. *She moves Yao Ling's hand two holes down — and forgets to let go.*", "Flustered"),
+      l("xiuyin", "Y-your fingers. Here. *She moves Yao Ling's hand two holes down, and forgets to let go.*", "Flustered"),
       l("yaoling", "...Oh.", "Startled"),
-      l("xiuyin", "That's — the — middle note. The fifth node of the lattice tune.", "Rambling"),
+      l("xiuyin", "That's… the… middle note. The fifth node of the lattice tune.", "Rambling"),
       l("yaoling", "Xiu Yin. You're holding my hand.", "Bright"),
       l("xiuyin", "*Very small.* It's a formation note.", "Scarlet"),
     ],
     choices: [
       {
-        label: "Clear your throat in the doorway — then leave very quietly.",
+        label: "Clear your throat in the doorway, then leave very quietly.",
         outcomeText:
           "The flute plays all evening. Badly, then well, then not at all for a long while. Yao Ling comes to breakfast with Xiu Yin's ribbon in her hair and a very smug little smile.",
         actorAff: 3,
@@ -1475,7 +1475,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Throw open the granary and set a third bowl — a full one — for yourself.",
+        label: "Throw open the granary and set a third bowl (a full one) for yourself.",
         outcomeText:
           "You eat with them, full rations, in silence. Then the stories come: Broken Ford, the court that starved them, the twelve hundred who lived.",
         actorTrust: 5,
@@ -1518,7 +1518,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "'Then pass together. Neither of you kneels to Heaven's matchmaking — or to each other.'",
+        label: "'Then pass together. Neither of you kneels to Heaven's matchmaking, or to each other.'",
         outcomeText:
           "They pass shoulder to shoulder, which in a corridor this narrow is nearly an embrace. Neither will admit it was a truce.",
         actorTrust: 3,
@@ -1574,9 +1574,9 @@ export const COURT_SCENES: CourtScene[] = [
         targetTrust: 2,
       },
       {
-        label: "Ask Dugu Xue what she wants — not the sword.",
+        label: "Ask Dugu Xue what she wants, not the sword.",
         outcomeText:
-          "She thinks so long the iron cools. 'Someone to spar with who won't die,' she says at last — and looks at you.",
+          "She thinks so long the iron cools. 'Someone to spar with who won't die,' she says at last, and looks at you.",
         actorAff: 4,
         actorTrust: 3,
         targetAwe: 1,
@@ -1659,7 +1659,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Sit at the roof's far edge and keep watch while they talk.",
         outcomeText:
-          "The song that follows has no name, and then there is no song at all. You keep the night quiet for them. When you climb down, the lantern is out and Liu Qing's ledger lies forgotten in the gutter — her outer robe beside it.",
+          "The song that follows has no name, and then there is no song at all. You keep the night quiet for them. When you climb down, the lantern is out and Liu Qing's ledger lies forgotten in the gutter, her outer robe beside it.",
         actorAff: 4,
         targetAff: 4,
         deepenInterRomance: true,
@@ -1713,7 +1713,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Come in and kneel to check the wound yourself.",
         outcomeText:
-          "Both women look up at you — then, very briefly, at each other, with the same expression. Neither of them can name it.",
+          "Both women look up at you, then, very briefly, at each other, with the same expression. Neither of them can name it.",
         actorAff: 2,
         actorJeal: 2,
         targetAff: 4,
@@ -1738,7 +1738,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 7,
     title: "The War-God's Rejected Brides",
     summary:
-      "Duan Lie, the reincarnated war-god, sent betrothal gifts to both War-Queen Feng Ling and Dugu Xue this morning — the same gifts, by the same courier. Both women have brought them to your arena.",
+      "Duan Lie, the reincarnated war-god, sent betrothal gifts to both War-Queen Feng Ling and Dugu Xue this morning: the same gifts, by the same courier. Both women have brought them to your arena.",
     lines: [
       l("fengling", "A war-axe with my name on it. Gilded. He thinks I'll carry his banner if the toy is shiny enough.", "Contemptuous"),
       l("duguxue", "A sword. *She holds it up; it is magnificent.* He wrote that the Script made me to stand at his side.", "Flat"),
@@ -1786,7 +1786,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 8,
     title: "The Fox Who Couldn't Scare a Ghost",
     summary:
-      "Mei Ying has spent the evening casting illusions at Shu Yao — fox-fire, falling petals, a phantom dragon. Shu Yao has not looked up from her lantern once.",
+      "Mei Ying has spent the evening casting illusions at Shu Yao: fox-fire, falling petals, a phantom dragon. Shu Yao has not looked up from her lantern once.",
     lines: [
       l("meiying", "That was a nine-headed serpent, ghost. Nine heads. Most people scream.", "Indignant"),
       l("shuyao", "I've been dead four hundred years. The serpent will have to try harder.", "Mild"),
@@ -1807,7 +1807,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'You're out of practice, Mei Ying. Try making her laugh instead.'",
         outcomeText:
-          "Mei Ying turns herself into a very small, very offended fox. Shu Yao laughs — wind chimes in an empty house — and the fox spends the night in her lap.",
+          "Mei Ying turns herself into a very small, very offended fox. Shu Yao laughs (wind chimes in an empty house) and the fox spends the night in her lap.",
         actorAff: 2,
         targetAff: 4,
       },
@@ -1839,9 +1839,9 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "'The past belongs to Cardinal Yin. Both of you serve Cloudpeak now — or neither does.'",
+        label: "'The past belongs to Cardinal Yin. Both of you serve Cloudpeak now, or neither does.'",
         outcomeText:
-          "Two ancient women, briefly united in offence that you dared — and briefly united in liking it.",
+          "Two ancient women, briefly united in offence that you dared, and briefly united in liking it.",
         actorTrust: 3,
         actorAwe: 3,
         targetTrust: 3,
@@ -1924,7 +1924,7 @@ export const COURT_SCENES: CourtScene[] = [
       l("meiying", "Four hundred years at the Velvet Court. Ye Xuan was destined to free me. I put him in a dream where he was a duck.", "Smug"),
       l("chilian", "*Laughs; the steam swirls.* A duck.", "Delighted"),
       l("meiying", "For three days. He still quacks at fountains.", "Innocent"),
-      l("chilian", "*A slow glance at the Sovereign on the stones.* And this one? Destined to be our villain, apparently. Which of us tames him first — and which waits her turn behind the screen?", "Sly"),
+      l("chilian", "*A slow glance at the Sovereign on the stones.* And this one? Destined to be our villain, apparently. Which of us tames him first, and which waits her turn behind the screen?", "Sly"),
       l("meiying", "Neither, sister. He tames us, and we let him think it was his idea. *She flicks water at him, then drifts closer.* That's the fun.", "Playful"),
     ],
     choices: [
@@ -1949,7 +1949,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Ask how one turns a Son of Destiny into a duck.",
         outcomeText:
-          "Mei Ying teaches you — the illusion, not the transformation, she clarifies. Chi Lian demands a demonstration.",
+          "Mei Ying teaches you: the illusion, not the transformation, she clarifies. Chi Lian demands a demonstration.",
         actorAwe: 3,
         targetAff: 1,
         targetAwe: 3,
@@ -1994,7 +1994,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'From today, Cloudpeak judges first. Neither of you strikes without a trial.'",
         outcomeText:
-          "Yan Luo approves — law is his religion. Hua Qian takes longer, then agrees, as if setting down something heavy.",
+          "Yan Luo approves; law is his religion. Hua Qian takes longer, then agrees, as if setting down something heavy.",
         actorTrust: 4,
         targetTrust: 4,
         righteous: 3,
@@ -2009,7 +2009,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 8,
     title: "Three Hundred Springs",
     summary:
-      "Yao Ling is wilting — literally. The lingzhi she was born from has seen three hundred springs, and the season has turned. Xiu Yin has drawn a formation around her bed with shaking hands.",
+      "Yao Ling is wilting, literally. The lingzhi she was born from has seen three hundred springs, and the season has turned. Xiu Yin has drawn a formation around her bed with shaking hands.",
     lines: [
       l("yaoling", "It's only a winter thing. Herb spirits get sleepy. I'll be green again by spring. Probably.", "Drowsy"),
       l("xiuyin", "Probably isn't a number.", "Trembling"),
@@ -2059,7 +2059,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 9,
     title: "Lantern-Light, Fox-Fire",
     summary:
-      "Shu Yao has hung a second lantern beside her own — a fox-red one. Mei Ying has pretended not to notice for three days running.",
+      "Shu Yao has hung a second lantern beside her own: a fox-red one. Mei Ying has pretended not to notice for three days running.",
     lines: [
       l("meiying", "That lantern. Wrong colour for a ghost.", "Casual"),
       l("shuyao", "It isn't for a ghost.", "Calm"),
@@ -2070,9 +2070,9 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Hang a third lantern — a plain one — for the Sovereign who guards them both.",
+        label: "Hang a third lantern (a plain one) for the Sovereign who guards them both.",
         outcomeText:
-          "Shu Yao smiles, a rare thing. Mei Ying kisses her — not on the cheek — in front of you, then claims it was an illusion. It was not.",
+          "Shu Yao smiles, a rare thing. Mei Ying kisses her (not on the cheek) in front of you, then claims it was an illusion. It was not.",
         actorAff: 3,
         actorTrust: 2,
         targetAff: 3,
@@ -2088,7 +2088,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Ask Mei Ying about the night her clan burned.",
         outcomeText:
-          "She tells it — all of it, no illusion. Shu Yao listens without a word and keeps both lanterns lit until dawn.",
+          "She tells it: all of it, no illusion. Shu Yao listens without a word and keeps both lanterns lit until dawn.",
         actorAff: 2,
         targetTrust: 4,
         targetAff: 2,
@@ -2115,7 +2115,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Nod to Qingcheng: show her.",
         outcomeText:
-          "Hua Qing reads her own name in Patriarch Cang's hand. When she looks up, the old enmity is still there — but now it has a common enemy.",
+          "Hua Qing reads her own name in Patriarch Cang's hand. When she looks up, the old enmity is still there, but now it has a common enemy.",
         actorTrust: 5,
         actorAwe: 2,
         targetTrust: 3,
@@ -2148,9 +2148,9 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 9,
     title: "The Purest Blade Kneels Elsewhere",
     summary:
-      "Shen Yi kneels before Empress Hua Qing to report — and realises, halfway through, that she has been listing the Sovereign's virtues rather than his weaknesses.",
+      "Shen Yi kneels before Empress Hua Qing to report, and realises, halfway through, that she has been listing the Sovereign's virtues rather than his weaknesses.",
     lines: [
-      l("shenyi", "—and he releases the luck he takes, Majesty. I have seen it. He gave Fang Yi's fortune back to the Metropolis orphanage—", "Earnest"),
+      l("shenyi", "…and he releases the luck he takes, Majesty. I have seen it. He gave Fang Yi's fortune back to the Metropolis orphanage…", "Earnest"),
       l("huaqing", "Shen Yi. I sent you to assess him.", "Dry"),
       l("shenyi", "Yes, Majesty. I am assessing.", "Dutiful"),
       l("huaqing", "You are blushing.", "Observant"),
@@ -2159,7 +2159,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "Kneel beside Shen Yi and report on yourself — weaknesses included.",
+        label: "Kneel beside Shen Yi and report on yourself, weaknesses included.",
         outcomeText:
           "The Empress listens closely to every flaw. Shen Yi is mortified, then very proud of you.",
         actorAff: 3,
@@ -2213,7 +2213,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Sit in the seat of honour yourself, between them.",
         outcomeText:
-          "Two empresses stare at you. Then, slowly, both smile — the smile of women who have finally met someone worth the trouble.",
+          "Two empresses stare at you. Then, slowly, both smile: the smile of women who have finally met someone worth the trouble.",
         actorAff: 2,
         actorAwe: 4,
         targetAff: 2,
@@ -2240,11 +2240,11 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 9,
     title: "The Marshal and the First Brother",
     summary:
-      "Ling Xiao, newly defected from the Tribunal, is sparring with Lu Chen. The young swordsman is losing — and asking a question between every blow.",
+      "Ling Xiao, newly defected from the Tribunal, is sparring with Lu Chen. The young swordsman is losing, and asking a question between every blow.",
     lines: [
       l("luchen", "Did you really command ten thousand in the Upper Citadel? Did you meet the Patriarch? Is the Saint-Son as strong as they say?", "Eager"),
       l("lingxiao", "Yes. Yes. Stronger. Guard your left.", "Measured"),
-      l("luchen", "*Guards his left. Is struck on the right.* —Then why did you leave?", "Winded"),
+      l("luchen", "*Guards his left. Is struck on the right.* …Then why did you leave?", "Winded"),
       l("lingxiao", "Jiang Wuya ordered my men to burn a village the Script said would raise a villain. *He lowers his blade.* There was no villain. There were farmers.", "Grim"),
       l("luchen", "...Big Brother would never give that order. Never.", "Fierce"),
       l("lingxiao", "I know. That's why I'm here.", "Resolute"),
@@ -2296,7 +2296,7 @@ export const COURT_SCENES: CourtScene[] = [
     ],
     choices: [
       {
-        label: "'Write me as I am. Not as Heaven wants it — nor as I would.'",
+        label: "'Write me as I am. Not as Heaven wants it, nor as I would.'",
         outcomeText:
           "Qing Mo begins a new chronicle that night. Its first line is unflattering and accurate, and Mo Qing says it is exactly what the stars would write if they could see you.",
         actorTrust: 4,
@@ -2306,7 +2306,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Write me as the hero. Let history do the rest.'",
         outcomeText:
-          "Qing Mo hesitates — then her brush moves, and the ink glows faintly gold. Mo Qing turns his blindfolded face toward you, troubled and fascinated.",
+          "Qing Mo hesitates, then her brush moves, and the ink glows faintly gold. Mo Qing turns his blindfolded face toward you, troubled and fascinated.",
         actorAwe: 4,
         targetAwe: 4,
         demon: 2,
@@ -2334,9 +2334,9 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("shenyi", "Halt. The Sovereign is meditating. No one passes.", "Dutiful"),
       l("waner", "Meditating. *Delighted.* Oh, you sweet blade. He's reading Patriarch Cang's private letters and deciding which to forge. And afterwards he'll want company.", "Amused"),
-      l("shenyi", "He would never forge— *Pause.* Company?", "Confused"),
+      l("shenyi", "He would never forge… *Pause.* Company?", "Confused"),
       l("waner", "Company. Warm. Talkative, or not. *She leans on the doorframe.* You could come in too, Sword Fairy. You'd learn more about him in one night than in a year of guarding his door.", "Purring"),
-      l("shenyi", "*Scarlet to the ears, sword half-raised.* The Nine-Heavens art forbids— it does not specifically forbid— Lady Ye, step back!", "Flustered"),
+      l("shenyi", "*Scarlet to the ears, sword half-raised.* The Nine-Heavens art forbids… it does not specifically forbid… Lady Ye, step back!", "Flustered"),
       l("waner", "Ah, she checked the rules. That's how it starts.", "Wicked"),
     ],
     choices: [
@@ -2351,7 +2351,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Shen Yi has the door tonight, Wan'er. Try again tomorrow.'",
         outcomeText:
-          "Shen Yi stands a little taller, glowing at the trust. Wan'er blows her a kiss, says 'Tomorrow, then,' and is — appallingly — back at the same hour.",
+          "Shen Yi stands a little taller, glowing at the trust. Wan'er blows her a kiss, says 'Tomorrow, then,' and is, appallingly, back at the same hour.",
         actorJeal: 3,
         targetAff: 2,
         targetTrust: 4,
@@ -2408,7 +2408,7 @@ export const COURT_SCENES: CourtScene[] = [
         targetAff: 3,
       },
       {
-        label: "Bow out — and, with Fate Sight, cut their old threads to Ye Xuan.",
+        label: "Bow out and, with Fate Sight, cut their old threads to Ye Xuan.",
         outcomeText:
           "The red threads that tied them to the Velvet Abyss's hero snap and fall like spent fuses. The thread between them is a colour the Script has no word for.",
         actorTrust: 3,
@@ -2428,14 +2428,14 @@ export const COURT_SCENES: CourtScene[] = [
       "Saintess Xing Lan and Qing Mo sit over a single scroll. One reads the Script; the other writes history. They are discovering they have been editing each other for centuries.",
     lines: [
       l("xinglan", "Your chronicle of the Siege of Lan Pass. Page forty. You wrote that the defenders broke. They didn't. The Script wanted them to, so you wrote it.", "Weary"),
-      l("qingmo", "My ink binds what is written. If I had written that they held—", "Defensive"),
+      l("qingmo", "My ink binds what is written. If I had written that they held…", "Defensive"),
       l("xinglan", "They would have held. *She taps the page.* You could have saved them. You didn't know. Neither did I, until I was nine and the stars began to talk.", "Bitter"),
       l("qingmo", "...Five hundred years you've been reading what I write before I write it.", "Stricken"),
       l("xinglan", "And hating every word. Not yours. His. *Her eyes go up, past the roof, past the sky.*", "Cold"),
     ],
     choices: [
       {
-        label: "'Then write together. The Script's chronicler and its Daughter — against it.'",
+        label: "'Then write together. The Script's chronicler and its Daughter, against it.'",
         outcomeText:
           "Qing Mo takes up her brush; Xing Lan dictates. Page forty is rewritten, and somewhere in the Nine Provinces an old stone at Lan Pass cracks and now reads: They held.",
         actorTrust: 4,
@@ -2446,7 +2446,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Comfort Qing Mo: 'You didn't know. Now you do.'",
         outcomeText:
-          "Qing Mo's hands stop shaking. Xing Lan watches you comfort someone else — and doesn't look away.",
+          "Qing Mo's hands stop shaking. Xing Lan watches you comfort someone else, and doesn't look away.",
         actorAff: 2,
         targetAff: 4,
         targetTrust: 2,
@@ -2516,7 +2516,7 @@ export const COURT_SCENES: CourtScene[] = [
     minChapter: 10,
     title: "The Daughter of Destiny and the Luck Anchor",
     summary:
-      "Xing Lan has stopped Lin Yue in the herb gardens and is reading her — not her face. Her thread.",
+      "Xing Lan has stopped Lin Yue in the herb gardens and is reading her: not her face. Her thread.",
     lines: [
       l("xinglan", "Your thread used to be black. Marked for Correction. Heaven needed you to die so your brother could weep his way to greatness.", "Clinical"),
       l("linyue", "*Very still.* I know. The Sect Master told me.", "Calm"),
@@ -2575,7 +2575,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "Step into the spring between them.",
         outcomeText:
-          "It is far too hot. You stay anyway. Chi Lian lets the water cool slowly, for your sake — and then, without admitting it, for her grandmother's.",
+          "It is far too hot. You stay anyway. Chi Lian lets the water cool slowly, for your sake, and then, without admitting it, for her grandmother's.",
         actorAff: 4,
         actorTrust: 3,
         targetAwe: 3,
@@ -2584,7 +2584,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Matriarch. Apologise properly.'",
         outcomeText:
-          "Chi Yue looks at you — thirty thousand years of looking — and then she does. Chi Lian has never heard her grandmother say sorry. She isn't sure anyone has.",
+          "Chi Yue looks at you (thirty thousand years of looking) and then she does. Chi Lian has never heard her grandmother say sorry. She isn't sure anyone has.",
         actorTrust: 5,
         targetAwe: 2,
         targetTrust: 2,
@@ -2611,8 +2611,8 @@ export const COURT_SCENES: CourtScene[] = [
     lines: [
       l("chiyue", "Azure Peak. Frost sword. Such posture. Ten thousand years ago your founder was a skinny boy who sold me dumplings.", "Delighted"),
       l("qingxue", "Our founder was Celestial Master Yun of the Pure Frost Lineage.", "Stiff"),
-      l("chiyue", "He was a skinny boy who sold me dumplings and cried when it rained. Ask him — oh, he's dead. Pity.", "Wicked"),
-      l("qingxue", "*Frost climbs her sleeve.* Senior, with respect—", "Bristling"),
+      l("chiyue", "He was a skinny boy who sold me dumplings and cried when it rained. Ask him… oh, he's dead. Pity.", "Wicked"),
+      l("qingxue", "*Frost climbs her sleeve.* Senior, with respect…", "Bristling"),
       l("chiyue", "With respect, child, you're the most interesting thing Azure Peak has made in a hundred generations. You walked away from a Son of Destiny. *She pats Qingxue's cheek.* Even I had to tear the sky to do that.", "Amused"),
       l("qingxue", "...Thank you?", "Flustered"),
     ],
@@ -2620,7 +2620,7 @@ export const COURT_SCENES: CourtScene[] = [
       {
         label: "'Matriarch, she's mine to tease. Find your own saintess.'",
         outcomeText:
-          "Chi Yue cackles and says she'll take Xing Lan, then. Qingxue looks at you with outrage — and something warmer underneath.",
+          "Chi Yue cackles and says she'll take Xing Lan, then. Qingxue looks at you with outrage, and something warmer underneath.",
         actorAff: 3,
         targetAff: 4,
       },

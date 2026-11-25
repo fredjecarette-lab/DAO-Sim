@@ -610,15 +610,19 @@ export interface OriginDef {
   qiMult: number;
 }
 
-export type ProtagonistPoseId = "sovereign" | "blade" | "ascend";
+export type ProtagonistPoseId = "sovereign" | "blade" | "ascend" | "tea" | "ease";
 
 export interface CostumeDef {
   id: string;
   name: string;
   subtitle: string;
   portraitUrl: string;
-  posePortraits?: Record<ProtagonistPoseId, string>;
+  posePortraits?: Partial<Record<ProtagonistPoseId, string>>;
   portraitFilter?: string;
+  /** Wardrobe outfits (data/wardrobe.ts): a look only, its story, and his first thought in it. */
+  cosmetic?: boolean;
+  flavour?: string;
+  firstThought?: string;
   accentColor?: string;
   unlockHint: string;
   bonusLabel: string;
@@ -633,8 +637,12 @@ export interface ProtagonistProfile {
   originId: string;
   traitId: string;
   equippedCostumeId: string;
+  /** The blessed outfit whose bonus applies while a Wardrobe look is worn (the last one worn). */
+  blessingCostumeId?: string;
   poseId?: ProtagonistPoseId;
   unlockedCostumes: string[];
+  /** Wardrobe looks already announced as ready to claim (each is announced once). */
+  wardrobeNoticed?: string[];
   customized: boolean;
 }
 
@@ -1128,6 +1136,8 @@ export interface StoryCounters {
   harvested: number;
   chats: number;
   groves: number;
+  /** Pavilion gatherings hosted (the Host's robes in the Wardrobe). Optional: older saves. */
+  gatherings?: number;
 }
 
 /** Interactive onboarding tutorial progress (steps live in data/tutorialSteps.ts). */

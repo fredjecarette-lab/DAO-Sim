@@ -906,7 +906,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
           <div className="min-w-0 flex-1">
             <div className="flex items-start gap-1.5">
               <h2 className="min-w-0 flex-1 font-heading text-[20px] font-extrabold leading-tight text-ink">{c.name}</h2>
-              {isFavorite && <Seal glyph="后" size={24} label="Crowned Favorite" stamp />}
+              {isFavorite && <Seal glyph="后" size={24} label="Crowned Favourite" stamp />}
             </div>
             <p className="mt-1 line-clamp-2 text-[12.5px] font-semibold leading-snug text-gold">{c.title}</p>
             <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">
@@ -971,7 +971,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                   variant={isFavorite ? "gold" : "ghost"}
                   size="md"
                   onClick={() => p.onToggleFavoriteCompanion?.(c.id)}
-                  title="Crown as your First Favorite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
+                  title="Crown as your First Favourite Consort (+16% Passive Qi, +85 Power, +0.8 Stones/s)"
                   aria-pressed={isFavorite}
                   icon={<Crown className="h-4 w-4" />}
                 >

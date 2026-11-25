@@ -40,7 +40,7 @@ import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
-  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
+  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armoured foes fear it." },
   flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade", blurb: "Fast, light, often critical. Swift and winged things fall to it." },
   spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold", blurb: "Slow, heavy talismans. Spirits, ghosts and constructs break under it." },
 };
@@ -165,7 +165,7 @@ export const HuntingGrounds: React.FC<{
         </p>
         <div className="mt-2.5 grid grid-cols-4 gap-1.5">
           <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
-          <StatTile label="Defense" value={n(prof.def)} tone="jade" />
+          <StatTile label="Defence" value={n(prof.def)} tone="jade" />
           <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
           <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
         </div>
@@ -180,13 +180,16 @@ export const HuntingGrounds: React.FC<{
         <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
           <div className="flex items-center gap-2.5">
             <button type="button" className="pressable shrink-0" onClick={() => setFoodOpen(true)} aria-label="Choose food">
-              {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} count={dishCount} /> : <Seal glyph="食" tone="muted" size={40} />}
+              {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} /> : <Seal glyph="食" tone="muted" size={40} />}
             </button>
             <div className="min-w-0 flex-1">
               <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
               <div className="text-[11.5px] text-ink-3">
-                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ` : ""}
-                {totalFood} dishes in the bag
+                {/* The count sits in the line, not on the picture (it covered the dish). */}
+                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${dishCount.toLocaleString()} left` : ""}
+                {!dish || totalFood !== dishCount
+                  ? `${dish ? " · " : ""}${totalFood.toLocaleString()} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
+                  : ""}
               </div>
             </div>
             <Button variant={m.autoEat ? "jade" : "ghost"} size="sm" onClick={actions.toggleAutoEat}>
@@ -517,7 +520,7 @@ const MonsterSheet: React.FC<{
             <div className="grid grid-cols-3 gap-1.5">
               <StatTile label="Its health" value={n(ms.hp)} />
               <StatTile label="Its attack" value={n(ms.atk)} tone="vermilion" />
-              <StatTile label="Its defense" value={n(ms.def)} tone="jade" />
+              <StatTile label="Its defence" value={n(ms.def)} tone="jade" />
               <StatTile label="Your hit" value={n(fp.hit)} tone="gold" />
               <StatTile label="Fight" value={fmtSec(fp.fightMs)} />
               <StatTile label="Health lost" value={`${Math.round((fp.dmgPerFight / prof.maxHp) * 100)}%`} tone={fp.risk === "hard" || fp.risk === "deadly" ? "vermilion" : undefined} />
@@ -530,7 +533,7 @@ const MonsterSheet: React.FC<{
           {isBoss && (
             <p className="text-[12.5px] leading-relaxed text-ink-2">
               A duel in the arena, not an idle hunt. Recommended Power {n(T.refPower[zi] * T.bossPower)} (yours {n(prof.power)}). Defeat it to open the next hunting ground and claim
-              its gear — the first victory always yields its legendary artifact.
+              its gear; the first victory always yields its legendary artifact.
             </p>
           )}
           <div className="flex flex-wrap gap-1.5 text-[12px]">

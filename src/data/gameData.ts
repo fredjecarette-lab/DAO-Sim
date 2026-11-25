@@ -4,6 +4,7 @@ import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
 import { DEFAULT_PLAYER_NAME, setPlayerName } from "../game/playerName";
+import { WARDROBE_OUTFITS, isStanceId, stancePortraits, wardrobeEligible } from "./wardrobe";
 import {
   AlignmentInfo,
   BuildingDef,
@@ -176,9 +177,20 @@ export const PROTAGONIST_POSES: {
     name: "Dao Ascension",
     desc: "Robes swept amid swirling golden spirit Qi.",
   },
+  {
+    id: "tea",
+    name: "Tea & Stillness",
+    desc: "Seated cross-legged at a low table with rising steam and a quiet cup in hand, taking a calm breath between schemes.",
+  },
+  {
+    id: "ease",
+    name: "At Ease",
+    desc: "Leaning off duty with loose outer robes and an unhurried smile, as though Heaven’s Script can wait until tomorrow.",
+  },
 ];
 
-export const COSTUMES: CostumeDef[] = [
+/** The five outfits with stat blessings (the first Wardrobe row). */
+const BLESSING_COSTUMES: CostumeDef[] = [
   {
     id: "novice_jade",
     name: "Cloudpeak Jade Vestments",
@@ -188,6 +200,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
       blade: "/src/assets/images/hero_jade_blade_1794906357124.webp",
       ascend: "/src/assets/images/hero_jade_ascend_1794906358730.webp",
+      ...stancePortraits("jade"),
     },
     accentColor: "#1b7a58",
     unlockHint: "Unlocked from the beginning",
@@ -206,6 +219,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
       blade: "/src/assets/images/hero_marshal_blade_1794906359908.webp",
       ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.webp",
+      ...stancePortraits("marshal"),
     },
     accentColor: "#9e2433",
     unlockHint: "Reach Qi Condensation I or 140 Party Power",
@@ -224,6 +238,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
       blade: "/src/assets/images/hero_snow_blade_1794906359933.webp",
       ascend: "/src/assets/images/hero_snow_ascend_1794906359422.webp",
+      ...stancePortraits("snow"),
     },
     accentColor: "#2d7888",
     unlockHint: "Reach 25 Immortal alignment or 35 Renown",
@@ -242,6 +257,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
       blade: "/src/assets/images/hero_obsidian_blade_1794906368230.webp",
       ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.webp",
+      ...stancePortraits("obsidian"),
     },
     accentColor: "#593b8b",
     unlockHint: "Reach 25 Heavenly Demon alignment, 25 Influence, or conquer 1 domain",
@@ -260,6 +276,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
       blade: "/src/assets/images/hero_monarch_blade_1794906364520.webp",
       ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.webp",
+      ...stancePortraits("monarch"),
     },
     accentColor: "#a46a10",
     unlockHint: "Reach Foundation Establishment or recruit 2 domain sovereigns",
@@ -271,18 +288,54 @@ export const COSTUMES: CostumeDef[] = [
   },
 ];
 
+/** The Wardrobe's fifteen looks (data/wardrobe.ts): no stats of their own. */
+const LOOK_COSTUMES: CostumeDef[] = WARDROBE_OUTFITS.map((o) => {
+  const posePortraits = stancePortraits(o.artKey);
+  return {
+    id: o.id,
+    name: o.name,
+    subtitle: o.subtitle,
+    portraitUrl: posePortraits.sovereign ?? BLESSING_COSTUMES[0].portraitUrl,
+    posePortraits,
+    accentColor: o.accentColor,
+    unlockHint: o.unlockHint,
+    bonusLabel: "A look for this life",
+    cosmetic: true,
+    flavour: o.flavour,
+    firstThought: o.firstThought,
+    powerBonus: 0,
+    qiMult: 1,
+    tapMult: 1,
+    breakBonus: 0,
+  };
+});
+
+/** Every outfit in the Wardrobe: the five blessings first, then the looks (test: all five stances painted). */
+export const COSTUMES: CostumeDef[] = [...BLESSING_COSTUMES, ...LOOK_COSTUMES];
+
+/**
+ * The outfit whose blessing applies. A blessed outfit gives its own; a Wardrobe look keeps the blessing
+ * of the last blessed outfit worn (protagonist.blessingCostumeId), so changing looks never changes stats.
+ */
+export function blessingCostume(state: Pick<GameState, "protagonist">): CostumeDef {
+  const p = state.protagonist;
+  const worn = BLESSING_COSTUMES.find((c) => c.id === p?.equippedCostumeId);
+  if (worn) return worn;
+  return BLESSING_COSTUMES.find((c) => c.id === p?.blessingCostumeId) ?? BLESSING_COSTUMES[0];
+}
+
 export function getProtagonistPortraitUrl(
   costumeId: string,
   poseId?: ProtagonistPoseId | string
 ): string {
   const costume = COSTUMES.find((c) => c.id === costumeId) ?? COSTUMES[0];
-  const validPose: ProtagonistPoseId =
-    poseId === "blade" || poseId === "ascend" ? poseId : "sovereign";
+  const validPose: ProtagonistPoseId = isStanceId(poseId) ? poseId : "sovereign";
   return costume.posePortraits?.[validPose] ?? costume.portraitUrl;
 }
 
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
+  if (costumeId.startsWith("wardrobe_")) return wardrobeEligible(costumeId, state);
   if (costumeId === "crimson_marshal") {
     return state.realmIndex >= 1 || calculateEconomyRates(state).playerPower >= 140;
   }
@@ -1482,7 +1535,7 @@ export const DIALOGUE_TOPICS: Record<
           tone: "noble",
           label: "Protect the innocent from sect corruption",
           prompt: "The sect elders grow blind with pride. Stay beside me, and we will build an order worthy of the heavens.",
-          localReply: "Your conviction burns brighter than most elders dare to admit. Very well—I will watch your back, so long as your blade never strays.",
+          localReply: "Your conviction burns brighter than most elders dare to admit. Very well. I will watch your back, so long as your blade never strays.",
           localThought: "Could someone in this ruthless world truly mean those words?",
           deltas: { trust: 5, awe: 3, corruption: -4, righteous: 3 },
         },
@@ -1490,7 +1543,7 @@ export const DIALOGUE_TOPICS: Record<
           tone: "charm",
           label: "Tease her about watching you closely",
           prompt: "You keep finding excuses to linger near my pavilion. Should I be flattered, or worried you're trying to steal my secrets?",
-          localReply: "Steal your secrets? Please—if I wanted something of yours, I wouldn't lurk in the shadows to take it.",
+          localReply: "Steal your secrets? Please. If I wanted something of yours, I wouldn't lurk in the shadows to take it.",
           localThought: "Annoyingly sharp... yet I didn't step away.",
           deltas: { affection: 5, trust: 2 },
         },
@@ -1505,7 +1558,7 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "intimate",
           label: "Pull her closer & claim her allegiance",
-          prompt: "Forget the sect's rules for tonight. Tell me—whose hand do you actually want to hold when the mountain falls silent?",
+          prompt: "Forget the sect's rules for tonight. Tell me: whose hand do you actually want to hold when the mountain falls silent?",
           localReply: "You speak with far too much certainty... Yet my pulse betrays me every time you step this close.",
           localThought: "If the others see us like this, there will be no turning back.",
           deltas: { affection: 7, corruption: 3 },
@@ -1519,7 +1572,7 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "noble",
           label: "Share pure meridian insights",
-          prompt: "Your Qi stagnates near your heart-meridian. Sit across from me—I will guide your circulation safely.",
+          prompt: "Your Qi stagnates near your heart-meridian. Sit across from me; I will guide your circulation safely.",
           localReply: "Such gentle precision... Even the Grand Elders rarely explain the flow so clearly. Thank you.",
           localThought: "His palm was warm. I didn't want the session to end.",
           deltas: { trust: 6, awe: 4, affection: 3, corruption: -3 },
@@ -1527,9 +1580,9 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "charm",
           label: "Suggest moonlit dual-harmony meditation",
-          prompt: "Solo meditation is tedious. Harmonise your Qi with mine tonight—we'll both break through faster.",
+          prompt: "Solo meditation is tedious. Harmonise your Qi with mine tonight; we'll both break through faster.",
           localReply: "Bold as ever. Let's see if your control is truly as steady as your tongue claims.",
-          localThought: "He doesn't even hide what he wants—and somehow that makes it harder to refuse.",
+          localThought: "He doesn't even hide what he wants, and somehow that makes it harder to refuse.",
           deltas: { affection: 6, awe: 2 },
         },
         {
@@ -1550,7 +1603,7 @@ export const DIALOGUE_TOPICS: Record<
           tone: "noble",
           label: "Assure her of her unique place in your Dao",
           prompt: "Whatever alliances I keep in the sect, none of them replace what you mean to me.",
-          localReply: "Hmph. Pretty words are easy to spend—make sure your actions match them when the storms arrive.",
+          localReply: "Hmph. Pretty words are easy to spend; make sure your actions match them when the storms arrive.",
           localThought: "At least he spoke plainly instead of hiding behind lies.",
           deltas: { trust: 5, affection: 4, jealousy: -8 },
         },
@@ -1582,7 +1635,7 @@ export const DIALOGUE_TOPICS: Record<
           tone: "noble",
           label: "Toast our sworn oath over spirit wine",
           prompt: "Through every ambush and tribulation ahead, you have my blade at your back, Brother.",
-          localReply: "Ha! Say no more—drink! With you leading our banner, there isn't a fortress in the Nine Provinces we can't breach.",
+          localReply: "Ha! Say no more. Drink! With you leading our banner, there isn't a fortress in the Nine Provinces we can't breach.",
           localThought: "A true brother worth bleeding beside.",
           deltas: { affection: 6, trust: 6, awe: 3, corruption: -2 },
         },
@@ -1590,7 +1643,7 @@ export const DIALOGUE_TOPICS: Record<
           tone: "charm",
           label: "Swap tavern legends & tease him over spirit liquor",
           prompt: "Half the outer camp swears you once broke three stone tables arm-wrestling a merchant caravan. Tell me the real story over this jar.",
-          localReply: "*He bursts out laughing and nearly spills his cup.* Who told you that?! Fine—pour another round and I'll tell you how I sent their strongest captain flying through the door!",
+          localReply: "*He bursts out laughing and nearly spills his cup.* Who told you that?! Fine. Pour another round and I'll tell you how I sent their strongest captain flying through the door!",
           localThought: "Good wine, loud laughter, and a brother who has my back.",
           deltas: { affection: 5, trust: 5 },
         },
@@ -1611,7 +1664,7 @@ export const DIALOGUE_TOPICS: Record<
         {
           tone: "noble",
           label: "Spar ten stances & refine his footwork",
-          prompt: "Your third strike leaves your ribs open by half an inch. Draw your weapon—let's drill until dusk.",
+          prompt: "Your third strike leaves your ribs open by half an inch. Draw your weapon; let's drill until dusk.",
           localReply: "Sharp eyes! Watching your stance taught me more in ten breaths than three elders did all year.",
           localThought: "His martial foundation runs frighteningly deep.",
           deltas: { awe: 6, trust: 5, affection: 3 },
@@ -2303,6 +2356,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       harvested: parsed.counters?.harvested ?? 0,
       chats: parsed.counters?.chats ?? 0,
       groves: parsed.counters?.groves ?? 0,
+      gatherings:
+        parsed.counters?.gatherings ?? (Array.isArray(parsed.storyFlags) && parsed.storyFlags.includes("secret_pavilion_pact") ? 1 : 0),
     },
     sectStyle: parsed.sectStyle ?? "inkwash",
     buildings: { ...base.buildings, ...(parsed.buildings ?? {}) },
@@ -2333,11 +2388,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     protagonist: {
       ...base.protagonist,
       ...(parsed.protagonist ?? {}),
-      poseId:
-        parsed.protagonist?.poseId === "blade" ||
-        parsed.protagonist?.poseId === "ascend"
-          ? parsed.protagonist.poseId
-          : "sovereign",
+      poseId: isStanceId(parsed.protagonist?.poseId) ? parsed.protagonist.poseId : "sovereign",
       unlockedCostumes: Array.isArray(parsed.protagonist?.unlockedCostumes)
         ? parsed.protagonist.unlockedCostumes
         : base.protagonist.unlockedCostumes,
@@ -2663,9 +2714,11 @@ export function calculateEconomyRates(state: GameState) {
 
   const origin =
     ORIGINS.find((o) => o.id === state.protagonist?.originId) ?? ORIGINS[0];
+  // The outfit worn (shown everywhere) and the blessing that applies (a Wardrobe look keeps the last one).
   const costume =
     COSTUMES.find((c) => c.id === state.protagonist?.equippedCostumeId) ??
     COSTUMES[0];
+  const blessing = blessingCostume(state);
 
   const protoGearBonus = computeProtagonistGearBonuses(
     state.protagonistGear ?? {},
@@ -2724,7 +2777,7 @@ export function calculateEconomyRates(state: GameState) {
       cultivation.qiMult *
       harmonyBonus *
       origin.qiMult *
-      costume.qiMult *
+      blessing.qiMult *
       skillBonuses.passiveQiMult *
       domainBonuses.qiMult *
       formalQiMult *
@@ -2743,7 +2796,7 @@ export function calculateEconomyRates(state: GameState) {
       tech.tapMult *
       (1 + scriptureLvl * 0.1) *
       cultivation.tapMult *
-      costume.tapMult *
+      blessing.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
       samsaraQiMult *
@@ -2798,7 +2851,7 @@ export function calculateEconomyRates(state: GameState) {
       tech.powerBonus +
       martialLvl * 45 +
       origin.powerBonus +
-      costume.powerBonus +
+      blessing.powerBonus +
       skillBonuses.flatPowerBonus +
       domainBonuses.powerBonus +
       formalPowerBonus +
@@ -2864,6 +2917,7 @@ export function calculateEconomyRates(state: GameState) {
     masteryQiBonus,
     origin,
     costume,
+    blessing,
     cultivation,
   };
 }
@@ -2875,18 +2929,18 @@ export function getCompanionLine(
 ): string {
   if (c.gender === "male") {
     if (c.romanceStage === "Blood General") {
-      return `“Point the banner at whichever Immortal Sect offends you, Brother—our blades will carve the path before sundown.”`;
+      return `“Point the banner at whichever Immortal Sect offends you, Brother; our blades will carve the path before sundown.”`;
     }
     if (c.romanceStage === "Sworn Brother") {
       return `“Wine in one hand, steel in the other. As long as we stand back to back, not even the Upper Heavens can touch us.”`;
     }
-    return `“A man's oath isn't measured by pretty speeches—call on me whenever the mountain storms gather.”`;
+    return `“A man's oath isn't measured by pretty speeches. Call on me whenever the mountain storms gather.”`;
   }
   if (c.staysInDomain && c.domainStatus === "dominated") {
-    return `“You conquered my domain and still come back through my silk curtains... Very well, Master—what treasure or indulgence do you seek today?”`;
+    return `“You conquered my domain and still come back through my silk curtains... Very well, Master. What treasure or indulgence do you seek today?”`;
   }
   if (c.staysInDomain && c.domainStatus === "allied") {
-    return `“My realm owes its peace to your banner. Stay awhile in my pavilion—the tea is warm, and my gratitude runs deeper still.”`;
+    return `“My realm owes its peace to your banner. Stay awhile in my pavilion; the tea is warm, and my gratitude runs deeper still.”`;
   }
   if (c.romanceStage === "Corrupted Thrall") {
     return `“Command me as you wish, Master. Whether we burn the heavens or rule them in shadow, I belong to your Dao alone.”`;
@@ -2919,7 +2973,7 @@ export function getCompanionLine(
     return `“The cauldron flame demands patience... yet whenever you step into my hall, my pulse beats faster than the fire.”`;
   }
   if (c.id === "ruoxi") {
-    return `“Speak with your sword, not empty boasts. Though I admit—your shadow carries a weight few prodigies possess.”`;
+    return `“Speak with your sword, not empty boasts. Though I admit: your shadow carries a weight few prodigies possess.”`;
   }
   if (c.id === "qingcheng") {
     return `“Half the elders think you're a meek scholar. Let them keep dreaming while we carve up their vaults.”`;

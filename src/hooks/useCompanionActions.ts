@@ -342,8 +342,8 @@ export function useCompanionActions(
           prev.log,
           prev.day,
           isRemoving
-            ? `Lifted the Crowned Favorite decree from ${target.name}.`
-            : `Crowned ${target.name} as First Favorite of the Inner Court (+16% Passive Qi, +85 Power, +0.8 Stones/s)!`
+            ? `Lifted the Crowned Favourite decree from ${target.name}.`
+            : `Crowned ${target.name} as First Favourite of the Inner Court (+16% Passive Qi, +85 Power, +0.8 Stones/s)!`
         ),
       };
     });

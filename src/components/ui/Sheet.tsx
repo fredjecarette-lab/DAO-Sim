@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
 import { EASE_INK } from "./Motion";
 import { useWindowReady } from "./useWindowReady";
-import { onCloseWindows } from "../../utils/windowNav";
+import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 function useEscape(open: boolean, onClose: () => void) {
   const ref = useRef(onClose);
@@ -88,6 +88,9 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   // The page dims at once (the tap is felt); the sheet slides up when its pictures and lettering are
   // ready, so it never arrives with blanks that pop in.
   const ready = useWindowReady(panelRef);
+  // Opened over (or straight after) another window: the dim carries over instead of fading in again.
+  const [carry] = useState(backdropCarriesOver);
+  useLayoutEffect(registerWindowLayer, []);
   // The top bar stays usable above it; tapping it closes the sheet (utils/windowNav.ts).
   useEffect(() => onCloseWindows(onClose), [onClose]);
   return (
@@ -99,12 +102,14 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
     >
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#0f1013]/55"
+        // A warm ink veil that darkens together with the slide (it used to go dark at once while the
+        // sheet was still on its way: on a phone a near-full-height sheet then read as a black flash).
+        className="absolute inset-0 bg-[rgba(22,16,10,0.42)]"
         onClick={onClose}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{ opacity: carry ? 1 : 0 }}
+        animate={{ opacity: ready || carry ? 1 : 0 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.18 }}
+        transition={{ duration: 0.26, ease: EASE_INK }}
       />
       <motion.div
         ref={panelRef}
@@ -115,7 +120,14 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
           "ui-sheet relative flex w-full max-w-[520px] flex-col overflow-hidden rounded-t-2xl shadow-[0_-8px_30px_rgba(10,10,16,0.35)] sm:rounded-2xl",
           className
         )}
-        style={{ maxHeight: "min(88dvh, calc(100dvh - var(--topbar-bottom, 0px) - 10px))" }}
+        style={{
+          maxHeight: "min(88dvh, calc(100dvh - var(--topbar-bottom, 0px) - 10px))",
+          // Solid paper under the textures, and its own layer from the start: on Android a sliding
+          // panel not yet painted showed the app's near-black background for a frame, text on black.
+          backgroundColor: "var(--paper)",
+          willChange: "transform",
+          backfaceVisibility: "hidden",
+        }}
         // Solid from the first frame and slides up from below (a fading sheet over the page
         // reads as a flicker).
         // A whole transform string (not x/y), so the slide runs on the compositor and stays
@@ -224,6 +236,8 @@ const PageLayer: React.FC<Omit<FullScreenPageProps, "open">> = ({ onClose, title
       style={{
         top: "var(--topbar-bottom, 0px)",
         backgroundColor: "var(--paper)",
+        willChange: "transform, opacity",
+        backfaceVisibility: "hidden",
         backgroundImage:
           "var(--paper-noise), radial-gradient(120% 60% at 50% 0%, #fbfaf6 0%, var(--paper) 55%, #e4d3ae 100%)",
       }}

@@ -123,7 +123,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Pouring steaming Spirit Grass tea: 'Take this courtyard room beside the herb terraces. Stay, and cultivate beside me.'",
           replyLine:
-            "*Her cheeks tint warm pink as she clasps the jade token with both hands.* 'I'll mend every wound you suffer—just don't abandon me like the others.'",
+            "*Her cheeks tint warm pink as she clasps the jade token with both hands.* 'I'll mend every wound you suffer. Just don't abandon me like the others.'",
           innerThought: "From this night forward, my Gentle Dew meridian belongs to his pavilion alone.",
         },
       ],
@@ -139,13 +139,13 @@ function baseCompanionRoster(): Companion[] {
       corruption: -45,
       romanceStage: "Acquaintance",
       level: 1,
-      bio: "Arrogant rival Lin Feng's gentle younger sister. Believes in your 'kindness'—making her the sweetest prize for a Fated Villain or true Immortal.",
+      bio: "Arrogant rival Lin Feng's gentle younger sister. Believes in your 'kindness', making her the sweetest prize for a Fated Villain or true Immortal.",
       backstory:
         "Born with a rare Gentle Dew Spirit Vein that kept her hot-headed brother Lin Feng alive during their childhood exile. When you subtly shield her from sect bullies while dismantling her brother's luck, her innocent devotion slowly turns all-consuming.",
       personalityTags: ["Devoted Innocent", "Corruptible Flower", "Gentle Healer"],
       favoriteThings: ["Warm broth", "Pressed lotus bookmarks", "Gentle praise"],
       petPeeves: ["Her brother's temper", "Cruel elders", "Being called naive"],
-      spicyQuirk: "Clutches the hem of your robe whenever thunder rolls—and secretly craves the moment your polite restraint finally breaks.",
+      spicyQuirk: "Clutches the hem of your robe whenever thunder rolls, and secretly craves the moment your polite restraint finally breaks.",
       likes: ["qingxue", "shenlian", "sutang"],
       dislikes: ["waner", "duguxue"],
     },
@@ -172,7 +172,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Looking up without flinching: 'Bold of you to climb a rising sovereign's wall without an invitation, Lady Wan'er.'",
           replyLine:
-            "*She drops lightly onto the flagstones, smiling behind her silk fan.* 'Oh, please—nobody in this mountain sees past your saintly smile except me. Doesn't a mastermind need an accomplice?'",
+            "*She drops lightly onto the flagstones, smiling behind her silk fan.* 'Oh, please, nobody in this mountain sees past your saintly smile except me. Doesn't a mastermind need an accomplice?'",
           innerThought: "He didn't even blink. Oh, I'm going to enjoy serving beside this man.",
         },
         {
@@ -200,7 +200,7 @@ function baseCompanionRoster(): Companion[] {
       level: 1,
       bio: "Playful, scheming, and intoxicatingly sharp. Despises sanctimonious heroes and adores watching a ruthless mastermind work.",
       backstory:
-        "Illegitimate daughter of a shattered demonic marquis who infiltrated the outer sect wearing sheer crimson-trimmed silks. She spotted the predatory gleam beneath your saintly facade on day one—and immediately decided she wanted a front-row seat.",
+        "Illegitimate daughter of a shattered demonic marquis who infiltrated the outer sect wearing sheer crimson-trimmed silks. She spotted the predatory gleam beneath your saintly facade on day one, and immediately decided she wanted a front-row seat.",
       personalityTags: ["Velvet Tease", "Fated Villain Admirer", "Shameless"],
       favoriteThings: ["Watching hypocrites ruined", "Spiced plum wine", "Silk ribbons"],
       petPeeves: ["Preachy moralists", "Dull hesitation", "Timid men"],
@@ -231,7 +231,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Inviting her inside calmly: 'Examine my scriptures as long as you wish, Saintess. A true Dao fears no scrutiny.'",
           replyLine:
-            "*Her frost-blue eyes narrow thoughtfully as she lowers her hilt an inch.* 'Most outer prodigies stammer before me. Very well—prove your foundation matches your composure.'",
+            "*Her frost-blue eyes narrow thoughtfully as she lowers her hilt an inch.* 'Most outer prodigies stammer before me. Very well. Prove your foundation matches your composure.'",
           innerThought: "He didn't hide a single scroll... Why does his calm gaze unsettle me more than any blade?",
         },
         {
@@ -257,7 +257,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: -35,
       romanceStage: "Acquaintance",
       level: 1,
-      bio: "Cold, proud, and sworn to the Righteous Path. Easily suspicious—yet strangely drawn to the shadows behind your calm smile.",
+      bio: "Cold, proud, and sworn to the Righteous Path. Easily suspicious, yet strangely drawn to the shadows behind your calm smile.",
       backstory:
         "Orphaned during an ancient demonic border raid and raised atop Azure Peak as the sect's frost-hearted beacon of orthodoxy. Though she swore never to fall for courtly flattery, she secretly struggles with how effortlessly you see past her cold sword-veil.",
       personalityTags: ["Frosty Saintess", "Conflicted Loyalist", "Sword-Bound"],
@@ -290,7 +290,7 @@ function baseCompanionRoster(): Companion[] {
             "Bowing respectfully yet stepping close: 'My cauldron awaits a true Grand Alchemist, Elder Shen. Stay and refine beside me.'",
           replyLine:
             "*A warm flush touches her cheek near the brazier light.* 'Bold invitation... Most disciples fear my dual-essence formulas.'",
-          innerThought: "Sixty years alone by cold furnaces—and his steady gaze already warms my pulse.",
+          innerThought: "Sixty years alone by cold furnaces, and his steady gaze already warms my pulse.",
         },
         {
           title: "2. Stock Her Apothecary Bench",
@@ -301,7 +301,7 @@ function baseCompanionRoster(): Companion[] {
             "Placing fresh dew-kissed herbs in her palm: 'Use anything in my garden. From tonight, this hall is yours.'",
           replyLine:
             "*Her fingers linger gently over your wrist as she tests your pulse.* 'Your meridians run deep... Let me brew elixirs only the two of us will share.'",
-          innerThought: "Let the orthodox elders gossip—I'm staying right here.",
+          innerThought: "Let the orthodox elders gossip; I'm staying right here.",
         },
       ],
       portraitUrl: IMG.shenlian,
@@ -359,7 +359,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Tossing a crimson-tasseled banner to her: 'Guard my left flank when we march beyond the mountain.'",
           replyLine:
-            "*She catches the banner with a fierce grin.* 'Deal. Point your spear at any arrogant clan—I'll break their front gate first.'",
+            "*She catches the banner with a fierce grin.* 'Deal. Point your spear at any arrogant clan; I'll break their front gate first.'",
           innerThought: "And if he beats me again tomorrow... maybe I'll let him pour the wine.",
         },
       ],
@@ -377,7 +377,7 @@ function baseCompanionRoster(): Companion[] {
       level: 1,
       bio: "Fierce, proud martial heiress of Frostveil Clan. Respects overwhelming strength above empty titles.",
       backstory:
-        "Eldest heiress of a martial northern clan crushed by treacherous elders. She trains until dusk in sleeveless combat silks, determined never to bow again—unless beaten cleanly or out-commanded by a Sovereign worth kneeling to.",
+        "Eldest heiress of a martial northern clan crushed by treacherous elders. She trains until dusk in sleeveless combat silks, determined never to bow again, unless beaten cleanly or out-commanded by a Sovereign worth kneeling to.",
       personalityTags: ["Proud Duellist", "Strength Worshipper", "Fierce Loyalty"],
       favoriteThings: ["First-rate steel", "Unflinching eye contact", "Post-spar wine"],
       petPeeves: ["Cowardice", "Flowery excuses", "Weak posturing"],
@@ -405,9 +405,9 @@ function baseCompanionRoster(): Companion[] {
           title: "1. Velvet Negotiator at Sunset",
           desc: "Phoenix Pavilion Matriarch Gu Qingcheng arrives in silk robes, dangling a cipher ledger of rival elders.",
           dialogueLine:
-            "Pouring amber wine calmly: 'You came to trade secrets, Matriarch—or to see whether I am worth backing?'",
+            "Pouring amber wine calmly: 'You came to trade secrets, Matriarch, or to see whether I am worth backing?'",
           replyLine:
-            "*She tilts her chin, golden hairpin chimes chiming softly.* 'Clever tongue. Half the Upper Court underestimates you—let's see what you build from the shadows.'",
+            "*She tilts her chin, golden hairpin chimes chiming softly.* 'Clever tongue. Half the Upper Court underestimates you; let's see what you build from the shadows.'",
           innerThought: "Such dangerous poise in a young master... I must keep him close.",
         },
         {
@@ -417,7 +417,7 @@ function baseCompanionRoster(): Companion[] {
           dialogueLine:
             "Handing over a sovereign seal: 'Take the upper lantern wing. No rival moves across the Nine Provinces without our knowing.'",
           replyLine:
-            "*She presses two warm fingers against your collarbone with a slow smile.* 'Partner in intrigue—and whatever else tonight demands.'",
+            "*She presses two warm fingers against your collarbone with a slow smile.* 'Partner in intrigue, and whatever else tonight demands.'",
           innerThought: "Finally, a throne partner who won't bore me before autumn.",
         },
       ],
@@ -506,7 +506,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: -40,
       romanceStage: "Acquaintance",
       level: 1,
-      bio: "Noble young swordsman of Cloudpeak Sect who treats you as an inspiring senior brother—unaware of any schemes behind your courteous smile.",
+      bio: "Noble young swordsman of Cloudpeak Sect who treats you as an inspiring senior brother, unaware of any schemes behind your courteous smile.",
       backstory:
         "Raised by travelling righteous sword-errants before entering Azure Mist Valley. Honest to a fault and the first shield beside you whenever ambush horns blow.",
       personalityTags: ["Sworn Brother", "Orthodox Blade", "Steadfast"],
@@ -570,7 +570,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: -30,
       romanceStage: "Acquaintance",
       level: 5,
-      bio: "Graceful Heavenly Maiden guarding Azure Mist Valley. She remains governing her misted palace—yet deep devotion can coax her to join your sect vanguard.",
+      bio: "Graceful Heavenly Maiden guarding Azure Mist Valley. She remains governing her misted palace, yet deep devotion can coax her to join your sect vanguard.",
       backstory:
         "Descendant of the Azure Mist Lineage who spent decades shielding her valley's lotus basins from greedy outer prodigies like Lin Feng. Ethereal, gentle, and breathtaking once her veil parts in private.",
       personalityTags: ["Heavenly Maiden", "Questline Recruitable", "Misted Grace"],
@@ -643,7 +643,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 35,
       romanceStage: "Stranger",
       level: 2,
-      bio: "Masked assassin in slit crimson silk who speaks in sparse, dangerous whispers—decoding plum-blossom ciphers until only your hand earns her quiet devotion.",
+      bio: "Masked assassin in slit crimson silk who speaks in sparse, dangerous whispers, decoding plum-blossom ciphers until only your hand earns her quiet devotion.",
       backstory:
         "Trained from childhood in the Blood-Lotus Shadow Guild before slaying her own handler. She kills cleanly, wears backless slit-silk robes for mobility, and reserves her silent loyalty for a Sovereign bold enough to unmask her.",
       personalityTags: ["Sultry Assassin", "Slit-Silk Lethal", "Silent Shadow"],
@@ -708,7 +708,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 55,
       romanceStage: "Acquaintance",
       level: 6,
-      bio: "Tempting crimson demoness ruling the Lotus Gorge hot springs. Remain her protector or dominant master—or complete her pact to bring her fire into your vanguard.",
+      bio: "Tempting crimson demoness ruling the Lotus Gorge hot springs. Remain her protector or dominant master, or complete her pact to bring her fire into your vanguard.",
       backstory:
         "Sovereign of the Red-Misted Gorge whose velvet charm keeps six rival sects too distracted to invade. She secretly despises weak elders and aches for an arrogant monarch strong enough to claim her.",
       personalityTags: ["Siren Demoness", "Questline Recruitable", "Hot-Spring Queen"],
@@ -744,7 +744,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 10,
       romanceStage: "Acquaintance",
       level: 2,
-      bio: "Sharp-minded beauty commanding the city's auction houses. Values exclusivity—and can buy half a sect's loyalty with one flick of her sleeve.",
+      bio: "Sharp-minded beauty commanding the city's auction houses. Values exclusivity, and can buy half a sect's loyalty with one flick of her sleeve.",
       backstory:
         "Inherited a debt-ridden merchant house at nineteen and turned it into the Nine Provinces' premier spirit-auction empire in three ruthless seasons.",
       personalityTags: ["Opulent Heiress", "Sharp Negotiator", "Golden Glamour"],
@@ -782,7 +782,7 @@ function baseCompanionRoster(): Companion[] {
       personalityTags: ["Seductive Broker", "Whispering Jewel", "Silken Grace"],
       favoriteThings: ["Orchid perfume", "Drunk elders' secrets", "Warm lantern nights"],
       petPeeves: ["Clumsy hands", "Boring guests", "Dry wine"],
-      spicyQuirk: "Slips warm folded notes—and occasionally a scented silk garter—straight into your sleeve during crowded banquets.",
+      spicyQuirk: "Slips warm folded notes (and occasionally a scented silk garter) straight into your sleeve during crowded banquets.",
       likes: ["mingyue", "waner", "qingcheng"],
       dislikes: ["lengshuang"],
     },
@@ -911,11 +911,11 @@ function baseCompanionRoster(): Companion[] {
       level: 3,
       bio: "Serene formation scholar in misty green robes. Rare to smile, yet effortlessly disarmed by quiet late-night intellectual intimacy.",
       backstory:
-        "Granddaughter of the Bamboo Formation Patriarch who locked herself inside the Mist Pavilion after an unjust tribunal—until you caught her attention.",
+        "Granddaughter of the Bamboo Formation Patriarch who locked herself inside the Mist Pavilion after an unjust tribunal, until you caught her attention.",
       personalityTags: ["Aloof Mystic", "Formation Genius", "Hidden Passion"],
       favoriteThings: ["Jade flutes", "Rain on bamboo", "Unraveled arrays"],
       petPeeves: ["Loud crowds", "Brute force", "Careless footwork"],
-      spicyQuirk: "Behind her calm icy poise, one whispered compliment near her ear makes her miss a note—and reach for your sleeve.",
+      spicyQuirk: "Behind her calm icy poise, one whispered compliment near her ear makes her miss a note, and reach for your sleeve.",
       likes: ["shenlian", "qingxue", "qingmo"],
       dislikes: ["chilian"],
     },
@@ -941,7 +941,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: -20,
       romanceStage: "Acquaintance",
       level: 3,
-      bio: "Calm pill scholar who treats potion-craft as sacred art—and becomes your fiercest medical anchor on hard raids.",
+      bio: "Calm pill scholar who treats potion-craft as sacred art, and becomes your fiercest medical anchor on hard raids.",
       backstory:
         "Refused a royal court appointment after the Emperor demanded toxic longevity elixirs, choosing instead to guard the Bamboo Sanctuary's clean springs.",
       personalityTags: ["Gentleman Alchemist", "Field Medic", "Principled"],
@@ -1010,7 +1010,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: -10,
       romanceStage: "Stranger",
       level: 3,
-      bio: "Blunt, fiery duel-addict whose lightning sabre crackles across the Martial Arena—demanding an equal sovereign strong enough to pin her blade and steal her breath.",
+      bio: "Blunt, fiery duel-addict whose lightning sabre crackles across the Martial Arena, demanding an equal sovereign strong enough to pin her blade and steal her breath.",
       backstory:
         "Struck by astral thunder as a child and forged into Frostveil's loudest vanguard. Straightforward, athletic, and secretly thrilled whenever you step into the ring to tame her storm.",
       personalityTags: ["Fiery Vanguard", "Lightning Sabre", "Passionate Rival"],
@@ -1048,7 +1048,7 @@ function baseCompanionRoster(): Companion[] {
       personalityTags: ["Arctic Ranger", "Sharp-Eyed", "Brazier Cuddler"],
       favoriteThings: ["Warm fur cloaks", "Mulled wine", "Starlight hunting"],
       petPeeves: ["Squeaky boots", "Spoiled aristocrats", "Freezing rations"],
-      spicyQuirk: "Shrugs off her heavy white wolf-fur cloak indoors to reveal sleek fitted winter-silks—and always sits right against your warmth.",
+      spicyQuirk: "Shrugs off her heavy white wolf-fur cloak indoors to reveal sleek fitted winter-silks, and always sits right against your warmth.",
       likes: ["huaqian", "ruoxi", "lengshuang"],
       dislikes: ["zhaolinyu"],
     },
@@ -1145,11 +1145,11 @@ function baseCompanionRoster(): Companion[] {
       level: 4,
       bio: "Scarred, breathtaking sword-maniac who laughs in the teeth of tribulations and kneels only to someone whose blade outmatches hers.",
       backstory:
-        "Sole survivor of the cursed Dugu Bloodline Trial. Wild, raven-haired, and draped in torn crimson-black battle silks—she treats danger like intoxicating wine.",
+        "Sole survivor of the cursed Dugu Bloodline Trial. Wild, raven-haired, and draped in torn crimson-black battle silks; she treats danger like intoxicating wine.",
       personalityTags: ["Wild Sword-Demoness", "Thrill Seeker", "Fierce"],
       favoriteThings: ["Lethal duels", "Strong liquor", "Dominant partners"],
       petPeeves: ["Cautious cowards", "Sermons", "Polite small talk"],
-      spicyQuirk: "Bites her lower lip grinning whenever battle bloodlust rises—and demands an equally rough kiss afterward.",
+      spicyQuirk: "Bites her lower lip grinning whenever battle bloodlust rises, and demands an equally rough kiss afterward.",
       likes: ["yanluo", "ruoxi", "chilian"],
       dislikes: ["shenlian", "linyue", "yaoling"],
     },
@@ -1278,7 +1278,7 @@ function baseCompanionRoster(): Companion[] {
       level: 5,
       bio: "Bewitching fox-lineage demoness who adores velvet decadence, midnight whispers, and watching proud saints fall under your spell.",
       backstory:
-        "Last noble scion of the Nine-Tails Illusion Clan. She survived abyssal politics by turning desire itself into a weapon—until meeting a villain even more intoxicating than she.",
+        "Last noble scion of the Nine-Tails Illusion Clan. She survived abyssal politics by turning desire itself into a weapon, until meeting a villain even more intoxicating than she.",
       personalityTags: ["Fox Temptress", "Pure Allure", "Jealous Kitten"],
       favoriteThings: ["Velvet pillows", "Fox-fire lanterns", "Corruption games"],
       petPeeves: ["Prudish saints", "Being ignored", "Cold nights alone"],
@@ -1411,7 +1411,7 @@ function baseCompanionRoster(): Companion[] {
       level: 6,
       bio: "Transcendent Upper Realm prodigy in floating white ribbons. Turning such a pure celestial maiden into your devoted lover is peak Fated Villain bliss.",
       backstory:
-        "Proclaimed the cleanest sword-jade of the Upper Heavens—until she witnessed the corrupt tribunal bow to your cunning and realised righteousness belonged to whoever shaped destiny.",
+        "Proclaimed the cleanest sword-jade of the Upper Heavens, until she witnessed the corrupt tribunal bow to your cunning and realised righteousness belonged to whoever shaped destiny.",
       personalityTags: ["Celestial Fairy", "Pure Temptation", "Starlight Sword"],
       favoriteThings: ["Cloud-top dawn", "Celestial cranes", "Honest strength"],
       petPeeves: ["Upper-court rot", "Empty decrees", "Cruel deceit"],
@@ -1441,7 +1441,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 5,
       romanceStage: "Stranger",
       level: 6,
-      bio: "Aristocratic court archivist who records dynastic rise and fall—until you rewrite her ledger with your own name.",
+      bio: "Aristocratic court archivist who records dynastic rise and fall, until you rewrite her ledger with your own name.",
       backstory:
         "Keeper of the Upper Citadel's imperial annals whose calligraphy holds binding Dao authority. Cool, aristocratic, and secretly intoxicated by watching history bend to your will.",
       personalityTags: ["Aristocratic Scholar", "Calligraphy Sovereign", "Refined"],
@@ -1504,7 +1504,7 @@ function baseCompanionRoster(): Companion[] {
       corruption: 15,
       romanceStage: "Acquaintance",
       level: 6,
-      bio: "Serene astrolabe sage who reads destiny threads and chose to hitch his star to the greatest anomaly of the era—you.",
+      bio: "Serene astrolabe sage who reads destiny threads and chose to hitch his star to the greatest anomaly of the era: you.",
       backstory:
         "Blindfolded half his youth watching stars shift above the Citadel until he saw your shadow devour three Chosen Ones' fate halos in one night.",
       personalityTags: ["Fate Oracle", "Calm Sage", "Loyal Strategist"],
@@ -1539,7 +1539,7 @@ function baseCompanionRoster(): Companion[] {
       level: 9,
       bio: "Pinnacle Empress of the Upper Realm Citadel. Whether she rules beside you in velvet alliance or bends beneath your sovereign authority, her cloud palace yields supreme treasures on your visits.",
       backstory:
-        "Crowned Empress of the Upper Heavens whose golden robes command a thousand lower sects. Only one man has ever dared cross her cloud threshold uninvited—and walk out with her heart.",
+        "Crowned Empress of the Upper Heavens whose golden robes command a thousand lower sects. Only one man has ever dared cross her cloud threshold uninvited, and walk out with her heart.",
       personalityTags: ["Heavenly Empress", "Domain Sovereign", "Supreme Majesty"],
       favoriteThings: ["Golden crowns", "Celestial nectar", "Equal Emperors"],
       petPeeves: ["Tribunal arrogance", "Weaklings", "Disrespect"],
@@ -1577,7 +1577,7 @@ function baseCompanionRoster(): Companion[] {
       level: 10,
       bio: "Radiant Starfall Saintess reading celestial constellations atop silver spires. Complete her Starfall Destiny Seal questline to coax this supreme maiden into your personal vanguard.",
       backstory:
-        "Born under a falling star cluster with cosmic silver-gold eyes that foresee dynastic collapse. She foresaw your dark rise in the heavens—and chose to meet her fated storm in person.",
+        "Born under a falling star cluster with cosmic silver-gold eyes that foresee dynastic collapse. She foresaw your dark rise in the heavens, and chose to meet her fated storm in person.",
       personalityTags: ["Celestial Saintess", "Questline Recruitable", "Star Oracle"],
       favoriteThings: ["Meteor showers", "Pristine Jade Lotuses", "Fated encounters"],
       petPeeves: ["Astrolabe sabotage", "Petty greed", "Cowardly fate"],
@@ -1613,9 +1613,9 @@ function baseCompanionRoster(): Companion[] {
       corruption: 80,
       romanceStage: "Acquaintance",
       level: 12,
-      bio: "Apex Matriarch of the Crimson Eclipse Abyss—the pinnacle demon sovereign of the Nine Provinces. Ruling her scarlet domain at your word, she rewards your visits with supreme demonic elixirs and breathless devotion.",
+      bio: "Apex Matriarch of the Crimson Eclipse Abyss, the pinnacle demon sovereign of the Nine Provinces. Ruling her scarlet domain at your word, she rewards your visits with supreme demonic elixirs and breathless devotion.",
       backstory:
-        "Outlived three Immortal Monarchs by turning the Abyssal Eclipse itself into her throne room. Draped in sheer scarlet-gold eclipse silk, she bows to no heaven—save the one Sovereign bold enough to conquer her.",
+        "Outlived three Immortal Monarchs by turning the Abyssal Eclipse itself into her throne room. Draped in sheer scarlet-gold eclipse silk, she bows to no heaven, save the one Sovereign bold enough to conquer her.",
       personalityTags: ["Apex Demon Matriarch", "Domain Sovereign", "Crimson Eclipse"],
       favoriteThings: ["Blood-moon eclipses", "Fearless Emperors", "Forbidden elixirs"],
       petPeeves: ["Orthodox hypocrisy", "Timid courtiers", "Broken oaths"],
@@ -1695,7 +1695,7 @@ const AMBUSH_YES = [
   `“Two cups, then, and one sleepless Sovereign. I like those odds.”`,
 ];
 const FOOTSTEP = [
-  `“Wait— isn't that his footstep outside the screen right now?!”`,
+  `“Wait, isn't that his footstep outside the screen right now?!”`,
   `“Impress you both? ...Then hold the lamp still. I'm about to try very hard.”`,
   `“A hairpin. He gave me a whole afternoon. We'll see which of us he remembers at dinner.”`,
   `“Keep the pin, Sister. I intend to earn something he can't take back out of my hair.”`,
@@ -1727,7 +1727,7 @@ const CHARM_ANSWER = [
   `“I keep his favourite seat warm in the library. It's not magic. It's timing.”`,
 ];
 const CHARM_VOW = [
-  `“Just watch me—next time he visits the pavilion, I'll make sure his heart beats just as fast for me!”`,
+  `“Just watch me: next time he visits the pavilion, I'll make sure his heart beats just as fast for me!”`,
   `“Then I'll find my own way. I'm not copying your tea. I'll invent something worse and he'll love it more.”`,
   `“Thank you for the hint. I'm going to ignore it completely and be myself, loudly.”`,
   `“Lingering eyes, hm? Next time, I'll be standing where he looks first.”`,
@@ -1751,7 +1751,7 @@ const TERRACE_TEASE = [
   `“Because he heard. Look, he's gone red. I didn't know he could do that.”`,
 ];
 const SPAR_WATCH = [
-  `“Watch closely then—he's watching us from the high terrace right now!”`,
+  `“Watch closely then; he's watching us from the high terrace right now!”`,
   `“Then keep up! He told me the third step is where everyone gets lazy. Prove him wrong.”`,
   `“Like this: weight low, eyes on the shoulder, not the blade. He made me do it a hundred times.”`,
   `“Fine, but if you knock me down, you explain it to him. He hates bruises he didn't teach.”`,
@@ -1759,7 +1759,7 @@ const SPAR_WATCH = [
   `“Watch my feet, not my hands. He says the hands lie and the feet confess.”`,
 ];
 const TEA_ARRIVES = [
-  `“Indeed—and here he comes now. Pour a third cup quickly!”`,
+  `“Indeed, and here he comes now. Pour a third cup quickly!”`,
   `“Brighter, and warmer. I sleep through the night now. I didn't, before.”`,
   `“Even the old stones hum when he walks past. I've started humming back. Don't laugh.”`,
   `“I noticed the east array woke this morning. Shall we pour a cup for whoever woke it?”`,
@@ -1768,21 +1768,21 @@ const TEA_ARRIVES = [
 ];
 /** Templated lines of the generic pulse events: several per line, picked per pair. */
 const HAIRPIN_ENVY = [
-  (n: string) => `“The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand—until I saw how tirelessly you help him restore Cloudpeak.”`,
+  (n: string) => `“The Golden Lotus Hairpin suits you, Sister ${n}. I used to envy your place at his right hand, until I saw how tirelessly you help him restore Cloudpeak.”`,
   (n: string) => `“Your hairpin is crooked, Sister ${n}. Let me fix it. I'd hate the Sovereign to think his favourite can't dress herself.”`,
   (n: string) => `“I came to quarrel with you over that hairpin, Sister ${n}, and you poured me tea first. That's cheating.”`,
   (n: string) => `“Sister ${n}, I watched you sit up with the sect ledgers all night so he could sleep. I've stopped envying you. Mostly.”`,
   (n: string) => `“The hairpin suits you, ${n}. I'd say so to his face, if he ever stopped looking at you long enough to hear me.”`,
 ];
 const HEART_VAST = [
-  (n: string) => `“You know his heart is vast enough for both of us, ${n}. Come—help me steep his tea. When he finishes meditating, neither of us is letting him sleep early.”`,
+  (n: string) => `“You know his heart is vast enough for both of us, ${n}. Come, help me steep his tea. When he finishes meditating, neither of us is letting him sleep early.”`,
   (n: string) => `“There's room at his table for both of us, ${n}. Sit. If we're going to compete, we'll do it over decent tea.”`,
   (n: string) => `“Envy me if you like, ${n}. Then help me. He hasn't slept properly since the east hall went up.”`,
   (n: string) => `“He never once asked me to be the only one, ${n}. Come. Two pots are better than one.”`,
   (n: string) => `“Keep your envy, ${n}, and bring your best tea. We'll see which of us he thanks first.”`,
 ];
 const SILK_TEASE = [
-  (n: string) => `“Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}—if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit.”`,
+  (n: string) => `“Another Bolt of Cloud-Silk for the Crowned Favourite? Careful, Sister ${n}: if I brew my best tea for him tonight, he might forget whose pavilion he meant to visit.”`,
   (n: string) => `“More silk, Sister ${n}? Careful. A favourite who wins everything gets very dull to watch.”`,
   (n: string) => `“Enjoy the Cloud-Silk, ${n}. I've taken the evening he was going to spend admiring it.”`,
   (n: string) => `“Cloud-Silk again, ${n}. I'll have to think of something he can't buy. Like my company.”`,
@@ -1803,7 +1803,7 @@ const WARM_HANDS = [
   (n: string) => `“He remembered the name of my old teacher, ${n}. I said it once, months ago. I can't stop thinking about it.”`,
 ];
 const ORNAMENT_ASK = [
-  (n: string) => `“Tell me honestly, ${n}... A man with such terrifying cultivation and ambition—does he truly treasure the women in his inner court, or are we merely ornaments to his throne?”`,
+  (n: string) => `“Tell me honestly, ${n}... A man with such terrifying cultivation and ambition: does he truly treasure the women in his inner court, or are we merely ornaments to his throne?”`,
   (n: string) => `“Be honest, ${n}. When a man that powerful smiles at you, how do you know it isn't strategy?”`,
   (n: string) => `“${n}, you trust him. I can see it. What did it take? I'd like to know the price before I pay it.”`,
   (n: string) => `“Tell me, ${n}, have you ever seen him angry? Truly angry? I'd like to know what I'm sharing a mountain with.”`,
@@ -1817,14 +1817,14 @@ const CHARM_ASK = [
   (n: string) => `“Every time you walk into the hall, ${n}, he stops reading. Every time. Explain yourself.”`,
 ];
 const TERRACE_ASK = [
-  (n: string) => `“Be honest with me, ${n}—since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?”`,
+  (n: string) => `“Be honest with me, ${n}: since the Sovereign began restoring Cloudpeak's ancient halls, haven't you caught yourself watching him from the terrace too?”`,
   (n: string) => `“Confess it, ${n}: you walked the long way past the new hall this morning, didn't you? Because he was on the scaffold.”`,
   (n: string) => `“${n}, do you ever stand on the old gate at dusk and think about how this place was ash when he came?”`,
   (n: string) => `“Tell the truth, ${n}. When he carried that beam up the stair himself, did you stop breathing too?”`,
   (n: string) => `“Be honest, ${n}: you've started keeping a list of the halls he's raised. I've seen your notebook.”`,
 ];
 const ORCHID_PIN = [
-  (n: string) => `“Hold still, ${n}—let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts.”`,
+  (n: string) => `“Hold still, ${n}; let me pin this spirit-orchid in your hair the way he likes it. When he visits tonight, I want him breathless the instant the screen parts.”`,
   (n: string) => `“Sit still, ${n}, I'm nearly done with your hair. When he walks in tonight I want to watch him forget his own name.”`,
   (n: string) => `“Turn your head, ${n}. There. If he says one sensible word tonight, I've failed you.”`,
   (n: string) => `“Let me lend you my earrings, ${n}. He noticed them on me. He'll notice them twice on you.”`,
@@ -1838,7 +1838,7 @@ const CUSHIONS_TOO = [
   (n: string) => `“Fine, ${n}, but if he stammers, I'm claiming half the credit.”`,
 ];
 const STOVE_CLAIM = [
-  (n: string) => `“Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday—tonight's tea is mine to pour.”`,
+  (n: string) => `“Step aside from the stove, ${n}. You already monopolised the Sovereign's veranda yesterday; tonight's tea is mine to pour.”`,
   (n: string) => `“Out of my kitchen, ${n}. You had him all yesterday afternoon. Tonight's pot is mine.”`,
   (n: string) => `“Hand me the kettle, ${n}. You poured last time and he's still talking about it. My turn to be talked about.”`,
   (n: string) => `“That's my tea caddy, ${n}, and that's my evening. You'll have to fight me for both.”`,
@@ -2030,7 +2030,7 @@ function generateSectPulseEventOnce(
           setFlag: `joint_${js.id}`,
         },
         {
-          label: "Kiss them both goodnight — another time",
+          label: "Kiss them both goodnight (another time)",
           outcomeText: js.declineText,
           actorAff: 1,
           targetAff: 1,
@@ -2118,7 +2118,7 @@ function generateSectPulseEventOnce(
           : `Crowned Favourite's Privilege: ${rival.name} & ${favComp.name}`,
         bondContextTag: `Crowned Favourite (${favComp.name}: ${favComp.affection}♥ / ${favComp.trust} Trust) & ${rival.name} (${rival.affection}♥ / ${rival.trust} Trust)`,
         summary: bothHighTrust
-          ? `Passing the Crimson-Jade Pavilion lattice, you overhear ${rival.name} admiring the Golden Lotus Hairpin in ${favComp.name}'s hair—before the two of them start whispering about how to spoil you tonight.`
+          ? `Passing the Crimson-Jade Pavilion lattice, you overhear ${rival.name} admiring the Golden Lotus Hairpin in ${favComp.name}'s hair, before the two of them start whispering about how to spoil you tonight.`
           : `${rival.name} pauses beneath the Crimson-Jade Pavilion doorway as attendants carry fresh spirit-lotus silks to your Crowned Favourite, ${favComp.name}. Smiling sweetly yet sharply, ${rival.name} lingers until you step out.`,
         dialogueLines: bothHighTrust
           ? [
@@ -2166,7 +2166,7 @@ function generateSectPulseEventOnce(
         choices: [
           {
             label: `Draw the silk screen & invite both ${favComp.name} and ${rival.name} to serve your tea together`,
-            outcomeText: `Your effortless warmth melts every trace of tension—soon both consorts sit pressed against either side of your cushions.`,
+            outcomeText: `Your effortless warmth melts every trace of tension; soon both consorts sit pressed against either side of your cushions.`,
             actorAff: 7,
             targetAff: 6,
             actorTrust: 5,
@@ -2209,7 +2209,7 @@ function generateSectPulseEventOnce(
         kind: "harem",
         title: `Velvet Pavilion Pact: ${actor.name} & ${target.name}`,
         bondContextTag: `High Affection & Deep Trust (${actor.name}: ${actor.affection}♥/${actor.trust}✦ · ${target.name}: ${target.affection}♥/${target.trust}✦)`,
-        summary: `Because both ${actor.name} and ${target.name} deeply trust and adore you, their rivalry has blossomed into an intimate sisterhood—and you catch them plotting how to pamper you behind closed doors.`,
+        summary: `Because both ${actor.name} and ${target.name} deeply trust and adore you, their rivalry has blossomed into an intimate sisterhood, and you catch them plotting how to pamper you behind closed doors.`,
         dialogueLines: [
           {
             speakerId: actor.id,
@@ -2257,7 +2257,7 @@ function generateSectPulseEventOnce(
           },
           {
             label: "Tease them that whoever pours the sweetest cup claims the first kiss",
-            outcomeText: `Playful gasps echo across the veranda as both scramble to press their cups—and their lips—to yours first.`,
+            outcomeText: `Playful gasps echo across the veranda as both scramble to press their cups (and their lips) to yours first.`,
             actorAff: 9,
             targetAff: 9,
             actorAwe: 4,
@@ -2314,7 +2314,7 @@ function generateSectPulseEventOnce(
           },
           {
             label: `Wrap your outer robe around ${lowTrustComp.name}'s shoulders against the night chill`,
-            outcomeText: `${lowTrustComp.name} clutches your warm collar with flushing cheeks—her doubts vanishing in a single heartbeat.`,
+            outcomeText: `${lowTrustComp.name} clutches your warm collar with flushing cheeks, her doubts vanishing in a single heartbeat.`,
             actorAff: 10,
             targetAff: 5,
             actorTrust: 8,
@@ -2413,7 +2413,7 @@ function generateSectPulseEventOnce(
       kind: "harem",
       title: `Lantern-Veranda Whispers: ${actor.name} & ${target.name}`,
       bondContextTag: `Growing Harem Bond (${actor.name}: ${actor.affection}♥/${actor.trust}✦ · ${target.name}: ${target.affection}♥/${target.trust}✦)`,
-      summary: `Stepping toward the Lantern Hall at dusk, you overhear ${actor.name} and ${target.name} sitting side by side over twin porcelain cups—comparing notes on you when they think you're out of earshot.`,
+      summary: `Stepping toward the Lantern Hall at dusk, you overhear ${actor.name} and ${target.name} sitting side by side over twin porcelain cups, comparing notes on you when they think you're out of earshot.`,
       dialogueLines: [
         {
           speakerId: actor.id,
@@ -2499,7 +2499,7 @@ function generateSectPulseEventOnce(
       choices: [
         {
           label: "Bless their sisterhood & send lotus wine for three cups",
-          outcomeText: `Both beam brightly as you sit right between them—their bond only deepens their shared devotion to you.`,
+          outcomeText: `Both beam brightly as you sit right between them; their bond only deepens their shared devotion to you.`,
           actorAff: 7,
           targetAff: 7,
           actorTrust: 6,
@@ -2511,7 +2511,7 @@ function generateSectPulseEventOnce(
         },
         {
           label: "[Fated Villain] Whisper that neither gets a turn without kissing first",
-          outcomeText: `Red stains both pairs of cheeks as they exchange a breathless glance—and lean in together to indulge their Sovereign.`,
+          outcomeText: `Red stains both pairs of cheeks as they exchange a breathless glance, and lean in together to indulge their Sovereign.`,
           actorAff: 9,
           targetAff: 9,
           actorAwe: 5,
@@ -2523,7 +2523,7 @@ function generateSectPulseEventOnce(
         },
         {
           label: "Leave them rare honeyed pastries & watch their laughter",
-          outcomeText: `Gentle warmth ripples across the inner court—harmonising the whole pavilion tonight.`,
+          outcomeText: `Gentle warmth ripples across the inner court, harmonising the whole pavilion tonight.`,
           actorAff: 5,
           targetAff: 5,
           stones: 25,
@@ -2571,7 +2571,7 @@ function generateSectPulseEventOnce(
         },
         {
           label: "Command both to serve side by side in your inner chamber tonight",
-          outcomeText: `Their eyes lock with competitive fire—both vow to outdo the other in pleasing you tonight.`,
+          outcomeText: `Their eyes lock with competitive fire; both vow to outdo the other in pleasing you tonight.`,
           actorAff: 7,
           targetAff: 7,
           actorAwe: 6,
@@ -2820,11 +2820,22 @@ const REALM_GATE_MAP: Record<string, { gate: number; realmName: string }> = {
  * arrivals. `gateArrivals` (id → arrival time) lives in the save; see admitGateVisitors.
  */
 export const GATE_TUNING = {
-  /** The first few visitors come quickly (tutorial); then one about every `gapHours`. */
+  /** The first few visitors come quickly (tutorial)… */
   earlyCount: 3,
   earlyGapMinutes: 2,
-  gapHours: 6,
+  /** …then a handful over the first days (the early chapters ask for 4–8 recruits)… */
+  rampCount: 8,
+  rampGapHours: 8,
+  /** …then one a day, so each newcomer has a day to be met (all ~40 over about five weeks). */
+  gapHours: 24,
 };
+
+/** How long after the last arrival the next visitor may come, given how many have come so far. */
+export function gateGapMs(count: number): number {
+  if (count < GATE_TUNING.earlyCount) return GATE_TUNING.earlyGapMinutes * 60_000;
+  if (count < GATE_TUNING.rampCount) return GATE_TUNING.rampGapHours * 3600_000;
+  return GATE_TUNING.gapHours * 3600_000;
+}
 
 export function getCompanionArrivalInfo(
   c: Companion,
@@ -2835,9 +2846,12 @@ export function getCompanionArrivalInfo(
 ): { arrived: boolean; requirementHint: string } {
   const base = companionGateReady(c, buildings, realmIndex, realmStatus);
   if (!gateArrivals || !base.arrived) return base;
-  return gateArrivals[c.id] != null
-    ? base
-    : { arrived: false, requirementHint: "On the road to Cloudpeak — visitors arrive one at a time" };
+  if (gateArrivals[c.id] != null) return base;
+  const times = Object.values(gateArrivals);
+  const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
+  const hours = Math.ceil(due / 3600_000);
+  const when = due <= 60_000 ? "the next visitor is at the gate any moment" : hours <= 1 ? "the next visitor arrives within the hour" : `the next visitor arrives in about ${hours} hours`;
+  return { arrived: false, requirementHint: `On the road to Cloudpeak: guests come one at a time, and ${when}` };
 }
 
 /** Is this companion's arrival condition met (building / realm / gate level / story chapter)? */
@@ -2929,7 +2943,7 @@ export function getCompanionRecruitSteps(
       dialogueLine:
         c.gender === "male"
           ? `Stepping forward with a firm salute: “Your blade reputation precedes you, ${c.name}. Tell me what oath you seek inside my sect.”`
-          : `Welcoming ${c.name} into the courtyard: “You travelled far from your province. Speak plainly—what draws you to my Mountain Gate?”`,
+          : `Welcoming ${c.name} into the courtyard: “You travelled far from your province. Speak plainly: what draws you to my Mountain Gate?”`,
       replyLine:
         c.gender === "male"
           ? `*${c.name} returns a sharp martial fist-salute.* “I'm tired of serving spineless elders. Show me a Sovereign with real ambition, and my ${c.signatureSkill} is yours.”`
@@ -2939,7 +2953,7 @@ export function getCompanionRecruitSteps(
     {
       title: realmFree ? "2. Realm Covenant Oath (Free)" : "2. Present Sect Induction Stipend",
       desc: realmFree
-        ? `${c.homeRealmId.replace(/_/g, " ")} stands beneath your banner—welcome ${c.name} into your sect roster without cost.`
+        ? `${c.homeRealmId.replace(/_/g, " ")} stands beneath your banner. Welcome ${c.name} into your sect roster without cost.`
         : `Grant ${cost} Spirit Stones for courtyard quarters and supplies so ${c.name} joins your sect.`,
       reqStones: cost,
       dialogueLine:
@@ -2948,7 +2962,7 @@ export function getCompanionRecruitSteps(
           : `“Accept this jade sect token and courtyard keys. Stand beside me, and the Nine Provinces will remember our name.”`,
       replyLine:
         c.gender === "male"
-          ? `*${c.name} claps your shoulder firmly.* “Say no more—wherever your banner points, I'll clear the vanguard!”`
+          ? `*${c.name} claps your shoulder firmly.* “Say no more. Wherever your banner points, I'll clear the vanguard!”`
           : `*${c.name} tucks the jade token gently into her sleeve.* “A wise invitation. You won't regret keeping me close~”`,
       innerThought: `${c.name} has formally joined Cloudpeak Sect and can now join raids or training expeditions.`,
     },
@@ -2969,14 +2983,20 @@ export function admitGateVisitors<T extends {
   const times = Object.values(arrivals);
   const count = times.length;
   const last = times.length ? Math.max(...times) : 0;
-  const gapMs = count < GATE_TUNING.earlyCount ? GATE_TUNING.earlyGapMinutes * 60_000 : GATE_TUNING.gapHours * 3600_000;
-  if (count > 0 && now - last < gapMs) return state;
+  if (count > 0 && now - last < gateGapMs(count)) return state;
   const chapter = state.storyChapterIndex + 1;
-  const order = (c: Companion) => getCompanionPack(c.id)?.chapter ?? 99;
-  const next = state.companions
+  // Turns alternate: someone the current chapter is introducing, then the longest-waiting guest from an
+  // earlier chapter (the opening chapters pass in an evening, so their people would otherwise wait weeks).
+  const chOf = (id: string) => getCompanionPack(id)?.chapter ?? 99;
+  const lastId = count ? Object.keys(arrivals).reduce((a, b) => (arrivals[a] >= arrivals[b] ? a : b)) : undefined;
+  const lastCh = lastId ? chOf(lastId) : 0;
+  const ready = state.companions
     .map((c, i) => ({ c, i }))
     .filter(({ c }) => arrivals[c.id] == null && companionGateReady(c, state.buildings, state.realmIndex, state.realmStatus, chapter).arrived)
-    .sort((a, b) => order(a.c) - order(b.c) || a.i - b.i)[0];
+    .sort((a, b) => chOf(a.c.id) - chOf(b.c.id) || a.i - b.i);
+  const current = ready.filter(({ c }) => chOf(c.id) === chapter);
+  const backlog = ready.filter(({ c }) => chOf(c.id) < chapter);
+  const next = (lastCh >= chapter ? backlog[0] ?? current[0] : current[0] ?? backlog[0]) ?? ready[0];
   if (!next) return state;
   return { ...state, gateArrivals: { ...arrivals, [next.c.id]: now } };
 }

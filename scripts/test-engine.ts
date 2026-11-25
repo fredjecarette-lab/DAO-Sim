@@ -13,7 +13,7 @@ import { companionChat, companionGathering, encounterGenerate, type AiClient } f
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
-import { COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
+import { REALMS, COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
 import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
@@ -1112,6 +1112,16 @@ test("every lingerie portrait in the rotation exists, three extras per woman", (
     assert.equal(list!.length, 3, `${id} has three extra portraits`);
     for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
   }
+});
+
+test("shorter story realms: an old save past the new total loads full, ready to break through", () => {
+  for (let r = 1; r < REALMS.length; r++) assert.ok(REALMS[r].maxQi > REALMS[r - 1].maxQi, `${REALMS[r].name} still needs more Qi than the realm before`);
+  const a = fresh();
+  a.realmIndex = 12; // True Immortal, holding more Qi than the realm now needs (old total 5.9T)
+  a.qi = 5_900_000_000_000;
+  const b = normalizeState(JSON.parse(JSON.stringify(a)));
+  assert.equal(b.qi, REALMS[12].maxQi);
+  assertFinite(b);
 });
 
 // ----------------------------------------------------------------------------- report

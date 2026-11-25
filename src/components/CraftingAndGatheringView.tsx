@@ -396,7 +396,7 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
               return (
                 <li key={recipe.id} className="py-3 last:pb-0">
                   <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
-                    <ItemIcon kind="gear" itemKey={recipe.slot} size={50} rarity={tierRarity(recipe.tier)} />
+                    <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={50} rarity={tierRarity(recipe.tier)} />
                     <div className="min-w-0 flex-1">
                       <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
                       <div className="text-[11.5px] font-semibold text-gold">

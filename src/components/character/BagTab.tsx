@@ -499,6 +499,7 @@ export const BagTab: React.FC<BagTabProps> = ({
                   <ItemIcon
                     kind={iconKind(it)}
                     itemKey={iconKey(it)}
+                    artKey={it.kind === "gear" ? it.gear.recipeId : undefined}
                     rarity={it.kind === "gear" ? it.gear.rarity : undefined}
                     count={it.count}
                     marker={
@@ -540,6 +541,7 @@ export const BagTab: React.FC<BagTabProps> = ({
             <ItemIcon
               kind={iconKind(sheetItem)}
               itemKey={iconKey(sheetItem)}
+              artKey={sheetItem.kind === "gear" ? sheetItem.gear.recipeId : undefined}
               size={48}
               rarity={sheetItem.kind === "gear" ? sheetItem.gear.rarity : undefined}
             />

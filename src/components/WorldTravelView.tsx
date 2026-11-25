@@ -360,7 +360,7 @@ export const WorldTravelView: React.FC<WorldTravelViewProps> = ({
                 {cityRecipe && (
                   <li className="py-3 first:pt-0 last:pb-0">
                     <div className="flex gap-3">
-                      <ItemIcon kind="gear" itemKey={cityRecipe.slot} size={48} />
+                      <ItemIcon kind="gear" itemKey={cityRecipe.slot} artKey={cityRecipe.id} size={48} />
                       <div className="min-w-0 flex-1">
                         <div className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#8a6418]">Forge blueprint</div>
                         <div className="font-heading text-[14.5px] font-extrabold leading-snug text-ink">{cityRecipe.name}</div>

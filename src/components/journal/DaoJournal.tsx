@@ -1,17 +1,15 @@
 import React, { useEffect, useRef } from "react";
-import { CollectionTab } from "./CollectionTab";
-import { TOTAL_COMPENDIUM_TARGETS, compendiumCount, getCompendiumMilestones } from "../../data/craftingData";
 import { REALM_UNLOCK_ROADMAP } from "../../data/storyQuests";
 import type { GameState, JumpTarget, StoryDispatchEvent } from "../../types/game";
 import { ChroniclePanel } from "../ChroniclePanel";
-import { LoreArchiveView } from "../LoreArchiveView";
-import { Button, EmptyState, FadeSwitch, FullScreenPage, Panel, ProgressBar, RibbonTabs, ScrollHeader, Seal, Stagger } from "../ui";
+import { FadeSwitch, FullScreenPage, Panel, RibbonTabs, ScrollHeader, Seal, Stagger } from "../ui";
 import { getJournalCounts } from "../shell/nextStep";
 import { DaoPathTab } from "./DaoPathTab";
 import { MandatesTab } from "./MandatesTab";
 
-export type JournalTab = "path" | "mandates" | "bestiary" | "collection" | "lore" | "unlocks" | "chronicle";
-export const JOURNAL_TABS: JournalTab[] = ["path", "mandates", "bestiary", "collection", "lore", "unlocks", "chronicle"];
+// The Bestiary, the Collection and the Lore live in the Archive Pavilion in the Sect (one home each).
+export type JournalTab = "path" | "mandates" | "unlocks" | "chronicle";
+export const JOURNAL_TABS: JournalTab[] = ["path", "mandates", "unlocks", "chronicle"];
 
 interface DaoJournalProps {
   open: boolean;
@@ -34,7 +32,7 @@ interface DaoJournalProps {
   onJump: (tab: JumpTarget, sub?: string) => void;
 }
 
-/** The Dao Journal: story, mandates, bestiary, lore, unlocks and the chronicle in one place. */
+/** The Dao Journal: story, mandates, unlocks and the chronicle (the Bestiary, Collection and Lore are in the Archive Pavilion). */
 export const DaoJournal: React.FC<DaoJournalProps> = ({
   open,
   tab,
@@ -63,41 +61,13 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
   }, [tab]);
 
   const counts = getJournalCounts(game);
-  const archiveBuilt = (game.buildings.scripture_tower ?? 0) >= 1;
-  const milestone = getCompendiumMilestones(compendiumCount(game.discoveredIds));
-
-  const archiveLocked = (
-    <Panel>
-      <EmptyState
-        glyph="閣"
-        title="The Archive Pavilion is in ruins"
-        body="Restore the Archive Pavilion in your Sect to unseal the Bestiary, lore records and art gallery."
-        action={
-          <Button variant="gold" size="sm" onClick={() => onJump("sect", "compendium")}>
-            Go to the Sect ›
-          </Button>
-        }
-      />
-    </Panel>
-  );
-
-  const compendiumHeader = (
-    <Panel className="mb-4">
-      <ScrollHeader
-        title="Compendium"
-        meta={`${compendiumCount(game.discoveredIds)}/${TOTAL_COMPENDIUM_TARGETS}`}
-        right={<span className="text-[11.5px] font-semibold text-jade">+{Math.round((milestone.powerMult - 1) * 100)}% Power &amp; Qi</span>}
-      />
-      <ProgressBar tone="gold" value={milestone.pct / 100} label="Compendium mastery" />
-    </Panel>
-  );
 
   return (
     <FullScreenPage
       open={open}
       onClose={onClose}
       title="Dao Journal"
-      subtitle="Story · Mandates · Bestiary · Lore"
+      subtitle="Story · Mandates · Unlocks · Chronicle"
       tutorialHost
       bodyRef={bodyRef}
       toolbar={
@@ -109,9 +79,6 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           tabs={[
             { id: "path", label: "Dao Path", badge: counts.story + counts.dispatches },
             { id: "mandates", label: "Mandates", badge: counts.mandates },
-            { id: "bestiary", label: "Bestiary" },
-            { id: "collection", label: "Collection" },
-            { id: "lore", label: "Lore" },
             { id: "unlocks", label: "Unlocks" },
             { id: "chronicle", label: "Chronicle" },
           ]}
@@ -134,40 +101,9 @@ export const DaoJournal: React.FC<DaoJournalProps> = ({
           onOpenSamsara={onOpenSamsara}
         />
       )}
-      {tab === "collection" && <CollectionTab game={game} />}
       {tab === "mandates" && (
         <MandatesTab game={game} onClaimQuest={onClaimQuest} onRefreshQuests={onRefreshQuests} />
       )}
-      {tab === "bestiary" &&
-        (archiveBuilt ? (
-          <>
-            {compendiumHeader}
-            <LoreArchiveView
-              game={game}
-              categories={["bestiary"]}
-              initialCategory="bestiary"
-              hideHeader
-              onOpenCompanionChat={onOpenCompanionChat}
-            />
-          </>
-        ) : (
-          archiveLocked
-        ))}
-      {tab === "lore" &&
-        (archiveBuilt ? (
-          <>
-            {compendiumHeader}
-            <LoreArchiveView
-              game={game}
-              categories={["companions", "world", "alchemy_relics", "chronicles", "art_gallery"]}
-              hideHeader
-              onOpenSamsara={onOpenSamsara}
-              onOpenCompanionChat={onOpenCompanionChat}
-            />
-          </>
-        ) : (
-          archiveLocked
-        ))}
       {tab === "unlocks" && (
         <Panel>
           <ScrollHeader title="Realm Unlocks" />

@@ -419,7 +419,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Spirit Vein**: stones/s and +15% Qi per level; unlocks the Sect Spirit Vein spot and Qi arrays.",
           "**Herb Terrace**: faster crops, more double harvests, better soil.",
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
-          "**Archive Pavilion**: stronger meditation, studies, new techniques, the Codex and Gallery.",
+          "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
           "**Inner Pavilion**: the companion Qi aura and Pavilion Gatherings.",
           "**Shadow Hall**: bigger raid spoils and rumours.",

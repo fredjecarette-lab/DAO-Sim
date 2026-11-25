@@ -1,4 +1,4 @@
-// Dao Journal › Collection: every Phase 7 item you have discovered (materials, dishes, tools, pets).
+// Archive Pavilion › Collection: every Phase 7 item you have discovered (materials, dishes, tools, pets).
 import React from "react";
 import type { GameState, ResourceKey } from "../../types/game";
 import { RESOURCES } from "../../data/craftingData";

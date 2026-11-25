@@ -64,6 +64,8 @@ const strokesPer = (actionMs: number, skill: GatheringSkillId) =>
 
 /** Where you stand: up to the rock, the trunk or the herbs; back on the bank, or in cover away from the snare. */
 const HERO_LEFT: Record<GatheringSkillId, string> = { mining: "21%", logging: "34%", foraging: "29%", fishing: "6%", hunting: "8%" };
+/** Where the painted rod's tip sits in each fishing pose (fractions of the picture), so the line hangs from it. */
+const ROD_TIP = { cast: { x: 0.966, y: 0.144 }, reel: { x: 0.858, y: 0.23 } };
 /** The spot's box (the drawings keep their own aspect inside it). */
 const SPOT_BOX: Record<GatheringSkillId, React.CSSProperties> = {
   mining: { right: "8%", bottom: 6, width: 138, height: 98 },
@@ -95,6 +97,7 @@ interface Rig {
   fx: HTMLDivElement | null;
   float: HTMLDivElement | null;
   rod: SVGGElement | null;
+  line: SVGPathElement | null;
   poseA: HTMLImageElement | null;
   poseB: HTMLImageElement | null;
 }
@@ -110,7 +113,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
-  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, poseA: null, poseB: null }).current;
+  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, line: null, poseA: null, poseB: null }).current;
   const rock = useRef<RockRefs>({ cracks: [], glints: null });
   const tree = useRef<TreeRefs>({ crown: null, notch: null });
   const plant = useRef<PlantRefs>({ buds: [], sway: null });
@@ -137,6 +140,33 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const [poseIdA, poseIdB] = POSES[skill];
   const poseA = artFor("figures/gather", poseIdA);
   const poseB = artFor("figures/gather", poseIdB);
+  const paintedRod = skill === "fishing" && !!poseA;
+
+  // Fishing with the painted poses: the line runs from the rod tip in whichever pose shows to the float,
+  // following the figure as it breathes, swaps pose and the float bobs.
+  useEffect(() => {
+    if (!paintedRod) return;
+    let raf = 0;
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      const world = rig.world;
+      const a = rig.poseA;
+      if (!world || !a || !rig.line || !rig.float) return;
+      const k = rig.poseB ? Number(getComputedStyle(rig.poseB).opacity) || 0 : 0;
+      const img = boxIn(a, world);
+      const tx = img.x + img.w * (ROD_TIP.cast.x + (ROD_TIP.reel.x - ROD_TIP.cast.x) * k);
+      const ty = img.y + img.h * (ROD_TIP.cast.y + (ROD_TIP.reel.y - ROD_TIP.cast.y) * k);
+      const f = boxIn(rig.float, world);
+      const fx = f.x + f.w / 2;
+      const fy = f.y + f.h * 0.3;
+      // Slack while waiting (it hangs from the tip and lies flat into the float), straight while reeling in.
+      const cx = tx + (fx - tx) * (0.3 + 0.2 * k);
+      const cy = fy + (ty - fy) * 0.5 * k;
+      rig.line.setAttribute("d", `M${tx.toFixed(1)} ${ty.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)}, ${fx.toFixed(1)} ${fy.toFixed(1)}`);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [paintedRod, rig]);
 
   /** One blow (k of n in this action). */
   const stroke = (k: number, n: number) => {
@@ -392,8 +422,14 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
           {skill !== "fishing" && <div ref={(el) => void (rig.flash = el)} className="gs-flash absolute" style={skill === "logging" ? { left: "20%", top: "62%", width: "46%", height: "30%" } : { inset: 0 }} />}
         </div>
 
-        {/* The rod and line (fishing) */}
-        {skill === "fishing" && (
+        {/* The line from the painted rod (fishing) */}
+        {paintedRod && (
+          <svg className="pointer-events-none absolute inset-0 z-[3] h-full w-full" aria-hidden="true">
+            <path ref={(el) => void (rig.line = el)} fill="none" stroke="#f2ead6" strokeWidth="0.8" opacity=".85" />
+          </svg>
+        )}
+        {/* The drawn rod and line (fishing, until the painted poses hold their own) */}
+        {skill === "fishing" && !paintedRod && (
           <svg className="pointer-events-none absolute inset-0 z-[2] h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <g ref={(el) => void (rig.rod = el)} style={{ transformOrigin: "27% 68%", transformBox: "view-box" }}>
               <path d="M27 68 Q 50 22, 72 12" fill="none" stroke="#241a14" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" />

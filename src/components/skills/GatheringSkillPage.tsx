@@ -138,11 +138,11 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
                   <ItemIcon kind="resource" itemKey={node.primaryDrop.key} size={46} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
+                      <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{nodeItemName(node)}</span>
                       {isActive && <span className="shrink-0 text-[11px] font-bold text-vermilion">Active</span>}
                     </div>
                     <MetaLine parts={[`Lv.${node.reqLevel}`, fmtSec(node.durationMs / sp.mult), `+${node.xp} XP`]} />
-                    <p className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">
+                    <p className="text-[11.5px] leading-snug text-ink-3">
                       <span className="font-semibold text-ink-2">{node.name}</span> · {node.desc}
                     </p>
                   </div>
@@ -265,7 +265,7 @@ export const GatheringSkillPage: React.FC<Props> = ({ game, skill, tab, actions,
               <Seal glyph={open ? String(zi + 1) : "鎖"} tone={here ? "vermilion" : open ? "ink" : "muted"} size={30} />
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-[15.5px] leading-snug text-ink">{zone.name}</span>
-                <span className="block truncate text-[11.5px] leading-snug text-ink-3">
+                <span className="block text-[11.5px] leading-snug text-ink-3">
                   {open ? list.map((n) => nodeItemName(n)).join(" · ") : `${def.name} Lv.${minLv} · ${REALMS[zone.realmIndex]?.name ?? ""}`}
                 </span>
               </span>

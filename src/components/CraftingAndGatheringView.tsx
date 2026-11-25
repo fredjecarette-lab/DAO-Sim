@@ -398,13 +398,13 @@ export const ForgePanel: React.FC<ForgePanelProps> = ({
                   <div className={cx("flex items-start gap-3", !available && "opacity-70")}>
                     <ItemIcon kind="gear" itemKey={recipe.slot} size={50} rarity={tierRarity(recipe.tier)} />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
+                      <div className="text-[14px] font-bold leading-tight text-ink">{recipe.name}</div>
                       <div className="text-[11.5px] font-semibold text-gold">
                         T{recipe.tier} {SLOT_LABEL[recipe.slot]}
                         {recipe.style ? ` · ${recipe.style === "flyingsword" ? "Flying Sword" : recipe.style === "spellcraft" ? "Spellcraft" : "Blade"}` : ""} · +
                         {recipe.baseStats.power} Power · +{recipe.xp} XP
                       </div>
-                      <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
+                      <p className="text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
                       {reason && <ReasonLine>{reason}</ReasonLine>}
                     </div>
                   </div>
@@ -605,13 +605,13 @@ export const ScrollsPanel: React.FC<ScrollsPanelProps> = ({
                   <ItemIcon kind="scroll" itemKey={recipe.key} size={50} count={count} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="min-w-0 truncate text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
+                      <span className="min-w-0 text-[14px] font-bold leading-tight text-ink">{recipe.name}</span>
                       <span className="shrink-0 text-[11.5px] tabular-nums text-ink-3">×{count}</span>
                     </div>
                     <div className="text-[11.5px] font-semibold text-[#593b8b]">
                       {SCROLL_KIND_LABEL[recipe.kind] ?? recipe.kind}
                     </div>
-                    <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
+                    <p className="text-[11.5px] leading-snug text-ink-3">{recipe.desc}</p>
                     {reason && <ReasonLine>{reason}</ReasonLine>}
                   </div>
                 </div>

@@ -5,7 +5,8 @@ import { findMonster } from "../../game/martialEngine";
 import { FORGE_RECIPES, RESOURCES } from "../../data/craftingData";
 import { CROPS, PILLS } from "../../data/gameData";
 import { DISHES } from "../../data/skills/recipes";
-import { Button, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
+import { Button, ItemIcon, Panel, ProgressBar, ScrollHeader, Seal, cx } from "../ui";
+import { CreatureArt } from "../world/HuntStage";
 import type { SealTone } from "../ui";
 import { DaoImg } from "../DaoImg";
 
@@ -21,6 +22,21 @@ const KIND: Record<string, { glyph: string; tone: SealTone; verb: string }> = {
   craft: { glyph: "製", tone: "gold", verb: "Make and bring" },
   deliver: { glyph: "送", tone: "ink", verb: "Deliver" },
 };
+
+/** The bounty's target, pictured: the creature to slay, or the item to bring (its own painting). */
+function TargetPicture({ kind, target, size }: { kind: string; target: string; size: number }) {
+  if (kind === "slay") {
+    const m = findMonster(target)?.monster;
+    return m ? <CreatureArt monster={m} size={size} tone="vermilion" /> : null;
+  }
+  const recipe = FORGE_RECIPES.find((r) => r.id === target);
+  if (recipe) return <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={size} />;
+  if (RESOURCES[target as keyof typeof RESOURCES]) return <ItemIcon kind="resource" itemKey={target} size={size} />;
+  if (PILLS.some((p) => p.key === target)) return <ItemIcon kind="pill" itemKey={target} size={size} />;
+  if (DISHES.some((d) => d.id === target)) return <ItemIcon kind="dish" itemKey={target} size={size} />;
+  if (CROPS[target as keyof typeof CROPS]) return <ItemIcon kind="crop" itemKey={target} size={size} />;
+  return null;
+}
 
 function targetName(kind: string, key: string): string {
   if (kind === "slay") return findMonster(key)?.monster.name ?? key;
@@ -71,12 +87,15 @@ export const BountyBoard: React.FC<{ game: GameState; actions: BountyActions }> 
                     <DaoImg src={giver.portraitUrl} alt={giver.name} className="h-full w-full object-cover object-top" />
                   </span>
                 ) : (
-                  <Seal glyph={k.glyph} tone={k.tone} size={32} />
+                  <span className="shrink-0">{TargetPicture({ kind: b.kind, target: b.target, size: 36 }) ?? <Seal glyph={k.glyph} tone={k.tone} size={32} />}</span>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-bold leading-snug text-ink">{b.title}</div>
-                  <div className="text-[11px] font-semibold text-ink-3">
-                    {giverKnown ? `${giver.name} asks` : "Sect notice board"} · {k.verb} {bountyAmount(b)} {targetName(b.kind, b.target)}
+                  <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-3">
+                    {giverKnown && <span className="shrink-0">{TargetPicture({ kind: b.kind, target: b.target, size: 22 })}</span>}
+                    <span className="min-w-0">
+                      {giverKnown ? `${giver.name} asks` : "Sect notice board"} · {k.verb} {bountyAmount(b)} {targetName(b.kind, b.target)}
+                    </span>
                   </div>
                   <p className="mt-0.5 text-[12px] leading-snug text-ink-2">{b.text}</p>
                   <ProgressBar

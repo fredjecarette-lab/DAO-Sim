@@ -1,5 +1,6 @@
 import { hasMetCompanion as metById } from "./companions/costars";
 import { artFor } from "./artRegistry";
+import { groveCreatureArt } from "./groveCreatures";
 import { installNameVariables } from "../game/playerName";
 import { artKey } from "../game/artSeen";
 import { ZONES } from "./martial/zones";
@@ -221,7 +222,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Considered an auspicious omen by Cloudpeak herb-disciples. Though incapable of true martial combat, a Silver-Plumed Kit can smell unharvested spirit springs three miles away and often guides kind-hearted cultivators to hidden moss hollows.",
     traitsOrSpecs: ["Keen Spirit-Herb Scent", "Illusion-Puff Escape", "Fond of Honeyed Spirit Fruit"],
     spoilsOrEffects: "Leads disciples to untouched Spirit Grass & River Spirit Stones",
-    imageUrl: SCENE_BACKDROPS.garden,
+    imageUrl: artFor("creatures", "bamboo_hollows_silver_kit") ?? SCENE_BACKDROPS.garden,
     accentColor: "jade",
   },
   {
@@ -239,7 +240,7 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Hunted only with restraint by Cloudpeak's outer stewards. Every autumn, Jade-Antlered Stags shed their crystallised horn-tips near spirit cedar groves, providing prime reagent powder for talisman ink and bow-string reinforcement.",
     traitsOrSpecs: ["Wood-Qi Aura", "Bounding Mist Leap", "Sheds Jade Antler Velvet"],
     spoilsOrEffects: "Beast Hides · Spirit Ink · Beast Cores",
-    imageUrl: ITEM_ART.timber,
+    imageUrl: artFor("creatures", "misty_thickets_jade_stag") ?? ITEM_ART.timber,
     accentColor: "jade",
   },
   {
@@ -257,18 +258,13 @@ const WILD_FAUNA_ENTRIES: Omit<LoreArchiveEntry, "unlocked">[] = [
       "Originally bred as scout familiars by the Crimson Demon Cult. Their third eye records the last breath of fallen swordsmen, and their tail-plumes are prized by talisman scribes for holding volatile fire-runes.",
     traitsOrSpecs: ["Soul-Noise Shriek", "Demonic Qi Tracking", "Fire-Resistant Plumage"],
     spoilsOrEffects: "Spirit Ink · Demon Cores · Crimson Plumes",
-    imageUrl: ITEM_ART.monster,
+    imageUrl: artFor("creatures", "lotus_marshes_blood_crow") ?? ITEM_ART.monster,
     accentColor: "crimson",
   },
 ];
 
-/** Grove beasts that also roam a hunting ground: use that creature's own painting when there is one. */
-const GROVE_CREATURE: Record<string, string> = {
-  grove_mist_den: "bamboo_hollows_ironclaw_fox",
-  grove_cold_cavern: "coldiron_caverns_frost_golem",
-};
-const groveArt = (id: string): string =>
-  (GROVE_CREATURE[id] && artFor("creatures", GROVE_CREATURE[id])) || GROVE_ART_MAP[id] || ITEM_ART.monster;
+/** Each grove beast's painting (data/groveCreatures.ts), the same one the grove list and the fight show. */
+const groveArt = (id: string): string => groveCreatureArt(id) || GROVE_ART_MAP[id] || ITEM_ART.monster;
 
 const GROVE_ART_MAP: Record<string, string> = {
   grove_mist_den: SCENE_BACKDROPS.dragon,

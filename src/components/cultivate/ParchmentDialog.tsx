@@ -103,12 +103,15 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
     >
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#0f1013]/60"
+        // A warm ink veil that darkens together with the card (it used to go dark at once while the
+        // card was still on its way, which read as a black flash on a phone). Story moments, which
+        // cover the whole screen, keep a deeper veil.
+        className={cx("absolute inset-0", windowed ? "bg-[rgba(22,16,10,0.42)]" : "bg-[#0f1013]/60")}
         onClick={onClose}
         initial={{ opacity: carry ? 1 : 0 }}
-        animate={{ opacity: 1 }}
+        animate={{ opacity: ready || carry ? 1 : 0 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.18 }}
+        transition={{ duration: 0.26, ease: EASE_INK }}
       />
       <motion.div
         ref={panelRef}
@@ -123,6 +126,9 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         )}
         style={{
           backgroundImage: "var(--paper-noise)",
+          // Its own layer from the start (see Sheet): painted before it moves, never black for a frame.
+          willChange: center ? "transform, opacity" : "transform",
+          backfaceVisibility: "hidden",
           maxHeight: windowed ? `min(${center ? 92 : 90}dvh, calc(100dvh - var(--topbar-bottom, 0px) - ${center ? 20 : 10}px))` : undefined,
         }}
         // Solid from its first visible frame: a half-transparent card over the page reads as a flicker

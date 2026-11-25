@@ -214,7 +214,7 @@ const CookingList: React.FC<{ game: GameState; busy: boolean; onCook: (id: strin
                   </div>
                   <MetaLine parts={[`Heals ${Math.round(d.heal * 100)}%`, fmtSec(plan?.unitMs ?? dishDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
                   {d.effect && <p className="text-[11.5px] font-medium text-jade">{effectText(d.effect)}</p>}
-                  <p className="line-clamp-1 text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
+                  <p className="text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
                 </div>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -268,7 +268,7 @@ const TemperingList: React.FC<{ game: GameState; busy: boolean; onStart: (id: st
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[14px] font-bold leading-tight text-ink">{d.name}</div>
                   <MetaLine parts={[`Lv.${d.reqLevel}`, fmtSec(plan?.unitMs ?? temperingDurationSec(d) * 1000), `+${plan?.xp ?? 0} XP`]} />
-                  <p className="line-clamp-2 text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
+                  <p className="text-[11.5px] leading-snug text-ink-3">{d.desc}</p>
                 </div>
               </div>
               <div className="mt-2 flex items-center gap-2">

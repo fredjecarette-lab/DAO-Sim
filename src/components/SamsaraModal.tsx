@@ -215,6 +215,7 @@ export const SamsaraModal: React.FC<SamsaraModalProps> = ({
                       <ItemIcon
                         kind="gear"
                         itemKey={item.slot}
+                        artKey={item.recipeId}
                         size={40}
                         rarity={item.rarity}
                       />

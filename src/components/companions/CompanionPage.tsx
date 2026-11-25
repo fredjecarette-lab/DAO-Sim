@@ -708,6 +708,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                 <ItemIcon
                   kind="gear"
                   itemKey={slot}
+                  artKey={item.recipeId}
                   rarity={item.rarity}
                   marker={fav ? <Seal glyph="愛" tone="vermilion" size={18} label="Favored" /> : undefined}
                 />
@@ -1040,6 +1041,7 @@ export const CompanionPage: React.FC<CompanionPageProps> = (p) => {
                     <ItemIcon
                       kind="gear"
                       itemKey={g.slot}
+                      artKey={g.recipeId}
                       size={44}
                       rarity={g.rarity}
                       marker={fav ? <Seal glyph="愛" tone="vermilion" size={16} label="Favored" /> : undefined}

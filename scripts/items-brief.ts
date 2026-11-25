@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { RESOURCES, SCROLL_RECIPES } from "../src/data/craftingData";
-import { CROPS } from "../src/data/gameData";
+import { CROPS, PILLS } from "../src/data/gameData";
 import { DISHES } from "../src/data/skills/recipes";
 import { TOOLS, TOOL_KIND } from "../src/data/skills/tools";
 import { itemRarity } from "../src/data/itemRarity";
@@ -18,8 +18,26 @@ import { existingArt } from "./art-catalogue";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OUT = path.join(ROOT, "docs/gemini-content/ITEMS_BRIEF.md");
 const have = existingArt();
-/** No picture at all yet (neither Gemini art nor an older illustration). */
-const bare = (cat: string, kind: string, id: string) => !have.get(cat)?.has(id) && !resolveItemArt(kind as never, id).src;
+// The older illustrations each stand for a whole group (one crystal for every arcane material, one talisman
+// for six talismans), so an item that only borrows a shared picture still needs its own (playtest: Spirit Ink
+// and Spirit Quartz looked identical).
+const olderArt = new Map<string, number>();
+const countOlder = (kind: string, ids: string[]) =>
+  ids.forEach((id) => {
+    const src = resolveItemArt(kind as never, id).src;
+    if (src) olderArt.set(src, (olderArt.get(src) ?? 0) + 1);
+  });
+countOlder("resource", Object.keys(RESOURCES));
+countOlder("pill", PILLS.map((p) => p.key));
+countOlder("scroll", SCROLL_RECIPES.map((s) => s.key));
+countOlder("dish", DISHES.map((d) => d.id));
+countOlder("tool", TOOLS.map((t) => t.id));
+/** No picture of its own yet: no Gemini art, and no older illustration (or only one it shares with others). */
+const bare = (cat: string, kind: string, id: string) => {
+  if (have.get(cat)?.has(id)) return false;
+  const src = resolveItemArt(kind as never, id).src;
+  return !src || (olderArt.get(src) ?? 0) > 1;
+};
 const cell = (s: string) => s.replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 const table = (head: string[], rows: string[][]) =>
   rows.length ? [`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join("\n") : "_All done._";
@@ -66,14 +84,22 @@ const scrollRows = SCROLL_RECIPES.filter((s) => bare("items/scroll", "scroll", s
   s.desc,
 ]);
 
-const count = dishRows.length + toolRows.length + resRows.length + scrollRows.length;
-const md = `# Gemini brief: item icons (dishes, tools, materials, talismans)
+// Part E: pills and elixirs still sharing an older picture.
+const pillRows = PILLS.filter((p) => bare("items/pill", "pill", p.key)).map((p) => [
+  `\`items/pill/${p.key}.webp\``,
+  p.name,
+  itemRarity("pill", p.key) ?? "",
+  p.desc,
+]);
+
+const count = dishRows.length + toolRows.length + resRows.length + scrollRows.length + pillRows.length;
+const md = `# Gemini brief: item icons (dishes, tools, materials, talismans, pills)
 
 Hello Gemini! This is a standalone brief: everything you need is in this zip. Please send your work back as zips
 with the folder layout under “What to deliver”. There are **${count} icons**; they can come over several batches
-(suggested order: Part A, Part B, Part C, Part D).
+(suggested order: the parts in order; empty parts are already done).
 
-> Generated from the game data by \`scripts/items-brief.ts\`; ids and names are exact. Items that already have a picture are not listed.
+> Generated from the game data by \`scripts/items-brief.ts\`; ids and names are exact. Items that already have a picture of their own are not listed.
 
 ## What they are for
 Every item in the game shows as a small square icon: in the bag, in shops and recipes, and flying out of a
@@ -117,6 +143,12 @@ Paper talismans (yellow or red paper with vermilion script), seals or small scro
 
 ${table(["File", "Talisman", "Rarity", "Description"], scrollRows)}
 
+## Part E: pills and elixirs (${pillRows.length})
+A pill or elixir as the name says: round pills in a small dish or gourd, an elixir in a small bottle, its
+colour from the description. Rarer ones glow.
+
+${table(["File", "Pill", "Rarity", "Description"], pillRows)}
+
 ## What to deliver
 \`\`\`
 items-batch-N.zip
@@ -124,6 +156,7 @@ items-batch-N.zip
   items/tool/<id>.webp        (Part B)
   items/resource/<id>.webp    (Part C)
   items/scroll/<id>.webp      (Part D)
+  items/pill/<id>.webp        (Part E)
 \`\`\`
 File names must be exactly the ids above (lowercase as written, no spaces). Square, transparent or plain paper.
 
@@ -131,7 +164,7 @@ File names must be exactly the ids above (lowercase as written, no spaces). Squa
 If an icon would sit happily next to the ones in \`references/\`, it's right.
 `;
 fs.writeFileSync(OUT, md);
-console.log(`Wrote ${path.relative(ROOT, OUT)}: ${count} icons (dishes ${dishRows.length}, tools ${toolRows.length}, materials ${resRows.length}, talismans ${scrollRows.length}).`);
+console.log(`Wrote ${path.relative(ROOT, OUT)}: ${count} icons (dishes ${dishRows.length}, tools ${toolRows.length}, materials ${resRows.length}, talismans ${scrollRows.length}, pills ${pillRows.length}).`);
 
 // --zip <out>: the brief plus a dozen existing icons as style references.
 const zi = process.argv.indexOf("--zip");

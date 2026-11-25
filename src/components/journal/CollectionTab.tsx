@@ -48,6 +48,19 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
   const found = new Set(game.discoveredIds);
   game.lifeSkills.pets.forEach((p) => found.add(`pet:${p}`));
   game.lifeSkills.toolsOwned.forEach((t) => found.add(`tool:${t}`));
+  // Each find is listed once, under the skill it comes from: where it is a node's main yield, else the
+  // first skill that turns it up (Spirit Quartz is a bonus find in both Mining and Woodcutting, and used to
+  // show, and count, in both: playtest).
+  const homeOf = new Map<ResourceKey, (typeof GATHERING_SKILLS)[number]>();
+  GATHERING_NODES.forEach((n) => homeOf.set(n.primaryDrop.key, homeOf.get(n.primaryDrop.key) ?? n.skill));
+  GATHERING_SKILLS.forEach((skill) => {
+    const keys: ResourceKey[] = [RARE_FIND[skill].key];
+    GATHERING_NODES.filter((n) => n.skill === skill).forEach((n) => {
+      if (n.bonusDrop) keys.push(n.bonusDrop.key);
+      n.extraDrops?.forEach((d) => d.key && (!d.kind || d.kind === "resource") && keys.push(d.key as ResourceKey));
+    });
+    keys.forEach((k) => homeOf.has(k) || homeOf.set(k, skill));
+  });
   const materialsOf = (skill: (typeof GATHERING_SKILLS)[number]): Entry[] => {
     const keys = new Set<ResourceKey>();
     GATHERING_NODES.filter((n) => n.skill === skill).forEach((n) => {
@@ -57,7 +70,7 @@ export const CollectionTab: React.FC<{ game: GameState }> = ({ game }) => {
     });
     keys.add(RARE_FIND[skill].key);
     return Array.from(keys)
-      .filter((k) => RESOURCES[k])
+      .filter((k) => RESOURCES[k] && homeOf.get(k) === skill)
       .map((k) => ({ id: `res:${k}`, kind: "resource" as const, key: k, name: RESOURCES[k]?.name ?? k }));
   };
   const sections: { title: string; entries: Entry[] }[] = [

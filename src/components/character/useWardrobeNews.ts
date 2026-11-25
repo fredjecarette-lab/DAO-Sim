@@ -43,7 +43,14 @@ export function useWardrobeAnnouncement(game: GameState, setGame: Dispatch<SetSt
     const t = window.setInterval(check, 800);
     return () => window.clearInterval(t);
   }, []);
-  const ready = shown && !dialogOpen && game.protagonist.customized && game.tutorial?.status !== "active";
+  // …and give the game a moment after it appears: intros and welcome-backs open just after start-up.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!shown) return;
+    const t = window.setTimeout(() => setSettled(true), 2500);
+    return () => window.clearTimeout(t);
+  }, [shown]);
+  const ready = shown && settled && !dialogOpen && game.protagonist.customized && game.tutorial?.status !== "active";
   const fresh = ready ? freshLooks(game) : [];
   const freshKey = fresh.join(",");
   useEffect(() => {
@@ -69,10 +76,12 @@ export function useWardrobeAnnouncement(game: GameState, setGame: Dispatch<SetSt
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [freshKey]);
+  // The banner's time only runs while it can be seen: a dialog that opens over it pauses it, and it
+  // plays in full once the dialog closes.
   useEffect(() => {
-    if (!news) return;
+    if (!news || dialogOpen) return;
     const t = window.setTimeout(() => setNews(null), ANNOUNCE_MS);
     return () => window.clearTimeout(t);
-  }, [news?.key]);
-  return news;
+  }, [news?.key, dialogOpen]);
+  return dialogOpen ? null : news;
 }

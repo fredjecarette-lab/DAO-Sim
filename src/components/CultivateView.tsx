@@ -455,7 +455,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                         onClick={() => lifeStrip.activity && lifeStrip.onOpen(lifeStrip.activity.skill)}
                         className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4 px-2.5 py-1.5 text-left"
                       >
-                        <Seal glyph={lifeStrip.activity.glyph} tone="ink" size={26} />
+                        <ArtSeal category="skills" id={lifeStrip.activity.skill} glyph={lifeStrip.activity.glyph} tone="ink" size={26} />
                         <span className="min-w-0 flex-1 truncate text-[12px] font-semibold text-jade">{lifeStrip.activity.label}</span>
                         <InkIcon name="chevronRight" size={16} className="shrink-0 text-vermilion" />
                       </button>

@@ -8,7 +8,23 @@ import {
   jobProgress,
   jobUnitsDue,
 } from "../data/timedActions";
-import { Button, Panel, ProgressBar, Seal } from "./ui";
+import { Button, ItemIcon, Panel, ProgressBar, Seal } from "./ui";
+import type { SealTone } from "./ui";
+import { FORGE_RECIPES } from "../data/craftingData";
+
+/** What a job makes, pictured (pill, talisman, dish, tool or gear); stations without an item keep their seal. */
+const JobPicture: React.FC<{ job: TimedJob; size: number; tone: SealTone }> = ({ job, size, tone }) => {
+  const id = job.targetId;
+  const recipe = job.station === "forge" && !id.startsWith("tool_") ? FORGE_RECIPES.find((r) => r.id === id) : undefined;
+  const icon =
+    job.station === "alchemy" ? <ItemIcon kind="pill" itemKey={id} size={size} rarity={null} />
+    : job.station === "scribe" ? <ItemIcon kind="scroll" itemKey={id} size={size} rarity={null} />
+    : job.station === "cooking" ? <ItemIcon kind="dish" itemKey={id} size={size} rarity={null} />
+    : job.station === "forge" && id.startsWith("tool_") ? <ItemIcon kind="tool" itemKey={id} size={size} rarity={null} />
+    : recipe ? <ItemIcon kind="gear" itemKey={recipe.slot} artKey={recipe.id} size={size} rarity={null} />
+    : null;
+  return <span className={job.startedAt > Date.now() ? "shrink-0 opacity-60" : "shrink-0"}>{icon ?? <Seal glyph={STATION_GLYPH[job.station]} tone={tone} size={size} />}</span>;
+};
 
 /** Re-renders every `ms` so progress bars and countdowns move. */
 export function useNow(ms = 500): number {
@@ -88,7 +104,7 @@ export const JobProgressCard: React.FC<JobProgressCardProps> = ({
     <Panel padding="sm" data-tutorial={`job-${station}`}>
       {scene && <div className="mb-2.5">{scene}</div>}
       <div className="flex items-center gap-3">
-        <Seal glyph={STATION_GLYPH[station]} tone="gold" size={30} />
+        <JobPicture job={job} size={36} tone="gold" />
         <div className="min-w-0 flex-1">
           <div className="text-[10.5px] font-bold uppercase tracking-[0.08em] text-gold">
             {STATION_LABELS[station]}
@@ -186,7 +202,7 @@ export const ActiveJobsStrip: React.FC<{
             onClick={() => onOpen(job.station)}
             className="pressable flex min-h-[44px] w-full items-center gap-2.5 rounded-lg bg-paper-4/80 px-3 text-left shadow-[0_1px_2px_rgba(20,20,30,0.12)]"
           >
-            <Seal glyph={STATION_GLYPH[job.station]} tone={job.startedAt > now ? "muted" : "gold"} size={22} />
+            <JobPicture job={job} size={24} tone={job.startedAt > now ? "muted" : "gold"} />
             <span className="w-[38%] shrink-0 truncate text-[12px] font-semibold text-ink">
               {job.startedAt > now ? `Queued · ${job.label}` : job.label}
             </span>

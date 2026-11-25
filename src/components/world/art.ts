@@ -2,6 +2,7 @@ import { SCENE_BACKDROPS } from "../../data/companionIllustrations";
 import { ITEM_ART } from "../../data/itemIllustrations";
 import { CITIES } from "../../data/worldData";
 import { artFor } from "../../data/artRegistry";
+import { groveCreatureArt } from "../../data/groveCreatures";
 
 /** Sect panorama shown when the hero is at home. */
 export const SECT_ART = "/src/assets/images/sect_map_panorama_1794845936313.webp";
@@ -30,7 +31,7 @@ export function cityArt(cityId: string): string {
   return CITY_BACKDROPS[idx % CITY_BACKDROPS.length];
 }
 
-/** Same art the Bestiary uses for each grove's alpha beast. */
+/** Older stand-ins, only if a grove beast's painting is ever missing. */
 const GROVE_ART: Record<string, string> = {
   grove_mist_den: SCENE_BACKDROPS.dragon,
   grove_cold_cavern: ITEM_ART.ore,
@@ -44,7 +45,8 @@ export function domainArt(realmId: string): string | undefined {
 }
 
 export function groveArt(groveId: string): string {
-  return GROVE_ART[groveId] ?? ITEM_ART.monster;
+  // The grove beast's painting (the same one the fight and the Bestiary show).
+  return groveCreatureArt(groveId) ?? GROVE_ART[groveId] ?? ITEM_ART.monster;
 }
 
 /** Short plaque names for the painted map (falls back to the first two words). */

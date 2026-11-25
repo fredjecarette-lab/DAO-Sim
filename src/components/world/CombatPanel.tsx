@@ -4,13 +4,7 @@ import { CombatArenaStage } from "../CombatArenaStage";
 import { Button, Panel, Reveal, Seal, cx, ItemIcon } from "../ui";
 import { artFor } from "../../data/artRegistry";
 
-/** Each grove's beast, painted (creatures/<id>): its own picture, or the closest of its kind. */
-const GROVE_CREATURE: Record<string, string> = {
-  grove_mist_den: "bamboo_hollows_ironclaw_fox",
-  grove_cold_cavern: "coldiron_caverns_frost_golem",
-  grove_wyrm_trench: "wyrm_trench_huoluan",
-  grove_immortal_ruins: "cloud_sea_verdict_sentinel",
-};
+import { groveCreatureArt } from "../../data/groveCreatures";
 /** Realm invaders are cultivators with no painting of their own: an ink silhouette of one of their kind. */
 const INVADER_STAND_IN = ["relic_ruins_exiled_genius_echo", "frostveil_steppe_frozen_bannerman", "ashen_wastes_blood_trial_revenant", "bamboo_hollows_ruin_scavenger"];
 const hashId = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -108,7 +102,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   const enemyName = target ? target.enemyName : grove?.enemyName ?? "";
   const enemyArt = (() => {
     if (grove) {
-      const src = GROVE_CREATURE[grove.id] && artFor("creatures", GROVE_CREATURE[grove.id]);
+      const src = groveCreatureArt(grove.id);
       return src ? { src } : undefined;
     }
     if (target) {

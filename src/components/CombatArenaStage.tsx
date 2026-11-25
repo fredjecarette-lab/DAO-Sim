@@ -7,6 +7,8 @@ import { CombatState, Companion } from "../types/game";
 import { DaoImg } from "./DaoImg";
 import { ProgressBar, Seal } from "./ui";
 import { Tag } from "./world/parts";
+import { artFor } from "../data/artRegistry";
+import "./world/huntStage.css";
 
 /**
  * Pluggable Combat Sprite Registry.
@@ -293,7 +295,26 @@ interface CombatArenaStageProps {
   lifestealPct: number;
   /** Your fighting style: shapes the strike effect (sword arc, sword-light streak, Qi burst). */
   combatStyle?: CombatStyle;
+  /** The foe's painting; `silhouette` draws it as an ink shape (a stand-in of its kind). */
+  enemyArt?: { src: string; silhouette?: boolean };
 }
+
+/** Your pose for the blow, by fighting style (figures/hero). */
+const STRIKE_POSE: Record<CombatStyle, string> = { blade: "blade_strike", flyingsword: "flyingsword_cast", spellcraft: "spellcraft_cast" };
+
+/**
+ * A painted cut-out standing on the arena floor. `flash` is a second pose that shows for the
+ * moment of a blow (or of being hit) and then gives way to the stance again.
+ */
+const Cutout: React.FC<{ src: string; flash?: string; w: number; h: number; className?: string }> = ({ src, flash, w, h, className }) => (
+  <div className={`relative ${className ?? ""}`} style={{ width: w, height: h }}>
+    <img src={src} alt="" decoding="async" className={`absolute inset-0 h-full w-full object-contain object-bottom ${flash ? "ca-pose-out" : ""}`} />
+    {flash && <img src={flash} alt="" decoding="async" className="ca-pose-in absolute inset-0 h-full w-full object-contain object-bottom" />}
+  </div>
+);
+const FloorShadow: React.FC<{ w: number }> = ({ w }) => (
+  <div aria-hidden="true" className="mx-auto -mt-1.5 h-2 rounded-[50%] bg-ink/20 blur-[2px]" style={{ width: w }} />
+);
 
 export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   combat,
@@ -310,6 +331,7 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
   critChancePct,
   lifestealPct,
   combatStyle,
+  enemyArt,
 }) => {
   const stamp = combat.roundStamp ?? combat.turn;
   const heroSlot =
@@ -338,6 +360,14 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
     : didHeroTakeHit
     ? "anim-hit-shake fx-at-impact"
     : "anim-idle-stance";
+
+  // Painted cut-outs (figures/hero): the stance, and the blow or the flinch for this round.
+  const heroReady = artFor("figures/hero", "ready");
+  const heroFlash = didHeroAttack
+    ? artFor("figures/hero", combat.lastActionKind === "palm" ? "spellcraft_cast" : STRIKE_POSE[combatStyle ?? "blade"])
+    : didHeroTakeHit && !didHeroDodge
+    ? artFor("figures/hero", "hurt")
+    : undefined;
 
   // The struck enemy reacts on the impact frame of your dash, with a brief flash.
   const enemyAnimClass = didEnemyTakeHit
@@ -442,12 +472,26 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
                     className={allyActing ? "anim-dash-right" : "anim-idle-stance"}
                     title={`${m.name} (${m.combatRole})`}
                   >
-                    <AllyMiniSprite slot={allySlot} role={m.combatRole} name={m.name} />
+                    {artFor("figures/companions", m.id) ? (
+                      <div className="-mr-3">
+                        <Cutout src={artFor("figures/companions", m.id)!} w={52} h={66} />
+                        <FloorShadow w={34} />
+                      </div>
+                    ) : (
+                      <AllyMiniSprite slot={allySlot} role={m.combatRole} name={m.name} />
+                    )}
                   </div>
                 );
               })}
               <div key={`hero-sprite-${stamp}`} className={heroAnimClass}>
-                <HeroMiniSprite slot={heroSlot} shielded={combat.shielded} counterReady={combat.counterReady} />
+                {heroReady ? (
+                  <div className={combat.shielded ? "drop-shadow-[0_0_6px_rgba(27,122,88,0.55)]" : combat.counterReady ? "drop-shadow-[0_0_6px_rgba(232,185,84,0.7)]" : undefined}>
+                    <Cutout src={heroReady} flash={heroFlash} w={74} h={92} />
+                    <FloorShadow w={46} />
+                  </div>
+                ) : (
+                  <HeroMiniSprite slot={heroSlot} shielded={combat.shielded} counterReady={combat.counterReady} />
+                )}
               </div>
             </div>
 
@@ -512,7 +556,20 @@ export const CombatArenaStage: React.FC<CombatArenaStageProps> = ({
 
             <div key={`enemy-sprite-${stamp}`} className={enemyAnimClass}>
               <div className={didEnemyTakeHit ? "fx-hit-flash fx-at-impact" : undefined}>
-                <EnemyMiniSprite slot={enemySlot} kind={enemyKind} telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"} />
+                {enemyArt ? (
+                  <div className={combat.enemyTelegraph && combat.outcome === "ongoing" ? "anim-telegraph-pulse drop-shadow-[0_0_8px_rgba(158,36,51,0.6)]" : undefined}>
+                    {enemyArt.silhouette ? (
+                      <div className="hs-silhouette relative" style={{ width: 96, height: 92 }}>
+                        <div className="hs-silhouette-ink absolute inset-0" style={{ WebkitMaskImage: `url(${enemyArt.src})`, maskImage: `url(${enemyArt.src})` }} />
+                      </div>
+                    ) : (
+                      <Cutout src={enemyArt.src} w={96} h={92} />
+                    )}
+                    <FloorShadow w={64} />
+                  </div>
+                ) : (
+                  <EnemyMiniSprite slot={enemySlot} kind={enemyKind} telegraph={combat.enemyTelegraph && combat.outcome === "ongoing"} />
+                )}
               </div>
             </div>
 

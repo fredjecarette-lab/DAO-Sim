@@ -869,6 +869,12 @@ h1, h2, h3, h4, .font-heading, .font-seal {
   animation: daoIdleStance 2.2s ease-in-out infinite;
 }
 
+/* Combat arena cut-outs: the blow (or flinch) pose flashes in, then the stance returns. */
+.ca-pose-in { opacity: 0; animation: caPoseIn 820ms ease both; }
+.ca-pose-out { animation: caPoseOut 820ms ease both; }
+@keyframes caPoseIn { 0%, 10% { opacity: 0; } 16%, 72% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes caPoseOut { 0%, 10% { opacity: 1; } 16%, 72% { opacity: 0; } 80%, 100% { opacity: 1; } }
+
 .anim-telegraph-pulse {
   animation: daoTelegraphPulse 900ms ease-in-out infinite;
 }
@@ -1209,6 +1215,8 @@ button:not(:disabled):active {
   .anim-dash-left,
   .anim-dodge-back,
   .anim-idle-stance,
+  .ca-pose-in,
+  .ca-pose-out,
   .anim-telegraph-pulse,
   .anim-skill-learn,
   .anim-counter-pop,

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, EASE_INK, InkIcon, cx, motion } from "../ui";
 import { useWindowReady } from "../ui/useWindowReady";
+import { useDragToClose } from "../ui/Sheet";
 import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 export interface ParchmentDialogProps {
@@ -83,6 +84,8 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
   const panelRef = useRef<HTMLDivElement>(null);
   // The page dims at once (the tap is felt); the card arrives when its pictures and lettering are ready.
   const ready = useWindowReady(panelRef);
+  // A bottom sheet (with its handle) closes when pulled down by the handle or header, like Sheet.
+  const { wrapRef, grab } = useDragToClose(onClose);
   // Opened over (or straight after) another window: the dim carries over instead of fading in again.
   const [carry] = useState(backdropCarriesOver);
   useLayoutEffect(registerWindowLayer, []);
@@ -113,6 +116,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       />
+      <div ref={wrapRef} className={cx("relative flex w-full justify-center", width === "lg" ? "max-w-[640px]" : "max-w-[520px]")}>
       <motion.div
         ref={panelRef}
         role="dialog"
@@ -150,6 +154,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
         exit={center ? { opacity: 0, transform: "translateY(8px) scale(0.97)" } : { transform: "translateY(100%)" }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       >
+        <div {...(!center && !hero ? grab : {})} className={cx("shrink-0", !center && !hero && "cursor-grab select-none active:cursor-grabbing")}>
         {!center && !hero && (
           <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
         )}
@@ -177,6 +182,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
             </button>
           </div>
         )}
+        </div>
         <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain">
           {hero}
           {bare && (
@@ -197,6 +203,7 @@ const DialogLayer: React.FC<ParchmentDialogProps & { titleId: string }> = ({
           !center && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />
         )}
       </motion.div>
+      </div>
     </motion.div>
   );
 };

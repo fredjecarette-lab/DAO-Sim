@@ -73,6 +73,57 @@ export const Sheet: React.FC<SheetProps> = ({
   );
 };
 
+/**
+ * Pull the sheet down by its handle or header to close it (playtest: "the little line on top can't be
+ * dragged down"). The drag moves a wrapper around the panel, so on release the panel's own exit slide
+ * carries on from where the finger left it; a short pull springs back.
+ */
+export function useDragToClose(onClose: () => void) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; y0: number; dy: number; t: number; v: number } | null>(null);
+  const set = (dy: number, animate: boolean) => {
+    const el = wrapRef.current;
+    if (!el) return;
+    el.style.transition = animate ? "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+    el.style.transform = dy > 0 ? `translateY(${dy}px)` : "";
+  };
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest("button, a, input, select, textarea")) return;
+    drag.current = { id: e.pointerId, y0: e.clientY, dy: 0, t: e.timeStamp, v: 0 };
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const dy = Math.max(0, e.clientY - d.y0);
+    const dt = Math.max(1, e.timeStamp - d.t);
+    d.v = (dy - d.dy) / dt;
+    d.dy = dy;
+    d.t = e.timeStamp;
+    set(dy, false);
+  };
+  const onPointerEnd = (e: React.PointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    const h = wrapRef.current?.offsetHeight ?? 400;
+    // Far enough (a quarter of the sheet, at least 80px) or a quick flick down closes it.
+    if (d.dy > Math.max(80, h * 0.25) || (d.v > 0.6 && d.dy > 24)) {
+      onClose();
+      // A window that must stay open (it ignores the close) springs back instead of hanging half-way.
+      window.setTimeout(() => set(0, true), 420);
+    } else set(0, true);
+  };
+  const grab = {
+    onPointerDown,
+    onPointerMove,
+    onPointerUp: onPointerEnd,
+    onPointerCancel: onPointerEnd,
+    style: { touchAction: "none" } as React.CSSProperties,
+  };
+  return { wrapRef, grab };
+}
+
 /** The open sheet (mounts with each opening, so it can wait for its pictures: useWindowReady). */
 const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   onClose,
@@ -93,6 +144,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   useLayoutEffect(registerWindowLayer, []);
   // The top bar stays usable above it; tapping it closes the sheet (utils/windowNav.ts).
   useEffect(() => onCloseWindows(onClose), [onClose]);
+  const { wrapRef, grab } = useDragToClose(onClose);
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
@@ -111,6 +163,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       />
+      <div ref={wrapRef} className="relative flex w-full max-w-[520px] justify-center">
       <motion.div
         ref={panelRef}
         role="dialog"
@@ -138,6 +191,8 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         exit={{ transform: "translateY(100%)" }}
         transition={{ duration: 0.26, ease: EASE_INK }}
       >
+        {/* The handle and the header are the grip: pull down to close. */}
+        <div {...grab} className="shrink-0 cursor-grab select-none active:cursor-grabbing">
         <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-ink-3/40 sm:hidden" />
         <div className="ui-sheet-head relative flex shrink-0 items-center gap-3 px-5 pb-3.5 pt-3">
           {leading}
@@ -156,6 +211,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
             <InkIcon name="close" size={20} />
           </button>
         </div>
+        </div>
         <div className="smooth-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
         {footer && (
           <div className="ui-sheet-foot shrink-0 px-5 pt-3" style={{ paddingBottom: "calc(12px + var(--safe-bottom))" }}>
@@ -164,6 +220,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         )}
         {!footer && <div className="shrink-0" style={{ height: "var(--safe-bottom)" }} />}
       </motion.div>
+      </div>
     </motion.div>
   );
 };

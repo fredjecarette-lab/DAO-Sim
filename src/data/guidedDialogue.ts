@@ -2324,88 +2324,27 @@ export function getCompanionCourtingProfile(
     archetype = "eager_devoted";
   }
 
-  const questStage = state?.companionQuests?.[companion.id] ?? 0;
-  const maxQuestStages = 5;
-
-  // Compute 0..10 Hearts & Rank I..X from weighted Affection + Trust + Awe
-  // Gated by Personal Story Quest progression so hearts must be earned through both talks/gifts AND story quests!
-  const weightedBond = Math.round(
-    companion.affection * 0.58 + companion.trust * 0.28 + companion.awe * 0.14
-  );
-  const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
-  const questHeartCap =
-    questStage <= 0
-      ? 3
-      : questStage === 1
-      ? 5
-      : questStage === 2
-      ? 7
-      : questStage === 3
-      ? 8
-      : 10;
-  const hearts = state ? Math.min(rawHearts, questHeartCap) : rawHearts;
-  const confidantRank = Math.max(1, Math.min(10, hearts === 0 ? 1 : hearts));
-  const confidantRoman = ROMAN_NUMERALS[confidantRank] ?? "I";
-
-  // Earned Intimacy Readiness Checks
-  const isFemale = companion.gender === "female";
-  const flirtUnlocked = hearts >= 3 && companion.trust >= 24 && questStage >= 1;
-  const kissUnlocked =
-    isFemale &&
-    hearts >= 5 &&
-    companion.affection >= 48 &&
-    companion.trust >= 38 &&
-    questStage >= 2;
-  const hasSharedFirstKiss =
-    (companion.kissCount ?? 0) > 0 ||
-    (companion.completedMilestones ?? []).includes("m2");
-  const trystUnlocked =
-    isFemale &&
-    hearts >= 7 &&
-    companion.affection >= 68 &&
-    companion.trust >= 52 &&
-    questStage >= 3 &&
-    hasSharedFirstKiss;
-  const elevationUnlocked =
-    hearts >= 8 &&
-    companion.affection >= 76 &&
-    companion.trust >= 62 &&
-    questStage >= 4;
-
-  // Quick-check wording: what opens next and what it needs, scannable at a glance (no "Req", no
-  // "Quest Ch."). A companion's personal quest is their tale (the "Her tale" tab): "Tale II".
+  const {
+    questStage,
+    maxQuestStages,
+    weightedBond,
+    rawHearts,
+    questHeartCap,
+    hearts,
+    confidantRank,
+    confidantRoman,
+    isFemale,
+    flirtUnlocked,
+    kissUnlocked,
+    hasSharedFirstKiss,
+    trystUnlocked,
+    elevationUnlocked,
+  } = bondReadiness(companion, state);
+  // What opens next and what it needs (the conversation screen shows the same gate as a checklist).
+  const intimacyGateReason = bondGateText(bondGate(companion, state));
+  // A companion's personal quest is their tale (the "Her tale" tab): "Tale II".
   const TALE = ["", "I", "II", "III", "IV", "V"];
   const tale = (n: number) => `Tale ${TALE[n] ?? n}`;
-  let intimacyGateReason = "";
-  if (!isFemale) {
-    if (questStage < 1) {
-      intimacyGateReason = `Deeper brotherhood: ${tale(1)}`;
-    } else if (questStage < 2 || hearts < 5) {
-      intimacyGateReason = `Moonlit blade spar: 5♥ · Brotherhood 48 · Trust 38 · ${tale(2)}`;
-    } else if (questStage < 4 || hearts < 8) {
-      intimacyGateReason = `Sworn Brother: 8♥ · Brotherhood 76 · Trust 62 · ${tale(4)}`;
-    } else {
-      intimacyGateReason = "Sworn brotherhood complete.";
-    }
-  } else if (!flirtUnlocked) {
-    intimacyGateReason =
-      questStage < 1 ? `Flirting: 3♥ · Trust 24 · ${tale(1)}` : `Flirting: 3♥ · Trust 24 (talks, story scenes, gifts)`;
-  } else if (!kissUnlocked) {
-    intimacyGateReason =
-      questStage < 2 ? `First kiss: 5♥ · Affection 48 · Trust 38 · ${tale(2)}` : `First kiss: 5♥ · Affection 48 · Trust 38`;
-  } else if (!hasSharedFirstKiss) {
-    intimacyGateReason = `Next: share your first kiss.`;
-  } else if (!trystUnlocked) {
-    intimacyGateReason =
-      questStage < 3 ? `Bedchamber: 7♥ · Affection 68 · Trust 52 · ${tale(3)}` : `Bedchamber: 7♥ · Affection 68 · Trust 52`;
-  } else if (!elevationUnlocked) {
-    intimacyGateReason =
-      questStage < 4
-        ? `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62 · ${tale(4)}`
-        : `Concubine or Dao Partner: 8♥ · Affection 76 · Trust 62`;
-  } else {
-    intimacyGateReason = "Her heart is wholly yours.";
-  }
 
   let archetypeLabel = "Eager & Devoted";
   let arcanaTitle = "Red-Thread Destiny";
@@ -2684,6 +2623,85 @@ export function evaluateTailoredGift(
   };
 }
 
+/** How close a companion is to each step of the romance (or brotherhood): hearts, and what each step needs. */
+function bondReadiness(companion: Companion, state?: GameState) {
+  const questStage = state?.companionQuests?.[companion.id] ?? 0;
+  const maxQuestStages = 5;
+  // 0..10 hearts from weighted Affection + Trust + Awe, capped by how far their tale (personal quest) has
+  // gone, so hearts are earned through talks and gifts AND their story.
+  const weightedBond = Math.round(companion.affection * 0.58 + companion.trust * 0.28 + companion.awe * 0.14);
+  const rawHearts = Math.max(0, Math.min(10, Math.floor(weightedBond / 9.8)));
+  const questHeartCap = questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
+  const hearts = state ? Math.min(rawHearts, questHeartCap) : rawHearts;
+  const confidantRank = Math.max(1, Math.min(10, hearts === 0 ? 1 : hearts));
+  const confidantRoman = ROMAN_NUMERALS[confidantRank] ?? "I";
+  const isFemale = companion.gender === "female";
+  const flirtUnlocked = hearts >= 3 && companion.trust >= 24 && questStage >= 1;
+  const kissUnlocked = isFemale && hearts >= 5 && companion.affection >= 48 && companion.trust >= 38 && questStage >= 2;
+  const hasSharedFirstKiss = (companion.kissCount ?? 0) > 0 || (companion.completedMilestones ?? []).includes("m2");
+  const trystUnlocked =
+    isFemale && hearts >= 7 && companion.affection >= 68 && companion.trust >= 52 && questStage >= 3 && hasSharedFirstKiss;
+  const elevationUnlocked = hearts >= 8 && companion.affection >= 76 && companion.trust >= 62 && questStage >= 4;
+  return {
+    questStage, maxQuestStages, weightedBond, rawHearts, questHeartCap, hearts, confidantRank, confidantRoman,
+    isFemale, flirtUnlocked, kissUnlocked, hasSharedFirstKiss, trystUnlocked, elevationUnlocked,
+  };
+}
+
+/** One thing the next step needs, with where you stand: "Trust 18 of 24". */
+export interface BondGateNeed {
+  label: string;
+  have: number;
+  need: number;
+  met: boolean;
+}
+/** The next step of the romance (or brotherhood) and what it still needs. */
+export interface BondGate {
+  /** "Flirting", "First kiss", …; or a finished state ("Her heart is wholly yours"). */
+  title: string;
+  needs: BondGateNeed[];
+  /** Instead of needs: something to do now ("Share your first kiss"). */
+  note?: string;
+}
+
+export function bondGate(companion: Companion, state?: GameState): BondGate {
+  const r = bondReadiness(companion, state);
+  const male = !r.isFemale;
+  const need = (label: string, have: number, n: number): BondGateNeed => ({ label, have: Math.floor(have), need: n, met: have >= n });
+  const hearts = (n: number) => need("Hearts", r.hearts, n);
+  const aff = (n: number) => need(male ? "Brotherhood" : "Affection", companion.affection, n);
+  const trust = (n: number) => need("Trust", companion.trust, n);
+  const tale = (n: number) => need(male ? "His tale" : "Her tale", r.questStage, n);
+  if (male) {
+    if (r.questStage < 1) return { title: "Deeper brotherhood", needs: [tale(1)] };
+    if (r.questStage < 2 || r.hearts < 5) return { title: "Moonlit blade spar", needs: [hearts(5), aff(48), trust(38), tale(2)] };
+    if (r.questStage < 4 || r.hearts < 8) return { title: "Sworn brother", needs: [hearts(8), aff(76), trust(62), tale(4)] };
+    return { title: "Sworn brothers for life", needs: [] };
+  }
+  if (!r.flirtUnlocked) return { title: "Flirting", needs: [hearts(3), trust(24), tale(1)] };
+  if (!r.kissUnlocked) return { title: "First kiss", needs: [hearts(5), aff(48), trust(38), tale(2)] };
+  if (!r.hasSharedFirstKiss) return { title: "First kiss", needs: [], note: "Ready: share your first kiss" };
+  if (!r.trystUnlocked) return { title: "A night together", needs: [hearts(7), aff(68), trust(52), tale(3)] };
+  if (!r.elevationUnlocked) return { title: "Concubine or Dao Partner", needs: [hearts(8), aff(76), trust(62), tale(4)] };
+  return { title: "Her heart is wholly yours", needs: [] };
+}
+
+/** Loved gifts the player has discovered by giving them (only those are named; giftKnowledge.ts). */
+export function knownLovedGifts(companion: Companion, state: GameState): string[] {
+  return getCompanionCourtingProfile(companion, state)
+    .lovedGifts.filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
+    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+}
+
+/** The gate as one plain line: "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1". */
+export function bondGateText(g: BondGate): string {
+  if (g.note) return `${g.note}.`;
+  if (!g.needs.length) return `${g.title}.`;
+  const part = (n: BondGateNeed) =>
+    n.label === "Hearts" ? `${n.need} hearts` : n.label.endsWith("tale") ? `${n.label}, step ${n.need}` : `${n.label} ${n.need}`;
+  return `Next: ${g.title} · ${g.needs.map(part).join(" · ")}`;
+}
+
 export interface DynamicConversationBeat {
   episodeId: string;
   sceneTitle: string;
@@ -2722,10 +2740,7 @@ export function getDynamicConversationBeat(
   beatStep: number
 ): DynamicConversationBeat {
   const profile = getCompanionCourtingProfile(companion, state);
-  // Only loved gifts the player has discovered by giving are named (giftKnowledge.ts).
-  const knownLoved = profile.lovedGifts
-    .filter((k) => (state.giftsTried?.[companion.id] ?? []).includes(k))
-    .map((k) => COMPANION_GIFT_CATALOG.find((g) => g.key === k)?.shortName ?? k);
+  const knownLoved = knownLovedGifts(companion, state);
   const nextGoalHint = knownLoved.length
     ? `${profile.intimacyGateReason} · Loved Gifts: ${knownLoved.join(", ")}`
     : profile.intimacyGateReason;

@@ -43,7 +43,7 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
-import { flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
+import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
 import { PATRONAGE_RULES, fundVenture, patronageEffects } from "../src/game/patronage";
@@ -1146,6 +1146,20 @@ test("gate visitors: three at once, then every 8 hours, then one a day; the earl
   const chapters = Object.keys(s.gateArrivals!).map((id) => getCompanionPack(id)?.chapter ?? 99);
   assert.ok(chapters.some((c) => c === 9), "the current chapter's people come");
   assert.ok(chapters.filter((c) => c <= 2).length >= 3, "and so do the early chapters' people");
+});
+
+test("the next bond step reads as a checklist with where you stand", () => {
+  const s = fresh();
+  const c = s.companions.find((x) => x.id === "linyue")!;
+  Object.assign(c, { recruited: true, affection: 30, trust: 18, awe: 0 });
+  s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 1 };
+  const g = bondGate(c, s);
+  assert.equal(g.title, "Flirting");
+  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Hearts", 3, false], ["Trust", 24, false], ["Her tale", 1, true]]);
+  assert.equal(bondGateText(g), "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1");
+  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0 });
+  s.companionQuests = { ...s.companionQuests, linyue: 4 };
+  assert.equal(bondGate(c, s).note, "Ready: share your first kiss");
 });
 
 // ----------------------------------------------------------------------------- report

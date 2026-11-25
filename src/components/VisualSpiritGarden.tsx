@@ -27,6 +27,8 @@ interface VisualSpiritGardenProps {
   onBuySeed: (key: CropKey) => void;
   /** Your portrait, tending the beds in the scene above the plots. */
   heroPortrait?: string;
+  /** The painted cut-out of whoever tends the beds (Garden Steward, or you). */
+  tenderFigure?: string;
 }
 
 /** Every crop in unlock order; the founding three are open from Farming Lv.1. */
@@ -344,6 +346,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   onHarvestAll,
   onBuySeed,
   heroPortrait,
+  tenderFigure,
 }) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -414,7 +417,7 @@ export const VisualSpiritGarden: React.FC<VisualSpiritGardenProps> = ({
   return (
     <Panel animate>
       <ScrollHeader title="Herb terraces" meta={`Lv.${herbTerraceLevel} · ${Math.round(100 / growTimeMult)}% speed`} />
-      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} />
+      <GardenStage className="mb-2.5" plots={plots} herbs={herbs} terraceLevel={herbTerraceLevel} growTimeMult={growTimeMult} heroPortrait={heroPortrait} figure={tenderFigure} />
 
       {/* Main actions: tend and harvest */}
       <div className="grid grid-cols-2 gap-2">

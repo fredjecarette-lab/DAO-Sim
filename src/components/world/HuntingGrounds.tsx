@@ -518,9 +518,9 @@ const MonsterSheet: React.FC<{
         <div className="space-y-4">
           {!isBoss ? (
             <div className="grid grid-cols-3 gap-1.5">
-              <StatTile label="Its health" value={n(ms.hp)} />
-              <StatTile label="Its attack" value={n(ms.atk)} tone="vermilion" />
-              <StatTile label="Its defence" value={n(ms.def)} tone="jade" />
+              <StatTile label="Health" value={n(ms.hp)} />
+              <StatTile label="Attack" value={n(ms.atk)} tone="vermilion" />
+              <StatTile label="Defence" value={n(ms.def)} tone="jade" />
               <StatTile label="Your hit" value={n(fp.hit)} tone="gold" />
               <StatTile label="Fight" value={fmtSec(fp.fightMs)} />
               <StatTile label="Health lost" value={`${Math.round((fp.dmgPerFight / prof.maxHp) * 100)}%`} tone={fp.risk === "hard" || fp.risk === "deadly" ? "vermilion" : undefined} />

@@ -45,6 +45,7 @@ import { DaoImg } from "./DaoImg";
 import { CompanionCard } from "./companions/CompanionCard";
 import { BountyBoard, type BountyActions } from "./sect/BountyBoard";
 import { getBuildingStageArt } from "../data/buildingIllustrations";
+import { artFor } from "../data/artRegistry";
 import {
   Button,
   EmptyState,
@@ -683,6 +684,7 @@ const BuildingScreen: React.FC<
             onHarvestAll={onHarvestAll}
             onBuySeed={onBuySeed}
             heroPortrait={lifeView?.heroPortrait}
+            tenderFigure={(game.stewards.garden && artFor("figures/companions", game.stewards.garden)) || artFor("figures/hero", "walk")}
           />
         );
       case "alchemy_hall":

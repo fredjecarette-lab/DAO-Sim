@@ -180,13 +180,16 @@ export const HuntingGrounds: React.FC<{
         <div className="mt-3 rounded-md border border-ink/10 bg-paper-2/70 p-2.5">
           <div className="flex items-center gap-2.5">
             <button type="button" className="pressable shrink-0" onClick={() => setFoodOpen(true)} aria-label="Choose food">
-              {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} count={dishCount} /> : <Seal glyph="食" tone="muted" size={40} />}
+              {dish ? <ItemIcon kind="dish" itemKey={dish.id} size={40} /> : <Seal glyph="食" tone="muted" size={40} />}
             </button>
             <div className="min-w-0 flex-1">
               <div className="truncate text-[13px] font-bold text-ink">{dish ? dish.name : "No food chosen"}</div>
               <div className="text-[11.5px] text-ink-3">
-                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ` : ""}
-                {totalFood} dishes in the bag
+                {/* The count sits in the line, not on the picture (it covered the dish). */}
+                {dish ? `Heals ${Math.round(dish.heal * 100)}% · ${dishCount.toLocaleString()} left` : ""}
+                {!dish || totalFood !== dishCount
+                  ? `${dish ? " · " : ""}${totalFood.toLocaleString()} ${totalFood === 1 ? "dish" : "dishes"} in the bag`
+                  : ""}
               </div>
             </div>
             <Button variant={m.autoEat ? "jade" : "ghost"} size="sm" onClick={actions.toggleAutoEat}>

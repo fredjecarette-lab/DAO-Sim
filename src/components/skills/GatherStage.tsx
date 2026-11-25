@@ -95,6 +95,7 @@ interface Rig {
   fx: HTMLDivElement | null;
   float: HTMLDivElement | null;
   rod: SVGGElement | null;
+  poseA: HTMLImageElement | null;
   poseB: HTMLImageElement | null;
 }
 
@@ -109,7 +110,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
   const skill = node.skill;
   const key = node.primaryDrop.key;
   const reduced = useReducedMotion();
-  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, poseB: null }).current;
+  const rig = useRef<Rig>({ world: null, hero: null, tool: null, spot: null, flash: null, fx: null, float: null, rod: null, poseA: null, poseB: null }).current;
   const rock = useRef<RockRefs>({ cracks: [], glints: null });
   const tree = useRef<TreeRefs>({ crown: null, notch: null });
   const plant = useRef<PlantRefs>({ buds: [], sway: null });
@@ -144,7 +145,12 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
     const H = world.clientHeight;
     const groundY = H - 9;
     const final = k === n;
-    const swap = () => play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
+    // The action pose replaces the wind-up (one shows at a time; the cut-outs differ in outline).
+    const swap = () => {
+      if (!rig.poseB) return;
+      play(rig.poseB, [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1, offset: 0.44 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.86 }], { duration: STROKE_MS });
+      play(rig.poseA, [{ opacity: 1 }, { opacity: 1, offset: 0.38 }, { opacity: 0, offset: 0.44 }, { opacity: 0, offset: 0.8 }, { opacity: 1, offset: 0.86 }], { duration: STROKE_MS });
+    };
     const sp = boxIn(rig.spot, world);
     if (skill === "mining" || skill === "logging") {
       if (!reduced) {
@@ -405,7 +411,7 @@ export const GatherStage: React.FC<GatherStageProps> = ({ game, node, actionMs, 
             <div className="hs-idle">
               {poseA ? (
                 <div className="relative" style={{ height: 124, width: 124 * 0.8 }}>
-                  <img src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
+                  <img ref={(el) => void (rig.poseA = el)} src={poseA} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom" />
                   {poseB && <img ref={(el) => void (rig.poseB = el)} src={poseB} alt="" decoding="async" className="absolute inset-0 h-full w-full object-contain object-bottom opacity-0" />}
                 </div>
               ) : (

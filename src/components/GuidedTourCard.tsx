@@ -53,9 +53,9 @@ export const GuidedTourCard: React.FC<GuidedTourCardProps> = ({
       scrollLabel: "Scroll II",
       mentor: "Fate Sight",
       title: "Construct Your Sect & Start Gathering",
-      storyHint: "“Cloudpeak burned once because you defied Heaven. Raise its halls again—people will climb to a lit gate.”",
+      storyHint: "“Cloudpeak burned once because you defied Heaven. Raise its halls again, and people will climb to a lit gate.”",
       whyItMatters:
-        "Sect buildings generate passive Spirit Stones/sec and draw Gate Visitors. Gathering mines Ore & Wood—even while offline.",
+        "Sect buildings generate passive Spirit Stones/sec and draw Gate Visitors. Gathering mines Ore & Wood, even while offline.",
       actionLabel: "Open Sect Map",
       sceneUrl: "/src/assets/images/sect_map_panorama_1794845936313.webp",
       done:

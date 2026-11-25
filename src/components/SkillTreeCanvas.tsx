@@ -698,7 +698,7 @@ const SkillDetailPanel: React.FC<SkillDetailPanelProps> = ({ skill, skills, allS
         <dd className={reqMet ? "text-[#145c42]" : "font-medium text-[#9e2433]"}>
           {reqDef && skill.requires
             ? `${reqDef.name} Rank ${skill.requires.rank} (now ${reqRank})${reqMet ? " ✓" : ""}`
-            : "Nothing — root skill"}
+            : "None: the root skill"}
         </dd>
         {unlocks.length > 0 && (
           <>

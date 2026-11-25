@@ -16,7 +16,7 @@ import { useLayoutEffect, useState, type RefObject } from "react";
  * only sometimes (it waits again on every opening).
  */
 export function useWindowReady(ref: RefObject<HTMLElement | null>, opts: { active?: boolean; maxMs?: number } = {}): boolean {
-  const { active = true, maxMs = 420 } = opts;
+  const { active = true, maxMs = 260 } = opts;
   const [ready, setReady] = useState(false);
   useLayoutEffect(() => {
     if (!active) {

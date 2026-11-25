@@ -373,14 +373,20 @@ export function useSectActions(
         protagonist: {
           ...prev.protagonist,
           equippedCostumeId: costumeId,
+          // A look keeps the blessing of the blessed outfit worn before it.
+          blessingCostumeId: costume.cosmetic
+            ? prev.protagonist.blessingCostumeId ?? (prev.protagonist.equippedCostumeId.startsWith("wardrobe_") ? undefined : prev.protagonist.equippedCostumeId)
+            : costumeId,
           unlockedCostumes: nextUnlocked,
         },
         log: appendLog(
           prev.log,
           prev.day,
           alreadyUnlocked
-            ? `Changed vestments to ${costume.name}.`
-            : `Unlocked & donned ${costume.name}!`
+            ? `Changed into the ${costume.name}.`
+            : costume.firstThought
+              ? `Unlocked the ${costume.name}. “${costume.firstThought}”`
+              : `Unlocked & donned ${costume.name}!`
         ),
       };
     });

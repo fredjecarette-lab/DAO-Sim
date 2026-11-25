@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { closeWindows } from "../../utils/windowNav";
 import type { IdleSkillId } from "../../types/game";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
+import type { WardrobeAnnouncement } from "../character/useWardrobeNews";
 import type { LevelUpAnnouncement } from "../skills/LevelUpToast";
 import { SkillSeal } from "../skills/skillUi";
 import { DaoImg } from "../DaoImg";
@@ -87,7 +88,38 @@ interface TopBarProps {
   /** A skill just levelled up: the bar announces it for a moment (tap opens the skill). */
   levelUp?: LevelUpAnnouncement | null;
   onOpenLevelUp?: (skill: IdleSkillId) => void;
+  /** A Wardrobe look is ready to claim (tap opens the Wardrobe). */
+  wardrobeNews?: WardrobeAnnouncement | null;
+  onOpenWardrobe?: () => void;
 }
+
+/** Like the level-up news: the look's portrait, its name in gold, and a tap opens the Wardrobe. */
+const WardrobeBanner: React.FC<{ news: WardrobeAnnouncement; onOpen?: () => void }> = ({ news, onOpen }) => (
+  <button
+    key={news.key}
+    type="button"
+    onClick={() => {
+      closeWindows();
+      onOpen?.();
+    }}
+    className="topbar-news pressable absolute inset-0 flex items-center gap-2.5 overflow-hidden pl-3 pr-3 text-left"
+    role="status"
+    aria-label={`${news.blessed ? "New vestments" : "A new look"}: ${news.name}. Open the Wardrobe`}
+  >
+    <span className="topbar-news-seal block h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-gold-2 bg-lacquer-2">
+      <DaoImg src={news.portraitUrl} alt="" className="h-full w-full scale-[1.35] object-cover object-[center_14%]" />
+    </span>
+    <span className="min-w-0 flex-1 leading-tight">
+      <span className="topbar-news-title block truncate font-heading text-[15px] font-bold tracking-[0.02em]">
+        {news.blessed ? "New vestments" : "A new look"}: {news.name}
+      </span>
+      <span className="block truncate text-[11px] text-[#c9c3b4]">
+        {news.more > 0 ? `And ${news.more} more. ` : ""}Tap to try it on in the Wardrobe.
+      </span>
+    </span>
+    <span className="topbar-news-sheen pointer-events-none absolute inset-y-0 w-1/3" aria-hidden="true" />
+  </button>
+);
 
 /**
  * The bar turns into the news for a moment: the skill's seal, "Mining reached Lv.12" in gold, a sheen
@@ -140,6 +172,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   activeGather,
   levelUp,
   onOpenLevelUp,
+  wardrobeNews,
+  onOpenWardrobe,
 }) => {
   const qiPct = Math.max(0, Math.min(100, (qi / Math.max(1, maxQi)) * 100));
   // Windows open below the bar (--topbar-bottom), so it keeps its height known to them.
@@ -178,8 +212,8 @@ export const TopBar: React.FC<TopBarProps> = ({
       style={{ paddingTop: "var(--safe-top)" }}
     >
       <div className="relative mx-auto h-[var(--topbar-h)] w-full max-w-3xl">
-      {levelUp && <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} />}
-      <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", levelUp && "topbar-row-away")}>
+      {levelUp ? <LevelUpBanner news={levelUp} onOpen={onOpenLevelUp} /> : wardrobeNews && <WardrobeBanner news={wardrobeNews} onOpen={onOpenWardrobe} />}
+      <div className={cx("topbar-row flex h-full w-full items-center gap-2 pl-3 pr-2", (levelUp || wardrobeNews) && "topbar-row-away")}>
         <button
           type="button"
           onClick={go(onOpenCharacter)}

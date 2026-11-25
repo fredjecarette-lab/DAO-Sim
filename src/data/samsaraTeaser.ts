@@ -4,7 +4,7 @@
 export const SAMSARA_TEASER = {
   title: "The Sealed Wheel of Samsara",
   plain:
-    "At Soul Transformation, you may turn the Wheel and begin a new life for permanent Dao Marks—more the higher you climbed—boosting your Qi, Power and gathering forever. Your life-skill levels, spirit roots, Comprehension, half your Dao Heart, attuned meditation spots, one heirloom piece of gear and all discoveries come with you, and those you loved carry echoes of your bond; everything else begins anew.",
+    "At Soul Transformation, you may turn the Wheel and begin a new life for permanent Dao Marks (more the higher you climbed), boosting your Qi, Power and gathering forever. Your life-skill levels, spirit roots, Comprehension, half your Dao Heart, attuned meditation spots, one heirloom piece of gear and all discoveries come with you, and those you loved carry echoes of your bond; everything else begins anew.",
   glimpses: [
     "Beneath the floor of your seclusion chamber, a ring of pale bronze turns a hair's breadth whenever your breath stills. Nothing is carved upon its rim yet, only the faint warmth of paths walked before your bones knew their name. Whoever laid it there meant for you to find it once your roots ran deep enough to hold.",
     "At night the rim hums like a distant temple bell struck underwater, and dust gathers along its spokes in the shape of familiar sleeves and half-remembered vows. It does not ask what you are willing to lose; it weighs what has already become part of your marrow. Skills honed by patient hands, stones you have quieted, and a single treasured blade seem to gleam brighter when you step near.",

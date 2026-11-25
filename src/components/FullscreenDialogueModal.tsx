@@ -548,14 +548,14 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                   onClick={() => onToggleFavorite(companion.id)}
                   aria-label={
                     gameState.favoriteCompanionId === companion.id
-                      ? "Uncrown Favorite Consort"
-                      : "Crown as Favorite Consort"
+                      ? "Uncrown Favourite Consort"
+                      : "Crown as Favourite Consort"
                   }
                   aria-pressed={gameState.favoriteCompanionId === companion.id}
                   title={
                     gameState.favoriteCompanionId === companion.id
-                      ? "Crowned Favorite Consort (+16% Qi, +85 Power)"
-                      : "Crown as Favorite Consort (+16% Qi, +85 Power)"
+                      ? "Crowned Favourite Consort (+16% Qi, +85 Power)"
+                      : "Crown as Favourite Consort (+16% Qi, +85 Power)"
                   }
                   className={`${headerShell} grid h-11 w-11 ${
                     gameState.favoriteCompanionId === companion.id
@@ -662,7 +662,7 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       {companion.name}
                     </h3>
                     {gameState.favoriteCompanionId === companion.id && (
-                      <Seal glyph="后" size={22} label="Crowned Favorite" />
+                      <Seal glyph="后" size={22} label="Crowned Favourite" />
                     )}
                   </div>
                   <p className="mt-0.5 text-[12px] font-semibold leading-snug text-gold">
@@ -966,8 +966,8 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                       <Crown className="h-4 w-4 shrink-0 text-gold-2" />
                       <span className="truncate">
                         {m.elevationRank
-                          ? `Heart Event Ready — Claim as ${m.elevationRank}: ${m.title}`
-                          : `Heart Event Unlocked: ${m.title}`}
+                          ? `${m.title} · rise to ${m.elevationRank}`
+                          : `${m.title} · ready`}
                       </span>
                     </span>
                     <span className="shrink-0 rounded-full bg-gold-2 px-2.5 py-0.5 text-[11px] font-bold text-[#16171c]">

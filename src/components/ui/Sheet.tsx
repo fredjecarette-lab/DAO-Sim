@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { cx } from "./cx";
 import { InkIcon } from "./InkIcons";
 import { EASE_INK } from "./Motion";
 import { useWindowReady } from "./useWindowReady";
-import { onCloseWindows } from "../../utils/windowNav";
+import { backdropCarriesOver, onCloseWindows, registerWindowLayer } from "../../utils/windowNav";
 
 function useEscape(open: boolean, onClose: () => void) {
   const ref = useRef(onClose);
@@ -88,6 +88,9 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
   // The page dims at once (the tap is felt); the sheet slides up when its pictures and lettering are
   // ready, so it never arrives with blanks that pop in.
   const ready = useWindowReady(panelRef);
+  // Opened over (or straight after) another window: the dim carries over instead of fading in again.
+  const [carry] = useState(backdropCarriesOver);
+  useLayoutEffect(registerWindowLayer, []);
   // The top bar stays usable above it; tapping it closes the sheet (utils/windowNav.ts).
   useEffect(() => onCloseWindows(onClose), [onClose]);
   return (
@@ -101,7 +104,7 @@ const SheetLayer: React.FC<Omit<SheetProps, "open"> & { titleId: string }> = ({
         aria-hidden="true"
         className="absolute inset-0 bg-[#0f1013]/55"
         onClick={onClose}
-        initial={{ opacity: 0 }}
+        initial={{ opacity: carry ? 1 : 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}

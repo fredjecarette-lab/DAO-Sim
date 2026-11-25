@@ -202,6 +202,11 @@ const CHECKS: Check[] = [
     },
   },
   {
+    id: "em-dash",
+    about: "An em dash (the house style has none: use a comma, colon, semicolon or full stop)",
+    test: (s) => (/\S\s?—\s?\S/.test(s) ? s.slice(Math.max(0, s.indexOf("—") - 30), s.indexOf("—") + 30) : null),
+  },
+  {
     id: "game-lingo",
     about: "Menu talk instead of in-world wording (“Req 5♥”, “Quest Ch. II”, “Your turn”): say “at 5♥, after the second chapter of her tale”",
     test: (s) => {

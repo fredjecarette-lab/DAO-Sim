@@ -2618,7 +2618,7 @@ export function getCompanionBondQuest(
       storyPrompt: `Living inside the sect means navigating other strong personalities: ${companion.name} enjoys sharing ${fav} with ${allyName}, but bristles at ${rivalName} and ${peeve}. Bring 1 Jade Lotus and 95 Spirit Stones to host a private reconciliation tea.`,
       completionReply: isMale
         ? `*${companion.name} laughs after clearing the air.* “You know how to keep a courtyard of proud cultivators from drawing blades on each other. Even ${rivalName} had to respect your judgment!”`
-        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* “I don't mind ${rivalName}'s temper any more—so long as you keep saving your warmest smile for me.”`,
+        : `*${companion.name} sips her ${fav} beside you, her fingers brushing your wrist beneath the table.* “I don't mind ${rivalName}'s temper any more, so long as you keep saving your warmest smile for me.”`,
       innerThought: isMale
         ? "He commands both strength and wisdom."
         : "I'm not just a guest in his sect any more; I want to be the one closest to him.",
@@ -2664,7 +2664,7 @@ export function getCompanionBondQuest(
         ? `At 74+ Brotherhood and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to toast ${companion.name}'s unbreakable place at the summit of your restored sect.`
         : `At 74+ Affection and 62+ Trust, bring 160 Spirit Stones and 1 Blood Orchid to seal an intimate, lifelong vow with ${companion.name} in the Crimson-Jade Pavilion.`,
       completionReply: isMale
-        ? `*${companion.name} drains the crimson spirit wine and clasps your forearm with fierce pride.* “Let the Nine Heavens send whatever tribulations they dare—we'll break them together!”`
+        ? `*${companion.name} drains the crimson spirit wine and clasps your forearm with fierce pride.* “Let the Nine Heavens send whatever tribulations they dare. We'll break them together!”`
         : `*${companion.name} tilts her chin up for a slow, breathless kiss beneath the crimson silk lanterns.* *${quirk}* “You rebuilt this sect from ruins, and you rebuilt my life along with it. Keep me beside you forever, my Lord.”`,
       innerThought: isMale
         ? "One banner, one brotherhood, for ten thousand years."

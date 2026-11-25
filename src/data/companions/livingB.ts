@@ -357,7 +357,7 @@ const SUTANG: LivingTogetherPack = {
           "noble",
           "Taste each one properly and guess honestly",
           "*You taste each cup with real care.* The second is from a mountain house. The rest... I'm guessing.",
-          "*She whoops.* “Four wrong! Four cups! You got the mountain one, which, fine, that's the easy one, the owner drinks his own stock—” *She scribbles a note, grinning.* “You actually tried, though. Most people just say 'it's nice'. 'It's nice' is an insult in my trade.”",
+          "*She whoops.* “Four wrong! Four cups! You got the mountain one, which, fine, that's the easy one, the owner drinks his own stock…” *She scribbles a note, grinning.* “You actually tried, though. Most people just say 'it's nice'. 'It's nice' is an insult in my trade.”",
           "He tasted them properly, even the ones he couldn't place. Maids notice who tastes and who swallows.",
           { affection: 2, trust: 1 }
         ),
@@ -365,7 +365,7 @@ const SUTANG: LivingTogetherPack = {
           "charm",
           "Pay the five cups up front and ask for the scandals",
           "Forget the guessing. I'll pay the five cups now. Tell me the scandals.",
-          "*Her eyes light like lanterns.* “Oh, you're a customer. A real one.” *She whips off the ribbon and leans in.* “Cup one: the owner's wife waters the leaves with rice wine and he thinks it's the soil, and cup two, well, you didn't hear it from me—” *She doesn't stop for an hour.*",
+          "*Her eyes light like lanterns.* “Oh, you're a customer. A real one.” *She whips off the ribbon and leans in.* “Cup one: the owner's wife waters the leaves with rice wine and he thinks it's the soil, and cup two, well, you didn't hear it from me…” *She doesn't stop for an hour.*",
           "Five scandals and one listener who laughed in all the right places. Best afternoon of the month.",
           { affection: 2 }
         ),
@@ -373,7 +373,7 @@ const SUTANG: LivingTogetherPack = {
           "intimate",
           "Let her blindfold you, then guess her instead",
           "Tie it on. *Blindfolded, you catch her wrist as she sets down the third cup.* This one's from the girl with the ribbons.",
-          "*She squeaks, and the cup rattles in its saucer.* “That's—that's not a teahouse, that's cheating, that's—” *She doesn't pull her wrist away.* “...What does it taste of, then? Hypothetically. For my notes.”",
+          "*She squeaks, and the cup rattles in its saucer.* “That's… that's not a teahouse, that's cheating, that's…” *She doesn't pull her wrist away.* “...What does it taste of, then? Hypothetically. For my notes.”",
           "He guessed me blindfolded. I wrote nothing down. I'll remember every word anyway.",
           { affection: 2 }
         ),
@@ -405,7 +405,7 @@ const SUTANG: LivingTogetherPack = {
           "villain",
           "Steal her tray and her ribbon in one move",
           "*You pluck the tray from her hands and the ribbon from her hair in a single movement.* Lesson one: never trust the other side.",
-          "*She stares at her empty hands, then at her ribbon in yours.* “You robbed me. In a spar. That's—” *Her mouth twitches.* “That's the only fighting style I've ever actually respected. Give it back. No, teach me first, then give it back.”",
+          "*She stares at her empty hands, then at her ribbon in yours.* “You robbed me. In a spar. That's…” *Her mouth twitches.* “That's the only fighting style I've ever actually respected. Give it back. No, teach me first, then give it back.”",
           "I'm hopeless at hitting people. Taking things off them, though... that I could learn.",
           { affection: 1, awe: 1 }
         ),
@@ -525,7 +525,7 @@ const SUTANG: LivingTogetherPack = {
           "charm",
           "Trade the aunt a juicier rumour about yourself",
           "Auntie, I'll trade you a better one: the Sect Master can't sing to save his life.",
-          "*The aunt cackles and knocks off twenty. Su Tang grabs your arm, hissing with joy.* “You sold yourself! You sold a rumour about yourself for a discount! That's—” *she presses a hand to her heart* “—that's the most beautiful thing I've ever seen anyone do.”",
+          "*The aunt cackles and knocks off twenty. Su Tang grabs your arm, hissing with joy.* “You sold yourself! You sold a rumour about yourself for a discount! That's…” *she presses a hand to her heart* “…that's the most beautiful thing I've ever seen anyone do.”",
           "He's a natural. A natural! I'm going to make him my apprentice. Don't tell him.",
           { affection: 3, awe: 1 }
         ),

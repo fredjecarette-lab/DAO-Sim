@@ -1126,7 +1126,7 @@ export const LIVING: LivingTogetherPack[] = [
         "tea",
         "likes",
         "Silence Isn't a Line",
-        `*In her silver tower at the Starfall Court, Xing Lan pours tea and recites, in a bored voice, the conversation you are about to have.* “You'll praise the cups. I'll say they're older than your sect. You'll ask about my week, and I'll say —” *She stops, cup halfway to her lips, because you have simply sat down and begun to drink in silence.* *She narrows her eyes.* “That isn't a line. Silence isn't a line.”`,
+        `*In her silver tower at the Starfall Court, Xing Lan pours tea and recites, in a bored voice, the conversation you are about to have.* “You'll praise the cups. I'll say they're older than your sect. You'll ask about my week, and I'll say…” *She stops, cup halfway to her lips, because you have simply sat down and begun to drink in silence.* *She narrows her eyes.* “That isn't a line. Silence isn't a line.”`,
         o(
           "noble",
           "Tell her it doesn't need to be. Keep drinking.",
@@ -1139,7 +1139,7 @@ export const LIVING: LivingTogetherPack[] = [
           "charm",
           "Recite her next line before she can.",
           `And now you'll say ‘That's cheating, villain,’ and pretend you're not pleased.`,
-          `*Her mouth opens, and closes.* “That's —” *She stops herself so hard she nearly chokes on her tea.* *Then, with enormous dignity:* “That's an excellent blend, I was going to say. Entirely different.” *Her ears are pink.*`,
+          `*Her mouth opens, and closes.* “That's…” *She stops herself so hard she nearly chokes on her tea.* *Then, with enormous dignity:* “That's an excellent blend, I was going to say. Entirely different.” *Her ears are pink.*`,
           `He read me. Badly, rudely and correctly. I'm going to need more tea.`,
           { affection: 2 },
         ),

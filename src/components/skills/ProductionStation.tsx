@@ -169,7 +169,7 @@ const effectText = (e?: ConsumableEffect) => {
     meditationXp: "Meditation XP",
     doubleDrop: "double drops",
     huntAttack: "hunting attack",
-    huntDefense: "hunting defense",
+    huntDefense: "hunting defence",
     huntHp: "hunting health",
     huntSpoils: "hunting spoils",
     detox: "toxicity decay",

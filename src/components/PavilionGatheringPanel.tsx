@@ -107,7 +107,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   const favGuest = selectedGuests.find((c) => c.id === gameState.favoriteCompanionId && c.gender === "female");
   if (favGuest && selectedGuests.some((c) => c.id !== favGuest.id && c.gender === "female")) {
     chemistryNotes.push({
-      text: `${favGuest.name}: Crowned Favorite Consort at Table`,
+      text: `${favGuest.name}: Crowned Favourite Consort at Table`,
       tone: "spark",
     });
   }

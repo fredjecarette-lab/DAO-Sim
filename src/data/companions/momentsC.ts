@@ -163,7 +163,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       "guwen_m10",
       60,
       "The Physician Is Fine",
-      "*Gu Wen sits wrapped in three blankets in his own clinic, nose red, glaring at you over a cup of his own bitterest tonic.* “Hm. Don't. Don't say it.” *He sneezes on his folio.* “I am entirely well, Brother. My pulse is—” *Another sneeze.* “—irrelevant.”",
+      "*Gu Wen sits wrapped in three blankets in his own clinic, nose red, glaring at you over a cup of his own bitterest tonic.* “Hm. Don't. Don't say it.” *He sneezes on his folio.* “I am entirely well, Brother. My pulse is…” *Another sneeze.* “…irrelevant.”",
       ["noble", "Take his pulse and diagnose him", "Give me your wrist. Hm. Wind-cold, two days ignored, and a physician who won't rest.",
         "*He surrenders his wrist with a groan.* “You said 'Hm'. You said it exactly like me.” *He lies back.* “...Correct diagnosis. Insufferable bedside manner. I taught you well, Brother.”",
         "He diagnosed me with my own words and my own pause. I've never been so proud and so annoyed.", { affection: 2, trust: 2 }],
@@ -407,7 +407,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "*She bows stiffly, relieved, and you fight three hard, clean bouts in the dusk.* *At the end she's panting and calm again.* “Three-nil. Doesn't count, I was distracted.” *A pause.* “...Thanks for not making me say it.”",
         "He let me hide behind the sabre. He knew exactly why. He let me anyway.", { affection: 2, trust: 2 }],
       ["charm", "Ask her to say the stupid thing first", "Say the stupid thing first. Then we'll spar.",
-        "*She opens her mouth. Closes it. Goes from scarlet to crimson.* “I— you— the stupid thing is—” *She draws her sabre.* “EN GARDE.” *She attacks with such fury you nearly lose, and she never does say it.*",
+        "*She opens her mouth. Closes it. Goes from scarlet to crimson.* “I… you… the stupid thing is…” *She draws her sabre.* “EN GARDE.” *She attacks with such fury you nearly lose, and she never does say it.*",
         "I almost said it. I ALMOST said it. I'm going to fight him every day until it stops being true.", { affection: 3 }],
       ["intimate", "Step close in guard stance", "Then come closer. It's the only way you'll ever land one.",
         "*She steps in, sabre up, and stops a hand's breadth from your chest.* *Neither of you moves. She is breathing very fast.* “...This isn't a guard stance,” she says, very quietly. *She doesn't step back.*",
@@ -456,13 +456,13 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "Snow war with my rival. I won. He'll say he won. We'll fight about it at dinner. Perfect day.", { affection: 3 }],
       ["intimate", "Squeeze into the fort beside her", "Crawl into the fort with her and sit shoulder to shoulder against the wall.",
         "*It's far too small for two. She stiffens, then slowly lets her shoulder rest against yours, and watches the snow fall through the gap in the wall.* “...It's warmer with two,” she mutters. “Tactically.” *She doesn't move for a long time.*",
-        "Tactically warmer. That's what I said. My face was so hot the snow was melting. He didn't say anything. I love— I like that about him.", { affection: 3, trust: 1 }]
+        "Tactically warmer. That's what I said. My face was so hot the snow was melting. He didn't say anything. I love… I like that about him.", { affection: 3, trust: 1 }]
     ),
     m(
       "qinshuang_m09",
       60,
       "The Secret Page",
-      "*You find Qin Shuang's tally book open on the arena bench, past the pages of duels, to a page she has clearly been hiding.* *She comes back, sees you holding it, and freezes.* “Put it down.” *It's a page of tally marks with a heading scrubbed out.* “That's— it's a different score. It's nothing. PUT IT DOWN.”",
+      "*You find Qin Shuang's tally book open on the arena bench, past the pages of duels, to a page she has clearly been hiding.* *She comes back, sees you holding it, and freezes.* “Put it down.” *It's a page of tally marks with a heading scrubbed out.* “That's… it's a different score. It's nothing. PUT IT DOWN.”",
       ["noble", "Close it without reading and hand it back", "Close the book without looking further and hand it back to her.",
         "*She snatches it and clutches it to her chest, breathing hard.* “...You didn't read it.” *You shake your head.* *She stares at you, then mutters,* “It's the times you smiled at me. Forty-one.” *Then she runs.*",
         "He didn't read it, so I told him. I'm an idiot. I'd do it again. Forty-two, actually. He smiled when I said it.", { affection: 2, trust: 2 }],
@@ -897,7 +897,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "*A silence long enough to freeze the arrow in the snow twice.* “We do not repeat a question. We also do not answer this one.” *She looses another, perfectly.* *Then, without turning:* “...You were in the gateway. That is all.”",
         "He asked what distracted me. The answer was standing in the gate. I refused to say it. He heard it anyway.", { affection: 3 }],
       ["villain", "Retrieve the arrow and keep it", "Walk out into the snow, pick up the stray arrow, and tuck it into your belt.",
-        "*Her voice is ice.* “Return that.” *You decline.* *She takes a step toward you, frost spreading.* “Kneel—” *She stops.* *A long breath, misting.* “...Keep it, then. It is the only arrow of Ours that has ever missed. It may as well belong to the reason.”",
+        "*Her voice is ice.* “Return that.” *You decline.* *She takes a step toward you, frost spreading.* “Kneel…” *She stops.* *A long breath, misting.* “...Keep it, then. It is the only arrow of Ours that has ever missed. It may as well belong to the reason.”",
         "He took my one miss as a trophy. I wanted to freeze him. I gave it to him instead. I said why. Fool.", { affection: 2, awe: 1 }]
     ),
     m(
@@ -1137,7 +1137,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
         "*She roars with laughter, nearly drops the billet.* “Sweetly! Sovereign, that was me being gentle!” *She waggles the tongs at you.* “Keep pumping and I'll show you what sweet sounds like. Then you'll wish I'd kept shouting.”",
         "He called my shouting sweet. Either he's mad or he's flirting. Both. I like both.", { affection: 3 }],
       ["villain", "Speed the bellows to test her timing", "Pump harder, just slightly, to see whether she notices the heat climbing.",
-        "*She notices in two breaths.* *Her tongs snap up and point at you.* “Oh, you sneaky— You're testing my eye?” *She grins, fierce.* “Fine. I'll fold it at this heat. Watch and weep, Sovereign. No smith in the Wastes could do it but me.”",
+        "*She notices in two breaths.* *Her tongs snap up and point at you.* “Oh, you sneaky… You're testing my eye?” *She grins, fierce.* “Fine. I'll fold it at this heat. Watch and weep, Sovereign. No smith in the Wastes could do it but me.”",
         "He tried to trip me with heat and I folded it anyway. Show-off. Him or me? Both of us.", { affection: 1, awe: 2 }]
     ),
     m(
@@ -1491,7 +1491,7 @@ export const MOMENTS: Record<string, CompanionMoment[]> = {
       "Horse Trading at the Ash Fair",
       "*The frontier horse fair at the edge of the Wastes, dust and shouting.* *Feng Ling has her hand on the neck of a huge black warhorse and is screaming at a breeder about its price, enjoying herself enormously.* *She spots you.* “Villain! Tell this thief his horse is spavined!” *She lowers her voice.* “It isn't. It's perfect. Help me lie.”",
       ["noble", "Pay the breeder's fair price for her", "It's a fine horse at a fair price. Here's the silver. Consider it a gift, War-Queen.",
-        "*She whirls on you, outraged.* “You PAID? Full price? Where's the fun in—” *She stops.* *She looks at the horse, then at you.* “...A gift.” *Gruffly:* “Nobody gives the War-Queen gifts. They give tribute.” *She mounts.* “I'll call him Villain.”",
+        "*She whirls on you, outraged.* “You PAID? Full price? Where's the fun in…” *She stops.* *She looks at the horse, then at you.* “...A gift.” *Gruffly:* “Nobody gives the War-Queen gifts. They give tribute.” *She mounts.* “I'll call him Villain.”",
         "He bought me a horse at full price and called it a gift. I named the horse after him. Don't tell him why.", { affection: 2, trust: 2 }],
       ["charm", "Join the lie with a flourish", "Spavined, clearly. And the left eye wanders. Tragic beast. We'll take it off your hands as a kindness.",
         "*The breeder protests. Feng Ling joins in, mournful.* “Tragic! The eye!” *Five minutes later she has the horse at half price and is leading it away, shaking with laughter.* “The EYE! Pretty one, you're wasted on sects. Ride with my banners.”",

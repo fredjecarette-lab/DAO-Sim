@@ -282,6 +282,15 @@ export const HANDBOOK: HandbookChapter[] = [
         ],
       },
       {
+        heading: "The Wardrobe",
+        items: [
+          "Open it from the Wardrobe button on your portrait (Character › Hero) or the menu. **20 outfits**, each in **5 stances**: Sovereign Poise, Sword Stance, Dao Ascension, Tea & Stillness and At Ease. The stance you pick is the portrait the whole game shows.",
+          "**Blessed vestments** (5) each carry a blessing: Power, Qi and breakthrough chance. They open with your realm, your path, your renown or your domains.",
+          "**Looks** (15) are earned through the life you live: a skill’s level (Farming, Spirit Fishing, Alchemy, Forging), expeditions, bounties, Pavilion gatherings, your Inner Circle, a bond’s fifth rung, a realm, the Fated Villain path or a Samsara. Each shows how far along you are.",
+          "Wearing a look never costs power: **the last blessing you wore stays with you**. When a look is ready, the top bar announces it and the Wardrobe button shows a count; tap **Claim & wear**.",
+        ],
+      },
+      {
         heading: "Hunting (World › Hunt)",
         items: [
           "14 zones, one per realm. Each later zone needs its realm **and** the previous zone’s guardian beaten.",

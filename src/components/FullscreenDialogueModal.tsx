@@ -2,9 +2,11 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { sceneText } from "./ui/SceneText";
 import { hasMetCompanion } from "../data/companions/costars";
 import { knownTastes } from "../game/giftKnowledge";
+import { bondGate, knownLovedGifts, type BondGateNeed } from "../data/guidedDialogue";
 import { createPortal } from "react-dom";
 import {
   BookOpen,
+  Check,
   ChevronDown,
   ChevronUp,
   Crown,
@@ -50,6 +52,12 @@ import { resolveConversationMoodIllustration } from "../data/companionIllustrati
 import { Button, InkIcon, Panel, ProgressBar, ScrollHeader, Seal, StatTile } from "./ui";
 import { Collapse, GiftTile, InfoRow, InkChoice } from "./companions/shared";
 
+/** One chip of the next-step checklist: "Trust 18 of 24" until met, then "Trust 24" with a tick. */
+function gateNeedLabel(n: BondGateNeed): string {
+  if (n.label === "Hearts") return n.met ? `${n.need} hearts` : `Hearts ${n.have} of ${n.need}`;
+  if (n.label.endsWith("tale")) return n.met ? `${n.label}, step ${n.need}` : `${n.label}: finish step ${n.need}`;
+  return n.met ? `${n.label} ${n.need}` : `${n.label} ${n.have} of ${n.need}`;
+}
 
 interface FullscreenDialogueModalProps {
   companion: Companion;
@@ -133,6 +141,9 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
     usedOptionIds,
     episodeBeatStep
   );
+  // What the next step of the bond needs, as a checklist (the heart line under the replies).
+  const gate = bondGate(companion, gameState);
+  const lovedGiftNames = knownLovedGifts(companion, gameState);
 
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [backdropFailed, setBackdropFailed] = useState(false);
@@ -1103,10 +1114,38 @@ export const FullscreenDialogueModal: React.FC<FullscreenDialogueModalProps> = (
                         </span>
                       </button>}
                     </div>
-                    <p className="flex items-start gap-1.5 text-[11.5px] leading-snug text-ink-2">
-                      <Heart className="mt-0.5 h-3 w-3 shrink-0 fill-vermilion text-vermilion" />
-                      <span className="line-clamp-2">{dynamicBeat.nextGoalHint}</span>
-                    </p>
+                    <div className="text-[12px] leading-snug text-ink-2">
+                      <p className="flex items-center gap-1.5">
+                        <Heart className="h-3 w-3 shrink-0 fill-vermilion text-vermilion" />
+                        {gate.note ? (
+                          <span className="font-semibold text-ink">{gate.note}</span>
+                        ) : gate.needs.length ? (
+                          <span>
+                            Next with {companion.name}: <span className="font-semibold text-ink">{gate.title}</span>
+                          </span>
+                        ) : (
+                          <span className="font-semibold text-ink">{gate.title}</span>
+                        )}
+                      </p>
+                      {!gate.note && gate.needs.length > 0 && (
+                        <ul className="mt-1.5 flex flex-wrap gap-1.5 pl-[18px]" aria-label={`What ${gate.title.toLowerCase()} needs`}>
+                          {gate.needs.map((n) => (
+                            <li
+                              key={n.label}
+                              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11.5px] ${
+                                n.met ? "border-jade/40 bg-jade/10 text-jade" : "border-ink/20 bg-paper-4/60 text-ink-2"
+                              }`}
+                            >
+                              {n.met && <Check className="h-3 w-3" aria-label="done" />}
+                              {gateNeedLabel(n)}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {lovedGiftNames.length > 0 && (
+                        <p className="mt-1 pl-[18px] text-ink-3">Loved gifts: {lovedGiftNames.join(", ")}</p>
+                      )}
+                    </div>
 
                     {dynamicBeat.episodeConcluded ? (
                       <div className="rounded-lg bg-paper-4 p-3">

@@ -27,6 +27,7 @@ interface HeroTabProps {
   portraitUrl: string;
   portraitFilter?: string;
   costumeName: string;
+  wardrobeClaimable?: number;
   alignment: AlignmentInfo;
   publicTitle: string;
   onEquip: (slot: EquipPos, uid: string | null) => void;
@@ -62,6 +63,7 @@ export const HeroTab: React.FC<HeroTabProps> = ({
   portraitUrl,
   portraitFilter,
   costumeName,
+  wardrobeClaimable,
   alignment,
   publicTitle,
   onEquip,
@@ -154,10 +156,15 @@ export const HeroTab: React.FC<HeroTabProps> = ({
           <button
             type="button"
             onClick={onOpenWardrobe}
-            aria-label={`Wardrobe: ${costumeName}`}
+            aria-label={`Wardrobe: ${costumeName}${wardrobeClaimable ? `, ${wardrobeClaimable} new to claim` : ""}`}
             className="pressable absolute bottom-2 right-2 flex items-center gap-1 rounded-full border border-gold/60 bg-paper-4/90 px-2.5 py-1 text-[11px] font-semibold text-ink-2"
           >
             <InkIcon name="robe" size={14} className="text-gold" /> Wardrobe
+            {!!wardrobeClaimable && (
+              <span className="ml-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-vermilion px-1 text-[10px] font-bold leading-none text-white">
+                {wardrobeClaimable}
+              </span>
+            )}
           </button>
         </div>
 

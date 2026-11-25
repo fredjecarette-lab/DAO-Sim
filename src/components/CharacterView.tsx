@@ -72,6 +72,8 @@ interface CharacterViewProps {
   alignment: AlignmentInfo;
   publicTitle: string;
   onOpenWardrobe: () => void;
+  /** Looks earned and not yet claimed (badge on the Wardrobe button). */
+  wardrobeClaimable?: number;
   onEquip: (slot: EquipPos, uid: string | null) => void;
   onSetStyle?: (style: import("../types/martial").CombatStyle) => void;
   onAutoEquip?: () => void;
@@ -134,6 +136,7 @@ export const CharacterView: React.FC<CharacterViewProps> = (props) => {
           onAutoEquip={props.onAutoEquip}
           onOpenSkill={(sk) => props.onJump("character", `life:${sk}`)}
           onOpenWardrobe={props.onOpenWardrobe}
+          wardrobeClaimable={props.wardrobeClaimable}
           onGoForge={() => props.onJump("sect", "forge")}
         />
       )}

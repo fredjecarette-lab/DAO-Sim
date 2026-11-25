@@ -78,7 +78,7 @@ export const CompanionCard: React.FC<CompanionCardProps> = ({
             <h3 className="min-w-0 flex-1 truncate font-heading text-[16.5px] font-extrabold leading-tight text-ink">
               {c.name}
             </h3>
-            {isFavorite && <Seal glyph="后" tone="vermilion" size={20} label="Crowned Favorite" />}
+            {isFavorite && <Seal glyph="后" tone="vermilion" size={20} label="Crowned Favourite" />}
             {(gameState.innerCircle ?? []).includes(c.id) && <Seal glyph="心" tone="jade" size={20} label="Inner Circle" />}
             <span className="mt-0.5 shrink-0 text-[11px] tabular-nums text-ink-3">Lv.{c.level}</span>
           </div>

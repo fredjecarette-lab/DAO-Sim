@@ -347,7 +347,7 @@ const CombatSkillPage: React.FC<{ game: GameState; skill: IdleSkillId; onGoHunt?
       <ScrollHeader title={iron ? "Hardened by every blow" : "Trained by the hunt"} />
       <p className="text-[12.5px] leading-relaxed text-ink-2">
         {iron
-          ? `Iron Body grows whenever you hunt, in any style. Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.defensePerIronLevel * 100)}% defense and +${Math.round((lvl - 1) * MARTIAL_TUNING.hpPerIronLevel * 100)}% health while hunting.`
+          ? `Iron Body grows whenever you hunt, in any style. Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.defensePerIronLevel * 100)}% defence and +${Math.round((lvl - 1) * MARTIAL_TUNING.hpPerIronLevel * 100)}% health while hunting.`
           : `${SKILL_DEFS[skill].name} grows when you hunt in this style (choose it on the hunting grounds or your equipment screen). Right now: +${Math.round((lvl - 1) * MARTIAL_TUNING.attackPerStyleLevel * 100)}% attack in this style.`}
       </p>
       <p className="mt-2 text-[12px] text-ink-3">

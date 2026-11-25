@@ -4,6 +4,7 @@ import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
 import { domainRuleStonesPerSec } from "./domains";
 import { DEFAULT_PLAYER_NAME, setPlayerName } from "../game/playerName";
+import { WARDROBE_OUTFITS, isStanceId, stancePortraits, wardrobeEligible } from "./wardrobe";
 import {
   AlignmentInfo,
   BuildingDef,
@@ -176,9 +177,20 @@ export const PROTAGONIST_POSES: {
     name: "Dao Ascension",
     desc: "Robes swept amid swirling golden spirit Qi.",
   },
+  {
+    id: "tea",
+    name: "Tea & Stillness",
+    desc: "Seated cross-legged at a low table with rising steam and a quiet cup in hand, taking a calm breath between schemes.",
+  },
+  {
+    id: "ease",
+    name: "At Ease",
+    desc: "Leaning off duty with loose outer robes and an unhurried smile, as though Heaven’s Script can wait until tomorrow.",
+  },
 ];
 
-export const COSTUMES: CostumeDef[] = [
+/** The five outfits with stat blessings (the first Wardrobe row). */
+const BLESSING_COSTUMES: CostumeDef[] = [
   {
     id: "novice_jade",
     name: "Cloudpeak Jade Vestments",
@@ -188,6 +200,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_jade_sovereign_1794906354874.webp",
       blade: "/src/assets/images/hero_jade_blade_1794906357124.webp",
       ascend: "/src/assets/images/hero_jade_ascend_1794906358730.webp",
+      ...stancePortraits("jade"),
     },
     accentColor: "#1b7a58",
     unlockHint: "Unlocked from the beginning",
@@ -206,6 +219,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_marshal_sovereign_1794906363182.webp",
       blade: "/src/assets/images/hero_marshal_blade_1794906359908.webp",
       ascend: "/src/assets/images/hero_marshal_ascend_1794906358576.webp",
+      ...stancePortraits("marshal"),
     },
     accentColor: "#9e2433",
     unlockHint: "Reach Qi Condensation I or 140 Party Power",
@@ -224,6 +238,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_snow_sovereign_1794906359247.webp",
       blade: "/src/assets/images/hero_snow_blade_1794906359933.webp",
       ascend: "/src/assets/images/hero_snow_ascend_1794906359422.webp",
+      ...stancePortraits("snow"),
     },
     accentColor: "#2d7888",
     unlockHint: "Reach 25 Immortal alignment or 35 Renown",
@@ -242,6 +257,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_obsidian_sovereign_1794906361827.webp",
       blade: "/src/assets/images/hero_obsidian_blade_1794906368230.webp",
       ascend: "/src/assets/images/hero_obsidian_ascend_1794906362337.webp",
+      ...stancePortraits("obsidian"),
     },
     accentColor: "#593b8b",
     unlockHint: "Reach 25 Heavenly Demon alignment, 25 Influence, or conquer 1 domain",
@@ -260,6 +276,7 @@ export const COSTUMES: CostumeDef[] = [
       sovereign: "/src/assets/images/hero_monarch_sovereign_1794906363448.webp",
       blade: "/src/assets/images/hero_monarch_blade_1794906364520.webp",
       ascend: "/src/assets/images/hero_monarch_ascend_1794906369378.webp",
+      ...stancePortraits("monarch"),
     },
     accentColor: "#a46a10",
     unlockHint: "Reach Foundation Establishment or recruit 2 domain sovereigns",
@@ -271,18 +288,54 @@ export const COSTUMES: CostumeDef[] = [
   },
 ];
 
+/** The Wardrobe's fifteen looks (data/wardrobe.ts): no stats of their own. */
+const LOOK_COSTUMES: CostumeDef[] = WARDROBE_OUTFITS.map((o) => {
+  const posePortraits = stancePortraits(o.artKey);
+  return {
+    id: o.id,
+    name: o.name,
+    subtitle: o.subtitle,
+    portraitUrl: posePortraits.sovereign ?? BLESSING_COSTUMES[0].portraitUrl,
+    posePortraits,
+    accentColor: o.accentColor,
+    unlockHint: o.unlockHint,
+    bonusLabel: "A look for this life",
+    cosmetic: true,
+    flavour: o.flavour,
+    firstThought: o.firstThought,
+    powerBonus: 0,
+    qiMult: 1,
+    tapMult: 1,
+    breakBonus: 0,
+  };
+});
+
+/** Every outfit in the Wardrobe: the five blessings first, then the looks (test: all five stances painted). */
+export const COSTUMES: CostumeDef[] = [...BLESSING_COSTUMES, ...LOOK_COSTUMES];
+
+/**
+ * The outfit whose blessing applies. A blessed outfit gives its own; a Wardrobe look keeps the blessing
+ * of the last blessed outfit worn (protagonist.blessingCostumeId), so changing looks never changes stats.
+ */
+export function blessingCostume(state: Pick<GameState, "protagonist">): CostumeDef {
+  const p = state.protagonist;
+  const worn = BLESSING_COSTUMES.find((c) => c.id === p?.equippedCostumeId);
+  if (worn) return worn;
+  return BLESSING_COSTUMES.find((c) => c.id === p?.blessingCostumeId) ?? BLESSING_COSTUMES[0];
+}
+
 export function getProtagonistPortraitUrl(
   costumeId: string,
   poseId?: ProtagonistPoseId | string
 ): string {
   const costume = COSTUMES.find((c) => c.id === costumeId) ?? COSTUMES[0];
-  const validPose: ProtagonistPoseId =
-    poseId === "blade" || poseId === "ascend" ? poseId : "sovereign";
+  const validPose: ProtagonistPoseId = isStanceId(poseId) ? poseId : "sovereign";
   return costume.posePortraits?.[validPose] ?? costume.portraitUrl;
 }
 
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
+  if (costumeId.startsWith("wardrobe_")) return wardrobeEligible(costumeId, state);
   if (costumeId === "crimson_marshal") {
     return state.realmIndex >= 1 || calculateEconomyRates(state).playerPower >= 140;
   }
@@ -2303,6 +2356,8 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
       harvested: parsed.counters?.harvested ?? 0,
       chats: parsed.counters?.chats ?? 0,
       groves: parsed.counters?.groves ?? 0,
+      gatherings:
+        parsed.counters?.gatherings ?? (Array.isArray(parsed.storyFlags) && parsed.storyFlags.includes("secret_pavilion_pact") ? 1 : 0),
     },
     sectStyle: parsed.sectStyle ?? "inkwash",
     buildings: { ...base.buildings, ...(parsed.buildings ?? {}) },
@@ -2333,11 +2388,7 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     protagonist: {
       ...base.protagonist,
       ...(parsed.protagonist ?? {}),
-      poseId:
-        parsed.protagonist?.poseId === "blade" ||
-        parsed.protagonist?.poseId === "ascend"
-          ? parsed.protagonist.poseId
-          : "sovereign",
+      poseId: isStanceId(parsed.protagonist?.poseId) ? parsed.protagonist.poseId : "sovereign",
       unlockedCostumes: Array.isArray(parsed.protagonist?.unlockedCostumes)
         ? parsed.protagonist.unlockedCostumes
         : base.protagonist.unlockedCostumes,
@@ -2663,9 +2714,11 @@ export function calculateEconomyRates(state: GameState) {
 
   const origin =
     ORIGINS.find((o) => o.id === state.protagonist?.originId) ?? ORIGINS[0];
+  // The outfit worn (shown everywhere) and the blessing that applies (a Wardrobe look keeps the last one).
   const costume =
     COSTUMES.find((c) => c.id === state.protagonist?.equippedCostumeId) ??
     COSTUMES[0];
+  const blessing = blessingCostume(state);
 
   const protoGearBonus = computeProtagonistGearBonuses(
     state.protagonistGear ?? {},
@@ -2724,7 +2777,7 @@ export function calculateEconomyRates(state: GameState) {
       cultivation.qiMult *
       harmonyBonus *
       origin.qiMult *
-      costume.qiMult *
+      blessing.qiMult *
       skillBonuses.passiveQiMult *
       domainBonuses.qiMult *
       formalQiMult *
@@ -2743,7 +2796,7 @@ export function calculateEconomyRates(state: GameState) {
       tech.tapMult *
       (1 + scriptureLvl * 0.1) *
       cultivation.tapMult *
-      costume.tapMult *
+      blessing.tapMult *
       skillBonuses.tapQiMult +
       protoGearBonus.tapQiBonus) *
       samsaraQiMult *
@@ -2798,7 +2851,7 @@ export function calculateEconomyRates(state: GameState) {
       tech.powerBonus +
       martialLvl * 45 +
       origin.powerBonus +
-      costume.powerBonus +
+      blessing.powerBonus +
       skillBonuses.flatPowerBonus +
       domainBonuses.powerBonus +
       formalPowerBonus +
@@ -2864,6 +2917,7 @@ export function calculateEconomyRates(state: GameState) {
     masteryQiBonus,
     origin,
     costume,
+    blessing,
     cultivation,
   };
 }

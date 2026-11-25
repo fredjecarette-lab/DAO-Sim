@@ -15,7 +15,7 @@ import { MEDITATION_SPOTS, getMeditationSpot } from "../../data/skills/inner";
 import { spotDensity, spotLock } from "../../data/cultivation/spots";
 import { SKILL_DEFS } from "../../data/skills/skillDefs";
 import { canPurifyRoot, comprehendReady, dualCandidates, inSeclusion } from "../../game/cultivationEngine";
-import { Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
+import { ArtSeal, Button, Panel, ProgressBar, ScrollHeader, Seal, StatTile, cx } from "../ui";
 import { formatQi, formatRate } from "./format";
 import { REALM_STAGES, realmStage, realmStageLabel } from "../../data/cultivation/names";
 import { SAMSARA_TEASER } from "../../data/samsaraTeaser";
@@ -161,7 +161,7 @@ export const PathView: React.FC<PathViewProps> = ({
               const cost = purifyCost(r);
               return (
                 <li key={r.element} className="flex items-start gap-2.5 py-2">
-                  <Seal glyph={el.glyph} tone={el.rare ? "vermilion" : "ink"} size={30} />
+                  <ArtSeal category="roots" id={r.element} glyph={el.glyph} tone={el.rare ? "vermilion" : "ink"} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13.5px] font-bold text-ink">
                       {PURITY_NAMES[r.purity]} {el.name} root

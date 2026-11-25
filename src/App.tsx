@@ -95,6 +95,7 @@ import { SKILL_DEFS } from "./data/skills/skillDefs";
 import { levelForXp, levelProgress } from "./data/skills/xp";
 import { getMeditationSpot } from "./data/skills/inner";
 import { useLevelUpAnnouncement } from "./components/skills/LevelUpToast";
+import { claimableLooks, useWardrobeAnnouncement } from "./components/character/useWardrobeNews";
 import type { GatheringSkillId, IdleSkillId } from "./types/game";
 import { stepGateVisitors } from "./game/engine";
 import { addTechniqueMastery, clampStat, appendLog, advanceQuestProgress, stepGatheringAndStewards, stepTravel, completeFinishedJobs, queueRewardBurst } from "./game/engine";
@@ -231,12 +232,13 @@ export default function App() {
           .flatMap((c) => [getDynamicCompanionOverviewArt(c, g.chatHistory?.[c.id] ?? []).portraitUrl, c.portraitUrl])
       )].slice(0, 16),
     ];
-    // Small pictures lists are made of, all of them; creatures and region paintings (big, and growing
-    // with every art batch) only for the regions you've reached and the next one.
+    // The icons the first screens are made of; creatures and region paintings (big, and growing with
+    // every art batch) only for the regions you've reached and the next one. Item icons (about 300,
+    // painted at up to 1024 px: over a gigabyte decoded) warm up after start-up instead, a few at a
+    // time (below), so the phone never holds them all in memory at once.
     const reached = ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 1);
     const small = [
-      ...artUrls(["items", "gear", "techniques", "spots", "blessings", "skills"]),
-      ...Object.values(ITEM_ART),
+      ...artUrls(["gear", "techniques", "spots", "blessings", "skills", "roots"]),
       ...reached.flatMap((z) => [artFor("zones", z.id), ...[...z.monsters, z.elite, z.boss].filter(Boolean).map((m) => artFor("creatures", m.id))]),
     ];
     const parts = { fonts: [0, 1], critical: [0, 0], small: [0, 0] };
@@ -330,6 +332,8 @@ export default function App() {
         artFor("cultivation", "meridian_body"),
         ...PROTAGONIST_POSES.map((pz) => getProtagonistPortraitUrl(g.protagonist?.equippedCostumeId ?? "", pz.id)),
       ]);
+      // Item icons (bag, crafting, rewards), one at a time in idle moments.
+      preloadImages([...artUrls(["items"]), ...Object.values(ITEM_ART)]);
       // The next regions' paintings and creatures, quietly, one at a time in idle moments.
       preloadImages(
         ZONES.filter((z) => z.realmIndex <= (g.realmIndex ?? 0) + 3).flatMap((z) => [
@@ -528,6 +532,7 @@ export default function App() {
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [samsaraOpen, setSamsaraOpen] = useState(false);
+  const [creatorTab, setCreatorTab] = useState<"identity" | "wardrobe">("identity");
   const [creatorOpen, setCreatorOpen] = useState<boolean>(
     () => !game.protagonist.customized
   );
@@ -1150,7 +1155,7 @@ export default function App() {
       BREAKTHROUGH_TUNING.baseChance +
         g.breakBonus +
         tech.breakBonus +
-        rates.costume.breakBonus +
+        rates.blessing.breakBonus +
         rates.skillBonuses.breakBonus +
         rates.domainBonuses.breakBonus +
         rates.protoGearBonus.breakBonus +
@@ -2316,6 +2321,7 @@ export default function App() {
         return {
           ...prev,
           storyFlags: recordPavilionFlag(prev.storyFlags),
+          counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
             prev.companions,
             written.deltas,
@@ -2338,6 +2344,7 @@ export default function App() {
         return {
           ...prev,
           storyFlags: recordPavilionFlag(prev.storyFlags),
+          counters: { ...prev.counters, gatherings: (prev.counters.gatherings ?? 0) + 1 },
           companions: applyGatheringDeltas(
             prev.companions,
             local.deltas,
@@ -3391,7 +3398,7 @@ export default function App() {
     ) / 10;
   const totalBreakBonus =
     game.breakBonus +
-    economy.costume.breakBonus +
+    economy.blessing.breakBonus +
     economy.skillBonuses.breakBonus +
     economy.domainBonuses.breakBonus +
     economy.protoGearBonus.breakBonus +
@@ -3594,6 +3601,7 @@ export default function App() {
 
   // A skill levels up: the top bar announces it for a moment (TopBar).
   const levelUpNews = useLevelUpAnnouncement(game);
+  const wardrobeNews = useWardrobeAnnouncement(game, setGame);
 
   // Life-skill screens (Character › Life), also shown inside a Sect building (Spirit Vein, Kitchen).
   const lifeViewProps: Omit<LifeSkillsViewProps, "openSkill" | "onOpenSkill"> = {
@@ -3664,6 +3672,11 @@ export default function App() {
         activeGather={activeGatherInfo}
         levelUp={game.tutorial?.status !== "active" ? levelUpNews : null}
         onOpenLevelUp={(skill) => openSkillInPlace(skill)}
+        wardrobeNews={game.tutorial?.status !== "active" ? wardrobeNews : null}
+        onOpenWardrobe={() => {
+          setCreatorTab("wardrobe");
+          setCreatorOpen(true);
+        }}
       />
       {/* Anchor for the floating "+N" reward box (RewardFlyOverlay), just under the top bar. */}
       <div id="reward-hud-slot" aria-hidden="true" className="pointer-events-none fixed left-4 top-[calc(var(--safe-top)+66px)] h-[34px] w-px" />
@@ -3758,7 +3771,11 @@ export default function App() {
             costumeName={economy.costume.name}
             alignment={alignment}
             publicTitle={publicTitle}
-            onOpenWardrobe={() => setCreatorOpen(true)}
+            onOpenWardrobe={() => {
+              setCreatorTab("wardrobe");
+              setCreatorOpen(true);
+            }}
+            wardrobeClaimable={claimableLooks(game)}
             onEquip={handleEquipProtagonist}
             onSetStyle={martialActions.setStyle}
             onAutoEquip={handleAutoEquipHero}
@@ -4040,6 +4057,7 @@ export default function App() {
         onReplayTutorial={handleReplayTutorial}
         onOpenWardrobe={() => {
           setMenuOpen(false);
+          setCreatorTab("wardrobe");
           setCreatorOpen(true);
         }}
         onOpenSamsara={() => {
@@ -4165,7 +4183,11 @@ export default function App() {
         <CharacterCreatorModal
           isOpen={creatorOpen}
           game={game}
-          onClose={() => setCreatorOpen(false)}
+          initialTab={creatorTab}
+          onClose={() => {
+            setCreatorOpen(false);
+            setCreatorTab("identity");
+          }}
           onSaveProfile={handleSaveProfile}
           onEquipCostume={handleEquipCostume}
           onSelectPose={handleSelectPose}

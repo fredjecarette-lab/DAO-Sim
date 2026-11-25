@@ -13,7 +13,8 @@ import { companionChat, companionGathering, encounterGenerate, type AiClient } f
 import { COURT_SCENES } from "../src/data/companions/courtScenes";
 import { COMPANION_GIFT_CATALOG } from "../src/data/guidedDialogue";
 import { buildCatalogue, existingArt } from "./art-catalogue";
-import { calculateEconomyRates, defaultState, normalizeState } from "../src/data/gameData";
+import { COSTUMES, PROTAGONIST_POSES, blessingCostume, calculateEconomyRates, defaultState, getProtagonistPortraitUrl, isCostumeEligible, normalizeState } from "../src/data/gameData";
+import { WARDROBE_OUTFITS } from "../src/data/wardrobe";
 import { eligibleJointScenes } from "../src/data/companionsRoster";
 import { CHAPTER_RECALLS, MAIN_STORY_CHAPTERS } from "../src/data/mainStory";
 import { DISPATCH_TEMPLATES } from "../src/data/storyQuests";
@@ -1081,6 +1082,36 @@ test("a hunting companion helps in their own way, grows with you, and can only h
   for (const c of withCompanions.companions) assert.ok(HUNT_PERKS[c.id], `${c.id} has hunting effects`);
   const pairs = Object.values(HUNT_PERKS).map((ps) => ps.map((x) => x.kind + (x.target ?? "") + (x.style ?? "")).sort().join("+"));
   assert.equal(new Set(pairs).size, pairs.length, "no two companions share the same pair");
+});
+
+// ----------------------------------------------------------------------------- the Wardrobe
+test("every Wardrobe outfit has all five stances painted, and a look never changes stats", () => {
+  assert.equal(PROTAGONIST_POSES.length, 5, "five stances");
+  assert.equal(COSTUMES.length, 5 + WARDROBE_OUTFITS.length, "every look with art is in the Wardrobe");
+  const keys = ["jade", "marshal", "snow", "obsidian", "monarch", ...WARDROBE_OUTFITS.map((o) => o.artKey)];
+  for (const k of keys)
+    for (const p of PROTAGONIST_POSES) {
+      const painted = existsSync(`src/art/gemini/hero/hero_${k}_${p.id}.webp`);
+      const older = COSTUMES.some((c) => c.posePortraits?.[p.id]?.includes(`hero_${k}_${p.id}`));
+      assert.ok(painted || older, `hero_${k}_${p.id} is painted`);
+    }
+  assert.equal(getProtagonistPortraitUrl("novice_jade", "nonsense"), getProtagonistPortraitUrl("novice_jade", "sovereign"), "an unknown stance falls back");
+  const g = fresh();
+  assert.ok(!isCostumeEligible("wardrobe_farmer", g), "a look starts locked");
+  assert.ok(isCostumeEligible("wardrobe_reborn", { ...g, samsaraCount: 1 }), "the reborn robes after a Samsara");
+  const monarch = { ...g, protagonist: { ...g.protagonist, equippedCostumeId: "nine_heavens_monarch", unlockedCostumes: ["novice_jade", "nine_heavens_monarch", "wardrobe_reborn"] } };
+  const inLook = { ...monarch, protagonist: { ...monarch.protagonist, equippedCostumeId: "wardrobe_reborn", blessingCostumeId: "nine_heavens_monarch" } };
+  assert.equal(blessingCostume(inLook).id, "nine_heavens_monarch", "the last blessing stays");
+  assert.equal(calculateEconomyRates(inLook).playerPower, calculateEconomyRates(monarch).playerPower, "same Power in a look");
+  const reloaded = normalizeState(JSON.parse(JSON.stringify({ ...inLook, protagonist: { ...inLook.protagonist, poseId: "tea" } })));
+  assert.equal(reloaded.protagonist.poseId, "tea", "a new stance survives a reload");
+});
+
+test("every lingerie portrait in the rotation exists, three extras per woman", () => {
+  for (const [id, list] of Object.entries(COMPANION_LINGERIE)) {
+    assert.equal(list!.length, 3, `${id} has three extra portraits`);
+    for (const url of list!) assert.ok(existsSync(url.replace(/^\//, "")), `${url} exists`);
+  }
 });
 
 // ----------------------------------------------------------------------------- report

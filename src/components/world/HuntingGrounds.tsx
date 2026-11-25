@@ -40,7 +40,7 @@ import { emitItemBurst } from "../RewardFlyOverlay";
 import { windowOpen } from "../../utils/windowNav";
 
 const STYLE_META: Record<CombatStyle, { name: string; glyph: string; tone: SealTone; blurb: string }> = {
-  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armored foes fear it." },
+  blade: { name: "Blade Arts", glyph: "劍", tone: "vermilion", blurb: "Steady strikes. Beasts and armoured foes fear it." },
   flyingsword: { name: "Flying Sword", glyph: "飛", tone: "jade", blurb: "Fast, light, often critical. Swift and winged things fall to it." },
   spellcraft: { name: "Spellcraft", glyph: "符", tone: "gold", blurb: "Slow, heavy talismans. Spirits, ghosts and constructs break under it." },
 };
@@ -165,7 +165,7 @@ export const HuntingGrounds: React.FC<{
         </p>
         <div className="mt-2.5 grid grid-cols-4 gap-1.5">
           <StatTile label="Attack" value={n(prof.atk)} tone="vermilion" />
-          <StatTile label="Defense" value={n(prof.def)} tone="jade" />
+          <StatTile label="Defence" value={n(prof.def)} tone="jade" />
           <StatTile label="Health" value={n(prof.maxHp)} tone="gold" />
           <StatTile label="Crit" value={`${Math.round(prof.crit * 100)}%`} />
         </div>
@@ -517,7 +517,7 @@ const MonsterSheet: React.FC<{
             <div className="grid grid-cols-3 gap-1.5">
               <StatTile label="Its health" value={n(ms.hp)} />
               <StatTile label="Its attack" value={n(ms.atk)} tone="vermilion" />
-              <StatTile label="Its defense" value={n(ms.def)} tone="jade" />
+              <StatTile label="Its defence" value={n(ms.def)} tone="jade" />
               <StatTile label="Your hit" value={n(fp.hit)} tone="gold" />
               <StatTile label="Fight" value={fmtSec(fp.fightMs)} />
               <StatTile label="Health lost" value={`${Math.round((fp.dmgPerFight / prof.maxHp) * 100)}%`} tone={fp.risk === "hard" || fp.risk === "deadly" ? "vermilion" : undefined} />

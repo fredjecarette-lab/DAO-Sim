@@ -1284,6 +1284,16 @@ export interface GameState {
   specialtiesMade?: string[];
   skillXp: Record<IdleSkillId, number>;
   activeTask: ActiveIdleTask | null;
+  /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
+  /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
+  epilogueSeen?: boolean;
+  fateCharge?: { have: number; at: number };
+  /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
+  patrolDays?: Record<string, number>;
+  /** Hall appointments already rewarded, as "hallId:companionId" (the bond reward is paid once per pair). */
+  hallAppointments?: string[];
+  /** Sect day on which a hall petition was last asked for (one extra per day; the daily one comes by itself). */
+  petitionAskedDay?: number;
   /** Regions whose gathering moment has happened (data/gatheringLore.ts). */
   gatherMomentsSeen?: number[];
   /** A moment waiting to be shown (game/gatheringLore.ts, data/masterworks.ts). */

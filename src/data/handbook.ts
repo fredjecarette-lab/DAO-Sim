@@ -90,7 +90,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Campaigns** (World › Campaigns) and **Training Missions** (World › Training: 28–640 each).",
           "**Selling** materials, dishes, pills and talismans to city merchants.",
           "**Domains you won**: Reap Benefit (every 90 s) and Hold Court (tribute piles up for 24 h).",
-          "Story beats, Fate Encounters, rumours, court events, hall petitions and gathering spots such as the Spirit-Stone Vein (mining).",
+          "Story beats, Fate Encounters (Seek Fate holds three draws, one returning every 4 hours), rumours, court events, hall petitions and gathering spots such as the Spirit-Stone Vein (mining).",
           "Meditate taps (25% chance of +2) and Spirit Walk strides (35% chance of +3).",
         ],
       },
@@ -164,7 +164,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "What you need",
         items: [
           "A **full Qi bar** for the realm.",
-          "**Items**: into Qi Condensation I, a Qi Pill and 2 Spirit Grass; into II, a Qi Pill and a Jade Lotus; from III on, Breakthrough Elixirs, then Meridian Pills, Heaven-Stabilising Wards and Heaven-Defying Pills, plus an **equipped artifact** of a high enough tier. The breakthrough screen lists what is missing.",
+          "**Items**: into Qi Condensation I, nothing; into II, a Qi Pill and 2 Spirit Grass; into III, a Qi Pill and a Jade Lotus; into Foundation Establishment, a Breakthrough Elixir, 2 Jade Lotus and an **equipped artifact**; from Golden Core on, Meridian Pills and Heaven-Stabilising Wards join in, and from Soul Transformation Heaven-Defying Pills and ever stronger artifacts. The breakthrough screen lists what is missing.",
           "Items are only used up if you succeed. Gear is only checked, never consumed.",
           "“**Breakthrough Ready**” only lights up when the Qi bar *and* every item are in hand. With a full bar but something missing you see a calm “**Prepare for Breakthrough**” that names what is missing.",
         ],
@@ -447,7 +447,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "One companion per hall. Their bonus (stones, Qi, Power or speed) depends on how well they fit the hall (S, A, B), their level, your bond and the hall’s level. They also speed up construction.",
           "**Ask kindly**: more Qi, and their Affection and Trust rise (you lean Righteous).",
           "**Order by decree**: ×1.2 output, but they grow Awed and more corrupted (you lean Demonic).",
-          "Companions sometimes **petition** to run a hall; granting it pays stones and Qi.",
+          "Companions sometimes **petition** to run a hall; granting it pays stones and Qi. A new petition comes with each sect day, and you can ask to hear one more each day. A companion's first appointment to a hall pays the bond reward; moving her later only changes what the hall gets.",
         ],
       },
     ],
@@ -471,7 +471,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Each companion has **Affection**, **Trust** and **Awe** (and Corruption, Jealousy). Hearts (0–10) sum them up, capped by how far her personal quest has gone.",
           "**Daily**: one new conversation every 12 hours, two gifts per sect day (loved gifts count most), and one “spend the day” activity.",
-          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**.",
+          "Bond scenes (milestones) unlock with Affection, Trust and quest progress; the fifth crowns a **formal rank**. They set the pace of a romance: the first kiss and the first night happen in her bond scenes, and talks, Free talk and quiet days with her follow where they have led.",
           "A strained bond can be mended with gifts, talks and gatherings, then amends.",
           "Conversations show choices by tone only. The numbers each choice changes are hidden; turn on **Show choice effects** in Settings to see them.",
         ],
@@ -528,11 +528,12 @@ export const HANDBOOK: HandbookChapter[] = [
           "Twelve chapters against the Sons of Destiny, from the ashes of Cloudpeak to the Pen of Heaven. The **story tile** on the Abode (Cultivate) shows the scene you're in and what it asks of you: a realm, a hall, a companion, a craft.",
           "When the objective is met the tile glows. Tap it to open the **story scroll**: read the scene, then go on, or choose your stance when the scene asks (Immortal 仙, Demon 魔 or Balance 衡). Choices are remembered by the story and by the people who were there.",
           "A new chapter opens with its own title card. Every scene you've lived, with the choices you made and what came of them, gathers in **the Chronicle** (from the story scroll, or Dao Journal › Dao Path).",
+          "Your choice at the Pen of Heaven writes your **ending**. The **epilogue** follows at once: what became of your court, the ten realms and everyone your choices touched. Read it again from the story scroll or the Chronicle; then the wheel of Samsara waits. A few last talks with your companions open only once the ending is written.",
         ],
       },
       {
         items: [
-          "**Campaigns** (World › Campaigns): ten Outer Realms, opened by Mountain Gate level. Two story stages, then a boss duel. Your verdict matters: **Help** (stones, Renown), **Take over** (stones and permanent tribute per second), **Destroy** (stones, herbs, Dread). The first win of each realm gives +2 Insight.",
+          "**Campaigns** (World › Campaigns): ten Outer Realms, opened by Mountain Gate level. Two story stages, then a boss duel. Your verdict matters: **Help** (stones, Renown), **Take over** (stones and permanent tribute per second), **Destroy** (stones, herbs, Dread). The first win of each realm gives +2 Insight. The verdict is final: after that, riding back is a **patrol**, once a sect day, for stones only.",
           "**Won realms** give +8% Qi and +55 Power each, Reap Benefit every 90 seconds, an outpost that gathers for you, and a court to visit (Hold Court hourly, then a pact and a wedding for more tribute).",
           "**Cities**: merchants to buy from and sell to, a unique recipe and technique, and side quests.",
           "**Travel** takes real time; Sword Flight (from Foundation) halves it.",
@@ -561,7 +562,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "**Story events** (rumours and dispatches): one waits at a time, and at most one arrives by itself each real day; seeking one yourself is always allowed.",
           "**Mandates**: once per real day (Dao Journal › Mandates). Receiving them also moves the **sect day** forward.",
-          "**Gift quotas** reset when the sect day changes (mandates, Fate Encounters and breakthroughs advance it), not at midnight.",
+          "**Gift quotas** reset when the sect day changes (mandates and breakthroughs advance it), not at midnight.",
           "Conversations every 12 hours; the absorb-stones price and social events each real day.",
           "Cooldowns: Comprehension 15 min, Reap Benefit 90 s, Hold Court 1 h, dual cultivation 8 h.",
         ],

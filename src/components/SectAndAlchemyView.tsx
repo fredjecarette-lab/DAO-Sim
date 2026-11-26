@@ -417,7 +417,7 @@ const SectMapScreen: React.FC<SectAndAlchemyViewProps & { onOpenBuilding: (id: s
           title="Halls"
           meta={hallBonuses.assignedCount > 0 ? `${hallBonuses.assignedCount} overseen` : undefined}
           right={
-            !petition && recruitedCompanions.length > 0 && onRequestHallPetition ? (
+            !petition && recruitedCompanions.length > 0 && onRequestHallPetition && game.petitionAskedDay !== game.day ? (
               <Button
                 variant="quiet"
                 size="sm"

@@ -15,12 +15,16 @@ import { breakthroughStage } from "../../data/breakthrough";
 import { readyBountyCount } from "../../game/bounties";
 import { expeditionDef } from "../../game/expeditions";
 import type { GameState, JumpTarget } from "../../types/game";
+import { ENDING_FLAGS } from "../../game/consequences";
+import { canPay, getBuildingUpgradeCost } from "../../data/sectBuildings";
+import { getJob } from "../../data/timedActions";
 
 export type NextStepAction =
   | { kind: "jump"; tab: JumpTarget; sub?: string }
   | { kind: "dispatch" }
   | { kind: "breakthrough" }
-  | { kind: "settings" };
+  | { kind: "settings" }
+  | { kind: "epilogue" };
 
 export interface NextStep {
   id: string;
@@ -51,6 +55,34 @@ export function getJournalCounts(game: GameState) {
   return { story, mandates, dispatches, total: story + mandates + dispatches };
 }
 
+/** Where a story goal is worked on. */
+function storyRoute(type: string): NextStepAction {
+  const to = (tab: JumpTarget, sub: string): NextStepAction => ({ kind: "jump", tab, sub });
+  if (type === "realm" || type === "layer" || type === "meditates") return to("cultivate", "abode");
+  if (type === "acupoints") return to("cultivate", "meridians");
+  if (type === "building") return to("sect", "city");
+  if (type === "recruited") return to("sect", "gate");
+  if (type === "conquered" || type === "power") return to("expeditions", "raids");
+  if (type === "brewed") return to("sect", "alchemy");
+  if (type === "forged") return to("sect", "forge");
+  if (type === "harvested") return to("sect", "farm");
+  if (type === "life_total") return to("character", "life");
+  return to("journal", "path");
+}
+
+/** Why a hall can't start its next level now, or null when it can. */
+export function buildBlocker(game: GameState, id: string): "max" | "busy" | "master" | "cost" | null {
+  const def = BUILDINGS.find((b) => b.id === id);
+  if (!def) return "max";
+  const lvl = game.buildings[id] ?? 0;
+  if (lvl >= def.maxLevel) return "max";
+  if (getJob(game, "build")) return "busy";
+  if (!canPay(game, getBuildingUpgradeCost(id, lvl))) return "cost";
+  const hasCompanions = game.companions.some((c) => c.recruited && !c.staysInDomain);
+  if (hasCompanions && game.tutorial.status !== "active" && !game.buildingMasters?.[id]?.companionId) return "master";
+  return null;
+}
+
 /** All current suggestions in priority order (first = most important). */
 export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
   const realm = REALMS[game.realmIndex] ?? REALMS[0];
@@ -68,6 +100,18 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       sub: game.pendingDispatches[0]?.title ?? "Open the dispatch",
       cta: "Open",
       action: { kind: "dispatch" },
+    });
+  }
+  // The ending is written: point to the epilogue until it has been read.
+  if (!game.epilogueSeen && ENDING_FLAGS.some((f) => game.storyFlags.includes(f))) {
+    out.push({
+      id: "epilogue",
+      glyph: "終",
+      tone: "vermilion",
+      title: "What became of them",
+      sub: "Your ending is written · read the epilogue",
+      cta: "Read",
+      action: { kind: "epilogue" },
     });
   }
   if (status?.met && beat) {
@@ -218,32 +262,42 @@ export function getNextSteps(game: GameState, now = Date.now()): NextStep[] {
       action: { kind: "jump", tab: "character", sub: "skills" },
     });
   }
-  const affordable = BUILDINGS.find((b) => {
-    const lvl = game.buildings[b.id] ?? 0;
-    if (lvl >= b.maxLevel) return false;
-    return game.stones >= Math.round(b.baseCostStones * Math.pow(b.costMult, lvl));
-  });
-  if (affordable) {
-    const lvl = game.buildings[affordable.id] ?? 0;
-    out.push({
-      id: "build",
-      glyph: "築",
-      tone: "gold",
-      title: `${lvl === 0 ? "Build" : "Upgrade"} ${affordable.name}`,
-      sub: "You can afford it now",
-      cta: "Go",
-      action: { kind: "jump", tab: "sect", sub: "city" },
-    });
-  }
   if (beat && status && !status.met) {
     out.push({
       id: "story",
       glyph: "道",
       tone: "ink",
       title: beat.objectiveLabel,
-      sub: `Dao Path · ${beat.title} · ${status.current}/${status.target}`,
-      cta: "View",
-      action: { kind: "jump", tab: "journal", sub: "path" },
+      sub: `${beat.title} · ${status.current}/${status.target}`,
+      cta: "Go",
+      // Straight to where the goal is worked on (the Dao Path for the rest).
+      action: storyRoute(beat.objectiveType),
+    });
+  }
+  // A build only when it can really start: paid for in full, the builders free, and a Hall Master named
+  // once you have companions (review: the slip pushed builds it couldn't start, above the story).
+  const startable = BUILDINGS.find((b) => buildBlocker(game, b.id) === null);
+  const needsMaster = !startable && BUILDINGS.find((b) => buildBlocker(game, b.id) === "master");
+  if (startable) {
+    const lvl = game.buildings[startable.id] ?? 0;
+    out.push({
+      id: "build",
+      glyph: "築",
+      tone: "gold",
+      title: `${lvl === 0 ? "Restore" : "Upgrade"} ${startable.name}`,
+      sub: "The builders are free and you can pay",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "city" },
+    });
+  } else if (needsMaster) {
+    out.push({
+      id: "hall_master",
+      glyph: "師",
+      tone: "gold",
+      title: `Name a Hall Master for ${needsMaster.name}`,
+      sub: "Halls are rebuilt under a companion's eye",
+      cta: "Go",
+      action: { kind: "jump", tab: "sect", sub: "city" },
     });
   }
   if (out.length === 0) {

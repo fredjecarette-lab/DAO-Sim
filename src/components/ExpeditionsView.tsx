@@ -292,9 +292,10 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
           block
           size="sm"
           className="mt-2.5"
+          disabled={conquered && gameState.patrolDays?.[target.id] === gameState.day}
           onClick={() => setPrepTargetId(target.id)}
         >
-          {conquered ? "Plan return campaign" : "Plan campaign"}
+          {conquered ? (gameState.patrolDays?.[target.id] === gameState.day ? "Patrolled today" : "Plan a patrol") : "Plan campaign"}
         </Button>
 
         <About label="Story" className="-mb-1">
@@ -375,6 +376,7 @@ export const ExpeditionsView: React.FC<ExpeditionsViewProps> = ({
               <CombatPanel
                 combatStyle={getMartial(gameState).style}
                 combat={activeCombat}
+                patrol={Boolean(activeTarget && conqueredRealms.includes(activeTarget.id))}
                 target={activeTarget}
                 grove={activeGrove}
                 protagonistName={protagonistName}

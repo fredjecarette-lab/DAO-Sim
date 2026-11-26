@@ -3,6 +3,7 @@ import { BUILDINGS } from "../../data/gameData";
 import { RESOURCES, SCROLL_RECIPES } from "../../data/craftingData";
 import { MAIN_STORY_CHAPTERS, evaluateStoryObjective, storyObjectiveProgress } from "../../data/storyQuests";
 import { artFor } from "../../data/artRegistry";
+import { gateGapMs } from "../../data/companionsRoster";
 import { domainArt } from "../world/art";
 import type { Companion, GameState, MainStoryBeatDef, MainStoryChapterDef, ResourceKey, StoryObjectiveType } from "../../types/game";
 
@@ -46,6 +47,24 @@ export function extraConditions(beat: MainStoryBeatDef, game: GameState, playerP
           : OBJECTIVE_NAMES[c.objectiveType];
     return { name, current: Math.min(current, c.target), target: c.target, met: current >= c.target };
   });
+}
+
+/**
+ * When the beat waits on recruits, when the next guest reaches the gate (they come one at a time: Mountain Gate
+ * GATE_TUNING), or that one is already waiting there. Null when recruits are not what holds the story up.
+ */
+export function recruitWait(beat: MainStoryBeatDef, game: GameState, playerPower: number): string | null {
+  const conds = [{ objectiveType: beat.objectiveType, target: beat.target, targetId: beat.targetId }, ...(beat.also ?? [])];
+  const need = conds.find((c) => c.objectiveType === "recruited" && storyObjectiveProgress("recruited", undefined, game, playerPower) < c.target);
+  if (!need) return null;
+  const arrivals = game.gateArrivals ?? {};
+  const waiting = game.companions.some((c) => arrivals[c.id] != null && !c.recruited && !c.staysInDomain);
+  if (waiting) return "A guest is waiting at the Mountain Gate";
+  const times = Object.values(arrivals);
+  const due = times.length ? Math.max(...times) + gateGapMs(times.length) - Date.now() : 0;
+  if (due <= 60_000) return "A guest is on the road to Cloudpeak";
+  const hours = Math.ceil(due / 3600_000);
+  return hours <= 1 ? "The next guest arrives within the hour" : `The next guest arrives in about ${hours} hours`;
 }
 
 export function rewardLine(beat: MainStoryBeatDef): string {

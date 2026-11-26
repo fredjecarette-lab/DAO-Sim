@@ -176,7 +176,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             : busy
             ? "Another hall is being restored"
             : needsMasterToRestore
-            ? "Assign an overseer first"
+            ? "Name a Hall Master first"
             : !affordable
             ? "Not enough materials"
             : level === 0
@@ -193,7 +193,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
       {/* Hall overseer */}
       <Panel>
         <ScrollHeader
-          title="Overseer"
+          title="Hall Master"
           meta={recruitedCompanions.length > 0 ? `${recruitedCompanions.length} available` : undefined}
           right={
             assignedCompanion && onAssignMaster ? (
@@ -291,7 +291,7 @@ export const BuildingUpgradesPanel: React.FC<BuildingUpgradesPanelProps> = ({
             </Stagger>
           </>
         )}
-        <AboutNote className="mt-1.5" label="How overseers work">
+        <AboutNote className="mt-1.5" label="How Hall Masters work">
           Asking kindly grows affection, trust and harmonious Qi. Ordering by Sovereign Decree adds awe and +20%
           hall output. Better aptitude (S › A › B) means a bigger bonus and faster restoration.
         </AboutNote>

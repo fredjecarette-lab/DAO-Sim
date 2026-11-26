@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, recruitWait, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -57,7 +57,14 @@ export const StoryTile: React.FC<{
             label="Story objective"
           />
         )}
-        {!story && <span className="block text-[12px] text-ink-3">Read the story you wrote</span>}
+        {story && !ready && recruitWait(story.beat, game, playerPower) && (
+          <span className="mt-1 block text-[11.5px] italic text-ink-3">{recruitWait(story.beat, game, playerPower)}</span>
+        )}
+        {!story && (
+          <span className={cx("block text-[12px]", !game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "font-semibold text-[#8a6418]" : "text-ink-3")}>
+            {!game.epilogueSeen && game.storyFlags.some((f) => f.startsWith("ending_")) ? "Your ending is written · read what became of them" : "Read the story you wrote"}
+          </span>
+        )}
       </span>
       {story && <SceneCast cast={sceneCompanions(story.beat, game.companions)} size="tile" />}
       <span aria-hidden="true" className="shrink-0 pl-1 text-[18px] text-vermilion">

@@ -34,8 +34,8 @@ type Open =
   | { kind: "first"; closeness: ClosenessKind; scene: CloseScene }
   | { kind: "vignette"; closeness: ClosenessKind; vignette: Vignette };
 
-const deltaText = (d?: SceneOption["deltas"]) =>
-  [d?.affection ? `+${d.affection} Affection` : "", d?.trust ? `+${d.trust} Trust` : "", d?.awe ? `+${d.awe} Awe` : ""]
+const deltaText = (d?: SceneOption["deltas"], male?: boolean) =>
+  [d?.affection ? `+${d.affection} ${male ? "Brotherhood" : "Affection"}` : "", d?.trust ? `+${d.trust} Trust` : "", d?.awe ? `+${d.awe} Awe` : ""]
     .filter(Boolean)
     .join(" · ");
 
@@ -171,7 +171,7 @@ export const LivingPanel: React.FC<{
                 <div className="rounded-md bg-paper-4 px-3.5 py-3">
                   <Prose text={chosen.reply} />
                   <p className="mt-2 text-[12.5px] italic leading-relaxed text-[#593b8b]">Inner thought: {chosen.thought}</p>
-                  {showChoiceEffects && deltaText(chosen.deltas) && <p className="mt-2 text-[12px] font-semibold text-jade">{deltaText(chosen.deltas)}</p>}
+                  {showChoiceEffects && deltaText(chosen.deltas) && <p className="mt-2 text-[12px] font-semibold text-jade">{deltaText(chosen.deltas, c.gender === "male")}</p>}
                 </div>
                 <Button variant="ghost" block onClick={close}>
                   Close

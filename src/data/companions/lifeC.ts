@@ -309,7 +309,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "duguxue_life10",
       "The Back of the Stone",
-      { afterTalk: "duguxue_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "duguxue_life09", restHours: 48, minChapter: 13 },
       "The back of the hundredth stone has a line on it now. Dugu Xue says it's for later. She keeps visiting it anyway.",
       [
         [
@@ -591,7 +591,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanming_life10",
       "What the Pen Is Made Of",
-      { afterTalk: "yanming_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "yanming_life09", restHours: 48, minChapter: 13 },
       "Yan Ming has seen the Pen of Heaven with a smith's eyes. She has opinions about its balance, and about what you should do with your hands now.",
       [
         [
@@ -868,7 +868,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "tieshan_life10",
       "Walls Beyond the Sky",
-      { afterTalk: "tieshan_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "tieshan_life09", restHours: 48, minChapter: 13 },
       "Tie Shan read his own page beyond the sky and came home to carve a goat. The wall is his wall, and it will be after him.",
       [
         [
@@ -1155,7 +1155,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "fengling_life10",
       "Kneeling Before Heaven, After",
-      { afterTalk: "fengling_life09", restHours: 48, recruited: false, minChapter: 12 },
+      { afterTalk: "fengling_life09", restHours: 48, recruited: false, minChapter: 13 },
       "The War-Queen has read her own page beyond the sky and laughed in its face. She has decided what she kneels for now, and before whom.",
       [
         [
@@ -1437,7 +1437,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "meiying_life10",
       "The Stolen Book",
-      { afterTalk: "meiying_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "meiying_life09", restHours: 48, minChapter: 13 },
       "Mei Ying stole her own book from the library beyond the sky. She has decided what to write in the blank pages at the end.",
       [
         [
@@ -1718,7 +1718,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "shuyao_life10",
       "Not Tired of Walking",
-      { afterTalk: "shuyao_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "shuyao_life09", restHours: 48, minChapter: 13 },
       "Shu Yao read her book beyond the sky. It ended at twenty-six. She has decided it doesn't get the last word.",
       [
         [
@@ -1992,7 +1992,7 @@ export const LIFE_TALKS: Record<string, CompanionTalk[]> = {
     talk(
       "yanluo_life10",
       "Verdict Reserved",
-      { afterTalk: "yanluo_life09", restHours: 48, minChapter: 12 },
+      { afterTalk: "yanluo_life09", restHours: 48, minChapter: 13 },
       "Yan Luo has read his own page in the library beyond the sky, and written a verdict on it. The ledger will never close, and he is content with that.",
       [
         [

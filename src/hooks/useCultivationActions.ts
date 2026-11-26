@@ -286,9 +286,14 @@ export function useCultivationActions(
       const ch = prev.activeEvent.choices[idx];
       if (!ch) return prev;
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
-      const nextDay = prev.day + 1;
+      // A Fate Encounter no longer turns the sect day (it reset the daily gift limit on every draw: review).
+      const nextDay = prev.day;
+      // Its echoes reach the companions who have joined you (by their place among them), not fixed roster slots.
+      const joined = prev.companions.filter((c) => c.recruited && !c.staysInDomain).map((c) => c.id);
 
-      const updatedCompanions = prev.companions.map((comp, cIdx) => {
+      const updatedCompanions = prev.companions.map((comp) => {
+        const cIdx = joined.indexOf(comp.id);
+        if (cIdx < 0) return comp;
         if (ch.type === "right" && (cIdx === 0 || cIdx === 5)) {
           const next = { ...comp, trust: clampStat(comp.trust + 4) };
           next.romanceStage = computeRomanceStage(next);

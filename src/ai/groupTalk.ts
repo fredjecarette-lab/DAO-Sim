@@ -45,9 +45,15 @@ function between(members: Companion[], state: GameState): string {
         x.likes?.includes(y.id) ? `${x.name} is fond of ${y.name}` : x.dislikes?.includes(y.id) ? `${x.name} can't stand ${y.name}` : "";
       const arc = PAIR_ARCS.find((p) => (p.a === a.id && p.b === b.id) || (p.a === b.id && p.b === a.id));
       const step = arc ? state.pairArcs?.[arc.id]?.step ?? 0 : 0;
+      // The romance web between the women (interRomance): a crush or a quiet bond the story knows about.
+      const web = (x: Companion, y: Companion) =>
+        x.gender === "female" && y.gender === "female" && x.interRomance?.partnerId === y.id
+          ? `${x.name} and ${y.name} share a bond of their own (${x.interRomance.status?.replace(/_/g, " ") ?? "tender"}): ${x.interRomance.note}`
+          : "";
       const parts = [
         feel(a, b),
         feel(b, a),
+        web(a, b) || web(b, a),
         arc && step > 0 ? `their story together, “${arc.title}” (${arc.kind}), is ${step >= arc.steps.length ? "resolved" : "under way"}` : "",
       ].filter(Boolean);
       out.push(`- ${a.name} and ${b.name}: ${parts.length ? parts.join("; ") : "no strong feelings either way"}.`);
@@ -88,7 +94,7 @@ ${between(members, state)}
 THIS CONVERSATION
 A quiet moment together between the events of the story. He types freely; they answer as themselves and talk to each other too (teasing, agreeing, rivalry, jealousy where it fits who they are).
 - Reply with 1 to ${members.length + 1} lines. Not everyone has to speak every time; whoever has something to say speaks. Each line is 1 to 3 sentences of vivid spoken dialogue; short actions in *asterisks* are welcome. No emoji.
-- Each person keeps to their own romance limits above. The women are loyal to him alone: no romance between the companions themselves, and the sworn brothers stay brothers.
+- Each person keeps to their own romance limits above. The women are loyal to him; no new romance between the companions, except a bond of their own named under BETWEEN THEM, which they may show in looks, teasing and small touches. The sworn brothers stay brothers.
 - Do not invent big events (battles, deaths, betrayals, confessions that change the story, a personal quest resolving). If he asks about the future, stay in character and uncertain.
 - Never mention games, stats, numbers, quests or being an AI.
 - House style: British spelling (colour, honour), curly quotes “ ” ‘ ’, no em dashes.

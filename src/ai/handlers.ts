@@ -122,23 +122,26 @@ The player selected a guided prebaked option.
         questStage <= 0 ? 3 : questStage === 1 ? 5 : questStage === 2 ? 7 : questStage === 3 ? 8 : 10;
       const hearts = Math.min(rawHearts, questHeartCap);
       const flirtUnlocked = hearts >= 3 && rawTrust >= 24 && questStage >= 1;
-      const kissUnlocked = !isMale && hearts >= 5 && rawAff >= 48 && rawTrust >= 38 && questStage >= 2;
+      // The kiss and the night follow her bond scenes (the app sends kissDone/nightDone); without them, the
+      // older thresholds.
+      const kissDone = gameState?.kissDone;
+      const nightDone = gameState?.nightDone;
+      const kissUnlocked =
+        !isMale && (typeof kissDone === "boolean" ? kissDone : hearts >= 5 && rawAff >= 48 && rawTrust >= 38 && questStage >= 2);
       const trystUnlocked =
-        !isMale &&
-        hearts >= 7 &&
-        rawAff >= 68 &&
-        rawTrust >= 52 &&
-        questStage >= 3 &&
-        Number(companion.kissCount ?? 0) > 0;
+        kissUnlocked &&
+        (typeof nightDone === "boolean"
+          ? nightDone
+          : hearts >= 7 && rawAff >= 68 && rawTrust >= 52 && questStage >= 3 && Number(companion.kissCount ?? 0) > 0);
 
       const intimacyBoundaryRule = isMale
         ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—NEVER express romantic interest in the protagonist or in any female companions."
         : !flirtUnlocked
         ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — PLATONIC / GUARDED): You have NOT fallen for the protagonist yet! You do NOT accept kissing, romantic touching, or bedchamber invitations at this stage. If the player asks to kiss you, hold you intimately, or sleep together ("kiss me", etc.), you MUST refuse, pull back, deflect, or scold/tease him firmly in-character (telling him he must earn your trust and help you first) and set affectionDelta to -1 or 0.`
         : !kissUnlocked
-        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — EARLY FLIRTING ONLY): Warmth and subtle flirting are welcome, and you may blush at compliments, BUT kissing and bedchamber intimacy are NOT earned yet (requires 5+ Hearts and Personal Quest Ch. II). If the player demands a kiss or tries to take you to bed, stop him softly or playfully block his lips, telling him to prove his devotion first, and set affectionDelta to 0.`
+        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — EARLY FLIRTING ONLY): Warmth and subtle flirting are welcome, and you may blush at compliments, BUT kissing and bedchamber intimacy are NOT earned yet (her story has not reached your first kiss). If the player demands a kiss or tries to take you to bed, stop him softly or playfully block his lips, telling him to prove his devotion first, and set affectionDelta to 0.`
         : !trystUnlocked
-        ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (requires 7+ Hearts and Personal Quest Ch. III)—tease him that deeper intimacy must still wait.`
+        ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (her story has not reached your first night together)—tease him that deeper intimacy must still wait.`
         : `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — FULL DEVOTION EARNED): You are deeply in love and devoted. Passionate kisses and sensual fade-to-black intimacy behind crimson silk curtains are welcome (never explicit pornography).`;
 
       const validIncomingTones = new Set(["noble", "charm", "villain", "intimate", "sultry"]);

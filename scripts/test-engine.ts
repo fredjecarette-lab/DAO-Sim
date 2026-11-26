@@ -6,7 +6,7 @@
 import { huntProfile, fightPreview, idleEndurance, monsterStats, setHuntCompanion } from "../src/game/martialEngine";
 import { HUNT_PERKS, huntPerks } from "../src/data/martial/huntCompanions";
 import assert from "node:assert/strict";
-import { addFreeTalk, allowedMoods, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
+import { addFreeTalk, allowedMoods, romanceLevel, clampMood, freeTalkIllustration, buildFreeTalkPrompt, FREE_TALK_KEEP, FREE_TALK_WINDOW, needsSummary, storySoFar, unsummarised } from "../src/ai/freeTalk";
 import { generateQuick, isModelMissing, pickModel, rankModels, withModel } from "../src/ai/models";
 import { addGroupTalk, buildGroupTalkPrompt, groupKey, parseGroupReply } from "../src/ai/groupTalk";
 import { companionChat, companionGathering, encounterGenerate, type AiClient } from "../src/ai/handlers";
@@ -35,6 +35,7 @@ import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
+import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
 import { regionIndexOf } from "../src/data/regions";
 import {
   ENDING_FLAGS,
@@ -50,6 +51,8 @@ import { startHunt, stepHunt, zoneCreatures } from "../src/game/martialEngine";
 import { stepLifeSkills } from "../src/game/skillsEngine";
 import type { DialogueTone, GameState } from "../src/types/game";
 import { COMPANION_TALKS, REACH_OUTS, loadCompanionTalks } from "../src/data/companions";
+import { buildBlocker, getNextSteps } from "../src/components/shell/nextStep";
+import { BUILDINGS } from "../src/data/gameData";
 import { bondGate, bondGateText, flagClosed, nextAuthoredTalk, openOptions } from "../src/data/guidedDialogue";
 import { namedCompanions } from "../src/data/companions/costars";
 import { reforgeCost, rerollGear, upgradeGear } from "../src/game/reforge";
@@ -499,6 +502,12 @@ test("funding a venture costs stones, needs affection, and adds its bonus", () =
 // ----------------------------------------------------------------------------- who's in a scene
 async function costarTests() {
   await loadCompanionTalks();
+  test("the last life talks wait for the ending they answer", () => {
+    // A talk that answers the ending (its replies keyed to the ending flags) never opens before one exists.
+    const life10 = Object.values(COMPANION_TALKS).flat().filter((t) => JSON.stringify(t).includes('"ending_'));
+    assert.ok(life10.length >= 15);
+    for (const t of life10) assert.ok((t.unlock.minChapter ?? 0) > 12, `${t.id} waits for the ending`);
+  });
   test("talks never bring in a companion who hasn't joined, and never stall because of one", () => {
     const base = fresh();
     for (const self of base.companions.filter((c) => !c.staysInDomain).slice(0, 12)) {
@@ -1162,11 +1171,38 @@ test("the next bond step reads as a checklist with where you stand", () => {
   s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 1 };
   const g = bondGate(c, s);
   assert.equal(g.title, "Flirting");
-  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Hearts", 3, false], ["Trust", 24, false], ["Her tale", 1, true]]);
-  assert.equal(bondGateText(g), "Next: Flirting · 3 hearts · Trust 24 · Her tale, step 1");
-  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0 });
+  assert.deepEqual(g.needs.map((n) => [n.label, n.need, n.met]), [["Affection", 28, true], ["Trust", 24, false], ["Her tale", 1, true]]);
+  assert.equal(bondGateText(g), "Next: Flirting · Affection 28 · Trust 24 · Her tale, step 1");
+  Object.assign(c, { affection: 95, trust: 90, awe: 90, kissCount: 0, completedMilestones: ["linyue_m1"] });
   s.companionQuests = { ...s.companionQuests, linyue: 4 };
   assert.equal(bondGate(c, s).note, "Ready: share your first kiss");
+});
+
+test("the bond line, Free talk and the bond scenes agree on the romance stages", () => {
+  const s = fresh();
+  const c = s.companions.find((x) => x.id === "linyue")!;
+  Object.assign(c, { recruited: true, affection: 95, trust: 90, awe: 90, kissCount: 3, completedMilestones: ["linyue_m1"] });
+  s.companionQuests = { ...(s.companionQuests ?? {}), linyue: 5 };
+  // High stats and kisses counted elsewhere don't open the night: the bond scenes do.
+  assert.equal(romanceLevel(c, s), "flirt");
+  c.completedMilestones = ["linyue_m1", "linyue_m2", "linyue_m3"];
+  assert.equal(romanceLevel(c, s), "kiss");
+  assert.equal(bondGate(c, s).title, "A night together");
+  c.completedMilestones.push("linyue_m4");
+  assert.equal(romanceLevel(c, s), "night");
+  assert.equal(bondGate(c, s).title, "Concubine or Dao Partner");
+  assert.notEqual(bondGate(c, s).title, "Her heart is wholly yours", "not complete while a scene waits");
+  c.completedMilestones.push("linyue_m5");
+  assert.equal(bondGate(c, s).title, "Her heart is wholly yours");
+  // A sworn brother: his own words, and the sworn-brother step from his elevation scene.
+  const t = s.companions.find((x) => x.id === "tieshan")!;
+  Object.assign(t, { recruited: true, affection: 40, trust: 30, completedMilestones: ["tieshan_m1"] });
+  s.companionQuests = { ...s.companionQuests, tieshan: 2 };
+  const tg = bondGate(t, s);
+  assert.equal(tg.title, "Moonlit blade spar");
+  assert.ok(tg.needs.some((n) => n.label === "Brotherhood") && !tg.needs.some((n) => n.label === "Affection"));
+  t.completedMilestones = ["tieshan_m1", "tieshan_m2", "tieshan_m3"];
+  assert.equal(bondGate(t, s).title, "Sworn brother");
 });
 
 // ----------------------------------------------------------------------------- gathering: second spots
@@ -1232,6 +1268,44 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(createGearInstance(r, "Heaven").masterLore, undefined);
   const leg = FORGE_RECIPES.find((x) => x.legendary)!;
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
+});
+
+test("the next-step card only offers builds that can start, below the story", () => {
+  const s = fresh();
+  s.tutorial = { ...s.tutorial, status: "done" };
+  s.stones = 1e9;
+  s.resources = Object.fromEntries(Object.keys(s.resources).map((k) => [k, 1e6])) as typeof s.resources;
+  s.herbs = Object.fromEntries(Object.keys(s.herbs).map((k) => [k, 1e6])) as typeof s.herbs;
+  s.companions = s.companions.map((c) => (c.id === "linyue" ? { ...c, recruited: true } : c));
+  const ids = getNextSteps(s).map((x) => x.id);
+  assert.ok(!ids.includes("build"), "no build offered without a Hall Master");
+  assert.ok(ids.includes("hall_master"), "it asks for a Hall Master instead");
+  if (ids.includes("story")) assert.ok(ids.indexOf("story") < ids.indexOf("hall_master"));
+  const b = BUILDINGS[0];
+  s.buildingMasters = { ...(s.buildingMasters ?? {}), [b.id]: { companionId: "linyue", mode: "asked" } } as typeof s.buildingMasters;
+  assert.equal(buildBlocker(s, b.id), null);
+  assert.ok(getNextSteps(s).some((x) => x.id === "build"));
+});
+
+test("the ending leads to the epilogue", () => {
+  const s = fresh();
+  assert.ok(!getNextSteps(s).some((x) => x.id === "epilogue"));
+  s.storyFlags = [...s.storyFlags, "ending_pen_broken"];
+  assert.equal(getNextSteps(s)[0].id, "epilogue", "the epilogue comes first once the ending is written");
+  s.epilogueSeen = true;
+  assert.ok(!getNextSteps(s).some((x) => x.id === "epilogue"));
+});
+
+test("Seek Fate draws: three, spent one at a time, one back every few hours", () => {
+  const t0 = 1_000_000_000_000;
+  let s = defaultState();
+  assert.equal(fateCharges(s, t0).have, FATE_TUNING.max);
+  for (let i = 0; i < FATE_TUNING.max; i++) s = spendFate(s, t0);
+  assert.equal(fateCharges(s, t0).have, 0);
+  assert.equal(spendFate(s, t0), s, "no draw left: unchanged");
+  const back = t0 + FATE_TUNING.regenHours * 3600_000;
+  assert.equal(fateCharges(s, back).have, 1);
+  assert.equal(fateCharges(s, t0 + 10 * FATE_TUNING.regenHours * 3600_000).have, FATE_TUNING.max, "capped");
 });
 
 // ----------------------------------------------------------------------------- report

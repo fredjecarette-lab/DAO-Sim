@@ -293,7 +293,7 @@ const HUAQIAN_LIFE: CompanionTalk[] = [
   talk(
     "huaqian_life10",
     "Whoever Climbed That Far",
-    { afterTalk: "huaqian_life09", restHours: 48, minChapter: 12 },
+    { afterTalk: "huaqian_life09", restHours: 48, minChapter: 13 },
     "There is a poem carved into Cloudpeak's highest cliff now, where nothing grows. Five lines, and a mark beneath them. Hua Qian says whoever climbs that far will know what it means.",
     st(
       "*After the pen. Whatever the sky is now, it is quiet.* *Hua Qian sits on Cloudpeak's highest cliff, the one where nothing grows, legs over the edge and a bag of buns in her lap.* “Counted.” *She doesn't look at you.* “Days. Since attempt one.” *A pause.* “Lost count. Twice. On purpose.”",
@@ -560,7 +560,7 @@ const XIEWUYOU_LIFE: CompanionTalk[] = [
   talk(
     "xiewuyou_life10",
     "The Last Entry",
-    { afterTalk: "xiewuyou_life09", restHours: 48, minChapter: 12 },
+    { afterTalk: "xiewuyou_life09", restHours: 48, minChapter: 13 },
     "The Ledger of Fortunate Men is finished. Its last entry is in Xie Wuyou's hand. Beneath it, in two hands, is a record of one more game of weiqi.",
     st(
       "*After the pen. The Shadow Hall at dawn: on the table, the Ledger of Fortunate Men open to its last page, and the weiqi board.* *Xie Wuyou sits with his back to the door and does not check it once.* “My lord.” *He touches the blank line at the bottom of the page, where he has left space for twelve years.* “It is time.”",
@@ -830,7 +830,7 @@ const CHILIAN_LIFE: CompanionTalk[] = [
   talk(
     "chilian_life10",
     "Whatever We Like",
-    { recruited: false, afterTalk: "chilian_life09", restHours: 48, minChapter: 12 },
+    { recruited: false, afterTalk: "chilian_life09", restHours: 48, minChapter: 13 },
     "The scar above the Crimson Gorge no longer glows. Chi Lian looks straight up at it every night now, from her spring, with you, and the Gorge has stopped telling its children not to point.",
     st(
       "*After the pen. For the first time in thirty thousand years the scar above the Gorge does not glow; tonight it is only sky.* *Chi Lian lies back in the spring and looks straight up at it, which no one in the Gorge has ever done.* “Look at that.” *She sounds almost offended.* “It's just *sky*.”",
@@ -1104,7 +1104,7 @@ const QINGCHENG_LIFE: CompanionTalk[] = [
   talk(
     "qingcheng_life10",
     "The Final Audit",
-    { afterTalk: "qingcheng_life09", restHours: 48, minChapter: 12 },
+    { afterTalk: "qingcheng_life09", restHours: 48, minChapter: 13 },
     "Gu Qingcheng closed every account she ever kept and opened one new one. The oldest entry in Heaven's ledgers has been amended, in her hand.",
     st(
       "*After the pen. The Shadow Hall at dawn. Gu Qingcheng sits surrounded by every ledger she has ever kept: the Patriarch's ciphers (memorised and burned), her own nine years, the household books, the Exchange.* “A final audit, my lord.” *She looks up.* “When a story ends, a good clerk closes the books. I'd like to close ours. Properly.” *A pause.* “And then open new ones.”",

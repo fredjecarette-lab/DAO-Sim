@@ -366,7 +366,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-[12px] font-semibold uppercase leading-snug tracking-[0.06em] text-ink-3">
-                      {lp.peakFull ? "Ready to ascend" : layerLabel(lp.layer)}
+                      {lp.peakFull ? (isMaxRealm ? "The peak of the path" : "Ready to ascend") : layerLabel(lp.layer)}
                     </p>
                     <p className="truncate text-[17px] font-bold leading-tight text-jade tabular-nums">
                       +{formatRate(qiPerSec)} Qi/s

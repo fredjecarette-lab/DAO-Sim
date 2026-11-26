@@ -1367,6 +1367,33 @@ test("at the top of the path, Qi writes pages of the Unwritten", () => {
   assert.ok(calculateEconomyRates(n).playerPower > calculateEconomyRates(s).playerPower);
 });
 
+test("the new save fields survive a reload", () => {
+  const s = fresh() as GameState;
+  Object.assign(s, {
+    fateCharge: { have: 1, at: 5 },
+    petitionAskedDay: 3,
+    hallAppointments: ["a:b"],
+    patrolDays: { x: 2 },
+    epilogueSeen: true,
+    endingsSeen: ["ending_pen_kept"],
+    breakPity: 6,
+    pastLives: [{ cycle: 1, bonds: {}, flags: [], chapter: 13, ending: "ending_pen_kept", endingTiers: { linyue: "devoted" } }],
+  });
+  s.cultivation = { ...s.cultivation, inscriptions: 3, recentSeclusions: [{ at: 1, hours: 8 }] };
+  const r = normalizeState(JSON.parse(JSON.stringify(s)));
+  assert.deepEqual(r.fateCharge, { have: 1, at: 5 });
+  assert.equal(r.petitionAskedDay, 3);
+  assert.deepEqual(r.hallAppointments, ["a:b"]);
+  assert.deepEqual(r.patrolDays, { x: 2 });
+  assert.equal(r.epilogueSeen, true);
+  assert.deepEqual(r.endingsSeen, ["ending_pen_kept"]);
+  assert.equal(r.breakPity, 6);
+  assert.equal(r.pastLives?.[0].ending, "ending_pen_kept");
+  assert.equal(r.pastLives?.[0].endingTiers?.linyue, "devoted");
+  assert.equal(r.cultivation.inscriptions, 3);
+  assert.deepEqual(r.cultivation.recentSeclusions, [{ at: 1, hours: 8 }]);
+});
+
 test("the ending leads to the epilogue", () => {
   const s = fresh();
   assert.ok(!getNextSteps(s).some((x) => x.id === "epilogue"));

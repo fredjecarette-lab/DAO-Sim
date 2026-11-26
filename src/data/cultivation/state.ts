@@ -85,6 +85,10 @@ export function normalizeCultivation(raw: Partial<CultivationState> | undefined)
           }
         : null,
     lastSeclusion: raw.lastSeclusion && typeof raw.lastSeclusion === "object" ? raw.lastSeclusion : null,
+    inscriptions: Math.max(0, Math.round(num(raw.inscriptions, 0))),
+    recentSeclusions: Array.isArray(raw.recentSeclusions)
+      ? raw.recentSeclusions.filter((r) => r && typeof r.at === "number" && typeof r.hours === "number").slice(-6)
+      : undefined,
     absorbDay: typeof raw.absorbDay === "string" ? raw.absorbDay : "",
     absorbCount: Math.max(0, num(raw.absorbCount, 0)),
     perfectMeditations: Math.max(0, num(raw.perfectMeditations, 0)),

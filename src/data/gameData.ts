@@ -2,6 +2,7 @@ import { PAIR_ARCS_A } from "./companions/pairArcsA";
 import { MARTIAL_TUNING } from "./martial/tuning";
 import { marksBonuses } from "../game/daoMarks";
 import { inscriptionBonus } from "./cultivation/inscriptions";
+import { fameBonuses } from "./fameRanks";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
 import { defaultMartial, findMonster } from "../game/martialEngine";
@@ -2770,8 +2771,10 @@ export function calculateEconomyRates(state: GameState) {
   const marks = marksBonuses(state.daoMarks ?? 0);
   // Pages of the Unwritten (the capstone of the last realm) stack on the Marks.
   const pages = inscriptionBonus(state.cultivation?.inscriptions);
-  const samsaraQiMult = marks.qiMult * pages.qiMult;
-  const samsaraPowerMult = marks.powerMult * pages.powerMult;
+  // A great name (Renown and Dread standings, data/fameRanks.ts) rides along with the Marks.
+  const fameB = fameBonuses(state.fame);
+  const samsaraQiMult = marks.qiMult * pages.qiMult * fameB.qiMult;
+  const samsaraPowerMult = marks.powerMult * pages.powerMult * fameB.powerMult;
   const samsaraGatherBonus = marks.gather;
 
   const partyCompanions = state.companions.filter((c) =>
@@ -2862,7 +2865,8 @@ export function calculateEconomyRates(state: GameState) {
       formalStonesPerSec +
       favoriteStonesPerSec +
       hallMasterBonuses.stonesPerSec) *
-    skillBonuses.stonesMult;
+    skillBonuses.stonesMult *
+    fameBonuses(state.fame).stonesMult;
 
   const rawCompanionPower = partyCompanions.reduce((sum, c) => {
     const cGear = computeCompanionGearStats(

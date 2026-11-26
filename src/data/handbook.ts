@@ -278,6 +278,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Power",
         paras: [
+          "**Renown and Dread standings** (Character › Hero): at 200, 500 and 1,000, a title and a lasting bonus. Renown brings Spirit Stones and Qi (up to +15% and +6%), Dread brings Power and Spirit Stones (up to +15% and +8%).",
           "Power is your overall strength. It sets your **health in fights** and your **hunting attack and defence**, gates quick patrols, and is compared with the recommended Power of campaigns and groves.",
           "It comes from your realm and layer, acupoints (+15 each), technique, the Training Grounds (+45 per level), equipped gear, your party companions, formal ranks, won domains (+55 each) and many smaller bonuses.",
         ],

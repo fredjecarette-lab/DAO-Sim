@@ -4,7 +4,7 @@
 
 import { REALMS, calculateEconomyRates } from "../data/gameData";
 import { CULTIVATION_TUNING as T } from "../data/cultivation/tuning";
-import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart } from "../data/cultivation/layers";
+import { layerKey, layerLabel, layerOf, layerProgress, qiAtLayerStart, realmQiTotal } from "../data/cultivation/layers";
 import { ACUPOINT_COUNT, CHANNELS, acupointCost, acupointId, nextFreeAcupoints, parseAcupoint } from "../data/cultivation/meridians";
 import { ELEMENTS, MAX_PURITY, PURITY_NAMES, purifyCost } from "../data/cultivation/roots";
 import { daoTreeCultivation, effectiveDaoHeart, foundationGrade, foundationScore, pillEffectiveness } from "../data/cultivation/bonuses";
@@ -171,7 +171,10 @@ export function afterBreakthroughSuccess(
   return next;
 }
 
-/** A failed breakthrough drops you back to the start of the fail layer. */
+/** Share of the realm's Qi a failed breakthrough costs (mirrors BREAKTHROUGH_TUNING.failLossPct). */
+export const BREAKTHROUGH_FAIL_LOSS = 0.15;
+
+/** A failed breakthrough costs a share of the realm's Qi, never below the start of the fail layer. */
 export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shaken" | "fall" | null): GameState {
   const c = state.cultivation;
   const daoHeart = heart === "fall" ? c.daoHeart + T.heartDemonDaoHeartFall : heart === "win" ? c.daoHeart + 1 : c.daoHeart;
@@ -179,7 +182,9 @@ export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shak
   const target = state.realmIndex + 1;
   const heartDemonsPassed = heart && heart !== "fall" && !c.heartDemonsPassed.includes(target) ? [...c.heartDemonsPassed, target] : c.heartDemonsPassed;
   return withCult(
-    { ...state, qi: Math.min(state.qi, qiAtLayerStart(state.realmIndex, T.failLayer)) },
+    // A bounded loss: a share of the realm's Qi, never below the fail layer (it used to drop straight to it,
+    // about 40% of the realm, days of idle Qi late on).
+    { ...state, qi: Math.min(state.qi, Math.max(qiAtLayerStart(state.realmIndex, T.failLayer), state.qi - BREAKTHROUGH_FAIL_LOSS * realmQiTotal(state.realmIndex))) },
     { foundationEvents: Math.max(-30, c.foundationEvents - 1), daoHeart: Math.max(0, Math.min(100, daoHeart)), heartDemonsPassed }
   );
 }
@@ -188,10 +193,18 @@ export function afterBreakthroughFailure(state: GameState, heart?: "win" | "shak
 // Closed-door Seclusion
 // -----------------------------------------------------------------------------
 
-/** Seclusion Qi multiplier for `hours` (the Dao Tree's Closed-Door Patience raises it). */
-export function seclusionMult(hours: number, state?: GameState): number {
-  const base = T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1);
-  return base * (1 + (state ? daoTreeCultivation(state).seclusionBonus : 0));
+/** Hours of seclusion begun in the last day (chained sessions give less). */
+export function recentSeclusionHours(state: GameState, now = Date.now()): number {
+  return (state.cultivation?.recentSeclusions ?? []).filter((r) => r.at > now - 24 * 3600_000).reduce((a, r) => a + r.hours, 0);
+}
+
+/** Seclusion Qi multiplier for `hours` (the Dao Tree's Closed-Door Patience raises it). Sessions chained one
+ *  after another give less: the bonus above ×1 shrinks with the hours already secluded in the last day (review:
+ *  chaining 8-hour seclusions cut the story from about 91 days to 30). */
+export function seclusionMult(hours: number, state?: GameState, now = Date.now()): number {
+  const base = (T.seclusionMultBase + T.seclusionMultPerHour * (hours - 1)) * (1 + (state ? daoTreeCultivation(state).seclusionBonus : 0));
+  const fatigue = state ? 1 / (1 + recentSeclusionHours(state, now) / T.seclusionFatigueHours) : 1;
+  return 1 + (base - 1) * fatigue;
 }
 
 export function seclusionRisk(state: GameState, hours: number, guardId: string | undefined, wards: string[]) {
@@ -265,7 +278,7 @@ export function startSeclusion(
       startedAt: now,
       endsAt: now + h * 3600_000,
       hours: h,
-      mult: seclusionMult(h, state),
+      mult: seclusionMult(h, state, now),
       risk,
       guardId,
       wards: usable,
@@ -274,13 +287,14 @@ export function startSeclusion(
       layerAtStart: layerOf(state.realmIndex, state.qi),
     },
     lastSeclusion: null,
+    recentSeclusions: [...(state.cultivation.recentSeclusions ?? []).filter((r) => r.at > now - 24 * 3600_000), { at: now, hours: h }],
   });
   return {
     ...next,
     log: log(
       next.log,
       next.day,
-      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h, state).toFixed(1)} Qi).`
+      `Entered Closed-door Seclusion for ${h}h${guard ? ` with ${guard.name} standing guard` : ""} (×${seclusionMult(h, state, now).toFixed(1)} Qi).`
     ),
   };
 }

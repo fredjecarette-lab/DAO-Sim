@@ -173,7 +173,7 @@ export const HANDBOOK: HandbookChapter[] = [
         heading: "Your chance",
         items: [
           "Starts at **80%** (never above 95% or below 10%), minus 4 points per realm after the third.",
-          "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”.",
+          "**Raised by**: a good foundation (up to +10), Dao Heart (+1 per 20), golden core grade, breakthrough pills and talismans (a ward gives +16%; all you eat and burn together add at most +50), technique, Dao Tree, gear, Dao Rites “Heaven’s Favour”, and +6 for each failed attempt since your last success (up to +18).",
           "**Lowered by** pill toxicity (up to −12).",
           "**Tribulation**: block the lightning bolts (+6 each, −12 for each miss); letting fate decide costs −10.",
           "**Heart Demon** trials before some realms: a clear win adds +8 and raises your Dao Heart.",
@@ -182,8 +182,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Success and failure",
         items: [
-          "**Success**: the next realm, +2 Insight, Renown and Influence, every companion’s Awe rises, and your dantian reserve pours in.",
-          "**Failure**: Qi falls back to about 60% of the realm, you are **injured** for a while (all Qi gain halved) and your foundation drops a point. Items and pill bonuses are kept.",
+          "**Success**: the next realm, +2 Insight, Renown and Influence, every companion’s Awe rises, and your dantian reserve pours in. Finish 15 points past the 95% cap (a strong start and a clean tribulation) and it is **flawless**: +2 Insight more.",
+          "**Failure**: you lose 15% of the realm’s Qi (never below layer 7), you are **injured** for a while (all Qi gain halved) and your foundation drops a point. Items and pill bonuses are kept, and the next attempt is steadier.",
         ],
         tip: "If your chance is low, brew a breakthrough pill or scribe a ward first; a failure costs far more time than the pill.",
       },
@@ -232,7 +232,7 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Closed-door seclusion (from Qi Condensation I)",
         items: [
-          "Shut yourself away for 1–8 hours for **×2 to ×3 Qi**.",
+          "Shut yourself away for 1–8 hours for **×2 to ×3 Qi**. Sessions chained one after another give less: the bonus shrinks with the hours already secluded in the last day, and comes back in full after a day's rest.",
           "There is a **deviation risk** (about 5% for an hour, 12% for eight), lowered by Dao Heart, Meditation level, foundation, an Earth root, talismans and a companion standing guard.",
           "A deviation costs part of the bonus Qi, a short injury and Dao Heart; a clean run adds +1 Dao Heart.",
           "While secluded you cannot meditate, hunt, travel or fight, and your own gathering pauses (overseers keep working).",
@@ -570,8 +570,8 @@ export const HANDBOOK: HandbookChapter[] = [
       {
         heading: "Samsara (rebirth)",
         items: [
-          "From Soul Transformation on, you can be reborn for **Dao Marks** (more the higher you reached). Each mark: +20% Qi, +15% Power, +12% gathering, permanently.",
-          "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece and your discoveries. Everything else starts over.",
+          "From Soul Transformation on, you can be reborn for **Dao Marks**: 1 at Soul Transformation and 1 more per realm beyond, 1 per three story chapters lived, and 5 for each ending you reach for the first time. Each of your first five Marks gives +20% Qi, +15% Power and +12% gathering, permanently; later Marks give half that, and past fifteen a quarter.",
+          "You keep life-skill levels, roots, Comprehension, half your Dao Heart, attuned spots, one heirloom gear piece, your discoveries, tamed pets and every look earned. Everything else starts over, and your companions remember the life before in echoes.",
           "From Foundation Establishment, Your Path shows glimpses of the sealed Wheel before it opens.",
         ],
       },

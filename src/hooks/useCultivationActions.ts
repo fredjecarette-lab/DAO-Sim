@@ -1,6 +1,8 @@
 // Cultivation actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
-import { REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
+import { COSTUMES, REALMS, REALM_TARGETS, TECHNIQUES, calculateEconomyRates, isCostumeEligible, computeRomanceStage, createDailyQuests, defaultState, generateSectPulseEvent } from "../data/gameData";
+import { MARKS_TUNING, computeMarks } from "../game/daoMarks";
+import { endingFlag, endingTier } from "../game/consequences";
 import { DAO_SKILLS, MAIDEN_QUESTLINES, daoRankCost, daoSkillReqRealm, getInsightRefineCost } from "../data/skillsAndQuests";
 import { createInitialResources, createInitialScrolls } from "../data/craftingData";
 import { generateSpiritWalkEncounter } from "../data/spiritWalkData";
@@ -15,6 +17,82 @@ import type { GameState } from "../types/game";
 import type { Dispatch, SetStateAction } from "react";
 import { todayKey, clampStat, appendLog, queueRewardBurst } from "../game/engine";
 import { qiFromPct, qiGainFields } from "../game/cultivationEngine";
+
+/** The state after a rebirth on the Wheel (null if it isn't open yet): what the soul keeps, and the new life. */
+export function rebirthState(prev: GameState, heirloomUid?: string): GameState | null {
+  if (prev.realmIndex < MARKS_TUNING.minRealm) return null;
+  const marks = computeMarks(prev);
+  const marksEarned = marks.total;
+  const ending = endingFlag(prev.storyFlags);
+  const heirloom = heirloomUid
+    ? prev.inventoryGear.find((g) => g.uid === heirloomUid) ?? null
+    : null;
+  const fresh = defaultState();
+
+  // Every look earned in this life stays in the wardrobe (its condition may not hold in the next).
+  const earned = COSTUMES.filter((c) => isCostumeEligible(c.id, prev)).map((c) => c.id);
+  return {
+    ...fresh,
+    protagonist: { ...prev.protagonist, unlockedCostumes: [...new Set([...prev.protagonist.unlockedCostumes, ...earned])] },
+    // What the soul keeps besides: tamed pets, pictures and features already seen, its settings.
+    lifeSkills: { ...fresh.lifeSkills, pets: prev.lifeSkills?.pets ?? [] },
+    seenArt: prev.seenArt,
+    seenDiscoveries: prev.seenDiscoveries,
+    lastDiscoveryAt: prev.lastDiscoveryAt,
+    aiFreshProse: prev.aiFreshProse,
+    gatheringAiProse: prev.gatheringAiProse,
+    // A rebirth is not a new player: keep tutorial / starter-path progress.
+    tutorial: prev.tutorial,
+    tourDismissed: prev.tourDismissed,
+    skillXp: prev.skillXp,
+    discoveredIds: prev.discoveredIds,
+    resources: createInitialResources(),
+    scrolls: createInitialScrolls(),
+    inventoryGear: heirloom ? [heirloom] : [],
+    protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
+    // Phase 8: the soul keeps its spirit roots, Comprehension and part of its Dao Heart.
+    cultivation: {
+      ...fresh.cultivation,
+      roots: prev.cultivation.roots,
+      rootChoicePending: prev.cultivation.rootChoicePending,
+      comprehension: prev.cultivation.comprehension,
+      daoHeart: Math.max(fresh.cultivation.daoHeart, Math.round(prev.cultivation.daoHeart * 0.5)),
+      attunedSpots: prev.cultivation.attunedSpots,
+    },
+    samsaraCount: prev.samsaraCount + 1,
+    // The soul remembers who it loved (and what it did) — echoes in the next life.
+    pastLives: [
+      ...(prev.pastLives ?? []),
+      {
+        cycle: prev.samsaraCount + 1,
+        bonds: Object.fromEntries(
+          prev.companions.map((c) => [
+            c.id,
+            {
+              affection: c.affection,
+              recruited: c.recruited,
+              elevated: (c.completedMilestones?.length ?? 0) >= 5,
+              wed: prev.storyFlags.includes(`wed_${c.id}`),
+            },
+          ])
+        ),
+        flags: prev.storyFlags,
+        chapter: prev.storyChapterIndex + 1,
+        ...(ending
+          ? { ending, endingTiers: Object.fromEntries(prev.companions.filter((c) => c.recruited).map((c) => [c.id, endingTier(prev, c)])) }
+          : {}),
+      },
+    ].slice(-5),
+    daoMarks: prev.daoMarks + marksEarned,
+    endingsSeen: ending ? [...new Set([...(prev.endingsSeen ?? []), ending])] : prev.endingsSeen,
+    insightPoints: 3 + marksEarned,
+    log: [
+      `Entered Samsara Cycle ${prev.samsaraCount + 2}! Carried over +${marksEarned} Dao Marks${
+        heirloom ? ` and heirloom ${heirloom.name}` : ""
+      }.`,
+    ],
+  };
+}
 
 export function useCultivationActions(
   game: GameState,
@@ -577,64 +655,10 @@ export function useCultivationActions(
 
   const handleTriggerSamsara = (heirloomUid?: string) => {
     setGame((prev) => {
-      if (prev.realmIndex < 7) return prev;
-      const marksEarned = Math.max(1, prev.realmIndex - 6);
-      const heirloom = heirloomUid
-        ? prev.inventoryGear.find((g) => g.uid === heirloomUid) ?? null
-        : null;
-      const fresh = defaultState();
+      const next = rebirthState(prev, heirloomUid);
+      if (!next) return prev;
       sound.breakthrough();
-
-      return {
-        ...fresh,
-        protagonist: prev.protagonist,
-        // A rebirth is not a new player: keep tutorial / starter-path progress.
-        tutorial: prev.tutorial,
-        tourDismissed: prev.tourDismissed,
-        skillXp: prev.skillXp,
-        discoveredIds: prev.discoveredIds,
-        resources: createInitialResources(),
-        scrolls: createInitialScrolls(),
-        inventoryGear: heirloom ? [heirloom] : [],
-        protagonistGear: heirloom ? { [heirloom.slot]: heirloom.uid } : {},
-        // Phase 8: the soul keeps its spirit roots, Comprehension and part of its Dao Heart.
-        cultivation: {
-          ...fresh.cultivation,
-          roots: prev.cultivation.roots,
-          rootChoicePending: prev.cultivation.rootChoicePending,
-          comprehension: prev.cultivation.comprehension,
-          daoHeart: Math.max(fresh.cultivation.daoHeart, Math.round(prev.cultivation.daoHeart * 0.5)),
-          attunedSpots: prev.cultivation.attunedSpots,
-        },
-        samsaraCount: prev.samsaraCount + 1,
-        // The soul remembers who it loved (and what it did) — echoes in the next life.
-        pastLives: [
-          ...(prev.pastLives ?? []),
-          {
-            cycle: prev.samsaraCount + 1,
-            bonds: Object.fromEntries(
-              prev.companions.map((c) => [
-                c.id,
-                {
-                  affection: c.affection,
-                  recruited: c.recruited,
-                  elevated: (c.completedMilestones?.length ?? 0) >= 5,
-                  wed: prev.storyFlags.includes(`wed_${c.id}`),
-                },
-              ])
-            ),
-            flags: prev.storyFlags,
-            chapter: prev.storyChapterIndex + 1,
-          },
-        ].slice(-5),
-        daoMarks: prev.daoMarks + marksEarned,
-        insightPoints: 3 + marksEarned,
-        log: [
-          `Entered Samsara Cycle ${prev.samsaraCount + 2}! Carried over +${marksEarned} Dao Marks${
-            heirloom ? ` and heirloom ${heirloom.name}` : ""
-          }.`,
-        ],
-      };
+      return next;
     });
   };
 

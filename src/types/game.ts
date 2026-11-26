@@ -1287,6 +1287,10 @@ export interface GameState {
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
   /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
   epilogueSeen?: boolean;
+  /** Points added to the next breakthrough by earlier failures (reset on success). */
+  breakPity?: number;
+  /** Endings reached in any life (each pays its Dao Marks once; game/daoMarks.ts). */
+  endingsSeen?: string[];
   fateCharge?: { have: number; at: number };
   /** Sect day each conquered realm was last patrolled (a return campaign: once a day, stones only). */
   patrolDays?: Record<string, number>;
@@ -1442,6 +1446,9 @@ export interface PastLife {
   flags: string[];
   /** Highest main-story chapter reached (1-based). */
   chapter: number;
+  /** The ending written in that life, and how close each companion ended (so its epilogue can be re-read). */
+  ending?: string;
+  endingTiers?: Record<string, string>;
 }
 
 export interface DomainCourtProgress {

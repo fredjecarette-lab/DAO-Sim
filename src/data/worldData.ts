@@ -576,6 +576,24 @@ export function evaluateCampaignPrep(
 }
 
 /** Per-domain campaign narration: each domain's Son of Destiny (or Heaven's agent) and ruler, per the story bible. */
+/** Where each campaign's last duel is fought, and how to speak of the foe (review: every realm had one stock
+ *  "Throne Hall", and called the Echo Legion "him"). */
+const CAMPAIGN_FINALE: Record<string, { place: string; them: "him" | "her" | "them" }> = {
+  azure_mist_valley: { place: "The Tournament Ring", them: "him" },
+  crimson_lotus_gorge: { place: "The Peach-Blossom Pavilion", them: "him" },
+  jade_merchant_city: { place: "The Grand Auction Floor", them: "him" },
+  emerald_bamboo_sanctuary: { place: "Beneath Heaven's Cauldron", them: "him" },
+  frostveil_domain: { place: "The Frozen Star Altar", them: "him" },
+  ashen_blade_wastes: { place: "The Promised Battlefield", them: "him" },
+  velvet_abyss_citadel: { place: "The Coronation Dais", them: "him" },
+  immortal_citadel: { place: "The Head of the Verdict Stair", them: "him" },
+  starfall_celestial_court: { place: "The Astrolabe Gallery", them: "him" },
+  crimson_eclipse_abyss: { place: "The Heart of the Eclipse", them: "them" },
+};
+export function campaignFinale(realmId: string): { place: string; them: "him" | "her" | "them" } {
+  return CAMPAIGN_FINALE[realmId] ?? { place: "The Last Stand", them: "him" };
+}
+
 const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: string; s2: string }> = {
   azure_mist_valley: {
     s1Sub: "The Sealed Lotus Springs",
@@ -622,8 +640,8 @@ const CAMPAIGN_STAGE_FLAVOR: Record<string, { s1Sub: string; s1: string; s2Sub: 
   immortal_citadel: {
     s1Sub: "The Cloud Stair",
     s1: "The white-jade stair to the Upper Realm is lined with Tribunal enforcers in silver masks. Every step is inscribed with a verdict passed against some sect of the Nine Provinces. Several mention Cloudpeak.",
-    s2Sub: "The Tribunal Hall",
-    s2: "In the Tribunal Hall, the Saint-Son Jiang Wuya sits beneath Patriarch Cang's empty chair, radiant with the favour of Heaven. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to walk into this room uninvited.",
+    s2Sub: "The Verdict Stair",
+    s2: "At the head of the Verdict Stair, Cardinal Yin has drawn up the Tribunal's guard beneath Patriarch Cang's banners, every blade blessed for a hero who is no longer coming. Empress Hua Qing watches from the gallery. She has waited three thousand years for someone to climb this stair uninvited.",
   },
   starfall_celestial_court: {
     s1Sub: "The Mandate Charts",
@@ -1042,7 +1060,7 @@ export const REALM_OUTPOSTS: Record<string, RealmOutpostDef> = {
         id: "npc_ic_minister",
         name: "Grand Chancellor Lü",
         title: "Cloud Court Minister",
-        greeting: "The Saint-Son has fallen, and the Tribunal's verdicts no longer rain on ten thousand junior sects. The Empress breathes easier. So do we.",
+        greeting: "The Tribunal has fallen, and its verdicts no longer rain on ten thousand junior sects. The Empress breathes easier. So do we.",
         lore: "Empress Hua Qing opened the Upper Cloud veins to Cloudpeak's forge. She has ruled for three thousand years and has never shared them before.",
         rumor: "Star-watchers say the Starfall Court's Saintess has not left her observatory in five hundred years, and that she reads something there no one else can.",
       },

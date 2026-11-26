@@ -3,7 +3,7 @@ import type { GameState, ScrollKey } from "../../types/game";
 import { CULTIVATION_TUNING as T } from "../../data/cultivation/tuning";
 import { SCROLL_RECIPES } from "../../data/craftingData";
 import { calculateEconomyRates } from "../../data/gameData";
-import { guardCandidates, seclusionBlock, seclusionMult, seclusionRisk } from "../../game/cultivationEngine";
+import { guardCandidates, seclusionBlock, seclusionMult, recentSeclusionHours, seclusionRisk } from "../../game/cultivationEngine";
 import { Button, Chip, Seal, Sheet, cx } from "../ui";
 import { formatQi } from "./format";
 
@@ -115,6 +115,12 @@ export const SeclusionSheet: React.FC<SeclusionSheetProps> = ({ open, onClose, g
               </li>
             ))}
           </ul>
+          {recentSeclusionHours(game) > 0 && (
+            <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">
+              Your meridians are still settling from {Math.round(recentSeclusionHours(game))}h of seclusion today, so the Qi rate is
+              lower. Rested a day, it comes back in full.
+            </p>
+          )}
         </section>
 
         <section>

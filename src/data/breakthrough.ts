@@ -21,6 +21,16 @@ export const BREAKTHROUGH_TUNING = {
   skipPenalty: -10,
   /** Legacy: a failed attempt now drops you to CULTIVATION_TUNING.failLayer (≈ 60% of the realm). */
   failQiKeep: 0.6,
+  /** Pills and wards eaten before a breakthrough add at most this much (review: they stacked without limit). */
+  itemBonusCap: 50,
+  /** Each failed attempt steadies the next: +X points, up to pityMax, until a success. */
+  pityPerFail: 6,
+  pityMax: 18,
+  /** A failure costs this share of the realm's Qi (never below the fail layer's start). */
+  failLossPct: 0.15,
+  /** A chance this far above maxChance makes a flawless breakthrough (+flawlessInsight Dao Insight). */
+  flawlessMargin: 15,
+  flawlessInsight: 2,
 };
 
 export type BreakthroughItemKind = "pill" | "herb" | "scroll" | "gear";
@@ -198,6 +208,15 @@ export function getBoltCount(targetRealmIndex: number): number {
     BREAKTHROUGH_TUNING.boltsBase +
       Math.floor(targetRealmIndex / BREAKTHROUGH_TUNING.boltsPerRealm)
   );
+}
+
+/** The chance before caps (a surplus above maxChance makes a flawless breakthrough). */
+export function rawBreakthroughChance(baseChance: number, blocked: number, missed: number, skipped: boolean, heartDelta = 0): number {
+  const delta =
+    (skipped
+      ? BREAKTHROUGH_TUNING.skipPenalty
+      : blocked * BREAKTHROUGH_TUNING.perBoltBlocked + missed * BREAKTHROUGH_TUNING.perBoltMissed) + heartDelta;
+  return Math.round(baseChance + delta);
 }
 
 export function finalBreakthroughChance(

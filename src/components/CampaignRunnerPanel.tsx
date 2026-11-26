@@ -7,7 +7,7 @@ import {
 } from "../types/game";
 import { PILLS } from "../data/gameData";
 import { SCROLL_RECIPES } from "../data/craftingData";
-import { evaluateCampaignPrep, getCampaignStages } from "../data/worldData";
+import { campaignFinale, evaluateCampaignPrep, getCampaignStages } from "../data/worldData";
 import { Button, InkIcon, Panel, ProgressBar, Seal, Sheet, Stagger, cx } from "./ui";
 import { ArtThumb, About, Tag } from "./world/parts";
 import { FRONTIER_ART } from "./world/art";
@@ -171,7 +171,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-vermilion">
-            Campaign · Stage {Math.min(3, campaign.stageIndex + 1)} of 3
+            Campaign · {["I", "II", "III"][Math.min(2, campaign.stageIndex)]} of III
           </div>
           <h3 className="line-clamp-2 font-heading text-[18px] font-extrabold leading-snug text-ink">{target.name}</h3>
         </div>
@@ -227,7 +227,7 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       <div key={campaign.stageIndex} className="anim-unroll mt-3 border-t border-[color:var(--hairline)] pt-3">
         {currentStage ? (
           <>
-            <h4 className="font-heading text-[15px] font-extrabold text-ink">{currentStage.title}</h4>
+            <h4 className="font-heading text-[15px] font-extrabold text-ink">{currentStage.subtitle || currentStage.title}</h4>
             <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">{currentStage.narrative}</p>
             <Stagger className="mt-3 space-y-2">
               {currentStage.choices.map((ch, idx) => {
@@ -256,10 +256,10 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
           </>
         ) : (
           <>
-            <h4 className="font-heading text-[15px] font-extrabold text-ink">The Throne Hall</h4>
+            <h4 className="font-heading text-[15px] font-extrabold text-ink">{campaignFinale(target.id).place}</h4>
             <p className="mt-1 text-[12.5px] leading-relaxed text-ink-2">
-              <b className="text-ink">{target.enemyName}</b> waits at the centre of the hall while <b className="text-ink">{target.rulerName}</b>{" "}
-              watches from the dais. Defeat him to deliver your verdict.
+              <b className="text-ink">{target.enemyName}</b> makes {campaignFinale(target.id).them === "them" ? "their" : campaignFinale(target.id).them === "her" ? "her" : "his"} last stand while{" "}
+              <b className="text-ink">{target.rulerName}</b> watches. Defeat {campaignFinale(target.id).them} to deliver your verdict.
             </p>
             <Button variant="primary" block className="btn-martial-surge mt-3" onClick={onLaunchBossDuel}>
               Confront {target.enemyName}

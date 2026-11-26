@@ -73,6 +73,8 @@ export interface CultivationState {
   toxicity: number;
   seclusion: SeclusionState | null;
   lastSeclusion: SeclusionResult | null;
+  /** Seclusions begun lately (start time, hours), so chained sessions give less (cultivationEngine.ts). */
+  recentSeclusions?: { at: number; hours: number }[];
   /** Spirit-stone absorption: day key + count used that day. */
   absorbDay: string;
   absorbCount: number;

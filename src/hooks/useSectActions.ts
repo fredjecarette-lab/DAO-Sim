@@ -1,6 +1,7 @@
 // Sect actions moved out of App.tsx unchanged. Each handler only needs the game state.
 
 import { BUILDINGS, COSTUMES, CROPS, PILLS, REALMS, calculateEconomyRates, computeRomanceStage, isCostumeEligible } from "../data/gameData";
+import { BREAKTHROUGH_TUNING } from "../data/breakthrough";
 import { rememberGift } from "../game/giftKnowledge";
 import { bestCompanionLoadout, bestHeroLoadout } from "../data/martial/autoEquip";
 import { getMartial } from "../game/martialEngine";
@@ -258,7 +259,7 @@ export function useSectActions(
       if (type === "breakPill") {
         const bonus = Math.round(25 * strength);
         return done(
-          { ...base, breakBonus: prev.breakBonus + bonus, righteous: prev.righteous + 3 },
+          { ...base, breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + bonus), righteous: prev.righteous + 3 },
           `Consumed a Jade Breakthrough Elixir (+${bonus}% Breakthrough chance).`
         );
       }
@@ -277,7 +278,7 @@ export function useSectActions(
         const qi = qiPill(0.2);
         const bonus = Math.round(50 * strength);
         return done(
-          { ...base, ...qiGainFields(base, qi), breakBonus: prev.breakBonus + bonus },
+          { ...base, ...qiGainFields(base, qi), breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + bonus) },
           `Consumed a Heaven-Defying Pill (+${bonus}% Breakthrough chance, +${qi.toLocaleString()} Qi).`
         );
       }
@@ -622,7 +623,7 @@ export function useSectActions(
         return {
           ...prev,
           scrolls: { ...prev.scrolls, breakTalisman: prev.scrolls.breakTalisman - 1 },
-          breakBonus: prev.breakBonus + 16,
+          breakBonus: Math.min(BREAKTHROUGH_TUNING.itemBonusCap, prev.breakBonus + 16),
           log: appendLog(
             prev.log,
             prev.day,

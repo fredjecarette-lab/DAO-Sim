@@ -72,7 +72,7 @@ import { FadeSwitch, InkIcon, Seal } from "./components/ui";
 const TAB_ORDER: TabId[] = ["cultivate", "sect", "expeditions", "companions", "character"];
 import { MinigameHost } from "./components/minigames/MinigameHost";
 import { BreakthroughModal, BreakthroughOutcome, BreakthroughPerformance } from "./components/BreakthroughModal";
-import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance } from "./data/breakthrough";
+import { BREAKTHROUGH_TUNING, checkBreakthrough, consumeBreakthroughItems, finalBreakthroughChance, rawBreakthroughChance } from "./data/breakthrough";
 import { emptyPlot, harvestPlot, plotOpen, plotUnlockTerrace } from "./data/garden";
 import { craftParamsForJob } from "./components/minigames/craftIngredients";
 import { MinigameId, MinigameParams, MinigameResult } from "./components/minigames/types";
@@ -110,6 +110,7 @@ import { comprehendReady, inSeclusion, recordPerfectMeditation, spendLayerQi } f
 import { travelPlan } from "./data/worldTravel";
 import { formatQi } from "./components/cultivation/format";
 import { afterBreakthroughFailure, afterBreakthroughSuccess, cultivationBreakModifier, gainQi, qiFromPct, qiGainFields, stepCultivation } from "./game/cultivationEngine";
+import { realmQiTotal } from "./data/cultivation/layers";
 import { heartOutcomeChance } from "./data/cultivation/tribulations";
 import { foundationScore } from "./data/cultivation/bonuses";
 import { CULTIVATION_TUNING } from "./data/cultivation/tuning";
@@ -1174,10 +1175,11 @@ export default function App() {
   const computeBaseBreakChance = (g: GameState): number => {
     const rates = calculateEconomyRates(g);
     const tech = TECHNIQUES.find((t) => t.id === g.activeTechniqueId) ?? TECHNIQUES[0];
-    return Math.min(
-      BREAKTHROUGH_TUNING.maxChance,
+    // Not capped here: the cap applies to the final chance, and a surplus makes a flawless breakthrough.
+    return (
       BREAKTHROUGH_TUNING.baseChance +
-        g.breakBonus +
+        Math.min(BREAKTHROUGH_TUNING.itemBonusCap, g.breakBonus) +
+        (g.breakPity ?? 0) +
         tech.breakBonus +
         rates.blessing.breakBonus +
         rates.skillBonuses.breakBonus +
@@ -1212,6 +1214,17 @@ export default function App() {
     );
     const cleanTrib = !perf.skipped && perf.missed === 0 && perf.blocked > 0;
     const succeeded = Math.random() * 100 < chance;
+    // A surplus well past the cap: a flawless breakthrough, worth a little more Insight.
+    const flawless =
+      succeeded &&
+      rawBreakthroughChance(computeBaseBreakChance(game), perf.blocked, perf.missed, perf.skipped, perf.heart ? heartOutcomeChance(perf.heart) : 0) >=
+        BREAKTHROUGH_TUNING.maxChance + BREAKTHROUGH_TUNING.flawlessMargin;
+    const insightGain = 2 + (flawless ? BREAKTHROUGH_TUNING.flawlessInsight : 0);
+    const qiLostPct = succeeded
+      ? 0
+      : Math.round(
+          ((game.qi - afterBreakthroughFailure(game, perf.heart ?? null).qi) / Math.max(1, realmQiTotal(game.realmIndex))) * 100
+        );
     // Items are only used up when the breakthrough succeeds (a failure already costs Qi + an injury).
     const paid = consumeBreakthroughItems(game, check);
     const nextPills = paid.pills;
@@ -1221,7 +1234,7 @@ export default function App() {
 
     if (succeeded) {
       sound.breakthrough();
-      queueRewardBurst("insight", 2, 120);
+      queueRewardBurst("insight", insightGain, 120);
       const nextRealmIdx = game.realmIndex + 1;
       const nextRealm = REALMS[nextRealmIdx];
       setGame((prev) => {
@@ -1234,7 +1247,8 @@ export default function App() {
           herbs: nextHerbs,
           scrolls: nextScrolls,
           breakBonus: 0,
-          insightPoints: prev.insightPoints + 2,
+          breakPity: 0,
+          insightPoints: prev.insightPoints + insightGain,
           day: nextDay,
           fame: {
             ...prev.fame,
@@ -1252,7 +1266,9 @@ export default function App() {
           log: appendLog(
             prev.log,
             nextDay,
-            `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+2 Dao Insight).`
+            flawless
+              ? `A flawless breakthrough! Heaven bows as you rise to ${nextRealm.name} (+${insightGain} Dao Insight).`
+              : `Heaven & Earth tremble! You broke through to ${nextRealm.name} (+${insightGain} Dao Insight).`
           ),
         };
         if ((nextState.pendingDispatches?.length ?? 0) < SOCIAL_PACING.maxWaitingRumors && canRumor(nextState)) {
@@ -1279,6 +1295,8 @@ export default function App() {
           // Remembered by the story: some talks recall the night a breakthrough went wrong.
           storyFlags: failed.storyFlags.includes("breakthrough_failed") ? failed.storyFlags : [...failed.storyFlags, "breakthrough_failed"],
           injuryUntil: Date.now() + injuryMs,
+          // The next attempt is steadier for this one (until a success).
+          breakPity: Math.min(BREAKTHROUGH_TUNING.pityMax, (prev.breakPity ?? 0) + BREAKTHROUGH_TUNING.pityPerFail),
           day: nextDay,
           log: appendLog(
             prev.log,
@@ -1308,6 +1326,9 @@ export default function App() {
       heart: perf.heart ?? null,
       coreGrade: predictedCore,
       failLayer: CULTIVATION_TUNING.failLayer,
+      qiLostPct,
+      flawless,
+      pityNext: succeeded ? 0 : Math.min(BREAKTHROUGH_TUNING.pityMax, (game.breakPity ?? 0) + BREAKTHROUGH_TUNING.pityPerFail),
     };
   };
 
@@ -3458,7 +3479,8 @@ export default function App() {
         10
     ) / 10;
   const totalBreakBonus =
-    game.breakBonus +
+    Math.min(BREAKTHROUGH_TUNING.itemBonusCap, game.breakBonus) +
+    (game.breakPity ?? 0) +
     economy.blessing.breakBonus +
     economy.skillBonuses.breakBonus +
     economy.domainBonuses.breakBonus +

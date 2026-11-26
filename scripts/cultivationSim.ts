@@ -6,6 +6,7 @@
 // Meditation level and spot, opened acupoints, one Common root), then the game's own
 // calculateEconomyRates / stepCultivation drive Qi, layers and seclusion.
 
+import { SKILL_TUNING } from "../src/data/skills/tuning";
 import { REALMS, TECHNIQUES, calculateEconomyRates, defaultState } from "../src/data/gameData";
 import { CULTIVATION_TUNING as T } from "../src/data/cultivation/tuning";
 import { MEDITATION_SPOTS } from "../src/data/skills/inner";
@@ -74,7 +75,7 @@ if (process.argv.includes("--calibrate")) {
 // --- Timeline: realms and layers in real time --------------------------------------------
 type Style = "idle" | "active";
 /**
- * idle: plays twice a day; offline is capped at 8h, so ~16h of progress per real day.
+ * idle: plays twice a day; offline is capped at SKILL_TUNING.offlineCapHours, so up to 2 × the cap per real day.
  * active: 2h online per day meditating, then 8h seclusion (live game every 8s, ~70% wins), seclusion 8h every
  * night, ~6h ordinary offline — ~16h of real progress plus the seclusion multiplier.
  */
@@ -89,7 +90,8 @@ function timeline(style: Style, maxDays = 400) {
   const HOUR = 3600;
   while (g.realmIndex < REALMS.length - 1 && realSec < maxDays * 86400) {
     const hourOfDay = Math.floor((realSec % 86400) / HOUR);
-    const progressing = style === "active" ? true : hourOfDay < 16; // idle: 8h a day lost to the offline cap
+    // idle: two visits a day, each worth at most the offline cap.
+    const progressing = style === "active" ? true : hourOfDay < Math.min(24, 2 * SKILL_TUNING.offlineCapHours);
     const online = style === "active" && hourOfDay < 2;
     if (style === "active" && hourOfDay === 2 && g.realmIndex >= 1 && !g.cultivation.seclusion) {
       g = startSeclusion(g, 8, undefined, [], now) ?? g;

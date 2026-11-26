@@ -1539,7 +1539,7 @@ const yanluo: CompanionStoryPack = {
       subtitle: "Command for a headsman",
       kind: "elevation",
       reqAffection: 78,
-      reqTrust: 50,
+      reqTrust: 62,
       reqAwe: 50,
       reqQuestStage: 4,
       elevationRank: "Blood Marshal",

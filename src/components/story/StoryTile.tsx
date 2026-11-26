@@ -1,7 +1,7 @@
 import React from "react";
 import type { GameState } from "../../types/game";
 import { ProgressBar, Seal, cx } from "../ui";
-import { chapterName, currentStory, sceneCompanions } from "./storyShared";
+import { chapterName, currentStory, recruitWait, sceneCompanions } from "./storyShared";
 import { SceneCast } from "./SceneCast";
 
 /**
@@ -56,6 +56,9 @@ export const StoryTile: React.FC<{
             value={story.progress.current / Math.max(1, story.progress.target)}
             label="Story objective"
           />
+        )}
+        {story && !ready && recruitWait(story.beat, game, playerPower) && (
+          <span className="mt-1 block text-[11.5px] italic text-ink-3">{recruitWait(story.beat, game, playerPower)}</span>
         )}
         {!story && <span className="block text-[12px] text-ink-3">Read the story you wrote</span>}
       </span>

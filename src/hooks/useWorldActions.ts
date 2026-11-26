@@ -220,7 +220,7 @@ export function useWorldActions(
       const report = evaluateCampaignPrep(prev, target, rates.playerPower);
       const stageLog: string[] = report.unpreparedRisk
         ? [
-            "Ambush on approach! Marching underprepared left your vanguard bruised (-25% HP, Enemy Boss +15%).",
+            "Ambush on the road! Marching underprepared, your vanguard arrives bruised and the foe emboldened (−25% HP, foe +15%).",
           ]
         : [`Expedition marched into ${target.name} (${report.ratingLabel}).`];
       return {
@@ -282,7 +282,7 @@ export function useWorldActions(
           lastSkillText: `${prev.protagonist.name} confronts ${target.enemyName} in the throne hall!`,
           enemyWeakenPct: Math.max(-0.2, Math.min(0.4, camp.bossWeakenPct / 100)),
           battleLog: [
-            `Final Stage vs ${target.enemyName} (Start HP ${camp.heroHpPct}% · Boss Scale ${Math.round(enemyScale * 100)}%).`,
+            `You face ${target.enemyName} at last, with ${camp.heroHpPct}% of your strength left${enemyScale < 1 ? ` and the foe weakened to ${Math.round(enemyScale * 100)}%` : ""}.`,
           ],
           outcome: "ongoing",
           postResolved: false,

@@ -1412,7 +1412,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
         id: "ch10_b1",
         title: "The Court Where Stars Are Kept",
         narrator:
-          "The Starfall Celestial Court floats at the edge of the sky, a palace built on the bones of fallen stars, where every star still burning is somebody's destiny. Its guardians do not stop you. They were told to expect you five hundred years ago and seem mostly relieved. The Saintess's tower stands at the very rim, where the sky thins to the colour of old paper, and if you listen you can hear, faintly, the sound of a pen. Open the last road for your court.",
+          "The Starfall Celestial Court floats at the edge of the sky, a palace built on the bones of fallen stars, where every star still burning is somebody's destiny. Its guardians do not stop you. They were told to expect you five hundred years ago and seem mostly relieved; their master, Grand Astrologer Heng, is not, and he keeps the Saintess under guard in her observatory “for her protection”. The Saintess's tower stands at the very rim, where the sky thins to the colour of old paper, and if you listen you can hear, faintly, the sound of a pen. Open the last road for your court.",
         objectiveLabel: "Mountain Gate Lv.6 and Dao Sovereign, Layer 3",
         objectiveType: "building",
         targetId: "grand_gate",

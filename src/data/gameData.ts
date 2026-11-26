@@ -1,4 +1,5 @@
 import { PAIR_ARCS_A } from "./companions/pairArcsA";
+import { MARTIAL_TUNING } from "./martial/tuning";
 import { marksBonuses } from "../game/daoMarks";
 import { bondEconomy } from "../game/bondLadder";
 import { PAIR_ARCS_B } from "./companions/pairArcsB";
@@ -1026,7 +1027,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Drain the Lotus Basin",
         summary:
-          "You tear up the ancient lotuses and swallow the valley's spring-core, and the luck pouring off Lin Feng thins to a trickle, for now. Smoking stone is all that remains.",
+          "You drain the lotus basin his followers sealed and swallow the spring-core they hoarded, and the luck pouring off Lin Feng thins to a trickle, for now. The springs will take a season to fill again, and the valley will remember who emptied them.",
         stones: 195,
         herbs: 4,
         dread: 28,
@@ -1080,7 +1081,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Shatter the Gorge & Plunder Its Veins",
         summary:
-          "You collapse the crimson tunnels and seize every Blood Orchid and Spirit Stone in the ashes. Chu Tianming's peach blossoms burn with them.",
+          "You collapse the tunnels Chu Tianming's backers dug and seize every Blood Orchid and Spirit Stone in their stores. His peach blossoms wilt on the branch, and the Gorge's patrons learn what backing him costs.",
         stones: 350,
         herbs: 6,
         dread: 42,
@@ -1188,7 +1189,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Uproot the Primordial Herb Vein",
         summary:
-          "You strip the emerald hills bare and carry off a mountain of rare herbs. Heaven's cauldron rings like a struck bell as the vein dies beneath it, and goes hungry.",
+          "You raid the herb terraces Heaven's favourite was given and carry off a mountain of rare herbs. Heaven's cauldron rings like a struck bell and goes hungry; the hills will need years to grow back what you took.",
         stones: 820,
         herbs: 11,
         dread: 76,
@@ -1242,7 +1243,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Shatter the Astral Star-Vein",
         summary:
-          "You break the frozen palace's core altar and harvest radiant stones amid collapsing glaciers. No star chart predicted that.",
+          "You break the core altar that fed the frozen palace's chosen son and harvest its radiant stones while the outer glaciers groan. No star chart predicted that, and the court that sheltered him will not soon forget it.",
         stones: 1200,
         herbs: 12,
         dread: 98,
@@ -1296,7 +1297,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Raze the Forges & Melt the Treasury",
         summary:
-          "You sack every forge and drain the volcanic vein in crimson flame. The battlefield the war-god was promised is ash before he can reach it.",
+          "You sack the forges that armed the war-god's legion and drain their vein in crimson flame. His army marches to the promised battlefield with blunt blades and empty purses, and the Wastes count the cost for years.",
         stones: 1850,
         herbs: 15,
         dread: 135,
@@ -1363,14 +1364,14 @@ export const REALM_TARGETS: RealmTarget[] = [
     id: "immortal_citadel",
     name: "Upper Realm Sovereign Citadel",
     realmTier: "Void Tribulation Arc",
-    enemyName: "Jiang Wuya",
-    enemyTitle: "Saint-Son of the Tribunal",
+    enemyName: "Cardinal Yin",
+    enemyTitle: "Enforcer of the Upper Tribunal",
     rulerName: "Empress Hua Qing",
     rulerArchetype: "Heavenly Maiden",
     linkedCompanionId: "huaqing",
     minChapter: 9,
     miniStory:
-      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Break the Tribunal's hold on its Citadel before Heaven's favourite is crowned in it.",
+      "Above the clouds, the Upper Tribunal of Patriarch Cang has proclaimed his grandson Jiang Wuya the Saint-Son, Heaven's chosen hero for this era. Empress Hua Qing of the Upper Heavens has watched the Tribunal's power grow for three thousand years, and trusts none of it. Whatever became of the Saint-Son, the Tribunal still holds the Citadel: Cardinal Yin has drawn its guard up on the Verdict Stair. Break them, and the Patriarch stands alone.",
     recommendedPower: 2550,
     enemyMaxHp: 3650,
     enemyAtk: 260,
@@ -1386,7 +1387,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       help: {
         title: "Break the Tribunal & Restore the Empress",
         summary:
-          "You scatter the Tribunal's guard on the Verdict Stair and break its grip on the Citadel, leaving the Saint-Son no one to stand behind him but his grandfather. Empress Hua Qing receives you as an equal sovereign.",
+          "You scatter the Tribunal's guard on the Verdict Stair and break its grip on the Citadel; Cardinal Yin flees into the archives, and Patriarch Cang is left alone in his hall of stopped clocks. Empress Hua Qing receives you as an equal sovereign.",
         stones: 1600,
         fame: 185,
         righteous: 30,
@@ -1404,7 +1405,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Devour the Citadel's Immortal Vein",
         summary:
-          "You consume the Upper Realm's primordial vein in violet fire, and the light around the Saint-Son gutters like a lamp in a draught.",
+          "You burn the Tribunal's vein-ledgers in violet fire and seize the treasury that paid for three thousand years of verdicts. The Citadel's lamps dim for a season, and every hero the Tribunal ever planted feels the draught.",
         stones: 3600,
         herbs: 24,
         dread: 230,
@@ -1458,7 +1459,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Collapse the Astrolabe Pillars",
         summary:
-          "You wrench cosmic essence from the shattered star-pillars. Every chart in the Court goes dark at once.",
+          "You break the astrolabe pillars Heng used to bind the charts and wrench their stored essence out. Every chart in the Court goes dark at once; it will be a long while before anyone reads a destiny there again.",
         stones: 4800,
         herbs: 30,
         dread: 290,
@@ -1512,7 +1513,7 @@ export const REALM_TARGETS: RealmTarget[] = [
       destroy: {
         title: "Swallow the Eclipse Core",
         summary:
-          "You devour the Crimson Eclipse's ancient blood-core, and terror echoes through every immortal court.",
+          "You devour the blood-core the Echo Legion fed on, and the Eclipse's armies starve in their ranks. Terror echoes through every immortal court, and the Abyss stands empty of everything but its own red sky.",
         stones: 6800,
         herbs: 38,
         dread: 380,
@@ -1522,6 +1523,21 @@ export const REALM_TARGETS: RealmTarget[] = [
     },
   },
 ];
+
+// Campaign climaxes follow the same power curve as the hunting grounds (review: fixed bosses fell in one or two
+// rounds, so preparing for the climax did nothing). The realm a player usually holds when each campaign opens,
+// by its chapter; the boss is a real duel for a player near the recommended Power, and the spoils grow with it.
+const CAMPAIGN_REALM_BY_CHAPTER: Record<number, number> = { 2: 1, 3: 3, 4: 4, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10 };
+export const CAMPAIGN_TUNING = { recOfRef: 0.8, hpOfRec: 3.5, atkOfRec: 0.12 };
+for (const t of REALM_TARGETS) {
+  const r = CAMPAIGN_REALM_BY_CHAPTER[t.minChapter ?? 2] ?? 1;
+  const rec = Math.round((MARTIAL_TUNING.refPower[r] * CAMPAIGN_TUNING.recOfRef) / 10) * 10;
+  const pay = Math.max(1, rec / t.recommendedPower);
+  t.recommendedPower = rec;
+  t.enemyMaxHp = Math.round((rec * CAMPAIGN_TUNING.hpOfRec) / 10) * 10;
+  t.enemyAtk = Math.round(rec * CAMPAIGN_TUNING.atkOfRec);
+  for (const o of Object.values(t.outcomes)) o.stones = Math.round((o.stones * pay) / 5) * 5;
+}
 
 export const ENCOUNTERS: Encounter[] = ENCOUNTER_DECK;
 

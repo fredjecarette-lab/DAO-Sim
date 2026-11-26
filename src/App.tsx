@@ -57,6 +57,7 @@ import { NextStepSlip } from "./components/shell/NextStepSlip";
 import { DiscoveryCard } from "./components/shell/DiscoveryCard";
 import { MomentDialog } from "./components/shell/MomentDialog";
 import { resolveMoment } from "./game/gatheringLore";
+import { fateCharges, spendFate } from "./game/fateCharges";
 import { VisitCard } from "./components/companions/VisitCard";
 import { FreeTalkScreen } from "./components/companions/FreeTalkScreen";
 import { CompanionWordCard, CompanionWordModal } from "./components/cultivate/CompanionWord";
@@ -1301,15 +1302,17 @@ export default function App() {
   // --- Fate Encounters ---
   const handleSeekFate = () => {
     if (game.activeEvent) return;
+    // Three draws, one returning every few hours (game/fateCharges.ts).
+    if (fateCharges(game).have <= 0) return;
     setFateError(null);
     // Something you haven't seen lately, and nothing that no longer fits the story.
     const pool = ENCOUNTERS.filter((e) => encounterFits(e, game));
     const chosen = pickFresh(pool, (e) => `fate:${e.title}`, game.recentEventIds, 12) ?? ENCOUNTERS[0];
-    setGame((prev) => ({ ...prev, activeEvent: chosen, recentEventIds: remember(prev.recentEventIds, `fate:${chosen.title}`) }));
+    setGame((prev) => ({ ...spendFate(prev), activeEvent: chosen, recentEventIds: remember(prev.recentEventIds, `fate:${chosen.title}`) }));
   };
 
   const handleWeaveDynamicFate = async () => {
-    if (game.activeEvent || isGeneratingFate) return;
+    if (game.activeEvent || isGeneratingFate || fateCharges(game).have <= 0) return;
     setIsGeneratingFate(true);
     setFateError(null);
     try {
@@ -1330,7 +1333,7 @@ export default function App() {
         throw new Error(data?.error || "Failed to weave fate encounter.");
       }
       setGame((prev) => ({
-        ...prev,
+        ...spendFate(prev),
         activeEvent: {
           title: data.title,
           text: data.text,
@@ -1961,6 +1964,22 @@ export default function App() {
       const r = REALMS[prev.realmIndex] ?? REALMS[0];
       const firstConquest = !prev.conqueredRealms.includes(target.id);
 
+      // A return campaign is a patrol: the verdict stands, nothing about the realm or its ruler changes, no
+      // levels, Qi, alignment or bond; it pays half the aid spoils (review: verdicts could be re-picked forever,
+      // even razing a wed consort's realm, at full reward).
+      if (!firstConquest) {
+        const patrolStones = Math.round(target.outcomes.help.stones * 0.5 * spoilMult) + (prev.activeCampaign?.bonusStones ?? 0);
+        queueRewardBurst("stones", patrolStones, 0);
+        return {
+          ...prev,
+          stones: prev.stones + patrolStones,
+          patrolDays: { ...(prev.patrolDays ?? {}), [target.id]: prev.day },
+          activeCombat: null,
+          activeCampaign: null,
+          log: appendLog(prev.log, prev.day, `Patrolled ${target.name}: order kept, ${patrolStones} Spirit Stones in spoils.`),
+        };
+      }
+
       let stonesEarned = 0;
       let nextQi = prev.qi;
       let nextRight = prev.righteous;
@@ -2093,6 +2112,8 @@ export default function App() {
       };
     });
 
+    // A patrol has no verdict scene (the realm's verdict was given on the first conquest).
+    if (game.conqueredRealms.includes(target.id)) return;
     setPivotalScene({
       id: `verdict_${target.id}_${Date.now()}`,
       kind: "verdict",
@@ -3780,6 +3801,7 @@ export default function App() {
               onOpenArts: () => handleActionJump("character", "arts"),
             }}
             onSeekFate={handleSeekFate}
+            fateCharges={fateCharges(game)}
             onWeaveDynamicFate={handleWeaveDynamicFate}
             onResolveChoice={handleResolveChoice}
             onSpiritWalkStride={() => {

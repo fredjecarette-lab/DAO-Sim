@@ -740,9 +740,13 @@ export function useSectActions(
 
       sound.harvest();
       const fit = getCompanionHallFit(comp, buildingId, mode, Math.max(1, prev.buildings[buildingId] ?? 1));
+      // The bond and alignment reward comes with a companion's first appointment to a hall; moving her about or
+      // switching between asking and decree only changes what the hall gets (review: reassigning paid every time).
+      const pairKey = `${buildingId}:${companionId}`;
+      const firstTime = !(prev.hallAppointments ?? []).includes(pairKey);
 
       const nextCompanions = prev.companions.map((c) => {
-        if (c.id !== companionId) return c;
+        if (c.id !== companionId || !firstTime) return c;
         const updated =
           mode === "ordered"
             ? {
@@ -763,8 +767,9 @@ export function useSectActions(
         ...prev,
         buildingMasters: nextMasters,
         companions: nextCompanions,
-        righteous: prev.righteous + (mode === "asked" ? 3 : 0),
-        demon: prev.demon + (mode === "ordered" ? 4 : 0),
+        hallAppointments: firstTime ? [...(prev.hallAppointments ?? []), pairKey] : prev.hallAppointments,
+        righteous: prev.righteous + (firstTime && mode === "asked" ? 3 : 0),
+        demon: prev.demon + (firstTime && mode === "ordered" ? 4 : 0),
         log: appendLog(
           prev.log,
           prev.day,
@@ -778,11 +783,15 @@ export function useSectActions(
 
   const handleRequestHallPetition = () => {
     setGame((prev) => {
+      // One petition asked for per sect day, besides the one each new day brings (review: it could be asked
+      // for again at once, without end, for bond, Qi, stones and alignment).
+      if (prev.activeHallPetition || prev.petitionAskedDay === prev.day) return prev;
       const pet = generateHallPetition(prev);
       if (!pet) return prev;
       sound.message();
       return {
         ...prev,
+        petitionAskedDay: prev.day,
         activeHallPetition: pet,
         recentEventIds: rememberPetition(prev.recentEventIds, pet),
       };

@@ -35,6 +35,7 @@ import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
+import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
 import { regionIndexOf } from "../src/data/regions";
 import {
   ENDING_FLAGS,
@@ -1232,6 +1233,18 @@ test("an Immortal piece is a masterwork with a stable name and lore; legendaries
   assert.equal(createGearInstance(r, "Heaven").masterLore, undefined);
   const leg = FORGE_RECIPES.find((x) => x.legendary)!;
   assert.equal(asMasterwork({ ...createGearInstance(leg, "Legendary"), rarity: "Immortal" }).masterLore, undefined);
+});
+
+test("Seek Fate draws: three, spent one at a time, one back every few hours", () => {
+  const t0 = 1_000_000_000_000;
+  let s = defaultState();
+  assert.equal(fateCharges(s, t0).have, FATE_TUNING.max);
+  for (let i = 0; i < FATE_TUNING.max; i++) s = spendFate(s, t0);
+  assert.equal(fateCharges(s, t0).have, 0);
+  assert.equal(spendFate(s, t0), s, "no draw left: unchanged");
+  const back = t0 + FATE_TUNING.regenHours * 3600_000;
+  assert.equal(fateCharges(s, back).have, 1);
+  assert.equal(fateCharges(s, t0 + 10 * FATE_TUNING.regenHours * 3600_000).have, FATE_TUNING.max, "capped");
 });
 
 // ----------------------------------------------------------------------------- report

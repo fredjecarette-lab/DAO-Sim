@@ -35,6 +35,8 @@ interface CombatPanelProps {
   onToggleCombatSpeed?: () => void;
   onToggleAutoScrolls?: () => void;
   onResolveVictory: (verdict: "help" | "takeover" | "destroy") => void;
+  /** A return campaign on a conquered realm: no verdict, just the patrol's spoils. */
+  patrol?: boolean;
   onResolveGroveVictory: () => void;
   onHuntGroveAgain?: (groveId: string) => void;
 }
@@ -89,6 +91,7 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
   onToggleCombatSpeed,
   onToggleAutoScrolls,
   onResolveVictory,
+  patrol,
   onResolveGroveVictory,
   onHuntGroveAgain,
 }) => {
@@ -280,7 +283,25 @@ export const CombatPanel: React.FC<CombatPanelProps> = ({
         </Reveal>
       )}
 
-      {combat.outcome === "victory" && target && (
+      {combat.outcome === "victory" && target && patrol && (
+        <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
+          <div className="flex items-center gap-2.5">
+            <Seal glyph="巡" tone="jade" size={30} stamp />
+            <div className="min-w-0">
+              <div className="font-heading text-[15px] font-extrabold text-ink">The patrol is done</div>
+              <div className="truncate text-[12px] text-ink-3">{target.name} keeps the order you gave it</div>
+            </div>
+          </div>
+          <p className="text-[12.5px] leading-relaxed text-ink-2">
+            Your verdict on {target.name} stands. The patrol brings back spoils; you can ride out again tomorrow.
+          </p>
+          <Button variant="jade" block onClick={() => onResolveVictory("help")}>
+            Take the spoils
+          </Button>
+        </Reveal>
+      )}
+
+      {combat.outcome === "victory" && target && !patrol && (
         <Reveal className="space-y-2 border-t border-[color:var(--hairline)] pt-3">
           <div className="flex items-center gap-2.5">
             <Seal glyph="勝" tone="jade" size={30} stamp />

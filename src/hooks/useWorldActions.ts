@@ -214,6 +214,8 @@ export function useWorldActions(
     setGame((prev) => {
       if (prev.activeCampaign || prev.activeCombat) return prev;
       if (prev.storyChapterIndex + 1 < (target.minChapter ?? 1)) return prev;
+      // A conquered realm is patrolled, once a sect day (review: return campaigns paid in full without end).
+      if (prev.conqueredRealms.includes(realmId) && prev.patrolDays?.[realmId] === prev.day) return prev;
       const rates = calculateEconomyRates(prev);
       const report = evaluateCampaignPrep(prev, target, rates.playerPower);
       const stageLog: string[] = report.unpreparedRisk

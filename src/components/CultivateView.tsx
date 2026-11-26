@@ -80,6 +80,8 @@ interface CultivateViewProps {
     onOpenArts: () => void;
   };
   onSeekFate: () => void;
+  /** Seek Fate draws left (three, one back every few hours). */
+  fateCharges?: { have: number; nextInMs: number };
   onWeaveDynamicFate: () => void;
   onResolveChoice: (index: number) => void;
   onSpiritWalkStride: () => void;
@@ -131,6 +133,7 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
   lifeStrip,
   cult,
   onSeekFate,
+  fateCharges,
   onWeaveDynamicFate,
   onResolveChoice,
   onSpiritWalkStride,
@@ -543,16 +546,18 @@ export const CultivateView: React.FC<CultivateViewProps> = ({
                     <Button
                       variant="ghost"
                       size="sm"
-                      disabled={fateBusy}
+                      disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
                       onClick={onSeekFate}
                       icon={<Compass className="h-4 w-4 text-gold" />}
                     >
-                      Seek Fate
+                      {fateCharges && fateCharges.have <= 0
+                        ? `Fate returns in ${Math.max(1, Math.ceil(fateCharges.nextInMs / 3600_000))}h`
+                        : `Seek Fate${fateCharges ? ` · ${fateCharges.have}` : ""}`}
                     </Button>
                     {aiReady() && <Button
                       variant="ghost"
                       size="sm"
-                      disabled={fateBusy}
+                      disabled={fateBusy || (fateCharges ? fateCharges.have <= 0 : false)}
                       onClick={onWeaveDynamicFate}
                       title="Dynamic Encounter: a fate woven just for you"
                       aria-label="Dynamic Encounter"

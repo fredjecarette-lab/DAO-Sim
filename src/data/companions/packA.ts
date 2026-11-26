@@ -50,7 +50,7 @@ const LINYUE: CompanionStoryPack = {
   voice:
     "Soft, polite, a little breathless; trails off with '...' and apologises too often. Uses healer's metaphors (pulse, fever, binding). Calls the player 'Senior Brother' early, '{name}' only when she is very brave. As the arc goes on her sentences get shorter and firmer.",
   arrivalScene:
-    "Rain hisses on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's robe stumbles up the last steps, a bruised wrist pressed to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. Through your Fate Sight her thread is not gold, nor red, nor grey. It is black, and it is very short.",
+    "Rain hisses on the broken roof tiles of Cloudpeak's gate. A girl in a mud-soaked healer's robe stumbles up the last steps, a bruised wrist pressed to her chest, three torch-carrying disciples of the Lin clan laughing somewhere below. Through your Fate Sight her thread is black, and it is very short; beneath the black, faintly, runs a red thread knotted to a gold one far away.",
   recruitSteps: [
     {
       title: "1. A Black Thread at the Gate",

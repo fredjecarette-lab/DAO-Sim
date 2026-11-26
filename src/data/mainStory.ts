@@ -93,10 +93,10 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
       },
       {
         id: "ch1_b4",
-        title: "A Girl Running Uphill",
+        title: "The Thread That Stayed Black",
         narrator:
-          "Footsteps on the broken stair: a girl in a healer's robe, one sleeve torn, running from three outer disciples with drawn swords. Her thread is red and knotted to a gold one far away: Lin Yue, the genius's sister, his luck anchor. As you watch, the red begins to soak through with black. The Script has scheduled her death for this evening, and it has chosen the villain's gate as the place she dies. You set down your tea.",
-        objectiveLabel: "Recruit 1 companion at the Mountain Gate",
+          "Lin Yue sleeps in the room by the herb terraces with her medicine basket hugged to her chest, and you sit up with your tea and look at her thread. It is still black, and still very short: the Script does not cancel an appointment because a villain opened his gate. Beneath the black runs her own red thread, knotted to a gold one far away. She is Lin Feng's sister, his luck anchor, and the Lin clan's torches will be back before dawn to finish what the Script began. You set down your tea.",
+        objectiveLabel: "Take in your first companion at the Mountain Gate",
         objectiveType: "recruited",
         target: 1,
         rewardInsight: 1,
@@ -111,7 +111,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             fame: 8,
             setFlag: "lin_yue_sheltered",
             outcomeText:
-              "You step between her and the swords with empty hands. The disciples flee, and the black ebbs from her thread like ink in rain. Lin Yue does not let go of your sleeve for an hour.",
+              "When the torches climb the stair again, you meet them on the steps with empty hands, in front of the whole valley. They go home. The black ebbs from her thread like ink in rain, and in the morning Lin Yue does not let go of your sleeve for an hour.",
           },
           {
             label: "[Heavenly Demon] Take her in; an anchor is a root, and roots can be pulled",
@@ -121,7 +121,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             infamy: 6,
             setFlag: "lin_yue_anchor_held",
             outcomeText:
-              "One cold glance sends the swords running. You give her a quiet room beside the vein. Her brother's luck now has a tether, and the tether lives in your courtyard.",
+              "One cold glance from the gate sends the torches back down the stair. You move her to a quiet room beside the vein. Her brother's luck now has a tether, and the tether lives in your courtyard.",
           },
           {
             label: "[Fated Villain] Save her with your gentlest smile, and let the hero hear of it",
@@ -131,7 +131,7 @@ export const MAIN_STORY_CHAPTERS: MainStoryChapterDef[] = [
             influence: 8,
             setFlag: "lin_yue_rescued_by_villain",
             outcomeText:
-              "By morning the whole valley says the 'demon' of Cloudpeak saved Lin Feng's sister. The Script's evening scene curdles, and Lin Yue believes you are the kindest man alive.",
+              "You turn the torches back with your gentlest smile, and by morning the whole valley says the 'demon' of Cloudpeak saved Lin Feng's sister. The Script's evening scene curdles, and Lin Yue believes you are the kindest man alive.",
           },
         ],
       },

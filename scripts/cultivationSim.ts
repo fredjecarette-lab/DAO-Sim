@@ -23,7 +23,8 @@ const fmt = (sec: number) =>
 /** Effective idle hours each realm should take for a typical player (no taps, no seclusion). */
 // Story realms (Nascent Soul → True Immortal) shortened Nov 2026 so the story ends in ~4–5 months idle;
 // the final realm's nine layers stay the long endgame.
-const TARGET_HOURS = [0.04, 0.2, 0.5, 1, 2.5, 10, 40, 85, 160, 250, 375, 540, 740, 2000];
+// Early realms smoothed Nov 2026 (each realm about ×2–3 the last).
+const TARGET_HOURS = [0.04, 0.2, 0.48, 1.46, 5, 13.9, 30, 85, 160, 250, 375, 540, 740, 2000];
 
 function profile(r: number, opts: { lifeSkills: boolean } = { lifeSkills: true }): GameState {
   const g = defaultState();

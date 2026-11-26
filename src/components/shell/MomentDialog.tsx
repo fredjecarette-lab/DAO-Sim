@@ -49,8 +49,24 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
     .filter(Boolean)
     .join(" · ");
   const figure = comp ? artFor("figures/companions", comp.id) : undefined;
+  // The scene: the moment's own painting when Gemini has made one (art/gemini/moments/<zone id>), otherwise the
+  // region's painting with her cut-out standing in it.
+  const zoneId = ZONES[p.region]?.id ?? "";
+  const painting = artFor("moments", zoneId);
+  const backdrop = painting ?? artFor("zones", zoneId);
+  const hero = backdrop ? (
+    <div className="relative h-52 overflow-hidden">
+      <img src={backdrop} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+      {!painting && <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,246,236,0.05),rgba(250,246,236,0.15)_55%,var(--paper-2))]" />}
+      {!painting && figure && (
+        <img src={figure} alt={comp?.name ?? ""} decoding="async" className="absolute bottom-0 left-[8%] h-[96%] w-auto object-contain object-bottom drop-shadow-[0_4px_10px_rgba(20,16,10,0.35)]" />
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+    </div>
+  ) : undefined;
   return (
     <ParchmentDialog
+      hero={hero}
       open={open}
       onClose={onClose}
       placement="center"
@@ -73,7 +89,7 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       }
     >
       <div className="flex gap-3">
-        {figure && <img src={figure} alt="" decoding="async" className="-ml-1 h-36 w-28 shrink-0 object-contain object-bottom" />}
+        {!hero && figure && <img src={figure} alt="" decoding="async" className="-ml-1 h-36 w-28 shrink-0 object-contain object-bottom" />}
         <div className="min-w-0 space-y-2.5 text-[13.5px] leading-relaxed text-ink">
           <p>{personalize(m.text)}</p>
           {comp && m.withCompanion ? <p>{personalize(m.withCompanion)}</p> : m.alone ? <p className="italic text-ink-2">{personalize(m.alone)}</p> : null}

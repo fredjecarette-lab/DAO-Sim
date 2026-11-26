@@ -308,6 +308,7 @@ export const HANDBOOK: HandbookChapter[] = [
         items: [
           "Turn-based: Strike; Palm (50 Spirit, heavy); Guard (40 Spirit, heals and shields); Dodge (gains Spirit and sets up a counter). Auto-battle is available.",
           "Qi Pills, Shield Talismans and your provision dish are used automatically when health is low.",
+          "**Campaigns** march in two stages before the last duel. Each stage offers a few ways forward: an item or enough Power, a choice that only that realm offers (what the city rumours hint at), and in the first stage **court favours**: spend **Influence** to turn the Son of Destiny's backers. The boss is a real fight for a party near the recommended Power, so what you choose on the march counts.",
         ],
       },
       {

@@ -159,6 +159,9 @@ export const CampaignStageRunner: React.FC<CampaignStageRunnerProps> = ({
       const name = SCROLL_RECIPES.find((s) => s.key === ch.reqScroll)?.name ?? ch.reqScroll;
       return { ok: false, reason: `Needs 1 ${name}` };
     }
+    if (ch.reqInfluence && (game.fame?.influence ?? 0) < ch.reqInfluence) {
+      return { ok: false, reason: `Needs ${ch.reqInfluence} Influence (you have ${Math.floor(game.fame?.influence ?? 0)})` };
+    }
     if (ch.reqPowerRatio && playerPower < target.recommendedPower * ch.reqPowerRatio) {
       return { ok: false, reason: `Needs ${Math.round(target.recommendedPower * ch.reqPowerRatio)} Power` };
     }

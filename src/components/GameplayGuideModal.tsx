@@ -16,7 +16,7 @@ const FLOW_STEPS = [
   {
     step: "Scroll I",
     title: "Cultivate Qi & Roam the Spirit Walk",
-    desc: "Meditate inside your Cave Abode, stroll Cloudpeak's Spirit Walk ridge to discover Dao Steles, invest Insight Points into your Skill Tree, and weather Lightning Tribulations.",
+    desc: "Meditate inside your Cave Abode, stroll Cloudpeak's Spirit Walk ridge to discover Dao Steles, invest Dao Insight in the Dao Tree, and weather Lightning Tribulations.",
     sceneUrl: "/src/assets/images/abode_meditation_cave_1794843100710.webp",
     icon: Flame,
     tone: "text-jade",

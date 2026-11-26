@@ -1,5 +1,6 @@
 // Character › Life: the skill grid (all 12 skills) and each skill's own screen.
 
+import { SEAL_SET_REWARDS } from "../../data/skills/milestones";
 import React, { useEffect, useState } from "react";
 import { gatherNodeId } from "../../data/skills/state";
 import type { GameState, GatheringSkillId, IdleSkillId, PillKey, ScrollKey } from "../../types/game";
@@ -93,6 +94,10 @@ const SkillGrid: React.FC<{ game: GameState; onOpenSkill: (s: IdleSkillId) => vo
             <div>
               Dao Seals <b className="tabular-nums text-ink">{seals}</b>/{SKILL_ORDER.length}
             </div>
+            {(() => {
+              const next = SEAL_SET_REWARDS.find((r) => seals < r.count);
+              return next ? <div className="text-[11px] text-ink-3">At {next.count}: {next.text.split(": ")[1]}</div> : null;
+            })()}
             <div>
               Spirit pets <b className="tabular-nums text-ink">{pets.length}</b>/{SPIRIT_PETS.length}
             </div>

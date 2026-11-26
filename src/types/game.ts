@@ -1290,6 +1290,8 @@ export interface GameState {
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
   /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
   epilogueSeen?: boolean;
+  /** A spirit-root roll made but not yet accepted (fate's answer is final, even across a restart). */
+  rootRoll?: import("./cultivation").SpiritRoot[];
   /** Halls restored while another moment was waiting: their memories come next. */
   hallMemoryQueue?: string[];
   /** Points added to the next breakthrough by earlier failures (reset on success). */

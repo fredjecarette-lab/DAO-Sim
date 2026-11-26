@@ -222,6 +222,8 @@ export const CULTIVATION_TUNING = {
   /** Dual cultivation: +X idle Qi for N minutes; once per companion every H hours. */
   dualQiMult: 0.25,
   dualMinutes: 45,
+  /** Idle Qi granted at once by a dual cultivation (minutes' worth). */
+  dualInstantMinutes: 90,
   dualCooldownHours: 8,
   dualAffection: 2,
   /** Romance stages allowed to dual-cultivate (the deepest bonds only, as in the Inner Court). */

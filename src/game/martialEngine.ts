@@ -615,7 +615,9 @@ export function recordBossVictory(state: GameState, duelId: string): GameState {
       kills: { ...m.kills, [zone.boss.id]: (m.kills[zone.boss.id] ?? 0) + 1 },
       totals: { ...m.totals, kills: m.totals.kills + 1 },
     },
-    log: first ? logLine(state, `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`) : state.log,
+    log: first
+      ? logLine(state, zoneIndexOf(zoneId) >= ZONES.length - 1 ? `${zone.boss.name} has fallen. There is no land beyond ${zone.name}: only what you write next.` : `${zone.boss.name} has fallen. The way beyond ${zone.name} lies open.`)
+      : state.log,
   };
 }
 

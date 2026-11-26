@@ -151,9 +151,24 @@ export function claimExpedition(state: GameState, now = Date.now()): GameState |
   const pet = prizes.pet && roll(0.2 + fit * 0.1) ? prizes.pet.id : undefined;
 
   // The tale: a strange find when they bring something rare, else how well the squad suited it.
-  const kind = blueprint || legendary || pet ? "strangeFind" : fit >= 0.4 ? "triumph" : "closeCall";
+  // The strange-find tale describes the realm's creature, so it plays only when the creature really came home
+  // (review: it played for blueprints and legendaries, and after the pet was owned). Relics get their own line,
+  // and a closing line that changes keeps a familiar tale from reading word for word the same.
+  const kind = pet ? "strangeFind" : fit >= 0.4 ? "triumph" : "closeCall";
   const outcome = e.outcomes.find((o) => o.kind === kind) ?? e.outcomes[0];
-  const tale = (outcome?.text ?? "").replace(/\{squad\}/g, joinNames(squad.map((c) => c.name)));
+  const names = joinNames(squad.map((c) => c.name));
+  const relic = blueprint
+    ? ` Among the spoils is a weathered blueprint nobody can remember packing.`
+    : legendary
+    ? ` Wrapped in an old banner at the bottom of a pack: ${legendary.name}, as if it had been waiting for them.`
+    : "";
+  const runs = state.expeditions?.runs?.[e.id] ?? 0;
+  const coda = [
+    " They are already arguing about who led the way.",
+    " Someone has brought back a stone from the road, for luck.",
+    " By supper the story has grown in the telling.",
+  ][runs % 3];
+  const tale = (outcome?.text ?? "").replace(/\{squad\}/g, names) + relic + coda;
 
   const resources = { ...state.resources } as Record<string, number>;
   for (const [k, n] of Object.entries(loot)) resources[k] = (resources[k] ?? 0) + n;

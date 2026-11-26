@@ -1752,7 +1752,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_expedition",
       title: "Sect Vanguard Authority",
-      desc: "Complete a training mission, secret grove, or realm raid.",
+      desc: "Finish a quick patrol, a Secret Grove duel or a campaign battle.",
       action: "combat",
       target: 1,
       progress: 0,
@@ -1764,7 +1764,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_gather",
       title: "Nine-Peaks Resource Stockpile",
-      desc: "Complete 6 resource gathering cycles in Mining, Logging, or Hunting.",
+      desc: "Complete 6 gathering cycles in Mining, Woodcutting or Hunting.",
       action: "gather",
       target: 6,
       progress: 0,
@@ -1848,7 +1848,7 @@ export function createDailyQuests(day = 1): DailyQuest[] {
     {
       id: "q_combat_double",
       title: "Pacify the Outer Ridges",
-      desc: "Triumph in 2 martial expeditions, Secret Groves, or Realm battles.",
+      desc: "Defeat 2 foes on the hunt, in a Secret Grove or on campaign.",
       action: "combat",
       target: 2,
       progress: 0,

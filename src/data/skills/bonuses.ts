@@ -8,7 +8,7 @@ import { patronageEffects } from "../../game/patronage";
 import { bondLadderEffects } from "../../game/bondLadder";
 import type { BuffEffects } from "../../types/skills";
 import { BLESSINGS, getMeditationSpot } from "./inner";
-import { DAO_SEALS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
+import { DAO_SEALS, SEAL_SET_REWARDS, SEAL_SKILL_BONUS, SPIRIT_PETS } from "./milestones";
 import { SKILL_DEFS } from "./skillDefs";
 import { getTool } from "./tools";
 import { SKILL_TUNING as T } from "./tuning";
@@ -90,9 +90,14 @@ export function collectLifeBonuses(state: GameState, now = Date.now(), trace?: B
   put("Meditation spot", spot.effects);
   if (spot.masteryMult) out.masteryMult = spot.masteryMult;
   ls.pets.forEach((id) => put("Spirit pets", SPIRIT_PETS.find((p) => p.id === id)?.effects));
+  let seals = 0;
   (Object.keys(SKILL_DEFS) as IdleSkillId[]).forEach((s) => {
-    if (skillLevelOf(state, s) >= T.maxLevel) put("Dao Seals", DAO_SEALS[s].global);
+    if (skillLevelOf(state, s) >= T.maxLevel) {
+      seals += 1;
+      put("Dao Seals", DAO_SEALS[s].global);
+    }
   });
+  SEAL_SET_REWARDS.filter((r) => seals >= r.count).forEach((r) => put("Dao Seal set", r.effects));
 
   const med = skillLevelOf(state, "meditation");
   out.qiMult += (med - 1) * T.meditationQiPerLevel;

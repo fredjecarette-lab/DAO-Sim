@@ -8,15 +8,19 @@ interface RootChoiceSheetProps {
   open: boolean;
   onClose: () => void;
   onConfirm: (roots: SpiritRoot[]) => void;
+  /** A roll already made (kept in the save, so restarting the app can't roll again). */
+  savedRoll?: SpiritRoot[];
+  onRoll?: (roots: SpiritRoot[]) => void;
 }
 
 /**
  * One-time spirit root awakening: choose one root (Common purity), or roll fate for
  * 1–3 random roots with a chance of high purity or a rare Thunder / Ice root. A roll is final.
  */
-export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose, onConfirm }) => {
+export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose, onConfirm, savedRoll, onRoll }) => {
   const [pick, setPick] = useState<Element>("earth");
-  const [rolled, setRolled] = useState<SpiritRoot[] | null>(null);
+  const [localRoll, setRolled] = useState<SpiritRoot[] | null>(null);
+  const rolled = savedRoll?.length ? savedRoll : localRoll;
   const def = ELEMENTS[pick];
 
   return (
@@ -33,7 +37,15 @@ export const RootChoiceSheet: React.FC<RootChoiceSheetProps> = ({ open, onClose,
           </Button>
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <Button variant="ghost" size="md" onClick={() => setRolled(rollRoots())}>
+            <Button
+              variant="ghost"
+              size="md"
+              onClick={() => {
+                const r = rollRoots();
+                setRolled(r);
+                onRoll?.(r);
+              }}
+            >
               Roll fate
             </Button>
             <Button variant="primary" size="md" onClick={() => onConfirm(chosenRoot(pick))}>

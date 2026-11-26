@@ -430,7 +430,7 @@ export const HANDBOOK: HandbookChapter[] = [
           "**Alchemy Hall**, **Forge**, **Talisman Workshop**, **Spirit Kitchen**: faster jobs, bigger batches, more queue slots, rarer gear (Forge), material refunds (Workshop).",
           "**Archive Pavilion**: stronger meditation, studies, new techniques, and the sect’s records: the Archive (lore), the Bestiary, your Collection of found items and the Gallery.",
           "**Training Grounds**: +45 Power per level, drills and tempering.",
-          "**Inner Pavilion**: the companion Qi aura and Pavilion Gatherings.",
+          "**Inner Pavilion**: the companion Qi aura (it adds to the Taiyi method), +1 Affection per gift every three levels, and Pavilion Gatherings: 3 seats, one more every four levels (up to 5), and +4% to every bond a gathering builds per level.",
           "**Shadow Hall**: bigger raid spoils and rumours.",
           "**Mountain Gate**: opens campaigns, cities, groves and new visitors from distant realms.",
         ],

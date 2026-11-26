@@ -343,6 +343,15 @@ export function pavilionGiftBonus(state: Pick<GameState, "buildings">): number {
   return Math.floor((state.buildings.jade_pavilion ?? 0) / 3);
 }
 
+/** Pavilion Gatherings grow with the hall: seats (3, +1 every four levels, up to 5) and warmer evenings
+ *  (+4% Affection per level). Review: Gatherings ignored the hall entirely. */
+export function pavilionGatheringSeats(state: Pick<GameState, "buildings">): number {
+  return Math.min(5, 3 + Math.floor((state.buildings.jade_pavilion ?? 0) / 4));
+}
+export function pavilionGatheringWarmth(state: Pick<GameState, "buildings">): number {
+  return 1 + (state.buildings.jade_pavilion ?? 0) * 0.04;
+}
+
 export function isCostumeEligible(costumeId: string, state: GameState): boolean {
   if (costumeId === "novice_jade") return true;
   if (costumeId.startsWith("wardrobe_")) return wardrobeEligible(costumeId, state);

@@ -3,7 +3,7 @@ import { findDuelTarget, findMonster, getMartial } from "./game/martialEngine";
 import { SKILL_TUNING } from "./data/skills/tuning";
 import { CreatureArt } from "./components/world/HuntStage";
 import { gatherNodeId } from "./data/skills/state";
-import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
+import { BUILDINGS, CROPS, ENCOUNTERS, PILLS, pavilionGatheringWarmth, pavilionGatheringSeats, ORIGINS, REALMS, REALM_TARGETS, requestPersistentStorage, SAVE_STORAGE_KEY, TECHNIQUES, TRAITS, calculateEconomyRates, checkOptionRequirements, computeRomanceStage, defaultState, generateProactiveReachOut, generateSectPulseEvent, getAlignment, getCompanionArrivalInfo, getCompanionCourtingProfile, getCompanionRecruitSteps, getFlagDisplayName, getProtagonistPortraitUrl, getPublicFameTitle, PROTAGONIST_POSES, loadState, milestoneFlag, withFreshCompanionText, saveState, trimChatHistory } from "./data/gameData";
 import { getBuildingStageArt } from "./data/buildingIllustrations";
 import { worldScreenArt } from "./components/world/art";
 import { buildLocalGatheringTurn } from "./data/companionsRoster";
@@ -2337,7 +2337,7 @@ export default function App() {
     occasion: GatheringOccasion
   ) => {
     const invited = game.companions.filter((c) => invitedIds.includes(c.id));
-    if (invited.length < 2 || isHostingGathering) return;
+    if (invited.length < 2 || invited.length > pavilionGatheringSeats(game) || isHostingGathering) return;
     setGatheringError(null);
     setIsHostingGathering(true);
 
@@ -2392,7 +2392,7 @@ export default function App() {
           companions: applyGatheringDeltas(
             prev.companions,
             written.deltas,
-            rates.skillBonuses.affectionMult,
+            rates.skillBonuses.affectionMult * pavilionGatheringWarmth(prev),
             rates.skillBonuses.jealousyMult
           ),
           gathering: {
@@ -2415,7 +2415,7 @@ export default function App() {
           companions: applyGatheringDeltas(
             prev.companions,
             local.deltas,
-            rates.skillBonuses.affectionMult,
+            rates.skillBonuses.affectionMult * pavilionGatheringWarmth(prev),
             rates.skillBonuses.jealousyMult
           ),
           gathering: {
@@ -2505,7 +2505,7 @@ export default function App() {
           companions: applyGatheringDeltas(
             prev.companions,
             written.deltas,
-            rates.skillBonuses.affectionMult,
+            rates.skillBonuses.affectionMult * pavilionGatheringWarmth(prev),
             rates.skillBonuses.jealousyMult
           ),
           gathering: {
@@ -2526,7 +2526,7 @@ export default function App() {
           companions: applyGatheringDeltas(
             prev.companions,
             local.deltas,
-            rates.skillBonuses.affectionMult,
+            rates.skillBonuses.affectionMult * pavilionGatheringWarmth(prev),
             rates.skillBonuses.jealousyMult
           ),
           gathering: {

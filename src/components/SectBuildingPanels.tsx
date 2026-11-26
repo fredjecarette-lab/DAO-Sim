@@ -2,7 +2,7 @@
 // the Library, the Training Grounds, the Inner Pavilion, the Shadow Hall and the art header.
 
 import React, { useState } from "react";
-import { BUILDINGS, pavilionGiftBonus } from "../data/gameData";
+import { BUILDINGS, pavilionGatheringSeats, pavilionGatheringWarmth, pavilionGiftBonus } from "../data/gameData";
 import { MAX_SOIL_LEVEL, getSoilUpgrade, plotGrade } from "../data/garden";
 import {
   BUILDING_ACTIVITY,
@@ -637,6 +637,7 @@ export const InnerPavilionPanel: React.FC<{
         <div className="grid grid-cols-2 gap-2">
           <StatTile label="Companion aura" value={`+${auraPct}% Qi`} tone="jade" />
           <StatTile label="Gift bond" value={`+${romanceBonus}`} tone="vermilion" sub="affection / gift" />
+          <StatTile label="Gathering seats" value={pavilionGatheringSeats(game)} sub={`bonds +${Math.round((pavilionGatheringWarmth(game) - 1) * 100)}%`} />
           <StatTile label="Residents" value={residents.length} />
           <StatTile label="Lotus incense" value={incenseCount} tone="gold" />
         </div>

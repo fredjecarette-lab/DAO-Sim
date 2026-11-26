@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { pavilionGatheringSeats, pavilionGatheringWarmth } from "../data/gameData";
 import { sceneText } from "./ui/SceneText";
 import { Check, Eye, EyeOff, Heart, Lock, Moon, Sparkles, Swords, Waves, Wine } from "lucide-react";
 import { checkOptionRequirements, getPavilionGuidedChoices, milestonesDone } from "../data/guidedDialogue";
@@ -78,6 +79,8 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   onEndGathering,
   onToggleAiFreshProse,
 }) => {
+  const seats = pavilionGatheringSeats(gameState);
+  const warmth = Math.round((pavilionGatheringWarmth(gameState) - 1) * 100);
   const [selectedIds, setSelectedIds] = useState<string[]>(() => availableCompanions.slice(0, 3).map((c) => c.id));
   const [occasion, setOccasion] = useState<GatheringOccasion>("banquet");
   const [showThoughts, setShowThoughts] = useState(true);
@@ -94,7 +97,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
   const toggleGuest = (id: string) => {
     setSelectedIds((prev) => {
       if (prev.includes(id)) return prev.filter((x) => x !== id);
-      if (prev.length >= 4) return prev;
+      if (prev.length >= seats) return prev;
       return [...prev, id];
     });
   };
@@ -178,17 +181,19 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
             <div className="absolute inset-0 bg-gradient-to-t from-[#16171c]/90 via-[#16171c]/35 to-transparent" />
             <div className="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11.5px] text-[#e3dfd4]">Invite 2–4 guests</p>
+                <p className="text-[11.5px] text-[#e3dfd4]">
+                  Invite 2–{seats} guests{warmth > 0 ? ` · the Pavilion warms every bond +${warmth}%` : ""}
+                </p>
                 <h3 className="truncate font-heading text-[18px] font-bold text-[#fbfaf6]">Crimson-Jade Pavilion</h3>
               </div>
               <span className="shrink-0 rounded-full border border-gold-2/50 bg-[#16171c]/70 px-2.5 py-1 text-[12px] font-bold tabular-nums text-gold-2">
-                {selectedIds.length}/4
+                {selectedIds.length}/{seats}
               </span>
             </div>
           </div>
 
           <div className="p-3.5">
-            <ScrollHeader title="Guests" meta={`${selectedIds.length}/4 invited`} />
+            <ScrollHeader title="Guests" meta={`${selectedIds.length}/${seats} invited`} />
             {availableCompanions.length === 0 ? (
               <p className="text-[12.5px] text-ink-3">Recruit companions to invite them to the pavilion.</p>
             ) : (
@@ -275,7 +280,7 @@ export const PavilionGatheringPanel: React.FC<PavilionGatheringPanelProps> = ({
                   <span className="min-w-0 flex-1">
                     <span className="block text-[13px] font-semibold leading-snug text-ink">{occ.label}</span>
                     <span className="block text-[11.5px] leading-snug text-ink-3">
-                      {disabled ? "Requires 2–4 invited ladies with Affection 45+, each past your first night together (bond scene 4)." : occ.desc}
+                      {disabled ? `Requires 2–${seats} invited ladies with Affection 45+, each past your first night together (bond scene 4).` : occ.desc}
                     </span>
                   </span>
                 </button>

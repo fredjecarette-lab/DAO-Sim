@@ -45,6 +45,8 @@ import {
   computeProtagonistGearBonuses,
   createInitialResources,
   createInitialScrolls,
+  RESOURCES,
+  GATHERING_NODES,
   createInitialSkillXp,
   getCompendiumMilestones,
   compendiumCount,
@@ -707,7 +709,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     name: "Cloudcap Clarity Pill",
     desc: "Cloudcap spores that clear a fogged mind. +15% XP for all life skills for 20 minutes. Toxicity 4.",
     recipe: {},
-    materials: { cloud_mushroom: 3, dew_grass: 2 },
+    materials: { cloud_mushroom: 2, dew_grass: 2, bellflower_root: 1 },
     minAlchemyLevel: 2,
     reqSkillLevel: 18,
     tone: "violet",
@@ -729,7 +731,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     name: "Frost Lotus Marrow Pill",
     desc: "Frost lotus and eel marrow, cold as a glacier. Heals injuries and adds +12% to your next breakthrough. Toxicity 8.",
     recipe: {},
-    materials: { frost_lotus: 2, mist_eel: 1 },
+    materials: { frost_lotus: 2, pearl_mussel: 1 },
     minAlchemyLevel: 3,
     reqSkillLevel: 35,
     tone: "jade",
@@ -762,7 +764,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     name: "Nether Bloodvine Elixir",
     desc: "Bloodvine and a fiend's core, drunk hot. Gives 100% of the realm's Qi (max 200 min of idle Qi); +6 Demon. Toxicity 18.",
     recipe: { orchid: 2 },
-    materials: { bloodvine: 2, demon_core: 1, dragon_whisker: 1 },
+    materials: { bloodvine: 2, demon_core: 1 },
     minAlchemyLevel: 5,
     reqSkillLevel: 70,
     tone: "demon",
@@ -820,7 +822,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     name: "Frost-Plum Bastion Pill",
     desc: "Ice plum and frost lotus set hard as a city wall. +15% hunting defence and +8% health for 45 minutes. Toxicity 6.",
     recipe: { frostplum: 1, lotus: 1 },
-    materials: { frost_lotus: 2, river_pearl: 1 },
+    materials: { frost_lotus: 1, river_pearl: 1, blood_lotus_heart: 1 },
     minAlchemyLevel: 3,
     reqSkillLevel: 33,
     tone: "jade",
@@ -897,7 +899,7 @@ const BASE_PILLS: Omit<PillDef, "xp">[] = [
     name: "Chaos Lotus Primordial Pill",
     desc: "A seed of the Chaos Green Lotus and a Hundun heart. +25% hunting attack and health, +20% defence, +15% spoils for 60 minutes, and +1 Dao Insight. Toxicity 14.",
     recipe: { chaoslotus: 1 },
-    materials: { blank_blossom: 1, inkwell_lily: 1, hundun_heart: 1 },
+    materials: { blank_blossom: 2, hundun_heart: 1 },
     minAlchemyLevel: 8,
     reqSkillLevel: 93,
     tone: "violet",
@@ -2228,6 +2230,8 @@ export function normalizeState(input: Partial<GameState>): GameState {
   next = validateActiveTask(next);
   // Phase 9: a hunt pointing at a creature that no longer exists is dropped.
   if (next.activeTask?.kind === "hunt" && !findMonster(next.activeTask.monsterId)) next = { ...next, activeTask: null };
+  // A gathering spot that was reworked away: the idle job ends instead of sitting on a place that no longer exists.
+  if (next.activeTask?.kind === "gather" && !GATHERING_NODES.some((n) => n.id === (next.activeTask as { nodeId: string }).nodeId)) next = { ...next, activeTask: null };
   // Combat skills on older saves.
   next = {
     ...next,
@@ -2364,7 +2368,10 @@ function normalizeStateCore(parsed: Partial<GameState>): GameState {
     seeds: { ...base.seeds, ...(parsed.seeds ?? {}) },
     herbs: { ...base.herbs, ...(parsed.herbs ?? {}) },
     pills: { ...base.pills, ...(parsed.pills ?? {}) },
-    resources: { ...base.resources, ...(parsed.resources ?? {}) },
+    // Materials the game no longer has (a gathering spot reworked away) are dropped, so no bag row points at nothing.
+    resources: Object.fromEntries(
+      Object.entries({ ...base.resources, ...(parsed.resources ?? {}) }).filter(([k]) => k in RESOURCES)
+    ) as GameState["resources"],
     scrolls: { ...base.scrolls, ...(parsed.scrolls ?? {}) },
     skillXp: { ...base.skillXp, ...(parsed.skillXp ?? {}) },
     activeTask: parsed.activeTask ?? null,

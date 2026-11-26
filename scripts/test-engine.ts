@@ -34,6 +34,8 @@ import { DISHES } from "../src/data/skills/recipes";
 import { EXTRA_MATERIALS } from "../src/data/skills/secondSpots";
 import { GATHERER_NOTES, GATHERING_MOMENTS } from "../src/data/gatheringLore";
 import { regionNotes, resolveMoment, rollGatheringMoment } from "../src/game/gatheringLore";
+import { completeFinishedJobs } from "../src/game/engine";
+import { createJob } from "../src/data/timedActions";
 import { asMasterwork, masterworkOf } from "../src/data/masterworks";
 import { FATE_TUNING, fateCharges, spendFate } from "../src/game/fateCharges";
 import { regionIndexOf } from "../src/data/regions";
@@ -1392,6 +1394,22 @@ test("the new save fields survive a reload", () => {
   assert.equal(r.pastLives?.[0].endingTiers?.linyue, "devoted");
   assert.equal(r.cultivation.inscriptions, 3);
   assert.deepEqual(r.cultivation.recentSeclusions, [{ at: 1, hours: 8 }]);
+});
+
+test("a hall restored for the first time brings back a memory, one after another", () => {
+  let s = fresh();
+  const j1 = { ...createJob("build", "spirit_kitchen", "Restore", 1000, 0), endsAt: 1 };
+  s = completeFinishedJobs({ ...s, jobs: [j1] }, 10);
+  assert.deepEqual(s.pendingMoment, { kind: "hall", buildingId: "spirit_kitchen" });
+  const j2 = { ...createJob("build", "artifact_forge", "Restore", 1000, 0), endsAt: 1 };
+  s = completeFinishedJobs({ ...s, jobs: [j2] }, 10);
+  assert.deepEqual(s.hallMemoryQueue, ["artifact_forge"], "a second waits its turn");
+  const before = s.insightPoints;
+  s = resolveMoment(s);
+  assert.equal(s.insightPoints, before + 1);
+  assert.deepEqual(s.pendingMoment, { kind: "hall", buildingId: "artifact_forge" });
+  s = resolveMoment(s);
+  assert.equal(s.pendingMoment, undefined);
 });
 
 test("the ending leads to the epilogue", () => {

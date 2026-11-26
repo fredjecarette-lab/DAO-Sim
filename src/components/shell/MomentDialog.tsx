@@ -7,6 +7,9 @@ import { GATHERING_MOMENTS } from "../../data/gatheringLore";
 import { MOMENT_BLESSING } from "../../game/gatheringLore";
 import { GATHERING_NODES, RESOURCES } from "../../data/craftingData";
 import { ZONES } from "../../data/martial/zones";
+import { HALL_MEMORIES } from "../../data/hallMemories";
+import { BUILDINGS } from "../../data/gameData";
+import { getBuildingStageArt } from "../../data/buildingIllustrations";
 import { artFor } from "../../data/artRegistry";
 import { personalize } from "../../game/playerName";
 import { DaoImg } from "../DaoImg";
@@ -36,6 +39,40 @@ export const MomentDialog: React.FC<{ game: GameState; open: boolean; onClose: (
       >
         <p className="text-[14px] italic leading-relaxed text-ink-2">{personalize(g.masterLore ?? "")}</p>
         <p className="mt-2 text-[12px] text-ink-3">Immortal quality · +{g.stats.power} Power. It keeps this name for good.</p>
+      </ParchmentDialog>
+    );
+  }
+
+  if (p.kind === "hall") {
+    const mem = HALL_MEMORIES[p.buildingId];
+    const hall = BUILDINGS.find((b) => b.id === p.buildingId);
+    if (!mem) return null;
+    const art = getBuildingStageArt(p.buildingId, 1).imageUrl;
+    return (
+      <ParchmentDialog
+        hero={
+          art ? (
+            <div className="relative h-48 overflow-hidden">
+              <img src={art} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[var(--paper-2)] to-transparent" />
+            </div>
+          ) : undefined
+        }
+        open={open}
+        onClose={onClose}
+        placement="center"
+        closeLabel="Go on"
+        title={mem.title}
+        subtitle={`${hall?.name ?? "A hall"} · restored`}
+        leading={<Seal glyph="憶" tone="gold" size={40} />}
+        footer={
+          <Button variant="primary" block onClick={onClose}>
+            Go on
+          </Button>
+        }
+      >
+        <p className="text-[13.5px] leading-relaxed text-ink">{personalize(mem.text)}</p>
+        <p className="mt-3 border-t border-[color:var(--hairline)] pt-2 text-[12px] font-semibold text-jade">+1 Dao Insight</p>
       </ParchmentDialog>
     );
   }

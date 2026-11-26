@@ -1240,7 +1240,10 @@ export interface TutorialState {
 }
 
 /** A story moment waiting to be shown: a region's gathering moment, or a masterwork just forged. */
-export type PendingMoment = { kind: "gather"; region: number; nodeId: string } | { kind: "masterwork"; gearUid: string };
+export type PendingMoment =
+  | { kind: "gather"; region: number; nodeId: string }
+  | { kind: "masterwork"; gearUid: string }
+  | { kind: "hall"; buildingId: string };
 
 export interface GameState {
   realmIndex: number;
@@ -1287,6 +1290,8 @@ export interface GameState {
   /** Seek Fate draws left and when they were last counted (game/fateCharges.ts). */
   /** The epilogue has been opened (after an ending); until then the next-step card points to it. */
   epilogueSeen?: boolean;
+  /** Halls restored while another moment was waiting: their memories come next. */
+  hallMemoryQueue?: string[];
   /** Points added to the next breakthrough by earlier failures (reset on success). */
   breakPity?: number;
   /** Endings reached in any life (each pays its Dao Marks once; game/daoMarks.ts). */

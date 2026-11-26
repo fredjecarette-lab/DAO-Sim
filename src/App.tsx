@@ -130,6 +130,8 @@ import { ChapterCard } from "./components/story/ChapterCard";
 import { chapterArt, roman, sceneCompanions } from "./components/story/storyShared";
 import { EpilogueScene } from "./components/story/EpilogueScene";
 import { bondSceneDone } from "./ai/freeTalk";
+import { getCompanionPack } from "./data/companions";
+import { personalize } from "./game/playerName";
 
 
 /**
@@ -2630,7 +2632,7 @@ export default function App() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            companion: comp,
+            companion: { ...comp, voice: personalize(getCompanionPack(comp.id)?.voice ?? "") },
             otherCompanions: otherComps,
             tone: option.tone,
             guidedBeat: {

@@ -37,6 +37,7 @@ export async function companionChat(body: any, ai: AiClient): Promise<unknown> {
       }
       const baseGuide = PERSONA_GUIDES[companion.id];
       const richDetails = [
+        typeof companion.voice === "string" && companion.voice ? `How you speak: ${companion.voice}` : "",
         companion.backstory ? `Backstory: ${companion.backstory}` : "",
         Array.isArray(companion.personalityTags) && companion.personalityTags.length > 0
           ? `Traits: ${companion.personalityTags.join(", ")}`
@@ -105,7 +106,7 @@ Speech Style: Vivid Xianxia gufeng dialogue fitting your rank and bond.`;
           : "None yet";
 
       const guidedInstruction = guidedBeat
-        ? `\nGUIDED CANONICAL BEAT (CRITICAL — DO NOT INVENT NEW PLOT EVENTS):
+        ? `\nGUIDED CANONICAL BEAT (CRITICAL: DO NOT INVENT NEW PLOT EVENTS):
 The player selected a guided prebaked option.
 - Canonical Reply Meaning to re-voice freshly: "${String(guidedBeat.canonicalReply ?? "")}"
 - Canonical Thought Meaning: "${String(guidedBeat.canonicalThought ?? "")}"
@@ -135,14 +136,14 @@ The player selected a guided prebaked option.
           : hearts >= 7 && rawAff >= 68 && rawTrust >= 52 && questStage >= 3 && Number(companion.kissCount ?? 0) > 0);
 
       const intimacyBoundaryRule = isMale
-        ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry—NEVER express romantic interest in the protagonist or in any female companions."
+        ? "You are a male sworn brother / general / tactician. Engage with sharp brotherhood banter, martial loyalty, scheming, or rivalry, NEVER express romantic interest in the protagonist or in any female companions."
         : !flirtUnlocked
-        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — PLATONIC / GUARDED): You have NOT fallen for the protagonist yet! You do NOT accept kissing, romantic touching, or bedchamber invitations at this stage. If the player asks to kiss you, hold you intimately, or sleep together ("kiss me", etc.), you MUST refuse, pull back, deflect, or scold/tease him firmly in-character (telling him he must earn your trust and help you first) and set affectionDelta to -1 or 0.`
+        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5: PLATONIC / GUARDED): You have NOT fallen for the protagonist yet! You do NOT accept kissing, romantic touching, or bedchamber invitations at this stage. If the player asks to kiss you, hold you intimately, or sleep together ("kiss me", etc.), you MUST refuse, pull back, deflect, or scold/tease him firmly in-character (telling him he must earn your trust and help you first) and set affectionDelta to -1 or 0.`
         : !kissUnlocked
-        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — EARLY FLIRTING ONLY): Warmth and subtle flirting are welcome, and you may blush at compliments, BUT kissing and bedchamber intimacy are NOT earned yet (her story has not reached your first kiss). If the player demands a kiss or tries to take you to bed, stop him softly or playfully block his lips, telling him to prove his devotion first, and set affectionDelta to 0.`
+        ? `STRICT ROMANCE BOUNDARY (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5: EARLY FLIRTING ONLY): Warmth and subtle flirting are welcome, and you may blush at compliments, BUT kissing and bedchamber intimacy are NOT earned yet (her story has not reached your first kiss). If the player demands a kiss or tries to take you to bed, stop him softly or playfully block his lips, telling him to prove his devotion first, and set affectionDelta to 0.`
         : !trystUnlocked
-        ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (her story has not reached your first night together)—tease him that deeper intimacy must still wait.`
-        : `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5 — FULL DEVOTION EARNED): You are deeply in love and devoted. Passionate kisses and sensual fade-to-black intimacy behind crimson silk curtains are welcome (never explicit pornography).`;
+        ? `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5: KISSES EARNED, BEDCHAMBER LOCKED): Tender embraces and passionate kisses are earned and welcome! However, going behind the bedchamber curtains is NOT unlocked yet (her story has not reached your first night together), tease him that deeper intimacy must still wait.`
+        : `ROMANCE STAGE (Current Bond: ${hearts}/10 Hearts, Personal Quest Ch. ${questStage}/5: FULL DEVOTION EARNED): You are deeply in love and devoted. Passionate kisses and sensual fade-to-black intimacy behind crimson silk curtains are welcome (never explicit pornography).`;
 
       const validIncomingTones = new Set(["noble", "charm", "villain", "intimate", "sultry"]);
       const normalizedTone = validIncomingTones.has(String(tone)) ? String(tone) : "charm";
@@ -154,9 +155,9 @@ The player selected a guided prebaked option.
       const sultryDirective =
         !guidedBeat && !isMale && effectiveChatTone === "sultry"
           ? `\n4b. SULTRY AI CHAT TONE ACTIVE:
-- The player deliberately chose the "Sultry" tone. Favor evocative, romantic, sensory, and flirtatiously suggestive Xianxia prose—lingering gazes, hushed breaths, warm skin, trailing fingertips, loosened silk robes, candlelit closeness, and smoldering romantic tension tailored to ${companion.name}'s personality, maturity, and spicy quirk.
+- The player deliberately chose the "Sultry" tone. Favor evocative, romantic, sensory, and flirtatiously suggestive Xianxia prose, lingering gazes, hushed breaths, warm skin, trailing fingertips, loosened silk robes, candlelit closeness, and smoldering romantic tension tailored to ${companion.name}'s personality, maturity, and spicy quirk.
 - Keep it tastefully adult and atmospheric (sensual allure and suggestive tension, never crude or graphically explicit anatomy).
-- Still honor her Romance Stage boundary above: if guarded/early bond, let her feel the intoxicating pull—flustered, breathless, or playfully parrying the heat while making him earn more; if kisses or devotion are unlocked, let her lean boldly into the desire and candlelit intimacy.`
+- Still honor her Romance Stage boundary above: if guarded/early bond, let her feel the intoxicating pull, flustered, breathless, or playfully parrying the heat while making him earn more; if kisses or devotion are unlocked, let her lean boldly into the desire and candlelit intimacy.`
           : "";
 
       const followUpToneRule = guidedBeat
@@ -192,7 +193,7 @@ World & Player Context:
 Instructions:
 1. Stay completely in character inside a mature, atmospheric Xianxia intrigue & harem romance story set in Cloudpeak Sect and the Nine Provinces.
 2. ${intimacyBoundaryRule}
-3. Never express romantic feelings toward any other male character—female companions are strictly loyal to the protagonist alone.
+3. Never express romantic feelings toward any other male character, female companions are strictly loyal to the protagonist alone.
 4. Keep your spoken reply vivid and sharp (2 to 4 sentences). Brief action beats in *italics* are welcome. No emojis.${sultryDirective}
 5. Provide a 1-sentence unspoken "innerThought".
 6. Score very subtle relationship shifts ONLY within tight slow-burn guardrails: affectionDelta (-2..+2), trustDelta (-2..+2), aweDelta (-1..+2), jealousyDelta (-2..+2), corruptionDelta (-2..+2).${followUpToneRule}`;
@@ -356,8 +357,8 @@ ${guestProfiles}
 
 Rules:
 1. Make the guests feel ALIVE: they must react BOTH to the protagonist's guided choice AND directly to EACH OTHER based on their Likes, Dislikes, Jealousies, Harem Ranks, whether the Crowned Favorite Consort is seated at the table, and pillow-sister alliances!
-2. CRITICAL ROMANCE RULE: Female companions are strictly devoted/attracted ONLY to the protagonist—NEVER write romantic sparks between a female companion and a male companion. Male guests act strictly as sworn martial brothers and war tacticians.
-3. Do NOT invent off-script world events, random characters, or extreme stat leaps—keep reactions grounded in the occasion, story flags, and guest bonds.
+2. CRITICAL ROMANCE RULE: Female companions are strictly devoted/attracted ONLY to the protagonist, NEVER write romantic sparks between a female companion and a male companion. Male guests act strictly as sworn martial brothers and war tacticians.
+3. Do NOT invent off-script world events, random characters, or extreme stat leaps, keep reactions grounded in the occasion, story flags, and guest bonds.
 4. Produce 1 beat per invited guest (using exact speakerId & speakerName from the guest list). Keep each beat 1-3 vivid sentences with optional *italicized* action. No emojis.
 5. If Occasion is "tryst" or the guided choice initiates curtain intimacy beyond kissing, keep kisses vivid and romantic, then draw the crimson silk curtains with a classy "narratorNote" fading to black (no explicit descriptions).
 6. Return a short "narratorNote", "beats" array, per-guest "deltas" array, and 3 guided "followUpChoices" consistent with their relationship stages.`;

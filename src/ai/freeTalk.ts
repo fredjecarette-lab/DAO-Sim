@@ -16,13 +16,14 @@ import { getCompanionMilestones } from "../data/guidedDialogue";
 import { bondRung } from "../game/bondLadder";
 import { REALMS } from "../data/gameData";
 import { MAIN_STORY_CHAPTERS } from "../data/mainStory";
-import { COMPANION_TALKS, PAIR_ARCS } from "../data/companions";
+import { COMPANION_TALKS, PAIR_ARCS, getCompanionPack } from "../data/companions";
 import { COURT_SCENES } from "../data/companions/courtScenes";
 import { JOINT_SCENES } from "../data/companions/jointScenes";
 import { COMPANION_GIFT_CATALOG } from "../data/guidedDialogue";
 import { getCompanionBondQuest } from "../data/storyQuests";
 import { AI_AVAILABLE } from "../utils/platform";
 import { getPref } from "../game/prefs";
+import { personalize } from "../game/playerName";
 import { currentModel, generateQuick, withModel } from "./models";
 
 export interface FreeTalkMessage {
@@ -126,7 +127,10 @@ export function romanceBoundary(c: Companion, state: GameState): string {
 
 export function describeCompanion(c: Companion): string {
   const guide = PERSONA_GUIDES[c.id];
+  // Every companion's own voice note from her story pack (review: guides covered 6 of 41).
+  const voice = getCompanionPack(c.id)?.voice;
   const details = [
+    voice ? `How you speak: ${personalize(voice)}` : "",
     c.bio ? `Who you are: ${c.bio}` : "",
     c.backstory ? `Backstory: ${c.backstory}` : "",
     c.personalityTags?.length ? `Traits: ${c.personalityTags.join(", ")}` : "",
